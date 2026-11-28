@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1542 translated messages. | 71 |
-| en | 1542 translated messages. | baseline |
-| es | 1542 translated messages. | 72 |
-| fr | 1542 translated messages. | 72 |
-| hu | 1542 translated messages. | 72 |
-| it | 1542 translated messages. | 72 |
-| nb | 1542 translated messages. | 72 |
-| pt_BR | 1542 translated messages. | 72 |
-| vi | 1542 translated messages. | 79 |
-| zh_CN | 1542 translated messages. | 72 |
+| de | 1545 translated messages. | 73 |
+| en | 1545 translated messages. | baseline |
+| es | 1545 translated messages. | 74 |
+| fr | 1545 translated messages. | 74 |
+| hu | 1545 translated messages. | 74 |
+| it | 1545 translated messages. | 74 |
+| nb | 1545 translated messages. | 74 |
+| pt_BR | 1545 translated messages. | 74 |
+| vi | 1545 translated messages. | 81 |
+| zh_CN | 1545 translated messages. | 74 |
 
 ## de
 
@@ -36,6 +36,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -58,12 +59,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 31 more
+- … 33 more
 
 ## es
 
@@ -80,6 +80,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -102,12 +103,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## fr
 
@@ -124,6 +124,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -146,12 +147,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## hu
 
@@ -168,6 +168,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -190,12 +191,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## it
 
@@ -212,6 +212,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -234,12 +235,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## nb
 
@@ -256,6 +256,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -278,12 +279,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## pt_BR
 
@@ -300,6 +300,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -322,12 +323,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## vi
 
@@ -348,6 +348,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Confirm submission to both services`
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
@@ -370,8 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 39 more
+- … 41 more
 
 ## zh_CN
 
@@ -388,6 +388,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
+- `Could not copy example rules: {error}`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
@@ -410,12 +411,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
+- `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
-- `Request timed out after retries`
-- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
-- … 32 more
+- … 34 more
 
 ## Review procedure
 

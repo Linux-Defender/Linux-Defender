@@ -870,10 +870,8 @@ fn append_update_line(
     stderr: &mut String,
     (is_stderr, line): (bool, &str),
 ) {
-    ctx.emit(
-        "update-progress",
-        json!({"id": id, "line": sanitize_line(line)}),
-    );
+    let redacted = crate::common::sanitize_line(&crate::logs::redact(line));
+    ctx.emit("update-progress", json!({"id": id, "line": redacted}));
     let target = if is_stderr { stderr } else { stdout };
     let budget = 4 * 1024 * 1024;
     if target.len() >= budget {

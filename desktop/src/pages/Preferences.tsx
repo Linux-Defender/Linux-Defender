@@ -38,13 +38,6 @@ export default function Preferences() {
   const [flatpak, setFlatpak] = useState(false);
 
   useEffect(() => {
-    const onSection = (event: Event): void => {
-      if (!(event instanceof CustomEvent)) return;
-      const page = (event as CustomEvent<{ page?: unknown }>).detail?.page;
-      if (typeof page === "string" && NAVIGATION.some((item) => item.id === page)) {
-        setSelected(page as PreferencePage);
-      }
-    };
     const onNavigate = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
       const detail = event.detail as { page?: unknown; args?: { section?: unknown } };
@@ -53,12 +46,8 @@ export default function Preferences() {
         setSelected(detail.args.section as PreferencePage);
       }
     };
-    window.addEventListener("linux-defender-preferences-page", onSection);
     window.addEventListener("linux-defender-navigate", onNavigate);
-    return () => {
-      window.removeEventListener("linux-defender-preferences-page", onSection);
-      window.removeEventListener("linux-defender-navigate", onNavigate);
-    };
+    return () => window.removeEventListener("linux-defender-navigate", onNavigate);
   }, []);
 
   useEffect(() => {

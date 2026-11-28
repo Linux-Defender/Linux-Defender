@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 12:05-0500\n"
+"POT-Creation-Date: 2026-11-28 12:58-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -1878,7 +1878,7 @@ msgstr ""
 "Không tìm thấy tệp cơ sở dữ liệu ClamAV nào ở các vị trí tiêu chuẩn trên hệ "
 "thống chủ"
 
-#: crates/linux-defender-core/src/scanner.rs:600
+#: crates/linux-defender-core/src/scanner.rs:606
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -1886,37 +1886,37 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:2364
+#: crates/linux-defender-core/src/scanner.rs:2381
 msgid "Scan cancelled by user"
 msgstr "Người dùng đã hủy quá trình quét"
 
-#: crates/linux-defender-core/src/scanner.rs:2371
+#: crates/linux-defender-core/src/scanner.rs:2388
 msgid "No files could be scanned"
 msgstr "Không thể quét tệp nào"
 
-#: crates/linux-defender-core/src/scanner.rs:2377
+#: crates/linux-defender-core/src/scanner.rs:2394
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "Mục tiêu quét không tồn tại hoặc chứa byte NUL không hợp lệ"
 
-#: crates/linux-defender-core/src/scanner.rs:2384
+#: crates/linux-defender-core/src/scanner.rs:2401
 msgid "Scan target is not a regular file or directory"
 msgstr "Mục tiêu quét không phải là tệp hoặc thư mục thông thường"
 
-#: crates/linux-defender-core/src/scanner.rs:2393
+#: crates/linux-defender-core/src/scanner.rs:2410
 msgid "Threats were detected, but details are unavailable."
 msgstr "Đã phát hiện các mối đe dọa, nhưng không có thông tin chi tiết."
 
-#: crates/linux-defender-core/src/scanner.rs:2405
+#: crates/linux-defender-core/src/scanner.rs:2422
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Không thể truy cập {count} tệp"
 
-#: crates/linux-defender-core/src/scanner.rs:2418
+#: crates/linux-defender-core/src/scanner.rs:2435
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "Không thể đọc {count} tệp"
 
-#: crates/linux-defender-core/src/scanner.rs:2437
+#: crates/linux-defender-core/src/scanner.rs:2454
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2171,7 +2171,7 @@ msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "Đã gửi tín hiệu cập nhật đến dịch vụ freshclam (PID {pid})"
 
 #. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:944
+#: crates/linux-defender-core/src/updater.rs:942
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
@@ -2179,7 +2179,7 @@ msgstr ""
 "Một tiến trình freshclam khác đang chạy (PID {pid}). Hãy dừng nó trước: sudo "
 "systemctl stop clamav-freshclam"
 
-#: crates/linux-defender-core/src/updater.rs:974
+#: crates/linux-defender-core/src/updater.rs:972
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] ""
@@ -2187,28 +2187,28 @@ msgstr[0] ""
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1113
+#: crates/linux-defender-core/src/updater.rs:1111
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] ""
 "Cập nhật cơ sở dữ liệu đã hoàn tất — đã cập nhật {count} cơ sở dữ liệu"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1123
+#: crates/linux-defender-core/src/updater.rs:1121
 msgid "Database update completed — Already up to date"
 msgstr "Cập nhật cơ sở dữ liệu đã hoàn tất — đã là phiên bản mới nhất"
 
-#: crates/linux-defender-core/src/updater.rs:1190
+#: crates/linux-defender-core/src/updater.rs:1188
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Tệp cấu hình freshclam đã chọn không tồn tại: {path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1228
+#: crates/linux-defender-core/src/updater.rs:1226
 msgid "Could not determine freshclam PID"
 msgstr "Không thể xác định PID của freshclam"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1238
+#: crates/linux-defender-core/src/updater.rs:1236
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2225,7 +2225,7 @@ msgid "URLhaus Auth-Key deleted"
 msgstr "URLhaus Auth-Key deleted"
 
 #: crates/linux-defender-core/src/urlhaus.rs:113
-#: crates/linux-defender-core/src/urlscan.rs:253
+#: crates/linux-defender-core/src/urlscan.rs:259
 msgid "Keyring is unavailable; the stored key could not be checked"
 msgstr "Keyring is unavailable; the stored key could not be checked"
 
@@ -2233,32 +2233,32 @@ msgstr "Keyring is unavailable; the stored key could not be checked"
 msgid "No URLhaus Auth-Key was configured"
 msgstr "No URLhaus Auth-Key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:235
+#: crates/linux-defender-core/src/urlscan.rs:241
 msgid "urlscan API key saved"
 msgstr "urlscan API key saved"
 
-#: crates/linux-defender-core/src/urlscan.rs:249
+#: crates/linux-defender-core/src/urlscan.rs:255
 msgid "urlscan API key deleted"
 msgstr "urlscan API key deleted"
 
-#: crates/linux-defender-core/src/urlscan.rs:255
+#: crates/linux-defender-core/src/urlscan.rs:261
 msgid "No urlscan API key was configured"
 msgstr "No urlscan API key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:285
+#: crates/linux-defender-core/src/urlscan.rs:291
 msgid "Enter a valid HTTP or HTTPS URL"
 msgstr "Enter a valid HTTP or HTTPS URL"
 
-#: crates/linux-defender-core/src/urlscan.rs:289
+#: crates/linux-defender-core/src/urlscan.rs:295
 msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr "URL must use HTTP or HTTPS and cannot contain login credentials"
 
-#: crates/linux-defender-core/src/urlscan.rs:294
+#: crates/linux-defender-core/src/urlscan.rs:300
 #: crates/linux-defender-core/src/virustotal.rs:1287
 msgid "Private and local network addresses cannot be submitted"
 msgstr "Private and local network addresses cannot be submitted"
 
-#: crates/linux-defender-core/src/urlscan.rs:298
+#: crates/linux-defender-core/src/urlscan.rs:304
 msgid "urlscan response is too large"
 msgstr "urlscan response is too large"
 
@@ -2387,19 +2387,19 @@ msgid "Error: {error}"
 msgstr "Lỗi: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1615
+#: crates/linux-defender-core/src/virustotal.rs:1621
 msgid "API key saved"
 msgstr "Đã lưu khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1628
+#: crates/linux-defender-core/src/virustotal.rs:1634
 msgid "API key deleted"
 msgstr "Đã xóa khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1630
+#: crates/linux-defender-core/src/virustotal.rs:1636
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1632
+#: crates/linux-defender-core/src/virustotal.rs:1638
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -2527,8 +2527,8 @@ msgstr "Kiểm tra bảo mật"
 msgid "Network"
 msgstr "Mạng"
 
-#: desktop/src/App.tsx:130 desktop/src/App.tsx:917 desktop/src/App.tsx:1005
-#: desktop/src/pages/Preferences.tsx:144
+#: desktop/src/App.tsx:130 desktop/src/App.tsx:918 desktop/src/App.tsx:1006
+#: desktop/src/pages/Preferences.tsx:133
 msgid "Preferences"
 msgstr "Tùy chọn"
 
@@ -2568,118 +2568,118 @@ msgstr ""
 "Trình trợ giúp đặc quyền vẫn chưa khả dụng. Hãy thử lại hoặc cài đặt thủ "
 "công."
 
-#: desktop/src/App.tsx:802
+#: desktop/src/App.tsx:803
 msgid "The privileged-helper status returned an invalid response."
 msgstr ""
 "Yêu cầu kiểm tra trạng thái trình trợ giúp đặc quyền trả về phản hồi không "
 "hợp lệ."
 
-#: desktop/src/App.tsx:910
+#: desktop/src/App.tsx:911
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:915
+#: desktop/src/App.tsx:916
 msgid "Back"
 msgstr "Quay lại"
 
-#: desktop/src/App.tsx:940
+#: desktop/src/App.tsx:941
 msgid "Scan File or Folder"
 msgstr "Quét tệp hoặc thư mục"
 
-#: desktop/src/App.tsx:947
+#: desktop/src/App.tsx:948
 msgid "Choose scan targets"
 msgstr "Chọn mục tiêu quét"
 
-#: desktop/src/App.tsx:957
+#: desktop/src/App.tsx:958
 msgid "Scan Files"
 msgstr "Quét tệp"
 
-#: desktop/src/App.tsx:961
+#: desktop/src/App.tsx:962
 msgid "Scan Folders"
 msgstr "Quét thư mục"
 
-#: desktop/src/App.tsx:968
+#: desktop/src/App.tsx:969
 msgid "Scan System (Quick Scan)"
 msgstr "Quét hệ thống (quét nhanh)"
 
-#: desktop/src/App.tsx:975 desktop/src/App.tsx:976
+#: desktop/src/App.tsx:976 desktop/src/App.tsx:977
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:995
+#: desktop/src/App.tsx:996
 msgid "Application menu"
 msgstr "Menu ứng dụng"
 
-#: desktop/src/App.tsx:1008
+#: desktop/src/App.tsx:1009
 msgid "About"
 msgstr "Giới thiệu"
 
-#: desktop/src/App.tsx:1021
+#: desktop/src/App.tsx:1022
 msgid "Main navigation"
 msgstr "Điều hướng chính"
 
-#: desktop/src/App.tsx:1022
+#: desktop/src/App.tsx:1023
 msgid "Views"
 msgstr "Các trang"
 
-#: desktop/src/App.tsx:1042 desktop/src/pages/Quarantine.tsx:341
+#: desktop/src/App.tsx:1043 desktop/src/pages/Quarantine.tsx:341
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
-#: desktop/src/App.tsx:1067
+#: desktop/src/App.tsx:1068
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1068
+#: desktop/src/App.tsx:1069
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1070
+#: desktop/src/App.tsx:1071
 msgid "Version"
 msgstr "Phiên bản"
 
-#: desktop/src/App.tsx:1071 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1072 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: desktop/src/App.tsx:1072
+#: desktop/src/App.tsx:1073
 msgid "License"
 msgstr "Giấy phép"
 
-#: desktop/src/App.tsx:1075
+#: desktop/src/App.tsx:1076
 msgid "Project website"
 msgstr "Trang web dự án"
 
-#: desktop/src/App.tsx:1076 desktop/src/pages/ConfigPreferences.tsx:824
+#: desktop/src/App.tsx:1077 desktop/src/pages/ConfigPreferences.tsx:824
 msgid "Documentation"
 msgstr "Tài liệu"
 
-#: desktop/src/App.tsx:1077
+#: desktop/src/App.tsx:1078
 msgid "Issue tracker"
 msgstr "Trình theo dõi sự cố"
 
-#: desktop/src/App.tsx:1079
+#: desktop/src/App.tsx:1080
 msgid "Could not load contributor credits: {error}"
 msgstr "Không thể tải danh sách người đóng góp: {error}"
 
-#: desktop/src/App.tsx:1084
+#: desktop/src/App.tsx:1085
 msgid "Contributors"
 msgstr "Người đóng góp"
 
-#: desktop/src/App.tsx:1093
+#: desktop/src/App.tsx:1094
 msgid "Translator credits"
 msgstr "Người dịch"
 
-#: desktop/src/App.tsx:1096
+#: desktop/src/App.tsx:1097
 msgid "Loading contributor credits…"
 msgstr "Đang tải danh sách người đóng góp…"
 
-#: desktop/src/App.tsx:1098
+#: desktop/src/App.tsx:1099
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1099
+#: desktop/src/App.tsx:1100
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2687,55 +2687,55 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1100 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1101 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
-#: desktop/src/App.tsx:1101 desktop/src/App.tsx:1105
+#: desktop/src/App.tsx:1102 desktop/src/App.tsx:1106
 #: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Database.tsx:351
 #: desktop/src/pages/Database.tsx:377 desktop/src/pages/Logs.tsx:430
 #: desktop/src/pages/Network.tsx:441 desktop/src/pages/Profiles.tsx:242
 #: desktop/src/pages/Profiles.tsx:243 desktop/src/pages/Quarantine.tsx:379
 #: desktop/src/pages/Results.tsx:208 desktop/src/pages/Scan.tsx:806
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:566
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:570
+#: desktop/src/pages/Urlscan.tsx:336
 msgid "Cancel"
 msgstr "Hủy"
 
-#: desktop/src/App.tsx:1101 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1102 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Thu nhỏ xuống khay hệ thống"
 
-#: desktop/src/App.tsx:1103
+#: desktop/src/App.tsx:1104
 msgid "Scan in Progress"
 msgstr "Đang quét"
 
-#: desktop/src/App.tsx:1104
+#: desktop/src/App.tsx:1105
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "Quá trình quét vẫn đang chạy. Nếu hủy, kết quả có thể không đầy đủ."
 
-#: desktop/src/App.tsx:1105
+#: desktop/src/App.tsx:1106
 msgid "Keep Scanning"
 msgstr "Tiếp tục quét"
 
-#: desktop/src/App.tsx:1105
+#: desktop/src/App.tsx:1106
 msgid "Cancel Scan and Close"
 msgstr "Hủy quét và đóng"
 
-#: desktop/src/App.tsx:1105 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1106 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:110
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Đóng"
 
-#: desktop/src/App.tsx:1107
+#: desktop/src/App.tsx:1108
 msgid "Install Privileged Helper"
 msgstr "Cài đặt trình trợ giúp đặc quyền"
 
-#: desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1109
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2743,12 +2743,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1110 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1111 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "Việc cài đặt trình trợ giúp cần được cấp quyền quản trị."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1111
+#: desktop/src/App.tsx:1112
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2756,27 +2756,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1116 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1117 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Đang cài đặt trình trợ giúp đặc quyền…"
 
-#: desktop/src/App.tsx:1118
+#: desktop/src/App.tsx:1119
 msgid "Not now"
 msgstr "Để sau"
 
-#: desktop/src/App.tsx:1118 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1119 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Đang cài đặt…"
 
-#: desktop/src/App.tsx:1118 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1119 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Thử lại"
 
-#: desktop/src/App.tsx:1118 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1119 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Cài đặt trình trợ giúp"
 
-#: desktop/src/App.tsx:1118
+#: desktop/src/App.tsx:1119
 msgid "Open Preferences"
 msgstr "Mở Tùy chọn"
 
@@ -3005,8 +3005,8 @@ msgid "Enter a valid HTTP(S) address"
 msgstr "Nhập địa chỉ HTTP(S) hợp lệ"
 
 #: desktop/src/api.ts:216
-msgid "Only HTTP(S) addresses may be opened externally"
-msgstr "Chỉ có thể mở địa chỉ HTTP(S) bằng ứng dụng bên ngoài"
+msgid "Only HTTPS addresses may be opened externally"
+msgstr "Only HTTPS addresses may be opened externally"
 
 #: desktop/src/api.ts:225
 msgid "Choose a file or folder first"
@@ -3029,9 +3029,9 @@ msgstr "Đã hủy"
 #: desktop/src/pages/Logs.tsx:121 desktop/src/pages/Overview.tsx:35
 #: desktop/src/pages/Overview.tsx:166 desktop/src/pages/Results.tsx:64
 #: desktop/src/pages/Results.tsx:78 desktop/src/pages/Results.tsx:85
-#: desktop/src/pages/SettingsPreferences.tsx:540
-#: desktop/src/pages/SettingsPreferences.tsx:564
-#: desktop/src/pages/Urlscan.tsx:290 desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/Urlscan.tsx:302 desktop/src/pages/Urlscan.tsx:334
 #: desktop/src/protection.ts:131
 msgid "Unknown"
 msgstr "Không xác định"
@@ -3200,7 +3200,7 @@ msgstr "Không thể sao chép lệnh: {error}"
 #: desktop/src/pages/Audit.tsx:349 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:431
 #: desktop/src/pages/Scan.tsx:804 desktop/src/pages/Scan.tsx:809
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -3448,7 +3448,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:298
 #: desktop/src/pages/ConfigPreferences.tsx:346
-#: desktop/src/pages/SettingsPreferences.tsx:403
+#: desktop/src/pages/SettingsPreferences.tsx:407
 msgid "Add"
 msgstr "Thêm"
 
@@ -3966,7 +3966,7 @@ msgstr ""
 "bạn mà không lưu thư mục đó thành mục tiêu cụ thể."
 
 #: desktop/src/pages/ConfigPreferences.tsx:895
-#: desktop/src/pages/SettingsPreferences.tsx:425
+#: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Skip on Battery"
 msgstr "Bỏ qua khi dùng pin"
 
@@ -4061,7 +4061,7 @@ msgstr "không thể xác định độ mới"
 msgid "Virus database available"
 msgstr "Đã có cơ sở dữ liệu virus"
 
-#: desktop/src/pages/Database.tsx:97 desktop/src/pages/Urlscan.tsx:264
+#: desktop/src/pages/Database.tsx:97 desktop/src/pages/Urlscan.tsx:275
 msgid "Status: {status}"
 msgstr "Trạng thái: {status}"
 
@@ -4439,9 +4439,9 @@ msgstr "Các lượt quét và cập nhật trước đây"
 #: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:418
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:110
 #: desktop/src/pages/Quarantine.tsx:356
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:563
 #: desktop/src/pages/Statistics.tsx:103
 msgid "Refresh"
 msgstr "Làm mới"
@@ -4634,8 +4634,8 @@ msgstr "Đang làm mới…"
 
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:98
 #: desktop/src/pages/Overview.tsx:153
-#: desktop/src/pages/SettingsPreferences.tsx:556
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:563
 msgid "Loading…"
 msgstr "Đang tải…"
 
@@ -4807,7 +4807,7 @@ msgid "Scanner engine"
 msgstr "Công cụ quét"
 
 #: desktop/src/pages/Overview.tsx:192
-#: desktop/src/pages/SettingsPreferences.tsx:485
+#: desktop/src/pages/SettingsPreferences.tsx:489
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} tệp"
@@ -4842,8 +4842,8 @@ msgid "See detailed scan history"
 msgstr "Xem lịch sử quét chi tiết"
 
 #: desktop/src/pages/Preferences.tsx:13
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Behavior"
 msgstr "Hành vi"
 
@@ -4872,13 +4872,13 @@ msgstr "Quét thời gian thực"
 msgid "YARA Rules"
 msgstr "Quy tắc YARA"
 
-#: desktop/src/pages/Preferences.tsx:21 desktop/src/pages/Urlscan.tsx:263
-#: desktop/src/pages/Urlscan.tsx:274 desktop/src/pages/Urlscan.tsx:303
+#: desktop/src/pages/Preferences.tsx:21 desktop/src/pages/Urlscan.tsx:274
+#: desktop/src/pages/Urlscan.tsx:285 desktop/src/pages/Urlscan.tsx:318
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Urlscan.tsx:255
-#: desktop/src/pages/Urlscan.tsx:273 desktop/src/pages/Urlscan.tsx:303
+#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Urlscan.tsx:266
+#: desktop/src/pages/Urlscan.tsx:284 desktop/src/pages/Urlscan.tsx:318
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
@@ -4890,21 +4890,21 @@ msgstr "Gỡ lỗi"
 msgid "Save"
 msgstr "Lưu"
 
-#: desktop/src/pages/Preferences.tsx:73
+#: desktop/src/pages/Preferences.tsx:62
 #: desktop/src/pages/SettingsPreferences.tsx:161
 msgid "Unable to load preferences: {error}"
 msgstr "Không tải được tùy chọn: {error}"
 
-#: desktop/src/pages/Preferences.tsx:122
+#: desktop/src/pages/Preferences.tsx:111
 #: desktop/src/pages/SettingsPreferences.tsx:175
 msgid "Could not save preference: {error}"
 msgstr "Không lưu được tùy chọn: {error}"
 
-#: desktop/src/pages/Preferences.tsx:139
+#: desktop/src/pages/Preferences.tsx:128
 msgid "Loading preferences…"
 msgstr "Đang tải tùy chọn…"
 
-#: desktop/src/pages/Preferences.tsx:146
+#: desktop/src/pages/Preferences.tsx:135
 msgid "Preference categories"
 msgstr "Danh mục tùy chọn"
 
@@ -5053,8 +5053,8 @@ msgstr "Nhân bản"
 
 #: desktop/src/pages/Profiles.tsx:234 desktop/src/pages/Profiles.tsx:242
 #: desktop/src/pages/Quarantine.tsx:367 desktop/src/pages/Quarantine.tsx:379
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Delete"
 msgstr "Xóa"
 
@@ -5604,12 +5604,12 @@ msgstr "Lỗi quét"
 msgid "Unknown error"
 msgstr "Lỗi không xác định"
 
-#: desktop/src/pages/Scan.tsx:184 desktop/src/pages/Urlscan.tsx:232
+#: desktop/src/pages/Scan.tsx:184 desktop/src/pages/Urlscan.tsx:243
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr "Đã mở trang tải lên VirusTotal trong trình duyệt"
 
 #: desktop/src/pages/Scan.tsx:191 desktop/src/pages/Scan.tsx:368
-#: desktop/src/pages/Urlscan.tsx:239
+#: desktop/src/pages/Urlscan.tsx:250
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
@@ -5655,7 +5655,7 @@ msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
 #: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:375
-#: desktop/src/pages/Urlscan.tsx:265 desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:276 desktop/src/pages/Urlscan.tsx:306
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
@@ -5675,8 +5675,8 @@ msgstr "Đang quét…"
 msgid "Scan with VirusTotal"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:268 desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/Scan.tsx:268 desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "API Key"
 msgstr "Khóa API"
 
@@ -5838,7 +5838,7 @@ msgstr "Scan type"
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:771 desktop/src/pages/Urlscan.tsx:280
+#: desktop/src/pages/Scan.tsx:771 desktop/src/pages/Urlscan.tsx:291
 msgid "Website URL"
 msgstr "Website URL"
 
@@ -5986,8 +5986,8 @@ msgid "Quit completely"
 msgstr "Quit completely"
 
 #: desktop/src/pages/SettingsPreferences.tsx:146
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Always ask"
 msgstr "Luôn hỏi"
 
@@ -6045,6 +6045,14 @@ msgid ""
 msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
+
+#: desktop/src/pages/SettingsPreferences.tsx:223
+msgid "Example rules copied"
+msgstr "Example rules copied"
+
+#: desktop/src/pages/SettingsPreferences.tsx:223
+msgid "Could not copy example rules: {error}"
+msgstr "Could not copy example rules: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:223
 msgid "Copy example rules"
@@ -6215,29 +6223,29 @@ msgstr "Sửa chữa"
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "This exclusion already exists"
 msgstr "Ngoại lệ này đã tồn tại"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Unable to choose exclusions: {error}"
 msgstr "Không thể chọn ngoại lệ: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:385
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid "Preset Exclusions"
 msgstr "Ngoại lệ có sẵn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:385
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Các thư mục thường được loại trừ khỏi quá trình quét. Thay đổi được lưu ngay "
 "lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid "Custom Exclusions"
 msgstr "Ngoại lệ tùy chỉnh"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -6245,89 +6253,89 @@ msgstr ""
 "Chọn tệp hoặc thư mục, hoặc nhập đường dẫn tuyệt đối hay mẫu tên tệp. Thay "
 "đổi được lưu ngay lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:402
+#: desktop/src/pages/SettingsPreferences.tsx:406
 msgid "/path/to/exclude or *.tmp"
 msgstr "/đường/dẫn/cần/loại/trừ hoặc *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:410
+#: desktop/src/pages/SettingsPreferences.tsx:414
 msgid "Remove {pattern}"
 msgstr "Gỡ bỏ {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "General"
 msgstr "Chung"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Tự động quét thiết bị lưu trữ khi được kết nối."
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Enable Device Auto-Scan"
 msgstr "Bật tự động quét thiết bị"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Device Types"
 msgstr "Loại thiết bị"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Chọn những loại thiết bị đã gắn kết được phép quét."
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Options"
 msgstr "Tùy chọn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Max Device Size (GB)"
 msgstr "Dung lượng thiết bị tối đa (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 nghĩa là không giới hạn dung lượng; không chấp nhận thiết bị lớn hơn "
 "10.000 GB."
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Scan Delay (seconds)"
 msgstr "Độ trễ quét (giây)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Thời gian chờ sau khi gắn kết trước khi quét (0–60 giây)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:425
+#: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Auto-Quarantine Threats"
 msgstr "Tự động cách ly mối đe dọa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:425
+#: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: desktop/src/pages/SettingsPreferences.tsx:425
+#: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Show desktop notifications for device scan events."
 msgstr "Hiển thị thông báo trên màn hình cho các sự kiện quét thiết bị."
 
-#: desktop/src/pages/SettingsPreferences.tsx:425
+#: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Thông báo trên màn hình đang bị tắt toàn cục trong mục Hành vi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr "Khóa API VirusTotal phải gồm đúng 64 ký tự thập lục phân"
 
-#: desktop/src/pages/SettingsPreferences.tsx:441
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:445
+#: desktop/src/pages/SettingsPreferences.tsx:472
 msgid "Unable to save the API key"
 msgstr "Không thể lưu khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:447
-#: desktop/src/pages/SettingsPreferences.tsx:474
+#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Unable to delete the API key"
 msgstr "Không thể xóa khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -6335,72 +6343,72 @@ msgstr ""
 "Khóa được lưu trong kho khóa của hệ điều hành hoặc phương án dự phòng tương "
 "thích đã được bật rõ ràng; khóa không bao giờ được trả về giao diện."
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/Urlscan.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/Urlscan.tsx:70
 msgid "Configured ({masked}) using {backend}"
 msgstr "Đã cấu hình ({masked}) qua {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/Urlscan.tsx:62
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/Urlscan.tsx:71
 msgid "masked"
 msgstr "đã ẩn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Keyring is locked"
 msgstr "Kho khóa đang bị khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Keyring unavailable"
 msgstr "Kho khóa không khả dụng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/Urlscan.tsx:68
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/Urlscan.tsx:77
 msgid "Not configured"
 msgstr "Chưa cấu hình"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Đúng 64 ký tự thập lục phân."
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Save Key"
 msgstr "Lưu khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid "Get a free API key"
 msgstr "Nhận khóa API miễn phí"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Delete Key"
 msgstr "Xóa khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "When API key is missing"
 msgstr "Khi chưa có khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid "Open VirusTotal website"
 msgstr "Mở trang web VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Show notification only"
 msgstr "Chỉ hiển thị thông báo"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Information"
 msgstr "Thông tin"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -6408,16 +6416,16 @@ msgstr ""
 "Gói miễn phí: 4 yêu cầu mỗi phút, 500 yêu cầu mỗi ngày. Có thể quét tệp có "
 "dung lượng tối đa 650 MB."
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid "Delete VirusTotal API key"
 msgstr "Xóa khóa API VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:450
+#: desktop/src/pages/SettingsPreferences.tsx:454
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -6425,29 +6433,29 @@ msgstr ""
 "Thao tác này xóa khóa khỏi kho lưu trữ bảo mật. Bạn sẽ cần nhập lại khóa để "
 "dùng tính năng quét bằng VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:464
-#: desktop/src/pages/Urlscan.tsx:116
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/Urlscan.tsx:126
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:465
+#: desktop/src/pages/SettingsPreferences.tsx:469
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/Urlscan.tsx:308
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/Urlscan.tsx:323
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Open urlscan.io website"
 msgstr "Mở trang web urlscan.io"
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -6455,7 +6463,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -6465,11 +6473,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -6477,184 +6485,184 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Unable to read debug logs: {error}"
 msgstr "Không thể đọc nhật ký gỡ lỗi: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Unable to read system information: {error}"
 msgstr "Không thể đọc thông tin hệ thống: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "ZIP archives"
 msgstr "Tệp nén ZIP"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:512
 msgid "All files"
 msgstr "Tất cả tệp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:514
 msgid "Logs exported successfully"
 msgstr "Đã xuất nhật ký thành công"
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:516
 msgid "Unable to export logs: {error}"
 msgstr "Không thể xuất nhật ký: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:528
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "Đã xóa {count} tệp nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Unable to clear logs: {error}"
 msgstr "Không thể xóa nhật ký: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:538
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Installation Type: {value}"
 msgstr "Kiểu cài đặt: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:537
+#: desktop/src/pages/SettingsPreferences.tsx:541
 msgid "Distribution: {value}"
 msgstr "Bản phân phối: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:538
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Desktop Environment: {value}"
 msgstr "Môi trường desktop: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:539
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Rust Runtime: {value}"
 msgstr "Môi trường chạy Rust: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Tauri Runtime: {value}"
 msgstr "Môi trường chạy Tauri: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:541
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid "Platform: {value}"
 msgstr "Nền tảng: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:546
 msgid "Architecture: {value}"
 msgstr "Kiến trúc: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:543
+#: desktop/src/pages/SettingsPreferences.tsx:547
 msgid "Version: {value}"
 msgstr "Phiên bản: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:547
+#: desktop/src/pages/SettingsPreferences.tsx:551
 msgid "System information copied to clipboard"
 msgstr "Đã sao chép thông tin hệ thống vào bộ nhớ tạm"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Unable to copy system information: {error}"
 msgstr "Không thể sao chép thông tin hệ thống: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:554
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid "Logging Settings"
 msgstr "Cài đặt ghi nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:554
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 "Mức càng cao thì nhật ký càng chi tiết; thay đổi được áp dụng ngay lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:559
 msgid "Log Level"
 msgstr "Mức nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:560
 msgid "Log File Location"
 msgstr "Vị trí tệp nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Log Management"
 msgstr "Quản lý nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Xuất tệp nén ZIP để gửi hỗ trợ hoặc xóa vĩnh viễn nhật ký của ứng dụng."
 
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:563
 msgid "Current Log Size"
 msgstr "Dung lượng nhật ký hiện tại"
 
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Export Logs"
 msgstr "Xuất nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr ""
 "Lưu toàn bộ nhật ký gỡ lỗi đã lọc thông tin nhạy cảm vào một tệp nén ZIP."
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Clear Logs"
 msgstr "Xóa nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "This permanently deletes all debug log files."
 msgstr "Thao tác này xóa vĩnh viễn toàn bộ tệp nhật ký gỡ lỗi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Clear"
 msgstr "Xóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:563
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "System Information"
 msgstr "Thông tin hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:563
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Hữu ích khi khắc phục sự cố và báo cáo lỗi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Installation Type"
 msgstr "Kiểu cài đặt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Distribution"
 msgstr "Bản phân phối"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Desktop Environment"
 msgstr "Môi trường desktop"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Rust Runtime"
 msgstr "Môi trường chạy Rust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Tauri Runtime"
 msgstr "Môi trường chạy Tauri"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Platform"
 msgstr "Nền tảng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Copy System Info"
 msgstr "Sao chép thông tin hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Copy all system information to the clipboard."
 msgstr "Sao chép toàn bộ thông tin hệ thống vào bộ nhớ tạm."
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Loading system information…"
 msgstr "Đang tải thông tin hệ thống…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Clear logs"
 msgstr "Xóa nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -6665,7 +6673,7 @@ msgstr[0] ""
 "Thao tác này xóa vĩnh viễn {count} tệp nhật ký, tổng dung lượng {size}. "
 "Không thể hoàn tác thao tác này."
 
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Delete Logs"
 msgstr "Xóa nhật ký"
 
@@ -6767,27 +6775,27 @@ msgstr "Hoạt động quét"
 msgid "Scan trends over the selected timeframe"
 msgstr "Xu hướng quét trong khoảng thời gian đã chọn"
 
-#: desktop/src/pages/Urlscan.tsx:29
+#: desktop/src/pages/Urlscan.tsx:30
 msgid "Private — visible only to you"
 msgstr "Private — visible only to you"
 
-#: desktop/src/pages/Urlscan.tsx:30
+#: desktop/src/pages/Urlscan.tsx:32
 msgid "Unlisted — visible to urlscan Pro researchers"
 msgstr "Unlisted — visible to urlscan Pro researchers"
 
-#: desktop/src/pages/Urlscan.tsx:31
+#: desktop/src/pages/Urlscan.tsx:34
 msgid "Public — visible in urlscan search"
 msgstr "Public — visible in urlscan search"
 
-#: desktop/src/pages/Urlscan.tsx:39
+#: desktop/src/pages/Urlscan.tsx:48
 msgid "A service reported a suspicious URL; review both reports."
 msgstr "A service reported a suspicious URL; review both reports."
 
-#: desktop/src/pages/Urlscan.tsx:40
+#: desktop/src/pages/Urlscan.tsx:49
 msgid "The URL analysis is still processing; this is not a clean verdict."
 msgstr "The URL analysis is still processing; this is not a clean verdict."
 
-#: desktop/src/pages/Urlscan.tsx:41
+#: desktop/src/pages/Urlscan.tsx:50
 msgid ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
@@ -6795,11 +6803,11 @@ msgstr ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
 
-#: desktop/src/pages/Urlscan.tsx:42
+#: desktop/src/pages/Urlscan.tsx:51
 msgid "No URL inspection service returned a result."
 msgstr "No URL inspection service returned a result."
 
-#: desktop/src/pages/Urlscan.tsx:43
+#: desktop/src/pages/Urlscan.tsx:52
 msgid ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
@@ -6807,77 +6815,77 @@ msgstr ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
 
-#: desktop/src/pages/Urlscan.tsx:47
+#: desktop/src/pages/Urlscan.tsx:56
 msgid "clean"
 msgstr "clean"
 
-#: desktop/src/pages/Urlscan.tsx:48
+#: desktop/src/pages/Urlscan.tsx:57
 msgid "detected"
 msgstr "detected"
 
-#: desktop/src/pages/Urlscan.tsx:49
+#: desktop/src/pages/Urlscan.tsx:58
 msgid "pending"
 msgstr "pending"
 
-#: desktop/src/pages/Urlscan.tsx:50
+#: desktop/src/pages/Urlscan.tsx:59
 msgid "rate limited"
 msgstr "rate limited"
 
-#: desktop/src/pages/Urlscan.tsx:52
+#: desktop/src/pages/Urlscan.tsx:61
 msgid "unknown"
 msgstr "unknown"
 
-#: desktop/src/pages/Urlscan.tsx:66
+#: desktop/src/pages/Urlscan.tsx:75
 msgid "System keyring is locked"
 msgstr "System keyring is locked"
 
-#: desktop/src/pages/Urlscan.tsx:67
+#: desktop/src/pages/Urlscan.tsx:76
 msgid "System keyring is unavailable"
 msgstr "System keyring is unavailable"
 
-#: desktop/src/pages/Urlscan.tsx:116
+#: desktop/src/pages/Urlscan.tsx:126
 msgid "Enter your VirusTotal API key."
 msgstr "Enter your VirusTotal API key."
 
-#: desktop/src/pages/Urlscan.tsx:120
+#: desktop/src/pages/Urlscan.tsx:130
 msgid ""
 "The urlscan API key must be at least 16 characters and contain no spaces."
 msgstr ""
 "The urlscan API key must be at least 16 characters and contain no spaces."
 
-#: desktop/src/pages/Urlscan.tsx:124
+#: desktop/src/pages/Urlscan.tsx:134
 msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
 msgstr "The VirusTotal API key must be exactly 64 hexadecimal characters."
 
-#: desktop/src/pages/Urlscan.tsx:137
+#: desktop/src/pages/Urlscan.tsx:147
 msgid "Unable to save the API key: {error}"
 msgstr "Unable to save the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:157
+#: desktop/src/pages/Urlscan.tsx:167
 msgid "Unable to delete the API key: {error}"
 msgstr "Unable to delete the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:175
+#: desktop/src/pages/Urlscan.tsx:186
 msgid "Submitted to urlscan.io"
 msgstr "Submitted to urlscan.io"
 
-#: desktop/src/pages/Urlscan.tsx:183
+#: desktop/src/pages/Urlscan.tsx:194 desktop/src/pages/Urlscan.tsx:297
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal could not check this URL"
 
-#: desktop/src/pages/Urlscan.tsx:185
+#: desktop/src/pages/Urlscan.tsx:196
 msgid "Submitted to VirusTotal"
 msgstr "Submitted to VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:193
+#: desktop/src/pages/Urlscan.tsx:204
 msgid "URL submitted to both services"
 msgstr "URL submitted to both services"
 
-#: desktop/src/pages/Urlscan.tsx:193
+#: desktop/src/pages/Urlscan.tsx:204
 msgid "URL submitted successfully"
 msgstr "URL submitted successfully"
 
-#: desktop/src/pages/Urlscan.tsx:203
+#: desktop/src/pages/Urlscan.tsx:214
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -6885,7 +6893,7 @@ msgstr ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 
-#: desktop/src/pages/Urlscan.tsx:205
+#: desktop/src/pages/Urlscan.tsx:216
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -6893,7 +6901,7 @@ msgstr ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 
-#: desktop/src/pages/Urlscan.tsx:206
+#: desktop/src/pages/Urlscan.tsx:217
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -6901,35 +6909,35 @@ msgstr ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 
-#: desktop/src/pages/Urlscan.tsx:221
+#: desktop/src/pages/Urlscan.tsx:232
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr "Nhập khóa API urlscan của bạn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:222
+#: desktop/src/pages/Urlscan.tsx:233
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr "Nhập khóa API VirusTotal của bạn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:231
+#: desktop/src/pages/Urlscan.tsx:242
 msgid "Opened the urlscan.io website in your browser"
 msgstr "Đã mở trang web urlscan.io trong trình duyệt"
 
-#: desktop/src/pages/Urlscan.tsx:238
+#: desktop/src/pages/Urlscan.tsx:249
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr "Định cấu hình khóa API urlscan trong Tùy chọn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:245
+#: desktop/src/pages/Urlscan.tsx:256
 msgid "Service accounts"
 msgstr "Service accounts"
 
-#: desktop/src/pages/Urlscan.tsx:245
+#: desktop/src/pages/Urlscan.tsx:256
 msgid "urlscan.io account"
 msgstr "urlscan.io account"
 
-#: desktop/src/pages/Urlscan.tsx:245
+#: desktop/src/pages/Urlscan.tsx:256
 msgid "VirusTotal account"
 msgstr "VirusTotal account"
 
-#: desktop/src/pages/Urlscan.tsx:247
+#: desktop/src/pages/Urlscan.tsx:258
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -6937,7 +6945,7 @@ msgstr ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/Urlscan.tsx:248
+#: desktop/src/pages/Urlscan.tsx:259
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -6945,43 +6953,43 @@ msgstr ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 
-#: desktop/src/pages/Urlscan.tsx:256 desktop/src/pages/Urlscan.tsx:264
+#: desktop/src/pages/Urlscan.tsx:267 desktop/src/pages/Urlscan.tsx:275
 msgid "Could not submit: {error}"
 msgstr "Could not submit: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:256
+#: desktop/src/pages/Urlscan.tsx:267
 msgid "Result available for review"
 msgstr "Result available for review"
 
-#: desktop/src/pages/Urlscan.tsx:256 desktop/src/pages/Urlscan.tsx:261
+#: desktop/src/pages/Urlscan.tsx:267 desktop/src/pages/Urlscan.tsx:272
 msgid "Not submitted"
 msgstr "Not submitted"
 
-#: desktop/src/pages/Urlscan.tsx:257 desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:268 desktop/src/pages/Urlscan.tsx:302
 msgid "Open urlscan result"
 msgstr "Open urlscan result"
 
-#: desktop/src/pages/Urlscan.tsx:270
+#: desktop/src/pages/Urlscan.tsx:281
 msgid "Website URL inspection"
 msgstr "Website URL inspection"
 
-#: desktop/src/pages/Urlscan.tsx:271
+#: desktop/src/pages/Urlscan.tsx:282
 msgid "URL scan service"
 msgstr "URL scan service"
 
-#: desktop/src/pages/Urlscan.tsx:272
+#: desktop/src/pages/Urlscan.tsx:283
 msgid "Both services"
 msgstr "Both services"
 
-#: desktop/src/pages/Urlscan.tsx:278
+#: desktop/src/pages/Urlscan.tsx:289
 msgid "Submit a website for inspection"
 msgstr "Submit a website for inspection"
 
-#: desktop/src/pages/Urlscan.tsx:281
+#: desktop/src/pages/Urlscan.tsx:292
 msgid "Result visibility"
 msgstr "Result visibility"
 
-#: desktop/src/pages/Urlscan.tsx:283
+#: desktop/src/pages/Urlscan.tsx:294
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -6991,7 +6999,7 @@ msgstr ""
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:284
+#: desktop/src/pages/Urlscan.tsx:295
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -7001,51 +7009,55 @@ msgstr ""
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:287
+#: desktop/src/pages/Urlscan.tsx:297
+msgid "urlscan could not submit this URL"
+msgstr "urlscan could not submit this URL"
+
+#: desktop/src/pages/Urlscan.tsx:299
 msgid "Combined assessment"
 msgstr "Combined assessment"
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:302
 msgid "Submission accepted"
 msgstr "Submission accepted"
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:302
 msgid "Visibility: {visibility}"
 msgstr "Visibility: {visibility}"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:303
 msgid "VirusTotal reported detections"
 msgstr "VirusTotal reported detections"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:305
 msgid "Analysis complete — no detections reported"
 msgstr "Analysis complete — no detections reported"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:306
 msgid "Analysis is still processing"
 msgstr "Analysis is still processing"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:306
 msgid "VirusTotal rate limit reached"
 msgstr "VirusTotal rate limit reached"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:306
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotal analysis failed"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:306
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr "{detections} of {total} URL engines reported suspicious or malicious"
 
-#: desktop/src/pages/Urlscan.tsx:292 desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:307 desktop/src/pages/Urlscan.tsx:336
 msgid "Submitting…"
 msgstr "Submitting…"
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:307
 msgid "Review submission"
 msgstr "Review submission"
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:312
 msgid ""
 "API keys are stored in the operating system keyring when available and are "
 "never sent to the interface. Manage them here or in Preferences."
@@ -7053,83 +7065,83 @@ msgstr ""
 "API keys are stored in the operating system keyring when available and are "
 "never sent to the interface. Manage them here or in Preferences."
 
-#: desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:319
 msgid "urlscan.io API key"
 msgstr "urlscan.io API key"
 
-#: desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:319
 msgid "VirusTotal API key"
 msgstr "VirusTotal API key"
 
-#: desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:319
 msgid "Paste your urlscan API key"
 msgstr "Paste your urlscan API key"
 
-#: desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:319
 msgid "Paste your VirusTotal API key"
 msgstr "Paste your VirusTotal API key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Save urlscan.io key"
 msgstr "Save urlscan.io key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Save VirusTotal key"
 msgstr "Save VirusTotal key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Save key"
 msgstr "Save key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Delete urlscan.io key"
 msgstr "Delete urlscan.io key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Delete VirusTotal key"
 msgstr "Delete VirusTotal key"
 
-#: desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Urlscan.tsx:321
 msgid "Delete key"
 msgstr "Delete key"
 
-#: desktop/src/pages/Urlscan.tsx:307
+#: desktop/src/pages/Urlscan.tsx:322
 msgid "Manage urlscan.io key in Preferences"
 msgstr "Manage urlscan.io key in Preferences"
 
-#: desktop/src/pages/Urlscan.tsx:307
+#: desktop/src/pages/Urlscan.tsx:322
 msgid "Manage VirusTotal key in Preferences"
 msgstr "Manage VirusTotal key in Preferences"
 
-#: desktop/src/pages/Urlscan.tsx:307
+#: desktop/src/pages/Urlscan.tsx:322
 msgid "Manage in Preferences"
 msgstr "Manage in Preferences"
 
-#: desktop/src/pages/Urlscan.tsx:308
+#: desktop/src/pages/Urlscan.tsx:323
 msgid "Get a urlscan.io API key"
 msgstr "Get a urlscan.io API key"
 
-#: desktop/src/pages/Urlscan.tsx:308
+#: desktop/src/pages/Urlscan.tsx:323
 msgid "Get a VirusTotal API key"
 msgstr "Get a VirusTotal API key"
 
-#: desktop/src/pages/Urlscan.tsx:312
+#: desktop/src/pages/Urlscan.tsx:327
 msgid "Refresh key status"
 msgstr "Refresh key status"
 
-#: desktop/src/pages/Urlscan.tsx:315
+#: desktop/src/pages/Urlscan.tsx:330
 msgid "Confirm submission to both services"
 msgstr "Confirm submission to both services"
 
-#: desktop/src/pages/Urlscan.tsx:315
+#: desktop/src/pages/Urlscan.tsx:330
 msgid "Confirm urlscan submission"
 msgstr "Confirm urlscan submission"
 
-#: desktop/src/pages/Urlscan.tsx:315
+#: desktop/src/pages/Urlscan.tsx:330
 msgid "Confirm VirusTotal URL submission"
 msgstr "Confirm VirusTotal URL submission"
 
-#: desktop/src/pages/Urlscan.tsx:317
+#: desktop/src/pages/Urlscan.tsx:332
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -7137,7 +7149,7 @@ msgstr ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:333
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -7145,15 +7157,15 @@ msgstr ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 
-#: desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/pages/Urlscan.tsx:334
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/pages/Urlscan.tsx:334
 msgid "Visibility"
 msgstr "Visibility"
 
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:336
 msgid "Submit URL"
 msgstr "Submit URL"
 
@@ -7227,6 +7239,9 @@ msgstr "Cơ sở dữ liệu virus đã cũ hơn 1 ngày"
 #: desktop/src/protection.ts:140
 msgid "System is protected"
 msgstr "Hệ thống đang được bảo vệ"
+
+#~ msgid "Only HTTP(S) addresses may be opened externally"
+#~ msgstr "Chỉ có thể mở địa chỉ HTTP(S) bằng ứng dụng bên ngoài"
 
 #~ msgid "Personal API key"
 #~ msgstr "Personal API key"

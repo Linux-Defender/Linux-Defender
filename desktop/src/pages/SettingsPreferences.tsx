@@ -220,7 +220,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
         <summary>{_("Suggested documentation")}</summary>
         <ul>{SUGGESTED_YARA_SOURCES.map((source) => <li key={source.url}><button type="button" onClick={() => void openExternal(source.url)}>{source.label}</button></li>)}</ul>
         <p>{_("These links explain the rule format. Nothing is downloaded or enabled automatically; add only rules you have reviewed.")}</p>
-        <button type="button" onClick={() => void copyText(YARA_EXAMPLE_RULES)}>{_("Copy example rules")}</button>
+        <button type="button" onClick={() => { void copyText(YARA_EXAMPLE_RULES).then(() => notify(_("Example rules copied"), "success")).catch((reason: unknown) => notify(_("Could not copy example rules: {error}", { error: String(reason) }), "error")); }}>{_("Copy example rules")}</button>
         <p>{_("The example is ClamAV-compatible and inert until you copy it into your rules folder as a .yar file and review it.")}</p>
       </details>
       <div className="button-row">
@@ -339,6 +339,8 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { set
 }
 
 function ExclusionsPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
+  const durableExclusions = useRef(normalizedExclusions(settings.exclusion_patterns));
+  useEffect(() => { durableExclusions.current = normalizedExclusions(settings.exclusion_patterns); }, [settings.exclusion_patterns]);
   const exclusions = useMemo(() => normalizedExclusions(settings.exclusion_patterns), [settings.exclusion_patterns]);
   const [newPattern, setNewPattern] = useState("");
   const [pickerPending, setPickerPending] = useState(false);
@@ -348,10 +350,12 @@ function ExclusionsPage({ settings, saveSetting }: { settings: Settings; saveSet
     pendingExclusions.current = exclusions;
   }, [exclusions]);
 
-  const update = (change: (current: Exclusion[]) => Exclusion[]) => {
+  const update = async (change: (current: Exclusion[]) => Exclusion[]): Promise<boolean> => {
     const next = change(pendingExclusions.current);
     pendingExclusions.current = next;
-    return saveSetting("exclusion_patterns", next);
+    const saved = await saveSetting("exclusion_patterns", next);
+    if (!saved) pendingExclusions.current = durableExclusions.current;
+    return saved;
   };
   const addCustomExclusion = async () => {
     const pattern = newPattern.trim();

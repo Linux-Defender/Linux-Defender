@@ -573,14 +573,20 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
     } else {
         select_backend(ctx, &configured)
     };
-    if selected_backend == "clamscan" && exclusions.yara_rules.is_empty() {
+
+    if !yara_rules_directory_configured(ctx) && selected_backend == "clamscan" {
         // One built-in, EICAR-only rule is active by default for standalone
-        // scans. A configured user folder replaces it; daemon scans unchanged.
+        // scans, never without the host signature database.
         let default_rule = provision_default_yara(ctx);
         for path in default_rule {
             if !exclusions.yara_rules.contains(&path) {
                 exclusions.yara_rules.push(path);
             }
+        }
+        if !exclusions.yara_rules.is_empty() && database_directory.is_none() {
+            return Err(
+                "Local YARA rules require a readable ClamAV signature database directory; refusing a YARA-only scan".to_owned()
+            );
         }
     }
     let mut results = Vec::with_capacity(request.paths.len());
@@ -1291,6 +1297,17 @@ const DEFAULT_YARA_RULE: &str = include_str!("../assets/yara/linux-defender-defa
 /// Write the single built-in rule into the app data directory once. An
 /// existing file is never overwritten, so a user can disable the rule by
 /// replacing it with an empty file or by configuring their own folder.
+fn yara_rules_directory_configured(ctx: &Context) -> bool {
+    let settings = match ctx.settings() {
+        Ok(settings) => settings,
+        Err(_) => return false,
+    };
+    settings
+        .get("yara_rules_directory")
+        .and_then(Value::as_str)
+        .is_some_and(|value| !value.trim().is_empty())
+}
+
 fn provision_default_yara(ctx: &Context) -> Vec<PathBuf> {
     let directory = ctx.paths.data_dir.join("yara");
     let path = directory.join("linux-defender-default.yar");

@@ -35,14 +35,9 @@ def check(root: Path = ROOT) -> list[str]:
         if marker not in text:
             failures.append(f"upgrade guidance lost {marker!r}")
     lowered = text.lower()
-    safe_negation = "does **not** claim a higher malware detection rate" in lowered
     for bad in ("higher detection rate", "detects more malware", "auto-installs the engine"):
-        # A bare negated sentence is allowed; any other occurrence is a claim.
         if bad in lowered:
-            occurrences = lowered.count(bad)
-            allowed = 1 if bad == "higher detection rate" and safe_negation else 0
-            if occurrences > allowed:
-                failures.append(f"unsupported claim {bad!r}")
+            failures.append(f"unsupported claim {bad!r}")
     return failures
 
 

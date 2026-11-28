@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Copies the website's Linux Defender brand assets and the shared screenshot
-// reference set into website/public/ before Astro builds the static site.
+// Copies the website's Linux Defender brand assets into website/public/
+// before Astro builds the static site.
 
 import { mkdir, copyFile, access } from "node:fs/promises";
 import { constants } from "node:fs";

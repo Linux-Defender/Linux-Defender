@@ -1410,8 +1410,14 @@ fn validate_scan_url(input: &str) -> Result<String, &'static str> {
     {
         return Err("Only HTTP and HTTPS URLs without embedded credentials can be submitted");
     }
-    // The remote service fetches this URL; a literal private address would
-    // disclose an internal endpoint to it.
+    // The remote service fetches this URL; a literal private address or a
+    // local hostname would disclose an internal endpoint to it.
+    if let Some(host) = parsed.host_str() {
+        let lower = host.to_ascii_lowercase();
+        if lower == "localhost" || lower.ends_with(".localhost") || lower == "::1" {
+            return Err("Private and local network addresses cannot be submitted");
+        }
+    }
     if let Some(ip) = match parsed.host() {
         Some(url::Host::Ipv4(ip)) => Some(std::net::IpAddr::V4(ip)),
         Some(url::Host::Ipv6(ip)) => Some(std::net::IpAddr::V6(ip)),

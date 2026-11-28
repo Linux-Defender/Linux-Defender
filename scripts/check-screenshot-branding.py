@@ -9,6 +9,8 @@ Tesseract is available the checker also OCRs each PNG and rejects the old
 """
 from __future__ import annotations
 
+import re
+
 import hashlib
 import json
 import shutil
@@ -60,6 +62,16 @@ def check(root: Path = ROOT) -> list[str]:
             for word in FORBIDDEN:
                 if word in text:
                     failures.append(f"{path.name} still shows stale branding ({word})")
+
+    metainfo = root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml"
+    if metainfo.exists():
+        images = re.findall(r"<image>([^<]+)</image>", metainfo.read_text(encoding="utf-8"))
+        if not images:
+            failures.append("AppStream metadata has no screenshots")
+        for url in images:
+            match = re.search(r"/Linux-Defender/([0-9a-f]+)/screenshots/", url)
+            if not match or len(match.group(1)) != 40:
+                failures.append(f"AppStream screenshot is not pinned to a full commit SHA: {url}")
 
     return failures
 

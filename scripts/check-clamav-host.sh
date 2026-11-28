@@ -46,6 +46,8 @@ if [ -n "$installed" ] || [ -n "$available" ]; then
             [ "$return_code" -eq 1 ] && newer="yes"
         elif command -v dpkg >/dev/null 2>&1 && dpkg --compare-versions "$available" gt "$installed" 2>/dev/null; then
             newer="yes"
+        elif printf '%s\n%s\n' "$installed" "$available" | sort -V -C 2>/dev/null; then
+            [ "$installed" != "$available" ] && newer="yes"
         fi
         if [ -n "$newer" ]; then
             echo "Upgrade available from the distribution repository."

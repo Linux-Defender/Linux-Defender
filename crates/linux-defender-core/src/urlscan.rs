@@ -184,7 +184,13 @@ pub fn validate_url(input: &str) -> AppResult<Url> {
         return Err("URL must use HTTP or HTTPS and cannot contain login credentials".into());
     }
     // The remote service fetches this URL from its own network; a literal
-    // private address would disclose an internal endpoint (VirusTotal parity).
+    // private address or a local hostname would disclose an internal endpoint.
+    if let Some(host) = url.host_str() {
+        let lower = host.to_ascii_lowercase();
+        if lower == "localhost" || lower.ends_with(".localhost") || lower == "::1" {
+            return Err("Private and local network addresses cannot be submitted".into());
+        }
+    }
     if let Some(ip) = match url.host() {
         Some(url::Host::Ipv4(ip)) => Some(std::net::IpAddr::V4(ip)),
         Some(url::Host::Ipv6(ip)) => Some(std::net::IpAddr::V6(ip)),

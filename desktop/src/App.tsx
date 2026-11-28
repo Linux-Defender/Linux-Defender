@@ -610,6 +610,7 @@ export default function App(): ReactNode {
       const nextScanJobId = "active" in event.detail && event.detail.active === true ? event.detail.id : null;
       scanJobIdRef.current = nextScanJobId;
       setScanJobId(nextScanJobId);
+      if (nextScanJobId === null) setNativeScanActive(false);
     };
 
     window.addEventListener("linux-defender-navigate", onNavigate);
@@ -1100,9 +1101,9 @@ export default function App(): ReactNode {
         <label className="check-row"><input type="checkbox" checked={rememberCloseChoice} onChange={(event) => setRememberCloseChoice(event.currentTarget.checked)} />{_("Remember my choice")}</label>
         <div className="dialog-actions"><button className="button" type="button" onClick={() => setCloseOpen(false)}>{_("Cancel")}</button>{startupInfo.trayAvailable ? <button className="button" type="button" onClick={() => void completeClose("minimize", rememberCloseChoice)}>{_("Minimize to tray")}</button> : null}<button className="button danger" type="button" onClick={() => void completeClose("quit", rememberCloseChoice)}>{_("Quit")}</button></div>
       </Modal> : null}
-      {scanCloseOpen ? <Modal title={scanJobIdRef.current || nativeScanActive ? _("Scan in Progress") : _("Scan Complete")} onClose={() => setScanCloseOpen(false)}>
-        {scanJobIdRef.current || nativeScanActive ? <p>{_("A scan is still running. Cancelling it may leave partial results.")}</p> : null}
-        <div className="dialog-actions"><button className="button" type="button" onClick={() => setScanCloseOpen(false)}>{scanJobIdRef.current || nativeScanActive ? _("Keep Scanning") : _("Cancel")}</button><button className={scanJobId ? "button danger" : "button"} type="button" onClick={() => void cancelScanAndClose()}>{scanJobIdRef.current || nativeScanActive ? _("Cancel Scan and Close") : _("Close")}</button></div>
+      {scanCloseOpen ? <Modal title={scanJobId || nativeScanActive ? _("Scan in Progress") : _("Scan Complete")} onClose={() => setScanCloseOpen(false)}>
+        {scanJobId || nativeScanActive ? <p>{_("A scan is still running. Cancelling it may leave partial results.")}</p> : null}
+        <div className="dialog-actions"><button className="button" type="button" onClick={() => setScanCloseOpen(false)}>{scanJobId || nativeScanActive ? _("Keep Scanning") : _("Cancel")}</button><button className={scanJobId || nativeScanActive ? "button danger" : "button"} type="button" onClick={() => void cancelScanAndClose()}>{scanJobId || nativeScanActive ? _("Cancel Scan and Close") : _("Close")}</button></div>
       </Modal> : null}
       {onboardingOpen && !helperTrustError ? <Modal title={_("Install Privileged Helper")} busy={helperInstalling} onClose={() => void dismissOnboarding()}>
         <p>{helperStatus?.detail ?? _("Linux Defender needs its matching privileged helper to save system configuration.")}</p>

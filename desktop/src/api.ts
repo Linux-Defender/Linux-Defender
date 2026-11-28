@@ -212,8 +212,8 @@ export async function openExternal(url: string): Promise<void> {
   } catch {
     throw new Error(_("Enter a valid HTTP(S) address"));
   }
-  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
-    throw new Error(_("Only HTTP(S) addresses may be opened externally"));
+  if (parsed.protocol !== "https:") {
+    throw new Error(_("Only HTTPS addresses may be opened externally"));
   }
   await invoke<void>("open_external", { url: parsed.toString() });
 }
