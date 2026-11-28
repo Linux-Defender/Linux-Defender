@@ -247,7 +247,7 @@ A repo-wide grep confirms none of those markers exist in Linux Defender source, 
 
 Reviewed `Cisco-Talos/clamav-bytecode-compiler` at `a1830a442110325d04708145437a5312fc6ab6f9` (GPL-2.0, latest release `clambc-1.4.0`). It compiles cross-platform ClamAV bytecode signatures for advanced detection. **Disposition: reference only, not adopted.** Linux Defender never bundles an engine or signature database, uses the host `clamscan`/`freshclam`/`clamd` boundary, and implements local `.yar`/`.yara` support independently under MIT. Its GPL-2.0 code cannot be copied into this repository without an explicit licensing decision. Its head is pinned in `parity-lock.json` and watched by `Upstream Freshness`.
 
-### Open ClamUI pull requests
+### Dated 2026-11-16 open ClamUI pull requests (all since closed unmerged)
 
 - [#318 fix(scan): keep summary infection counts when threats are truncated](https://github.com/linx-systems/clamui/pull/318): opened 2026-11-16 from the fork `Linux-Defender/clamui` against `master`. It ports the #285 count behavior to upstream `clamui-core` (summary lower bound, at-least-one for exit code 1, accumulator and aggregate sums) and to the desktop result notice. The local account has read-only access to `linx-systems/clamui`, so this is a fork PR, not a direct push. Its core tests, clippy, frontend check, and frontend build pass locally.
 - [#299 TypeScript 5.9.3 → 7.0.2](https://github.com/linx-systems/clamui/pull/299): website-only. Deferred: Astro 7.4.5 `astro check` fails with TypeScript 7.0.2 and reports that TypeScript 6 is required.
@@ -262,7 +262,7 @@ Rechecked the current open ClamUI reports against the Rust/Tauri implementation 
 | [#317](https://github.com/linx-systems/clamui/issues/317) Lynis hangs on a prompt | Deep audits run `lynis audit system --cronjob --quiet` through pkexec; audit host commands receive closed stdin so an unexpected prompt gets EOF, and a timeout now terminates the whole audit process group so wrappers cannot keep the output pipes open. Regression tests cover both the prompt and the descendant-holding-pipes case. | Covered locally |
 | [#315](https://github.com/linx-systems/clamui/issues/315) blank screen on launch | Native startup sets `WEBKIT_DISABLE_DMABUF_RENDERER=1` before webview creation when the NVIDIA proprietary driver is present, matching the Flatpak runtime. A top-level React error boundary now shows the error and a Retry button instead of leaving an empty window when rendering fails. Other blank-screen causes still need the user’s log output. | Mitigation added; root cause unconfirmed |
 | [#306](https://github.com/linx-systems/clamui/issues/306) failed custom database URL stops later sources | The configuration UI validates and preserves each `DatabaseCustomURL` entry, and update results surface per-database progress plus freshclam’s failure text. The order and stop-on-failure behavior belong to the host freshclam client; Linux Defender documents the workaround instead of rewriting host source order. | Documented; host behavior |
-| [#285](https://github.com/linx-systems/clamui/issues/285) “Infected” with zero threats | The scanner now reads the `Infected files:` summary and keeps a count of at least one when ClamAV exits with a detection but the per-file lines were truncated. The UI shows that count and the existing “details unavailable” warning instead of “0 threats”. The same behavior is proposed upstream in [PR #318](https://github.com/linx-systems/clamui/pull/318). | Covered; regression test |
+| [#285](https://github.com/linx-systems/clamui/issues/285) “Infected” with zero threats | The scanner now reads the `Infected files:` summary and keeps a count of at least one when ClamAV exits with a detection but the per-file lines were truncated. The UI shows that count and the existing “details unavailable” warning instead of “0 threats”. The same behavior was proposed upstream in [PR #318](https://github.com/linx-systems/clamui/pull/318), closed unmerged on 2026-11-26. | Covered; regression test |
 | [#305](https://github.com/linx-systems/clamui/issues/305) / [#282](https://github.com/linx-systems/clamui/issues/282) Wayland/NVIDIA startup failure | Flatpak manifest carries the WebKit workaround; the native runtime now applies it automatically for NVIDIA drivers. | Mitigation available; needs CachyOS/KDE validation |
 | [#264](https://github.com/linx-systems/clamui/issues/264) daemon scan aborts on CR/LF/NUL paths | Daemon scans route paths containing LF/CR (or over the clamdscan line limit) through stdin and keep the file list free of them. | Covered; unit tests |
 | [#263](https://github.com/linx-systems/clamui/issues/263) directory containing `~` | Only a leading `~` or `~/` is expanded; a `~` later in the path is left literal. | Covered |
@@ -479,7 +479,7 @@ Tested in a temporary copy: `bun install` succeeds (bun does not enforce peer ra
 ## Fine-comb sweep deferrals (2026-11-28, reviewed at `58c6a683`)
 
 The 23-agent read-only fleet found no new upstream behavior to port (all ten
-pinned heads match; ClamUI has zero open PRs). The following local residuals
+pinned heads match; ClamUI had no open PRs at that snapshot; PR #390 is open as of 2026-11-28). The following local residuals
 were reviewed and deliberately deferred with reasons; none is a regression:
 
 - **VirusTotal in-flight cancellation** (`virustotal.rs:507-569`): requires a
@@ -506,13 +506,15 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   changing a line requires a reviewed upstream diff and both hashes in
   `skills-lock.json`, not an incidental edit.
 
-## Upstream PRs #380-#389 and issue #379 (2026-11-28 review)
+## Upstream PRs #380-#390 and issue #379 (2026-11-28 review)
 
 - **PRs #380-#389** (v0.6.1 release metadata, Scorecard/badges, report-issue
   button, skill removal, action SHA pinning, provenance attestation, KaTeX and
   advisory config): **no behavior to port**. Local workflows already pin every
   action SHA, advisories are documented in `SECURITY.md`, and provenance/website
   cosmetics are release-owned. Pin advanced to `ce8e20c48e1c`.
+- [clamui#390](https://github.com/linx-systems/clamui/pull/390) is an **open docs-only PR** (install links point at upstream v0.6.1). No behavior to port; Linux Defender publishes its own install guide and does not track upstream release links. Disposition: no action.
+
 - [clamui#379](https://github.com/linx-systems/clamui/issues/379) (three
   regressions): **dispositioned**. (1) `minimize_to_tray` is a retained
   compatibility key, not the active setting: `start_minimized` is authoritative

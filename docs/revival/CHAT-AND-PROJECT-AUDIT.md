@@ -343,4 +343,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 139 | CI green restoration | CI surfaced two environment-specific regressions from the drill: the built-in EICAR YARA rule is now provisioned only when a readable host database exists (user-configured YARA-only scans are still refused), so headless CLI tests pass without host signatures; and the AppStream screenshot pin checker falls back to local reviewed hashes in shallow CI checkouts. Both have targeted guard tests. |
 
+
+| 140 | 100-agent final verification | Ran 100 read-only agents across ten waves covering every layer; all builds, tests, gates, MCP tools, workflows, upstream pins, gettext catalogs and docs verified green. Dispositioned upstream docs-only PR #390 as no action and corrected two stale present-tense claims in the parity review. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
