@@ -131,20 +131,20 @@ impl UpdateResult {
 /// custom feed URL. Persisted logs are redacted separately; live IPC replies
 /// and notifications must be redacted too.
 fn redact_result(result: &mut UpdateResult) {
-    result.stdout = crate::common::sanitize_text(&crate::logs::redact(&result.stdout));
-    result.stderr = crate::common::sanitize_text(&crate::logs::redact(&result.stderr));
+    result.stdout = crate::logs::redact(&crate::common::sanitize_text(&result.stdout));
+    result.stderr = crate::logs::redact(&crate::common::sanitize_text(&result.stderr));
     if let Some(message) = result.error_message.take() {
-        result.error_message = Some(crate::common::sanitize_line(&crate::logs::redact(&message)));
+        result.error_message = Some(crate::logs::redact(&crate::common::sanitize_line(&message)));
     }
     result.rate_limited_databases = result
         .rate_limited_databases
         .iter()
         .map(|(database, cooldown)| {
             (
-                crate::common::sanitize_line(&crate::logs::redact(database)),
+                crate::logs::redact(&crate::common::sanitize_line(database)),
                 cooldown
                     .as_ref()
-                    .map(|value| crate::common::sanitize_line(&crate::logs::redact(value))),
+                    .map(|value| crate::logs::redact(&crate::common::sanitize_line(value))),
             )
         })
         .collect();
@@ -870,7 +870,10 @@ fn append_update_line(
     stderr: &mut String,
     (is_stderr, line): (bool, &str),
 ) {
-    let redacted = crate::common::sanitize_line(&crate::logs::redact(line));
+    // Sanitize first, then redact the exact string that will be emitted.
+    // Redacting first lets an escape sequence reassemble a key after the
+    // control characters are stripped.
+    let redacted = crate::logs::redact(&crate::common::strip_escape_sequences(line));
     ctx.emit("update-progress", json!({"id": id, "line": redacted}));
     let target = if is_stderr { stderr } else { stdout };
     let budget = 4 * 1024 * 1024;
@@ -883,7 +886,7 @@ fn append_update_line(
     let allowed = budget - target.len() - 1;
     // Keep raw host output (including carriage returns used for progress)
     // but redact secrets before it is emitted or stored.
-    let safe = crate::logs::redact(line);
+    let safe = crate::logs::redact(&crate::common::strip_escape_sequences(line));
     let truncated = safe.chars().count() > allowed;
     target.extend(safe.chars().take(allowed));
     target.push('\n');

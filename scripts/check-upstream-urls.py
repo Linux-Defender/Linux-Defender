@@ -65,7 +65,12 @@ def main() -> int:
             print(f"  {item}", file=sys.stderr)
         print(f"{len(dead)} dead URL(s)", file=sys.stderr)
         return 1
-    print(f"Upstream URLs OK: {len(urls)} verified, {len(skipped)} skipped")
+    verified = len(urls) - len(skipped) - len(dead)
+    required = max(1, len(urls) // 2)
+    if verified < required:
+        print(f"FAIL: only {verified}/{len(urls)} upstream URL(s) were verified (need {required})", file=sys.stderr)
+        return 1
+    print(f"Upstream URLs OK: {len(urls) - len(skipped)} verified, {len(skipped)} skipped")
     return 0
 
 

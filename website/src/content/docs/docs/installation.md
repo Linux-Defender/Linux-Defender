@@ -11,7 +11,7 @@ The current source still uses transitional launch, helper, and data identifiers 
 
 ## Which format?
 
-You do not have to choose from a matrix. All six formats contain the same Linux Defender product — one core, one version, one app id, one host-ClamAV boundary. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak and Snap add sandboxing or store updates when available.
+You do not have to choose from a matrix. All six formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak and Snap add sandboxing or store updates when available.
 
 ## Host ClamAV
 

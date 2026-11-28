@@ -589,7 +589,8 @@ fn has_elf_magic(path: &Path) -> bool {
 /// PATH is deliberately not consulted: a pyenv, conda, or venv executable
 /// earlier in the host PATH must not change whether a helper is available.
 /// Canonical helper first, then the pre-rename path left by an upgrade.
-fn helper_candidates() -> [&'static str; 2] {
+/// Helper paths in trust order. The pre-rename path is an upgrade contract.
+pub fn helper_candidates() -> [&'static str; 2] {
     [HELPER_PATH, LEGACY_HELPER_PATH]
 }
 

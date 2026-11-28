@@ -848,3 +848,50 @@ exec /bin/sleep 30
     );
     let _ = std::fs::remove_dir_all(root);
 }
+
+#[test]
+fn leading_global_flags_are_normalized_without_recursion() {
+    // Flags may precede a subcommand, but must be moved after it exactly once.
+    // A recursion here used to overflow the stack (both CLI and GUI binaries).
+    for (args, expected) in [
+        (vec!["--json", "status"], 0),
+        (vec!["--json", "quarantine", "list"], 0),
+        (vec!["-v", "status"], 2),
+        (vec!["--json", "help"], 2),
+        (vec!["--json"], 2),
+    ] {
+        let mut command = cli();
+        let root = isolated_xdg(&mut command);
+        let output = command.args(&args).output().expect("run leading-flag CLI");
+        assert_eq!(
+            output.status.code(),
+            Some(expected),
+            "{args:?}: stdout {}, stderr {}",
+            stdout(&output),
+            stderr(&output)
+        );
+        let combined = format!("{}{}", stdout(&output), stderr(&output));
+        assert!(
+            !combined.contains("overflowed its stack"),
+            "{args:?}: stack overflow: {combined}"
+        );
+        let _ = std::fs::remove_dir_all(root);
+    }
+}
+
+#[test]
+fn leading_flags_never_route_an_unknown_command_to_the_gui() {
+    use linux_defender_core::cli::is_cli;
+    let args = |values: &[&str]| {
+        values
+            .iter()
+            .map(|value| (*value).to_owned())
+            .collect::<Vec<_>>()
+    };
+    for flags in [["--json"], ["-v"], ["--verbose"]] {
+        assert!(is_cli(&args(&[flags[0], "bogus"])));
+        assert!(is_cli(&args(&[flags[0], "--scheduled-scan"])));
+        assert!(is_cli(&args(&[flags[0]])));
+    }
+    assert!(!is_cli(&args(&["bogus"])));
+}

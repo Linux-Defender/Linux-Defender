@@ -22,6 +22,18 @@ function tail(text: string, limit: number): string {
   return `[output truncated, last ${limit} characters kept]\n${text.slice(text.length - limit)}`;
 }
 
+const STORED_ARRAY_LIMIT = 200;
+
+function capArray(value: unknown): unknown {
+  if (!Array.isArray(value) || value.length <= STORED_ARRAY_LIMIT * 2) return value;
+  const omitted = value.length - STORED_ARRAY_LIMIT * 2;
+  return [
+    ...value.slice(0, STORED_ARRAY_LIMIT),
+    `[${omitted} entries omitted to fit session storage]`,
+    ...value.slice(-STORED_ARRAY_LIMIT),
+  ];
+}
+
 export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_LIMIT): unknown {
   if (value === null || typeof value !== "object" || Array.isArray(value)) return value;
   const trimmed: Record<string, unknown> = { ...(value as Record<string, unknown>) };
@@ -29,8 +41,13 @@ export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_
     const output = trimmed[field];
     if (typeof output === "string") trimmed[field] = tail(output, limit);
   }
+  for (const field of ["threat_details", "skipped_files", "nonfatal_warnings", "infected_files", "targets"]) {
+    if (Array.isArray(trimmed[field])) trimmed[field] = capArray(trimmed[field]);
+  }
   if (Array.isArray(trimmed.per_target_results)) {
-    trimmed.per_target_results = trimmed.per_target_results.map((entry) => trimmedForStorage(entry, limit));
+    trimmed.per_target_results = capArray(
+      trimmed.per_target_results.map((entry) => trimmedForStorage(entry, limit)),
+    );
   }
   return trimmed;
 }

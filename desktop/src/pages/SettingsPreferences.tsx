@@ -403,7 +403,7 @@ function ExclusionsPage({ settings, saveSetting }: { settings: Settings; saveSet
         <button className="button" type="button" disabled={pickerPending} onClick={() => void chooseExclusions(true)}><Icon name="folder" />{_("Add Folders")}</button>
       </div>
       <div className="inline-form">
-        <input value={newPattern} placeholder={_("/path/to/exclude or *.tmp")} onChange={(event) => setNewPattern(event.target.value)} />
+        <input value={newPattern} aria-label={_("Exclusion pattern")} placeholder={_("/path/to/exclude or *.tmp")} onChange={(event) => setNewPattern(event.target.value)} />
         <button className="button" type="button" onClick={() => void addCustomExclusion()}><Icon name="plus" />{_("Add")}</button>
       </div>
       <div className="exclusion-list">{custom.map((entry) => <div className="exclusion-row" key={entry.pattern}>

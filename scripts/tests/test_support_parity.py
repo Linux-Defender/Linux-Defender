@@ -16,7 +16,7 @@ def run_checker(contracts: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(CHECKER)],
         cwd=ROOT,
-        env={"SUPPORT_PARITY_CONTRACTS": str(contracts)},
+        env={"SUPPORT_PARITY_CONTRACTS": str(contracts), "LD_TEST_OVERRIDE": "1"},
         capture_output=True,
         text=True,
     )

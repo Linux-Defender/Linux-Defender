@@ -15,6 +15,16 @@ macro_rules! tr {
 }
 /// Returns whether arguments select the headless CLI route. `args` excludes argv0.
 pub fn is_cli(args: &[String]) -> bool {
+    // A leading CLI flag is a promise that the caller wants the headless
+    // parser, even when the following token is unknown. Otherwise the primary
+    // GUI binary would launch a window for `--json bogus` while the CLI binary
+    // reports a parse error.
+    if args
+        .first()
+        .is_some_and(|arg| matches!(arg.as_str(), "--json" | "-v" | "--verbose"))
+    {
+        return true;
+    }
     let command = args
         .iter()
         .find(|arg| !matches!(arg.as_str(), "--json" | "-v" | "--verbose"))
@@ -54,26 +64,20 @@ pub fn run(args: &[String]) -> i32 {
     if leading > 0 && leading < args.len() {
         let command = args[leading].as_str();
         let flags = &args[..leading];
-        if flags
-            .iter()
-            .any(|flag| matches!(flag.as_str(), "-v" | "--verbose") && command != "scan")
-            || (flags.iter().any(|flag| flag == "--json") && command == "help")
-        {
-            return run(args); // let the command's strict parser report the error
-        }
         // Nested actions own their flags: insert after the action token.
         let insert_at = if matches!(command, "quarantine" | "profile") && args.len() > leading + 1 {
             leading + 2
         } else {
             leading + 1
         };
-        let mut normalized = args[..insert_at].to_vec();
+        let mut normalized = args[leading..insert_at].to_vec();
         normalized.extend_from_slice(flags);
         normalized.extend_from_slice(&args[insert_at..]);
         return run(&normalized);
     }
     if leading > 0 && leading == args.len() {
-        return root_help();
+        eprintln!("error: a subcommand is required");
+        return 2;
     }
     match args.first().map(String::as_str) {
         None | Some("--help") | Some("-h") => root_help(),
@@ -408,7 +412,7 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         } else if options && arg == "--profile" {
             index += 1;
             let Some(value) = args.get(index) else {
-                return argument_error(ctx, "--profile requires NAME");
+                return argument_error(ctx, tr!("--profile requires NAME"));
             };
             profile_name = Some(value.clone());
         } else if options && arg.starts_with("--profile=") {
@@ -427,7 +431,7 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
                         } else {
                             index += 1;
                             let Some(value) = args.get(index) else {
-                                return argument_error(ctx, "--profile requires NAME");
+                                return argument_error(ctx, tr!("--profile requires NAME"));
                             };
                             profile_name = Some(value.clone());
                         }
@@ -452,7 +456,7 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         index += 1;
     }
     if paths.is_empty() {
-        return argument_error(ctx, "the following arguments are required: PATH");
+        return argument_error(ctx, tr!("the following arguments are required: PATH"));
     }
 
     let valid_paths = validate_scan_paths(ctx, &paths);
@@ -878,7 +882,7 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
     match args[0].as_str() {
         "list" => {
             if args.iter().skip(1).any(|arg| arg != "--json") {
-                return argument_error(ctx, "quarantine list accepts only --json");
+                return argument_error(ctx, tr!("quarantine list accepts only --json"));
             }
             let json_output = args.iter().any(|arg| arg == "--json");
             let response = match dispatch(ctx, "quarantine.list", json!({})) {
@@ -976,7 +980,7 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
             let id = match parse_quarantine_entry_id(entry_id, allow_negative_separator) {
                 Ok(Some(id)) => id,
                 Ok(None) => return quarantine_entry_not_found(ctx, entry_id),
-                Err(()) => return argument_error(ctx, "ID must be an integer"),
+                Err(()) => return argument_error(ctx, tr!("ID must be an integer")),
             };
             let entries = match dispatch(ctx, "quarantine.list", json!({})) {
                 Ok(value) => value,
@@ -1041,7 +1045,7 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
                 Err(error) => operation_error(ctx, error),
             }
         }
-        _ => argument_error(ctx, "unknown quarantine action"),
+        _ => argument_error(ctx, tr!("unknown quarantine action")),
     }
 }
 
@@ -1157,7 +1161,7 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
     match args[0].as_str() {
         "list" => {
             if args.iter().skip(1).any(|arg| arg != "--json") {
-                return argument_error(ctx, "profile list accepts only --json");
+                return argument_error(ctx, tr!("profile list accepts only --json"));
             }
             let profiles = match dispatch(ctx, "profiles.list", json!({})) {
                 Ok(value) => value,
@@ -1254,11 +1258,11 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
             let (name, file) = match after {
                 None => match before {
                     [name, file] => (name, file),
-                    _ => return argument_error(ctx, "profile export requires NAME and FILE"),
+                    _ => return argument_error(ctx, tr!("profile export requires NAME and FILE")),
                 },
                 Some(after) => match (before, after) {
                     ([name], [file]) | ([], [name, file]) => (name, file),
-                    _ => return argument_error(ctx, "profile export requires NAME and FILE"),
+                    _ => return argument_error(ctx, tr!("profile export requires NAME and FILE")),
                 },
             };
             let profile = match find_profile(ctx, name) {
@@ -1296,11 +1300,11 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
             let file = match after {
                 None => match before {
                     [file] => file,
-                    _ => return argument_error(ctx, "profile import requires FILE"),
+                    _ => return argument_error(ctx, tr!("profile import requires FILE")),
                 },
                 Some(after) => match (before, after) {
                     ([], [file]) => file,
-                    _ => return argument_error(ctx, "profile import requires FILE"),
+                    _ => return argument_error(ctx, tr!("profile import requires FILE")),
                 },
             };
             match dispatch(ctx, "profiles.import", json!({"path": file})) {
@@ -1315,7 +1319,7 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
                 Err(error) => operation_error(ctx, error),
             }
         }
-        _ => argument_error(ctx, "unknown profile action"),
+        _ => argument_error(ctx, tr!("unknown profile action")),
     }
 }
 
@@ -1476,7 +1480,7 @@ fn run_status(ctx: &Context, args: &[String]) -> i32 {
         return 0;
     }
     if args.iter().any(|arg| arg != "--json") {
-        return argument_error(ctx, "status accepts only --json");
+        return argument_error(ctx, tr!("status accepts only --json"));
     }
     let scanner_status = match dispatch(ctx, "scanner.status", json!({})) {
         Ok(value) => value,
@@ -1609,46 +1613,52 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
             "--limit" | "-n" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    return argument_error(ctx, "--limit requires N");
+                    return argument_error(ctx, tr!("--limit requires N"));
                 };
                 match parse_positive_history_limit(value) {
                     Ok(value) => limit = value,
-                    Err(()) => return argument_error(ctx, "--limit must be a positive integer"),
+                    Err(()) => {
+                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                    }
                 }
             }
             argument if argument.starts_with("--limit=") => {
                 match parse_positive_history_limit(&argument[8..]) {
                     Ok(value) => limit = value,
-                    Err(()) => return argument_error(ctx, "--limit must be a positive integer"),
+                    Err(()) => {
+                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                    }
                 }
             }
             argument if argument.starts_with("-n") && argument.len() > 2 => {
                 match parse_positive_history_limit(&argument[2..]) {
                     Ok(value) => limit = value,
-                    Err(()) => return argument_error(ctx, "--limit must be a positive integer"),
+                    Err(()) => {
+                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                    }
                 }
             }
             "--type" | "-t" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    return argument_error(ctx, "--type requires TYPE");
+                    return argument_error(ctx, tr!("--type requires TYPE"));
                 };
                 if !matches!(value.as_str(), "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, "--type must be scan, update, or virustotal");
+                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
                 }
                 log_type = Some(value.clone());
             }
             argument if argument.starts_with("-t") && argument.len() > 2 => {
                 let value = &argument[2..];
                 if !matches!(value, "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, "--type must be scan, update, or virustotal");
+                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
                 }
                 log_type = Some(value.to_owned());
             }
             argument if argument.starts_with("--type=") => {
                 let value = &argument[7..];
                 if !matches!(value, "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, "--type must be scan, update, or virustotal");
+                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
                 }
                 log_type = Some(value.to_owned());
             }
@@ -1781,7 +1791,12 @@ fn run_install_privileged_helper(ctx: &Context, args: &[String]) -> i32 {
             prefix
         }
         [flag] if flag.starts_with("--prefix=") => &flag["--prefix=".len()..],
-        _ => return argument_error(ctx, "install-privileged-helper accepts only --prefix PATH"),
+        _ => {
+            return argument_error(
+                ctx,
+                tr!("install-privileged-helper accepts only --prefix PATH"),
+            )
+        }
     };
     match crate::privileged::install_cli_helper(ctx, Path::new(prefix)) {
         Ok(detail) => {

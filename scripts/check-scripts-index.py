@@ -14,7 +14,8 @@ def main() -> int:
     out = subprocess.run(["git", "ls-files", "scripts/"], cwd=ROOT,
                          capture_output=True, text=True, check=True)
     files = [rel for rel in out.stdout.splitlines()
-             if Path(rel).suffix in {".py", ".sh", ".ts"}]
+             if Path(rel).suffix in {".py", ".sh", ".ts", ".mjs", ".awk"}
+             or rel in {"scripts/hooks/pre-commit", "scripts/hooks/pre-push"}]
     text = INDEX.read_text(encoding="utf-8") if INDEX.exists() else ""
     missing = [rel for rel in files if rel not in text]
     if missing:

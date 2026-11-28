@@ -39,5 +39,7 @@ export function applyAccentColor(accent: string | null, root: StyleTarget = docu
   root.style.setProperty("--accent-hover", hover);
   root.style.setProperty("--accent-fg", foreground(accent));
   root.style.setProperty("--accent-hover-fg", foreground(hover));
-  root.style.setProperty("--focus", accent);
+  // Focus rings use the reviewed high-contrast green, never the raw portal
+  // accent: a light accent on a light surface can be invisible.
+  root.style.setProperty("--focus", "#147535");
 }

@@ -8,6 +8,7 @@ human-gated tool.
 """
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -24,10 +25,21 @@ def main() -> int:
         print("check-repo-state: expected exactly one local branch named main", file=sys.stderr)
         return 1
     tags = git("tag", "--list").splitlines()
-    if tags:
-        print(f"check-repo-state: local tags must be empty, found {tags}", file=sys.stderr)
+    release_prep = False
+    if len(tags) == 1 and re.fullmatch(r"v\d+\.\d+\.\d+", tags[0]):
+        # Release readiness intentionally creates one local annotated tag at
+        # HEAD. Allow exactly that state so hooks do not block the documented
+        # human-only release flow; any other tag still fails closed.
+        try:
+            annotated = git("cat-file", "-t", tags[0]) == "tag"
+            at_head = git("rev-list", "-n", "1", tags[0]) == git("rev-parse", "HEAD^{commit}")
+            release_prep = annotated and at_head
+        except subprocess.CalledProcessError:
+            release_prep = False
+    if tags and not release_prep:
+        print(f"check-repo-state: unexpected local tags: {tags}", file=sys.stderr)
         return 1
-    print("Repo state OK: main only, no tags")
+    print(f"Repo state OK: main only, {'one release tag at HEAD' if release_prep else 'no tags'}")
     return 0
 
 

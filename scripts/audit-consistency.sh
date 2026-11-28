@@ -51,14 +51,15 @@ if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${SKIP_GIT_SYNC:-}" ]; then
     echo "skipping self-CI check (CI or pre-push; workflows cannot have run yet)"
 elif command -v gh >/dev/null 2>&1; then
     set +e
-    CI_JSON=$(gh run list --commit "$LOCAL" --limit 20 --json conclusion 2>&1)
+    CI_JSON=$(gh run list --commit "$LOCAL" --limit 20 --json conclusion,status 2>&1)
     CI_RC=$?
     set -e
     [ "$CI_RC" -eq 0 ] || fail "could not query GitHub Actions status: $CI_JSON"
-    CI_STATUS=$(printf '%s' "$CI_JSON" | python3 -c 'import json,sys; d=json.load(sys.stdin); bad=[r for r in d if r.get("conclusion")!="success" or r.get("status")!="completed"]; print(len(d), len(bad), ", ".join(r.get("name","?") for r in bad))')
-    set -- $CI_STATUS
-    [ "$1" -gt 0 ] || fail "no CI runs found for HEAD"
-    [ "$2" -eq 0 ] || fail "$2 workflow(s) failed/pending on HEAD: $3"
+    # Tab-delimited so workflow names containing spaces stay in one field.
+    CI_STATUS=$(printf '%s' "$CI_JSON" | python3 -c 'import json,sys; runs=json.load(sys.stdin); bad=[r for r in runs if r.get("status")!="completed" or r.get("conclusion")!="success"]; print(f"{len(runs)}\t{len(bad)}\t" + ", ".join(r.get("name","?") for r in bad))')
+    IFS=$'\t' read -r CI_TOTAL CI_BAD CI_NAMES <<< "$CI_STATUS"
+    [ "$CI_TOTAL" -gt 0 ] || fail "no CI runs found for HEAD"
+    [ "$CI_BAD" -eq 0 ] || fail "$CI_BAD workflow(s) failed/pending on HEAD: $CI_NAMES"
 else
     echo "gh not available; skipping CI check"
 fi

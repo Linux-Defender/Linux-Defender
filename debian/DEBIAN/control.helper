@@ -3,7 +3,7 @@ Version: VERSION
 Section: utils
 Priority: optional
 Architecture: ARCHITECTURE
-Depends: pkexec | policykit-1
+Depends: policykit-1
 Replaces: linux-defender (<= VERSION)
 Maintainer: Linux Defender contributors <noreply@github.com>
 Homepage: https://github.com/Linux-Defender/Linux-Defender

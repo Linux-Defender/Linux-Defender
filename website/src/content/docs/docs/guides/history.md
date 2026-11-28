@@ -10,7 +10,7 @@ The status icon at the right of each record retains its existing status color. H
 
 ## Work with records
 
-Select an entry to copy it or export it as text, CSV, or JSON. **Copy** and all export formats retain the canonical raw timestamp data rather than the localized display date. **Export all** uses the complete historical-log set, not only the visible page. CSV contains timestamp, type, status, path, summary, and duration; JSON also contains IDs and details. `clean`, `infected`, `error`, and update outcomes describe the recorded ClamAV operation; scheduled scans are marked in the stored record.
+Select an entry to copy it or export it as text, CSV, or JSON. **Copy** and all export formats retain the canonical raw timestamp data rather than the localized display date. **Export all** uses the complete historical-log set, not only the visible page. CSV contains timestamp, type, status, summary, and duration, plus a reserved `path` column that is empty because stored records do not carry a target path; JSON also contains IDs and details. `clean`, `infected`, `error`, and update outcomes describe the recorded ClamAV operation; scheduled scans are marked in the stored record.
 
 Use the CLI for scripts:
 

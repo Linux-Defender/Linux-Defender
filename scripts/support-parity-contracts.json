@@ -149,10 +149,8 @@
         "crates/linux-defender-core/src/quarantine.rs",
         "crates/linux-defender-core/src/profiles.rs"
       ],
-      "mode": "union",
       "patterns": [
-        "sanitize_line",
-        "sanitize_text"
+        "sanitize_line"
       ],
       "reason": "Host and remote text must be sanitized before IPC, persistence, or native menu display."
     }

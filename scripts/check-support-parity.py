@@ -16,9 +16,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTRACTS = Path(
-    os.environ.get("SUPPORT_PARITY_CONTRACTS", ROOT / "scripts" / "support-parity-contracts.json" )
-)
+_override = os.environ.get("SUPPORT_PARITY_CONTRACTS")
+if _override and os.environ.get("LD_TEST_OVERRIDE") != "1":
+    raise SystemExit("SUPPORT_PARITY_CONTRACTS is only allowed with LD_TEST_OVERRIDE=1")
+CONTRACTS = Path(_override or ROOT / "scripts" / "support-parity-contracts.json")
 
 
 def read(rel: str) -> str:

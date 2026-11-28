@@ -76,7 +76,6 @@ python3 scripts/check-yara-boundary.py || fail "YARA boundary"
 python3 scripts/tests/test_yara_boundary.py >/dev/null || fail "YARA guard tests"
 python3 scripts/check-clamav-upgrade-guidance.py || fail "ClamAV upgrade guidance"
 python3 scripts/tests/test_clamav_upgrade_guidance.py >/dev/null || fail "ClamAV upgrade guidance tests"
-bash scripts/check-clamav-host.sh >/dev/null || fail "host ClamAV report"
 
 step "Unused Rust dependencies (cargo machete)"
 if command -v cargo-machete >/dev/null 2>&1; then
@@ -147,9 +146,10 @@ STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.lin
     --include='*.rs' --include='*.ts' --include='*.tsx' --include='*.toml' \
     --include='*.json' --include='*.yml' --include='*.yaml' --include='*.sh' \
     --include='*.md' --include='*.txt' . 2>/dev/null \
-    | grep -vE '^\./(target|node_modules|\.git|po|\.agents)/' \
+    | grep -vE '^\./(target|node_modules|\.git|po|\.agents|docs/revival|docs/clamui-fork)/' \
+    | grep -vE '^\./(AGENTS|CHANGELOG|LICENSE)(\.md)?:' \
     | grep -vE '^\./scripts/(audit-consistency|check-all)\.sh:' \
-    | grep -viE 'docs/revival|docs/clamui-fork|CHANGELOG|LICENSE|compatibility|historical|migration|pre-rename|upstream|\.var/app/io\.github|uninstall\.sh.*remove_file' || true)
+    | grep -viE '\.var/app/io\.github|uninstall\.sh.*remove_file' || true)
 [ -z "$STALE" ] || { printf '%s\n' "$STALE" >&2; fail "stale brand references in live files"; }
 
 step "Dead frontend modules"

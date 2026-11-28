@@ -68,10 +68,26 @@ def check(root: Path = ROOT) -> list[str]:
         images = re.findall(r"<image>([^<]+)</image>", metainfo.read_text(encoding="utf-8"))
         if not images:
             failures.append("AppStream metadata has no screenshots")
+        manifest_path = root / "scripts/screenshot-manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["images"] if manifest_path.exists() else {}
         for url in images:
             match = re.search(r"/Linux-Defender/([0-9a-f]+)/screenshots/", url)
             if not match or len(match.group(1)) != 40:
                 failures.append(f"AppStream screenshot is not pinned to a full commit SHA: {url}")
+                continue
+            if not (root / ".git").exists():
+                continue  # unit-test fixture without repository history
+            rel = f"screenshots/{url.split('/screenshots/', 1)[1]}"
+            blob = subprocess.run(
+                ["git", "-C", str(root), "cat-file", "blob", f"{match.group(1)}:{rel}"],
+                capture_output=True, check=False,
+            )
+            if blob.returncode != 0:
+                failures.append(f"AppStream screenshot not found at pinned commit: {rel}")
+            elif rel not in manifest:
+                failures.append(f"AppStream screenshot is not in the reviewed manifest: {rel}")
+            elif hashlib.sha256(blob.stdout).hexdigest() != manifest[rel]:
+                failures.append(f"AppStream screenshot is stale at pinned commit: {rel}")
 
     return failures
 

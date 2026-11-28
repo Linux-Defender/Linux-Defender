@@ -17,6 +17,21 @@ class DeepAuditTests(unittest.TestCase):
         for marker in ("--quick", "--fleet", "update-all.sh --check", "check-all.sh", "audit-consistency.sh", "Agent fleet brief"):
             self.assertIn(marker, text)
 
+    def test_no_report_mode_never_writes_a_file(self) -> None:
+        import subprocess
+        result = subprocess.run(
+            ["bash", "scripts/deep-audit.sh", "--fleet", "--no-report"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Agent fleet brief", result.stdout)
+        script = read("scripts/deep-audit.sh")
+        self.assertIn("REPORT=/dev/null", script)
+        self.assertNotIn("${TMPDIR", script)
+        mcp = read("mcp/linux-defender-assist/src/index.ts")
+        self.assertIn('"--no-report"', mcp)
+        self.assertIn("annotations: READ,", mcp)
+
     def test_update_all_has_check_mode(self) -> None:
         self.assertIn('"--check"', read("scripts/update-all.sh"))
 

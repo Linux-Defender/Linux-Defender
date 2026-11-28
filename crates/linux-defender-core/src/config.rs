@@ -1045,6 +1045,7 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
         return Some(
             crate::i18n::translate(
                 ctx,
+                // Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
                 "{key}: path must be non-empty and cannot traverse with '..'",
             )
             .replace("{key}", key),

@@ -74,7 +74,11 @@ def main() -> int:
 
     # 2. CLI subcommands must be documented on the website.
     cli = read("crates/linux-defender-core/src/cli.rs")
-    cli_cmds = set(re.findall(r'"(scan|quarantine|profile|status|history|help|install-privileged-helper)"', cli))
+    # Derive dispatch arms from cli.rs instead of a hardcoded list so a new or
+    # renamed subcommand cannot escape documentation parity.
+    cli_cmds = set(re.findall(r'Some\("([a-z][a-z-]*)"\) =>', cli))
+    if len(cli_cmds) < 7:
+        failures.append(f"cannot derive CLI subcommands from cli.rs: {sorted(cli_cmds)}")
     site = corpus(["website/src/content/"], [".md", ".mdx"])
     for cmd in sorted(cli_cmds):
         if cmd not in site:

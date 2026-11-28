@@ -1,4 +1,4 @@
-use crate::common::{host_command, path_to_wire, Context, Job};
+use crate::common::{host_command, host_command_os, path_to_wire, Context, Job};
 #[cfg(test)]
 use crate::scan_parser::interpret_daemon;
 use crate::scan_parser::{detection, wire_path, BackendEvidence, StreamEvidence};
@@ -6,8 +6,7 @@ use crate::AppResult;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, HashMap, HashSet};
-#[cfg(test)]
-use std::ffi::OsStr;
+use std::ffi::{OsStr, OsString};
 use std::fs::{self, File, OpenOptions};
 use std::io::{BufReader, Read, Write};
 use std::os::unix::ffi::{OsStrExt, OsStringExt};
@@ -17,7 +16,6 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver};
-use std::sync::{LazyLock, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -29,15 +27,6 @@ const MAX_LOCAL_YARA_FILE_BYTES: u64 = 8 * 1024 * 1024;
 const MAX_LOCAL_YARA_TOTAL_BYTES: u64 = 64 * 1024 * 1024;
 const EICAR: &[u8] = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
-
-struct DaemonAvailability {
-    checked_at: Instant,
-    config_path: Option<String>,
-    available: bool,
-}
-
-static DAEMON_AVAILABILITY: LazyLock<Mutex<Option<DaemonAvailability>>> =
-    LazyLock::new(|| Mutex::new(None));
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -739,7 +728,7 @@ fn scan_target(
     let count = if backend != "daemon" && is_root_level(&path) {
         TargetCount::default()
     } else {
-        match count_targets(&path, exclusions, &job.cancelled, traversal_mode) {
+        match count_targets(&path, exclusions, &job.cancelled, traversal_mode, recursive) {
             Ok(count) => count,
             Err(error) => return ScanResult::error(raw_path, error, backend),
         }
@@ -1175,11 +1164,18 @@ fn configured_backend(ctx: &Context) -> String {
         .unwrap_or_else(|| "auto".into())
 }
 
+fn daemon_usable_live(ctx: &Context) -> bool {
+    probe_program("clamdscan", &["--version"]).available
+        && probe_clamd(ctx, &["--ping", "1"]).available
+}
+
 fn select_backend(ctx: &Context, configured: &str) -> String {
     match configured {
         "clamscan" => "clamscan".into(),
         "daemon" => "daemon".into(),
-        _ if daemon_usable(ctx) => "daemon".into(),
+        // "auto" must not trust a 60-second cache: clamd may have died since
+        // the last probe, and status() already reports the live state.
+        _ if daemon_usable_live(ctx) => "daemon".into(),
         _ => "clamscan".into(),
     }
 }
@@ -1202,27 +1198,6 @@ fn probe_clamd(ctx: &Context, arguments: &[&str]) -> ProgramProbe {
     probe_program_owned("clamdscan", &owned)
 }
 
-fn daemon_usable(ctx: &Context) -> bool {
-    let config = clamd_config_path(ctx);
-    if let Ok(cache) = DAEMON_AVAILABILITY.lock() {
-        if let Some(cache) = cache.as_ref() {
-            if cache.config_path == config && cache.checked_at.elapsed() < Duration::from_secs(60) {
-                return cache.available;
-            }
-        }
-    }
-    let available = probe_program("clamdscan", &["--version"]).available
-        && probe_clamd(ctx, &["--ping", "1"]).available;
-    if let Ok(mut cache) = DAEMON_AVAILABILITY.lock() {
-        *cache = Some(DaemonAvailability {
-            checked_at: Instant::now(),
-            config_path: config,
-            available,
-        });
-    }
-    available
-}
-
 fn clamscan_arguments(
     ctx: &Context,
     path: &Path,
@@ -1230,7 +1205,7 @@ fn clamscan_arguments(
     exclusions: &Exclusions,
     options: &ScanOptions,
     database_directory: Option<&str>,
-) -> Vec<String> {
+) -> Vec<OsString> {
     let mut args = Vec::new();
     if recursive && path.is_dir() {
         args.push("-r".into());
@@ -1248,7 +1223,7 @@ fn clamscan_arguments(
             .cloned()
             .or_else(|| clamd_limit(ctx, key))
         {
-            args.push(format!("{flag}={value}"));
+            args.push(format!("{flag}={value}").into());
         }
     }
     for (option, flag) in [
@@ -1257,38 +1232,39 @@ fn clamscan_arguments(
         (options.alert_macros, "--alert-macros"),
     ] {
         if let Some(enabled) = option {
-            args.push(format!("{flag}={}", if enabled { "yes" } else { "no" }));
+            args.push(format!("{flag}={}", if enabled { "yes" } else { "no" }).into());
         }
     }
     if let Some(enabled) = options.heuristic_alerts {
-        args.push(format!(
-            "--heuristic-alerts={}",
-            if enabled { "yes" } else { "no" }
-        ));
+        args.push(format!("--heuristic-alerts={}", if enabled { "yes" } else { "no" }).into());
     }
     if let Some(enabled) = options.follow_directory_symlinks {
-        args.push(format!("--follow-dir-symlinks={}", u8::from(enabled)));
+        args.push(format!("--follow-dir-symlinks={}", u8::from(enabled)).into());
     }
     if let Some(enabled) = options.follow_file_symlinks {
-        args.push(format!("--follow-file-symlinks={}", u8::from(enabled)));
+        args.push(format!("--follow-file-symlinks={}", u8::from(enabled)).into());
     }
     if options.exclude_hidden {
         args.extend(["--exclude".into(), "\\/\\.".into()]);
     }
     if let Some(directory) = database_directory {
-        args.push(format!("--database={directory}"));
+        args.push(format!("--database={directory}").into());
     }
     for directory in &exclusions.directories {
-        args.extend(["--exclude-dir".into(), directory_regex(directory)]);
+        args.extend(["--exclude-dir".into(), directory_regex(directory).into()]);
     }
     for pattern in &exclusions.patterns {
-        args.extend(["--exclude".into(), glob_regex(pattern)]);
+        args.extend(["--exclude".into(), glob_regex(pattern).into()]);
     }
     for rule in &exclusions.yara_rules {
-        args.push(format!("--database={}", rule.display()));
+        args.push(format!("--database={}", rule.display()).into());
+    }
+    if !exclusions.yara_rules.is_empty() {
+        // ClamAV documents --normalize=no as required for YARA compatibility.
+        args.push("--normalize=no".into());
     }
     args.push("--".into());
-    args.push(path.to_string_lossy().into_owned());
+    args.push(path.as_os_str().to_os_string());
     args
 }
 
@@ -1712,6 +1688,7 @@ fn count_targets(
     exclusions: &Exclusions,
     cancelled: &AtomicBool,
     mode: TraversalMode,
+    recursive: bool,
 ) -> AppResult<TargetCount> {
     let name = path
         .file_name()
@@ -1743,7 +1720,9 @@ fn count_targets(
         return Ok(TargetCount::default());
     }
     let mut count = TargetCount::default();
-    walk_targets(path, exclusions, cancelled, &mut count, mode, true)?;
+    walk_targets(
+        path, exclusions, cancelled, &mut count, mode, true, recursive,
+    )?;
     if count.files > 0 || count.directories > 0 {
         count.directories += 1;
     }
@@ -1757,6 +1736,7 @@ fn walk_targets(
     count: &mut TargetCount,
     mode: TraversalMode,
     root: bool,
+    recursive: bool,
 ) -> AppResult<()> {
     if cancelled.load(Ordering::Acquire) {
         return Ok(());
@@ -1791,7 +1771,17 @@ fn walk_targets(
                 continue;
             }
             count.directories += 1;
-            let _ = walk_targets(&entry_path, exclusions, cancelled, count, mode, false);
+            if recursive {
+                let _ = walk_targets(
+                    &entry_path,
+                    exclusions,
+                    cancelled,
+                    count,
+                    mode,
+                    false,
+                    recursive,
+                );
+            }
         } else if kind.is_file() && !is_excluded(&entry_path, &name, &exclusions.patterns) {
             count.files += 1;
             if matches!(mode, TraversalMode::CollectPaths) {
@@ -1884,14 +1874,16 @@ fn update_progress(
     });
 }
 
-fn execute(
+fn execute<S: AsRef<OsStr>>(
     program: &str,
-    args: &[String],
+    args: &[S],
     stdin: Option<File>,
     cancelled: &AtomicBool,
     mut line: impl FnMut(&[u8]),
 ) -> AppResult<CapturedOutput> {
-    let mut command = host_command(program, args);
+    // OsString arguments preserve non-UTF-8 target names end to end.
+    let owned: Vec<OsString> = args.iter().map(|arg| arg.as_ref().to_os_string()).collect();
+    let mut command = host_command_os(program, &owned);
     command
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -1941,12 +1933,17 @@ fn execute(
             evidence.merge_stderr(stderr.evidence);
             evidence
         },
-        exit_code: child
-            .try_wait()
-            .ok()
-            .flatten()
-            .and_then(|status| status.code())
-            .unwrap_or(-1),
+        // A cancelled scan must never expose a completed exit code (0/1/2).
+        exit_code: if cancelled_process {
+            -1
+        } else {
+            child
+                .try_wait()
+                .ok()
+                .flatten()
+                .and_then(|status| status.code())
+                .unwrap_or(-1)
+        },
         cancelled: cancelled_process,
     })
 }
@@ -2647,6 +2644,26 @@ mod tests {
     }
 
     #[test]
+    fn count_targets_respects_non_recursive_mode() {
+        let root = tempfile::tempdir().expect("scan workspace");
+        fs::write(root.path().join("top.txt"), "clean").expect("top-level file");
+        fs::create_dir(root.path().join("nested")).expect("nested directory");
+        fs::write(root.path().join("nested/deep.txt"), "clean").expect("nested file");
+        let count = count_targets(
+            root.path(),
+            &Exclusions::default(),
+            &AtomicBool::new(false),
+            TraversalMode::CollectPaths,
+            false,
+        )
+        .expect("count targets");
+        assert_eq!(
+            count.files, 1,
+            "non-recursive scans must not descend into subdirectories"
+        );
+    }
+
+    #[test]
     fn clamscan_arguments_pass_yara_files_as_individual_database_arguments() {
         let root = tempfile::tempdir().expect("scan workspace");
         let ctx = Context::with_paths(crate::common::Paths {
@@ -2674,15 +2691,16 @@ mod tests {
             .iter()
             .position(|argument| argument == "--")
             .expect("scan option terminator");
-        assert_eq!(
-            arguments[separator - 1],
-            format!("--database={}", rule.display())
+        assert!(
+            arguments.contains(&format!("--database={}", rule.display()).into()),
+            "YARA rule must be passed as its own --database argument"
         );
         assert!(arguments.contains(&"--database=/var/lib/clamav".into()));
-        assert_eq!(
-            arguments.last(),
-            Some(&target.to_string_lossy().into_owned())
+        assert!(
+            arguments.contains(&"--normalize=no".into()),
+            "YARA rules require ClamAV normalization to be disabled"
         );
+        assert_eq!(arguments.last(), Some(&target.as_os_str().to_os_string()));
     }
 
     #[test]

@@ -55,6 +55,13 @@ fn validates_http_urls_and_rejects_credentials_and_non_web_schemes() {
         "file:///etc/passwd",
         "https://user:password@example.test/",
         "https://example.test/\nmalformed",
+        "http://localhost:8080/",
+        "http://service.localhost/",
+        "http://127.0.0.1/",
+        "http://192.168.1.1/",
+        "http://169.254.169.254/",
+        "http://[::1]/",
+        "http://[fc00::1]/",
     ] {
         assert!(validate_url(invalid).is_err(), "accepted {invalid:?}");
     }

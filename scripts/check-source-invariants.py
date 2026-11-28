@@ -33,7 +33,7 @@ FORBIDDEN = (
     ),
     (
         "retired event channel",
-        ("desktop/src", "crates"),
+        ("desktop/src", "desktop/src-tauri", "crates"),
         (".ts", ".tsx", ".rs"),
         re.compile(r"clamui-event"),
         "the core emits linux-defender-event; clamui-event is retired",

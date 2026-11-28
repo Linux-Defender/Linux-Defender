@@ -723,6 +723,7 @@ export default function App(): ReactNode {
         const nextScanJobId = scanJobIdRef.current === completedId ? null : scanJobIdRef.current;
         scanJobIdRef.current = nextScanJobId;
         setScanJobId(nextScanJobId);
+        if (nextScanJobId === null) setNativeScanActive(false);
         return;
       }
       if (

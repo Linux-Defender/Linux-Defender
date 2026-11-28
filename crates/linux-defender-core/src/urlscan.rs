@@ -186,7 +186,7 @@ pub fn validate_url(input: &str) -> AppResult<Url> {
     // The remote service fetches this URL from its own network; a literal
     // private address or a local hostname would disclose an internal endpoint.
     if let Some(host) = url.host_str() {
-        let lower = host.to_ascii_lowercase();
+        let lower = host.trim_end_matches('.').to_ascii_lowercase();
         if lower == "localhost" || lower.ends_with(".localhost") || lower == "::1" {
             return Err("Private and local network addresses cannot be submitted".into());
         }

@@ -147,8 +147,9 @@ pub fn validate_generic_api_token(key: &str) -> AppResult<()> {
 pub fn mask_api_key(key: Option<&str>) -> String {
     match key {
         None | Some("") => "Not set".into(),
-        Some(key) if key.chars().count() < 12 => "****".into(),
-        Some(key) => format!("{}...", key.chars().take(8).collect::<String>()),
+        // Never disclose key characters: IPC replies may be logged or
+        // captured by tooling, and short Auth-Keys would be mostly exposed.
+        Some(_) => "••••••••".into(),
     }
 }
 

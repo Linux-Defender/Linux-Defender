@@ -7,6 +7,7 @@ import io
 import unittest
 import urllib.error
 from pathlib import Path
+import tempfile
 
 SCRIPT = Path(__file__).resolve().parents[1] / "check-external-links.py"
 spec = importlib.util.spec_from_file_location("check_external_links", SCRIPT)
@@ -86,6 +87,31 @@ class ExternalLinkTests(unittest.TestCase):
             self.assertEqual((status, detail), ("dead", "403"))
         finally:
             module.urllib.request.urlopen = original
+
+
+class BuiltSiteGateTests(unittest.TestCase):
+    def test_page_without_links_fails_closed(self):
+        spec = importlib.util.spec_from_file_location(
+            "check_built_links", SCRIPT.parent / "check-built-links.py"
+        )
+        built = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(built)
+        with tempfile.TemporaryDirectory() as site:
+            (Path(site) / "index.html").write_text("<!doctype html><html><body>hi</body></html>")
+            errors = built.check_site(Path(site))
+        self.assertTrue(any("no links to validate" in error for error in errors), errors)
+
+    def test_empty_built_site_fails_closed(self):
+        spec = importlib.util.spec_from_file_location(
+            "check_built_links", SCRIPT.parent / "check-built-links.py"
+        )
+        built = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(built)
+        with tempfile.TemporaryDirectory() as empty:
+            errors = built.check_site(Path(empty))
+        self.assertTrue(any("no HTML pages" in error for error in errors), errors)
 
 
 if __name__ == "__main__":

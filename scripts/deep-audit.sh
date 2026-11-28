@@ -5,18 +5,33 @@
 # assistant or human can repeat the exhaustive review.
 #
 #   ./scripts/deep-audit.sh            # full: static + builds + tests + CI status
-#   ./scripts/deep-audit.sh --quick    # static checks only (MCP/plugin safe)
-#   ./scripts/deep-audit.sh --fleet    # print the agent-fleet brief only
+#   ./scripts/deep-audit.sh --quick       # static checks only (MCP/plugin safe)
+#   ./scripts/deep-audit.sh --fleet       # print the agent-fleet brief only
+#   ./scripts/deep-audit.sh --no-report   # stream only, write nothing (read-only)
 #
-# The report is written outside the repository (no generated files in git).
+# The report uses a fixed path outside the repository (no generated files in
+# git). --no-report streams to stdout only, so MCP stays truly read-only.
 set -uo pipefail
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
-REPORT="${TMPDIR:-/tmp/opencode}/linux-defender-deep-audit.md"
-mkdir -p "$(dirname "$REPORT")"
-: > "$REPORT"
+NO_REPORT=0
+ARGS=()
+for arg in "$@"; do
+    case "$arg" in
+        --no-report) NO_REPORT=1 ;;
+        *) ARGS+=("$arg") ;;
+    esac
+done
+set -- "${ARGS[@]}"
+if [ "$NO_REPORT" -eq 1 ]; then
+    REPORT=/dev/null
+else
+    REPORT=/tmp/opencode/linux-defender-deep-audit.md
+    mkdir -p "$(dirname "$REPORT")"
+    : > "$REPORT"
+fi
 
 failures=0
 step() { printf '\n== %s ==\n' "$*" | tee -a "$REPORT"; }

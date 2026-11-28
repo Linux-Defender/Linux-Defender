@@ -20,6 +20,16 @@ Written so a successor can continue without loss.
 | **Agent tooling** | `linux-defender-parity` + `linux-defender-integrations` skills; `scripts/check-all.sh` single source of truth for static checks and `scripts/audit-consistency.sh` full audit; pre-commit/pre-push hooks and `.github/workflows/consistency.yml` enforce them; `scripts/cross-layer-contracts.json` + `check-cross-layer.py` enforce feature parity across layers; `check-repo-consistency.py` enforces version/app-id/inventory agreement; `check-signatures.py` + `check-signature-feeds.py` and the `Signature Database` workflow verify host database, EICAR, and the product-default URLhaus feed (key redacted, nothing bundled); `AI-ENFORCEMENT.md` injected via tool adapters and `.claude/settings.json`, with git hooks and CI as the tool-neutral path; `Upstream Freshness` workflow auto-detects skill drift; imported skills locally adapted; PR-triggered workflows cancel superseded runs per PR (upstream ClamUI #363 behavior, enforced by `check-workflows.py`); `AGENTS.md` / `CLAUDE.md` / `CONTEXT.md` updated for all assistants (Claude, OpenCode, Codex, Cursor, Aider, Continue, Zed). |
 | **Validation** | `cargo fmt/clippy/test`, `bun check/build/test`, and `bash scripts/audit-consistency.sh` pass. Historical counts and environment-dependent helper/CLI failures are recorded in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`; they are not re-claimed as passing here. |
 
+## Current deferral records
+
+Older scanner-concurrency and Flush deferrals are detailed below; newer items
+are recorded with reasons in the ledger and parity review, not forgotten:
+urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
+package `Replaces`/`Conflicts`, staging TOCTOU, CSP inline-style exceptions,
+ClamUI #375 (an unimplemented UX request), and several performance items. See
+`docs/revival/CHAT-AND-PROJECT-AUDIT.md` (rows 94, 104, 114) and
+`docs/revival/RELATED-PROJECT-REVIEW.md` for the current dispositions.
+
 ## Deliberate deferral (documented, not forgotten)
 
 `crates/linux-defender-core/src/scanner.rs`: upstream added concurrent daemon

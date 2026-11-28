@@ -59,6 +59,17 @@ fn protocol_and_policy_identity_are_stable() {
         POLICY_ACTION,
         "io.github.linux_defender.linuxdefender.apply-preferences"
     );
+    assert_eq!(
+        linux_defender_core::privileged::helper_candidates(),
+        [
+            "/usr/bin/linux-defender-apply-preferences",
+            "/usr/bin/clamui-apply-preferences"
+        ]
+    );
+    assert_eq!(
+        linux_defender_core::privileged::LEGACY_HELPER_PATH,
+        "/usr/bin/clamui-apply-preferences"
+    );
 }
 
 #[test]

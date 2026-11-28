@@ -53,6 +53,15 @@ def main() -> int:
             failures.append(f"{path.name}: no recognized trigger")
         if "workflow_dispatch" not in triggers:
             failures.append(f"{path.name}: missing workflow_dispatch (cannot be manually verified)")
+        if "pull_request" in triggers and path.name not in CONCURRENCY_EXEMPT:
+            pr = triggers.get("pull_request")
+            if isinstance(pr, dict) and "types" in pr and "branches" not in pr:
+                pass  # e.g. auto-assign only runs on opened events
+            elif not (isinstance(pr, dict) and pr.get("branches") == ["main"]):
+                failures.append(
+                    f"{path.name}: PR trigger must be restricted to branches: [main]; "
+                    "other branches must not run full package builds"
+                )
         if ("pull_request" in triggers and path.name not in CONCURRENCY_EXEMPT):
             concurrency = data.get("concurrency")
             if not isinstance(concurrency, dict) or "pull_request" not in str(
@@ -73,6 +82,11 @@ def main() -> int:
                     f"{path.name}: external action pinned to mutable ref '{ref}'; "
                     "use a 40-hex commit SHA (CodeQL actions/unpinned-tag)"
                 )
+    # Draft releases must fail when an expected signed artifact is missing.
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    if "fail_on_unmatched_files: true" not in release:
+        failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
+
     if failures:
         print("Workflow failures:", file=sys.stderr)
         for f in failures:

@@ -10,20 +10,21 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1545 translated messages. | 73 |
-| en | 1545 translated messages. | baseline |
-| es | 1545 translated messages. | 74 |
-| fr | 1545 translated messages. | 74 |
-| hu | 1545 translated messages. | 74 |
-| it | 1545 translated messages. | 74 |
-| nb | 1545 translated messages. | 74 |
-| pt_BR | 1545 translated messages. | 74 |
-| vi | 1545 translated messages. | 81 |
-| zh_CN | 1545 translated messages. | 74 |
+| de | 1562 translated messages. | 79 |
+| en | 1562 translated messages. | baseline |
+| es | 1562 translated messages. | 80 |
+| fr | 1562 translated messages. | 80 |
+| hu | 1562 translated messages. | 80 |
+| it | 1562 translated messages. | 80 |
+| nb | 1562 translated messages. | 80 |
+| pt_BR | 1562 translated messages. | 80 |
+| vi | 1562 translated messages. | 87 |
+| zh_CN | 1562 translated messages. | 80 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -62,12 +63,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 33 more
+- … 39 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -106,12 +107,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## fr
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -150,12 +151,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -194,12 +195,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -238,12 +239,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -282,12 +283,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -326,12 +327,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -370,12 +371,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- … 41 more
+- … 47 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -414,8 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- `Recognized database and signature files`
-- … 34 more
+- … 40 more
 
 ## Review procedure
 

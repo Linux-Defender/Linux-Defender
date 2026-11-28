@@ -1,6 +1,7 @@
 """Negative tests for the URL-list layout contract."""
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
 import tempfile
@@ -27,10 +28,46 @@ class UrlListLayoutTests(unittest.TestCase):
             env = {
                 "URL_LIST_CSS": str(root / "desktop/src/styles.css"),
                 "URL_LIST_TSX": str(root / "desktop/src/pages/ConfigPreferences.tsx"),
+                "LD_TEST_OVERRIDE": "1",
             }
             result = subprocess.run([sys.executable, str(CHECKER)], cwd=root, env=env, capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)
             self.assertIn("grid-column", result.stderr)
+
+
+class UpstreamUrlGateTests(unittest.TestCase):
+    def test_partial_skips_fail_below_threshold(self):
+        spec = importlib.util.spec_from_file_location(
+            "check_upstream_urls", ROOT / "scripts/check-upstream-urls.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        original = module.check
+        calls = []
+        def fake_check(url):
+            calls.append(url)
+            return ("ok", "200") if len(calls) == 1 else ("skip", "offline")
+        module.check = fake_check
+        try:
+            self.assertEqual(module.main(), 1)
+        finally:
+            module.check = original
+
+    def test_all_skipped_fails_closed(self):
+        """A fully offline check must not report success."""
+        spec = importlib.util.spec_from_file_location(
+            "check_upstream_urls", ROOT / "scripts/check-upstream-urls.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        original = module.check
+        module.check = lambda _url: ("skip", "offline")
+        try:
+            self.assertEqual(module.main(), 1)
+        finally:
+            module.check = original
 
 
 if __name__ == "__main__":

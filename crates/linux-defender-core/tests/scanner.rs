@@ -1213,3 +1213,62 @@ fn standalone_scan_uses_builtin_eicar_rule_without_changing_daemon_behavior() {
     .unwrap();
     assert_eq!(daemon["status"], "infected");
 }
+
+#[test]
+fn local_yara_loading_enforces_rule_count_and_total_size() {
+    let root = tempfile::tempdir().unwrap();
+    let home = root.path().join("home");
+    let config = root.path().join("config/linux-defender");
+    let data = root.path().join("data/linux-defender");
+    fs::create_dir_all(&home).unwrap();
+    fs::create_dir_all(&config).unwrap();
+    fs::create_dir_all(&data).unwrap();
+    let rules = root.path().join("rules");
+    fs::create_dir_all(&rules).unwrap();
+    fs::write(
+        config.join("settings.json"),
+        format!("{{\"yara_rules_directory\":\"{}\"}}", rules.display()),
+    )
+    .unwrap();
+    let ctx = || {
+        Context::with_paths(Paths {
+            home: home.clone(),
+            config_dir: config.clone(),
+            data_dir: data.clone(),
+        })
+        .unwrap()
+    };
+
+    for index in 0..1001 {
+        fs::write(
+            rules.join(format!("rule-{index:04}.yar")),
+            "rule r { condition: true }",
+        )
+        .unwrap();
+    }
+    let status = scanner::dispatch(&ctx(), "status", json!({})).unwrap();
+    assert!(
+        status["local_yara_error"]
+            .as_str()
+            .is_some_and(|message| message.contains("1000")),
+        "rule count limit was not enforced: {status}"
+    );
+
+    for entry in fs::read_dir(&rules).unwrap() {
+        fs::remove_file(entry.unwrap().path()).unwrap();
+    }
+    for index in 0..9 {
+        fs::write(
+            rules.join(format!("size-{index}.yar")),
+            vec![b'a'; 8 * 1024 * 1024],
+        )
+        .unwrap();
+    }
+    let status = scanner::dispatch(&ctx(), "status", json!({})).unwrap();
+    assert!(
+        status["local_yara_error"]
+            .as_str()
+            .is_some_and(|message| message.contains("exceed")),
+        "total size limit was not enforced: {status}"
+    );
+}

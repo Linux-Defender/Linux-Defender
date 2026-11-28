@@ -8,6 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if any(os.environ.get(key) for key in ("URL_LIST_CSS", "URL_LIST_TSX")) and os.environ.get("LD_TEST_OVERRIDE") != "1":
+    raise SystemExit("URL layout path overrides are only allowed with LD_TEST_OVERRIDE=1")
 CSS = Path(os.environ.get("URL_LIST_CSS", ROOT / "desktop/src/styles.css"))
 TSX = Path(
     os.environ.get("URL_LIST_TSX", ROOT / "desktop/src/pages/ConfigPreferences.tsx")

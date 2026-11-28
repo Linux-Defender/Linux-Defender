@@ -29,6 +29,25 @@ GATES = (
     ROOT / "scripts/hooks/pre-push",
 )
 CHECKER = re.compile(r"^scripts/(?:check-[A-Za-z0-9_.-]+|tests/test_[A-Za-z0-9_.-]+)\.(?:py|sh|ts)$")
+# These checkers are deliberately informational: their workflows open a review
+# issue instead of blocking commits. Every other checker must be reachable from
+# a blocking gate (check-all.sh, audit-consistency.sh, translation checks,
+# update-all.sh, or a git hook), not merely from a weekly workflow.
+INFORMATIONAL = {
+    "scripts/check-packaging-freshness.py": ".github/workflows/packaging-sync.yml",
+    "scripts/check-signature-feeds.py": ".github/workflows/signature-database.yml",
+    "scripts/check-upstream-freshness.py": ".github/workflows/upstream-freshness.yml",
+    # A read-only host report: CI runners may not have the host engine at all.
+    "scripts/check-clamav-host.sh": None,
+}
+BLOCKING_GATES = {
+    "scripts/check-all.sh",
+    "scripts/audit-consistency.sh",
+    "scripts/check-translations.sh",
+    "scripts/update-all.sh",
+    "scripts/hooks/pre-commit",
+    "scripts/hooks/pre-push",
+}
 INVOCATION = re.compile(
     r"(?:python3?|bun|node|sh|bash)?\s*(?:\.?/scripts/|scripts/|\$SCRIPT_DIR/)"
     r"([A-Za-z0-9_.\-/]+\.(?:py|sh|ts))"
@@ -77,9 +96,18 @@ def main() -> int:
             f"{', '.join(sorted(referenced[missing]))} invokes {missing}, which is not tracked"
         )
     for checker in checkers:
-        if checker not in referenced:
+        if checker in INFORMATIONAL:
+            expected = INFORMATIONAL[checker]
+            if expected and expected not in referenced.get(checker, set()):
+                failures.append(f"{checker} is no longer invoked by {expected}")
+            continue
+        blocking_sources = {
+            source for source in referenced.get(checker, set()) if source in BLOCKING_GATES
+        }
+        if not blocking_sources:
             failures.append(
-                f"{checker} is not invoked by check-all.sh, audit-consistency.sh, or a workflow"
+                f"{checker} is not invoked by a blocking gate "
+                "(check-all.sh, audit-consistency.sh, translation checks, update-all.sh, or hooks)"
             )
 
     if failures:

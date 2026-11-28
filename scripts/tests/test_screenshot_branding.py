@@ -54,5 +54,28 @@ class ScreenshotBrandingTests(unittest.TestCase):
         self.assertTrue(any("not in the reviewed" in f for f in guard.check(root)))
 
 
+    def test_stale_appstream_pin_fails_closed(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        sha = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{sha}/screenshots/main_view.png</image></component>"
+        )
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/main_view.png"] = "0" * 64
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        self.assertTrue(any("stale at pinned commit" in f for f in guard.check(root)))
+
+
 if __name__ == "__main__":
     unittest.main()

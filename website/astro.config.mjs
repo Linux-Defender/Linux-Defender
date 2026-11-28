@@ -8,6 +8,7 @@ import { mermaidSatteriPlugin } from "./scripts/mermaid-satteri.mjs";
 export default defineConfig({
   site: "https://linux-defender.github.io",
   base: "/Linux-Defender",
+  trailingSlash: "always",
   output: "static",
   compressHTML: true,
   markdown: {

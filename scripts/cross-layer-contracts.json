@@ -201,6 +201,9 @@
         ],
         "site": [
           "urlscan"
+        ],
+        "docs": [
+          "urlscan"
         ]
       }
     },
@@ -215,6 +218,9 @@
           "schedul"
         ],
         "site": [
+          "schedul"
+        ],
+        "docs": [
           "schedul"
         ]
       }
@@ -231,6 +237,9 @@
         ],
         "site": [
           "quarantine"
+        ],
+        "docs": [
+          "quarantine"
         ]
       }
     },
@@ -245,6 +254,9 @@
           "yara"
         ],
         "site": [
+          "yara"
+        ],
+        "docs": [
           "yara"
         ]
       }
@@ -297,7 +309,7 @@
       "why": "Every supported package format must stay version-matched, rebranded, workflow-covered, badge-documented, and host-ClamAV-only.",
       "layers": {
         "packaging": [
-          "PKGBUILD",
+          "pkgver=",
           "snapcraft.yaml",
           "build-appimage.sh"
         ],
@@ -314,7 +326,7 @@
       "why": "Arch/AUR source packaging and Sway/wlroots tray support must stay wired across recipes, internal docs, and the published guides.",
       "layers": {
         "packaging": [
-          "PKGBUILD",
+          "pkgver=",
           "waybar"
         ],
         "docs": [
@@ -375,7 +387,7 @@
     },
     {
       "id": "portmaster",
-      "why": "Portmaster audit check and authorization stay wired across core, runtime, frontend, site and parity docs.",
+      "why": "Portmaster audit check and authorization stay wired across core, frontend, site and parity docs.",
       "layers": {
         "core": [
           "portmaster"
@@ -408,7 +420,7 @@
           "Start in System Tray"
         ],
         "docs": [
-          "Sway"
+          "start_minimized"
         ]
       }
     },

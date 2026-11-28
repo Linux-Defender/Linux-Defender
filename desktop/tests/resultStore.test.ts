@@ -31,6 +31,15 @@ describe("result store", () => {
     expect(trimmed.stdout).toContain("output truncated");
   });
 
+  test("caps large threat arrays so reloads survive quota limits", () => {
+    const trimmed = trimmedForStorage({
+      status: "infected",
+      threat_details: Array.from({ length: 1_000 }, (_, index) => ({ name: `threat-${index}` })),
+    }) as { threat_details: unknown[] };
+    expect(trimmed.threat_details.length).toBeLessThan(500);
+    expect(trimmed.threat_details.some((entry) => typeof entry === "string" && entry.includes("omitted"))).toBe(true);
+  });
+
   test("falls back to trimmed storage when memory is empty", () => {
     const storage = fakeStorage(4096);
     createResultStore(() => storage).remember("virustotal", { stdout: "ok" });

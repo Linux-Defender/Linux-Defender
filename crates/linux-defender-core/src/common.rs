@@ -657,7 +657,10 @@ pub fn path_from_wire(wire: &str) -> AppResult<PathBuf> {
     Ok(PathBuf::from(std::ffi::OsString::from_vec(decoded)))
 }
 
-fn strip_escape_sequences(input: &str) -> String {
+/// Strip ANSI/OSC escape sequences while leaving other control characters
+/// (notably carriage returns used for in-place progress) untouched. Redaction
+/// must run after this step so a key cannot be reassembled by stripping escapes.
+pub fn strip_escape_sequences(input: &str) -> String {
     let mut output = String::with_capacity(input.len());
     let mut chars = input.chars().peekable();
     while let Some(character) = chars.next() {

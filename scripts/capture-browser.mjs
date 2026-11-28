@@ -17,6 +17,25 @@ const views = [
   "statistics", "audit", "network", "profiles", "results", "preferences",
 ];
 
+// Results renders "No results yet" until a scan result event arrives; supply
+// the harmless EICAR fixture described in docs/DESIGN.md so the captured view
+// shows the real threat/quarantine UI.
+const mockScanResult = {
+  id: "capture-eicar",
+  status: "infected",
+  targets: ["/home/kira/Downloads/eicar.txt"],
+  stdout: "/home/kira/Downloads/eicar.txt: Eicar-Test-Signature FOUND",
+  stderr: "",
+  scanned_files: 1,
+  infected_files: 1,
+  threat_details: [{
+    path: "/home/kira/Downloads/eicar.txt",
+    name: "Eicar-Test-Signature",
+    severity: "malware",
+    category: "test",
+  }],
+};
+
 const browser = await chromium.launch();
 try {
   for (const view of views) {
@@ -24,15 +43,19 @@ try {
     const page = await context.newPage();
     await page.goto(harnessUrl);
     await page.waitForTimeout(700);
-    await page.evaluate((name) => {
+    await page.evaluate(([name, result]) => {
       window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: name, args: {} } }));
-    }, view);
+      if (name === "results") {
+        window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: result }));
+      }
+    }, [view, mockScanResult]);
     await page.waitForTimeout(350);
     await page.screenshot({ path: `${outDir}/app-${view}.png` });
     await context.close();
   }
   if (siteUrl) {
-    const docs = new URL("docs/", siteUrl).toString();
+    const base = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
+    const docs = new URL("docs/", base).toString();
     for (const scheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, colorScheme: scheme });
       const page = await context.newPage();

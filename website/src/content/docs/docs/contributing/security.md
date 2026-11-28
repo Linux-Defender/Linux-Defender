@@ -21,7 +21,7 @@ Linux Defender sanitizes untrusted log text, validates paths before file operati
 
 Flatpak helper operations select host tools from fixed system paths. Metadata checks follow system-provided tool symlinks; executable targets must be regular files, root-owned, owner-executable, and not group- or other-writable. The canonical privileged-helper path has separate, unchanged checks.
 
-Dependency auditing covers the locked Rust crates and the locked desktop packages, and the audit step reports every advisory it finds.
+Dependency auditing covers the locked Rust crates, desktop packages, website packages, and MCP assist packages, and the audit step reports every advisory it finds.
 
 ## Disclosure and safe use
 

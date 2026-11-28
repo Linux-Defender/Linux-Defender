@@ -9,6 +9,7 @@ there is one checker for all packaging instead of a special case.
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -85,8 +86,13 @@ def verify_aur_tarball_hash(failures: list[str]) -> None:
     except urllib.error.HTTPError as exc:
         failures.append(f"AUR tarball URL returned HTTP {exc.code}: {url}")
         return
-    except (urllib.error.URLError, TimeoutError) as exc:  # network unreachable is not drift
-        print(f"note: could not verify AUR tarball hash ({exc}); skipped")
+    except (urllib.error.URLError, TimeoutError) as exc:
+        # Offline local runs may skip, but CI and explicit network checks must
+        # never report success with an unverified pinned source hash.
+        if os.environ.get("CHECK_NETWORK") == "1" or os.environ.get("GITHUB_ACTIONS"):
+            failures.append(f"could not verify AUR tarball hash ({exc})")
+        else:
+            print(f"note: could not verify AUR tarball hash ({exc}); skipped (offline)")
         return
     if digest.hexdigest() != checksum.group(1):
         failures.append("AUR sha256sum does not match the pinned source tarball")

@@ -109,7 +109,8 @@ def main() -> int:
     else:
         current = version.group(1)
         notes.append(f"workspace version {current}")
-        head_note = read_text(RELEASE_NOTES).splitlines()[0] if RELEASE_NOTES.exists() else ""
+        notes_lines = read_text(RELEASE_NOTES).splitlines() if RELEASE_NOTES.exists() else []
+        head_note = notes_lines[0] if notes_lines else ""
         if current not in head_note or "development snapshot" in head_note:
             problems.append(
                 f"RELEASE_NOTES.md still describes {current} as a development snapshot; "

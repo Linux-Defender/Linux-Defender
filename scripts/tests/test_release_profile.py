@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import importlib.util
 import tempfile
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -39,6 +41,51 @@ class ReleaseProfileTests(unittest.TestCase):
         text = (ROOT / "Cargo.toml").read_text(encoding="utf-8").replace("strip = true", "strip = false")
         root = self.fixture(text)
         self.assertTrue(any("strip=false" in f for f in guard.check(root)))
+
+
+class RepoStateGuardTests(unittest.TestCase):
+    def run_guard(self, root: Path) -> subprocess.CompletedProcess[str]:
+        (root / "scripts").mkdir(parents=True, exist_ok=True)
+        (root / "scripts/check-repo-state.py").write_text(
+            (ROOT / "scripts/check-repo-state.py").read_text(encoding="utf-8")
+        )
+        return subprocess.run(
+            [sys.executable, "scripts/check-repo-state.py"], cwd=root,
+            capture_output=True, text=True, check=False,
+        )
+
+    def make_repo(self, root: Path) -> None:
+        subprocess.run(["git", "init", "-b", "main", "-q", str(root)], check=True)
+        (root / "README.md").write_text("test\n")
+        subprocess.run(["git", "-C", str(root), "add", "."], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "init"], check=True,
+        )
+
+    def test_single_release_tag_at_head_is_allowed(self):
+        with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            subprocess.run(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+                 "tag", "-a", "v0.6.0", "-m", "release"], check=True,
+            )
+            result = self.run_guard(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_extra_tag_fails_closed(self):
+        with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            for tag in ("v0.6.0", "v0.6.1"):
+                subprocess.run(
+                    ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+                     "tag", "-a", tag, "-m", "release"], check=True,
+                )
+            result = self.run_guard(root)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("unexpected local tags", result.stderr)
 
 
 if __name__ == "__main__":

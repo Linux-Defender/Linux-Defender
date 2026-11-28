@@ -109,6 +109,10 @@ def check_site(site: Path) -> list[str]:
         public_urls[page] = public_path(site, page)
 
     errors: list[str] = []
+    if not pages:
+        errors.append("built site contains no HTML pages")
+    elif not any(parser.links for parser in pages.values()):
+        errors.append("built site contains no links to validate")
     for page, parser in pages.items():
         label = page.relative_to(site)
         if not parser.has_doctype:

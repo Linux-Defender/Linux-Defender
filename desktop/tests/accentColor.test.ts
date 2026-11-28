@@ -28,7 +28,8 @@ describe("applyAccentColor", () => {
       "--accent-hover": "#7d3894",
       "--accent-fg": "#ffffff",
       "--accent-hover-fg": "#ffffff",
-      "--focus": "#9141ac",
+      // Focus must stay high-contrast regardless of the portal accent.
+      "--focus": "#147535",
     });
   });
 

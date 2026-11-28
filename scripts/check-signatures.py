@@ -34,9 +34,9 @@ def main() -> int:
     except subprocess.TimeoutExpired:
         print("FAIL: clamscan --version timed out", file=sys.stderr)
         return 1
-    if version.returncode == 127 or "not found" in version.stderr.lower():
-        print("SKIP: host ClamAV (clamscan) is not installed")
-        return 0
+    if version.returncode == 127 and "cannot open shared object" in version.stderr.lower():
+        print(f"FAIL: an installed clamscan cannot load its libraries: {version.stderr.strip()}", file=sys.stderr)
+        return 1
     if version.returncode != 0:
         print(f"FAIL: clamscan --version failed: {version.stderr.strip()}", file=sys.stderr)
         return 1
@@ -57,7 +57,14 @@ def main() -> int:
         print(f"FAIL: cannot parse database date {raw_date!r}: {exc}", file=sys.stderr)
         return 1
 
-    max_age = int(os.environ.get("SIGNATURE_MAX_AGE_DAYS", "14"))
+    try:
+        max_age = int(os.environ.get("SIGNATURE_MAX_AGE_DAYS", "14"))
+    except ValueError:
+        print("FAIL: SIGNATURE_MAX_AGE_DAYS must be an integer", file=sys.stderr)
+        return 1
+    if not 1 <= max_age <= 365:
+        print("FAIL: SIGNATURE_MAX_AGE_DAYS must be between 1 and 365", file=sys.stderr)
+        return 1
     print(f"Database: daily {daily}, dated {raw_date.strip()} ({age_days} day(s) old)")
     if daily in {"0", ""} or age_days < 0 or age_days > max_age:
         print(f"FAIL: signature database is missing or older than {max_age} days", file=sys.stderr)
@@ -72,7 +79,11 @@ def main() -> int:
             print("FAIL: EICAR scan timed out", file=sys.stderr)
             return 1
         text = f"{scan.stdout}\n{scan.stderr}".lower()
-        if "eicar" not in text:
+        # A failed scan (missing/unreadable file, broken database) still echoes
+        # the temp path, which contains "eicar". Require ClamAV's real exit
+        # code for a detection AND a detection line, never just the path.
+        detected = scan.returncode == 1 and re.search(r"eicar[^\n]*found", text) is not None
+        if not detected:
             print(f"FAIL: EICAR was not detected (exit {scan.returncode}): {text.strip()}", file=sys.stderr)
             return 1
         print("EICAR: detected by host ClamAV")

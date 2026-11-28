@@ -12,16 +12,30 @@ const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const LOCAL = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 
+const MAX_TOOL_TEXT = 20_000;
+
+function sanitizeToolText(value: string): string {
+  return value
+    .replace(/\x1b\][^\x07]*\x07/g, "")
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
+    .replace(/(api[_-]?key|auth[_-]?key|token)=[^\s&]+/gi, "$1=[REDACTED]")
+    .slice(0, MAX_TOOL_TEXT);
+}
+
 async function command(file: string, args: string[] = []): Promise<{ code: number; out: string; err: string }> {
   try {
-    const { stdout, stderr } = await runFile(file, args, { cwd: ROOT, maxBuffer: 4 * 1024 * 1024 });
-    return { code: 0, out: stdout, err: stderr };
+    const { stdout, stderr } = await runFile(file, args, {
+      cwd: ROOT,
+      maxBuffer: 4 * 1024 * 1024,
+      timeout: 30_000,
+    });
+    return { code: 0, out: sanitizeToolText(stdout), err: sanitizeToolText(stderr) };
   } catch (error) {
-    const failure = error as { code?: number; stdout?: string; stderr?: string; message?: string };
+    const failure = error as { code?: number | string; stdout?: string; stderr?: string; message?: string };
     return {
-      code: failure.code ?? 1,
-      out: failure.stdout ?? "",
-      err: failure.stderr ?? failure.message ?? "command failed",
+      code: typeof failure.code === "number" ? failure.code : -1,
+      out: sanitizeToolText(failure.stdout ?? ""),
+      err: sanitizeToolText(failure.stderr ?? failure.message ?? "command failed"),
     };
   }
 }
@@ -46,6 +60,7 @@ server.registerTool(
     title: "Linux Defender repository status",
     description: "Read-only HEAD, sync, and working-tree state for the Linux Defender checkout.",
     inputSchema: z.object({}),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async () => {
@@ -71,6 +86,7 @@ server.registerTool(
     inputSchema: z.object({
       locale: z.enum(["de", "es", "fr", "hu", "it", "nb", "pt_BR", "vi", "zh_CN"]),
     }),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async ({ locale }) => {
@@ -93,6 +109,7 @@ server.registerTool(
       locale: z.enum(["de", "es", "fr", "hu", "it", "nb", "pt_BR", "vi", "zh_CN"]),
       msgid: z.string().min(1).max(2000),
     }),
+    outputSchema: z.object({}).passthrough(),
     annotations: { ...READ, openWorldHint: false },
   },
   async ({ locale, msgid }) => {
@@ -135,6 +152,7 @@ server.registerTool(
     inputSchema: z.object({
       output: z.string().regex(/^\/tmp\/opencode\/[A-Za-z0-9._-]+\.png$/, "must be a PNG directly under /tmp/opencode/").optional(),
     }),
+    outputSchema: z.object({}).passthrough(),
     annotations: LOCAL,
   },
   async ({ output }) => {
@@ -153,12 +171,13 @@ server.registerTool(
     title: "Probe Sway/waybar tray readiness",
     description: "Read-only check for sway, waybar, grim, and a running Linux Defender process.",
     inputSchema: z.object({}),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async () => {
     const checks: Record<string, boolean> = {};
     for (const tool of ["sway", "waybar", "grim"]) {
-      checks[tool] = (await command("sh", ["-c", `command -v ${tool}`])).code === 0;
+      checks[tool] = (await command("which", [tool])).code === 0;
     }
     checks["linux-defender-running"] = (await command("pgrep", ["-x", "linux-defender"])).code === 0;
     checks["sni-implementation"] = (await readRepoFile("desktop/src-tauri/src/tray.rs")).includes("ksni");
@@ -175,6 +194,7 @@ server.registerTool(
     title: "Probe privileged helper trust state",
     description: "Read-only check of the canonical helper path, PolicyKit policy, and root-owned executable bit. Never invokes pkexec.",
     inputSchema: z.object({}),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async () => {
@@ -206,6 +226,7 @@ server.registerTool(
       service: z.enum(["virustotal", "urlscan"]),
       target: z.string().min(1).max(2000).describe("File hash, URL, or path that would be submitted."),
     }),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async ({ service, target }) => {
@@ -236,6 +257,7 @@ server.registerTool(
     title: "Cross-layer support parity",
     description: "Read-only report from scripts/check-support-parity.py: verifies that behavioral support remains symmetric across VirusTotal, urlscan, urlhaus, frontend validators, scheduler, quarantine, capabilities, and untrusted-input sanitization.",
     inputSchema: z.object({}),
+    outputSchema: z.object({}).passthrough(),
     annotations: READ,
   },
   async () => {
@@ -252,18 +274,18 @@ server.registerTool(
 server.registerTool(
   "ld_deep_audit",
   {
-    title: "Deep audit (writes only a temp report outside the repo)",
-    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Writes only a temp report outside the repo; never edits repo files, commits, or pushes.",
+    title: "Deep audit (static, read-only)",
+    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick --no-report: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Performs read-only external HTTP checks; streams results only, writes no files, never edits repo files, commits, or pushes.",
     inputSchema: z.object({}),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    outputSchema: z.object({}).passthrough(),
+    annotations: { ...READ, openWorldHint: true },
   },
   async () => {
-    const audit = await command("bash", ["scripts/deep-audit.sh", "--quick"]);
+    const audit = await command("bash", ["scripts/deep-audit.sh", "--quick", "--no-report"]);
     const output = `${audit.out}\n${audit.err}`.trim();
-    const report = `${process.env.TMPDIR || "/tmp/opencode"}/linux-defender-deep-audit.md`;
     return {
       content: [{ type: "text" as const, text: output.slice(0, 12000) }],
-      structuredContent: { ok: audit.code === 0, output: output.slice(0, 12000), report },
+      structuredContent: { ok: audit.code === 0, output: output.slice(0, 12000), report: "/dev/null" },
     };
   },
 );
