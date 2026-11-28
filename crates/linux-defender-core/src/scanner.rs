@@ -563,19 +563,18 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
         select_backend(ctx, &configured)
     };
 
-    if !yara_rules_directory_configured(ctx) && selected_backend == "clamscan" {
+    if !yara_rules_directory_configured(ctx)
+        && selected_backend == "clamscan"
+        && database_directory.is_some()
+    {
         // One built-in, EICAR-only rule is active by default for standalone
-        // scans, never without the host signature database.
+        // scans. It is never applied without the host signature database;
+        // user-configured YARA folders are already refused above in that case.
         let default_rule = provision_default_yara(ctx);
         for path in default_rule {
             if !exclusions.yara_rules.contains(&path) {
                 exclusions.yara_rules.push(path);
             }
-        }
-        if !exclusions.yara_rules.is_empty() && database_directory.is_none() {
-            return Err(
-                "Local YARA rules require a readable ClamAV signature database directory; refusing a YARA-only scan".to_owned()
-            );
         }
     }
     let mut results = Vec::with_capacity(request.paths.len());

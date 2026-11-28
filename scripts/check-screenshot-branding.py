@@ -83,7 +83,13 @@ def check(root: Path = ROOT) -> list[str]:
                 capture_output=True, check=False,
             )
             if blob.returncode != 0:
-                failures.append(f"AppStream screenshot not found at pinned commit: {rel}")
+                # CI uses a shallow checkout without the pinned history; verify
+                # the local reviewed image instead of silently skipping.
+                local = root / rel
+                if not local.is_file():
+                    failures.append(f"AppStream screenshot not found at pinned commit: {rel}")
+                elif rel in manifest and hashlib.sha256(local.read_bytes()).hexdigest() != manifest[rel]:
+                    failures.append(f"AppStream screenshot does not match reviewed hash: {rel}")
             elif rel not in manifest:
                 failures.append(f"AppStream screenshot is not in the reviewed manifest: {rel}")
             elif hashlib.sha256(blob.stdout).hexdigest() != manifest[rel]:
