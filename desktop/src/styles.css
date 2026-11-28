@@ -2639,3 +2639,6 @@ pre.notice {
   margin-top: 6px;
 }
 .combined-results > span { min-width: 0; overflow-wrap: anywhere; }
+
+.url-service-account { margin-bottom: 12px; }
+.url-service-account + .url-service-account { border-top: 1px solid var(--border); padding-top: 12px; }

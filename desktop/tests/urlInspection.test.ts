@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
-  activeProviders, combinedMessageId, combinedVerdict,
+  activeProviders, combinedVerdict,
   type UrlscanSubmission, type VirusTotalSubmission,
 } from "../src/urlInspection";
 
@@ -43,9 +43,5 @@ describe("combined URL inspection", () => {
     expect(combinedVerdict(null, vt("clean"), ["virustotal"])).toBe("clean");
   });
 
-  test("messages are static translation ids", () => {
-    expect(combinedMessageId("clean")).toContain("urlscan");
-    expect(combinedMessageId("partial")).toContain("not checked successfully");
-    expect(combinedMessageId("detected")).toContain("suspicious");
-  });
+
 });

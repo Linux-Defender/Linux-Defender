@@ -47,20 +47,10 @@ export function combinedVerdict(
   if (!virustotal) return urlscan ? "partial" : "unavailable";
   if (virustotal.status === "detected") return "detected";
   if (virustotal.status === "pending") return "pending";
-  if (virustotal.status === "error" || virustotal.status === "rate_limited") return "partial";
+  if (virustotal.status !== "clean") return "partial";
   // A clean VirusTotal verdict is downgraded when the other active service
   // failed to answer, so two-service mode never overclaims completeness.
   if (providers.includes("urlscan") && !urlscan) return "partial";
   return "clean";
 }
 
-/** Static message IDs; the caller wraps them with _() and interpolates values. */
-export function combinedMessageId(verdict: CombinedVerdict): string {
-  switch (verdict) {
-    case "detected": return "A service reported a suspicious URL; review both reports.";
-    case "pending": return "The URL analysis is still processing; this is not a clean verdict.";
-    case "partial": return "The URL was not checked successfully by every selected service; review the available report.";
-    case "unavailable": return "No URL inspection service returned a result.";
-    default: return "VirusTotal reported no detections; the urlscan result is available for review.";
-  }
-}

@@ -4,7 +4,7 @@ import { isOpaqueApiToken, isPublicHttpUrl, notify, openExternal, request } from
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { Modal } from "../Modal";
-import { activeProviders, combinedMessageId, combinedVerdict, type InspectionMode, type UrlProvider, type UrlscanSubmission, type VirusTotalSubmission } from "../urlInspection";
+import { activeProviders, combinedVerdict, type InspectionMode, type UrlProvider, type UrlscanSubmission, type VirusTotalSubmission } from "../urlInspection";
 
 type Visibility = "private" | "unlisted" | "public";
 type Provider = InspectionMode;
@@ -30,6 +30,27 @@ const VISIBILITIES: Array<{ id: Visibility; label: () => string }> = [
   { id: "unlisted", label: () => _("Unlisted — visible to urlscan Pro researchers") },
   { id: "public", label: () => _("Public — visible in urlscan search") },
 ];
+
+function combinedMessage(verdict: "clean" | "detected" | "pending" | "partial" | "unavailable"): string {
+  if (verdict === "detected") return _("A service reported a suspicious URL; review both reports.");
+  if (verdict === "pending") return _("The URL analysis is still processing; this is not a clean verdict.");
+  if (verdict === "partial") return _("The URL was not checked successfully by every selected service; review the available report.");
+  if (verdict === "unavailable") return _("No URL inspection service returned a result.");
+  return _("VirusTotal reported no detections; the urlscan result is available for review.");
+}
+
+function virusTotalStatusLabel(status: string): string {
+  if (status === "clean") return _("clean");
+  if (status === "detected") return _("detected");
+  if (status === "pending") return _("pending");
+  if (status === "rate_limited") return _("rate limited");
+  if (status === "error") return _("error");
+  return _("unknown");
+}
+
+function isVirusTotalKey(key: string): boolean {
+  return /^[a-fA-F0-9]{64}$/.test(key);
+}
 
 function keyStatusLabel(status: KeyStatus | null): string {
   if (status?.present) {
@@ -57,6 +78,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
   const [virusTotalResult, setVirusTotalResult] = useState<VirusTotalSubmission | null>(null);
   const [noKeyActions, setNoKeyActions] = useState<Record<UrlProvider, string>>({ urlscan: "none", virustotal: "none" });
   const [error, setError] = useState<string | null>(null);
+  const clearResults = (): void => { setUrlscanResult(null); setVirusTotalResult(null); setError(null); };
 
   const refreshKeys = useCallback(async () => {
     const [urlscan, virusTotal, settings] = await Promise.allSettled([
@@ -91,6 +113,10 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     }
     if (service === "urlscan" && !isOpaqueApiToken(key)) {
       notify(_("The urlscan API key must be at least 16 characters and contain no spaces."), "error");
+      return;
+    }
+    if (service === "virustotal" && !isVirusTotalKey(key)) {
+      notify(_("The VirusTotal API key must be exactly 64 hexadecimal characters."), "error");
       return;
     }
     setBusy(true);
@@ -173,15 +199,17 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       ? _("Unlisted scans are not in public search, but vetted urlscan Pro researchers can see them.")
       : _("Public scans are visible in urlscan search and may expose the submitted URL to others.");
   const accountProvider: UrlProvider = provider === "urlscan" ? "urlscan" : "virustotal";
-  const currentStatus = accountProvider === "urlscan" ? urlscanStatus : virusTotalStatus;
-  const hasKey = currentStatus?.present === true;
+  let currentStatus = accountProvider === "urlscan" ? urlscanStatus : virusTotalStatus;
 
   const review = (): void => {
     setError(null);
-    if (hasKey) {
+    const targets = activeProviders(provider);
+    if (targets.every((service) => (service === "urlscan" ? urlscanStatus : virusTotalStatus)?.present === true)) {
       setConfirm(true);
       return;
     }
+    const missing = targets.find((service) => (service === "urlscan" ? urlscanStatus : virusTotalStatus)?.present !== true);
+    currentStatus = missing === "urlscan" ? urlscanStatus : virusTotalStatus;
     if (currentStatus?.status !== "not_configured") {
       setError(provider === "urlscan"
         ? _("Enter your urlscan API key before submitting a URL.")
@@ -211,20 +239,28 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
   return <div className="settings-preferences urlscan-page">
     <h2>{_("Website URL inspection")}</h2>
     <div className="segmented-control" role="group" aria-label={_("URL scan service")}>
-      <button type="button" aria-pressed={provider === "both"} onClick={() => { setProvider("both"); setError(null); }}>{_("Both services")}</button>
-      <button type="button" aria-pressed={provider === "urlscan"} onClick={() => { setProvider("urlscan"); setError(null); }}>{_("urlscan.io")}</button>
-      <button type="button" aria-pressed={provider === "virustotal"} onClick={() => { setProvider("virustotal"); setError(null); }}>{_("VirusTotal")}</button>
+      <button type="button" aria-pressed={provider === "both"} onClick={() => { setProvider("both"); clearResults(); }}>{_("Both services")}</button>
+      <button type="button" aria-pressed={provider === "urlscan"} onClick={() => { setProvider("urlscan"); clearResults(); }}>{_("urlscan.io")}</button>
+      <button type="button" aria-pressed={provider === "virustotal"} onClick={() => { setProvider("virustotal"); clearResults(); }}>{_("VirusTotal")}</button>
     </div>
 
     <section className="preference-section form-section">
-      <h3 className="section-heading">{provider === "urlscan" ? _("urlscan.io account") : _("VirusTotal account")}</h3>
+      <h3 className="section-heading">{provider === "both" ? _("Both service accounts") : provider === "urlscan" ? _("urlscan.io account") : _("VirusTotal account")}</h3>
       <p>{_("API keys are stored in the operating system keyring when available and are never sent to the interface.")}</p>
-      <div className="preference-row setting-row"><span className="row-copy"><strong>{_("Key status")}</strong><small>{keyStatusLabel(currentStatus)}</small></span><button className="button" type="button" onClick={() => void refreshKeys()}>{_("Refresh")}</button></div>
-      {!hasKey && <label className="field"><span>{_("Personal API key")}</span><input type="password" autoComplete="off" spellCheck={false} value={provider === "urlscan" ? urlscanKey : virusTotalKey} onChange={(event) => provider === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={provider === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
-      <div className="button-row">
-        {!hasKey ? <button className="button primary" type="button" disabled={busy || !(provider === "urlscan" ? urlscanKey.trim() : virusTotalKey.trim())} onClick={() => void saveKey(accountProvider)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} onClick={() => void deleteKey(accountProvider)}>{_("Delete key")}</button>}
-        <button className="button" type="button" onClick={() => void openExternal(provider === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
-      </div>
+      {activeProviders(provider).map((service) => {
+        const status = service === "urlscan" ? urlscanStatus : virusTotalStatus;
+        const key = service === "urlscan" ? urlscanKey : virusTotalKey;
+        const present = status?.present === true;
+        return <div className="url-service-account" key={service}>
+          <div className="preference-row setting-row"><span className="row-copy"><strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong><small>{keyStatusLabel(status)}</small></span></div>
+          {!present && <label className="field"><span>{_("Personal API key")}</span><input type="password" autoComplete="off" spellCheck={false} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
+          <div className="button-row">
+            {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
+            <button className="button" type="button" onClick={() => void openExternal(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
+          </div>
+        </div>;
+      })}
+      <div className="button-row"><button className="button" type="button" onClick={() => void refreshKeys()}>{_("Refresh key status")}</button></div>
     </section>
 
     <section className="preference-section form-section">
@@ -232,21 +268,21 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       <p>{provider === "urlscan"
         ? _("urlscan visits the website in a remote browser and records its page activity. This is not a local file scan or an antivirus verdict.")
         : _("VirusTotal checks the URL with multiple security engines and blocklists. This is a remote reputation analysis, not a local file scan.")}</p>
-      <label className="field"><span>{_("Website URL")}</span><input type="url" autoComplete="url" spellCheck={false} value={url} onChange={(event) => setUrl(event.currentTarget.value)} placeholder="https://example.org/" /></label>
-      {activeProviders(provider).includes("urlscan") && <><label className="field"><span>{_("Result visibility")}</span><select value={visibility} onChange={(event) => setVisibility(event.currentTarget.value as Visibility)}>{VISIBILITIES.map((option) => <option value={option.id} key={option.id}>{option.label()}</option>)}</select></label><p className="muted">{visibilityDescription}</p></>}
+      <label className="field"><span>{_("Website URL")}</span><input type="url" autoComplete="url" spellCheck={false} value={url} onChange={(event) => { setUrl(event.currentTarget.value); clearResults(); }} placeholder="https://example.org/" /></label>
+      {activeProviders(provider).includes("urlscan") && <><label className="field"><span>{_("Result visibility")}</span><select value={visibility} onChange={(event) => { setVisibility(event.currentTarget.value as Visibility); clearResults(); }}>{VISIBILITIES.map((option) => <option value={option.id} key={option.id}>{option.label()}</option>)}</select></label><p className="muted">{visibilityDescription}</p></>}
       <div className="privacy-notice notice warning" role="note"><Icon name="warning" /><span>{activeProviders(provider).map((service) => service === "urlscan"
         ? _("urlscan receives the complete URL, including its query string, and visits it. Never submit login links, session tokens, private/internal URLs, or confidential information.")
         : _("VirusTotal adds submitted and queried URLs to its dataset, where they may be shared with its community and security partners. Never submit login links, session tokens, private/internal URLs, or confidential information.")).join(" ")}</span></div>
       {error ? <p className="notice error" role="alert">{error}</p> : null}
       {provider === "both" && (urlscanResult || virusTotalResult) ? <div className={`notice ${combinedVerdict(urlscanResult, virusTotalResult, activeProviders(provider)) === "detected" ? "warning" : combinedVerdict(urlscanResult, virusTotalResult, activeProviders(provider)) === "clean" ? "success" : "warning"}`} role="status">
-        <div><strong>{_("Combined assessment")}</strong><p>{_(combinedMessageId(combinedVerdict(urlscanResult, virusTotalResult, activeProviders(provider))))}</p></div>
+        <div><strong>{_("Combined assessment")}</strong><p>{combinedMessage(combinedVerdict(urlscanResult, virusTotalResult, activeProviders(provider)))}</p></div>
         <div className="combined-results">
           <span>{urlscanResult ? _("urlscan.io: result available") : _("urlscan.io: no result")}</span>
-          <span>{virusTotalResult ? _("VirusTotal: {status}", { status: virusTotalResult.status }) : _("VirusTotal: no result")}</span>
+          <span>{virusTotalResult ? _("VirusTotal: {status}", { status: virusTotalStatusLabel(virusTotalResult.status) }) : _("VirusTotal: no result")}</span>
         </div>
       </div> : null}
       {(provider === "urlscan" || provider === "both") && urlscanResult ? <div className="notice success" role="status"><div><strong>{_("Submission accepted")}</strong><p>{_("Visibility: {visibility}", { visibility: VISIBILITIES.find((item) => item.id === urlscanResult.visibility)?.label() ?? _("Unknown") })}</p></div><button className="button" type="button" onClick={() => void openExternal(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
-      {(provider === "virustotal" || provider === "both") && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : "success"}`} role="status"><div><strong>{virusTotalResult.status === "detected" ? _("VirusTotal reported detections") : virusTotalResult.status === "clean" ? _("Analysis complete — no detections reported") : virusTotalResult.status === "pending" ? _("Analysis is still processing") : virusTotalResult.status === "rate_limited" ? _("VirusTotal rate limit reached") : _("VirusTotal analysis failed")}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => void openExternal(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
+      {(provider === "virustotal" || provider === "both") && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : virusTotalResult.status === "pending" ? "warning" : "success"}`} role="status"><div><strong>{virusTotalResult.status === "detected" ? _("VirusTotal reported detections") : virusTotalResult.status === "clean" ? _("Analysis complete — no detections reported") : virusTotalResult.status === "pending" ? _("Analysis is still processing") : virusTotalResult.status === "rate_limited" ? _("VirusTotal rate limit reached") : _("VirusTotal analysis failed")}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => void openExternal(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
       <div className="button-row"><button className="button primary" type="button" disabled={busy || !isPublicHttpUrl(url)} onClick={review}>{busy ? _("Submitting…") : _("Review submission")}</button></div>
     </section>
     {confirm ? <Modal title={provider === "both" ? _("Confirm submission to both services") : provider === "urlscan" ? _("Confirm urlscan submission") : _("Confirm VirusTotal URL submission")} busy={busy} onClose={() => { if (!busy) setConfirm(false); }}>
