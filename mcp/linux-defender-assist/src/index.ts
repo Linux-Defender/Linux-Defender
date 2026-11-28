@@ -22,20 +22,27 @@ function sanitizeToolText(value: string): string {
     .slice(0, MAX_TOOL_TEXT);
 }
 
-async function command(file: string, args: string[] = []): Promise<{ code: number; out: string; err: string }> {
+async function command(
+  file: string,
+  args: string[] = [],
+  timeoutMs = 30_000,
+): Promise<{ code: number; out: string; err: string; timedOut: boolean }> {
   try {
     const { stdout, stderr } = await runFile(file, args, {
       cwd: ROOT,
       maxBuffer: 4 * 1024 * 1024,
-      timeout: 30_000,
+      timeout: timeoutMs,
     });
-    return { code: 0, out: sanitizeToolText(stdout), err: sanitizeToolText(stderr) };
+    return { code: 0, out: sanitizeToolText(stdout), err: sanitizeToolText(stderr), timedOut: false };
   } catch (error) {
-    const failure = error as { code?: number | string; stdout?: string; stderr?: string; message?: string };
+    const failure = error as {
+      code?: number | string; stdout?: string; stderr?: string; message?: string; killed?: boolean;
+    };
     return {
       code: typeof failure.code === "number" ? failure.code : -1,
       out: sanitizeToolText(failure.stdout ?? ""),
-      err: sanitizeToolText(failure.stderr ?? failure.message ?? "command failed"),
+      err: sanitizeToolText(failure.stderr || failure.message || `${file} failed`),
+      timedOut: failure.killed === true,
     };
   }
 }
@@ -110,7 +117,7 @@ server.registerTool(
       msgid: z.string().min(1).max(2000),
     }),
     outputSchema: z.object({}).passthrough(),
-    annotations: { ...READ, openWorldHint: false },
+    annotations: { ...READ, openWorldHint: true },
   },
   async ({ locale, msgid }) => {
     const names: Record<string, string> = {
@@ -275,17 +282,22 @@ server.registerTool(
   "ld_deep_audit",
   {
     title: "Deep audit (static, read-only)",
-    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick --no-report: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Performs read-only external HTTP checks; streams results only, writes no files, never edits repo files, commits, or pushes.",
+    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick --no-report: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Performs read-only external HTTP checks; results are buffered and truncated for display. Never edits repo files, commits, or pushes.",
     inputSchema: z.object({}),
     outputSchema: z.object({}).passthrough(),
     annotations: { ...READ, openWorldHint: true },
   },
   async () => {
-    const audit = await command("bash", ["scripts/deep-audit.sh", "--quick", "--no-report"]);
+    const audit = await command("bash", ["scripts/deep-audit.sh", "--quick", "--no-report"], 600_000);
     const output = `${audit.out}\n${audit.err}`.trim();
     return {
       content: [{ type: "text" as const, text: output.slice(0, 12000) }],
-      structuredContent: { ok: audit.code === 0, output: output.slice(0, 12000), report: "/dev/null" },
+      structuredContent: {
+        ok: audit.code === 0,
+        output: output.slice(0, 12000),
+        timedOut: audit.timedOut,
+        report: null,
+      },
     };
   },
 );

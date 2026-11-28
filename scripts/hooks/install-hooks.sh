@@ -22,12 +22,12 @@ fi
 printf "${BLUE}Installing git hooks...${NC}\n"
 mkdir -p "$GIT_HOOKS_DIR"
 
-if [ -f "$GIT_HOOKS_DIR/pre-commit" ]; then
+if [ -f "$GIT_HOOKS_DIR/pre-commit" ] && [ ! -L "$GIT_HOOKS_DIR/pre-commit" ]; then
     printf "  Backing up existing pre-commit hook...\n"
     mv "$GIT_HOOKS_DIR/pre-commit" "$GIT_HOOKS_DIR/pre-commit.backup"
 fi
 
-if [ -f "$GIT_HOOKS_DIR/pre-push" ]; then
+if [ -f "$GIT_HOOKS_DIR/pre-push" ] && [ ! -L "$GIT_HOOKS_DIR/pre-push" ]; then
     printf "  Backing up existing pre-push hook...\n"
     mv "$GIT_HOOKS_DIR/pre-push" "$GIT_HOOKS_DIR/pre-push.backup"
 fi

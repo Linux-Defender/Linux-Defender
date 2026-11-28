@@ -93,6 +93,12 @@ function parseRescanReport(value: unknown): RescanReport | null {
   return { results, detected, clean, errors };
 }
 
+function rescanStatusKind(status: string): string {
+  if (status === "clean") return "success";
+  if (status === "detected" || status === "integrity_failed") return "error";
+  return "warning";
+}
+
 function rescanLabel(status: string): string {
   switch (status) {
     case "detected":
@@ -360,7 +366,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       <label className="search-field">{_("Search by threat name or path")}<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={_("Search by threat name or path…")} /></label>
       {loading ? <p className="muted">{_("Loading quarantine entries…")}</p> : !data ? <p className="empty-state">{_("Unable to load quarantine entries.")}</p> : data.entryCount === 0 ? <p className="empty-state">{_("No Quarantined Files. Detected threats will be isolated here for review.")}</p> : appliedSearch && data.matchedCount === 0 ? <p className="empty-state">{_("No matching entries. Try a different search term.")}</p> : data.entries.length === 0 ? <p className="empty-state">{_("No entries on this page.")}</p> : <div className="grouped-list quarantine-list" role="list">{data.entries.map((entry) => <article className="group-row quarantine-entry" role="listitem" key={entry.id}>
         <div className="quarantine-entry-content row-copy">
-          <header><h3 className="row-title">{entry.threatName || _("Unknown Threat")}</h3><span className="status-badge warning">{_("Quarantined")}</span>{rescan[entry.id] && <span className={`status-badge ${rescan[entry.id].status === "detected" ? "error" : "warning"}`} title={rescan[entry.id].detail || undefined}>{rescanLabel(rescan[entry.id].status)}</span>}</header>
+          <header><h3 className="row-title">{entry.threatName || _("Unknown Threat")}</h3><span className="status-badge warning">{_("Quarantined")}</span>{rescan[entry.id] && <span className={`status-badge ${rescanStatusKind(rescan[entry.id].status)}`} title={rescan[entry.id].detail || undefined}>{rescanLabel(rescan[entry.id].status)}</span>}</header>
           <p className="path-value">{_("Path")}: {entry.originalPath}</p>
           <dl className="metadata"><div><dt>{_("Quarantined")}</dt><dd>{formatDate(entry.detectionDate)}</dd></div><div><dt>{_("Size")}</dt><dd>{formatFileSize(entry.fileSize)}</dd></div></dl>
         </div>

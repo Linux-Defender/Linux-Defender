@@ -3,10 +3,15 @@
 # Usage: ./rpm/build-privileged-helper-rpm.sh [OUTPUT_DIR]
 
 set -euo pipefail
+
 umask 022
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# Reproducible archives: use the packed commit's timestamp unless the caller
+# supplies one explicitly.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "${PROJECT_ROOT:-.}" log -1 --format=%ct 2>/dev/null || echo 0)}"
 RPMBUILD_TOPDIR=""
 SOURCES_DIR=""
 

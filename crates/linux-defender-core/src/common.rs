@@ -661,23 +661,48 @@ pub fn path_from_wire(wire: &str) -> AppResult<PathBuf> {
 /// (notably carriage returns used for in-place progress) untouched. Redaction
 /// must run after this step so a key cannot be reassembled by stripping escapes.
 pub fn strip_escape_sequences(input: &str) -> String {
+    let chars: Vec<char> = input.chars().collect();
     let mut output = String::with_capacity(input.len());
-    let mut chars = input.chars().peekable();
-    while let Some(character) = chars.next() {
-        if character == '\u{1b}' {
-            if matches!(chars.peek(), Some('[')) {
-                chars.next();
-                for next in chars.by_ref() {
-                    if next.is_ascii_alphabetic() {
+    let mut index = 0;
+    while index < chars.len() {
+        if chars[index] != '\u{1b}' || index + 1 >= chars.len() {
+            output.push(chars[index]);
+            index += 1;
+            continue;
+        }
+        match chars[index + 1] {
+            // CSI: parameter bytes 0x30-0x3F, intermediates 0x20-0x2F,
+            // then exactly one final byte 0x40-0x7E. '~' is a valid final.
+            '[' => {
+                index += 2;
+                while index < chars.len() {
+                    let value = chars[index] as u32;
+                    index += 1;
+                    if (0x40..=0x7e).contains(&value) {
                         break;
                     }
                 }
-            } else {
-                chars.next();
             }
-            continue;
+            // OSC: consume through BEL or ST (ESC \), never leak the title.
+            ']' => {
+                index += 2;
+                while index < chars.len() {
+                    if chars[index] == '\u{7}' {
+                        index += 1;
+                        break;
+                    }
+                    if chars[index] == '\u{1b}'
+                        && index + 1 < chars.len()
+                        && chars[index + 1] == '\\'
+                    {
+                        index += 2;
+                        break;
+                    }
+                    index += 1;
+                }
+            }
+            _ => index += 2,
         }
-        output.push(character);
     }
     output
 }
@@ -733,6 +758,19 @@ pub fn now_iso() -> String {
 mod tests {
     use super::*;
     use std::sync::atomic::Ordering;
+
+    #[test]
+    fn escape_stripping_consumes_csi_and_osc_sequences_exactly() {
+        assert_eq!(
+            strip_escape_sequences("\x1b]0;evil-title\x07hello"),
+            "hello"
+        );
+        assert_eq!(strip_escape_sequences("\x1b[1~hello"), "hello");
+        assert_eq!(
+            strip_escape_sequences("progress\rline\x1b[2Kdone"),
+            "progress\rlinedone"
+        );
+    }
 
     #[test]
     fn flatpak_style_xdg_legacy_directories_are_migrated() {

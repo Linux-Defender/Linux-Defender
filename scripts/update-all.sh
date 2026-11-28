@@ -17,14 +17,16 @@ cd "$PROJECT_ROOT"
 
 export LC_ALL=C
 
-echo "== Gettext template and catalogs =="
-./scripts/update-pot.sh
-python3 scripts/merge-catalogs.py
-python3 scripts/generate-translation-review.py
-rm -f po/*.po~ po/*.pot~
+if [ "${1:-}" != "--check" ]; then
+    echo "== Gettext template and catalogs =="
+    ./scripts/update-pot.sh
+    python3 scripts/merge-catalogs.py
+    python3 scripts/generate-translation-review.py
+    rm -f po/*.po~ po/*.pot~
 
-echo "== Documentation map =="
-python3 scripts/generate-doc-map.py
+    echo "== Documentation map =="
+    python3 scripts/generate-doc-map.py
+fi
 
 if [ "${1:-}" = "--check" ]; then
     echo "== Verification only =="
@@ -39,11 +41,14 @@ fi
 if [ "${1:-}" = "--full" ]; then
     echo "== Locked packaging sources (network/SDK required) =="
     bash scripts/generate-flatpak-sources.sh
-    bash scripts/refresh-dependabot-sources.sh
+    bash scripts/refresh-dependabot-sources.sh "$PROJECT_ROOT"
 elif [ $# -gt 0 ]; then
     printf 'usage: %s [--full]\n' "$0" >&2
     exit 2
 fi
+
+echo "== Informational host report =="
+bash scripts/check-clamav-host.sh || true
 
 echo "== Verification =="
 bash scripts/check-all.sh

@@ -562,6 +562,8 @@ export default function ConfigPreferences({ section }: { section: string }) {
   };
 
   const backendSequence = useRef(0);
+  const confirmedBackend = useRef(backend);
+  useEffect(() => { confirmedBackend.current = backend; }, [backend]);
   const saveBackend = useCallback(async (next: ScannerStatus["configured_backend"]) => {
     const sequence = ++backendSequence.current;
     setBackend(next);
@@ -573,7 +575,7 @@ export default function ConfigPreferences({ section }: { section: string }) {
     } catch (error) {
       // A newer save may have committed while this one failed; never roll it back.
       if (sequence !== backendSequence.current) return;
-      setBackend(backend);
+      setBackend(confirmedBackend.current);
       notify(String(error), "error");
     }
   }, [backend, refreshScanner]);

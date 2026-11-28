@@ -23,7 +23,7 @@ class Fleet2FixTests(unittest.TestCase):
         self.assertIn('"Malformed response: missing analysis stats" =>', vt)
         self.assertIn('tr(ctx, "Malformed response: missing analysis stats")', vt)
         scheduler = read("crates/linux-defender-core/src/scheduler.rs")
-        self.assertIn("detect_backend() != SchedulerBackend::Cron", scheduler)
+        self.assertIn("disable_cron_if_available()", scheduler)
         self.assertIn("is_scheduled_scan_command(line)", scheduler)
 
     def test_core_hardening(self) -> None:

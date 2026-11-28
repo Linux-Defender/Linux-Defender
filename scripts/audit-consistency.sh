@@ -51,7 +51,7 @@ if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${SKIP_GIT_SYNC:-}" ]; then
     echo "skipping self-CI check (CI or pre-push; workflows cannot have run yet)"
 elif command -v gh >/dev/null 2>&1; then
     set +e
-    CI_JSON=$(gh run list --commit "$LOCAL" --limit 20 --json conclusion,status 2>&1)
+    CI_JSON=$(gh run list --commit "$LOCAL" --limit 20 --json conclusion,status,name 2>&1)
     CI_RC=$?
     set -e
     [ "$CI_RC" -eq 0 ] || fail "could not query GitHub Actions status: $CI_JSON"

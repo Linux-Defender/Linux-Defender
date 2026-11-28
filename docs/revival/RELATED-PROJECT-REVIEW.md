@@ -2,7 +2,7 @@
 
 Review snapshot: 2026-11-11. Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit.
 
-The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see “Current upstream recheck” below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release and has no signed Linux Defender packages. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
+The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release and has no signed Linux Defender packages. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
 Lenspect's issues, all 25 PRs, remaining VirusTotal parity gaps, license boundary, and parity-maintenance rule are recorded in [LENSPECT-REVIEW.md](LENSPECT-REVIEW.md). The dated, request-by-request coverage ledger for the revival chat is [CHAT-AND-PROJECT-AUDIT.md](CHAT-AND-PROJECT-AUDIT.md).
 
@@ -482,9 +482,9 @@ The 23-agent read-only fleet found no new upstream behavior to port (all ten
 pinned heads match; ClamUI has zero open PRs). The following local residuals
 were reviewed and deliberately deferred with reasons; none is a regression:
 
-- **Non-UTF-8 clamscan argv** (`scanner.rs:1227`): the daemon backend already
-  preserves raw bytes; changing the clamscan backend to `OsString` plumbing
-  touches command execution end-to-end and needs dedicated byte-level tests.
+- **Non-UTF-8 clamscan argv** — resolved (ledger row 133): both backends now
+  build `OsString` arguments and use `host_command_os`, so raw file-name bytes
+  survive end to end.
 - **VirusTotal in-flight cancellation** (`virustotal.rs:507-569`): requires a
   transport API change to abort a blocking read; polling, folder loops and
   sleeps already honor cancellation.
@@ -509,6 +509,13 @@ were reviewed and deliberately deferred with reasons; none is a regression:
 - **Imported-skill payload wording**: `.agents/skills` payloads are hash-locked;
   changing a line requires a reviewed upstream diff and both hashes in
   `skills-lock.json`, not an incidental edit.
+
+## Packaging reproducibility residual (2026-11-28)
+
+`snap/snapcraft.yaml` still installs the floating `stable` Rust toolchain; DEB,
+RPM and AppImage now derive `SOURCE_DATE_EPOCH` and the Debian builders verify
+ELF architecture, but snap reproducibility depends on the externally fixed CI
+baseline. Deferred until a pinned toolchain matching that baseline is chosen.
 
 ## ClamUI issue #375 (2026-11-28 review)
 

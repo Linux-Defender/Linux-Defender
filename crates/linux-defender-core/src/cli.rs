@@ -253,16 +253,55 @@ fn print_root_help(ctx: Option<&Context>) {
 
 fn command_summaries() -> [(&'static str, &'static str); 7] {
     [
-        ("scan", tr!("Scan files or directories for threats")),
-        ("quarantine", tr!("Manage quarantined files")),
-        ("profile", tr!("Manage scan profiles")),
-        ("status", tr!("Show ClamAV and Linux Defender status")),
-        ("history", tr!("View scan history")),
+        (
+            "scan",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Scan files or directories for threats"
+            ),
+        ),
+        (
+            "quarantine",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Manage quarantined files"
+            ),
+        ),
+        (
+            "profile",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Manage scan profiles"
+            ),
+        ),
+        (
+            "status",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Show ClamAV and Linux Defender status"
+            ),
+        ),
+        (
+            "history",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "View scan history"
+            ),
+        ),
         (
             "install-privileged-helper",
-            tr!("Install the polkit helper for saving system ClamAV configs (native host only)"),
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Install the polkit helper for saving system ClamAV configs (native host only)"
+            ),
         ),
-        ("help", tr!("Show this help message")),
+        (
+            "help",
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "Show this help message"
+            ),
+        ),
     ]
 }
 
@@ -412,7 +451,13 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         } else if options && arg == "--profile" {
             index += 1;
             let Some(value) = args.get(index) else {
-                return argument_error(ctx, tr!("--profile requires NAME"));
+                return argument_error(
+                    ctx,
+                    tr!(
+                        // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                        "--profile requires NAME"
+                    ),
+                );
             };
             profile_name = Some(value.clone());
         } else if options && arg.starts_with("--profile=") {
@@ -431,7 +476,13 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
                         } else {
                             index += 1;
                             let Some(value) = args.get(index) else {
-                                return argument_error(ctx, tr!("--profile requires NAME"));
+                                return argument_error(
+                                    ctx,
+                                    tr!(
+                                        // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                        "--profile requires NAME"
+                                    ),
+                                );
                             };
                             profile_name = Some(value.clone());
                         }
@@ -456,7 +507,13 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         index += 1;
     }
     if paths.is_empty() {
-        return argument_error(ctx, tr!("the following arguments are required: PATH"));
+        return argument_error(
+            ctx,
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "the following arguments are required: PATH"
+            ),
+        );
     }
 
     let valid_paths = validate_scan_paths(ctx, &paths);
@@ -882,7 +939,13 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
     match args[0].as_str() {
         "list" => {
             if args.iter().skip(1).any(|arg| arg != "--json") {
-                return argument_error(ctx, tr!("quarantine list accepts only --json"));
+                return argument_error(
+                    ctx,
+                    tr!(
+                        // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                        "quarantine list accepts only --json"
+                    ),
+                );
             }
             let json_output = args.iter().any(|arg| arg == "--json");
             let response = match dispatch(ctx, "quarantine.list", json!({})) {
@@ -980,7 +1043,15 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
             let id = match parse_quarantine_entry_id(entry_id, allow_negative_separator) {
                 Ok(Some(id)) => id,
                 Ok(None) => return quarantine_entry_not_found(ctx, entry_id),
-                Err(()) => return argument_error(ctx, tr!("ID must be an integer")),
+                Err(()) => {
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "ID must be an integer"
+                        ),
+                    );
+                }
             };
             let entries = match dispatch(ctx, "quarantine.list", json!({})) {
                 Ok(value) => value,
@@ -1161,7 +1232,13 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
     match args[0].as_str() {
         "list" => {
             if args.iter().skip(1).any(|arg| arg != "--json") {
-                return argument_error(ctx, tr!("profile list accepts only --json"));
+                return argument_error(
+                    ctx,
+                    tr!(
+                        // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                        "profile list accepts only --json"
+                    ),
+                );
             }
             let profiles = match dispatch(ctx, "profiles.list", json!({})) {
                 Ok(value) => value,
@@ -1258,11 +1335,27 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
             let (name, file) = match after {
                 None => match before {
                     [name, file] => (name, file),
-                    _ => return argument_error(ctx, tr!("profile export requires NAME and FILE")),
+                    _ => {
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "profile export requires NAME and FILE"
+                            ),
+                        );
+                    }
                 },
                 Some(after) => match (before, after) {
                     ([name], [file]) | ([], [name, file]) => (name, file),
-                    _ => return argument_error(ctx, tr!("profile export requires NAME and FILE")),
+                    _ => {
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "profile export requires NAME and FILE"
+                            ),
+                        );
+                    }
                 },
             };
             let profile = match find_profile(ctx, name) {
@@ -1300,11 +1393,27 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
             let file = match after {
                 None => match before {
                     [file] => file,
-                    _ => return argument_error(ctx, tr!("profile import requires FILE")),
+                    _ => {
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "profile import requires FILE"
+                            ),
+                        );
+                    }
                 },
                 Some(after) => match (before, after) {
                     ([], [file]) => file,
-                    _ => return argument_error(ctx, tr!("profile import requires FILE")),
+                    _ => {
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "profile import requires FILE"
+                            ),
+                        );
+                    }
                 },
             };
             match dispatch(ctx, "profiles.import", json!({"path": file})) {
@@ -1480,7 +1589,13 @@ fn run_status(ctx: &Context, args: &[String]) -> i32 {
         return 0;
     }
     if args.iter().any(|arg| arg != "--json") {
-        return argument_error(ctx, tr!("status accepts only --json"));
+        return argument_error(
+            ctx,
+            tr!(
+                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                "status accepts only --json"
+            ),
+        );
     }
     let scanner_status = match dispatch(ctx, "scanner.status", json!({})) {
         Ok(value) => value,
@@ -1613,12 +1728,24 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
             "--limit" | "-n" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    return argument_error(ctx, tr!("--limit requires N"));
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "--limit requires N"
+                        ),
+                    );
                 };
                 match parse_positive_history_limit(value) {
                     Ok(value) => limit = value,
                     Err(()) => {
-                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "--limit must be a positive integer"
+                            ),
+                        );
                     }
                 }
             }
@@ -1626,7 +1753,13 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
                 match parse_positive_history_limit(&argument[8..]) {
                     Ok(value) => limit = value,
                     Err(()) => {
-                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "--limit must be a positive integer"
+                            ),
+                        );
                     }
                 }
             }
@@ -1634,31 +1767,61 @@ fn run_history(ctx: &Context, args: &[String]) -> i32 {
                 match parse_positive_history_limit(&argument[2..]) {
                     Ok(value) => limit = value,
                     Err(()) => {
-                        return argument_error(ctx, tr!("--limit must be a positive integer"))
+                        return argument_error(
+                            ctx,
+                            tr!(
+                                // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                                "--limit must be a positive integer"
+                            ),
+                        );
                     }
                 }
             }
             "--type" | "-t" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    return argument_error(ctx, tr!("--type requires TYPE"));
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "--type requires TYPE"
+                        ),
+                    );
                 };
                 if !matches!(value.as_str(), "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "--type must be scan, update, or virustotal"
+                        ),
+                    );
                 }
                 log_type = Some(value.clone());
             }
             argument if argument.starts_with("-t") && argument.len() > 2 => {
                 let value = &argument[2..];
                 if !matches!(value, "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "--type must be scan, update, or virustotal"
+                        ),
+                    );
                 }
                 log_type = Some(value.to_owned());
             }
             argument if argument.starts_with("--type=") => {
                 let value = &argument[7..];
                 if !matches!(value, "scan" | "update" | "virustotal") {
-                    return argument_error(ctx, tr!("--type must be scan, update, or virustotal"));
+                    return argument_error(
+                        ctx,
+                        tr!(
+                            // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                            "--type must be scan, update, or virustotal"
+                        ),
+                    );
                 }
                 log_type = Some(value.to_owned());
             }
@@ -1794,8 +1957,11 @@ fn run_install_privileged_helper(ctx: &Context, args: &[String]) -> i32 {
         _ => {
             return argument_error(
                 ctx,
-                tr!("install-privileged-helper accepts only --prefix PATH"),
-            )
+                tr!(
+                    // Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+                    "install-privileged-helper accepts only --prefix PATH"
+                ),
+            );
         }
     };
     match crate::privileged::install_cli_helper(ctx, Path::new(prefix)) {

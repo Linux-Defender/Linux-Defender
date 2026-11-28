@@ -37,7 +37,8 @@ describe("result store", () => {
       threat_details: Array.from({ length: 1_000 }, (_, index) => ({ name: `threat-${index}` })),
     }) as { threat_details: unknown[] };
     expect(trimmed.threat_details.length).toBeLessThan(500);
-    expect(trimmed.threat_details.some((entry) => typeof entry === "string" && entry.includes("omitted"))).toBe(true);
+    expect(trimmed.threat_details.every((entry) => typeof entry === "object" && entry !== null)).toBe(true);
+    expect((trimmed as { threat_details_truncated?: boolean }).threat_details_truncated).toBe(true);
   });
 
   test("falls back to trimmed storage when memory is empty", () => {

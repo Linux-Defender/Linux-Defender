@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail when the checkout drifts from the documented release-safe repo state.
 
-One branch (`main`) and no local tags. The clean-tree invariant is checked by
+One branch (`main`) and no local tags, except one annotated `vX.Y.Z` tag at HEAD while a human prepares a release. The clean-tree invariant is checked by
 `audit-consistency.sh` at commit/push boundaries; this gate must also pass
 while a contributor is still editing. `release-readiness.py` stays a manual,
 human-gated tool.

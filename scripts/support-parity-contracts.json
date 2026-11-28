@@ -94,11 +94,11 @@
       ],
       "patterns": [
         "disable_systemd(ctx)",
-        "disable_cron()",
-        "detect_backend() != SchedulerBackend::Cron",
-        "detect_backend() != SchedulerBackend::Systemd"
+        "disable_cron_if_available()",
+        "let cleanup_systemd = disable_systemd(ctx)",
+        "let cleanup_cron = disable_cron_if_available()"
       ],
-      "reason": "Enable and disable must both clear systemd and cron so a backend switch cannot double-schedule."
+      "reason": "Enable and disable must both clear systemd and cron unconditionally so a backend switch cannot double-schedule."
     },
     {
       "name": "quarantine-confinement",

@@ -145,8 +145,9 @@ fn credential_attributes_and_key_format_match_python_keyring_records() {
     assert!(validate_virustotal_api_key(&"A1".repeat(32)).is_ok());
     assert!(validate_virustotal_api_key(&"a".repeat(63)).is_err());
     assert!(validate_virustotal_api_key(&format!("{}g", "a".repeat(63))).is_err());
-    assert_eq!(mask_api_key(Some("abcdef0123456789")), "abcdef01...");
-    assert_eq!(mask_api_key(Some("short")), "****");
+    // Never disclose key characters in IPC replies, even short ones.
+    assert_eq!(mask_api_key(Some("abcdef0123456789")), "••••••••");
+    assert_eq!(mask_api_key(Some("short")), "••••••••");
     assert_eq!(mask_api_key(None), "Not set");
 }
 

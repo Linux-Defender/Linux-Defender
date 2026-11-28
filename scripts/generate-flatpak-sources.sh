@@ -84,6 +84,11 @@ while [ "$#" -gt 0 ]; do
     esac
 done
 
+if [ "$release_output" != "$FLATHUB_DIR/io.github.linuxdefender.linuxdefender.release.yml" ] \
+    && { [ -z "$release_url" ] || [ -z "$release_commit" ]; }; then
+    die "a custom --release-output requires both --release-url and --release-commit"
+fi
+
 if [ -n "$release_url" ] || [ -n "$release_commit" ]; then
     [ -n "$release_url" ] && [ -n "$release_commit" ] || die "release URL and exact commit are required together"
     case "$release_url" in

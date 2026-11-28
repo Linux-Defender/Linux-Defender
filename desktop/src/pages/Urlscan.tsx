@@ -184,6 +184,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     setVirusTotalResult(null);
     setServiceErrors({});
     const targets = activeProviders(provider);
+    let statusFailed = false;
     try {
       const outcomes = await Promise.allSettled(targets.map(async (target) => {
         if (target === "urlscan") {
@@ -197,7 +198,9 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         });
         setVirusTotalResult(result);
         if (result.status === "error" || result.status === "rate_limited") {
-          throw new Error(result.error_message || _("VirusTotal could not check this URL"));
+          // The dedicated result notice renders this; do not also report it as
+          // a transport error with a raw "Error:" prefix.
+          statusFailed = true;
         }
         return _("Submitted to VirusTotal");
       }));
@@ -206,7 +209,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         if (outcome.status === "rejected") errors[targets[index]] = String(outcome.reason);
       });
       setServiceErrors(errors);
-      if (Object.keys(errors).length === 0) {
+      if (!statusFailed && Object.keys(errors).length === 0) {
         notify(targets.length > 1 ? _("URL submitted to both services") : _("URL submitted successfully"), "success");
       }
     } catch (reason) {
@@ -322,11 +325,41 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         const present = status?.present === true;
         return <div className="url-service-account" key={service}>
           <div className="preference-row setting-row"><span className="row-copy"><strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong><small>{keyStatusLabel(status)}</small></span></div>
-          {!present && <label className="field"><span>{service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")}</span><input type="password" autoComplete="off" spellCheck={false} aria-label={service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
+          {!present && <label className="field"><span>{service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")}</span><input type="password" autoComplete="off" spellCheck={false} aria-label={service === "urlscan" ? _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "urlscan.io API key"
+    ) : _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "VirusTotal API key"
+    )} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
           <div className="button-row">
-            {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} aria-label={service === "urlscan" ? _("Save key (urlscan.io)") : _("Save key (VirusTotal)")} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} aria-label={service === "urlscan" ? _("Delete key (urlscan.io)") : _("Delete key (VirusTotal)")} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
-            <button className="button" type="button" aria-label={service === "urlscan" ? _("Manage in Preferences (urlscan.io)") : _("Manage in Preferences (VirusTotal)")} onClick={() => openPreferencesSection(service)}>{_("Manage in Preferences")}</button>
-            <button className="button" type="button" aria-label={service === "urlscan" ? _("Get an API key (urlscan.io)") : _("Get an API key (VirusTotal)")} onClick={() => safeOpen(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
+            {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} aria-label={service === "urlscan" ? _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Save key (urlscan.io)"
+    ) : _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Save key (VirusTotal)"
+    )} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} aria-label={service === "urlscan" ? _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Delete key (urlscan.io)"
+    ) : _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Delete key (VirusTotal)"
+    )} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
+            <button className="button" type="button" aria-label={service === "urlscan" ? _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Manage in Preferences (urlscan.io)"
+    ) : _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Manage in Preferences (VirusTotal)"
+    )} onClick={() => openPreferencesSection(service)}>{_("Manage in Preferences")}</button>
+            <button className="button" type="button" aria-label={service === "urlscan" ? _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Get an API key (urlscan.io)"
+    ) : _(
+      // Translators: The product name is kept unchanged and must match its visible label translation.
+      "Get an API key (VirusTotal)"
+    )} onClick={() => safeOpen(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
           </div>
         </div>;
       })}

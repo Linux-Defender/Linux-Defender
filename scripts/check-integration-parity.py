@@ -50,6 +50,8 @@ def main() -> int:
                     "io.github.linuxdefender.linuxdefender-virustotal.desktop"}:
             if (ROOT / "data" / name).read_bytes() != (NATIVE / name).read_bytes():
                 failures.append(f"data/{name} is out of sync with the native integration set")
+            if "antivirus" in (NATIVE / name).read_text(encoding="utf-8").lower():
+                failures.append(f"{name} still uses the stale antivirus comment")
     for name in ("linux-defender-scan-nautilus.sh", "linux-defender-virustotal-nautilus.sh"):
         for label, path in (("native", NATIVE / name), ("scripts", ROOT / "scripts" / name)):
             content = path.read_text(encoding="utf-8")

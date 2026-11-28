@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Service
 Name=Linux Defender Scanner
-Comment=Scan files and folders with Linux Defender antivirus
+Comment=Scan files and folders with Linux Defender
 ServiceTypes=KonqPopupMenu/Plugin
 MimeType=all/allfiles;inode/directory;
 Actions=ScanWithLinuxDefender;

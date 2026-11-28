@@ -3,10 +3,15 @@
 # ClamAV and its signature database remain host-owned integrations.
 set -euo pipefail
 
+
 readonly APP_ID="io.github.linuxdefender.linuxdefender"
 readonly SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 readonly PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
-readonly BUILD_DIR="$PROJECT_ROOT/build-appimage-temp"
+
+# Reproducible archives: use the packed commit's timestamp unless the caller
+# supplies one explicitly.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "${PROJECT_ROOT:-.}" log -1 --format=%ct 2>/dev/null || echo 0)}"
+readonly BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ld-appimage.XXXXXX")"
 readonly APPDIR="$BUILD_DIR/Linux-Defender.AppDir"
 readonly TAURI_CONFIG="$PROJECT_ROOT/desktop/src-tauri/tauri.conf.json"
 readonly RELEASE_DIR="$PROJECT_ROOT/target/release"
@@ -270,7 +275,6 @@ main() {
     normalize_appdir_permissions
     appimagetool="$(appimagetool_path)"
     create_appimage "$version" "$appimagetool"
-    rm -rf "$BUILD_DIR"
 }
 
 main

@@ -2687,10 +2687,6 @@ mod tests {
             Some("/var/lib/clamav"),
         );
 
-        let separator = arguments
-            .iter()
-            .position(|argument| argument == "--")
-            .expect("scan option terminator");
         assert!(
             arguments.contains(&format!("--database={}", rule.display()).into()),
             "YARA rule must be passed as its own --database argument"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { memo,  useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 
 import {
   closeApplication,
@@ -48,6 +48,8 @@ type HelperStatus = {
   installable: boolean;
   needsOnboarding: boolean;
 };
+
+const MemoDatabase = memo(Database);
 
 const pageComponents: Record<Exclude<PageId, "database">, ComponentType<{ active: boolean }>> = {
   overview: Overview,
@@ -889,11 +891,11 @@ export default function App(): ReactNode {
       if (page === "database") {
         return (
           <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
-            <Database startRequest={updateStartRequest} />
+            <MemoDatabase startRequest={updateStartRequest} />
           </section>
         );
       }
-      const Page = pageComponents[page];
+      const Page = memo(pageComponents[page]);
       return (
         <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
           <Page active={selected} />

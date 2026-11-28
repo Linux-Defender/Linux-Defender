@@ -105,14 +105,6 @@ function daemonStatusLabel(status: DaemonState): string {
   }
 }
 
-function StatusBadge({ status, label = scanStatusLabel(status) }: { status: string; label?: string }) {
-  const kind = ["clean", "success", "up_to_date"].includes(status)
-    ? "success"
-    : ["infected", "error"].includes(status)
-      ? "error"
-      : "info";
-  return <span className={`status-badge ${kind}`}>{label}</span>;
-}
 
 function historyStatusLabel(status: string): string {
   if (status === "success") return _("Success");
@@ -420,7 +412,7 @@ export default function Logs({ active }: { active: boolean }) {
             <button className="button" type="button" onClick={() => setFullscreen({ title: _("Daemon Logs"), content: daemonDisplay, kind: "daemon" })} disabled={!daemonContent && !daemonError}><Icon name="expand" />{_("Fullscreen")}</button>
           </div></header>
           <div className="grouped-list">
-            <div className="group-row"><p className={`daemon-status ${daemonState}`}><StatusBadge status={daemonState} label={daemonStatusLabel(daemonState)} /> {daemonDetail ?? _("Checking daemon status…")}</p></div>
+            <div className="group-row"><p className={`daemon-status ${daemonState}`}><span className={`status-badge ${daemonState === "running" ? "success" : daemonState === "unknown" ? "info" : "warning"}`}>{daemonStatusLabel(daemonState)}</span> {daemonDetail ?? _("Checking daemon status…")}</p></div>
             {live && <p className="notice">{_("Live refresh is active every 3 seconds.")}</p>}
             {daemonContent || daemonError ? <pre className={`log-output ${daemonError ? "error-output" : ""}`}>{daemonDisplay}</pre> : <p className="empty-state">{_("Daemon logs will appear here after a successful read.")}</p>}
           </div>

@@ -453,6 +453,7 @@ fn load_profiles(path: &Path) -> AppResult<(Vec<Profile>, bool)> {
     };
 
     let mut normalized_descriptions = false;
+    let mut dropped_entries = false;
     let profiles = entries
         .into_iter()
         .filter_map(|mut entry| {
@@ -468,15 +469,24 @@ fn load_profiles(path: &Path) -> AppResult<(Vec<Profile>, bool)> {
                     normalized_descriptions = true;
                 }
             }
-            serde_json::from_value::<Profile>(entry)
-                .ok()
-                .map(|mut profile| {
+            match serde_json::from_value::<Profile>(entry) {
+                Ok(mut profile) => {
                     profile.name = normalized_name(std::mem::take(&mut profile.name));
-                    profile
-                })
+                    Some(profile)
+                }
+                Err(_) => {
+                    // Never silently discard a stored profile: keep a copy so
+                    // the user can recover fields this version cannot parse.
+                    dropped_entries = true;
+                    None
+                }
+            }
         })
         .collect();
-    Ok((profiles, normalized_descriptions))
+    if dropped_entries {
+        backup_corrupt_file(path);
+    }
+    Ok((profiles, normalized_descriptions || dropped_entries))
 }
 
 fn tr(ctx: &Context, message: &str) -> String {

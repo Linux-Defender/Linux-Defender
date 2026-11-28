@@ -50,6 +50,8 @@ The API returned 13 actual issues (excluding PRs that GitHub also exposes throug
 | Issue | State | Summary and Linux Defender disposition |
 |---|---|---|
 | [#39](https://github.com/vmkspv/lenspect/issues/39) | Closed | AppImage startup failure on Linux Mint 22.3/Ubuntu 24.04; packaging/runtime compatibility remains a Linux Defender validation item, not a Lenspect code port. |
+The tables below are the earlier 2026-11-19 snapshot; #25, #35 and PR #40 are all closed at the 2026-11-25 recheck.
+
 | [#35](https://github.com/vmkspv/lenspect/issues/35) | Open upstream | Upload percentage/bytes and scan status, with a clickable VirusTotal analysis while it runs. Linux Defender now emits and displays phases, upload progress, cancellation, and the in-progress analysis link; desktop and real transport validation remain. |
 | [#30](https://github.com/vmkspv/lenspect/issues/30) | Closed | GNOME backend version lag; Linux Defender has its own Rust/Tauri desktop runtime and package matrix. |
 | [#25](https://github.com/vmkspv/lenspect/issues/25) | Open upstream | Recursive selection of a folder for VirusTotal. Linux Defender now has a separate remote folder action with preview/confirmation and bounded, per-file processing. |

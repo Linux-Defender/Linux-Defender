@@ -24,14 +24,8 @@ function tail(text: string, limit: number): string {
 
 const STORED_ARRAY_LIMIT = 200;
 
-function capArray(value: unknown): unknown {
-  if (!Array.isArray(value) || value.length <= STORED_ARRAY_LIMIT * 2) return value;
-  const omitted = value.length - STORED_ARRAY_LIMIT * 2;
-  return [
-    ...value.slice(0, STORED_ARRAY_LIMIT),
-    `[${omitted} entries omitted to fit session storage]`,
-    ...value.slice(-STORED_ARRAY_LIMIT),
-  ];
+function capArray(value: unknown[]): unknown[] {
+  return value.slice(0, STORED_ARRAY_LIMIT);
 }
 
 export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_LIMIT): unknown {
@@ -42,12 +36,20 @@ export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_
     if (typeof output === "string") trimmed[field] = tail(output, limit);
   }
   for (const field of ["threat_details", "skipped_files", "nonfatal_warnings", "infected_files", "targets"]) {
-    if (Array.isArray(trimmed[field])) trimmed[field] = capArray(trimmed[field]);
+    const entries = trimmed[field];
+    if (Array.isArray(entries) && entries.length > STORED_ARRAY_LIMIT) {
+      trimmed[field] = capArray(entries);
+      trimmed[`${field}_truncated`] = true;
+    }
   }
   if (Array.isArray(trimmed.per_target_results)) {
-    trimmed.per_target_results = capArray(
-      trimmed.per_target_results.map((entry) => trimmedForStorage(entry, limit)),
-    );
+    const entries = trimmed.per_target_results.map((entry) => trimmedForStorage(entry, limit));
+    if (entries.length > STORED_ARRAY_LIMIT) {
+      trimmed.per_target_results = capArray(entries);
+      trimmed.per_target_results_truncated = true;
+    } else {
+      trimmed.per_target_results = entries;
+    }
   }
   return trimmed;
 }
@@ -58,7 +60,14 @@ export function createResultStore(storage: () => StorageLike | null) {
     const target = storage();
     if (!target) return;
     const key = STORAGE_KEYS[kind];
-    for (const candidate of [value, trimmedForStorage(value), trimmedForStorage(value, 0)]) {
+    // Build trimmed copies only after a quota failure: they are expensive deep
+    // clones that would otherwise run synchronously on every scan completion.
+    for (const makeCandidate of [
+      () => value,
+      () => trimmedForStorage(value),
+      () => trimmedForStorage(value, 0),
+    ]) {
+      const candidate = makeCandidate();
       try {
         target.setItem(key, JSON.stringify(candidate));
         return;

@@ -199,16 +199,8 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
     }
     // A previous backend may still be active; clean both before provisioning
     // so a backend switch cannot leave two scans scheduled.
-    let cleanup_systemd = if detect_backend() != SchedulerBackend::Cron {
-        disable_systemd(ctx)
-    } else {
-        Ok(())
-    };
-    let cleanup_cron = if detect_backend() != SchedulerBackend::Systemd {
-        disable_cron()
-    } else {
-        Ok(())
-    };
+    let cleanup_systemd = disable_systemd(ctx);
+    let cleanup_cron = disable_cron_if_available();
     let cleanup_error = match (cleanup_systemd, cleanup_cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
         (Err(error), Ok(())) | (Ok(()), Err(error)) => Some(error),
@@ -231,16 +223,8 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
 fn disable(ctx: &Context, backend: SchedulerBackend) -> AppResult<Value> {
     // A backend switch or a stale timer can leave a schedule active in the
     // other backend. Always remove both so "disable" really disables.
-    let systemd = if detect_backend() != SchedulerBackend::Cron {
-        disable_systemd(ctx)
-    } else {
-        Ok(())
-    };
-    let cron = if detect_backend() != SchedulerBackend::Systemd {
-        disable_cron()
-    } else {
-        Ok(())
-    };
+    let systemd = disable_systemd(ctx);
+    let cron = disable_cron_if_available();
     let error = match (systemd, cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
         (Err(a), Ok(())) | (Ok(()), Err(a)) => Some(a),
@@ -266,9 +250,31 @@ fn provision_result(
     value
 }
 
+fn host_user_config_dir() -> Option<PathBuf> {
+    let output = run_host(
+        "flatpak-spawn",
+        &[
+            "--host",
+            "sh",
+            "-c",
+            r#"printf '%s' "${XDG_CONFIG_HOME:-$HOME/.config}""#,
+        ],
+    )
+    .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let value = String::from_utf8_lossy(&output.stdout).trim().to_owned();
+    (!value.is_empty()).then(|| PathBuf::from(value))
+}
+
 fn systemd_dir(ctx: &Context) -> PathBuf {
     if is_flatpak() {
-        ctx.paths.home.join(".config/systemd/user")
+        // Host systemctl --user cannot see files under the Flatpak sandbox's
+        // remapped HOME/XDG_CONFIG_HOME; resolve the real host config dir.
+        host_user_config_dir()
+            .unwrap_or_else(|| ctx.paths.home.join(".config"))
+            .join("systemd/user")
     } else {
         ctx.paths
             .config_dir
@@ -364,23 +370,45 @@ fn enable_systemd(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<()> {
 
 fn disable_systemd(ctx: &Context) -> AppResult<()> {
     let dir = systemd_dir(ctx);
+    let mut failures = Vec::new();
     for (service, timer) in [
         (SERVICE_NAME, TIMER_NAME),
         (LEGACY_SERVICE_NAME, LEGACY_TIMER_NAME),
     ] {
+        if !program_available("systemctl") {
+            remove_systemd_units(&dir, service, timer)?;
+            continue;
+        }
         let output = run_host(
             "systemctl",
             &["--user", "disable", "--now", &format!("{timer}.timer")],
         )?;
-        if !output.status.success()
-            && !String::from_utf8_lossy(&output.stderr).contains("could not be found")
-        {
-            return Err(format!("Could not disable {timer}.timer"));
+        let message = format!(
+            "{}{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let lower = message.to_ascii_lowercase();
+        let missing_unit = lower.contains("could not be found")
+            || lower.contains("does not exist")
+            || lower.contains("not found")
+            || lower.contains("no such file");
+        if !output.status.success() && !missing_unit {
+            failures.push(format!(
+                "Could not disable {timer}.timer: {}",
+                message.trim()
+            ));
         }
         remove_systemd_units(&dir, service, timer)?;
     }
-    let _ = run_host("systemctl", &["--user", "daemon-reload"])?;
-    Ok(())
+    if program_available("systemctl") {
+        let _ = run_host("systemctl", &["--user", "daemon-reload"])?;
+    }
+    if failures.is_empty() {
+        Ok(())
+    } else {
+        Err(failures.join("; "))
+    }
 }
 
 /// Remove one service/timer pair, ignoring files that were never installed.
@@ -475,6 +503,17 @@ fn enable_cron(schedule: &ScheduleConfig) -> AppResult<()> {
         cron_command(&command, schedule)
     ));
     install_crontab(&format!("{}\n", lines.join("\n")))
+}
+
+fn program_available(name: &str) -> bool {
+    run_host("which", &[name]).is_ok_and(|output| output.status.success())
+}
+
+fn disable_cron_if_available() -> AppResult<()> {
+    if !program_available("crontab") {
+        return Ok(());
+    }
+    disable_cron()
 }
 
 fn disable_cron() -> AppResult<()> {
@@ -818,7 +857,7 @@ fn is_snap_scheduled_scan_command(program: &str) -> bool {
     else {
         return false;
     };
-    in_snap_bin && instance == "linux-defender"
+    in_snap_bin && matches!(instance, "linux-defender" | "clamui")
 }
 
 /// The revision-independent snap command. `$SNAP` contains the revision and
@@ -1483,10 +1522,23 @@ fn value_strings(
 #[cfg(test)]
 mod tests {
     use super::battery_skip_details;
-    use super::{is_our_cron_marker, CRON_MARKER};
+    use super::{is_our_cron_marker, is_snap_scheduled_scan_command, CRON_MARKER};
     use crate::common::{Context, Paths};
     use std::fs;
     use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn snap_scheduled_scan_recognizes_legacy_clamui_instance() {
+        assert!(is_snap_scheduled_scan_command(
+            "/snap/bin/linux-defender.scheduled-scan"
+        ));
+        assert!(is_snap_scheduled_scan_command(
+            "/snap/bin/clamui.scheduled-scan"
+        ));
+        assert!(!is_snap_scheduled_scan_command(
+            "/snap/bin/other.scheduled-scan"
+        ));
+    }
 
     #[test]
     fn cron_status_recognizes_the_pre_rename_marker() {

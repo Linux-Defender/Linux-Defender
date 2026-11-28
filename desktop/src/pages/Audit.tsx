@@ -299,7 +299,7 @@ function countSummary(sections: AuditSection[]): Record<"pass" | "warning" | "fa
       if (check.status === "pass") summary.pass += 1;
       else if (check.status === "warning") summary.warning += 1;
       else if (check.status === "fail") summary.fail += 1;
-      else summary.unknown += 1;
+      else if (check.status !== "checking") summary.unknown += 1;
     }
   }
   return summary;

@@ -22,6 +22,7 @@ done
 echo "== Repository version =="
 installed=""
 available=""
+export LC_ALL=C
 if command -v pacman >/dev/null 2>&1; then
     installed="$(pacman -Q clamav 2>/dev/null | awk '{print $2}')"
     available="$(pacman -Si clamav 2>/dev/null | awk -F': ' '/^Version/{print $2; exit}')"
@@ -41,21 +42,29 @@ if [ -n "$installed" ] || [ -n "$available" ]; then
     printf 'installed=%s available=%s\n' "${installed:-unknown}" "${available:-unknown}"
     if [ -n "$installed" ] && [ -n "$available" ] && [ "$installed" != "$available" ]; then
         newer=""
+        compared=""
         if command -v vercmp >/dev/null 2>&1; then
+            compared="yes"
             vercmp "$available" "$installed" >/dev/null 2>&1 && return_code=$? || return_code=$?
             [ "$return_code" -eq 1 ] && newer="yes"
         elif command -v dpkg >/dev/null 2>&1 && dpkg --compare-versions "$available" gt "$installed" 2>/dev/null; then
+            compared="yes"
             newer="yes"
         elif printf '%s\n%s\n' "$installed" "$available" | sort -V -C 2>/dev/null; then
+            compared="yes"
             [ "$installed" != "$available" ] && newer="yes"
         fi
         if [ -n "$newer" ]; then
             echo "Upgrade available from the distribution repository."
+        elif [ -n "$compared" ]; then
+            echo "Repository version is not newer than installed."
         else
             echo "Versions differ (native comparison unavailable); check your package manager."
         fi
-    else
+    elif [ -n "$available" ]; then
         echo "No repository upgrade detected."
+    else
+        echo "Repository version unknown; cannot determine upgrade."
     fi
 fi
 

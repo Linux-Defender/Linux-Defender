@@ -3,10 +3,15 @@
 # Usage: ./debian/build-deb.sh [OUTPUT_DIR]
 
 set -euo pipefail
+
 umask 022
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+# Reproducible archives: use the packed commit's timestamp unless the caller
+# supplies one explicitly.
+export SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$(git -C "${PROJECT_ROOT:-.}" log -1 --format=%ct 2>/dev/null || echo 0)}"
 PACKAGE_NAME="linux-defender"
 BUILD_DIR=""
 
@@ -99,6 +104,24 @@ artifact_dir() {
     fi
 }
 
+verify_elf_architecture() {
+    local binary="$1"
+    local machine
+    if ! command -v readelf >/dev/null 2>&1; then
+        log_error "readelf is required to verify packaged binary architecture"
+        return 1
+    fi
+    machine="$(readelf -h "$binary" 2>/dev/null | awk '/Machine:/{print $NF}')"
+    case "$ARCHITECTURE" in
+        amd64) [ "$machine" = "X86-64" ] || [ "$machine" = "Advanced Micro Devices X86-64" ] ;;
+        arm64) [ "$machine" = "AArch64" ] ;;
+        *) log_error "unsupported Debian architecture: $ARCHITECTURE"; return 1 ;;
+    esac || {
+        log_error "binary architecture does not match $ARCHITECTURE: $binary ($machine)"
+        return 1
+    }
+}
+
 verify_artifacts() {
     local artifact
     for artifact in linux-defender linux-defender-scheduled-scan linux-defender-apply-preferences; do
@@ -106,6 +129,7 @@ verify_artifacts() {
             log_error "Expected compiled artifact is missing or not executable: $ARTIFACT_DIR/$artifact"
             return 1
         fi
+        verify_elf_architecture "$ARTIFACT_DIR/$artifact" || return 1
     done
 }
 
