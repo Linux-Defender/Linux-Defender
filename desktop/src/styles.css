@@ -2642,3 +2642,7 @@ pre.notice {
 
 .url-service-account { margin-bottom: 12px; }
 .url-service-account + .url-service-account { border-top: 1px solid var(--border); padding-top: 12px; }
+
+.url-accounts > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.combined-service { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 6px; }
+.combined-service > span { flex: 1 1 220px; overflow-wrap: anywhere; }

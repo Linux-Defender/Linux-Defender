@@ -10,23 +10,23 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1533 translated messages. | 72 |
-| en | 1533 translated messages. | baseline |
-| es | 1533 translated messages. | 73 |
-| fr | 1533 translated messages. | 73 |
-| hu | 1533 translated messages. | 73 |
-| it | 1533 translated messages. | 73 |
-| nb | 1533 translated messages. | 73 |
-| pt_BR | 1533 translated messages. | 73 |
-| vi | 1533 translated messages. | 80 |
-| zh_CN | 1533 translated messages. | 73 |
+| de | 1531 translated messages. | 71 |
+| en | 1531 translated messages. | baseline |
+| es | 1531 translated messages. | 72 |
+| fr | 1531 translated messages. | 72 |
+| hu | 1531 translated messages. | 72 |
+| it | 1531 translated messages. | 72 |
+| nb | 1531 translated messages. | 72 |
+| pt_BR | 1531 translated messages. | 72 |
+| vi | 1531 translated messages. | 79 |
+| zh_CN | 1531 translated messages. | 72 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -57,20 +57,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 32 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 31 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -101,20 +101,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## fr
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -145,20 +145,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -189,20 +189,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -233,20 +233,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -277,20 +277,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -321,20 +321,20 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -371,14 +371,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- … 40 more
+- … 39 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface.`
+- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
@@ -409,13 +409,13 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One service did not accept the URL`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
 - `Recognized database and signature files`
 - `Request timed out after retries`
-- … 33 more
+- `Run Lynis, chkrootkit, and rkhunter with administrator authorization`
+- … 32 more
 
 ## Review procedure
 

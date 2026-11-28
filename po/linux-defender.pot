@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 10:52-0500\n"
+"POT-Creation-Date: 2026-11-28 11:11-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2559,7 +2559,7 @@ msgstr ""
 #: desktop/src/pages/SettingsPreferences.tsx:450
 #: desktop/src/pages/SettingsPreferences.tsx:477
 #: desktop/src/pages/SettingsPreferences.tsx:566
-#: desktop/src/pages/Urlscan.tsx:294
+#: desktop/src/pages/Urlscan.tsx:316
 msgid "Cancel"
 msgstr ""
 
@@ -2866,7 +2866,7 @@ msgstr ""
 #: desktop/src/pages/Results.tsx:78 desktop/src/pages/Results.tsx:85
 #: desktop/src/pages/SettingsPreferences.tsx:540
 #: desktop/src/pages/SettingsPreferences.tsx:564
-#: desktop/src/pages/Urlscan.tsx:284 desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:286 desktop/src/pages/Urlscan.tsx:314
 #: desktop/src/protection.ts:131
 msgid "Unknown"
 msgstr ""
@@ -3852,7 +3852,7 @@ msgstr ""
 msgid "Virus database available"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:97
+#: desktop/src/pages/Database.tsx:97 desktop/src/pages/Urlscan.tsx:260
 msgid "Status: {status}"
 msgstr ""
 
@@ -4640,13 +4640,13 @@ msgstr ""
 msgid "YARA Rules"
 msgstr ""
 
-#: desktop/src/pages/Preferences.tsx:21 desktop/src/pages/Urlscan.tsx:244
-#: desktop/src/pages/Urlscan.tsx:255
+#: desktop/src/pages/Preferences.tsx:21 desktop/src/pages/Urlscan.tsx:259
+#: desktop/src/pages/Urlscan.tsx:270 desktop/src/pages/Urlscan.tsx:299
 msgid "VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Urlscan.tsx:243
-#: desktop/src/pages/Urlscan.tsx:255
+#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Urlscan.tsx:251
+#: desktop/src/pages/Urlscan.tsx:269 desktop/src/pages/Urlscan.tsx:299
 msgid "urlscan.io"
 msgstr ""
 
@@ -5369,12 +5369,12 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:184 desktop/src/pages/Urlscan.tsx:224
+#: desktop/src/pages/Scan.tsx:184 desktop/src/pages/Urlscan.tsx:226
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr ""
 
 #: desktop/src/pages/Scan.tsx:191 desktop/src/pages/Scan.tsx:368
-#: desktop/src/pages/Urlscan.tsx:231
+#: desktop/src/pages/Urlscan.tsx:233
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
@@ -5418,7 +5418,7 @@ msgid "VirusTotal is analyzing the file…"
 msgstr ""
 
 #: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:375
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:261 desktop/src/pages/Urlscan.tsx:287
 msgid "Open VirusTotal analysis"
 msgstr ""
 
@@ -5601,7 +5601,7 @@ msgstr ""
 msgid "Files & Folders"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:762 desktop/src/pages/Urlscan.tsx:271
+#: desktop/src/pages/Scan.tsx:762 desktop/src/pages/Urlscan.tsx:276
 msgid "Website URL"
 msgstr ""
 
@@ -6152,7 +6152,7 @@ msgid ""
 msgstr ""
 
 #: desktop/src/pages/SettingsPreferences.tsx:464
-#: desktop/src/pages/Urlscan.tsx:111
+#: desktop/src/pages/Urlscan.tsx:112
 msgid "Enter your urlscan API key."
 msgstr ""
 
@@ -6165,7 +6165,7 @@ msgid "Paste the API key from your urlscan.io account settings."
 msgstr ""
 
 #: desktop/src/pages/SettingsPreferences.tsx:477
-#: desktop/src/pages/Urlscan.tsx:259
+#: desktop/src/pages/Urlscan.tsx:303
 msgid "Get an API key"
 msgstr ""
 
@@ -6546,270 +6546,262 @@ msgstr ""
 msgid "System keyring is unavailable"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:111
+#: desktop/src/pages/Urlscan.tsx:112
 msgid "Enter your VirusTotal API key."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:115
+#: desktop/src/pages/Urlscan.tsx:116
 msgid ""
 "The urlscan API key must be at least 16 characters and contain no spaces."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:119
+#: desktop/src/pages/Urlscan.tsx:120
 msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:132
+#: desktop/src/pages/Urlscan.tsx:133
 msgid "Unable to save the API key: {error}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:152
+#: desktop/src/pages/Urlscan.tsx:153
 msgid "Unable to delete the API key: {error}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:170
+#: desktop/src/pages/Urlscan.tsx:171
 msgid "Submitted to urlscan.io"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:178
+#: desktop/src/pages/Urlscan.tsx:179
 msgid "VirusTotal could not check this URL"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:180
+#: desktop/src/pages/Urlscan.tsx:181
 msgid "Submitted to VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:185
-msgid "One service did not accept the URL"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:187
+#: desktop/src/pages/Urlscan.tsx:189
 msgid "URL submitted to both services"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:187
-msgid "Submitted"
+#: desktop/src/pages/Urlscan.tsx:189
+msgid "URL submitted successfully"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:197
+#: desktop/src/pages/Urlscan.tsx:199
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:199
+#: desktop/src/pages/Urlscan.tsx:201
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:200
+#: desktop/src/pages/Urlscan.tsx:202
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:215 desktop/src/pages/Urlscan.tsx:235
+#: desktop/src/pages/Urlscan.tsx:217 desktop/src/pages/Urlscan.tsx:237
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:216 desktop/src/pages/Urlscan.tsx:236
+#: desktop/src/pages/Urlscan.tsx:218 desktop/src/pages/Urlscan.tsx:238
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:223
+#: desktop/src/pages/Urlscan.tsx:225
 msgid "Opened the urlscan.io website in your browser"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:230
+#: desktop/src/pages/Urlscan.tsx:232
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:240
-msgid "Website URL inspection"
+#: desktop/src/pages/Urlscan.tsx:241
+msgid "Service accounts"
 msgstr ""
 
 #: desktop/src/pages/Urlscan.tsx:241
-msgid "URL scan service"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:242
-msgid "Both services"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:248
-msgid "Both service accounts"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:248
 msgid "urlscan.io account"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:248
+#: desktop/src/pages/Urlscan.tsx:241
 msgid "VirusTotal account"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:249
-msgid ""
-"API keys are stored in the operating system keyring when available and are "
-"never sent to the interface."
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:256
-msgid "Personal API key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:256
-msgid "Paste your urlscan API key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:256
-msgid "Paste your VirusTotal API key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:258
-msgid "Save key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:258
-msgid "Delete key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:263
-msgid "Refresh key status"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:267
-msgid "Submit a website for inspection"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:269
+#: desktop/src/pages/Urlscan.tsx:243
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:270
+#: desktop/src/pages/Urlscan.tsx:244
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:272
-msgid "Result visibility"
+#: desktop/src/pages/Urlscan.tsx:252 desktop/src/pages/Urlscan.tsx:260
+msgid "Could not submit: {error}"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:252
+msgid "Result available for review"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:252 desktop/src/pages/Urlscan.tsx:257
+msgid "Not submitted"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:253 desktop/src/pages/Urlscan.tsx:286
+msgid "Open urlscan result"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:266
+msgid "Website URL inspection"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:267
+msgid "URL scan service"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:268
+msgid "Both services"
 msgstr ""
 
 #: desktop/src/pages/Urlscan.tsx:274
+msgid "Submit a website for inspection"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:277
+msgid "Result visibility"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:279
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:275
+#: desktop/src/pages/Urlscan.tsx:280
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:278
+#: desktop/src/pages/Urlscan.tsx:283
 msgid "Combined assessment"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:280
-msgid "urlscan.io: result available"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:280
-msgid "urlscan.io: no result"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:281
-msgid "VirusTotal: {status}"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:281
-msgid "VirusTotal: no result"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:284
+#: desktop/src/pages/Urlscan.tsx:286
 msgid "Submission accepted"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:284
+#: desktop/src/pages/Urlscan.tsx:286
 msgid "Visibility: {visibility}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:284
-msgid "Open urlscan result"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "VirusTotal reported detections"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "Analysis complete — no detections reported"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "Analysis is still processing"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "VirusTotal rate limit reached"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "VirusTotal analysis failed"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:287
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:286 desktop/src/pages/Urlscan.tsx:294
+#: desktop/src/pages/Urlscan.tsx:288 desktop/src/pages/Urlscan.tsx:316
 msgid "Submitting…"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:286
+#: desktop/src/pages/Urlscan.tsx:288
 msgid "Review submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:293
+msgid ""
+"API keys are stored in the operating system keyring when available and are "
+"never sent to the interface. Manage them here or in Preferences."
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:300
+msgid "Personal API key"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:300
+msgid "Paste your urlscan API key"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:300
+msgid "Paste your VirusTotal API key"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:302
+msgid "Save key"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:302
+msgid "Delete key"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:307
+msgid "Refresh key status"
+msgstr ""
+
+#: desktop/src/pages/Urlscan.tsx:310
 msgid "Confirm submission to both services"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:310
 msgid "Confirm urlscan submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:310
 msgid "Confirm VirusTotal URL submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:312
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:313
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:314
 msgid "URL"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:314
 msgid "Visibility"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:294
+#: desktop/src/pages/Urlscan.tsx:316
 msgid "Submit URL"
 msgstr ""
 
