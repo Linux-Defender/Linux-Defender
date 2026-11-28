@@ -38,6 +38,18 @@ export default function Preferences() {
   const [flatpak, setFlatpak] = useState(false);
 
   useEffect(() => {
+    const onSection = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const page = (event as CustomEvent<{ page?: unknown }>).detail?.page;
+      if (typeof page === "string" && NAVIGATION.some((item) => item.id === page)) {
+        setSelected(page as PreferencePage);
+      }
+    };
+    window.addEventListener("linux-defender-preferences-page", onSection);
+    return () => window.removeEventListener("linux-defender-preferences-page", onSection);
+  }, []);
+
+  useEffect(() => {
     let active = true;
     void request<Settings>("settings.get")
       .then((loaded) => {

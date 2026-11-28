@@ -31,6 +31,11 @@ const VISIBILITIES: Array<{ id: Visibility; label: () => string }> = [
   { id: "public", label: () => _("Public — visible in urlscan search") },
 ];
 
+function openPreferencesSection(section: "virustotal" | "urlscan"): void {
+  window.dispatchEvent(new CustomEvent("linux-defender-preferences-page", { detail: { page: section } }));
+  window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "preferences", args: {} } }));
+}
+
 function combinedMessage(verdict: "clean" | "detected" | "pending" | "partial" | "unavailable"): string {
   if (verdict === "detected") return _("A service reported a suspicious URL; review both reports.");
   if (verdict === "pending") return _("The URL analysis is still processing; this is not a clean verdict.");
@@ -300,6 +305,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
           {!present && <label className="field"><span>{_("Personal API key")}</span><input type="password" autoComplete="off" spellCheck={false} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
           <div className="button-row">
             {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
+            <button className="button" type="button" onClick={() => openPreferencesSection(service)}>{_("Manage in Preferences")}</button>
             <button className="button" type="button" onClick={() => void openExternal(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
           </div>
         </div>;

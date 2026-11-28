@@ -385,6 +385,15 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
 
 export default function Scan() {
   const [scanMode, setScanMode] = useState<"files" | "website">("files");
+  useEffect(() => {
+    const onNavigate = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const detail = event.detail as { page?: unknown; args?: { website?: unknown } };
+      if (detail?.page === "scan" && detail.args?.website === true) setScanMode("website");
+    };
+    window.addEventListener("linux-defender-navigate", onNavigate);
+    return () => window.removeEventListener("linux-defender-navigate", onNavigate);
+  }, []);
   const [paths, setPaths] = useState<string[]>([]);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [profileId, setProfileId] = useState("");
