@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1562 translated messages. | 79 |
-| en | 1562 translated messages. | baseline |
-| es | 1562 translated messages. | 80 |
-| fr | 1562 translated messages. | 80 |
-| hu | 1562 translated messages. | 80 |
-| it | 1562 translated messages. | 80 |
-| nb | 1562 translated messages. | 80 |
-| pt_BR | 1562 translated messages. | 80 |
-| vi | 1562 translated messages. | 87 |
-| zh_CN | 1562 translated messages. | 80 |
+| de | 1563 translated messages. | 80 |
+| en | 1563 translated messages. | baseline |
+| es | 1563 translated messages. | 81 |
+| fr | 1563 translated messages. | 81 |
+| hu | 1563 translated messages. | 81 |
+| it | 1563 translated messages. | 81 |
+| nb | 1563 translated messages. | 81 |
+| pt_BR | 1563 translated messages. | 81 |
+| vi | 1563 translated messages. | 88 |
+| zh_CN | 1563 translated messages. | 81 |
 
 ## de
 
@@ -63,7 +63,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 39 more
+- … 40 more
 
 ## es
 
@@ -107,7 +107,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## fr
 
@@ -151,7 +151,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## hu
 
@@ -195,7 +195,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## it
 
@@ -239,7 +239,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## nb
 
@@ -283,7 +283,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## pt_BR
 
@@ -327,7 +327,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## vi
 
@@ -371,7 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- … 47 more
+- … 48 more
 
 ## zh_CN
 
@@ -415,7 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Only HTTPS addresses may be opened externally`
 - `Permission denied. You may need elevated privileges to update the database.`
 - `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 41 more
 
 ## Review procedure
 

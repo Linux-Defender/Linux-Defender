@@ -65,6 +65,10 @@ const pageComponents: Record<Exclude<PageId, "database">, ComponentType<{ active
   results: Results,
 };
 
+const MemoPages = Object.fromEntries(
+  Object.entries(pageComponents).map(([id, Component]) => [id, memo(Component)]),
+) as unknown as typeof pageComponents;
+
 const destinations: Array<{
   id: Exclude<PageId, "preferences" | "profiles" | "results">;
   shortcut: string;
@@ -895,7 +899,7 @@ export default function App(): ReactNode {
           </section>
         );
       }
-      const Page = memo(pageComponents[page]);
+      const Page = MemoPages[page];
       return (
         <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
           <Page active={selected} />

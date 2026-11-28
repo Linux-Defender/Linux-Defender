@@ -25,6 +25,20 @@ class UpdateAllTests(unittest.TestCase):
         self.assertIn("scripts/generate-flatpak-sources.sh", text)
         self.assertIn("scripts/refresh-dependabot-sources.sh", text)
 
+    def test_check_mode_verifies_only(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('if [ "${1:-}" != "--check" ]; then', text)
+        self.assertIn("generate-translation-review.py --check", text)
+
+    def test_full_mode_uses_a_staged_snapshot(self) -> None:
+        text = SCRIPT.read_text(encoding="utf-8")
+        self.assertIn('mktemp -d "${TMPDIR:-/tmp}/ld-dependabot-snapshot.XXXXXX"', text)
+        self.assertIn('refresh-dependabot-sources.sh "$SNAPSHOT_DIR"', text)
+        self.assertIn('trap \'rm -rf "$SNAPSHOT_DIR"\' EXIT', text)
+        hooks = (ROOT / "scripts/hooks/install-hooks.sh").read_text(encoding="utf-8")
+        self.assertIn("ln -sfn", hooks)
+        self.assertIn('[ ! -L "$GIT_HOOKS_DIR/pre-commit" ]', hooks)
+
     def test_always_verifies_after_regeneration(self) -> None:
         text = SCRIPT.read_text(encoding="utf-8")
         self.assertIn("bash scripts/check-all.sh", text)

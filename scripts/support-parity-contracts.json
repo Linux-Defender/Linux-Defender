@@ -93,10 +93,10 @@
         "crates/linux-defender-core/src/scheduler.rs"
       ],
       "patterns": [
-        "disable_systemd(ctx)",
+        "best_effort_cleanup(",
         "disable_cron_if_available()",
-        "let cleanup_systemd = disable_systemd(ctx)",
-        "let cleanup_cron = disable_cron_if_available()"
+        "cleanup_systemd",
+        "cleanup_cron"
       ],
       "reason": "Enable and disable must both clear systemd and cron unconditionally so a backend switch cannot double-schedule."
     },

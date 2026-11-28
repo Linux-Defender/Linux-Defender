@@ -175,8 +175,14 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
     if (failures.length) setError(failures.join("\n"));
   };
 
+  const stored = result as unknown as Record<string, unknown>;
+  const truncated = stored.threat_details_truncated === true
+    || stored.per_target_results_truncated === true
+    || stored.skipped_files_truncated === true;
+
   return <>
     <section className="results-summary scan-results-summary" aria-labelledby="scan-results-title">
+      {truncated ? <p className="notice warning" role="status">{_("Some results were omitted to fit session storage; rescan for the full list.")}</p> : null}
       <div className="scan-result-toolbar">
         <div className="row"><h2 id="scan-results-title" className="row-title">{_("Scan Results")}</h2><span className={`status-badge ${status}`}>{scanStatusLabel(result.status)}</span></div>
         <div className="actions">

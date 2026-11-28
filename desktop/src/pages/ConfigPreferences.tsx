@@ -563,19 +563,20 @@ export default function ConfigPreferences({ section }: { section: string }) {
 
   const backendSequence = useRef(0);
   const confirmedBackend = useRef(backend);
-  useEffect(() => { confirmedBackend.current = backend; }, [backend]);
   const saveBackend = useCallback(async (next: ScannerStatus["configured_backend"]) => {
     const sequence = ++backendSequence.current;
+    const previous = confirmedBackend.current;
     setBackend(next);
     try {
       await request("settings.update", { scan_backend: next });
       await refreshScanner();
       if (sequence !== backendSequence.current) return;
+      confirmedBackend.current = next;
       notify(_("Scan backend saved."), "success");
     } catch (error) {
       // A newer save may have committed while this one failed; never roll it back.
       if (sequence !== backendSequence.current) return;
-      setBackend(confirmedBackend.current);
+      setBackend(previous);
       notify(String(error), "error");
     }
   }, [backend, refreshScanner]);

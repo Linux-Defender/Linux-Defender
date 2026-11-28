@@ -97,7 +97,9 @@ def main() -> int:
     # 2b. The in-app documentation link must be allowlisted and use an existing
     # translated label, so it cannot open arbitrary URLs or add an untranslated ID.
     app_source = read("desktop/src/App.tsx")
-    if "DOCS_URL" in app_source:
+    if "DOCS_URL" not in app_source:
+        failures.append("in-app documentation link (DOCS_URL) was removed from App.tsx")
+    else:
         if "url !== DOCS_URL" not in app_source:
             failures.append("in-app documentation URL is not in the About allowlist")
         if '_("Documentation")' not in app_source:

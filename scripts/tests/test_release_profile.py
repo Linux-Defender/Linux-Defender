@@ -88,5 +88,17 @@ class RepoStateGuardTests(unittest.TestCase):
             self.assertIn("unexpected local tags", result.stderr)
 
 
+class PackagingReproducibilityTests(unittest.TestCase):
+    def test_builders_export_source_date_epoch(self):
+        for rel in ("debian/build-deb.sh", "debian/build-privileged-helper-deb.sh",
+                    "rpm/build-privileged-helper-rpm.sh", "appimage/build-appimage.sh"):
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("SOURCE_DATE_EPOCH", text, rel)
+        appimage = (ROOT / "appimage/build-appimage.sh").read_text(encoding="utf-8")
+        self.assertIn('mktemp -d "${TMPDIR:-/tmp}/ld-appimage.XXXXXX"', appimage)
+        for rel in ("debian/build-deb.sh", "debian/build-privileged-helper-deb.sh"):
+            self.assertIn("verify_elf_architecture", (ROOT / rel).read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

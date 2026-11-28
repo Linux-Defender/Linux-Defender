@@ -416,7 +416,8 @@ fn command_examples(topic: &str) -> &'static [&'static str] {
         ],
         "install-privileged-helper" => &[
             "sudo linux-defender install-privileged-helper",
-            "linux-defender-cli install-privileged-helper --prefix /tmp/stage",
+            // Translators: "linux-defender" is the installed command and stays unchanged.
+            "linux-defender install-privileged-helper --prefix /tmp/stage",
         ],
         "help" => &["linux-defender help", "linux-defender help scan"],
         _ => &[],
@@ -1116,7 +1117,11 @@ fn run_quarantine(ctx: &Context, args: &[String]) -> i32 {
                 Err(error) => operation_error(ctx, error),
             }
         }
-        _ => argument_error(ctx, tr!("unknown quarantine action")),
+        _ => argument_error(
+            ctx,
+            // Translators: "quarantine" is the literal CLI subcommand and stays unchanged.
+            tr!("unknown quarantine action"),
+        ),
     }
 }
 
@@ -1428,7 +1433,11 @@ fn run_profile(ctx: &Context, args: &[String]) -> i32 {
                 Err(error) => operation_error(ctx, error),
             }
         }
-        _ => argument_error(ctx, tr!("unknown profile action")),
+        _ => argument_error(
+            ctx,
+            // Translators: "profile" is the literal CLI subcommand and stays unchanged.
+            tr!("unknown profile action"),
+        ),
     }
 }
 

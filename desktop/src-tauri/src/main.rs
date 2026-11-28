@@ -61,6 +61,14 @@ fn route_main(executable: &Path, raw_args: &[OsString]) -> i32 {
         {
             return linux_defender_core::scheduler::run_scheduled(&args[1..]);
         }
+        // Upstream clamui#379: a leading token that is an existing path is a
+        // scan target, even when it happens to spell a CLI subcommand.
+        if args
+            .first()
+            .is_some_and(|argument| !argument.starts_with('-') && Path::new(argument).exists())
+        {
+            return run_gui(args);
+        }
         if linux_defender_core::cli::is_cli(&args) {
             return linux_defender_core::cli::run(&args);
         }

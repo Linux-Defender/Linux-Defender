@@ -34,6 +34,21 @@ if [ "${#TYPESCRIPT_SOURCES[@]}" -eq 0 ]; then
 fi
 echo
 
+# Discovery alone is vacuous: a source with translatable calls must actually
+# appear in the generated template's source references.
+for source in "${RUST_SOURCES[@]}" "${TYPESCRIPT_SOURCES[@]}"; do
+    # The i18n implementation defines the helpers and tests use fixture calls;
+    # neither contributes extractable user-facing messages.
+    case "$source" in
+        */tests/*|*/i18n.rs|*/src/i18n.ts) continue ;;
+    esac
+    if grep -qE '(_\(|tr!\(|ngettext\(|translate\()' "$source" \
+        && ! grep -qF "$source" po/linux-defender.pot; then
+        echo "::error::translatable source missing from po/linux-defender.pot: $source"
+        ERRORS=$((ERRORS + 1))
+    fi
+done
+
 
 if [ "$ERRORS" -gt 0 ]; then
     echo

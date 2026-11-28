@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 14:58-0500\n"
+"POT-Creation-Date: 2026-11-28 15:22-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -786,14 +786,14 @@ msgstr "Az OpenSnitch grafikus felületét nem sikerült elindítani: {error}"
 #: crates/linux-defender-core/src/cli.rs:100
 #: crates/linux-defender-core/src/cli.rs:333
 #: crates/linux-defender-core/src/cli.rs:352
-#: crates/linux-defender-core/src/cli.rs:523
-#: crates/linux-defender-core/src/cli.rs:532
-#: crates/linux-defender-core/src/cli.rs:564
-#: crates/linux-defender-core/src/cli.rs:604
-#: crates/linux-defender-core/src/cli.rs:1322
-#: crates/linux-defender-core/src/cli.rs:1364
-#: crates/linux-defender-core/src/cli.rs:1983
-#: crates/linux-defender-core/src/cli.rs:1988
+#: crates/linux-defender-core/src/cli.rs:524
+#: crates/linux-defender-core/src/cli.rs:533
+#: crates/linux-defender-core/src/cli.rs:565
+#: crates/linux-defender-core/src/cli.rs:605
+#: crates/linux-defender-core/src/cli.rs:1327
+#: crates/linux-defender-core/src/cli.rs:1369
+#: crates/linux-defender-core/src/cli.rs:1992
+#: crates/linux-defender-core/src/cli.rs:1997
 msgid "error"
 msgstr "Hiba"
 
@@ -936,43 +936,43 @@ msgstr ""
 "A teljes kapcsolóleírásért futtassa: 'linux-defender {name} --help'"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:456
-#: crates/linux-defender-core/src/cli.rs:481
+#: crates/linux-defender-core/src/cli.rs:457
+#: crates/linux-defender-core/src/cli.rs:482
 msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
-#: crates/linux-defender-core/src/cli.rs:494
-#: crates/linux-defender-core/src/cli.rs:1831
+#: crates/linux-defender-core/src/cli.rs:495
+#: crates/linux-defender-core/src/cli.rs:1840
 msgid "unrecognized argument: {argument}"
 msgstr "fel nem ismert argumentum: {argument}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:512
+#: crates/linux-defender-core/src/cli.rs:513
 msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
-#: crates/linux-defender-core/src/cli.rs:524
+#: crates/linux-defender-core/src/cli.rs:525
 msgid "No valid paths to scan"
 msgstr "Nincs érvényes vizsgálandó útvonal"
 
-#: crates/linux-defender-core/src/cli.rs:540
+#: crates/linux-defender-core/src/cli.rs:541
 msgid "ClamAV not available: {error}"
 msgstr "A ClamAV nem érhető el: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:552
+#: crates/linux-defender-core/src/cli.rs:553
 msgid "ClamAV version: {version}"
 msgstr "ClamAV verzió: {version}"
 
-#: crates/linux-defender-core/src/cli.rs:575
+#: crates/linux-defender-core/src/cli.rs:576
 msgid "Using profile: {name}"
 msgstr "Használt profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:594
+#: crates/linux-defender-core/src/cli.rs:595
 msgid "Scanning: {path}"
 msgstr "Vizsgálat: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:677
+#: crates/linux-defender-core/src/cli.rs:678
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -981,7 +981,7 @@ msgstr ""
 "NAME] [--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:685
+#: crates/linux-defender-core/src/cli.rs:686
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -989,21 +989,21 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:702
+#: crates/linux-defender-core/src/cli.rs:703
 msgid "Path not found: {path}"
 msgstr "Az útvonal nem található: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:730
+#: crates/linux-defender-core/src/cli.rs:731
 msgid "Profile not found: {name}"
 msgstr "A profil nem található: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:829
+#: crates/linux-defender-core/src/cli.rs:830
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "Megvizsgálva {count} fájl {duration:.1f} mp alatt"
 msgstr[1] "Megvizsgálva {count} fájl {duration:.1f} mp alatt"
 
-#: crates/linux-defender-core/src/cli.rs:842
+#: crates/linux-defender-core/src/cli.rs:843
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1017,7 +1017,7 @@ msgstr[1] ""
 "\n"
 "Talált fenyegetések: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:867
+#: crates/linux-defender-core/src/cli.rs:868
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1031,7 +1031,7 @@ msgstr[1] ""
 "\n"
 "Karanténba helyezve: {count} fájl"
 
-#: crates/linux-defender-core/src/cli.rs:877
+#: crates/linux-defender-core/src/cli.rs:878
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1039,12 +1039,12 @@ msgstr ""
 "\n"
 "Karanténba helyezés sikertelen:"
 
-#: crates/linux-defender-core/src/cli.rs:889
+#: crates/linux-defender-core/src/cli.rs:890
 #: crates/linux-defender-core/src/logs.rs:1449
 msgid "Threats Detected"
 msgstr "Fenyegetés észlelve"
 
-#: crates/linux-defender-core/src/cli.rs:895
+#: crates/linux-defender-core/src/cli.rs:896
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1052,320 +1052,320 @@ msgstr ""
 "\n"
 "A vizsgálat hibákkal fejeződött be:"
 
-#: crates/linux-defender-core/src/cli.rs:900
+#: crates/linux-defender-core/src/cli.rs:901
 msgid "No threats found."
 msgstr "Nem található fenyegetés."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:909
-#: crates/linux-defender-core/src/cli.rs:931
+#: crates/linux-defender-core/src/cli.rs:910
+#: crates/linux-defender-core/src/cli.rs:932
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Használat: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:919
+#: crates/linux-defender-core/src/cli.rs:920
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Használat: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:923
+#: crates/linux-defender-core/src/cli.rs:924
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Használat: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:927
+#: crates/linux-defender-core/src/cli.rs:928
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Használat: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:944
+#: crates/linux-defender-core/src/cli.rs:945
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:965
+#: crates/linux-defender-core/src/cli.rs:966
 msgid "No quarantined files."
 msgstr "Nincs karanténba helyezett fájl."
 
-#: crates/linux-defender-core/src/cli.rs:982
+#: crates/linux-defender-core/src/cli.rs:983
 #: crates/linux-defender-core/src/logs.rs:1139
 msgid "ID"
 msgstr "Azonosító"
 
-#: crates/linux-defender-core/src/cli.rs:983
+#: crates/linux-defender-core/src/cli.rs:984
 msgid "File"
 msgstr "Fájl"
 
-#: crates/linux-defender-core/src/cli.rs:984
+#: crates/linux-defender-core/src/cli.rs:985
 msgid "Threat"
 msgstr "Fenyegetés"
 
-#: crates/linux-defender-core/src/cli.rs:985
-#: crates/linux-defender-core/src/cli.rs:1887
+#: crates/linux-defender-core/src/cli.rs:986
+#: crates/linux-defender-core/src/cli.rs:1896
 msgid "Date"
 msgstr "Dátum"
 
-#: crates/linux-defender-core/src/cli.rs:986
+#: crates/linux-defender-core/src/cli.rs:987
 msgid "Size"
 msgstr "Méret"
 
-#: crates/linux-defender-core/src/cli.rs:1001
+#: crates/linux-defender-core/src/cli.rs:1002
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} bejegyzés (összesen {size})"
 msgstr[1] "{count} bejegyzés (összesen {size})"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1019
-#: crates/linux-defender-core/src/cli.rs:1033
+#: crates/linux-defender-core/src/cli.rs:1020
+#: crates/linux-defender-core/src/cli.rs:1034
 msgid "quarantine {action} requires ID"
 msgstr "A quarantine {action} művelethez ID szükséges"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1049
+#: crates/linux-defender-core/src/cli.rs:1050
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1080
+#: crates/linux-defender-core/src/cli.rs:1081
 msgid "Restored"
 msgstr "Visszaállítva"
 
-#: crates/linux-defender-core/src/cli.rs:1082
+#: crates/linux-defender-core/src/cli.rs:1083
 msgid "Deleted"
 msgstr "Törölve"
 
-#: crates/linux-defender-core/src/cli.rs:1089
+#: crates/linux-defender-core/src/cli.rs:1090
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1099
+#: crates/linux-defender-core/src/cli.rs:1100
 msgid "Restore failed"
 msgstr "Visszaállítás sikertelen"
 
-#: crates/linux-defender-core/src/cli.rs:1101
+#: crates/linux-defender-core/src/cli.rs:1102
 msgid "Delete failed"
 msgstr "Törlés sikertelen"
 
-#: crates/linux-defender-core/src/cli.rs:1108
+#: crates/linux-defender-core/src/cli.rs:1109
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1119
+#: crates/linux-defender-core/src/cli.rs:1123
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1185
+#: crates/linux-defender-core/src/cli.rs:1190
 #: crates/linux-defender-core/src/quarantine.rs:508
 #: crates/linux-defender-core/src/quarantine.rs:545
 msgid "Quarantine entry not found: {id}"
 msgstr "A karantén-bejegyzés nem található: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1198
-#: crates/linux-defender-core/src/cli.rs:1224
+#: crates/linux-defender-core/src/cli.rs:1203
+#: crates/linux-defender-core/src/cli.rs:1229
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Használat: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1208
+#: crates/linux-defender-core/src/cli.rs:1213
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Használat: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1212
+#: crates/linux-defender-core/src/cli.rs:1217
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Használat: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1216
+#: crates/linux-defender-core/src/cli.rs:1221
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Használat: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1220
+#: crates/linux-defender-core/src/cli.rs:1225
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Használat: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1237
+#: crates/linux-defender-core/src/cli.rs:1242
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1257
+#: crates/linux-defender-core/src/cli.rs:1262
 msgid "No scan profiles configured."
 msgstr "Nincs beállított vizsgálati profil."
 
-#: crates/linux-defender-core/src/cli.rs:1273
+#: crates/linux-defender-core/src/cli.rs:1278
 msgid " (+{n} more)"
 msgstr " (+{n} további)"
 
-#: crates/linux-defender-core/src/cli.rs:1278
+#: crates/linux-defender-core/src/cli.rs:1283
 msgid "(none)"
 msgstr "(nincs)"
 
-#: crates/linux-defender-core/src/cli.rs:1283
-#: crates/linux-defender-core/src/cli.rs:1485
+#: crates/linux-defender-core/src/cli.rs:1288
+#: crates/linux-defender-core/src/cli.rs:1494
 msgid "yes"
 msgstr "igen"
 
-#: crates/linux-defender-core/src/cli.rs:1285
-#: crates/linux-defender-core/src/cli.rs:1487
+#: crates/linux-defender-core/src/cli.rs:1290
+#: crates/linux-defender-core/src/cli.rs:1496
 msgid "no"
 msgstr "nem"
 
-#: crates/linux-defender-core/src/cli.rs:1293
+#: crates/linux-defender-core/src/cli.rs:1298
 msgid "Name"
 msgstr "Név"
 
-#: crates/linux-defender-core/src/cli.rs:1294
+#: crates/linux-defender-core/src/cli.rs:1299
 msgid "Targets"
 msgstr "Célok"
 
-#: crates/linux-defender-core/src/cli.rs:1295
+#: crates/linux-defender-core/src/cli.rs:1300
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: crates/linux-defender-core/src/cli.rs:1296
+#: crates/linux-defender-core/src/cli.rs:1301
 msgid "Updated"
 msgstr "Frissítve"
 
-#: crates/linux-defender-core/src/cli.rs:1304
+#: crates/linux-defender-core/src/cli.rs:1309
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} profil"
 msgstr[1] "{count} profil"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1341
-#: crates/linux-defender-core/src/cli.rs:1353
+#: crates/linux-defender-core/src/cli.rs:1346
+#: crates/linux-defender-core/src/cli.rs:1358
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1379
+#: crates/linux-defender-core/src/cli.rs:1384
 msgid "Exported '{name}' to {path}"
 msgstr "'{name}' exportálva ide: {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1399
-#: crates/linux-defender-core/src/cli.rs:1411
+#: crates/linux-defender-core/src/cli.rs:1404
+#: crates/linux-defender-core/src/cli.rs:1416
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1424
+#: crates/linux-defender-core/src/cli.rs:1429
 msgid "Imported profile: {name}"
 msgstr "Importált profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1431
+#: crates/linux-defender-core/src/cli.rs:1439
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1444
-#: crates/linux-defender-core/src/cli.rs:1457
+#: crates/linux-defender-core/src/cli.rs:1453
+#: crates/linux-defender-core/src/cli.rs:1466
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} használatához NAME és az opcionális --json szükséges"
 
-#: crates/linux-defender-core/src/cli.rs:1480
+#: crates/linux-defender-core/src/cli.rs:1489
 msgid "Name:        {name}"
 msgstr "Név:         {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1483
+#: crates/linux-defender-core/src/cli.rs:1492
 msgid "ID:          {id}"
 msgstr "Azonosító:   {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1491
+#: crates/linux-defender-core/src/cli.rs:1500
 msgid "Default:     {value}"
 msgstr "Alapértelmezett: {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1500
+#: crates/linux-defender-core/src/cli.rs:1509
 msgid "Description: {description}"
 msgstr "Leírás:      {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1510
+#: crates/linux-defender-core/src/cli.rs:1519
 msgid "Created:     {created}"
 msgstr "Létrehozva:  {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1519
+#: crates/linux-defender-core/src/cli.rs:1528
 msgid "Updated:     {updated}"
 msgstr "Frissítve:   {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1525
+#: crates/linux-defender-core/src/cli.rs:1534
 msgid "Targets:"
 msgstr "Célok:"
 
-#: crates/linux-defender-core/src/cli.rs:1534
+#: crates/linux-defender-core/src/cli.rs:1543
 msgid "  (none)"
 msgstr "  (nincs)"
 
-#: crates/linux-defender-core/src/cli.rs:1545
+#: crates/linux-defender-core/src/cli.rs:1554
 msgid "Exclusions:"
 msgstr "Kizárások:"
 
-#: crates/linux-defender-core/src/cli.rs:1550
+#: crates/linux-defender-core/src/cli.rs:1559
 msgid "  path:    {path}"
 msgstr "  útvonal:   {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1557
+#: crates/linux-defender-core/src/cli.rs:1566
 msgid "  pattern: {pattern}"
 msgstr "  minta:     {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1569
+#: crates/linux-defender-core/src/cli.rs:1578
 msgid "Options:"
 msgstr "Beállítások:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1583
+#: crates/linux-defender-core/src/cli.rs:1592
 msgid "Usage: linux-defender status [--json]"
 msgstr "Használat: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1594
+#: crates/linux-defender-core/src/cli.rs:1603
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1644
+#: crates/linux-defender-core/src/cli.rs:1653
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1649
+#: crates/linux-defender-core/src/cli.rs:1658
 msgid "  Version:  {version}"
 msgstr "  Verzió:      {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1656
+#: crates/linux-defender-core/src/cli.rs:1665
 msgid "  Status:   not available"
 msgstr "  Állapot:     nem érhető el"
 
-#: crates/linux-defender-core/src/cli.rs:1660
+#: crates/linux-defender-core/src/cli.rs:1669
 msgid "  Error:    {error}"
 msgstr "  Hiba:        {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1666
+#: crates/linux-defender-core/src/cli.rs:1675
 msgid "  Backend:  {backend}"
 msgstr "  Háttérrendszer: {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1675
+#: crates/linux-defender-core/src/cli.rs:1684
 msgid "  Daemon:   {daemon}"
 msgstr "  Démon:   {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1677
+#: crates/linux-defender-core/src/cli.rs:1686
 msgid "Quarantine"
 msgstr "Karanténba helyezés"
 
-#: crates/linux-defender-core/src/cli.rs:1681
-#: crates/linux-defender-core/src/cli.rs:1700
+#: crates/linux-defender-core/src/cli.rs:1690
+#: crates/linux-defender-core/src/cli.rs:1709
 msgid "  Entries:  {count}"
 msgstr "  Bejegyzések: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1690
+#: crates/linux-defender-core/src/cli.rs:1699
 msgid "  Size:     {size}"
 msgstr "  Méret:       {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1692
+#: crates/linux-defender-core/src/cli.rs:1701
 msgid "Scan History"
 msgstr "Vizsgálati előzmények"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1713
+#: crates/linux-defender-core/src/cli.rs:1722
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1374,55 +1374,55 @@ msgstr ""
 "virustotal] [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1733
+#: crates/linux-defender-core/src/cli.rs:1742
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1744
-#: crates/linux-defender-core/src/cli.rs:1758
-#: crates/linux-defender-core/src/cli.rs:1772
+#: crates/linux-defender-core/src/cli.rs:1753
+#: crates/linux-defender-core/src/cli.rs:1767
+#: crates/linux-defender-core/src/cli.rs:1781
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1785
+#: crates/linux-defender-core/src/cli.rs:1794
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1794
-#: crates/linux-defender-core/src/cli.rs:1807
-#: crates/linux-defender-core/src/cli.rs:1820
+#: crates/linux-defender-core/src/cli.rs:1803
+#: crates/linux-defender-core/src/cli.rs:1816
+#: crates/linux-defender-core/src/cli.rs:1829
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1850
+#: crates/linux-defender-core/src/cli.rs:1859
 msgid "Failed to load history: {error}"
 msgstr "Nem sikerült betölteni az előzményeket: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1865
+#: crates/linux-defender-core/src/cli.rs:1874
 msgid "No scan history found."
 msgstr "Nem található vizsgálati előzmény."
 
-#: crates/linux-defender-core/src/cli.rs:1888
+#: crates/linux-defender-core/src/cli.rs:1897
 #: crates/linux-defender-core/src/logs.rs:1149
 msgid "Type"
 msgstr "Típus"
 
-#: crates/linux-defender-core/src/cli.rs:1889
+#: crates/linux-defender-core/src/cli.rs:1898
 #: crates/linux-defender-core/src/logs.rs:1154
 msgid "Status"
 msgstr "Állapot"
 
-#: crates/linux-defender-core/src/cli.rs:1890
+#: crates/linux-defender-core/src/cli.rs:1899
 #: crates/linux-defender-core/src/logs.rs:1173
 msgid "Summary"
 msgstr "Összegzés"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1908
+#: crates/linux-defender-core/src/cli.rs:1917
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] ""
@@ -1433,12 +1433,12 @@ msgstr[1] ""
 "limit kapcsolót."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1943
+#: crates/linux-defender-core/src/cli.rs:1952
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1960
+#: crates/linux-defender-core/src/cli.rs:1969
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
@@ -2044,12 +2044,12 @@ msgstr[1] ""
 "{count} nem végzetes figyelmeztetés történt a vizsgálat során; egyes fájlok "
 "csak részben lettek megvizsgálva"
 
-#: crates/linux-defender-core/src/scheduler.rs:982
+#: crates/linux-defender-core/src/scheduler.rs:1022
 msgid "Scheduled scan cancelled"
 msgstr "Az ütemezett vizsgálat megszakítva"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1001
+#: crates/linux-defender-core/src/scheduler.rs:1041
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2058,59 +2058,59 @@ msgstr ""
 "quarantine] [--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1042
+#: crates/linux-defender-core/src/scheduler.rs:1082
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1051
+#: crates/linux-defender-core/src/scheduler.rs:1091
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "Az ütemezett vizsgálat kihagyva (akkumulátoros üzemmódban)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1068
+#: crates/linux-defender-core/src/scheduler.rs:1108
 msgid "Warning: Target does not exist: {target}"
 msgstr "Figyelmeztetés: A cél nem létezik: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1080
+#: crates/linux-defender-core/src/scheduler.rs:1120
 msgid "Error: No valid scan targets found"
 msgstr "Hiba: Nem található érvényes vizsgálati cél"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1084
+#: crates/linux-defender-core/src/scheduler.rs:1124
 msgid "Dry run mode — scan not executed"
 msgstr "Próbafuttatási mód — a vizsgálat nem indult el"
 
-#: crates/linux-defender-core/src/scheduler.rs:1092
+#: crates/linux-defender-core/src/scheduler.rs:1132
 msgid "  Skip on battery: {value}"
 msgstr "  Kihagyás akkumulátorról: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1097
+#: crates/linux-defender-core/src/scheduler.rs:1137
 msgid "  Auto quarantine: {value}"
 msgstr "  Automatikus karanténba helyezés: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1105
+#: crates/linux-defender-core/src/scheduler.rs:1145
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} cél: {targets:?}"
 msgstr[1] "  {count} cél: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1129
+#: crates/linux-defender-core/src/scheduler.rs:1169
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "Az ütemezett vizsgálat sikertelen: a ClamAV nem érhető el"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1139
+#: crates/linux-defender-core/src/scheduler.rs:1179
 msgid "Error: ClamAV not available — {error}"
 msgstr "Hiba: a ClamAV nem érhető el — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1148
+#: crates/linux-defender-core/src/scheduler.rs:1188
 msgid "Scheduled Scan Failed"
 msgstr "Az ütemezett vizsgálat sikertelen"
 
-#: crates/linux-defender-core/src/scheduler.rs:1149
+#: crates/linux-defender-core/src/scheduler.rs:1189
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "A ClamAV nem érhető el. Kérjük, telepítse a ClamAV-ot."
 
-#: crates/linux-defender-core/src/scheduler.rs:1218
+#: crates/linux-defender-core/src/scheduler.rs:1258
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
@@ -2121,19 +2121,19 @@ msgstr[1] ""
 "Az ütemezett vizsgálat {infected} fenyegetést talált, {quarantined} "
 "karanténba helyezve"
 
-#: crates/linux-defender-core/src/scheduler.rs:1229
+#: crates/linux-defender-core/src/scheduler.rs:1269
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "Az ütemezett vizsgálat {count} fenyegetést talált"
 msgstr[1] "Az ütemezett vizsgálat {count} fenyegetést talált"
 
-#: crates/linux-defender-core/src/scheduler.rs:1238
+#: crates/linux-defender-core/src/scheduler.rs:1278
 msgid "Scheduled scan completed with errors"
 msgstr "Az ütemezett vizsgálat hibákkal fejeződött be"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1241
+#: crates/linux-defender-core/src/scheduler.rs:1281
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] ""
@@ -2143,55 +2143,55 @@ msgstr[1] ""
 "Az ütemezett vizsgálat befejeződött — {count} fájl vizsgálva, fenyegetés "
 "nélkül"
 
-#: crates/linux-defender-core/src/scheduler.rs:1256
+#: crates/linux-defender-core/src/scheduler.rs:1296
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "Vizsgálat időtartama: {duration:.1f} másodperc"
 
-#: crates/linux-defender-core/src/scheduler.rs:1258
+#: crates/linux-defender-core/src/scheduler.rs:1298
 msgid "Files Scanned: {count}"
 msgstr "Megvizsgált fájlok: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1259
+#: crates/linux-defender-core/src/scheduler.rs:1299
 msgid "Threats Found: {count}"
 msgstr "Talált fenyegetések: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1260
+#: crates/linux-defender-core/src/scheduler.rs:1300
 msgid "Targets: {targets}"
 msgstr "Célok: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1264
+#: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Quarantined: {count}"
 msgstr "Karanténba helyezve: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1269
+#: crates/linux-defender-core/src/scheduler.rs:1309
 msgid "Quarantine Failed: {count}"
 msgstr "Karanténba helyezés sikertelen: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1297
+#: crates/linux-defender-core/src/scheduler.rs:1337
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "Ütemezett vizsgálat: Fenyegetés észlelve!"
 
-#: crates/linux-defender-core/src/scheduler.rs:1303
+#: crates/linux-defender-core/src/scheduler.rs:1343
 msgid "Scheduled Scan Completed"
 msgstr "Ütemezett vizsgálat befejeződött"
 
-#: crates/linux-defender-core/src/scheduler.rs:1304
+#: crates/linux-defender-core/src/scheduler.rs:1344
 msgid "Scan completed with some errors. Check logs for details."
 msgstr ""
 "A vizsgálat néhány hibával fejeződött be. A részletekért nézze meg a "
 "naplókat."
 
-#: crates/linux-defender-core/src/scheduler.rs:1312
+#: crates/linux-defender-core/src/scheduler.rs:1352
 msgid "Scheduled Scan Complete"
 msgstr "Ütemezett vizsgálat kész"
 
-#: crates/linux-defender-core/src/scheduler.rs:1325
+#: crates/linux-defender-core/src/scheduler.rs:1365
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "Nem sikerült karanténba helyezni: {count} fájl"
 msgstr[1] "Nem sikerült karanténba helyezni: {count} fájl"
 
-#: crates/linux-defender-core/src/scheduler.rs:1351
+#: crates/linux-defender-core/src/scheduler.rs:1391
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2199,15 +2199,15 @@ msgstr ""
 "Akkumulátorszint: {percent:.0f}%\n"
 "A vizsgálat az akkumulátor-figyelő beállítások miatt kihagyva."
 
-#: crates/linux-defender-core/src/scheduler.rs:1356
+#: crates/linux-defender-core/src/scheduler.rs:1396
 msgid "Scan skipped due to battery-aware settings."
 msgstr "A vizsgálat akkumulátorkímélő beállítások miatt kihagyva."
 
-#: crates/linux-defender-core/src/scheduler.rs:1362
+#: crates/linux-defender-core/src/scheduler.rs:1402
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "Vizsgálat kihagyva: akkumulátoros üzemmódban fut ({percent:.0f}%)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1367
+#: crates/linux-defender-core/src/scheduler.rs:1407
 msgid "Skipping scan: running on battery power"
 msgstr "Vizsgálat kihagyása: akkumulátoros üzemmódban fut"
 
@@ -2628,194 +2628,194 @@ msgstr "Exportálás"
 msgid "Open"
 msgstr "Megnyitás"
 
-#: desktop/src/App.tsx:114 desktop/src/pages/Overview.tsx:108
+#: desktop/src/App.tsx:118 desktop/src/pages/Overview.tsx:108
 msgid "Overview"
 msgstr "Áttekintés"
 
-#: desktop/src/App.tsx:116 desktop/src/pages/Scan.tsx:744
+#: desktop/src/App.tsx:120 desktop/src/pages/Scan.tsx:744
 #: desktop/src/pages/Scan.tsx:746
 msgid "Scan"
 msgstr "Vizsgálat"
 
-#: desktop/src/App.tsx:118 desktop/src/pages/Database.tsx:279
+#: desktop/src/App.tsx:122 desktop/src/pages/Database.tsx:279
 #: desktop/src/pages/Preferences.tsx:15
 msgid "Database"
 msgstr "Adatbázis"
 
-#: desktop/src/App.tsx:120 desktop/src/pages/Logs.tsx:350
+#: desktop/src/App.tsx:124 desktop/src/pages/Logs.tsx:350
 msgid "Logs"
 msgstr "Naplók"
 
-#: desktop/src/App.tsx:122
+#: desktop/src/App.tsx:126
 msgid "Components"
 msgstr "Összetevők"
 
-#: desktop/src/App.tsx:126 desktop/src/pages/Overview.tsx:135
+#: desktop/src/App.tsx:130 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Statistics.tsx:102
 msgid "Statistics"
 msgstr "Statisztikák"
 
-#: desktop/src/App.tsx:128
+#: desktop/src/App.tsx:132
 msgid "Audit"
 msgstr "Audit"
 
-#: desktop/src/App.tsx:130
+#: desktop/src/App.tsx:134
 msgid "Network"
 msgstr "Hálózat"
 
-#: desktop/src/App.tsx:132 desktop/src/App.tsx:921 desktop/src/App.tsx:1009
+#: desktop/src/App.tsx:136 desktop/src/App.tsx:925 desktop/src/App.tsx:1013
 #: desktop/src/pages/Preferences.tsx:133
 msgid "Preferences"
 msgstr "Beállítások"
 
-#: desktop/src/App.tsx:134
+#: desktop/src/App.tsx:138
 msgid "Profiles"
 msgstr "Profilok"
 
-#: desktop/src/App.tsx:136 desktop/src/pages/Results.tsx:289
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/App.tsx:140 desktop/src/pages/Results.tsx:295
+#: desktop/src/pages/Results.tsx:296
 msgid "Results"
 msgstr "Eredmények"
 
-#: desktop/src/App.tsx:310 desktop/src/pages/ConfigPreferences.tsx:560
+#: desktop/src/App.tsx:314 desktop/src/pages/ConfigPreferences.tsx:560
 msgid "Could not open link"
 msgstr "Nem sikerült megnyitni a hivatkozást"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:405 desktop/src/App.tsx:420 desktop/src/App.tsx:438
+#: desktop/src/App.tsx:409 desktop/src/App.tsx:424 desktop/src/App.tsx:442
 #: desktop/src/pages/Scan.tsx:523
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Vizsgálat folyamatban — a célok módosítása előtt várja meg a befejezését"
 
-#: desktop/src/App.tsx:484
+#: desktop/src/App.tsx:488
 msgid "The privileged-helper installation returned an invalid status."
 msgstr ""
 "A jogosultságemelt segédprogram telepítése érvénytelen állapotot adott "
 "vissza."
 
-#: desktop/src/App.tsx:491
+#: desktop/src/App.tsx:495
 msgid "The privileged helper was installed successfully."
 msgstr "A jogosultsággal rendelkező segédprogram telepítése sikeres volt."
 
-#: desktop/src/App.tsx:493
+#: desktop/src/App.tsx:497
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "A jogosultságemelt segédprogram továbbra sem érhető el. Próbálja újra, vagy "
 "telepítse kézzel."
 
-#: desktop/src/App.tsx:806
+#: desktop/src/App.tsx:810
 msgid "The privileged-helper status returned an invalid response."
 msgstr ""
 "A jogosultságemelt segédprogram állapota érvénytelen választ adott vissza."
 
-#: desktop/src/App.tsx:914
+#: desktop/src/App.tsx:918
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:919
+#: desktop/src/App.tsx:923
 msgid "Back"
 msgstr "Vissza"
 
-#: desktop/src/App.tsx:944
+#: desktop/src/App.tsx:948
 msgid "Scan File or Folder"
 msgstr "Fájl vagy mappa vizsgálata"
 
-#: desktop/src/App.tsx:951
+#: desktop/src/App.tsx:955
 msgid "Choose scan targets"
 msgstr "Válassza ki a vizsgálati célokat"
 
-#: desktop/src/App.tsx:961
+#: desktop/src/App.tsx:965
 msgid "Scan Files"
 msgstr "Fájlok vizsgálata"
 
-#: desktop/src/App.tsx:965
+#: desktop/src/App.tsx:969
 msgid "Scan Folders"
 msgstr "Mappák vizsgálata"
 
-#: desktop/src/App.tsx:972
+#: desktop/src/App.tsx:976
 msgid "Scan System (Quick Scan)"
 msgstr "Rendszer vizsgálata (gyors vizsgálat)"
 
-#: desktop/src/App.tsx:979 desktop/src/App.tsx:980
+#: desktop/src/App.tsx:983 desktop/src/App.tsx:984
 msgid "Menu"
 msgstr "Menü"
 
-#: desktop/src/App.tsx:999
+#: desktop/src/App.tsx:1003
 msgid "Application menu"
 msgstr "Alkalmazásmenü"
 
-#: desktop/src/App.tsx:1012
+#: desktop/src/App.tsx:1016
 msgid "About"
 msgstr "Névjegy"
 
-#: desktop/src/App.tsx:1025
+#: desktop/src/App.tsx:1029
 msgid "Main navigation"
 msgstr "Fő navigáció"
 
-#: desktop/src/App.tsx:1026
+#: desktop/src/App.tsx:1030
 msgid "Views"
 msgstr "Nézetek"
 
-#: desktop/src/App.tsx:1046 desktop/src/pages/Quarantine.tsx:347
+#: desktop/src/App.tsx:1050 desktop/src/pages/Quarantine.tsx:347
 msgid "Dismiss"
 msgstr "Elvetés"
 
-#: desktop/src/App.tsx:1071
+#: desktop/src/App.tsx:1075
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1072
+#: desktop/src/App.tsx:1076
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1074
+#: desktop/src/App.tsx:1078
 msgid "Version"
 msgstr "Verzió"
 
-#: desktop/src/App.tsx:1075 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1079 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Nyelv"
 
-#: desktop/src/App.tsx:1076
+#: desktop/src/App.tsx:1080
 msgid "License"
 msgstr "Licenc"
 
-#: desktop/src/App.tsx:1079
+#: desktop/src/App.tsx:1083
 msgid "Project website"
 msgstr "Projekt webhelye"
 
-#: desktop/src/App.tsx:1080 desktop/src/pages/ConfigPreferences.tsx:826
+#: desktop/src/App.tsx:1084 desktop/src/pages/ConfigPreferences.tsx:827
 msgid "Documentation"
 msgstr "Dokumentáció"
 
-#: desktop/src/App.tsx:1081
+#: desktop/src/App.tsx:1085
 msgid "Issue tracker"
 msgstr "Hibakövető"
 
-#: desktop/src/App.tsx:1083
+#: desktop/src/App.tsx:1087
 msgid "Could not load contributor credits: {error}"
 msgstr "Nem sikerült betölteni a közreműködői névsort: {error}"
 
-#: desktop/src/App.tsx:1088
+#: desktop/src/App.tsx:1092
 msgid "Contributors"
 msgstr "Közreműködők"
 
-#: desktop/src/App.tsx:1097
+#: desktop/src/App.tsx:1101
 msgid "Translator credits"
 msgstr "Fordítói közreműködők"
 
-#: desktop/src/App.tsx:1100
+#: desktop/src/App.tsx:1104
 msgid "Loading contributor credits…"
 msgstr "Közreműködői névsor betöltése…"
 
-#: desktop/src/App.tsx:1102
+#: desktop/src/App.tsx:1106
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1103
+#: desktop/src/App.tsx:1107
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2823,16 +2823,16 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1104 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1108 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Válaszom megjegyzése"
 
-#: desktop/src/App.tsx:1105 desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1109 desktop/src/App.tsx:1113
 #: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Database.tsx:351
 #: desktop/src/pages/Database.tsx:377 desktop/src/pages/Logs.tsx:422
 #: desktop/src/pages/Network.tsx:441 desktop/src/pages/Profiles.tsx:242
 #: desktop/src/pages/Profiles.tsx:243 desktop/src/pages/Quarantine.tsx:385
-#: desktop/src/pages/Results.tsx:214 desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:806
 #: desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 #: desktop/src/pages/SettingsPreferences.tsx:570
@@ -2840,40 +2840,40 @@ msgstr "Válaszom megjegyzése"
 msgid "Cancel"
 msgstr "Mégse"
 
-#: desktop/src/App.tsx:1105 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1109 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Kicsinyítés a tálcára"
 
-#: desktop/src/App.tsx:1107
+#: desktop/src/App.tsx:1111
 msgid "Scan in Progress"
 msgstr "Vizsgálat folyamatban"
 
-#: desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1112
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr ""
 "A vizsgálat még folyamatban van. Megszakítása részleges eredményeket hagyhat "
 "maga után."
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1113
 msgid "Keep Scanning"
 msgstr "Vizsgálat folytatása"
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1113
 msgid "Cancel Scan and Close"
 msgstr "Vizsgálat megszakítása és bezárás"
 
-#: desktop/src/App.tsx:1109 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1113 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:110
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Bezárás"
 
-#: desktop/src/App.tsx:1111
+#: desktop/src/App.tsx:1115
 msgid "Install Privileged Helper"
 msgstr "Jogosultsággal rendelkező segédprogram telepítése"
 
-#: desktop/src/App.tsx:1112
+#: desktop/src/App.tsx:1116
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2881,12 +2881,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1114 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1118 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "A segédprogram telepítéséhez rendszergazdai engedély szükséges."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1115
+#: desktop/src/App.tsx:1119
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2894,27 +2894,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1120 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1124 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Jogosultságemelt segédprogram telepítése…"
 
-#: desktop/src/App.tsx:1122
+#: desktop/src/App.tsx:1126
 msgid "Not now"
 msgstr "Most nem"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Telepítés…"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Próbálja újra"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Segédprogram telepítése"
 
-#: desktop/src/App.tsx:1122
+#: desktop/src/App.tsx:1126
 msgid "Open Preferences"
 msgstr "Beállítások megnyitása"
 
@@ -2948,8 +2948,8 @@ msgstr "Konfigurációs útvonal a vágólapra másolva"
 msgid "Could not copy configuration path."
 msgstr "Nem sikerült a konfigurációs útvonalat a vágólapra másolni."
 
-#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:204
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy Path"
 msgstr "Elérési út másolása"
 
@@ -3058,7 +3058,7 @@ msgstr ""
 "megkerüléséhez."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:920
 msgid "Technical details"
 msgstr "Műszaki részletek"
 
@@ -3068,7 +3068,7 @@ msgstr "Javítási útmutató megnyitása"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:923
+#: desktop/src/pages/ConfigPreferences.tsx:924
 msgid "See Configuration"
 msgstr "Konfiguráció megtekintése"
 
@@ -3637,15 +3637,15 @@ msgstr "A konfiguráció rendszergazdai engedéllyel betöltve."
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:574
+#: desktop/src/pages/ConfigPreferences.tsx:575
 msgid "Scan backend saved."
 msgstr "Vizsgálati háttérprogram mentve."
 
-#: desktop/src/pages/ConfigPreferences.tsx:605
+#: desktop/src/pages/ConfigPreferences.tsx:606
 msgid "Choose a configuration file before applying its changes."
 msgstr "A módosítások alkalmazása előtt válasszon ki egy konfigurációs fájlt."
 
-#: desktop/src/pages/ConfigPreferences.tsx:617
+#: desktop/src/pages/ConfigPreferences.tsx:618
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -3653,136 +3653,136 @@ msgstr ""
 "A valós idejű vizsgálathoz a vizsgálati hurkok elkerülése érdekében ki kell "
 "zárni egy felhasználónevet, UID-t vagy a root felhasználót."
 
-#: desktop/src/pages/ConfigPreferences.tsx:624
-#: desktop/src/pages/ConfigPreferences.tsx:714
+#: desktop/src/pages/ConfigPreferences.tsx:625
+#: desktop/src/pages/ConfigPreferences.tsx:715
 msgid "No changes to apply."
 msgstr "Nincsenek alkalmazandó módosítások."
 
-#: desktop/src/pages/ConfigPreferences.tsx:639
+#: desktop/src/pages/ConfigPreferences.tsx:640
 msgid "Configuration validation failed."
 msgstr "A konfiguráció ellenőrzése sikertelen."
 
-#: desktop/src/pages/ConfigPreferences.tsx:714
+#: desktop/src/pages/ConfigPreferences.tsx:715
 msgid "Configuration saved and applied."
 msgstr "A konfiguráció mentve és alkalmazva."
 
-#: desktop/src/pages/ConfigPreferences.tsx:714
-#: desktop/src/pages/ConfigPreferences.tsx:734
+#: desktop/src/pages/ConfigPreferences.tsx:715
+#: desktop/src/pages/ConfigPreferences.tsx:735
 msgid "Some changes could not be applied."
 msgstr "Egyes módosításokat nem sikerült alkalmazni."
 
-#: desktop/src/pages/ConfigPreferences.tsx:715
+#: desktop/src/pages/ConfigPreferences.tsx:716
 msgid "Saved groups"
 msgstr "Mentett csoportok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:743
+#: desktop/src/pages/ConfigPreferences.tsx:744
 msgid "Checking scanner status…"
 msgstr "A kereső állapotának ellenőrzése…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:745
+#: desktop/src/pages/ConfigPreferences.tsx:746
 msgid "Daemon connected"
 msgstr "A démon csatlakoztatva"
 
-#: desktop/src/pages/ConfigPreferences.tsx:746
+#: desktop/src/pages/ConfigPreferences.tsx:747
 msgid "Scanner available"
 msgstr "A kereső elérhető"
 
-#: desktop/src/pages/ConfigPreferences.tsx:746
+#: desktop/src/pages/ConfigPreferences.tsx:747
 msgid "Scanner unavailable"
 msgstr "A kereső nem érhető el"
 
-#: desktop/src/pages/ConfigPreferences.tsx:756
+#: desktop/src/pages/ConfigPreferences.tsx:757
 msgid "Scan PE Files"
 msgstr "PE-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:757
+#: desktop/src/pages/ConfigPreferences.tsx:758
 msgid "Scan ELF Files"
 msgstr "ELF-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:758
+#: desktop/src/pages/ConfigPreferences.tsx:759
 msgid "Scan OLE2 Files"
 msgstr "OLE2-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:759
+#: desktop/src/pages/ConfigPreferences.tsx:760
 msgid "Scan PDF Files"
 msgstr "PDF-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:760
+#: desktop/src/pages/ConfigPreferences.tsx:761
 msgid "Scan HTML Files"
 msgstr "HTML-fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:761
+#: desktop/src/pages/ConfigPreferences.tsx:762
 msgid "Scan Archive Files"
 msgstr "Archív fájlok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:767
+#: desktop/src/pages/ConfigPreferences.tsx:768
 #: desktop/src/pages/SettingsPreferences.tsx:305
 msgid "Database Updates"
 msgstr "Adatbázis-frissítések"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:768
+#: desktop/src/pages/ConfigPreferences.tsx:769
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:772
+#: desktop/src/pages/ConfigPreferences.tsx:773
 msgid "Paths"
 msgstr "Elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:773
+#: desktop/src/pages/ConfigPreferences.tsx:774
 msgid "Database Directory"
 msgstr "Adatbáziskönyvtár"
 
-#: desktop/src/pages/ConfigPreferences.tsx:774
+#: desktop/src/pages/ConfigPreferences.tsx:775
 msgid "Update Log File"
 msgstr "Frissítési naplófájl"
 
-#: desktop/src/pages/ConfigPreferences.tsx:775
+#: desktop/src/pages/ConfigPreferences.tsx:776
 msgid "PID File"
 msgstr "PID-fájl"
 
-#: desktop/src/pages/ConfigPreferences.tsx:776
+#: desktop/src/pages/ConfigPreferences.tsx:777
 msgid "Notify ClamD Config"
 msgstr "ClamD-konfiguráció értesítése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:777
+#: desktop/src/pages/ConfigPreferences.tsx:778
 msgid "Log timestamps"
 msgstr "Időbélyegek a naplóban"
 
-#: desktop/src/pages/ConfigPreferences.tsx:778
+#: desktop/src/pages/ConfigPreferences.tsx:779
 msgid "Verbose logging"
 msgstr "Részletes naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:779
+#: desktop/src/pages/ConfigPreferences.tsx:780
 msgid "Syslog logging"
 msgstr "Syslog-naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:781
+#: desktop/src/pages/ConfigPreferences.tsx:782
 msgid "Update Behavior"
 msgstr "Frissítési viselkedés"
 
-#: desktop/src/pages/ConfigPreferences.tsx:782
+#: desktop/src/pages/ConfigPreferences.tsx:783
 msgid "Checks per day"
 msgstr "Ellenőrzések naponta"
 
-#: desktop/src/pages/ConfigPreferences.tsx:782
+#: desktop/src/pages/ConfigPreferences.tsx:783
 msgid "0 disables automatic checks."
 msgstr "A 0 letiltja az automatikus ellenőrzéseket."
 
-#: desktop/src/pages/ConfigPreferences.tsx:783
+#: desktop/src/pages/ConfigPreferences.tsx:784
 msgid "Database Mirror"
 msgstr "Adatbázistükör"
 
-#: desktop/src/pages/ConfigPreferences.tsx:785
+#: desktop/src/pages/ConfigPreferences.tsx:786
 msgid "Custom Signature Databases"
 msgstr "Egyéni aláírás-adatbázisok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:787
+#: desktop/src/pages/ConfigPreferences.tsx:788
 msgid "Suggested"
 msgstr "Javasolt"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:788
+#: desktop/src/pages/ConfigPreferences.tsx:789
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -3791,7 +3791,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:792
+#: desktop/src/pages/ConfigPreferences.tsx:793
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -3799,24 +3799,24 @@ msgstr ""
 "Támogatott URL-sémák: http, https, ftp, ftps és file. Minden szolgáltatói "
 "URL-t külön bejegyzésként illesszen be."
 
-#: desktop/src/pages/ConfigPreferences.tsx:797
+#: desktop/src/pages/ConfigPreferences.tsx:798
 msgid "Signature Providers"
 msgstr "Aláírásszolgáltatók"
 
-#: desktop/src/pages/ConfigPreferences.tsx:798
+#: desktop/src/pages/ConfigPreferences.tsx:799
 msgid "Registration is required; URLs include your personal API key."
 msgstr "Regisztráció szükséges; az URL-ek tartalmazzák személyes API-kulcsát."
 
-#: desktop/src/pages/ConfigPreferences.tsx:798
-#: desktop/src/pages/ConfigPreferences.tsx:802
+#: desktop/src/pages/ConfigPreferences.tsx:799
 #: desktop/src/pages/ConfigPreferences.tsx:803
 #: desktop/src/pages/ConfigPreferences.tsx:804
 #: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:806
 msgid "Open provider"
 msgstr "Szolgáltató megnyitása"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:799
+#: desktop/src/pages/ConfigPreferences.tsx:800
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -3824,7 +3824,7 @@ msgstr ""
 "Használja a fangfrisch vagy a clamav-unofficial-sigs eszközt; ez nem "
 "közvetlen egyéni URL-szolgáltató."
 
-#: desktop/src/pages/ConfigPreferences.tsx:803
+#: desktop/src/pages/ConfigPreferences.tsx:804
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -3832,11 +3832,11 @@ msgstr ""
 "Ingyenes Linux-malware és webshell hash- és heurisztikus aláírások a Linux "
 "Malware Detecttől."
 
-#: desktop/src/pages/ConfigPreferences.tsx:804
+#: desktop/src/pages/ConfigPreferences.tsx:805
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr "Közösségi hash-, webhéj- és általános kártevő-aláírás-adatbázisok."
 
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:806
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -3844,140 +3844,140 @@ msgstr ""
 "Ingyenes kártevő URL-blokklista, alapértelmezés szerint engedélyezve. "
 "Automatikusan hozzáadva az egyéni aláírás-adatbázisokhoz."
 
-#: desktop/src/pages/ConfigPreferences.tsx:807
+#: desktop/src/pages/ConfigPreferences.tsx:808
 msgid "Proxy Settings"
 msgstr "Proxybeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:808
+#: desktop/src/pages/ConfigPreferences.tsx:809
 msgid "Proxy Server"
 msgstr "Proxyszerver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:809
+#: desktop/src/pages/ConfigPreferences.tsx:810
 msgid "Proxy Port"
 msgstr "Proxyport"
 
-#: desktop/src/pages/ConfigPreferences.tsx:809
+#: desktop/src/pages/ConfigPreferences.tsx:810
 msgid "0 disables the proxy port."
 msgstr "A 0 letiltja a proxyportot."
 
-#: desktop/src/pages/ConfigPreferences.tsx:810
+#: desktop/src/pages/ConfigPreferences.tsx:811
 msgid "Proxy Username"
 msgstr "Proxy felhasználónév"
 
-#: desktop/src/pages/ConfigPreferences.tsx:811
+#: desktop/src/pages/ConfigPreferences.tsx:812
 msgid "Proxy Password"
 msgstr "Proxyjelszó"
 
-#: desktop/src/pages/ConfigPreferences.tsx:816
+#: desktop/src/pages/ConfigPreferences.tsx:817
 msgid "Scanner Settings"
 msgstr "Keresőbeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "Scan Backend"
 msgstr "Vizsgálati háttérprogram"
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "Auto (prefer daemon)"
 msgstr "Automatikus (a démont részesíti előnyben)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "ClamAV Daemon (clamd)"
 msgstr "ClamAV démon (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:821
+#: desktop/src/pages/ConfigPreferences.tsx:822
 msgid "Standalone Scanner (clamscan)"
 msgstr "Önálló kereső (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:826
 msgid "Daemon Status"
 msgstr "Démon állapota"
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:826
 msgid "Refresh Status"
 msgstr "Állapot frissítése"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:828
-#: desktop/src/pages/ConfigPreferences.tsx:849
+#: desktop/src/pages/ConfigPreferences.tsx:829
+#: desktop/src/pages/ConfigPreferences.tsx:850
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:832
+#: desktop/src/pages/ConfigPreferences.tsx:833
 msgid "File Type Scanning"
 msgstr "Fájltípusok vizsgálata"
 
-#: desktop/src/pages/ConfigPreferences.tsx:835
+#: desktop/src/pages/ConfigPreferences.tsx:836
 msgid "Performance and Limits"
 msgstr "Teljesítmény és korlátok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:836
-#: desktop/src/pages/ConfigPreferences.tsx:875
+#: desktop/src/pages/ConfigPreferences.tsx:837
+#: desktop/src/pages/ConfigPreferences.tsx:876
 msgid "Max File Size (MB)"
 msgstr "Max. fájlméret (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:836
 #: desktop/src/pages/ConfigPreferences.tsx:837
-#: desktop/src/pages/ConfigPreferences.tsx:839
-#: desktop/src/pages/ConfigPreferences.tsx:875
+#: desktop/src/pages/ConfigPreferences.tsx:838
+#: desktop/src/pages/ConfigPreferences.tsx:840
+#: desktop/src/pages/ConfigPreferences.tsx:876
 msgid "0 means unlimited."
 msgstr "A 0 korlátlant jelent."
 
-#: desktop/src/pages/ConfigPreferences.tsx:837
+#: desktop/src/pages/ConfigPreferences.tsx:838
 msgid "Max Scan Size (MB)"
 msgstr "Max. vizsgálati méret (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:838
+#: desktop/src/pages/ConfigPreferences.tsx:839
 msgid "Max Archive Recursion"
 msgstr "Max. archívumrekurzió"
 
-#: desktop/src/pages/ConfigPreferences.tsx:839
+#: desktop/src/pages/ConfigPreferences.tsx:840
 msgid "Max Files in Archive"
 msgstr "Max. fájlszám az archívumban"
 
-#: desktop/src/pages/ConfigPreferences.tsx:841
+#: desktop/src/pages/ConfigPreferences.tsx:842
 msgid "Logging"
 msgstr "Naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:842
+#: desktop/src/pages/ConfigPreferences.tsx:843
 msgid "Log File Path"
 msgstr "Naplófájl elérési útja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:843
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Verbose Logging"
 msgstr "Részletes naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:843
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Syslog Logging"
 msgstr "Syslog-naplózás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:848
+#: desktop/src/pages/ConfigPreferences.tsx:849
 msgid "On-Access Scanning"
 msgstr "Hozzáféréskori vizsgálat"
 
-#: desktop/src/pages/ConfigPreferences.tsx:853
+#: desktop/src/pages/ConfigPreferences.tsx:854
 msgid "Monitored Paths"
 msgstr "Figyelt elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:854
+#: desktop/src/pages/ConfigPreferences.tsx:855
 msgid "Include Paths"
 msgstr "Beleértett elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:855
+#: desktop/src/pages/ConfigPreferences.tsx:856
 msgid "Exclude Paths"
 msgstr "Kizárt elérési utak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:858
+#: desktop/src/pages/ConfigPreferences.tsx:859
 msgid "Behavior Settings"
 msgstr "Működési beállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:859
+#: desktop/src/pages/ConfigPreferences.tsx:860
 msgid "Prevention Mode"
 msgstr "Megelőzési mód"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:859
+#: desktop/src/pages/ConfigPreferences.tsx:860
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -3985,32 +3985,32 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:863
+#: desktop/src/pages/ConfigPreferences.tsx:864
 msgid "Extra Scanning"
 msgstr "Extra vizsgálat"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:863
+#: desktop/src/pages/ConfigPreferences.tsx:864
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Deny on Error"
 msgstr "Hiba esetén tiltás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Block file access if scanning fails or encounters an error."
 msgstr ""
 "Fájlhozzáférés blokkolása, ha a vizsgálat sikertelen vagy hibába ütközik."
 
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:869
 msgid "Disable DDD"
 msgstr "DDD letiltása"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:869
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -4018,31 +4018,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:873
+#: desktop/src/pages/ConfigPreferences.tsx:874
 msgid "Performance Settings"
 msgstr "Teljesítménybeállítások"
 
-#: desktop/src/pages/ConfigPreferences.tsx:874
+#: desktop/src/pages/ConfigPreferences.tsx:875
 msgid "Max Threads"
 msgstr "Max. szálak"
 
-#: desktop/src/pages/ConfigPreferences.tsx:876
+#: desktop/src/pages/ConfigPreferences.tsx:877
 msgid "Curl Timeout (seconds)"
 msgstr "Curl időtúllépés (másodperc)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:876
+#: desktop/src/pages/ConfigPreferences.tsx:877
 msgid "0 disables the timeout."
 msgstr "A 0 letiltja az időtúllépést."
 
-#: desktop/src/pages/ConfigPreferences.tsx:877
+#: desktop/src/pages/ConfigPreferences.tsx:878
 msgid "Retry Attempts"
 msgstr "Újrapróbálkozási kísérletek"
 
-#: desktop/src/pages/ConfigPreferences.tsx:879
+#: desktop/src/pages/ConfigPreferences.tsx:880
 msgid "Scan Loop Prevention"
 msgstr "Vizsgálati ciklusok megelőzése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:880
+#: desktop/src/pages/ConfigPreferences.tsx:881
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -4051,60 +4051,60 @@ msgstr ""
 "megelőzéséhez zárja ki a clamav szolgáltatásfiókot, annak UID-ját vagy a "
 "root felhasználót."
 
-#: desktop/src/pages/ConfigPreferences.tsx:881
+#: desktop/src/pages/ConfigPreferences.tsx:882
 msgid "Exclude Username"
 msgstr "Felhasználónév kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:882
+#: desktop/src/pages/ConfigPreferences.tsx:883
 msgid "Exclude User ID"
 msgstr "Felhasználói azonosító kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:883
+#: desktop/src/pages/ConfigPreferences.tsx:884
 msgid "Exclude Root User"
 msgstr "Root felhasználó kizárása"
 
-#: desktop/src/pages/ConfigPreferences.tsx:888
+#: desktop/src/pages/ConfigPreferences.tsx:889
 msgid "Scheduled Scans"
 msgstr "Ütemezett vizsgálatok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:889
+#: desktop/src/pages/ConfigPreferences.tsx:890
 msgid "Schedule"
 msgstr "Ütemezés"
 
-#: desktop/src/pages/ConfigPreferences.tsx:890
+#: desktop/src/pages/ConfigPreferences.tsx:891
 msgid "Enable Scheduled Scans"
 msgstr "Ütemezett vizsgálatok engedélyezése"
 
-#: desktop/src/pages/ConfigPreferences.tsx:891
+#: desktop/src/pages/ConfigPreferences.tsx:892
 msgid "Scan Frequency"
 msgstr "Vizsgálat gyakorisága"
 
-#: desktop/src/pages/ConfigPreferences.tsx:892
+#: desktop/src/pages/ConfigPreferences.tsx:893
 msgid "Scan Time (24-hour)"
 msgstr "Vizsgálat ideje (24 órás)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:893
+#: desktop/src/pages/ConfigPreferences.tsx:894
 msgid "Day of Week"
 msgstr "A hét napja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:893
+#: desktop/src/pages/ConfigPreferences.tsx:894
 msgid "Used for weekly scans."
 msgstr "Heti vizsgálatokhoz használatos."
 
-#: desktop/src/pages/ConfigPreferences.tsx:894
+#: desktop/src/pages/ConfigPreferences.tsx:895
 msgid "Day of Month"
 msgstr "A hónap napja"
 
-#: desktop/src/pages/ConfigPreferences.tsx:894
+#: desktop/src/pages/ConfigPreferences.tsx:895
 msgid "Used for monthly scans."
 msgstr "Havi vizsgálatokhoz használatos."
 
-#: desktop/src/pages/ConfigPreferences.tsx:895
+#: desktop/src/pages/ConfigPreferences.tsx:896
 #: desktop/src/pages/Profiles.tsx:95 desktop/src/pages/Scan.tsx:788
 msgid "Scan Targets"
 msgstr "Vizsgálati célok"
 
-#: desktop/src/pages/ConfigPreferences.tsx:896
+#: desktop/src/pages/ConfigPreferences.tsx:897
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -4112,36 +4112,36 @@ msgstr ""
 "Nincsenek célok beállítva. Az ütemezett vizsgálat a saját könyvtárát "
 "használja anélkül, hogy azt külön célként mentené."
 
-#: desktop/src/pages/ConfigPreferences.tsx:897
+#: desktop/src/pages/ConfigPreferences.tsx:898
 #: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Skip on Battery"
 msgstr "Kihagyás akkumulátoros használatkor"
 
-#: desktop/src/pages/ConfigPreferences.tsx:897
+#: desktop/src/pages/ConfigPreferences.tsx:898
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Ne indítsa el az ütemezett vizsgálatokat akkumulátoros üzemmódban."
 
-#: desktop/src/pages/ConfigPreferences.tsx:898
+#: desktop/src/pages/ConfigPreferences.tsx:899
 msgid "Auto-Quarantine"
 msgstr "Automatikus karantén"
 
-#: desktop/src/pages/ConfigPreferences.tsx:898
+#: desktop/src/pages/ConfigPreferences.tsx:899
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 "Az ütemezett vizsgálatok által talált fenyegetések automatikus karanténba "
 "helyezése."
 
-#: desktop/src/pages/ConfigPreferences.tsx:903
-#: desktop/src/pages/ConfigPreferences.tsx:913
+#: desktop/src/pages/ConfigPreferences.tsx:904
+#: desktop/src/pages/ConfigPreferences.tsx:914
 msgid "Save & Apply"
 msgstr "Mentés és alkalmazás"
 
-#: desktop/src/pages/ConfigPreferences.tsx:904
+#: desktop/src/pages/ConfigPreferences.tsx:905
 msgid "Apply Configuration"
 msgstr "Konfiguráció alkalmazása"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:905
+#: desktop/src/pages/ConfigPreferences.tsx:906
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4151,7 +4151,7 @@ msgstr ""
 "jogosultságkérési művelet előtt."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:909
+#: desktop/src/pages/ConfigPreferences.tsx:910
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4160,7 +4160,7 @@ msgstr ""
 "javaslatban osztoznak; egyik űrlap sem írhatja felül a másik különálló "
 "módosításait."
 
-#: desktop/src/pages/ConfigPreferences.tsx:913
+#: desktop/src/pages/ConfigPreferences.tsx:914
 #: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:269
 msgid "Saving…"
 msgstr "Mentés…"
@@ -4608,7 +4608,7 @@ msgid "Export CSV"
 msgstr "CSV exportálása"
 
 #: desktop/src/pages/Logs.tsx:379 desktop/src/pages/Logs.tsx:401
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Export JSON"
 msgstr "JSON exportálása"
 
@@ -4648,7 +4648,7 @@ msgid "Export Text"
 msgstr "Szöveg exportálása"
 
 #: desktop/src/pages/Logs.tsx:402 desktop/src/pages/Logs.tsx:412
-#: desktop/src/pages/Results.tsx:184 desktop/src/pages/Scan.tsx:804
+#: desktop/src/pages/Results.tsx:190 desktop/src/pages/Scan.tsx:804
 msgid "Fullscreen"
 msgstr "Teljes képernyő"
 
@@ -5161,7 +5161,7 @@ msgstr "Profil importálva"
 msgid "Profile export did not return data"
 msgstr "A profil exportálása nem adott vissza adatot"
 
-#: desktop/src/pages/Profiles.tsx:200 desktop/src/pages/Results.tsx:225
+#: desktop/src/pages/Profiles.tsx:200 desktop/src/pages/Results.tsx:231
 msgid "JSON Files"
 msgstr "JSON-fájlok"
 
@@ -5459,7 +5459,7 @@ msgid "Unknown Threat"
 msgstr "Ismeretlen fenyegetés"
 
 #: desktop/src/pages/Quarantine.tsx:369 desktop/src/pages/Quarantine.tsx:371
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Quarantined"
 msgstr "Karanténba helyezve"
 
@@ -5610,145 +5610,150 @@ msgstr "Nincs elérhető vizsgálati kimenet"
 msgid "Text Files"
 msgstr "Szövegfájlok"
 
-#: desktop/src/pages/Results.tsx:181
+#: desktop/src/pages/Results.tsx:185
+msgid ""
+"Some results were omitted to fit session storage; rescan for the full list."
+msgstr "Some results were omitted to fit session storage; rescan for the full list."
+
+#: desktop/src/pages/Results.tsx:187
 msgid "Scan Results"
 msgstr "Vizsgálati eredmények"
 
-#: desktop/src/pages/Results.tsx:183 desktop/src/pages/Results.tsx:246
+#: desktop/src/pages/Results.tsx:189 desktop/src/pages/Results.tsx:252
 msgid "Copy or Export"
 msgstr "Másolás vagy exportálás"
 
-#: desktop/src/pages/Results.tsx:185
+#: desktop/src/pages/Results.tsx:191
 msgid "Quarantine All"
 msgstr "Összes karanténba helyezése"
 
-#: desktop/src/pages/Results.tsx:189
+#: desktop/src/pages/Results.tsx:195
 msgid "Files scanned"
 msgstr "Vizsgált fájlok"
 
-#: desktop/src/pages/Results.tsx:190
+#: desktop/src/pages/Results.tsx:196
 msgid "Directories"
 msgstr "Mappák"
 
-#: desktop/src/pages/Results.tsx:191
+#: desktop/src/pages/Results.tsx:197
 msgid "Threats found"
 msgstr "Talált fenyegetések"
 
-#: desktop/src/pages/Results.tsx:192
+#: desktop/src/pages/Results.tsx:198
 msgid "Not accessible"
 msgstr "Nem hozzáférhető"
 
-#: desktop/src/pages/Results.tsx:200
+#: desktop/src/pages/Results.tsx:206
 msgid "Detected Threats"
 msgstr "Észlelt fenyegetések"
 
-#: desktop/src/pages/Results.tsx:200
+#: desktop/src/pages/Results.tsx:206
 msgid "Large result set: displaying threats in batches."
 msgstr "Nagy eredményhalmaz: a fenyegetések kötegekben jelennek meg."
 
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Excluded"
 msgstr "Kizárva"
 
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Exclude"
 msgstr "Kizárás"
 
-#: desktop/src/pages/Results.tsx:205 desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:211 desktop/src/pages/Results.tsx:242
 msgid "Show {count} more"
 msgstr "További {count} megjelenítése"
 
-#: desktop/src/pages/Results.tsx:207
+#: desktop/src/pages/Results.tsx:213
 msgid "Files Not Accessible"
 msgstr "Nem hozzáférhető fájlok"
 
-#: desktop/src/pages/Results.tsx:207
+#: desktop/src/pages/Results.tsx:213
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "További nem hozzáférhető fájlok nem jelennek meg ebben a nézetben."
 
-#: desktop/src/pages/Results.tsx:208 desktop/src/pages/Results.tsx:209
+#: desktop/src/pages/Results.tsx:214 desktop/src/pages/Results.tsx:215
 #: desktop/src/pages/Scan.tsx:804 desktop/src/pages/Scan.tsx:809
 msgid "Scan details"
 msgstr "Vizsgálat részletei"
 
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Quarantine File"
 msgstr "Fájl karanténba helyezése"
 
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Quarantine All Threats"
 msgstr "Minden fenyegetés karanténba helyezése"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Move '{path}' to quarantine?"
 msgstr "Áthelyezi a(z) „{path}” fájlt karanténba?"
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "Áthelyezi {count} észlelt fájlt karanténba?"
 msgstr[1] "Áthelyezi {count} észlelt fájlt karanténba?"
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "This removes each original file from its current location."
 msgstr "Ezzel minden eredeti fájl eltávolításra kerül a jelenlegi helyéről."
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "Quarantining…"
 msgstr "Karanténba helyezés…"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "VirusTotal Results"
 msgstr "VirusTotal-eredmények"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Detections"
 msgstr "Észlelések"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Last scanned"
 msgstr "Legutóbbi vizsgálat"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy JSON"
 msgstr "JSON másolása"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy Hash"
 msgstr "Hash másolása"
 
-#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:380
+#: desktop/src/pages/Results.tsx:239 desktop/src/pages/Scan.tsx:380
 msgid "View on VirusTotal"
 msgstr "Megtekintés a VirusTotalon"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "Detection Details"
 msgstr "Észlelés részletei"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "Large result set: displaying detections in batches."
 msgstr "Nagy eredményhalmaz: az észlelések kötegekben jelennek meg."
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "No result"
 msgstr "Nincs találat"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:296
 msgid "Review scan findings and take action on detected threats."
 msgstr ""
 "Tekintse át a vizsgálat eredményeit, és intézkedjen az észlelt "
 "fenyegetésekkel kapcsolatban."
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:296
 msgid "Back to Scan"
 msgstr "Vissza a vizsgálathoz"
 
-#: desktop/src/pages/Results.tsx:291
+#: desktop/src/pages/Results.tsx:297
 msgid "No results yet"
 msgstr "Még nincsenek eredmények"
 
-#: desktop/src/pages/Results.tsx:291
+#: desktop/src/pages/Results.tsx:297
 msgid "Start a scan to see its results here."
 msgstr "Indítson vizsgálatot az eredmények itt való megtekintéséhez."
 

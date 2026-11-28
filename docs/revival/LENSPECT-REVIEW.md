@@ -47,14 +47,14 @@ Progress should distinguish hashing, hash lookup, upload bytes, and remote analy
 
 The API returned 13 actual issues (excluding PRs that GitHub also exposes through the issues endpoint): 2 open and 11 closed.
 
+The tables below are the earlier 2026-11-19 snapshot; #25, #35 and PR #40 are all closed at the 2026-11-25 recheck.
+
 | Issue | State | Summary and Linux Defender disposition |
 |---|---|---|
 | [#39](https://github.com/vmkspv/lenspect/issues/39) | Closed | AppImage startup failure on Linux Mint 22.3/Ubuntu 24.04; packaging/runtime compatibility remains a Linux Defender validation item, not a Lenspect code port. |
-The tables below are the earlier 2026-11-19 snapshot; #25, #35 and PR #40 are all closed at the 2026-11-25 recheck.
-
-| [#35](https://github.com/vmkspv/lenspect/issues/35) | Open upstream | Upload percentage/bytes and scan status, with a clickable VirusTotal analysis while it runs. Linux Defender now emits and displays phases, upload progress, cancellation, and the in-progress analysis link; desktop and real transport validation remain. |
+| [#35](https://github.com/vmkspv/lenspect/issues/35) | Closed upstream | Upload percentage/bytes and scan status, with a clickable VirusTotal analysis while it runs. Linux Defender now emits and displays phases, upload progress, cancellation, and the in-progress analysis link; desktop and real transport validation remain. |
 | [#30](https://github.com/vmkspv/lenspect/issues/30) | Closed | GNOME backend version lag; Linux Defender has its own Rust/Tauri desktop runtime and package matrix. |
-| [#25](https://github.com/vmkspv/lenspect/issues/25) | Open upstream | Recursive selection of a folder for VirusTotal. Linux Defender now has a separate remote folder action with preview/confirmation and bounded, per-file processing. |
+| [#25](https://github.com/vmkspv/lenspect/issues/25) | Closed upstream | Recursive selection of a folder for VirusTotal. Linux Defender now has a separate remote folder action with preview/confirmation and bounded, per-file processing. |
 | [#23](https://github.com/vmkspv/lenspect/issues/23) | Closed | Brazilian Portuguese wording and Sway README; keep human translation review and compositor testing in the normal parity process. |
 | [#16](https://github.com/vmkspv/lenspect/issues/16) | Closed | Windows port question; Linux Defender is intentionally Linux-only. |
 | [#13](https://github.com/vmkspv/lenspect/issues/13) | Closed | Files larger than 32 MiB; Linux Defender implements the VirusTotal large-file endpoint flow, capped at 650 MiB. |
@@ -73,7 +73,7 @@ The API returned 25 PRs: one open and 24 closed. The only open behavior PR is #4
 
 | PRs | State | Review |
 |---|---|---|
-| [#40](https://github.com/vmkspv/lenspect/pull/40) | Open upstream | Recursive VirusTotal folder scanning. Linux Defender implemented the behavior independently with stronger preview, identity checks, and resource limits; no GPL code was copied. |
+| [#40](https://github.com/vmkspv/lenspect/pull/40) | Closed upstream | Recursive VirusTotal folder scanning. Linux Defender implemented the behavior independently with stronger preview, identity checks, and resource limits; no GPL code was copied. |
 | [#38](https://github.com/vmkspv/lenspect/pull/38), [#37](https://github.com/vmkspv/lenspect/pull/37), [#36](https://github.com/vmkspv/lenspect/pull/36), [#34](https://github.com/vmkspv/lenspect/pull/34), [#33](https://github.com/vmkspv/lenspect/pull/33), [#32](https://github.com/vmkspv/lenspect/pull/32), [#31](https://github.com/vmkspv/lenspect/pull/31), [#27](https://github.com/vmkspv/lenspect/pull/27), [#26](https://github.com/vmkspv/lenspect/pull/26), [#24](https://github.com/vmkspv/lenspect/pull/24), [#21](https://github.com/vmkspv/lenspect/pull/21), [#20](https://github.com/vmkspv/lenspect/pull/20), [#19](https://github.com/vmkspv/lenspect/pull/19), [#18](https://github.com/vmkspv/lenspect/pull/18), [#17](https://github.com/vmkspv/lenspect/pull/17), [#15](https://github.com/vmkspv/lenspect/pull/15), [#14](https://github.com/vmkspv/lenspect/pull/14), [#12](https://github.com/vmkspv/lenspect/pull/12), [#10](https://github.com/vmkspv/lenspect/pull/10), [#8](https://github.com/vmkspv/lenspect/pull/8), [#6](https://github.com/vmkspv/lenspect/pull/6) | Closed, merged | Language/catalog contributions (Azerbaijani, Georgian, Brazilian Portuguese, Japanese, Arabic, Italian, Spanish, Turkish, Vietnamese, Hebrew, Dutch, Bulgarian). Review relevant terminology and license/attribution if reusing translated strings; no scanner behavior to merge. |
 | [#28](https://github.com/vmkspv/lenspect/pull/28), [#22](https://github.com/vmkspv/lenspect/pull/22), [#9](https://github.com/vmkspv/lenspect/pull/9) | Closed, not merged | Translation submissions; no scanner behavior. |
 

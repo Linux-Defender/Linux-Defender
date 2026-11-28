@@ -199,7 +199,8 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
     }
     // A previous backend may still be active; clean both before provisioning
     // so a backend switch cannot leave two scans scheduled.
-    let cleanup_systemd = disable_systemd(ctx);
+    let cleanup_systemd =
+        best_effort_cleanup(disable_systemd(ctx), backend, SchedulerBackend::Systemd);
     let cleanup_cron = disable_cron_if_available();
     let cleanup_error = match (cleanup_systemd, cleanup_cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
@@ -223,7 +224,7 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
 fn disable(ctx: &Context, backend: SchedulerBackend) -> AppResult<Value> {
     // A backend switch or a stale timer can leave a schedule active in the
     // other backend. Always remove both so "disable" really disables.
-    let systemd = disable_systemd(ctx);
+    let systemd = best_effort_cleanup(disable_systemd(ctx), backend, SchedulerBackend::Systemd);
     let cron = disable_cron_if_available();
     let error = match (systemd, cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
@@ -368,6 +369,32 @@ fn enable_systemd(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<()> {
     }
 }
 
+fn benign_systemd_error(message: &str) -> bool {
+    let lower = message.to_ascii_lowercase();
+    [
+        "could not be found",
+        "does not exist",
+        "not found",
+        "no such file",
+        "failed to connect to bus",
+        "no medium found",
+        "not active",
+    ]
+    .iter()
+    .any(|marker| lower.contains(marker))
+}
+
+fn best_effort_cleanup(
+    result: AppResult<()>,
+    selected: SchedulerBackend,
+    backend: SchedulerBackend,
+) -> AppResult<()> {
+    match result {
+        Err(error) if backend != selected && benign_systemd_error(&error) => Ok(()),
+        other => other,
+    }
+}
+
 fn disable_systemd(ctx: &Context) -> AppResult<()> {
     let dir = systemd_dir(ctx);
     let mut failures = Vec::new();
@@ -376,13 +403,22 @@ fn disable_systemd(ctx: &Context) -> AppResult<()> {
         (LEGACY_SERVICE_NAME, LEGACY_TIMER_NAME),
     ] {
         if !program_available("systemctl") {
-            remove_systemd_units(&dir, service, timer)?;
+            if let Err(error) = remove_systemd_units(&dir, service, timer) {
+                failures.push(error);
+            }
             continue;
         }
-        let output = run_host(
+        let output = match run_host(
             "systemctl",
             &["--user", "disable", "--now", &format!("{timer}.timer")],
-        )?;
+        ) {
+            Ok(output) => output,
+            Err(error) => {
+                failures.push(error);
+                let _ = remove_systemd_units(&dir, service, timer);
+                continue;
+            }
+        };
         let message = format!(
             "{}{}",
             String::from_utf8_lossy(&output.stdout),
@@ -399,10 +435,14 @@ fn disable_systemd(ctx: &Context) -> AppResult<()> {
                 message.trim()
             ));
         }
-        remove_systemd_units(&dir, service, timer)?;
+        if let Err(error) = remove_systemd_units(&dir, service, timer) {
+            failures.push(error);
+        }
     }
     if program_available("systemctl") {
-        let _ = run_host("systemctl", &["--user", "daemon-reload"])?;
+        if let Err(error) = run_host("systemctl", &["--user", "daemon-reload"]) {
+            failures.push(error);
+        }
     }
     if failures.is_empty() {
         Ok(())

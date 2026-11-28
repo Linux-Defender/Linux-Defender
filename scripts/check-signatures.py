@@ -57,8 +57,12 @@ def main() -> int:
         print(f"FAIL: cannot parse database date {raw_date!r}: {exc}", file=sys.stderr)
         return 1
 
+    age_override = os.environ.get("SIGNATURE_MAX_AGE_DAYS")
+    if age_override is not None and os.environ.get("LD_TEST_OVERRIDE") != "1":
+        print("FAIL: SIGNATURE_MAX_AGE_DAYS is only allowed with LD_TEST_OVERRIDE=1", file=sys.stderr)
+        return 1
     try:
-        max_age = int(os.environ.get("SIGNATURE_MAX_AGE_DAYS", "14"))
+        max_age = int(age_override or "14")
     except ValueError:
         print("FAIL: SIGNATURE_MAX_AGE_DAYS must be an integer", file=sys.stderr)
         return 1

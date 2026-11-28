@@ -284,3 +284,31 @@ fn default_profiles_are_editable_but_cannot_be_renamed_or_deleted() {
     .is_err());
     assert!(dispatch(&test.context, "delete", json!({"id": id})).is_err());
 }
+
+#[test]
+fn malformed_profile_entry_is_backed_up_instead_of_silently_lost() {
+    let test = TestContext::new();
+    let bytes = serde_json::to_vec_pretty(&json!([
+        {
+            "id": "valid-profile-id",
+            "name": "Valid",
+            "targets": ["~/Documents"],
+            "exclusions": {"patterns": []},
+            "created_at": "2024-01-01T00:00:00+00:00",
+            "updated_at": "2024-01-02T00:00:00+00:00",
+            "options": {}
+        },
+        {"id": 42, "name": "Broken"}
+    ]))
+    .unwrap();
+    fs::write(test.profiles_path(), &bytes).unwrap();
+
+    let loaded = profiles(&test.context);
+    assert!(loaded
+        .iter()
+        .any(|profile| profile["id"] == "valid-profile-id"));
+    assert_eq!(
+        fs::read(test.root.join("config/profiles.json.corrupted")).unwrap(),
+        bytes
+    );
+}

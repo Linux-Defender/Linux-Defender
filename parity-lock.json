@@ -3,7 +3,7 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "9eda12203b1cb6e21ae1e2a5ae9bc63879eb7936",
+      "commit": "ce8e20c48e1c91687259bfb8c788724b564988a0",
       "reviewedAt": "2026-11-28"
     },
     "lenspect": {

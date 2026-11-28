@@ -37,8 +37,10 @@ def main() -> int:
         name = Path(index_rel).parent.name
         if name not in root_readme:
             failures.append(f"docs/{name}/ is not linked from docs/README.md")
-    if "DESIGN.md" not in root_readme and "documentation/" not in root_readme:
-        failures.append("design/documentation docs are not linked from docs/README.md")
+    if "DESIGN.md" not in root_readme:
+        failures.append("DESIGN.md is not linked from docs/README.md")
+    if "documentation/" not in root_readme:
+        failures.append("documentation/ is not linked from docs/README.md")
 
     if failures:
         print("Doc index failures:", file=sys.stderr)

@@ -41,7 +41,14 @@ fi
 if [ "${1:-}" = "--full" ]; then
     echo "== Locked packaging sources (network/SDK required) =="
     bash scripts/generate-flatpak-sources.sh
-    bash scripts/refresh-dependabot-sources.sh "$PROJECT_ROOT"
+    # The refresh script copies a trusted external snapshot into the checkout;
+    # passing the checkout itself would be a same-file copy. Stage a snapshot.
+    SNAPSHOT_DIR="$(mktemp -d "${TMPDIR:-/tmp}/ld-dependabot-snapshot.XXXXXX")"
+    trap 'rm -rf "$SNAPSHOT_DIR"' EXIT
+    mkdir -p "$SNAPSHOT_DIR/desktop"
+    cp Cargo.lock "$SNAPSHOT_DIR/Cargo.lock"
+    cp desktop/package.json desktop/bun.lock "$SNAPSHOT_DIR/desktop/"
+    bash scripts/refresh-dependabot-sources.sh "$SNAPSHOT_DIR"
 elif [ $# -gt 0 ]; then
     printf 'usage: %s [--full]\n' "$0" >&2
     exit 2

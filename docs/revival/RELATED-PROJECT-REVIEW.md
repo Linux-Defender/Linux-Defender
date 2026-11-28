@@ -154,7 +154,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | Repository | Open issues | Open PRs | Default-branch head |
 |---|---|---|---|
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `9eda12203b1cb6e21ae1e2a5ae9bc63879eb7936` |
-| `linx-systems/clamui` (current, 2026-11-28) | 46 | 0 | `9eda12203b1cb6e21ae1e2a5ae9bc63879eb7936` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (current, 2026-11-28) | 47 | 0 | `ce8e20c48e1c91687259bfb8c788724b564988a0` (pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -437,7 +437,7 @@ License boundary: only Herodium is MIT. Linux Defender reimplemented behaviour f
 Upstream PR #366's bounded native milestone timeline, main-thread probe, and three-way verdict are implemented in `desktop/src-tauri/src/startup_trace.rs` and wired in `runtime.rs`. The `CLAMUI_STARTUP_TRACE=1` stderr echo and the extra `frontend_ready`/`frontend_report` IPC commands are omitted: no new command or capability is needed for the existing `app.startup_ready` signal and React error boundary. The pre-React fallback is now the CSP-safe classic script `desktop/public/boot-diagnostics.js` plus a hidden placeholder in `desktop/index.html`, which reports resource/script errors or an 8-second stall without network access or new IPC. `scripts/inspect-blank-window.py` is the adapted read-only local probe; it warns that the inspector itself can freeze startup and must be cross-checked with a no-inspector run.
 
 ### Upstream PR #374 / commit 3960c74 (merged 2026-11-27)
-Ported the two behavioral refinements to the #368 access-control fix: a SELinux mode is now trusted only when `getenforce` exits 0, and a `disabled` SELinux row is skipped when AppArmor is already enabled (only one major LSM is active). The upstream split of probing from decision and its catalog churn are diagnostic/testing structure only; local audit tests already cover the parsers. The reviewed pin later moved to `9eda12203b1c` (PR #378 merge, all PRs closed); `6bfc4d5` was its parent. Freshness check is green.
+Ported the two behavioral refinements to the #368 access-control fix: a SELinux mode is now trusted only when `getenforce` exits 0, and a `disabled` SELinux row is skipped when AppArmor is already enabled (only one major LSM is active). The upstream split of probing from decision and its catalog churn are diagnostic/testing structure only; local audit tests already cover the parsers. The reviewed pin later moved through `9eda12203b1c` (PR #378) to `ce8e20c48e1c` (2026-11-28). Freshness check is green at the current pin.
 
 ### Upstream PR #378 (merged 2026-11-28)
 Ported the AppImage AppDir permission normalization and squashfs readability check (already landed in the fleet sweep). The upstream AppStream screenshot refresh was independently implemented with 13 current Linux Defender screenshots pinned to this repository's commit, not upstream images.
@@ -482,9 +482,6 @@ The 23-agent read-only fleet found no new upstream behavior to port (all ten
 pinned heads match; ClamUI has zero open PRs). The following local residuals
 were reviewed and deliberately deferred with reasons; none is a regression:
 
-- **Non-UTF-8 clamscan argv** — resolved (ledger row 133): both backends now
-  build `OsString` arguments and use `host_command_os`, so raw file-name bytes
-  survive end to end.
 - **VirusTotal in-flight cancellation** (`virustotal.rs:507-569`): requires a
   transport API change to abort a blocking read; polling, folder loops and
   sleeps already honor cancellation.
@@ -495,9 +492,8 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   desktop reproduction; the native helper still re-validates destinations.
 - **SNI profile label sanitization** (`tray.rs:332-355`): labels come from
   persisted profiles; a sanitizer needs the same normalization as persistence.
-- **DEB ELF-architecture verification and post-build metadata assertion**:
-  the RPM builder already does this; porting it to both DEB builders needs
-  cross-arch CI runs before it can be trusted.
+- **DEB ELF-architecture verification — resolved:** both Debian builders now
+  check the staged ELF machine against the package architecture (ledger row 137).
 - **Release preflight `verify-tag` job**: tag/ref validation already runs in
   the final release job; moving it earlier changes a human-only workflow and
   is deferred until a release is actually prepared.
@@ -509,6 +505,20 @@ were reviewed and deliberately deferred with reasons; none is a regression:
 - **Imported-skill payload wording**: `.agents/skills` payloads are hash-locked;
   changing a line requires a reviewed upstream diff and both hashes in
   `skills-lock.json`, not an incidental edit.
+
+## Upstream PRs #380-#389 and issue #379 (2026-11-28 review)
+
+- **PRs #380-#389** (v0.6.1 release metadata, Scorecard/badges, report-issue
+  button, skill removal, action SHA pinning, provenance attestation, KaTeX and
+  advisory config): **no behavior to port**. Local workflows already pin every
+  action SHA, advisories are documented in `SECURITY.md`, and provenance/website
+  cosmetics are release-owned. Pin advanced to `ce8e20c48e1c`.
+- [clamui#379](https://github.com/linx-systems/clamui/issues/379) (three
+  regressions): **dispositioned**. (1) `minimize_to_tray` is a retained
+  compatibility key, not the active setting: `start_minimized` is authoritative
+  and the configuration guide now says so. (2) A leading CLI subcommand token
+  that is also an existing path now launches the GUI on the primary binary.
+  (3) Host-command environment cleanup has an explicit regression test.
 
 ## Packaging reproducibility residual (2026-11-28)
 

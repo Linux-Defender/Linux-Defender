@@ -416,7 +416,9 @@ fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
         // The remote service would fetch these from its own network; never
         // disclose an internal endpoint, even via a hostname.
         "http://localhost:8080/",
+        "http://localhost./",
         "http://service.localhost/",
+        "http://service.localhost./",
         "http://127.0.0.1/",
         "http://192.168.1.1/",
         "http://169.254.169.254/",

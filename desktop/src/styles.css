@@ -1099,6 +1099,7 @@ details.audit-row > .audit-details {
 .badge.warning { border-color: var(--warning); color: var(--warning); }
 .status-badge.no_data,
 .status-badge.checking { border-color: var(--control-border); color: var(--muted); }
+.status-badge.info { border-color: var(--control-border); color: var(--muted); }
 
 .progress {
   width: 100%;

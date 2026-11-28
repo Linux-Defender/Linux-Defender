@@ -665,8 +665,13 @@ pub fn strip_escape_sequences(input: &str) -> String {
     let mut output = String::with_capacity(input.len());
     let mut index = 0;
     while index < chars.len() {
-        if chars[index] != '\u{1b}' || index + 1 >= chars.len() {
+        if chars[index] != '\u{1b}' {
             output.push(chars[index]);
+            index += 1;
+            continue;
+        }
+        if index + 1 >= chars.len() {
+            // A trailing ESC is incomplete; never leak it into output.
             index += 1;
             continue;
         }
@@ -758,6 +763,31 @@ pub fn now_iso() -> String {
 mod tests {
     use super::*;
     use std::sync::atomic::Ordering;
+
+    #[test]
+    fn host_commands_sanitize_environment_and_force_c_locale() {
+        let command = host_command("clamscan", &["--version".to_owned()]);
+        let envs: Vec<_> = command.get_envs().collect();
+        assert!(envs
+            .iter()
+            .any(|(key, value)| { *key == "LC_ALL" && *value == Some(std::ffi::OsStr::new("C")) }));
+        for variable in [
+            "LD_LIBRARY_PATH",
+            "LD_PRELOAD",
+            "PYTHONHOME",
+            "PYTHONPATH",
+            "GTK_PATH",
+            "GI_TYPELIB_PATH",
+            "GDK_PIXBUF_MODULE_FILE",
+            "GSETTINGS_SCHEMA_DIR",
+        ] {
+            assert!(
+                envs.iter()
+                    .all(|(key, value)| *key != variable || value.is_none()),
+                "host command still sanitizes {variable}"
+            );
+        }
+    }
 
     #[test]
     fn escape_stripping_consumes_csi_and_osc_sequences_exactly() {

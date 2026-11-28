@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-28 14:58-0500\n"
+"POT-Creation-Date: 2026-11-28 15:22-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -788,14 +788,14 @@ msgstr "Não foi possível iniciar a interface gráfica do OpenSnitch: {error}"
 #: crates/linux-defender-core/src/cli.rs:100
 #: crates/linux-defender-core/src/cli.rs:333
 #: crates/linux-defender-core/src/cli.rs:352
-#: crates/linux-defender-core/src/cli.rs:523
-#: crates/linux-defender-core/src/cli.rs:532
-#: crates/linux-defender-core/src/cli.rs:564
-#: crates/linux-defender-core/src/cli.rs:604
-#: crates/linux-defender-core/src/cli.rs:1322
-#: crates/linux-defender-core/src/cli.rs:1364
-#: crates/linux-defender-core/src/cli.rs:1983
-#: crates/linux-defender-core/src/cli.rs:1988
+#: crates/linux-defender-core/src/cli.rs:524
+#: crates/linux-defender-core/src/cli.rs:533
+#: crates/linux-defender-core/src/cli.rs:565
+#: crates/linux-defender-core/src/cli.rs:605
+#: crates/linux-defender-core/src/cli.rs:1327
+#: crates/linux-defender-core/src/cli.rs:1369
+#: crates/linux-defender-core/src/cli.rs:1992
+#: crates/linux-defender-core/src/cli.rs:1997
 msgid "error"
 msgstr "Erro"
 
@@ -937,43 +937,43 @@ msgstr ""
 "Execute 'linux-defender {name} --help' para referência completa das opções."
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:456
-#: crates/linux-defender-core/src/cli.rs:481
+#: crates/linux-defender-core/src/cli.rs:457
+#: crates/linux-defender-core/src/cli.rs:482
 msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
-#: crates/linux-defender-core/src/cli.rs:494
-#: crates/linux-defender-core/src/cli.rs:1831
+#: crates/linux-defender-core/src/cli.rs:495
+#: crates/linux-defender-core/src/cli.rs:1840
 msgid "unrecognized argument: {argument}"
 msgstr "argumento não reconhecido: {argument}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:512
+#: crates/linux-defender-core/src/cli.rs:513
 msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
-#: crates/linux-defender-core/src/cli.rs:524
+#: crates/linux-defender-core/src/cli.rs:525
 msgid "No valid paths to scan"
 msgstr "Não há caminhos válidos para verificar"
 
-#: crates/linux-defender-core/src/cli.rs:540
+#: crates/linux-defender-core/src/cli.rs:541
 msgid "ClamAV not available: {error}"
 msgstr "ClamAV não disponível: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:552
+#: crates/linux-defender-core/src/cli.rs:553
 msgid "ClamAV version: {version}"
 msgstr "Versão do ClamAV: {version}"
 
-#: crates/linux-defender-core/src/cli.rs:575
+#: crates/linux-defender-core/src/cli.rs:576
 msgid "Using profile: {name}"
 msgstr "Usando perfil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:594
+#: crates/linux-defender-core/src/cli.rs:595
 msgid "Scanning: {path}"
 msgstr "Verificando: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:677
+#: crates/linux-defender-core/src/cli.rs:678
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -982,7 +982,7 @@ msgstr ""
 "[--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:685
+#: crates/linux-defender-core/src/cli.rs:686
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -990,21 +990,21 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:702
+#: crates/linux-defender-core/src/cli.rs:703
 msgid "Path not found: {path}"
 msgstr "Caminho não encontrado: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:730
+#: crates/linux-defender-core/src/cli.rs:731
 msgid "Profile not found: {name}"
 msgstr "Perfil não encontrado: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:829
+#: crates/linux-defender-core/src/cli.rs:830
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "Verificado {count} arquivo em {duration:.1f}s"
 msgstr[1] "Verificados {count} arquivos em {duration:.1f}s"
 
-#: crates/linux-defender-core/src/cli.rs:842
+#: crates/linux-defender-core/src/cli.rs:843
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1018,7 +1018,7 @@ msgstr[1] ""
 "\n"
 "Ameaças encontradas: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:867
+#: crates/linux-defender-core/src/cli.rs:868
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1032,7 +1032,7 @@ msgstr[1] ""
 "\n"
 "Em quarentena: {count} arquivos"
 
-#: crates/linux-defender-core/src/cli.rs:877
+#: crates/linux-defender-core/src/cli.rs:878
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1040,12 +1040,12 @@ msgstr ""
 "\n"
 "Falha na quarentena:"
 
-#: crates/linux-defender-core/src/cli.rs:889
+#: crates/linux-defender-core/src/cli.rs:890
 #: crates/linux-defender-core/src/logs.rs:1449
 msgid "Threats Detected"
 msgstr "Ameaças detectadas"
 
-#: crates/linux-defender-core/src/cli.rs:895
+#: crates/linux-defender-core/src/cli.rs:896
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1053,320 +1053,320 @@ msgstr ""
 "\n"
 "Verificação concluída com erros:"
 
-#: crates/linux-defender-core/src/cli.rs:900
+#: crates/linux-defender-core/src/cli.rs:901
 msgid "No threats found."
 msgstr "Nenhuma ameaça encontrada."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:909
-#: crates/linux-defender-core/src/cli.rs:931
+#: crates/linux-defender-core/src/cli.rs:910
+#: crates/linux-defender-core/src/cli.rs:932
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Uso: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:919
+#: crates/linux-defender-core/src/cli.rs:920
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Uso: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:923
+#: crates/linux-defender-core/src/cli.rs:924
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Uso: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:927
+#: crates/linux-defender-core/src/cli.rs:928
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Uso: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:944
+#: crates/linux-defender-core/src/cli.rs:945
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:965
+#: crates/linux-defender-core/src/cli.rs:966
 msgid "No quarantined files."
 msgstr "Nenhum arquivo em quarentena."
 
-#: crates/linux-defender-core/src/cli.rs:982
+#: crates/linux-defender-core/src/cli.rs:983
 #: crates/linux-defender-core/src/logs.rs:1139
 msgid "ID"
 msgstr "ID"
 
-#: crates/linux-defender-core/src/cli.rs:983
+#: crates/linux-defender-core/src/cli.rs:984
 msgid "File"
 msgstr "Arquivo"
 
-#: crates/linux-defender-core/src/cli.rs:984
+#: crates/linux-defender-core/src/cli.rs:985
 msgid "Threat"
 msgstr "Ameaça"
 
-#: crates/linux-defender-core/src/cli.rs:985
-#: crates/linux-defender-core/src/cli.rs:1887
+#: crates/linux-defender-core/src/cli.rs:986
+#: crates/linux-defender-core/src/cli.rs:1896
 msgid "Date"
 msgstr "Data"
 
-#: crates/linux-defender-core/src/cli.rs:986
+#: crates/linux-defender-core/src/cli.rs:987
 msgid "Size"
 msgstr "Tamanho"
 
-#: crates/linux-defender-core/src/cli.rs:1001
+#: crates/linux-defender-core/src/cli.rs:1002
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} entrada ({size} no total)"
 msgstr[1] "{count} entradas ({size} no total)"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1019
-#: crates/linux-defender-core/src/cli.rs:1033
+#: crates/linux-defender-core/src/cli.rs:1020
+#: crates/linux-defender-core/src/cli.rs:1034
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} requer ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1049
+#: crates/linux-defender-core/src/cli.rs:1050
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1080
+#: crates/linux-defender-core/src/cli.rs:1081
 msgid "Restored"
 msgstr "Restaurado"
 
-#: crates/linux-defender-core/src/cli.rs:1082
+#: crates/linux-defender-core/src/cli.rs:1083
 msgid "Deleted"
 msgstr "Excluído"
 
-#: crates/linux-defender-core/src/cli.rs:1089
+#: crates/linux-defender-core/src/cli.rs:1090
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1099
+#: crates/linux-defender-core/src/cli.rs:1100
 msgid "Restore failed"
 msgstr "Falha ao restaurar"
 
-#: crates/linux-defender-core/src/cli.rs:1101
+#: crates/linux-defender-core/src/cli.rs:1102
 msgid "Delete failed"
 msgstr "Falha ao excluir"
 
-#: crates/linux-defender-core/src/cli.rs:1108
+#: crates/linux-defender-core/src/cli.rs:1109
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1119
+#: crates/linux-defender-core/src/cli.rs:1123
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1185
+#: crates/linux-defender-core/src/cli.rs:1190
 #: crates/linux-defender-core/src/quarantine.rs:508
 #: crates/linux-defender-core/src/quarantine.rs:545
 msgid "Quarantine entry not found: {id}"
 msgstr "Entrada de quarentena não encontrada: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1198
-#: crates/linux-defender-core/src/cli.rs:1224
+#: crates/linux-defender-core/src/cli.rs:1203
+#: crates/linux-defender-core/src/cli.rs:1229
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Uso: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1208
+#: crates/linux-defender-core/src/cli.rs:1213
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Uso: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1212
+#: crates/linux-defender-core/src/cli.rs:1217
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Uso: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1216
+#: crates/linux-defender-core/src/cli.rs:1221
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Uso: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1220
+#: crates/linux-defender-core/src/cli.rs:1225
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Uso: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1237
+#: crates/linux-defender-core/src/cli.rs:1242
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1257
+#: crates/linux-defender-core/src/cli.rs:1262
 msgid "No scan profiles configured."
 msgstr "Nenhum perfil de verificação configurado."
 
-#: crates/linux-defender-core/src/cli.rs:1273
+#: crates/linux-defender-core/src/cli.rs:1278
 msgid " (+{n} more)"
 msgstr " (+{n} mais)"
 
-#: crates/linux-defender-core/src/cli.rs:1278
+#: crates/linux-defender-core/src/cli.rs:1283
 msgid "(none)"
 msgstr "(nenhum)"
 
-#: crates/linux-defender-core/src/cli.rs:1283
-#: crates/linux-defender-core/src/cli.rs:1485
+#: crates/linux-defender-core/src/cli.rs:1288
+#: crates/linux-defender-core/src/cli.rs:1494
 msgid "yes"
 msgstr "sim"
 
-#: crates/linux-defender-core/src/cli.rs:1285
-#: crates/linux-defender-core/src/cli.rs:1487
+#: crates/linux-defender-core/src/cli.rs:1290
+#: crates/linux-defender-core/src/cli.rs:1496
 msgid "no"
 msgstr "não"
 
-#: crates/linux-defender-core/src/cli.rs:1293
+#: crates/linux-defender-core/src/cli.rs:1298
 msgid "Name"
 msgstr "Nome"
 
-#: crates/linux-defender-core/src/cli.rs:1294
+#: crates/linux-defender-core/src/cli.rs:1299
 msgid "Targets"
 msgstr "Alvos"
 
-#: crates/linux-defender-core/src/cli.rs:1295
+#: crates/linux-defender-core/src/cli.rs:1300
 msgid "Default"
 msgstr "Padrão"
 
-#: crates/linux-defender-core/src/cli.rs:1296
+#: crates/linux-defender-core/src/cli.rs:1301
 msgid "Updated"
 msgstr "Atualizado"
 
-#: crates/linux-defender-core/src/cli.rs:1304
+#: crates/linux-defender-core/src/cli.rs:1309
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} perfil"
 msgstr[1] "{count} perfis"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1341
-#: crates/linux-defender-core/src/cli.rs:1353
+#: crates/linux-defender-core/src/cli.rs:1346
+#: crates/linux-defender-core/src/cli.rs:1358
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1379
+#: crates/linux-defender-core/src/cli.rs:1384
 msgid "Exported '{name}' to {path}"
 msgstr "Exportado '{name}' para {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1399
-#: crates/linux-defender-core/src/cli.rs:1411
+#: crates/linux-defender-core/src/cli.rs:1404
+#: crates/linux-defender-core/src/cli.rs:1416
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1424
+#: crates/linux-defender-core/src/cli.rs:1429
 msgid "Imported profile: {name}"
 msgstr "Perfil importado: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1431
+#: crates/linux-defender-core/src/cli.rs:1439
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1444
-#: crates/linux-defender-core/src/cli.rs:1457
+#: crates/linux-defender-core/src/cli.rs:1453
+#: crates/linux-defender-core/src/cli.rs:1466
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} requer NAME e --json opcional"
 
-#: crates/linux-defender-core/src/cli.rs:1480
+#: crates/linux-defender-core/src/cli.rs:1489
 msgid "Name:        {name}"
 msgstr "Nome:        {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1483
+#: crates/linux-defender-core/src/cli.rs:1492
 msgid "ID:          {id}"
 msgstr "ID:          {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1491
+#: crates/linux-defender-core/src/cli.rs:1500
 msgid "Default:     {value}"
 msgstr "Padrão:     {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1500
+#: crates/linux-defender-core/src/cli.rs:1509
 msgid "Description: {description}"
 msgstr "Descrição: {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1510
+#: crates/linux-defender-core/src/cli.rs:1519
 msgid "Created:     {created}"
 msgstr "Criado:     {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1519
+#: crates/linux-defender-core/src/cli.rs:1528
 msgid "Updated:     {updated}"
 msgstr "Atualizado:     {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1525
+#: crates/linux-defender-core/src/cli.rs:1534
 msgid "Targets:"
 msgstr "Alvos:"
 
-#: crates/linux-defender-core/src/cli.rs:1534
+#: crates/linux-defender-core/src/cli.rs:1543
 msgid "  (none)"
 msgstr "  (nenhum)"
 
-#: crates/linux-defender-core/src/cli.rs:1545
+#: crates/linux-defender-core/src/cli.rs:1554
 msgid "Exclusions:"
 msgstr "Exclusões:"
 
-#: crates/linux-defender-core/src/cli.rs:1550
+#: crates/linux-defender-core/src/cli.rs:1559
 msgid "  path:    {path}"
 msgstr "  caminho:    {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1557
+#: crates/linux-defender-core/src/cli.rs:1566
 msgid "  pattern: {pattern}"
 msgstr "  padrão: {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1569
+#: crates/linux-defender-core/src/cli.rs:1578
 msgid "Options:"
 msgstr "Opções:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1583
+#: crates/linux-defender-core/src/cli.rs:1592
 msgid "Usage: linux-defender status [--json]"
 msgstr "Uso: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1594
+#: crates/linux-defender-core/src/cli.rs:1603
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1644
+#: crates/linux-defender-core/src/cli.rs:1653
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1649
+#: crates/linux-defender-core/src/cli.rs:1658
 msgid "  Version:  {version}"
 msgstr "  Versão:  {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1656
+#: crates/linux-defender-core/src/cli.rs:1665
 msgid "  Status:   not available"
 msgstr "  Situação: não disponível"
 
-#: crates/linux-defender-core/src/cli.rs:1660
+#: crates/linux-defender-core/src/cli.rs:1669
 msgid "  Error:    {error}"
 msgstr "  Erro:    {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1666
+#: crates/linux-defender-core/src/cli.rs:1675
 msgid "  Backend:  {backend}"
 msgstr "  Back-end:  {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1675
+#: crates/linux-defender-core/src/cli.rs:1684
 msgid "  Daemon:   {daemon}"
 msgstr "  Daemon:   {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1677
+#: crates/linux-defender-core/src/cli.rs:1686
 msgid "Quarantine"
 msgstr "Quarentena"
 
-#: crates/linux-defender-core/src/cli.rs:1681
-#: crates/linux-defender-core/src/cli.rs:1700
+#: crates/linux-defender-core/src/cli.rs:1690
+#: crates/linux-defender-core/src/cli.rs:1709
 msgid "  Entries:  {count}"
 msgstr "  Entradas:  {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1690
+#: crates/linux-defender-core/src/cli.rs:1699
 msgid "  Size:     {size}"
 msgstr "  Tamanho:     {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1692
+#: crates/linux-defender-core/src/cli.rs:1701
 msgid "Scan History"
 msgstr "Histórico de verificações"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1713
+#: crates/linux-defender-core/src/cli.rs:1722
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1375,67 +1375,67 @@ msgstr ""
 "json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1733
+#: crates/linux-defender-core/src/cli.rs:1742
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1744
-#: crates/linux-defender-core/src/cli.rs:1758
-#: crates/linux-defender-core/src/cli.rs:1772
+#: crates/linux-defender-core/src/cli.rs:1753
+#: crates/linux-defender-core/src/cli.rs:1767
+#: crates/linux-defender-core/src/cli.rs:1781
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1785
+#: crates/linux-defender-core/src/cli.rs:1794
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1794
-#: crates/linux-defender-core/src/cli.rs:1807
-#: crates/linux-defender-core/src/cli.rs:1820
+#: crates/linux-defender-core/src/cli.rs:1803
+#: crates/linux-defender-core/src/cli.rs:1816
+#: crates/linux-defender-core/src/cli.rs:1829
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1850
+#: crates/linux-defender-core/src/cli.rs:1859
 msgid "Failed to load history: {error}"
 msgstr "Falha ao carregar o histórico: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1865
+#: crates/linux-defender-core/src/cli.rs:1874
 msgid "No scan history found."
 msgstr "Nenhum histórico de verificação encontrado."
 
-#: crates/linux-defender-core/src/cli.rs:1888
+#: crates/linux-defender-core/src/cli.rs:1897
 #: crates/linux-defender-core/src/logs.rs:1149
 msgid "Type"
 msgstr "Tipo"
 
-#: crates/linux-defender-core/src/cli.rs:1889
+#: crates/linux-defender-core/src/cli.rs:1898
 #: crates/linux-defender-core/src/logs.rs:1154
 msgid "Status"
 msgstr "Status"
 
-#: crates/linux-defender-core/src/cli.rs:1890
+#: crates/linux-defender-core/src/cli.rs:1899
 #: crates/linux-defender-core/src/logs.rs:1173
 msgid "Summary"
 msgstr "Resumo"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1908
+#: crates/linux-defender-core/src/cli.rs:1917
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] "Mostrando {shown} de {total} entrada. Use --limit para ver mais."
 msgstr[1] "Mostrando {shown} de {total} entradas. Use --limit para ver mais."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1943
+#: crates/linux-defender-core/src/cli.rs:1952
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1960
+#: crates/linux-defender-core/src/cli.rs:1969
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
@@ -2034,12 +2034,12 @@ msgstr[1] ""
 "{count} avisos não fatais durante a verificação; alguns arquivos podem ter "
 "sido verificados apenas parcialmente"
 
-#: crates/linux-defender-core/src/scheduler.rs:982
+#: crates/linux-defender-core/src/scheduler.rs:1022
 msgid "Scheduled scan cancelled"
 msgstr "Verificação agendada cancelada"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1001
+#: crates/linux-defender-core/src/scheduler.rs:1041
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2048,59 +2048,59 @@ msgstr ""
 "[--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1042
+#: crates/linux-defender-core/src/scheduler.rs:1082
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1051
+#: crates/linux-defender-core/src/scheduler.rs:1091
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "Verificação agendada ignorada (com bateria)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1068
+#: crates/linux-defender-core/src/scheduler.rs:1108
 msgid "Warning: Target does not exist: {target}"
 msgstr "Aviso: o destino não existe: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1080
+#: crates/linux-defender-core/src/scheduler.rs:1120
 msgid "Error: No valid scan targets found"
 msgstr "Erro: nenhum alvo de verificação válido encontrado"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1084
+#: crates/linux-defender-core/src/scheduler.rs:1124
 msgid "Dry run mode — scan not executed"
 msgstr "Modo de simulação — verificação não executada"
 
-#: crates/linux-defender-core/src/scheduler.rs:1092
+#: crates/linux-defender-core/src/scheduler.rs:1132
 msgid "  Skip on battery: {value}"
 msgstr "  Pular na bateria: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1097
+#: crates/linux-defender-core/src/scheduler.rs:1137
 msgid "  Auto quarantine: {value}"
 msgstr "  Quarentena automática: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1105
+#: crates/linux-defender-core/src/scheduler.rs:1145
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} alvo: {targets:?}"
 msgstr[1] "  {count} alvos: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1129
+#: crates/linux-defender-core/src/scheduler.rs:1169
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "Falha na verificação agendada: ClamAV não disponível"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1139
+#: crates/linux-defender-core/src/scheduler.rs:1179
 msgid "Error: ClamAV not available — {error}"
 msgstr "Erro: ClamAV não disponível — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1148
+#: crates/linux-defender-core/src/scheduler.rs:1188
 msgid "Scheduled Scan Failed"
 msgstr "Falha na verificação agendada"
 
-#: crates/linux-defender-core/src/scheduler.rs:1149
+#: crates/linux-defender-core/src/scheduler.rs:1189
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV não está disponível. Instale o ClamAV."
 
-#: crates/linux-defender-core/src/scheduler.rs:1218
+#: crates/linux-defender-core/src/scheduler.rs:1258
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
@@ -2111,19 +2111,19 @@ msgstr[1] ""
 "A verificação agendada encontrou {infected} ameaças, {quarantined} em "
 "quarentena"
 
-#: crates/linux-defender-core/src/scheduler.rs:1229
+#: crates/linux-defender-core/src/scheduler.rs:1269
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "A verificação agendada encontrou {count} ameaça"
 msgstr[1] "A verificação agendada encontrou {count} ameaças"
 
-#: crates/linux-defender-core/src/scheduler.rs:1238
+#: crates/linux-defender-core/src/scheduler.rs:1278
 msgid "Scheduled scan completed with errors"
 msgstr "Verificação agendada concluída com erros"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1241
+#: crates/linux-defender-core/src/scheduler.rs:1281
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] ""
@@ -2131,55 +2131,55 @@ msgstr[0] ""
 msgstr[1] ""
 "Verificação agendada concluída — {count} arquivos verificados, sem ameaças"
 
-#: crates/linux-defender-core/src/scheduler.rs:1256
+#: crates/linux-defender-core/src/scheduler.rs:1296
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "Duração da verificação: {duration:.1f} segundos"
 
-#: crates/linux-defender-core/src/scheduler.rs:1258
+#: crates/linux-defender-core/src/scheduler.rs:1298
 msgid "Files Scanned: {count}"
 msgstr "Arquivos verificados: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1259
+#: crates/linux-defender-core/src/scheduler.rs:1299
 msgid "Threats Found: {count}"
 msgstr "Ameaças encontradas: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1260
+#: crates/linux-defender-core/src/scheduler.rs:1300
 msgid "Targets: {targets}"
 msgstr "Alvos: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1264
+#: crates/linux-defender-core/src/scheduler.rs:1304
 msgid "Quarantined: {count}"
 msgstr "Em quarentena: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1269
+#: crates/linux-defender-core/src/scheduler.rs:1309
 msgid "Quarantine Failed: {count}"
 msgstr "Falha ao colocar em quarentena: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1297
+#: crates/linux-defender-core/src/scheduler.rs:1337
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "Verificação agendada: ameaças detectadas!"
 
-#: crates/linux-defender-core/src/scheduler.rs:1303
+#: crates/linux-defender-core/src/scheduler.rs:1343
 msgid "Scheduled Scan Completed"
 msgstr "Verificação agendada concluída"
 
-#: crates/linux-defender-core/src/scheduler.rs:1304
+#: crates/linux-defender-core/src/scheduler.rs:1344
 msgid "Scan completed with some errors. Check logs for details."
 msgstr ""
 "Verificação concluída com alguns erros. Verifique os registros para obter "
 "detalhes."
 
-#: crates/linux-defender-core/src/scheduler.rs:1312
+#: crates/linux-defender-core/src/scheduler.rs:1352
 msgid "Scheduled Scan Complete"
 msgstr "Verificação agendada concluída"
 
-#: crates/linux-defender-core/src/scheduler.rs:1325
+#: crates/linux-defender-core/src/scheduler.rs:1365
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "Falha ao colocar em quarentena: {count} arquivo"
 msgstr[1] "Falha ao colocar em quarentena: {count} arquivos"
 
-#: crates/linux-defender-core/src/scheduler.rs:1351
+#: crates/linux-defender-core/src/scheduler.rs:1391
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2188,16 +2188,16 @@ msgstr ""
 "A verificação foi ignorada devido a configurações de reconhecimento de "
 "bateria."
 
-#: crates/linux-defender-core/src/scheduler.rs:1356
+#: crates/linux-defender-core/src/scheduler.rs:1396
 msgid "Scan skipped due to battery-aware settings."
 msgstr "Verificação ignorada devido às configurações de uso da bateria."
 
-#: crates/linux-defender-core/src/scheduler.rs:1362
+#: crates/linux-defender-core/src/scheduler.rs:1402
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr ""
 "Ignorando a verificação: funcionando com energia da bateria ({percent:.0f}%)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1367
+#: crates/linux-defender-core/src/scheduler.rs:1407
 msgid "Skipping scan: running on battery power"
 msgstr "Ignorando verificação: usando energia da bateria"
 
@@ -2620,191 +2620,191 @@ msgstr "Exportar"
 msgid "Open"
 msgstr "Abrir"
 
-#: desktop/src/App.tsx:114 desktop/src/pages/Overview.tsx:108
+#: desktop/src/App.tsx:118 desktop/src/pages/Overview.tsx:108
 msgid "Overview"
 msgstr "Visão geral"
 
-#: desktop/src/App.tsx:116 desktop/src/pages/Scan.tsx:744
+#: desktop/src/App.tsx:120 desktop/src/pages/Scan.tsx:744
 #: desktop/src/pages/Scan.tsx:746
 msgid "Scan"
 msgstr "Verificação"
 
-#: desktop/src/App.tsx:118 desktop/src/pages/Database.tsx:279
+#: desktop/src/App.tsx:122 desktop/src/pages/Database.tsx:279
 #: desktop/src/pages/Preferences.tsx:15
 msgid "Database"
 msgstr "Banco de dados"
 
-#: desktop/src/App.tsx:120 desktop/src/pages/Logs.tsx:350
+#: desktop/src/App.tsx:124 desktop/src/pages/Logs.tsx:350
 msgid "Logs"
 msgstr "Registros"
 
-#: desktop/src/App.tsx:122
+#: desktop/src/App.tsx:126
 msgid "Components"
 msgstr "Componentes"
 
-#: desktop/src/App.tsx:126 desktop/src/pages/Overview.tsx:135
+#: desktop/src/App.tsx:130 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Statistics.tsx:102
 msgid "Statistics"
 msgstr "Estatísticas"
 
-#: desktop/src/App.tsx:128
+#: desktop/src/App.tsx:132
 msgid "Audit"
 msgstr "Auditoria"
 
-#: desktop/src/App.tsx:130
+#: desktop/src/App.tsx:134
 msgid "Network"
 msgstr "Rede"
 
-#: desktop/src/App.tsx:132 desktop/src/App.tsx:921 desktop/src/App.tsx:1009
+#: desktop/src/App.tsx:136 desktop/src/App.tsx:925 desktop/src/App.tsx:1013
 #: desktop/src/pages/Preferences.tsx:133
 msgid "Preferences"
 msgstr "Preferências"
 
-#: desktop/src/App.tsx:134
+#: desktop/src/App.tsx:138
 msgid "Profiles"
 msgstr "Perfis"
 
-#: desktop/src/App.tsx:136 desktop/src/pages/Results.tsx:289
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/App.tsx:140 desktop/src/pages/Results.tsx:295
+#: desktop/src/pages/Results.tsx:296
 msgid "Results"
 msgstr "Resultados"
 
-#: desktop/src/App.tsx:310 desktop/src/pages/ConfigPreferences.tsx:560
+#: desktop/src/App.tsx:314 desktop/src/pages/ConfigPreferences.tsx:560
 msgid "Could not open link"
 msgstr "Não foi possível abrir o link"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:405 desktop/src/App.tsx:420 desktop/src/App.tsx:438
+#: desktop/src/App.tsx:409 desktop/src/App.tsx:424 desktop/src/App.tsx:442
 #: desktop/src/pages/Scan.tsx:523
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Verificação em andamento — aguarde seu término antes de alterar os destinos"
 
-#: desktop/src/App.tsx:484
+#: desktop/src/App.tsx:488
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "A instalação do auxiliar com privilégios retornou um status inválido."
 
-#: desktop/src/App.tsx:491
+#: desktop/src/App.tsx:495
 msgid "The privileged helper was installed successfully."
 msgstr "O auxiliar com privilégios foi instalado com sucesso."
 
-#: desktop/src/App.tsx:493
+#: desktop/src/App.tsx:497
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "O auxiliar com privilégios ainda não está disponível. Tente novamente ou "
 "instale-o manualmente."
 
-#: desktop/src/App.tsx:806
+#: desktop/src/App.tsx:810
 msgid "The privileged-helper status returned an invalid response."
 msgstr "O status do auxiliar com privilégios retornou uma resposta inválida."
 
-#: desktop/src/App.tsx:914
+#: desktop/src/App.tsx:918
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:919
+#: desktop/src/App.tsx:923
 msgid "Back"
 msgstr "Voltar"
 
-#: desktop/src/App.tsx:944
+#: desktop/src/App.tsx:948
 msgid "Scan File or Folder"
 msgstr "Verificar arquivo ou pasta"
 
-#: desktop/src/App.tsx:951
+#: desktop/src/App.tsx:955
 msgid "Choose scan targets"
 msgstr "Escolha os alvos da verificação"
 
-#: desktop/src/App.tsx:961
+#: desktop/src/App.tsx:965
 msgid "Scan Files"
 msgstr "Verificar arquivos"
 
-#: desktop/src/App.tsx:965
+#: desktop/src/App.tsx:969
 msgid "Scan Folders"
 msgstr "Verificar pastas"
 
-#: desktop/src/App.tsx:972
+#: desktop/src/App.tsx:976
 msgid "Scan System (Quick Scan)"
 msgstr "Verificar sistema (verificação rápida)"
 
-#: desktop/src/App.tsx:979 desktop/src/App.tsx:980
+#: desktop/src/App.tsx:983 desktop/src/App.tsx:984
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:999
+#: desktop/src/App.tsx:1003
 msgid "Application menu"
 msgstr "Menu do aplicativo"
 
-#: desktop/src/App.tsx:1012
+#: desktop/src/App.tsx:1016
 msgid "About"
 msgstr "Sobre"
 
-#: desktop/src/App.tsx:1025
+#: desktop/src/App.tsx:1029
 msgid "Main navigation"
 msgstr "Navegação principal"
 
-#: desktop/src/App.tsx:1026
+#: desktop/src/App.tsx:1030
 msgid "Views"
 msgstr "Visualizações"
 
-#: desktop/src/App.tsx:1046 desktop/src/pages/Quarantine.tsx:347
+#: desktop/src/App.tsx:1050 desktop/src/pages/Quarantine.tsx:347
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: desktop/src/App.tsx:1071
+#: desktop/src/App.tsx:1075
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1072
+#: desktop/src/App.tsx:1076
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1074
+#: desktop/src/App.tsx:1078
 msgid "Version"
 msgstr "Versão"
 
-#: desktop/src/App.tsx:1075 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1079 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Idioma"
 
-#: desktop/src/App.tsx:1076
+#: desktop/src/App.tsx:1080
 msgid "License"
 msgstr "Licença"
 
-#: desktop/src/App.tsx:1079
+#: desktop/src/App.tsx:1083
 msgid "Project website"
 msgstr "Site do projeto"
 
-#: desktop/src/App.tsx:1080 desktop/src/pages/ConfigPreferences.tsx:826
+#: desktop/src/App.tsx:1084 desktop/src/pages/ConfigPreferences.tsx:827
 msgid "Documentation"
 msgstr "Documentação"
 
-#: desktop/src/App.tsx:1081
+#: desktop/src/App.tsx:1085
 msgid "Issue tracker"
 msgstr "Rastreador de problemas"
 
-#: desktop/src/App.tsx:1083
+#: desktop/src/App.tsx:1087
 msgid "Could not load contributor credits: {error}"
 msgstr "Não foi possível carregar os créditos dos colaboradores: {error}"
 
-#: desktop/src/App.tsx:1088
+#: desktop/src/App.tsx:1092
 msgid "Contributors"
 msgstr "Colaboradores"
 
-#: desktop/src/App.tsx:1097
+#: desktop/src/App.tsx:1101
 msgid "Translator credits"
 msgstr "Créditos dos tradutores"
 
-#: desktop/src/App.tsx:1100
+#: desktop/src/App.tsx:1104
 msgid "Loading contributor credits…"
 msgstr "Carregando créditos dos colaboradores…"
 
-#: desktop/src/App.tsx:1102
+#: desktop/src/App.tsx:1106
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1103
+#: desktop/src/App.tsx:1107
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2812,16 +2812,16 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1104 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1108 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Lembre-se da minha escolha"
 
-#: desktop/src/App.tsx:1105 desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1109 desktop/src/App.tsx:1113
 #: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Database.tsx:351
 #: desktop/src/pages/Database.tsx:377 desktop/src/pages/Logs.tsx:422
 #: desktop/src/pages/Network.tsx:441 desktop/src/pages/Profiles.tsx:242
 #: desktop/src/pages/Profiles.tsx:243 desktop/src/pages/Quarantine.tsx:385
-#: desktop/src/pages/Results.tsx:214 desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:806
 #: desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 #: desktop/src/pages/SettingsPreferences.tsx:570
@@ -2829,40 +2829,40 @@ msgstr "Lembre-se da minha escolha"
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: desktop/src/App.tsx:1105 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1109 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Minimizar para bandeja"
 
-#: desktop/src/App.tsx:1107
+#: desktop/src/App.tsx:1111
 msgid "Scan in Progress"
 msgstr "Verificação em andamento"
 
-#: desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1112
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr ""
 "Uma verificação ainda está em execução. Cancelá-la pode deixar resultados "
 "parciais."
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1113
 msgid "Keep Scanning"
 msgstr "Continuar verificando"
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1113
 msgid "Cancel Scan and Close"
 msgstr "Cancelar verificação e fechar"
 
-#: desktop/src/App.tsx:1109 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1113 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:110
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Fechar"
 
-#: desktop/src/App.tsx:1111
+#: desktop/src/App.tsx:1115
 msgid "Install Privileged Helper"
 msgstr "Instalar auxiliar com privilégios"
 
-#: desktop/src/App.tsx:1112
+#: desktop/src/App.tsx:1116
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2870,12 +2870,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1114 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1118 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "A instalação do auxiliar requer autorização de administrador."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1115
+#: desktop/src/App.tsx:1119
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2883,27 +2883,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1120 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1124 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Instalando auxiliar com privilégios…"
 
-#: desktop/src/App.tsx:1122
+#: desktop/src/App.tsx:1126
 msgid "Not now"
 msgstr "Agora não"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Instalando…"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Tentar novamente"
 
-#: desktop/src/App.tsx:1122 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1126 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Instalar auxiliar"
 
-#: desktop/src/App.tsx:1122
+#: desktop/src/App.tsx:1126
 msgid "Open Preferences"
 msgstr "Abrir preferências"
 
@@ -2937,8 +2937,8 @@ msgstr "Caminho de configuração copiado para a área de transferência"
 msgid "Could not copy configuration path."
 msgstr "Não foi possível copiar o caminho de configuração."
 
-#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:204
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy Path"
 msgstr "Copiar caminho"
 
@@ -3047,7 +3047,7 @@ msgstr ""
 "verificação."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:920
 msgid "Technical details"
 msgstr "Detalhes técnicos"
 
@@ -3057,7 +3057,7 @@ msgstr "Abrir instruções de reparo"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:923
+#: desktop/src/pages/ConfigPreferences.tsx:924
 msgid "See Configuration"
 msgstr "Ver configuração"
 
@@ -3625,15 +3625,15 @@ msgstr "Configuração carregada com autorização de administrador."
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:574
+#: desktop/src/pages/ConfigPreferences.tsx:575
 msgid "Scan backend saved."
 msgstr "Mecanismo de verificação salvo."
 
-#: desktop/src/pages/ConfigPreferences.tsx:605
+#: desktop/src/pages/ConfigPreferences.tsx:606
 msgid "Choose a configuration file before applying its changes."
 msgstr "Escolha um arquivo de configuração antes de aplicar suas alterações."
 
-#: desktop/src/pages/ConfigPreferences.tsx:617
+#: desktop/src/pages/ConfigPreferences.tsx:618
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -3641,136 +3641,136 @@ msgstr ""
 "A verificação em acesso requer um nome de usuário, UID ou usuário root "
 "excluído para evitar loops de verificação."
 
-#: desktop/src/pages/ConfigPreferences.tsx:624
-#: desktop/src/pages/ConfigPreferences.tsx:714
+#: desktop/src/pages/ConfigPreferences.tsx:625
+#: desktop/src/pages/ConfigPreferences.tsx:715
 msgid "No changes to apply."
 msgstr "Nenhuma alteração a aplicar."
 
-#: desktop/src/pages/ConfigPreferences.tsx:639
+#: desktop/src/pages/ConfigPreferences.tsx:640
 msgid "Configuration validation failed."
 msgstr "A validação da configuração falhou."
 
-#: desktop/src/pages/ConfigPreferences.tsx:714
+#: desktop/src/pages/ConfigPreferences.tsx:715
 msgid "Configuration saved and applied."
 msgstr "Configuração salva e aplicada."
 
-#: desktop/src/pages/ConfigPreferences.tsx:714
-#: desktop/src/pages/ConfigPreferences.tsx:734
+#: desktop/src/pages/ConfigPreferences.tsx:715
+#: desktop/src/pages/ConfigPreferences.tsx:735
 msgid "Some changes could not be applied."
 msgstr "Algumas alterações não puderam ser aplicadas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:715
+#: desktop/src/pages/ConfigPreferences.tsx:716
 msgid "Saved groups"
 msgstr "Grupos salvos"
 
-#: desktop/src/pages/ConfigPreferences.tsx:743
+#: desktop/src/pages/ConfigPreferences.tsx:744
 msgid "Checking scanner status…"
 msgstr "Verificando o status do scanner…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:745
+#: desktop/src/pages/ConfigPreferences.tsx:746
 msgid "Daemon connected"
 msgstr "Daemon conectado"
 
-#: desktop/src/pages/ConfigPreferences.tsx:746
+#: desktop/src/pages/ConfigPreferences.tsx:747
 msgid "Scanner available"
 msgstr "Scanner disponível"
 
-#: desktop/src/pages/ConfigPreferences.tsx:746
+#: desktop/src/pages/ConfigPreferences.tsx:747
 msgid "Scanner unavailable"
 msgstr "Scanner indisponível"
 
-#: desktop/src/pages/ConfigPreferences.tsx:756
+#: desktop/src/pages/ConfigPreferences.tsx:757
 msgid "Scan PE Files"
 msgstr "Verificar arquivos PE"
 
-#: desktop/src/pages/ConfigPreferences.tsx:757
+#: desktop/src/pages/ConfigPreferences.tsx:758
 msgid "Scan ELF Files"
 msgstr "Verificar arquivos ELF"
 
-#: desktop/src/pages/ConfigPreferences.tsx:758
+#: desktop/src/pages/ConfigPreferences.tsx:759
 msgid "Scan OLE2 Files"
 msgstr "Verificar arquivos OLE2"
 
-#: desktop/src/pages/ConfigPreferences.tsx:759
+#: desktop/src/pages/ConfigPreferences.tsx:760
 msgid "Scan PDF Files"
 msgstr "Verificar arquivos PDF"
 
-#: desktop/src/pages/ConfigPreferences.tsx:760
+#: desktop/src/pages/ConfigPreferences.tsx:761
 msgid "Scan HTML Files"
 msgstr "Verificar arquivos HTML"
 
-#: desktop/src/pages/ConfigPreferences.tsx:761
+#: desktop/src/pages/ConfigPreferences.tsx:762
 msgid "Scan Archive Files"
 msgstr "Verificar arquivos compactados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:767
+#: desktop/src/pages/ConfigPreferences.tsx:768
 #: desktop/src/pages/SettingsPreferences.tsx:305
 msgid "Database Updates"
 msgstr "Atualizações do banco de dados"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:768
+#: desktop/src/pages/ConfigPreferences.tsx:769
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:772
+#: desktop/src/pages/ConfigPreferences.tsx:773
 msgid "Paths"
 msgstr "Caminhos"
 
-#: desktop/src/pages/ConfigPreferences.tsx:773
+#: desktop/src/pages/ConfigPreferences.tsx:774
 msgid "Database Directory"
 msgstr "Diretório do banco de dados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:774
+#: desktop/src/pages/ConfigPreferences.tsx:775
 msgid "Update Log File"
 msgstr "Arquivo de registro de atualização"
 
-#: desktop/src/pages/ConfigPreferences.tsx:775
+#: desktop/src/pages/ConfigPreferences.tsx:776
 msgid "PID File"
 msgstr "Arquivo PID"
 
-#: desktop/src/pages/ConfigPreferences.tsx:776
+#: desktop/src/pages/ConfigPreferences.tsx:777
 msgid "Notify ClamD Config"
 msgstr "Notificar configuração do ClamD"
 
-#: desktop/src/pages/ConfigPreferences.tsx:777
+#: desktop/src/pages/ConfigPreferences.tsx:778
 msgid "Log timestamps"
 msgstr "Carimbos de data e hora nos registros"
 
-#: desktop/src/pages/ConfigPreferences.tsx:778
+#: desktop/src/pages/ConfigPreferences.tsx:779
 msgid "Verbose logging"
 msgstr "Registro detalhado"
 
-#: desktop/src/pages/ConfigPreferences.tsx:779
+#: desktop/src/pages/ConfigPreferences.tsx:780
 msgid "Syslog logging"
 msgstr "Registro no Syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:781
+#: desktop/src/pages/ConfigPreferences.tsx:782
 msgid "Update Behavior"
 msgstr "Comportamento de atualização"
 
-#: desktop/src/pages/ConfigPreferences.tsx:782
+#: desktop/src/pages/ConfigPreferences.tsx:783
 msgid "Checks per day"
 msgstr "Verificações por dia"
 
-#: desktop/src/pages/ConfigPreferences.tsx:782
+#: desktop/src/pages/ConfigPreferences.tsx:783
 msgid "0 disables automatic checks."
 msgstr "0 desativa as verificações automáticas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:783
+#: desktop/src/pages/ConfigPreferences.tsx:784
 msgid "Database Mirror"
 msgstr "Espelho do banco de dados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:785
+#: desktop/src/pages/ConfigPreferences.tsx:786
 msgid "Custom Signature Databases"
 msgstr "Bancos de dados de assinaturas personalizados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:787
+#: desktop/src/pages/ConfigPreferences.tsx:788
 msgid "Suggested"
 msgstr "Sugerido"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:788
+#: desktop/src/pages/ConfigPreferences.tsx:789
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -3779,7 +3779,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:792
+#: desktop/src/pages/ConfigPreferences.tsx:793
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -3787,24 +3787,24 @@ msgstr ""
 "Esquemas de URL compatíveis: http, https, ftp, ftps e file. Cole a URL de "
 "cada provedor como uma entrada separada."
 
-#: desktop/src/pages/ConfigPreferences.tsx:797
+#: desktop/src/pages/ConfigPreferences.tsx:798
 msgid "Signature Providers"
 msgstr "Provedores de assinaturas"
 
-#: desktop/src/pages/ConfigPreferences.tsx:798
+#: desktop/src/pages/ConfigPreferences.tsx:799
 msgid "Registration is required; URLs include your personal API key."
 msgstr "É necessário cadastro; as URLs incluem sua chave de API pessoal."
 
-#: desktop/src/pages/ConfigPreferences.tsx:798
-#: desktop/src/pages/ConfigPreferences.tsx:802
+#: desktop/src/pages/ConfigPreferences.tsx:799
 #: desktop/src/pages/ConfigPreferences.tsx:803
 #: desktop/src/pages/ConfigPreferences.tsx:804
 #: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:806
 msgid "Open provider"
 msgstr "Abrir provedor"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:799
+#: desktop/src/pages/ConfigPreferences.tsx:800
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -3812,7 +3812,7 @@ msgstr ""
 "Use fangfrisch ou clamav-unofficial-sigs; não é um provedor direto de URLs "
 "personalizadas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:803
+#: desktop/src/pages/ConfigPreferences.tsx:804
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -3820,13 +3820,13 @@ msgstr ""
 "Assinaturas de hash e heurísticas gratuitas para malware Linux e web shells "
 "do Linux Malware Detect."
 
-#: desktop/src/pages/ConfigPreferences.tsx:804
+#: desktop/src/pages/ConfigPreferences.tsx:805
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr ""
 "Bancos de dados comunitários de assinaturas de hash, web shell e malware em "
 "geral."
 
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:806
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -3834,140 +3834,140 @@ msgstr ""
 "Lista de bloqueio de URLs de malware gratuita, ativada por padrão. "
 "Adicionada automaticamente aos bancos de dados de assinaturas personalizadas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:807
+#: desktop/src/pages/ConfigPreferences.tsx:808
 msgid "Proxy Settings"
 msgstr "Configurações de proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:808
+#: desktop/src/pages/ConfigPreferences.tsx:809
 msgid "Proxy Server"
 msgstr "Servidor proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:809
+#: desktop/src/pages/ConfigPreferences.tsx:810
 msgid "Proxy Port"
 msgstr "Porta do proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:809
+#: desktop/src/pages/ConfigPreferences.tsx:810
 msgid "0 disables the proxy port."
 msgstr "0 desativa a porta do proxy."
 
-#: desktop/src/pages/ConfigPreferences.tsx:810
+#: desktop/src/pages/ConfigPreferences.tsx:811
 msgid "Proxy Username"
 msgstr "Nome de usuário do proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:811
+#: desktop/src/pages/ConfigPreferences.tsx:812
 msgid "Proxy Password"
 msgstr "Senha do proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:816
+#: desktop/src/pages/ConfigPreferences.tsx:817
 msgid "Scanner Settings"
 msgstr "Configurações do scanner"
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "Scan Backend"
 msgstr "Mecanismo de verificação"
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "Auto (prefer daemon)"
 msgstr "Automático (preferir daemon)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "ClamAV Daemon (clamd)"
 msgstr "Daemon do ClamAV (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:821
+#: desktop/src/pages/ConfigPreferences.tsx:822
 msgid "Standalone Scanner (clamscan)"
 msgstr "Scanner independente (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:826
 msgid "Daemon Status"
 msgstr "Status do daemon"
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:826
 msgid "Refresh Status"
 msgstr "Atualizar status"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:828
-#: desktop/src/pages/ConfigPreferences.tsx:849
+#: desktop/src/pages/ConfigPreferences.tsx:829
+#: desktop/src/pages/ConfigPreferences.tsx:850
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:832
+#: desktop/src/pages/ConfigPreferences.tsx:833
 msgid "File Type Scanning"
 msgstr "Verificação por tipo de arquivo"
 
-#: desktop/src/pages/ConfigPreferences.tsx:835
+#: desktop/src/pages/ConfigPreferences.tsx:836
 msgid "Performance and Limits"
 msgstr "Desempenho e limites"
 
-#: desktop/src/pages/ConfigPreferences.tsx:836
-#: desktop/src/pages/ConfigPreferences.tsx:875
+#: desktop/src/pages/ConfigPreferences.tsx:837
+#: desktop/src/pages/ConfigPreferences.tsx:876
 msgid "Max File Size (MB)"
 msgstr "Tamanho máximo de arquivo (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:836
 #: desktop/src/pages/ConfigPreferences.tsx:837
-#: desktop/src/pages/ConfigPreferences.tsx:839
-#: desktop/src/pages/ConfigPreferences.tsx:875
+#: desktop/src/pages/ConfigPreferences.tsx:838
+#: desktop/src/pages/ConfigPreferences.tsx:840
+#: desktop/src/pages/ConfigPreferences.tsx:876
 msgid "0 means unlimited."
 msgstr "0 significa ilimitado."
 
-#: desktop/src/pages/ConfigPreferences.tsx:837
+#: desktop/src/pages/ConfigPreferences.tsx:838
 msgid "Max Scan Size (MB)"
 msgstr "Tamanho máximo de verificação (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:838
+#: desktop/src/pages/ConfigPreferences.tsx:839
 msgid "Max Archive Recursion"
 msgstr "Recursão máxima em arquivos compactados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:839
+#: desktop/src/pages/ConfigPreferences.tsx:840
 msgid "Max Files in Archive"
 msgstr "Máximo de arquivos no arquivo compactado"
 
-#: desktop/src/pages/ConfigPreferences.tsx:841
+#: desktop/src/pages/ConfigPreferences.tsx:842
 msgid "Logging"
 msgstr "Registro"
 
-#: desktop/src/pages/ConfigPreferences.tsx:842
+#: desktop/src/pages/ConfigPreferences.tsx:843
 msgid "Log File Path"
 msgstr "Caminho do arquivo de registro"
 
-#: desktop/src/pages/ConfigPreferences.tsx:843
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Verbose Logging"
 msgstr "Registro detalhado"
 
-#: desktop/src/pages/ConfigPreferences.tsx:843
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Syslog Logging"
 msgstr "Registro no Syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:848
+#: desktop/src/pages/ConfigPreferences.tsx:849
 msgid "On-Access Scanning"
 msgstr "Verificação em acesso"
 
-#: desktop/src/pages/ConfigPreferences.tsx:853
+#: desktop/src/pages/ConfigPreferences.tsx:854
 msgid "Monitored Paths"
 msgstr "Caminhos monitorados"
 
-#: desktop/src/pages/ConfigPreferences.tsx:854
+#: desktop/src/pages/ConfigPreferences.tsx:855
 msgid "Include Paths"
 msgstr "Incluir caminhos"
 
-#: desktop/src/pages/ConfigPreferences.tsx:855
+#: desktop/src/pages/ConfigPreferences.tsx:856
 msgid "Exclude Paths"
 msgstr "Excluir caminhos"
 
-#: desktop/src/pages/ConfigPreferences.tsx:858
+#: desktop/src/pages/ConfigPreferences.tsx:859
 msgid "Behavior Settings"
 msgstr "Configurações de comportamento"
 
-#: desktop/src/pages/ConfigPreferences.tsx:859
+#: desktop/src/pages/ConfigPreferences.tsx:860
 msgid "Prevention Mode"
 msgstr "Modo de prevenção"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:859
+#: desktop/src/pages/ConfigPreferences.tsx:860
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -3975,32 +3975,32 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:863
+#: desktop/src/pages/ConfigPreferences.tsx:864
 msgid "Extra Scanning"
 msgstr "Verificação extra"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:863
+#: desktop/src/pages/ConfigPreferences.tsx:864
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Deny on Error"
 msgstr "Negar em caso de erro"
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Block file access if scanning fails or encounters an error."
 msgstr ""
 "Bloquear o acesso a arquivos se a verificação falhar ou encontrar um erro."
 
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:869
 msgid "Disable DDD"
 msgstr "Desativar DDD"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:869
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -4008,31 +4008,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:873
+#: desktop/src/pages/ConfigPreferences.tsx:874
 msgid "Performance Settings"
 msgstr "Configurações de desempenho"
 
-#: desktop/src/pages/ConfigPreferences.tsx:874
+#: desktop/src/pages/ConfigPreferences.tsx:875
 msgid "Max Threads"
 msgstr "Máximo de threads"
 
-#: desktop/src/pages/ConfigPreferences.tsx:876
+#: desktop/src/pages/ConfigPreferences.tsx:877
 msgid "Curl Timeout (seconds)"
 msgstr "Tempo limite do Curl (segundos)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:876
+#: desktop/src/pages/ConfigPreferences.tsx:877
 msgid "0 disables the timeout."
 msgstr "0 desativa o tempo limite."
 
-#: desktop/src/pages/ConfigPreferences.tsx:877
+#: desktop/src/pages/ConfigPreferences.tsx:878
 msgid "Retry Attempts"
 msgstr "Tentativas de nova execução"
 
-#: desktop/src/pages/ConfigPreferences.tsx:879
+#: desktop/src/pages/ConfigPreferences.tsx:880
 msgid "Scan Loop Prevention"
 msgstr "Prevenção de loops de verificação"
 
-#: desktop/src/pages/ConfigPreferences.tsx:880
+#: desktop/src/pages/ConfigPreferences.tsx:881
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -4040,60 +4040,60 @@ msgstr ""
 "É necessária pelo menos uma exclusão para prevenir loops. Exclua a conta de "
 "serviço clamav, seu UID ou root para evitar verificações recursivas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:881
+#: desktop/src/pages/ConfigPreferences.tsx:882
 msgid "Exclude Username"
 msgstr "Excluir nome de usuário"
 
-#: desktop/src/pages/ConfigPreferences.tsx:882
+#: desktop/src/pages/ConfigPreferences.tsx:883
 msgid "Exclude User ID"
 msgstr "Excluir ID de usuário"
 
-#: desktop/src/pages/ConfigPreferences.tsx:883
+#: desktop/src/pages/ConfigPreferences.tsx:884
 msgid "Exclude Root User"
 msgstr "Excluir usuário root"
 
-#: desktop/src/pages/ConfigPreferences.tsx:888
+#: desktop/src/pages/ConfigPreferences.tsx:889
 msgid "Scheduled Scans"
 msgstr "Verificações agendadas"
 
-#: desktop/src/pages/ConfigPreferences.tsx:889
+#: desktop/src/pages/ConfigPreferences.tsx:890
 msgid "Schedule"
 msgstr "Agendamento"
 
-#: desktop/src/pages/ConfigPreferences.tsx:890
+#: desktop/src/pages/ConfigPreferences.tsx:891
 msgid "Enable Scheduled Scans"
 msgstr "Ativar verificações agendadas"
 
-#: desktop/src/pages/ConfigPreferences.tsx:891
+#: desktop/src/pages/ConfigPreferences.tsx:892
 msgid "Scan Frequency"
 msgstr "Frequência da verificação"
 
-#: desktop/src/pages/ConfigPreferences.tsx:892
+#: desktop/src/pages/ConfigPreferences.tsx:893
 msgid "Scan Time (24-hour)"
 msgstr "Horário da verificação (24 horas)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:893
+#: desktop/src/pages/ConfigPreferences.tsx:894
 msgid "Day of Week"
 msgstr "Dia da semana"
 
-#: desktop/src/pages/ConfigPreferences.tsx:893
+#: desktop/src/pages/ConfigPreferences.tsx:894
 msgid "Used for weekly scans."
 msgstr "Usado para verificações semanais."
 
-#: desktop/src/pages/ConfigPreferences.tsx:894
+#: desktop/src/pages/ConfigPreferences.tsx:895
 msgid "Day of Month"
 msgstr "Dia do mês"
 
-#: desktop/src/pages/ConfigPreferences.tsx:894
+#: desktop/src/pages/ConfigPreferences.tsx:895
 msgid "Used for monthly scans."
 msgstr "Usado para verificações mensais."
 
-#: desktop/src/pages/ConfigPreferences.tsx:895
+#: desktop/src/pages/ConfigPreferences.tsx:896
 #: desktop/src/pages/Profiles.tsx:95 desktop/src/pages/Scan.tsx:788
 msgid "Scan Targets"
 msgstr "Alvos de varredura"
 
-#: desktop/src/pages/ConfigPreferences.tsx:896
+#: desktop/src/pages/ConfigPreferences.tsx:897
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -4101,36 +4101,36 @@ msgstr ""
 "Nenhum alvo está configurado. A verificação agendada usará seu diretório "
 "pessoal sem salvá-lo como alvo explícito."
 
-#: desktop/src/pages/ConfigPreferences.tsx:897
+#: desktop/src/pages/ConfigPreferences.tsx:898
 #: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Skip on Battery"
 msgstr "Pular na bateria"
 
-#: desktop/src/pages/ConfigPreferences.tsx:897
+#: desktop/src/pages/ConfigPreferences.tsx:898
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Não iniciar verificações agendadas quando estiver usando a bateria."
 
-#: desktop/src/pages/ConfigPreferences.tsx:898
+#: desktop/src/pages/ConfigPreferences.tsx:899
 msgid "Auto-Quarantine"
 msgstr "Quarentena automática"
 
-#: desktop/src/pages/ConfigPreferences.tsx:898
+#: desktop/src/pages/ConfigPreferences.tsx:899
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 "Colocar automaticamente em quarentena as ameaças encontradas por "
 "verificações agendadas."
 
-#: desktop/src/pages/ConfigPreferences.tsx:903
-#: desktop/src/pages/ConfigPreferences.tsx:913
+#: desktop/src/pages/ConfigPreferences.tsx:904
+#: desktop/src/pages/ConfigPreferences.tsx:914
 msgid "Save & Apply"
 msgstr "Salvar e aplicar"
 
-#: desktop/src/pages/ConfigPreferences.tsx:904
+#: desktop/src/pages/ConfigPreferences.tsx:905
 msgid "Apply Configuration"
 msgstr "Aplicar configuração"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:905
+#: desktop/src/pages/ConfigPreferences.tsx:906
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4140,7 +4140,7 @@ msgstr ""
 "autorização."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:909
+#: desktop/src/pages/ConfigPreferences.tsx:910
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4149,7 +4149,7 @@ msgstr ""
 "clamd.conf; nenhum formulário pode sobrescrever as alterações separadas do "
 "outro."
 
-#: desktop/src/pages/ConfigPreferences.tsx:913
+#: desktop/src/pages/ConfigPreferences.tsx:914
 #: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:269
 msgid "Saving…"
 msgstr "Salvando…"
@@ -4601,7 +4601,7 @@ msgid "Export CSV"
 msgstr "Exportar CSV"
 
 #: desktop/src/pages/Logs.tsx:379 desktop/src/pages/Logs.tsx:401
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Export JSON"
 msgstr "Exportar JSON"
 
@@ -4641,7 +4641,7 @@ msgid "Export Text"
 msgstr "Exportar texto"
 
 #: desktop/src/pages/Logs.tsx:402 desktop/src/pages/Logs.tsx:412
-#: desktop/src/pages/Results.tsx:184 desktop/src/pages/Scan.tsx:804
+#: desktop/src/pages/Results.tsx:190 desktop/src/pages/Scan.tsx:804
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
@@ -5156,7 +5156,7 @@ msgstr "Perfil importado"
 msgid "Profile export did not return data"
 msgstr "A exportação do perfil não retornou dados"
 
-#: desktop/src/pages/Profiles.tsx:200 desktop/src/pages/Results.tsx:225
+#: desktop/src/pages/Profiles.tsx:200 desktop/src/pages/Results.tsx:231
 msgid "JSON Files"
 msgstr "Arquivos JSON"
 
@@ -5453,7 +5453,7 @@ msgid "Unknown Threat"
 msgstr "Ameaça desconhecida"
 
 #: desktop/src/pages/Quarantine.tsx:369 desktop/src/pages/Quarantine.tsx:371
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Quarantined"
 msgstr "Em quarentena"
 
@@ -5604,145 +5604,150 @@ msgstr "Nenhuma saída de verificação está disponível"
 msgid "Text Files"
 msgstr "Arquivos de texto"
 
-#: desktop/src/pages/Results.tsx:181
+#: desktop/src/pages/Results.tsx:185
+msgid ""
+"Some results were omitted to fit session storage; rescan for the full list."
+msgstr "Some results were omitted to fit session storage; rescan for the full list."
+
+#: desktop/src/pages/Results.tsx:187
 msgid "Scan Results"
 msgstr "Resultados da verificação"
 
-#: desktop/src/pages/Results.tsx:183 desktop/src/pages/Results.tsx:246
+#: desktop/src/pages/Results.tsx:189 desktop/src/pages/Results.tsx:252
 msgid "Copy or Export"
 msgstr "Copiar ou exportar"
 
-#: desktop/src/pages/Results.tsx:185
+#: desktop/src/pages/Results.tsx:191
 msgid "Quarantine All"
 msgstr "Colocar tudo em quarentena"
 
-#: desktop/src/pages/Results.tsx:189
+#: desktop/src/pages/Results.tsx:195
 msgid "Files scanned"
 msgstr "Arquivos verificados"
 
-#: desktop/src/pages/Results.tsx:190
+#: desktop/src/pages/Results.tsx:196
 msgid "Directories"
 msgstr "Diretórios"
 
-#: desktop/src/pages/Results.tsx:191
+#: desktop/src/pages/Results.tsx:197
 msgid "Threats found"
 msgstr "Ameaças encontradas"
 
-#: desktop/src/pages/Results.tsx:192
+#: desktop/src/pages/Results.tsx:198
 msgid "Not accessible"
 msgstr "Inacessível"
 
-#: desktop/src/pages/Results.tsx:200
+#: desktop/src/pages/Results.tsx:206
 msgid "Detected Threats"
 msgstr "Ameaças detectadas"
 
-#: desktop/src/pages/Results.tsx:200
+#: desktop/src/pages/Results.tsx:206
 msgid "Large result set: displaying threats in batches."
 msgstr "Conjunto de resultados grande: exibindo ameaças em lotes."
 
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Excluded"
 msgstr "Excluído"
 
-#: desktop/src/pages/Results.tsx:204
+#: desktop/src/pages/Results.tsx:210
 msgid "Exclude"
 msgstr "Excluir"
 
-#: desktop/src/pages/Results.tsx:205 desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:211 desktop/src/pages/Results.tsx:242
 msgid "Show {count} more"
 msgstr "Mostrar mais {count}"
 
-#: desktop/src/pages/Results.tsx:207
+#: desktop/src/pages/Results.tsx:213
 msgid "Files Not Accessible"
 msgstr "Arquivos inacessíveis"
 
-#: desktop/src/pages/Results.tsx:207
+#: desktop/src/pages/Results.tsx:213
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "Arquivos inacessíveis adicionais não são exibidos nesta visualização."
 
-#: desktop/src/pages/Results.tsx:208 desktop/src/pages/Results.tsx:209
+#: desktop/src/pages/Results.tsx:214 desktop/src/pages/Results.tsx:215
 #: desktop/src/pages/Scan.tsx:804 desktop/src/pages/Scan.tsx:809
 msgid "Scan details"
 msgstr "Detalhes da verificação"
 
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Quarantine File"
 msgstr "Colocar arquivo em quarentena"
 
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Quarantine All Threats"
 msgstr "Colocar todas as ameaças em quarentena"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:210
+#: desktop/src/pages/Results.tsx:216
 msgid "Move '{path}' to quarantine?"
 msgstr "Mover '{path}' para a quarentena?"
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "Mover {count} arquivo detectado para a quarentena?"
 msgstr[1] "Mover {count} arquivos detectados para a quarentena?"
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "This removes each original file from its current location."
 msgstr "Isso remove cada arquivo original do local atual."
 
-#: desktop/src/pages/Results.tsx:214
+#: desktop/src/pages/Results.tsx:220
 msgid "Quarantining…"
 msgstr "Colocando em quarentena…"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "VirusTotal Results"
 msgstr "Resultados do VirusTotal"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Detections"
 msgstr "Detecções"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Last scanned"
 msgstr "Última verificação"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy JSON"
 msgstr "Copiar JSON"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:239
 msgid "Copy Hash"
 msgstr "Copiar hash"
 
-#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:380
+#: desktop/src/pages/Results.tsx:239 desktop/src/pages/Scan.tsx:380
 msgid "View on VirusTotal"
 msgstr "Ver no VirusTotal"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "Detection Details"
 msgstr "Detalhes das detecções"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "Large result set: displaying detections in batches."
 msgstr "Conjunto grande de resultados: exibindo as detecções em lotes."
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:242
 msgid "No result"
 msgstr "Nenhum resultado"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:296
 msgid "Review scan findings and take action on detected threats."
 msgstr ""
 "Revise os resultados da verificação e tome providências em relação às "
 "ameaças detectadas."
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:296
 msgid "Back to Scan"
 msgstr "Voltar à verificação"
 
-#: desktop/src/pages/Results.tsx:291
+#: desktop/src/pages/Results.tsx:297
 msgid "No results yet"
 msgstr "Ainda não há resultados"
 
-#: desktop/src/pages/Results.tsx:291
+#: desktop/src/pages/Results.tsx:297
 msgid "Start a scan to see its results here."
 msgstr "Inicie uma verificação para ver os resultados aqui."
 

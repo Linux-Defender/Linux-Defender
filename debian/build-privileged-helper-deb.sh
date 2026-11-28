@@ -85,7 +85,10 @@ verify_elf_architecture() {
         log_error "readelf is required to verify packaged binary architecture"
         return 1
     fi
-    machine="$(readelf -h "$binary" 2>/dev/null | awk '/Machine:/{print $NF}')"
+    if ! machine="$(LC_ALL=C readelf -h "$binary" 2>/dev/null | awk '/Machine:/{print $NF}')"; then
+        log_error "readelf could not inspect binary: $binary"
+        return 1
+    fi
     case "$ARCHITECTURE" in
         amd64) [ "$machine" = "X86-64" ] || [ "$machine" = "Advanced Micro Devices X86-64" ] ;;
         arm64) [ "$machine" = "AArch64" ] ;;

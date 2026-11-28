@@ -31,6 +31,9 @@ class DeepAuditTests(unittest.TestCase):
         mcp = read("mcp/linux-defender-assist/src/index.ts")
         self.assertIn('"--no-report"', mcp)
         self.assertIn("annotations: READ,", mcp)
+        self.assertIn("600_000", mcp)
+        self.assertIn("timedOut", mcp)
+        self.assertIn("outputSchema", mcp)
 
     def test_update_all_has_check_mode(self) -> None:
         self.assertIn('"--check"', read("scripts/update-all.sh"))
