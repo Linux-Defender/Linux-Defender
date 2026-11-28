@@ -32,8 +32,7 @@ const VISIBILITIES: Array<{ id: Visibility; label: () => string }> = [
 ];
 
 function openPreferencesSection(section: "virustotal" | "urlscan"): void {
-  window.dispatchEvent(new CustomEvent("linux-defender-preferences-page", { detail: { page: section } }));
-  window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "preferences", args: {} } }));
+  window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "preferences", args: { section } } }));
 }
 
 function combinedMessage(verdict: "clean" | "detected" | "pending" | "partial" | "unavailable"): string {
@@ -216,31 +215,31 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       return;
     }
     const missing = targets.find((service) => (service === "urlscan" ? urlscanStatus : virusTotalStatus)?.present !== true);
-    currentStatus = missing === "urlscan" ? urlscanStatus : virusTotalStatus;
+    const missingProvider = missing ?? "urlscan";
+    currentStatus = missingProvider === "urlscan" ? urlscanStatus : virusTotalStatus;
+    const missingMessage = missingProvider === "urlscan"
+      ? _("Enter your urlscan API key before submitting a URL.")
+      : _("Enter your VirusTotal API key before submitting a URL.");
     if (currentStatus?.status !== "not_configured") {
-      setError(provider === "urlscan"
-        ? _("Enter your urlscan API key before submitting a URL.")
-        : _("Enter your VirusTotal API key before submitting a URL."));
+      setError(missingMessage);
       return;
     }
-    const action = provider === "urlscan" ? noKeyActions.urlscan : noKeyActions.virustotal;
+    const action = noKeyActions[missingProvider];
     if (action === "open_website") {
-      void openExternal(provider === "urlscan" ? URLSCAN_WEBSITE : VIRUSTOTAL_UPLOAD_URL)
-        .then(() => notify(provider === "urlscan"
+      void openExternal(missingProvider === "urlscan" ? URLSCAN_WEBSITE : VIRUSTOTAL_UPLOAD_URL)
+        .then(() => notify(missingProvider === "urlscan"
           ? _("Opened the urlscan.io website in your browser")
           : _("Opened the VirusTotal upload page in your browser"), "info"))
         .catch((reason: unknown) => setError(String(reason)));
       return;
     }
     if (action === "prompt") {
-      notify(provider === "urlscan"
+      notify(missingProvider === "urlscan"
         ? _("Configure a urlscan API key in Preferences before submitting a URL.")
         : _("Configure a VirusTotal API key in Preferences before starting this scan."), "error");
       return;
     }
-    setError(provider === "urlscan"
-      ? _("Enter your urlscan API key before submitting a URL.")
-      : _("Enter your VirusTotal API key before submitting a URL."));
+    setError(missingMessage);
   };
 
   const accountHeading = provider === "both" ? _("Service accounts") : provider === "urlscan" ? _("urlscan.io account") : _("VirusTotal account");
@@ -302,11 +301,11 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         const present = status?.present === true;
         return <div className="url-service-account" key={service}>
           <div className="preference-row setting-row"><span className="row-copy"><strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong><small>{keyStatusLabel(status)}</small></span></div>
-          {!present && <label className="field"><span>{_("Personal API key")}</span><input type="password" autoComplete="off" spellCheck={false} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
+          {!present && <label className="field"><span>{service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")}</span><input type="password" autoComplete="off" spellCheck={false} aria-label={service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
           <div className="button-row">
-            {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
-            <button className="button" type="button" onClick={() => openPreferencesSection(service)}>{_("Manage in Preferences")}</button>
-            <button className="button" type="button" onClick={() => void openExternal(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
+            {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} aria-label={service === "urlscan" ? _("Save urlscan.io key") : _("Save VirusTotal key")} onClick={() => void saveKey(service)}>{_("Save key")}</button> : <button className="button" type="button" disabled={busy} aria-label={service === "urlscan" ? _("Delete urlscan.io key") : _("Delete VirusTotal key")} onClick={() => void deleteKey(service)}>{_("Delete key")}</button>}
+            <button className="button" type="button" aria-label={service === "urlscan" ? _("Manage urlscan.io key in Preferences") : _("Manage VirusTotal key in Preferences")} onClick={() => openPreferencesSection(service)}>{_("Manage in Preferences")}</button>
+            <button className="button" type="button" aria-label={service === "urlscan" ? _("Get a urlscan.io API key") : _("Get a VirusTotal API key")} onClick={() => void openExternal(service === "urlscan" ? "https://urlscan.io/user/signup" : "https://www.virustotal.com/gui/my-apikey")}>{_("Get an API key")}</button>
           </div>
         </div>;
       })}

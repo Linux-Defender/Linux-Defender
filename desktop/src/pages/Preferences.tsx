@@ -45,8 +45,20 @@ export default function Preferences() {
         setSelected(page as PreferencePage);
       }
     };
+    const onNavigate = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const detail = event.detail as { page?: unknown; args?: { section?: unknown } };
+      if (detail?.page === "preferences" && typeof detail.args?.section === "string"
+        && NAVIGATION.some((item) => item.id === detail.args?.section)) {
+        setSelected(detail.args.section as PreferencePage);
+      }
+    };
     window.addEventListener("linux-defender-preferences-page", onSection);
-    return () => window.removeEventListener("linux-defender-preferences-page", onSection);
+    window.addEventListener("linux-defender-navigate", onNavigate);
+    return () => {
+      window.removeEventListener("linux-defender-preferences-page", onSection);
+      window.removeEventListener("linux-defender-navigate", onNavigate);
+    };
   }, []);
 
   useEffect(() => {
