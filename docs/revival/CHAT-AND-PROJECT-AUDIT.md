@@ -389,4 +389,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 155 | Reproduced and fixed Quit/Minimize hang | A read-only agent reproduced the hang with the real binary: Cancel worked, Minimize/Quit wedged the webview. Root causes were exit/hide executed inside a synchronous IPC command and blocking joins in `RunEvent::Exit`. `app_close` is now async with settings I/O in `spawn_blocking` and window actions queued on the main loop after the promise resolves; exit no longer blocks the GTK loop. Added a single close-in-flight guard and modal-first dismissal in the frontend. |
 
+
+| 157 | Unified capture docs and guard | Completed the capture-all documentation across README, development guide and scripts index with `--verify` and `--agent`, and recorded the one-command local flow so neither capture path nor the agent-desktop snapshot can be forgotten. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

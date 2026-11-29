@@ -73,7 +73,7 @@ application runtime dependencies.
 ## Validation helpers
 
 - `scripts/deep-audit.sh` — canonical deep audit: regenerated-artifact checks, all gates, parity/signature/image guards, CI status, and agent-fleet brief (`--quick`, `--fleet`).
-- `scripts/capture-all.sh` — one entry point combining the native window and all browser/site captures (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
+- `scripts/capture-all.sh` — one entry point combining the native window, all browser/site captures, optional pre-capture gates (`--verify`) and an agent-desktop accessibility snapshot (`--agent`) (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.
 - `scripts/capture-browser.mjs` — Playwright capture of every harness view and the site in both color schemes.
 - `scripts/recommend-format.sh` — read-only host detection that recommends one Linux Defender format with a universal fallback.
