@@ -365,4 +365,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 147 | Upstream v0.6.1 additive UI ports | Adopted audit acknowledgement/revoke and Protected/Action recommended views (#329/#322), sidebar footer destinations (#351), per-item path-list reordering (#346), website Report issue links (#383), landing trust/footer improvements and Development status badges. Preserved our quick actions, deep scans, explicit Save & Apply, Guardian identity and all unique features; updated the do-not-lose UI inventory. |
 
+
+| 148 | Changelog-driven audit and site gap closure | Read the complete v0.6.1/v0.6.0 release notes and changelog rather than only PR titles. Added the Audit Open Ports detail table for the existing core socket snapshot, documented hide-optional, Open Ports, separate OpenSnitch checks and authorized UFW status, and published three manifest-reviewed app screenshots with alt text on the website landing page. No unique Linux Defender feature was removed. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

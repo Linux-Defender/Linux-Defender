@@ -13,6 +13,14 @@ The audit reviews ClamAV health and definitions, firewall state and selected lis
 
 The AppArmor row is omitted when its `enabled` parameter is unreadable or SELinux reports enforcing/permissive; an unmounted securityfs yields a Warning row. Failed or unavailable SELinux probes omit the SELinux row; an unrecognized mode is reported **Unknown**. Other host permissions and distribution differences can also produce **Unknown**. A passing status summarizes only checks Linux Defender could perform, not a security guarantee.
 
+Select **Hide missing optional items** to hide only optional entries reported as missing or not detected. This changes the view, not the audit totals: installed or inactive components, unknown results, essential findings and the Protected/Action recommended summary stay unchanged. Clear the checkbox to show them again.
+
+Expand **Open Ports** for a table of TCP listeners and bound UDP sockets with protocol, numeric port, local bind address, address family and any process name/PID the host exposes. The summary counts distinct port numbers, so one port can have more table rows when several addresses or protocols bind it. A listening socket is not proof of reachability through a firewall; partial observations retain available rows, and unavailable observations are not treated as an empty result. Process attribution may be unavailable because host permissions do not expose it or the process exited during the snapshot.
+
+The application-firewall checks report Portmaster and OpenSnitch independently. OpenSnitch's service and local graphical interface have separate rows: a running service does not prove traffic is filtered, and an installed GUI does not prove a connected daemon. When a GUI target is found, **Open OpenSnitch** explicitly requests a host GUI launch; a successful launch request does not prove a window appeared. Unconfirmed optional components are **Skipped** and unavailable probes are **Unknown**, not proof of absence.
+
+When UFW is **Unknown** and a trusted host executable is available, **Check UFW with administrator access** explicitly asks for a graphical administrator prompt to read the fixed `ufw status verbose` command. It does not change firewall settings, does not authorize the other probes, and cancellation leaves the existing findings unchanged. A successful result applies only to the current view; **Refresh Audit** performs the standard unprivileged audit again.
+
 ## Firewall inventory
 
 OpenSnitch is optional and inventory-only: the audit notes whether its service and GUI launcher exist, without claiming to verify filtering rules.

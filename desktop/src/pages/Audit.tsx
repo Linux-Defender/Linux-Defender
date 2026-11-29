@@ -128,7 +128,9 @@ function parseAuditProgress(value: unknown): AuditSection | null {
       ("fingerprint" in check && typeof check.fingerprint !== "string") ||
       ("acknowledged" in check && typeof check.acknowledged !== "boolean") ||
       ("essential" in check && typeof check.essential !== "boolean") ||
-      ("optional_missing" in check && typeof check.optional_missing !== "boolean")
+      ("optional_missing" in check && typeof check.optional_missing !== "boolean") ||
+      ("listening_ports" in check && check.listening_ports !== null
+        && (typeof check.listening_ports !== "object" || Array.isArray(check.listening_ports)))
     ) return null;
   }
   return section as AuditSection;
@@ -405,6 +407,34 @@ function SectionView({ section, onLaunch, onAuthorize, authorizationRunning, ack
   </section>;
 }
 
+function OpenPortsDetails({ value }: { value: unknown }): JSX.Element | null {
+  const record = value as { sockets?: unknown; limited?: boolean; message?: string | null; status?: string } | null;
+  if (!record || !Array.isArray(record.sockets)) return null;
+  const rows = record.sockets.flatMap((item) => {
+    const socket = item as { protocol?: string; local?: { address?: string; port?: number | null }; processes?: { name?: string; pid?: number }[] };
+    if (!socket.local || typeof socket.local.address !== "string") return [];
+    const processes = Array.isArray(socket.processes)
+      ? socket.processes.map((process) => `${process.name ?? _("Unknown")} (${process.pid ?? "?"})`).join(", ")
+      : "";
+    return [{
+      key: `${socket.protocol ?? "?"}-${socket.local.address}-${socket.local.port ?? "?"}`,
+      protocol: socket.protocol ?? "?",
+      address: socket.local.address,
+      port: socket.local.port ?? "?",
+      scope: socket.local.address.includes(":") ? _("IPv6") : _("IPv4"),
+      process: processes || _("Unavailable"),
+    }];
+  });
+  return <div className="audit-ports">
+    <p className="muted">{ngettext("{count} listener row", "{count} listener rows", rows.length, { count: rows.length })}{record.limited ? ` · ${_("Snapshot limit reached")}` : ""}</p>
+    {record.message ? <p className="muted">{record.message}</p> : null}
+    {rows.length > 0 && <div className="table-scroll"><table className="table audit-ports-table">
+      <thead><tr><th scope="col">{_("Protocol")}</th><th scope="col">{_("Local address")}</th><th scope="col">{_("Port")}</th><th scope="col">{_("Scope")}</th><th scope="col">{_("Process")}</th></tr></thead>
+      <tbody>{rows.map((row) => <tr key={row.key}><td>{row.protocol}</td><td><code className="path-value">{row.address}</code></td><td>{row.port}</td><td>{row.scope}</td><td>{row.process}</td></tr>)}</tbody>
+    </table></div>}
+  </div>;
+}
+
 function CheckView({ check, onLaunch, onAuthorize, authorizationRunning, acknowledgingIds, onAcknowledge }: {
   check: AuditCheck;
   onLaunch: (command: string) => Promise<void>;
@@ -439,10 +469,11 @@ function CheckView({ check, onLaunch, onAuthorize, authorizationRunning, acknowl
     }
   };
 
-  const hasDetails = Boolean((check.recommendation && check.status !== "pass") || check.install_command || check.launch_command || check.info_url || (check.id && check.fingerprint && !check.acknowledged && check.status === "warning"));
+  const hasDetails = Boolean(check.listening_ports || (check.recommendation && check.status !== "pass") || check.install_command || check.launch_command || check.info_url || (check.id && check.fingerprint && !check.acknowledged && check.status === "warning"));
   const overview = <><span className="row-copy"><span className="row-title">{check.name}</span><span className="row-description">{check.detail}</span></span><AuditStatusIndicator status={check.status} /></>;
   const details = <div className="audit-details">
     {check.recommendation && check.status !== "pass" && <p className="notice warning">{check.recommendation}</p>}
+    {check.listening_ports ? <OpenPortsDetails value={check.listening_ports} /> : null}
     {check.install_command && <div className="row"><code className="monospace path-value">{check.install_command}</code><button className="button" onClick={() => void copy()} type="button"><Icon name="copy" />{_("Copy")}</button></div>}
     {(check.launch_command || check.info_url) && <div className="actions">{check.launch_command === "__portmaster_authorize__" && <button className="button primary" disabled={authorizationRunning} onClick={() => void onAuthorize()} type="button">{authorizationRunning ? _("Authorizing…") : check.launch_label || _("Authorize")}</button>}{check.launch_command && check.launch_command !== "__portmaster_authorize__" && <button className="button" disabled={actionRunning} onClick={() => void launchChecked(check.launch_command!)} type="button">{check.launch_label || _("Open")}</button>}{check.info_url && <button className="button audit-external-link" disabled={actionRunning} aria-label={_("Learn more (opens in browser)")} onClick={() => void learnChecked()} title={_("Open in browser")} type="button"><Icon name="external-link" />{_("Learn more")}</button>}{check.id && check.fingerprint && !check.acknowledged && check.status === "warning" && <button className="button" disabled={actionRunning || acknowledgingIds.has(check.id)} onClick={() => void onAcknowledge(check)} type="button">{acknowledgingIds.has(check.id) ? _("Acknowledging…") : _("Acknowledge")}</button>}</div>}
   </div>;

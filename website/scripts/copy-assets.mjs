@@ -18,6 +18,12 @@ const tasks = [
     from: resolve(websiteRoot, "src/assets/social-preview.png"),
     to: resolve(websiteRoot, "public/og-image.png"),
   },
+  // Reviewed Linux Defender captures are generated into public/screenshots/
+  // at build time; the manifest checker keeps them from going stale.
+  ...["main_view_with_scan_result.png", "results_view.png", "audit_view.png"].map((name) => ({
+    from: resolve(websiteRoot, `../screenshots/${name}`),
+    to: resolve(websiteRoot, `public/screenshots/${name}`),
+  })),
 ];
 
 async function exists(p) {

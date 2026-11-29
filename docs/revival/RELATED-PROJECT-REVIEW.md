@@ -551,6 +551,15 @@ safety contract), daemon `--multiscan`/thread pool (recorded deferral), and upst
 skill removal, custom domain, release links or branding. The new Dashboard components
 remain superseded by our richer Overview plus dedicated Scan and Results pages.
 
+### Audit and website details from the v0.6.1 changelog
+
+The release changelog also lists richer Audit Open Ports rows, authorized UFW status,
+separate OpenSnitch service/GUI checks and website UI imagery. Our core already carried
+the socket snapshot, UFW action and OpenSnitch checks; the desktop now renders the Open
+Ports table and the docs explain the UI and its limits. The website publishes three
+manifest-reviewed Linux Defender captures with alt text on the landing page, replacing
+the earlier text-only preview while keeping the labelled ProductPreview illustration.
+
 ## Packaging reproducibility residual (2026-11-28)
 
 `snap/snapcraft.yaml` still installs the floating `stable` Rust toolchain; DEB,

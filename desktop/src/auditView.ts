@@ -18,6 +18,7 @@ export type AuditCheck = {
   launch_label?: string | null;
   optional_missing?: boolean;
   essential?: boolean;
+  listening_ports?: unknown;
 };
 
 export type AuditSection = {

@@ -553,6 +553,11 @@ p.helper-install-error {
 .audit-hero.attention > .ui-icon { color: var(--warning); }
 .audit-hero.checking > .ui-icon { color: var(--muted); }
 
+.audit-ports { margin: 10px 0; }
+.audit-ports-table { width: 100%; font-size: 0.86rem; }
+.audit-ports-table th, .audit-ports-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+.audit-ports-table th { color: var(--muted); font-weight: 600; }
+
 .audit-essentials { margin-bottom: 16px; }
 .audit-optional summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
 .audit-optional .group-row { flex-wrap: wrap; }

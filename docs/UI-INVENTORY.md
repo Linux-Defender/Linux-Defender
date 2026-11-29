@@ -48,7 +48,9 @@ accessibility work while adopting safe upstream ideas additively.
 - **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards, CSS trend
   chart, Quick Scan/View Logs actions.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
-  rkhunter), issue/warning/pass summary, authorize/launch/GitHub actions.
+  rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
+  Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
+  authorize/launch/GitHub actions.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
   per-IP VirusTotal report disclosure confirmation.
 - **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/
@@ -95,7 +97,9 @@ accessibility work while adopting safe upstream ideas additively.
 - Docs tree under `website/src/content/docs/docs/`: getting started, installation,
   download, guides, reference, contributing and troubleshooting.
 - Search via PageFind, sitemap/robots, reviewed screenshots pinned in
-  `scripts/screenshot-manifest.json` and guarded by `check-screenshot-branding.py`.
+  `scripts/screenshot-manifest.json` and guarded by `check-screenshot-branding.py`;
+  three reviewed captures are generated into `website/public/screenshots/` and shown
+  with alt text and captions in `ProductShots.astro` on the landing page.
 - Site-specific identity: `/Linux-Defender` base path, GitHub Pages deployment, own
   signing guide, no custom domain or upstream branding.
 

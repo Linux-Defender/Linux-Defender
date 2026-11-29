@@ -15,7 +15,7 @@ bun run build
 bun run preview
 ```
 
-`prebuild` and `predev` copy the Linux Defender logo and its social-card image into `public/`. Do not edit those generated copies. The home page shows a labelled illustrative preview of the Overview rather than a screenshot, so the site never presents a stale capture as the current interface. Older upstream screenshots remain in the repository only as reference material and are not published as Linux Defender screenshots.
+`prebuild` and `predev` copy the Linux Defender logo, its social-card image, and three reviewed interface captures into `public/`. Do not edit those generated copies. The captures come from the repository's `screenshots/` set, which is hash-manifest reviewed and OCR-checked by `scripts/check-screenshot-branding.py`; regenerate them with the procedure in [DESIGN.md](../docs/DESIGN.md#ui-screenshots) before publishing. Captures are labelled with alt text and captions on the home page.
 
 ## Write documentation
 
