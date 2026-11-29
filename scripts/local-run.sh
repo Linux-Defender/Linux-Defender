@@ -3,15 +3,21 @@
 # This script never installs OS packages or requests root privileges.
 #
 # Usage:
-#   ./scripts/local-run.sh                      # Sync frontend dependencies and start Tauri dev
+#   ./scripts/local-run.sh                      # Canonical local dev: sync deps, free port 1420, start Tauri
+#   ./scripts/local-run.sh --run -- /path/file  # Same, passing startup targets to the app
+#   ./scripts/local-run.sh --verify             # Every local build/test/format/static gate (full matrix)
+#   ./scripts/local-run.sh --audit              # Canonical deep audit (quick static gates)
 #   ./scripts/local-run.sh --deps               # Sync locked Bun dependencies only
-#   ./scripts/local-run.sh --run                # Run without prerequisite checks
-#   ./scripts/local-run.sh --run -- /path/file  # Pass arguments to Linux Defender
+#
+# From any directory: ./scripts/local-run.sh is the single documented replacement for
+# `cd desktop && bun run tauri dev` and `bun run --cwd desktop tauri dev`.
 
 set -euo pipefail
 
 DEPS_ONLY=false
 SKIP_CHECKS=false
+VERIFY=false
+AUDIT=false
 APP_ARGS=()
 
 while [ "$#" -gt 0 ]; do
@@ -21,6 +27,12 @@ while [ "$#" -gt 0 ]; do
             ;;
         --run)
             SKIP_CHECKS=true
+            ;;
+        --verify)
+            VERIFY=true
+            ;;
+        --audit)
+            AUDIT=true
             ;;
         --)
             shift
@@ -63,11 +75,44 @@ if [ "$SKIP_CHECKS" = false ]; then
     check_prerequisites
 fi
 
+cd "$PROJECT_ROOT"
+
+if [ "$AUDIT" = true ]; then
+    exec bash scripts/deep-audit.sh --quick
+fi
+
+if [ "$VERIFY" = true ]; then
+    echo "== Full local verification: all builds, tests, formats and gates =="
+    cargo fmt --check --all
+    cargo test --workspace --locked
+    cargo clippy --workspace --all-targets --locked -- -D warnings
+    ( cd desktop && bun install --frozen-lockfile && bun run check && bun run build && bun test )
+    ( cd website && bun install --frozen-lockfile && bun run check && bun run build )
+    ( cd mcp/linux-defender-assist && bun install --frozen-lockfile && bun run build )
+    python3 -m unittest discover -s scripts/tests -p 'test_*.py'
+    bash scripts/check-all.sh
+    python3 scripts/check-upstream-freshness.py
+    python3 scripts/check-support-parity.py
+    echo "FULL LOCAL VERIFICATION OK"
+    exit 0
+fi
+
 printf 'Syncing locked Bun dependencies...\n'
 ( cd "$PROJECT_ROOT/desktop" && bun install --frozen-lockfile )
 
 if [ "$DEPS_ONLY" = true ]; then
     exit 0
+fi
+
+# A stale Vite dev server on 1420 makes `tauri dev` fail. Only kill our own
+# repo's Vite process, never an unrelated service using that port.
+if command -v ss >/dev/null 2>&1 && ss -ltnp 2>/dev/null | grep -q ':1420'; then
+    stale_pids=$(ps -eo pid=,args= | awk '/node .*\/desktop\/node_modules\/\.bin\/vite/ && !/awk/ {print $1}')
+    if [ -n "$stale_pids" ]; then
+        printf 'Freeing port 1420 from stale Linux Defender Vite process(es): %s\n' "$stale_pids"
+        kill $stale_pids 2>/dev/null || true
+        sleep 1
+    fi
 fi
 
 printf 'Starting Linux Defender development runtime...\n'

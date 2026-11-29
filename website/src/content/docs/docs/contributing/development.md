@@ -82,11 +82,18 @@ The inherited native package workflows use an Ubuntu 22.04-compatible baseline t
 From the repository root, install the locked frontend dependencies and start Tauri:
 
 ```bash
-( cd desktop && bun install --frozen-lockfile )
-bun run --cwd desktop tauri dev
+./scripts/local-run.sh                 # from the repository root; syncs deps, frees port 1420, starts Tauri
+./scripts/local-run.sh --verify        # every local build, test, format and static gate
+./scripts/local-run.sh --audit         # canonical deep audit
 ```
 
-Use the Tauri command for desktop development; do not substitute direct `cargo run`. Tauri development uses its configured `build.devUrl`, while the native custom-protocol production binary embeds `frontendDist`. `scripts/local-run.sh` wraps the same workflow for quick source runs (`--deps` syncs locked dependencies, `--run -- /path` passes a target); it never replaces the validation commands below.
+`local-run.sh` is the single canonical command. Running `cd desktop && bun run tauri dev`
+or `bun run --cwd desktop tauri dev` directly is equivalent but does not free a stale Vite
+server on port 1420, which makes `tauri dev` fail with "Port 1420 is already in use".
+
+Use the Tauri command for desktop development; do not substitute direct `cargo run`. Tauri development uses its configured `build.devUrl`, while the native custom-protocol production binary embeds `frontendDist`. `scripts/local-run.sh` wraps the same workflow from the repository root (`--deps` syncs locked
+dependencies, `--run -- /path` passes a target, `--verify` runs everything and `--audit`
+runs the canonical static audit); it never replaces the CI validation below.
 
 For a **visual-only** check of the React layout without launching Tauri, start `bun run --cwd desktop dev` and open `http://127.0.0.1:1420/visual-harness.html` in a browser. That page is a development-only entry that injects mocked native IPC before the app mounts, so the real components and CSS render in a normal browser and can be inspected with screenshots, the accessibility tree, and Lighthouse. It is not part of the production build (Vite only builds `index.html`) and its mock data is not a substitute for exercising the host ClamAV bridge, helper, or event stream in the real app.
 

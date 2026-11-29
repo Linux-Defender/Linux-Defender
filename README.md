@@ -88,7 +88,9 @@ git clone https://github.com/Linux-Defender/Linux-Defender.git
 cd Linux-Defender
 cargo test --workspace --locked
 ( cd desktop && bun install --frozen-lockfile && bun run build )
-bun run --cwd desktop tauri dev
+./scripts/local-run.sh                 # canonical dev run (syncs deps, frees port 1420, starts Tauri)
+./scripts/local-run.sh --verify        # every local build, test, format and static gate
+./scripts/local-run.sh --audit         # canonical deep audit
 ```
 
 Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audit` in Claude Code. See the [development guide](website/src/content/docs/docs/contributing/development.md) for the full validation and packaging workflow. Run `bash scripts/audit-consistency.sh` for a single full local consistency audit.
