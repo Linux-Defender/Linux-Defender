@@ -13,7 +13,7 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, timezone
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -61,14 +61,7 @@ def main() -> int:
     if "SIGNATURE_MAX_AGE_DAYS" in os.environ:
         print("FAIL: SIGNATURE_MAX_AGE_DAYS cannot override the production freshness check", file=sys.stderr)
         return 1
-    try:
-        max_age = 14
-    except ValueError:
-        print("FAIL: SIGNATURE_MAX_AGE_DAYS must be an integer", file=sys.stderr)
-        return 1
-    if not 1 <= max_age <= 365:
-        print("FAIL: SIGNATURE_MAX_AGE_DAYS must be between 1 and 365", file=sys.stderr)
-        return 1
+    max_age = 14
     print(f"Database: daily {daily}, dated {raw_date.strip()} ({age_days} day(s) old)")
     if daily in {"0", ""} or age_days < 0 or age_days > max_age:
         print(f"FAIL: signature database is missing or older than {max_age} days", file=sys.stderr)

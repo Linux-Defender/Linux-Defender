@@ -63,7 +63,6 @@ class FleetFixTests(unittest.TestCase):
         self.assertIn("Invalid locale name", read("debian/build-deb.sh"))
 
     def test_contracts_and_advisories(self) -> None:
-        import json
         contracts = json.loads(read("scripts/cross-layer-contracts.json"))
         ids = {feature["id"] for feature in contracts["features"]}
         self.assertIn("portmaster", ids)
