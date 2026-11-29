@@ -14,6 +14,11 @@ The selected local target is one installable product with one primary modern UI 
 
 ClamUI already includes scan profiles, standalone and daemon scanning, scheduling, scan history/logs, quarantine, database/update controls, VirusTotal, file-manager integrations, tray support, and a wider host-security audit. ClamTk brings its GTK workflow, per-user signatures, quarantine/restore behavior, local YARA rules, consent-based VirusTotal/urlscan controls, and distro plugins. The parity inventory is a migration checklist: preserve useful features from both in the one product, then validate each before removing the reference subtree.
 
+
+### Local reference installs (2026-11-29)
+
+Kira installed upstream ClamUI 0.6.1 from both Flatpak (`io.github.linx_systems.ClamUI`, stable, system install) and `~/Downloads/ClamUI-0.6.1-x86_64.AppImage` as visual references. Their Preferences view was compared directly with Linux Defender: the persistent navigation sidebar, brand in the sidebar, Back / Preferences / Save header, wrapped category tabs and staged save behavior now match, while Linux Defender keeps its additional categories (YARA Rules, urlscan.io, Save) and quick actions. Shipping manifests and runtime code contain no dependency on the old app id or its executables; the compatibility aliases and legacy `clamui` data migration are owned by this repository. Removing the reference Flatpak/AppImage therefore does not affect Linux Defender. The only side effect of having run them is a recreated `~/.config/clamui`, which the now-unbounded migration moves aside safely.
+
 ### Feature parity target
 
 | Area | Keep from ClamTk | Adopt from ClamUI | Combined target |
