@@ -3,7 +3,7 @@ title: Set preferences
 description: Choose app behavior, host ClamAV options, device scans, and diagnostics.
 ---
 
-Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save immediately. **Scheduled** needs **Save & Apply** to persist their settings and provision the scheduler; changes to host `freshclam.conf` or `clamd.conf` also need **Save & Apply** and elevated host access.
+Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save immediately. **Scheduled** needs **Save & Apply** to persist their settings and provision the scheduler; changes to host `freshclam.conf` or `clamd.conf` also need **Save & Apply** and elevated host access. Non-privileged edits save on section exit, and all pending privileged edits are batched into one save when you leave Preferences or quit.
 
 ## Choose the right page
 
@@ -20,6 +20,7 @@ Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save imm
 | VirusTotal API key | VirusTotal |
 | Debug logging | Debug |
 | urlscan.io API key | urlscan.io |
+| Explicit batched save of pending privileged edits | Save |
 
 For every raw key, default, location, and host boundary see [Configuration](/Linux-Defender/docs/reference/configuration/).
 

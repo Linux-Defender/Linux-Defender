@@ -2,11 +2,16 @@
 
 ## [Unreleased]
 
+### Upstream CLI and docs parity (2026-11-29)
+
+- Ported ClamUI #393: a bare path that spells a subcommand still opens in the GUI, but extra arguments select the headless command; added `--open` as an explicit GUI-path marker, absolute Nautilus fallback paths, the full host-environment cleanup test, and a CLI reference page.
+- Advanced the reviewed ClamUI pin and recorded the upstream sweep; refreshed docs, sidebar and catalogs.
+
 ### Close prompt interaction fix (2026-11-29)
 
 - Fixed the close prompt freezing: the overlay dialog was inside `.app-shell`, which the modal made inert, so Cancel, Minimize to tray, Quit, Escape and the X button could not receive clicks. Inert is now applied only to siblings on the dialog's ancestor chain; a source invariant guards the regression.
 
-### Console-clean network view (2026-11-29)
+### Console-clean Audit view (2026-11-29)
 
 - Fixed duplicate React keys in the Audit Open Ports table when several sockets share protocol/address/port; the live Tauri console is now clean.
 
@@ -17,7 +22,7 @@
 
 ### Preferences flush behavior (2026-11-29)
 
-- Adopted ClamUI's Preferences flush behavior additively: leaving Preferences or quitting while it is open now batches all pending privileged edits into one save, and the header Save & Apply button is always visible but disabled while clean. Direct non-privileged edits still save on section exit, and the explicit Save category remains.
+- Adopted ClamUI's Preferences flush behavior additively: leaving Preferences or quitting while it is open now batches all pending privileged edits into one save, and the header **Save** button is always visible but disabled while clean. Direct non-privileged edits still save on section exit, and the explicit Save category remains.
 - Refreshed the POT and all ten catalogs after source-line drift so `update-all.sh --check` and the deep audit pass again.
 
 ### Legacy data migration and runtime (2026-11-29)

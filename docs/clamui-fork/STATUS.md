@@ -57,16 +57,7 @@ folder-background “Scan directory for threats...” item (it needs a
 Flatpak assets must remain launcher-aligned). These are recorded, not forgotten,
 in `docs/revival/RELATED-PROJECT-REVIEW.md`.
 
-Upstream's **autosave/batched "Flush" flow** remains deliberately deferred as a
-full UI change: `ConfigPreferences.tsx` still uses the explicit **Save & Apply**
-button, not upstream's direct-on-section-leave/full-on-close flush. However the
-shared helpers are now **live and tested**: `savePlan.ts` (`pendingProposals`)
-computes the Save & Apply proposals, `configDraft.ts` supplies the dirty check,
-`configAuthorize.ts` (`mergeAuthorizedConfig`) fixes issue #343 so authorizing a
-config read no longer discards unsaved edits, `pathList.ts` handles URL-list
-drafting, `accentColor.ts` applies the native system accent, and
-`ScanProgressPanel.tsx` renders live scan progress. `CONTEXT.md` therefore still
-documents "Save & Apply", not "Flush".
+Upstream's autosave/batched "Flush" flow is now ported additively: `PreferencesHandle.flush("direct" | "full")` writes non-privileged edits on section exit and batches pending privileged edits when Preferences closes or the app quits, while the explicit **Save & Apply** button and **Save** category remain. Shared helpers `savePlan.ts` (`pendingProposals`) and `configDraft.ts` supply proposal and dirty detection.
 
 `Dashboard.tsx`, `pages/ScanOverview.tsx` and `scanHistory.ts` were **removed**:
 upstream's Dashboard is a thin wrapper around `ScanOverview`, but Linux Defender

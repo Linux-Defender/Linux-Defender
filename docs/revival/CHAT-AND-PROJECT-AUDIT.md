@@ -92,11 +92,11 @@ This section exists so no request from the whole revival conversation is lost. I
 | 3 | Local and GitHub fully synced; every CI green; no stale/dead/incompatible text | `scripts/audit-consistency.sh` git/CI step; `bash scripts/check-all.sh`; Consistency Audit workflow |
 | 4 | Keep the rebranded identity and all compatibility aliases | `AGENTS.md` user-facing compatibility section; `scripts/cross-layer-contracts.json` alias contracts |
 | 5 | URLhaus on by default with product Auth-Key; no paste/Delete UI | `crates/linux-defender-core/src/urlhaus.rs`; `scripts/check-signature-feeds.py`; contract `urlhaus` |
-| 6 | URLhaus feed auto-added to freshclam draft; Save & Apply is explicit host write | `desktop/src/configDraft.ts`, `savePlan.ts`, `configAuthorize.ts`; deferred Flush UI documented in `docs/clamui-fork/STATUS.md` |
+| 6 | URLhaus feed auto-added to freshclam draft; Save & Apply is explicit host write | `desktop/src/configDraft.ts`, `savePlan.ts`, `configAuthorize.ts`; ported Flush flow documented in `docs/clamui-fork/STATUS.md` |
 | 7 | Privileged helper stays host/Polkit-only; local adjacent helper for source builds | `crates/linux-defender-core/src/privileged.rs`, `data/*.policy`, `debian/`; `linux-defender-integrations` skill |
 | 8 | CodeQL cleartext-logging alert handled without weakening logging | sanitized native error text; Security tab shows 0 open alerts |
 | 9 | Superseded upstream pages removed rather than left dead | `docs/clamui-fork/STATUS.md`; dead-file and dead-frontend-module checks |
-| 10 | Scanner concurrency / full Flush UI deliberately deferred with a reason | `docs/clamui-fork/STATUS.md` "Deliberate deferral" |
+| 10 | Scanner concurrency deliberately deferred with a reason (Flush UI now ported) | `docs/clamui-fork/STATUS.md` "Deliberate deferral" |
 | 11 | Improve existing base skills, not only add new ones | `.agents/skills/{accessibility,rust-best-practices,vercel-react-best-practices}/SKILL.md` locally adapted; `skills-lock.json` records both hashes |
 | 12 | More parity, compatibility, integrations, security, quality, documentation in all layers | cross-layer contracts, integration skill, consistency audit, website checks |
 | 13 | Exercise the real app, live site, logs, workflows, GitHub tabs | `scripts/check-signatures.py`, headless CLI EICAR run, production-preview Lighthouse, `gh run list` |
@@ -411,5 +411,9 @@ This section exists so no request from the whole revival conversation is lost. I
 | 165 | Close prompt buttons restored | Reproduced with the harness: after the overlay migration the modal set `inert` on `.app-shell`, which contains the modal, so every close-dialog button was dead. Now only siblings of the dialog are inert. Verified Cancel, Minimize, Quit, X, Escape and backdrop all dismiss the dialog with zero console errors, and added a fail-closed source invariant. |
 
 | 166 | Local ClamUI references verified | Compared the installed ClamUI 0.6.1 Flatpak and downloaded AppImage against the current app UI; Preferences layout now matches the supplied reference while retaining all Linux Defender additions. Confirmed no shipped dependency on the old app id or its executables, so removing the references is safe; recorded in RELATED-PROJECT-REVIEW.md. |
+
+| 167 | Real close-dialog verification | Drove the actual Tauri/WebKitGTK window under X11: Cancel, modal X, Escape, Minimize-to-tray (window unmapped, process alive) and Quit (process and window exited) all reached the app. Added `scripts/test-close-dialog.sh`, using window-targeted `windowclose` only after the first version's global `Alt+F4` hit an unrelated app; documented it in AGENTS, the development guide and the scripts index. |
+| 168 | Upstream #393 and full reconciliation | Ported bare-path routing, `--open`, absolute Nautilus fallbacks, full host-env cleanup test, Flatpak `remove-after-build`, CLI reference page and the 2026-11-29 ClamUI pin; documented every open upstream request as adopted or deliberately deferred. Fixed stale Flush-deferral prose in fork status/skill/AGENTS/ledger, header Save labels in UI inventory/changelog, the missing 12th site category, the harness credits mock, and the mislabeled Statistics screenshot. |
+
 
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

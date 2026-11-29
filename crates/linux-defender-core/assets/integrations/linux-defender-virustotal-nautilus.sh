@@ -43,6 +43,10 @@ if [[ -n "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" ]]; then
 	# (VirusTotal only supports single file scanning)
 	if [[ ${#files[@]} -gt 0 ]]; then
 		log "Launching VirusTotal check for the selected path"
+		case "$1" in
+			/*|file:*) file="$1" ;;
+			*) file="$PWD/$1" ;;
+		esac
 		flatpak run io.github.linuxdefender.linuxdefender --virustotal "${files[0]}" >/dev/null 2>&1
 		log "Linux Defender exited with code: $?"
 	else
@@ -52,7 +56,11 @@ else
 	# Fallback: try to use positional arguments
 	if [[ $# -gt 0 ]]; then
 		log "Launching VirusTotal check for the selected path"
-		flatpak run io.github.linuxdefender.linuxdefender --virustotal "$1" >/dev/null 2>&1
+		case "$1" in
+			/*|file:*) file="$1" ;;
+			*) file="$PWD/$1" ;;
+		esac
+		flatpak run io.github.linuxdefender.linuxdefender --virustotal "$file" >/dev/null 2>&1
 		log "Linux Defender exited with code: $?"
 	else
 		log "ERROR: No files provided (neither env var nor arguments)"

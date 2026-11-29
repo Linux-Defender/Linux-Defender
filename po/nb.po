@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 08:37-0500\n"
+"POT-Creation-Date: 2026-11-29 10:18-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -847,49 +847,64 @@ msgstr "OpenSnitch grafiske brukerflate er ikke tilgjengelig."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Kunne ikke starte OpenSnitchs grafiske grensesnitt: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:105
-#: crates/linux-defender-core/src/cli.rs:338
+#: crates/linux-defender-core/src/cli.rs:109
 #: crates/linux-defender-core/src/cli.rs:357
-#: crates/linux-defender-core/src/cli.rs:529
-#: crates/linux-defender-core/src/cli.rs:538
-#: crates/linux-defender-core/src/cli.rs:570
-#: crates/linux-defender-core/src/cli.rs:610
-#: crates/linux-defender-core/src/cli.rs:1332
-#: crates/linux-defender-core/src/cli.rs:1374
-#: crates/linux-defender-core/src/cli.rs:1997
-#: crates/linux-defender-core/src/cli.rs:2002
+#: crates/linux-defender-core/src/cli.rs:376
+#: crates/linux-defender-core/src/cli.rs:548
+#: crates/linux-defender-core/src/cli.rs:557
+#: crates/linux-defender-core/src/cli.rs:589
+#: crates/linux-defender-core/src/cli.rs:629
+#: crates/linux-defender-core/src/cli.rs:1351
+#: crates/linux-defender-core/src/cli.rs:1393
+#: crates/linux-defender-core/src/cli.rs:2016
+#: crates/linux-defender-core/src/cli.rs:2021
 msgid "error"
 msgstr "feil"
 
-#: crates/linux-defender-core/src/cli.rs:106
+#: crates/linux-defender-core/src/cli.rs:110
 msgid "Unknown command: {command}"
 msgstr "Ukjent kommando: {command}"
 
 #. Translators: The em dash separates the application name from its description.
-#: crates/linux-defender-core/src/cli.rs:189
+#: crates/linux-defender-core/src/cli.rs:193
 msgid "Linux Defender — ClamAV antivirus management\n"
 msgstr "Linux Defender — ClamAV antivirus management\n"
 
-#: crates/linux-defender-core/src/cli.rs:195
+#: crates/linux-defender-core/src/cli.rs:199
 msgid "Usage:"
 msgstr "Bruk:"
 
 #. Translators: Keep `linux-defender` unchanged; it is the command name.
-#: crates/linux-defender-core/src/cli.rs:198
+#: crates/linux-defender-core/src/cli.rs:202
 msgid "  linux-defender                   Launch the graphical interface"
 msgstr "  linux-defender                   Start det grafiske grensesnittet"
 
 #. Translators: Keep `linux-defender`, `<command>`, and `[args]` unchanged; they are command syntax.
-#: crates/linux-defender-core/src/cli.rs:206
+#: crates/linux-defender-core/src/cli.rs:210
 msgid "  linux-defender <command> [args]   Run a CLI command\n"
 msgstr ""
 "  linux-defender <command> [args]   Kjør en kommando på kommandolinjen\n"
 
-#: crates/linux-defender-core/src/cli.rs:212
+#. Translators: Keep `linux-defender`, `--open`, `--`, and `<path>...` unchanged.
+#: crates/linux-defender-core/src/cli.rs:218
+msgid ""
+"  linux-defender --open <path>...  Open paths in the graphical interface\n"
+"  linux-defender -- <path>...      Same as --open\n"
+msgstr ""
+"  linux-defender --open <path>...  Open paths in the graphical interface\n"
+"  linux-defender -- <path>...      Same as --open\n"
+
+#: crates/linux-defender-core/src/cli.rs:226
+msgid ""
+"An existing file or directory in the current directory takes precedence over "
+"a subcommand of the same name only when no other arguments follow."
+msgstr "An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow."
+
+#: crates/linux-defender-core/src/cli.rs:231
 msgid "Commands:"
 msgstr "Kommandoer:"
 
-#: crates/linux-defender-core/src/cli.rs:216
+#: crates/linux-defender-core/src/cli.rs:235
 msgid ""
 "\n"
 "Common per-command options:"
@@ -898,59 +913,59 @@ msgstr ""
 "Common per-command options:"
 
 #. Translators: Keep `--json` and `JSON` unchanged; they are a CLI flag and data format.
-#: crates/linux-defender-core/src/cli.rs:219
+#: crates/linux-defender-core/src/cli.rs:238
 msgid "  --json                   Machine-readable JSON output"
 msgstr "  --json                   Maskinlesbar utdata i JSON"
 
 #. Translators: Keep `-v` and `--verbose` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:227
+#: crates/linux-defender-core/src/cli.rs:246
 msgid "  -v, --verbose            Verbose output (scan only)"
 msgstr "  -v, --verbose            Verbose output (scan only)"
 
 #. Translators: Keep `-h` and `--help` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:235
+#: crates/linux-defender-core/src/cli.rs:254
 msgid "  -h, --help               Show help for any command\n"
 msgstr "  -h, --help               Vis hjelp for en kommando\n"
 
 #. Translators: Keep the quoted `linux-defender help <command>` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:243
+#: crates/linux-defender-core/src/cli.rs:262
 msgid "Run 'linux-defender help <command>' for usage examples."
 msgstr "Kjør «linux-defender help <command>» for eksempler på bruk."
 
 #. Translators: Keep the quoted `linux-defender` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:251
+#: crates/linux-defender-core/src/cli.rs:270
 msgid "Run 'linux-defender' without arguments to launch the GUI."
 msgstr ""
 "Kjør «linux-defender» uten argumenter for å starte det grafiske "
 "grensesnittet."
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:263
+#: crates/linux-defender-core/src/cli.rs:282
 msgid "Scan files or directories for threats"
 msgstr "Skann filer eller mapper etter trusler"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:270
+#: crates/linux-defender-core/src/cli.rs:289
 msgid "Manage quarantined files"
 msgstr "Administrer filer i karantene"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:277
+#: crates/linux-defender-core/src/cli.rs:296
 msgid "Manage scan profiles"
 msgstr "Administrer skanneprofiler"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:284
+#: crates/linux-defender-core/src/cli.rs:303
 msgid "Show ClamAV and Linux Defender status"
 msgstr "Show ClamAV and Linux Defender status"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:291
+#: crates/linux-defender-core/src/cli.rs:310
 msgid "View scan history"
 msgstr "Vis skannehistorikk"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:298
+#: crates/linux-defender-core/src/cli.rs:317
 msgid ""
 "Install the polkit helper for saving system ClamAV configs (native host only)"
 msgstr ""
@@ -958,41 +973,41 @@ msgstr ""
 "vertssystemet)"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:305
+#: crates/linux-defender-core/src/cli.rs:324
 msgid "Show this help message"
 msgstr "Vis denne hjelpeteksten"
 
 #. Translators: Keep `linux-defender` and `[COMMAND]` command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/cli.rs:320
+#: crates/linux-defender-core/src/cli.rs:339
 msgid "Usage: linux-defender help [COMMAND]"
 msgstr "Bruk: linux-defender help [COMMAND]"
 
-#: crates/linux-defender-core/src/cli.rs:328
+#: crates/linux-defender-core/src/cli.rs:347
 msgid ""
 "Display an overview of all commands or detailed help for a specific one."
 msgstr ""
 "Vis en oversikt over alle kommandoer eller detaljert hjelp for én av dem."
 
 #. Translators: Keep `help` unchanged; it is the literal CLI subcommand.
-#: crates/linux-defender-core/src/cli.rs:339
+#: crates/linux-defender-core/src/cli.rs:358
 msgid "help accepts at most one command"
 msgstr "help godtar maksimalt én kommando"
 
-#: crates/linux-defender-core/src/cli.rs:358
+#: crates/linux-defender-core/src/cli.rs:377
 msgid "Unknown command: {name}"
 msgstr "Unknown command: {name}"
 
 #. Translators: Keep `{name}` as the command name and `{summary}` as its translated description; the em dash separates them.
-#: crates/linux-defender-core/src/cli.rs:370
+#: crates/linux-defender-core/src/cli.rs:389
 msgid "linux-defender {name} — {summary}\n"
 msgstr "linux-defender {name} — {summary}\n"
 
-#: crates/linux-defender-core/src/cli.rs:380
+#: crates/linux-defender-core/src/cli.rs:399
 msgid "Examples:"
 msgstr "Eksempler:"
 
 #. Translators: Keep the quoted `linux-defender {name} --help` command unchanged; preserve `{name}` as the command name.
-#: crates/linux-defender-core/src/cli.rs:386
+#: crates/linux-defender-core/src/cli.rs:405
 msgid ""
 "\n"
 "Run 'linux-defender {name} --help' for full option reference."
@@ -1001,43 +1016,43 @@ msgstr ""
 "Kjør «linux-defender {name} --help» for en full oversikt over valgene."
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:462
-#: crates/linux-defender-core/src/cli.rs:487
+#: crates/linux-defender-core/src/cli.rs:481
+#: crates/linux-defender-core/src/cli.rs:506
 msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
-#: crates/linux-defender-core/src/cli.rs:500
-#: crates/linux-defender-core/src/cli.rs:1845
+#: crates/linux-defender-core/src/cli.rs:519
+#: crates/linux-defender-core/src/cli.rs:1864
 msgid "unrecognized argument: {argument}"
 msgstr "ukjent argument: {argument}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:518
+#: crates/linux-defender-core/src/cli.rs:537
 msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
-#: crates/linux-defender-core/src/cli.rs:530
+#: crates/linux-defender-core/src/cli.rs:549
 msgid "No valid paths to scan"
 msgstr "Ingen gyldige stier å skanne"
 
-#: crates/linux-defender-core/src/cli.rs:546
+#: crates/linux-defender-core/src/cli.rs:565
 msgid "ClamAV not available: {error}"
 msgstr "ClamAV er utilgjengelig: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:558
+#: crates/linux-defender-core/src/cli.rs:577
 msgid "ClamAV version: {version}"
 msgstr "ClamAV-versjon: {version}"
 
-#: crates/linux-defender-core/src/cli.rs:581
+#: crates/linux-defender-core/src/cli.rs:600
 msgid "Using profile: {name}"
 msgstr "Bruker profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:600
+#: crates/linux-defender-core/src/cli.rs:619
 msgid "Scanning: {path}"
 msgstr "Skanner: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:683
+#: crates/linux-defender-core/src/cli.rs:702
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -1046,7 +1061,7 @@ msgstr ""
 "[--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:691
+#: crates/linux-defender-core/src/cli.rs:710
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -1054,21 +1069,21 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:708
+#: crates/linux-defender-core/src/cli.rs:727
 msgid "Path not found: {path}"
 msgstr "Fant ikke stien: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:736
+#: crates/linux-defender-core/src/cli.rs:755
 msgid "Profile not found: {name}"
 msgstr "Fant ikke profilen: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:835
+#: crates/linux-defender-core/src/cli.rs:854
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "Skannet {count} fil på {duration:.1f}s"
 msgstr[1] "Skannet {count} filer på {duration:.1f}s"
 
-#: crates/linux-defender-core/src/cli.rs:848
+#: crates/linux-defender-core/src/cli.rs:867
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1082,7 +1097,7 @@ msgstr[1] ""
 "\n"
 "Trusler funnet: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:873
+#: crates/linux-defender-core/src/cli.rs:892
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1096,7 +1111,7 @@ msgstr[1] ""
 "\n"
 "I karantene: {count} filer"
 
-#: crates/linux-defender-core/src/cli.rs:883
+#: crates/linux-defender-core/src/cli.rs:902
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1104,12 +1119,12 @@ msgstr ""
 "\n"
 "Kunne ikke settes i karantene:"
 
-#: crates/linux-defender-core/src/cli.rs:895
+#: crates/linux-defender-core/src/cli.rs:914
 #: crates/linux-defender-core/src/logs.rs:1464
 msgid "Threats Detected"
 msgstr "Trusler oppdaget"
 
-#: crates/linux-defender-core/src/cli.rs:901
+#: crates/linux-defender-core/src/cli.rs:920
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1117,320 +1132,320 @@ msgstr ""
 "\n"
 "Skanningen ble fullført med feil:"
 
-#: crates/linux-defender-core/src/cli.rs:906
+#: crates/linux-defender-core/src/cli.rs:925
 msgid "No threats found."
 msgstr "Ingen trusler funnet."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:915
-#: crates/linux-defender-core/src/cli.rs:937
+#: crates/linux-defender-core/src/cli.rs:934
+#: crates/linux-defender-core/src/cli.rs:956
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Bruk: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:925
+#: crates/linux-defender-core/src/cli.rs:944
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Bruk: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:929
+#: crates/linux-defender-core/src/cli.rs:948
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Bruk: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:933
+#: crates/linux-defender-core/src/cli.rs:952
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Bruk: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:950
+#: crates/linux-defender-core/src/cli.rs:969
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:971
+#: crates/linux-defender-core/src/cli.rs:990
 msgid "No quarantined files."
 msgstr "Ingen filer i karantene."
 
-#: crates/linux-defender-core/src/cli.rs:988
+#: crates/linux-defender-core/src/cli.rs:1007
 #: crates/linux-defender-core/src/logs.rs:1147
 msgid "ID"
 msgstr "ID"
 
-#: crates/linux-defender-core/src/cli.rs:989
+#: crates/linux-defender-core/src/cli.rs:1008
 msgid "File"
 msgstr "Fil"
 
-#: crates/linux-defender-core/src/cli.rs:990
+#: crates/linux-defender-core/src/cli.rs:1009
 msgid "Threat"
 msgstr "Trussel"
 
-#: crates/linux-defender-core/src/cli.rs:991
-#: crates/linux-defender-core/src/cli.rs:1901
+#: crates/linux-defender-core/src/cli.rs:1010
+#: crates/linux-defender-core/src/cli.rs:1920
 msgid "Date"
 msgstr "Dato"
 
-#: crates/linux-defender-core/src/cli.rs:992
+#: crates/linux-defender-core/src/cli.rs:1011
 msgid "Size"
 msgstr "Størrelse"
 
-#: crates/linux-defender-core/src/cli.rs:1007
+#: crates/linux-defender-core/src/cli.rs:1026
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} oppføring (totalt {size})"
 msgstr[1] "{count} oppføringer (totalt {size})"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1025
-#: crates/linux-defender-core/src/cli.rs:1039
+#: crates/linux-defender-core/src/cli.rs:1044
+#: crates/linux-defender-core/src/cli.rs:1058
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} krever ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1055
+#: crates/linux-defender-core/src/cli.rs:1074
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1086
+#: crates/linux-defender-core/src/cli.rs:1105
 msgid "Restored"
 msgstr "Gjenopprettet"
 
-#: crates/linux-defender-core/src/cli.rs:1088
+#: crates/linux-defender-core/src/cli.rs:1107
 msgid "Deleted"
 msgstr "Slettet"
 
-#: crates/linux-defender-core/src/cli.rs:1095
+#: crates/linux-defender-core/src/cli.rs:1114
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1105
+#: crates/linux-defender-core/src/cli.rs:1124
 msgid "Restore failed"
 msgstr "Gjenoppretting mislyktes"
 
-#: crates/linux-defender-core/src/cli.rs:1107
+#: crates/linux-defender-core/src/cli.rs:1126
 msgid "Delete failed"
 msgstr "Sletting mislyktes"
 
-#: crates/linux-defender-core/src/cli.rs:1114
+#: crates/linux-defender-core/src/cli.rs:1133
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1128
+#: crates/linux-defender-core/src/cli.rs:1147
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1195
+#: crates/linux-defender-core/src/cli.rs:1214
 #: crates/linux-defender-core/src/quarantine.rs:508
 #: crates/linux-defender-core/src/quarantine.rs:545
 msgid "Quarantine entry not found: {id}"
 msgstr "Fant ikke karanteneoppføringen: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1208
-#: crates/linux-defender-core/src/cli.rs:1234
+#: crates/linux-defender-core/src/cli.rs:1227
+#: crates/linux-defender-core/src/cli.rs:1253
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Bruk: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1218
+#: crates/linux-defender-core/src/cli.rs:1237
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Bruk: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1222
+#: crates/linux-defender-core/src/cli.rs:1241
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Bruk: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1226
+#: crates/linux-defender-core/src/cli.rs:1245
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Bruk: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1230
+#: crates/linux-defender-core/src/cli.rs:1249
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Bruk: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1247
+#: crates/linux-defender-core/src/cli.rs:1266
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1267
+#: crates/linux-defender-core/src/cli.rs:1286
 msgid "No scan profiles configured."
 msgstr "Ingen skanneprofiler er satt opp."
 
-#: crates/linux-defender-core/src/cli.rs:1283
+#: crates/linux-defender-core/src/cli.rs:1302
 msgid " (+{n} more)"
 msgstr " (+{n} til)"
 
-#: crates/linux-defender-core/src/cli.rs:1288
+#: crates/linux-defender-core/src/cli.rs:1307
 msgid "(none)"
 msgstr "(ingen)"
 
-#: crates/linux-defender-core/src/cli.rs:1293
-#: crates/linux-defender-core/src/cli.rs:1499
+#: crates/linux-defender-core/src/cli.rs:1312
+#: crates/linux-defender-core/src/cli.rs:1518
 msgid "yes"
 msgstr "ja"
 
-#: crates/linux-defender-core/src/cli.rs:1295
-#: crates/linux-defender-core/src/cli.rs:1501
+#: crates/linux-defender-core/src/cli.rs:1314
+#: crates/linux-defender-core/src/cli.rs:1520
 msgid "no"
 msgstr "nei"
 
-#: crates/linux-defender-core/src/cli.rs:1303
+#: crates/linux-defender-core/src/cli.rs:1322
 msgid "Name"
 msgstr "Navn"
 
-#: crates/linux-defender-core/src/cli.rs:1304
+#: crates/linux-defender-core/src/cli.rs:1323
 msgid "Targets"
 msgstr "Mål"
 
-#: crates/linux-defender-core/src/cli.rs:1305
+#: crates/linux-defender-core/src/cli.rs:1324
 msgid "Default"
 msgstr "Standard"
 
-#: crates/linux-defender-core/src/cli.rs:1306
+#: crates/linux-defender-core/src/cli.rs:1325
 msgid "Updated"
 msgstr "Oppdatert"
 
-#: crates/linux-defender-core/src/cli.rs:1314
+#: crates/linux-defender-core/src/cli.rs:1333
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} profil"
 msgstr[1] "{count} profiler"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1351
-#: crates/linux-defender-core/src/cli.rs:1363
+#: crates/linux-defender-core/src/cli.rs:1370
+#: crates/linux-defender-core/src/cli.rs:1382
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1389
+#: crates/linux-defender-core/src/cli.rs:1408
 msgid "Exported '{name}' to {path}"
 msgstr "Eksporterte '{name}' til {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1409
-#: crates/linux-defender-core/src/cli.rs:1421
+#: crates/linux-defender-core/src/cli.rs:1428
+#: crates/linux-defender-core/src/cli.rs:1440
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1434
+#: crates/linux-defender-core/src/cli.rs:1453
 msgid "Imported profile: {name}"
 msgstr "Importerte profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1444
+#: crates/linux-defender-core/src/cli.rs:1463
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1458
-#: crates/linux-defender-core/src/cli.rs:1471
+#: crates/linux-defender-core/src/cli.rs:1477
+#: crates/linux-defender-core/src/cli.rs:1490
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} krever NAME og valgfri --json"
 
-#: crates/linux-defender-core/src/cli.rs:1494
+#: crates/linux-defender-core/src/cli.rs:1513
 msgid "Name:        {name}"
 msgstr "Navn:        {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1497
+#: crates/linux-defender-core/src/cli.rs:1516
 msgid "ID:          {id}"
 msgstr "ID:          {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1505
+#: crates/linux-defender-core/src/cli.rs:1524
 msgid "Default:     {value}"
 msgstr "Standard:    {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1514
+#: crates/linux-defender-core/src/cli.rs:1533
 msgid "Description: {description}"
 msgstr "Beskrivelse: {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1524
+#: crates/linux-defender-core/src/cli.rs:1543
 msgid "Created:     {created}"
 msgstr "Opprettet:     {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1533
+#: crates/linux-defender-core/src/cli.rs:1552
 msgid "Updated:     {updated}"
 msgstr "Oppdatert:     {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1539
+#: crates/linux-defender-core/src/cli.rs:1558
 msgid "Targets:"
 msgstr "Mål:"
 
-#: crates/linux-defender-core/src/cli.rs:1548
+#: crates/linux-defender-core/src/cli.rs:1567
 msgid "  (none)"
 msgstr "  (ingen)"
 
-#: crates/linux-defender-core/src/cli.rs:1559
+#: crates/linux-defender-core/src/cli.rs:1578
 msgid "Exclusions:"
 msgstr "Ekskluderinger:"
 
-#: crates/linux-defender-core/src/cli.rs:1564
+#: crates/linux-defender-core/src/cli.rs:1583
 msgid "  path:    {path}"
 msgstr "  sti:     {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1571
+#: crates/linux-defender-core/src/cli.rs:1590
 msgid "  pattern: {pattern}"
 msgstr "  mønster: {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1583
+#: crates/linux-defender-core/src/cli.rs:1602
 msgid "Options:"
 msgstr "Alternativer:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1597
+#: crates/linux-defender-core/src/cli.rs:1616
 msgid "Usage: linux-defender status [--json]"
 msgstr "Bruk: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1608
+#: crates/linux-defender-core/src/cli.rs:1627
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1658
+#: crates/linux-defender-core/src/cli.rs:1677
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1663
+#: crates/linux-defender-core/src/cli.rs:1682
 msgid "  Version:  {version}"
 msgstr "  Versjon:  {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1670
+#: crates/linux-defender-core/src/cli.rs:1689
 msgid "  Status:   not available"
 msgstr "  Status:   utilgjengelig"
 
-#: crates/linux-defender-core/src/cli.rs:1674
+#: crates/linux-defender-core/src/cli.rs:1693
 msgid "  Error:    {error}"
 msgstr "  Feil:     {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1680
+#: crates/linux-defender-core/src/cli.rs:1699
 msgid "  Backend:  {backend}"
 msgstr "  Motor:    {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1689
+#: crates/linux-defender-core/src/cli.rs:1708
 msgid "  Daemon:   {daemon}"
 msgstr "  Tjeneste: {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1691
+#: crates/linux-defender-core/src/cli.rs:1710
 msgid "Quarantine"
 msgstr "Sett i karantene"
 
-#: crates/linux-defender-core/src/cli.rs:1695
 #: crates/linux-defender-core/src/cli.rs:1714
+#: crates/linux-defender-core/src/cli.rs:1733
 msgid "  Entries:  {count}"
 msgstr "  Antall:    {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1704
+#: crates/linux-defender-core/src/cli.rs:1723
 msgid "  Size:     {size}"
 msgstr "  Størrelse: {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1706
+#: crates/linux-defender-core/src/cli.rs:1725
 msgid "Scan History"
 msgstr "Skannehistorikk"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1727
+#: crates/linux-defender-core/src/cli.rs:1746
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1439,67 +1454,67 @@ msgstr ""
 "json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1747
+#: crates/linux-defender-core/src/cli.rs:1766
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1758
-#: crates/linux-defender-core/src/cli.rs:1772
-#: crates/linux-defender-core/src/cli.rs:1786
+#: crates/linux-defender-core/src/cli.rs:1777
+#: crates/linux-defender-core/src/cli.rs:1791
+#: crates/linux-defender-core/src/cli.rs:1805
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1799
+#: crates/linux-defender-core/src/cli.rs:1818
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1808
-#: crates/linux-defender-core/src/cli.rs:1821
-#: crates/linux-defender-core/src/cli.rs:1834
+#: crates/linux-defender-core/src/cli.rs:1827
+#: crates/linux-defender-core/src/cli.rs:1840
+#: crates/linux-defender-core/src/cli.rs:1853
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1864
+#: crates/linux-defender-core/src/cli.rs:1883
 msgid "Failed to load history: {error}"
 msgstr "Kunne ikke laste historikken: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1879
+#: crates/linux-defender-core/src/cli.rs:1898
 msgid "No scan history found."
 msgstr "Fant ingen skannehistorikk."
 
-#: crates/linux-defender-core/src/cli.rs:1902
+#: crates/linux-defender-core/src/cli.rs:1921
 #: crates/linux-defender-core/src/logs.rs:1157
 msgid "Type"
 msgstr "Type"
 
-#: crates/linux-defender-core/src/cli.rs:1903
+#: crates/linux-defender-core/src/cli.rs:1922
 #: crates/linux-defender-core/src/logs.rs:1162
 msgid "Status"
 msgstr "Status"
 
-#: crates/linux-defender-core/src/cli.rs:1904
+#: crates/linux-defender-core/src/cli.rs:1923
 #: crates/linux-defender-core/src/logs.rs:1181
 msgid "Summary"
 msgstr "Sammendrag"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1922
+#: crates/linux-defender-core/src/cli.rs:1941
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] "Viser {shown} av {total} oppføring. Bruk --limit for å se mer."
 msgstr[1] "Viser {shown} av {total} oppføringer. Bruk --limit for å se mer."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1957
+#: crates/linux-defender-core/src/cli.rs:1976
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1974
+#: crates/linux-defender-core/src/cli.rs:1993
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 

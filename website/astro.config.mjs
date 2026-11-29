@@ -109,6 +109,7 @@ export default defineConfig({
         {
           label: "Reference",
           items: [
+            "docs/reference/cli",
             "docs/reference/configuration",
             "docs/reference/scan-backends",
             "docs/reference/release-notes",

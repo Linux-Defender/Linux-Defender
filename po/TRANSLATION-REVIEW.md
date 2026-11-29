@@ -10,20 +10,21 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1624 translated messages. | 99 |
-| en | 1624 translated messages. | baseline |
-| es | 1624 translated messages. | 100 |
-| fr | 1624 translated messages. | 100 |
-| hu | 1624 translated messages. | 100 |
-| it | 1624 translated messages. | 100 |
-| nb | 1624 translated messages. | 100 |
-| pt_BR | 1624 translated messages. | 100 |
-| vi | 1624 translated messages. | 107 |
-| zh_CN | 1624 translated messages. | 100 |
+| de | 1626 translated messages. | 101 |
+| en | 1626 translated messages. | baseline |
+| es | 1626 translated messages. | 102 |
+| fr | 1626 translated messages. | 102 |
+| hu | 1626 translated messages. | 102 |
+| it | 1626 translated messages. | 102 |
+| nb | 1626 translated messages. | 102 |
+| pt_BR | 1626 translated messages. | 102 |
+| vi | 1626 translated messages. | 109 |
+| zh_CN | 1626 translated messages. | 102 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -33,6 +34,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -61,13 +63,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 59 more
+- … 61 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -77,6 +78,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -105,13 +107,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## fr
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -121,6 +122,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -149,13 +151,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -165,6 +166,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -193,13 +195,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -209,6 +210,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -237,13 +239,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -253,6 +254,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -281,13 +283,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -297,6 +298,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -325,13 +327,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -341,6 +342,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Authorization failed. Please try again and enter your password.`
@@ -369,13 +371,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 69 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
+- `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
@@ -385,6 +386,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
+- `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
@@ -413,9 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
-- `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
-- `No readable files were found in this folder.`
-- … 60 more
+- … 62 more
 
 ## Review procedure
 

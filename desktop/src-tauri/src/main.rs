@@ -61,15 +61,17 @@ fn route_main(executable: &Path, raw_args: &[OsString]) -> i32 {
         {
             return linux_defender_core::scheduler::run_scheduled(&args[1..]);
         }
-        // Upstream clamui#379: a leading token that is an existing path is a
-        // scan target, even when it happens to spell a CLI subcommand.
-        if args
-            .first()
-            .is_some_and(|argument| !argument.starts_with('-') && Path::new(argument).exists())
+        // Upstream clamui#379/#393: an existing path that spells a
+        // subcommand opens in the GUI only when it is a bare invocation.
+        // With more arguments the documented CLI subcommand wins.
+        if args.len() == 1
+            && args
+                .first()
+                .is_some_and(|argument| !argument.starts_with('-') && Path::new(argument).exists())
         {
             return run_gui(args);
         }
-        if linux_defender_core::cli::is_cli(&args) {
+        if linux_defender_core::cli::is_cli_in(&args, Path::new(".")) {
             return linux_defender_core::cli::run(&args);
         }
         return run_gui(args);
@@ -78,7 +80,10 @@ fn route_main(executable: &Path, raw_args: &[OsString]) -> i32 {
     let Some(first) = raw_args.first().and_then(|argument| argument.to_str()) else {
         return normalize_and_reexec_gui(executable, raw_args);
     };
-    if first == "--scheduled-scan" || linux_defender_core::cli::is_cli(&[first.to_owned()]) {
+    if first == "--scheduled-scan"
+        || linux_defender_core::cli::is_cli(&[first.to_owned()])
+        || (raw_args.len() > 1 && Path::new(first).exists())
+    {
         return report_non_unicode_cli_argument(());
     }
     normalize_and_reexec_gui(executable, raw_args)

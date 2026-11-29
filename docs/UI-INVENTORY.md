@@ -63,12 +63,11 @@ accessibility work while adopting safe upstream ideas additively.
   `ConfigPreferences.tsx`): 12 categories; deep-link `args.section`; optimistic per-key
   settings autosave with rollback; staged config validation, on-access loop prevention,
   manual configuration recovery, durable path tracking and explicit Save & Apply. A
-  dirty-aware Save & Apply button is available in the Preferences header, and switching
+  header **Save** button is available (disabled while clean); the Save category has a separate **Save & Apply** button, and switching
   config files with unsaved edits uses an in-app modal rather than blocking native
   `window.confirm`. Non-privileged config edits auto-save when leaving a section
   (`config.needs_elevation` probe + `partitionByElevation`); privileged edits stay
-  pending for one batched authorization via the always-visible header Save & Apply
-  button. ClamUI-style flushing is wired in: leaving Preferences, or quitting while
+  pending for one batched authorization via the always-visible header **Save** button. ClamUI-style flushing is wired in: leaving Preferences, or quitting while
   Preferences is open, batches all pending privileged edits into one save; the
   explicit Save & Apply button and the Save category remain available. Path lists can
   be reordered by drag or up/down buttons, and provider rows show external-link icons.

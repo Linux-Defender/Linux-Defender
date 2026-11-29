@@ -16,7 +16,7 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
 - `docs/revival/RELATED-PROJECT-REVIEW.md` — the live upstream parity matrix
   (repository, reviewed commit/date, issue/PR ids, implemented/deferred/open).
 - `docs/clamui-fork/STATUS.md` — what was ported from ClamUI, what is
-  deliberately deferred (scanner concurrency, full Flush UI), and what was
+  deliberately deferred (scanner concurrency), and what was
   superseded (Dashboard/ScanOverview/scanHistory). Update it when porting.
 - `AGENTS.md` — canonical contributor rules (security, IPC, compatibility,
   build/test, Claude/Cursor/Aider/Continue/Zed guidance).
@@ -149,9 +149,9 @@ instead. To add one:
   `merge_daemon_worker_outputs`, `ProgressReporter`): LD's scanner has
   diverged (YARA rules, engine options, Thunar integration); a blind port risks
   scan correctness regressions. Revisit only with dedicated tests.
-- Full autosave/Flush UI: LD uses explicit **Save & Apply**; the shared helpers
-  (`savePlan.ts`, `configDraft.ts`, `configAuthorize.ts`) are wired, but the
-  direct-on-leave/full-on-close flush is deferred.
+- Full autosave/Flush UI: ported additively via `PreferencesHandle.flush` —
+  direct-on-leave and full-on-close/quit flush are live; the explicit **Save &
+  Apply** button and **Save** category remain (see `docs/clamui-fork/STATUS.md`).
 - `Dashboard.tsx`/`pages/ScanOverview.tsx`/`scanHistory.ts`: superseded by LD's
   richer `pages/Overview.tsx`. Removed, not lost.
 - Cosmetic `desktop/src/assets/linux-defender-logo.svg` (shield icon used

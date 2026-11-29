@@ -56,8 +56,15 @@ else
     # Fallback: try to use positional arguments
     if [[ $# -gt 0 ]]; then
         log "Using $# positional argument(s)"
-        log "Launching Linux Defender for selected paths"
-        "$LAUNCHER" "$@" >/dev/null 2>&1
+        log "Launching Linux Defender for ${#files[@]} selected path(s)"
+        files=()
+        for file in "$@"; do
+        	case "$file" in
+        		/*|file:*) files+=("$file") ;;
+        		*) files+=("$PWD/$file") ;;
+        	esac
+        done
+        "$LAUNCHER" "${files[@]}" >/dev/null 2>&1
         log "Linux Defender exited with code: $?"
     else
         log "ERROR: No files provided (neither env var nor arguments)"

@@ -48,6 +48,10 @@ if [[ -n "$NAUTILUS_SCRIPT_SELECTED_FILE_PATHS" ]]; then
     # (VirusTotal only supports single file scanning)
     if [[ ${#files[@]} -gt 0 ]]; then
         log "Launching VirusTotal check for the first of ${#files[@]} selected path(s)"
+        case "$1" in
+        	/*|file:*) file="$1" ;;
+        	*) file="$PWD/$1" ;;
+        esac
         "$LAUNCHER" --virustotal "${files[0]}" >/dev/null 2>&1
         log "Linux Defender exited with code: $?"
     else
@@ -58,7 +62,11 @@ else
     if [[ $# -gt 0 ]]; then
         log "Using $# positional argument(s)"
         log "Launching Linux Defender's VirusTotal check for the selected file"
-        "$LAUNCHER" --virustotal "$1" >/dev/null 2>&1
+        case "$1" in
+        	/*|file:*) file="$1" ;;
+        	*) file="$PWD/$1" ;;
+        esac
+        "$LAUNCHER" --virustotal "$file" >/dev/null 2>&1
         log "Linux Defender exited with code: $?"
     else
         log "ERROR: No files provided (neither env var nor arguments)"

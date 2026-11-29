@@ -159,7 +159,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | Repository | Open issues | Open PRs | Default-branch head |
 |---|---|---|---|
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
-| `linx-systems/clamui` (current, 2026-11-28) | 47 | 2 (#390 docs-only, #391 fuzzing-only) | `ce8e20c48e1c91687259bfb8c788724b564988a0` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (current, 2026-11-29) | 53 | 0 | `59fc4255a6fc7fae844c7786f6bb71eefa2fb70c` (pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -425,6 +425,20 @@ License boundary: only Herodium is MIT. Linux Defender reimplemented behaviour f
 - `--database` directories that shadow the official set, world-writable/symlink refusal as a scanning gate, and silent success on partial database updates.
 - Placeholder web protection, cached root sessions, API keys in query strings or stdout, and default-on detection uploads.
 
+## ClamUI upstream sweep (2026-11-29)
+
+Reviewed live head `59fc4255a6fc7fae844c7786f6bb71eefa2fb70c` (53 open issues, 0 open PRs). Merged since the previous pin: `bc48b4d` (#390 docs), `0aea58f` (#391 fuzz CI), `b4b774e` (#395 Flatpak), `3203486` (#394 CLI docs) and `59fc425` (#393 CLI routing). Adopted additively: #393's bare-path routing rule, explicit `--open` GUI marker, absolute Nautilus fallback paths, full host-environment cleanup test, `remove-after-build` in both Flatpak SDK extensions, plus a Linux Defender CLI reference page. Upstream's unused `minimize_to_tray` key is retained in our settings payload as a compatibility contract but no longer documented as active behavior.
+
+Open upstream requests were evaluated, not skipped:
+
+- #396 (native dropdown arrows) and #397 (soft header transition): cosmetic; Guardian design owns our control styling, so no change without a design decision.
+- #398 (dedicated About button): our application menu already exposes About and Quit; an icon-only duplicate would reduce consistency. Deferred.
+- #400 (Restart Now action on language change): a native restart must first flush pending privileged edits; deferred until that contract is tested end-to-end.
+- #401 (chown symlink hardening): already covered by canonicalized local-tool checks in `privileged.rs`.
+- #391-style fuzz targets: optional test-only tooling, not production behavior; no fuzz workspace added here.
+
+No upstream change requires removing a Linux Defender feature.
+
 ## ClamUI #370 / #371 / #368 reviewed 2026-11-26
 
 - **Implemented:** openSUSE Tumbleweed/Leap detection (exact `ID`, so MicroOS is not misdetected), `zypper` install commands in core and the Components page, `/usr/bin` and `/bin` fallback in `host_binary`, and the #368 access-control fix (`getenforce` via `host_binary`, no false AppArmor warning with active SELinux). Regression tests cover the new behavior.
@@ -532,8 +546,7 @@ were reviewed and deliberately deferred with reasons; none is a regression:
 
 ## v0.6.1 UI adoptions (2026-11-29)
 
-ClamUI `master` and tag `v0.6.1` both resolve to our reviewed pin `ce8e20c`; no new
-merged code exists. The following v0.6.1 behaviors were adopted additively rather than
+ClamUI `master` advanced past the v0.6.1 tag; the reviewed pin is now `59fc425`. The following v0.6.1 behaviors were adopted additively rather than
 replacing Linux Defender's own UI:
 
 - **Audit acknowledgement and essentials view** (#329, #322): the core already shipped

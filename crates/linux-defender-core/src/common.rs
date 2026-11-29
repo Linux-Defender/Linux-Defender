@@ -771,25 +771,52 @@ mod tests {
 
     #[test]
     fn host_commands_sanitize_environment_and_force_c_locale() {
+        // Upstream #393: run in a child so the injected bundled-runtime
+        // variables cannot affect parallel tests, and verify the FULL set that
+        // host_command strips rather than relying on an unset parent env.
+        const CHILD: &str = "LD_HOST_COMMAND_ENV_TEST";
+        let variables = [
+            ("LD_LIBRARY_PATH", "/bundled/lib"),
+            ("LD_PRELOAD", ""),
+            ("PYTHONHOME", "/bundled/python"),
+            ("PYTHONPATH", "/bundled/python/lib"),
+            ("PYTHONDONTWRITEBYTECODE", "1"),
+            ("GI_TYPELIB_PATH", "/bundled/typelib"),
+            ("GTK_PATH", "/bundled/gtk"),
+            ("GTK_EXE_PREFIX", "/bundled"),
+            ("GTK_DATA_PREFIX", "/bundled/share"),
+            ("GSETTINGS_SCHEMA_DIR", "/bundled/schemas"),
+            ("GDK_PIXBUF_MODULE_FILE", "/bundled/loaders.cache"),
+            ("GDK_PIXBUF_MODULEDIR", "/bundled/loaders"),
+            ("APPIMAGE", "/tmp/LinuxDefender.AppImage"),
+            ("APPDIR", "/bundled"),
+        ];
+        if env::var_os(CHILD).is_none() {
+            let status = Command::new(env::current_exe().expect("current test binary"))
+                .args([
+                    "--exact",
+                    "common::tests::host_commands_sanitize_environment_and_force_c_locale",
+                ])
+                .env(CHILD, "1")
+                .env("LC_ALL", "POSIX")
+                .envs(variables)
+                .status()
+                .expect("run isolated host-command test");
+            assert!(status.success());
+            return;
+        }
+
         let command = host_command("clamscan", &["--version".to_owned()]);
-        let envs: Vec<_> = command.get_envs().collect();
-        assert!(envs
-            .iter()
-            .any(|(key, value)| { *key == "LC_ALL" && *value == Some(std::ffi::OsStr::new("C")) }));
-        for variable in [
-            "LD_LIBRARY_PATH",
-            "LD_PRELOAD",
-            "PYTHONHOME",
-            "PYTHONPATH",
-            "GTK_PATH",
-            "GI_TYPELIB_PATH",
-            "GDK_PIXBUF_MODULE_FILE",
-            "GSETTINGS_SCHEMA_DIR",
-        ] {
-            assert!(
-                envs.iter()
-                    .all(|(key, value)| *key != variable || value.is_none()),
-                "host command still sanitizes {variable}"
+        let envs: HashMap<_, _> = command.get_envs().collect();
+        assert_eq!(
+            envs.get(std::ffi::OsStr::new("LC_ALL")),
+            Some(&Some(std::ffi::OsStr::new("C")))
+        );
+        for (variable, _) in variables {
+            assert_eq!(
+                envs.get(std::ffi::OsStr::new(variable)),
+                Some(&None),
+                "host command still passes {variable}"
             );
         }
     }

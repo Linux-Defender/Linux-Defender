@@ -922,12 +922,14 @@ struct Targets {
 fn parse_startup_targets(args: &[String], cwd: &Path) -> Result<Targets, String> {
     let mut targets = Targets::default();
     let mut positional_only = false;
-    for argument in args {
+    for (index, argument) in args.iter().enumerate() {
         if !positional_only && argument == "--virustotal" {
             targets.virustotal = true;
             continue;
         }
-        if !positional_only && argument == "--" {
+        // Upstream #393: `--open` is an explicit GUI-path marker, accepted
+        // only as the first argument; `--` keeps working anywhere.
+        if !positional_only && (argument == "--" || (index == 0 && argument == "--open")) {
             positional_only = true;
             continue;
         }
@@ -1072,6 +1074,27 @@ mod tests {
         .unwrap();
         assert!(!parsed.virustotal);
         assert_eq!(parsed.paths, vec!["/owned/--virustotal", "/owned/--"]);
+    }
+
+    #[test]
+    fn explicit_gui_path_markers_preserve_subcommand_and_flag_like_filenames() {
+        for marker in ["--open", "--"] {
+            let parsed = parse_startup_targets(
+                &[
+                    marker.into(),
+                    "scan".into(),
+                    "--virustotal".into(),
+                    "--".into(),
+                ],
+                Path::new("/owned"),
+            )
+            .unwrap();
+            assert!(!parsed.virustotal);
+            assert_eq!(
+                parsed.paths,
+                vec!["/owned/scan", "/owned/--virustotal", "/owned/--"]
+            );
+        }
     }
 
     #[test]

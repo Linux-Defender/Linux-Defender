@@ -84,6 +84,7 @@ complete cross-check that nothing is forgotten or orphaned.
 - [website/src/content/docs/docs/index](../website/src/content/docs/docs/index.md)
 - [website/src/content/docs/docs/installation](../website/src/content/docs/docs/installation.md)
 - [website/src/content/docs/docs/reference/changelog](../website/src/content/docs/docs/reference/changelog.mdx)
+- [website/src/content/docs/docs/reference/cli](../website/src/content/docs/docs/reference/cli.md)
 - [website/src/content/docs/docs/reference/configuration](../website/src/content/docs/docs/reference/configuration.md)
 - [website/src/content/docs/docs/reference/release-notes](../website/src/content/docs/docs/reference/release-notes.mdx)
 - [website/src/content/docs/docs/reference/scan-backends](../website/src/content/docs/docs/reference/scan-backends.md)

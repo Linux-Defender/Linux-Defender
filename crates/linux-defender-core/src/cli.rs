@@ -15,6 +15,13 @@ macro_rules! tr {
 }
 /// Returns whether arguments select the headless CLI route. `args` excludes argv0.
 pub fn is_cli(args: &[String]) -> bool {
+    is_cli_in(args, Path::new("."))
+}
+
+/// CLI routing relative to a working directory. A bare subcommand spelling
+/// that is also an existing path opens that path in the GUI (ClamUI #379);
+/// as soon as another argument follows, the subcommand wins.
+pub fn is_cli_in(args: &[String], cwd: &Path) -> bool {
     // A leading CLI flag is a promise that the caller wants the headless
     // parser, even when the following token is unknown. Otherwise the primary
     // GUI binary would launch a window for `--json bogus` while the CLI binary
@@ -30,19 +37,16 @@ pub fn is_cli(args: &[String]) -> bool {
         .find(|arg| !matches!(arg.as_str(), "--json" | "-v" | "--verbose"))
         .map(String::as_str);
     match command {
+        Some("--help" | "-h" | "--version" | "-V") => true,
         Some(
-            "scan"
+            command @ ("scan"
             | "quarantine"
             | "profile"
             | "status"
             | "history"
             | "help"
-            | "install-privileged-helper"
-            | "--help"
-            | "-h"
-            | "--version"
-            | "-V",
-        ) => true,
+            | "install-privileged-helper"),
+        ) => args.len() > 1 || !cwd.join(command).exists(),
         // Leading flags alone are still a CLI parse error, never a GUI launch.
         None => args
             .iter()
@@ -207,6 +211,21 @@ fn print_root_help(ctx: Option<&Context>) {
             ctx,
             // Translators: Keep `linux-defender`, `<command>`, and `[args]` unchanged; they are command syntax.
             "  linux-defender <command> [args]   Run a CLI command\n"
+        )
+    );
+    println!(
+        "{}",
+        tr(
+            ctx,
+            // Translators: Keep `linux-defender`, `--open`, `--`, and `<path>...` unchanged.
+            "  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n"
+        )
+    );
+    println!(
+        "{}",
+        tr(
+            ctx,
+            "An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow."
         )
     );
     println!("{}", tr(ctx, "Commands:"));
@@ -2077,9 +2096,25 @@ fn round_hundredths(value: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
-    use super::resolve_scan_path;
+    use super::{is_cli_in, resolve_scan_path};
     use crate::common::path_to_wire;
     use std::os::unix::ffi::OsStringExt;
+    use std::path::Path;
+
+    #[test]
+    fn cwd_path_named_like_subcommand_is_cli_only_with_extra_arguments() {
+        let root = tempfile::tempdir().expect("tempdir");
+        std::fs::create_dir(root.path().join("scan")).expect("scan directory");
+        let args = vec!["scan".to_owned()];
+        assert!(!is_cli_in(&args, root.path()));
+        let with_flags = vec!["scan".to_owned(), "--json".to_owned()];
+        assert!(is_cli_in(&with_flags, root.path()));
+        assert!(is_cli_in(
+            &args,
+            Path::new("/nonexistent-cwd-for-cli-tests")
+        ));
+        assert!(is_cli_in(&["--help".to_owned()], root.path()));
+    }
 
     #[test]
     fn utf8_cli_target_keeps_non_utf8_resolved_bytes() {

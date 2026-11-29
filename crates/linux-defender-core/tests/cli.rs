@@ -76,6 +76,9 @@ fn root_help_is_headless_and_lists_all_documented_commands() {
             "root help omitted {command}: {output}"
         );
     }
+    assert!(output.contains("linux-defender --open <path>..."));
+    assert!(output.contains("linux-defender -- <path>..."));
+    assert!(output.contains("current directory takes precedence"));
     let _ = std::fs::remove_dir_all(root);
 }
 

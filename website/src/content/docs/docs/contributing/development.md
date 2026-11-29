@@ -117,6 +117,7 @@ One command then captures **every** surface for review:
 
 ```bash
 ./scripts/capture-all.sh [out-dir] [--verify] [--agent]   # default /tmp/opencode/captures
+./scripts/test-close-dialog.sh [out-dir]          # real X11 close-dialog test
 ```
 
 It merges both capture paths: `scripts/capture-app-window.sh` for the real WebKitGTK window (native rendering), and `scripts/capture-browser.mjs` for all twelve React views through the visual harness plus the built site in both color schemes. A missing source is skipped with a message rather than failing the whole review; set `HARNESS_URL` and `SITE_URL` to use other previews. Captures go to the output directory, never into the repository — the checked-in `screenshots/` set is regenerated separately with the procedure in [DESIGN.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/docs/DESIGN.md#ui-screenshots). This gives contributors, reviewers, and coding agents the same visual evidence.
