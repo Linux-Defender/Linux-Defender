@@ -380,4 +380,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 152 | ClamUI-style Preferences navigation | Changed the Preferences category bar from a nested 200px sidebar to the upstream wrapped pill-tab row above content, with active-tab surface elevation; all twelve Linux Defender categories, settings autosave, config workflow, quick actions and header Save remain. Regenerated harness captures were checked but the manifest-pinned AppStream set stays on the last reviewed commit until a release commit can pin new screenshots. |
 
+
+| 153 | Native dialog hang mitigation | Replaced native `<dialog>.showModal()` with an accessible plain overlay (same focus trap, Escape and backdrop close) so WebKitGTK's close/quit prompt cannot enter a nested modal loop that makes the app "not responding". Added `exiting` flag so Tauri's own `app.exit()` is not blocked by `prevent_close()`; kept `app_close` synchronous on the main thread. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

@@ -10,7 +10,7 @@ export type ModalProps = {
   busy?: boolean;
 };
 
-function tabbableDescendants(dialog: HTMLDialogElement): HTMLElement[] {
+function tabbableDescendants(dialog: HTMLElement): HTMLElement[] {
   const selector = [
     "a[href]",
     "button:not([disabled])",
@@ -30,7 +30,7 @@ function tabbableDescendants(dialog: HTMLDialogElement): HTMLElement[] {
 
 /** Native modal dialog with explicit tab containment, Escape handling, and focus return. */
 export function Modal({ title, children, onClose, className, busy = false }: ModalProps): ReactNode {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
   const busyRef = useRef(busy);
@@ -47,20 +47,16 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
       return;
     }
     lastFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    if (!dialog.open) {
-      dialog.showModal();
-    }
-    const cancel = (event: Event): void => {
-      event.preventDefault();
-      if (!busyRef.current) {
-        onCloseRef.current();
-      }
-    };
-    dialog.addEventListener("cancel", cancel);
-    const trapTab = (event: KeyboardEvent): void => {
-      if (event.key !== "Tab" && event.code !== "Tab") {
+    // A plain overlay avoids native <dialog>.showModal()'s nested modal loop,
+    // which can block WebKitGTK's main thread on close/quit prompts.
+    (tabbableDescendants(dialog)[0] ?? dialog).focus({ preventScroll: true });
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.key === "Escape" || event.code === "Escape") {
+        event.preventDefault();
+        if (!busyRef.current) onCloseRef.current();
         return;
       }
+      if (event.key !== "Tab" && event.code !== "Tab") return;
       const tabbables = tabbableDescendants(dialog);
       if (tabbables.length === 0) {
         event.preventDefault();
@@ -70,26 +66,15 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
       const first = tabbables[0];
       const last = tabbables[tabbables.length - 1];
       const activeElement = document.activeElement;
-      if (
-        event.shiftKey
-          ? activeElement !== first
-          : activeElement !== last
-      ) {
-        if (tabbables.includes(activeElement as HTMLElement)) {
-          return;
-        }
+      if (event.shiftKey ? activeElement !== first : activeElement !== last) {
+        if (tabbables.includes(activeElement as HTMLElement)) return;
       }
       event.preventDefault();
       (event.shiftKey ? last : first).focus({ preventScroll: true });
     };
-    dialog.addEventListener("keydown", trapTab);
-
+    dialog.addEventListener("keydown", onKeyDown);
     return () => {
-      dialog.removeEventListener("cancel", cancel);
-      dialog.removeEventListener("keydown", trapTab);
-      if (dialog.open) {
-        dialog.close();
-      }
+      dialog.removeEventListener("keydown", onKeyDown);
       if (lastFocusedRef.current?.isConnected) {
         lastFocusedRef.current.focus({ preventScroll: true });
       }
@@ -97,9 +82,13 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
   }, []);
 
   return (
-    <dialog
-      className={`modal-dialog${className ? ` ${className}` : ""}`}
+    <div className="modal-backdrop" onMouseDown={(event) => {
+      if (event.target === event.currentTarget && !busy) onCloseRef.current();
+    }}>
+    <div
+      className={`dialog modal-dialog${className ? ` ${className}` : ""}`}
       ref={dialogRef}
+      role="dialog"
       tabIndex={-1}
       aria-labelledby={titleId}
       aria-modal="true"
@@ -112,6 +101,7 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
         </button>
       </div>
       {children}
-    </dialog>
+    </div>
+    </div>
   );
 }

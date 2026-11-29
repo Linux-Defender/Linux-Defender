@@ -1982,7 +1982,7 @@ dialog.modal-dialog {
 .dialog-header h2 { margin: 0; font-size: 16px; }
 .dialog-actions,
 .button-row { justify-content: flex-end; margin-top: 12px; }
-dialog.modal-dialog.helper-trust-error-dialog {
+.modal-dialog.helper-trust-error-dialog {
   display: flex;
   flex-direction: column;
   width: min(640px, calc(100vw - 32px));
