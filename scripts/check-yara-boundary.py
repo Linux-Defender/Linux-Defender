@@ -91,7 +91,7 @@ def check(root: Path = ROOT) -> list[str]:
             match = re.search(r"export const YARA_EXAMPLE_RULES = (\"[\s\S]*?\");", source)
             if not match:
                 failures.append("app example rules are not declared in suggestedUrls.ts")
-            elif True:
+            else:
                 try:
                     parsed = json.loads(match.group(1))
                 except ValueError:
