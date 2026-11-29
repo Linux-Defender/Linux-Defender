@@ -65,8 +65,11 @@ accessibility work while adopting safe upstream ideas additively.
   config files with unsaved edits uses an in-app modal rather than blocking native
   `window.confirm`. Non-privileged config edits auto-save when leaving a section
   (`config.needs_elevation` probe + `partitionByElevation`); privileged edits stay
-  pending for one batched authorization via the header Save button. Path lists can be
-  reordered by drag or up/down buttons, and provider rows show external-link icons.
+  pending for one batched authorization via the always-visible header Save & Apply
+  button. ClamUI-style flushing is wired in: leaving Preferences, or quitting while
+  Preferences is open, batches all pending privileged edits into one save; the
+  explicit Save & Apply button and the Save category remain available. Path lists can
+  be reordered by drag or up/down buttons, and provider rows show external-link icons.
 
 ## Shared UI components and visual language
 

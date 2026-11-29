@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 04:32-0500\n"
+"POT-Creation-Date: 2026-11-29 07:24-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -2663,19 +2663,19 @@ msgstr "Skanneprofil"
 msgid "Quit"
 msgstr "Avslutt"
 
-#: desktop/src-tauri/src/runtime.rs:544
+#: desktop/src-tauri/src/runtime.rs:557
 msgid "Add Folders"
 msgstr "Legg til mapper"
 
-#: desktop/src-tauri/src/runtime.rs:546
+#: desktop/src-tauri/src/runtime.rs:559
 msgid "Add Files"
 msgstr "Legg til filer"
 
-#: desktop/src-tauri/src/runtime.rs:627
+#: desktop/src-tauri/src/runtime.rs:640
 msgid "Export"
 msgstr "Eksporter"
 
-#: desktop/src-tauri/src/runtime.rs:823
+#: desktop/src-tauri/src/runtime.rs:874
 msgid "Open"
 msgstr "Åpne"
 
@@ -2689,7 +2689,7 @@ msgid "Scan"
 msgstr "Skanning"
 
 #: desktop/src/App.tsx:122 desktop/src/pages/Database.tsx:279
-#: desktop/src/pages/Preferences.tsx:15
+#: desktop/src/pages/Preferences.tsx:23
 msgid "Database"
 msgstr "Database"
 
@@ -2714,8 +2714,8 @@ msgstr "Revisjon"
 msgid "Network"
 msgstr "Nettverk"
 
-#: desktop/src/App.tsx:136 desktop/src/App.tsx:936 desktop/src/App.tsx:1029
-#: desktop/src/pages/Preferences.tsx:137
+#: desktop/src/App.tsx:136 desktop/src/App.tsx:956 desktop/src/App.tsx:1050
+#: desktop/src/pages/Preferences.tsx:181
 msgid "Preferences"
 msgstr "Brukervalg"
 
@@ -2728,155 +2728,160 @@ msgstr "Profiler"
 msgid "Results"
 msgstr "Resultater"
 
-#: desktop/src/App.tsx:314 desktop/src/pages/ConfigPreferences.tsx:612
+#: desktop/src/App.tsx:314 desktop/src/pages/ConfigPreferences.tsx:616
 msgid "Could not open link"
 msgstr "Kunne ikke åpne linken"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:409 desktop/src/App.tsx:424 desktop/src/App.tsx:442
+#: desktop/src/App.tsx:431 desktop/src/App.tsx:446 desktop/src/App.tsx:464
 #: desktop/src/pages/Scan.tsx:523
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "Skanning pågår – vent til den er ferdig før du endrer mål"
 
-#: desktop/src/App.tsx:488
+#: desktop/src/App.tsx:510
 msgid "The privileged-helper installation returned an invalid status."
 msgstr ""
 "Installasjonen av den privilegerte hjelperen returnerte en ugyldig status."
 
-#: desktop/src/App.tsx:495
+#: desktop/src/App.tsx:517
 msgid "The privileged helper was installed successfully."
 msgstr "Den privilegerte hjelperen er installert."
 
-#: desktop/src/App.tsx:497
+#: desktop/src/App.tsx:519
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "Den privilegerte hjelperen er fortsatt utilgjengelig. Prøv på nytt eller "
 "installer den manuelt."
 
-#: desktop/src/App.tsx:810
+#: desktop/src/App.tsx:832
 msgid "The privileged-helper status returned an invalid response."
 msgstr "Statusen for den privilegerte hjelperen returnerte et ugyldig svar."
 
-#: desktop/src/App.tsx:927
+#: desktop/src/App.tsx:947
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:929
+#: desktop/src/App.tsx:949
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:934
+#: desktop/src/App.tsx:954
 msgid "Back"
 msgstr "Tilbake"
 
-#: desktop/src/App.tsx:941 desktop/src/pages/ConfigPreferences.tsx:1044
-#: desktop/src/pages/ConfigPreferences.tsx:1054
+#: desktop/src/App.tsx:962 desktop/src/pages/ConfigPreferences.tsx:1072
+#: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:269
+msgid "Saving…"
+msgstr "Lagrer …"
+
+#: desktop/src/App.tsx:962 desktop/src/pages/ConfigPreferences.tsx:1062
+#: desktop/src/pages/ConfigPreferences.tsx:1072
 msgid "Save & Apply"
 msgstr "Lagre og bruk"
 
-#: desktop/src/App.tsx:964
+#: desktop/src/App.tsx:985
 msgid "Scan File or Folder"
 msgstr "Skann fil eller mappe"
 
-#: desktop/src/App.tsx:971
+#: desktop/src/App.tsx:992
 msgid "Choose scan targets"
 msgstr "Velg skannemål"
 
-#: desktop/src/App.tsx:981
+#: desktop/src/App.tsx:1002
 msgid "Scan Files"
 msgstr "Skann filer"
 
-#: desktop/src/App.tsx:985
+#: desktop/src/App.tsx:1006
 msgid "Scan Folders"
 msgstr "Skann mapper"
 
-#: desktop/src/App.tsx:992
+#: desktop/src/App.tsx:1013
 msgid "Scan System (Quick Scan)"
 msgstr "Skann systemet (rask skanning)"
 
-#: desktop/src/App.tsx:999 desktop/src/App.tsx:1000
+#: desktop/src/App.tsx:1020 desktop/src/App.tsx:1021
 msgid "Menu"
 msgstr "Meny"
 
-#: desktop/src/App.tsx:1019
+#: desktop/src/App.tsx:1040
 msgid "Application menu"
 msgstr "Applikasjonsmeny"
 
-#: desktop/src/App.tsx:1032
+#: desktop/src/App.tsx:1053
 msgid "About"
 msgstr "Om"
 
-#: desktop/src/App.tsx:1045
+#: desktop/src/App.tsx:1066
 msgid "Main navigation"
 msgstr "Hovednavigasjon"
 
-#: desktop/src/App.tsx:1046
+#: desktop/src/App.tsx:1067
 msgid "Views"
 msgstr "Visninger"
 
-#: desktop/src/App.tsx:1063
+#: desktop/src/App.tsx:1084
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1081 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1102 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Lukk"
 
-#: desktop/src/App.tsx:1106
+#: desktop/src/App.tsx:1127
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1107
+#: desktop/src/App.tsx:1128
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1130
 msgid "Version"
 msgstr "Versjon"
 
-#: desktop/src/App.tsx:1110 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1131 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Språk"
 
-#: desktop/src/App.tsx:1111
+#: desktop/src/App.tsx:1132
 msgid "License"
 msgstr "Lisens"
 
-#: desktop/src/App.tsx:1114
+#: desktop/src/App.tsx:1135
 msgid "Project website"
 msgstr "Prosjektets nettside"
 
-#: desktop/src/App.tsx:1115 desktop/src/pages/ConfigPreferences.tsx:967
+#: desktop/src/App.tsx:1136 desktop/src/pages/ConfigPreferences.tsx:985
 msgid "Documentation"
 msgstr "Dokumentasjon"
 
-#: desktop/src/App.tsx:1116
+#: desktop/src/App.tsx:1137
 msgid "Issue tracker"
 msgstr "Problemsporing"
 
-#: desktop/src/App.tsx:1118
+#: desktop/src/App.tsx:1139
 msgid "Could not load contributor credits: {error}"
 msgstr "Kunne ikke laste inn bidragsyterkrediteringer: {error}"
 
-#: desktop/src/App.tsx:1123
+#: desktop/src/App.tsx:1144
 msgid "Contributors"
 msgstr "Bidragsytere"
 
-#: desktop/src/App.tsx:1132
+#: desktop/src/App.tsx:1153
 msgid "Translator credits"
 msgstr "Oversetterkrediteringer"
 
-#: desktop/src/App.tsx:1135
+#: desktop/src/App.tsx:1156
 msgid "Loading contributor credits…"
 msgstr "Laster inn bidragsyterkrediteringer…"
 
-#: desktop/src/App.tsx:1137
+#: desktop/src/App.tsx:1158
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1138
+#: desktop/src/App.tsx:1159
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2884,13 +2889,13 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1139 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1160 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Husk valget mitt"
 
-#: desktop/src/App.tsx:1140 desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1161 desktop/src/App.tsx:1165
 #: desktop/src/ScanProgressPanel.tsx:32
-#: desktop/src/pages/ConfigPreferences.tsx:1079
+#: desktop/src/pages/ConfigPreferences.tsx:1097
 #: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
 #: desktop/src/pages/Logs.tsx:429 desktop/src/pages/Network.tsx:441
 #: desktop/src/pages/Profiles.tsx:242 desktop/src/pages/Profiles.tsx:243
@@ -2902,38 +2907,38 @@ msgstr "Husk valget mitt"
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: desktop/src/App.tsx:1140 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1161 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Minimer til varslingsområdet"
 
-#: desktop/src/App.tsx:1142
+#: desktop/src/App.tsx:1163
 msgid "Scan in Progress"
 msgstr "Skanning pågår"
 
-#: desktop/src/App.tsx:1143
+#: desktop/src/App.tsx:1164
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "En skanning kjører fortsatt. Avbryting kan gi delvise resultater."
 
-#: desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1165
 msgid "Keep Scanning"
 msgstr "Fortsett skanningen"
 
-#: desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1165
 msgid "Cancel Scan and Close"
 msgstr "Avbryt skanningen og lukk"
 
-#: desktop/src/App.tsx:1144 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1165 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:102
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Lukk"
 
-#: desktop/src/App.tsx:1146
+#: desktop/src/App.tsx:1167
 msgid "Install Privileged Helper"
 msgstr "Installer privilegert hjelper"
 
-#: desktop/src/App.tsx:1147
+#: desktop/src/App.tsx:1168
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2941,12 +2946,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1149 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1170 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "Installasjon av hjelperen krever administratorautorisasjon."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1150
+#: desktop/src/App.tsx:1171
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2954,27 +2959,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1155 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1176 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Installerer privilegert hjelper …"
 
-#: desktop/src/App.tsx:1157
+#: desktop/src/App.tsx:1178
 msgid "Not now"
 msgstr "Ikke nå"
 
-#: desktop/src/App.tsx:1157 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Installerer …"
 
-#: desktop/src/App.tsx:1157 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Prøv igjen"
 
-#: desktop/src/App.tsx:1157 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Installer hjelper"
 
-#: desktop/src/App.tsx:1157
+#: desktop/src/App.tsx:1178
 msgid "Open Preferences"
 msgstr "Åpne Brukervalg"
 
@@ -3118,7 +3123,7 @@ msgstr ""
 "kontrollen."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1060
+#: desktop/src/pages/ConfigPreferences.tsx:1078
 msgid "Technical details"
 msgstr "Tekniske detaljer"
 
@@ -3128,7 +3133,7 @@ msgstr "Åpne reparasjonsinstruksjonene"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:1064
+#: desktop/src/pages/ConfigPreferences.tsx:1082
 msgid "See Configuration"
 msgstr "Se konfigurasjon"
 
@@ -3450,7 +3455,9 @@ msgstr "Revoke"
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
-msgstr "Optional hardening checks are informational. They do not affect the Protected status above."
+msgstr ""
+"Optional hardening checks are informational. They do not affect the "
+"Protected status above."
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/pages/Audit.tsx:392
@@ -3496,7 +3503,8 @@ msgstr "Snapshot limit reached"
 #: desktop/src/pages/Audit.tsx:434
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
-msgstr "Listening sockets do not prove that a port is reachable through a firewall."
+msgstr ""
+"Listening sockets do not prove that a port is reachable through a firewall."
 
 #: desktop/src/pages/Audit.tsx:436
 msgid "Protocol"
@@ -3836,37 +3844,39 @@ msgid "Add URLs"
 msgstr "Legg til URL-er"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:495
+#: desktop/src/pages/ConfigPreferences.tsx:499
 msgid "Configuration file selection is pending Save & Apply."
 msgstr "Valg av konfigurasjonsfil venter på Lagre og bruk."
 
-#: desktop/src/pages/ConfigPreferences.tsx:518
+#: desktop/src/pages/ConfigPreferences.tsx:522
 msgid "No configuration file was found."
 msgstr "Ingen konfigurasjonsfil ble funnet."
 
-#: desktop/src/pages/ConfigPreferences.tsx:532
+#: desktop/src/pages/ConfigPreferences.tsx:536
 msgid "Select a .conf configuration file."
 msgstr "Velg en .conf-konfigurasjonsfil."
 
-#: desktop/src/pages/ConfigPreferences.tsx:566
+#: desktop/src/pages/ConfigPreferences.tsx:570
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
-msgstr "Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them."
+msgstr ""
+"Configuration authorized. Your unsaved changes were kept; use Save & Apply "
+"to persist them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:605
+#: desktop/src/pages/ConfigPreferences.tsx:609
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:629
+#: desktop/src/pages/ConfigPreferences.tsx:633
 msgid "Scan backend saved."
 msgstr "Skannemotor lagret."
 
-#: desktop/src/pages/ConfigPreferences.tsx:660
+#: desktop/src/pages/ConfigPreferences.tsx:664
 msgid "Choose a configuration file before applying its changes."
 msgstr "Velg en konfigurasjonsfil før du bruker endringene."
 
-#: desktop/src/pages/ConfigPreferences.tsx:673
+#: desktop/src/pages/ConfigPreferences.tsx:677
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -3874,140 +3884,140 @@ msgstr ""
 "Sanntidsskanning krever et ekskludert brukernavn, UID eller root-bruker for "
 "å forhindre skanneløkker."
 
-#: desktop/src/pages/ConfigPreferences.tsx:680
-#: desktop/src/pages/ConfigPreferences.tsx:773
+#: desktop/src/pages/ConfigPreferences.tsx:684
+#: desktop/src/pages/ConfigPreferences.tsx:777
 msgid "No changes to apply."
 msgstr "Ingen endringer å bruke."
 
-#: desktop/src/pages/ConfigPreferences.tsx:695
+#: desktop/src/pages/ConfigPreferences.tsx:699
 msgid "Configuration validation failed."
 msgstr "Konfigurasjonsvalidering mislyktes."
 
-#: desktop/src/pages/ConfigPreferences.tsx:773
+#: desktop/src/pages/ConfigPreferences.tsx:777
 msgid "Configuration saved and applied."
 msgstr "Konfigurasjonen er lagret og brukt."
 
-#: desktop/src/pages/ConfigPreferences.tsx:773
-#: desktop/src/pages/ConfigPreferences.tsx:793
+#: desktop/src/pages/ConfigPreferences.tsx:777
+#: desktop/src/pages/ConfigPreferences.tsx:797
 msgid "Some changes could not be applied."
 msgstr "Enkelte endringer kunne ikke brukes."
 
-#: desktop/src/pages/ConfigPreferences.tsx:774
+#: desktop/src/pages/ConfigPreferences.tsx:778
 msgid "Saved groups"
 msgstr "Lagrede grupper"
 
-#: desktop/src/pages/ConfigPreferences.tsx:802
+#: desktop/src/pages/ConfigPreferences.tsx:806
 msgid "Checking scanner status…"
 msgstr "Sjekker skannerstatus …"
 
-#: desktop/src/pages/ConfigPreferences.tsx:804
+#: desktop/src/pages/ConfigPreferences.tsx:808
 msgid "Daemon connected"
 msgstr "Tjenesten er tilkoblet"
 
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:809
 msgid "Scanner available"
 msgstr "Skanner tilgjengelig"
 
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:809
 msgid "Scanner unavailable"
 msgstr "Skanner utilgjengelig"
 
-#: desktop/src/pages/ConfigPreferences.tsx:815
+#: desktop/src/pages/ConfigPreferences.tsx:819
 msgid "Scan PE Files"
 msgstr "Skann PE-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:816
+#: desktop/src/pages/ConfigPreferences.tsx:820
 msgid "Scan ELF Files"
 msgstr "Skann ELF-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:817
+#: desktop/src/pages/ConfigPreferences.tsx:821
 msgid "Scan OLE2 Files"
 msgstr "Skann OLE2-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:818
+#: desktop/src/pages/ConfigPreferences.tsx:822
 msgid "Scan PDF Files"
 msgstr "Skann PDF-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:819
+#: desktop/src/pages/ConfigPreferences.tsx:823
 msgid "Scan HTML Files"
 msgstr "Skann HTML-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:820
+#: desktop/src/pages/ConfigPreferences.tsx:824
 msgid "Scan Archive Files"
 msgstr "Skann arkivfiler"
 
-#: desktop/src/pages/ConfigPreferences.tsx:870
+#: desktop/src/pages/ConfigPreferences.tsx:874
 msgid "Changes saved."
 msgstr "Changes saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:908
+#: desktop/src/pages/ConfigPreferences.tsx:926
 #: desktop/src/pages/SettingsPreferences.tsx:305
 msgid "Database Updates"
 msgstr "Databaseoppdateringer"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:909
+#: desktop/src/pages/ConfigPreferences.tsx:927
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:913
+#: desktop/src/pages/ConfigPreferences.tsx:931
 msgid "Paths"
 msgstr "Stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:914
+#: desktop/src/pages/ConfigPreferences.tsx:932
 msgid "Database Directory"
 msgstr "Databasemappe"
 
-#: desktop/src/pages/ConfigPreferences.tsx:915
+#: desktop/src/pages/ConfigPreferences.tsx:933
 msgid "Update Log File"
 msgstr "Logg for oppdateringer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:916
+#: desktop/src/pages/ConfigPreferences.tsx:934
 msgid "PID File"
 msgstr "PID-fil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:917
+#: desktop/src/pages/ConfigPreferences.tsx:935
 msgid "Notify ClamD Config"
 msgstr "clamd-konfigurasjon som skal varsles"
 
-#: desktop/src/pages/ConfigPreferences.tsx:918
+#: desktop/src/pages/ConfigPreferences.tsx:936
 msgid "Log timestamps"
 msgstr "Logg tidsstempler"
 
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:937
 msgid "Verbose logging"
 msgstr "Utførlig logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:920
+#: desktop/src/pages/ConfigPreferences.tsx:938
 msgid "Syslog logging"
 msgstr "Syslog logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:922
+#: desktop/src/pages/ConfigPreferences.tsx:940
 msgid "Update Behavior"
 msgstr "Oppdateringsoppførsel"
 
-#: desktop/src/pages/ConfigPreferences.tsx:923
+#: desktop/src/pages/ConfigPreferences.tsx:941
 msgid "Checks per day"
 msgstr "Sjekker per dag"
 
-#: desktop/src/pages/ConfigPreferences.tsx:923
+#: desktop/src/pages/ConfigPreferences.tsx:941
 msgid "0 disables automatic checks."
 msgstr "0 deaktiverer automatiske kontroller."
 
-#: desktop/src/pages/ConfigPreferences.tsx:924
+#: desktop/src/pages/ConfigPreferences.tsx:942
 msgid "Database Mirror"
 msgstr "Nedlastingsserver for databasen"
 
-#: desktop/src/pages/ConfigPreferences.tsx:926
+#: desktop/src/pages/ConfigPreferences.tsx:944
 msgid "Custom Signature Databases"
 msgstr "Egendefinerte signaturdatabaser"
 
-#: desktop/src/pages/ConfigPreferences.tsx:928
+#: desktop/src/pages/ConfigPreferences.tsx:946
 msgid "Suggested"
 msgstr "Foreslåtte"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:929
+#: desktop/src/pages/ConfigPreferences.tsx:947
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -4016,7 +4026,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:933
+#: desktop/src/pages/ConfigPreferences.tsx:951
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -4024,25 +4034,25 @@ msgstr ""
 "Støttede URL-skjemaer: http, https, ftp, ftps og file. Lim inn hver "
 "leverandør-URL som en egen oppføring."
 
-#: desktop/src/pages/ConfigPreferences.tsx:938
+#: desktop/src/pages/ConfigPreferences.tsx:956
 msgid "Signature Providers"
 msgstr "Signaturleverandører"
 
-#: desktop/src/pages/ConfigPreferences.tsx:939
+#: desktop/src/pages/ConfigPreferences.tsx:957
 msgid "Registration is required; URLs include your personal API key."
 msgstr ""
 "Registrering er nødvendig; URL-er inkluderer din personlige API-nøkkel."
 
-#: desktop/src/pages/ConfigPreferences.tsx:939
-#: desktop/src/pages/ConfigPreferences.tsx:943
-#: desktop/src/pages/ConfigPreferences.tsx:944
-#: desktop/src/pages/ConfigPreferences.tsx:945
-#: desktop/src/pages/ConfigPreferences.tsx:946
+#: desktop/src/pages/ConfigPreferences.tsx:957
+#: desktop/src/pages/ConfigPreferences.tsx:961
+#: desktop/src/pages/ConfigPreferences.tsx:962
+#: desktop/src/pages/ConfigPreferences.tsx:963
+#: desktop/src/pages/ConfigPreferences.tsx:964
 msgid "Open provider"
 msgstr "Åpne leverandør"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:940
+#: desktop/src/pages/ConfigPreferences.tsx:958
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -4050,7 +4060,7 @@ msgstr ""
 "Bruk fangfrisch eller clamav-unofficial-sigs; dette er ikke en direkte "
 "leverandør av egendefinerte URL-er."
 
-#: desktop/src/pages/ConfigPreferences.tsx:944
+#: desktop/src/pages/ConfigPreferences.tsx:962
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -4058,13 +4068,13 @@ msgstr ""
 "Gratis hash- og heuristikksignaturer for Linux-skadevare og websheller fra "
 "Linux Malware Detect."
 
-#: desktop/src/pages/ConfigPreferences.tsx:945
+#: desktop/src/pages/ConfigPreferences.tsx:963
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr ""
 "Fellesskaps-hash, web-shell og generelle signaturdatabaser for skadelig "
 "programvare."
 
-#: desktop/src/pages/ConfigPreferences.tsx:946
+#: desktop/src/pages/ConfigPreferences.tsx:964
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -4072,140 +4082,140 @@ msgstr ""
 "Gratis blokkeringsliste for skadelige nettadresser, aktivert som standard. "
 "Legges automatisk til i egendefinerte signaturdatabaser."
 
-#: desktop/src/pages/ConfigPreferences.tsx:948
+#: desktop/src/pages/ConfigPreferences.tsx:966
 msgid "Proxy Settings"
 msgstr "Proxyinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:949
+#: desktop/src/pages/ConfigPreferences.tsx:967
 msgid "Proxy Server"
 msgstr "Proxyserver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:950
+#: desktop/src/pages/ConfigPreferences.tsx:968
 msgid "Proxy Port"
 msgstr "Proxyport"
 
-#: desktop/src/pages/ConfigPreferences.tsx:950
+#: desktop/src/pages/ConfigPreferences.tsx:968
 msgid "0 disables the proxy port."
 msgstr "0 deaktiverer proxy-porten."
 
-#: desktop/src/pages/ConfigPreferences.tsx:951
+#: desktop/src/pages/ConfigPreferences.tsx:969
 msgid "Proxy Username"
 msgstr "Brukernavn for proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:952
+#: desktop/src/pages/ConfigPreferences.tsx:970
 msgid "Proxy Password"
 msgstr "Passord for proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:957
+#: desktop/src/pages/ConfigPreferences.tsx:975
 msgid "Scanner Settings"
 msgstr "Skannerinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:959
+#: desktop/src/pages/ConfigPreferences.tsx:977
 msgid "Scan Backend"
 msgstr "Skannemotor"
 
-#: desktop/src/pages/ConfigPreferences.tsx:959
+#: desktop/src/pages/ConfigPreferences.tsx:977
 msgid "Auto (prefer daemon)"
 msgstr "Automatisk (foretrekk tjenesten)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:959
+#: desktop/src/pages/ConfigPreferences.tsx:977
 msgid "ClamAV Daemon (clamd)"
 msgstr "ClamAV-tjeneste (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:962
+#: desktop/src/pages/ConfigPreferences.tsx:980
 msgid "Standalone Scanner (clamscan)"
 msgstr "Frittstående skanner (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:984
 msgid "Daemon Status"
 msgstr "Tjenestestatus"
 
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:984
 msgid "Refresh Status"
 msgstr "Oppdater status"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:969
-#: desktop/src/pages/ConfigPreferences.tsx:990
+#: desktop/src/pages/ConfigPreferences.tsx:987
+#: desktop/src/pages/ConfigPreferences.tsx:1008
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:973
+#: desktop/src/pages/ConfigPreferences.tsx:991
 msgid "File Type Scanning"
 msgstr "Skanning etter filtype"
 
-#: desktop/src/pages/ConfigPreferences.tsx:976
+#: desktop/src/pages/ConfigPreferences.tsx:994
 msgid "Performance and Limits"
 msgstr "Ytelse og grenser"
 
-#: desktop/src/pages/ConfigPreferences.tsx:977
-#: desktop/src/pages/ConfigPreferences.tsx:1016
+#: desktop/src/pages/ConfigPreferences.tsx:995
+#: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "Max File Size (MB)"
 msgstr "Maks filstørrelse (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:977
-#: desktop/src/pages/ConfigPreferences.tsx:978
-#: desktop/src/pages/ConfigPreferences.tsx:980
-#: desktop/src/pages/ConfigPreferences.tsx:1016
+#: desktop/src/pages/ConfigPreferences.tsx:995
+#: desktop/src/pages/ConfigPreferences.tsx:996
+#: desktop/src/pages/ConfigPreferences.tsx:998
+#: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "0 means unlimited."
 msgstr "0 betyr ubegrenset."
 
-#: desktop/src/pages/ConfigPreferences.tsx:978
+#: desktop/src/pages/ConfigPreferences.tsx:996
 msgid "Max Scan Size (MB)"
 msgstr "Maks skannestørrelse (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:979
+#: desktop/src/pages/ConfigPreferences.tsx:997
 msgid "Max Archive Recursion"
 msgstr "Maks rekursjonsdybde i arkiver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:980
+#: desktop/src/pages/ConfigPreferences.tsx:998
 msgid "Max Files in Archive"
 msgstr "Maks antall filer i arkiv"
 
-#: desktop/src/pages/ConfigPreferences.tsx:982
+#: desktop/src/pages/ConfigPreferences.tsx:1000
 msgid "Logging"
 msgstr "Logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:983
+#: desktop/src/pages/ConfigPreferences.tsx:1001
 msgid "Log File Path"
 msgstr "Sti til loggfil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:984
+#: desktop/src/pages/ConfigPreferences.tsx:1002
 msgid "Verbose Logging"
 msgstr "Detaljert logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:984
+#: desktop/src/pages/ConfigPreferences.tsx:1002
 msgid "Syslog Logging"
 msgstr "Logging til syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:989
+#: desktop/src/pages/ConfigPreferences.tsx:1007
 msgid "On-Access Scanning"
 msgstr "Sanntidsskanning"
 
-#: desktop/src/pages/ConfigPreferences.tsx:994
+#: desktop/src/pages/ConfigPreferences.tsx:1012
 msgid "Monitored Paths"
 msgstr "Overvåkede stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:995
+#: desktop/src/pages/ConfigPreferences.tsx:1013
 msgid "Include Paths"
 msgstr "Ta med stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:996
+#: desktop/src/pages/ConfigPreferences.tsx:1014
 msgid "Exclude Paths"
 msgstr "Unnta stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:999
+#: desktop/src/pages/ConfigPreferences.tsx:1017
 msgid "Behavior Settings"
 msgstr "Innstillinger for oppførsel"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1000
+#: desktop/src/pages/ConfigPreferences.tsx:1018
 msgid "Prevention Mode"
 msgstr "Blokkeringsmodus"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1000
+#: desktop/src/pages/ConfigPreferences.tsx:1018
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -4213,31 +4223,31 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1004
+#: desktop/src/pages/ConfigPreferences.tsx:1022
 msgid "Extra Scanning"
 msgstr "Ekstra skanning"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1004
+#: desktop/src/pages/ConfigPreferences.tsx:1022
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1008
+#: desktop/src/pages/ConfigPreferences.tsx:1026
 msgid "Deny on Error"
 msgstr "Nekt ved feil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1008
+#: desktop/src/pages/ConfigPreferences.tsx:1026
 msgid "Block file access if scanning fails or encounters an error."
 msgstr "Blokker filtilgang hvis skanningen mislykkes eller støter på en feil."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1009
+#: desktop/src/pages/ConfigPreferences.tsx:1027
 msgid "Disable DDD"
 msgstr "Slå av DDD"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1009
+#: desktop/src/pages/ConfigPreferences.tsx:1027
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -4245,31 +4255,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1014
+#: desktop/src/pages/ConfigPreferences.tsx:1032
 msgid "Performance Settings"
 msgstr "Ytelsesinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1015
+#: desktop/src/pages/ConfigPreferences.tsx:1033
 msgid "Max Threads"
 msgstr "Maks antall tråder"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1017
+#: desktop/src/pages/ConfigPreferences.tsx:1035
 msgid "Curl Timeout (seconds)"
 msgstr "Tidsavbrudd for curl (sekunder)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1017
+#: desktop/src/pages/ConfigPreferences.tsx:1035
 msgid "0 disables the timeout."
 msgstr "0 deaktiverer tidsavbruddet."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1018
+#: desktop/src/pages/ConfigPreferences.tsx:1036
 msgid "Retry Attempts"
 msgstr "Antall nye forsøk"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1020
+#: desktop/src/pages/ConfigPreferences.tsx:1038
 msgid "Scan Loop Prevention"
 msgstr "Hindring av skanneløkker"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1021
+#: desktop/src/pages/ConfigPreferences.tsx:1039
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -4277,60 +4287,60 @@ msgstr ""
 "Minst én sløyfeforebyggende ekskludering er nødvendig. Ekskluder clamav-"
 "tjenestekontoen, dens UID eller root for å forhindre rekursive skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1022
+#: desktop/src/pages/ConfigPreferences.tsx:1040
 msgid "Exclude Username"
 msgstr "Unnta brukernavn"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1023
+#: desktop/src/pages/ConfigPreferences.tsx:1041
 msgid "Exclude User ID"
 msgstr "Unnta bruker-ID"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1024
+#: desktop/src/pages/ConfigPreferences.tsx:1042
 msgid "Exclude Root User"
 msgstr "Unnta root-brukeren"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1029
+#: desktop/src/pages/ConfigPreferences.tsx:1047
 msgid "Scheduled Scans"
 msgstr "Planlagte skanninger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1030
+#: desktop/src/pages/ConfigPreferences.tsx:1048
 msgid "Schedule"
 msgstr "Rute"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1031
+#: desktop/src/pages/ConfigPreferences.tsx:1049
 msgid "Enable Scheduled Scans"
 msgstr "Slå på planlagte skanninger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1032
+#: desktop/src/pages/ConfigPreferences.tsx:1050
 msgid "Scan Frequency"
 msgstr "Skannehyppighet"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1033
+#: desktop/src/pages/ConfigPreferences.tsx:1051
 msgid "Scan Time (24-hour)"
 msgstr "Skannetid (24 timer)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1052
 msgid "Day of Week"
 msgstr "Ukedag"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1052
 msgid "Used for weekly scans."
 msgstr "Brukes til ukentlige skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1053
 msgid "Day of Month"
 msgstr "Dag i måneden"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1053
 msgid "Used for monthly scans."
 msgstr "Brukes til månedlige skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1036
+#: desktop/src/pages/ConfigPreferences.tsx:1054
 #: desktop/src/pages/Profiles.tsx:95 desktop/src/pages/Scan.tsx:788
 msgid "Scan Targets"
 msgstr "Skannemål"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1037
+#: desktop/src/pages/ConfigPreferences.tsx:1055
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -4338,29 +4348,29 @@ msgstr ""
 "Ingen mål er konfigurert. Den planlagte skanningen vil bruke hjemmemappen "
 "din uten å lagre den som et eksplisitt mål."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1038
+#: desktop/src/pages/ConfigPreferences.tsx:1056
 #: desktop/src/pages/SettingsPreferences.tsx:429
 msgid "Skip on Battery"
 msgstr "Hopp over på batteri"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1038
+#: desktop/src/pages/ConfigPreferences.tsx:1056
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Ikke start planlagte skanninger mens du er på batteri."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1039
+#: desktop/src/pages/ConfigPreferences.tsx:1057
 msgid "Auto-Quarantine"
 msgstr "Automatisk karantene"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1039
+#: desktop/src/pages/ConfigPreferences.tsx:1057
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Sett automatisk trusler som planlagte skanninger finner, i karantene."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1045
+#: desktop/src/pages/ConfigPreferences.tsx:1063
 msgid "Apply Configuration"
 msgstr "Bruk konfigurasjonen"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1046
+#: desktop/src/pages/ConfigPreferences.tsx:1064
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4370,7 +4380,7 @@ msgstr ""
 "autorisasjonsforespørsel."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1050
+#: desktop/src/pages/ConfigPreferences.tsx:1068
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4378,16 +4388,11 @@ msgstr ""
 "Endringer i skanneren og sanntidsskanningen deler ett clamd.conf-forslag; "
 "ingen av skjemaene kan overskrive den andres løsrevne endringer."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1054
-#: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:269
-msgid "Saving…"
-msgstr "Lagrer …"
-
-#: desktop/src/pages/ConfigPreferences.tsx:1074
+#: desktop/src/pages/ConfigPreferences.tsx:1092
 msgid "Discard unsaved changes?"
 msgstr "Discard unsaved changes?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1077
+#: desktop/src/pages/ConfigPreferences.tsx:1095
 msgid ""
 "This configuration file has unsaved edits. Opening another file will discard "
 "them. Save & Apply first if you want to keep them."
@@ -4395,7 +4400,7 @@ msgstr ""
 "This configuration file has unsaved edits. Opening another file will discard "
 "them. Save & Apply first if you want to keep them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1084
+#: desktop/src/pages/ConfigPreferences.tsx:1102
 msgid "Discard and open"
 msgstr "Discard and open"
 
@@ -5277,70 +5282,70 @@ msgstr "Vis skannelogger"
 msgid "See detailed scan history"
 msgstr "Se detaljert skannehistorikk"
 
-#: desktop/src/pages/Preferences.tsx:13
+#: desktop/src/pages/Preferences.tsx:21
 #: desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "Behavior"
 msgstr "Oppførsel"
 
-#: desktop/src/pages/Preferences.tsx:14 desktop/src/pages/Profiles.tsx:100
+#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Profiles.tsx:100
 msgid "Exclusions"
 msgstr "Unntak"
 
-#: desktop/src/pages/Preferences.tsx:16
+#: desktop/src/pages/Preferences.tsx:24
 msgid "Scanner"
 msgstr "Skanner"
 
-#: desktop/src/pages/Preferences.tsx:17
+#: desktop/src/pages/Preferences.tsx:25
 msgid "Scheduled"
 msgstr "Planlagt"
 
-#: desktop/src/pages/Preferences.tsx:18
+#: desktop/src/pages/Preferences.tsx:26
 msgid "Device Scan"
 msgstr "Skanning av enheter"
 
-#: desktop/src/pages/Preferences.tsx:19
+#: desktop/src/pages/Preferences.tsx:27
 msgid "On-Access"
 msgstr "Sanntidsskanning"
 
-#: desktop/src/pages/Preferences.tsx:20
+#: desktop/src/pages/Preferences.tsx:28
 #: desktop/src/pages/SettingsPreferences.tsx:213
 msgid "YARA Rules"
 msgstr "YARA-regler"
 
-#: desktop/src/pages/Preferences.tsx:21 desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Preferences.tsx:29 desktop/src/pages/Urlscan.tsx:288
 #: desktop/src/pages/Urlscan.tsx:299 desktop/src/pages/Urlscan.tsx:332
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:22 desktop/src/pages/Urlscan.tsx:280
+#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Urlscan.tsx:280
 #: desktop/src/pages/Urlscan.tsx:298 desktop/src/pages/Urlscan.tsx:332
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:23
+#: desktop/src/pages/Preferences.tsx:31
 msgid "Debug"
 msgstr "Feilsøking"
 
-#: desktop/src/pages/Preferences.tsx:24
+#: desktop/src/pages/Preferences.tsx:32
 msgid "Save"
 msgstr "Lagre"
 
-#: desktop/src/pages/Preferences.tsx:62
+#: desktop/src/pages/Preferences.tsx:106
 #: desktop/src/pages/SettingsPreferences.tsx:161
 msgid "Unable to load preferences: {error}"
 msgstr "Kan ikke laste inn preferanser: {error}"
 
-#: desktop/src/pages/Preferences.tsx:111
+#: desktop/src/pages/Preferences.tsx:155
 #: desktop/src/pages/SettingsPreferences.tsx:175
 msgid "Could not save preference: {error}"
 msgstr "Kunne ikke lagre preferanse: {error}"
 
-#: desktop/src/pages/Preferences.tsx:132
+#: desktop/src/pages/Preferences.tsx:176
 msgid "Loading preferences…"
 msgstr "Laster inn preferanser …"
 
-#: desktop/src/pages/Preferences.tsx:139
+#: desktop/src/pages/Preferences.tsx:183
 msgid "Preference categories"
 msgstr "Preferansekategorier"
 
@@ -5897,7 +5902,9 @@ msgstr "Review the detections below and choose what to quarantine or exclude."
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
-msgstr "Open Scan Details for the exact host error. No verdict should be inferred from a failed scan."
+msgstr ""
+"Open Scan Details for the exact host error. No verdict should be inferred "
+"from a failed scan."
 
 #: desktop/src/pages/Results.tsx:119
 msgid "The scan stopped before it finished; results may be incomplete."

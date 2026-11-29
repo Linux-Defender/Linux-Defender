@@ -31,7 +31,7 @@ import Database from "./pages/Database";
 import Logs from "./pages/Logs";
 import Network from "./pages/Network";
 import Overview from "./pages/Overview";
-import Preferences from "./pages/Preferences";
+import Preferences, { type PreferencesHandle } from "./pages/Preferences";
 import Profiles from "./pages/Profiles";
 import Quarantine from "./pages/Quarantine";
 import Results from "./pages/Results";
@@ -351,6 +351,22 @@ export default function App(): ReactNode {
   }, [activePage]);
 
 
+  const preferencesRef = useRef<PreferencesHandle>(null);
+  const [preferencesSaveStatus, setPreferencesSaveStatus] = useState({ dirty: false, busy: false });
+  const flushPreferencesBeforeClose = useCallback(async (): Promise<void> => {
+    if (activePageRef.current !== "preferences") return;
+    try {
+      // Bound the flush so a pending authorization can never reintroduce a
+      // hung close. Any remaining edits stay visible if the app is still open.
+      await Promise.race([
+        preferencesRef.current?.flush("full"),
+        new Promise<void>((resolve) => window.setTimeout(resolve, 2000)),
+      ]);
+    } catch {
+      // Best effort: closing must never be blocked by a batched apply failure.
+    }
+  }, []);
+
   const requestQuit = useCallback(async (): Promise<void> => {
     setCloseIntent("quit");
     if (scanJobIdRef.current) {
@@ -358,24 +374,26 @@ export default function App(): ReactNode {
       return;
     }
     try {
+      await flushPreferencesBeforeClose();
       await closeApplication("quit");
     } catch (error) {
       notify(error instanceof Error ? error.message : String(error), "error");
     }
-  }, []);
+  }, [flushPreferencesBeforeClose]);
 
   const completeClose = useCallback(async (choice: "minimize" | "quit", remember: boolean): Promise<void> => {
     if (closeInFlight.current) return;
     closeInFlight.current = true;
     setCloseOpen(false);
     try {
+      await flushPreferencesBeforeClose();
       await closeApplication(choice, remember);
     } catch (error) {
       notify(error instanceof Error ? error.message : String(error), "error");
     } finally {
       closeInFlight.current = false;
     }
-  }, []);
+  }, [flushPreferencesBeforeClose]);
 
   const cancelScanAndClose = useCallback(async (): Promise<void> => {
     try {
@@ -903,6 +921,13 @@ export default function App(): ReactNode {
           </section>
         );
       }
+      if (page === "preferences") {
+        return (
+          <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
+            <Preferences ref={preferencesRef} active={selected} onSaveStatusChange={setPreferencesSaveStatus} />
+          </section>
+        );
+      }
       const Page = MemoPages[page];
       return (
         <section className="content-page" key={page} data-page={page} tabIndex={-1} hidden={!selected} aria-hidden={!selected} aria-label={pageLabel(page)}>
@@ -915,17 +940,7 @@ export default function App(): ReactNode {
   const catalog = activeCatalog();
   const translatorCredits = aboutCredits?.translator_credits?.trim();
   const preferencesOpen = activePage === "preferences";
-  const [preferencesDirty, setPreferencesDirty] = useState(false);
   const closeInFlight = useRef(false);
-  useEffect(() => {
-    const onDirty = (event: Event): void => {
-      if (event instanceof CustomEvent && event.detail && typeof event.detail === "object") {
-        setPreferencesDirty((event.detail as { dirty?: unknown }).dirty === true);
-      }
-    };
-    window.addEventListener("linux-defender-config-dirty", onDirty);
-    return () => window.removeEventListener("linux-defender-config-dirty", onDirty);
-  }, []);
 
   return (
     <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
@@ -939,11 +954,12 @@ export default function App(): ReactNode {
               {_("Back")}
             </button>
             <h1>{_("Preferences")}</h1>
-            {preferencesDirty ? <button
-              className="button primary"
+            <button
+              className="button primary preferences-save-button"
               type="button"
-              onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-save-config"))}
-            >{_("Save & Apply")}</button> : null}
+              disabled={!preferencesSaveStatus.dirty || preferencesSaveStatus.busy}
+              onClick={() => void preferencesRef.current?.flush("full")}
+            >{preferencesSaveStatus.busy ? _("Saving…") : _("Save & Apply")}</button>
           </div>
         ) : null}
         {!preferencesOpen ? (

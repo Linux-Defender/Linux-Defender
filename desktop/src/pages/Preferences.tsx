@@ -1,13 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 
 import { notify, onEvent, request, startupState } from "../api";
 import { _ } from "../i18n";
-import ConfigPreferences from "./ConfigPreferences";
+import ConfigPreferences, { type ConfigPreferencesHandle } from "./ConfigPreferences";
 import SettingsPreferences from "./SettingsPreferences";
 
 type Settings = Record<string, unknown>;
 type ConfigSection = "database" | "scanner" | "scheduled" | "onaccess" | "save";
 type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "virustotal" | "urlscan" | "debug" | "save";
+
+export type PreferencesHandle = { flush: (mode: "direct" | "full") => Promise<void> };
+
+type PreferencesProps = {
+  /** True while Preferences is the visible page; false means it was closed. */
+  active: boolean;
+  onSaveStatusChange?: (status: { dirty: boolean; busy: boolean }) => void;
+};
 
 const NAVIGATION: Array<{ id: PreferencePage; label: () => string; config?: ConfigSection }> = [
   { id: "behavior", label: () => _("Behavior") },
@@ -26,7 +34,7 @@ const NAVIGATION: Array<{ id: PreferencePage; label: () => string; config?: Conf
 
 
 /** The twelve-page preferences host. Config pages stay mounted to retain unsaved drafts. */
-export default function Preferences() {
+const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Preferences({ active, onSaveStatusChange }, ref) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const settingsRef = useRef<Settings>({});
   const confirmedSettingsRef = useRef<Settings>({});
@@ -36,6 +44,42 @@ export default function Preferences() {
   const [configSection, setConfigSection] = useState<ConfigSection>("database");
   const [trayAvailable, setTrayAvailable] = useState(false);
   const [flatpak, setFlatpak] = useState(false);
+  const [saveStatus, setSaveStatus] = useState({ dirty: false, busy: false });
+  const configRef = useRef<ConfigPreferencesHandle>(null);
+  const wasActive = useRef(active);
+
+  const flush = useCallback(async (mode: "direct" | "full"): Promise<void> => {
+    await configRef.current?.flush(mode);
+  }, []);
+  useImperativeHandle(ref, () => ({ flush }), [flush]);
+
+  // ClamUI behavior: direct edits are written when leaving a section, and the
+  // full pending queue is batched into one save when Preferences closes.
+  const selectedRef = useRef(selected);
+  useEffect(() => {
+    if (selectedRef.current !== selected) {
+      selectedRef.current = selected;
+      void flush("direct");
+    }
+  }, [selected, flush]);
+  useEffect(() => {
+    if (wasActive.current && !active) void flush("full");
+    wasActive.current = active;
+  }, [active, flush]);
+
+  useEffect(() => {
+    const onStatus = (event: Event): void => {
+      if (!(event instanceof CustomEvent) || !event.detail) return;
+      const detail = event.detail as { dirty?: unknown; busy?: unknown };
+      setSaveStatus({ dirty: detail.dirty === true, busy: detail.busy === true });
+    };
+    window.addEventListener("linux-defender-config-dirty", onStatus);
+    return () => window.removeEventListener("linux-defender-config-dirty", onStatus);
+  }, []);
+
+  useEffect(() => {
+    onSaveStatusChange?.(saveStatus);
+  }, [onSaveStatusChange, saveStatus]);
 
   useEffect(() => {
     const onNavigate = (event: Event): void => {
@@ -158,10 +202,12 @@ export default function Preferences() {
             />
           </div>
           <div hidden={!showsConfig}>
-            <ConfigPreferences section={configSection} />
+            <ConfigPreferences ref={configRef} section={configSection} />
           </div>
         </section>
       </div>
     </main>
   );
-}
+});
+
+export default Preferences;

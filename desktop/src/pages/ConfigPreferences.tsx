@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, type ReactNode, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 
 import { notify, openExternal, openPaths, request } from "../api";
 import { Icon } from "../Icon";
@@ -386,7 +386,11 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
   </div>;
 }
 
-export default function ConfigPreferences({ section }: { section: string }) {
+export type ConfigPreferencesHandle = {
+  flush: (mode: "direct" | "full") => Promise<void>;
+};
+
+const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string }>(function ConfigPreferences({ section }, ref) {
   const { clear: clearConfigurationRecovery, helperFailed, open: openConfigurationRecovery } = useConfigurationRecovery();
   const [freshclam, setFreshclam] = useState<ConfigDocument | null>(null);
   const [clamd, setClamd] = useState<ConfigDocument | null>(null);
@@ -895,13 +899,27 @@ export default function ConfigPreferences({ section }: { section: string }) {
     || !schedulesEqual(schedule, scheduleBaseline),
   );
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent("linux-defender-config-dirty", { detail: { dirty: configDirty } }));
-  }, [configDirty]);
+    window.dispatchEvent(new CustomEvent("linux-defender-config-dirty", { detail: { dirty: configDirty, busy } }));
+  }, [configDirty, busy]);
+  const configDirtyRef = useRef(configDirty);
+  useEffect(() => { configDirtyRef.current = configDirty; }, [configDirty]);
   useEffect(() => {
     const onSave = (): void => { void saveAndApply(); };
     window.addEventListener("linux-defender-save-config", onSave);
     return () => window.removeEventListener("linux-defender-save-config", onSave);
   }, [saveAndApply]);
+  useImperativeHandle(ref, () => ({
+    // ClamUI-compatible flushing: "direct" writes edits needing no
+    // authorization; "full" batches every pending proposal into one save.
+    flush: async (mode) => {
+      if (mode === "full") {
+        if (!configDirtyRef.current) return;
+        await saveAndApply();
+      } else {
+        await flushDirectRef.current();
+      }
+    },
+  }), [saveAndApply]);
 
   return <div className="settings-preferences">
     {section === "database" && <>
@@ -1085,4 +1103,6 @@ export default function ConfigPreferences({ section }: { section: string }) {
     </div>
   </Modal>}
   </div>;
-}
+});
+
+export default ConfigPreferences;

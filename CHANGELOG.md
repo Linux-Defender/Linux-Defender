@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Preferences flush behavior (2026-11-29)
+
+- Adopted ClamUI's Preferences flush behavior additively: leaving Preferences or quitting while it is open now batches all pending privileged edits into one save, and the header Save & Apply button is always visible but disabled while clean. Direct non-privileged edits still save on section exit, and the explicit Save category remains.
+- Refreshed the POT and all ten catalogs after source-line drift so `update-all.sh --check` and the deep audit pass again.
+
 ### Legacy data migration and runtime (2026-11-29)
 
 - Startup no longer fails once all five historical `clamui.migrated*` aside names are occupied. The aside search is now unbounded, and a failed aside rename only logs a warning because the legacy contents have already been merged into the current tree. Added a regression test for a recreated legacy tree after five migrations.
