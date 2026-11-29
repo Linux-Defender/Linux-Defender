@@ -120,6 +120,10 @@ export default function Preferences() {
   }, []);
 
   const selectPage = (item: (typeof NAVIGATION)[number]) => {
+    if (NAVIGATION.find((entry) => entry.id === selected)?.config && item.config === undefined) {
+      // Leave a config section: save only changes that need no authorization.
+      window.dispatchEvent(new CustomEvent("linux-defender-config-leave"));
+    }
     setSelected(item.id);
     if (item.config) setConfigSection(item.config);
   };

@@ -63,7 +63,10 @@ accessibility work while adopting safe upstream ideas additively.
   manual configuration recovery, durable path tracking and explicit Save & Apply. A
   dirty-aware Save & Apply button is available in the Preferences header, and switching
   config files with unsaved edits uses an in-app modal rather than blocking native
-  `window.confirm`.
+  `window.confirm`. Non-privileged config edits auto-save when leaving a section
+  (`config.needs_elevation` probe + `partitionByElevation`); privileged edits stay
+  pending for one batched authorization via the header Save button. Path lists can be
+  reordered by drag or up/down buttons, and provider rows show external-link icons.
 
 ## Shared UI components and visual language
 

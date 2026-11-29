@@ -10,7 +10,7 @@ import { isConfigDraftDirty } from "../configDraft";
 import { isHelperTrustError } from "../helperTrustError";
 import { _ } from "../i18n";
 import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
-import { pendingProposals } from "../savePlan";
+import { partitionByElevation, pendingProposals } from "../savePlan";
 
 type ConfigKind = "freshclam" | "clamd";
 type ConfigValues = Record<string, string[]>;
@@ -301,7 +301,17 @@ function StringListField({ label, field, values, onChange, placeholder }: {
       <button className="button" type="button" onClick={add}>{_("Add")}</button>
     </div>
     {values.length > 0 && <ul className="table url-list">
-      {values.map((item, index) => <li className="row setting-row" key={item}>
+      {values.map((item, index) => <li className="row setting-row" key={item} draggable
+        onDragStart={(event) => event.dataTransfer.setData("text/plain", String(index))}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          const from = Number(event.dataTransfer.getData("text/plain"));
+          if (Number.isInteger(from) && from >= 0 && from < values.length) {
+            onChange(moveEntry(values, from, index));
+          }
+        }}
+      >
         <code className="monospace">{item}</code>
         <div className="actions">
           <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item })} title={_("Move up")} onClick={() => onChange(moveEntry(values, index, index - 1))}><Icon name="chevron-up" /></button>
@@ -352,7 +362,17 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
     <textarea id="config-databasecustomurl" value={draft} rows={3} placeholder={"DatabaseCustomURL https://example.invalid/signatures.ndb"} onChange={(event) => setDraft(event.target.value)} />
     <div className="toolbar actions"><button className="button" type="button" onClick={add}>{_("Add")}</button></div>
     {visible.length > 0 && <ul className="table url-list">
-      {visible.map((item, index) => <li className="row setting-row" key={item}>
+      {visible.map((item, index) => <li className="row setting-row" key={item} draggable
+        onDragStart={(event) => event.dataTransfer.setData("text/plain", String(values.indexOf(item)))}
+        onDragOver={(event) => event.preventDefault()}
+        onDrop={(event) => {
+          event.preventDefault();
+          const from = Number(event.dataTransfer.getData("text/plain"));
+          if (Number.isInteger(from) && from >= 0 && from < values.length) {
+            onChange(moveEntry(values, from, values.indexOf(item)));
+          }
+        }}
+      >
         <code className="monospace">{displayCustomUrl(item)}</code>
         <div className="actions">
           <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.max(0, values.indexOf(item) - 1)))}><Icon name="chevron-up" /></button>
@@ -799,6 +819,74 @@ export default function ConfigPreferences({ section }: { section: string }) {
   };
 
 
+  const flushDirect = useCallback(async (): Promise<void> => {
+    if (configLoadCount > 0 || busy) return;
+    const attempt = ++saveAttempt.current;
+    const saveContext = contextVersion.current;
+    const isCurrent = (): boolean => attempt === saveAttempt.current && saveContext === contextVersion.current;
+    const snapshots = [
+      freshclam && { ...freshclam, values: cloneValues(freshclam.values), baseline: cloneValues(freshclam.baseline) },
+      clamd && { ...clamd, values: cloneValues(clamd.values), baseline: cloneValues(clamd.baseline) },
+    ];
+    const proposals = pendingProposals(snapshots);
+    if (proposals.length === 0) return;
+    const needsElevation = new Map<string, boolean>();
+    for (const proposal of proposals) {
+      if (needsElevation.has(proposal.path)) continue;
+      try {
+        const probe = await request<{ needs_elevation: boolean }>("config.needs_elevation", { path: proposal.path });
+        needsElevation.set(proposal.path, probe.needs_elevation === true);
+      } catch {
+        // A failed probe must never trigger a surprise authorization prompt.
+        needsElevation.set(proposal.path, true);
+      }
+    }
+    if (!isCurrent()) return;
+    const direct = partitionByElevation(proposals, needsElevation).direct;
+    if (direct.length === 0) return;
+    try {
+      for (const proposal of direct) {
+        const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: proposal.kind, values: proposal.values });
+        if (!isCurrent()) return;
+        if (!validation.valid) return;
+      }
+      const result = await request<ApplyResult>("config.apply", { configs: direct });
+      if (!isCurrent()) return;
+      const written = new Set((result.configs ?? []).filter((config) => config.written).map((config) => config.kind));
+      if (written.has("freshclam") && snapshots[0]) {
+        setFreshclam((current) => current ? { ...current, baseline: cloneValues(snapshots[0]!.values) } : current);
+      }
+      if (written.has("clamd") && clamd && snapshots[1]) {
+        setClamd((current) => current ? {
+          ...current,
+          baseline: cloneValues(snapshots[1]!.values),
+          needsSizeUnitMigration: false,
+        } : current);
+      }
+      if (result.status === "applied" || result.status === "no_changes") {
+        setReport(null);
+        notify(_("Changes saved."), "success");
+      }
+    } catch {
+      // Keep edits pending; the explicit header Save & Apply will retry with
+      // a single batched authorization prompt.
+    }
+  }, [busy, clamd, configLoadCount, freshclam]);
+
+  const flushDirectRef = useRef(flushDirect);
+  useEffect(() => { flushDirectRef.current = flushDirect; }, [flushDirect]);
+  const mountedSection = useRef(section);
+  useEffect(() => {
+    if (mountedSection.current === section) return;
+    mountedSection.current = section;
+    void flushDirectRef.current();
+  }, [section]);
+  useEffect(() => {
+    const onLeave = (): void => { void flushDirectRef.current(); };
+    window.addEventListener("linux-defender-config-leave", onLeave);
+    return () => window.removeEventListener("linux-defender-config-leave", onLeave);
+  }, []);
+
   const configDirty = Boolean(
     (freshclam && isConfigDraftDirty(freshclam))
     || (clamd && isConfigDraftDirty(clamd))
@@ -846,14 +934,14 @@ export default function ConfigPreferences({ section }: { section: string }) {
         )}</p>
       </section>
       <section className="preference-section form-section"><h3 className="section-heading">{_("Signature Providers")}</h3>
-        <div className="setting-row"><span className="row-copy"><strong>SecuriteInfo</strong><small className="muted">{_("Registration is required; URLs include your personal API key.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://www.securiteinfo.com/")}>{_("Open provider")}</button></div>
+        <div className="setting-row"><span className="row-copy"><strong>SecuriteInfo</strong><small className="muted">{_("Registration is required; URLs include your personal API key.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://www.securiteinfo.com/")}><Icon name="external-link" />{_("Open provider")}</button></div>
         <div className="setting-row"><span className="row-copy"><strong>SaneSecurity</strong><small className="muted">{_(
           // Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
           "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL provider.",
-        )}</small></span><button className="button" type="button" onClick={() => void openReference("https://sanesecurity.com/")}>{_("Open provider")}</button></div>
-        <div className="setting-row"><span className="row-copy"><strong>RFXN</strong><small className="muted">{_("Free Linux malware and web-shell hash and heuristic signatures from Linux Malware Detect.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://www.rfxn.com/projects/linux-malware-detect/")}>{_("Open provider")}</button></div>
-        <div className="setting-row"><span className="row-copy"><strong>InterServer</strong><small className="muted">{_("Community hash, web-shell, and general malware signature databases.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://sigs.interserver.net/")}>{_("Open provider")}</button></div>
-        <div className="setting-row"><span className="row-copy"><strong>URLhaus</strong><small className="muted">{_("Free malware URL blocklist, enabled by default. Added to Custom Signature Databases automatically.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://auth.abuse.ch/")}>{_("Open provider")}</button></div>
+        )}</small></span><button className="button" type="button" onClick={() => void openReference("https://sanesecurity.com/")}><Icon name="external-link" />{_("Open provider")}</button></div>
+        <div className="setting-row"><span className="row-copy"><strong>RFXN</strong><small className="muted">{_("Free Linux malware and web-shell hash and heuristic signatures from Linux Malware Detect.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://www.rfxn.com/projects/linux-malware-detect/")}><Icon name="external-link" />{_("Open provider")}</button></div>
+        <div className="setting-row"><span className="row-copy"><strong>InterServer</strong><small className="muted">{_("Community hash, web-shell, and general malware signature databases.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://sigs.interserver.net/")}><Icon name="external-link" />{_("Open provider")}</button></div>
+        <div className="setting-row"><span className="row-copy"><strong>URLhaus</strong><small className="muted">{_("Free malware URL blocklist, enabled by default. Added to Custom Signature Databases automatically.")}</small></span><button className="button" type="button" onClick={() => void openReference("https://auth.abuse.ch/")}><Icon name="external-link" />{_("Open provider")}</button></div>
       </section>
       <section className="preference-section form-section"><h3 className="section-heading">{_("Proxy Settings")}</h3>
         <TextField label={_("Proxy Server")} field="HTTPProxyServer" value={value(freshclamValues, "HTTPProxyServer")} onChange={(next) => setFreshclamField("HTTPProxyServer", next)} />

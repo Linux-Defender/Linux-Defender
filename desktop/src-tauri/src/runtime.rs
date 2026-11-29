@@ -40,6 +40,9 @@ pub struct AppState {
     active_jobs: RunningJobs,
     scan_progress: Mutex<ScanProgressCoalescer>,
     start_minimized_pending: AtomicBool,
+    /// Set just before app.exit() so CloseRequested stops intercepting the
+    /// exit path; otherwise prevent_close() blocks Tauri's own shutdown.
+    exiting: AtomicBool,
     frontend_ready: Arc<AtomicBool>,
     tray: Arc<TrayController>,
     monitor: Mutex<Option<linux_defender_core::platform::MonitorHandle>>,
@@ -239,6 +242,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         },
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
+        exiting: AtomicBool::new(false),
         frontend_ready: Arc::new(AtomicBool::new(false)),
         tray,
         monitor: Mutex::new(None),
@@ -279,6 +283,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         ])
         .on_window_event(|window, event| match event {
             WindowEvent::CloseRequested { api, .. } => {
+                // During an explicit quit, let Tauri close the window. Always
+                // preventing close here makes app.exit() hang forever.
+                if window.app_handle().state::<AppState>().exiting.load(Ordering::Acquire) {
+                    return;
+                }
                 api.prevent_close();
                 if let Err(error) = request_close(window.app_handle(), None, false) {
                     // Never leave the window unclosable with no feedback.
@@ -736,17 +745,14 @@ async fn open_path(state: State<'_, AppState>, path: String) -> Result<(), Strin
 }
 
 #[tauri::command]
-async fn app_close(
+fn app_close(
     app: AppHandle,
     choice: Option<String>,
     remember: Option<bool>,
 ) -> Result<CloseResult, String> {
-    // Settings I/O must not run on the webview message thread.
-    tauri::async_runtime::spawn_blocking(move || {
-        request_close(&app, choice.as_deref(), remember.unwrap_or(false))
-    })
-    .await
-    .map_err(|error| error.to_string())?
+    // Window hide / app exit must run on the main thread. The settings I/O
+    // here is a tiny local JSON read/write and was never a bottleneck.
+    request_close(&app, choice.as_deref(), remember.unwrap_or(false))
 }
 
 fn request_close(
@@ -782,6 +788,7 @@ fn request_close(
             })
         }
         CloseAction::Quit => {
+            state.exiting.store(true, Ordering::Release);
             app.exit(0);
             Ok(CloseResult {
                 action: "quit".into(),
