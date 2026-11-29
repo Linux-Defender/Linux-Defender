@@ -365,6 +365,7 @@ export default function Audit(): JSX.Element {
           </article>)}
         </div>
       </details>}
+      {tierSections.length > 0 && <p className="muted">{_("Optional hardening checks are informational. They do not affect the Protected status above.")}</p>}
       {tierSections
         .map((section) => ({ ...section, checks: visibleOptionalChecks(section), overall_status: overallOf(section.checks) }))
         .filter((section) => section.checks.length > 0 && !isFullyAcknowledged({ ...section, checks: section.checks }))
@@ -421,15 +422,18 @@ function OpenPortsDetails({ value }: { value: unknown }): JSX.Element | null {
       protocol: socket.protocol ?? "?",
       address: socket.local.address,
       port: socket.local.port ?? "?",
-      scope: socket.local.address.includes(":") ? _("IPv6") : _("IPv4"),
+      scope: socket.local.address === "0.0.0.0" || socket.local.address === "::"
+        ? _("All interfaces")
+        : socket.local.address.includes(":") ? _("IPv6") : _("IPv4"),
       process: processes || _("Unavailable"),
     }];
   });
   return <div className="audit-ports">
     <p className="muted">{ngettext("{count} listener row", "{count} listener rows", rows.length, { count: rows.length })}{record.limited ? ` · ${_("Snapshot limit reached")}` : ""}</p>
     {record.message ? <p className="muted">{record.message}</p> : null}
+    <p className="muted">{_("Listening sockets do not prove that a port is reachable through a firewall.")}</p>
     {rows.length > 0 && <div className="table-scroll"><table className="table audit-ports-table">
-      <thead><tr><th scope="col">{_("Protocol")}</th><th scope="col">{_("Local address")}</th><th scope="col">{_("Port")}</th><th scope="col">{_("Scope")}</th><th scope="col">{_("Process")}</th></tr></thead>
+      <thead><tr><th scope="col">{_("Protocol")}</th><th scope="col">{_("Local address")}</th><th scope="col">{_("Port")}</th><th scope="col">{_("Binding")}</th><th scope="col">{_("Process")}</th></tr></thead>
       <tbody>{rows.map((row) => <tr key={row.key}><td>{row.protocol}</td><td><code className="path-value">{row.address}</code></td><td>{row.port}</td><td>{row.scope}</td><td>{row.process}</td></tr>)}</tbody>
     </table></div>}
   </div>;

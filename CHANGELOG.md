@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Runtime, Preferences and UI parity (2026-11-29)
+
+- Fixed close/quit hangs: `app_close` stays on the main thread, the close handler allows Tauri's own exit, and dialogs use an inert-background overlay instead of a native modal loop.
+- Preferences mirrors ClamUI behavior additively: wrapped pill tabs, non-privileged auto-save on section exit, one batched privileged Save & Apply, drag/button reorder, and provider external-link indicators.
+- Audit gained a protected/action overview, acknowledge/revoke, Open Ports detail and hide-optional; Statistics and Overview gained latest-scan cards; the website publishes reviewed captures and report-issue links.
+
 ### URL inspection and drill hardening (2026-11-28)
 
 - Website URL inspection now defaults to a combined **Both services** mode with one confirmation, a conservative merged verdict, per-service receipts and errors, and buttons linking directly to the matching API-key Preferences page.

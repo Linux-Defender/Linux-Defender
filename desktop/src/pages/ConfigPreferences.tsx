@@ -312,6 +312,7 @@ function StringListField({ label, field, values, onChange, placeholder }: {
           }
         }}
       >
+        <span className="drag-handle" aria-hidden="true"><Icon name="expand" /></span>
         <code className="monospace">{item}</code>
         <div className="actions">
           <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item })} title={_("Move up")} onClick={() => onChange(moveEntry(values, index, index - 1))}><Icon name="chevron-up" /></button>
@@ -373,6 +374,7 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
           }
         }}
       >
+        <span className="drag-handle" aria-hidden="true"><Icon name="expand" /></span>
         <code className="monospace">{displayCustomUrl(item)}</code>
         <div className="actions">
           <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.max(0, values.indexOf(item) - 1)))}><Icon name="chevron-up" /></button>
@@ -561,7 +563,7 @@ export default function ConfigPreferences({ section }: { section: string }) {
       changeConfigContext();
       if (kind === "freshclam") setFreshclam(next);
       else setClamd(next);
-      notify(_("Configuration loaded with administrator authorization."), "success");
+      notify(_("Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them."), "success");
     } catch (error) {
       if (requestId === loadRequests.current[kind]) {
         notify(String(error), "error");

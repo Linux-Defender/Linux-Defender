@@ -38,6 +38,15 @@ function isLatestScan(value: unknown): value is LatestScan {
     && typeof (value as { status?: unknown }).status === "string";
 }
 
+function scanStatusLabel(status: string): string {
+  if (status === "clean") return _("Clean");
+  if (status === "infected") return _("Infected");
+  if (status === "error") return _("Error");
+  if (status === "cancelled") return _("Cancelled");
+  if (status === "partial") return _("Partial");
+  return status;
+}
+
 function readableError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
 }
@@ -170,12 +179,17 @@ export default function Overview({ active }: { active: boolean }) {
       </div>
     </section>
 
+    {latestScan && <dl className="scan-summary-metrics latest-scan-strip">
+      <div><dt>{_("Last scanned")}</dt><dd>{latestScan.path ?? "—"}</dd></div>
+      <div><dt>{_("Files scanned")}</dt><dd>{(latestScan as { scanned_files?: number }).scanned_files?.toLocaleString() ?? "—"}</dd></div>
+      <div><dt>{_("Threats found")}</dt><dd>{(latestScan as { infected_count?: number }).infected_count?.toLocaleString() ?? "—"}</dd></div>
+    </dl>}
     {latestScan && <section className="grouped-list overview-latest" aria-labelledby="overview-latest-heading">
       <div className="group-row">
         <div className="row-copy">
           <h2 id="overview-latest-heading" className="row-title">{_("Latest scan")}</h2>
           <p className="row-description">
-            <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{latestScan.status}</span>
+            <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>
             {latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}
             {latestScan.error_message ? <span> {latestScan.error_message}</span> : null}
           </p>

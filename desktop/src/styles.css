@@ -553,6 +553,28 @@ p.helper-install-error {
 .audit-hero.attention > .ui-icon { color: var(--warning); }
 .audit-hero.checking > .ui-icon { color: var(--muted); }
 
+.result-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-group);
+  background: var(--surface);
+}
+.result-hero > .ui-icon { inline-size: 28px; block-size: 28px; flex: 0 0 28px; }
+.result-hero strong { font-size: 1rem; }
+.result-hero p { margin: 3px 0; color: var(--muted); }
+.result-hero.clean { border-color: var(--success); background: var(--ok-bg); }
+.result-hero.clean > .ui-icon { color: var(--success); }
+.result-hero.infected, .result-hero.error { border-color: var(--warning); background: var(--warning-bg); }
+.result-hero.infected > .ui-icon, .result-hero.error > .ui-icon { color: var(--warning); }
+.latest-scan-strip { margin: 0 0 12px; }
+
+.drag-handle { display: inline-flex; align-items: center; color: var(--muted); cursor: grab; }
+.drag-handle .ui-icon { inline-size: 14px; block-size: 14px; }
+
 .audit-ports { margin: 10px 0; }
 .audit-ports-table { width: 100%; font-size: 0.86rem; }
 .audit-ports-table th, .audit-ports-table td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
@@ -1963,8 +1985,7 @@ button.log-row:hover:not(:disabled),
 }
 
 .dialog,
-.modal-dialog,
-dialog.modal-dialog {
+.modal-dialog {
   width: min(680px, 100%);
   max-height: calc(100vh - 32px);
   overflow: auto;
@@ -1977,7 +1998,6 @@ dialog.modal-dialog {
   box-shadow: var(--shadow-pop);
 }
 
-.modal-dialog::backdrop { background: rgb(0 0 0 / 42%); }
 .dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .dialog-header h2 { margin: 0; font-size: 16px; }
 .dialog-actions,
@@ -2091,7 +2111,7 @@ dialog.modal-dialog {
   padding-top: 12px;
 }
 
-dialog.modal-dialog.configuration-recovery-dialog {
+.modal-dialog.configuration-recovery-dialog {
   display: flex;
   flex-direction: column;
   width: min(900px, calc(100vw - 32px));
@@ -2165,11 +2185,11 @@ dialog.modal-dialog.configuration-recovery-dialog {
 }
 
 @media (max-width: 520px) {
-  dialog.modal-dialog.helper-trust-error-dialog {
+  .modal-dialog.helper-trust-error-dialog {
     width: calc(100vw - 20px);
     max-height: calc(100vh - 20px);
   }
-  dialog.modal-dialog.configuration-recovery-dialog {
+  .modal-dialog.configuration-recovery-dialog {
     width: calc(100vw - 20px);
     max-height: calc(100vh - 20px);
   }
@@ -2180,7 +2200,7 @@ dialog.modal-dialog.configuration-recovery-dialog {
   .helper-trust-error-actions > .button { flex: 1 1 100%; }
 }
 
-dialog.modal-dialog.fullscreen-log {
+.modal-dialog.fullscreen-log {
   display: flex;
   flex-direction: column;
   width: min(1120px, calc(100vw - 48px));
@@ -2206,7 +2226,7 @@ dialog.modal-dialog.fullscreen-log {
   flex: 1 1 auto;
   margin: 0;
 }
-dialog.modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
+.modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
 .about-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; }
 .about-details dt { color: var(--muted); }
 .about-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
@@ -2230,7 +2250,7 @@ dialog.modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
 .about-translator-credits { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 
 @media (max-width: 520px) {
-  dialog.modal-dialog.about-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 20px); }
+  .modal-dialog.about-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 20px); }
   .about-credit-list { columns: 1; }
 }
 

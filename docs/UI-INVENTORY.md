@@ -24,7 +24,7 @@ accessibility work while adopting safe upstream ideas additively.
 - Custom events that must survive rewrites: `linux-defender-event`,
   `linux-defender-navigate`, `-page-selected`, `-notify`, `-scan-state`, `-scan-result`,
   `-vt-result`, `-profiles-updated`, `-quick-scan`, `-notification-activated`.
-- Modal/dialog family: `desktop/src/Modal.tsx` (native `<dialog>`, focus trap, Escape,
+- Modal/dialog family: `desktop/src/Modal.tsx` (overlay dialog with inert background, focus trap, Escape,
   focus return, `busy`), About, helper-trust-error, configuration-recovery,
   fullscreen-log, scan-close and helper onboarding dialogs.
 - Skip link, polite/assertive toasts, activity banner, startup error boundary:
@@ -77,7 +77,7 @@ accessibility work while adopting safe upstream ideas additively.
   responsive breakpoints, reduced-motion.
 - Patterns: grouped-list/row/card system, status badges, notices, segmented controls,
   tablists, switches, progress bars, terminal-style log, skeleton/empty states,
-  `.quick-actions`, `.trend-chart`, `.overview-hero`, sticky Preferences subnav.
+  `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
   literals; 10 active locales in `po/LINGUAS`. Reuse IDs, do not rename them casually.
 

@@ -1050,8 +1050,9 @@ export default function App(): ReactNode {
                 key={destination.id}
                 type="button"
                 aria-current={activePage === destination.id ? "page" : undefined}
+                aria-label={`${pageLabel(destination.id)} (${destination.shortcut})`}
                 aria-keyshortcuts={destination.shortcut.replace("Ctrl", "Control")}
-                title={destination.shortcut}
+                title={`${pageLabel(destination.id)} (${destination.shortcut})`}
                 onClick={() => selectPage(destination.id)}
               >
                 <Icon name={destination.icon} />

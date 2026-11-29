@@ -28,7 +28,7 @@ function tabbableDescendants(dialog: HTMLElement): HTMLElement[] {
   ));
 }
 
-/** Native modal dialog with explicit tab containment, Escape handling, and focus return. */
+/** Accessible overlay dialog with tab containment, Escape/backdrop close, and focus return. */
 export function Modal({ title, children, onClose, className, busy = false }: ModalProps): ReactNode {
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
@@ -47,6 +47,8 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
       return;
     }
     lastFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const shell = document.querySelector<HTMLElement>(".app-shell");
+    if (shell) shell.inert = true;
     // A plain overlay avoids native <dialog>.showModal()'s nested modal loop,
     // which can block WebKitGTK's main thread on close/quit prompts.
     (tabbableDescendants(dialog)[0] ?? dialog).focus({ preventScroll: true });
@@ -75,6 +77,7 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
     dialog.addEventListener("keydown", onKeyDown);
     return () => {
       dialog.removeEventListener("keydown", onKeyDown);
+      if (shell) shell.inert = false;
       if (lastFocusedRef.current?.isConnected) {
         lastFocusedRef.current.focus({ preventScroll: true });
       }

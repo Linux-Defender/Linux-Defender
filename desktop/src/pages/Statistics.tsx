@@ -28,6 +28,15 @@ function isLatestScan(value: unknown): value is LatestScan {
     && typeof (value as { status?: unknown }).status === "string";
 }
 
+function scanStatusLabel(status: string): string {
+  if (status === "clean") return _("Clean");
+  if (status === "infected") return _("Infected");
+  if (status === "error") return _("Error");
+  if (status === "cancelled") return _("Cancelled");
+  if (status === "partial") return _("Partial");
+  return status;
+}
+
 function TrendChart({ points }: { points: TrendPoint[] }) {
   if (points.length === 0) return <p className="empty-state">{_("No scan activity in this timeframe.")}</p>;
   const maximum = Math.max(1, ...points.map((point) => Math.max(point.scans, point.threats)));
@@ -127,7 +136,7 @@ export default function Statistics({ active }: { active: boolean }) {
       <div className="group-row">
         <div className="row-copy">
           <h2 id="statistics-latest-heading" className="row-title">{_("Latest scan")}</h2>
-          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{latestScan.status}</span>{latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
+          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>{latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
         </div>
         <div className="actions"><button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button></div>
       </div>

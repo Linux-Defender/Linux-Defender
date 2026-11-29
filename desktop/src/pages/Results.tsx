@@ -98,6 +98,28 @@ function storedResult<T>(kind: ResultKind, guard: (value: unknown) => value is T
   return resultStore.recall(kind, guard);
 }
 
+function statusIconFor(status: string): "check-circle" | "warning" | "audit" | "minus-circle" {
+  if (status === "clean") return "check-circle";
+  if (status === "infected" || status === "error") return "warning";
+  return "minus-circle";
+}
+
+function resultHeroTitle(status: string): string {
+  if (status === "clean") return _("No threats found");
+  if (status === "infected") return _("Threats detected");
+  if (status === "error") return _("Scan failed");
+  if (status === "cancelled") return _("Scan stopped");
+  return _("Scan result");
+}
+
+function resultHeroDetail(status: string): string {
+  if (status === "clean") return _("ClamAV checked the selected targets and found nothing to report.");
+  if (status === "infected") return _("Review the detections below and choose what to quarantine or exclude.");
+  if (status === "error") return _("Open Scan Details for the exact host error. No verdict should be inferred from a failed scan.");
+  if (status === "cancelled") return _("The scan stopped before it finished; results may be incomplete.");
+  return _("Review the details below.");
+}
+
 function ScanResultPanel({ result }: { result: ScanResult }) {
   const [shown, setShown] = useState(PAGE_SIZE);
   const [confirmation, setConfirmation] = useState<Confirmation>(null);
@@ -183,6 +205,14 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
   return <>
     <section className="results-summary scan-results-summary" aria-labelledby="scan-results-title">
       {truncated ? <p className="notice warning" role="status">{_("Some results were omitted to fit session storage; rescan for the full list.")}</p> : null}
+      <div className={`result-hero ${status}`} role="status">
+        <Icon name={statusIconFor(result.status)} />
+        <div>
+          <strong>{resultHeroTitle(result.status)}</strong>
+          <p>{resultHeroDetail(result.status)}</p>
+          {result.path ? <code className="path-value">{result.path}</code> : null}
+        </div>
+      </div>
       <div className="scan-result-toolbar">
         <div className="row"><h2 id="scan-results-title" className="row-title">{_("Scan Results")}</h2><span className={`status-badge ${status}`}>{scanStatusLabel(result.status)}</span></div>
         <div className="actions">

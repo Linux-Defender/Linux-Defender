@@ -388,14 +388,14 @@ export default function Logs({ active }: { active: boolean }) {
           </div></header>
           <div className="grouped-list">
             {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
-              <div className="log-list">
-                {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
+              <div className="log-list" role="list">
+                {displayed.map((entry) => <button type="button" role="listitem" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
                   <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
                 </button>)}
               </div>
               <div className="logs-pagination">
                 <p className="logs-pagination-summary" role="status" aria-live="polite">{ngettext("{shown} of {total} loaded log shown", "{shown} of {total} loaded logs shown", entries.length, { shown: displayed.length, total: entries.length })}</p>
-                {!showAll && displayed.length < entries.length && <div className="logs-pagination-actions"><button className="button primary" type="button" onClick={() => setPage((current) => current + 1)}><Icon name="chevron-down" />{_("Load More")}</button><button className="button" type="button" onClick={() => setShowAll(true)}><Icon name="logs" />{_("Show all loaded logs")}</button></div>}
+                {!showAll && displayed.length < entries.length && <div className="logs-pagination-actions"><button className="button primary" type="button" onClick={() => setPage((current) => current + 1)}><Icon name="chevron-down" />{_("Load More")}</button><button className="button" type="button" onClick={() => setShowAll(true)}><Icon name="logs" />{_("Show All ({count})", { count: entries.length })}</button></div>}
               </div>
             </>}
           </div>

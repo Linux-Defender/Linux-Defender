@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1610 translated messages. | 93 |
-| en | 1610 translated messages. | baseline |
-| es | 1610 translated messages. | 94 |
-| fr | 1610 translated messages. | 94 |
-| hu | 1610 translated messages. | 94 |
-| it | 1610 translated messages. | 94 |
-| nb | 1610 translated messages. | 94 |
-| pt_BR | 1610 translated messages. | 94 |
-| vi | 1610 translated messages. | 101 |
-| zh_CN | 1610 translated messages. | 94 |
+| de | 1624 translated messages. | 99 |
+| en | 1624 translated messages. | baseline |
+| es | 1624 translated messages. | 100 |
+| fr | 1624 translated messages. | 100 |
+| hu | 1624 translated messages. | 100 |
+| it | 1624 translated messages. | 100 |
+| nb | 1624 translated messages. | 100 |
+| pt_BR | 1624 translated messages. | 100 |
+| vi | 1624 translated messages. | 107 |
+| zh_CN | 1624 translated messages. | 100 |
 
 ## de
 
@@ -36,6 +36,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -55,15 +56,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 53 more
+- … 59 more
 
 ## es
 
@@ -80,6 +80,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -99,15 +100,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## fr
 
@@ -124,6 +124,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -143,15 +144,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## hu
 
@@ -168,6 +168,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -187,15 +188,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## it
 
@@ -212,6 +212,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -231,15 +232,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## nb
 
@@ -256,6 +256,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -275,15 +276,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## pt_BR
 
@@ -300,6 +300,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -319,15 +320,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## vi
 
@@ -346,6 +346,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
@@ -369,9 +370,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 61 more
+- `Listening sockets do not prove that a port is reachable through a firewall.`
+- … 67 more
 
 ## zh_CN
 
@@ -388,6 +388,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Analysis complete — no detections reported`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -407,15 +408,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
+- `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `One or more essential checks need your attention. Review Essentials below.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- … 54 more
+- … 60 more
 
 ## Review procedure
 
