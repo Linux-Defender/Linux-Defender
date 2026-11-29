@@ -1,0 +1,78 @@
+/** Pure helpers for the system audit view. Kept free of IPC/i18n imports so
+ * the status/acknowledgement rules can be tested directly. Mirrors the core
+ * `overall_status` priority and acknowledgement semantics. */
+
+export type AuditStatus = "pass" | "warning" | "fail" | "unknown" | "skipped" | "checking";
+
+export type AuditCheck = {
+  id?: string;
+  fingerprint?: string;
+  acknowledged?: boolean;
+  name: string;
+  status: AuditStatus;
+  detail: string;
+  recommendation?: string | null;
+  install_command?: string | null;
+  info_url?: string | null;
+  launch_command?: string | null;
+  launch_label?: string | null;
+  optional_missing?: boolean;
+  essential?: boolean;
+};
+
+export type AuditSection = {
+  category: string;
+  title: string;
+  icon_name: string;
+  checks: AuditCheck[];
+  overall_status: AuditStatus;
+};
+
+const STATUS_PRIORITY: readonly AuditStatus[] = [
+  "fail", "warning", "unknown", "pass", "skipped", "checking",
+];
+
+/** Core-equivalent overall status: acknowledged checks never contribute. */
+export function overallOf(checks: readonly AuditCheck[]): AuditStatus {
+  const outstanding = checks.filter((check) => !check.acknowledged);
+  if (checks.length > 0 && outstanding.length === 0) return "pass";
+  for (const candidate of STATUS_PRIORITY) {
+    if (outstanding.some((check) => check.status === candidate)) return candidate;
+  }
+  return "unknown";
+}
+
+export function essentialChecks(sections: readonly AuditSection[]): AuditCheck[] {
+  return sections.flatMap((section) =>
+    section.checks.filter((check) => check.essential === true && !check.acknowledged),
+  );
+}
+
+export function acknowledgedChecks(sections: readonly AuditSection[]): AuditCheck[] {
+  return sections.flatMap((section) => section.checks.filter((check) => check.acknowledged === true));
+}
+
+/** Optional checks that are still visible outside the acknowledged section. */
+export function visibleOptionalChecks(section: AuditSection): AuditCheck[] {
+  return section.checks.filter((check) => check.essential !== true && !check.acknowledged);
+}
+
+export function isFullyAcknowledged(section: AuditSection): boolean {
+  const optional = section.checks.filter((check) => check.essential !== true);
+  return optional.length > 0 && optional.every((check) => check.acknowledged === true);
+}
+
+/** Count outstanding checks by status, excluding acknowledged and checking. */
+export function countOutstanding(sections: readonly AuditSection[]): {
+  pass: number; warning: number; fail: number; unknown: number;
+} {
+  const summary = { pass: 0, warning: 0, fail: 0, unknown: 0 };
+  for (const check of sections.flatMap((section) => section.checks)) {
+    if (check.acknowledged || check.status === "checking") continue;
+    if (check.status === "pass") summary.pass += 1;
+    else if (check.status === "warning") summary.warning += 1;
+    else if (check.status === "fail") summary.fail += 1;
+    else summary.unknown += 1;
+  }
+  return summary;
+}

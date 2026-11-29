@@ -10,6 +10,7 @@ import {
   type Statistics,
 } from "../protection";
 import { useActivityRefresh } from "./useActivityRefresh";
+import { resultStore } from "../resultStore";
 
 type ScannerStatus = {
   available?: boolean;
@@ -19,6 +20,23 @@ type ScannerStatus = {
   database_error?: string;
   error?: string;
 };
+
+type Threat = { file_path: string; threat_name: string; category?: string; severity?: string };
+
+type LatestScan = {
+  id?: string;
+  status: string;
+  path?: string;
+  scanned_files?: number;
+  infected_count?: number;
+  threat_details?: Threat[];
+  error_message?: string | null;
+};
+
+function isLatestScan(value: unknown): value is LatestScan {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    && typeof (value as { status?: unknown }).status === "string";
+}
 
 function readableError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -92,6 +110,20 @@ export default function Overview({ active }: { active: boolean }) {
     };
   }, [refreshOverview]);
 
+  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => resultStore.recall("scan", isLatestScan));
+  useEffect(() => {
+    let active = true;
+    const onResult = (event: Event): void => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (active && isLatestScan(detail)) setLatestScan(detail);
+    };
+    window.addEventListener("linux-defender-scan-result", onResult);
+    return () => {
+      active = false;
+      window.removeEventListener("linux-defender-scan-result", onResult);
+    };
+  }, []);
+
   const protection = statistics?.protection ?? (error
     ? { level: "error", message: _("Unable to load statistics") }
     : { level: "checking", message: _("Checking protection status") });
@@ -137,6 +169,26 @@ export default function Overview({ active }: { active: boolean }) {
         </div>
       </div>
     </section>
+
+    {latestScan && <section className="grouped-list overview-latest" aria-labelledby="overview-latest-heading">
+      <div className="group-row">
+        <div className="row-copy">
+          <h2 id="overview-latest-heading" className="row-title">{_("Latest scan")}</h2>
+          <p className="row-description">
+            <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{latestScan.status}</span>
+            {latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}
+            {latestScan.error_message ? <span> {latestScan.error_message}</span> : null}
+          </p>
+          {latestScan.threat_details && latestScan.threat_details.length > 0 ? <ul className="summary-list">
+            {latestScan.threat_details.slice(0, 3).map((threat, index) => <li key={`${threat.file_path}-${index}`}><strong>{threat.threat_name}</strong><code className="path-value">{threat.file_path}</code></li>)}
+          </ul> : null}
+        </div>
+        <div className="actions">
+          <button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button>
+          <button className="button" type="button" onClick={() => navigate("logs")}>{_("View Logs")}</button>
+        </div>
+      </div>
+    </section>}
 
     <section aria-labelledby="overview-statistics-heading">
       <header className="section-header">

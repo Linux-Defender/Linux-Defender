@@ -37,6 +37,7 @@ complete cross-check that nothing is forgotten or orphaned.
 
 - [docs/DESIGN](DESIGN.md)
 - [docs/README](README.md)
+- [docs/UI-INVENTORY](UI-INVENTORY.md)
 - [docs/ai-tooling/CONTEXT](ai-tooling/CONTEXT.md)
 - [docs/ai-tooling/README](ai-tooling/README.md)
 - [docs/clamui-fork/README](clamui-fork/README.md)

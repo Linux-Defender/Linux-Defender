@@ -359,4 +359,10 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 145 | AUR fallback regex fix | The pacman-free `.SRCINFO` fallback failed on tab-indented fields emitted by `makepkg`; match optional leading whitespace and compare trimmed values. Added a regression assertion for the generated layout. |
 
+
+| 146 | Upstream v0.6.1 UI review | Verified ClamUI `master` and the v0.6.1 tag are both exactly our reviewed pin `ce8e20c`; no new merged code exists. Dispositioned PR #392 (release branch sync, no behavior) and corrected blanket PR #380-#390 disposition to record the adoptable report-issue button. Added `docs/UI-INVENTORY.md` as the do-not-lose catalog of every desktop/site UI surface and reviewed the installed ClamUI 0.6.1 AppImage plus ClamTk screenshots for safe, additive inspiration. |
+
+
+| 147 | Upstream v0.6.1 additive UI ports | Adopted audit acknowledgement/revoke and Protected/Action recommended views (#329/#322), sidebar footer destinations (#351), per-item path-list reordering (#346), website Report issue links (#383), landing trust/footer improvements and Development status badges. Preserved our quick actions, deep scans, explicit Save & Apply, Guardian identity and all unique features; updated the do-not-lose UI inventory. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

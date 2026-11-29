@@ -1,13 +1,14 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { notify, openExternal, openPaths, request } from "../api";
+import { Icon } from "../Icon";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
 import { ensureProviderUrls, visibleCustomUrls } from "../suggestedUrls";
 import { isConfigDraftDirty } from "../configDraft";
 import { isHelperTrustError } from "../helperTrustError";
 import { _ } from "../i18n";
-import { addNewestFirst, parseListDraft } from "../pathList";
+import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
 import { pendingProposals } from "../savePlan";
 
 type ConfigKind = "freshclam" | "clamd";
@@ -299,9 +300,13 @@ function StringListField({ label, field, values, onChange, placeholder }: {
       <button className="button" type="button" onClick={add}>{_("Add")}</button>
     </div>
     {values.length > 0 && <ul className="table url-list">
-      {values.map((item) => <li className="row setting-row" key={item}>
+      {values.map((item, index) => <li className="row setting-row" key={item}>
         <code className="monospace">{item}</code>
-        <button className="button danger" type="button" aria-label={_("Remove {item}", { item })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        <div className="actions">
+          <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item })} title={_("Move up")} onClick={() => onChange(moveEntry(values, index, index - 1))}><Icon name="chevron-up" /></button>
+          <button className="button icon-button" type="button" disabled={index === values.length - 1} aria-label={_("Move {item} down", { item })} title={_("Move down")} onClick={() => onChange(moveEntry(values, index, index + 1))}><Icon name="chevron-down" /></button>
+          <button className="button danger" type="button" aria-label={_("Remove {item}", { item })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        </div>
       </li>)}
     </ul>}
   </div>;
@@ -346,9 +351,13 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
     <textarea id="config-databasecustomurl" value={draft} rows={3} placeholder={"DatabaseCustomURL https://example.invalid/signatures.ndb"} onChange={(event) => setDraft(event.target.value)} />
     <div className="toolbar actions"><button className="button" type="button" onClick={add}>{_("Add")}</button></div>
     {visible.length > 0 && <ul className="table url-list">
-      {visible.map((item) => <li className="row setting-row" key={item}>
+      {visible.map((item, index) => <li className="row setting-row" key={item}>
         <code className="monospace">{displayCustomUrl(item)}</code>
-        <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        <div className="actions">
+          <button className="button icon-button" type="button" disabled={index === 0} aria-label={_("Move {item} up", { item: displayCustomUrl(item) })} title={_("Move up")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.max(0, values.indexOf(item) - 1)))}><Icon name="chevron-up" /></button>
+          <button className="button icon-button" type="button" disabled={index === visible.length - 1} aria-label={_("Move {item} down", { item: displayCustomUrl(item) })} title={_("Move down")} onClick={() => onChange(moveEntry(values, values.indexOf(item), Math.min(values.length - 1, values.indexOf(item) + 1)))}><Icon name="chevron-down" /></button>
+          <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        </div>
       </li>)}
     </ul>}
   </div>;

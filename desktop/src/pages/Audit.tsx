@@ -3,28 +3,19 @@ import { useEffect, useRef, useState, type JSX } from "react";
 import { copyText, notify, onEvent, openExternal, request } from "../api";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
+import {
+  acknowledgedChecks,
+  countOutstanding,
+  essentialChecks,
+  isFullyAcknowledged,
+  overallOf,
+  visibleOptionalChecks,
+  type AuditCheck,
+  type AuditSection,
+  type AuditStatus,
+} from "../auditView";
 
-type AuditStatus = "pass" | "warning" | "fail" | "unknown" | "skipped" | "checking";
 type AuditCategory = "clamav_health" | "firewall" | "mac_framework" | "auto_updates" | "intrusion_detection" | "ssh_hardening" | "portmaster" | "deep_scan_lynis" | "deep_scan_rootkit" | "deep_scan_rkhunter";
-
-type AuditCheck = {
-  name: string;
-  status: AuditStatus;
-  detail: string;
-  recommendation?: string | null;
-  install_command?: string | null;
-  info_url?: string | null;
-  launch_command?: string | null;
-  launch_label?: string | null;
-};
-
-type AuditSection = {
-  category: AuditCategory;
-  title: string;
-  icon_name: string;
-  checks: AuditCheck[];
-  overall_status: AuditStatus;
-};
 
 type AuditReport = { sections: AuditSection[]; timestamp: number };
 
@@ -83,8 +74,8 @@ function replaceSection(sections: AuditSection[], next: AuditSection): AuditSect
   return current.sort((left, right) => categoryIndex(left.category) - categoryIndex(right.category));
 }
 
-function categoryIndex(category: AuditCategory): number {
-  const tierIndex = (CATEGORY_ORDER as readonly AuditCategory[]).indexOf(category);
+function categoryIndex(category: string): number {
+  const tierIndex = CATEGORY_ORDER.indexOf(category as (typeof CATEGORY_ORDER)[number]);
   if (tierIndex >= 0) return tierIndex;
   return category === "deep_scan_lynis" ? 100 : 101;
 }
@@ -132,7 +123,12 @@ function parseAuditProgress(value: unknown): AuditSection | null {
       ("install_command" in check && check.install_command !== null && typeof check.install_command !== "string") ||
       ("info_url" in check && check.info_url !== null && typeof check.info_url !== "string") ||
       ("launch_command" in check && check.launch_command !== null && typeof check.launch_command !== "string") ||
-      ("launch_label" in check && check.launch_label !== null && typeof check.launch_label !== "string")
+      ("launch_label" in check && check.launch_label !== null && typeof check.launch_label !== "string") ||
+      ("id" in check && typeof check.id !== "string") ||
+      ("fingerprint" in check && typeof check.fingerprint !== "string") ||
+      ("acknowledged" in check && typeof check.acknowledged !== "boolean") ||
+      ("essential" in check && typeof check.essential !== "boolean") ||
+      ("optional_missing" in check && typeof check.optional_missing !== "boolean")
     ) return null;
   }
   return section as AuditSection;
@@ -144,6 +140,8 @@ export default function Audit(): JSX.Element {
   const [deepRunning, setDeepRunning] = useState<"lynis" | "chkrootkit" | "rkhunter" | "all" | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [authorizationRunning, setAuthorizationRunning] = useState(false);
+  const [hideMissingOptional, setHideMissingOptional] = useState(false);
+  const [acknowledgingIds, setAcknowledgingIds] = useState<Set<string>>(new Set());
   const runSequence = useRef(0);
 
   const applySection = (section: AuditSection): void => {
@@ -257,7 +255,59 @@ export default function Audit(): JSX.Element {
     }
   };
 
+  const setCheckAcknowledged = (id: string, acknowledged: boolean): void => {
+    setSections((current) => current.map((section) => {
+      const checks = section.checks.map((check) => check.id === id ? { ...check, acknowledged } : check);
+      return { ...section, checks, overall_status: overallOf(checks) };
+    }));
+  };
+
+  const acknowledgeCheck = async (check: AuditCheck): Promise<void> => {
+    const id = check.id;
+    const fingerprint = check.fingerprint;
+    if (!id || !fingerprint || acknowledgingIds.has(id)) return;
+    setAcknowledgingIds((current) => new Set(current).add(id));
+    setError(null);
+    try {
+      const response = await request<{ acknowledged: boolean }>("audit.acknowledge", {
+        id,
+        fingerprint,
+      });
+      setCheckAcknowledged(id, response.acknowledged);
+    } catch (reason) {
+      setError(errorText(reason));
+    } finally {
+      setAcknowledgingIds((current) => {
+        const next = new Set(current);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
+
+  const revokeCheck = async (check: AuditCheck): Promise<void> => {
+    const id = check.id;
+    if (!id || acknowledgingIds.has(id)) return;
+    setAcknowledgingIds((current) => new Set(current).add(id));
+    setError(null);
+    try {
+      const response = await request<{ acknowledged: boolean }>("audit.revoke", { id });
+      setCheckAcknowledged(id, response.acknowledged);
+    } catch (reason) {
+      setError(errorText(reason));
+    } finally {
+      setAcknowledgingIds((current) => {
+        const next = new Set(current);
+        next.delete(id);
+        return next;
+      });
+    }
+  };
+
   const summary = countSummary(sections);
+  const essentials = essentialChecks(sections);
+  const acknowledged = acknowledgedChecks(sections);
+  const heroStatus = overallOf(essentials.length > 0 ? essentials.map((check) => ({ ...check, acknowledged: false })) : []);
   const tierSections = CATEGORY_ORDER.map((category) => sections.find((section) => section.category === category)).filter((section): section is AuditSection => section !== undefined);
   const deepSections = sections.filter((section) => section.category.startsWith("deep_scan_"));
 
@@ -268,10 +318,20 @@ export default function Audit(): JSX.Element {
           <h1 id="audit-title">{_("System security audit")}</h1>
           <p>{_("Inspect your security posture and copy recommendations. Audit checks never change system configuration.")}</p>
         </div>
-        <button className="button" disabled={running || deepRunning !== null} onClick={() => void runAudit()} type="button"><Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}</button>
+        <div className="actions">
+          <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
+          <button className="button" disabled={running || deepRunning !== null} onClick={() => void runAudit()} type="button"><Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}</button>
+        </div>
       </header>
 
       {error && <p className="error-banner" role="alert">{error}</p>}
+      {(sections.length > 0 || running) && <div className={`audit-hero ${heroStatus === "pass" ? "protected" : heroStatus === "checking" ? "checking" : "attention"}`} role="status">
+        <Icon name={heroStatus === "pass" ? "check-circle" : heroStatus === "checking" ? "refresh" : "warning"} />
+        <div>
+          <h2>{heroStatus === "pass" ? _("Protected") : heroStatus === "checking" ? _("Checking your system…") : _("Action recommended")}</h2>
+          <p>{heroStatus === "pass" ? _("Essential security checks are passing.") : heroStatus === "checking" ? _("Running the essential security checks.") : _("One or more essential checks need your attention. Review Essentials below.")}</p>
+        </div>
+      </div>}
       <section className="audit-category" aria-labelledby="deep-scans-heading">
         <header className="section-header"><div><h2 id="deep-scans-heading">{_("Deep scans")}</h2><p>{_(
           // Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
@@ -281,31 +341,50 @@ export default function Audit(): JSX.Element {
           <button className="button primary" disabled={running || deepRunning !== null} onClick={() => void runAllDeep()} type="button">{deepRunning === "all" ? _("Running all security scans…") : _("Run all security scans")}</button>
         </div>
       </section>
-      {deepSections.map((section) => <SectionView authorizationRunning={authorizationRunning} key={section.category} onAuthorize={authorizePortmaster} onLaunch={launch} section={section} />)}
+      {deepSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onLaunch={launch} section={section} />)}
 
       {(sections.length > 0 || running) && <div className="status-banner audit-overview" role="status"><span className="audit-overview-result"><Icon name={statusIcon("fail")} /><strong>{ngettext("{count} issue", "{count} issues", summary.fail, { count: summary.fail })}</strong></span><span className="audit-overview-metrics"><span role="img" aria-label={`${_("Warning")}: ${summary.warning}`} className="audit-metric warning" title={_("Warning")}><Icon name={statusIcon("warning")} /><span>{summary.warning}</span></span><span role="img" aria-label={`${_("Pass")}: ${summary.pass}`} className="audit-metric success" title={_("Pass")}><Icon name={statusIcon("pass")} /><span>{summary.pass}</span></span><span role="img" aria-label={`${_("unavailable or skipped")}: ${summary.unknown}`} className="audit-metric" title={_("unavailable or skipped")}><Icon name={statusIcon("unknown")} /><span>{summary.unknown}</span></span></span></div>}
 
       {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
-      {tierSections.map((section) => <SectionView authorizationRunning={authorizationRunning} key={section.category} onAuthorize={authorizePortmaster} onLaunch={launch} section={section} />)}
+      {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
+        <header className="section-header"><div><h2 id="audit-essentials-heading">{_("Essentials")}</h2><p>{_("These checks drive the Protected status above. Acknowledged checks are no longer counted.")}</p></div></header>
+        <div className="grouped-list audit-list" role="list">
+          {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onLaunch={launch} />)}
+        </div>
+      </section>}
+      {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">
+        <summary>{_("Acknowledged")}</summary>
+        <p className="notice">{_("These checks were reviewed and acknowledged. They no longer count toward the Protected status above.")}</p>
+        <div className="grouped-list audit-list" role="list">
+          {acknowledged.map((check, index) => <article className="group-row audit-row" key={`acknowledged-${check.id ?? index}-${index}`} role="listitem">
+            <span className="row-copy"><span className="row-title">{check.name}</span><span className="row-description">{check.detail}</span></span>
+            <AuditStatusIndicator status={check.status} />
+            <button className="button" disabled={!check.id || acknowledgingIds.has(check.id)} onClick={() => void revokeCheck(check)} type="button">{acknowledgingIds.has(check.id ?? "") ? _("Revoking…") : _("Revoke")}</button>
+          </article>)}
+        </div>
+      </details>}
+      {tierSections
+        .map((section) => ({ ...section, checks: visibleOptionalChecks(section), overall_status: overallOf(section.checks) }))
+        .filter((section) => section.checks.length > 0 && !isFullyAcknowledged({ ...section, checks: section.checks }))
+        .filter((section) => !hideMissingOptional || section.checks.some((check) => check.status !== "unknown" && check.status !== "skipped"))
+        .map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onLaunch={launch} section={section} />)}
 
     </main>
   );
 }
 
 function countSummary(sections: AuditSection[]): Record<"pass" | "warning" | "fail" | "unknown", number> {
-  const summary = { pass: 0, warning: 0, fail: 0, unknown: 0 };
-  for (const section of sections) {
-    for (const check of section.checks) {
-      if (check.status === "pass") summary.pass += 1;
-      else if (check.status === "warning") summary.warning += 1;
-      else if (check.status === "fail") summary.fail += 1;
-      else if (check.status !== "checking") summary.unknown += 1;
-    }
-  }
-  return summary;
+  return countOutstanding(sections);
 }
 
-function SectionView({ section, onLaunch, onAuthorize, authorizationRunning }: { section: AuditSection; onLaunch: (command: string) => Promise<void>; onAuthorize: () => Promise<void>; authorizationRunning: boolean }): JSX.Element {
+function SectionView({ section, onLaunch, onAuthorize, authorizationRunning, acknowledgingIds, onAcknowledge }: {
+  section: AuditSection;
+  onLaunch: (command: string) => Promise<void>;
+  onAuthorize: () => Promise<void>;
+  authorizationRunning: boolean;
+  acknowledgingIds: Set<string>;
+  onAcknowledge: (check: AuditCheck) => Promise<void>;
+}): JSX.Element {
   const label = section.category === "portmaster" && section.overall_status === "skipped"
     ? _(
       // Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
@@ -321,12 +400,19 @@ function SectionView({ section, onLaunch, onAuthorize, authorizationRunning }: {
   return <section className="audit-category" aria-labelledby={headingId}>
     <header className="section-header"><div><h2 id={headingId}>{label}</h2></div><AuditStatusIndicator status={section.overall_status} /></header>
     <div className="grouped-list audit-list" role="list">
-      {section.checks.length > 0 ? section.checks.map((check, index) => <CheckView authorizationRunning={authorizationRunning} check={check} key={`${check.name}-${index}`} onAuthorize={onAuthorize} onLaunch={onLaunch} />) : <div className="group-row muted" role="listitem">{_("No audit details were returned.")}</div>}
+      {section.checks.length > 0 ? section.checks.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} check={check} key={`${check.name}-${index}`} onAcknowledge={onAcknowledge} onAuthorize={onAuthorize} onLaunch={onLaunch} />) : <div className="group-row muted" role="listitem">{_("No audit details were returned.")}</div>}
     </div>
   </section>;
 }
 
-function CheckView({ check, onLaunch, onAuthorize, authorizationRunning }: { check: AuditCheck; onLaunch: (command: string) => Promise<void>; onAuthorize: () => Promise<void>; authorizationRunning: boolean }): JSX.Element {
+function CheckView({ check, onLaunch, onAuthorize, authorizationRunning, acknowledgingIds, onAcknowledge }: {
+  check: AuditCheck;
+  onLaunch: (command: string) => Promise<void>;
+  onAuthorize: () => Promise<void>;
+  authorizationRunning: boolean;
+  acknowledgingIds: Set<string>;
+  onAcknowledge: (check: AuditCheck) => Promise<void>;
+}): JSX.Element {
   const [actionRunning, setActionRunning] = useState(false);
   const launchChecked = async (command: string): Promise<void> => {
     if (actionRunning) return;
@@ -353,12 +439,12 @@ function CheckView({ check, onLaunch, onAuthorize, authorizationRunning }: { che
     }
   };
 
-  const hasDetails = Boolean((check.recommendation && check.status !== "pass") || check.install_command || check.launch_command || check.info_url);
+  const hasDetails = Boolean((check.recommendation && check.status !== "pass") || check.install_command || check.launch_command || check.info_url || (check.id && check.fingerprint && !check.acknowledged && check.status === "warning"));
   const overview = <><span className="row-copy"><span className="row-title">{check.name}</span><span className="row-description">{check.detail}</span></span><AuditStatusIndicator status={check.status} /></>;
   const details = <div className="audit-details">
     {check.recommendation && check.status !== "pass" && <p className="notice warning">{check.recommendation}</p>}
     {check.install_command && <div className="row"><code className="monospace path-value">{check.install_command}</code><button className="button" onClick={() => void copy()} type="button"><Icon name="copy" />{_("Copy")}</button></div>}
-    {(check.launch_command || check.info_url) && <div className="actions">{check.launch_command === "__portmaster_authorize__" && <button className="button primary" disabled={authorizationRunning} onClick={() => void onAuthorize()} type="button">{authorizationRunning ? _("Authorizing…") : check.launch_label || _("Authorize")}</button>}{check.launch_command && check.launch_command !== "__portmaster_authorize__" && <button className="button" disabled={actionRunning} onClick={() => void launchChecked(check.launch_command!)} type="button">{check.launch_label || _("Open")}</button>}{check.info_url && <button className="button audit-external-link" disabled={actionRunning} aria-label={_("Learn more (opens in browser)")} onClick={() => void learnChecked()} title={_("Open in browser")} type="button"><Icon name="external-link" />{_("Learn more")}</button>}</div>}
+    {(check.launch_command || check.info_url) && <div className="actions">{check.launch_command === "__portmaster_authorize__" && <button className="button primary" disabled={authorizationRunning} onClick={() => void onAuthorize()} type="button">{authorizationRunning ? _("Authorizing…") : check.launch_label || _("Authorize")}</button>}{check.launch_command && check.launch_command !== "__portmaster_authorize__" && <button className="button" disabled={actionRunning} onClick={() => void launchChecked(check.launch_command!)} type="button">{check.launch_label || _("Open")}</button>}{check.info_url && <button className="button audit-external-link" disabled={actionRunning} aria-label={_("Learn more (opens in browser)")} onClick={() => void learnChecked()} title={_("Open in browser")} type="button"><Icon name="external-link" />{_("Learn more")}</button>}{check.id && check.fingerprint && !check.acknowledged && check.status === "warning" && <button className="button" disabled={actionRunning || acknowledgingIds.has(check.id)} onClick={() => void onAcknowledge(check)} type="button">{acknowledgingIds.has(check.id) ? _("Acknowledging…") : _("Acknowledge")}</button>}</div>}
   </div>;
   if (!hasDetails) return <article className="group-row audit-row" role="listitem">{overview}</article>;
   return <details className="group-row audit-row" open={check.status !== "pass" && check.status !== "checking"} role="listitem"><summary className="audit-summary">{overview}<Icon className="audit-disclosure-icon" name="chevron-down" /></summary>{details}</details>;

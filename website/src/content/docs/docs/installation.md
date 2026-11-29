@@ -1,6 +1,9 @@
 ---
 title: Installation and testing
 description: Current development-build status and how to run Linux Defender on CachyOS or Arch Linux.
+badge:
+  text: Development snapshot
+  variant: caution
 ---
 
 ## Release status

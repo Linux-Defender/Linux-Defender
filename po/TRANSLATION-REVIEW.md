@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1580 translated messages. | 88 |
-| en | 1580 translated messages. | baseline |
-| es | 1580 translated messages. | 89 |
-| fr | 1580 translated messages. | 89 |
-| hu | 1580 translated messages. | 89 |
-| it | 1580 translated messages. | 89 |
-| nb | 1580 translated messages. | 89 |
-| pt_BR | 1580 translated messages. | 89 |
-| vi | 1580 translated messages. | 96 |
-| zh_CN | 1580 translated messages. | 89 |
+| de | 1600 translated messages. | 93 |
+| en | 1600 translated messages. | baseline |
+| es | 1600 translated messages. | 94 |
+| fr | 1600 translated messages. | 94 |
+| hu | 1600 translated messages. | 94 |
+| it | 1600 translated messages. | 94 |
+| nb | 1600 translated messages. | 94 |
+| pt_BR | 1600 translated messages. | 94 |
+| vi | 1600 translated messages. | 101 |
+| zh_CN | 1600 translated messages. | 94 |
 
 ## de
 
@@ -43,6 +43,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -61,9 +62,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 48 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 53 more
 
 ## es
 
@@ -87,6 +87,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -105,9 +106,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## fr
 
@@ -131,6 +131,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -149,9 +150,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## hu
 
@@ -175,6 +175,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -193,9 +194,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## it
 
@@ -219,6 +219,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -237,9 +238,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## nb
 
@@ -263,6 +263,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -281,9 +282,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## pt_BR
 
@@ -307,6 +307,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -325,9 +326,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## vi
 
@@ -357,6 +357,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -370,8 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 56 more
+- … 61 more
 
 ## zh_CN
 
@@ -395,6 +395,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
+- `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
@@ -413,9 +414,8 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No URL inspection service returned a result.`
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
-- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
-- `Only HTTPS addresses may be opened externally`
-- … 49 more
+- `One or more essential checks need your attention. Review Essentials below.`
+- … 54 more
 
 ## Review procedure
 

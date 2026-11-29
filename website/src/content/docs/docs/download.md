@@ -1,6 +1,9 @@
 ---
 title: Get Linux Defender
 description: One starting point for every Linux desktop — one product, six formats, no feature fragmentation.
+badge:
+  text: Development snapshot
+  variant: caution
 ---
 
 Linux Defender is **one product**. DEB, RPM, AppImage, Flatpak, Snap, and AUR share one version, application id and host-ClamAV boundary; the full app packages (DEB, AppImage, Flatpak, Snap, AUR) ship the same file-manager actions, while the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. There is no reduced "universal" build and no format with extra features.

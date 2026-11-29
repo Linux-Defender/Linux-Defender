@@ -1,0 +1,109 @@
+# UI surface inventory (do-not-lose catalog)
+
+This is the authoritative "every fiber" catalog of the Linux Defender desktop app and
+website. Before any large UI rework or upstream-inspired rehaul, read this file and
+verify every item below still exists and works. It complements the generated
+[documentation map](DOC-MAP.md) and the visual identity rules in [DESIGN.md](DESIGN.md).
+
+The product is a fork/revival with its own identity. Upstream ClamUI and ClamTk are
+sources of behavior and inspiration, not replacements. Preserve Linux Defender's
+Guardian identity, descriptive labels, quick actions, privacy disclosures and
+accessibility work while adopting safe upstream ideas additively.
+
+## Desktop shell and navigation
+
+- App shell grid, Preferences shell without sidebar: `desktop/src/App.tsx`,
+  `desktop/src/styles.css` (`.app-shell`, `.preferences-shell`).
+- Header actions: Scan File or Folder split menu, Scan System (Quick Scan), application
+  menu (Preferences / About / Quit): `App.tsx` header section.
+- Sidebar page list (overview, scan, database, logs, components, quarantine,
+  statistics, audit, network) plus a sidebar footer for Results, Profiles and
+  Preferences (also reachable from the application menu): `App.tsx`, `desktop/src/pageId.ts`.
+- Keyboard navigation: Ctrl+0..8, Ctrl+S/U/,/Q, Arrow/Home/End in menus and tablists,
+  Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`.
+- Custom events that must survive rewrites: `linux-defender-event`,
+  `linux-defender-navigate`, `-page-selected`, `-notify`, `-scan-state`, `-scan-result`,
+  `-vt-result`, `-profiles-updated`, `-quick-scan`, `-notification-activated`.
+- Modal/dialog family: `desktop/src/Modal.tsx` (native `<dialog>`, focus trap, Escape,
+  focus return, `busy`), About, helper-trust-error, configuration-recovery,
+  fullscreen-log, scan-close and helper onboarding dialogs.
+- Skip link, polite/assertive toasts, activity banner, startup error boundary:
+  `App.tsx`, `desktop/src/main.tsx`, `desktop/src/UiErrorBoundary.tsx`.
+
+## Desktop pages
+
+- **Overview** (`pages/Overview.tsx`): protection hero, metric cards, protection checks,
+  and the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
+  Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
+- **Scan** (`pages/Scan.tsx`): Files/Website tabs, profile select, drag-and-drop targets,
+  progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
+- **Database** (`pages/Database.tsx`): host FreshClam/service status, official base
+  databases, custom signature providers, normal/force/cancel update and terminal log.
+- **Logs** (`pages/Logs.tsx`): Historical/ClamAV Daemon tabs, CSV/JSON/text export,
+  clear-all, live daemon refresh, fullscreen log viewport.
+- **Components** (`pages/Components.tsx`): host-tool status and copy-only per-distro
+  install commands (never auto-installed).
+- **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
+  clear-old confirmation, restore/delete confirmation, focus-to-banner.
+- **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards, CSS trend
+  chart, Quick Scan/View Logs actions.
+- **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
+  rkhunter), issue/warning/pass summary, authorize/launch/GitHub actions.
+- **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
+  per-IP VirusTotal report disclosure confirmation.
+- **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/
+  export/delete/import/restore-defaults.
+- **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
+  actions, copy/export, fullscreen log, verdict/status badges.
+- **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
+  `ConfigPreferences.tsx`): 12 categories; deep-link `args.section`; optimistic per-key
+  settings autosave with rollback; staged config validation, on-access loop prevention,
+  manual configuration recovery, durable path tracking and explicit Save & Apply.
+
+## Shared UI components and visual language
+
+- `Icon.tsx` (30 inline SVG icons), `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
+  `ConfigurationRecovery.tsx`, `HelperTrustErrorDialog.tsx`, `UiErrorBoundary.tsx`.
+- Design tokens in `desktop/src/styles.css`: Guardian green accent/success, focus ring
+  fixed to a high-contrast color, surface/group/control tokens, dark theme overrides,
+  responsive breakpoints, reduced-motion.
+- Patterns: grouped-list/row/card system, status badges, notices, segmented controls,
+  tablists, switches, progress bars, terminal-style log, skeleton/empty states,
+  `.quick-actions`, `.trend-chart`, `.overview-hero`, sticky Preferences subnav.
+- All user-facing strings are gettext IDs in `po/` with translator notes for protected
+  literals; 10 active locales in `po/LINGUAS`. Reuse IDs, do not rename them casually.
+
+## Unique features that must not be dropped in a merge
+
+- Combined both-services Website URL inspection (urlscan + VirusTotal) with one
+  confirmation, conservative verdict, per-service errors and two-way key-page deep links.
+- System security audit with read-only checks and optional privileged deep scans.
+- Network Connections view with explicit IP-report disclosure.
+- Bounded VirusTotal file/folder scans with progress, cancellation and manual upload path.
+- Privileged-helper lifecycle: onboarding, trust errors, config recovery, protocol v4.
+- Device auto-scan, Flatpak file-manager integration, live daemon logs, EICAR self-test,
+  profile import/export, quarantine integrity rescan, system accent color, tray actions.
+
+## Website
+
+- Landing page and components: `website/src/pages/index.astro`, `Nav.astro`, `Hero.astro`,
+  `ProductPreview.astro`, `TerminalDemo.astro`, `ValuePillars.astro`, `FeatureRow.astro`,
+  `WhyLinuxAV.astro`, `InstallTabs.astro`, `Footer.astro`, `ThemeToggle.astro`.
+- Theme/SEO: `Base.astro` (canonical/OG/Twitter/JSON-LD and theme bootstrap),
+  `website/src/styles/global.css` (Guardian tokens), `starlight.css` (dark/light docs),
+  `astro.config.mjs` sidebar groups and ToC range.
+- Docs tree under `website/src/content/docs/docs/`: getting started, installation,
+  download, guides, reference, contributing and troubleshooting.
+- Search via PageFind, sitemap/robots, reviewed screenshots pinned in
+  `scripts/screenshot-manifest.json` and guarded by `check-screenshot-branding.py`.
+- Site-specific identity: `/Linux-Defender` base path, GitHub Pages deployment, own
+  signing guide, no custom domain or upstream branding.
+
+## Cross-cutting invariants for any rehaul
+
+- One request path from frontend to native runtime; Rust validates every IPC argument.
+- Host ClamAV/FreshClam only; no bundled engine or signature database in any format.
+- Compatibility identifiers (`clamui-apply-preferences`, `~/.config/clamui`, `clamui.log*`,
+  cron markers, Nautilus fallbacks) stay accepted with dedicated tests.
+- Adding/removing a page, nav ID, component, shortcut, token or message requires updating
+  all consuming layers, cross-layer/support-parity contracts and `check-all.sh` gates.

@@ -24,7 +24,7 @@ Written so a successor can continue without loss.
 
 Older scanner-concurrency and Flush deferrals are detailed below; newer items
 are recorded with reasons in the ledger and parity review, not forgotten:
-urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
+settings auto-save, daemon thread pool, urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
 package `Replaces`/`Conflicts`, staging TOCTOU, CSP inline-style exceptions,
 ClamUI #375 (an unimplemented UX request), and several performance items. See
 `docs/revival/CHAT-AND-PROJECT-AUDIT.md` (rows 94, 95, 104, 114, 116) and

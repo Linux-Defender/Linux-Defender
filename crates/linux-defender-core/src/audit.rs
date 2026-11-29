@@ -1878,7 +1878,8 @@ fn launch(ctx: &Context, command: &str) -> AppResult<bool> {
 pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
     match action {
         "run" => serde_json::to_value(run_tier1(ctx)).map_err(|error| error.to_string()),
-        "acknowledge" | "revoke" => acknowledgements::dispatch(ctx, action, &args),
+        "acknowledge" => acknowledgements::dispatch(ctx, action, &args),
+        "revoke" => acknowledgements::dispatch(ctx, action, &args),
         "ufw_status" => firewall::request_ufw_status(ctx),
         "deep" => {
             let tool = args.get("tool").and_then(Value::as_str).ok_or_else(|| {

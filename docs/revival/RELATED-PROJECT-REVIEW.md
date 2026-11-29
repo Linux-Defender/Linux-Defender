@@ -515,6 +515,8 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   cosmetics are release-owned. Pin advanced to `ce8e20c48e1c`.
 - [clamui#390](https://github.com/linx-systems/clamui/pull/390) is an **open docs-only PR** (install links point at upstream v0.6.1). No behavior to port; Linux Defender publishes its own install guide and does not track upstream release links. Disposition: no action.
 
+- [clamui#392](https://github.com/linx-systems/clamui/pull/392) is a **release-branch bookkeeping merge** (merged 2026-11-28 into `release`, not `master`) whose tree is identical to v0.6.1 / `ce8e20c`. Disposition: no code to port; recorded for completeness.
+
 - [clamui#391](https://github.com/linx-systems/clamui/pull/391) adds `cfg(feature="fuzzing")` harness hooks and a fuzz workspace with no production behavior or reported crashes. Disposition: **no action**.
 - [clamui#379](https://github.com/linx-systems/clamui/issues/379) (three
   regressions): **dispositioned**. (1) `minimize_to_tray` is a retained
@@ -522,6 +524,32 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   and the configuration guide now says so. (2) A leading CLI subcommand token
   that is also an existing path now launches the GUI on the primary binary.
   (3) Host-command environment cleanup has an explicit regression test.
+
+## v0.6.1 UI adoptions (2026-11-29)
+
+ClamUI `master` and tag `v0.6.1` both resolve to our reviewed pin `ce8e20c`; no new
+merged code exists. The following v0.6.1 behaviors were adopted additively rather than
+replacing Linux Defender's own UI:
+
+- **Audit acknowledgement and essentials view** (#329, #322): the core already shipped
+  fingerprint acknowledgements and essential flags; the desktop now exposes
+  Acknowledge/Revoke, the Protected / Action recommended hero, an Essentials group,
+  a collapsible Acknowledged list and a hide-missing-optional toggle. Our deep scans,
+  issue counters and descriptive wording remain.
+- **Sidebar footer destinations** (#351): Results, Profiles and Preferences are now
+  one click away in the sidebar as well as the application menu.
+- **Path-list ordering** (#346): string and custom-URL lists now have per-item
+  up/down controls using the existing `moveEntry` helper.
+- **Website issue reporting** (#383): Report issue links on the landing header and in
+  the Starlight docs header, using Linux Defender's own issue tracker.
+- **Landing trust block and footer** (#351/#325 inspiration): accurate Engine/Runtime/
+  License facts, Download and Overview footer links, and Development status badges on
+  four key docs pages.
+
+Not adopted: settings auto-save without Save & Apply (our explicit review step is a
+safety contract), daemon `--multiscan`/thread pool (recorded deferral), and upstream
+skill removal, custom domain, release links or branding. The new Dashboard components
+remain superseded by our richer Overview plus dedicated Scan and Results pages.
 
 ## Packaging reproducibility residual (2026-11-28)
 

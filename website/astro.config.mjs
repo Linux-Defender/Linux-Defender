@@ -82,6 +82,9 @@ export default defineConfig({
           href: "https://github.com/Linux-Defender/Linux-Defender",
         },
       ],
+      components: {
+        SocialIcons: "./src/components/StarlightSocialIcons.astro",
+      },
       sidebar: [
         {
           label: "Start here",

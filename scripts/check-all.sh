@@ -180,10 +180,16 @@ for doc_id in re.findall(r'"(docs(?:/[^"]*)?)"', cfg):
 PY
 python3 - <<'PY' || fail "unused website component"
 from pathlib import Path
-src = "\n".join(p.read_text() for p in Path("website/src").rglob("*.astro"))
+sources = [p.read_text() for p in Path("website/src").rglob("*.astro")]
+# Component overrides can be wired from Astro's config (e.g. Starlight's
+# SocialIcons), not only imported by another .astro file.
+config = Path("website/astro.config.mjs")
+if config.exists():
+    sources.append(config.read_text())
+src = "\n".join(sources)
 for comp in sorted(Path("website/src/components").glob("*.astro")):
     name = comp.stem
-    if not any(name in line and "import" in line for line in src.splitlines()):
+    if not any(name in line and ("import" in line or "components/" in line) for line in src.splitlines()):
         raise SystemExit(f"unused website component: {name}")
 PY
 

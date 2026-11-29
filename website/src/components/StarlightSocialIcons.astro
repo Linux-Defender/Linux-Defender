@@ -1,0 +1,30 @@
+---
+// Starlight component override: keep the configured social icons and add a
+// direct, clearly labelled issue-report link to our own repository.
+import DefaultSocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+---
+
+<DefaultSocialIcons />
+<a
+  href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose"
+  rel="noopener"
+  class="report-issue"
+  aria-label="Report an issue on GitHub"
+>
+  Report issue
+</a>
+
+<style>
+  .report-issue {
+    color: var(--sl-color-text-accent);
+    font-size: 0.8rem;
+    padding: 0.35em 0.6em;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    white-space: nowrap;
+  }
+  .report-issue:hover {
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-text-accent);
+  }
+</style>

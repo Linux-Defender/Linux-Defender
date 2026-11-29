@@ -1,6 +1,9 @@
 ---
 title: Getting started
 description: Update ClamAV, run a first scan, and handle its result.
+badge:
+  text: Development snapshot
+  variant: caution
 ---
 
 ## 1. Launch the development build

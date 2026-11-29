@@ -1044,6 +1044,20 @@ export default function App(): ReactNode {
               </button>
             ))}
           </nav>
+          <nav className="sidebar-footer navigation" aria-label={_("More views")}>
+            {(["results", "profiles", "preferences"] as const).map((id) => (
+              <button
+                className="navigation-item"
+                key={id}
+                type="button"
+                aria-current={activePage === id ? "page" : undefined}
+                onClick={() => selectPage(id)}
+              >
+                <Icon name={id === "results" ? "audit" : id === "profiles" ? "folder" : "settings"} />
+                <span className="navigation-label">{pageLabel(id)}</span>
+              </button>
+            ))}
+          </nav>
         </aside>
       ) : null}
       <ConfigurationRecoveryProvider actions={configurationRecoveryActions}>

@@ -27,11 +27,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <a href={`${base}/docs/download/`} class="btn-primary">Get Linux Defender</a>
         <a href="https://github.com/Linux-Defender/Linux-Defender" rel="noopener" class="btn-ghost">Open the repository</a>
       </div>
-      <div class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-xs font-mono text-white/50">
-        <span><b class="text-white/80">Local engine</b> · ClamAV</span>
-        <span><b class="text-white/80">Local rules</b> · YARA</span>
-        <span><b class="text-white/80">Online checks</b> · optional</span>
-      </div>
+      <dl class="mt-8 grid gap-x-5 gap-y-1 text-xs font-mono text-white/50 sm:grid-cols-3">
+        <div><dt class="inline text-white/80">Engine</dt><dd class="inline"> · host ClamAV, never bundled</dd></div>
+        <div><dt class="inline text-white/80">Runtime</dt><dd class="inline"> · GTK 3 + WebKitGTK 4.1</dd></div>
+        <div><dt class="inline text-white/80">License</dt><dd class="inline"> · MIT</dd></div>
+      </dl>
+      <p class="mt-3 text-xs text-white/50">
+        <a class="text-guard-sage hover:text-white" href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose" rel="noopener">Report an issue</a> or read the
+        <a class="text-guard-sage hover:text-white" href={`${base}/docs/`}>documentation</a>.
+      </p>
     </div>
     <div class="animate-fade-up [animation-delay:120ms]">
       <ProductPreview />

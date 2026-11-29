@@ -33,6 +33,7 @@
   --error-bg: #fceff0;
   --error-line: #e7aeb4;
   --ok-bg: #e7f4eb;
+  --warning-bg: #fff4d6;
   --ok-line: #8cc7a2;
   --sidebar-width: 212px;
   --header-height: 48px;
@@ -523,6 +524,38 @@ p.helper-install-error {
   background: var(--notice-bg);
   color: var(--fg);
 }
+
+.label-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.audit-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.audit-hero > .ui-icon { inline-size: 30px; block-size: 30px; flex-shrink: 0; }
+.audit-hero h2 { margin: 0 0 2px; font-size: 1.05rem; }
+.audit-hero p { margin: 0; color: var(--muted); }
+.audit-hero.protected { border-color: var(--success); background: var(--ok-bg); }
+.audit-hero.protected > .ui-icon { color: var(--success); }
+.audit-hero.attention { border-color: var(--warning); background: var(--warning-bg); }
+.audit-hero.attention > .ui-icon { color: var(--warning); }
+.audit-hero.checking > .ui-icon { color: var(--muted); }
+
+.audit-essentials { margin-bottom: 16px; }
+.audit-optional summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+.audit-optional .group-row { flex-wrap: wrap; }
 
 .audit-overview {
   align-items: center;
@@ -2383,6 +2416,7 @@ dialog.modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
     --error-bg: #231216;
     --error-line: #6d3038;
     --ok-bg: #0f2018;
+    --warning-bg: #2a2010;
     --ok-line: #2f6b45;
     --shadow-pop: 0 18px 44px -18px rgb(0 0 0 / 72%);
   }
