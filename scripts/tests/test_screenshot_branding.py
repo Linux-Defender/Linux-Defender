@@ -54,6 +54,19 @@ class ScreenshotBrandingTests(unittest.TestCase):
         self.assertTrue(any("not in the reviewed" in f for f in guard.check(root)))
 
 
+    def test_duplicate_ui_digest_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "screenshots/audit_view.png").write_bytes(
+            (root / "screenshots/main_view.png").read_bytes()
+        )
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/audit_view.png"] = guard.digest(
+            root / "screenshots/audit_view.png"
+        )
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        failures = guard.check(root)
+        self.assertTrue(any("byte-identical" in f for f in failures))
+
     def test_stale_appstream_pin_fails_closed(self) -> None:
         import subprocess
         root = self.fixture()

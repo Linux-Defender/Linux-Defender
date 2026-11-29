@@ -50,6 +50,21 @@ def check(root: Path = ROOT) -> list[str]:
         if not (root / rel).exists():
             failures.append(f"manifest lists missing screenshot {rel}")
 
+    # Captions in AppStream are per-image. Two UI screenshots being
+    # byte-identical means one of them shows the wrong page, even if both are
+    # correctly branded and pinned (a mislabeled Statistics capture shipped).
+    ui_digests: dict[str, list[str]] = {}
+    for path in images:
+        if path.name in ("social-preview.png", "Linux-Defender-Social-Preview-1280x640.png"):
+            continue  # intentional duplicate social card
+        ui_digests.setdefault(digest(path), []).append(path.name)
+    for names in ui_digests.values():
+        if len(names) > 1:
+            failures.append(
+                f"UI screenshots are byte-identical: {', '.join(names)}; "
+                "at least one caption is wrong"
+            )
+
     if shutil.which("tesseract"):
         for path in images:
             try:
