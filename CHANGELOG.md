@@ -2,9 +2,14 @@
 
 ## [Unreleased]
 
+### Legacy data migration and runtime (2026-11-29)
+
+- Startup no longer fails once all five historical `clamui.migrated*` aside names are occupied. The aside search is now unbounded, and a failed aside rename only logs a warning because the legacy contents have already been merged into the current tree. Added a regression test for a recreated legacy tree after five migrations.
+- Corrected the close/quit description below: the final fix makes `app_close` async with off-thread settings I/O and queues window hide/exit on the main loop after the IPC promise resolves.
+
 ### Runtime, Preferences and UI parity (2026-11-29)
 
-- Fixed close/quit hangs: `app_close` stays on the main thread, the close handler allows Tauri's own exit, and dialogs use an inert-background overlay instead of a native modal loop.
+- Fixed close/quit hangs: the close handler allows Tauri's own exit, dialogs use an inert-background overlay instead of a native modal loop, and `app_close` returns before the window is hidden or the process exits.
 - Preferences mirrors ClamUI behavior additively: wrapped pill tabs, non-privileged auto-save on section exit, one batched privileged Save & Apply, drag/button reorder, and provider external-link indicators.
 - Audit gained a protected/action overview, acknowledge/revoke, Open Ports detail and hide-optional; Statistics and Overview gained latest-scan cards; the website publishes reviewed captures and report-issue links.
 

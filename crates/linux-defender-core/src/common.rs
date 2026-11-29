@@ -131,13 +131,18 @@ fn migrate_legacy_directory(legacy: &Path, current: &Path) -> AppResult<()> {
 fn merge_legacy_directory_into_current(legacy: &Path, current: &Path) -> AppResult<()> {
     merge_legacy_entries(legacy, current)?;
     let aside = unique_legacy_aside_path(legacy)?;
-    fs::rename(legacy, &aside).map_err(|error| {
-        format!(
-            "Could not move legacy data directory {} after merging into {}: {error}",
+    if let Err(error) = fs::rename(legacy, &aside) {
+        // The legacy data has already been copied into the current tree, so
+        // leaving the original in place is safe: the merge is idempotent and
+        // current entries always win. Housekeeping must never block startup.
+        log::warn!(
+            "Merged legacy data directory {} into {} but could not move it aside to {}: {error}",
             legacy.display(),
-            current.display()
-        )
-    })?;
+            current.display(),
+            aside.display()
+        );
+        return Ok(());
+    }
     log::info!(
         "Merged legacy data directory {} into {}; moved aside to {}",
         legacy.display(),
@@ -194,7 +199,9 @@ fn merge_legacy_entries(legacy: &Path, current: &Path) -> AppResult<()> {
 }
 
 /// Returns the first free path to move the legacy directory to (`<name>.migrated`,
-/// then `<name>.migrated-1`, and so on).
+/// then `<name>.migrated-1`, `-2`, and so on). The search is deliberately
+/// unbounded: every launch that finds a recreated legacy tree must be able to
+/// move it aside, no matter how many earlier migrations already happened.
 fn unique_legacy_aside_path(legacy: &Path) -> AppResult<PathBuf> {
     let name = legacy.file_name().and_then(|name| name.to_str());
     let Some(name) = name else {
@@ -203,14 +210,11 @@ fn unique_legacy_aside_path(legacy: &Path) -> AppResult<PathBuf> {
             legacy.display()
         ));
     };
-    for suffix in [
-        "migrated",
-        "migrated-1",
-        "migrated-2",
-        "migrated-3",
-        "migrated-4",
-    ] {
-        let candidate = legacy.with_file_name(format!("{name}.{suffix}"));
+    let mut candidate = legacy.with_file_name(format!("{name}.migrated"));
+    for index in 0..u32::MAX {
+        if index > 0 {
+            candidate = legacy.with_file_name(format!("{name}.migrated-{index}"));
+        }
         match fs::symlink_metadata(&candidate) {
             Ok(_) => continue,
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(candidate),
@@ -222,6 +226,7 @@ fn unique_legacy_aside_path(legacy: &Path) -> AppResult<PathBuf> {
             }
         }
     }
+    // Practically unreachable; kept as a fail-closed guard.
     Err(format!(
         "Could not find a free aside path for legacy data directory {}",
         legacy.display()
@@ -870,6 +875,45 @@ mod tests {
         assert!(!legacy.exists());
         assert_eq!(fs::read(aside.join("settings.json")).unwrap(), b"old");
         assert_eq!(fs::read(aside.join("extra.json")).unwrap(), b"extra");
+    }
+
+    #[test]
+    fn legacy_data_collision_migrates_past_the_old_five_aside_path_limit() {
+        // A recreated legacy tree (for example after running an older build)
+        // must not block startup once the five historical aside names are used.
+        let temporary = tempfile::tempdir().expect("temp dir");
+        let legacy = temporary.path().join("clamui");
+        let current = temporary.path().join("linux-defender");
+        fs::create_dir(&legacy).expect("legacy dir");
+        fs::create_dir(&current).expect("current dir");
+        fs::write(legacy.join("settings.json"), b"old").expect("legacy settings");
+        fs::write(current.join("settings.json"), b"new").expect("current settings");
+        fs::write(legacy.join("extra.json"), b"extra").expect("legacy extra");
+        for suffix in [
+            "migrated",
+            "migrated-1",
+            "migrated-2",
+            "migrated-3",
+            "migrated-4",
+        ] {
+            fs::create_dir(temporary.path().join(format!("clamui.{suffix}")))
+                .expect("occupied aside path");
+        }
+
+        migrate_legacy_directory(&legacy, &current).expect("migration");
+
+        assert_eq!(fs::read(current.join("extra.json")).unwrap(), b"extra");
+        assert!(!legacy.exists());
+        let aside = temporary.path().join("clamui.migrated-5");
+        assert_eq!(fs::read(aside.join("settings.json")).unwrap(), b"old");
+        assert_eq!(fs::read(aside.join("extra.json")).unwrap(), b"extra");
+
+        // A later recreated legacy tree keeps finding a fresh aside path.
+        fs::create_dir(&legacy).expect("recreated legacy dir");
+        fs::write(legacy.join("newer.json"), b"newer").expect("newer legacy file");
+        migrate_legacy_directory(&legacy, &current).expect("second migration");
+        assert_eq!(fs::read(current.join("newer.json")).unwrap(), b"newer");
+        assert!(temporary.path().join("clamui.migrated-6").exists());
     }
 
     #[test]
