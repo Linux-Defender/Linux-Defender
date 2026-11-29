@@ -48,7 +48,17 @@ jobs:
             libxdo-dev pkg-config gettext clamav clamav-freshclam
 
       - name: Refresh host ClamAV signatures for the fail-closed check
-        run: sudo freshclam
+        run: |
+          # The package install can leave a freshclam process holding the
+          # default log; retry with a CI-private log before failing closed.
+          for attempt in 1 2 3; do
+            if sudo freshclam --quiet --log=/tmp/freshclam-ci.log; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "freshclam could not refresh the signature database" >&2
+          exit 1
 
       - name: Install gettext (explicit, idempotent)
         # Defense in depth: build-deps already installs gettext, but the audit
