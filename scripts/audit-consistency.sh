@@ -23,7 +23,7 @@ step "Rust clippy (-D warnings)"
 cargo clippy --workspace --all-targets --locked -- -D warnings >/dev/null || fail "cargo clippy"
 
 step "Rust tests"
-cargo test --workspace --locked >/dev/null || fail "cargo test --workspace"
+cargo test --workspace --locked || fail "cargo test --workspace"
 
 step "Website check / build / built-site links"
 bun run --cwd website check >/dev/null || fail "website check"
