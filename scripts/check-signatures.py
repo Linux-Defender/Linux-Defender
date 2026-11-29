@@ -29,6 +29,9 @@ def main() -> int:
     try:
         version = run(["clamscan", "--version"])
     except FileNotFoundError:
+        if os.environ.get("LD_REQUIRE_HOST_CLAMAV") == "1":
+            print("FAIL: host ClamAV (clamscan) is required but not installed", file=sys.stderr)
+            return 1
         print("SKIP: host ClamAV (clamscan) is not installed")
         return 0
     except subprocess.TimeoutExpired:
