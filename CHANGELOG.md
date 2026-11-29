@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Upstream layout parity and fresh captures (2026-11-29)
+
+- Preferences now keeps the full navigation sidebar visible, with the brand in the sidebar and an always-visible **Save** button at the header right, matching ClamUI. All twelve Linux Defender categories and the batched flush behavior remain.
+- Regenerated the reviewed screenshot set from the current UI for the app, AppStream metadata and website.
+
 ### Preferences flush behavior (2026-11-29)
 
 - Adopted ClamUI's Preferences flush behavior additively: leaving Preferences or quitting while it is open now batches all pending privileged edits into one save, and the header Save & Apply button is always visible but disabled while clean. Direct non-privileged edits still save on section exit, and the explicit Save category remains.

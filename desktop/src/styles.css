@@ -235,7 +235,7 @@ small,
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   grid-template-rows: var(--header-height) minmax(0, 1fr);
   grid-template-areas:
-    "header header"
+    "sidebar header"
     "sidebar content";
   width: 100%;
   height: 100%;
@@ -271,9 +271,10 @@ small,
 }
 
 div.header-title {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
   min-width: 0;
   overflow: visible;
   white-space: normal;
@@ -288,6 +289,7 @@ div.header-title > h1 {
 }
 
 .header-title .back-button { flex: 0 0 auto; }
+.header-title .preferences-save-button { flex: 0 0 auto; margin-inline-start: auto; }
 
 .header-actions,
 .toolbar,
@@ -1843,9 +1845,8 @@ button.log-row:hover:not(:disabled),
 
 .result-threat-row { align-items: flex-start; }
 
-.preferences-shell .sidebar { display: none; }
-.preferences-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "content"; }
-.preferences-shell > .main-content { grid-column: 1; }
+/* ClamUI parity: the sidebar stays visible while Preferences is open. */
+.preferences-shell .header-title { flex: 1 1 auto; }
 
 .preferences-page {
   width: min(100%, 1124px);

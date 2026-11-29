@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 07:24-0500\n"
+"POT-Creation-Date: 2026-11-29 07:58-0500\n"
 "PO-Revision-Date: 2026-06-30 13:00+0200\n"
 "Last-Translator: Robin GUY <contact@robinguy.fr>\n"
 "Language-Team: French\n"
@@ -2767,10 +2767,6 @@ msgstr "L’état du helper privilégié a renvoyé une réponse non valide."
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:949
-msgid "Linux Defender"
-msgstr "Linux Defender"
-
 #: desktop/src/App.tsx:954
 msgid "Back"
 msgstr "Retour"
@@ -2780,10 +2776,9 @@ msgstr "Retour"
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: desktop/src/App.tsx:962 desktop/src/pages/ConfigPreferences.tsx:1062
-#: desktop/src/pages/ConfigPreferences.tsx:1072
-msgid "Save & Apply"
-msgstr "Enregistrer et appliquer"
+#: desktop/src/App.tsx:962 desktop/src/pages/Preferences.tsx:32
+msgid "Save"
+msgstr "Enregistrer"
 
 #: desktop/src/App.tsx:985
 msgid "Scan File or Folder"
@@ -2817,76 +2812,80 @@ msgstr "Menu de l’application"
 msgid "About"
 msgstr "À propos"
 
-#: desktop/src/App.tsx:1066
+#: desktop/src/App.tsx:1065
 msgid "Main navigation"
 msgstr "Navigation principale"
 
-#: desktop/src/App.tsx:1067
+#: desktop/src/App.tsx:1066
+msgid "Linux Defender"
+msgstr "Linux Defender"
+
+#: desktop/src/App.tsx:1070
 msgid "Views"
 msgstr "Vues"
 
-#: desktop/src/App.tsx:1084
+#: desktop/src/App.tsx:1087
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1102 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1104 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Ignorer"
 
-#: desktop/src/App.tsx:1127
+#: desktop/src/App.tsx:1129
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1128
+#: desktop/src/App.tsx:1130
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1130
+#: desktop/src/App.tsx:1132
 msgid "Version"
 msgstr "Version"
 
-#: desktop/src/App.tsx:1131 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1133 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Langue"
 
-#: desktop/src/App.tsx:1132
+#: desktop/src/App.tsx:1134
 msgid "License"
 msgstr "Licence"
 
-#: desktop/src/App.tsx:1135
+#: desktop/src/App.tsx:1137
 msgid "Project website"
 msgstr "Site web du projet"
 
-#: desktop/src/App.tsx:1136 desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/App.tsx:1138 desktop/src/pages/ConfigPreferences.tsx:985
 msgid "Documentation"
 msgstr "Documentation"
 
-#: desktop/src/App.tsx:1137
+#: desktop/src/App.tsx:1139
 msgid "Issue tracker"
 msgstr "Suivi des problèmes"
 
-#: desktop/src/App.tsx:1139
+#: desktop/src/App.tsx:1141
 msgid "Could not load contributor credits: {error}"
 msgstr "Impossible de charger les crédits des contributeurs : {error}"
 
-#: desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1146
 msgid "Contributors"
 msgstr "Contributeurs"
 
-#: desktop/src/App.tsx:1153
+#: desktop/src/App.tsx:1155
 msgid "Translator credits"
 msgstr "Crédits de traduction"
 
-#: desktop/src/App.tsx:1156
+#: desktop/src/App.tsx:1158
 msgid "Loading contributor credits…"
 msgstr "Chargement des crédits des contributeurs…"
 
-#: desktop/src/App.tsx:1158
+#: desktop/src/App.tsx:1160
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1159
+#: desktop/src/App.tsx:1161
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2894,11 +2893,11 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1160 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1162 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Se souvenir de mon choix"
 
-#: desktop/src/App.tsx:1161 desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1163 desktop/src/App.tsx:1167
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1097
 #: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
@@ -2912,40 +2911,40 @@ msgstr "Se souvenir de mon choix"
 msgid "Cancel"
 msgstr "Annuler"
 
-#: desktop/src/App.tsx:1161 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1163 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Réduire dans la zone de notification"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1165
 msgid "Scan in Progress"
 msgstr "Analyse en cours"
 
-#: desktop/src/App.tsx:1164
+#: desktop/src/App.tsx:1166
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr ""
 "Une analyse est toujours en cours. Son annulation peut laisser des résultats "
 "partiels."
 
-#: desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1167
 msgid "Keep Scanning"
 msgstr "Continuer l'analyse"
 
-#: desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1167
 msgid "Cancel Scan and Close"
 msgstr "Annuler l'analyse et fermer"
 
-#: desktop/src/App.tsx:1165 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1167 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:102
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Fermer"
 
-#: desktop/src/App.tsx:1167
+#: desktop/src/App.tsx:1169
 msgid "Install Privileged Helper"
 msgstr "Installer le helper privilégié"
 
-#: desktop/src/App.tsx:1168
+#: desktop/src/App.tsx:1170
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2953,13 +2952,13 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1170 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1172 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr ""
 "L’installation de l’utilitaire requiert une autorisation de l’administrateur."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1173
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2967,27 +2966,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1176 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Installation du helper privilégié…"
 
-#: desktop/src/App.tsx:1178
+#: desktop/src/App.tsx:1180
 msgid "Not now"
 msgstr "Pas maintenant"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Installation…"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Réessayer"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Installer le helper"
 
-#: desktop/src/App.tsx:1178
+#: desktop/src/App.tsx:1180
 msgid "Open Preferences"
 msgstr "Ouvrir les préférences"
 
@@ -4390,6 +4389,11 @@ msgstr ""
 "Mettre automatiquement en quarantaine les menaces détectées lors des "
 "analyses planifiées."
 
+#: desktop/src/pages/ConfigPreferences.tsx:1062
+#: desktop/src/pages/ConfigPreferences.tsx:1072
+msgid "Save & Apply"
+msgstr "Enregistrer et appliquer"
+
 #: desktop/src/pages/ConfigPreferences.tsx:1063
 msgid "Apply Configuration"
 msgstr "Appliquer la configuration"
@@ -5376,10 +5380,6 @@ msgstr "urlscan.io"
 #: desktop/src/pages/Preferences.tsx:31
 msgid "Debug"
 msgstr "Débogage"
-
-#: desktop/src/pages/Preferences.tsx:32
-msgid "Save"
-msgstr "Enregistrer"
 
 #: desktop/src/pages/Preferences.tsx:106
 #: desktop/src/pages/SettingsPreferences.tsx:161

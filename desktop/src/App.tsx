@@ -946,7 +946,7 @@ export default function App(): ReactNode {
     <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
       <a className="skip-link" href="#main-content">{_("Skip to main content")}</a>
       <header className="headerbar">
-        {!preferencesOpen ? <div className="brand" aria-label={_("Linux Defender")}> <span className="brand-mark" aria-hidden="true"><Icon name="shield" /></span><span>Linux Defender</span></div> : null}
+        {!preferencesOpen ? <h1 className="header-title">{pageLabel(activePage)}</h1> : null}
         {preferencesOpen ? (
           <div className="header-title">
             <button className="button back-button" type="button" onClick={() => selectPage(previousPage)}>
@@ -959,7 +959,7 @@ export default function App(): ReactNode {
               type="button"
               disabled={!preferencesSaveStatus.dirty || preferencesSaveStatus.busy}
               onClick={() => void preferencesRef.current?.flush("full")}
-            >{preferencesSaveStatus.busy ? _("Saving…") : _("Save & Apply")}</button>
+            >{preferencesSaveStatus.busy ? _("Saving…") : _("Save")}</button>
           </div>
         ) : null}
         {!preferencesOpen ? (
@@ -1062,9 +1062,12 @@ export default function App(): ReactNode {
           </div>
         ) : null}
       </header>
-      {!preferencesOpen ? (
-        <aside className="sidebar" aria-label={_("Main navigation")}>
-          <nav className="navigation" aria-label={_("Views")}>
+      <aside className="sidebar" aria-label={_("Main navigation")}>
+        <div className="brand" aria-label={_("Linux Defender")}>
+          <span className="brand-mark" aria-hidden="true"><Icon name="shield" /></span>
+          <span className="brand-name">Linux Defender</span>
+        </div>
+        <nav className="navigation" aria-label={_("Views")}>
             {destinations.map((destination) => (
               <button
                 className="navigation-item"
@@ -1094,9 +1097,8 @@ export default function App(): ReactNode {
                 <span className="navigation-label">{pageLabel(id)}</span>
               </button>
             ))}
-          </nav>
-        </aside>
-      ) : null}
+        </nav>
+      </aside>
       <ConfigurationRecoveryProvider actions={configurationRecoveryActions}>
         <main id="main-content" className="main-content">
           {activity ? <div className="activity-banner notice" role="status"><span>{activity}</span><button className="button" type="button" onClick={() => setActivity(null)}>{_("Dismiss")}</button></div> : null}

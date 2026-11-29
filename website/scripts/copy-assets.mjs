@@ -20,7 +20,7 @@ const tasks = [
   },
   // Reviewed Linux Defender captures are generated into public/screenshots/
   // at build time; the manifest checker keeps them from going stale.
-  ...["main_view_with_scan_result-2026-11.png", "results_view-2026-11.png", "audit_view-2026-11.png"].map((name) => ({
+  ...["main_view_with_scan_result-2026-11b.png", "results_view-2026-11b.png", "audit_view-2026-11b.png"].map((name) => ({
     from: resolve(websiteRoot, `../screenshots/${name}`),
     to: resolve(websiteRoot, `public/screenshots/${name}`),
   })),

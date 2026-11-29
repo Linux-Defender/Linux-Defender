@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 07:24-0500\n"
+"POT-Creation-Date: 2026-11-29 07:58-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -2703,10 +2703,6 @@ msgstr ""
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:949
-msgid "Linux Defender"
-msgstr "Linux Defender"
-
 #: desktop/src/App.tsx:954
 msgid "Back"
 msgstr "Quay lại"
@@ -2716,10 +2712,9 @@ msgstr "Quay lại"
 msgid "Saving…"
 msgstr "Đang lưu…"
 
-#: desktop/src/App.tsx:962 desktop/src/pages/ConfigPreferences.tsx:1062
-#: desktop/src/pages/ConfigPreferences.tsx:1072
-msgid "Save & Apply"
-msgstr "Lưu và áp dụng"
+#: desktop/src/App.tsx:962 desktop/src/pages/Preferences.tsx:32
+msgid "Save"
+msgstr "Lưu"
 
 #: desktop/src/App.tsx:985
 msgid "Scan File or Folder"
@@ -2753,76 +2748,80 @@ msgstr "Menu ứng dụng"
 msgid "About"
 msgstr "Giới thiệu"
 
-#: desktop/src/App.tsx:1066
+#: desktop/src/App.tsx:1065
 msgid "Main navigation"
 msgstr "Điều hướng chính"
 
-#: desktop/src/App.tsx:1067
+#: desktop/src/App.tsx:1066
+msgid "Linux Defender"
+msgstr "Linux Defender"
+
+#: desktop/src/App.tsx:1070
 msgid "Views"
 msgstr "Các trang"
 
-#: desktop/src/App.tsx:1084
+#: desktop/src/App.tsx:1087
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1102 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1104 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
-#: desktop/src/App.tsx:1127
+#: desktop/src/App.tsx:1129
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1128
+#: desktop/src/App.tsx:1130
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1130
+#: desktop/src/App.tsx:1132
 msgid "Version"
 msgstr "Phiên bản"
 
-#: desktop/src/App.tsx:1131 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1133 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: desktop/src/App.tsx:1132
+#: desktop/src/App.tsx:1134
 msgid "License"
 msgstr "Giấy phép"
 
-#: desktop/src/App.tsx:1135
+#: desktop/src/App.tsx:1137
 msgid "Project website"
 msgstr "Trang web dự án"
 
-#: desktop/src/App.tsx:1136 desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/App.tsx:1138 desktop/src/pages/ConfigPreferences.tsx:985
 msgid "Documentation"
 msgstr "Tài liệu"
 
-#: desktop/src/App.tsx:1137
+#: desktop/src/App.tsx:1139
 msgid "Issue tracker"
 msgstr "Trình theo dõi sự cố"
 
-#: desktop/src/App.tsx:1139
+#: desktop/src/App.tsx:1141
 msgid "Could not load contributor credits: {error}"
 msgstr "Không thể tải danh sách người đóng góp: {error}"
 
-#: desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1146
 msgid "Contributors"
 msgstr "Người đóng góp"
 
-#: desktop/src/App.tsx:1153
+#: desktop/src/App.tsx:1155
 msgid "Translator credits"
 msgstr "Người dịch"
 
-#: desktop/src/App.tsx:1156
+#: desktop/src/App.tsx:1158
 msgid "Loading contributor credits…"
 msgstr "Đang tải danh sách người đóng góp…"
 
-#: desktop/src/App.tsx:1158
+#: desktop/src/App.tsx:1160
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1159
+#: desktop/src/App.tsx:1161
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2830,11 +2829,11 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1160 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1162 desktop/src/pages/Scan.tsx:270
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
-#: desktop/src/App.tsx:1161 desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1163 desktop/src/App.tsx:1167
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1097
 #: desktop/src/pages/Database.tsx:351 desktop/src/pages/Database.tsx:377
@@ -2848,38 +2847,38 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: desktop/src/App.tsx:1161 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1163 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "Thu nhỏ xuống khay hệ thống"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1165
 msgid "Scan in Progress"
 msgstr "Đang quét"
 
-#: desktop/src/App.tsx:1164
+#: desktop/src/App.tsx:1166
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "Quá trình quét vẫn đang chạy. Nếu hủy, kết quả có thể không đầy đủ."
 
-#: desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1167
 msgid "Keep Scanning"
 msgstr "Tiếp tục quét"
 
-#: desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1167
 msgid "Cancel Scan and Close"
 msgstr "Hủy quét và đóng"
 
-#: desktop/src/App.tsx:1165 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1167 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:102
 #: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "Đóng"
 
-#: desktop/src/App.tsx:1167
+#: desktop/src/App.tsx:1169
 msgid "Install Privileged Helper"
 msgstr "Cài đặt trình trợ giúp đặc quyền"
 
-#: desktop/src/App.tsx:1168
+#: desktop/src/App.tsx:1170
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2887,12 +2886,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1170 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1172 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "Việc cài đặt trình trợ giúp cần được cấp quyền quản trị."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1173
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2900,27 +2899,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1176 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Đang cài đặt trình trợ giúp đặc quyền…"
 
-#: desktop/src/App.tsx:1178
+#: desktop/src/App.tsx:1180
 msgid "Not now"
 msgstr "Để sau"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Đang cài đặt…"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Thử lại"
 
-#: desktop/src/App.tsx:1178 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Cài đặt trình trợ giúp"
 
-#: desktop/src/App.tsx:1178
+#: desktop/src/App.tsx:1180
 msgid "Open Preferences"
 msgstr "Mở Tùy chọn"
 
@@ -4299,6 +4298,11 @@ msgstr "Tự động cách ly"
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Tự động cách ly các mối đe dọa được phát hiện khi quét theo lịch."
 
+#: desktop/src/pages/ConfigPreferences.tsx:1062
+#: desktop/src/pages/ConfigPreferences.tsx:1072
+msgid "Save & Apply"
+msgstr "Lưu và áp dụng"
+
 #: desktop/src/pages/ConfigPreferences.tsx:1063
 msgid "Apply Configuration"
 msgstr "Áp dụng cấu hình"
@@ -5250,10 +5254,6 @@ msgstr "urlscan.io"
 #: desktop/src/pages/Preferences.tsx:31
 msgid "Debug"
 msgstr "Gỡ lỗi"
-
-#: desktop/src/pages/Preferences.tsx:32
-msgid "Save"
-msgstr "Lưu"
 
 #: desktop/src/pages/Preferences.tsx:106
 #: desktop/src/pages/SettingsPreferences.tsx:161

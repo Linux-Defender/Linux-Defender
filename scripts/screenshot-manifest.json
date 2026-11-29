@@ -14,6 +14,19 @@
     "screenshots/config_view-2026-11.png": "1afec4df445cef685a21a7224c08941f8a08c4a6fcd01242b830d4d1323919d6",
     "screenshots/profile_management-2026-11.png": "35a00ad9adbc85c0af83fdd7969c55342c0c5e5558213dd5b6129b075e75dee2",
     "screenshots/results_view-2026-11.png": "0b32a96199101fe13e11077233caae22112b6298366f664a123ec68d8a0aa147",
-    "screenshots/analysis_view-2026-11.png": "7f91024823b83d68c60ef73b925194e6be395df3a498570429522c89d53f6592"
+    "screenshots/analysis_view-2026-11.png": "7f91024823b83d68c60ef73b925194e6be395df3a498570429522c89d53f6592",
+    "screenshots/analysis_view-2026-11b.png": "53896f9aeb58595e1803e44e8dee88cade079c9845e98035b692edb3a37be8a1",
+    "screenshots/audit_view-2026-11b.png": "53896f9aeb58595e1803e44e8dee88cade079c9845e98035b692edb3a37be8a1",
+    "screenshots/components_view-2026-11b.png": "d66c3c7d1acdcd1fe9a853c8b75c2d8016c73876829a97474ac113eab57068be",
+    "screenshots/config_view-2026-11b.png": "8cf582f643ab8cb802742babf0d3a534b9bb5e063b8d34e3d9f495b71ec30f72",
+    "screenshots/database_view-2026-11b.png": "bcfdbb578869d4b686a5f6aed79cbed12e57410a6eef1a03a44e983ec2a10b5b",
+    "screenshots/history_view-2026-11b.png": "aecd23ad0e3e534bd1086b6f4cb40cb4225e0651a18ad6440d30a0c10c1921c0",
+    "screenshots/main_view-2026-11b.png": "cf25ac959924512ab72d3ceb75658f126943a6c9affeb0738c01d42133a7e706",
+    "screenshots/main_view_with_scan_result-2026-11b.png": "e65be2383b1f1b9c126a12eb56c64aeea851479c45ef04bbf1f5f8259a9ff292",
+    "screenshots/network_view-2026-11b.png": "3eee7d25e685ee62e0184d911e008a3bc8d60f10df18140a7f2a62be0295911c",
+    "screenshots/profile_management-2026-11b.png": "21f4a59bee50c9891adeaeab6543bfea2a77d081293c60c294a14f7a29b97677",
+    "screenshots/quarantine_view-2026-11b.png": "4580defda805906d0b44fd1a86aa939c865602c1a3c2846e25e32db400288439",
+    "screenshots/results_view-2026-11b.png": "4baaeb4abe6dfa1404b4a57887fac1ed2ef8e99ad7a41bdf8c80bb1327d3f383",
+    "screenshots/scan_view-2026-11b.png": "1930215387b6c8f28c38a65f6ff82a0b5172b1803efe47a96f5d2311a9c42ee2"
   }
 }

@@ -12,8 +12,10 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Desktop shell and navigation
 
-- App shell grid, Preferences shell without sidebar: `desktop/src/App.tsx`,
-  `desktop/src/styles.css` (`.app-shell`, `.preferences-shell`).
+- App shell grid with a persistent sidebar, including while Preferences is open:
+  `desktop/src/App.tsx`, `desktop/src/styles.css` (`.app-shell`, `.preferences-shell`).
+  The brand lives in the sidebar and the header shows the page title or Preferences
+  with Back and an always-visible Save button, matching upstream ClamUI.
 - Header actions: Scan File or Folder split menu, Scan System (Quick Scan), application
   menu (Preferences / About / Quit): `App.tsx` header section.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
