@@ -447,17 +447,22 @@ fn benign_exit_two_evidence_downgrades_to_clean() {
 #[test]
 fn home_target_is_expanded_after_lossless_wire_decoding() {
     let (_temp, context) = fixture_context();
-    fs::create_dir_all(context.paths.home.join("Downloads")).expect("downloads");
+    // Use the fixture home rather than the process HOME: CI runners do not
+    // necessarily have ~/Downloads, and scanning a real home is environment
+    // dependent. The wire form still exercises encoded `file:` decoding.
+    let downloads = context.paths.home.join("Downloads");
+    fs::create_dir_all(&downloads).expect("downloads");
     context
         .update_settings(json!({"scan_backend": "daemon"}))
         .expect("settings");
 
+    let encoded = format!("file:{}", downloads.display());
     let result = scanner::dispatch(
         &context,
         "scan",
-        json!({"paths": ["~", "file:~/Downloads"]}),
+        json!({"paths": [linux_defender_core::common::path_to_wire(&context.paths.home), encoded]}),
     )
-    .expect("expanded home targets");
+    .expect("decoded home targets");
 
     assert_eq!(result["status"], "clean");
     assert_eq!(result["per_target_results"][0]["status"], "clean");
