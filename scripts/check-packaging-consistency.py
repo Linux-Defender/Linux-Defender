@@ -255,9 +255,8 @@ def main() -> int:
                 continue
             src_text = srcinfo.read_text(encoding="utf-8")
             for field in ("pkgver", "pkgbase", "pkgname"):
-                pattern = rf"^{field}=([^\s]+)$" if field == "pkgver" else rf"^{field}\s*=\s*(.+)$"
-                values = re.findall(pattern, pkg_text, re.M)
-                declared = re.findall(rf"^{field}\s*=\s*(.+)$", src_text, re.M)
+                values = re.findall(rf"^{field}=([^\s]+)$", pkg_text, re.M)
+                declared = re.findall(rf"^\s*{field}\s*=\s*(\S+)\s*$", src_text, re.M)
                 if values and not all(value in declared for value in values):
                     failures.append(f".SRCINFO {field} does not match {pkgbuild.relative_to(ROOT)}")
     else:

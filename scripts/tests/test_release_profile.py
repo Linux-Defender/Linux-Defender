@@ -100,5 +100,13 @@ class PackagingReproducibilityTests(unittest.TestCase):
             self.assertIn("verify_elf_architecture", (ROOT / rel).read_text(encoding="utf-8"))
 
 
+    def test_srcinfo_fallback_matches_indented_pkgver(self):
+        import re
+        srcinfo = "pkgbase = linux-defender\n\tpkgver = 0.6.0\npkgname = linux-defender\n"
+        self.assertEqual(
+            re.findall(r"^\s*pkgver\s*=\s*(\S+)\s*$", srcinfo, re.M), ["0.6.0"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

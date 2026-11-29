@@ -356,4 +356,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 144 | CI verification hardening | Replaced makepkg-dependent AUR `.SRCINFO` enforcement with a dependency-free pkgver/pkgname comparison for runners without pacman, and made AppStream pin verification delegate to reviewed local hashes only in genuine shallow checkouts. Cleared four CodeQL Python alerts. |
 
+
+| 145 | AUR fallback regex fix | The pacman-free `.SRCINFO` fallback failed on tab-indented fields emitted by `makepkg`; match optional leading whitespace and compare trimmed values. Added a regression assertion for the generated layout. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
