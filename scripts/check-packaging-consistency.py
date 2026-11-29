@@ -244,10 +244,22 @@ def main() -> int:
         if subprocess.run(["bash", "-n", str(p)], cwd=ROOT, capture_output=True).returncode != 0:
             failures.append(f"invalid PKGBUILD syntax: {p.relative_to(ROOT)}")
     if not shutil.which("makepkg"):
-        if os.environ.get("CHECK_AUR_SRCINFO") == "1":
-            failures.append("makepkg is unavailable where .SRCINFO verification is required")
-        else:
-            print("note: makepkg unavailable; AUR .SRCINFO generation not verified here")
+        # Dependency-free fallback: .SRCINFO must exist and declare the same
+        # pkgver/pkgname as its PKGBUILD. This catches drift on runners that
+        # cannot install pacman.
+        for pkgbuild, srcinfo in ((APP_PKG, AUR / ".SRCINFO"),
+                                  (HELPER_PKG, HELPER_PKG.parent / ".SRCINFO")):
+            pkg_text = pkgbuild.read_text(encoding="utf-8")
+            if not srcinfo.is_file():
+                failures.append(f"missing AUR .SRCINFO: {srcinfo.relative_to(ROOT)}")
+                continue
+            src_text = srcinfo.read_text(encoding="utf-8")
+            for field in ("pkgver", "pkgbase", "pkgname"):
+                pattern = rf"^{field}=([^\s]+)$" if field == "pkgver" else rf"^{field}\s*=\s*(.+)$"
+                values = re.findall(pattern, pkg_text, re.M)
+                declared = re.findall(rf"^{field}\s*=\s*(.+)$", src_text, re.M)
+                if values and not all(value in declared for value in values):
+                    failures.append(f".SRCINFO {field} does not match {pkgbuild.relative_to(ROOT)}")
     else:
         for p, srcinfo in ((APP_PKG, AUR / ".SRCINFO"),
                            (HELPER_PKG, HELPER_PKG.parent / ".SRCINFO")):

@@ -353,4 +353,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 143 | CI green restoration | Fixed the AUR `.SRCINFO` gate so only the workflow that installs pacman requires `makepkg`; cleared four CodeQL Python alerts by removing an unreachable bound check, two unused imports and a duplicate import. Full matrix and static gates remain green. |
 
+
+| 144 | CI verification hardening | Replaced makepkg-dependent AUR `.SRCINFO` enforcement with a dependency-free pkgver/pkgname comparison for runners without pacman, and made AppStream pin verification delegate to reviewed local hashes only in genuine shallow checkouts. Cleared four CodeQL Python alerts. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

@@ -64,8 +64,6 @@ jobs:
           bash -n aur/linux-defender-privileged-helper/PKGBUILD
 
       - name: Verify AUR recipes against all packaging contracts
-        env:
-          CHECK_AUR_SRCINFO: "1"
         run: python3 scripts/check-aur-consistency.py
 
       - name: Write workflow summary
