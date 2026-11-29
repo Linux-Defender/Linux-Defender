@@ -404,4 +404,6 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 162 | Upstream app-shell parity | Matched the supplied ClamUI screenshots: the navigation sidebar (with brand) now stays visible while Preferences is open, the header shows Back / Preferences / Save at the right, and the grid gives the sidebar its own column. Regenerated all reviewed screenshots from the current UI for app, AppStream and site. |
 
+| 163 | AppStream pinned to current UI | Repointed all 13 AppStream screenshots to the regenerated `*-2026-11b.png` captures and pinned them to the staged screenshot commit; removed the superseded set and manifest entries. The branding guard verifies pinned blobs byte-for-byte. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
