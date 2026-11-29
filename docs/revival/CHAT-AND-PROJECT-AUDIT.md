@@ -378,7 +378,7 @@ This section exists so no request from the whole revival conversation is lost. I
 | 151 | Canonical local command | Made `scripts/local-run.sh` the single documented command from any directory: it syncs locked deps, frees a stale Vite server on port 1420, and starts Tauri; `--verify` runs every local build/test/format/static gate and `--audit` runs the canonical deep audit. Documented in AGENTS.md, README, development guide and scripts index. Installed agent-desktop and attempted AT-SPI driving of the real app; WebKit content was not exposed through the accessibility tree in this session, so harness and native screenshot verification were used instead. |
 
 
-| 152 | ClamUI-style Preferences navigation | Changed the Preferences category bar from a nested 200px sidebar to the upstream wrapped pill-tab row above content, with active-tab surface elevation; all twelve Linux Defender categories, settings autosave, config workflow, quick actions and header Save remain. Regenerated harness captures were checked but the manifest-pinned AppStream set stays on the last reviewed commit until a release commit can pin new screenshots. |
+| 152 | ClamUI-style Preferences navigation | Changed the Preferences category bar from a nested 200px sidebar to the upstream wrapped pill-tab row above content, with active-tab surface elevation; all twelve Linux Defender categories, settings autosave, config workflow, quick actions and header Save remain. Fresh captures are now pinned in the follow-up screenshot refresh. |
 
 
 | 153 | Native dialog hang mitigation | Replaced native `<dialog>.showModal()` with an accessible plain overlay (same focus trap, Escape and backdrop close) so WebKitGTK's close/quit prompt cannot enter a nested modal loop that makes the app "not responding". Added `exiting` flag so Tauri's own `app.exit()` is not blocked by `prevent_close()`; kept `app_close` synchronous on the main thread. |
@@ -394,5 +394,8 @@ This section exists so no request from the whole revival conversation is lost. I
 
 
 | 158 | Fresh screenshot set staged | Added twelve new 900x700 harness captures (`*-2026-11.png`) reflecting the new Preferences tabs, Audit and Results UI, plus a manifest entry for each; website landing shots now point at the new names. Old manifest-pinned AppStream images remain until the follow-up commit can pin the new blobs. |
+
+
+| 159 | AppStream screenshots pinned to fresh captures | Repointed all 13 AppStream `<image>` URLs to the new `*-2026-11.png` captures and pinned them to the staged screenshot commit; removed the superseded PNGs and manifest entries. `check-screenshot-branding.py` verifies the pinned blobs byte-for-byte. |
 
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
