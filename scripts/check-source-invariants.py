@@ -38,6 +38,13 @@ FORBIDDEN = (
         re.compile(r"clamui-event"),
         "the core emits linux-defender-event; clamui-event is retired",
     ),
+    (
+        "modal inerting its own container",
+        ("desktop/src/Modal.tsx",),
+        (".tsx",),
+        re.compile(r'querySelector[^\n]*\.app-shell|\.inert\s*=\s*true'),
+        "the dialog lives inside .app-shell; inerting that container makes every close-dialog button dead",
+    ),
 )
 
 # The Tauri CSP must stay restrictive; these substrings are the reviewed policy.
@@ -128,6 +135,14 @@ def main() -> int:
             failures.append(
                 f"{PROOF_WORKFLOW.relative_to(ROOT)} lost '{required}' "
                 "(reviewed proof-html v2 configuration)"
+            )
+
+    modal = (ROOT / "desktop/src/Modal.tsx").read_text(encoding="utf-8")
+    for required in ('sibling.setAttribute("inert", "")', 'element.removeAttribute("inert")'):
+        if required not in modal:
+            failures.append(
+                "desktop/src/Modal.tsx lost sibling-only inert handling: "
+                "siblings must be inert, never the dialog's own ancestor"
             )
 
     codeql = CODEQL_WORKFLOW.read_text(encoding="utf-8")

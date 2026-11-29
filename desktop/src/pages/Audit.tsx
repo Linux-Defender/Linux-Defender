@@ -411,14 +411,16 @@ function SectionView({ section, onLaunch, onAuthorize, authorizationRunning, ack
 function OpenPortsDetails({ value }: { value: unknown }): JSX.Element | null {
   const record = value as { sockets?: unknown; limited?: boolean; message?: string | null; status?: string } | null;
   if (!record || !Array.isArray(record.sockets)) return null;
-  const rows = record.sockets.flatMap((item) => {
+  const rows = record.sockets.flatMap((item, index) => {
     const socket = item as { protocol?: string; local?: { address?: string; port?: number | null }; processes?: { name?: string; pid?: number }[] };
     if (!socket.local || typeof socket.local.address !== "string") return [];
     const processes = Array.isArray(socket.processes)
       ? socket.processes.map((process) => `${process.name ?? _("Unknown")} (${process.pid ?? "?"})`).join(", ")
       : "";
     return [{
-      key: `${socket.protocol ?? "?"}-${socket.local.address}-${socket.local.port ?? "?"}`,
+      // Distinct sockets can share protocol/address/port (different state or
+      // process), so include the source index to keep React keys unique.
+      key: `${index}-${socket.protocol ?? "?"}-${socket.local.address}-${socket.local.port ?? "?"}`,
       protocol: socket.protocol ?? "?",
       address: socket.local.address,
       port: socket.local.port ?? "?",

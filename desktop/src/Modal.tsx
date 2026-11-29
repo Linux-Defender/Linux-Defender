@@ -47,8 +47,20 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
       return;
     }
     lastFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const shell = document.querySelector<HTMLElement>(".app-shell");
-    if (shell) shell.inert = true;
+    // Inert every sibling on the ancestor chain, never an ancestor itself:
+    // this modal lives inside .app-shell, so inerting .app-shell would make
+    // these buttons inert too and the close prompt would look frozen.
+    const inerted: HTMLElement[] = [];
+    let node: HTMLElement = dialog;
+    while (node.parentElement && node !== document.body) {
+      const parent = node.parentElement;
+      for (const sibling of Array.from(parent.children)) {
+        if (sibling === node || !(sibling instanceof HTMLElement) || sibling.hasAttribute("inert")) continue;
+        sibling.setAttribute("inert", "");
+        inerted.push(sibling);
+      }
+      node = parent;
+    }
     // A plain overlay avoids native <dialog>.showModal()'s nested modal loop,
     // which can block WebKitGTK's main thread on close/quit prompts.
     (tabbableDescendants(dialog)[0] ?? dialog).focus({ preventScroll: true });
@@ -77,7 +89,7 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
     dialog.addEventListener("keydown", onKeyDown);
     return () => {
       dialog.removeEventListener("keydown", onKeyDown);
-      if (shell) shell.inert = false;
+      for (const element of inerted) element.removeAttribute("inert");
       if (lastFocusedRef.current?.isConnected) {
         lastFocusedRef.current.focus({ preventScroll: true });
       }

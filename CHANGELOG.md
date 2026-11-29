@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Close prompt interaction fix (2026-11-29)
+
+- Fixed the close prompt freezing: the overlay dialog was inside `.app-shell`, which the modal made inert, so Cancel, Minimize to tray, Quit, Escape and the X button could not receive clicks. Inert is now applied only to siblings on the dialog's ancestor chain; a source invariant guards the regression.
+
+### Console-clean network view (2026-11-29)
+
+- Fixed duplicate React keys in the Audit Open Ports table when several sockets share protocol/address/port; the live Tauri console is now clean.
+
 ### Upstream layout parity and fresh captures (2026-11-29)
 
 - Preferences now keeps the full navigation sidebar visible, with the brand in the sidebar and an always-visible **Save** button at the header right, matching ClamUI. All twelve Linux Defender categories and the batched flush behavior remain.

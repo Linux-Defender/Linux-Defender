@@ -406,4 +406,8 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 163 | AppStream pinned to current UI | Repointed all 13 AppStream screenshots to the regenerated `*-2026-11b.png` captures and pinned them to the staged screenshot commit; removed the superseded set and manifest entries. The branding guard verifies pinned blobs byte-for-byte. |
 
+| 164 | Console-clean live run | The real Tauri run logged duplicate React keys for UDP sockets sharing address/port in Audit Open Ports; made the row key index-unique and re-verified TypeScript/tests. |
+
+| 165 | Close prompt buttons restored | Reproduced with the harness: after the overlay migration the modal set `inert` on `.app-shell`, which contains the modal, so every close-dialog button was dead. Now only siblings of the dialog are inert. Verified Cancel, Minimize, Quit, X, Escape and backdrop all dismiss the dialog with zero console errors, and added a fail-closed source invariant. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
