@@ -4,6 +4,7 @@
 #
 # Usage:
 #   ./scripts/local-run.sh                      # Canonical local dev: sync deps, free port 1420, start Tauri
+#   ./scripts/local-run.sh --pull               # One merged command: git pull --ff-only, then local dev
 #   ./scripts/local-run.sh --run -- /path/file  # Same, passing startup targets to the app
 #   ./scripts/local-run.sh --verify             # Every local build/test/format/static gate (full matrix)
 #   ./scripts/local-run.sh --audit              # Canonical deep audit (quick static gates)
@@ -18,6 +19,7 @@ DEPS_ONLY=false
 SKIP_CHECKS=false
 VERIFY=false
 AUDIT=false
+PULL=false
 APP_ARGS=()
 
 while [ "$#" -gt 0 ]; do
@@ -33,6 +35,9 @@ while [ "$#" -gt 0 ]; do
             ;;
         --audit)
             AUDIT=true
+            ;;
+        --pull)
+            PULL=true
             ;;
         --)
             shift
@@ -76,6 +81,15 @@ if [ "$SKIP_CHECKS" = false ]; then
 fi
 
 cd "$PROJECT_ROOT"
+
+if [ "$PULL" = true ]; then
+    if [ -d .git ]; then
+        printf 'Pulling latest main with fast-forward only...\n'
+        git pull --ff-only
+    else
+        printf 'Warning: no .git directory; skipping pull.\n' >&2
+    fi
+fi
 
 if [ "$AUDIT" = true ]; then
     exec bash scripts/deep-audit.sh --quick

@@ -88,7 +88,8 @@ git clone https://github.com/Linux-Defender/Linux-Defender.git
 cd Linux-Defender
 cargo test --workspace --locked
 ( cd desktop && bun install --frozen-lockfile && bun run build )
-./scripts/local-run.sh                 # canonical dev run (syncs deps, frees port 1420, starts Tauri)
+./scripts/local-run.sh --pull          # one command: fast-forward pull + sync deps + free port 1420 + start Tauri
+./scripts/local-run.sh                 # same run without pulling
 ./scripts/local-run.sh --verify        # every local build, test, format and static gate
 ./scripts/local-run.sh --audit         # canonical deep audit
 ```

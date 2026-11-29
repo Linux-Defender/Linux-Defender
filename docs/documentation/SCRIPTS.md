@@ -9,7 +9,7 @@ application runtime dependencies.
 - `scripts/check-all.sh` — single source of truth for static checks (pre-commit runs it).
 - `scripts/audit-consistency.sh` — full audit: builds, tests, clippy, static checks, git/CI sync (pre-push runs it).
 - `scripts/update-all.sh` — single regeneration entry point for POT, catalogs, translation review, doc map, and (with `--full`) locked packaging sources; verifies with `check-all.sh`.
-- `scripts/local-run.sh` — canonical local command: sync deps and start Tauri from any directory, free stale port 1420, `--verify` for all builds/tests/formats/gates, `--audit` for deep audit.
+- `scripts/local-run.sh` — canonical local command: sync deps and start Tauri from any directory, free stale port 1420, `--pull` for the one merged command (fast-forward pull then dev run), `--verify` for all builds/tests/formats/gates, `--audit` for deep audit.
 - `scripts/merge-catalogs.py` — regenerate POT and merge all active gettext catalogs.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.

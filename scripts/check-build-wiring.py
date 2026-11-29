@@ -62,6 +62,13 @@ def main() -> int:
     if not (ROOT / "desktop/bun.lock").exists():
         failures.append("desktop/bun.lock missing (frozen install cannot run)")
 
+    # The canonical one-command local flow must stay intact in local-run.sh.
+    runner = read("scripts/local-run.sh")
+    for marker in ("--pull", "git pull --ff-only", "bun install --frozen-lockfile",
+                   "port 1420", "tauri dev", "--verify", "--audit"):
+        if marker not in runner:
+            failures.append(f"scripts/local-run.sh lost canonical command marker: {marker}")
+
     # Vendored glib security patch must be wired via [patch.crates-io].
     cargo = read("Cargo.toml")
     if "[patch.crates-io]" not in cargo:

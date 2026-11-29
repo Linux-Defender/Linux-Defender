@@ -77,6 +77,7 @@ bun run --cwd desktop check
 bun run --cwd desktop build
 cargo clippy --workspace --all-targets --locked -- -D warnings
 bun run --cwd desktop tauri dev
+./scripts/local-run.sh --pull
 ./scripts/local-run.sh --verify
 ./scripts/local-run.sh --audit
 cargo run -p linux-defender-core --bin linux-defender-cli -- help
