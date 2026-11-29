@@ -392,4 +392,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 157 | Unified capture docs and guard | Completed the capture-all documentation across README, development guide and scripts index with `--verify` and `--agent`, and recorded the one-command local flow so neither capture path nor the agent-desktop snapshot can be forgotten. |
 
+
+| 158 | Fresh screenshot set staged | Added twelve new 900x700 harness captures (`*-2026-11.png`) reflecting the new Preferences tabs, Audit and Results UI, plus a manifest entry for each; website landing shots now point at the new names. Old manifest-pinned AppStream images remain until the follow-up commit can pin the new blobs. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

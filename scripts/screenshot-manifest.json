@@ -14,6 +14,19 @@
     "screenshots/quarantine_view.png": "12cadf6511777b439499c65e413758d65cb28092799f5a1352360c7f982fd792",
     "screenshots/results_view.png": "2411102dcd3baa5f917c4264a3f70102bf4e1b496622b4c25ce033d04140c77f",
     "screenshots/scan_view.png": "71c9e3bd63787367a2a31b5f0e463f47f4b48dcf0018ec6cf5c28f05fab94fc2",
-    "screenshots/social-preview.png": "db4623285f49ee11225e32005c2832bfb02104b44636e0f9463ccb8082770d9d"
+    "screenshots/social-preview.png": "db4623285f49ee11225e32005c2832bfb02104b44636e0f9463ccb8082770d9d",
+    "screenshots/main_view-2026-11.png": "237eacf99b16d8acb71b8f4420caed3ae5e51360d9dbd5ad0421ec74a0e0ddc9",
+    "screenshots/main_view_with_scan_result-2026-11.png": "06a47f45a67e71f1687ef743d258a4de91fc3717df0c994c39082f59bb1f0c70",
+    "screenshots/scan_view-2026-11.png": "c751740b78936381878d71f22098033fb6bff790bb2f097001af04eb93c458d0",
+    "screenshots/database_view-2026-11.png": "a3066ab63b0bd836c6a1240a24fce0d5be690bfd03b6ec063f1729b389d8171c",
+    "screenshots/history_view-2026-11.png": "53da14dced34ad2f2c171de04eb4226efee3e2843da19d4228fc9795252428ac",
+    "screenshots/components_view-2026-11.png": "13a3d9af6b8380a3e16e56fe074a2d53a93ff73c1474d8e56f63166926d50781",
+    "screenshots/quarantine_view-2026-11.png": "0d19e72307534e9221ae9ef10de4d495c1acba3d23b37e91c1ce8f45d6105e2a",
+    "screenshots/audit_view-2026-11.png": "6b9b680ea428098668c9ef41e2690c94cca4cbddb907c84ca8ad7a2ca6a5797a",
+    "screenshots/network_view-2026-11.png": "50b9a27c4cd1bcbcc042940e2667e4fc80cb109a055b9363d0b6bf798823746c",
+    "screenshots/config_view-2026-11.png": "1afec4df445cef685a21a7224c08941f8a08c4a6fcd01242b830d4d1323919d6",
+    "screenshots/profile_management-2026-11.png": "35a00ad9adbc85c0af83fdd7969c55342c0c5e5558213dd5b6129b075e75dee2",
+    "screenshots/results_view-2026-11.png": "0b32a96199101fe13e11077233caae22112b6298366f664a123ec68d8a0aa147",
+    "screenshots/analysis_view-2026-11.png": "7f91024823b83d68c60ef73b925194e6be395df3a498570429522c89d53f6592"
   }
 }
