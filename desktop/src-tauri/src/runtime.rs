@@ -428,7 +428,20 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         .map_err(|error| error.to_string())?;
     app.run(move |handle, event| {
         if let RunEvent::Exit = event {
-            handle.state::<AppState>().shutdown();
+            // Never block the GTK main loop during exit: a stuck job, monitor
+            // join or SNI call would surface as "not responding". Do a bounded
+            // best-effort cleanup on a detached thread and force-exit.
+            // Cleanup on a detached thread with a hard watchdog so a stuck
+            // join or job can never block the GTK main loop during exit.
+            let cleanup_handle = handle.clone();
+            std::thread::spawn(move || {
+                cleanup_handle.state::<AppState>().shutdown();
+                std::process::exit(0);
+            });
+            std::thread::spawn(|| {
+                std::thread::sleep(std::time::Duration::from_secs(3));
+                std::process::exit(0);
+            });
         }
     });
     Ok(())
@@ -745,25 +758,38 @@ async fn open_path(state: State<'_, AppState>, path: String) -> Result<(), Strin
 }
 
 #[tauri::command]
-fn app_close(
+async fn app_close(
     app: AppHandle,
     choice: Option<String>,
     remember: Option<bool>,
 ) -> Result<CloseResult, String> {
-    // Window hide / app exit must run on the main thread. The settings I/O
-    // here is a tiny local JSON read/write and was never a bottleneck.
-    request_close(&app, choice.as_deref(), remember.unwrap_or(false))
+    // Settings I/O runs off-thread; the actual window/exit mutation is queued
+    // on the main thread AFTER this future returns, so the IPC promise always
+    // resolves and the webview is not destroyed mid-invocation.
+    let (action, result) = {
+        let app_for_work = app.clone();
+        tauri::async_runtime::spawn_blocking(move || {
+            decide_close(&app_for_work, choice.as_deref(), remember.unwrap_or(false))
+        })
+        .await
+        .map_err(|error| error.to_string())??
+    };
+    queue_close_action(&app, action);
+    Ok(result)
 }
 
-fn request_close(
+fn decide_close(
     app: &AppHandle,
     requested: Option<&str>,
     remember: bool,
-) -> Result<CloseResult, String> {
+) -> Result<(CloseAction, CloseResult), String> {
     if requested == Some("cancel") {
-        return Ok(CloseResult {
-            action: "prompt".into(),
-        });
+        return Ok((
+            CloseAction::Prompt,
+            CloseResult {
+                action: "prompt".into(),
+            },
+        ));
     }
     let state = app.state::<AppState>();
     let settings = state.ctx.settings()?;
@@ -778,29 +804,54 @@ fn request_close(
             .ctx
             .update_settings(json!({ "close_behavior": requested }))?;
     }
-    match action {
-        CloseAction::Hide => {
-            if let Some(window) = app.get_webview_window("main") {
-                window.hide().map_err(|error| error.to_string())?;
+    let result = CloseResult {
+        action: match action {
+            CloseAction::Hide => "hide",
+            CloseAction::Quit => "quit",
+            CloseAction::Prompt => "prompt",
+        }
+        .to_owned(),
+    };
+    Ok((action, result))
+}
+
+/// Queue the privileged UI action on the main loop instead of performing it
+/// inline in an IPC callback or close-requested handler.
+fn queue_close_action(app: &AppHandle, action: CloseAction) {
+    let handle = app.clone();
+    let _ = app.run_on_main_thread(move || {
+        let state = handle.state::<AppState>();
+        match action {
+            CloseAction::Hide => {
+                if let Some(window) = handle.get_webview_window("main") {
+                    let _ = window.hide();
+                }
             }
-            Ok(CloseResult {
-                action: "hide".into(),
-            })
+            CloseAction::Quit => {
+                state.exiting.store(true, Ordering::Release);
+                handle.exit(0);
+            }
+            CloseAction::Prompt => {
+                let _ = handle.emit(
+                    "linux-defender-event",
+                    json!({"event": "close-requested", "data": {
+                        "scan_active": state.scan_active(),
+                        "tray_available": state.tray.available(),
+                    }}),
+                );
+            }
         }
-        CloseAction::Quit => {
-            state.exiting.store(true, Ordering::Release);
-            app.exit(0);
-            Ok(CloseResult {
-                action: "quit".into(),
-            })
-        }
-        CloseAction::Prompt => {
-            app.emit("linux-defender-event", json!({ "event": "close-requested", "data": { "scan_active": state.scan_active(), "tray_available": state.tray.available() } })).map_err(|error| error.to_string())?;
-            Ok(CloseResult {
-                action: "prompt".into(),
-            })
-        }
-    }
+    });
+}
+
+fn request_close(
+    app: &AppHandle,
+    requested: Option<&str>,
+    remember: bool,
+) -> Result<CloseResult, String> {
+    let (action, result) = decide_close(app, requested, remember)?;
+    queue_close_action(app, action);
+    Ok(result)
 }
 
 #[tauri::command]

@@ -365,11 +365,15 @@ export default function App(): ReactNode {
   }, []);
 
   const completeClose = useCallback(async (choice: "minimize" | "quit", remember: boolean): Promise<void> => {
+    if (closeInFlight.current) return;
+    closeInFlight.current = true;
+    setCloseOpen(false);
     try {
       await closeApplication(choice, remember);
-      setCloseOpen(false);
     } catch (error) {
       notify(error instanceof Error ? error.message : String(error), "error");
+    } finally {
+      closeInFlight.current = false;
     }
   }, []);
 
@@ -912,6 +916,7 @@ export default function App(): ReactNode {
   const translatorCredits = aboutCredits?.translator_credits?.trim();
   const preferencesOpen = activePage === "preferences";
   const [preferencesDirty, setPreferencesDirty] = useState(false);
+  const closeInFlight = useRef(false);
   useEffect(() => {
     const onDirty = (event: Event): void => {
       if (event instanceof CustomEvent && event.detail && typeof event.detail === "object") {
