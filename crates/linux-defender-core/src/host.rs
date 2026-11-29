@@ -1,6 +1,12 @@
 use crate::common::{host_command, host_command_os, is_flatpak};
 use crate::host_probe::run_limited_command;
 use crate::AppResult;
+// Literal passthrough for gettext extraction of host detail strings.
+macro_rules! tr {
+    ($message:literal) => {
+        $message
+    };
+}
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -460,24 +466,24 @@ fn clamd_daemon_status() -> (String, Option<String>) {
     {
         return (
             "running".to_owned(),
-            Some("clamd daemon is running".to_owned()),
+            Some(tr!("clamd daemon is running").to_owned()),
         );
     }
     if saw_service {
         return (
             "stopped".to_owned(),
-            Some("clamd service is installed but not active".to_owned()),
+            Some(tr!("clamd service is installed but not active").to_owned()),
         );
     }
     if host_binary("clamd").is_none() {
         return (
             "not_installed".to_owned(),
-            Some("clamd is not installed".to_owned()),
+            Some(tr!("clamd is not installed").to_owned()),
         );
     }
     (
         "stopped".to_owned(),
-        Some("clamd daemon is not running".to_owned()),
+        Some(tr!("clamd daemon is not running").to_owned()),
     )
 }
 

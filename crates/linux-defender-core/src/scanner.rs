@@ -1,4 +1,4 @@
-use crate::common::{host_command, host_command_os, path_to_wire, Context, Job};
+use crate::common::{host_command, host_command_os, path_to_wire, sanitize_line, Context, Job};
 #[cfg(test)]
 use crate::scan_parser::interpret_daemon;
 use crate::scan_parser::{detection, wire_path, BackendEvidence, StreamEvidence};
@@ -25,6 +25,7 @@ const OUTPUT_LIMIT: usize = 64 * 1024 * 1024;
 const MAX_LOCAL_YARA_FILES: usize = 1000;
 const MAX_LOCAL_YARA_FILE_BYTES: u64 = 8 * 1024 * 1024;
 const MAX_LOCAL_YARA_TOTAL_BYTES: u64 = 64 * 1024 * 1024;
+const MAX_YARA_ARGV_BYTES: u64 = 128 * 1024;
 const EICAR: &[u8] = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
@@ -68,6 +69,16 @@ pub struct ScanProgress {
     pub bytes_scanned: u64,
     pub estimate_exceeded: bool,
     pub percentage: Option<f64>,
+    #[serde(default)]
+    pub target_index: Option<usize>,
+    #[serde(default)]
+    pub target_count: Option<usize>,
+    #[serde(default)]
+    pub files_scanned_total: Option<u64>,
+    #[serde(default)]
+    pub total_estimate: Option<u64>,
+    #[serde(default)]
+    pub estimate_approximate: bool,
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -182,6 +193,9 @@ struct ScanExecution<'a> {
     exclusions: &'a Exclusions,
     options: &'a ScanOptions,
     database_directory: Option<&'a str>,
+    target_index: usize,
+    target_count: usize,
+    overall_files: u64,
 }
 
 impl ScanOptions {
@@ -398,6 +412,9 @@ struct ProgressState {
     files_scanned: u64,
     infected_paths: HashSet<String>,
     infected_count: u64,
+    total_files: u64,
+    target_index: Option<usize>,
+    target_count: Option<usize>,
 }
 
 pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
@@ -609,6 +626,9 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
                     exclusions: &exclusions,
                     options: &options,
                     database_directory: database_directory.as_deref(),
+                    target_index: index + 1,
+                    target_count: request.paths.len(),
+                    overall_files: request.paths.len() as u64,
                 },
             )
         };
@@ -707,6 +727,9 @@ fn scan_target(
         exclusions,
         options,
         database_directory,
+        target_index,
+        target_count,
+        overall_files,
     } = execution;
     let path = match scan_path_from_wire(ctx, raw_path) {
         Ok(path) => path,
@@ -757,7 +780,16 @@ fn scan_target(
                 backend: backend.into(),
             };
         }
-        return scan_daemon_target(ctx, job, raw_path, &count, force_stream);
+        return scan_daemon_target(
+            ctx,
+            job,
+            raw_path,
+            &count,
+            force_stream,
+            target_index,
+            target_count,
+            overall_files,
+        );
     }
 
     let command = "clamscan".to_owned();
@@ -769,7 +801,12 @@ fn scan_target(
         options,
         database_directory,
     );
-    let mut progress = ProgressState::default();
+    let mut progress = ProgressState {
+        total_files: overall_files,
+        target_index: Some(target_index),
+        target_count: Some(target_count),
+        ..ProgressState::default()
+    };
     let total = Some(count.files).filter(|total| *total > 0);
     let output = execute(&command, &args, None, &job.cancelled, |line| {
         update_progress(line, backend, None, &mut progress, total, |event| {
@@ -814,12 +851,18 @@ fn split_daemon_stdin_paths(paths: &[PathBuf]) -> (Vec<&PathBuf>, Vec<&PathBuf>)
     paths.iter().partition(|path| !requires_daemon_stdin(path))
 }
 
+// The daemon path needs context, job, target metadata and transport flags;
+// grouping them would obscure the call chain for a marginally shorter signature.
+#[allow(clippy::too_many_arguments)]
 fn scan_daemon_target(
     ctx: &Context,
     job: &Job,
     raw_path: &str,
     count: &TargetCount,
     force_stream: bool,
+    target_index: usize,
+    target_count: usize,
+    overall_files: u64,
 ) -> ScanResult {
     let base_arguments = match daemon_arguments(ctx, force_stream) {
         Ok(arguments) => arguments,
@@ -833,7 +876,12 @@ fn scan_daemon_target(
     let (stream_list, stream_stdin) = split_daemon_stdin_paths(&count.stream_paths);
     let stdin_count = (fd_stdin.len() + stream_stdin.len()) as u64;
     let safe_files = count.files.saturating_sub(stdin_count);
-    let mut progress = ProgressState::default();
+    let mut progress = ProgressState {
+        total_files: overall_files,
+        target_index: Some(target_index),
+        target_count: Some(target_count),
+        ..ProgressState::default()
+    };
 
     if fd_stdin.is_empty() && stream_stdin.is_empty() {
         let mut accumulator = DaemonResultAccumulator::new(raw_path);
@@ -1332,6 +1380,7 @@ fn yara_database_paths(ctx: &Context) -> AppResult<Vec<PathBuf>> {
     })?;
     let mut rules = Vec::new();
     let mut total_bytes = 0_u64;
+    let mut argv_bytes = 0_u64;
     for entry in entries {
         let entry = entry.map_err(|error| error.to_string())?;
         let kind = entry.file_type().map_err(|error| error.to_string())?;
@@ -1369,6 +1418,11 @@ fn yara_database_paths(ctx: &Context) -> AppResult<Vec<PathBuf>> {
             return Err(format!(
                 "Local YARA rules exceed the {MAX_LOCAL_YARA_TOTAL_BYTES}-byte total limit"
             ));
+        }
+        let path_bytes = path.as_os_str().as_encoded_bytes().len() as u64;
+        argv_bytes = argv_bytes.saturating_add(path_bytes);
+        if argv_bytes > MAX_YARA_ARGV_BYTES {
+            return Err("Local YARA rule paths exceed the argument length limit".into());
         }
         rules.push(path);
     }
@@ -1870,6 +1924,11 @@ fn update_progress(
         bytes_scanned: 0,
         estimate_exceeded: total.is_some_and(|total| state.files_scanned > total),
         percentage,
+        target_index: state.target_index,
+        target_count: state.target_count,
+        files_scanned_total: Some(state.total_files),
+        total_estimate: Some(state.total_files),
+        estimate_approximate: true,
     });
 }
 
@@ -1985,6 +2044,19 @@ fn spawn_reader_with_limit<R: Read + Send + 'static>(
                 truncated = true;
             }
             let previous_len = pending.len();
+            // Bound the in-progress line buffer independently of the display
+            // cap: a single newline-free stream must not grow memory forever.
+            // The cap is generous so tiny test limits still retain evidence.
+            const MAX_PENDING_BYTES: usize = 1024 * 1024;
+            if pending.len() + read > MAX_PENDING_BYTES {
+                let drop = pending.len() + read - MAX_PENDING_BYTES;
+                if drop < pending.len() {
+                    pending.drain(..drop);
+                } else {
+                    pending.clear();
+                }
+                truncated = true;
+            }
             pending.extend_from_slice(&buffer[..read]);
             let mut start = 0;
             for (index, byte) in pending.iter().enumerate().skip(previous_len) {
@@ -2199,21 +2271,26 @@ fn bounded_command_output(
     timeout: Duration,
 ) -> std::io::Result<std::process::Output> {
     command.stdout(Stdio::piped()).stderr(Stdio::piped());
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        command.process_group(0);
+    }
     let mut child = command.spawn()?;
     let deadline = Instant::now() + timeout;
     let stdout = child.stdout.take();
     let stderr = child.stderr.take();
-    let out = stdout.map(|mut pipe| {
+    let out = stdout.map(|pipe| {
         std::thread::spawn(move || {
             let mut bytes = Vec::new();
-            let _ = pipe.read_to_end(&mut bytes);
+            let _ = pipe.take(1024 * 1024).read_to_end(&mut bytes);
             bytes
         })
     });
-    let err = stderr.map(|mut pipe| {
+    let err = stderr.map(|pipe| {
         std::thread::spawn(move || {
             let mut bytes = Vec::new();
-            let _ = pipe.read_to_end(&mut bytes);
+            let _ = pipe.take(1024 * 1024).read_to_end(&mut bytes);
             bytes
         })
     });
@@ -2226,6 +2303,10 @@ fn bounded_command_output(
             });
         }
         if Instant::now() >= deadline {
+            #[cfg(unix)]
+            unsafe {
+                libc::kill(-(child.id() as libc::pid_t), libc::SIGKILL);
+            }
             let _ = child.kill();
             let _ = child.wait();
             return Err(std::io::Error::new(
@@ -2254,12 +2335,12 @@ fn probe_program_owned(program: &str, arguments: &[String]) -> ProgramProbe {
             version: String::from_utf8_lossy(&output.stdout)
                 .lines()
                 .next()
-                .map(str::to_owned),
+                .map(|line| sanitize_line(line.trim())),
             error: None,
         },
-        Ok(output) => {
-            ProgramProbe::unavailable(String::from_utf8_lossy(&output.stderr).trim().to_owned())
-        }
+        Ok(output) => ProgramProbe::unavailable(sanitize_line(
+            String::from_utf8_lossy(&output.stderr).trim(),
+        )),
         Err(error) => ProgramProbe::unavailable(format!("{program}: {error}")),
     }
 }

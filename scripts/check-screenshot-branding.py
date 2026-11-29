@@ -83,8 +83,21 @@ def check(root: Path = ROOT) -> list[str]:
                 capture_output=True, check=False,
             )
             if blob.returncode != 0:
-                # CI uses a shallow checkout without the pinned history; verify
-                # the local reviewed image instead of silently skipping.
+                pin_exists = subprocess.run(
+                    ["git", "-C", str(root), "cat-file", "-e", match.group(1) + "^{commit}"],
+                    capture_output=True, check=False,
+                ).returncode == 0
+                if not pin_exists:
+                    failures.append(f"AppStream pin is not a commit: {match.group(1)}")
+                    continue
+                shallow = subprocess.run(
+                    ["git", "-C", str(root), "rev-parse", "--is-shallow-repository"],
+                    capture_output=True, text=True, check=False,
+                ).stdout.strip() == "true"
+                if not shallow:
+                    failures.append(f"AppStream screenshot blob missing at pinned commit: {rel}")
+                    continue
+                # Genuine shallow CI checkout: verify the local reviewed image.
                 local = root / rel
                 if not local.is_file():
                     failures.append(f"AppStream screenshot not found at pinned commit: {rel}")

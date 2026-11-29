@@ -53,6 +53,11 @@ pub fn is_cli(args: &[String]) -> bool {
 
 /// Runs the Linux Defender headless CLI. `args` excludes argv0.
 pub fn run(args: &[String]) -> i32 {
+    // Piping help/JSON into `head` must not panic with BROKEN_PIPE.
+    #[cfg(unix)]
+    unsafe {
+        libc::signal(libc::SIGPIPE, libc::SIG_DFL);
+    }
     // The documented global flags may precede the subcommand; normalize them
     // into per-command arguments so they never fall through to the GUI.
     // Only flags the target command actually accepts may precede it; the
@@ -1488,7 +1493,7 @@ fn print_profile(ctx: &Context, profile: &Value) {
         "{}",
         trf(Some(ctx), "Name:        {name}", &[("{name}", &name)])
     );
-    let id = profile["id"].to_string();
+    let id = profile["id"].as_str().unwrap_or_default().to_owned();
     println!("{}", trf(Some(ctx), "ID:          {id}", &[("{id}", &id)]));
     let value = if profile["is_default"].as_bool().unwrap_or(false) {
         tr(Some(ctx), "yes")

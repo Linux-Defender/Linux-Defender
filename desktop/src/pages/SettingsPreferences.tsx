@@ -409,7 +409,7 @@ function ExclusionsPage({ settings, saveSetting }: { settings: Settings; saveSet
       <div className="exclusion-list">{custom.map((entry) => <div className="exclusion-row" key={entry.pattern}>
         <label className="exclusion-toggle">
           <input type="checkbox" checked={entry.enabled} onChange={(event) => toggle(entry.pattern, event.target.checked)} />
-          <span className="exclusion-copy"><code className="path-value">{entry.pattern}</code><small>{entry.type}</small></span>
+          <span className="exclusion-copy"><code className="path-value">{entry.pattern}</code><small>{entry.type === "directory" ? _("Directory") : entry.type === "file" ? _("File") : _("Pattern")}</small></span>
         </label>
         <button className="button danger icon-button exclusion-remove" type="button" aria-label={_("Remove {pattern}", { pattern: entry.pattern })} title={_("Remove {pattern}", { pattern: entry.pattern })} onClick={() => void update((current) => current.filter((item) => item.pattern !== entry.pattern))}><Icon name="trash" /></button>
       </div>)}</div>

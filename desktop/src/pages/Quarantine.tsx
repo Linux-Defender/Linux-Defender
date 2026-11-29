@@ -95,7 +95,7 @@ function parseRescanReport(value: unknown): RescanReport | null {
 
 function rescanStatusKind(status: string): string {
   if (status === "clean") return "success";
-  if (status === "detected" || status === "integrity_failed") return "error";
+  if (status === "detected" || status === "integrity_failed" || status === "error") return "error";
   return "warning";
 }
 
@@ -135,7 +135,8 @@ export default function Quarantine({ active }: { active: boolean }) {
   const [cursorHistory, setCursorHistory] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [banner, setBanner] = useState<{ message: string; type: "success" | "warning" | "error" } | null>(null);
-  const [confirmation, setConfirmation] = useState<{ action: "restore" | "delete"; entry: QuarantineEntry } | null>(null);
+  const [acting, setActing] = useState(false);
+  const [confirmation, setConfirmation] = useState<{ action: "restore" | "delete" | "cleanup"; entry?: QuarantineEntry } | null>(null);
   const [rescan, setRescan] = useState<Record<number, RescanEntry>>({});
   const [rescanning, setRescanning] = useState(false);
   const activeRef = useRef(active);
@@ -294,7 +295,14 @@ export default function Quarantine({ active }: { active: boolean }) {
       setRescan(Object.fromEntries(report.results.map((result) => [result.id, { status: result.status, detail: result.detail }])));
       const parts: string[] = [];
       if (report.detected > 0) parts.push(ngettext("{count} item is still detected.", "{count} items are still detected.", report.detected, { count: report.detected }));
-      if (report.clean > 0) parts.push(`${ngettext("{count} item is no longer detected.", "{count} items are no longer detected.", report.clean, { count: report.clean })} ${_("Consider restoring it.")}`);
+      if (report.clean > 0) parts.push(`${ngettext(
+        // Translators: Keep the whole sentence; {count} is the number of items.
+        "{count} item is no longer detected. Consider restoring it.",
+        // Translators: Keep the whole sentence; {count} is the number of items.
+        "{count} items are no longer detected. Consider restoring them.",
+        report.clean,
+        { count: report.clean },
+      )}`);
       if (report.errors > 0) parts.push(ngettext("{count} item could not be rescanned.", "{count} items could not be rescanned.", report.errors, { count: report.errors }));
       setBanner({ message: parts.join(" "), type: report.errors > 0 || report.detected > 0 ? "error" : report.clean > 0 ? "warning" : "success" });
     } catch (error) {
@@ -309,11 +317,21 @@ export default function Quarantine({ active }: { active: boolean }) {
   const actOnEntry = async () => {
     if (!confirmation) return;
     const { action, entry } = confirmation;
+    if (action === "cleanup") {
+      setActing(true);
+      await cleanupOld();
+      setActing(false);
+      setConfirmation(null);
+      return;
+    }
+    if (!entry) return;
+    setActing(true);
     try {
       const response = await request<unknown>(`quarantine.${action}`, { id: entry.id });
       const result = parseResult(response);
       if (!result) throw new Error(_("Linux Defender returned an invalid quarantine result."));
       setConfirmation(null);
+      setActing(false);
       if (result.status === "success") {
         setBanner({ message: action === "restore" ? _("File restored successfully.") : _("File deleted successfully."), type: "success" });
         await refreshEntries();
@@ -323,6 +341,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       if (result.status === "database_error") {
         setBanner({ message: result.errorMessage ?? (action === "restore" ? _("File restored, but the database entry could not be removed.") : _("File deleted, but the database entry could not be removed.")), type: "warning" });
         await refreshEntries();
+        setActing(false);
         return;
       }
       setBanner({ message: result.errorMessage ?? (action === "restore" ? _("Failed to restore quarantined file ({status}).", { status: result.status }) : _("Failed to delete quarantined file ({status}).", { status: result.status })), type: "error" });
@@ -332,6 +351,7 @@ export default function Quarantine({ active }: { active: boolean }) {
         ? _("Failed to restore quarantined file: {error}", { error: message })
         : _("Failed to delete quarantined file: {error}", { error: message });
       setConfirmation(null);
+      setActing(false);
       setBanner({ message: failure, type: "error" });
       notify(failure, "error");
     }
@@ -349,7 +369,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       <header className="section-header"><div><h2 id="storage-heading">{_("Quarantine Storage")}</h2></div></header>
       <dl className="grouped-list summary-list">
         <div className="group-row"><dt>{_("Total Size")}</dt><dd>{data ? formatFileSize(data.totalSize) : _("Calculating…")}</dd></div>
-        <div className="group-row"><dt>{_("Items")}</dt><dd>{appliedSearch
+        <div className="group-row"><dt>{_("Items")}</dt><dd role="status" aria-live="polite">{appliedSearch
           ? ngettext("{filtered} of {total} item", "{filtered} of {total} items", data?.entryCount ?? 0, { filtered: data?.matchedCount ?? 0, total: data?.entryCount ?? 0 })
           : ngettext("{count} item", "{count} items", data?.entryCount ?? 0, { count: data?.entryCount ?? 0 })}</dd></div>
       </dl>
@@ -359,8 +379,8 @@ export default function Quarantine({ active }: { active: boolean }) {
         <div><h2 id="files-heading">{_("Quarantined Files")}</h2><p>{_("Detected threats isolated from your system.")}</p></div>
         <div className="actions">
           <button className="button" type="button" onClick={() => void rescanAll()} disabled={!data?.entryCount || rescanning}>{rescanning ? _("Rescanning…") : _("Rescan")}</button>
-          <button className="button" type="button" onClick={() => void refreshEntries(true)} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
-          <button className="button" type="button" onClick={() => void cleanupOld()} disabled={!data?.entryCount}>{_("Clear Old Items")}</button>
+          <button className="button" type="button" onClick={() => void refreshEntries(false)} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
+          <button className="button" type="button" onClick={() => setConfirmation({ action: "cleanup" })} disabled={!data?.entryCount}>{_("Clear Old Items")}</button>
         </div>
       </header>
       <label className="search-field">{_("Search by threat name or path")}<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder={_("Search by threat name or path…")} /></label>
@@ -374,14 +394,17 @@ export default function Quarantine({ active }: { active: boolean }) {
       </article>)}</div>}
       {!loading && data && (cursorHistory.length > 1 || data.nextCursor) && <div className="pagination-actions"><button className="button" type="button" onClick={showPreviousPage} disabled={cursorHistory.length < 2}>{_("Previous")}</button><button className="button" type="button" onClick={showNextPage} disabled={!data.nextCursor}>{_("Next")}</button></div>}
     </section>
-    {confirmation && <Modal title={confirmation.action === "restore" ? _("Restore Quarantined File?") : _("Permanently Delete File?")} onClose={() => setConfirmation(null)}><p>{confirmation.action === "restore" ? _(
+    {confirmation && <Modal title={confirmation.action === "cleanup" ? _("Clear Old Quarantine Items?") : confirmation.action === "restore" ? _("Restore Quarantined File?") : _("Permanently Delete File?")} busy={acting} onClose={() => setConfirmation(null)}><p>{confirmation.action === "cleanup" ? _(
+      // Translators: Warn that old quarantine entries will be permanently deleted and cannot be recovered.
+      "This permanently deletes all quarantine entries older than 30 days. This cannot be undone."
+    ) : confirmation.action === "restore" ? _(
       // Translators: Preserve the {threat} and {path} placeholders; they are runtime threat and file-path values. Use quotation marks appropriate for your language.
       "This file was detected as '{threat}'. It will be restored to {path}.",
-      { threat: confirmation.entry.threatName || _("Unknown Threat"), path: confirmation.entry.originalPath },
+      { threat: confirmation.entry?.threatName || _("Unknown Threat"), path: confirmation.entry?.originalPath ?? "" },
     ) : _(
       // Translators: Preserve the {path} and {threat} placeholders; they are runtime file-path and threat values. Use quotation marks appropriate for your language.
       "The quarantined file from {path} ('{threat}') will be permanently deleted. This action cannot be undone.",
-      { path: confirmation.entry.originalPath, threat: confirmation.entry.threatName || _("Unknown Threat") },
-    )}</p><div className="button-row"><button type="button" onClick={() => setConfirmation(null)}>{_("Cancel")}</button><button type="button" className="destructive" onClick={() => void actOnEntry()}>{confirmation.action === "restore" ? _("Restore Anyway") : _("Delete")}</button></div></Modal>}
+      { path: confirmation.entry?.originalPath ?? "", threat: confirmation.entry?.threatName || _("Unknown Threat") },
+    )}</p><div className="button-row"><button type="button" disabled={acting} onClick={() => setConfirmation(null)}>{_("Cancel")}</button><button type="button" disabled={acting} className="destructive" onClick={() => void actOnEntry()}>{confirmation.action === "cleanup" ? _("Clear Old Items") : confirmation.action === "restore" ? _("Restore Anyway") : _("Delete")}</button></div></Modal>}
   </main>;
 }

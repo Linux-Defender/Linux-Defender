@@ -43,7 +43,6 @@
         "appimage/",
         "snap/",
         "aur/",
-        "scripts/",
         "rpm/",
         "data/"
       ],

@@ -50,9 +50,9 @@
             };
             if (a === "components.status") return {
               components: [
-                { id: "clamscan", name: "clamscan", status: "available", detail: "ClamAV 1.5.4", version: "1.5.4", install_command: null },
-                { id: "freshclam", name: "freshclam", status: "available", detail: "Ready", version: "1.5.4", install_command: null },
-                { id: "clamd", name: "clamd", status: "unavailable", detail: "Daemon not running", version: null, install_command: null }
+                { id: "clamscan", name: "clamscan", status: "installed", detail: "ClamAV 1.5.4", version: "1.5.4", install_command: null },
+                { id: "freshclam", name: "freshclam", status: "installed", detail: "Ready", version: "1.5.4", install_command: null },
+                { id: "clamd", name: "clamd", status: "stopped", detail: "Daemon not running", version: null, install_command: null }
               ],
               database: { available: true, detail: "daily 28194", path: "/var/lib/clamav" }
             };
@@ -76,7 +76,8 @@
               ]}
             ] };
             if (a === "virustotal.key_status") return { present: false, status: "not_configured" };
-            if (a === "urlhaus.key_status") return { present: true, status: "configured", masked: "4bf8***" };
+            if (a === "urlscan.key_status") return { present: false, status: "not_configured" };
+            if (a === "app.credits") return { contributors: [], translator_credits: null };
             return {};
           }
           return {};

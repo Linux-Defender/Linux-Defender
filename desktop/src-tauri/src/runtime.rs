@@ -280,7 +280,21 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         .on_window_event(|window, event| match event {
             WindowEvent::CloseRequested { api, .. } => {
                 api.prevent_close();
-                let _ = request_close(window.app_handle(), None, false);
+                if let Err(error) = request_close(window.app_handle(), None, false) {
+                    // Never leave the window unclosable with no feedback.
+                    let _ = window.emit("linux-defender-event", json!({
+                        "event": "runtime-error",
+                        "data": {"component": "close", "message": error}
+                    }));
+                    window.app_handle().exit(0);
+                }
+            }
+            WindowEvent::Focused(true) => {
+                window
+                    .app_handle()
+                    .state::<AppState>()
+                    .start_minimized_pending
+                    .store(false, Ordering::Release);
             }
             WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) => {
                 let paths = paths.iter().map(|path| path_to_wire(path)).collect::<Vec<_>>();
@@ -485,7 +499,11 @@ async fn request(
     }
     let value = result??;
     if action.starts_with("profiles.") {
-        sync_profiles(&state.ctx, &state.tray);
+        let ctx = state.ctx.clone();
+        let tray = state.tray.clone();
+        tauri::async_runtime::spawn_blocking(move || sync_profiles(&ctx, &tray))
+            .await
+            .map_err(|error| error.to_string())?;
     }
     Ok(value)
 }
@@ -574,6 +592,9 @@ async fn save_export(
         || Path::new(&default_name).components().count() != 1
     {
         return Err("default export name must be a filename".into());
+    }
+    if content.len() > MAX_EXPORT_BYTES {
+        return Err("export payload is too large".into());
     }
     let bytes = match encoding.as_deref().unwrap_or("utf8") {
         "utf8" => content.into_bytes(),
@@ -715,12 +736,17 @@ async fn open_path(state: State<'_, AppState>, path: String) -> Result<(), Strin
 }
 
 #[tauri::command]
-fn app_close(
+async fn app_close(
     app: AppHandle,
     choice: Option<String>,
     remember: Option<bool>,
 ) -> Result<CloseResult, String> {
-    request_close(&app, choice.as_deref(), remember.unwrap_or(false))
+    // Settings I/O must not run on the webview message thread.
+    tauri::async_runtime::spawn_blocking(move || {
+        request_close(&app, choice.as_deref(), remember.unwrap_or(false))
+    })
+    .await
+    .map_err(|error| error.to_string())?
 }
 
 fn request_close(

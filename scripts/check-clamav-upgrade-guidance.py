@@ -18,6 +18,8 @@ def check(root: Path = ROOT) -> list[str]:
     if not doc.exists():
         return ["host-ClamAV upgrade guidance is missing"]
     text = doc.read_text(encoding="utf-8")
+    section = text.split("## Upgrading the host ClamAV engine", 1)
+    text = "## Upgrading the host ClamAV engine" + section[1].split("\n## ", 1)[0] if len(section) > 1 else ""
     failures: list[str] = []
     required = (
         "## Upgrading the host ClamAV engine",
@@ -42,7 +44,9 @@ def check(root: Path = ROOT) -> list[str]:
     # The rebrand review names the reviewed upstream release too; keep it from
     # drifting back to an older version while the site guidance says 1.5.5.
     rebrand = root / "docs/revival/REBRAND-AUDIT.md"
-    if rebrand.exists():
+    if not rebrand.exists():
+        failures.append("docs/revival/REBRAND-AUDIT.md is missing")
+    else:
         review = rebrand.read_text(encoding="utf-8")
         if "current ClamAV upstream release checked was [1.5.5]" not in review:
             failures.append("REBRAND-AUDIT.md does not record ClamAV 1.5.5 as reviewed")

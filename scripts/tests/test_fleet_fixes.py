@@ -1,6 +1,7 @@
 """Fail-closed tests for the fine-comb fleet fixes."""
 from __future__ import annotations
 
+import json
 import unittest
 from pathlib import Path
 
@@ -36,6 +37,17 @@ class FleetFixTests(unittest.TestCase):
         self.assertIn("validate_launcher_command", scheduler)
         self.assertIn("saturating_mul(86_400)", read("crates/linux-defender-core/src/quarantine.rs"))
         self.assertIn("is_ascii_digit()", read("crates/linux-defender-core/src/logs.rs"))
+
+    def test_guard_failures_are_not_hidden_by_comments_or_shallow_clones(self) -> None:
+        wiring = read("scripts/check-gate-wiring.py")
+        self.assertIn('re.sub(r"(^|\\s)#.*$", "", command)', wiring)
+        screenshot = read("scripts/check-screenshot-branding.py")
+        self.assertIn("cat-file", screenshot)
+        self.assertIn("--is-shallow-repository", screenshot)
+        contracts = json.loads(read("scripts/support-parity-contracts.json"))
+        names = {rule["name"] for rule in contracts["rules"]}
+        self.assertIn("virustotal-remote-sanitization", names)
+        self.assertIn("urlscan-remote-validation", names)
 
     def test_gates_fail_closed(self) -> None:
         self.assertIn("raise SystemExit(1)", read("scripts/check-workflows.py"))

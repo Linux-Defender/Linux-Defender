@@ -3,7 +3,7 @@
 
 Release is a human decision. This script never pushes a tag and never
 dispatches the Release workflow: pushing a ``v*`` tag is the only thing that
-starts signed package builds and a draft GitHub release. By default it is
+starts signed package builds and a draft GitHub release. Dispatching the Release workflow is equally human-only. By default it is
 read-only and offline; ``--check-ci`` adds a live status query, and
 ``--create-tag VERSION`` creates *only a local annotated tag* after every
 readiness check passes.
@@ -79,7 +79,10 @@ def main() -> int:
     head = git("rev-parse", "HEAD")
     origin = git("rev-parse", "origin/main", check=False)
     if origin and head != origin:
-        problems.append(f"HEAD {head[:12]} differs from origin/main {origin[:12]}")
+        if origin == "origin/main":
+            problems.append("origin/main ref is missing; fetch it before release preflight")
+        else:
+            problems.append(f"HEAD {head[:12]} differs from origin/main {origin[:12]}")
     else:
         notes.append(f"HEAD matches origin/main ({head[:12]})")
 
@@ -90,10 +93,16 @@ def main() -> int:
         notes.append("only local branch is main")
 
     tags = git("tag", "--list", "v*").splitlines()
-    if tags:
-        problems.append(f"local v* tags exist and would collide with a release tag: {tags}")
+    annotated_at_head = False
+    if len(tags) == 1:
+        annotated_at_head = (
+            git("cat-file", "-t", tags[0], check=False) == "tag"
+            and git("rev-list", "-n", "1", tags[0], check=False) == head
+        )
+    if tags and not annotated_at_head:
+        problems.append(f"unexpected local v* tags: {tags}")
     else:
-        notes.append("no local v* tags (pushing one would start Release)")
+        notes.append("no local release tag (or one annotated tag at HEAD for release prep)")
 
     consistency = subprocess.run(
         [sys.executable, "scripts/check-repo-consistency.py"], cwd=ROOT, capture_output=True, text=True

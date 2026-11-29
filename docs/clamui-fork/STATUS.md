@@ -27,7 +27,7 @@ are recorded with reasons in the ledger and parity review, not forgotten:
 urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
 package `Replaces`/`Conflicts`, staging TOCTOU, CSP inline-style exceptions,
 ClamUI #375 (an unimplemented UX request), and several performance items. See
-`docs/revival/CHAT-AND-PROJECT-AUDIT.md` (rows 94, 104, 114) and
+`docs/revival/CHAT-AND-PROJECT-AUDIT.md` (rows 94, 95, 104, 114, 116) and
 `docs/revival/RELATED-PROJECT-REVIEW.md` for the current dispositions.
 
 ## Deliberate deferral (documented, not forgotten)

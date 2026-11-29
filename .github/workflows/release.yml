@@ -95,9 +95,10 @@ jobs:
         id: notes
         run: |
           {
-            echo "notes<<EOF"
+            delimiter="LD_NOTES_EOF_$(date +%s%N)"
+            echo "notes<<$delimiter"
             tail -n +2 RELEASE_NOTES.md
-            printf '\nEOF\n'
+            printf '\n%s\n' "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
       - name: Create draft release
@@ -109,9 +110,7 @@ jobs:
           body: ${{ steps.notes.outputs.notes }}
           files: |
             debs/linux-defender_*_amd64.deb
-            debs/linux-defender-privileged-helper_*_amd64.deb
             debs/linux-defender_*_arm64.deb
-            debs/linux-defender-privileged-helper_*_arm64.deb
             rpms/linux-defender-privileged-helper-*.rpm
             rpms/linux-defender-privileged-helper-*.rpm.asc
             appimages/Linux-Defender-*.AppImage

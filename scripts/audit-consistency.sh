@@ -47,7 +47,7 @@ else
 fi
 
 step "GitHub Actions on HEAD"
-if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${SKIP_GIT_SYNC:-}" ]; then
+if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${SKIP_GIT_SYNC:-}" ] || [ -n "${SKIP_SELF_CI:-}" ]; then
     echo "skipping self-CI check (CI or pre-push; workflows cannot have run yet)"
 elif command -v gh >/dev/null 2>&1; then
     set +e

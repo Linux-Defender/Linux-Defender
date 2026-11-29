@@ -41,9 +41,15 @@ def main() -> int:
 
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "linux-defender-signature-check"})
-        with urllib.request.urlopen(req, timeout=60) as response:
+        # A proxy could serve a crafted "feed"; verify the real host directly.
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        with opener.open(req, timeout=60) as response:
             body = response.read(256 * 1024).decode("utf-8", errors="replace")
             status = response.status
+            from urllib.parse import urlsplit
+            if urlsplit(response.geturl()).hostname != "urlhaus-api.abuse.ch":
+                print("FAIL: URLhaus feed redirected off the official host", file=sys.stderr)
+                return 1
     except Exception as exc:
         print(f"FAIL: URLhaus feed request failed: {redact(str(exc))}", file=sys.stderr)
         return 1
@@ -55,9 +61,11 @@ def main() -> int:
     lines = [line.strip() for line in body.splitlines() if line.strip() and not line.startswith("#")]
     signatures = [line for line in lines if NDB_LINE.match(line)]
     print(f"URLhaus feed: HTTP {status}, {len(signatures)} valid .ndb signature line(s)")
-    if len(body) < 100 or len(signatures) < 1:
+    hex_payload = re.compile(r":[0-9A-Fa-f]{32,}")
+    real_signatures = [line for line in signatures if hex_payload.search(line)]
+    if len(body) < 100 or len(real_signatures) < 100:
         snippet = redact(body[:200].replace("\n", " "))
-        print(f"FAIL: feed is empty or not a ClamAV .ndb export: {snippet!r}", file=sys.stderr)
+        print(f"FAIL: feed is empty or not a full ClamAV .ndb export ({len(real_signatures)} signature(s)): {snippet!r}", file=sys.stderr)
         return 1
 
     print("SIGNATURE FEEDS OK: product-default URLhaus export is reachable and valid")

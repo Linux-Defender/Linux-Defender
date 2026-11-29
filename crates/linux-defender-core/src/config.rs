@@ -97,7 +97,10 @@ impl ConfigDocument {
                 "latin-1",
             ),
         };
-        let raw_lines = content.lines().map(str::to_owned).collect::<Vec<_>>();
+        // Keep CRLF's \r on each line but drop the final empty segment so
+        // serialize() reproduces the original newline convention.
+        let body = content.strip_suffix('\n').unwrap_or(&content);
+        let raw_lines = body.split('\n').map(str::to_owned).collect::<Vec<_>>();
         let mut values = BTreeMap::<String, Vec<String>>::new();
         let mut line_numbers = BTreeMap::<String, Vec<usize>>::new();
         let mut key_order = Vec::new();
@@ -447,7 +450,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
         }
     }
 
-    let mut direct_failed = !failures.is_empty();
+    let mut direct_failed = false;
     if !direct_failed {
         for position in 0..direct.len() {
             let index = direct[position];
@@ -722,6 +725,9 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
                     .replace("{error}", &error)
             })?,
         };
+        if loaded.encoding == "latin-1" {
+            return Err("This configuration uses non-UTF-8 bytes; refusing to rewrite it. Edit the file on the host.".into());
+        }
         let mut proposal = loaded.replace_values(proposed_values);
         proposal.normalize_size_units();
         let errors = validate_values(ctx, kind, &proposal.values);

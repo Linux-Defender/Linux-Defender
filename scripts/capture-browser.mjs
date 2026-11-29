@@ -27,10 +27,10 @@ const mockScanResult = {
   stdout: "/home/kira/Downloads/eicar.txt: Eicar-Test-Signature FOUND",
   stderr: "",
   scanned_files: 1,
-  infected_files: 1,
+  infected_count: 1,
   threat_details: [{
-    path: "/home/kira/Downloads/eicar.txt",
-    name: "Eicar-Test-Signature",
+    file_path: "/home/kira/Downloads/eicar.txt",
+    threat_name: "Eicar-Test-Signature",
     severity: "malware",
     category: "test",
   }],
@@ -43,23 +43,32 @@ try {
     const page = await context.newPage();
     await page.goto(harnessUrl);
     await page.waitForTimeout(700);
-    await page.evaluate(([name, result]) => {
+    await page.evaluate((name) => {
       window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: name, args: {} } }));
-      if (name === "results") {
+    }, view);
+    if (view === "results") {
+      // Results is lazily mounted; wait for the section before emitting the
+      // mocked result, otherwise its listener is not attached yet.
+      await page.waitForSelector('section.content-page[data-page="results"]');
+      await page.evaluate((result) => {
         window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: result }));
-      }
-    }, [view, mockScanResult]);
+      }, mockScanResult);
+    }
     await page.waitForTimeout(350);
     await page.screenshot({ path: `${outDir}/app-${view}.png` });
     await context.close();
   }
   if (siteUrl) {
-    const base = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
+    const base = new URL(siteUrl);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    base.search = "";
+    base.hash = "";
+    const homeUrl = base.toString();
     const docs = new URL("docs/", base).toString();
     for (const scheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width: 1024, height: 768 }, colorScheme: scheme });
       const page = await context.newPage();
-      await page.goto(siteUrl);
+      await page.goto(homeUrl);
       await page.waitForTimeout(600);
       await page.screenshot({ path: `${outDir}/site-home-${scheme}.png` });
       await page.goto(docs);

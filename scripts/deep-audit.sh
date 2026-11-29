@@ -17,20 +17,28 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
 NO_REPORT=0
+FLEET_ONLY=0
+QUICK_ONLY=0
 ARGS=()
 for arg in "$@"; do
     case "$arg" in
         --no-report) NO_REPORT=1 ;;
+        --fleet) FLEET_ONLY=1 ;;
+        --quick) QUICK_ONLY=1 ;;
         *) ARGS+=("$arg") ;;
     esac
 done
 set -- "${ARGS[@]}"
+umask 077
 if [ "$NO_REPORT" -eq 1 ]; then
     REPORT=/dev/null
 else
     REPORT=/tmp/opencode/linux-defender-deep-audit.md
     mkdir -p "$(dirname "$REPORT")"
-    : > "$REPORT"
+    if ! : > "$REPORT" 2>/dev/null; then
+        printf 'DEEP AUDIT FAIL: cannot write report %s\n' "$REPORT" >&2
+        exit 1
+    fi
 fi
 
 failures=0
@@ -66,7 +74,7 @@ docs/DOC-MAP.md (all docs), docs/documentation/SCRIPTS.md (all tooling).
 EOF
 }
 
-if [ "${1:-}" = "--fleet" ]; then
+if [ "$FLEET_ONLY" -eq 1 ]; then
     fleet_brief
     exit 0
 fi
@@ -88,15 +96,15 @@ for checker in check-format-coverage check-screenshot-branding check-boot-diagno
     run "$checker" python3 "scripts/$checker.py"
 done
 
-if [ "${1:-}" != "--quick" ]; then
+if [ "$QUICK_ONLY" -ne 1 ]; then
     step "Full audit: builds, tests, clippy, git/CI sync"
-    run "audit-consistency.sh" env GITHUB_ACTIONS=true bash scripts/audit-consistency.sh
+    run "audit-consistency.sh" env -u GITHUB_ACTIONS SKIP_SELF_CI=1 bash scripts/audit-consistency.sh
 
     step "GitHub Actions status on HEAD"
     if command -v gh >/dev/null 2>&1 && [ -z "${GITHUB_ACTIONS:-}" ]; then
         SHA="$(git rev-parse HEAD)"
         CI_OUT=$(gh api "repos/Linux-Defender/Linux-Defender/actions/runs?head_sha=$SHA&per_page=100" \
-            --jq '[.workflow_runs[] | select(.status!="completed" or .conclusion!="success") | .name] | if length==0 then "CI OK: all workflows green" else "CI PENDING/FAIL: " + join(", ") end' 2>&1)
+            --jq '([.workflow_runs[] | select(.status!="completed" or .conclusion!="success") | .name] | join(", ")) as $bad | if (.workflow_runs|length)==0 then "CI FAIL: no workflow runs found" elif $bad=="" then "CI OK: all workflows green" else "CI PENDING/FAIL: " + $bad end' 2>&1)
         printf '%s\n' "$CI_OUT" >>"$REPORT"
         case "$CI_OUT" in
             "CI OK: all workflows green") ;;

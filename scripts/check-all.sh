@@ -145,7 +145,8 @@ step "Stale brand references"
 STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.linx' \
     --include='*.rs' --include='*.ts' --include='*.tsx' --include='*.toml' \
     --include='*.json' --include='*.yml' --include='*.yaml' --include='*.sh' \
-    --include='*.md' --include='*.txt' . 2>/dev/null \
+    --include='*.md' --include='*.txt' --include='*.py' --include='*.mjs' \
+    --include='*.css' --include='*.html' --include='*.awk' . 2>/dev/null \
     | grep -vE '^\./(target|node_modules|\.git|po|\.agents|docs/revival|docs/clamui-fork)/' \
     | grep -vE '^\./(AGENTS|CHANGELOG|LICENSE)(\.md)?:' \
     | grep -vE '^\./scripts/(audit-consistency|check-all)\.sh:' \

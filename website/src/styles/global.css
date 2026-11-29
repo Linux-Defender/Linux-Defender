@@ -328,11 +328,11 @@ html.light .btn-primary:hover {
    light-on-dark in both modes. `[data-copy]` selectors beat the blanket
    `[class~="text-white/70"]` selectors on specificity. */
 html.light [data-copy] {
-  background-color: rgba(0, 0, 0, 0.45);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.78);
+  background-color: #0b0f0d;
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #e6ede9;
 }
-html.light [data-copy][class~="text-white/70"] { color: rgba(255, 255, 255, 0.78); }
+html.light [data-copy][class~="text-white/70"] { color: #e6ede9; }
 html.light [data-copy]:hover,
 html.light [data-copy]:hover[class~="text-white"] {
   color: #ffffff;

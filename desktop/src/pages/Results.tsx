@@ -249,12 +249,13 @@ function FullscreenOutput({ title, chunks, onCopyOrExport, onClose }: { title: s
     setError(null);
     void onCopyOrExport().catch((reason: unknown) => setError(String(reason)));
   };
-  return <Modal title={title} onClose={onClose} className="fullscreen-log"><div className="dialog-actions"><button className="button" onClick={copyOrExport}><Icon name="copy" />{_("Copy or Export")}</button></div>{error && <p className="error" role="alert">{error}</p>}<ScanLogViewport chunks={chunks} label={title} /></Modal>;
+  return <Modal title={title} onClose={onClose} className="fullscreen-log"><div className="dialog-actions"><button className="button" disabled={chunks.length === 0} onClick={copyOrExport}><Icon name="copy" />{_("Copy or Export")}</button></div>{error && <p className="error" role="alert">{error}</p>}<ScanLogViewport chunks={chunks} label={title} /></Modal>;
 }
 
 export default function Results() {
   const [scan, setScan] = useState<ScanResult | null>(() => storedResult("scan", isScanResult));
   const [virusTotal, setVirusTotal] = useState<VTResult | null>(() => storedResult("virustotal", isVTResult));
+  const vtEventId = useRef<string | null>(null);
 
   useEffect(() => {
     const onScan = (event: Event) => {
@@ -263,7 +264,13 @@ export default function Results() {
     };
     const onVT = (event: Event) => {
       const detail = (event as CustomEvent<unknown>).detail;
-      if (isVTResult(detail)) setVirusTotal(detail);
+      const record = asRecord(detail);
+      if (record && isVTResult(record.result)) {
+        vtEventId.current = typeof record.id === "string" ? record.id : null;
+        setVirusTotal(record.result);
+      } else if (isVTResult(detail)) {
+        setVirusTotal(detail);
+      }
     };
     const onNavigate = (event: Event) => {
       const detail = (event as CustomEvent<unknown>).detail;
@@ -283,7 +290,14 @@ export default function Results() {
   }, []);
   useEffect(() => {
     const unlisten = onEvent((event) => {
-      const result = event.event === "virustotal-complete" ? completedVT(event.data) : null;
+      if (event.event !== "virustotal-complete") return;
+      const native = asRecord(event.data);
+      const nativeId = native?.id;
+      if (vtEventId.current && typeof nativeId === "string" && nativeId !== vtEventId.current) {
+        return; // stale completion from an older/overlapping scan
+      }
+      vtEventId.current = null;
+      const result = completedVT(event.data);
       if (result) setVirusTotal(result);
     });
     return () => {
@@ -294,6 +308,6 @@ export default function Results() {
   const hasResults = useMemo(() => scan !== null || virusTotal !== null, [scan, virusTotal]);
   return <section className="page results-page" aria-label={_("Results")}>
     <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></header>
-    {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}`} result={virusTotal} />}</>}
+    {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}-${virusTotal.scan_date ?? ""}`} result={virusTotal} />}</>}
   </section>;
 }

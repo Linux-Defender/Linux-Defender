@@ -31,7 +31,7 @@ class SignatureCheckTests(unittest.TestCase):
     def test_failed_scan_with_eicar_path_fails_closed(self):
         """A scan error echoing the temp path must never count as a detection."""
         original = module.run
-        stamp = datetime.now(timezone.utc).strftime("%a %b %d %H:%M:%S %Y")
+        stamp = datetime.now().astimezone().strftime("%a %b %d %H:%M:%S %Y")
 
         def fake_run(cmd, *_args, **_kwargs):
             if cmd[-1] == "--version":
@@ -52,7 +52,7 @@ class SignatureCheckTests(unittest.TestCase):
 
     def test_detection_line_with_exit_one_passes(self):
         original = module.run
-        stamp = datetime.now(timezone.utc).strftime("%a %b %d %H:%M:%S %Y")
+        stamp = datetime.now().astimezone().strftime("%a %b %d %H:%M:%S %Y")
 
         def fake_run(cmd, *_args, **_kwargs):
             if cmd[-1] == "--version":

@@ -51,18 +51,18 @@ def main() -> int:
     try:
         db_date = parsedate_to_datetime(raw_date.strip())
         if db_date.tzinfo is None:
-            db_date = db_date.replace(tzinfo=timezone.utc)
-        age_days = (datetime.now(timezone.utc) - db_date).days
+            # ClamAV prints the database date in the host's local timezone.
+            db_date = db_date.replace(tzinfo=datetime.now().astimezone().tzinfo)
+        age_days = (datetime.now().astimezone() - db_date).days
     except (TypeError, ValueError) as exc:
         print(f"FAIL: cannot parse database date {raw_date!r}: {exc}", file=sys.stderr)
         return 1
 
-    age_override = os.environ.get("SIGNATURE_MAX_AGE_DAYS")
-    if age_override is not None and os.environ.get("LD_TEST_OVERRIDE") != "1":
-        print("FAIL: SIGNATURE_MAX_AGE_DAYS is only allowed with LD_TEST_OVERRIDE=1", file=sys.stderr)
+    if "SIGNATURE_MAX_AGE_DAYS" in os.environ:
+        print("FAIL: SIGNATURE_MAX_AGE_DAYS cannot override the production freshness check", file=sys.stderr)
         return 1
     try:
-        max_age = int(age_override or "14")
+        max_age = 14
     except ValueError:
         print("FAIL: SIGNATURE_MAX_AGE_DAYS must be an integer", file=sys.stderr)
         return 1

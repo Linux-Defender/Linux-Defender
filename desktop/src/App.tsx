@@ -914,6 +914,7 @@ export default function App(): ReactNode {
 
   return (
     <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
+      <a className="skip-link" href="#main-content">{_("Skip to main content")}</a>
       <header className="headerbar">
         {!preferencesOpen ? <div className="brand" aria-label={_("Linux Defender")}> <span className="brand-mark" aria-hidden="true"><Icon name="shield" /></span><span>Linux Defender</span></div> : null}
         {preferencesOpen ? (
@@ -1012,10 +1013,10 @@ export default function App(): ReactNode {
                     <Icon name="settings" />
                     {_("Preferences")}
                   </button>
-                  <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); openAbout(); }}>
+                  <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); applicationMenuButtonRef.current?.focus(); openAbout(); }}>
                     {_("About")}
                   </button>
-                  <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); void requestQuit(); }}>
+                  <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); applicationMenuButtonRef.current?.focus(); void requestQuit(); }}>
                     <Icon name="close" />
                     {_("Quit")}
                   </button>
@@ -1046,7 +1047,7 @@ export default function App(): ReactNode {
         </aside>
       ) : null}
       <ConfigurationRecoveryProvider actions={configurationRecoveryActions}>
-        <main className="main-content">
+        <main id="main-content" className="main-content">
           {activity ? <div className="activity-banner notice" role="status"><span>{activity}</span><button className="button" type="button" onClick={() => setActivity(null)}>{_("Dismiss")}</button></div> : null}
           <div className="page-scroll">{renderedPages}</div>
         </main>

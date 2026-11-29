@@ -243,7 +243,11 @@ def main() -> int:
     for p in (APP_PKG, HELPER_PKG):
         if subprocess.run(["bash", "-n", str(p)], cwd=ROOT, capture_output=True).returncode != 0:
             failures.append(f"invalid PKGBUILD syntax: {p.relative_to(ROOT)}")
-    if shutil.which("makepkg"):
+    if not shutil.which("makepkg"):
+        if os.environ.get("GITHUB_ACTIONS") or os.environ.get("CHECK_NETWORK") == "1":
+            failures.append("makepkg is unavailable in CI; AUR .SRCINFO cannot be verified")
+        # Offline local runs may skip with an explicit note.
+    else:
         for p, srcinfo in ((APP_PKG, AUR / ".SRCINFO"),
                            (HELPER_PKG, HELPER_PKG.parent / ".SRCINFO")):
             result = subprocess.run(["makepkg", "--printsrcinfo"], cwd=p.parent,

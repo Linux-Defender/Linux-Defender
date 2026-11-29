@@ -54,21 +54,24 @@
       "name": "online-gettext-messages",
       "files": [
         "crates/linux-defender-core/src/urlscan.rs",
-        "crates/linux-defender-core/src/urlhaus.rs"
+        "crates/linux-defender-core/src/urlhaus.rs",
+        "crates/linux-defender-core/src/virustotal.rs"
       ],
       "patterns": [
-        "use crate::i18n::translate as tr"
+        "tr("
       ],
       "forbidden": [
         "\"urlscan API key saved\".into()",
-        "\"URLhaus Auth-Key saved\".into()"
+        "\"URLhaus Auth-Key saved\".into()",
+        "\"API key saved\".into()",
+        "\"VirusTotal API key saved\".into()"
       ],
       "reason": "Service status messages must be static gettext literals, not raw English IPC text."
     },
     {
       "name": "frontend-online-parity",
       "files": [
-        "desktop/src/api.ts"
+        "desktop/src/urlValidation.ts"
       ],
       "patterns": [
         "export function isPublicHttpUrl",
@@ -93,10 +96,9 @@
         "crates/linux-defender-core/src/scheduler.rs"
       ],
       "patterns": [
-        "best_effort_cleanup(",
-        "disable_cron_if_available()",
-        "cleanup_systemd",
-        "cleanup_cron"
+        "clear_all_backends(ctx",
+        "let (cleanup_systemd, cleanup_cron)",
+        "let (systemd, cron)"
       ],
       "reason": "Enable and disable must both clear systemd and cron unconditionally so a backend switch cannot double-schedule."
     },
@@ -125,7 +127,9 @@
         "core:event:default",
         "core:window:default",
         "core:app:default",
-        "core:default"
+        "core:default",
+        "core:event:allow-emit",
+        "core:event:allow-emit-to"
       ],
       "reason": "The webview may listen to events but must not emit, query all windows, or read app metadata."
     },
@@ -152,7 +156,28 @@
       "patterns": [
         "sanitize_line"
       ],
-      "reason": "Host and remote text must be sanitized before IPC, persistence, or native menu display."
+      "reason": "Host text must be sanitized before IPC, persistence, or native menu display."
+    },
+    {
+      "name": "virustotal-remote-sanitization",
+      "files": [
+        "crates/linux-defender-core/src/virustotal.rs"
+      ],
+      "patterns": [
+        "crate::common::sanitize_line"
+      ],
+      "reason": "Remote engine names and categories must be sanitized before IPC/persistence."
+    },
+    {
+      "name": "urlscan-remote-validation",
+      "files": [
+        "crates/linux-defender-core/src/urlscan.rs"
+      ],
+      "patterns": [
+        "Uuid::parse_str",
+        "Visibility"
+      ],
+      "reason": "Remote urlscan identifiers and visibility must be validated, never trusted verbatim."
     }
   ]
 }

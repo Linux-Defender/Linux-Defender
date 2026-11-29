@@ -53,6 +53,7 @@ impl TrayController {
         protected_icon: &tauri::image::Image<'_>,
     ) -> Arc<Self> {
         let available = Arc::new(AtomicBool::new(false));
+        let availability_emit = emit.clone();
         let tray = NativeTray {
             emit,
             available: available.clone(),
@@ -69,10 +70,16 @@ impl TrayController {
             status: Mutex::new(TrayStatus::Protected),
         });
         let (sender, receiver) = mpsc::channel();
+        let availability_flag = controller.available.clone();
+        let mark_unavailable = move || {
+            availability_flag.store(false, Ordering::Release);
+            availability_emit("tray-availability", json!({"available": false}));
+        };
         let Ok(join) = thread::Builder::new()
             .name("linux-defender-tray-updates".into())
             .spawn(move || {
                 let Ok(TrayUpdate::Start(handle)) = receiver.recv() else {
+                    mark_unavailable();
                     return;
                 };
                 while let Ok(update) = receiver.recv() {
@@ -83,6 +90,7 @@ impl TrayController {
                             )
                             .is_none()
                             {
+                                mark_unavailable();
                                 break;
                             }
                         }
@@ -92,13 +100,18 @@ impl TrayController {
                             )
                             .is_none()
                             {
+                                mark_unavailable();
                                 break;
                             }
                         }
-                        TrayUpdate::Shutdown => break,
+                        TrayUpdate::Shutdown => {
+                            mark_unavailable();
+                            break;
+                        }
                         TrayUpdate::Start(_) => {}
                     }
                 }
+                mark_unavailable();
                 tauri::async_runtime::block_on(handle.shutdown());
             })
         else {

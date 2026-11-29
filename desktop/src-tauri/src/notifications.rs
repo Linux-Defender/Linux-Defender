@@ -104,7 +104,12 @@ fn notification_for(
                     )),
                 ),
             };
-            Some(("scan-complete", title, body, "show-scan", false))
+            let device_only = data
+                .get("id")
+                .and_then(Value::as_str)
+                .unwrap_or_default()
+                .starts_with("device:");
+            Some(("scan-complete", title, body, "show-scan", device_only))
         }
         "update-complete" => {
             let result = data.get("result").unwrap_or(data);

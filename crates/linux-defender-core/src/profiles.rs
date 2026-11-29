@@ -447,9 +447,15 @@ fn load_profiles(path: &Path) -> AppResult<(Vec<Profile>, bool)> {
         Value::Array(entries) => entries,
         Value::Object(mut object) => match object.remove("profiles") {
             Some(Value::Array(entries)) => entries,
-            _ => return Ok((Vec::new(), false)),
+            _ => {
+                backup_corrupt_file(path);
+                return Ok((Vec::new(), false));
+            }
         },
-        _ => return Ok((Vec::new(), false)),
+        _ => {
+            backup_corrupt_file(path);
+            return Ok((Vec::new(), false));
+        }
     };
 
     let mut normalized_descriptions = false;

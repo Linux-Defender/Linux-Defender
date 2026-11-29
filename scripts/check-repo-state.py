@@ -21,12 +21,14 @@ def git(*args: str) -> str:
 
 
 def main() -> int:
-    if git("branch", "--format=%(refname:short)").splitlines() != ["main"]:
+    local = [b for b in git("branch", "--format=%(refname:short)").splitlines()
+             if not b.startswith("(HEAD detached")]
+    if local != ["main"]:
         print("check-repo-state: expected exactly one local branch named main", file=sys.stderr)
         return 1
     tags = git("tag", "--list").splitlines()
     release_prep = False
-    if len(tags) == 1 and re.fullmatch(r"v\d+\.\d+\.\d+", tags[0]):
+    if len(tags) == 1 and re.fullmatch(r"v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.]+)?", tags[0]):
         # Release readiness intentionally creates one local annotated tag at
         # HEAD. Allow exactly that state so hooks do not block the documented
         # human-only release flow; any other tag still fails closed.

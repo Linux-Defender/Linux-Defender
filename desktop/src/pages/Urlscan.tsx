@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type JSX } from "react";
+import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 
 import { isOpaqueApiToken, isPublicHttpUrl, notify, openExternal, request } from "../api";
 import { Icon } from "../Icon";
@@ -176,27 +176,31 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     }
   };
 
+  const submissionToken = useRef(0);
   const submit = async (): Promise<void> => {
+    const token = ++submissionToken.current;
+    const submittedUrl = url.trim();
+    const submittedTargets = activeProviders(provider);
     setBusy(true);
     setError(null);
     setConfirm(false);
     setUrlscanResult(null);
     setVirusTotalResult(null);
     setServiceErrors({});
-    const targets = activeProviders(provider);
+    const targets = submittedTargets;
     let statusFailed = false;
     try {
       const outcomes = await Promise.allSettled(targets.map(async (target) => {
         if (target === "urlscan") {
-          const result = await request<UrlscanSubmission>("urlscan.submit", { url: url.trim(), visibility });
-          setUrlscanResult(result);
+          const result = await request<UrlscanSubmission>("urlscan.submit", { url: submittedUrl, visibility });
+          if (token === submissionToken.current) setUrlscanResult(result);
           return _("Submitted to urlscan.io");
         }
         const result = await request<VirusTotalSubmission>("virustotal.url_scan", {
           id: `vt-url-${crypto.randomUUID()}`,
-          url: url.trim(),
+          url: submittedUrl,
         });
-        setVirusTotalResult(result);
+        if (token === submissionToken.current) setVirusTotalResult(result);
         if (result.status === "error" || result.status === "rate_limited") {
           // The dedicated result notice renders this; do not also report it as
           // a transport error with a raw "Error:" prefix.
@@ -208,6 +212,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       outcomes.forEach((outcome, index) => {
         if (outcome.status === "rejected") errors[targets[index]] = String(outcome.reason);
       });
+      if (token !== submissionToken.current) return;
       setServiceErrors(errors);
       if (!statusFailed && Object.keys(errors).length === 0) {
         notify(targets.length > 1 ? _("URL submitted to both services") : _("URL submitted successfully"), "success");

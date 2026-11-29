@@ -13,7 +13,7 @@
   --fg: #14201a;
   --muted: #56655d;
   --border: #d9e2da;
-  --control-border: #a3b5a9;
+  --control-border: #728678;
   --hover-bg: #e6ede7;
   --selected-bg: #d9ecde;
   --accent: #157f3d;
@@ -182,6 +182,20 @@ textarea:focus:not(:focus-visible) {
 }
 
 [hidden] { display: none !important; }
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+}
+.skip-link:focus {
+  left: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--fg);
+  border: 2px solid var(--focus);
+}
 
 h1,
 h2,
@@ -2349,7 +2363,7 @@ dialog.modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
     --fg: #e6ede9;
     --muted: #93a39b;
     --border: #1f2a25;
-    --control-border: #2c3a33;
+    --control-border: #607566;
     --hover-bg: #18211d;
     --selected-bg: #1b2721;
     --accent: #7ce38b;

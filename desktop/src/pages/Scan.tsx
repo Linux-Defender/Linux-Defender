@@ -204,7 +204,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       operationId.current = id;
       const result = await request<Record<string, unknown>>("virustotal.scan", { id, path });
       resultStore.remember("virustotal", result);
-      window.dispatchEvent(new CustomEvent("linux-defender-vt-result", { detail: result }));
+      window.dispatchEvent(new CustomEvent("linux-defender-vt-result", { detail: { id, result } }));
       onClose();
     } catch (reason) {
       setError(String(reason));
@@ -256,7 +256,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
     <p className="monospace">{path}</p>
     {busy && progress && <div className="progress-block" role="status" aria-live="polite">
       <p>{progress.stage === "hashing" ? _("Calculating file hash…") : progress.stage === "checking" ? _("Checking the VirusTotal file report…") : progress.stage === "uploading" ? _("Uploading file to VirusTotal…") : _("VirusTotal is analyzing the file…")}</p>
-      {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress max={Math.max(progress.bytes_total, 1)} value={Math.min(progress.bytes_sent, progress.bytes_total)} /><small>{(progress.bytes_sent / 1048576).toFixed(1)} / {(progress.bytes_total / 1048576).toFixed(1)} MiB</small></> : null}
+      {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress className="progress" aria-label={_("Upload progress")} max={Math.max(progress.bytes_total, 1)} value={Math.min(progress.bytes_sent, progress.bytes_total)} /><small>{(progress.bytes_sent / 1048576).toFixed(1)} / {(progress.bytes_total / 1048576).toFixed(1)} MiB</small></> : null}
       {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(String(reason)))}>{_("Open VirusTotal analysis")}</button>}
       <button className="button" type="button" onClick={() => void cancel()}>{_("Cancel scan")}</button>
     </div>}
@@ -370,7 +370,7 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
     </>}
     {busy && progress && <div className="progress-block" role="status" aria-live="polite">
       <p>{_("File {current} of {total}: {stage}", { current: progress.index, total: progress.total, stage: progress.stage === "hashing" ? _("hashing") : progress.stage === "uploading" ? _("uploading") : _("analyzing") })}</p>
-      {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress max={Math.max(progress.bytes, 1)} value={Math.min(progress.sent, progress.bytes)} /><small>{(progress.sent / 1048576).toFixed(1)} / {(progress.bytes / 1048576).toFixed(1)} MiB</small></> : null}
+      {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress className="progress" aria-label={_("Folder scan progress")} max={Math.max(progress.bytes, 1)} value={Math.min(progress.sent, progress.bytes)} /><small>{(progress.sent / 1048576).toFixed(1)} / {(progress.bytes / 1048576).toFixed(1)} MiB</small></> : null}
       <code className="path-value">{progress.path}</code>
       {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(String(reason)))}>{_("Open VirusTotal analysis")}</button>}
       <button className="button" type="button" onClick={() => void cancel()}>{_("Cancel scan")}</button>

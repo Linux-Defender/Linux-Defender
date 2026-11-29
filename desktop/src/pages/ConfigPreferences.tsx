@@ -4,6 +4,7 @@ import { notify, openExternal, openPaths, request } from "../api";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
 import { ensureProviderUrls, visibleCustomUrls } from "../suggestedUrls";
+import { isConfigDraftDirty } from "../configDraft";
 import { isHelperTrustError } from "../helperTrustError";
 import { _ } from "../i18n";
 import { addNewestFirst, parseListDraft } from "../pathList";
@@ -300,7 +301,7 @@ function StringListField({ label, field, values, onChange, placeholder }: {
     {values.length > 0 && <ul className="table url-list">
       {values.map((item) => <li className="row setting-row" key={item}>
         <code className="monospace">{item}</code>
-        <button className="button danger" type="button" onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        <button className="button danger" type="button" aria-label={_("Remove {item}", { item })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
       </li>)}
     </ul>}
   </div>;
@@ -347,7 +348,7 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
     {visible.length > 0 && <ul className="table url-list">
       {visible.map((item) => <li className="row setting-row" key={item}>
         <code className="monospace">{displayCustomUrl(item)}</code>
-        <button className="button danger" type="button" onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
+        <button className="button danger" type="button" aria-label={_("Remove {item}", { item: displayCustomUrl(item) })} onClick={() => onChange(values.filter((valueItem) => valueItem !== item))}>{_("Remove")}</button>
       </li>)}
     </ul>}
   </div>;
@@ -364,6 +365,8 @@ export default function ConfigPreferences({ section }: { section: string }) {
   const [report, setReport] = useState<SaveReport>(null);
   const [manualConfigurations, setManualConfigurations] = useState<readonly ManualConfiguration[]>([]);
   const [configLoadCount, setConfigLoadCount] = useState(0);
+  const backendRef = useRef(backend);
+  const documentsRef = useRef<{ freshclam: typeof freshclam; clamd: typeof clamd }>({ freshclam: null, clamd: null });
   const [showSuggested, setShowSuggested] = useState(false);
   const [busy, setBusy] = useState(false);
   const [urlhausFeedUrl, setUrlhausFeedUrl] = useState<string | null>(null);
@@ -411,13 +414,18 @@ export default function ConfigPreferences({ section }: { section: string }) {
     }
   }, [changeConfigContext]);
 
+  useEffect(() => {
+    documentsRef.current = { freshclam, clamd };
+  }, [freshclam, clamd]);
+
+  const scannerSequence = useRef(0);
   const refreshScanner = useCallback(async () => {
+    const sequence = ++scannerSequence.current;
     try {
       const status = await request<ScannerStatus>("scanner.status");
+      if (sequence !== scannerSequence.current) return;
       setScanner(status);
-      // Adopt the host's configured backend on load; later saves update it
-      // explicitly through saveBackend, so no stale-response guard is needed.
-      setBackend(status.configured_backend);
+      if (confirmedBackend.current === backendRef.current) setBackend(status.configured_backend);
     } catch (error) {
       notify(String(error), "error");
     }
@@ -449,6 +457,10 @@ export default function ConfigPreferences({ section }: { section: string }) {
 
   const selectConfig = useCallback(async (kind: ConfigKind, path: string) => {
     const existing = kind === "freshclam" ? freshclam : clamd;
+    if (isConfigDraftDirty(existing)
+      && !window.confirm(_("Discard unsaved configuration changes and open the selected file?"))) {
+      return;
+    }
     changeConfigContext();
     await loadConfig(kind, path, existing?.baselinePath ?? "");
     notify(
@@ -501,7 +513,8 @@ export default function ConfigPreferences({ section }: { section: string }) {
       if (!persistedConfigPaths.current[kind]) {
         persistedConfigPaths.current[kind] = document.baselinePath;
       }
-      const next = mergeAuthorizedConfig(document, {
+      const currentDocument = documentsRef.current[kind] ?? document;
+      const next = mergeAuthorizedConfig(currentDocument, {
         path: loaded.path,
         values: loaded.values,
         needs_size_unit_migration: loaded.needs_size_unit_migration,
@@ -563,10 +576,12 @@ export default function ConfigPreferences({ section }: { section: string }) {
 
   const backendSequence = useRef(0);
   const confirmedBackend = useRef(backend);
+  useEffect(() => { backendRef.current = backend; }, [backend]);
   const saveBackend = useCallback(async (next: ScannerStatus["configured_backend"]) => {
     const sequence = ++backendSequence.current;
     const previous = confirmedBackend.current;
     setBackend(next);
+    backendRef.current = next;
     try {
       await request("settings.update", { scan_backend: next });
       await refreshScanner();
@@ -608,7 +623,8 @@ export default function ConfigPreferences({ section }: { section: string }) {
       notify(message, "error");
       return;
     }
-    const onAccessIncluded = (clamdSnapshot?.values.OnAccessIncludePath?.length ?? 0) > 0;
+    const clamdProposed = changedConfigs.some((config) => config.kind === "clamd");
+    const onAccessIncluded = clamdProposed && (clamdSnapshot?.values.OnAccessIncludePath?.length ?? 0) > 0;
     const hasLoopPrevention = Boolean(
       value(clamdSnapshot?.values ?? EMPTY_VALUES, "OnAccessExcludeUname").trim()
       || value(clamdSnapshot?.values ?? EMPTY_VALUES, "OnAccessExcludeUID").trim()
@@ -648,6 +664,9 @@ export default function ConfigPreferences({ section }: { section: string }) {
         configs: changedConfigs,
         ...(scheduleChanged ? { schedule: scheduleSnapshot } : {}),
       });
+      if (!isCurrentAttempt()) {
+        return;
+      }
       const written = new Set((result.configs ?? []).filter((config) => config.written).map((config) => config.kind));
       const persisted = new Set((result.configs ?? [])
         .filter((config) => config.changed && config.written)
@@ -736,7 +755,7 @@ export default function ConfigPreferences({ section }: { section: string }) {
       setReport({ tone: "error", message, technicalDetails });
       notify(isHelperTrustError(technicalDetails) ? technicalDetails : `${message}: ${technicalDetails.split("\n", 1)[0]}`, "error");
     } finally {
-      if (isCurrentAttempt()) setBusy(false);
+      setBusy(false);
     }
   }, [clamd, clearRecovery, configLoadCount, freshclam, helperFailed, schedule, scheduleBaseline]);
 

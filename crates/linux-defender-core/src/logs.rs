@@ -84,8 +84,9 @@ static THREATS_FOUND: LazyLock<Regex> = LazyLock::new(|| {
 });
 static URL: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r#"(?i)https?://[^\s<>'"]+"#).expect("valid URL pattern"));
-static HASH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"\b[[:xdigit:]]{32,128}\b").expect("valid hash pattern"));
+static HASH: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"[[:xdigit:]]{32,}(?:[^[:xdigit:]]|$)").expect("valid hash pattern")
+});
 
 fn trn(ctx: &Context, singular: &str, plural: &str, count: u64) -> String {
     crate::i18n::translate_plural(ctx, singular, plural, count)
@@ -388,9 +389,10 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
         let Some(time) = parse_time(entry["timestamp"].as_str().unwrap_or_default()) else {
             continue;
         };
-        if position == 0 {
+        if first_scan_time.is_none() {
             first_scan_time = Some(time);
         }
+        let _ = position;
 
         let threat_count = threats(entry);
         let date = time.date_naive();
@@ -773,17 +775,23 @@ fn migrate_logs(ctx: &Context, dir: &Path) -> AppResult<()> {
             json!({"message": "Protecting existing scan history"}),
         );
     }
+    let mut unreadable = 0;
     for path in legacy_paths {
-        if let Ok(value) = read_entry(&path) {
-            let bytes = serde_json::to_vec_pretty(&value).map_err(|error| error.to_string())?;
-            crate::common::atomic_write(&path, &bytes, 0o600)?;
+        match read_entry(&path) {
+            Ok(value) => {
+                let bytes = serde_json::to_vec_pretty(&value).map_err(|error| error.to_string())?;
+                crate::common::atomic_write(&path, &bytes, 0o600)?;
+            }
+            Err(_) => unreadable += 1,
         }
     }
-    crate::common::atomic_write(
-        &dir.join(LOG_PRIVACY_MARKER),
-        PRIVACY_VERSION.as_bytes(),
-        0o600,
-    )?;
+    if unreadable == 0 {
+        crate::common::atomic_write(
+            &dir.join(LOG_PRIVACY_MARKER),
+            PRIVACY_VERSION.as_bytes(),
+            0o600,
+        )?;
+    }
     if had_legacy_entries {
         ctx.emit(
             "privacy-activity",
@@ -1230,10 +1238,17 @@ fn visible_duration(ctx: &Context, seconds: f64) -> Option<String> {
 }
 
 fn csv_field(field: &str) -> String {
-    if field.contains([',', '"', '\n', '\r']) {
-        format!("\"{}\"", field.replace('"', "\"\""))
+    // Spreadsheet formula injection: a leading = + - @ (or tab/CR) can be
+    // executed by Excel/LibreOffice even inside a quoted CSV field.
+    let escaped = if field.starts_with(['=', '+', '-', '@', '\t', '\r']) {
+        format!("'{}", field)
     } else {
         field.to_owned()
+    };
+    if escaped.contains([',', '"', '\n', '\r']) {
+        format!("\"{}\"", escaped.replace('"', "\"\""))
+    } else {
+        escaped
     }
 }
 
@@ -1512,6 +1527,17 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
     (summary, details.join("\n"))
 }
 
+fn safe_debug_name(name: &str) -> bool {
+    if !name.starts_with(DEBUG_FILE) {
+        return false;
+    }
+    let suffix = name.strip_prefix(DEBUG_FILE).unwrap_or_default();
+    suffix.is_empty()
+        || suffix.strip_prefix('.').is_some_and(|number| {
+            !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit())
+        })
+}
+
 fn debug_files(dir: &Path) -> AppResult<Vec<PathBuf>> {
     migrate_legacy_debug_files(dir);
     if !dir.exists() {
@@ -1522,9 +1548,11 @@ fn debug_files(dir: &Path) -> AppResult<Vec<PathBuf>> {
         .filter_map(Result::ok)
         .map(|entry| entry.path())
         .filter(|path| {
-            path.file_name()
-                .and_then(|name| name.to_str())
-                .is_some_and(|name| name.starts_with(DEBUG_FILE))
+            fs::symlink_metadata(path).is_ok_and(|meta| meta.is_file())
+                && path
+                    .file_name()
+                    .and_then(|name| name.to_str())
+                    .is_some_and(safe_debug_name)
         })
         .collect::<Vec<_>>();
     files.sort();
@@ -1555,6 +1583,9 @@ fn migrate_legacy_debug_files(dir: &Path) {
         let target = dir.join(format!("{DEBUG_FILE}{suffix}"));
         if !target.exists() {
             let _ = fs::rename(&path, &target);
+        } else if let Ok(text) = fs::read_to_string(&path) {
+            // Never leave plaintext secrets in an unrotated legacy log.
+            let _ = crate::common::atomic_write(&path, private_text(&text).as_bytes(), 0o600);
         }
     }
 }
@@ -1666,10 +1697,21 @@ pub(crate) fn redact_secrets(output: &mut String) {
             if prefix == "authorization:" {
                 value_start = authorization_credential_start(output, value_start);
             }
-            let end = output[value_start..]
-                .find(char::is_whitespace)
-                .map(|length| value_start + length)
-                .unwrap_or(output.len());
+            let quote = output[value_start..]
+                .chars()
+                .next()
+                .filter(|c| *c == '"' || *c == '\'');
+            let end = if let Some(quote) = quote {
+                output[value_start + quote.len_utf8()..]
+                    .find(quote)
+                    .map(|length| value_start + quote.len_utf8() + length + quote.len_utf8())
+                    .unwrap_or(output.len())
+            } else {
+                output[value_start..]
+                    .find(|c: char| c.is_whitespace() || matches!(c, ';' | '|' | '&' | ','))
+                    .map(|length| value_start + length)
+                    .unwrap_or(output.len())
+            };
             if value_start == end {
                 offset = index + prefix.len();
                 continue;
@@ -1736,7 +1778,23 @@ fn redact_paths(value: &str) -> String {
 fn path_starts_at(value: &str, index: usize) -> bool {
     let boundary = value[..index].chars().next_back().is_none_or(|character| {
         character.is_whitespace()
-            || matches!(character, '"' | '\'' | '(' | '[' | '{' | '=' | ',' | ':')
+            || matches!(
+                character,
+                '"' | '\''
+                    | '('
+                    | '['
+                    | '{'
+                    | '='
+                    | ','
+                    | ':'
+                    | ';'
+                    | '|'
+                    | '&'
+                    | '<'
+                    | '>'
+                    | '!'
+                    | '?'
+            )
     });
     if !boundary {
         return false;

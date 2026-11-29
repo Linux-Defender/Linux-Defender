@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1563 translated messages. | 80 |
-| en | 1563 translated messages. | baseline |
-| es | 1563 translated messages. | 81 |
-| fr | 1563 translated messages. | 81 |
-| hu | 1563 translated messages. | 81 |
-| it | 1563 translated messages. | 81 |
-| nb | 1563 translated messages. | 81 |
-| pt_BR | 1563 translated messages. | 81 |
-| vi | 1563 translated messages. | 88 |
-| zh_CN | 1563 translated messages. | 81 |
+| de | 1580 translated messages. | 88 |
+| en | 1580 translated messages. | baseline |
+| es | 1580 translated messages. | 89 |
+| fr | 1580 translated messages. | 89 |
+| hu | 1580 translated messages. | 89 |
+| it | 1580 translated messages. | 89 |
+| nb | 1580 translated messages. | 89 |
+| pt_BR | 1580 translated messages. | 89 |
+| vi | 1580 translated messages. | 96 |
+| zh_CN | 1580 translated messages. | 89 |
 
 ## de
 
@@ -38,8 +38,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -61,9 +63,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 40 more
+- … 48 more
 
 ## es
 
@@ -82,8 +82,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -105,9 +107,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## fr
 
@@ -126,8 +126,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -149,9 +151,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## hu
 
@@ -170,8 +170,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -193,9 +195,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## it
 
@@ -214,8 +214,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -237,9 +239,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## nb
 
@@ -258,8 +258,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -281,9 +283,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## pt_BR
 
@@ -302,8 +302,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -325,9 +327,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## vi
 
@@ -350,10 +350,12 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -369,9 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 48 more
+- … 56 more
 
 ## zh_CN
 
@@ -390,8 +390,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
@@ -413,9 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No readable files were found in this folder.`
 - `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - `Only HTTPS addresses may be opened externally`
-- `Permission denied. You may need elevated privileges to update the database.`
-- `Private and local network addresses cannot be submitted`
-- … 41 more
+- … 49 more
 
 ## Review procedure
 

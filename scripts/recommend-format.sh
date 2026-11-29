@@ -17,7 +17,7 @@ case "$ID" in
     debian|ubuntu|linuxmint|pop|raspbian)
         recommend="DEB (application + privileged helper)"
         reason="native systemd timers, polkit helper and package-installed file-manager actions" ;;
-    fedora|rhel|centos|rocky|alma)
+    fedora|rhel|centos|rocky|almalinux|alma)
         recommend="Fedora/RHEL helper RPM + AppImage app"
         reason="signed helper RPM for privileged configuration; portable AppImage for the GUI" ;;
     arch|cachyos|manjaro|endeavouros)
@@ -27,13 +27,18 @@ case "$ID" in
         recommend="AppImage app + host ClamAV from zypper"
         reason="universal portable app; host tools installed with the distribution package manager" ;;
     *)
-        recommend="AppImage"
-        reason="portable single file with bundled GTK3/WebKitGTK 4.1 and host ClamAV" ;;
+        if [ "$(uname -m)" = x86_64 ]; then
+            recommend="AppImage"
+            reason="portable x86_64 single file with bundled GTK3/WebKitGTK 4.1 and host ClamAV"
+        else
+            recommend="architecture-matched AUR, DEB or RPM source recipe"
+            reason="the AppImage is x86_64-only; build from the matching source recipe on this architecture"
+        fi ;;
 esac
 
 alt=""
 if command -v flatpak >/dev/null 2>&1; then
-    alt="Flatpak (sandboxed, Flathub) — best when you prefer isolation and automatic updates"
+    alt="Flatpak (sandboxed, via Flathub once published) — best when you prefer isolation and store updates"
 elif command -v snap >/dev/null 2>&1; then
     alt="Snap (classic confinement) — best when snapd is your package layer"
 else
@@ -43,5 +48,5 @@ fi
 printf 'Recommended for this host (%s): %s\n' "${ID:-unknown}" "$recommend"
 printf 'Why: %s\n' "$reason"
 printf 'Universal alternative: %s\n' "$alt"
-printf 'All formats are the same product: one core, one version, one app id, host ClamAV never bundled.\n'
-printf 'Details: docs/installation.md and the repository README.\n'
+printf 'All formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, and AppImage is x86_64-only.\n'
+printf 'Details: website/src/content/docs/docs/installation.md and the repository README.\n'

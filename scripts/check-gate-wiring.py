@@ -79,6 +79,7 @@ def main() -> int:
             if not stripped or stripped.startswith(("#", '"', "- \"")):
                 continue
             command = stripped.lstrip("!")
+            command = re.sub(r"(^|\s)#.*$", "", command)
             command = re.sub(
                 r"^(?:if\s+[^;]+;\s+then\s+|then\s+|else\s+|fi\s*;?\s*)", "", command
             )

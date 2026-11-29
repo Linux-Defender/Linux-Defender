@@ -1024,11 +1024,25 @@ impl VirusTotalClient {
                 if !interruptible_sleep(ANALYSIS_POLL_INTERVAL, cancelled) {
                     return VTScanResult::error(file_path, sha256, "Scan cancelled");
                 }
-                let mut result = self.check_file_hash(sha256, cancelled);
-                result.file_path = file_path.into();
-                result
+                self.completed_hash_result(sha256, file_path, cancelled)
             }
         }
+    }
+
+    fn completed_hash_result(
+        &self,
+        sha256: &str,
+        file_path: &str,
+        cancelled: &std::sync::atomic::AtomicBool,
+    ) -> VTScanResult {
+        let mut result = self.check_file_hash(sha256, cancelled);
+        result.file_path = file_path.into();
+        // A transient 404 right after a completed upload is not a verdict.
+        if result.status == VTScanStatus::NotFound {
+            result.status = VTScanStatus::Pending;
+            result.error_message = Some("Analysis still in progress".into());
+        }
+        result
     }
 
     fn poll_analysis(
@@ -1063,9 +1077,7 @@ impl VirusTotalClient {
                                 .map(str::to_owned)
                         });
                     if state.as_deref() == Some("completed") {
-                        let mut result = self.check_file_hash(sha256, cancelled);
-                        result.file_path = file_path.into();
-                        return result;
+                        return self.completed_hash_result(sha256, file_path, cancelled);
                     }
                 }
                 Ok(_response) => {

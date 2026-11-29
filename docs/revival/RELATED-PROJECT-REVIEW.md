@@ -1,6 +1,6 @@
 # Related project and UI merger review
 
-Review snapshot: 2026-11-11. Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit.
+Review snapshots: 2026-11-11 → 2026-11-28 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release and has no signed Linux Defender packages. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -153,8 +153,8 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 
 | Repository | Open issues | Open PRs | Default-branch head |
 |---|---|---|---|
-| `linx-systems/clamui` | 57 | 7 (dated snapshot) | `9eda12203b1cb6e21ae1e2a5ae9bc63879eb7936` |
-| `linx-systems/clamui` (current, 2026-11-28) | 47 | 0 | `ce8e20c48e1c91687259bfb8c788724b564988a0` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
+| `linx-systems/clamui` (current, 2026-11-28) | 47 | 2 (#390 docs-only, #391 fuzzing-only) | `ce8e20c48e1c91687259bfb8c788724b564988a0` (pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -479,7 +479,7 @@ Tested in a temporary copy: `bun install` succeeds (bun does not enforce peer ra
 ## Fine-comb sweep deferrals (2026-11-28, reviewed at `58c6a683`)
 
 The 23-agent read-only fleet found no new upstream behavior to port (all ten
-pinned heads match; ClamUI had no open PRs at that snapshot; PR #390 is open as of 2026-11-28). The following local residuals
+pinned heads match; ClamUI had no open PRs at that 2026-11-27 sweep; PRs #390 and #391 are open as of 2026-11-28). The following local residuals
 were reviewed and deliberately deferred with reasons; none is a regression:
 
 - **VirusTotal in-flight cancellation** (`virustotal.rs:507-569`): requires a
@@ -506,7 +506,7 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   changing a line requires a reviewed upstream diff and both hashes in
   `skills-lock.json`, not an incidental edit.
 
-## Upstream PRs #380-#390 and issue #379 (2026-11-28 review)
+## Upstream PRs #380-#391 and issue #379 (2026-11-28 review)
 
 - **PRs #380-#389** (v0.6.1 release metadata, Scorecard/badges, report-issue
   button, skill removal, action SHA pinning, provenance attestation, KaTeX and
@@ -515,6 +515,7 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   cosmetics are release-owned. Pin advanced to `ce8e20c48e1c`.
 - [clamui#390](https://github.com/linx-systems/clamui/pull/390) is an **open docs-only PR** (install links point at upstream v0.6.1). No behavior to port; Linux Defender publishes its own install guide and does not track upstream release links. Disposition: no action.
 
+- [clamui#391](https://github.com/linx-systems/clamui/pull/391) adds `cfg(feature="fuzzing")` harness hooks and a fuzz workspace with no production behavior or reported crashes. Disposition: **no action**.
 - [clamui#379](https://github.com/linx-systems/clamui/issues/379) (three
   regressions): **dispositioned**. (1) `minimize_to_tray` is a retained
   compatibility key, not the active setting: `start_minimized` is authoritative

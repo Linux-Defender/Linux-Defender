@@ -327,6 +327,23 @@ function SectionView({ section, onLaunch, onAuthorize, authorizationRunning }: {
 }
 
 function CheckView({ check, onLaunch, onAuthorize, authorizationRunning }: { check: AuditCheck; onLaunch: (command: string) => Promise<void>; onAuthorize: () => Promise<void>; authorizationRunning: boolean }): JSX.Element {
+  const [actionRunning, setActionRunning] = useState(false);
+  const launchChecked = async (command: string): Promise<void> => {
+    if (actionRunning) return;
+    setActionRunning(true);
+    try { await onLaunch(command); } finally { setActionRunning(false); }
+  };
+  const learnChecked = async (): Promise<void> => {
+    if (actionRunning) return;
+    setActionRunning(true);
+    try {
+      await openExternal(check.info_url!);
+    } catch (openError) {
+      notify(_("Could not open documentation: {error}", { error: errorText(openError) }), "error");
+    } finally {
+      setActionRunning(false);
+    }
+  };
   const copy = async (): Promise<void> => {
     try {
       await copyText(check.install_command!);
@@ -335,19 +352,13 @@ function CheckView({ check, onLaunch, onAuthorize, authorizationRunning }: { che
       notify(_("Could not copy command: {error}", { error: errorText(copyError) }), "error");
     }
   };
-  const learn = async (): Promise<void> => {
-    try {
-      await openExternal(check.info_url!);
-    } catch (openError) {
-      notify(_("Could not open documentation: {error}", { error: errorText(openError) }), "error");
-    }
-  };
+
   const hasDetails = Boolean((check.recommendation && check.status !== "pass") || check.install_command || check.launch_command || check.info_url);
   const overview = <><span className="row-copy"><span className="row-title">{check.name}</span><span className="row-description">{check.detail}</span></span><AuditStatusIndicator status={check.status} /></>;
   const details = <div className="audit-details">
     {check.recommendation && check.status !== "pass" && <p className="notice warning">{check.recommendation}</p>}
     {check.install_command && <div className="row"><code className="monospace path-value">{check.install_command}</code><button className="button" onClick={() => void copy()} type="button"><Icon name="copy" />{_("Copy")}</button></div>}
-    {(check.launch_command || check.info_url) && <div className="actions">{check.launch_command === "__portmaster_authorize__" && <button className="button primary" disabled={authorizationRunning} onClick={() => void onAuthorize()} type="button">{authorizationRunning ? _("Authorizing…") : check.launch_label || _("Authorize")}</button>}{check.launch_command && check.launch_command !== "__portmaster_authorize__" && <button className="button" onClick={() => void onLaunch(check.launch_command!)} type="button">{check.launch_label || _("Open")}</button>}{check.info_url && <button className="button audit-external-link" onClick={() => void learn()} title={_("Open in browser")} type="button"><Icon name="external-link" />{_("Learn more")}</button>}</div>}
+    {(check.launch_command || check.info_url) && <div className="actions">{check.launch_command === "__portmaster_authorize__" && <button className="button primary" disabled={authorizationRunning} onClick={() => void onAuthorize()} type="button">{authorizationRunning ? _("Authorizing…") : check.launch_label || _("Authorize")}</button>}{check.launch_command && check.launch_command !== "__portmaster_authorize__" && <button className="button" disabled={actionRunning} onClick={() => void launchChecked(check.launch_command!)} type="button">{check.launch_label || _("Open")}</button>}{check.info_url && <button className="button audit-external-link" disabled={actionRunning} aria-label={_("Learn more (opens in browser)")} onClick={() => void learnChecked()} title={_("Open in browser")} type="button"><Icon name="external-link" />{_("Learn more")}</button>}</div>}
   </div>;
   if (!hasDetails) return <article className="group-row audit-row" role="listitem">{overview}</article>;
   return <details className="group-row audit-row" open={check.status !== "pass" && check.status !== "checking"} role="listitem"><summary className="audit-summary">{overview}<Icon className="audit-disclosure-icon" name="chevron-down" /></summary>{details}</details>;

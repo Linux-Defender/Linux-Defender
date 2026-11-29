@@ -80,7 +80,8 @@ function formatDuration(seconds: number | undefined): string | null {
 }
 
 function formatDetail(entry: LogEntry, timestamp: string): string {
-  const heading = entry.type === "scan" ? _("SCAN LOG") : _("UPDATE LOG");
+  const heading = entry.type === "scan" ? _("SCAN LOG")
+    : entry.type === "virustotal" ? _("VIRUSTOTAL LOG") : _("UPDATE LOG");
   const metadata = [
     `${_("ID")}: ${entry.id}`,
     `${_("Timestamp")}: ${timestamp}`,
@@ -107,6 +108,12 @@ function daemonStatusLabel(status: DaemonState): string {
 
 
 function historyStatusLabel(status: string): string {
+  if (status === "clean") return _("Clean");
+  if (status === "detected") return _("Detected");
+  if (status === "pending") return _("Pending");
+  if (status === "rate_limited") return _("Rate limited");
+  if (status === "not_found") return _("Not found");
+  if (status === "file_too_large") return _("File too large");
   if (status === "success") return _("Success");
   if (status === "up_to_date") return _("Up to date");
   if (status === "skipped") return _("Skipped");
@@ -383,12 +390,12 @@ export default function Logs({ active }: { active: boolean }) {
             {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
               <div className="log-list">
                 {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
-                  <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{scanStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
+                  <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
                 </button>)}
               </div>
               <div className="logs-pagination">
                 <p className="logs-pagination-summary" role="status" aria-live="polite">{ngettext("{shown} of {total} loaded log shown", "{shown} of {total} loaded logs shown", entries.length, { shown: displayed.length, total: entries.length })}</p>
-                {!showAll && displayed.length < entries.length && <div className="logs-pagination-actions"><button className="button primary" type="button" onClick={() => setPage((current) => current + 1)}><Icon name="chevron-down" />{_("Load More")}</button><button className="button" type="button" onClick={() => setShowAll(true)}><Icon name="logs" />{_("Show All ({count})", { count: entries.length })}</button></div>}
+                {!showAll && displayed.length < entries.length && <div className="logs-pagination-actions"><button className="button primary" type="button" onClick={() => setPage((current) => current + 1)}><Icon name="chevron-down" />{_("Load More")}</button><button className="button" type="button" onClick={() => setShowAll(true)}><Icon name="logs" />{_("Show all loaded logs")}</button></div>}
               </div>
             </>}
           </div>

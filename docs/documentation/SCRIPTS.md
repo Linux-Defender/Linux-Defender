@@ -44,7 +44,7 @@ application runtime dependencies.
 - `scripts/check-packaging-consistency.py` — all six formats.
 - `scripts/check-packaging-freshness.py` — reviewed packaging reference drift.
 - `scripts/check-potfiles.sh` — Rust/TS gettext source coverage.
-- `scripts/check-repo-state.py` — one `main` branch and no local release tags.
+- `scripts/check-repo-state.py` — one `main` branch and no local tags except one annotated release tag at HEAD.
 - `scripts/check-unused-code-guard.py` — TypeScript configs reject unused locals/parameters before CodeQL.
 - `scripts/check-release-profile.py` — size-conscious release profile used by every package format.
 - `scripts/check-repo-consistency.py` — versions, identity, workflow/script inventory.

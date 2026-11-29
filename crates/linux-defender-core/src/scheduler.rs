@@ -199,9 +199,7 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
     }
     // A previous backend may still be active; clean both before provisioning
     // so a backend switch cannot leave two scans scheduled.
-    let cleanup_systemd =
-        best_effort_cleanup(disable_systemd(ctx), backend, SchedulerBackend::Systemd);
-    let cleanup_cron = disable_cron_if_available();
+    let (cleanup_systemd, cleanup_cron) = clear_all_backends(ctx, backend);
     let cleanup_error = match (cleanup_systemd, cleanup_cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
         (Err(error), Ok(())) | (Ok(()), Err(error)) => Some(error),
@@ -224,8 +222,7 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
 fn disable(ctx: &Context, backend: SchedulerBackend) -> AppResult<Value> {
     // A backend switch or a stale timer can leave a schedule active in the
     // other backend. Always remove both so "disable" really disables.
-    let systemd = best_effort_cleanup(disable_systemd(ctx), backend, SchedulerBackend::Systemd);
-    let cron = disable_cron_if_available();
+    let (systemd, cron) = clear_all_backends(ctx, backend);
     let error = match (systemd, cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
         (Err(a), Ok(())) | (Ok(()), Err(a)) => Some(a),
@@ -382,6 +379,13 @@ fn benign_systemd_error(message: &str) -> bool {
     ]
     .iter()
     .any(|marker| lower.contains(marker))
+}
+
+fn clear_all_backends(ctx: &Context, selected: SchedulerBackend) -> (AppResult<()>, AppResult<()>) {
+    (
+        best_effort_cleanup(disable_systemd(ctx), selected, SchedulerBackend::Systemd),
+        disable_cron_if_available(),
+    )
 }
 
 fn best_effort_cleanup(

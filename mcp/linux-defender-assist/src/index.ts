@@ -282,7 +282,7 @@ server.registerTool(
   "ld_deep_audit",
   {
     title: "Deep audit (static, read-only)",
-    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick --no-report: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Performs read-only external HTTP checks; results are buffered and truncated for display. Never edits repo files, commits, or pushes.",
+    description: "Activation phrase: yk the drill. Runs scripts/deep-audit.sh --quick --no-report: generated-artifact checks, all static gates, parity/signature/image guards, and the agent-fleet brief. Performs read-only external HTTP checks; results are buffered and truncated. Writes no report and never edits tracked files, commits, or pushes (dependency refresh may touch ignored caches).",
     inputSchema: z.object({}),
     outputSchema: z.object({}).passthrough(),
     annotations: { ...READ, openWorldHint: true },
