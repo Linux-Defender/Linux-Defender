@@ -50,7 +50,7 @@ accessibility work while adopting safe upstream ideas additively.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
-  authorize/launch/GitHub actions.
+  authorize/launch/GitHub actions. Statistics also carries a Latest scan card.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
   per-IP VirusTotal report disclosure confirmation.
 - **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/
@@ -60,7 +60,10 @@ accessibility work while adopting safe upstream ideas additively.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
   `ConfigPreferences.tsx`): 12 categories; deep-link `args.section`; optimistic per-key
   settings autosave with rollback; staged config validation, on-access loop prevention,
-  manual configuration recovery, durable path tracking and explicit Save & Apply.
+  manual configuration recovery, durable path tracking and explicit Save & Apply. A
+  dirty-aware Save & Apply button is available in the Preferences header, and switching
+  config files with unsaved edits uses an in-app modal rather than blocking native
+  `window.confirm`.
 
 ## Shared UI components and visual language
 

@@ -14,11 +14,18 @@ import {
   type TrendPoint,
 } from "../protection";
 import { useActivityRefresh } from "./useActivityRefresh";
+import { resultStore } from "../resultStore";
 
 type Timeframe = "day" | "week" | "month" | "all";
 
 function readableError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+type LatestScan = { status: string; path?: string; infected_count?: number; scanned_files?: number; error_message?: string | null };
+function isLatestScan(value: unknown): value is LatestScan {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    && typeof (value as { status?: unknown }).status === "string";
 }
 
 function TrendChart({ points }: { points: TrendPoint[] }) {
@@ -43,6 +50,19 @@ function TrendChart({ points }: { points: TrendPoint[] }) {
 export default function Statistics({ active }: { active: boolean }) {
   const [timeframe, setTimeframe] = useState<Timeframe>("week");
   const [statistics, setStatistics] = useState<Statistics | null>(null);
+  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => resultStore.recall("scan", isLatestScan));
+  useEffect(() => {
+    let active = true;
+    const onResult = (event: Event): void => {
+      const detail = (event as CustomEvent<unknown>).detail;
+      if (active && isLatestScan(detail)) setLatestScan(detail);
+    };
+    window.addEventListener("linux-defender-scan-result", onResult);
+    return () => {
+      active = false;
+      window.removeEventListener("linux-defender-scan-result", onResult);
+    };
+  }, []);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const previousTimeframe = useRef(timeframe);
@@ -103,6 +123,16 @@ export default function Statistics({ active }: { active: boolean }) {
       <button className="button" type="button" onClick={() => void refreshStatistics()} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
     </header>
     {error && <p className="error-banner" role="alert">{_("Unable to load statistics")}: {error}</p>}
+    {latestScan && <section className="grouped-list overview-latest" aria-labelledby="statistics-latest-heading">
+      <div className="group-row">
+        <div className="row-copy">
+          <h2 id="statistics-latest-heading" className="row-title">{_("Latest scan")}</h2>
+          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{latestScan.status}</span>{latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
+        </div>
+        <div className="actions"><button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button></div>
+      </div>
+    </section>}
+
     <section aria-labelledby="protection-heading">
       <header className="section-header">
         <div><h2 id="protection-heading">{_("Protection Status")}</h2><p>{_("Current system security posture")}</p></div>

@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1607 translated messages. | 93 |
-| en | 1607 translated messages. | baseline |
-| es | 1607 translated messages. | 94 |
-| fr | 1607 translated messages. | 94 |
-| hu | 1607 translated messages. | 94 |
-| it | 1607 translated messages. | 94 |
-| nb | 1607 translated messages. | 94 |
-| pt_BR | 1607 translated messages. | 94 |
-| vi | 1607 translated messages. | 101 |
-| zh_CN | 1607 translated messages. | 94 |
+| de | 1609 translated messages. | 93 |
+| en | 1609 translated messages. | baseline |
+| es | 1609 translated messages. | 94 |
+| fr | 1609 translated messages. | 94 |
+| hu | 1609 translated messages. | 94 |
+| it | 1609 translated messages. | 94 |
+| nb | 1609 translated messages. | 94 |
+| pt_BR | 1609 translated messages. | 94 |
+| vi | 1609 translated messages. | 101 |
+| zh_CN | 1609 translated messages. | 94 |
 
 ## de
 
@@ -41,7 +41,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -63,6 +62,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 53 more
 
 ## es
@@ -85,7 +85,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -107,6 +106,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## fr
@@ -129,7 +129,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -151,6 +150,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## hu
@@ -173,7 +173,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -195,6 +194,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## it
@@ -217,7 +217,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -239,6 +238,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## nb
@@ -261,7 +261,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -283,6 +282,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## pt_BR
@@ -305,7 +305,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -327,6 +326,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## vi
@@ -355,7 +355,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -371,6 +370,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
+- `Malformed response: missing analysis stats`
 - … 61 more
 
 ## zh_CN
@@ -393,7 +393,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Discard unsaved configuration changes and open the selected file?`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
 - `Failed to create {path}: {error}`
@@ -415,6 +414,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `No local OpenSnitch system service was detected. A manually started daemon was not checked.`
 - `No readable files were found in this folder.`
 - `One or more essential checks need your attention. Review Essentials below.`
+- `Only HTTP and HTTPS URLs without embedded credentials can be submitted`
 - … 54 more
 
 ## Review procedure

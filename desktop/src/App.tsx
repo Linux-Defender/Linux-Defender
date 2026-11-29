@@ -911,6 +911,16 @@ export default function App(): ReactNode {
   const catalog = activeCatalog();
   const translatorCredits = aboutCredits?.translator_credits?.trim();
   const preferencesOpen = activePage === "preferences";
+  const [preferencesDirty, setPreferencesDirty] = useState(false);
+  useEffect(() => {
+    const onDirty = (event: Event): void => {
+      if (event instanceof CustomEvent && event.detail && typeof event.detail === "object") {
+        setPreferencesDirty((event.detail as { dirty?: unknown }).dirty === true);
+      }
+    };
+    window.addEventListener("linux-defender-config-dirty", onDirty);
+    return () => window.removeEventListener("linux-defender-config-dirty", onDirty);
+  }, []);
 
   return (
     <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
@@ -924,6 +934,11 @@ export default function App(): ReactNode {
               {_("Back")}
             </button>
             <h1>{_("Preferences")}</h1>
+            {preferencesDirty ? <button
+              className="button primary"
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-save-config"))}
+            >{_("Save & Apply")}</button> : null}
           </div>
         ) : null}
         {!preferencesOpen ? (

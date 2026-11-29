@@ -2,6 +2,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 
 import { notify, openExternal, openPaths, request } from "../api";
 import { Icon } from "../Icon";
+import { Modal } from "../Modal";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
 import { ensureProviderUrls, visibleCustomUrls } from "../suggestedUrls";
@@ -464,14 +465,10 @@ export default function ConfigPreferences({ section }: { section: string }) {
     })();
   }, [loadConfig, refreshScanner]);
 
-  const selectConfig = useCallback(async (kind: ConfigKind, path: string) => {
-    const existing = kind === "freshclam" ? freshclam : clamd;
-    if (isConfigDraftDirty(existing)
-      && !window.confirm(_("Discard unsaved configuration changes and open the selected file?"))) {
-      return;
-    }
+  const [pendingConfigSelection, setPendingConfigSelection] = useState<{ kind: ConfigKind; path: string; baselinePath: string } | null>(null);
+  const applyConfigSelection = useCallback(async (kind: ConfigKind, path: string, baselinePath: string): Promise<void> => {
     changeConfigContext();
-    await loadConfig(kind, path, existing?.baselinePath ?? "");
+    await loadConfig(kind, path, baselinePath);
     notify(
       _(
         // Translators: Save & Apply is a button label; use its translation.
@@ -479,7 +476,18 @@ export default function ConfigPreferences({ section }: { section: string }) {
       ),
       "info",
     );
-  }, [changeConfigContext, clamd, freshclam, loadConfig]);
+  }, [changeConfigContext, loadConfig]);
+
+  const selectConfig = useCallback(async (kind: ConfigKind, path: string) => {
+    const existing = kind === "freshclam" ? freshclam : clamd;
+    if (isConfigDraftDirty(existing)) {
+      // Native JS confirm() can block the WebKit main thread on desktop;
+      // use the app's own modal so the UI keeps responding.
+      setPendingConfigSelection({ kind, path, baselinePath: existing?.baselinePath ?? "" });
+      return;
+    }
+    await applyConfigSelection(kind, path, existing?.baselinePath ?? "");
+  }, [applyConfigSelection, clamd, freshclam]);
 
   const detectConfig = useCallback(async (kind: ConfigKind) => {
     try {
@@ -791,6 +799,20 @@ export default function ConfigPreferences({ section }: { section: string }) {
   };
 
 
+  const configDirty = Boolean(
+    (freshclam && isConfigDraftDirty(freshclam))
+    || (clamd && isConfigDraftDirty(clamd))
+    || !schedulesEqual(schedule, scheduleBaseline),
+  );
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("linux-defender-config-dirty", { detail: { dirty: configDirty } }));
+  }, [configDirty]);
+  useEffect(() => {
+    const onSave = (): void => { void saveAndApply(); };
+    window.addEventListener("linux-defender-save-config", onSave);
+    return () => window.removeEventListener("linux-defender-save-config", onSave);
+  }, [saveAndApply]);
+
   return <div className="settings-preferences">
     {section === "database" && <>
       <h2 className="section-heading">{_("Database Updates")}</h2>
@@ -955,7 +977,22 @@ export default function ConfigPreferences({ section }: { section: string }) {
             )}</button>
           </div> : null}
         </div>
-      </section>}
+      
+  </section>}
     </>}
+  {pendingConfigSelection && <Modal
+    title={_("Discard unsaved changes?")}
+    onClose={() => setPendingConfigSelection(null)}
+  >
+    <p>{_("This configuration file has unsaved edits. Opening another file will discard them. Save & Apply first if you want to keep them.")}</p>
+    <div className="dialog-actions">
+      <button type="button" onClick={() => setPendingConfigSelection(null)}>{_("Cancel")}</button>
+      <button type="button" className="destructive" onClick={() => {
+        const pending = pendingConfigSelection;
+        setPendingConfigSelection(null);
+        void applyConfigSelection(pending.kind, pending.path, pending.baselinePath);
+      }}>{_("Discard and open")}</button>
+    </div>
+  </Modal>}
   </div>;
 }

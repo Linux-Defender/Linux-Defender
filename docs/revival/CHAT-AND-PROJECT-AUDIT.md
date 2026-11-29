@@ -368,4 +368,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 148 | Changelog-driven audit and site gap closure | Read the complete v0.6.1/v0.6.0 release notes and changelog rather than only PR titles. Added the Audit Open Ports detail table for the existing core socket snapshot, documented hide-optional, Open Ports, separate OpenSnitch checks and authorized UFW status, and published three manifest-reviewed app screenshots with alt text on the website landing page. No unique Linux Defender feature was removed. |
 
+
+| 149 | Runtime responsiveness and Preferences behavior | Replaced the blocking native `window.confirm()` used when switching config files with an in-app Modal (a likely cause of WebKitGTK "not responding" hangs), added a dirty-aware Save & Apply button in the Preferences header that works from every config section, and added a Latest scan card to Statistics. Verified all 12 pages and Preferences sections in the browser harness with zero page errors. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
