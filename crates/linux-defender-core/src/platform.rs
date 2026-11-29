@@ -510,6 +510,9 @@ fn install_dispatch(ctx: &Context, args: Value) -> AppResult<Value> {
 fn remove_dispatch(ctx: &Context, args: Value) -> AppResult<Value> {
     let manager = manager_arg(&args)?;
     let paths = IntegrationPaths::from_context(ctx);
+    if !paths.flatpak {
+        return Err(crate::i18n::translate(ctx, "Not running as Flatpak"));
+    }
     remove_integration(&paths, manager).map_err(|error| localize_integration_error(ctx, error))?;
     let (status, _) = integration_status(&paths, manager);
     Ok(json!({

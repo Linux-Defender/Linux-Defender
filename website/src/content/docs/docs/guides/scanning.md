@@ -3,6 +3,10 @@ title: Scan files and folders
 description: Select targets, interpret results, and test detection safely.
 ---
 
+## Removable and network storage
+
+Files on FUSE mounts are routed through clamd's `--stream` interface instead of descriptor passing. No configuration is required.
+
 ## Start a scan
 
 In **Scan**, choose **File** or **Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Quick Scan** there to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.

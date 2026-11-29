@@ -210,7 +210,8 @@ impl TrayController {
 
     pub fn shutdown(&self) {
         self.available.store(false, Ordering::Release);
-        if let Some(worker) = self.worker.lock().expect("tray worker poisoned").take() {
+        let worker = self.worker.lock().expect("tray worker poisoned").take();
+        if let Some(worker) = worker {
             if worker.sender.send(TrayUpdate::Shutdown).is_err() {
                 self.available.store(false, Ordering::Release);
             }

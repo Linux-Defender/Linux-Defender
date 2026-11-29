@@ -1860,6 +1860,7 @@ fn string_field<'a>(object: &'a Map<String, Value>, field: &str, fallback: &'a s
 }
 fn valid_id(id: &str) -> bool {
     !id.is_empty()
+        && id != INDEX_FILE.trim_end_matches(".json")
         && id
             .chars()
             .all(|character| character.is_ascii_alphanumeric() || matches!(character, '_' | '-'))
@@ -1960,4 +1961,15 @@ fn restrict_file(path: &Path) -> AppResult<()> {
             .map_err(|error| error.to_string())?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::valid_id;
+
+    #[test]
+    fn reserved_index_name_is_not_a_log_id() {
+        assert!(!valid_id("log_index"));
+        assert!(valid_id("scan-1"));
+    }
 }

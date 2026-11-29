@@ -24,8 +24,13 @@ function readableError(error: unknown): string {
 
 type LatestScan = { status: string; path?: string; infected_count?: number; scanned_files?: number; error_message?: string | null };
 function isLatestScan(value: unknown): value is LatestScan {
-  return typeof value === "object" && value !== null && !Array.isArray(value)
-    && typeof (value as { status?: unknown }).status === "string";
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+  const record = value as { status?: unknown; path?: unknown; error_message?: unknown; scanned_files?: unknown; infected_count?: unknown };
+  return typeof record.status === "string"
+    && (record.path === undefined || record.path === null || typeof record.path === "string")
+    && (record.error_message === undefined || record.error_message === null || typeof record.error_message === "string")
+    && (record.scanned_files === undefined || typeof record.scanned_files === "number")
+    && (record.infected_count === undefined || typeof record.infected_count === "number");
 }
 
 function scanStatusLabel(status: string): string {
@@ -34,7 +39,7 @@ function scanStatusLabel(status: string): string {
   if (status === "error") return _("Error");
   if (status === "cancelled") return _("Cancelled");
   if (status === "partial") return _("Partial");
-  return status;
+  return _("Unknown");
 }
 
 function TrendChart({ points }: { points: TrendPoint[] }) {

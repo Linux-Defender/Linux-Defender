@@ -198,8 +198,11 @@ install_packaging_assets() {
 verify_bundled_gui_runtime() {
     # The bundle must carry its GTK/WebKitGTK runtime instead of binding to a
     # potentially newer host library after a baseline-compatible build.
-    if ! find "$APPDIR/usr/lib" -type f \( -name 'libwebkit2gtk-*.so*' -o -name 'libgtk-3.so*' \) -print -quit | grep -q .; then
-        die "Tauri AppImage did not bundle WebKitGTK/GTK runtime libraries"
+    if ! find "$APPDIR/usr/lib" -type f -name 'libwebkit2gtk-*.so*' -print -quit | grep -q .; then
+        die "Tauri AppImage did not bundle WebKitGTK"
+    fi
+    if ! find "$APPDIR/usr/lib" -type f -name 'libgtk-3.so*' -print -quit | grep -q .; then
+        die "Tauri AppImage did not bundle GTK 3"
     fi
 }
 

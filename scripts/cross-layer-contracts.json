@@ -438,6 +438,42 @@
           "Combined URL inspection"
         ]
       }
+    },
+    {
+      "id": "quarantine-rescan",
+      "why": "Quarantine rescan must exist in the core, UI, site and docs so false positives are recoverable.",
+      "layers": {
+        "core": [
+          "rescan"
+        ],
+        "frontend": [
+          "Rescan"
+        ],
+        "site": [
+          "Rescan"
+        ],
+        "docs": [
+          "Rescan"
+        ]
+      }
+    },
+    {
+      "id": "audit-acknowledgement",
+      "why": "Acknowledge/Revoke of audit findings must stay symmetric across core, UI, site and docs.",
+      "layers": {
+        "core": [
+          "acknowledge"
+        ],
+        "frontend": [
+          "Acknowledge"
+        ],
+        "site": [
+          "Acknowledge"
+        ],
+        "docs": [
+          "Acknowledge"
+        ]
+      }
     }
   ]
 }

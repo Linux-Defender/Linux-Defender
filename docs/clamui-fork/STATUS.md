@@ -12,7 +12,7 @@ Written so a successor can continue without loss.
 | **Stability** | `host_probe.rs` `reap_limited_child()` — off-thread child reaping so a stuck host command never blocks the request thread. |
 | **Desktop port** | `accent_color.rs`, `clipboard.rs` (GTK), `Dashboard`/`ScanOverview` superseded by LD's `Overview`; modules `accentColor.ts`, `configAuthorize.ts`, `configDraft.ts`, `initialMountedPages.ts`, `pageId.ts`, `pathList.ts`, `savePlan.ts`, `ScanProgressPanel.tsx` — all wired; tests in `desktop/tests/`. |
 | **Desktop wiring** | `main.rs`, `runtime.rs` (accent + clipboard + snap opener), `model.rs` (`StartupState.accent`), `Cargo.toml` deps. |
-| **Packaging/distro** | `snap/`, `icons/`, `scripts/install-nemo-actions.sh`, `data/` WebExtensions, screenshots, `.github/FUNDING.yml`, `build-snap.yml`, `flathub/cargo-sources.json` refreshed for cookie 0.18.3. |
+| **Packaging/distro** | `snap/`, `icons/`, `scripts/install-nemo-actions.sh`, `data/` desktop, AppStream, Nautilus and PolicyKit files, screenshots, `.github/FUNDING.yml`, `build-snap.yml`, `flathub/cargo-sources.json` refreshed for cookie 0.18.3. |
 | **Translations** | POT regenerated; all 10 catalogs merged with all source messages and passing `check-translations.sh`, `msgcmp`, `msgfmt -c`, `update-pot.sh --check`. Human review of remaining identical-English candidates is open (`po/TRANSLATION-REVIEW.md`). |
 | **Docs** | `docs/clamui-fork/` (README, STATUS; the former REPOS inventory now lives in `docs/revival/UPSTREAM-REPOSITORIES.md`), `docs/documentation/`, `docs/README.md`, `docs/translations/`, `po/MISSING_TRANSLATIONS.txt`. |
 | **Packaging matrix** | All six formats are checked together by `scripts/check-packaging-consistency.py` (version, rebranded app id, workflow, README badge, helper path, host-ClamAV boundary, release asset patterns): DEB (app + helper), RPM (helper), AppImage, Flatpak, Snap, and AUR (app + helper). Host-tool component guides are aligned between app and website and checked against the reviewed upstream snapshot by `scripts/check-host-tool-guidance.py`; `Build AUR` is a standalone peer of `Build Snap`/`Build Debian Package`; `Build All Packages` calls all six build workflows, `check-integration-parity.py` verifies format-correct launcher variants, and `Packaging Sync` runs weekly. None of the formats bundle an engine or signature database. |
@@ -89,7 +89,7 @@ contracts with dedicated tests. Do not "rebrand" these.
 ## Notes for the next model
 
 - All catalog checks pass; `./scripts/check-translations.sh` is the gate.
-- `/tmp/translations.json` is a backup of the German translations used.
+- The former `/tmp/translations.json` backup was consumed; German translations live in `po/de.po`.
 - Hand-rolled PO editors are unreliable; prefer `polib` or the documented recipe.
 - CI: all workflows green; keep it that way by running `cargo fmt --check`,
   `cargo clippy -- -D warnings`, `cargo test`, `bun check/build/test`, and the

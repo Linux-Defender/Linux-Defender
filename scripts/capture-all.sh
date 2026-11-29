@@ -20,16 +20,17 @@ set -uo pipefail
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
-OUT="${1:-/tmp/opencode/captures}"
 VERIFY=0
 AGENT=0
 for arg in "$@"; do
     case "$arg" in
         --verify) VERIFY=1 ;;
         --agent) AGENT=1 ;;
-        /tmp/*|*captures*) ;;
+        -*) ;;
+        *) if [ -z "${OUT:-}" ]; then OUT="$arg"; fi ;;
     esac
 done
+OUT="${OUT:-/tmp/opencode/captures}"
 CAPTURE_FAILED=0
 mkdir -p "$OUT"
 

@@ -84,7 +84,7 @@ def main() -> int:
                 r"^(?:if\s+[^;]+;\s+then\s+|then\s+|else\s+|fi\s*;?\s*)", "", command
             )
             for match in INVOCATION.finditer(command):
-                name = match.group(1) or match.group(2)
+                name = match.group(1)
                 referenced.setdefault(f"scripts/{name}", set()).add(
                     str(gate.relative_to(ROOT))
                 )

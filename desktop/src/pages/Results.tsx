@@ -222,9 +222,9 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
         </div>
       </div>
       <dl className="scan-summary-metrics">
-        <div><dt>{_("Files scanned")}</dt><dd>{result.scanned_files ?? 0}</dd></div>
-        <div><dt>{_("Directories")}</dt><dd>{result.scanned_dirs ?? 0}</dd></div>
-        <div><dt>{_("Threats found")}</dt><dd>{result.infected_count ?? threats.length}</dd></div>
+        <div><dt>{_("Files scanned")}</dt><dd>{(result.scanned_files ?? 0).toLocaleString()}</dd></div>
+        <div><dt>{_("Directories")}</dt><dd>{(result.scanned_dirs ?? 0).toLocaleString()}</dd></div>
+        <div><dt>{_("Threats found")}</dt><dd className={(result.infected_count ?? threats.length) > 0 ? "danger" : undefined}>{(result.infected_count ?? threats.length).toLocaleString()}</dd></div>
         {(result.skipped_count ?? 0) > 0 && <div><dt>{_("Not accessible")}</dt><dd>{result.skipped_count}</dd></div>}
       </dl>
       {result.warning_message && <p className="notice warning">{result.warning_message}</p>}

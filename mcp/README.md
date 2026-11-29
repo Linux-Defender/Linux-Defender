@@ -18,12 +18,12 @@ bun run mcp/linux-defender-assist/src/index.ts
 | `ld_repo_status` | Reports HEAD, sync, and working-tree state. | Read-only |
 | `ld_translation_candidates` | Lists identical-English strings for a locale from `po/TRANSLATION-REVIEW.md`. | Read-only |
 | `ld_translation_suggest` | Asks a **local** LM Studio model for a translation proposal; never writes catalogs. | Proposal only; human applies |
-| `ld_desktop_capture` | Focuses the desktop app and saves a PNG screenshot. | Writes `/tmp` image only |
+| `ld_desktop_capture` | Focuses the desktop app and saves a PNG screenshot. | Writes `/tmp/opencode/*.png` only |
 | `ld_tray_probe` | Checks Sway/waybar/grim and app process readiness. | Read-only |
 | `ld_helper_probe` | Checks helper path, root ownership, executable bit, and policy presence. | Read-only; never invokes `pkexec` |
 | `ld_online_preflight` | Checks whether a service key exists in the OS keyring without revealing it, and shows what a submission would disclose. | No network submission |
 | `ld_support_parity` | Runs `scripts/check-support-parity.py` and reports cross-layer invariant status. | Read-only |
-| `ld_deep_audit` | Runs `scripts/deep-audit.sh --quick` and reports all static/parity/image guards plus the agent-fleet brief. | Read-only |
+| `ld_deep_audit` | Runs `scripts/deep-audit.sh --quick --no-report` and reports all static/parity/image guards plus the agent-fleet brief. | Read-only |
 
 This server deliberately does **not** install packages, start services, invoke
 `pkexec`, write catalogs, or submit files/URLs to VirusTotal or urlscan. Those

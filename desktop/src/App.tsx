@@ -93,7 +93,7 @@ function safeHttpUrl(value: string): string | null {
   try {
     const url = new URL(value);
     return (
-      (url.protocol === "https:" || url.protocol === "http:") &&
+      url.protocol === "https:" &&
       url.hostname &&
       !url.username &&
       !url.password
@@ -854,6 +854,9 @@ export default function App(): ReactNode {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent): void => {
+      // A modal owns Escape and every shortcut while it is open; global
+      // handling could otherwise quit/scan/navigate behind the dialog.
+      if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
       if (!event.ctrlKey || event.altKey || event.metaKey) {
         if (event.key === "Escape") {
           if (openMenu) {
@@ -1100,7 +1103,7 @@ export default function App(): ReactNode {
         </nav>
       </aside>
       <ConfigurationRecoveryProvider actions={configurationRecoveryActions}>
-        <main id="main-content" className="main-content">
+        <main id="main-content" className="main-content" tabIndex={-1}>
           {activity ? <div className="activity-banner notice" role="status"><span>{activity}</span><button className="button" type="button" onClick={() => setActivity(null)}>{_("Dismiss")}</button></div> : null}
           <div className="page-scroll">{renderedPages}</div>
         </main>

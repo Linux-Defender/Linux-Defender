@@ -212,7 +212,11 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
         setEventsReady(true);
       } else cleanup();
     }).catch((error) => {
-      if (active) setActionError(_("Could not listen for update progress: {error}", { error: errorText(error) }));
+      if (!active) return;
+      setActionError(_("Could not listen for update progress: {error}", { error: errorText(error) }));
+      // The update result arrives on the request promise, so a listener
+      // failure must never lock the user out of updates permanently.
+      setEventsReady(true);
     });
     return () => {
       active = false;
@@ -317,7 +321,7 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
               <strong className="row-title">{_("Base databases")}</strong>
               <p className="row-description">{_("Official ClamAV databases found in the configured database directory. A missing entry is downloaded by the next successful freshclam update.")}</p>
               {status?.database?.base_databases && <p className="row-description">
-                {BASE_DATABASES.map(({ key, label }) => <span className={`status-badge ${status.database?.base_databases?.[key] ? "success" : "warning"}`} key={key}>{label}</span>)}
+                {BASE_DATABASES.map(({ key, label }) => <span className={`status-badge ${status.database?.base_databases?.[key] ? "success" : "warning"}`} aria-label={status.database?.base_databases?.[key] ? _("{name}: present", { name: label }) : _("{name}: missing", { name: label })} key={key}>{label}</span>)}
                 <span className="status-badge">{ngettext("{count} custom signature file", "{count} custom signature files", status.database.custom_signatures || 0, { count: status.database.custom_signatures || 0 })}</span>
               </p>}
             </div>

@@ -53,6 +53,7 @@ application runtime dependencies.
 - `scripts/check-signature-feeds.py` — URLhaus export health with key redacted.
 - `scripts/check-signatures.py` — host database age + EICAR.
 - `scripts/test-close-dialog.sh` — optional real-X11 test of the close dialog (Cancel, modal X, Minimize to tray, Quit); sends window-targeted events only and skips honestly on Wayland or without a window.
+- `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and mcp/README.md.
 - `scripts/check-source-invariants.py` — explicit-apply path, retired event channel, CSP.
 - `scripts/check-stale-phrases.py` — known stale claims.
 - `scripts/check-sway-integration.py` — Sway wiring (build-time).

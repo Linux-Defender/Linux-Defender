@@ -39,6 +39,27 @@ FORBIDDEN = (
         "the core emits linux-defender-event; clamui-event is retired",
     ),
     (
+        "blanket Flatpak filesystem grant",
+        ("flathub",),
+        (".yml",),
+        re.compile(r"--filesystem=host\b"),
+        "host access must go through flatpak-spawn and the document portal",
+    ),
+    (
+        "internal CLI binary shown on the website",
+        ("website/src/components",),
+        (".astro",),
+        re.compile(r"linux-defender-cli"),
+        "visitors must copy the product command linux-defender",
+    ),
+    (
+        "global close key in the GUI test",
+        ("scripts/test-close-dialog.sh",),
+        (".sh",),
+        re.compile(r"xdotool key\s+.*(?:alt\+F4|Escape)"),
+        "a global key can close an unrelated application; use windowclose",
+    ),
+    (
         "modal inerting its own container",
         ("desktop/src/Modal.tsx",),
         (".tsx",),
@@ -79,6 +100,7 @@ CSP_REQUIRED = (
 CSP_FORBIDDEN = (
     re.compile(r"connect-src[^;\"]*\*"),
     re.compile(r"script-src[^;\"]*'unsafe-(?:inline|eval)'"),
+    re.compile(r"style-src[^;\"]*'unsafe-inline'"),
     re.compile(r"'unsafe-eval'"),
 )
 
@@ -136,6 +158,19 @@ def main() -> int:
                 f"{PROOF_WORKFLOW.relative_to(ROOT)} lost '{required}' "
                 "(reviewed proof-html v2 configuration)"
             )
+
+    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    if "linux-defender-privileged-helper_*_amd64.deb" not in release:
+        failures.append("release.yml lost the privileged-helper DEB glob")
+
+    appimage = (ROOT / "appimage/build-appimage.sh").read_text(encoding="utf-8")
+    for required in ("libwebkit2gtk-*.so*", "libgtk-3.so*"):
+        if required not in appimage:
+            failures.append(f"AppImage verification lost the {required} check")
+
+    claude = (ROOT / ".claude/settings.json").read_text(encoding="utf-8")
+    if "CLAUDE_PROJECT_DIR" not in claude:
+        failures.append("Claude Code Stop hook lost the absolute project path")
 
     modal = (ROOT / "desktop/src/Modal.tsx").read_text(encoding="utf-8")
     for required in ('sibling.setAttribute("inert", "")', 'element.removeAttribute("inert")'):

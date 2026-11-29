@@ -37,6 +37,8 @@ EXPECTED_CHECKS = {
     "check-compiled-catalogs.ts", "check-file-modes.py", "check-gate-wiring.py",
     "check-ipc-operations.py", "check-source-invariants.py",
     "check-support-parity.py", "check-url-list-layout.py", "check-repo-state.py",
+    "check-boot-diagnostics.py", "check-clamav-upgrade-guidance.py", "check-format-coverage.py",
+    "check-release-profile.py", "check-screenshot-branding.py",
     "check-unused-code-guard.py", "check-install-guidance.py", "check-packaging-license.py",
 }
 

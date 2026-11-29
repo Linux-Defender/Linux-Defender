@@ -111,6 +111,8 @@ jobs:
           files: |
             debs/linux-defender_*_amd64.deb
             debs/linux-defender_*_arm64.deb
+            debs/linux-defender-privileged-helper_*_amd64.deb
+            debs/linux-defender-privileged-helper_*_arm64.deb
             rpms/linux-defender-privileged-helper-*.rpm
             rpms/linux-defender-privileged-helper-*.rpm.asc
             appimages/Linux-Defender-*.AppImage

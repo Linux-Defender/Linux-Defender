@@ -4,7 +4,7 @@
 Checks `clamscan --version` (engine + daily database version/date) and runs an
 EICAR detection through the real scanner. Skips cleanly when ClamAV is not
 installed; fails when it is installed but the database is missing, stale beyond
-SIGNATURE_MAX_AGE_DAYS (default 14), or EICAR is not detected.
+the fixed 14-day cap (SIGNATURE_MAX_AGE_DAYS overrides are rejected), or EICAR is not detected.
 """
 from __future__ import annotations
 

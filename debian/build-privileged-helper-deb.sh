@@ -101,7 +101,7 @@ verify_elf_architecture() {
 
 build_helper() {
     if [ -n "${LINUX_DEFENDER_ARTIFACT_DIR:-}" ]; then
-        ARTIFACT_DIR="$LINUX_DEFENDER_ARTIFACT_DIR"
+        ARTIFACT_DIR="${LINUX_DEFENDER_ARTIFACT_DIR%/}"
     else
         if ! command -v cargo >/dev/null 2>&1; then
             log_error "Required command not found: cargo"

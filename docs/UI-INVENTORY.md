@@ -74,7 +74,7 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Shared UI components and visual language
 
-- `Icon.tsx` (30 inline SVG icons), `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
+- `Icon.tsx` (33 inline SVG icons), `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
   `ConfigurationRecovery.tsx`, `HelperTrustErrorDialog.tsx`, `UiErrorBoundary.tsx`.
 - Design tokens in `desktop/src/styles.css`: Guardian green accent/success, focus ring
   fixed to a high-contrast color, surface/group/control tokens, dark theme overrides,

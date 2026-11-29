@@ -38,7 +38,6 @@ finish-args:
   # Host ClamAV, systemd user scheduling, and file-manager integrations remain
   # host integrations. Linux Defender does not ship a scanner engine or virus database.
   - --filesystem=xdg-run/gvfsd
-  - --filesystem=host
   - --talk-name=org.freedesktop.Flatpak
 
 modules:

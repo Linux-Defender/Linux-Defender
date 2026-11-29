@@ -389,7 +389,7 @@ export default function Logs({ active }: { active: boolean }) {
           <div className="grouped-list">
             {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
               <div className="log-list" role="list">
-                {displayed.map((entry) => <button type="button" role="listitem" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
+                {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
                   <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
                 </button>)}
               </div>

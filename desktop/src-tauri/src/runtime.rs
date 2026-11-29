@@ -8,7 +8,7 @@ use crate::{
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
 use linux_defender_core::{
-    common::{path_from_wire, path_to_wire, Context, Event},
+    common::{atomic_write, path_from_wire, path_to_wire, Context, Event},
     dispatch,
     i18n::translate,
 };
@@ -649,7 +649,9 @@ async fn save_export(
                 path: None,
             });
         };
-        std::fs::write(&destination, bytes)
+        // Atomic no-follow write: a symlink planted at the chosen filename is
+        // replaced, never followed, and the export cannot be truncated midway.
+        atomic_write(&destination, &bytes, 0o600)
             .map_err(|error| format!("failed to save export: {error}"))?;
         Ok(SavedExport {
             saved: true,

@@ -275,5 +275,5 @@ export default function Components(): JSX.Element {
 }
 
 function Command({ command, copied, onCopy }: { command: string; copied: boolean; onCopy: (command: string) => Promise<void> }): JSX.Element {
-  return <div className="row"><pre className="monospace">{command}</pre><button className="button" onClick={() => void onCopy(command)} type="button"><Icon name="copy" />{copied ? _("Copied") : _("Copy")}</button></div>;
+  return <div className="row"><pre className="monospace">{command}</pre><button className="button" onClick={() => void onCopy(command)} type="button" aria-label={copied ? _("Copied: {command}", { command }) : _("Copy command: {command}", { command })}><Icon name="copy" />{copied ? _("Copied") : _("Copy")}</button></div>;
 }

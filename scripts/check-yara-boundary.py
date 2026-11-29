@@ -89,8 +89,15 @@ def check(root: Path = ROOT) -> list[str]:
             import json
             source = suggested.read_text(encoding="utf-8")
             match = re.search(r"export const YARA_EXAMPLE_RULES = (\"[\s\S]*?\");", source)
-            if not match or json.loads(match.group(1)) != expected:
-                failures.append("app example rules drifted from assets/yara/linux-defender-examples.yar.example")
+            if not match:
+                failures.append("app example rules are not declared in suggestedUrls.ts")
+            elif True:
+                try:
+                    parsed = json.loads(match.group(1))
+                except ValueError:
+                    parsed = None
+                if parsed != expected:
+                    failures.append("app example rules drifted from assets/yara/linux-defender-examples.yar.example")
         docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
         if docs.exists() and "linux-defender-examples.yar.example" not in docs.read_text(encoding="utf-8"):
             failures.append("YARA example is not documented")

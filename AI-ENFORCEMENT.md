@@ -72,8 +72,9 @@ fail.
   EICAR, and URLhaus feed health check.
 - `.github/workflows/upstream-freshness.yml` → weekly skill drift detection.
 - `.github/workflows/doc-links.yml` → weekly external documentation link check.
-- Claude Code: `.claude/settings.json` runs `check-all.sh` on `Stop` and injects
-  this file at `SessionStart` through `scripts/hooks/ai-enforcement-context.py`.
+- Claude Code: `.claude/settings.json` injects this file at `SessionStart` through
+  `scripts/hooks/ai-enforcement-context.py`, re-reminds on `UserPromptSubmit`,
+  and runs `check-all.sh` on `Stop`.
 - Aider: `.aider.conf.yml` reads `AGENTS.md` and this file into every chat.
 - OpenCode: instructions and a configured adapter read this file at runtime.
 - Cursor / Continue / Zed: the universal `AGENTS.md` baseline applies directly.

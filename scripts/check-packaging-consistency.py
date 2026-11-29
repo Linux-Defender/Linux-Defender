@@ -191,7 +191,7 @@ def main() -> int:
         format_text = "\n".join(read(ROOT / rel) for rel in spec["files"])
         if spec["marker"] not in format_text:
             failures.append(f"{name} does not use the rebranded {spec['marker']} identity")
-        if re.search(r"linx[_-]systems|clamui\.com|Estemobs", format_text, re.I):
+        if re.search(r"linx[._-]systems|clamui\.com|Estemobs", format_text, re.I):
             failures.append(f"{name} contains an upstream brand in live packaging files")
         if "/var/lib/clamav" in format_text or "clamav-db" in format_text:
             failures.append(f"{name} recipe bundles host signature data")

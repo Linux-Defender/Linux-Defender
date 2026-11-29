@@ -48,11 +48,14 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 .get(fallback_key)
                 .and_then(Value::as_bool)
                 .unwrap_or(false);
-            let now_allowed = patch
+            let updated = ctx.update_settings(Value::Object(patch))?;
+            // Derive the new state from what was actually persisted, and fail
+            // closed on null/non-boolean values so disabling the fallback can
+            // never leave plaintext secrets in settings.json.
+            let now_allowed = updated
                 .get(fallback_key)
                 .and_then(Value::as_bool)
-                .unwrap_or(was_allowed);
-            let updated = ctx.update_settings(Value::Object(patch))?;
+                .unwrap_or(false);
             if was_allowed && !now_allowed {
                 // Turning the fallback off must not leave plaintext secrets
                 // behind in settings.json or keep returning them to callers.
@@ -339,6 +342,29 @@ mod tests {
             home: temp.path().join("home"),
             config_dir: temp.path().join("config/linux-defender"),
             data_dir: temp.path().join("data/linux-defender"),
+        }
+    }
+
+    #[test]
+    fn non_boolean_fallback_disable_still_purges_plaintext_secrets() {
+        let temp = TempDir::new().expect("temporary directory");
+        let context = Context::with_paths(paths(&temp)).expect("context");
+        let fallback = crate::credentials::PLAINTEXT_FALLBACK_SETTING;
+        let mut seeded = serde_json::Map::new();
+        seeded.insert(fallback.to_owned(), Value::Bool(true));
+        for key in SECRET_SETTING_KEYS {
+            seeded.insert((*key).to_owned(), Value::String("plaintext-secret".into()));
+        }
+        context
+            .update_settings(Value::Object(seeded))
+            .expect("seed settings");
+        let _ = dispatch(&context, "update", json!({ fallback: Value::Null })).expect("dispatch");
+        let stored = context.settings().expect("read settings");
+        for key in SECRET_SETTING_KEYS {
+            assert!(
+                stored.get(*key).is_none_or(Value::is_null),
+                "secret {key} was not purged"
+            );
         }
     }
 

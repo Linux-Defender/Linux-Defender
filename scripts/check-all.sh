@@ -140,6 +140,7 @@ python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
 step "Source invariants (apply path, retired event, CSP)"
 python3 scripts/check-source-invariants.py || fail "source invariants"
+python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 
 step "Stale brand references"
 STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.linx' \

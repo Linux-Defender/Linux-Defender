@@ -568,10 +568,11 @@ p.helper-install-error {
 .result-hero > .ui-icon { inline-size: 28px; block-size: 28px; flex: 0 0 28px; }
 .result-hero strong { font-size: 1rem; }
 .result-hero p { margin: 3px 0; color: var(--muted); }
-.result-hero.clean { border-color: var(--success); background: var(--ok-bg); }
-.result-hero.clean > .ui-icon { color: var(--success); }
-.result-hero.infected, .result-hero.error { border-color: var(--warning); background: var(--warning-bg); }
-.result-hero.infected > .ui-icon, .result-hero.error > .ui-icon { color: var(--warning); }
+.result-hero.clean, .result-hero.success { border-color: var(--success); background: var(--ok-bg); }
+.result-hero.clean > .ui-icon, .result-hero.success > .ui-icon { color: var(--success); }
+.result-hero.infected, .result-hero.warning, .result-hero.error { border-color: var(--warning); background: var(--warning-bg); }
+.result-hero.infected > .ui-icon, .result-hero.warning > .ui-icon, .result-hero.error > .ui-icon { color: var(--warning); }
+.scan-summary-metrics dd.danger { color: var(--danger); font-weight: 700; }
 .latest-scan-strip { margin: 0 0 12px; }
 
 .drag-handle { display: inline-flex; align-items: center; color: var(--muted); cursor: grab; }

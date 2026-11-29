@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fine-comb hardening (2026-11-29)
+
+- Security/data integrity: fail-closed plaintext-secret purge, symlink-safe legacy merge and export, terminal-escape sanitizer fix, literal `file:` path preservation, reserved log ids, Flatpak-only integration removal, tray shutdown lock scope, strict production CSP.
+- Behavior/a11y: modal-owned shortcuts, skip-link focus, update-listener failure recovery, accessible status badges/copy buttons/profile actions, truthful Audit hero/badges, safe Statistics payloads, grouped Results metrics, trimmed profile patterns and translated JSON errors.
+- Tooling/packaging/workflows: checker crash guards, MCP tool-parity checker, release helper DEB glob, AppImage dual-runtime verification, Flatpak least privilege, Snap `build-for`, absolute Claude hook path, signature gate ClamAV install, website asset pruning and documented rescan/acknowledge flows.
+
 ### Upstream CLI and docs parity (2026-11-29)
 
 - Ported ClamUI #393: a bare path that spells a subcommand still opens in the GUI, but extra arguments select the headless command; added `--open` as an explicit GUI-path marker, absolute Nautilus fallback paths, the full host-environment cleanup test, and a CLI reference page.

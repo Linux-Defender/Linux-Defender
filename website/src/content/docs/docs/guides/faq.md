@@ -39,10 +39,10 @@ Yes, especially for heuristic, packed, administrative, and potentially unwanted 
 
 They can be CPU- and disk-intensive. A running daemon avoids reloading definitions and is best for recurring scans. Prefer targeted schedules and narrow, justified exclusions; do not reduce protection or set unlimited archive limits merely for speed.
 
-## Is quarantine safe?
+## Is quarantine safe? See [quarantine](/Linux-Defender/docs/guides/quarantine/) for how payloads are stored and restored.
 
 It is reversible isolation with owner-only storage and SHA-256 verification on restore. It is not a backup: deletion and clearing old items are permanent, and manual file changes bypass metadata and integrity protections.
 
-## Can I scan USB, external, or network drives?
+## Can I scan USB, external, or network drives? See [scanning](/Linux-Defender/docs/guides/scanning/) and [scan backends](/Linux-Defender/docs/reference/scan-backends/) for the supported paths.
 
 Yes. Scan a mounted path manually or enable Device Scan for removable, external, and optionally network mounts. Review results before opening files, scan unfamiliar media before use, and do not disconnect it while scanning.

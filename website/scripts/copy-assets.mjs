@@ -2,7 +2,7 @@
 // Copies the website's Linux Defender brand assets into website/public/
 // before Astro builds the static site.
 
-import { mkdir, copyFile, access } from "node:fs/promises";
+import { mkdir, copyFile, access, readdir, unlink } from "node:fs/promises";
 import { constants } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -19,7 +19,8 @@ const tasks = [
     to: resolve(websiteRoot, "public/og-image.png"),
   },
   // Reviewed Linux Defender captures are generated into public/screenshots/
-  // at build time; the manifest checker keeps them from going stale.
+  // at build time. The screenshot brand guard verifies the reviewed sources;
+  // this script prunes stale generated copies before writing the current set.
   ...["main_view_with_scan_result-2026-11b.png", "results_view-2026-11b.png", "audit_view-2026-11b.png"].map((name) => ({
     from: resolve(websiteRoot, `../screenshots/${name}`),
     to: resolve(websiteRoot, `public/screenshots/${name}`),
@@ -32,6 +33,18 @@ async function exists(p) {
     return true;
   } catch {
     return false;
+  }
+}
+
+const shotDir = resolve(websiteRoot, "public/screenshots");
+const expectedShots = new Set(tasks.filter((t) => t.to.startsWith(shotDir)).map((t) => t.to));
+if (await exists(shotDir)) {
+  for (const name of await readdir(shotDir)) {
+    const path = resolve(shotDir, name);
+    if (!expectedShots.has(path)) {
+      await unlink(path);
+      console.log(`[copy-assets] pruned stale ${path}`);
+    }
   }
 }
 

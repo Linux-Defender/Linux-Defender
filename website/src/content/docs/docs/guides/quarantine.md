@@ -5,6 +5,10 @@ description: Review, restore, or permanently delete detected files.
 
 Quarantine moves a detected file to owner-only storage and records its original path, detection, size, date, and SHA-256. Quarantined files are stored with restrictive permissions and cannot run from their original location.
 
+## Rescan quarantined items
+
+Use **Rescan** on a quarantined item to check it in place. Linux Defender first verifies the stored payload hash, then scans the payload again and reports whether the threat is still detected, is no longer detected, failed integrity verification, or could not be scanned. Only consider restoring an item reported as no longer detected, and re-scan the original location before trusting it.
+
 ## Decide what to do
 
 - **Uncertain, critical, or high-severity detection:** quarantine it first.

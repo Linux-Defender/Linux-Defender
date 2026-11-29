@@ -113,7 +113,7 @@ done
 [ "$GONE" -eq 1 ] || fail "Quit left the app running or the window mapped"
 
 if [ "$FAILED" -eq 0 ]; then
-    note "CLOSE DIALOG OK: Cancel, X, Escape, Minimize and Quit all reached the real app"
+    note "CLOSE DIALOG OK: Cancel, modal X, Minimize and Quit reached the real app (Escape is covered by the browser harness)"
 else
     note "CLOSE DIALOG FAILURES: $FAILED action(s); PNGs in $OUT"
 fi

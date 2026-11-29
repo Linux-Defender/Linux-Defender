@@ -26,10 +26,9 @@ function draftFrom(profile?: Profile): Draft {
 
 function uniqueValues(values: string[]): string[] {
   const seen = new Set<string>();
-  return values.filter((value) => {
-    const item = value.trim();
-    if (!item || seen.has(item)) return false;
-    seen.add(item);
+  return values.map((value) => value.trim()).filter((value) => {
+    if (!value || seen.has(value)) return false;
+    seen.add(value);
     return true;
   });
 }
@@ -61,9 +60,13 @@ function ProfileEditor({ profile, onClose, onSaved }: { profile: Profile | null;
     try {
       const parsed: unknown = JSON.parse(draft.optionsText || "{}");
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error(_("Options must be a JSON object"));
+      // Parsing is wrapped by the caller; engine text must never reach the UI.
       options = parsed as Record<string, unknown>;
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+      const expected = _("Options must be a JSON object");
+      setError(reason instanceof Error && reason.message === expected
+        ? expected
+        : _("Options must be valid JSON"));
       return;
     }
     setBusy(true);
@@ -98,7 +101,7 @@ function ProfileEditor({ profile, onClose, onSaved }: { profile: Profile | null;
 
       <section className="grouped-list" aria-labelledby="profile-exclusions-title">
         <header className="section-header"><h3 id="profile-exclusions-title">{_("Exclusions")}</h3><button className="button" onClick={() => void choose("exclusion", true)} disabled={busy}><Icon name="folder" />{_("Add Path")}</button></header>
-        <div className="inline-form"><label className="field"><span>{_("Pattern")}</span><input value={pattern} disabled={busy} onChange={(event) => setPattern(event.target.value)} /></label><button className="button" disabled={busy || !pattern.trim()} onClick={() => { setDraft((current) => ({ ...current, exclusionPatterns: uniqueValues([...current.exclusionPatterns, pattern]) })); setPattern(""); }}><Icon name="plus" />{_("Add Pattern")}</button></div>
+        <div className="inline-form"><label className="field"><span>{_("Pattern")}</span><input value={pattern} disabled={busy} onChange={(event) => setPattern(event.target.value)} /></label><button className="button" disabled={busy || !pattern.trim()} onClick={() => { setDraft((current) => ({ ...current, exclusionPatterns: uniqueValues([...current.exclusionPatterns, pattern.trim()]) })); setPattern(""); }}><Icon name="plus" />{_("Add Pattern")}</button></div>
         {draft.exclusionPaths.length + draft.exclusionPatterns.length === 0 ? <p className="empty-state">{_("No exclusions added")}</p> : <>
           {draft.exclusionPaths.map((path) => <div className="group-row" key={`path-${path}`}><span>{_("Path")}: <code className="path-value">{path}</code></span><button className="button danger" aria-label={_("Remove")} title={_("Remove")} disabled={busy} onClick={() => setDraft((current) => ({ ...current, exclusionPaths: current.exclusionPaths.filter((candidate) => candidate !== path) }))}><Icon name="trash" /></button></div>)}
           {draft.exclusionPatterns.map((value) => <div className="group-row" key={`pattern-${value}`}><span>{_("Pattern")}: <code className="path-value">{value}</code></span><button className="button danger" aria-label={_("Remove")} title={_("Remove")} disabled={busy} onClick={() => setDraft((current) => ({ ...current, exclusionPatterns: current.exclusionPatterns.filter((candidate) => candidate !== value) }))}><Icon name="trash" /></button></div>)}

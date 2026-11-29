@@ -34,7 +34,7 @@ Starlight docs map them to `--sl-color-*` in `website/src/styles/starlight.css`.
 | `--fg` | `#14201a` | `#e6ede9` | Primary text |
 | `--muted` | `#56655d` | `#93a39b` | Secondary text, paths |
 | `--border` | `#d9e2da` | `#1f2a25` | Hairlines, card outlines |
-| `--control-border` | `#a3b5a9` | `#2c3a33` | Input and button outlines |
+| `--control-border` | `#728678` | `#607566` | Input and button outlines |
 | `--accent` | `#157f3d` | `#7ce38b` | The safety-green accent |
 | `--accent-soft` | `#e4f3e8` | `#14261b` | Active nav, accent chips |
 | `--accent-line` | `#2f9a55` | `#2f6b45` | Accent outlines and gradients |
@@ -58,7 +58,7 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
 ## Components
 
 - **Brand mark:** shield glyph in `--accent` on an `--accent-soft` tile with an
-  `--accent-line` border. The app header renders it from `Icon name="shield"`; the
+  `--accent-line` border. The sidebar brand renders it from `Icon name="shield"`; the
   site and packages use `icons/io.github.linuxdefender.linuxdefender.svg`.
 - **Navigation:** active item uses `--accent-soft` background, an inset 3px accent
   rule, and an accent-tinted icon.
@@ -92,7 +92,7 @@ icon, favicon, and social card stay in step.
 
 ### UI screenshots
 
-`screenshots/*.png` are 900×700 captures of the **current Linux Defender UI**,
+`screenshots/*_view*.png` are 900×700 captures of the **current Linux Defender UI**,
 not inherited ClamUI material. Regenerate them from `desktop/visual-harness.html`
 served by `bun run --cwd desktop dev`: dispatch a
 `linux-defender-navigate` window event with `{ page, args }`, capture at width

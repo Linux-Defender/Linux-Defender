@@ -48,7 +48,8 @@ def main() -> int:
                     "io.github.linuxdefender.linuxdefender.service.desktop",
                     "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
                     "io.github.linuxdefender.linuxdefender-virustotal.desktop"}:
-            if (ROOT / "data" / name).read_bytes() != (NATIVE / name).read_bytes():
+            data_copy = ROOT / "data" / name
+            if not data_copy.is_file() or data_copy.read_bytes() != (NATIVE / name).read_bytes():
                 failures.append(f"data/{name} is out of sync with the native integration set")
             if "antivirus" in (NATIVE / name).read_text(encoding="utf-8").lower():
                 failures.append(f"{name} still uses the stale antivirus comment")

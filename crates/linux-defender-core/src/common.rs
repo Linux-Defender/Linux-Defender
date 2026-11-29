@@ -175,7 +175,27 @@ fn merge_legacy_entries(legacy: &Path, current: &Path) -> AppResult<()> {
         let file_type = entry
             .file_type()
             .map_err(|error| format!("Could not inspect {}: {error}", source.display()))?;
+        if file_type.is_symlink() {
+            return Err(format!("Refusing to merge symlink {}", source.display()));
+        }
         if file_type.is_dir() {
+            match target.symlink_metadata() {
+                Ok(metadata) if metadata.file_type().is_symlink() => {
+                    return Err(format!(
+                        "Refusing to merge into symlink {}",
+                        target.display()
+                    ));
+                }
+                Ok(_) => {}
+                Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+                    fs::create_dir_all(&target).map_err(|error| {
+                        format!("Could not prepare directory {}: {error}", target.display())
+                    })?;
+                }
+                Err(error) => {
+                    return Err(format!("Could not inspect {}: {error}", target.display()));
+                }
+            }
             merge_legacy_entries(&source, &target)?;
             continue;
         }
@@ -590,8 +610,13 @@ pub fn expand_path(path: &str) -> PathBuf {
 /// paths use a byte-preserving percent-encoded local file URI.
 pub fn path_to_wire(path: &Path) -> String {
     let bytes = path.as_os_str().as_bytes();
-    if let Ok(utf8) = std::str::from_utf8(bytes) {
-        return utf8.to_owned();
+    // A literal path beginning with "file:" must use the encoded form; always
+    // escape the first byte so the wire cannot be mistaken for a plain path.
+    let force_encoded = bytes.starts_with(b"file:");
+    if !force_encoded {
+        if let Ok(utf8) = std::str::from_utf8(bytes) {
+            return utf8.to_owned();
+        }
     }
 
     let mut wire = if bytes.starts_with(b"/") {
@@ -599,7 +624,12 @@ pub fn path_to_wire(path: &Path) -> String {
     } else {
         String::from("file:")
     };
-    for &byte in bytes {
+    for (index, &byte) in bytes.iter().enumerate() {
+        if force_encoded && index == 0 {
+            use std::fmt::Write as _;
+            let _ = write!(wire, "%{byte:02X}");
+            continue;
+        }
         if matches!(
             byte,
             b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'/' | b'.' | b'-' | b'_' | b'~'
@@ -687,6 +717,11 @@ pub fn strip_escape_sequences(input: &str) -> String {
                 index += 2;
                 while index < chars.len() {
                     let value = chars[index] as u32;
+                    // An embedded ESC starts a new sequence (often an OSC
+                    // title). Do not swallow it; let the outer loop hide it.
+                    if value == 0x1b || !(0x20..=0x7e).contains(&value) {
+                        break;
+                    }
                     index += 1;
                     if (0x40..=0x7e).contains(&value) {
                         break;
@@ -818,6 +853,46 @@ mod tests {
                 Some(&None),
                 "host command still passes {variable}"
             );
+        }
+    }
+
+    #[test]
+    fn legacy_merge_refuses_symlinks_on_both_sides() {
+        let temporary = tempfile::tempdir().expect("temp dir");
+        let legacy = temporary.path().join("clamui");
+        let current = temporary.path().join("linux-defender");
+        let outside = temporary.path().join("outside");
+        fs::create_dir_all(legacy.join("nested")).expect("legacy dir");
+        fs::create_dir_all(&current).expect("current dir");
+        fs::create_dir_all(&outside).expect("outside dir");
+        std::os::unix::fs::symlink(&outside, legacy.join("nested/link")).expect("legacy symlink");
+        assert!(merge_legacy_entries(&legacy, &current).is_err());
+        assert!(fs::read_dir(&outside).expect("outside").next().is_none());
+
+        fs::remove_file(legacy.join("nested/link")).expect("remove legacy symlink");
+        fs::remove_dir_all(current.join("nested")).expect("remove created directory");
+        std::os::unix::fs::symlink(&outside, current.join("nested")).expect("current symlink");
+        fs::write(legacy.join("nested/payload"), b"x").expect("legacy payload");
+        assert!(merge_legacy_entries(&legacy, &current).is_err());
+        assert!(fs::read_dir(&outside).expect("outside").next().is_none());
+    }
+
+    #[test]
+    fn csi_sequence_cannot_swallow_an_embedded_osc_title() {
+        let cleaned = strip_escape_sequences("\x1b[1\x1b]0;HIDDEN\x07X");
+        assert!(!cleaned.contains("HIDDEN"), "OSC title leaked: {cleaned:?}");
+    }
+
+    #[test]
+    fn literal_file_prefixed_path_round_trips() {
+        for raw in [
+            "file:notes.txt",
+            "file:/tmp/report.txt",
+            "file:notes%20.txt",
+        ] {
+            let path = Path::new(raw);
+            let wire = path_to_wire(path);
+            assert_eq!(path_from_wire(&wire).expect("decoded"), path);
         }
     }
 

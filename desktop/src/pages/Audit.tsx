@@ -309,7 +309,9 @@ export default function Audit(): JSX.Element {
   const summary = countSummary(sections);
   const essentials = essentialChecks(sections);
   const acknowledged = acknowledgedChecks(sections);
-  const heroStatus = overallOf(essentials.length > 0 ? essentials.map((check) => ({ ...check, acknowledged: false })) : []);
+  // essentialChecks already excludes acknowledged checks, matching the
+  // on-screen promise that acknowledged findings stop counting.
+  const heroStatus = overallOf(essentials);
   const tierSections = CATEGORY_ORDER.map((category) => sections.find((section) => section.category === category)).filter((section): section is AuditSection => section !== undefined);
   const deepSections = sections.filter((section) => section.category.startsWith("deep_scan_"));
 
@@ -367,7 +369,10 @@ export default function Audit(): JSX.Element {
       </details>}
       {tierSections.length > 0 && <p className="muted">{_("Optional hardening checks are informational. They do not affect the Protected status above.")}</p>}
       {tierSections
-        .map((section) => ({ ...section, checks: visibleOptionalChecks(section), overall_status: overallOf(section.checks) }))
+        .map((section) => {
+          const checks = visibleOptionalChecks(section);
+          return { ...section, checks, overall_status: overallOf(checks) };
+        })
         .filter((section) => section.checks.length > 0 && !isFullyAcknowledged({ ...section, checks: section.checks }))
         .filter((section) => !hideMissingOptional || section.checks.some((check) => check.status !== "unknown" && check.status !== "skipped"))
         .map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onLaunch={launch} section={section} />)}

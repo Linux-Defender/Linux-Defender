@@ -27,7 +27,6 @@ finish-args:
   - --talk-name=org.x.StatusNotifierWatcher
   - --talk-name=org.freedesktop.StatusNotifierWatcher
   - --filesystem=xdg-run/gvfsd
-  - --filesystem=host
   - --talk-name=org.freedesktop.Flatpak
 
 modules:
