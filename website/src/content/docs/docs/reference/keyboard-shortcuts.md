@@ -1,0 +1,28 @@
+---
+title: Keyboard shortcuts
+description: Every keyboard shortcut in the Linux Defender desktop app, with focus and modal rules.
+---
+
+Shortcuts are handled by the desktop runtime and work in every window and on every distribution. They are disabled while a modal dialog is open, while you are typing in an input, and for repeated key-down events.
+
+| Shortcut | Action |
+| --- | --- |
+| `Ctrl+0` | Overview |
+| `Ctrl+1` | Scan |
+| `Ctrl+2` | Database |
+| `Ctrl+3` | Logs |
+| `Ctrl+4` | Components |
+| `Ctrl+5` | Quarantine |
+| `Ctrl+6` | Statistics |
+| `Ctrl+7` | Audit |
+| `Ctrl+8` | Network |
+| `Ctrl+,` | Preferences (also available in the application menu) |
+| `Ctrl+S` | Go to Scan and start a scan |
+| `Ctrl+U` | Update the host ClamAV database |
+| `Ctrl+Q` | Request quit (the close prompt still appears) |
+| `Escape` | Close the open menu or dialog |
+| `Arrow Down` / `Home` / `End` | Move through an open menu |
+
+The sidebar footer also offers **Results**, **Profiles**, and **Preferences**. The header has a direct **About** button; the application menu keeps Preferences and Quit. `Ctrl+Q` never skips the close confirmation: an active scan first shows the scan-close dialog.
+
+If a shortcut appears not to work, check that focus is not inside a text field and that no dialog is open. On Wayland, keyboard shortcuts belong to the focused window; click the Linux Defender window first.

@@ -2289,6 +2289,9 @@ button.log-row:hover:not(:disabled),
 .about-section > h3 { margin: 0 0 6px; }
 .about-credit-list { columns: 2 240px; margin: 0; padding-inline-start: 20px; }
 .about-credit-list > li { break-inside: avoid; overflow-wrap: anywhere; padding-block: 2px; }
+.about-shortcut-list { columns: 2 220px; margin: 0; padding-inline-start: 0; list-style: none; }
+.about-shortcut-list > li { break-inside: avoid; padding-block: 2px; overflow-wrap: anywhere; }
+.about-shortcut-list kbd { display: inline-block; min-width: 5ch; padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font: inherit; font-size: 0.9em; }
 .about-link {
   border: 0;
   padding: 0;

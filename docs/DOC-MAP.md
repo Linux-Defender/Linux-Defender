@@ -88,6 +88,8 @@ complete cross-check that nothing is forgotten or orphaned.
 - [website/src/content/docs/docs/reference/changelog](../website/src/content/docs/docs/reference/changelog.mdx)
 - [website/src/content/docs/docs/reference/cli](../website/src/content/docs/docs/reference/cli.md)
 - [website/src/content/docs/docs/reference/configuration](../website/src/content/docs/docs/reference/configuration.md)
+- [website/src/content/docs/docs/reference/desktop-integrations](../website/src/content/docs/docs/reference/desktop-integrations.md)
+- [website/src/content/docs/docs/reference/keyboard-shortcuts](../website/src/content/docs/docs/reference/keyboard-shortcuts.md)
 - [website/src/content/docs/docs/reference/release-notes](../website/src/content/docs/docs/reference/release-notes.mdx)
 - [website/src/content/docs/docs/reference/scan-backends](../website/src/content/docs/docs/reference/scan-backends.md)
 - [website/src/content/docs/docs/troubleshooting](../website/src/content/docs/docs/troubleshooting.md)

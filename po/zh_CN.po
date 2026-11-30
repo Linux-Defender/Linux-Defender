@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 03:24-0500\n"
+"POT-Creation-Date: 2026-11-30 04:35-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1529,47 +1529,47 @@ msgstr "存储在设置文件中（密钥环不可用 — 安全性较低）"
 msgid "translator-credits"
 msgstr "Markson Hosben <marksonhosben@proton.me>"
 
-#: crates/linux-defender-core/src/host.rs:469
+#: crates/linux-defender-core/src/host.rs:488
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:475
+#: crates/linux-defender-core/src/host.rs:494
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:481
+#: crates/linux-defender-core/src/host.rs:500
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:486
+#: crates/linux-defender-core/src/host.rs:505
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1091
+#: crates/linux-defender-core/src/host.rs:1110
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1094
+#: crates/linux-defender-core/src/host.rs:1113
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1099
+#: crates/linux-defender-core/src/host.rs:1118
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1102
+#: crates/linux-defender-core/src/host.rs:1121
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1108
+#: crates/linux-defender-core/src/host.rs:1127
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1114
+#: crates/linux-defender-core/src/host.rs:1133
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1124
+#: crates/linux-defender-core/src/host.rs:1143
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1947,37 +1947,37 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:2458
+#: crates/linux-defender-core/src/scanner.rs:2462
 msgid "Scan cancelled by user"
 msgstr "用户已取消扫描"
 
-#: crates/linux-defender-core/src/scanner.rs:2465
+#: crates/linux-defender-core/src/scanner.rs:2469
 msgid "No files could be scanned"
 msgstr "未能扫描任何文件"
 
-#: crates/linux-defender-core/src/scanner.rs:2471
+#: crates/linux-defender-core/src/scanner.rs:2475
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "扫描目标不存在或包含无效的 NUL 字节"
 
-#: crates/linux-defender-core/src/scanner.rs:2478
+#: crates/linux-defender-core/src/scanner.rs:2482
 msgid "Scan target is not a regular file or directory"
 msgstr "扫描目标不是普通文件或目录"
 
-#: crates/linux-defender-core/src/scanner.rs:2487
+#: crates/linux-defender-core/src/scanner.rs:2491
 msgid "Threats were detected, but details are unavailable."
 msgstr "检测到威胁，但无法提供详细信息。"
 
-#: crates/linux-defender-core/src/scanner.rs:2499
+#: crates/linux-defender-core/src/scanner.rs:2503
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "无法访问 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:2512
+#: crates/linux-defender-core/src/scanner.rs:2516
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "无法读取 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:2531
+#: crates/linux-defender-core/src/scanner.rs:2535
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2528,19 +2528,19 @@ msgstr "扫描配置方案"
 msgid "Quit"
 msgstr "退出"
 
-#: desktop/src-tauri/src/runtime.rs:598
+#: desktop/src-tauri/src/runtime.rs:607
 msgid "Add Folders"
 msgstr "添加文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:600
+#: desktop/src-tauri/src/runtime.rs:609
 msgid "Add Files"
 msgstr "添加文件"
 
-#: desktop/src-tauri/src/runtime.rs:681
+#: desktop/src-tauri/src/runtime.rs:690
 msgid "Export"
 msgstr "导出"
 
-#: desktop/src-tauri/src/runtime.rs:916
+#: desktop/src-tauri/src/runtime.rs:925
 msgid "Open"
 msgstr "打开"
 
@@ -2548,8 +2548,8 @@ msgstr "打开"
 msgid "Overview"
 msgstr "概览"
 
-#: desktop/src/App.tsx:121 desktop/src/pages/Scan.tsx:738
-#: desktop/src/pages/Scan.tsx:740
+#: desktop/src/App.tsx:121 desktop/src/App.tsx:1172
+#: desktop/src/pages/Scan.tsx:738 desktop/src/pages/Scan.tsx:740
 msgid "Scan"
 msgstr "扫描"
 
@@ -2580,7 +2580,7 @@ msgid "Network"
 msgstr "网络"
 
 #: desktop/src/App.tsx:137 desktop/src/App.tsx:988 desktop/src/App.tsx:1085
-#: desktop/src/pages/Preferences.tsx:183
+#: desktop/src/App.tsx:1174 desktop/src/pages/Preferences.tsx:183
 msgid "Preferences"
 msgstr "首选项"
 
@@ -2711,38 +2711,42 @@ msgid "License"
 msgstr "许可证"
 
 #: desktop/src/App.tsx:1169
+msgid "Keyboard shortcuts"
+msgstr "键盘快捷键"
+
+#: desktop/src/App.tsx:1179
 msgid "Project website"
 msgstr "项目网站"
 
-#: desktop/src/App.tsx:1170 desktop/src/pages/ConfigPreferences.tsx:993
+#: desktop/src/App.tsx:1180 desktop/src/pages/ConfigPreferences.tsx:993
 msgid "Documentation"
 msgstr "文档"
 
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1181
 msgid "Issue tracker"
 msgstr "问题跟踪器"
 
-#: desktop/src/App.tsx:1173
+#: desktop/src/App.tsx:1183
 msgid "Could not load contributor credits: {error}"
 msgstr "无法加载贡献者鸣谢：{error}"
 
-#: desktop/src/App.tsx:1178
+#: desktop/src/App.tsx:1188
 msgid "Contributors"
 msgstr "贡献者"
 
-#: desktop/src/App.tsx:1187
+#: desktop/src/App.tsx:1197
 msgid "Translator credits"
 msgstr "翻译者鸣谢"
 
-#: desktop/src/App.tsx:1190
+#: desktop/src/App.tsx:1200
 msgid "Loading contributor credits…"
 msgstr "正在加载贡献者鸣谢…"
 
-#: desktop/src/App.tsx:1192
+#: desktop/src/App.tsx:1202
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1193
+#: desktop/src/App.tsx:1203
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2750,11 +2754,11 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1194 desktop/src/pages/Scan.tsx:264
+#: desktop/src/App.tsx:1204 desktop/src/pages/Scan.tsx:264
 msgid "Remember my choice"
 msgstr "记住我的选择"
 
-#: desktop/src/App.tsx:1195 desktop/src/App.tsx:1199
+#: desktop/src/App.tsx:1205 desktop/src/App.tsx:1209
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:381
@@ -2768,38 +2772,38 @@ msgstr "记住我的选择"
 msgid "Cancel"
 msgstr "取消"
 
-#: desktop/src/App.tsx:1195 desktop/src/pages/SettingsPreferences.tsx:145
+#: desktop/src/App.tsx:1205 desktop/src/pages/SettingsPreferences.tsx:145
 msgid "Minimize to tray"
 msgstr "最小化到系统托盘"
 
-#: desktop/src/App.tsx:1197
+#: desktop/src/App.tsx:1207
 msgid "Scan in Progress"
 msgstr "正在扫描"
 
-#: desktop/src/App.tsx:1198
+#: desktop/src/App.tsx:1208
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "扫描仍在进行。取消扫描可能会导致结果不完整。"
 
-#: desktop/src/App.tsx:1199
+#: desktop/src/App.tsx:1209
 msgid "Keep Scanning"
 msgstr "继续扫描"
 
-#: desktop/src/App.tsx:1199
+#: desktop/src/App.tsx:1209
 msgid "Cancel Scan and Close"
 msgstr "取消扫描并关闭"
 
-#: desktop/src/App.tsx:1199 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1209 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:114
 #: desktop/src/pages/Scan.tsx:357 desktop/src/pages/Scan.tsx:363
 #: desktop/src/pages/Scan.tsx:375 desktop/src/pages/SettingsPreferences.tsx:339
 msgid "Close"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1201
+#: desktop/src/App.tsx:1211
 msgid "Install Privileged Helper"
 msgstr "安装特权辅助程序"
 
-#: desktop/src/App.tsx:1202
+#: desktop/src/App.tsx:1212
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2807,12 +2811,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1204 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1214 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "安装该辅助程序需要管理员授权。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1205
+#: desktop/src/App.tsx:1215
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2820,27 +2824,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1210 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1220 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "正在安装特权辅助程序…"
 
-#: desktop/src/App.tsx:1212
+#: desktop/src/App.tsx:1222
 msgid "Not now"
 msgstr "暂不"
 
-#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "正在安装…"
 
-#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "重试"
 
-#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "安装辅助程序"
 
-#: desktop/src/App.tsx:1212
+#: desktop/src/App.tsx:1222
 msgid "Open Preferences"
 msgstr "打开首选项"
 

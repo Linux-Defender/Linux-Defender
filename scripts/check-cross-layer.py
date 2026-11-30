@@ -119,6 +119,7 @@ def main() -> int:
     expected_ids = {
         "urlhaus", "privileged-helper", "quarantine-rescan", "audit-acknowledgement",
         "portmaster", "tray-close-behavior", "yara", "in-app-restart", "in-app-docs-link",
+        "keyboard-shortcuts", "desktop-integrations",
     }
     ids = {feature.get("id") for feature in features}
     if not layers or len(features) < 10 or not expected_ids.issubset(ids):

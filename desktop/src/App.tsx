@@ -1165,6 +1165,16 @@ export default function App(): ReactNode {
           <dt>{_("Language")}</dt><dd>{catalog?.language ?? "—"}</dd>
           <dt>{_("License")}</dt><dd>MIT License</dd>
         </dl>
+        <section className="about-section" aria-labelledby="about-shortcuts">
+          <h3 id="about-shortcuts">{_("Keyboard shortcuts")}</h3>
+          <ul className="about-shortcut-list">
+            {destinations.map(({ id, shortcut }) => <li key={id}><kbd>{shortcut}</kbd> {pageLabel(id)}</li>)}
+            <li><kbd>Ctrl+S</kbd> {_("Scan")}</li>
+            <li><kbd>Ctrl+U</kbd> {_("Update Database")}</li>
+            <li><kbd>Ctrl+,</kbd> {_("Preferences")}</li>
+            <li><kbd>Ctrl+Q</kbd> {_("Quit")}</li>
+          </ul>
+        </section>
         <div className="about-links">
           <button className="button" type="button" onClick={() => openAboutUrl(PROJECT_URL)}>{_("Project website")}</button>
           <button className="button" type="button" onClick={() => openAboutUrl(DOCS_URL)}>{_("Documentation")}</button>

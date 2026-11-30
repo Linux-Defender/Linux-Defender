@@ -492,6 +492,40 @@
           "Restart Now"
         ]
       }
+    },
+    {
+      "id": "keyboard-shortcuts",
+      "why": "Every desktop shortcut must stay documented and wired across frontend and site.",
+      "layers": {
+        "frontend": [
+          "Ctrl+0",
+          "about-shortcuts"
+        ],
+        "site": [
+          "Ctrl+Q"
+        ],
+        "docs": [
+          "keyboard-shortcuts"
+        ]
+      }
+    },
+    {
+      "id": "desktop-integrations",
+      "why": "All eight file-manager actions and tray behavior must stay wired and documented.",
+      "layers": {
+        "frontend": [
+          "Configure Integration"
+        ],
+        "site": [
+          "Dolphin"
+        ],
+        "packaging": [
+          "nemo_action"
+        ],
+        "docs": [
+          "desktop-integrations"
+        ]
+      }
     }
   ]
 }

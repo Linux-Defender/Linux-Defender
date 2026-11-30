@@ -12,6 +12,9 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Desktop shell and navigation
 
+- File-manager actions and tray behavior are catalogued in the website desktop-integrations
+  reference; native and Flatpak launchers live in `data/` and each packaging format.
+
 - App shell grid with a persistent sidebar, including while Preferences is open:
   `desktop/src/App.tsx`, `desktop/src/styles.css` (`.app-shell`, `.preferences-shell`).
   The brand lives in the sidebar and the header shows the page title or Preferences
@@ -23,6 +26,7 @@ accessibility work while adopting safe upstream ideas additively.
   Preferences (also reachable from the application menu): `App.tsx`, `desktop/src/pageId.ts`.
 - Keyboard navigation: Ctrl+0..8, Ctrl+S/U/,/Q, Arrow/Home/End in menus and tablists,
   Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`.
+  The canonical user-facing list lives in the website keyboard-shortcuts reference. The About dialog also lists every shortcut in-app; keep both in sync.
 - Custom events that must survive rewrites: `linux-defender-event`,
   `linux-defender-navigate`, `-page-selected`, `-notify`, `-scan-state`, `-scan-result`,
   `-vt-result`, `-profiles-updated`, `-quick-scan`, `-notification-activated`.

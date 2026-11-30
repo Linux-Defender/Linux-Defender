@@ -1,0 +1,27 @@
+---
+title: Desktop integrations
+description: File-manager actions, tray behavior and the host-ClamAV boundary in every package format.
+---
+
+Linux Defender ships **eight** file-manager actions in two format-correct variants. All actions pass every selected path to the scanner; the VirusTotal Nautilus action submits only the first selected file because public services accept one URL at a time.
+
+| Desktop | Actions | Native formats | Flatpak |
+| --- | --- | --- | --- |
+| Nautilus / Files | Scan files, VirusTotal check | `linux-defender` scripts with a `clamui` compatibility fallback | `flatpak run io.github.linuxdefender.linuxdefender` scripts |
+| Nemo | Scan, VirusTotal `.nemo_action` entries | staged from `data/` and `assets/integrations-native/` | format-correct Flatpak launchers |
+| Dolphin / Konqueror | `.desktop` service menus for all file types and directories | `Exec=linux-defender ... %F` | `Exec=flatpak run io.github.linuxdefender.linuxdefender ... %F` |
+| Thunar | Scan and VirusTotal "Send To" actions | staged by the native builder | Flatpak launchers |
+
+The in-app **Preferences → Behavior → Configure Integration** manager is available only in the Flatpak build. Native packages stage their actions through package scripts and builders. The Fedora/RHEL RPM is helper-only; its desktop actions come from the AppImage.
+
+## Compatibility
+
+Pre-rename identifiers remain accepted as upgrade contracts: `clamui-apply-preferences`, `clamui-scheduled-scan`, `~/.config/clamui`, `~/.local/share/clamui`, `clamui.log*`, cron markers, and the native Nautilus `clamui` fallback. The old `clamui-event` IPC channel is retired. Flatpak scripts deliberately do **not** fall back to an unrelated host `clamui` application.
+
+## Tray
+
+The Rust native SNI/DBusMenu tray offers Show, Quick Scan, Full Scan, Update Database, scan profiles, and Quit. **Start in System Tray** hides ordinary launches only after the SNI item is accepted; launches with scan targets stay visible. Without a usable tray, closing the window quits instead of minimizing. On Sway/Hyprland install `waybar`, `grim`, and `dbus-send` with your package manager and run `bash scripts/validate-sway.sh`.
+
+## Host boundary
+
+Every integration runs host-installed `clamscan`, `clamdscan`, and `freshclam`. Flatpak reaches those tools through `flatpak-spawn --host`. No format bundles a scanner engine or signature database. Protected host configuration goes only through the version-matched privileged helper and polkit; no automated check invokes `pkexec`.

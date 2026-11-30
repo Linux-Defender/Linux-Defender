@@ -110,6 +110,8 @@ export default defineConfig({
           label: "Reference",
           items: [
             "docs/reference/cli",
+            "docs/reference/keyboard-shortcuts",
+            "docs/reference/desktop-integrations",
             "docs/reference/configuration",
             "docs/reference/scan-backends",
             "docs/reference/release-notes",
