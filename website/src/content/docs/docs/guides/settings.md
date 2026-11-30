@@ -24,6 +24,14 @@ Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save imm
 
 For every raw key, default, location, and host boundary see [Configuration](/Linux-Defender/docs/reference/configuration/).
 
+## Entering numeric values
+
+Number fields use a native, labelled input with themed pointer-only `−`/`+` helpers; arrow keys and typing work as usual. Values are committed on blur or Enter, and empty, non-numeric or out-of-range input is rejected instead of being coerced to zero. Bounds are 1–1440 minutes for update inactivity, 0–10000 GB for device size, and 0–60 seconds for scan delay.
+
+## Diagnostics and system information
+
+**Components** (`Ctrl+4`) shows host ClamAV binaries, database state and the exact install/update commands for the current distribution. Preferences → **Debug** offers **System Information**, **Copy System Info** and **Export Logs**; include those in reports after redacting private paths. Device auto-scan skip reasons are recorded in the debug log as `auto-scan skipped: …`.
+
 ## Language
 
 Open **Preferences → Behavior → Language** to use **Automatic (System)** or choose `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, or `zh_CN`. Restart Linux Defender after changing the selection so the core, CLI, tray, and desktop load the same catalog. The **Restart Now** button performs the restart in place and refuses while a scan is running. See [translation](/Linux-Defender/docs/contributing/translating/) for regional locale normalization and plural-form conventions.

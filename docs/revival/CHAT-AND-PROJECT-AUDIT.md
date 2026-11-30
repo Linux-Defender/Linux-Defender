@@ -434,4 +434,6 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 177 | Screenshots pinned to current UI | Repointed all 13 AppStream images to the regenerated `*-2026-11d.png` captures pinned to the reviewed screenshot commit; removed the superseded 11b/11c files and manifest entries. Documented the working verification paths (window-targeted X11 close-dialog test; browser/Lighthouse for the site). |
 
+| 178 | Release-readiness package | Added osv-scanner config, regenerable dependency inventory checker, test-only fuzz harness, cross-distro/per-format installation guidance, the remaining upstream MDX guidance, additional ClamAV GUI inventory rows and dispositions, a final report/recovery backup script, and guards for every item. Explicit no-pkexec/no-real-submission boundary documented. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

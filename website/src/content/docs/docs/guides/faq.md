@@ -7,6 +7,12 @@ description: Practical answers for scanning, detections, performance, and extern
 
 No. Linux Defender is the desktop interface; [ClamAV](https://www.clamav.net/) performs detection. All package formats require host `clamscan` and `freshclam`; daemon mode adds `clamd` and `clamdscan`.
 
+## Does Linux Defender protect in real time?
+
+Real-time protection is available only through ClamAV on-access scanning (`clamonacc`) configured in **Preferences → On-Access**. Otherwise Linux Defender is on-demand and scheduled: it scans when you start a scan or a timer fires. On-access configuration requires the trusted host helper and a supported host `clamd` setup.
+
+See [configuration](/Linux-Defender/docs/reference/configuration/) for the on-access directives.
+
 ## Which signatures does it use?
 
 ClamAV loads compatible signature files from its configured database directory. Linux Defender shows a recognized-file inventory and can pass selected local YARA files alongside that database for standalone scans. It does not yet install or automatically update every third-party feed. FreshClam and the system package/service own the shared ClamAV database.
@@ -22,6 +28,10 @@ Not yet. It is a development snapshot with no signed Linux Defender package publ
 ## What distributions are supported?
 
 No Linux Defender packages are published yet, so no distribution has a released support claim. Build targets exist for Ubuntu/Debian (DEB), Fedora (helper RPM), Flatpak, AppImage, Snap, and Arch/CachyOS (local AUR source recipes); an initial Sway/CachyOS window and tray pass is recorded but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
+
+## Does it run on Ubuntu 22.04 or Pop!_OS 22.04?
+
+Native packages are built on an Ubuntu 22.04-compatible baseline and need GTK 3 plus WebKitGTK 4.1; older glibc or missing libraries are not supported. Flatpak packages use their own GNOME 51 runtime and can run on any distribution that supports Flatpak.
 
 ## How often should I scan?
 

@@ -10,6 +10,10 @@ build = "build.rs"
 name = "linux_defender_core"
 path = "src/lib.rs"
 
+[features]
+# Test-only harness functions for cargo-fuzz targets.
+fuzzing = ["dep:tempfile"]
+
 [dependencies]
 base64.workspace = true
 chrono.workspace = true
@@ -29,10 +33,12 @@ serde.workspace = true
 secret-service.workspace = true
 serde_json.workspace = true
 sha2.workspace = true
+tempfile = { workspace = true, optional = true }
 url.workspace = true
 uuid.workspace = true
 walkdir.workspace = true
 zip.workspace = true
+
 
 [dev-dependencies]
 tempfile.workspace = true

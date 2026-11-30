@@ -22,6 +22,10 @@ An **At risk** or **Unprotected** badge usually means the last scan is old or th
 
 If **Virus definitions** shows **Unavailable**, the host database is missing or unreadable. Fix that in **Database** first; an out-of-date engine is the most common reason a clean scan is not meaningful. [Scan backends and definitions](/Linux-Defender/docs/reference/scan-backends/) covers how the host database is located.
 
+## About and credits
+
+The header's **About** button opens the About dialog directly; `Ctrl+,` opens Preferences and the application menu keeps Preferences and Quit. The dialog shows the running version, contributor credits from `AUTHORS`, translator credits from the active catalog, and allowlisted project website, documentation and issue links. Only those reviewed HTTPS links can be opened from the dialog.
+
 ## Limits worth knowing
 
 - Online reputation checks are optional and separate; Overview never contacts a network service.

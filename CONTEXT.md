@@ -8,6 +8,10 @@ Linux Defender configures host ClamAV tools and presents their scan outcomes.
 The explicit application of edited ClamAV configuration and scheduled-scan preferences. It may finish with some changes saved and others not applied.
 _Avoid_: atomic settings transaction
 
+**Flush**:
+The application of edited configuration and scheduling preferences in two modes. A *direct* flush runs when leaving a settings section and includes only proposals the backend confirms need no authorization. A *full* flush batches every pending proposal into one save when Preferences closes, on Quit, or from the header Save button. Either mode may finish with some changes saved and others not applied.
+_Avoid_: atomic settings transaction
+
 **Save proposal**:
 The edited configuration and scheduled-scan values captured for one Save & Apply attempt, separate from currently loaded values.
 

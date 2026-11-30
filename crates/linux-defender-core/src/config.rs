@@ -1308,3 +1308,23 @@ mod tests {
         );
     }
 }
+
+/// Test-only entry point for the `clamav_config` fuzz target.
+#[cfg(feature = "fuzzing")]
+pub fn fuzz_config_round_trip(data: &[u8]) {
+    let Ok(value) = serde_json::from_slice::<Value>(data) else {
+        return;
+    };
+    let Ok(temp) = tempfile::tempdir() else {
+        return;
+    };
+    let paths = crate::common::Paths {
+        home: temp.path().join("home"),
+        config_dir: temp.path().join("config/linux-defender"),
+        data_dir: temp.path().join("data/linux-defender"),
+    };
+    let Ok(ctx) = Context::with_paths(paths) else {
+        return;
+    };
+    let _ = dispatch(&ctx, "validate", value);
+}

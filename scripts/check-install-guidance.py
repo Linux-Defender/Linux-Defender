@@ -46,6 +46,27 @@ def main() -> int:
         if f"| {row} |" not in install:
             failures.append(f"installation.md compatibility table misses {row}")
 
+    # Cross-distro and per-format guidance must stay in the installation guide.
+    for token in (
+        "CachyOS or Arch Linux", "clamscan --version", "freshclam --version",
+        "clamdscan --ping", "dpkg --print-architecture", "do not mix versions",
+        "no Linux Defender GUI RPM", "rpm-ostree install", "sudo reboot",
+        "chmod +x Linux-Defender-", ".zsync", "AppImageUpdate",
+        "flatpak run io.github.linuxdefender.linuxdefender",
+        "--filesystem=/path/to/directory", "flatpak-spawn --host",
+        "snap install --dangerous --classic", "/snap/bin/linux-defender.scheduled-scan",
+        "gh attestation verify", "sha256sum --ignore-missing -c",
+    ):
+        if token == "CachyOS or Arch Linux":
+            if token in install.split("---", 2)[1] if install.count("---") >= 2 else token in install:
+                failures.append("installation.md frontmatter still frames the guide as Arch-only")
+            continue
+        if token not in install:
+            failures.append(f"installation.md misses per-format guidance token: {token}")
+    for row_prefix in ("| Native DEB |", "| Fedora/RHEL RPM |", "| Flatpak, AppImage, AUR, source |", "| Snap |"):
+        if row_prefix not in install:
+            failures.append(f"installation.md misses privileged-helper row {row_prefix}")
+
     # Daemon commands: all five families.
     for command in (
         "sudo systemctl enable --now clamav-daemon",

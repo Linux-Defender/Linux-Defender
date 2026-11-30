@@ -139,6 +139,7 @@ python3 scripts/generate-doc-map.py --check || fail "documentation map stale (ru
 python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
 step "Source invariants (apply path, retired event, CSP)"
+python3 scripts/check-dependencies-inventory.py --check || fail "dependency inventory"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 

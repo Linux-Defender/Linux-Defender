@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+### Release-readiness package (2026-11-29)
+
+- Added the reviewed `osv-scanner.toml` advisory exceptions and a regenerable `dependencies.txt` inventory with a fail-closed checker.
+- Ported the optional cargo-fuzz harness (three targets and seeds) behind a core `fuzzing` feature; it is test-only and never shipped.
+- Expanded the installation guide to every format and distribution family, with helper pairing, verification commands, Flatpak/Snap/AppImage paths and a privileged-helper table.
+- Adopted the remaining upstream MDX guidance: real-time FAQ, distro baseline, failed-save recovery, provenance and per-format verification, About dialog, numeric entry, diagnostics, restart recovery and CLI history filters.
+- Added the extra ClamAV GUI projects to the link-checked inventory as behavior-only references; no GPL or non-commercial code was copied.
+- Added `docs/revival/FINAL-REPORT.md` and `scripts/backup-workspace.sh` for a complete, repeatable release-readiness record.
+- Explicit boundary preserved: no `pkexec` or real VirusTotal/urlscan submission in any automated verification.
+
 ### Post-port polish and visual refresh (2026-11-29)
 
 - Restart Now maps native errors to translated text, flushes pending privileged edits first, refuses all active jobs, and no longer races the exit watchdog.

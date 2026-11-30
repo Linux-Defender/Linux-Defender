@@ -30,6 +30,12 @@ upstream README, the published reviews, and GitHub's repository API.
 | ClamTk build files | <https://github.com/dave-theunsub/build_files> | URL active / unmaintained (2024-01-27) | Distro build inputs for ClamTk and all four plugins. Packaging precedent only; no build dependency. |
 | Thunar Send To Shredder | <https://github.com/dave-theunsub/thunar-sendto-shredder> | URL active / unmaintained (2019-04-11) | Peripheral Thunar Send-To `.desktop` pattern reference. Its destructive shredding behavior is deliberately not ported. |
 
+| sPROFFEs/ClamAV-GUI | <https://github.com/sPROFFEs/ClamAV-GUI> | Active 2026-11-28 (non-commercial license) | C#/Avalonia behavior reference only. Its structured scan reports and proxy documentation informed independent additions; no code copied. |
+| wusel1007/clamav-gui | <https://github.com/wusel1007/clamav-gui> | Active 2026-11-17 (GPL-3.0) | C++/Qt6 behavior reference only. Profiles, scheduling, service menus and multi-select are already implemented independently in this MIT project. |
+| ClamShield (project) | <https://sourceforge.net/projects/clamshield/> | Beta, Windows-only (GPL discrepancy) | Behavior reference only. Idle-only scheduling and YARA bounds reviewed; Windows-specific, Electron and cloud behaviors deliberately not ported. |
+| ClamShield (source) | <https://github.com/orloxgr/ClamShield> | Active 2026-11-05 (GPL-2.0 per LICENSE) | Actual code host; GPL-2.0 vs SourceForge GPLv3 discrepancy recorded. No code copied. |
+| AUR `clamav-gui` | <https://aur.archlinux.org/packages/clamav-gui> | Active (packaging for wusel1007, x86_64 only) | Packaging comparison only. Linux Defender's own AUR recipes cover x86_64 + aarch64. |
+
 ## Repository ownership and licensing
 
 - **MIT**: ClamUI and this repository. Preserve original notices when adopting upstream work.

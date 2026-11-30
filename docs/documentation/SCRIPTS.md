@@ -54,6 +54,7 @@ application runtime dependencies.
 - `scripts/check-signatures.py` — host database age + EICAR.
 - `scripts/test-close-dialog.sh` — optional real-X11 test of the close dialog (Cancel, modal X, Minimize to tray, Quit); sends window-targeted events only and skips honestly on Wayland or without a window.
 - `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and mcp/README.md.
+- `scripts/check-dependencies-inventory.py` — regenerates and verifies `dependencies.txt` from Cargo.toml, Cargo.lock and desktop/package.json.
 - `scripts/check-source-invariants.py` — explicit-apply path, retired event channel, CSP.
 - `scripts/check-stale-phrases.py` — known stale claims.
 - `scripts/check-sway-integration.py` — Sway wiring (build-time).
@@ -75,6 +76,8 @@ application runtime dependencies.
 ## Validation helpers
 
 - `scripts/deep-audit.sh` — canonical deep audit: regenerated-artifact checks, all gates, parity/signature/image guards, CI status, and agent-fleet brief (`--quick`, `--fleet`).
+- `fuzz/` — optional cargo-fuzz harness (`fuzz_targets/` for scan output, config, freshclam output; seeds under `fuzz/seeds/freshclam_output/database-status.txt` and `fuzz/seeds/scan_output/clamscan-clean.txt`).
+- `scripts/backup-workspace.sh` — creates a reproducible archive of tracked files at HEAD plus any uncommitted diff, without committing or tagging.
 - `scripts/capture-all.sh` — one entry point combining the native window, all browser/site captures, optional pre-capture gates (`--verify`) and an agent-desktop accessibility snapshot (`--agent`) (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.
 - `scripts/capture-browser.mjs` — Playwright capture of every harness view and the site in both color schemes.

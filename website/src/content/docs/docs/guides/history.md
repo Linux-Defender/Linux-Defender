@@ -23,7 +23,18 @@ Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak 
 
 ## Daemon output
 
-The **ClamAV Daemon** tab displays live `clamd` log output when it is accessible. Missing or permission-denied logs can mean that the daemon is not running, logs only to journald, or your user cannot read its log group. Linux Defender checks common `/var/log/clamav/` locations.
+The **ClamAV Daemon** tab displays live `clamd` log output when it is accessible. Missing or permission-denied logs can mean that the daemon is not running, logs only to journald, or your user cannot read its log group. Linux Defender checks common `/var/log/clamav/` locations. On journald-only hosts, run `journalctl -u clamav-daemon -n 50` (Fedora/RHEL often uses `clamd@scan`). **Start Live Updates** polls the log every three seconds; stop it before leaving the page.
+
+## Query history from the CLI
+
+The headless CLI supports filtered history, for example:
+
+```bash
+linux-defender-cli history --limit 50 --json
+linux-defender-cli history --type scan --json
+```
+
+`--type` accepts `scan`, `update`, and `virustotal`; `--limit`/`-n` bounds the number of records. These are read-only queries against the same XDG history store the app uses.
 
 ## Retention
 

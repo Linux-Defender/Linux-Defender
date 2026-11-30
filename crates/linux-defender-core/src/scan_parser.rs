@@ -564,3 +564,15 @@ mod anonymous_error_tests {
         assert!(anonymous_error_message("fd[10]: nope").is_none());
     }
 }
+
+/// Test-only entry point for the `scan_output` fuzz target.
+#[cfg(feature = "fuzzing")]
+pub fn fuzz_scan_output(stdout: &[u8], stderr: &[u8], exit_code: i32) {
+    let _ = interpret_clamscan(
+        "/fuzz",
+        &String::from_utf8_lossy(stdout),
+        &String::from_utf8_lossy(stderr),
+        exit_code,
+        0,
+    );
+}

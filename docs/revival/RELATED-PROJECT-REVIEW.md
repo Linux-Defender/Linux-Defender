@@ -460,6 +460,10 @@ Open upstream work reviewed, not silently skipped:
 
 No upstream change required removing a Linux Defender feature.
 
+## Additional ClamAV GUI references (2026-11-29)
+
+Reviewed sPROFFEs/ClamAV-GUI (C#/Avalonia, non-commercial license), wusel1007/clamav-gui (C++/Qt6, GPL-3.0), ClamShield (Electron/Windows, GPL discrepancy) and the AUR `clamav-gui` recipe. All are **behavior references only**; no GPL or non-commercial code was copied. Features already covered here: profiles, scheduling, exclusions, service menus, multi-select, host-ClamAV boundary, tray, and six package formats with x86_64+aarch64 AUR support. Independent additions informed by them: structured scan-report export consideration, proxy/YARA bound documentation, and explicit deferral of third-party feeds and real-time watchers behind security gates. See `UPSTREAM-REPOSITORIES.md` for the link-checked inventory.
+
 ## ClamUI #370 / #371 / #368 reviewed 2026-11-26
 
 - **Implemented:** openSUSE Tumbleweed/Leap detection (exact `ID`, so MicroOS is not misdetected), `zypper` install commands in core and the Components page, `/usr/bin` and `/bin` fallback in `host_binary`, and the #368 access-control fix (`getenforce` via `host_binary`, no false AppArmor warning with active SELinux). Regression tests cover the new behavior.

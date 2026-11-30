@@ -235,6 +235,30 @@ def main() -> int:
         )
         if "auto-scan skipped:" not in guides:
             failures.append("device-scan skip diagnostics are undocumented")
+    docs_root = ROOT / "website/src/content/docs/docs"
+    doc_checks = {
+        "guides/faq.md": ("Does Linux Defender protect in real time?", "Ubuntu 22.04"),
+        "guides/overview.md": ("About and credits",),
+        "guides/settings.md": ("Entering numeric values", "Diagnostics and system information"),
+        "guides/history.md": ("Query history from the CLI",),
+        "troubleshooting.md": ("Restart Now does nothing",),
+        "contributing/signing.md": ("gh attestation verify", "Verify published release assets by format"),
+    }
+    for rel, markers in doc_checks.items():
+        text = read(docs_root / rel)
+        for marker in markers:
+            if marker not in text:
+                failures.append(f"{rel} lost documented feature {marker}")
+    fuzz_root = ROOT / "fuzz"
+    for rel in ("Cargo.toml", "README.md", "fuzz_targets/scan_output.rs", "fuzz_targets/clamav_config.rs", "fuzz_targets/freshclam_output.rs"):
+        if not (fuzz_root / rel).is_file():
+            failures.append(f"fuzz harness lost {rel}")
+    core = read(ROOT / "crates/linux-defender-core/Cargo.toml")
+    if "fuzzing = [" not in core:
+        failures.append("core lost the fuzzing feature used by the fuzz targets")
+    if "dependencies.txt" not in read(ROOT / "SECURITY.md"):
+        failures.append("dependency inventory is no longer documented")
+
     if "focus-visible:ring-guard-forest" in "".join(
         p.read_text(encoding="utf-8") for p in (ROOT / "website/src").rglob("*.astro")
     ):

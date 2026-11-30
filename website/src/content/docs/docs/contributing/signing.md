@@ -49,6 +49,28 @@ The reusable build workflows sign artifacts when invoked with `sign: true`; `Rel
 
 This is deliberately left to a human decision. There are no published Linux Defender release packages yet, and the repository has **no tags on GitHub** — local legacy tags were removed so `git push --tags` cannot accidentally start a signed release. Do not create or push a `v*` tag until the version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
+## Quick check: build provenance
+
+When release assets exist, verify their GitHub build provenance before installing:
+
+```bash
+gh attestation verify ./linux-defender_<version>_amd64.deb \
+  --repo Linux-Defender/Linux-Defender
+```
+
+The same command works for `.rpm` assets. Attestation confirms the artifact was built by the repository workflow; it does not replace signature or checksum verification.
+
+## Verify published release assets by format
+
+- **DEB app + helper**: verify both detached signatures with the checked-in public key and install only a matching version/architecture pair; `dpkg-sig --verify` on each `.deb`.
+- **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
+- **AppImage**: verify the detached `.sha256_sig`/`.sig_key` pair with `objcopy`/`bwrap` tooling before executing; do not run an unverified AppImage.
+- **Flatpak**: verify the commit/bundle signature with `flatpak install --from`; no host engine is bundled.
+- **Snap**: check the assertion and publisher before `snap install --dangerous --classic`.
+- **AUR**: source recipes only; verify the pinned commit and SHA-256 in `PKGBUILD`/`.SRCINFO`.
+
+Never bypass a failed check with `--nogpgcheck` or an equivalent flag.
+
 ## Future packages
 
 Before Linux Defender publishes binaries, each release format needs a documented provenance and verification process. The release must provide trusted signing-key fingerprints, detached signatures or signed repository metadata, checksums, architecture-specific asset names, and a clear verification command. A checksum downloaded from the same untrusted location as a package does not authenticate it. Never bypass a failed or missing signature check.

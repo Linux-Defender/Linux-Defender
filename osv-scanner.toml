@@ -1,0 +1,38 @@
+# OSV-Scanner configuration, also read by the OpenSSF Scorecard
+# "Vulnerabilities" check. It sits next to Cargo.lock.
+#
+# Every entry below was reviewed against Cargo.lock on 2026-11-29. None is an
+# exploitable vulnerability with a patched release available for the locked
+# dependency graph. `cargo audit` in CI keeps reporting all of them as
+# warnings, so they stay visible. Remove an entry as soon as its dependency
+# chain moves on. This is adapted from the upstream ClamUI configuration.
+
+# chrono: flagged "unmaintained"; no patched release exists. Used for
+# timestamps and calendar maths only, with no known vulnerability.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+reason = "Informational unmaintained notice for chrono; no known vulnerability or patched release. Used by linux-defender-core for timestamps. Migration to jiff/time is tracked separately."
+
+# proc-macro-error: compile-time only dependency of glib-macros 0.18, part of
+# the GTK 3 / WebKitGTK 4.1 bindings Tauri 2 requires on Linux.
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary."
+
+# The zbus 5 chain is pulled in by ksni, secret-service and two Tauri plugins.
+# Our direct zbus is already 6.5.0; no compatible patched release exists inside
+# those consumers' semver ranges yet.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+reason = "Informational unmaintained notice for zbus_names (merged into zbus 6). Same dependency path as zvariant."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). Same dependency path as zvariant."
+
+# RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally NOT ignored:
+# Linux Defender patches vendored glib 0.18.5 with the upstream soundness fix.

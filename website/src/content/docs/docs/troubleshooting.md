@@ -49,6 +49,9 @@ An explicit `WEBKIT_DISABLE_DMABUF_RENDERER` value in the environment is never o
 
 If the window still opens blank, the native runtime writes one warning to the debug log after ten seconds if React has not reported that it mounted (a warning beginning `startup watchdog:` and typically containing `page never mounted`). The frontend sends the existing `app.startup_ready` operation once it mounts, so the warning narrows the failure to the WebView bundle, the React error boundary, catalog loading, or an IPC reply. A caught render error is shown in the window with a **Retry** button instead of leaving it blank. Include that log line and the desktop session in a report. The startup-stage warning is written to the debug log under the app's data directory (native installs: `~/.local/share/linux-defender/debug/linux-defender.log`; Flatpak installs: the sandbox-owned data directory). The boot diagnostic shown in a stalled window reports the exact path from the running app.
 
+The debug line distinguishes three cases: `setup unfinished` means Tauri native setup did not complete; `UI thread blocked` means the GTK loop stopped responding; `page never mounted` means the window exists but React did not report readiness. For a persistent blank window, start the app with `WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222` and run `python3 scripts/inspect-blank-window.py` to read the WebKit console and DOM. The inspector can itself freeze startup on some systems; remove the variable before a normal launch and include the inspector output in the report.
+
+
 ## Daemon backend is unavailable
 
 The daemon backend needs host `clamd` and `clamdscan`, a running daemon, and a socket accessible to the current user. Select **Auto** or **Clamscan** if you do not need the daemon. Check the service name and socket from your distribution; Fedora commonly uses `clamd@scan` and `/etc/clamd.d/scan.conf`. See the [backend guide](/Linux-Defender/docs/reference/scan-backends/).
@@ -73,7 +76,7 @@ Check network connectivity, the VirusTotal key in **Preferences → VirusTotal**
 
 Protected host settings require a trusted helper and graphical Polkit authorization. Linux Defender 0.6.0 is a development snapshot; it has no Linux Defender-signed helper package. Legacy helper protocol and package identifiers remain for upgrade compatibility. Use only an already-installed helper whose owner, permissions, protocol, version, and architecture have been independently verified. Linux Defender has no signed helper package yet; do not install a helper from a different product release or bypass trust checks.
 
-If authorization is cancelled or a helper check fails, the protected write remains blocked. Review the exact failure and retry only after a verified helper is available. If an apply fails after some host files were written, use **See Configuration** to inspect each target before manually changing it; the view is read-only.
+If authorization is cancelled or a helper check fails, the protected write remains blocked. Review the exact failure and retry only after a verified helper is available. If an apply fails after some host files were written, use **See Configuration** to inspect each target before manually changing it; the view is read-only. Settings saved before the failure stay saved; the failure only affects the remaining protected writes.
 
 When running a source build, the helper binary is built next to the desktop executable. In that case Linux Defender detects it and offers **Install Helper** in the blocked-settings dialog even on distributions without a packaged helper (for example Arch/CachyOS). That action uses pkexec to install the same trusted binary that was built with the application; it does not download or substitute an engine or a helper from another release. On a packaged install, install only the version- and architecture-matched helper package.
 
@@ -116,6 +119,10 @@ pacman -Q clamav
 Run `./scripts/check-clamav-host.sh` from the checkout for a read-only report of installed and repository versions, daemon state, and signature health. ClamAV 1.5.5 (released 2026-11-18) is a **patch** release. Upstream fixes address crafted-input crashes, memory-safety bugs and denial-of-service cases (including CVE-2026-76422, -76411, -76415, -76414, -76416, -76417, -76421, -76430, -76515 and -76516), improve OpenSSL 4 compatibility, HTML/XML classification, hashing overhead, `sigtool` MD5 edge cases and `clamsubmit` submissions. It does **not** claim a higher malware detection rate: signature quality comes from the independently updated database. See the [official 1.5.5 release notes](https://github.com/Cisco-Talos/clamav/releases/tag/clamav-1.5.5) and [official downloads](https://www.clamav.net/downloads). Prefer your distribution package; upstream `.deb`/`.rpm` files are not drop-in upgrades for Arch/CachyOS.
 
 After an engine upgrade, restart the running daemon so it loads the new library and its database; on systemd hosts that is usually `sudo systemctl restart clamav-daemon` (CachyOS service names can differ — check `systemctl status clamav-daemon`). Signatures are separate: FreshClam or the distribution timer updates them, and a daemon that was started before the update may need a reload/restart to see new definitions. Linux Defender's **Update Database** asks the host updater; it never installs packages, replaces the engine, or silently enables third-party feeds. The privileged helper is only for protected application configuration and always needs interactive authorization.
+
+## Restart Now does nothing
+
+The in-app restart is refused while any scan or operation is active. Wait for it to finish or cancel it, then press **Restart Now** again. If the window still does not return, restart Linux Defender manually from your desktop session or terminal. No settings are lost by a refused restart.
 
 ## Still stuck?
 

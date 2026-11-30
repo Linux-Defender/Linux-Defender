@@ -9,13 +9,14 @@ for any upstream project.
 
 | Project | Records |
 | --- | --- |
-| All projects | [UPSTREAM-REPOSITORIES.md](UPSTREAM-REPOSITORIES.md) — canonical, link-checked inventory of external repositories and sites (ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode compiler). |
+| All projects | [UPSTREAM-REPOSITORIES.md](UPSTREAM-REPOSITORIES.md) — canonical, link-checked inventory of external repositories and sites (ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode compiler, plus the additional ClamAV GUI behavior references). |
 | ClamUI / related projects | [RELATED-PROJECT-REVIEW.md](RELATED-PROJECT-REVIEW.md) — parity matrix and upstream issue/PR disposition. |
 | ClamUI releases | [UPSTREAM-CHANGELOG.md](UPSTREAM-CHANGELOG.md) — upstream changelog snapshot. |
 | ClamTk | [CLAMTK-RESEARCH.md](CLAMTK-RESEARCH.md) — first-pass research log; [CLAMTK-ISSUE-PR-TRACKER.md](CLAMTK-ISSUE-PR-TRACKER.md) — issue/PR findings and local dispositions. |
 | Lenspect | [LENSPECT-REVIEW.md](LENSPECT-REVIEW.md) — GPL behavior review, license boundary, and independently implemented features. |
 | Rebrand and consolidation | [REBRAND-AUDIT.md](REBRAND-AUDIT.md), [SOURCE-CONSOLIDATION.md](SOURCE-CONSOLIDATION.md). |
 | Local validation | [CACHYOS-TEST-SETUP.md](CACHYOS-TEST-SETUP.md). |
+| Final report | [FINAL-REPORT.md](FINAL-REPORT.md) — release-readiness summary, verification commands and human-only boundaries. |
 | Conversation record | [CHAT-AND-PROJECT-AUDIT.md](CHAT-AND-PROJECT-AUDIT.md) — consolidated requirement ledger for the whole revival conversation. |
 
 ClamUI-fork-specific porting status lives in
