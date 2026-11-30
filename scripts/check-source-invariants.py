@@ -255,6 +255,11 @@ def main() -> int:
         for rel in ("README.md", "website/src/content/docs/docs/download.md", "website/src/content/docs/docs/installation.md"):
             if stale in read(ROOT / rel):
                 failures.append(f"{rel} retains stale identity claim: {stale}")
+    troubleshooting_doc = read(ROOT / "website/src/content/docs/docs/troubleshooting.md")
+    for required in ("ClamAV daemon uses high CPU or memory", "clamdscan --ping 1", "another product's data path"):
+        if required not in troubleshooting_doc:
+            failures.append(f"troubleshooting.md lost daemon-resource guidance: {required}")
+
     getting = read(ROOT / "website/src/content/docs/docs/getting-started.md")
     for stale in ("the CachyOS build steps", "on CachyOS, use the system FreshClam"):
         if stale in getting:

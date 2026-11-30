@@ -52,6 +52,12 @@ If the window still opens blank, the native runtime writes one warning to the de
 The debug line distinguishes three cases: `setup unfinished` means Tauri native setup did not complete; `UI thread blocked` means the GTK loop stopped responding; `page never mounted` means the window exists but React did not report readiness. For a persistent blank window, start the app with `WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222` and run `python3 scripts/inspect-blank-window.py` to read the WebKit console and DOM. The inspector can itself freeze startup on some systems; remove the variable before a normal launch and include the inspector output in the report.
 
 
+## ClamAV daemon uses high CPU or memory
+
+`clamd` is the host engine and keeps its signature database in memory; a few hundred MiB of RSS is normal. High CPU usually means an active scan — check the **Scan** view and cancel it there if you no longer need it. Linux Defender scopes cancellation to its own operation IDs and terminates the host command process group, so stopping a scan here does not kill unrelated host ClamAV work.
+
+Processes whose arguments contain another product's data path (for example `~/.var/app/io.github.linx_systems.ClamUI/...`) belong to that application, not Linux Defender. If they stay idle for a long time with large `--file-list` batches, they are stale scans from the other product; close or uninstall that app rather than killing the host `clamd` daemon. `clamdscan --ping 1` returning `PONG` means the host daemon itself is healthy.
+
 ## Daemon backend is unavailable
 
 The daemon backend needs host `clamd` and `clamdscan`, a running daemon, and a socket accessible to the current user. Select **Auto** or **Clamscan** if you do not need the daemon. Check the service name and socket from your distribution; Fedora commonly uses `clamd@scan` and `/etc/clamd.d/scan.conf`. See the [backend guide](/Linux-Defender/docs/reference/scan-backends/).

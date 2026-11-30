@@ -39,11 +39,16 @@ def check(root: Path = ROOT) -> list[str]:
     expected: dict[str, str] = manifest.get("images", {})
     images = sorted(p for p in image_dir.glob("*.png"))
 
+    generated = {"website/public/og-image.png"}
     for rel, reviewed_digest in expected.items():
         path = root / rel
         if not path.is_file():
-            failures.append(f"manifest lists missing reviewed image {rel}")
-        elif digest(path) != reviewed_digest:
+            # Generated copies are created by the website build and are not
+            # tracked; verify them when present, skip them in a clean checkout.
+            if rel not in generated:
+                failures.append(f"manifest lists missing reviewed image {rel}")
+            continue
+        if digest(path) != reviewed_digest:
             failures.append(f"{rel} changed; review the branding and refresh the manifest")
     for path in images:
         rel = f"screenshots/{path.name}"
