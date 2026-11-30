@@ -71,6 +71,8 @@ accessibility work while adopting safe upstream ideas additively.
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
   authorize/launch/GitHub actions. Statistics also carries a Latest scan card.
+  Keep the two opt-in toggles and Refresh audit in their own `.audit-controls` row below the
+  title; crowding them into `.page-header` overlaps the heading at narrower widths.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
   per-IP VirusTotal report disclosure confirmation.
 - **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 10:09-0500\n"
+"POT-Creation-Date: 2026-11-30 11:12-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2392,19 +2392,19 @@ msgid "Error: {error}"
 msgstr ""
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1715
+#: crates/linux-defender-core/src/virustotal.rs:1714
 msgid "API key saved"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1728
+#: crates/linux-defender-core/src/virustotal.rs:1727
 msgid "API key deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1730
+#: crates/linux-defender-core/src/virustotal.rs:1729
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1732
+#: crates/linux-defender-core/src/virustotal.rs:1731
 msgid "No API key was configured"
 msgstr ""
 
@@ -3141,19 +3141,19 @@ msgid ""
 "change system configuration."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:355
+#: desktop/src/pages/Audit.tsx:356
 msgid "Hide missing optional items"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:356
+#: desktop/src/pages/Audit.tsx:357
 msgid "Include limited local malware scan"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Auditing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Refresh audit"
 msgstr ""
 

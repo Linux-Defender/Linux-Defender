@@ -82,6 +82,10 @@ install_rewritten() {
     sed -e "s|^Exec=linux-defender|Exec=$WRAPPER_ESCAPED|" \
         -e "s|^Icon=io.github.linuxdefender.linuxdefender|Icon=$ICON_ESCAPED|" \
         -e "s|^Icon-Name=io.github.linuxdefender.linuxdefender|Icon-Name=$ICON_ESCAPED|" \
+        -e "s|^Name=Linux Defender Scanner|Name=Linux Defender Scanner (source checkout)|" \
+        -e "s|^Name=Linux Defender VirusTotal Scanner|Name=Linux Defender VirusTotal Scanner (source checkout)|" \
+        -e "s|^Name=Scan with Linux Defender|Name=Scan with Linux Defender (source checkout)|" \
+        -e "s|^Name=Scan with VirusTotal|Name=Scan with VirusTotal (source checkout)|" \
         "$source" > "$destination"
     if [ "$executable" = yes ]; then
         # KDE executes service-menu .desktop files; a non-executable one shows
@@ -143,14 +147,14 @@ if [ "$REMOVE" -eq 1 ]; then
     for dir in "${dirs[@]}"; do
         [ -d "$dir" ] || continue
         for name in \
-            io.github.linuxdefender.linuxdefender.nemo_action \
-            io.github.linuxdefender.linuxdefender-virustotal.nemo_action \
-            io.github.linuxdefender.linuxdefender.service.desktop \
-            io.github.linuxdefender.linuxdefender-virustotal.desktop \
-            io.github.linuxdefender.linuxdefender.thunar-scan.desktop \
-            io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop \
-            "Scan with Linux Defender" \
-            "Scan with VirusTotal"; do
+            ld-dev-io.github.linuxdefender.linuxdefender.nemo_action \
+            ld-dev-io.github.linuxdefender.linuxdefender-virustotal.nemo_action \
+            ld-dev-io.github.linuxdefender.linuxdefender.service.desktop \
+            ld-dev-io.github.linuxdefender.linuxdefender-virustotal.desktop \
+            ld-dev-io.github.linuxdefender.linuxdefender.thunar-scan.desktop \
+            ld-dev-io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop \
+            "Scan with Linux Defender (source checkout)" \
+            "Scan with VirusTotal (source checkout)"; do
             if [ -f "$dir/$name" ]; then
                 rm -f "$dir/$name"
                 echo "[INFO] Removed: $dir/$name"
@@ -180,29 +184,29 @@ write_wrapper
 if wanted dolphin; then
     dolphin_target="$(dolphin_dir)"
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.service.desktop" \
-        "$dolphin_target/io.github.linuxdefender.linuxdefender.service.desktop" "$dolphin_target" yes
+        "$dolphin_target/ld-dev-io.github.linuxdefender.linuxdefender.service.desktop" "$dolphin_target" yes
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender-virustotal.desktop" \
-        "$dolphin_target/io.github.linuxdefender.linuxdefender-virustotal.desktop" "$dolphin_target" yes
+        "$dolphin_target/ld-dev-io.github.linuxdefender.linuxdefender-virustotal.desktop" "$dolphin_target" yes
 fi
 
 if wanted nemo; then
     for action in "$SOURCE"/*.nemo_action; do
-        install_rewritten "$action" "$DATA/nemo/actions/$(basename "$action")" "$DATA/nemo/actions"
+        install_rewritten "$action" "$DATA/nemo/actions/ld-dev-$(basename "$action")" "$DATA/nemo/actions"
     done
 fi
 
 if wanted thunar; then
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.thunar-scan.desktop" \
-        "$DATA/Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop" "$DATA/Thunar/sendto"
+        "$DATA/Thunar/sendto/ld-dev-io.github.linuxdefender.linuxdefender.thunar-scan.desktop" "$DATA/Thunar/sendto"
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop" \
-        "$DATA/Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop" "$DATA/Thunar/sendto"
+        "$DATA/Thunar/sendto/ld-dev-io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop" "$DATA/Thunar/sendto"
 fi
 
 if wanted nautilus; then
     install_nautilus_script "$SOURCE/linux-defender-scan-nautilus.sh" \
-        "$DATA/nautilus/scripts/Scan with Linux Defender" "$DATA/nautilus/scripts"
+        "$DATA/nautilus/scripts/Scan with Linux Defender (source checkout)" "$DATA/nautilus/scripts"
     install_nautilus_script "$SOURCE/linux-defender-virustotal-nautilus.sh" \
-        "$DATA/nautilus/scripts/Scan with VirusTotal" "$DATA/nautilus/scripts"
+        "$DATA/nautilus/scripts/Scan with VirusTotal (source checkout)" "$DATA/nautilus/scripts"
 fi
 
 echo "[INFO] Source-checkout integrations installed."

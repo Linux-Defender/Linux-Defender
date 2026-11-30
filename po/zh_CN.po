@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 10:09-0500\n"
+"POT-Creation-Date: 2026-11-30 11:12-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -2439,19 +2439,19 @@ msgid "Error: {error}"
 msgstr "错误：{error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1715
+#: crates/linux-defender-core/src/virustotal.rs:1714
 msgid "API key saved"
 msgstr "API 密钥已保存"
 
-#: crates/linux-defender-core/src/virustotal.rs:1728
+#: crates/linux-defender-core/src/virustotal.rs:1727
 msgid "API key deleted"
 msgstr "API 密钥已删除"
 
-#: crates/linux-defender-core/src/virustotal.rs:1730
+#: crates/linux-defender-core/src/virustotal.rs:1729
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1732
+#: crates/linux-defender-core/src/virustotal.rs:1731
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -3202,19 +3202,19 @@ msgid ""
 "change system configuration."
 msgstr "检查系统安全状况并复制建议。审计检查不会更改系统配置。"
 
-#: desktop/src/pages/Audit.tsx:355
+#: desktop/src/pages/Audit.tsx:356
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:356
+#: desktop/src/pages/Audit.tsx:357
 msgid "Include limited local malware scan"
 msgstr "包含有限的本地恶意软件扫描"
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Auditing…"
 msgstr "正在审计…"
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Refresh audit"
 msgstr "刷新审计结果"
 
@@ -6716,7 +6716,9 @@ msgstr "自动哈希检查"
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
-msgstr "扫描后使用 VirusTotal 检查文件哈希。不会上传文件。需要已配置的密钥；每次扫描最多 20 个文件。"
+msgstr ""
+"扫描后使用 VirusTotal 检查文件哈希。不会上传文件。需要已配置的密钥；每次扫描"
+"最多 20 个文件。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:457
 #: desktop/src/pages/SettingsPreferences.tsx:484

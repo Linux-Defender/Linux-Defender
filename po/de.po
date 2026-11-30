@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 10:09-0500\n"
+"POT-Creation-Date: 2026-11-30 11:12-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: German\n"
@@ -2600,19 +2600,19 @@ msgid "Error: {error}"
 msgstr "Fehler: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1715
+#: crates/linux-defender-core/src/virustotal.rs:1714
 msgid "API key saved"
 msgstr "API-Schlüssel gespeichert"
 
-#: crates/linux-defender-core/src/virustotal.rs:1728
+#: crates/linux-defender-core/src/virustotal.rs:1727
 msgid "API key deleted"
 msgstr "API-Schlüssel gelöscht"
 
-#: crates/linux-defender-core/src/virustotal.rs:1730
+#: crates/linux-defender-core/src/virustotal.rs:1729
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1732
+#: crates/linux-defender-core/src/virustotal.rs:1731
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -3337,7 +3337,9 @@ msgstr "Übersprungen"
 #. Translators: Preserve the {files} and {threats} placeholders.
 #: desktop/src/pages/Audit.tsx:174
 msgid "Limited local scan: {files} files checked, {threats} threats found"
-msgstr "Begrenzter lokaler Scan: {files} Dateien geprüft, {threats} Bedrohungen gefunden"
+msgstr ""
+"Begrenzter lokaler Scan: {files} Dateien geprüft, {threats} Bedrohungen "
+"gefunden"
 
 #: desktop/src/pages/Audit.tsx:181
 msgid "{count} security issue needs attention"
@@ -3392,19 +3394,19 @@ msgstr ""
 "Prüfen Sie Ihre Sicherheitslage und kopieren Sie Empfehlungen. "
 "Sicherheitsprüfungen ändern niemals die Systemkonfiguration."
 
-#: desktop/src/pages/Audit.tsx:355
+#: desktop/src/pages/Audit.tsx:356
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:356
+#: desktop/src/pages/Audit.tsx:357
 msgid "Include limited local malware scan"
 msgstr "Begrenzten lokalen Malware-Scan einbeziehen"
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Auditing…"
 msgstr "Prüfung läuft …"
 
-#: desktop/src/pages/Audit.tsx:357
+#: desktop/src/pages/Audit.tsx:358
 msgid "Refresh audit"
 msgstr "Prüfung aktualisieren"
 
@@ -7024,7 +7026,10 @@ msgstr "Automatische Hash-Prüfung"
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
-msgstr "Nach einem Scan Datei-Hashes mit VirusTotal prüfen. Dateien werden nicht hochgeladen. Erfordert einen konfigurierten Schlüssel; maximal 20 Dateien pro Scan."
+msgstr ""
+"Nach einem Scan Datei-Hashes mit VirusTotal prüfen. Dateien werden nicht "
+"hochgeladen. Erfordert einen konfigurierten Schlüssel; maximal 20 Dateien "
+"pro Scan."
 
 #: desktop/src/pages/SettingsPreferences.tsx:457
 #: desktop/src/pages/SettingsPreferences.tsx:484

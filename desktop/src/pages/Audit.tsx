@@ -351,12 +351,12 @@ export default function Audit(): JSX.Element {
           <h1 id="audit-title">{_("System security audit")}</h1>
           <p>{_("Inspect your security posture and copy recommendations. Audit checks never change system configuration.")}</p>
         </div>
-        <div className="actions">
-          <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
-          <label className="label-inline"><input type="checkbox" checked={includeLimitedScan} onChange={(event) => toggleLimitedScan(event.target.checked)} />{_("Include limited local malware scan")}</label>
-          <button className="button" disabled={running || deepRunning !== null} onClick={() => void runAudit()} type="button"><Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}</button>
-        </div>
       </header>
+      <div className="audit-controls">
+        <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
+        <label className="label-inline"><input type="checkbox" checked={includeLimitedScan} onChange={(event) => toggleLimitedScan(event.target.checked)} />{_("Include limited local malware scan")}</label>
+        <button className="button" disabled={running || deepRunning !== null} onClick={() => void runAudit()} type="button"><Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}</button>
+      </div>
 
       {error && <p className="error-banner" role="alert">{error}</p>}
       {(sections.length > 0 || running) && <div className={`audit-hero ${heroStatus === "pass" ? "protected" : heroStatus === "checking" ? "checking" : "attention"}`} role="status">

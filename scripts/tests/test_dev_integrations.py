@@ -41,6 +41,14 @@ class DevIntegrationsTest(unittest.TestCase):
         self.assertIn("Icon=$ICON_ESCAPED", self.text)
         self.assertIn("\"$dolphin_target\" yes", self.text)
 
+    def test_dev_actions_are_namespaced_away_from_packaged_actions(self) -> None:
+        self.assertIn("ld-dev-", self.text)
+        self.assertIn("(source checkout)", self.text)
+        self.assertNotIn(
+            '"$dolphin_target/io.github.linuxdefender.linuxdefender.service.desktop"',
+            self.text,
+        )
+
     def test_manager_selection_and_removal_are_supported(self) -> None:
         for flag in ("--manager", "dolphin", "--remove"):
             self.assertIn(flag, self.text)
