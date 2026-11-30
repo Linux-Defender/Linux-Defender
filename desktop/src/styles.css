@@ -1833,7 +1833,8 @@ button.log-row:hover:not(:disabled),
 
 .trend-chart {
   display: flex;
-  align-items: end;
+  flex-direction: column;
+  align-items: stretch;
   gap: 8px;
   min-height: 180px;
   overflow-x: auto;
@@ -1841,6 +1842,13 @@ button.log-row:hover:not(:disabled),
   border: 1px solid var(--border);
   border-radius: var(--radius-group);
   background: var(--surface);
+}
+
+.trend-chart > [role="list"] {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  min-width: 0;
 }
 
 .trend-column {
