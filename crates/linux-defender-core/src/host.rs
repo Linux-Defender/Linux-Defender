@@ -17,6 +17,7 @@ use std::path::Path;
 use std::process::Stdio;
 use std::time::{Duration, Instant};
 
+const MAX_HOST_OUTPUT_BYTES: u64 = 4 * 1024 * 1024;
 const DATABASE_SUFFIXES: &[&str] = &["cvd", "cld", "cud"];
 const CLAMAV_SIGNATURE_SUFFIXES: &[&str] = &[
     "cvd", "cld", "cud", "ndb", "ndu", "ldb", "ldu", "idb", "cdb", "cbc", "pdb", "gdb", "wdb",
@@ -102,14 +103,20 @@ fn run_host_command(
     let stdout_handle = child.stdout.take().map(|mut pipe| {
         std::thread::spawn(move || {
             let mut bytes = Vec::new();
-            let _ = pipe.read_to_end(&mut bytes);
+            let _ = (&mut pipe)
+                .take(MAX_HOST_OUTPUT_BYTES + 1)
+                .read_to_end(&mut bytes);
+            bytes.truncate(MAX_HOST_OUTPUT_BYTES as usize);
             bytes
         })
     });
     let stderr_handle = child.stderr.take().map(|mut pipe| {
         std::thread::spawn(move || {
             let mut bytes = Vec::new();
-            let _ = pipe.read_to_end(&mut bytes);
+            let _ = (&mut pipe)
+                .take(MAX_HOST_OUTPUT_BYTES + 1)
+                .read_to_end(&mut bytes);
+            bytes.truncate(MAX_HOST_OUTPUT_BYTES as usize);
             bytes
         })
     });
@@ -205,7 +212,16 @@ pub fn read_host_bytes(path: &str) -> AppResult<Vec<u8>> {
         return Err("Host path must be absolute".to_owned());
     }
     if !is_flatpak() {
-        return fs::read(path).map_err(|error| format!("Cannot read {path}: {error}"));
+        let mut bytes = Vec::new();
+        fs::File::open(path)
+            .map_err(|error| format!("Cannot read {path}: {error}"))?
+            .take(MAX_HOST_OUTPUT_BYTES + 1)
+            .read_to_end(&mut bytes)
+            .map_err(|error| format!("Cannot read {path}: {error}"))?;
+        if bytes.len() as u64 > MAX_HOST_OUTPUT_BYTES {
+            return Err(format!("Host file {path} exceeds the size limit"));
+        }
+        return Ok(bytes);
     }
     let output = run_host("cat", &[path.to_owned()], Some(10))?;
     if !output.status.success() {
@@ -213,6 +229,9 @@ pub fn read_host_bytes(path: &str) -> AppResult<Vec<u8>> {
             "Cannot read {path}: {}",
             String::from_utf8_lossy(&output.stderr).trim()
         ));
+    }
+    if output.stdout.len() as u64 > MAX_HOST_OUTPUT_BYTES {
+        return Err(format!("Host file {path} exceeds the size limit"));
     }
     Ok(output.stdout)
 }

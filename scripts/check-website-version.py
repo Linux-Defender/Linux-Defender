@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Fail when the website's pinned version literal drifts from Cargo.toml."""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main() -> int:
+    manifest = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
+    match = re.search(r'^version = "([^"]+)"', manifest, re.M)
+    if not match:
+        print("Cannot read workspace version", file=sys.stderr)
+        return 1
+    expected = match.group(1)
+    stale: list[str] = []
+    for path in (ROOT / "website/src").rglob("*"):
+        if not path.is_file() or path.suffix not in {".astro", ".md", ".mdx", ".ts"}:
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+            if not any(token in line for token in ("Linux Defender", "softwareVersion")):
+                continue
+            for found in re.findall(r"(?<![\d.])\d+\.\d+\.\d+(?![\d.])", line):
+                if found != expected and found != "0.0.0":
+                    stale.append(f"{path.relative_to(ROOT)}:{number}: {found}")
+    if stale:
+        print("Website version drift:", file=sys.stderr)
+        for item in sorted(set(stale)):
+            print(f"  {item}", file=sys.stderr)
+        print(f"Expected {expected}", file=sys.stderr)
+        return 1
+    print(f"Website version OK: {expected}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

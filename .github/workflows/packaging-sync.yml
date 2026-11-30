@@ -96,7 +96,7 @@ jobs:
           fi
 
       - name: Fail on unresolved packaging drift
-        if: steps.drift.outputs.drift_count != '0' || steps.drift.outputs.error_count != '0'
+        if: steps.freshness.outputs.drift_count != '0' || steps.freshness.outputs.error_count != '0'
         run: |
           echo "Packaging drift was recorded in the issue; failing this run so status checks cannot go green on drift."
           exit 1

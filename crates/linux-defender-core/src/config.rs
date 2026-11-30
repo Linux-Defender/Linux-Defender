@@ -204,10 +204,15 @@ impl ConfigDocument {
         let mut new_lines = Vec::new();
         for (index, value) in entries.iter().enumerate() {
             let rendered = render_directive(key, value);
-            if let Some(line) = old_lines.get(index) {
-                self.raw_lines[*line] = rendered;
-                new_lines.push(*line);
+            if let Some(line) = old_lines
+                .get(index)
+                .copied()
+                .filter(|&line| line < self.raw_lines.len())
+            {
+                self.raw_lines[line] = rendered;
+                new_lines.push(line);
             } else {
+                // usize::MAX is the "new directive" sentinel; never index with it.
                 new_lines.push(usize::MAX);
             }
         }
@@ -1327,4 +1332,23 @@ pub fn fuzz_config_round_trip(data: &[u8]) {
         return;
     };
     let _ = dispatch(&ctx, "validate", value);
+}
+
+#[cfg(test)]
+mod sentinel_line_tests {
+    use super::{normalize_size_value, render_directive, ConfigDocument};
+
+    #[test]
+    fn new_size_directive_never_indexes_with_sentinel() {
+        let doc = ConfigDocument::parse(b"LogFile /var/log/clamav/clamd.log\n");
+        let mut proposed = std::collections::BTreeMap::new();
+        proposed.insert("MaxFileSize".to_owned(), vec!["100".to_owned()]);
+        let mut doc = doc.replace_values(proposed);
+        assert!(doc.normalize_size_units());
+        let rendered = doc.serialize();
+        assert!(rendered.contains("MaxFileSize"), "{rendered}");
+        assert!(!rendered.contains("usize::MAX"));
+        assert_eq!(normalize_size_value("100"), "100M");
+        assert!(render_directive("MaxFileSize", "100M").contains("MaxFileSize"));
+    }
 }

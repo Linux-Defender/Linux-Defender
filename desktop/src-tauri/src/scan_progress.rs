@@ -18,6 +18,7 @@ struct ProgressState {
     registration: Registration,
     last_forwarded: Option<Instant>,
     pending: Option<Event>,
+    completed: bool,
 }
 
 impl ScanProgressCoalescer {
@@ -38,6 +39,18 @@ impl ScanProgressCoalescer {
                     registration,
                     last_forwarded: None,
                     pending: None,
+                    completed: false,
+                });
+                Some(registration)
+            }
+            Entry::Occupied(mut entry) if entry.get().completed => {
+                let registration = Registration(self.next_registration);
+                self.next_registration = self.next_registration.checked_add(1)?;
+                entry.insert(ProgressState {
+                    registration,
+                    last_forwarded: None,
+                    pending: None,
+                    completed: false,
                 });
                 Some(registration)
             }
@@ -47,14 +60,19 @@ impl ScanProgressCoalescer {
 
     pub(crate) fn forward(&mut self, event: Event, now: Instant, mut emit: impl FnMut(Event)) {
         if event.event == "scan-complete" {
-            if let Some(pending) = event
+            // Only flush pending state here. `finish` validates the
+            // registration and owns removal, so a stale/duplicated
+            // scan-complete for a reused id cannot delete the new operation.
+            if let Some(state) = event
                 .data
                 .get("id")
                 .and_then(Value::as_str)
-                .and_then(|operation_id| self.operations.remove(operation_id))
-                .and_then(|state| state.pending)
+                .and_then(|operation_id| self.operations.get_mut(operation_id))
             {
-                emit(pending);
+                state.completed = true;
+                if let Some(pending) = state.pending.take() {
+                    emit(pending);
+                }
             }
             emit(event);
             return;

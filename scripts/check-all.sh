@@ -140,6 +140,7 @@ python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
 step "Source invariants (apply path, retired event, CSP)"
 python3 scripts/check-dependencies-inventory.py --check || fail "dependency inventory"
+python3 scripts/check-website-version.py || fail "website version"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 
@@ -175,7 +176,10 @@ python3 - <<'PY' || fail "sidebar target missing"
 import re
 from pathlib import Path
 cfg = Path("website/astro.config.mjs").read_text()
-for doc_id in re.findall(r'"(docs(?:/[^"]*)?)"', cfg):
+sidebar_docs = re.findall(r'"(docs(?:/[^"]*)?)"', cfg)
+if not sidebar_docs:
+    raise SystemExit("sidebar has no documented pages")
+for doc_id in sidebar_docs:
     base = Path(f"website/src/content/docs/{doc_id}")
     if not any(p.exists() for p in (base.with_suffix(".md"), base.with_suffix(".mdx"), base / "index.md")):
         raise SystemExit(f"sidebar target missing: {doc_id}")
@@ -189,7 +193,10 @@ config = Path("website/astro.config.mjs")
 if config.exists():
     sources.append(config.read_text())
 src = "\n".join(sources)
-for comp in sorted(Path("website/src/components").glob("*.astro")):
+components = sorted(Path("website/src/components").glob("*.astro"))
+if not components:
+    raise SystemExit("website components directory is empty")
+for comp in components:
     name = comp.stem
     if not any(name in line and ("import" in line or "components/" in line) for line in src.splitlines()):
         raise SystemExit(f"unused website component: {name}")

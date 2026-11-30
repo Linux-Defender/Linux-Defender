@@ -385,12 +385,12 @@ export default function App(): ReactNode {
 
   const requestQuit = useCallback(async (): Promise<void> => {
     if (closeInFlight.current) return;
-    closeInFlight.current = true;
     setCloseIntent("quit");
     if (scanJobIdRef.current) {
       setScanCloseOpen(true);
       return;
     }
+    closeInFlight.current = true;
     try {
       await flushPreferencesBeforeClose();
       await closeApplication("quit");
@@ -416,16 +416,21 @@ export default function App(): ReactNode {
   }, [flushPreferencesBeforeClose]);
 
   const cancelScanAndClose = useCallback(async (): Promise<void> => {
+    if (closeInFlight.current) return;
+    closeInFlight.current = true;
     try {
       if (scanJobIdRef.current) {
         await request("scanner.cancel", { id: scanJobIdRef.current });
       }
       setScanCloseOpen(false);
+      await flushPreferencesBeforeClose();
       await closeApplication(closeIntent === "quit" ? "quit" : undefined);
     } catch (error) {
       notify(error instanceof Error ? error.message : String(error), "error");
+    } finally {
+      closeInFlight.current = false;
     }
-  }, [closeIntent]);
+  }, [closeIntent, flushPreferencesBeforeClose]);
   const startUpdate = useCallback((): void => {
     selectPage("database");
     setUpdateStartRequest((current) => current + 1);
@@ -745,7 +750,10 @@ export default function App(): ReactNode {
           setRememberCloseChoice(false);
           setCloseOpen(true);
         } else {
-          void closeApplication("quit").catch((error: unknown) => notify(error instanceof Error ? error.message : String(error), "error"));
+          void (async () => {
+            await flushPreferencesBeforeClose();
+            await closeApplication("quit");
+          })().catch((error: unknown) => notify(error instanceof Error ? error.message : String(error), "error"));
         }
         return;
       }
@@ -970,7 +978,7 @@ export default function App(): ReactNode {
     <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
       <a className="skip-link" href="#main-content">{_("Skip to main content")}</a>
       <header className="headerbar">
-        {!preferencesOpen ? <h1 className="header-title">{pageLabel(activePage)}</h1> : null}
+        {!preferencesOpen ? <div className="header-title">{pageLabel(activePage)}</div> : null}
         {preferencesOpen ? (
           <div className="header-title">
             <button className="button back-button" type="button" onClick={() => selectPage(previousPage)}>

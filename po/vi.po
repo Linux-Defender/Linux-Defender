@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 22:49-0500\n"
+"POT-Creation-Date: 2026-11-30 03:24-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -1481,67 +1481,67 @@ msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
-#: crates/linux-defender-core/src/config.rs:322
-#: crates/linux-defender-core/src/config.rs:341
+#: crates/linux-defender-core/src/config.rs:327
+#: crates/linux-defender-core/src/config.rs:346
 msgid "Configuration file not found"
 msgstr "Không tìm thấy tệp cấu hình"
 
-#: crates/linux-defender-core/src/config.rs:406
+#: crates/linux-defender-core/src/config.rs:411
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "Cấu hình quét theo lịch không hợp lệ: {error}"
 
-#: crates/linux-defender-core/src/config.rs:465
-#: crates/linux-defender-core/src/config.rs:523
+#: crates/linux-defender-core/src/config.rs:470
+#: crates/linux-defender-core/src/config.rs:528
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr "Chưa thực hiện vì một lần ghi cấu hình trực tiếp trước đó đã thất bại"
 
-#: crates/linux-defender-core/src/config.rs:503
+#: crates/linux-defender-core/src/config.rs:508
 msgid "Protected configuration write failed"
 msgstr "Ghi cấu hình được bảo vệ thất bại"
 
-#: crates/linux-defender-core/src/config.rs:578
+#: crates/linux-defender-core/src/config.rs:583
 msgid "Cannot save configuration paths: {error}"
 msgstr "Không thể lưu đường dẫn cấu hình: {error}"
 
-#: crates/linux-defender-core/src/config.rs:608
-#: crates/linux-defender-core/src/config.rs:642
+#: crates/linux-defender-core/src/config.rs:613
+#: crates/linux-defender-core/src/config.rs:647
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "Không thể lưu tùy chọn quét theo lịch: {error}"
 
-#: crates/linux-defender-core/src/config.rs:621
-#: crates/linux-defender-core/src/config.rs:630
+#: crates/linux-defender-core/src/config.rs:626
+#: crates/linux-defender-core/src/config.rs:635
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr "Không thể áp dụng cấu hình quét theo lịch: {error}"
 
-#: crates/linux-defender-core/src/config.rs:704
+#: crates/linux-defender-core/src/config.rs:709
 msgid "Configuration path appears more than once: {path}"
 msgstr "Đường dẫn cấu hình xuất hiện nhiều lần: {path}"
 
-#: crates/linux-defender-core/src/config.rs:712
+#: crates/linux-defender-core/src/config.rs:717
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "Các loại cấu hình dùng chung {setting} phải dùng cùng một đường dẫn"
 
-#: crates/linux-defender-core/src/config.rs:723
+#: crates/linux-defender-core/src/config.rs:728
 msgid "Cannot prepare {path}: {error}"
 msgstr "Không thể chuẩn bị {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:816
+#: crates/linux-defender-core/src/config.rs:821
 msgid "Cannot read {path}: {error}"
 msgstr "Không thể đọc {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:826
+#: crates/linux-defender-core/src/config.rs:831
 msgid "Configuration is not a regular file: {path}"
 msgstr "Cấu hình không phải là tệp thông thường: {path}"
 
-#: crates/linux-defender-core/src/config.rs:832
+#: crates/linux-defender-core/src/config.rs:837
 msgid "Cannot create {path}: {error}"
 msgstr "Không thể tạo {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:841
+#: crates/linux-defender-core/src/config.rs:846
 msgid "Cannot write {path}: {error}"
 msgstr "Không thể ghi {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:947
+#: crates/linux-defender-core/src/config.rs:952
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1549,40 +1549,40 @@ msgstr ""
 "Quét thời gian thực cần ít nhất một ngoại lệ để tránh vòng lặp quét: Loại "
 "trừ tên người dùng, Loại trừ ID người dùng hoặc Loại trừ người dùng root"
 
-#: crates/linux-defender-core/src/config.rs:974
+#: crates/linux-defender-core/src/config.rs:979
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:980
+#: crates/linux-defender-core/src/config.rs:985
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: giá trị boolean không hợp lệ: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1010
+#: crates/linux-defender-core/src/config.rs:1015
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: giá trị {value} nhỏ hơn mức tối thiểu {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1021
+#: crates/linux-defender-core/src/config.rs:1026
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: giá trị {value} vượt quá mức tối đa {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1033
+#: crates/linux-defender-core/src/config.rs:1038
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: không phải số nguyên hợp lệ: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1042
+#: crates/linux-defender-core/src/config.rs:1047
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: kích thước phải bắt đầu bằng một số: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1059
+#: crates/linux-defender-core/src/config.rs:1064
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1079
+#: crates/linux-defender-core/src/config.rs:1084
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: giá trị chuỗi không được để trống"
 
-#: crates/linux-defender-core/src/config.rs:1090
+#: crates/linux-defender-core/src/config.rs:1095
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL phải bắt đầu bằng http(s)://, ftp(s):// hoặc file://"
 
@@ -2670,7 +2670,7 @@ msgstr "Kiểm tra bảo mật"
 msgid "Network"
 msgstr "Mạng"
 
-#: desktop/src/App.tsx:137 desktop/src/App.tsx:980 desktop/src/App.tsx:1077
+#: desktop/src/App.tsx:137 desktop/src/App.tsx:988 desktop/src/App.tsx:1085
 #: desktop/src/pages/Preferences.tsx:183
 msgid "Preferences"
 msgstr "Tùy chọn"
@@ -2689,157 +2689,157 @@ msgid "Could not open link"
 msgstr "Không thể mở liên kết"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:451 desktop/src/App.tsx:466 desktop/src/App.tsx:484
+#: desktop/src/App.tsx:456 desktop/src/App.tsx:471 desktop/src/App.tsx:489
 #: desktop/src/pages/Scan.tsx:517
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Đang quét — hãy đợi quá trình quét hoàn tất trước khi thay đổi mục tiêu"
 
-#: desktop/src/App.tsx:530
+#: desktop/src/App.tsx:535
 msgid "The privileged-helper installation returned an invalid status."
 msgstr ""
 "Quá trình cài đặt trình trợ giúp đặc quyền trả về trạng thái không hợp lệ."
 
-#: desktop/src/App.tsx:537
+#: desktop/src/App.tsx:542
 msgid "The privileged helper was installed successfully."
 msgstr "Đã cài đặt trình trợ giúp đặc quyền thành công."
 
-#: desktop/src/App.tsx:539
+#: desktop/src/App.tsx:544
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "Trình trợ giúp đặc quyền vẫn chưa khả dụng. Hãy thử lại hoặc cài đặt thủ "
 "công."
 
-#: desktop/src/App.tsx:852
+#: desktop/src/App.tsx:860
 msgid "The privileged-helper status returned an invalid response."
 msgstr ""
 "Yêu cầu kiểm tra trạng thái trình trợ giúp đặc quyền trả về phản hồi không "
 "hợp lệ."
 
-#: desktop/src/App.tsx:971
+#: desktop/src/App.tsx:979
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:978
+#: desktop/src/App.tsx:986
 msgid "Back"
 msgstr "Quay lại"
 
-#: desktop/src/App.tsx:986 desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/App.tsx:994 desktop/src/pages/ConfigPreferences.tsx:1080
 #: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:263
 msgid "Saving…"
 msgstr "Đang lưu…"
 
-#: desktop/src/App.tsx:986 desktop/src/pages/Preferences.tsx:32
+#: desktop/src/App.tsx:994 desktop/src/pages/Preferences.tsx:32
 msgid "Save"
 msgstr "Lưu"
 
-#: desktop/src/App.tsx:1009
+#: desktop/src/App.tsx:1017
 msgid "Scan File or Folder"
 msgstr "Quét tệp hoặc thư mục"
 
-#: desktop/src/App.tsx:1016
+#: desktop/src/App.tsx:1024
 msgid "Choose scan targets"
 msgstr "Chọn mục tiêu quét"
 
-#: desktop/src/App.tsx:1026
+#: desktop/src/App.tsx:1034
 msgid "Scan Files"
 msgstr "Quét tệp"
 
-#: desktop/src/App.tsx:1030
+#: desktop/src/App.tsx:1038
 msgid "Scan Folders"
 msgstr "Quét thư mục"
 
-#: desktop/src/App.tsx:1037
+#: desktop/src/App.tsx:1045
 msgid "Scan System (Quick Scan)"
 msgstr "Quét hệ thống (quét nhanh)"
 
-#: desktop/src/App.tsx:1039
+#: desktop/src/App.tsx:1047
 msgid "About"
 msgstr "Giới thiệu"
 
-#: desktop/src/App.tsx:1047 desktop/src/App.tsx:1048
+#: desktop/src/App.tsx:1055 desktop/src/App.tsx:1056
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:1067
+#: desktop/src/App.tsx:1075
 msgid "Application menu"
 msgstr "Menu ứng dụng"
 
-#: desktop/src/App.tsx:1089
+#: desktop/src/App.tsx:1097
 msgid "Main navigation"
 msgstr "Điều hướng chính"
 
-#: desktop/src/App.tsx:1090
+#: desktop/src/App.tsx:1098
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1094
+#: desktop/src/App.tsx:1102
 msgid "Views"
 msgstr "Các trang"
 
-#: desktop/src/App.tsx:1111
+#: desktop/src/App.tsx:1119
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1128 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1136 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
-#: desktop/src/App.tsx:1153
+#: desktop/src/App.tsx:1161
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1154
+#: desktop/src/App.tsx:1162
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1156
+#: desktop/src/App.tsx:1164
 msgid "Version"
 msgstr "Phiên bản"
 
-#: desktop/src/App.tsx:1157 desktop/src/pages/SettingsPreferences.tsx:293
+#: desktop/src/App.tsx:1165 desktop/src/pages/SettingsPreferences.tsx:293
 #: desktop/src/pages/SettingsPreferences.tsx:294
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: desktop/src/App.tsx:1158
+#: desktop/src/App.tsx:1166
 msgid "License"
 msgstr "Giấy phép"
 
-#: desktop/src/App.tsx:1161
+#: desktop/src/App.tsx:1169
 msgid "Project website"
 msgstr "Trang web dự án"
 
-#: desktop/src/App.tsx:1162 desktop/src/pages/ConfigPreferences.tsx:993
+#: desktop/src/App.tsx:1170 desktop/src/pages/ConfigPreferences.tsx:993
 msgid "Documentation"
 msgstr "Tài liệu"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1171
 msgid "Issue tracker"
 msgstr "Trình theo dõi sự cố"
 
-#: desktop/src/App.tsx:1165
+#: desktop/src/App.tsx:1173
 msgid "Could not load contributor credits: {error}"
 msgstr "Không thể tải danh sách người đóng góp: {error}"
 
-#: desktop/src/App.tsx:1170
+#: desktop/src/App.tsx:1178
 msgid "Contributors"
 msgstr "Người đóng góp"
 
-#: desktop/src/App.tsx:1179
+#: desktop/src/App.tsx:1187
 msgid "Translator credits"
 msgstr "Người dịch"
 
-#: desktop/src/App.tsx:1182
+#: desktop/src/App.tsx:1190
 msgid "Loading contributor credits…"
 msgstr "Đang tải danh sách người đóng góp…"
 
-#: desktop/src/App.tsx:1184
+#: desktop/src/App.tsx:1192
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1185
+#: desktop/src/App.tsx:1193
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2847,11 +2847,11 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1186 desktop/src/pages/Scan.tsx:264
+#: desktop/src/App.tsx:1194 desktop/src/pages/Scan.tsx:264
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
-#: desktop/src/App.tsx:1187 desktop/src/App.tsx:1191
+#: desktop/src/App.tsx:1195 desktop/src/App.tsx:1199
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:381
@@ -2865,38 +2865,38 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 msgid "Cancel"
 msgstr "Hủy"
 
-#: desktop/src/App.tsx:1187 desktop/src/pages/SettingsPreferences.tsx:145
+#: desktop/src/App.tsx:1195 desktop/src/pages/SettingsPreferences.tsx:145
 msgid "Minimize to tray"
 msgstr "Thu nhỏ xuống khay hệ thống"
 
-#: desktop/src/App.tsx:1189
+#: desktop/src/App.tsx:1197
 msgid "Scan in Progress"
 msgstr "Đang quét"
 
-#: desktop/src/App.tsx:1190
+#: desktop/src/App.tsx:1198
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "Quá trình quét vẫn đang chạy. Nếu hủy, kết quả có thể không đầy đủ."
 
-#: desktop/src/App.tsx:1191
+#: desktop/src/App.tsx:1199
 msgid "Keep Scanning"
 msgstr "Tiếp tục quét"
 
-#: desktop/src/App.tsx:1191
+#: desktop/src/App.tsx:1199
 msgid "Cancel Scan and Close"
 msgstr "Hủy quét và đóng"
 
-#: desktop/src/App.tsx:1191 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1199 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:114
 #: desktop/src/pages/Scan.tsx:357 desktop/src/pages/Scan.tsx:363
 #: desktop/src/pages/Scan.tsx:375 desktop/src/pages/SettingsPreferences.tsx:339
 msgid "Close"
 msgstr "Đóng"
 
-#: desktop/src/App.tsx:1193
+#: desktop/src/App.tsx:1201
 msgid "Install Privileged Helper"
 msgstr "Cài đặt trình trợ giúp đặc quyền"
 
-#: desktop/src/App.tsx:1194
+#: desktop/src/App.tsx:1202
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2904,12 +2904,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1196 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1204 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "Việc cài đặt trình trợ giúp cần được cấp quyền quản trị."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1197
+#: desktop/src/App.tsx:1205
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2917,27 +2917,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1202 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1210 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Đang cài đặt trình trợ giúp đặc quyền…"
 
-#: desktop/src/App.tsx:1204
+#: desktop/src/App.tsx:1212
 msgid "Not now"
 msgstr "Để sau"
 
-#: desktop/src/App.tsx:1204 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Đang cài đặt…"
 
-#: desktop/src/App.tsx:1204 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Thử lại"
 
-#: desktop/src/App.tsx:1204 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1212 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Cài đặt trình trợ giúp"
 
-#: desktop/src/App.tsx:1204
+#: desktop/src/App.tsx:1212
 msgid "Open Preferences"
 msgstr "Mở Tùy chọn"
 
@@ -3167,8 +3167,8 @@ msgid "Enter a valid HTTP(S) address"
 msgstr "Nhập địa chỉ HTTP(S) hợp lệ"
 
 #: desktop/src/api.ts:183
-msgid "Only HTTPS addresses may be opened externally"
-msgstr "Only HTTPS addresses may be opened externally"
+msgid "Only HTTPS addresses without credentials may be opened externally"
+msgstr "Only HTTPS addresses without credentials may be opened externally"
 
 #: desktop/src/api.ts:192
 msgid "Choose a file or folder first"
@@ -7700,6 +7700,9 @@ msgstr "Hệ thống đang được bảo vệ"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid "Only HTTPS addresses may be opened externally"
+#~ msgstr "Only HTTPS addresses may be opened externally"
 
 #~ msgid "Could not restart Linux Defender: {error}"
 #~ msgstr "Could not restart Linux Defender: {error}"

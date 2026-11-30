@@ -47,6 +47,7 @@ def main() -> int:
     for name, meta in sorted(lock.items()):
         expected = meta.get("upstreamHash")
         if not expected:
+            errors.append(f"{name}: skills-lock.json lost upstreamHash")
             continue
         try:
             branch = default_branch(meta["source"])
@@ -73,6 +74,7 @@ def main() -> int:
         for name, meta in sorted(parity.items()):
             expected = meta.get("commit")
             if not expected:
+                errors.append(f"{name}: parity-lock.json lost commit pin")
                 continue
             try:
                 data = json.loads(fetch(f"https://api.github.com/repos/{meta['source']}/commits?per_page=1"))

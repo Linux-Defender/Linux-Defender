@@ -212,6 +212,8 @@ def main() -> int:
         failures.append("Claude Code Stop hook lost the absolute project path")
 
     runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
+    if "fn app_restart" not in runtime:
+        failures.append("runtime.rs lost the app_restart command")
     if "fn app_restart" in runtime:
         match = re.search(r"fn app_restart[^{]*\{(.*?)\n\}", runtime, re.S)
         body = match.group(1) if match else ""
@@ -224,17 +226,45 @@ def main() -> int:
             failures.append("app_restart command is missing from build.rs ACL")
         if "restart" not in read(ROOT / "website/src/content/docs/docs/contributing/architecture.md"):
             failures.append("architecture guide no longer documents the restart command")
+    if "sidebar-footer" not in read(ROOT / "desktop/src/App.tsx"):
+        failures.append("App.tsx lost the sidebar footer navigation")
     if "sidebar-footer" in read(ROOT / "desktop/src/App.tsx"):
         start = read(ROOT / "website/src/content/docs/docs/getting-started.md")
         for term in ("Results", "Profiles", "Preferences", "About"):
             if term not in start:
                 failures.append(f"getting-started guide lost the {term} sidebar/header term")
+    if "auto-scan skipped:" not in read(ROOT / "crates/linux-defender-core/src/platform.rs"):
+        failures.append("device auto-scan skip diagnostics were removed")
     if "auto-scan skipped:" in read(ROOT / "crates/linux-defender-core/src/platform.rs"):
         guides = "".join(
             p.read_text(encoding="utf-8") for p in (ROOT / "website/src/content/docs/docs/guides").glob("*.md")
         )
         if "auto-scan skipped:" not in guides:
             failures.append("device-scan skip diagnostics are undocumented")
+    app_source = read(ROOT / "desktop/src/App.tsx")
+    if "if (scanJobIdRef.current) {\n      setScanCloseOpen(true);\n      return;" not in app_source:
+        failures.append("requestQuit lost its early active-scan branch (closeInFlight can stick)")
+    if app_source.count("await flushPreferencesBeforeClose();") < 4:
+        failures.append("a close/restart path lost its privileged-edit flush")
+    if "parsed.username || parsed.password" not in read(ROOT / "desktop/src/api.ts"):
+        failures.append("openExternal lost its credential rejection")
+    host_src = read(ROOT / "crates/linux-defender-core/src/host.rs")
+    for required in ("MAX_HOST_OUTPUT_BYTES", ".take(MAX_HOST_OUTPUT_BYTES + 1)"):
+        if required not in host_src:
+            failures.append(f"host.rs lost bounded host read: {required}")
+    if "u64::MAX as u128" not in read(ROOT / "crates/linux-defender-core/src/scanner.rs"):
+        failures.append("scanner size limits are unbounded again")
+    if "$pkgver" not in read(ROOT / "aur/PKGBUILD"):
+        failures.append("AUR helper dependency is not derived from pkgver")
+    faq = read(ROOT / "website/src/content/docs/docs/guides/faq.md")
+    for stale in ("## Is quarantine safe? See", "## Can I scan USB, external, or network drives? See"):
+        if stale in faq:
+            failures.append("FAQ headings carry markdown links again")
+    if "<h3" in read(ROOT / "website/src/components/WhyLinuxAV.astro"):
+        failures.append("summary still contains a heading")
+    if "state.completed = true" not in read(ROOT / "desktop/src-tauri/src/scan_progress.rs"):
+        failures.append("scan-complete no longer marks state completed before finish")
+
     design = read(ROOT / "docs/DESIGN.md")
     for required in ("2026-11d", "Number stepper", "focus-visible", "social-preview"):
         if required.lower() not in design.lower():
@@ -312,6 +342,8 @@ def main() -> int:
         failures.append("an exit site in runtime.rs bypasses force_exit and the exiting guard")
 
     config_prefs = read(ROOT / "desktop/src/pages/ConfigPreferences.tsx")
+    if "function NumberField" not in config_prefs:
+        failures.append("ConfigPreferences.tsx lost NumberField")
     if "function NumberField" in config_prefs and "onBlur={(event) => commit(event.target.value)}" not in config_prefs:
         failures.append("NumberField lost its blur-committed draft and can coerce an empty input to 0")
     if "window.dispatchEvent(new CustomEvent(\"linux-defender-restart\"))" not in read(

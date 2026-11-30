@@ -62,7 +62,7 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   site and packages use `icons/io.github.linuxdefender.linuxdefender.svg`.
 - **Navigation:** active item uses `--accent-soft` background, an inset 3px accent
   rule, and an accent-tinted icon.
-- **Primary button:** accent fill with `--accent-fg` text; one shared `:focus-visible` ring in `--color-guard-sage` for links, buttons, summaries and non-negative tabindex, with no ring on programmatic-only `-1` targets.
+- **Primary button:** accent fill with `--accent-fg` text; app `:focus-visible` ring in `--focus` (mirroring `--color-guard-sage` on the site), keyboard-only on buttons/links/summaries, a tighter `-1px` offset for controls, a `+2px` outset for checkboxes/radios/ranges, and no outline on programmatic-only `-1` targets.
 - **Number stepper:** `.number-stepper` wraps the native labelled number input with pointer-only `−`/`+` helpers; keyboard entry commits on blur/Enter and invalid values are rejected. Selects use a themed chevron and `appearance: none`.
 - **Danger button:** transparent fill, danger outline and text; fills on hover.
 - **Progress:** custom-styled `<progress>` with an accent gradient value on a

@@ -87,6 +87,14 @@ def main() -> int:
     if "fail_on_unmatched_files: true" not in release:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
 
+    import re as _re
+    for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+        text = path.read_text(encoding="utf-8")
+        declared = set(_re.findall(r"^\s*(?:-\s*)?id:\s*([A-Za-z0-9_-]+)\s*$", text, re.M))
+        for ref in _re.findall(r"steps\.([A-Za-z0-9_-]+)\.outputs\.", text):
+            if ref not in declared:
+                failures.append(f"{path.name}: references undeclared step id {ref}")
+
     # Drift reporters must fail the run after opening the issue, and container
     # images must be digest-pinned like the `uses:` actions.
     for name in ("upstream-freshness.yml", "packaging-sync.yml"):

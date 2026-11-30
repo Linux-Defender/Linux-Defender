@@ -35,6 +35,10 @@ def main() -> int:
         if not native.exists():
             continue
         if name.endswith(".sh"):
+            if "flatpak run io.github.linuxdefender.linuxdefender" not in read(flatpak):
+                failures.append(f"Flatpak {name} lost its host launcher")
+            if '"$LAUNCHER"' not in read(native):
+                failures.append(f"native {name} lost its launcher variable")
             continue
         for label, path, expected in (("Flatpak", flatpak, "flatpak run io.github.linuxdefender.linuxdefender"),
                                       ("native", native, "linux-defender")):

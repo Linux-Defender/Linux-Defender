@@ -2051,7 +2051,7 @@ fn format_timestamp(timestamp: Option<&str>) -> String {
             chrono::NaiveDateTime::parse_from_str(timestamp, "%Y-%m-%dT%H:%M:%S%.f")
                 .map(|parsed| parsed.format("%Y-%m-%d %H:%M").to_string())
         })
-        .unwrap_or_else(|_| timestamp.to_owned())
+        .unwrap_or_else(|_| crate::common::sanitize_line(timestamp).to_owned())
 }
 
 fn print_table(headers: &[String], rows: &[Vec<String>]) {

@@ -1690,6 +1690,10 @@ fn valid_clamav_size(value: &str) -> bool {
     };
     !digits.is_empty()
         && digits.bytes().all(|byte| byte.is_ascii_digit())
+        && digits.len() <= 20
+        && digits
+            .parse::<u128>()
+            .is_ok_and(|size| size > 0 && size <= u64::MAX as u128)
         && upper
             .bytes()
             .all(|byte| byte.is_ascii_digit() || matches!(byte, b'K' | b'M' | b'G'))

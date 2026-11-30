@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Largest fine-comb review (2026-11-30)
+
+- Fixed an IPC-reachable panic, numeric-IP external-URL bypass, CLI terminal injection, close/quit flag and flush regressions, unbounded host/scanner limits, restart and scan-complete races, packaging/version drift and website a11y/content drift.
+- Hardened fail-closed workflow and guard wiring; advanced the upstream pin to `9792a045` and recorded the merged #404 disposition.
+
 ### Design and asset accounting (2026-11-30)
 
 - `DESIGN.md` now documents the current screenshot set, themed number/select controls and shared focus ring.

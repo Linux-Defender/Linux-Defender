@@ -327,7 +327,13 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                         "event": "runtime-error",
                         "data": {"component": "close", "message": error}
                     }));
-                    force_exit(window.app_handle());
+                    // A decision failure must not discard an active scan.
+                    // Fall back to the normal confirmation prompt and keep
+                    // the window open; force_exit is only for explicit Quit.
+                    let _ = window.emit("linux-defender-event", json!({
+                        "event": "close-requested",
+                        "data": {"scan_active": window.app_handle().state::<AppState>().scan_active(), "tray_available": window.app_handle().state::<AppState>().tray.available()}
+                    }));
                 }
             }
             WindowEvent::Focused(true) => {
@@ -466,7 +472,10 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                 .load(Ordering::Acquire)
             {
                 // Tauri's relaunch handler owns this exit; forcing process::exit
-                // here would race it and leave the app closed without a window.
+                // here would race it. Still perform a bounded best-effort
+                // shutdown so active jobs and the tray are not abandoned.
+                let cleanup = handle.clone();
+                std::thread::spawn(move || cleanup.state::<AppState>().shutdown());
                 return;
             }
             // Never block the GTK main loop during exit: a stuck job, monitor

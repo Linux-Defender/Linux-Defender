@@ -39,7 +39,7 @@ def main() -> int:
     for rel in LICENSE_FILES:
         if "signing-key.asc" in read(rel):
             failures.append(f"{rel}: build-only signing key is staged into a package")
-    if "linux-defender-privileged-helper=0.6.0" not in read("aur/PKGBUILD"):
+    if "linux-defender-privileged-helper=$pkgver:" not in read("aur/PKGBUILD"):
         failures.append("aur/PKGBUILD: optional helper must be version-pinned")
     if failures:
         print("Packaging license failures:", file=sys.stderr)

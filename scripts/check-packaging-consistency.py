@@ -131,6 +131,13 @@ def verify_flatpak_sources(failures: list[str]) -> None:
     for crate in set(actual_crates) - set(expected_crates):
         failures.append(f"flathub/cargo-sources.json has stale crate source {crate}")
 
+    aur_pkgbuild = read(ROOT / "aur/PKGBUILD")
+    aur_srcinfo = read(ROOT / "aur/.SRCINFO")
+    if "linux-defender-privileged-helper=$pkgver:" not in aur_pkgbuild:
+        failures.append("aur/PKGBUILD helper optdepends must use $pkgver")
+    if "linux-defender-privileged-helper=$pkgver:" not in aur_srcinfo:
+        failures.append("aur/.SRCINFO helper optdepends must use $pkgver")
+
     expected_bun: dict[str, str] = {}
     pending_url: str | None = None
     for line in read(ROOT / "desktop/yarn.lock").splitlines():

@@ -49,4 +49,4 @@ Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/
 
 ## Open, explicitly dispositioned upstream work
 
-Restart-helper version recheck (#404), client-side window decorations (#409/#397), tray busy animation (#411), third-party signed feeds, and an app-side real-time watcher are recorded in `RELATED-PROJECT-REVIEW.md` with reasons; none was silently skipped, and no Linux Defender feature was removed to adopt upstream work.
+Restart-helper version recheck (#404, merged upstream 2026-11-30 but deferred here), client-side window decorations (#409/#397), tray busy animation (#411), third-party signed feeds, and an app-side real-time watcher are recorded in `RELATED-PROJECT-REVIEW.md` with reasons; none was silently skipped, and no Linux Defender feature was removed to adopt upstream work.

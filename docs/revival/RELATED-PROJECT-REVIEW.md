@@ -159,14 +159,15 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | Repository | Open issues | Open PRs | Default-branch head |
 |---|---|---|---|
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
-| `linx-systems/clamui` (current, 2026-11-29) | 32 open issues | 3 open PRs (#404, #408, #409) | `94af0ab3704389ae24e5b7e527a84cab7967e53d` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (reviewed 2026-11-30) | 26 open (issues+PRs) | 2 open PRs (#408, #409) | `9792a045a9b365280937b22ee24a74d212945a42` (pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
 
 All reviewed heads in `parity-lock.json` (ten upstream repositories) and the
-AUR reference in `packaging-lock.json` were fetched again and match their live
-heads; `check-upstream-freshness.py` reports zero drift and zero errors. Older
+AUR reference in `packaging-lock.json` were re-checked on 2026-11-30; ClamUI was
+advanced to the merged `9792a045` head so `check-upstream-freshness.py` reports
+zero drift and zero errors. Older
 counts above are historical snapshots, not claims about the current state.
 
 New report reviewed this round: ClamUI issue
@@ -453,12 +454,16 @@ Live `master` moved from `59fc425` to `94af0ab3` (seven commits). Reviewed merge
 Open upstream work reviewed, not silently skipped:
 
 - PR `#408` (Restart Now) — **ported additively** as a native `app_restart` command with a scan-active guard, a visible **Restart Now** button in Preferences → Language, and translated failure text. The explicit close path stays untouched.
-- PR `#404` (recheck helper version after failed protected save) — deferred: our helper-trust dialog already surfaces failed protected writes and offers install/recovery; an installed-version fingerprint needs a tested protocol change and is not merged upstream.
+- PR `#404` (recheck helper version after failed protected save) — **merged upstream in `9792a045` on 2026-11-30**; deferred here because our helper-trust dialog already surfaces failed protected writes and offers install/recovery, and an installed-version fingerprint needs a tested protocol change. The earlier "not merged" statement is superseded.
 - PR `#409` (client-side window decorations) and issue `#397` — deferred: replacing system decorations changes the close path that was just hardened and verified; Guardian/native titlebar remains the default.
 - Issue `#411` (tray busy animation) — cosmetic; deferred with no behavior impact.
 - Issue `#400` is satisfied by the Restart Now port; `#396`/`#398`/`#399`/`#402` are satisfied by the control and focus ports above.
 
 No upstream change required removing a Linux Defender feature.
+
+## Largest-fleet residual dispositions (2026-11-30)
+
+The following upstream-style suggestions were reviewed and deliberately not adopted in this pass, with reasons: poison-tolerant mutex helper (all current locks are short-lived and clippy/tests cover them), scanner pipe-drain deadline (core `wait_with_cancel` plus bounded readers; a second deadline would need a protocol test), unreadable-directory warning (already surfaced as `estimate_exceeded`/skip count), onboarding "Not now" TTL (explicit persistence is documented and reversible via settings), `Field` wrapper for button rows (buttons carry explicit text/aria labels), numeric-error live announcement (invalid input is rejected without writing, and the field retains its committed value), and partial link-skip tolerance (weekly Doc Links workflow already retries and reports skips). None removes a Linux Defender feature and none is a silent omission.
 
 ## Additional ClamAV GUI references (2026-11-29)
 

@@ -60,11 +60,10 @@ pub fn is_safe_external_url(input: &str) -> Result<Url, String> {
     }
     // Numeric, octal, and hexadecimal IP spellings can bypass textual checks.
     let numeric_ip = host.parse::<std::net::IpAddr>().is_ok()
-        || (host.chars().all(|c| c.is_ascii_digit() || c == '.')
-            && host
-                .split('.')
-                .all(|part| !part.is_empty() && part.len() <= 3))
-        || host.starts_with("0x");
+        || (host.chars().all(|c| c.is_ascii_digit() || c == '.') && !host.is_empty())
+        || host.starts_with("0x")
+        || host.starts_with("0o")
+        || host.parse::<u32>().is_ok();
     if numeric_ip {
         return Err("external URLs must use a hostname".to_owned());
     }
@@ -122,5 +121,25 @@ mod tests {
             select_close_action(false, false, None, None).unwrap(),
             CloseAction::Quit
         );
+    }
+}
+
+#[cfg(test)]
+mod numeric_host_tests {
+    use super::is_safe_external_url;
+
+    #[test]
+    fn decimal_and_octal_hosts_are_rejected() {
+        for url in [
+            "https://2130706433/",
+            "https://4294967295/",
+            "https://0x7f000001/",
+            "https://0127.0.0.1/",
+        ] {
+            assert!(
+                is_safe_external_url(url).is_err(),
+                "{url} should be rejected"
+            );
+        }
     }
 }

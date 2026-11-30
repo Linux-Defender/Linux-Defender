@@ -1,6 +1,6 @@
 # Upstream repositories and related projects
 
-Reviewed 2026-11-25 with HTTP status checks. This is the canonical inventory of
+Reviewed 2026-11-30 with HTTP status checks. This is the canonical inventory of
 **external** repositories and sites referenced by the revival research. It
 covers ClamUI, ClamTk, Lenspect, the ClamTk desktop-integration plugins, and
 other signature-format references, so it lives in [`revival/`](README.md)
@@ -19,7 +19,7 @@ upstream README, the published reviews, and GitHub's repository API.
 | Our ClamUI contribution fork | <https://github.com/Linux-Defender/clamui> | Active | Used only to send unbranded fixes upstream (for example PR #318); not a second application. |
 | Lenspect | <https://github.com/vmkspv/lenspect> | Active (GPL-3.0) | Sister antivirus frontend. Behavior was reviewed independently; no GPL code was copied into this MIT repository. See [LENSPECT-REVIEW.md](LENSPECT-REVIEW.md). |
 | ClamTk (upstream) | <https://github.com/dave-theunsub/clamtk> | URL active / project unmaintained (last push 2024-03-30, `retired` topic) | Perl/Tk frontend; its behavior parity is the source of the revival checklist. See [CLAMTK-RESEARCH.md](CLAMTK-RESEARCH.md) and [CLAMTK-ISSUE-PR-TRACKER.md](CLAMTK-ISSUE-PR-TRACKER.md). |
-| ClamTk community fork | <https://github.com/clamtk/clamtk> | Active | Community continuation referenced in ClamTk issue discussions; behavior reference only. |
+| ClamTk community fork | <https://github.com/clamtk/clamtk> | URL active / last push 2026-01-06 (quiescent) | Community continuation referenced in ClamTk issue discussions; behavior reference only. |
 | ClamTk Flathub packaging | <https://github.com/flathub/com.gitlab.davem.ClamTk> | Archived | Historical Flatpak packaging for the EOL app; useful for packaging comparisons, not a dependency. |
 | ClamTk historical GitLab | <https://gitlab.com/dave_m/clamtk> | Active | Original project host referenced in upstream issue quotes. |
 | ClamAV Bytecode Compiler | <https://github.com/Cisco-Talos/clamav-bytecode-compiler> | Active (GPL-2.0, release `clambc-1.4.0`) | Upstream tool for building ClamAV bytecode signatures. Reviewed as a signature-format reference only; not vendored, bundled, or integrated into this MIT-licensed product. Linux Defender uses the host ClamAV database and its own independently implemented local YARA support. |
@@ -29,7 +29,6 @@ upstream README, the published reviews, and GitHub's repository API.
 | ClamTk Thunar Send To | <https://github.com/dave-theunsub/thunar-sendto-clamtk> | URL active / unmaintained (2024-03-30) | Thunar Send-To `.desktop` precedent (`TryExec`, `%F`, localized labels). Behavior reference only. |
 | ClamTk build files | <https://github.com/dave-theunsub/build_files> | URL active / unmaintained (2024-01-27) | Distro build inputs for ClamTk and all four plugins. Packaging precedent only; no build dependency. |
 | Thunar Send To Shredder | <https://github.com/dave-theunsub/thunar-sendto-shredder> | URL active / unmaintained (2019-04-11) | Peripheral Thunar Send-To `.desktop` pattern reference. Its destructive shredding behavior is deliberately not ported. |
-
 | sPROFFEs/ClamAV-GUI | <https://github.com/sPROFFEs/ClamAV-GUI> | Active 2026-11-28 (non-commercial license) | C#/Avalonia behavior reference only. Its structured scan reports and proxy documentation informed independent additions; no code copied. |
 | wusel1007/clamav-gui | <https://github.com/wusel1007/clamav-gui> | Active 2026-11-17 (GPL-3.0) | C++/Qt6 behavior reference only. Profiles, scheduling, service menus and multi-select are already implemented independently in this MIT project. |
 | ClamShield (project) | <https://sourceforge.net/projects/clamshield/> | Beta, Windows-only (GPL discrepancy) | Behavior reference only. Idle-only scheduling and YARA bounds reviewed; Windows-specific, Electron and cloud behaviors deliberately not ported. |

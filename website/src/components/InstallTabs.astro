@@ -1,6 +1,7 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const testCommands = `cd "$HOME/Linux-Defender"
+const testCommands = `git clone https://github.com/Linux-Defender/Linux-Defender.git "$HOME/Linux-Defender"
+cd "$HOME/Linux-Defender"
 git switch main
 ./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs`;
 ---
