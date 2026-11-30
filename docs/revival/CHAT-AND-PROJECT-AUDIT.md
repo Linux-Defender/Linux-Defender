@@ -436,4 +436,6 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 178 | Release-readiness package | Added osv-scanner config, regenerable dependency inventory checker, test-only fuzz harness, cross-distro/per-format installation guidance, the remaining upstream MDX guidance, additional ClamAV GUI inventory rows and dispositions, a final report/recovery backup script, and guards for every item. Explicit no-pkexec/no-real-submission boundary documented. |
 
+| 179 | Universal landing page | Rewrote the site install section from a CachyOS-only guide to one universal command with per-distro prerequisites and all six formats; corrected the stale "transitional identifiers / migration still being completed" copy in the landing page and guarded against recurrence. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

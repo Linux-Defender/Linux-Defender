@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Universal install guidance (2026-11-30)
+
+- The landing page now presents one cross-distribution command and links per-distro prerequisites and all six package formats instead of assuming CachyOS/Arch.
+- Corrected the stale identity/migration status text and added a fail-closed guard for the landing page, README and download page.
+
 ### Release-readiness package (2026-11-29)
 
 - Added the reviewed `osv-scanner.toml` advisory exceptions and a regenerable `dependencies.txt` inventory with a fail-closed checker.

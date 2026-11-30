@@ -235,6 +235,18 @@ def main() -> int:
         )
         if "auto-scan skipped:" not in guides:
             failures.append("device-scan skip diagnostics are undocumented")
+    landing = read(ROOT / "website/src/components/InstallTabs.astro")
+    for stale in ("Build Linux Defender on CachyOS", "transitional Linux Defender", "signed release packages are still being completed"):
+        if stale in landing:
+            failures.append(f"landing page retains stale claim: {stale}")
+    for required in ("any desktop", "All distributions", "Per-distro prerequisites", "six package formats"):
+        if required not in landing:
+            failures.append(f"landing page lost universal install guidance: {required}")
+    for stale in ("transitional Linux Defender", "while migration is designed"):
+        for rel in ("README.md", "website/src/content/docs/docs/download.md"):
+            if stale in read(ROOT / rel):
+                failures.append(f"{rel} retains stale identity claim: {stale}")
+
     docs_root = ROOT / "website/src/content/docs/docs"
     doc_checks = {
         "guides/faq.md": ("Does Linux Defender protect in real time?", "Ubuntu 22.04"),

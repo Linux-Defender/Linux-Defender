@@ -1,27 +1,26 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const testCommands = `sudo pacman -S --needed rust bun webkit2gtk-4.1 base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg xdotool
-cd "$HOME/Linux-Defender"
+const testCommands = `cd "$HOME/Linux-Defender"
 git switch main
-./scripts/local-run.sh --pull`;
+./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs`;
 ---
 
 <section id="install" class="container-tight py-20 sm:py-28">
   <div class="max-w-3xl">
     <span class="eyebrow">Test the development build</span>
-    <h2 class="mt-3 section-title">Build Linux Defender on CachyOS</h2>
+    <h2 class="mt-3 section-title">Build and test Linux Defender on any desktop</h2>
     <p class="mt-4 lede">
-      Linux Defender 0.6.0 is still a source build. Signed installers and a one-click package are not published yet. The command below installs the Arch/Tauri build tools, runs the workspace tests, and starts the desktop app from the existing checkout.
+      Linux Defender 0.6.0 is a source-available development snapshot; no signed release assets are published yet. The one command below pulls `main`, installs locked dependencies, frees port 1420, and starts the app. Install the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution first — Debian/Ubuntu, Fedora, Fedora Atomic, openSUSE, Arch/CachyOS and other desktops are documented in the install guide.
     </p>
   </div>
 
   <div class="mt-10 overflow-hidden rounded-2xl border hairline bg-white/[0.02]">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline px-5 py-4 sm:px-7">
       <div>
-        <p class="font-semibold text-white">CachyOS / Arch Linux</p>
-        <p class="mt-1 text-xs text-white/50">Rust, Bun, GTK 3, WebKitGTK 4.1, and build tools</p>
+        <p class="font-semibold text-white">All distributions — one command</p>
+        <p class="mt-1 text-xs text-white/50">Source build; six package formats documented (DEB, RPM helper, AppImage, Flatpak, Snap, AUR)</p>
       </div>
-      <a class="text-sm text-guard-sage hover:text-white" href="https://v2.tauri.app/start/prerequisites/" rel="noopener">Tauri prerequisites</a>
+      <a class="text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Per-distro prerequisites</a>
     </div>
     <div class="relative p-5 sm:p-7">
       <pre class="term term-body !m-0 whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{testCommands}</code></pre>
@@ -34,13 +33,14 @@ git switch main
       <p class="mt-2 text-sm leading-relaxed text-white/65">Install host ClamAV and let the system's FreshClam service or timer update its shared database. Linux Defender does not bundle ClamAV or create a second signature database.</p>
     </div>
     <div class="card">
-      <h3 class="font-semibold text-white">Current testing boundary</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/65">The development build uses transitional Linux Defender package and data identifiers. Back up app data before testing; legacy settings migration and the signed release packages are still being completed.</p>
+      <h3 class="font-semibold text-white">Choose a format</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/65">Every format uses the same core, version, app id and host-ClamAV boundary. Native DEB ships app + helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage and AUR provide the desktop app. Legacy `clamui` identifiers are completed, tested compatibility aliases. No signed release assets are published yet.</p>
     </div>
   </div>
 
   <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-    <a href={`${base}/docs/installation/`} class="text-guard-sage hover:text-white">Installation status</a>
+    <a href={`${base}/docs/installation/`} class="text-guard-sage hover:text-white">Install guide (all formats)</a>
+    <a href={`${base}/docs/download/`} class="text-guard-sage hover:text-white">Download status</a>
     <a href={`${base}/docs/contributing/development/`} class="text-guard-sage hover:text-white">Build guide</a>
     <a href="https://github.com/Linux-Defender/Linux-Defender/releases" rel="noopener" class="text-guard-sage hover:text-white">Linux Defender releases</a>
     <a href="https://github.com/Linux-Defender/Linux-Defender/issues" rel="noopener" class="text-guard-sage hover:text-white">Report a bug</a>
