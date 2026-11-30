@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 04:35-0500\n"
+"POT-Creation-Date: 2026-11-30 05:59-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -5065,7 +5065,7 @@ msgstr "查看结果"
 msgid "View Logs"
 msgstr "View Logs"
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr "扫描统计"
 
@@ -7030,32 +7030,32 @@ msgstr "月"
 msgid "All Time"
 msgstr "全部时间"
 
-#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
 #: desktop/src/pages/Statistics.tsx:167
+msgid "Scan Activity"
+msgstr "扫描活动"
+
+#: desktop/src/pages/Statistics.tsx:167
+msgid "Scan trends over the selected timeframe"
+msgstr "所选时间范围内的扫描趋势"
+
+#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
+#: desktop/src/pages/Statistics.tsx:171
 msgid "Statistics for: {range}"
 msgstr "统计时段：{range}"
 
-#: desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "所选时间范围内的汇总指标"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid "Loading statistics…"
 msgstr "正在加载统计信息…"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr "暂无扫描历史记录。运行首次扫描后，即可查看统计信息和防护状态。"
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan Activity"
-msgstr "扫描活动"
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan trends over the selected timeframe"
-msgstr "所选时间范围内的扫描趋势"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29

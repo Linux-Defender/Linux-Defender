@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 04:35-0500\n"
+"POT-Creation-Date: 2026-11-30 05:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4953,7 +4953,7 @@ msgstr ""
 msgid "View Logs"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr ""
 
@@ -6895,31 +6895,31 @@ msgstr ""
 msgid "All Time"
 msgstr ""
 
-#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
 #: desktop/src/pages/Statistics.tsx:167
-msgid "Statistics for: {range}"
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:171
-msgid "Aggregated metrics for the selected timeframe"
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:172
-msgid "Loading statistics…"
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:172
-msgid ""
-"No scan history yet. Run your first scan to see statistics and protection "
-"status."
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:175
 msgid "Scan Activity"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:175
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Scan trends over the selected timeframe"
+msgstr ""
+
+#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
+#: desktop/src/pages/Statistics.tsx:171
+msgid "Statistics for: {range}"
+msgstr ""
+
+#: desktop/src/pages/Statistics.tsx:175
+msgid "Aggregated metrics for the selected timeframe"
+msgstr ""
+
+#: desktop/src/pages/Statistics.tsx:176
+msgid "Loading statistics…"
+msgstr ""
+
+#: desktop/src/pages/Statistics.tsx:176
+msgid ""
+"No scan history yet. Run your first scan to see statistics and protection "
+"status."
 msgstr ""
 
 #. Translators: The em dash is a prose break; use target-language punctuation.

@@ -56,7 +56,9 @@ accessibility work while adopting safe upstream ideas additively.
 - **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards, CSS trend
   chart, Quick Scan/View Logs actions. In `styles.css`, `.trend-chart` must be a column flex
   container and its `[role="list"]` child a row flex container; otherwise the day columns stack
-  vertically and the chart grows by 120px per day.
+  vertically and the chart grows by 120px per day. Keep Scan Activity between Timeframe and
+  Scan Statistics: the chart belongs with the selected timeframe and the metric cards summarize
+  it below.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,

@@ -163,6 +163,10 @@ export default function Statistics({ active }: { active: boolean }) {
       <header className="section-header"><div><h2 id="timeframe-heading">{_("Timeframe")}</h2></div></header>
       <div className="timeframe-control segmented-control" role="group" aria-label={_("Statistics timeframe")}>{([ ["day", _("Day")], ["week", _("Week")], ["month", _("Month")], ["all", _("All Time")] ] as const).map(([value, label]) => <button type="button" key={value} aria-pressed={timeframe === value} onClick={() => setTimeframe(value)} disabled={loading}>{label}</button>)}</div>
     </section>
+    <section aria-labelledby="activity-heading">
+      <header className="section-header"><div><h2 id="activity-heading">{_("Scan Activity")}</h2><p>{_("Scan trends over the selected timeframe")}</p></div></header>
+      <div className="grouped-list"><TrendChart points={statistics?.trends ?? []} /></div>
+    </section>
     <section aria-labelledby="statistics-heading">
       <header className="section-header"><div><h2 id="statistics-heading">{_("Scan Statistics")}</h2><p>{statistics?.startDate && statistics.endDate ? _(
         // Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
@@ -170,10 +174,6 @@ export default function Statistics({ active }: { active: boolean }) {
         { range: `${formatDateTime(statistics.startDate)} – ${formatDateTime(statistics.endDate)}` },
       ) : _("Aggregated metrics for the selected timeframe")}</p></div></header>
       {loading ? <p className="muted">{_("Loading statistics…")}</p> : statistics && statistics.totalScans === 0 ? <p className="empty-state">{_("No scan history yet. Run your first scan to see statistics and protection status.")}</p> : <div className="statistics-grid">{cards.map(([label, value, description]) => <article className={`group-row metric-card ${label === _("Threats Detected") && statistics && statistics.threatsDetected > 0 ? "error threat-detected" : ""}`} key={label}><h3 className="row-title">{label}</h3><strong>{value}</strong><p className="row-description">{description}</p></article>)}</div>}
-    </section>
-    <section aria-labelledby="activity-heading">
-      <header className="section-header"><div><h2 id="activity-heading">{_("Scan Activity")}</h2><p>{_("Scan trends over the selected timeframe")}</p></div></header>
-      <div className="grouped-list"><TrendChart points={statistics?.trends ?? []} /></div>
     </section>
     <section aria-labelledby="quick-actions-heading">
       <header className="section-header"><div><h2 id="quick-actions-heading">{_("Quick Actions")}</h2></div></header>

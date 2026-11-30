@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 04:35-0500\n"
+"POT-Creation-Date: 2026-11-30 05:59-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -5270,7 +5270,7 @@ msgstr "Eredmények megtekintése"
 msgid "View Logs"
 msgstr "View Logs"
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr "Vizsgálati statisztikák"
 
@@ -7299,34 +7299,34 @@ msgstr "Hónap"
 msgid "All Time"
 msgstr "Teljes időszak"
 
-#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
 #: desktop/src/pages/Statistics.tsx:167
+msgid "Scan Activity"
+msgstr "Vizsgálati tevékenység"
+
+#: desktop/src/pages/Statistics.tsx:167
+msgid "Scan trends over the selected timeframe"
+msgstr "Vizsgálati trendek a kiválasztott időszakban"
+
+#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
+#: desktop/src/pages/Statistics.tsx:171
 msgid "Statistics for: {range}"
 msgstr "Statisztikák erre az időszakra: {range}"
 
-#: desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "Összesített mutatók a kiválasztott időszakra"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid "Loading statistics…"
 msgstr "Statisztikák betöltése…"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr ""
 "Még nincs vizsgálati előzmény. Futtassa az első vizsgálatot a statisztikák "
 "és a védelmi állapot megtekintéséhez."
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan Activity"
-msgstr "Vizsgálati tevékenység"
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan trends over the selected timeframe"
-msgstr "Vizsgálati trendek a kiválasztott időszakban"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29

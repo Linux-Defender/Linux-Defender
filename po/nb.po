@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 04:35-0500\n"
+"POT-Creation-Date: 2026-11-30 05:59-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -5276,7 +5276,7 @@ msgstr "Vis resultater"
 msgid "View Logs"
 msgstr "View Logs"
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr "Skannestatistikk"
 
@@ -7287,34 +7287,34 @@ msgstr "Måned"
 msgid "All Time"
 msgstr "Hele perioden"
 
-#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
 #: desktop/src/pages/Statistics.tsx:167
+msgid "Scan Activity"
+msgstr "Skanneaktivitet"
+
+#: desktop/src/pages/Statistics.tsx:167
+msgid "Scan trends over the selected timeframe"
+msgstr "Skannetrender i det valgte tidsrommet"
+
+#. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
+#: desktop/src/pages/Statistics.tsx:171
 msgid "Statistics for: {range}"
 msgstr "Statistikk for: {range}"
 
-#: desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "Samlede tall for det valgte tidsrommet"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid "Loading statistics…"
 msgstr "Laster inn statistikk …"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:176
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr ""
 "Ingen skannehistorikk ennå. Kjør din første skanning for å se statistikk og "
 "beskyttelsesstatus."
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan Activity"
-msgstr "Skanneaktivitet"
-
-#: desktop/src/pages/Statistics.tsx:175
-msgid "Scan trends over the selected timeframe"
-msgstr "Skannetrender i det valgte tidsrommet"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29
