@@ -14,6 +14,8 @@ accessibility work while adopting safe upstream ideas additively.
 
 - File-manager actions and tray behavior are catalogued in the website desktop-integrations
   reference; native and Flatpak launchers live in `data/` and each packaging format.
+  The Configure Integration manager is available in every packaged build and hidden only in a
+  source checkout, where `install-dev-integrations.sh` installs namespaced `ld-dev-` actions.
 
 - App shell grid with a persistent sidebar, including while Preferences is open:
   `desktop/src/App.tsx`, `desktop/src/styles.css` (`.app-shell`, `.preferences-shell`).

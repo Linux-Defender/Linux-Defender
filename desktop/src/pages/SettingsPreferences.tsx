@@ -152,10 +152,16 @@ export default function SettingsPreferences({
   settings: suppliedSettings,
   saveSetting: suppliedSave,
   trayAvailable = false,
-  isFlatpak = false,
 }: SettingsPreferencesProps) {
   const [ownedSettings, setOwnedSettings] = useState<Settings>({});
+  const [isSourceCheckout, setIsSourceCheckout] = useState(false);
   const settings = suppliedSettings ?? ownedSettings;
+
+  useEffect(() => {
+    void request<SystemInfo>("platform.system_info")
+      .then((info) => setIsSourceCheckout(info.installation_type.startsWith("Development")))
+      .catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     if (suppliedSettings) return;
@@ -184,7 +190,7 @@ export default function SettingsPreferences({
   if (selectedPage === "virustotal") return <VirusTotalPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "urlscan") return <UrlscanPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "debug") return <DebugPage settings={settings} saveSetting={saveSetting} />;
-  return <BehaviorPage settings={settings} saveSetting={saveSetting} trayAvailable={trayAvailable} isFlatpak={isFlatpak} />;
+  return <BehaviorPage settings={settings} saveSetting={saveSetting} trayAvailable={trayAvailable} isSourceCheckout={isSourceCheckout} />;
 }
 
 function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
@@ -232,7 +238,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
   </div>;
 }
 
-function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { settings: Settings; saveSetting: SaveSetting; trayAvailable: boolean; isFlatpak: boolean }) {
+function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }: { settings: Settings; saveSetting: SaveSetting; trayAvailable: boolean; isSourceCheckout: boolean }) {
   const [languages, setLanguages] = useState(LANGUAGE_FALLBACK);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [integrations, setIntegrations] = useState<Integration[]>([]);
@@ -319,7 +325,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { set
         }} />
       </Field>
     </Section>
-    {isFlatpak && <Section title={_("File Manager Integration")} description={_("Add context menu actions for supported file managers.")}><button type="button" onClick={() => setDialogOpen(true)}>{_("Configure Integration")}</button></Section>}
+    {!isSourceCheckout && <Section title={_("File Manager Integration")} description={_("Add context menu actions for supported file managers. Installed packages stage these automatically; other formats can add them here.")}><button type="button" onClick={() => setDialogOpen(true)}>{_("Configure Integration")}</button></Section>}
     {dialogOpen && <Modal title={_("File Manager Integration")} onClose={() => setDialogOpen(false)}>
       <p>{_(
         // Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.

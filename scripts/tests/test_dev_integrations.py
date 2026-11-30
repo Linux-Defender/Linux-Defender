@@ -65,6 +65,11 @@ class DevIntegrationsTest(unittest.TestCase):
         self.assertNotIn("cargo build --release", local_run)
         self.assertIn("scripts/install-dev-integrations.sh", local_run)
 
+    def test_manager_is_available_in_packaged_builds(self) -> None:
+        prefs = (ROOT / "desktop/src/pages/SettingsPreferences.tsx").read_text(encoding="utf-8")
+        self.assertIn("isSourceCheckout", prefs)
+        self.assertIn("!isSourceCheckout && <Section title={_(\"File Manager Integration\")}", prefs)
+
     def test_documented_and_cross_layer_wired(self) -> None:
         scripts_index = (ROOT / "docs/documentation/SCRIPTS.md").read_text(encoding="utf-8")
         site_doc = (ROOT / "website/src/content/docs/docs/reference/desktop-integrations.md").read_text(encoding="utf-8")
