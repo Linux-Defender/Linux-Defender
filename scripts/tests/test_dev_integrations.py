@@ -1,0 +1,54 @@
+"""Regression tests for the source-checkout file-manager installer.
+
+A `bun run tauri dev` session installs no native launchers, so the helper must
+stage all eight actions with the locally built binary and be reversible.
+"""
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts/install-dev-integrations.sh"
+ASSETS = ROOT / "assets/integrations-native"
+
+
+class DevIntegrationsTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.text = SCRIPT.read_text(encoding="utf-8")
+
+    def test_script_is_present_and_executable(self) -> None:
+        self.assertTrue(SCRIPT.is_file())
+        self.assertTrue(SCRIPT.stat().st_mode & 0o111)
+
+    def test_all_native_assets_are_covered(self) -> None:
+        for asset in sorted(ASSETS.glob("*")):
+            if asset.is_file():
+                self.assertIn(asset.name, self.text, asset.name)
+
+    def test_launchers_point_at_the_local_binary(self) -> None:
+        self.assertIn("target/debug/linux-defender", self.text)
+        self.assertIn("Exec=$BIN_ESCAPED", self.text)
+        self.assertIn("LAUNCHER='$BIN'", self.text)
+
+    def test_manager_selection_and_removal_are_supported(self) -> None:
+        for flag in ("--manager", "dolphin", "--remove"):
+            self.assertIn(flag, self.text)
+
+    def test_no_privilege_escalation(self) -> None:
+        for line in self.text.splitlines():
+            stripped = line.strip()
+            self.assertFalse(stripped.startswith("sudo "), stripped)
+            self.assertFalse(stripped.startswith("pkexec "), stripped)
+
+    def test_documented_and_cross_layer_wired(self) -> None:
+        scripts_index = (ROOT / "docs/documentation/SCRIPTS.md").read_text(encoding="utf-8")
+        site_doc = (ROOT / "website/src/content/docs/docs/reference/desktop-integrations.md").read_text(encoding="utf-8")
+        contracts = (ROOT / "scripts/cross-layer-contracts.json").read_text(encoding="utf-8")
+        self.assertIn("scripts/install-dev-integrations.sh", scripts_index)
+        self.assertIn("install-dev-integrations.sh", site_doc)
+        self.assertIn("install-dev-integrations", contracts)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -517,13 +517,15 @@
           "Configure Integration"
         ],
         "site": [
-          "Dolphin"
+          "Dolphin",
+          "install-dev-integrations"
         ],
         "packaging": [
           "nemo_action"
         ],
         "docs": [
-          "desktop-integrations"
+          "desktop-integrations",
+          "install-dev-integrations"
         ]
       }
     }

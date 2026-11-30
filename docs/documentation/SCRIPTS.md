@@ -73,6 +73,8 @@ application runtime dependencies.
 
 - `scripts/flatpak-release-source.awk`, `scripts/generate-flatpak-sources.sh`, `scripts/refresh-dependabot-sources.sh` — Flatpak locked sources.
 - `scripts/install-nemo-actions.sh` (host-side installer from this checkout), `scripts/linux-defender-scan-nautilus.sh`, `scripts/linux-defender-virustotal-nautilus.sh` — file-manager helpers.
+- `scripts/install-dev-integrations.sh` — user-level installer/remover for all eight file-manager actions when running the app from a source checkout (`--manager`, `--remove`); no root or `pkexec`.
+- `scripts/tests/test_dev_integrations.py` — regression tests for the source-checkout installer (all eight assets, local binary path, no privilege escalation).
 
 ## Validation helpers
 

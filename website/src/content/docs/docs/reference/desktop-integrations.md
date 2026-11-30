@@ -14,6 +14,10 @@ Linux Defender ships **eight** file-manager actions in two format-correct varian
 
 The in-app **Preferences → Behavior → Configure Integration** manager is available only in the Flatpak build. Native packages stage their actions through package scripts and builders. The Fedora/RHEL RPM is helper-only; its desktop actions come from the AppImage.
 
+### Running from a source checkout
+
+`cd ~/Linux-Defender && git pull --ff-only`, then `cd desktop && bun run tauri dev` starts the app, but a source run installs **no** file-manager launchers — the context menu will not show Linux Defender until you install the package or stage the actions yourself. From the repository root run `./scripts/install-dev-integrations.sh` once; it installs all eight actions for Nautilus, Nemo, Dolphin/Konqueror and Thunar into your user XDG directories, pointing them at the locally built `target/debug/linux-defender`. Use `--manager dolphin` to install only one file manager, and `--remove` to undo. It never uses root or `pkexec`. Restart the file manager if the entries do not appear immediately.
+
 ## Compatibility
 
 Pre-rename identifiers remain accepted as upgrade contracts: `clamui-apply-preferences`, `clamui-scheduled-scan`, `~/.config/clamui`, `~/.local/share/clamui`, `clamui.log*`, cron markers, and the native Nautilus `clamui` fallback. The old `clamui-event` IPC channel is retired. Flatpak scripts deliberately do **not** fall back to an unrelated host `clamui` application.
