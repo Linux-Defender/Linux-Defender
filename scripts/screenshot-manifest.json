@@ -14,6 +14,9 @@
     "screenshots/profile_management-2026-11d.png": "8b92bbe303b0bd2100cd00d727ae5bcdc3e4c5d7a61ee623be81ede8a3a69ae3",
     "screenshots/quarantine_view-2026-11d.png": "6be5318d5ae1d97058329a011db64a7d4f2651e764e8737c26f52fa2ead482e4",
     "screenshots/results_view-2026-11d.png": "6fc6f17c0bf701f8b3785ac55102bb61ed133aa4ef21e450d1c4691cd1057910",
-    "screenshots/scan_view-2026-11d.png": "ed5b3858075e61fc8ede146387628680ff3079397234da7ec5c52dfd27d9d7a3"
+    "screenshots/scan_view-2026-11d.png": "ed5b3858075e61fc8ede146387628680ff3079397234da7ec5c52dfd27d9d7a3",
+    "website/src/assets/social-preview.png": "db4623285f49ee11225e32005c2832bfb02104b44636e0f9463ccb8082770d9d",
+    "website/public/og-image.png": "db4623285f49ee11225e32005c2832bfb02104b44636e0f9463ccb8082770d9d",
+    "website/src/assets/social-preview.svg": "6ca87c47dce6c379bacc2ee03825abc3821a4c8b0283745a307f187a33f1415c"
   }
 }

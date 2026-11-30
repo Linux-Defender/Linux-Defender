@@ -39,16 +39,16 @@ def check(root: Path = ROOT) -> list[str]:
     expected: dict[str, str] = manifest.get("images", {})
     images = sorted(p for p in image_dir.glob("*.png"))
 
+    for rel, reviewed_digest in expected.items():
+        path = root / rel
+        if not path.is_file():
+            failures.append(f"manifest lists missing reviewed image {rel}")
+        elif digest(path) != reviewed_digest:
+            failures.append(f"{rel} changed; review the branding and refresh the manifest")
     for path in images:
         rel = f"screenshots/{path.name}"
         if rel not in expected:
             failures.append(f"{rel} is not in the reviewed screenshot manifest")
-        elif digest(path) != expected[rel]:
-            failures.append(f"{rel} changed; review the branding and refresh the manifest")
-
-    for rel in expected:
-        if not (root / rel).exists():
-            failures.append(f"manifest lists missing screenshot {rel}")
 
     # Captions in AppStream are per-image. Two UI screenshots being
     # byte-identical means one of them shows the wrong page, even if both are
@@ -134,7 +134,8 @@ def main() -> int:
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         return 1
-    print(f"Screenshot branding OK: {len(list((ROOT / 'screenshots').glob('*.png')))} reviewed images")
+    manifest = json.loads((ROOT / "scripts/screenshot-manifest.json").read_text(encoding="utf-8"))
+    print(f"Screenshot branding OK: {len(manifest['images'])} reviewed assets")
     return 0
 
 

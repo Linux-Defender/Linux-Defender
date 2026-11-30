@@ -442,4 +442,6 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 181 | AI/contributor handoff map | Added a canonical handoff table to FINAL-REPORT.md covering features, ledger, parity records, checkers/gates, run/audit commands, reviewed assets and dependency advisories, with a source invariant so the map cannot go stale. |
 
+| 182 | Design and social asset guard | Updated DESIGN.md with the current `*-2026-11d` capture glob, number-stepper/select behavior and shared focus ring; pinned the social-card source PNG, its generated `og-image.png` copy and both SVG sources in the screenshot manifest, and made the branding checker verify every manifest asset. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

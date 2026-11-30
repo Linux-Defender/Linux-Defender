@@ -235,6 +235,15 @@ def main() -> int:
         )
         if "auto-scan skipped:" not in guides:
             failures.append("device-scan skip diagnostics are undocumented")
+    design = read(ROOT / "docs/DESIGN.md")
+    for required in ("2026-11d", "Number stepper", "focus-visible", "social-preview"):
+        if required.lower() not in design.lower():
+            failures.append(f"DESIGN.md lost {required} guidance")
+    manifest = read(ROOT / "scripts/screenshot-manifest.json")
+    for required in ("website/src/assets/social-preview.png", "website/public/og-image.png", "website/src/assets/social-preview.svg"):
+        if required not in manifest:
+            failures.append(f"screenshot manifest lost social asset {required}")
+
     landing = read(ROOT / "website/src/components/InstallTabs.astro")
     for stale in ("Build Linux Defender on CachyOS", "transitional Linux Defender", "signed release packages are still being completed"):
         if stale in landing:

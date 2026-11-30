@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Design and asset accounting (2026-11-30)
+
+- `DESIGN.md` now documents the current screenshot set, themed number/select controls and shared focus ring.
+- Social-card source, generated `og-image.png` and both SVG sources are manifest-pinned; the branding checker verifies every manifest entry, not only `screenshots/*.png`.
+
 ### AI handoff (2026-11-30)
 
 - Added a canonical handoff map in `docs/revival/FINAL-REPORT.md` and a guard so future assistants and contributors can find every feature record, parity decision, checker, reviewed asset and run command without guessing.

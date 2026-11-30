@@ -62,7 +62,8 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   site and packages use `icons/io.github.linuxdefender.linuxdefender.svg`.
 - **Navigation:** active item uses `--accent-soft` background, an inset 3px accent
   rule, and an accent-tinted icon.
-- **Primary button:** accent fill with `--accent-fg` text.
+- **Primary button:** accent fill with `--accent-fg` text; one shared `:focus-visible` ring in `--color-guard-sage` for links, buttons, summaries and non-negative tabindex, with no ring on programmatic-only `-1` targets.
+- **Number stepper:** `.number-stepper` wraps the native labelled number input with pointer-only `−`/`+` helpers; keyboard entry commits on blur/Enter and invalid values are rejected. Selects use a themed chevron and `appearance: none`.
 - **Danger button:** transparent fill, danger outline and text; fills on hover.
 - **Progress:** custom-styled `<progress>` with an accent gradient value on a
   `--group-bg` track.
@@ -92,7 +93,7 @@ icon, favicon, and social card stay in step.
 
 ### UI screenshots
 
-`screenshots/*-2026-11b.png` are 900×700 captures of the **current Linux Defender UI**,
+`screenshots/*-2026-11d.png` are 900×700 captures of the **current Linux Defender UI**,
 not inherited ClamUI material. Regenerate them from `desktop/visual-harness.html`
 served by `bun run --cwd desktop dev`: dispatch a
 `linux-defender-navigate` window event with `{ page, args }`, capture at width
