@@ -432,4 +432,6 @@ This section exists so no request from the whole revival conversation is lost. I
 | 176 | Post-port correctness pass | Mapped the internal restart token to translated text, routed Restart Now through the privileged flush, guarded restart against all active jobs and the exit watchdog race, made config number fields commit only valid blurred values, aligned website focus tokens/search-label handling and verified site with Lighthouse 1.0/1.0/1.0. Added guards for every item. |
 
 
+| 177 | Screenshots pinned to current UI | Repointed all 13 AppStream images to the regenerated `*-2026-11d.png` captures pinned to the reviewed screenshot commit; removed the superseded 11b/11c files and manifest entries. Documented the working verification paths (window-targeted X11 close-dialog test; browser/Lighthouse for the site). |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
