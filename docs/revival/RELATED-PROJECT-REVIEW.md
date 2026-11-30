@@ -329,7 +329,7 @@ GPL/Artistic source was copied:
   rejects them.
 - **Nautilus log hygiene:** the native and Flatpak scripts no longer write
   selected paths, raw arguments, or `PATH` to the cache log, and they report
-  the launcher's exit status via `PIPESTATUS[0]` rather than `tee`'s status.
+  the launcher's exit status via `$?` (the earlier `tee`/`PIPESTATUS[0]` mechanism was removed in a later sweep).
 - **Legacy helper:** the invalid app ID in `scripts/install-nemo-actions.sh`
   was corrected to `io.github.linuxdefender.linuxdefender`.
 
@@ -435,7 +435,7 @@ Open upstream requests were evaluated, not skipped:
 - #398 (dedicated About button): our application menu already exposes About and Quit; an icon-only duplicate would reduce consistency. Deferred.
 - #400 (Restart Now action on language change): a native restart must first flush pending privileged edits; deferred until that contract is tested end-to-end.
 - #401 (chown symlink hardening): already covered by canonicalized local-tool checks in `privileged.rs`.
-- #391-style fuzz targets: optional test-only tooling, not production behavior; no fuzz workspace added here.
+- #391-style fuzz targets: **ported as a test-only harness** in row 178 (`fuzz/` with three targets and in-format seeds). The upstream nightly `fuzz.yml` is deliberately not added: the adapted harness needs a separate nightly/ASan toolchain and crash-artifact gate, and no production behavior depends on it.
 
 No upstream change requires removing a Linux Defender feature.
 
@@ -561,7 +561,7 @@ were reviewed and deliberately deferred with reasons; none is a regression:
 
 - [clamui#392](https://github.com/linx-systems/clamui/pull/392) is a **release-branch bookkeeping merge** (merged 2026-11-28 into `release`, not `master`) whose tree is identical to v0.6.1 / `ce8e20c`. Disposition: no code to port; recorded for completeness.
 
-- [clamui#391](https://github.com/linx-systems/clamui/pull/391) adds `cfg(feature="fuzzing")` harness hooks and a fuzz workspace with no production behavior or reported crashes. Disposition: **no action**.
+- [clamui#391](https://github.com/linx-systems/clamui/pull/391) adds `cfg(feature="fuzzing")` harness hooks and a fuzz workspace with no production behavior or reported crashes. Disposition: **ported locally** as `fuzz/` test-only workspace (row 178); the upstream nightly workflow stays deferred.
 - [clamui#379](https://github.com/linx-systems/clamui/issues/379) (three
   regressions): **dispositioned**. (1) `minimize_to_tray` is a retained
   compatibility key, not the active setting: `start_minimized` is authoritative

@@ -76,7 +76,7 @@ application runtime dependencies.
 ## Validation helpers
 
 - `scripts/deep-audit.sh` — canonical deep audit: regenerated-artifact checks, all gates, parity/signature/image guards, CI status, and agent-fleet brief (`--quick`, `--fleet`).
-- `fuzz/` — optional cargo-fuzz harness (`fuzz_targets/` for scan output, config, freshclam output; seeds under `fuzz/seeds/freshclam_output/database-status.txt` and `fuzz/seeds/scan_output/clamscan-clean.txt`).
+- `fuzz/` — optional cargo-fuzz harness (`fuzz_targets/` for scan output, config, freshclam output; seeds under `fuzz/seeds/freshclam_output/database-status.txt`, `fuzz/seeds/scan_output/clamscan-clean.txt`, `fuzz/seeds/clamav_config/clamd.conf.json`, `fuzz/seeds/freshclam_output/rate-limit.txt`, and `fuzz/seeds/scan_output/clamdscan-found.txt`).
 - `scripts/backup-workspace.sh` — creates a reproducible archive of tracked files at HEAD plus any uncommitted diff, without committing or tagging.
 - `scripts/capture-all.sh` — one entry point combining the native window, all browser/site captures, optional pre-capture gates (`--verify`) and an agent-desktop accessibility snapshot (`--agent`) (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.

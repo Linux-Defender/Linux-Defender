@@ -31,7 +31,10 @@ still needs a human pass. From a running Sway session with `waybar`'s `tray`
 module configured:
 
 ```bash
-sudo pacman -S --needed sway waybar grim   # once, as a user with sudo
+# Arch/CachyOS example; use your distro package manager:
+sudo pacman -S --needed sway waybar grim dbus-send
+sudo apt install sway waybar grim dbus-send      # Debian/Ubuntu
+sudo dnf install sway waybar grim dbus-send      # Fedora
 bash scripts/validate-sway.sh
 ```
 

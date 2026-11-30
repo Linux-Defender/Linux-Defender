@@ -8,11 +8,11 @@ badge:
 
 ## 1. Launch the development build
 
-Linux Defender 0.6.0 is currently a source-build snapshot. There is no published Linux Defender Flatpak, AppImage, DEB, RPM, Snap, or AUR package yet. Follow [the CachyOS build steps](/Linux-Defender/docs/installation/) or [the development guide](/Linux-Defender/docs/contributing/development/); its legacy commands and identifiers are compatibility details, not an installer.
+Linux Defender 0.6.0 is currently a source-build snapshot. There is no published Linux Defender Flatpak, AppImage, DEB, RPM, Snap, or AUR package yet. Follow the [universal source-build steps](/Linux-Defender/docs/installation/#build-and-run-from-source-all-distributions) or [the development guide](/Linux-Defender/docs/contributing/development/); its legacy commands and identifiers are compatibility details, not an installer.
 
 ## 2. Update definitions
 
-Open the **Database** view and check the configured host ClamAV database. FreshClam is the ClamAV updater; on CachyOS, use the system FreshClam service or timer you configured. A manual update is:
+Open the **Database** view and check the configured host ClamAV database. FreshClam is the ClamAV updater; use the FreshClam service or timer provided by your distribution (see [Installation](/Linux-Defender/docs/installation/)). A manual update is:
 
 ```bash
 sudo freshclam

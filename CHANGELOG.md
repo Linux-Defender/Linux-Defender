@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Final reconciliation (2026-11-30)
+
+- Corrected stale ledger evidence, historical pins, fuzz-workflow disposition and the `PIPESTATUS` record; added in-format fuzz seeds for the adapted harness.
+- Fixed remaining Arch-biased and stale identity/verification text in the installation, getting-started and tray guides, with guards against recurrence.
+
 ### Universal install guidance (2026-11-30)
 
 - The landing page now presents one cross-distribution command and links per-distro prerequisites and all six package formats instead of assuming CachyOS/Arch.

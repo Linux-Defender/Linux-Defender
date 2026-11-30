@@ -55,7 +55,7 @@ def main() -> int:
         "flatpak run io.github.linuxdefender.linuxdefender",
         "--filesystem=/path/to/directory", "flatpak-spawn --host",
         "snap install --dangerous --classic", "/snap/bin/linux-defender.scheduled-scan",
-        "gh attestation verify", "sha256sum --ignore-missing -c",
+        "dpkg-sig --verify", "rpm --checksig", "gpgv --keyring",
     ):
         if token == "CachyOS or Arch Linux":
             if token in install.split("---", 2)[1] if install.count("---") >= 2 else token in install:

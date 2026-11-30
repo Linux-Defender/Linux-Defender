@@ -10,7 +10,7 @@ badge:
 
 Linux Defender **0.6.0 is a development snapshot**. It has no signed Linux Defender installer, Flatpak, AppImage, DEB, RPM, Snap, or published AUR package yet. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; use the source checkout or those recipes to test it. An upstream app package is a different product build.
 
-The current source still uses transitional launch, helper, and data identifiers for compatibility. The native source build and the previous Flatpak install use different data locations, but migration from ClamTk's settings, history, schedule, and quarantine is not complete. Keep existing installs and their data backed up while testing this branch.
+Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
 
 ## Which format?
 
@@ -103,6 +103,14 @@ The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV
 File-manager integrations ship in two format-correct variants: native packages use `linux-defender ...` launchers, while Flatpak uses `flatpak run io.github.linuxdefender.linuxdefender ...`. Both sets contain the same eight Nautilus, Nemo, Dolphin, and Thunar actions, checked by `scripts/check-integration-parity.py` on every commit. Dolphin and Konqueror service menus cover all file types and directories, so text files, images, and archives also offer the scan actions. Every action passes all selected paths to the scanner; the exception is the Nautilus VirusTotal script, which submits only the first selected file. VirusTotal folder analysis submits up to 100 files individually.
 
 ## Build and run from source (all distributions)
+
+One command works on every supported desktop after installing the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution:
+
+```bash
+cd "$HOME/Linux-Defender"
+git switch main
+./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs
+```
 
 ### Arch / CachyOS prerequisites
 
@@ -241,10 +249,13 @@ Everything except protected host ClamAV settings works without it. Atomic and
 Flatpak hosts must not use the source installer against `/usr`. After
 installing, click **Save** in Preferences to retry pending changes.
 
-Verify future release assets before use with `sha256sum --ignore-missing -c
-SHA256SUMS` and, for `.deb`/`.rpm`, `gh attestation verify <asset> --repo
-Linux-Defender/Linux-Defender` (GitHub CLI 2.49+). No release assets are
-published yet.
+When future signed assets exist, verify them with the project's checked-in
+public key: `dpkg-sig --verify <app.deb>` and the same for the version-matched
+helper `.deb`; `gpg --verify <helper>.rpm.asc <helper>.rpm` followed by
+`rpm --checksig <helper>.rpm`; and `gpgv --keyring <checked-in-keyring.gpg>
+<AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles use
+their own signature on `flatpak install --from`. No release assets are published
+yet.
 
 ## Safe testing
 

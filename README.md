@@ -37,7 +37,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 
 ## Development status
 
-Linux Defender 0.6.0 is a development snapshot (Rust core, Tauri desktop runtime, React/TypeScript UI). Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the migration is complete. No Linux Defender signed installer packages are published; do not treat this branch as a finished or guaranteed protection product. Automated checks never invoke `pkexec` or submit real data to VirusTotal/urlscan; authorization and external submissions stay human-only.
+Linux Defender 0.6.0 is a development snapshot (Rust core, Tauri desktop runtime, React/TypeScript UI). Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the ClamUI identity/data migration is complete; importing ClamTk preferences, history, schedules, and quarantine remains incomplete (see the FAQ and installation guide). No Linux Defender signed installer packages are published; do not treat this branch as a finished or guaranteed protection product. Automated checks never invoke `pkexec` or submit real data to VirusTotal/urlscan; authorization and external submissions stay human-only.
 
 ## Host ClamAV boundary
 

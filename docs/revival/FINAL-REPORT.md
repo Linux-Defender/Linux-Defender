@@ -1,6 +1,6 @@
 # Final revival and release-readiness report
 
-Date: 2026-11-29. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Product shape
 
@@ -12,7 +12,7 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 - **ClamUI/ClamTk parity**: ClamUI 0.6.1 and later `94af0ab3` behaviors adopted additively — wrapped Preferences tabs with flush behavior, all 12 Linux Defender categories, direct About button, device auto-scan diagnostics, themed number/select controls, focus-ring refinement, and a guarded in-app restart. ClamTk/Lenspect/other GUI projects remain behavior references; no GPL or non-commercial code was copied.
 - **Data integrity and security**: bounded scanner streams and diagnostic vectors, sanitized process text, lossless non-UTF-8 wire paths, symlink-safe migration/export/restore, fail-closed secret purges, dead-tray state publication, root-owned helper checks, and a single guarded exit path.
 - **GUI and a11y**: focus containment without inerting the dialog itself, modal-owned shortcuts, skip-link focus, unique accessible names, keyboard-committed numeric drafts, duplicate-key fixes, and status badges with text.
-- **Site and visuals**: production-preview browser verification with Lighthouse 1.0 accessibility / 1.0 best practices / 1.0 SEO; all screenshots regenerated from the current UI and pinned in AppStream byte-for-byte; guides expanded to cover every package format and distribution, provenance verification, diagnostics, recovery, and CLI filters.
+- **Site and visuals**: production-preview browser verification with Lighthouse 1.0 accessibility / 1.0 best practices / 1.0 SEO; all screenshots regenerated from the current UI and pinned in AppStream byte-for-byte; guides expanded to cover every package format and distribution, provenance verification, diagnostics, recovery, and CLI filters. Universal install guidance (one cross-distribution command, per-distro prerequisites, six formats) was re-verified on the production preview after that change.
 - **Automation**: 100+ read-only review agents across two full fleets, plus focused follow-up fleets; every confirmed finding was fixed or explicitly dispositioned in the parity matrix and ledger. Fail-closed guards wire new invariants into `check-all.sh`, CI, scripts index, gate wiring, doc indexes, and cross-layer contracts.
 
 ## Verification commands

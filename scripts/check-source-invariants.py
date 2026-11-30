@@ -242,10 +242,24 @@ def main() -> int:
     for required in ("any desktop", "All distributions", "Per-distro prerequisites", "six package formats"):
         if required not in landing:
             failures.append(f"landing page lost universal install guidance: {required}")
-    for stale in ("transitional Linux Defender", "while migration is designed"):
-        for rel in ("README.md", "website/src/content/docs/docs/download.md"):
+    for stale in ("transitional Linux Defender", "while migration is designed", "transitional launch, helper, and data identifiers"):
+        for rel in ("README.md", "website/src/content/docs/docs/download.md", "website/src/content/docs/docs/installation.md"):
             if stale in read(ROOT / rel):
                 failures.append(f"{rel} retains stale identity claim: {stale}")
+    getting = read(ROOT / "website/src/content/docs/docs/getting-started.md")
+    for stale in ("the CachyOS build steps", "on CachyOS, use the system FreshClam"):
+        if stale in getting:
+            failures.append(f"getting-started.md retains Arch-only guidance: {stale}")
+    if "universal source-build steps" not in getting:
+        failures.append("getting-started.md lost the universal source-build link")
+    install_text = read(ROOT / "website/src/content/docs/docs/installation.md")
+    if "SHA256SUMS" in install_text or "gh attestation verify" in install_text:
+        failures.append("installation.md documents verification artifacts the release workflow does not produce")
+    report = read(ROOT / "docs/revival/FINAL-REPORT.md")
+    if "Universal install guidance" not in report or "2026-11-30" not in report:
+        failures.append("FINAL-REPORT.md does not record the universal install re-verification")
+    if "ClamUI identity/data migration is complete" not in read(ROOT / "README.md"):
+        failures.append("README.md migration claim is ambiguous about ClamTk import")
 
     docs_root = ROOT / "website/src/content/docs/docs"
     doc_checks = {
@@ -262,7 +276,7 @@ def main() -> int:
             if marker not in text:
                 failures.append(f"{rel} lost documented feature {marker}")
     fuzz_root = ROOT / "fuzz"
-    for rel in ("Cargo.toml", "README.md", "fuzz_targets/scan_output.rs", "fuzz_targets/clamav_config.rs", "fuzz_targets/freshclam_output.rs"):
+    for rel in ("Cargo.toml", "README.md", "fuzz_targets/scan_output.rs", "fuzz_targets/clamav_config.rs", "fuzz_targets/freshclam_output.rs", "seeds/clamav_config/clamd.conf.json", "seeds/freshclam_output/rate-limit.txt", "seeds/scan_output/clamdscan-found.txt"):
         if not (fuzz_root / rel).is_file():
             failures.append(f"fuzz harness lost {rel}")
     core = read(ROOT / "crates/linux-defender-core/Cargo.toml")

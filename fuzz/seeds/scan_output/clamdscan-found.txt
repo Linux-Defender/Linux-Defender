@@ -1,0 +1,2 @@
+/fuzz/eicar.txt: Eicar-Test-Signature FOUND
+ERROR: /fuzz/blocked.txt: Access denied
