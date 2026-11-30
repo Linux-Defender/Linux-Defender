@@ -31,6 +31,12 @@ class DevIntegrationsTest(unittest.TestCase):
         self.assertIn("Exec=$BIN_ESCAPED", self.text)
         self.assertIn("LAUNCHER='$BIN'", self.text)
 
+    def test_dolphin_actions_are_executable_and_icons_resolve(self) -> None:
+        self.assertIn("chmod 755", self.text)
+        self.assertIn("icons/io.github.linuxdefender.linuxdefender.svg", self.text)
+        self.assertIn("Icon=$ICON_ESCAPED", self.text)
+        self.assertIn("\"$dolphin_target\" yes", self.text)
+
     def test_manager_selection_and_removal_are_supported(self) -> None:
         for flag in ("--manager", "dolphin", "--remove"):
             self.assertIn(flag, self.text)

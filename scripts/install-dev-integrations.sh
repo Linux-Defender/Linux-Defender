@@ -69,11 +69,20 @@ dolphin_dir() {
 INSTALLED=()
 
 install_rewritten() {
-    local source="$1" destination="$2" target_dir="$3"
+    local source="$1" destination="$2" target_dir="$3" executable="${4:-no}"
     mkdir -p "$target_dir"
     # Native assets call `linux-defender`, which is not on PATH for a source
-    # run. Point the launcher at the locally built binary instead.
-    sed "s|^Exec=linux-defender|Exec=$BIN_ESCAPED|" "$source" > "$destination"
+    # run. Point the launcher at the locally built binary instead, and use the
+    # checkout icon because the hicolor icon is not installed for source runs.
+    sed -e "s|^Exec=linux-defender|Exec=$BIN_ESCAPED|" \
+        -e "s|^Icon=io.github.linuxdefender.linuxdefender|Icon=$ICON_ESCAPED|" \
+        -e "s|^Icon-Name=io.github.linuxdefender.linuxdefender|Icon-Name=$ICON_ESCAPED|" \
+        "$source" > "$destination"
+    if [ "$executable" = yes ]; then
+        # KDE executes service-menu .desktop files; a non-executable one shows
+        # "You are not authorized to execute this file" in Dolphin.
+        chmod 755 "$destination"
+    fi
     INSTALLED+=("$destination")
     echo "[INFO] Installed: $destination"
 }
@@ -122,13 +131,15 @@ if [ ! -x "$BIN" ]; then
     exit 1
 fi
 BIN_ESCAPED="${BIN// /\\ }"
+ICON="$ROOT/icons/io.github.linuxdefender.linuxdefender.svg"
+ICON_ESCAPED="${ICON// /\\ }"
 
 if wanted dolphin; then
     dolphin_target="$(dolphin_dir)"
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender.service.desktop" \
-        "$dolphin_target/io.github.linuxdefender.linuxdefender.service.desktop" "$dolphin_target"
+        "$dolphin_target/io.github.linuxdefender.linuxdefender.service.desktop" "$dolphin_target" yes
     install_rewritten "$SOURCE/io.github.linuxdefender.linuxdefender-virustotal.desktop" \
-        "$dolphin_target/io.github.linuxdefender.linuxdefender-virustotal.desktop" "$dolphin_target"
+        "$dolphin_target/io.github.linuxdefender.linuxdefender-virustotal.desktop" "$dolphin_target" yes
 fi
 
 if wanted nemo; then
