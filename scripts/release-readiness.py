@@ -11,7 +11,7 @@ readiness check passes.
 Usage:
     python3 scripts/release-readiness.py
     python3 scripts/release-readiness.py --check-ci
-    python3 scripts/release-readiness.py --create-tag 0.6.1
+    python3 scripts/release-readiness.py --create-tag X.Y.Z
 
 The version-agreement source of truth is scripts/check-repo-consistency.py;
 this checker calls it instead of duplicating its rules.

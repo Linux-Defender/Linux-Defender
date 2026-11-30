@@ -13,6 +13,9 @@ def main() -> int:
     readme = README.read_text(encoding="utf-8") if README.exists() else ""
     missing = []
     workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
+    if not workflows:
+        print("Badges FAIL: no workflow files found", file=sys.stderr)
+        return 1
     for path in workflows:
         needle = f"actions/workflows/{path.name}/badge.svg"
         if needle not in readme:

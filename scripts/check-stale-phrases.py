@@ -46,6 +46,8 @@ STALE = {
     "suggested list now fills": "all six feeds are pre-added; Suggested only shows or hides rows",
     "Suggested only populates the draft": "Suggested only shows or hides rows; feeds are pre-added",
 
+    "2 open and 11 closed": "Lenspect is at 0 open issues at the 2026-11-25 recheck",
+    "one open and 24 closed": "Lenspect is at 0 open PRs at the 2026-11-25 recheck",
     "cannot be read, automatic updates": "security-audit sentence grammar regressed",
     "4 existing helper tests": "the full Rust workspace suite now passes",
     "stalled in CLI subprocess tests": "the full Rust workspace suite now passes",

@@ -491,8 +491,8 @@ Tested in a temporary copy: `bun install` succeeds (bun does not enforce peer ra
 - Release artifacts: `release.yml` attaches DEB, RPM, and AppImage builds. Flatpak and Snap are built by their own tag-triggered workflows and by `Build All Packages`, but are not attached to the draft release because there is no Flatpak remote or Snap Store publication yet. This distribution path is stated in the release notes rather than pretending an unpublished bundle is a release asset.
 
 ### Agent-sweep deferrals (2026-11-27)
-- Upstream audit acknowledge/revoke buttons and "essentials only" overview (PRs #338/#323): the Rust core already implements `acknowledgements`, `essential`, and status logic, but the frontend types/UI do not expose them. Deferred pending a dedicated UI design; recorded here so the earlier "covered" claim is no longer overstated.
-- Path-list Move up/Move down UI (PR #345): `moveEntry` exists in `desktop/src/pathList.ts` but is not wired into the editor. Deferred with the reorder UI.
+- Upstream audit acknowledge/revoke buttons and "essentials only" overview (PRs #338/#323): **ported additively** in the 2026-11-29 waves; `desktop/src/pages/Audit.tsx` exposes Acknowledge/Revoke with fingerprinted records and the essentials hero (see the implemented section below).
+- Path-list Move up/Move down UI (PR #345): **ported**; `ConfigPreferences.tsx` wires `moveEntry` with buttons and drag handles.
 - Newline/CR filenames sent over clamd stdin are line-delimited; no NUL-safe transport exists without a protocol change. These are skipped/reported rather than silently mis-scanned where detected, and the limitation is documented.
 
 ## Fine-comb sweep deferrals (2026-11-28, reviewed at `58c6a683`)
@@ -597,7 +597,7 @@ Reviewed at `ca283909` with 50+ read-only agents across every layer. These resid
 - **Crontab UTF-8 rewrite** (`scheduler.rs:435-499`): a lossy round-trip could alter unrelated non-UTF-8 entries. Needs byte-preserving rewrite or an explicit refusal path and a multi-distro crontab test.
 - **Profile storage invalid-shape backup / invalid entry drops** (`profiles.rs:446-477`): valid JSON with a bad shape or one invalid entry is overwritten without backup. Needs a normalization/backup contract like `settings.rs` plus compatibility tests.
 - **Config save validates untouched directives** (`config.rs:727`): a pre-existing invalid value blocks an unrelated save. Needs a split between submitted-key validation and merged-document cross-key invariants.
-- **Legacy migration symlinks and aside-name cap** (`common.rs:170-228`): symlinked entries are followed and only five `.migrated-N` candidates are tried. Needs a preflight rejection of symlinks and an unbounded unique-name loop.
+- **Legacy migration symlinks and aside-name cap**: **resolved** — `common.rs` rejects symlinks on both sides and uses an unbounded aside search (ledger rows 160/170).
 - **Scheduler cancellation during auto-quarantine** (`scheduler.rs:1117-1153`): cancellation is checked after the scan but not inside the per-threat loop. Needs a prompt `Ok(130)` per iteration with rollback-safe state.
 - **Release tag preflight** (`release.yml:19-47`): tag/ref validation still runs in the final job after signed builds. Moving it earlier changes a human-only workflow and is deferred until a release is prepared.
 

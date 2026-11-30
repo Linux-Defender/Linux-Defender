@@ -165,7 +165,8 @@ impl CredentialStore {
     pub fn get(&self, account: Account) -> AppResult<Option<String>> {
         match keyring_get(account) {
             Ok(Some(secret)) => Ok(Some(secret)),
-            Ok(None) | Err(_) => self.fallback_get(account),
+            Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
+            Ok(None) | Err(KeyringFailure::Unavailable) => self.fallback_get(account),
         }
     }
 
@@ -223,7 +224,10 @@ impl CredentialStore {
             Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
             Err(KeyringFailure::Unavailable) if self.plaintext_fallback_allowed()? => {
                 // A returning keyring must not shadow a newer fallback secret.
-                let _ = keyring_delete(account);
+                keyring_delete(account).map_err(|_| {
+                    "could not clear the stale keyring credential before saving the fallback"
+                        .to_owned()
+                })?;
                 self.ctx.update_settings(json!({account.fallback_setting(): secret}))?;
                 Ok(CredentialWrite {
                     backend: CredentialBackend::PlaintextFallback,

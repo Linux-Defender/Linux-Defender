@@ -45,7 +45,7 @@ Progress should distinguish hashing, hash lookup, upload bytes, and remote analy
 
 ## Lenspect issues
 
-The API returned 13 actual issues (excluding PRs that GitHub also exposes through the issues endpoint): 2 open and 11 closed.
+The API returned 13 actual issues (excluding PRs that GitHub also exposes through the issues endpoint): 0 open and 13 closed at the 2026-11-25 recheck (the 2026-11-19 snapshot had 2 open / 11 closed).
 
 The tables below are the earlier 2026-11-19 snapshot; #25, #35 and PR #40 are all closed at the 2026-11-25 recheck.
 
@@ -69,7 +69,7 @@ Closed means Lenspect closed the issue; it does not itself prove Linux Defender 
 
 ## Lenspect pull requests
 
-The API returned 25 PRs: one open and 24 closed. The only open behavior PR is #40. The other PRs are translation contributions; merged translation content is not imported automatically because Linux Defender has its own message catalog and translators should review wording.
+The API returned 25 PRs: 0 open and 25 closed at the 2026-11-25 recheck (#40 was the single open behavior PR in the 2026-11-19 snapshot). The other PRs are translation contributions; merged translation content is not imported automatically because Linux Defender has its own message catalog and translators should review wording.
 
 | PRs | State | Review |
 |---|---|---|

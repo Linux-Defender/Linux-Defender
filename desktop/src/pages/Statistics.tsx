@@ -45,7 +45,9 @@ function scanStatusLabel(status: string): string {
 function TrendChart({ points }: { points: TrendPoint[] }) {
   if (points.length === 0) return <p className="empty-state">{_("No scan activity in this timeframe.")}</p>;
   const maximum = Math.max(1, ...points.map((point) => Math.max(point.scans, point.threats)));
-  return <div className="trend-chart" role="list" aria-label={_("Scan activity trend")}>
+  return <div className="trend-chart">
+    <p className="trend-legend"><span className="legend-swatch scans" />{_("Scans")} <span className="legend-swatch threats" />{_("Threats")}</p>
+    <div role="list" aria-label={_("Scan activity trend")}>
     {points.map((point) => {
       const scans = ngettext("{count} scan", "{count} scans", point.scans, { count: point.scans });
       const threats = ngettext("{count} threat", "{count} threats", point.threats, { count: point.threats });
@@ -57,7 +59,7 @@ function TrendChart({ points }: { points: TrendPoint[] }) {
         <span className="trend-label">{formatDate(point.label)}</span>
       </div>;
     })}
-    <p className="trend-legend"><span className="legend-swatch scans" />{_("Scans")} <span className="legend-swatch threats" />{_("Threats")}</p>
+    </div>
   </div>;
 }
 

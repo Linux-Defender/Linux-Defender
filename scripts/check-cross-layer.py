@@ -116,13 +116,22 @@ def main() -> int:
     cfg = json.loads(CONTRACTS.read_text(encoding="utf-8"))
     layers = cfg["layers"]
     features = cfg["features"]
-    if not layers or len(features) < 10:
+    expected_ids = {
+        "urlhaus", "privileged-helper", "quarantine-rescan", "audit-acknowledgement",
+        "portmaster", "tray-close-behavior", "yara",
+    }
+    ids = {feature.get("id") for feature in features}
+    if not layers or len(features) < 10 or not expected_ids.issubset(ids):
         failures.append(
-            f"cross-layer contracts are too small: {len(layers)} layers, {len(features)} features"
+            f"cross-layer contracts drifted: {len(layers)} layers, {len(features)} features, "
+            f"missing {sorted(expected_ids - ids)}"
         )
     caches: dict[str, str] = {}
     for feature in features:
-        for layer, patterns in feature["layers"].items():
+        declared = feature.get("layers") or {}
+        if len(declared) < 2 or any(not patterns for patterns in declared.values()):
+            failures.append(f"feature '{feature.get('id')}' has empty or single-layer contracts")
+        for layer, patterns in declared.items():
             if layer not in layers:
                 failures.append(f"unknown layer '{layer}' in feature '{feature['id']}'")
                 continue

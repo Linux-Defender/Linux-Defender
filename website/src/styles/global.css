@@ -49,6 +49,15 @@
   @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-all duration-150 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-guard-forest;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-guard-sage);
+  outline-offset: 2px;
+
+}
+
 @layer base {
   :root {
     color-scheme: light dark;

@@ -60,6 +60,41 @@ FORBIDDEN = (
         "a global key can close an unrelated application; use windowclose",
     ),
     (
+        "unquoted eval in a maintenance script",
+        ("scripts",),
+        (".sh",),
+        re.compile(r'eval\s+"\$\('),
+        "eval of tool output executes untrusted text; parse geometry with sed",
+    ),
+    (
+        "global key sent by the close-dialog test",
+        ("scripts/test-close-dialog.sh",),
+        (".sh",),
+        re.compile(r'xdotool\s+key\s+[^\n]*(?:alt\+F4|Escape)'),
+        "a global key can close another application; use windowclose",
+    ),
+    (
+        "auto-opened external page in Scan dialog",
+        ("desktop/src/pages/Scan.tsx",),
+        (".tsx",),
+        re.compile(r'if \(action === "open_website"\) \{[\s\S]{0,300}await\s+openExternal\(VT_UPLOAD_URL\)'),
+        "external navigation must be an explicit user action",
+    ),
+    (
+        "fast-changing progress live region",
+        ("desktop/src/ScanProgressPanel.tsx",),
+        (".tsx",),
+        re.compile(r'aria-live="polite"'),
+        "per-file progress must not be announced continuously",
+    ),
+    (
+        "stale dev command on the website",
+        ("website/src/components/InstallTabs.astro",),
+        (".astro",),
+        re.compile(r'bun run tauri dev'),
+        "the canonical local command is ./scripts/local-run.sh --pull",
+    ),
+    (
         "modal inerting its own container",
         ("desktop/src/Modal.tsx",),
         (".tsx",),
@@ -105,6 +140,10 @@ CSP_FORBIDDEN = (
 )
 
 
+def read(path: Path) -> str:
+    return path.read_text(encoding="utf-8") if path.is_file() else ""
+
+
 def iter_files(roots: tuple[str, ...], suffixes: tuple[str, ...]):
     for root in roots:
         base = ROOT / root
@@ -131,7 +170,7 @@ def main() -> int:
                         f"{path.relative_to(ROOT)}:{number}: {name} — {reason}"
                     )
 
-    csp = CSP_FILE.read_text(encoding="utf-8")
+    csp = read(CSP_FILE)
     for required in CSP_REQUIRED:
         if required not in csp:
             failures.append(
@@ -146,7 +185,7 @@ def main() -> int:
                 "(inline/eval script is never permitted)"
             )
 
-    proof = PROOF_WORKFLOW.read_text(encoding="utf-8")
+    proof = read(PROOF_WORKFLOW)
     for pattern, reason in PROOF_FORBIDDEN:
         if pattern.search(proof):
             failures.append(
@@ -159,20 +198,32 @@ def main() -> int:
                 "(reviewed proof-html v2 configuration)"
             )
 
-    release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+    release = read(ROOT / ".github/workflows/release.yml")
     if "linux-defender-privileged-helper_*_amd64.deb" not in release:
         failures.append("release.yml lost the privileged-helper DEB glob")
 
-    appimage = (ROOT / "appimage/build-appimage.sh").read_text(encoding="utf-8")
+    appimage = read(ROOT / "appimage/build-appimage.sh")
     for required in ("libwebkit2gtk-*.so*", "libgtk-3.so*"):
         if required not in appimage:
             failures.append(f"AppImage verification lost the {required} check")
 
-    claude = (ROOT / ".claude/settings.json").read_text(encoding="utf-8")
+    claude = read(ROOT / ".claude/settings.json")
     if "CLAUDE_PROJECT_DIR" not in claude:
         failures.append("Claude Code Stop hook lost the absolute project path")
 
-    modal = (ROOT / "desktop/src/Modal.tsx").read_text(encoding="utf-8")
+    runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
+    if runtime.count("app.exit(0)") > runtime.count("force_exit(") - 1:
+        failures.append("an exit site in runtime.rs bypasses force_exit and the exiting guard")
+
+    css = read(ROOT / "website/src/styles/global.css")
+    if "a:focus-visible" not in css or "outline-offset" not in css:
+        failures.append("website focus-visible ring was lost")
+
+    config = read(ROOT / "website/astro.config.mjs")
+    if "starlight.css" not in config:
+        failures.append("website no longer loads starlight.css")
+
+    modal = read(ROOT / "desktop/src/Modal.tsx")
     for required in ('sibling.setAttribute("inert", "")', 'element.removeAttribute("inert")'):
         if required not in modal:
             failures.append(
@@ -180,7 +231,7 @@ def main() -> int:
                 "siblings must be inert, never the dialog's own ancestor"
             )
 
-    codeql = CODEQL_WORKFLOW.read_text(encoding="utf-8")
+    codeql = read(CODEQL_WORKFLOW)
     for required in ("languages: actions,javascript-typescript,python,rust", "queries: +security-and-quality"):
         if required not in codeql:
             failures.append(

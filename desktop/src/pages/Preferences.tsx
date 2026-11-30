@@ -85,9 +85,11 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     const onNavigate = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
       const detail = event.detail as { page?: unknown; args?: { section?: unknown } };
-      if (detail?.page === "preferences" && typeof detail.args?.section === "string"
-        && NAVIGATION.some((item) => item.id === detail.args?.section)) {
-        setSelected(detail.args.section as PreferencePage);
+      if (detail?.page === "preferences" && typeof detail.args?.section === "string") {
+        const item = NAVIGATION.find((entry) => entry.id === detail.args?.section);
+        if (!item) return;
+        setSelected(item.id);
+        if (item.config) setConfigSection(item.config);
       }
     };
     window.addEventListener("linux-defender-navigate", onNavigate);

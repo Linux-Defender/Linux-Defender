@@ -142,6 +142,15 @@ impl AppState {
     }
 }
 
+/// All exit paths must set `exiting` before calling `app.exit()`, otherwise
+/// `WindowEvent::CloseRequested` re-intercepts the exit and the window hangs.
+fn force_exit(app: &tauri::AppHandle) {
+    app.state::<AppState>()
+        .exiting
+        .store(true, Ordering::Release);
+    app.exit(0);
+}
+
 pub fn run(arguments: Vec<String>) -> Result<(), String> {
     let trace = StartupTrace::new();
     let targets = parse_startup_targets(
@@ -180,7 +189,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         move |event, data| {
             if let Some(app) = slot.lock().expect("app handle poisoned").as_ref() {
                 if event == "quit" {
-                    app.exit(0);
+                    force_exit(app);
                 } else if event == "toggle-window" {
                     toggle_window(app);
                 } else {
@@ -295,7 +304,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                         "event": "runtime-error",
                         "data": {"component": "close", "message": error}
                     }));
-                    window.app_handle().exit(0);
+                    force_exit(window.app_handle());
                 }
             }
             WindowEvent::Focused(true) => {
@@ -830,8 +839,7 @@ fn queue_close_action(app: &AppHandle, action: CloseAction) {
                 }
             }
             CloseAction::Quit => {
-                state.exiting.store(true, Ordering::Release);
-                handle.exit(0);
+                force_exit(&handle);
             }
             CloseAction::Prompt => {
                 let _ = handle.emit(

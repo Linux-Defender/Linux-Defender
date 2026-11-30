@@ -1347,6 +1347,7 @@ fn threat_details(result: &Value) -> Vec<Value> {
         .into_iter()
         .flatten()
         .chain(std::iter::once(result));
+    let mut seen = std::collections::HashSet::new();
     results
         .flat_map(|item| {
             item.get("threat_details")
@@ -1357,6 +1358,11 @@ fn threat_details(result: &Value) -> Vec<Value> {
         .filter_map(|threat| {
             let path = threat.get("file_path").and_then(Value::as_str)?;
             let threat_name = threat.get("threat_name").and_then(Value::as_str)?;
+            // aggregate_result mirrors top-level threats into per-target
+            // results; count each finding once for auto-quarantine.
+            if !seen.insert((path.to_owned(), threat_name.to_owned())) {
+                return None;
+            }
             Some(json!({ "path": path, "threat_name": threat_name }))
         })
         .collect()

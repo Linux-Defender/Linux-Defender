@@ -895,7 +895,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
 
   const configDirty = Boolean(
     (freshclam && isConfigDraftDirty(freshclam))
-    || (clamd && isConfigDraftDirty(clamd))
+    || (clamd && (isConfigDraftDirty(clamd) || clamd.needsSizeUnitMigration === true))
     || !schedulesEqual(schedule, scheduleBaseline),
   );
   useEffect(() => {

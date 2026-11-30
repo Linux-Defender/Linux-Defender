@@ -51,14 +51,19 @@ def main() -> int:
             data_copy = ROOT / "data" / name
             if not data_copy.is_file() or data_copy.read_bytes() != (NATIVE / name).read_bytes():
                 failures.append(f"data/{name} is out of sync with the native integration set")
-            if "antivirus" in (NATIVE / name).read_text(encoding="utf-8").lower():
+            native_copy = NATIVE / name
+            if native_copy.is_file() and "antivirus" in native_copy.read_text(encoding="utf-8").lower():
                 failures.append(f"{name} still uses the stale antivirus comment")
     for name in ("linux-defender-scan-nautilus.sh", "linux-defender-virustotal-nautilus.sh"):
         for label, path in (("native", NATIVE / name), ("scripts", ROOT / "scripts" / name)):
+            if not path.is_file():
+                failures.append(f"{label} {name} is missing")
+                continue
             content = path.read_text(encoding="utf-8")
             if "command -v clamui" not in content or "LAUNCHER=clamui" not in content:
                 failures.append(f"{label} {name} lost the legacy ClamUI launcher fallback")
-        if (ROOT / "scripts" / name).read_bytes() != (NATIVE / name).read_bytes():
+        script_copy, native_copy = ROOT / "scripts" / name, NATIVE / name
+        if script_copy.is_file() and native_copy.is_file() and script_copy.read_bytes() != native_copy.read_bytes():
             failures.append(f"scripts/{name} is out of sync with the native integration set")
         for label, path in (("native", NATIVE / name),
                             ("scripts", ROOT / "scripts" / name),

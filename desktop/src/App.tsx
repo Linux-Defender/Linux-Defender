@@ -368,6 +368,8 @@ export default function App(): ReactNode {
   }, []);
 
   const requestQuit = useCallback(async (): Promise<void> => {
+    if (closeInFlight.current) return;
+    closeInFlight.current = true;
     setCloseIntent("quit");
     if (scanJobIdRef.current) {
       setScanCloseOpen(true);
@@ -378,6 +380,8 @@ export default function App(): ReactNode {
       await closeApplication("quit");
     } catch (error) {
       notify(error instanceof Error ? error.message : String(error), "error");
+    } finally {
+      closeInFlight.current = false;
     }
   }, [flushPreferencesBeforeClose]);
 
@@ -857,6 +861,7 @@ export default function App(): ReactNode {
       // A modal owns Escape and every shortcut while it is open; global
       // handling could otherwise quit/scan/navigate behind the dialog.
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      if (event.repeat) return;
       if (!event.ctrlKey || event.altKey || event.metaKey) {
         if (event.key === "Escape") {
           if (openMenu) {
@@ -974,7 +979,7 @@ export default function App(): ReactNode {
                 ref={targetMenuButtonRef}
                 aria-haspopup="menu"
                 aria-expanded={openMenu === "targets"}
-                aria-controls="scan-targets-menu"
+                aria-controls={openMenu === "targets" ? "scan-targets-menu" : undefined}
                 onClick={() => openMenu === "targets" ? setOpenMenu(null) : openMenuWithFocus("targets")}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {
@@ -1024,7 +1029,7 @@ export default function App(): ReactNode {
                 title={_("Menu")}
                 aria-haspopup="menu"
                 aria-expanded={openMenu === "application"}
-                aria-controls="application-menu"
+                aria-controls={openMenu === "application" ? "application-menu" : undefined}
                 onClick={() => openMenu === "application" ? setOpenMenu(null) : openMenuWithFocus("application")}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {

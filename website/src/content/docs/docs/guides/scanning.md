@@ -3,10 +3,6 @@ title: Scan files and folders
 description: Select targets, interpret results, and test detection safely.
 ---
 
-## Removable and network storage
-
-Files on FUSE mounts are routed through clamd's `--stream` interface instead of descriptor passing. No configuration is required.
-
 ## Start a scan
 
 In **Scan**, choose **File** or **Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Quick Scan** there to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
@@ -35,7 +31,7 @@ The source build now ships the canonical `linux-defender` command, and the pre-r
 
 Linux Defender displays clean, infected, error, or cancelled results with a file path and ClamAV detection name. A cancelled scan keeps the partial result collected before cancellation. Severity badges are guidance derived from detection names, not proof of actual malware behavior. Treat critical/high detections urgently; for uncertain, low, or heuristic detections, quarantine first and investigate.
 
-**Quarantine** copies the file to owner-only storage, hashes it with SHA-256, and verifies that hash when restoring. It is safer than deleting immediately. See [quarantine](/Linux-Defender/docs/guides/quarantine/).
+**Quarantine** moves the file to owner-only storage, hashes it with SHA-256, and verifies that hash when restoring. It is safer than deleting immediately. See [quarantine](/Linux-Defender/docs/guides/quarantine/).
 
 Open **Fullscreen** for an expanded result view. In the **Scan details** dialog, choose **Copy or Export** to place the displayed details on the clipboard.
 

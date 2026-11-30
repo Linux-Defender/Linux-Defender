@@ -177,15 +177,9 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
         ? settingsResult.value.virustotal_remember_no_key_action
         : "none";
       if (action === "open_website") {
+        // Never navigate on mount: the external visit must be an explicit
+        // user action, even when a previous choice was remembered.
         missingKeyHandled.current = true;
-        try {
-          await openExternal(VT_UPLOAD_URL);
-          if (!active) return;
-          notify(_("Opened the VirusTotal upload page in your browser"), "info");
-          onCloseRef.current();
-        } catch (reason) {
-          setError(String(reason));
-        }
       } else if (action === "prompt") {
         missingKeyHandled.current = true;
         notify(_("Configure a VirusTotal API key in Preferences before starting this scan."), "error");

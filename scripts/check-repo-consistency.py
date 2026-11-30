@@ -128,11 +128,12 @@ def main() -> int:
     # Every workflow must be discoverable by filename or by its `name:` value.
     for p in sorted((ROOT / ".github/workflows").glob("*.yml")):
         rel = p.relative_to(ROOT).as_posix()
+        external = "\n".join(text for path, text in texts.items() if path != rel)
         name_match = re.search(r"^name:\s*(.+)$", p.read_text(encoding="utf-8"), re.M)
         names = {p.name}
         if name_match:
             names.add(name_match.group(1).strip().strip("\"'"))
-        if not any(n in corpus for n in names):
+        if not any(n in external for n in names):
             failures.append(f"workflow not referenced in docs or tooling: {rel}")
 
     # Every maintenance script must be referenced by a doc, workflow, or manifest.

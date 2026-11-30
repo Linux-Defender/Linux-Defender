@@ -466,7 +466,15 @@ fn error_message(
     if lower.contains("cloudfront") || lower.contains("cloudflare") {
         return "Update blocked by CDN. This may be due to rate limiting. Please wait and try again later.".to_owned();
     }
-    if lower.contains("mirror") && (lower.contains("down") || lower.contains("unavailable")) {
+    if [
+        "mirror is down",
+        "mirror down",
+        "mirror unavailable",
+        "mirror is unavailable",
+    ]
+    .iter()
+    .any(|needle| lower.contains(needle))
+    {
         return "ClamAV mirror is currently unavailable. Please try again later.".to_owned();
     }
     if ["certificate", "ssl error", "tls error", "verify failed"]
@@ -481,7 +489,15 @@ fn error_message(
     if lower.contains("not authorized") || lower.contains("authorization") {
         return "Authorization failed. Please try again and enter your password.".to_owned();
     }
-    if lower.contains("locked") || lower.contains("lock") {
+    if [
+        "database is locked",
+        "cannot lock",
+        "already locked",
+        "lock file",
+    ]
+    .iter()
+    .any(|needle| lower.contains(needle))
+    {
         return "Database is locked. Another freshclam instance may be running.".to_owned();
     }
     if lower.contains("permission denied") {
@@ -1267,6 +1283,24 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn concrete_causes_outweight_mirror_and_blocked_phrases() {
+        let timeout = super::interpret_result(
+            String::new(),
+            "Downloading daily.cvd from mirror\nERROR: Connection timed out".into(),
+            2,
+        );
+        assert!(timeout
+            .error_message
+            .unwrap_or_default()
+            .contains("timed out"));
+        let blocked = super::interpret_result(String::new(), "Update blocked by proxy".into(), 2);
+        assert!(!blocked
+            .error_message
+            .unwrap_or_default()
+            .contains("Database is locked"));
+    }
+
     use super::{
         database_in, parse_output, pipe_output, redact_result, run_update_command,
         use_service_for_update, UpdateOutputBuffer, UpdateResult, UpdateStatus,

@@ -186,6 +186,9 @@ fn merge_legacy_entries(legacy: &Path, current: &Path) -> AppResult<()> {
                         target.display()
                     ));
                 }
+                // The current tree wins: a file at this path outranks a
+                // legacy directory, so skip the legacy subtree entirely.
+                Ok(metadata) if !metadata.is_dir() => continue,
                 Ok(_) => {}
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
                     fs::create_dir_all(&target).map_err(|error| {
@@ -854,6 +857,26 @@ mod tests {
                 "host command still passes {variable}"
             );
         }
+    }
+
+    #[test]
+    fn legacy_directory_yields_to_a_current_file() {
+        let temporary = tempfile::tempdir().expect("temp dir");
+        let legacy = temporary.path().join("clamui");
+        let current = temporary.path().join("linux-defender");
+        fs::create_dir_all(legacy.join("nested")).expect("legacy dir");
+        fs::write(legacy.join("nested/payload"), b"old").expect("legacy payload");
+        fs::create_dir_all(&current).expect("current dir");
+        fs::write(current.join("nested"), b"new").expect("current file");
+        migrate_legacy_directory(&legacy, &current).expect("migration succeeds");
+        assert_eq!(
+            fs::read(current.join("nested")).expect("current wins"),
+            b"new"
+        );
+        assert!(temporary
+            .path()
+            .join("clamui.migrated/nested/payload")
+            .is_file());
     }
 
     #[test]

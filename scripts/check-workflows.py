@@ -87,6 +87,18 @@ def main() -> int:
     if "fail_on_unmatched_files: true" not in release:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
 
+    # Drift reporters must fail the run after opening the issue, and container
+    # images must be digest-pinned like the `uses:` actions.
+    for name in ("upstream-freshness.yml", "packaging-sync.yml"):
+        text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+        if "Fail on unresolved" not in text or "exit 1" not in text:
+            failures.append(f"{name}: drift reporter does not fail the run after opening an issue")
+    flatpak = (ROOT / ".github/workflows/build-flatpak.yml").read_text(encoding="utf-8")
+    for line in flatpak.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("image:") and "@sha256:" not in stripped:
+            failures.append("build-flatpak.yml: container image is not digest-pinned")
+
     if failures:
         print("Workflow failures:", file=sys.stderr)
         for f in failures:

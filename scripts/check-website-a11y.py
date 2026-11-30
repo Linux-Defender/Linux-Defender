@@ -69,8 +69,12 @@ def check(root: Path = ROOT) -> list[str]:
             if marker not in text:
                 failures.append(f"light-header hover rule lost ({marker})")
 
-    if base.exists() and "syncSearchLabel" in base.read_text(encoding="utf-8"):
-        failures.append("Base.astro duplicates the Starlight search-label script")
+    if base.exists():
+        base_text = base.read_text(encoding="utf-8")
+        if "global.css" not in base_text:
+            failures.append("landing page no longer loads global.css")
+        if "syncSearchLabel" in base_text:
+            failures.append("Base.astro duplicates the Starlight search-label script")
 
     return failures
 

@@ -31,7 +31,13 @@ WINDOW="$(xdotool search --name '^Linux Defender$' 2>/dev/null | tail -1)"
 # Recomputed before every action: a minimize/remap can move the window, and
 # stale coordinates would click the wrong button.
 coords() {
-    eval "$(xdotool getwindowgeometry --shell "$WINDOW")"
+    local geometry
+    geometry="$(xdotool getwindowgeometry --shell "$WINDOW" 2>/dev/null)" || skip "window geometry unavailable"
+    X="$(printf '%s\n' "$geometry" | sed -n 's/^X=//p' | head -1)"
+    Y="$(printf '%s\n' "$geometry" | sed -n 's/^Y=//p' | head -1)"
+    WIDTH="$(printf '%s\n' "$geometry" | sed -n 's/^WIDTH=//p' | head -1)"
+    HEIGHT="$(printf '%s\n' "$geometry" | sed -n 's/^HEIGHT=//p' | head -1)"
+    [ -n "$X" ] && [ -n "$Y" ] && [ -n "$WIDTH" ] && [ -n "$HEIGHT" ] || skip "window geometry unavailable"
     BX_CANCEL=$((X + WIDTH * 551 / 900))
     BX_MINIMIZE=$((X + WIDTH * 654 / 900))
     BX_QUIT=$((X + WIDTH * 750 / 900))

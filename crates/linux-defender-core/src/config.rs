@@ -1004,23 +1004,30 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
     };
     if minimum.is_some() || maximum.is_some() {
         match value.parse::<i64>() {
-            Ok(number) if minimum.is_some_and(|minimum| number < minimum) => {
-                return Some(
-                    crate::i18n::translate(ctx, "{key}: value {value} is below minimum {minimum}")
+            Ok(number) => {
+                if let Some(minimum) = minimum.filter(|&minimum| number < minimum) {
+                    return Some(
+                        crate::i18n::translate(
+                            ctx,
+                            "{key}: value {value} is below minimum {minimum}",
+                        )
                         .replace("{key}", key)
                         .replace("{value}", &number.to_string())
-                        .replace("{minimum}", &minimum.unwrap().to_string()),
-                );
-            }
-            Ok(number) if maximum.is_some_and(|maximum| number > maximum) => {
-                return Some(
-                    crate::i18n::translate(ctx, "{key}: value {value} exceeds maximum {maximum}")
+                        .replace("{minimum}", &minimum.to_string()),
+                    );
+                }
+                if let Some(maximum) = maximum.filter(|&maximum| number > maximum) {
+                    return Some(
+                        crate::i18n::translate(
+                            ctx,
+                            "{key}: value {value} exceeds maximum {maximum}",
+                        )
                         .replace("{key}", key)
                         .replace("{value}", &number.to_string())
-                        .replace("{maximum}", &maximum.unwrap().to_string()),
-                );
+                        .replace("{maximum}", &maximum.to_string()),
+                    );
+                }
             }
-            Ok(_) => {}
             Err(_) => {
                 return Some(
                     crate::i18n::translate(ctx, "{key}: not a valid integer: {value}")

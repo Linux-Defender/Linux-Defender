@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-29 13:35-0500\n"
+"POT-Creation-Date: 2026-11-29 19:21-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1019,7 +1019,7 @@ msgstr ""
 "隔离失败："
 
 #: crates/linux-defender-core/src/cli.rs:914
-#: crates/linux-defender-core/src/logs.rs:1464
+#: crates/linux-defender-core/src/logs.rs:1470
 msgid "Threats Detected"
 msgstr "检测到威胁"
 
@@ -1066,7 +1066,7 @@ msgid "No quarantined files."
 msgstr "没有已隔离的文件。"
 
 #: crates/linux-defender-core/src/cli.rs:1007
-#: crates/linux-defender-core/src/logs.rs:1147
+#: crates/linux-defender-core/src/logs.rs:1153
 msgid "ID"
 msgstr "ID"
 
@@ -1383,17 +1383,17 @@ msgid "No scan history found."
 msgstr "未找到扫描历史记录。"
 
 #: crates/linux-defender-core/src/cli.rs:1921
-#: crates/linux-defender-core/src/logs.rs:1157
+#: crates/linux-defender-core/src/logs.rs:1163
 msgid "Type"
 msgstr "类型"
 
 #: crates/linux-defender-core/src/cli.rs:1922
-#: crates/linux-defender-core/src/logs.rs:1162
+#: crates/linux-defender-core/src/logs.rs:1168
 msgid "Status"
 msgstr "状态"
 
 #: crates/linux-defender-core/src/cli.rs:1923
-#: crates/linux-defender-core/src/logs.rs:1181
+#: crates/linux-defender-core/src/logs.rs:1187
 msgid "Summary"
 msgstr "摘要"
 
@@ -1490,37 +1490,37 @@ msgstr "{key}: value contains a control character"
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}：无效的布尔值：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1009
+#: crates/linux-defender-core/src/config.rs:1010
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}：值 {value} 小于最小值 {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1017
+#: crates/linux-defender-core/src/config.rs:1021
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}：值 {value} 超过最大值 {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1026
+#: crates/linux-defender-core/src/config.rs:1033
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}：无效的整数：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1035
+#: crates/linux-defender-core/src/config.rs:1042
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}：大小值必须以数字开头：{value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1052
+#: crates/linux-defender-core/src/config.rs:1059
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1072
+#: crates/linux-defender-core/src/config.rs:1079
 msgid "{key}: string value cannot be empty"
 msgstr "{key}：字符串值不能为空"
 
-#: crates/linux-defender-core/src/config.rs:1083
+#: crates/linux-defender-core/src/config.rs:1090
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}：URL 必须以 http(s)://、ftp(s):// 或 file:// 开头"
 
 #. Translators: The em dash separates the fallback state from its security warning.
-#: crates/linux-defender-core/src/credentials.rs:230
+#: crates/linux-defender-core/src/credentials.rs:234
 msgid "Stored in settings file (keyring unavailable — less secure)"
 msgstr "存储在设置文件中（密钥环不可用 — 安全性较低）"
 
@@ -1575,72 +1575,72 @@ msgid ""
 "distribution."
 msgstr "未安装 {binary}。请为您使用的发行版安装所需的 ClamAV 软件包。"
 
-#: crates/linux-defender-core/src/logs.rs:1140
+#: crates/linux-defender-core/src/logs.rs:1146
 msgid "SCAN LOG"
 msgstr "扫描日志"
 
-#: crates/linux-defender-core/src/logs.rs:1142
+#: crates/linux-defender-core/src/logs.rs:1148
 msgid "UPDATE LOG"
 msgstr "更新日志"
 
-#: crates/linux-defender-core/src/logs.rs:1152
+#: crates/linux-defender-core/src/logs.rs:1158
 msgid "Timestamp"
 msgstr "时间戳"
 
-#: crates/linux-defender-core/src/logs.rs:1167
+#: crates/linux-defender-core/src/logs.rs:1173
 msgid "Duration"
 msgstr "耗时"
 
-#: crates/linux-defender-core/src/logs.rs:1175
+#: crates/linux-defender-core/src/logs.rs:1181
 msgid "Full Output"
 msgstr "完整输出"
 
-#: crates/linux-defender-core/src/logs.rs:1206
+#: crates/linux-defender-core/src/logs.rs:1212
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} 秒"
 
-#: crates/linux-defender-core/src/logs.rs:1215
+#: crates/linux-defender-core/src/logs.rs:1221
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1227
+#: crates/linux-defender-core/src/logs.rs:1233
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1451
+#: crates/linux-defender-core/src/logs.rs:1457
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "扫描完成"
 
-#: crates/linux-defender-core/src/logs.rs:1454
+#: crates/linux-defender-core/src/logs.rs:1460
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "发现 {count} 个威胁{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1469
+#: crates/linux-defender-core/src/logs.rs:1475
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "扫描已取消"
 
-#: crates/linux-defender-core/src/logs.rs:1472
+#: crates/linux-defender-core/src/logs.rs:1478
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "扫描出错"
 
-#: crates/linux-defender-core/src/logs.rs:1483
+#: crates/linux-defender-core/src/logs.rs:1489
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "已扫描：{count} 个文件"
 
-#: crates/linux-defender-core/src/logs.rs:1490
+#: crates/linux-defender-core/src/logs.rs:1496
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} 个目录"
 
-#: crates/linux-defender-core/src/logs.rs:1501
+#: crates/linux-defender-core/src/logs.rs:1507
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "发现威胁：{count} 个"
@@ -2220,12 +2220,12 @@ msgid "Update failed with an unknown error. Check the logs for details."
 msgstr "更新失败，出现未知错误。详情请查看日志。"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:622
+#: crates/linux-defender-core/src/updater.rs:638
 msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "已向 freshclam 服务（PID {pid}）发送更新信号"
 
 #. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:945
+#: crates/linux-defender-core/src/updater.rs:961
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
@@ -2233,34 +2233,34 @@ msgstr ""
 "另一个 freshclam 实例正在运行（PID {pid}）。请先停止它：sudo systemctl stop "
 "clamav-freshclam"
 
-#: crates/linux-defender-core/src/updater.rs:975
+#: crates/linux-defender-core/src/updater.rs:991
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1114
+#: crates/linux-defender-core/src/updater.rs:1130
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "数据库更新已完成 — 已更新 {count} 个数据库"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1124
+#: crates/linux-defender-core/src/updater.rs:1140
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1191
+#: crates/linux-defender-core/src/updater.rs:1207
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1229
+#: crates/linux-defender-core/src/updater.rs:1245
 msgid "Could not determine freshclam PID"
 msgstr "无法确定 freshclam 的 PID"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1239
+#: crates/linux-defender-core/src/updater.rs:1255
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2504,43 +2504,43 @@ msgstr "正在扫描设备"
 msgid "Device Scan Complete"
 msgstr "设备扫描完成"
 
-#: desktop/src-tauri/src/runtime.rs:211
+#: desktop/src-tauri/src/runtime.rs:220
 msgid "Quick Scan"
 msgstr "快速扫描"
 
-#: desktop/src-tauri/src/runtime.rs:212
+#: desktop/src-tauri/src/runtime.rs:221
 msgid "Full Scan"
 msgstr "全盘扫描"
 
-#: desktop/src-tauri/src/runtime.rs:213
+#: desktop/src-tauri/src/runtime.rs:222
 msgid "Home Folder"
 msgstr "主文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:214
+#: desktop/src-tauri/src/runtime.rs:223
 msgid "Update Database"
 msgstr "更新数据库"
 
-#: desktop/src-tauri/src/runtime.rs:215
+#: desktop/src-tauri/src/runtime.rs:224
 msgid "Scan Profile"
 msgstr "扫描配置方案"
 
-#: desktop/src-tauri/src/runtime.rs:216
+#: desktop/src-tauri/src/runtime.rs:225
 msgid "Quit"
 msgstr "退出"
 
-#: desktop/src-tauri/src/runtime.rs:557
+#: desktop/src-tauri/src/runtime.rs:566
 msgid "Add Folders"
 msgstr "添加文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:559
+#: desktop/src-tauri/src/runtime.rs:568
 msgid "Add Files"
 msgstr "添加文件"
 
-#: desktop/src-tauri/src/runtime.rs:640
+#: desktop/src-tauri/src/runtime.rs:649
 msgid "Export"
 msgstr "导出"
 
-#: desktop/src-tauri/src/runtime.rs:880
+#: desktop/src-tauri/src/runtime.rs:884
 msgid "Open"
 msgstr "打开"
 
@@ -2548,8 +2548,8 @@ msgstr "打开"
 msgid "Overview"
 msgstr "概览"
 
-#: desktop/src/App.tsx:120 desktop/src/pages/Scan.tsx:744
-#: desktop/src/pages/Scan.tsx:746
+#: desktop/src/App.tsx:120 desktop/src/pages/Scan.tsx:738
+#: desktop/src/pages/Scan.tsx:740
 msgid "Scan"
 msgstr "扫描"
 
@@ -2567,7 +2567,7 @@ msgid "Components"
 msgstr "组件"
 
 #: desktop/src/App.tsx:130 desktop/src/pages/Overview.tsx:176
-#: desktop/src/pages/Statistics.tsx:136
+#: desktop/src/pages/Statistics.tsx:138
 msgid "Statistics"
 msgstr "统计信息"
 
@@ -2579,8 +2579,8 @@ msgstr "审计"
 msgid "Network"
 msgstr "网络"
 
-#: desktop/src/App.tsx:136 desktop/src/App.tsx:959 desktop/src/App.tsx:1053
-#: desktop/src/pages/Preferences.tsx:181
+#: desktop/src/App.tsx:136 desktop/src/App.tsx:964 desktop/src/App.tsx:1058
+#: desktop/src/pages/Preferences.tsx:183
 msgid "Preferences"
 msgstr "首选项"
 
@@ -2598,151 +2598,151 @@ msgid "Could not open link"
 msgstr "无法打开链接"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:431 desktop/src/App.tsx:446 desktop/src/App.tsx:464
-#: desktop/src/pages/Scan.tsx:523
+#: desktop/src/App.tsx:435 desktop/src/App.tsx:450 desktop/src/App.tsx:468
+#: desktop/src/pages/Scan.tsx:517
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "正在扫描——请等待扫描完成后再更改扫描目标"
 
-#: desktop/src/App.tsx:510
+#: desktop/src/App.tsx:514
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "安装特权辅助程序时返回了无效状态。"
 
-#: desktop/src/App.tsx:517
+#: desktop/src/App.tsx:521
 msgid "The privileged helper was installed successfully."
 msgstr "特权辅助程序已成功安装。"
 
-#: desktop/src/App.tsx:519
+#: desktop/src/App.tsx:523
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr "特权辅助程序仍不可用。请重试或手动安装。"
 
-#: desktop/src/App.tsx:832
+#: desktop/src/App.tsx:836
 msgid "The privileged-helper status returned an invalid response."
 msgstr "查询特权辅助程序状态时返回了无效响应。"
 
-#: desktop/src/App.tsx:950
+#: desktop/src/App.tsx:955
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:957
+#: desktop/src/App.tsx:962
 msgid "Back"
 msgstr "返回"
 
-#: desktop/src/App.tsx:965 desktop/src/pages/ConfigPreferences.tsx:1072
-#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:269
+#: desktop/src/App.tsx:970 desktop/src/pages/ConfigPreferences.tsx:1072
+#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:263
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: desktop/src/App.tsx:965 desktop/src/pages/Preferences.tsx:32
+#: desktop/src/App.tsx:970 desktop/src/pages/Preferences.tsx:32
 msgid "Save"
 msgstr "保存"
 
-#: desktop/src/App.tsx:988
+#: desktop/src/App.tsx:993
 msgid "Scan File or Folder"
 msgstr "扫描文件或文件夹"
 
-#: desktop/src/App.tsx:995
+#: desktop/src/App.tsx:1000
 msgid "Choose scan targets"
 msgstr "选择扫描目标"
 
-#: desktop/src/App.tsx:1005
+#: desktop/src/App.tsx:1010
 msgid "Scan Files"
 msgstr "扫描文件"
 
-#: desktop/src/App.tsx:1009
+#: desktop/src/App.tsx:1014
 msgid "Scan Folders"
 msgstr "扫描文件夹"
 
-#: desktop/src/App.tsx:1016
+#: desktop/src/App.tsx:1021
 msgid "Scan System (Quick Scan)"
 msgstr "扫描系统（快速扫描）"
 
-#: desktop/src/App.tsx:1023 desktop/src/App.tsx:1024
+#: desktop/src/App.tsx:1028 desktop/src/App.tsx:1029
 msgid "Menu"
 msgstr "菜单"
 
-#: desktop/src/App.tsx:1043
+#: desktop/src/App.tsx:1048
 msgid "Application menu"
 msgstr "应用程序菜单"
 
-#: desktop/src/App.tsx:1056
+#: desktop/src/App.tsx:1061
 msgid "About"
 msgstr "关于"
 
-#: desktop/src/App.tsx:1068
+#: desktop/src/App.tsx:1073
 msgid "Main navigation"
 msgstr "主导航"
 
-#: desktop/src/App.tsx:1069
+#: desktop/src/App.tsx:1074
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1073
+#: desktop/src/App.tsx:1078
 msgid "Views"
 msgstr "视图"
 
-#: desktop/src/App.tsx:1090
+#: desktop/src/App.tsx:1095
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1107 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1112 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1132
+#: desktop/src/App.tsx:1137
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1133
+#: desktop/src/App.tsx:1138
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1135
+#: desktop/src/App.tsx:1140
 msgid "Version"
 msgstr "版本"
 
-#: desktop/src/App.tsx:1136 desktop/src/pages/SettingsPreferences.tsx:292
+#: desktop/src/App.tsx:1141 desktop/src/pages/SettingsPreferences.tsx:292
 #: desktop/src/pages/SettingsPreferences.tsx:293
 msgid "Language"
 msgstr "语言"
 
-#: desktop/src/App.tsx:1137
+#: desktop/src/App.tsx:1142
 msgid "License"
 msgstr "许可证"
 
-#: desktop/src/App.tsx:1140
+#: desktop/src/App.tsx:1145
 msgid "Project website"
 msgstr "项目网站"
 
-#: desktop/src/App.tsx:1141 desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/App.tsx:1146 desktop/src/pages/ConfigPreferences.tsx:985
 msgid "Documentation"
 msgstr "文档"
 
-#: desktop/src/App.tsx:1142
+#: desktop/src/App.tsx:1147
 msgid "Issue tracker"
 msgstr "问题跟踪器"
 
-#: desktop/src/App.tsx:1144
+#: desktop/src/App.tsx:1149
 msgid "Could not load contributor credits: {error}"
 msgstr "无法加载贡献者鸣谢：{error}"
 
-#: desktop/src/App.tsx:1149
+#: desktop/src/App.tsx:1154
 msgid "Contributors"
 msgstr "贡献者"
 
-#: desktop/src/App.tsx:1158
+#: desktop/src/App.tsx:1163
 msgid "Translator credits"
 msgstr "翻译者鸣谢"
 
-#: desktop/src/App.tsx:1161
+#: desktop/src/App.tsx:1166
 msgid "Loading contributor credits…"
 msgstr "正在加载贡献者鸣谢…"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1168
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1164
+#: desktop/src/App.tsx:1169
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2750,56 +2750,56 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1165 desktop/src/pages/Scan.tsx:270
+#: desktop/src/App.tsx:1170 desktop/src/pages/Scan.tsx:264
 msgid "Remember my choice"
 msgstr "记住我的选择"
 
-#: desktop/src/App.tsx:1166 desktop/src/App.tsx:1170
+#: desktop/src/App.tsx:1171 desktop/src/App.tsx:1175
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1097
 #: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:381
 #: desktop/src/pages/Logs.tsx:429 desktop/src/pages/Network.tsx:441
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
-#: desktop/src/pages/Scan.tsx:806 desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/Scan.tsx:800 desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 #: desktop/src/pages/SettingsPreferences.tsx:570
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "取消"
 
-#: desktop/src/App.tsx:1166 desktop/src/pages/SettingsPreferences.tsx:144
+#: desktop/src/App.tsx:1171 desktop/src/pages/SettingsPreferences.tsx:144
 msgid "Minimize to tray"
 msgstr "最小化到系统托盘"
 
-#: desktop/src/App.tsx:1168
+#: desktop/src/App.tsx:1173
 msgid "Scan in Progress"
 msgstr "正在扫描"
 
-#: desktop/src/App.tsx:1169
+#: desktop/src/App.tsx:1174
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "扫描仍在进行。取消扫描可能会导致结果不完整。"
 
-#: desktop/src/App.tsx:1170
+#: desktop/src/App.tsx:1175
 msgid "Keep Scanning"
 msgstr "继续扫描"
 
-#: desktop/src/App.tsx:1170
+#: desktop/src/App.tsx:1175
 msgid "Cancel Scan and Close"
 msgstr "取消扫描并关闭"
 
-#: desktop/src/App.tsx:1170 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1175 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:114
-#: desktop/src/pages/Scan.tsx:363 desktop/src/pages/Scan.tsx:369
-#: desktop/src/pages/Scan.tsx:381 desktop/src/pages/SettingsPreferences.tsx:336
+#: desktop/src/pages/Scan.tsx:357 desktop/src/pages/Scan.tsx:363
+#: desktop/src/pages/Scan.tsx:375 desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Close"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1172
+#: desktop/src/App.tsx:1177
 msgid "Install Privileged Helper"
 msgstr "安装特权辅助程序"
 
-#: desktop/src/App.tsx:1173
+#: desktop/src/App.tsx:1178
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2807,12 +2807,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1175 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1180 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "安装该辅助程序需要管理员授权。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1176
+#: desktop/src/App.tsx:1181
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2820,27 +2820,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1181 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1186 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "正在安装特权辅助程序…"
 
-#: desktop/src/App.tsx:1183
+#: desktop/src/App.tsx:1188
 msgid "Not now"
 msgstr "暂不"
 
-#: desktop/src/App.tsx:1183 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1188 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "正在安装…"
 
-#: desktop/src/App.tsx:1183 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1188 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "重试"
 
-#: desktop/src/App.tsx:1183 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1188 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "安装辅助程序"
 
-#: desktop/src/App.tsx:1183
+#: desktop/src/App.tsx:1188
 msgid "Open Preferences"
 msgstr "打开首选项"
 
@@ -2996,7 +2996,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "目标 {index}/{count}：{path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Results.tsx:140
-#: desktop/src/pages/Scan.tsx:735
+#: desktop/src/pages/Scan.tsx:729
 msgid "Scan target"
 msgstr "扫描目标"
 
@@ -3017,13 +3017,13 @@ msgstr "正在等待扫描数据…"
 msgid "Scan progress"
 msgstr "扫描进度"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:804
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:798
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "已扫描 {count} 个文件"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:804
-#: desktop/src/pages/Statistics.tsx:51
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Statistics.tsx:53
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} 个威胁"
@@ -3379,7 +3379,7 @@ msgstr "无法复制命令：{error}"
 
 #: desktop/src/pages/Audit.tsx:488 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:430
-#: desktop/src/pages/Scan.tsx:804 desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:798 desktop/src/pages/Scan.tsx:803
 #: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Copy"
 msgstr "复制"
@@ -3509,7 +3509,7 @@ msgid "Checking…"
 msgstr "正在检查…"
 
 #: desktop/src/pages/Components.tsx:208 desktop/src/pages/Database.tsx:287
-#: desktop/src/pages/Scan.tsx:747
+#: desktop/src/pages/Scan.tsx:741
 msgid "Refresh status"
 msgstr "刷新状态"
 
@@ -3677,7 +3677,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:320
 #: desktop/src/pages/ConfigPreferences.tsx:382
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
-#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:789
+#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:783
 #: desktop/src/pages/SettingsPreferences.tsx:333
 msgid "Remove"
 msgstr "移除"
@@ -4178,7 +4178,7 @@ msgid "Used for monthly scans."
 msgstr "用于每月扫描。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1054
-#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:782
 msgid "Scan Targets"
 msgstr "扫描目标"
 
@@ -4694,7 +4694,7 @@ msgstr "以往的扫描和更新操作"
 #: desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 #: desktop/src/pages/SettingsPreferences.tsx:563
-#: desktop/src/pages/Statistics.tsx:137
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "刷新"
 
@@ -4708,7 +4708,7 @@ msgid "Export JSON"
 msgstr "导出 JSON"
 
 #: desktop/src/pages/Logs.tsx:387 desktop/src/pages/Logs.tsx:429
-#: desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Scan.tsx:782
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -4742,7 +4742,7 @@ msgid "Export Text"
 msgstr "导出文本"
 
 #: desktop/src/pages/Logs.tsx:409 desktop/src/pages/Logs.tsx:419
-#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:804
+#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:798
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -4973,48 +4973,48 @@ msgstr "正在打开…"
 msgid "Partial"
 msgstr "Partial"
 
-#: desktop/src/pages/Overview.tsx:92 desktop/src/pages/Statistics.tsx:90
+#: desktop/src/pages/Overview.tsx:92 desktop/src/pages/Statistics.tsx:92
 msgid "Linux Defender received invalid statistics data."
 msgstr "Linux Defender received invalid statistics data."
 
-#: desktop/src/pages/Overview.tsx:113 desktop/src/pages/Statistics.tsx:118
+#: desktop/src/pages/Overview.tsx:113 desktop/src/pages/Statistics.tsx:120
 msgid "Statistics updates are unavailable: {error}"
 msgstr "无法更新统计数据：{error}"
 
 #: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:155
-#: desktop/src/pages/Statistics.tsx:139
+#: desktop/src/pages/Statistics.tsx:141
 msgid "Unable to load statistics"
 msgstr "无法加载统计信息"
 
-#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:125
+#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:127
 msgid "Checking protection status"
 msgstr "正在检查防护状态"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:127
+#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:129
 msgid "Total Scans"
 msgstr "扫描总次数"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:127
+#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:129
 msgid "Number of scans performed"
 msgstr "已执行的扫描次数"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:128
+#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:130
 msgid "Files Scanned"
 msgstr "已扫描文件数"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:128
+#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:130
 msgid "Total files checked"
 msgstr "已检查的文件总数"
 
-#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:129
+#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:131
 msgid "Malware and suspicious files found"
 msgstr "发现的恶意软件和可疑文件"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:132
 msgid "Clean Scans"
 msgstr "无威胁扫描"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:132
 msgid "Scans with no threats found"
 msgstr "未发现威胁的扫描"
 
@@ -5022,16 +5022,16 @@ msgstr "未发现威胁的扫描"
 msgid "Your protection at a glance."
 msgstr "一览您的防护状态。"
 
-#: desktop/src/pages/Overview.tsx:160 desktop/src/pages/Statistics.tsx:152
+#: desktop/src/pages/Overview.tsx:160 desktop/src/pages/Statistics.tsx:154
 msgid "Protection Status"
 msgstr "防护状态"
 
 #: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:247
-#: desktop/src/pages/Statistics.tsx:157
+#: desktop/src/pages/Statistics.tsx:159
 msgid "Last Scan"
 msgstr "上次扫描"
 
-#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Scan.tsx:796
 msgid "Start Scan"
 msgstr "开始扫描"
 
@@ -5047,13 +5047,13 @@ msgstr "已扫描文件数"
 msgid "Threats found"
 msgstr "发现的威胁"
 
-#: desktop/src/pages/Overview.tsx:190 desktop/src/pages/Scan.tsx:804
-#: desktop/src/pages/Statistics.tsx:143
+#: desktop/src/pages/Overview.tsx:190 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Statistics.tsx:145
 msgid "Latest scan"
 msgstr "最近一次扫描"
 
-#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Scan.tsx:804
-#: desktop/src/pages/Statistics.tsx:146
+#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Statistics.tsx:148
 msgid "View Results"
 msgstr "查看结果"
 
@@ -5061,7 +5061,7 @@ msgstr "查看结果"
 msgid "View Logs"
 msgstr "View Logs"
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:167
 msgid "Scan Statistics"
 msgstr "扫描统计"
 
@@ -5079,11 +5079,11 @@ msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
 
-#: desktop/src/pages/Overview.tsx:268 desktop/src/pages/Statistics.tsx:177
+#: desktop/src/pages/Overview.tsx:268 desktop/src/pages/Statistics.tsx:179
 msgid "Quick Actions"
 msgstr "快捷操作"
 
-#: desktop/src/pages/Overview.tsx:272 desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Overview.tsx:272 desktop/src/pages/Statistics.tsx:180
 #: desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr "快速扫描“下载”文件夹，迅速检测威胁"
@@ -5100,11 +5100,11 @@ msgstr "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 msgid "Keep virus definitions current"
 msgstr "保持病毒定义最新"
 
-#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:180
 msgid "View Scan Logs"
 msgstr "查看扫描日志"
 
-#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:180
 msgid "See detailed scan history"
 msgstr "查看详细的扫描历史记录"
 
@@ -5153,21 +5153,21 @@ msgstr "urlscan.io"
 msgid "Debug"
 msgstr "调试"
 
-#: desktop/src/pages/Preferences.tsx:106
+#: desktop/src/pages/Preferences.tsx:108
 #: desktop/src/pages/SettingsPreferences.tsx:161
 msgid "Unable to load preferences: {error}"
 msgstr "无法加载首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:155
+#: desktop/src/pages/Preferences.tsx:157
 #: desktop/src/pages/SettingsPreferences.tsx:175
 msgid "Could not save preference: {error}"
 msgstr "无法保存首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:176
+#: desktop/src/pages/Preferences.tsx:178
 msgid "Loading preferences…"
 msgstr "正在加载首选项…"
 
-#: desktop/src/pages/Preferences.tsx:183
+#: desktop/src/pages/Preferences.tsx:185
 msgid "Preference categories"
 msgstr "首选项类别"
 
@@ -5203,7 +5203,7 @@ msgstr "默认配置文件的名称受保护"
 msgid "Description"
 msgstr "描述"
 
-#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:789
+#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:783
 msgid "No targets added"
 msgstr "未添加目标"
 
@@ -5790,7 +5790,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr "其他无法访问的文件未在此视图中显示。"
 
 #: desktop/src/pages/Results.tsx:244 desktop/src/pages/Results.tsx:245
-#: desktop/src/pages/Scan.tsx:804 desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:798 desktop/src/pages/Scan.tsx:803
 msgid "Scan details"
 msgstr "扫描详情"
 
@@ -5836,7 +5836,7 @@ msgstr "复制 JSON"
 msgid "Copy Hash"
 msgstr "复制哈希值"
 
-#: desktop/src/pages/Results.tsx:269 desktop/src/pages/Scan.tsx:380
+#: desktop/src/pages/Results.tsx:269 desktop/src/pages/Scan.tsx:374
 msgid "View on VirusTotal"
 msgstr "在 VirusTotal 上查看"
 
@@ -5888,7 +5888,7 @@ msgstr[0] "扫描完成——检测到 {count} 个威胁"
 msgid "Scan cancelled — partial results are available"
 msgstr "扫描已取消——可查看部分结果"
 
-#: desktop/src/pages/Scan.tsx:122 desktop/src/pages/Scan.tsx:737
+#: desktop/src/pages/Scan.tsx:122 desktop/src/pages/Scan.tsx:731
 msgid "Scan error"
 msgstr "扫描出错"
 
@@ -5896,98 +5896,94 @@ msgstr "扫描出错"
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: desktop/src/pages/Scan.tsx:184 desktop/src/pages/Urlscan.tsx:257
-msgid "Opened the VirusTotal upload page in your browser"
-msgstr "已在浏览器中打开 VirusTotal 上传页面"
-
-#: desktop/src/pages/Scan.tsx:191 desktop/src/pages/Scan.tsx:368
+#: desktop/src/pages/Scan.tsx:185 desktop/src/pages/Scan.tsx:362
 #: desktop/src/pages/Urlscan.tsx:264
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:218
+#: desktop/src/pages/Scan.tsx:212
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr "API 密钥必须由 64 个十六进制字符组成"
 
-#: desktop/src/pages/Scan.tsx:250 desktop/src/pages/Scan.tsx:352
+#: desktop/src/pages/Scan.tsx:244 desktop/src/pages/Scan.tsx:346
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:251 desktop/src/pages/Scan.tsx:353
+#: desktop/src/pages/Scan.tsx:245 desktop/src/pages/Scan.tsx:347
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:254
+#: desktop/src/pages/Scan.tsx:248
 msgid "VirusTotal Scan"
 msgstr "VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:255
+#: desktop/src/pages/Scan.tsx:249
 msgid ""
 "VirusTotal uploads one file at a time. Only send files you are authorized to "
 "share."
 msgstr "VirusTotal 每次只能上传一个文件。请仅上传您有权共享的文件。"
 
-#: desktop/src/pages/Scan.tsx:258
+#: desktop/src/pages/Scan.tsx:252
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:258
+#: desktop/src/pages/Scan.tsx:252
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:258
+#: desktop/src/pages/Scan.tsx:252
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:258
+#: desktop/src/pages/Scan.tsx:252
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:259
+#: desktop/src/pages/Scan.tsx:253
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:375
+#: desktop/src/pages/Scan.tsx:254 desktop/src/pages/Scan.tsx:369
 #: desktop/src/pages/Urlscan.tsx:290 desktop/src/pages/Urlscan.tsx:320
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:261 desktop/src/pages/Scan.tsx:376
+#: desktop/src/pages/Scan.tsx:255 desktop/src/pages/Scan.tsx:370
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:265
+#: desktop/src/pages/Scan.tsx:259
 msgid "API key available"
 msgstr "API 密钥可用"
 
-#: desktop/src/pages/Scan.tsx:266 desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:796
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: desktop/src/pages/Scan.tsx:266 desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:796
 msgid "Scan with VirusTotal"
 msgstr "使用 VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:268 desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/Scan.tsx:262 desktop/src/pages/SettingsPreferences.tsx:454
 #: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "API Key"
 msgstr "API 密钥"
 
-#: desktop/src/pages/Scan.tsx:269
+#: desktop/src/pages/Scan.tsx:263
 msgid "Save & Scan"
 msgstr "保存并扫描"
 
-#: desktop/src/pages/Scan.tsx:271
+#: desktop/src/pages/Scan.tsx:265
 msgid "Upload file manually"
 msgstr "手动上传文件"
 
-#: desktop/src/pages/Scan.tsx:357
+#: desktop/src/pages/Scan.tsx:351
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:358
+#: desktop/src/pages/Scan.tsx:352
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -5997,7 +5993,7 @@ msgstr ""
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 
-#: desktop/src/pages/Scan.tsx:359
+#: desktop/src/pages/Scan.tsx:353
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
@@ -6005,163 +6001,163 @@ msgstr ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:362
+#: desktop/src/pages/Scan.tsx:356
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:365
+#: desktop/src/pages/Scan.tsx:359
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:366
+#: desktop/src/pages/Scan.tsx:360
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:367
+#: desktop/src/pages/Scan.tsx:361
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:369
+#: desktop/src/pages/Scan.tsx:363
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:372
+#: desktop/src/pages/Scan.tsx:366
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:372
+#: desktop/src/pages/Scan.tsx:366
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:372
+#: desktop/src/pages/Scan.tsx:366
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:372
+#: desktop/src/pages/Scan.tsx:366
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:367
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:379
+#: desktop/src/pages/Scan.tsx:373
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:379
+#: desktop/src/pages/Scan.tsx:373
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:379
+#: desktop/src/pages/Scan.tsx:373
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:423
+#: desktop/src/pages/Scan.tsx:417
 msgid "Unable to load scan profiles"
 msgstr "无法加载扫描配置文件"
 
-#: desktop/src/pages/Scan.tsx:430
+#: desktop/src/pages/Scan.tsx:424
 msgid "Unable to check scanner status"
 msgstr "无法检查扫描器状态"
 
-#: desktop/src/pages/Scan.tsx:460 desktop/src/pages/Scan.tsx:541
+#: desktop/src/pages/Scan.tsx:454 desktop/src/pages/Scan.tsx:535
 msgid "Please select a file or folder to scan"
 msgstr "请选择要扫描的文件或文件夹"
 
-#: desktop/src/pages/Scan.tsx:474
+#: desktop/src/pages/Scan.tsx:468
 msgid "Starting scan…"
 msgstr "正在启动扫描…"
 
-#: desktop/src/pages/Scan.tsx:541
+#: desktop/src/pages/Scan.tsx:535
 msgid "Quick Scan profile has no valid targets"
 msgstr "“快速扫描”配置文件中没有有效的扫描目标"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:555 desktop/src/pages/Scan.tsx:659
-#: desktop/src/pages/Scan.tsx:721
+#: desktop/src/pages/Scan.tsx:549 desktop/src/pages/Scan.tsx:653
+#: desktop/src/pages/Scan.tsx:715
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "正在扫描——请等待扫描完成后再添加目标"
 
-#: desktop/src/pages/Scan.tsx:575
+#: desktop/src/pages/Scan.tsx:569
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal 每次只能扫描一个文件；已忽略 {count} 个选中项。"
 
-#: desktop/src/pages/Scan.tsx:590 desktop/src/pages/Scan.tsx:730
+#: desktop/src/pages/Scan.tsx:584 desktop/src/pages/Scan.tsx:724
 msgid "Only local files and folders can be scanned"
 msgstr "只能扫描本地文件和文件夹"
 
-#: desktop/src/pages/Scan.tsx:668
+#: desktop/src/pages/Scan.tsx:662
 msgid "Unable to choose scan targets"
 msgstr "无法选择扫描目标"
 
-#: desktop/src/pages/Scan.tsx:677
+#: desktop/src/pages/Scan.tsx:671
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:685
+#: desktop/src/pages/Scan.tsx:679
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:686
+#: desktop/src/pages/Scan.tsx:680
 msgid "Cancelling scan…"
 msgstr "正在取消扫描…"
 
-#: desktop/src/pages/Scan.tsx:688
+#: desktop/src/pages/Scan.tsx:682
 msgid "Unable to cancel scan"
 msgstr "无法取消扫描"
 
-#: desktop/src/pages/Scan.tsx:704
+#: desktop/src/pages/Scan.tsx:698
 msgid "Running EICAR test…"
 msgstr "正在运行 EICAR 测试…"
 
-#: desktop/src/pages/Scan.tsx:746
+#: desktop/src/pages/Scan.tsx:740
 msgid "Backend"
 msgstr "后端"
 
-#: desktop/src/pages/Scan.tsx:747
+#: desktop/src/pages/Scan.tsx:741
 msgid "Manage Profiles"
 msgstr "管理配置文件"
 
-#: desktop/src/pages/Scan.tsx:752
+#: desktop/src/pages/Scan.tsx:746
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:770
+#: desktop/src/pages/Scan.tsx:764
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:771 desktop/src/pages/Urlscan.tsx:305
+#: desktop/src/pages/Scan.tsx:765 desktop/src/pages/Urlscan.tsx:305
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:774 desktop/src/pages/Scan.tsx:804
+#: desktop/src/pages/Scan.tsx:768 desktop/src/pages/Scan.tsx:798
 msgid "Details"
 msgstr "详情"
 
-#: desktop/src/pages/Scan.tsx:778
+#: desktop/src/pages/Scan.tsx:772
 msgid "Profile"
 msgstr "配置文件"
 
-#: desktop/src/pages/Scan.tsx:784
+#: desktop/src/pages/Scan.tsx:778
 msgid "No Profile (Manual)"
 msgstr "无配置文件（手动）"
 
-#: desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Scan.tsx:782
 msgid "Drop local files or folders here, or add them below."
 msgstr "将本地文件或文件夹拖放到此处，或在下方添加。"
 
-#: desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Scan.tsx:790
 msgid "Full system security check"
 msgstr "Full system security check"
 
-#: desktop/src/pages/Scan.tsx:797
+#: desktop/src/pages/Scan.tsx:791
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
 "Runs in sequence with administrator authorization and takes several minutes."
@@ -6169,31 +6165,31 @@ msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
 "Runs in sequence with administrator authorization and takes several minutes."
 
-#: desktop/src/pages/Scan.tsx:799
+#: desktop/src/pages/Scan.tsx:793
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Scan.tsx:796
 msgid "Run EICAR Test"
 msgstr "运行 EICAR 测试"
 
-#: desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Scan.tsx:796
 msgid "Select exactly one file before using VirusTotal"
 msgstr "Select exactly one file before using VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:802
+#: desktop/src/pages/Scan.tsx:796
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:800
 msgid "Virus database is not available"
 msgstr "病毒库不可用"
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:800
 msgid "Update the database before starting a scan."
 msgstr "开始扫描前请先更新病毒库。"
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:800
 msgid "Open Database Updates"
 msgstr "打开病毒库更新页面"
 
@@ -6959,95 +6955,95 @@ msgstr "删除日志"
 msgid "No scan activity in this timeframe."
 msgstr "此时间段内没有扫描活动。"
 
-#: desktop/src/pages/Statistics.tsx:48
+#: desktop/src/pages/Statistics.tsx:49
+msgid "Scans"
+msgstr "扫描次数"
+
+#: desktop/src/pages/Statistics.tsx:49
+msgid "Threats"
+msgstr "威胁数"
+
+#: desktop/src/pages/Statistics.tsx:50
 msgid "Scan activity trend"
 msgstr "扫描活动趋势"
 
-#: desktop/src/pages/Statistics.tsx:50
+#: desktop/src/pages/Statistics.tsx:52
 msgid "{count} scan"
 msgid_plural "{count} scans"
 msgstr[0] "{count} 次扫描"
 
-#: desktop/src/pages/Statistics.tsx:60
-msgid "Scans"
-msgstr "扫描次数"
-
-#: desktop/src/pages/Statistics.tsx:60
-msgid "Threats"
-msgstr "威胁数"
-
-#: desktop/src/pages/Statistics.tsx:95
+#: desktop/src/pages/Statistics.tsx:97
 msgid "Failed to load statistics: {error}"
 msgstr "加载统计数据失败：{error}"
 
-#: desktop/src/pages/Statistics.tsx:131
+#: desktop/src/pages/Statistics.tsx:133
 msgid "Average Scan Duration"
 msgstr "平均扫描时长"
 
-#: desktop/src/pages/Statistics.tsx:131
+#: desktop/src/pages/Statistics.tsx:133
 msgid "Mean time per scan"
 msgstr "每次扫描的平均耗时"
 
-#: desktop/src/pages/Statistics.tsx:136
+#: desktop/src/pages/Statistics.tsx:138
 msgid "Scan history and current protection posture."
 msgstr "扫描历史记录和当前防护状况。"
 
-#: desktop/src/pages/Statistics.tsx:152
+#: desktop/src/pages/Statistics.tsx:154
 msgid "Current system security posture"
 msgstr "当前系统安全状况"
 
-#: desktop/src/pages/Statistics.tsx:156
+#: desktop/src/pages/Statistics.tsx:158
 msgid "System Status"
 msgstr "系统状态"
 
-#: desktop/src/pages/Statistics.tsx:161
+#: desktop/src/pages/Statistics.tsx:163
 msgid "Timeframe"
 msgstr "时间范围"
 
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Statistics timeframe"
 msgstr "统计时间范围"
 
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Day"
 msgstr "日"
 
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Week"
 msgstr "周"
 
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Month"
 msgstr "月"
 
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Statistics.tsx:164
 msgid "All Time"
 msgstr "全部时间"
 
 #. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Statistics for: {range}"
 msgstr "统计时段：{range}"
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:171
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "所选时间范围内的汇总指标"
 
-#: desktop/src/pages/Statistics.tsx:170
+#: desktop/src/pages/Statistics.tsx:172
 msgid "Loading statistics…"
 msgstr "正在加载统计信息…"
 
-#: desktop/src/pages/Statistics.tsx:170
+#: desktop/src/pages/Statistics.tsx:172
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr "暂无扫描历史记录。运行首次扫描后，即可查看统计信息和防护状态。"
 
-#: desktop/src/pages/Statistics.tsx:173
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Scan Activity"
 msgstr "扫描活动"
 
-#: desktop/src/pages/Statistics.tsx:173
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Scan trends over the selected timeframe"
 msgstr "所选时间范围内的扫描趋势"
 
@@ -7195,6 +7191,10 @@ msgstr "提交 URL 前请输入您的 VirusTotal API 密钥。"
 #: desktop/src/pages/Urlscan.tsx:256
 msgid "Opened the urlscan.io website in your browser"
 msgstr "已在浏览器中打开 urlscan.io 网站"
+
+#: desktop/src/pages/Urlscan.tsx:257
+msgid "Opened the VirusTotal upload page in your browser"
+msgstr "已在浏览器中打开 VirusTotal 上传页面"
 
 #: desktop/src/pages/Urlscan.tsx:263
 msgid "Configure a urlscan API key in Preferences before submitting a URL."

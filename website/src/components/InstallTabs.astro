@@ -3,10 +3,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const testCommands = `sudo pacman -S --needed rust bun webkit2gtk-4.1 base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg xdotool
 cd "$HOME/Linux-Defender"
 git switch main
-cargo test --workspace --locked
-cd desktop
-bun install --frozen-lockfile
-bun run tauri dev`;
+./scripts/local-run.sh --pull`;
 ---
 
 <section id="install" class="container-tight py-20 sm:py-28">
@@ -57,6 +54,7 @@ bun run tauri dev`;
     status.className = "sr-only";
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
+    if (document.getElementById("copy-status")) return;
     status.id = "copy-status";
     document.body.appendChild(status);
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {

@@ -128,7 +128,7 @@ impl StreamEvidence {
         }
         if stdout {
             if self.first_stdout_line.is_none() && !line.contains("SCAN SUMMARY") {
-                self.first_stdout_line = Some(line.to_owned());
+                self.first_stdout_line = Some(crate::common::sanitize_line(line).to_owned());
             }
             if self.daemon || !line.starts_with("Scanning ") {
                 if let Some(threat) = detection(raw) {
@@ -307,8 +307,19 @@ fn decoded_offset(raw: &[u8], target: usize) -> usize {
 }
 
 fn skipped_path(line: &str) -> Option<&str> {
+    // Dedicated prefixes must precede the generic SKIP_MARKERS loop, which
+    // would otherwise leave a trailing ": Access denied" in the path.
+    if let Some(path) = line.strip_prefix("WARNING: Can't open file ") {
+        return nonempty_path(
+            path.rsplit_once(':')
+                .map_or(path, |(candidate, _)| candidate),
+        );
+    }
     if let Some(path) = line.strip_prefix("ERROR: Can't access file ") {
-        return nonempty_path(path);
+        return nonempty_path(
+            path.rsplit_once(':')
+                .map_or(path, |(candidate, _)| candidate),
+        );
     }
     for marker in SKIP_MARKERS {
         if let Some((before, _)) = line.split_once(marker) {
@@ -320,12 +331,6 @@ fn skipped_path(line: &str) -> Option<&str> {
                 return nonempty_path(path);
             }
         }
-    }
-    if let Some(path) = line.strip_prefix("WARNING: Can't open file ") {
-        return nonempty_path(
-            path.rsplit_once(':')
-                .map_or(path, |(candidate, _)| candidate),
-        );
     }
     if line.contains(": Access denied")
         && !line.starts_with("WARNING:")
@@ -536,6 +541,18 @@ mod anonymous_error_tests {
         assert_eq!(
             attribute_anonymous_error("stream: size limit exceeded ERROR", path),
             "/home/u/mount/file: size limit exceeded ERROR"
+        );
+    }
+
+    #[test]
+    fn access_denied_skips_keep_a_clean_path() {
+        assert_eq!(
+            skipped_path("WARNING: Can't open file /tmp/x: Access denied"),
+            Some("/tmp/x")
+        );
+        assert_eq!(
+            skipped_path("ERROR: Can't access file /tmp/y: Access denied"),
+            Some("/tmp/y")
         );
     }
 

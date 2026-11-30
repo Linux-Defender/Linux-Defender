@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Second full audit sweep (2026-11-29)
+
+- Fail-closed gates: vacuous-pass checks, contract neutering, self-satisfying workflow refs, crash paths, drift reporters and digest-pinned Flatpak container.
+- Exit/close: all exit paths now set the `exiting` guard; tray Quit and close-error fallback can no longer re-enter the prompt; frontend close is deduplicated with repeat-key filtering.
+- Core correctness: sanitized scanner errors and skip paths, precise updater classification, reliable secret handling, conflict-safe legacy merge and history ids, one-time threat quarantine, strict CSP/focus guidance.
+- Frontend/site: no mount-time external navigation, bounded live regions, accessible menus/labels/sections, canonical local command, focus rings, and resolved parity deferral records.
+
 ### Fine-comb hardening (2026-11-29)
 
 - Security/data integrity: fail-closed plaintext-secret purge, symlink-safe legacy merge and export, terminal-escape sanitizer fix, literal `file:` path preservation, reserved log ids, Flatpak-only integration removal, tray shutdown lock scope, strict production CSP.

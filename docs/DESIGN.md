@@ -92,7 +92,7 @@ icon, favicon, and social card stay in step.
 
 ### UI screenshots
 
-`screenshots/*_view*.png` are 900×700 captures of the **current Linux Defender UI**,
+`screenshots/*-2026-11b.png` are 900×700 captures of the **current Linux Defender UI**,
 not inherited ClamUI material. Regenerate them from `desktop/visual-harness.html`
 served by `bun run --cwd desktop dev`: dispatch a
 `linux-defender-navigate` window event with `{ page, args }`, capture at width

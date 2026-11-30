@@ -121,10 +121,19 @@ fi
 # A stale Vite dev server on 1420 makes `tauri dev` fail. Only kill our own
 # repo's Vite process, never an unrelated service using that port.
 if command -v ss >/dev/null 2>&1 && ss -ltnp 2>/dev/null | grep -q ':1420'; then
-    stale_pids=$(ps -eo pid=,args= | awk '/node .*\/desktop\/node_modules\/\.bin\/vite/ && !/awk/ {print $1}')
-    if [ -n "$stale_pids" ]; then
-        printf 'Freeing port 1420 from stale Linux Defender Vite process(es): %s\n' "$stale_pids"
-        kill $stale_pids 2>/dev/null || true
+    stale_pids=()
+    while read -r pid command; do
+        case "$command" in
+            *"$PROJECT_ROOT/desktop/node_modules/.bin/vite"*)
+                if [ -r "/proc/$pid/cmdline" ] && tr '\0' ' ' <"/proc/$pid/cmdline" | grep -Fq "$PROJECT_ROOT/desktop/node_modules/.bin/vite"; then
+                    stale_pids+=("$pid")
+                fi
+                ;;
+        esac
+    done < <(ps -eo pid=,args=)
+    if [ "${#stale_pids[@]}" -gt 0 ]; then
+        printf 'Freeing port 1420 from stale Linux Defender Vite process(es): %s\n' "${stale_pids[*]}"
+        kill -- "${stale_pids[@]}" 2>/dev/null || true
         sleep 1
     fi
 fi

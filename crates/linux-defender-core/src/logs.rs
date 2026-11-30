@@ -198,7 +198,13 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let dir = logs_dir(ctx);
     fs::create_dir_all(&dir).map_err(|error| format!("creating log directory: {error}"))?;
     migrate_logs(ctx, &dir)?;
-    let path = log_path(&dir, stored["id"].as_str().expect("generated id"))?;
+    let mut path = log_path(&dir, stored["id"].as_str().expect("generated id"))?;
+    if path.exists() {
+        // A caller-supplied operation id must never overwrite an existing
+        // history record.
+        stored["id"] = json!(Uuid::new_v4().to_string());
+        path = log_path(&dir, stored["id"].as_str().expect("generated id"))?;
+    }
     let bytes = serde_json::to_vec_pretty(&stored).map_err(|error| error.to_string())?;
     crate::common::atomic_write(&path, &bytes, 0o600)?;
 

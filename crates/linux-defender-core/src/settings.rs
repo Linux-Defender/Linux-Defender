@@ -56,7 +56,11 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 .get(fallback_key)
                 .and_then(Value::as_bool)
                 .unwrap_or(false);
-            if was_allowed && !now_allowed {
+            // Purge whenever the persisted state disallows plaintext, not
+            // only on an observed true->false transition: a crash between
+            // the write and a previous purge could otherwise leave secrets.
+            let _ = was_allowed;
+            if !now_allowed {
                 // Turning the fallback off must not leave plaintext secrets
                 // behind in settings.json or keep returning them to callers.
                 let mut purge = serde_json::Map::new();
@@ -262,7 +266,10 @@ fn read_unlocked(paths: &Paths) -> AppResult<(Value, bool)> {
     merged
         .as_object_mut()
         .expect("defaults are an object")
-        .extend(loaded.as_object().expect("validated object").clone());
+        .extend(match loaded {
+            Value::Object(map) => map,
+            _ => serde_json::Map::new(),
+        });
     let before = merged.get("exclusion_patterns").cloned();
     let timeout_before = merged.get(UPDATE_INACTIVITY_TIMEOUT_KEY).cloned();
     normalize_settings(&mut merged);
