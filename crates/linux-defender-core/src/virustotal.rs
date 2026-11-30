@@ -483,7 +483,9 @@ struct ReqwestTransport {
 
 impl ReqwestTransport {
     fn new(api_key: &str) -> AppResult<Self> {
-        let api_key = HeaderValue::from_str(api_key).map_err(|_| "Invalid API key")?;
+        // Secret Service and pasted input may carry surrounding whitespace;
+        // HeaderValue rejects control characters such as a trailing newline.
+        let api_key = HeaderValue::from_str(api_key.trim()).map_err(|_| "Invalid API key")?;
         let client = Client::builder()
             // Never inherit HTTP(S)_PROXY, ALL_PROXY, or REQUESTS_CA_BUNDLE.
             .no_proxy()
@@ -1801,6 +1803,19 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             Ok(json!({"cancelled": ctx.cancel(id)}))
         }
         _ => Err(format!("Unknown virustotal action: {action}")),
+    }
+}
+
+#[cfg(test)]
+mod credential_header_tests {
+    use super::ReqwestTransport;
+    use reqwest::header::HeaderValue;
+
+    #[test]
+    fn pasted_api_key_whitespace_does_not_reach_the_header() {
+        let key = "a".repeat(64);
+        let transport = ReqwestTransport::new(&format!("\n{}\r\n", key)).unwrap();
+        assert_eq!(transport.api_key, HeaderValue::from_str(&key).unwrap());
     }
 }
 

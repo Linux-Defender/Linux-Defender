@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 05:59-0500\n"
+"POT-Creation-Date: 2026-11-30 08:10-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: English\n"
@@ -1556,7 +1556,7 @@ msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 
 #. Translators: The em dash separates the fallback state from its security warning.
-#: crates/linux-defender-core/src/credentials.rs:234
+#: crates/linux-defender-core/src/credentials.rs:240
 msgid "Stored in settings file (keyring unavailable — less secure)"
 msgstr "Stored in settings file (keyring unavailable — less secure)"
 
@@ -2376,7 +2376,7 @@ msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr "URL must use HTTP or HTTPS and cannot contain login credentials"
 
 #: crates/linux-defender-core/src/urlscan.rs:300
-#: crates/linux-defender-core/src/virustotal.rs:1299
+#: crates/linux-defender-core/src/virustotal.rs:1301
 msgid "Private and local network addresses cannot be submitted"
 msgstr "Private and local network addresses cannot be submitted"
 
@@ -2384,144 +2384,144 @@ msgstr "Private and local network addresses cannot be submitted"
 msgid "urlscan response is too large"
 msgstr "urlscan response is too large"
 
-#: crates/linux-defender-core/src/virustotal.rs:1278
+#: crates/linux-defender-core/src/virustotal.rs:1280
 msgid "Scan cancelled"
 msgstr "Scan cancelled"
 
-#: crates/linux-defender-core/src/virustotal.rs:1279
+#: crates/linux-defender-core/src/virustotal.rs:1281
 msgid "API rate limit exceeded"
 msgstr "API rate limit exceeded"
 
-#: crates/linux-defender-core/src/virustotal.rs:1280
+#: crates/linux-defender-core/src/virustotal.rs:1282
 msgid "Invalid API key"
 msgstr "Invalid API key"
 
-#: crates/linux-defender-core/src/virustotal.rs:1281
+#: crates/linux-defender-core/src/virustotal.rs:1283
 msgid "Request timed out after retries"
 msgstr "Request timed out after retries"
 
-#: crates/linux-defender-core/src/virustotal.rs:1283
+#: crates/linux-defender-core/src/virustotal.rs:1285
 msgid "Network connection failed after retries"
 msgstr "Network connection failed after retries"
 
-#: crates/linux-defender-core/src/virustotal.rs:1285
+#: crates/linux-defender-core/src/virustotal.rs:1287
 msgid "Request failed"
 msgstr "Request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1286
+#: crates/linux-defender-core/src/virustotal.rs:1288
 msgid "API request failed"
 msgstr "API request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1287
+#: crates/linux-defender-core/src/virustotal.rs:1289
 msgid "Invalid JSON response from API"
 msgstr "Invalid JSON response from API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1288
+#: crates/linux-defender-core/src/virustotal.rs:1290
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1289
+#: crates/linux-defender-core/src/virustotal.rs:1291
 msgid "Analysis still in progress"
 msgstr "Analysis still in progress"
 
-#: crates/linux-defender-core/src/virustotal.rs:1291
+#: crates/linux-defender-core/src/virustotal.rs:1293
 msgid "Malformed response: missing analysis stats"
 msgstr "Malformed response: missing analysis stats"
 
-#: crates/linux-defender-core/src/virustotal.rs:1293
+#: crates/linux-defender-core/src/virustotal.rs:1295
 msgid "API key not configured"
 msgstr "API key not configured"
 
-#: crates/linux-defender-core/src/virustotal.rs:1294
+#: crates/linux-defender-core/src/virustotal.rs:1296
 msgid "Invalid URL"
 msgstr "Invalid URL"
 
-#: crates/linux-defender-core/src/virustotal.rs:1295
+#: crates/linux-defender-core/src/virustotal.rs:1297
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1303
+#: crates/linux-defender-core/src/virustotal.rs:1305
 msgid "API key lacks required permissions"
 msgstr "API key lacks required permissions"
 
-#: crates/linux-defender-core/src/virustotal.rs:1316
+#: crates/linux-defender-core/src/virustotal.rs:1318
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr "File too large ({size}MB). Maximum size is {max}MB"
 
-#: crates/linux-defender-core/src/virustotal.rs:1320
+#: crates/linux-defender-core/src/virustotal.rs:1322
 msgid "Invalid file path"
 msgstr "Invalid file path"
 
-#: crates/linux-defender-core/src/virustotal.rs:1322
+#: crates/linux-defender-core/src/virustotal.rs:1324
 msgid "Path is not a regular file"
 msgstr "Path is not a regular file"
 
-#: crates/linux-defender-core/src/virustotal.rs:1324
+#: crates/linux-defender-core/src/virustotal.rs:1326
 msgid "File changed while hashing"
 msgstr "File changed while hashing"
 
-#: crates/linux-defender-core/src/virustotal.rs:1326
+#: crates/linux-defender-core/src/virustotal.rs:1328
 msgid "File changed before upload"
 msgstr "File changed before upload"
 
-#: crates/linux-defender-core/src/virustotal.rs:1328
+#: crates/linux-defender-core/src/virustotal.rs:1330
 msgid "File changed during upload"
 msgstr "File changed during upload"
 
-#: crates/linux-defender-core/src/virustotal.rs:1337
+#: crates/linux-defender-core/src/virustotal.rs:1339
 msgid "VirusTotal: Clean scan"
 msgstr "VirusTotal: Clean scan"
 
-#: crates/linux-defender-core/src/virustotal.rs:1340
+#: crates/linux-defender-core/src/virustotal.rs:1342
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr "VirusTotal: {detections}/{total} engines detected threats"
 
-#: crates/linux-defender-core/src/virustotal.rs:1347
+#: crates/linux-defender-core/src/virustotal.rs:1349
 msgid "VirusTotal: Threats detected"
 msgstr "VirusTotal: Threats detected"
 
-#: crates/linux-defender-core/src/virustotal.rs:1348
+#: crates/linux-defender-core/src/virustotal.rs:1350
 msgid "VirusTotal: Rate limit exceeded"
 msgstr "VirusTotal: Rate limit exceeded"
 
-#: crates/linux-defender-core/src/virustotal.rs:1349
+#: crates/linux-defender-core/src/virustotal.rs:1351
 msgid "VirusTotal: Analysis pending"
 msgstr "VirusTotal: Analysis pending"
 
-#: crates/linux-defender-core/src/virustotal.rs:1352
+#: crates/linux-defender-core/src/virustotal.rs:1354
 msgid "VirusTotal: File not previously analyzed"
 msgstr "VirusTotal: File not previously analyzed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1354
+#: crates/linux-defender-core/src/virustotal.rs:1356
 msgid "VirusTotal: File too large for upload"
 msgstr "VirusTotal: File too large for upload"
 
-#: crates/linux-defender-core/src/virustotal.rs:1355
+#: crates/linux-defender-core/src/virustotal.rs:1357
 msgid "VirusTotal: Scan error"
 msgstr "VirusTotal: Scan error"
 
-#: crates/linux-defender-core/src/virustotal.rs:1360
+#: crates/linux-defender-core/src/virustotal.rs:1362
 msgid "Detections: {detections}/{total}"
 msgstr "Detections: {detections}/{total}"
 
-#: crates/linux-defender-core/src/virustotal.rs:1374
+#: crates/linux-defender-core/src/virustotal.rs:1376
 msgid "Error: {error}"
 msgstr "Error: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1633
+#: crates/linux-defender-core/src/virustotal.rs:1635
 msgid "API key saved"
 msgstr "API key saved"
 
-#: crates/linux-defender-core/src/virustotal.rs:1646
+#: crates/linux-defender-core/src/virustotal.rs:1648
 msgid "API key deleted"
 msgstr "API key deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1648
+#: crates/linux-defender-core/src/virustotal.rs:1650
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1650
+#: crates/linux-defender-core/src/virustotal.rs:1652
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -5160,6 +5160,10 @@ msgstr "Start Scan"
 #: desktop/src/pages/Overview.tsx:183 desktop/src/pages/Results.tsx:269
 msgid "Last scanned"
 msgstr "Last scanned"
+
+#: desktop/src/pages/Overview.tsx:183
+msgid "No target recorded"
+msgstr "No target recorded"
 
 #: desktop/src/pages/Overview.tsx:184 desktop/src/pages/Results.tsx:225
 msgid "Files scanned"

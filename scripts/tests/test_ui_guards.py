@@ -117,5 +117,17 @@ class UIGuardTests(unittest.TestCase):
         self.assertTrue(any("Base.astro duplicates" in failure for failure in failures))
 
 
+class LatestScanOverviewTests(unittest.TestCase):
+    """The latest-scan strip must explain an absent target instead of a bare dash."""
+
+    def test_missing_target_has_a_translated_fallback(self) -> None:
+        overview = (ROOT / "desktop/src/pages/Overview.tsx").read_text(encoding="utf-8")
+        css = (ROOT / "desktop/src/styles.css").read_text(encoding="utf-8")
+        self.assertIn('_("No target recorded")', overview)
+        self.assertIn('dd.path-fallback { color: var(--muted)', css)
+        pot = (ROOT / "po/linux-defender.pot").read_text(encoding="utf-8")
+        self.assertIn('msgid "No target recorded"', pot)
+
+
 if __name__ == "__main__":
     unittest.main()

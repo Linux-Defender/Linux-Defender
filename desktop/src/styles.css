@@ -798,6 +798,7 @@ p.success,
 
 .scan-summary-metrics dt { color: var(--muted); }
 .scan-summary-metrics dd { margin: 0; font-weight: 700; }
+.scan-summary-metrics dd.path-fallback { color: var(--muted); font-weight: 500; }
 
 .scan-log-details {
   min-width: 0;

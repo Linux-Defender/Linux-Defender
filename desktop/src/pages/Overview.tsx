@@ -180,7 +180,7 @@ export default function Overview({ active }: { active: boolean }) {
     </section>
 
     {latestScan && <dl className="scan-summary-metrics latest-scan-strip">
-      <div><dt>{_("Last scanned")}</dt><dd>{latestScan.path ?? "—"}</dd></div>
+      <div><dt>{_("Last scanned")}</dt><dd className={latestScan.path ? undefined : "path-fallback"}>{latestScan.path ?? _("No target recorded")}</dd></div>
       <div><dt>{_("Files scanned")}</dt><dd>{(latestScan as { scanned_files?: number }).scanned_files?.toLocaleString() ?? "—"}</dd></div>
       <div><dt>{_("Threats found")}</dt><dd>{(latestScan as { infected_count?: number }).infected_count?.toLocaleString() ?? "—"}</dd></div>
     </dl>}

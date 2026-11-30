@@ -95,6 +95,9 @@ fn attributes_for(service: &'static str, account: Account) -> HashMap<&'static s
 }
 
 pub fn validate_virustotal_api_key(key: &str) -> AppResult<()> {
+    // A key pasted from a browser or terminal often carries a trailing
+    // newline. Never let that whitespace reach the header or the 64-char check.
+    let key = key.trim();
     if key.is_empty() {
         return Err("API key cannot be empty".into());
     }
@@ -164,7 +167,7 @@ impl CredentialStore {
 
     pub fn get(&self, account: Account) -> AppResult<Option<String>> {
         match keyring_get(account) {
-            Ok(Some(secret)) => Ok(Some(secret)),
+            Ok(Some(secret)) => Ok(Some(secret.trim().to_owned())),
             Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
             Ok(None) | Err(KeyringFailure::Unavailable) => self.fallback_get(account),
         }
@@ -193,6 +196,9 @@ impl CredentialStore {
     }
 
     pub fn set(&self, account: Account, secret: &str) -> AppResult<CredentialWrite> {
+        // Normalize pasted secrets once, at the trust boundary, so the
+        // keyring, the plaintext fallback and the HTTP header all agree.
+        let secret = secret.trim();
         if secret.is_empty() {
             return Err(match account {
                 Account::VirusTotalApiKey => "API key cannot be empty".into(),
@@ -256,6 +262,7 @@ impl CredentialStore {
         Ok(settings
             .get(account.fallback_setting())
             .and_then(Value::as_str)
+            .map(|value| value.trim())
             .filter(|value| !value.is_empty())
             .map(str::to_owned))
     }

@@ -76,7 +76,7 @@ Open **Preferences → YARA Rules** and choose a readable directory containing r
 
 ## VirusTotal or urlscan does not return a result
 
-Check network connectivity, the VirusTotal key in **Preferences → VirusTotal**, the urlscan key in **Preferences → urlscan.io**, rate limits, provider status, and the per-service statuses shown in the combined result. A file/URL result may take time after upload. The app does not submit files or URLs automatically. Review each confirmation carefully: VirusTotal and urlscan have different retention and sharing options. Never upload private files or URLs without authorization.
+Check network connectivity, the VirusTotal key in **Preferences → VirusTotal**, the urlscan key in **Preferences → urlscan.io**, rate limits, provider status, and the per-service statuses shown in the combined result. If a key was copied with a trailing newline or spaces, re-enter it: keys are trimmed before storage and before the request, and `Invalid API key` can also mean the provider rejected the credential. The app never reveals stored key characters in the UI, logs or IPC replies. A file/URL result may take time after upload. The app does not submit files or URLs automatically. Review each confirmation carefully: VirusTotal and urlscan have different retention and sharing options. Never upload private files or URLs without authorization.
 
 ## A privileged settings change is blocked
 

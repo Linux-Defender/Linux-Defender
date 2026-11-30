@@ -143,6 +143,8 @@ fn credential_attributes_and_key_format_match_python_keyring_records() {
     );
 
     assert!(validate_virustotal_api_key(&"A1".repeat(32)).is_ok());
+    // Pasting a key with a trailing newline must not corrupt the header.
+    assert!(validate_virustotal_api_key(&format!("{}\n", "A1".repeat(32))).is_ok());
     assert!(validate_virustotal_api_key(&"a".repeat(63)).is_err());
     assert!(validate_virustotal_api_key(&format!("{}g", "a".repeat(63))).is_err());
     // Never disclose key characters in IPC replies, even short ones.
