@@ -3,7 +3,7 @@ title: Keyboard shortcuts
 description: Every keyboard shortcut in the Linux Defender desktop app, with focus and modal rules.
 ---
 
-Shortcuts are handled by the desktop runtime and work in every window and on every distribution. They are disabled while a modal dialog is open, while you are typing in an input, and for repeated key-down events.
+Shortcuts are handled by the desktop frontend and work in every window and on every distribution. They are disabled while a modal dialog is open, while you are typing in an input, and for repeated key-down events. The full list is also available in the app under **About → Keyboard shortcuts**.
 
 | Shortcut | Action |
 | --- | --- |
