@@ -474,6 +474,24 @@
           "Acknowledge"
         ]
       }
+    },
+    {
+      "id": "in-app-restart",
+      "why": "The guarded restart command must stay wired across runtime, frontend, site and docs.",
+      "layers": {
+        "runtime": [
+          "app_restart"
+        ],
+        "frontend": [
+          "restartApplication"
+        ],
+        "site": [
+          "Restart Now"
+        ],
+        "docs": [
+          "Restart Now"
+        ]
+      }
     }
   ]
 }

@@ -14,6 +14,19 @@
     "screenshots/quarantine_view-2026-11b.png": "4580defda805906d0b44fd1a86aa939c865602c1a3c2846e25e32db400288439",
     "screenshots/results_view-2026-11b.png": "4baaeb4abe6dfa1404b4a57887fac1ed2ef8e99ad7a41bdf8c80bb1327d3f383",
     "screenshots/scan_view-2026-11b.png": "1930215387b6c8f28c38a65f6ff82a0b5172b1803efe47a96f5d2311a9c42ee2",
-    "screenshots/analysis_view-2026-11c.png": "d043bdd1b5c91e398d86018b98e4f5422f43de13b17ec71a7e8b0bd32aed69d1"
+    "screenshots/analysis_view-2026-11c.png": "d043bdd1b5c91e398d86018b98e4f5422f43de13b17ec71a7e8b0bd32aed69d1",
+    "screenshots/analysis_view-2026-11d.png": "c14ef0e2e4dfa4ad7dcb11377b002dc82a821e1c48e6cccea32d571e6ef4f685",
+    "screenshots/audit_view-2026-11d.png": "f69eb10b4daeb4a8f9ea3f56d787909ae0c90283468887b3cfa683030fad8617",
+    "screenshots/components_view-2026-11d.png": "bf0ecadc20c358f8a62e501d9d43bbb143ed2413616366d5bede10f7e8499cff",
+    "screenshots/config_view-2026-11d.png": "4a781922a395420ef7b300379d0576677f1150dcaf06c0a3e30cb066b7066f42",
+    "screenshots/database_view-2026-11d.png": "b31781f132517ecec5cc93272eeb2515f61585ead437b35fc9d8c6330ae4ef3f",
+    "screenshots/history_view-2026-11d.png": "0482562c151fd0d7166991fad5fb69ca47886a85557acd498b3f066068090197",
+    "screenshots/main_view-2026-11d.png": "d29a8897853ac2db7daf0f5f3489ea4eb368322105ebd0bc1f0a7ca39ba83e99",
+    "screenshots/main_view_with_scan_result-2026-11d.png": "cc1123ceac7db45487adbf1de2dfd330bd557cae1733a04d419fcf13041ea1c6",
+    "screenshots/network_view-2026-11d.png": "508a2666a1b5b7d3295f563725a3170bd700ff31fc9e2dbacae056ff14446abd",
+    "screenshots/profile_management-2026-11d.png": "8b92bbe303b0bd2100cd00d727ae5bcdc3e4c5d7a61ee623be81ede8a3a69ae3",
+    "screenshots/quarantine_view-2026-11d.png": "6be5318d5ae1d97058329a011db64a7d4f2651e764e8737c26f52fa2ead482e4",
+    "screenshots/results_view-2026-11d.png": "6fc6f17c0bf701f8b3785ac55102bb61ed133aa4ef21e450d1c4691cd1057910",
+    "screenshots/scan_view-2026-11d.png": "ed5b3858075e61fc8ede146387628680ff3079397234da7ec5c52dfd27d9d7a3"
   }
 }

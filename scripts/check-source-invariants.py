@@ -212,12 +212,45 @@ def main() -> int:
         failures.append("Claude Code Stop hook lost the absolute project path")
 
     runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
-    if "fn app_restart" in runtime and "state.scan_active()" not in runtime:
-        failures.append("app_restart lost its scan-active guard")
+    if "fn app_restart" in runtime:
+        match = re.search(r"fn app_restart[^{]*\{(.*?)\n\}", runtime, re.S)
+        body = match.group(1) if match else ""
+        for required in ("state.active_jobs.has_active()", 'Err("scan_active"', "state.restarting.store", "app.restart()"):
+            if required not in body:
+                failures.append(f"app_restart lost {required}")
+        if "allow-app-restart" not in read(ROOT / "desktop/src-tauri/capabilities/main.json"):
+            failures.append("app_restart capability grant was lost")
+        if '"app_restart"' not in read(ROOT / "desktop/src-tauri/build.rs"):
+            failures.append("app_restart command is missing from build.rs ACL")
+        if "restart" not in read(ROOT / "website/src/content/docs/docs/contributing/architecture.md"):
+            failures.append("architecture guide no longer documents the restart command")
+    if "sidebar-footer" in read(ROOT / "desktop/src/App.tsx"):
+        start = read(ROOT / "website/src/content/docs/docs/getting-started.md")
+        for term in ("Results", "Profiles", "Preferences", "About"):
+            if term not in start:
+                failures.append(f"getting-started guide lost the {term} sidebar/header term")
+    if "auto-scan skipped:" in read(ROOT / "crates/linux-defender-core/src/platform.rs"):
+        guides = "".join(
+            p.read_text(encoding="utf-8") for p in (ROOT / "website/src/content/docs/docs/guides").glob("*.md")
+        )
+        if "auto-scan skipped:" not in guides:
+            failures.append("device-scan skip diagnostics are undocumented")
+    if "focus-visible:ring-guard-forest" in "".join(
+        p.read_text(encoding="utf-8") for p in (ROOT / "website/src").rglob("*.astro")
+    ):
+        failures.append("website uses an off-palette focus ring token")
 
 
     if runtime.count("app.exit(0)") > runtime.count("force_exit(") - 1:
         failures.append("an exit site in runtime.rs bypasses force_exit and the exiting guard")
+
+    config_prefs = read(ROOT / "desktop/src/pages/ConfigPreferences.tsx")
+    if "function NumberField" in config_prefs and "onBlur={(event) => commit(event.target.value)}" not in config_prefs:
+        failures.append("NumberField lost its blur-committed draft and can coerce an empty input to 0")
+    if "window.dispatchEvent(new CustomEvent(\"linux-defender-restart\"))" not in read(
+        ROOT / "desktop/src/pages/SettingsPreferences.tsx"
+    ):
+        failures.append("Restart Now no longer routes through the App-level privileged flush")
 
     css = read(ROOT / "website/src/styles/global.css")
     if "a:focus-visible" not in css or "outline-offset" not in css:

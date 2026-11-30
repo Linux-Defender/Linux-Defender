@@ -65,7 +65,7 @@ GNOME normally needs [AppIndicator Support](https://extensions.gnome.org/extensi
 
 The native runtime processes CLI arguments before GUI initialization. The seven `linux-defender` subcommands and `linux-defender --help` remain headless. For GUI launches, the single-instance handler forwards the working directory, decoded `file://` paths, and multiple selected files. Normal file launches scan every path; `--virustotal` uses only the first file and makes ignored extras visible to the user.
 
-The desktop exposes only native helper commands for choosing paths, saving exports, copying text, opening an explicitly requested existing path, opening approved external URLs, closing the app, and reading startup state. It enforces a strict content-security policy and rejects webview/new-window navigation.
+The desktop exposes only native helper commands for choosing paths, saving exports, copying text, opening an explicitly requested existing path, opening approved external URLs, closing or restarting the app (restart is refused while a scan is active), and reading startup state. It enforces a strict content-security policy and rejects webview/new-window navigation.
 
 ## Host and security boundaries
 

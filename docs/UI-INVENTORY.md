@@ -17,7 +17,7 @@ accessibility work while adopting safe upstream ideas additively.
   The brand lives in the sidebar and the header shows the page title or Preferences
   with Back and an always-visible Save button, matching upstream ClamUI.
 - Header actions: Scan File or Folder split menu, Scan System (Quick Scan), direct About button, application
-  menu (Preferences / About / Quit): `App.tsx` header section.
+  menu (Preferences / Quit): `App.tsx` header section.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
   statistics, audit, network) plus a sidebar footer for Results, Profiles and
   Preferences (also reachable from the application menu): `App.tsx`, `desktop/src/pageId.ts`.
@@ -74,7 +74,7 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Shared UI components and visual language
 
-- `Icon.tsx` (33 inline SVG icons), `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
+- `Icon.tsx` (34 inline SVG icons), `NumberStepper.tsx`, `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
   `ConfigurationRecovery.tsx`, `HelperTrustErrorDialog.tsx`, `UiErrorBoundary.tsx`.
 - Design tokens in `desktop/src/styles.css`: Guardian green accent/success, focus ring
   fixed to a high-contrast color, surface/group/control tokens, dark theme overrides,

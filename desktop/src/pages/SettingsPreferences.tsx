@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, restartApplication, saveBinary } from "../api";
+import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
 import { _, activeCatalog, ngettext } from "../i18n";
 import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
@@ -294,7 +294,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { set
       <Field label={_("Language")}><select value={selectedLanguage} onChange={async (event) => {
         if (await saveSetting("language", event.target.value)) notify(_("Restart Linux Defender to apply the new language"), "info");
       }}><option value="auto">{_("Automatic (System)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select>
-        <small className="muted">{_("Restart Linux Defender to apply the new language")} <button className="button" type="button" onClick={() => { void restartApplication().catch((error) => notify(_("Could not restart Linux Defender: {error}", { error: String(error) }), "error")); }}>{_("Restart Now")}</button></small>
+        <small className="muted">{_("Restart Linux Defender to apply the new language")} <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-restart"))}>{_("Restart Now")}</button></small>
       </Field>
     </Section>
     {trayAvailable ? <Section title={_("Window Behavior")} description={_("Configure what happens when closing the main window.")}>

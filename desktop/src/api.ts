@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { _ } from "./i18n";
+import { restartFailure } from "./restartFailure";
 
 export { isPublicHttpUrl, isOpaqueApiToken } from "./urlValidation";
 
@@ -202,7 +203,11 @@ export async function closeApplication(
 
 /** Restart the app in place. The core refuses while a scan is active. */
 export async function restartApplication(): Promise<void> {
-  await invoke("app_restart");
+  try {
+    await invoke("app_restart");
+  } catch (error) {
+    throw restartFailure(error);
+  }
 }
 
 export type StartupState = {

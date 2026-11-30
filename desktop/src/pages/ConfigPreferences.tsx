@@ -244,9 +244,16 @@ function NumberField({ label, field, value: currentValue, min, max, onChange, no
   note?: string;
 }) {
   const id = fieldId(field);
+  const [draft, setDraft] = useState<string | null>(null);
+  const commit = (raw: string): void => {
+    setDraft(null);
+    if (!/^\d+$/.test(raw)) return;
+    const value = Number(raw);
+    if (value >= min && value <= max) onChange(value);
+  };
   return <label className="field field-control" htmlFor={id}>
     <span>{label}</span>
-    <NumberStepper id={id} min={min} max={max} step="1" value={currentValue} onChange={(event) => onChange(Number(event.target.value))} />
+    <NumberStepper id={id} min={min} max={max} step="1" value={draft ?? String(currentValue)} onChange={(event) => setDraft(event.target.value)} onBlur={(event) => commit(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur(); }} />
     {note && <small className="muted">{note}</small>}
   </label>;
 }

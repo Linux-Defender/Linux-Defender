@@ -8,6 +8,7 @@ import {
   openExternal,
   openPaths,
   request,
+  restartApplication,
   startupState,
   type NativeEvent,
   type Credits,
@@ -366,6 +367,21 @@ export default function App(): ReactNode {
       // Best effort: closing must never be blocked by a batched apply failure.
     }
   }, []);
+
+  useEffect(() => {
+    const onRestart = (): void => {
+      void (async () => {
+        await flushPreferencesBeforeClose();
+        try {
+          await restartApplication();
+        } catch (error) {
+          notify(error instanceof Error ? error.message : String(error), "error");
+        }
+      })();
+    };
+    window.addEventListener("linux-defender-restart", onRestart);
+    return () => window.removeEventListener("linux-defender-restart", onRestart);
+  }, [flushPreferencesBeforeClose]);
 
   const requestQuit = useCallback(async (): Promise<void> => {
     if (closeInFlight.current) return;

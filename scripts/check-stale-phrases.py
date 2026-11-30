@@ -48,6 +48,9 @@ STALE = {
 
     "2 open and 11 closed": "Lenspect is at 0 open issues at the 2026-11-25 recheck",
     "one open and 24 closed": "Lenspect is at 0 open PRs at the 2026-11-25 recheck",
+    "Preferences / About / Quit": "About is a direct header button; the menu holds Preferences/Quit",
+    "remain temporarily": "legacy identifiers are completed, tested compatibility contracts",
+    "while migration is designed": "identity migration is complete",
     "cannot be read, automatic updates": "security-audit sentence grammar regressed",
     "4 existing helper tests": "the full Rust workspace suite now passes",
     "stalled in CLI subprocess tests": "the full Rust workspace suite now passes",

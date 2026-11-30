@@ -10,22 +10,23 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1633 translated messages. | 101 |
+| de | 1633 translated messages. | 102 |
 | en | 1633 translated messages. | baseline |
-| es | 1633 translated messages. | 102 |
-| fr | 1633 translated messages. | 102 |
-| hu | 1633 translated messages. | 102 |
-| it | 1633 translated messages. | 102 |
-| nb | 1633 translated messages. | 102 |
-| pt_BR | 1633 translated messages. | 102 |
-| vi | 1633 translated messages. | 109 |
-| zh_CN | 1633 translated messages. | 102 |
+| es | 1633 translated messages. | 103 |
+| fr | 1633 translated messages. | 103 |
+| hu | 1633 translated messages. | 103 |
+| it | 1633 translated messages. | 103 |
+| nb | 1633 translated messages. | 103 |
+| pt_BR | 1633 translated messages. | 103 |
+| vi | 1633 translated messages. | 110 |
+| zh_CN | 1633 translated messages. | 103 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -62,14 +63,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 61 more
+- … 62 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -106,14 +107,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## fr
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -150,14 +151,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -194,14 +195,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -238,14 +239,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -282,14 +283,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -326,14 +327,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -370,14 +371,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- … 69 more
+- … 70 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
@@ -414,8 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - `Network connection failed after retries`
-- `No URL inspection service returned a result.`
-- … 62 more
+- … 63 more
 
 ## Review procedure
 

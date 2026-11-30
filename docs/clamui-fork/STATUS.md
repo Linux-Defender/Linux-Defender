@@ -11,7 +11,7 @@ Written so a successor can continue without loss.
 | **Config elevation probe** | `config.rs` `config.needs_elevation` dispatch action (`needs_elevation_check`) matching upstream. |
 | **Stability** | `host_probe.rs` `reap_limited_child()` — off-thread child reaping so a stuck host command never blocks the request thread. |
 | **Desktop port** | `accent_color.rs`, `clipboard.rs` (GTK), `Dashboard`/`ScanOverview` superseded by LD's `Overview`; modules `accentColor.ts`, `configAuthorize.ts`, `configDraft.ts`, `initialMountedPages.ts`, `pageId.ts`, `pathList.ts`, `savePlan.ts`, `ScanProgressPanel.tsx` — all wired; tests in `desktop/tests/`. |
-| **Desktop wiring** | `main.rs`, `runtime.rs` (accent + clipboard + snap opener), `model.rs` (`StartupState.accent`), `Cargo.toml` deps. |
+| **Desktop wiring** | `main.rs`, `runtime.rs` (accent + clipboard + snap opener + guarded app_restart), `model.rs` (`StartupState.accent`), `Cargo.toml` deps. |
 | **Packaging/distro** | `snap/`, `icons/`, `scripts/install-nemo-actions.sh`, `data/` desktop, AppStream, Nautilus and PolicyKit files, screenshots, `.github/FUNDING.yml`, `build-snap.yml`, `flathub/cargo-sources.json` refreshed for cookie 0.18.3. |
 | **Translations** | POT regenerated; all 10 catalogs merged with all source messages and passing `check-translations.sh`, `msgcmp`, `msgfmt -c`, `update-pot.sh --check`. Human review of remaining identical-English candidates is open (`po/TRANSLATION-REVIEW.md`). |
 | **Docs** | `docs/clamui-fork/` (README, STATUS; the former REPOS inventory now lives in `docs/revival/UPSTREAM-REPOSITORIES.md`), `docs/documentation/`, `docs/README.md`, `docs/translations/`, `po/MISSING_TRANSLATIONS.txt`. |

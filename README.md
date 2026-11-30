@@ -37,7 +37,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 
 ## Development status
 
-Linux Defender 0.6.0 is a development snapshot (Rust core, Tauri desktop runtime, React/TypeScript UI). Legacy application, executable, helper, and data identifiers remain temporarily so existing settings and integrations are not lost while migration is designed. No Linux Defender signed installer packages are published; do not treat this branch as a finished or guaranteed protection product.
+Linux Defender 0.6.0 is a development snapshot (Rust core, Tauri desktop runtime, React/TypeScript UI). Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the migration is complete. No Linux Defender signed installer packages are published; do not treat this branch as a finished or guaranteed protection product.
 
 ## Host ClamAV boundary
 
@@ -113,7 +113,7 @@ Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audi
 
 ## One product, one choice made for you
 
-All six formats ship the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation; RPM is helper-only for desktop integrations. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB/RPM give the deepest OS integration, while Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
+All six formats ship the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation; RPM is helper-only for desktop integrations. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
 
 ## Scanner boundary
 

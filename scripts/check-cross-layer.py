@@ -118,7 +118,7 @@ def main() -> int:
     features = cfg["features"]
     expected_ids = {
         "urlhaus", "privileged-helper", "quarantine-rescan", "audit-acknowledgement",
-        "portmaster", "tray-close-behavior", "yara",
+        "portmaster", "tray-close-behavior", "yara", "in-app-restart", "in-app-docs-link",
     }
     ids = {feature.get("id") for feature in features}
     if not layers or len(features) < 10 or not expected_ids.issubset(ids):

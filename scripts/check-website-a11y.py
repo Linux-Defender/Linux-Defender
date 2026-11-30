@@ -39,16 +39,14 @@ def check(root: Path = ROOT) -> list[str]:
             'tag: "script"',
             'button[data-open-modal]',
             "astro:page-load",
-            "aria-label",
             "kbd",
-            "String.fromCharCode(10)",
             "aria-hidden",
         ):
             if marker not in text:
                 failures.append(f"Starlight head lost search-label fix ({marker})")
-        if "aria-label', 'Search documentation Ctrl K'" in text:
+        if "b.setAttribute('aria-label'" in text or "b.setAttribute(\"aria-label\"" in text:
             failures.append(
-                "search-label script hardcodes a name that does not match the visible label"
+                "search-label script must preserve Starlight's aria-label, not overwrite it from textContent"
             )
 
     if not css.exists():

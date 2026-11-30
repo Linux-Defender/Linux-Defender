@@ -43,6 +43,9 @@ pub struct AppState {
     /// Set just before app.exit() so CloseRequested stops intercepting the
     /// exit path; otherwise prevent_close() blocks Tauri's own shutdown.
     exiting: AtomicBool,
+    /// Set when the exit is an in-app restart, so the exit watchdog does not
+    /// race Tauri's own relaunch handler.
+    restarting: AtomicBool,
     frontend_ready: Arc<AtomicBool>,
     tray: Arc<TrayController>,
     monitor: Mutex<Option<linux_defender_core::platform::MonitorHandle>>,
@@ -81,6 +84,10 @@ impl RunningJobs {
             .expect("job state poisoned")
             .values()
             .any(|action| action == "scanner.scan")
+    }
+
+    fn has_active(&self) -> bool {
+        !self.entries.lock().expect("job state poisoned").is_empty()
     }
 
     fn snapshot(&self) -> Vec<String> {
@@ -148,9 +155,10 @@ impl AppState {
 #[tauri::command]
 fn app_restart(app: tauri::AppHandle) -> Result<(), String> {
     let state = app.state::<AppState>();
-    if state.scan_active() {
+    if state.active_jobs.has_active() {
         return Err("scan_active".to_owned());
     }
+    state.restarting.store(true, Ordering::Release);
     state.exiting.store(true, Ordering::Release);
     app.restart()
 }
@@ -265,6 +273,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
         exiting: AtomicBool::new(false),
+        restarting: AtomicBool::new(false),
         frontend_ready: Arc::new(AtomicBool::new(false)),
         tray,
         monitor: Mutex::new(None),
@@ -451,6 +460,15 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         .map_err(|error| error.to_string())?;
     app.run(move |handle, event| {
         if let RunEvent::Exit = event {
+            if handle
+                .state::<AppState>()
+                .restarting
+                .load(Ordering::Acquire)
+            {
+                // Tauri's relaunch handler owns this exit; forcing process::exit
+                // here would race it and leave the app closed without a window.
+                return;
+            }
             // Never block the GTK main loop during exit: a stuck job, monitor
             // join or SNI call would surface as "not responding". Do a bounded
             // best-effort cleanup on a detached thread and force-exit.

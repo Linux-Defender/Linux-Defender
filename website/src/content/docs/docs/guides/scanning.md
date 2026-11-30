@@ -51,7 +51,7 @@ Use the built-in **EICAR Test** button after installation. It creates a harmless
 
 ## Removable and network storage
 
-Enable **Preferences → Device Scan** to scan `removable`, `external`, and optionally `network` mounts. Set a maximum size (`0` means unlimited), a post-mount delay, notifications, optional auto-quarantine, and battery skipping. Review targets and results before opening files; never disconnect a device during its scan.
+Enable **Preferences → Device Scan** to scan `removable`, `external`, and optionally `network` mounts. Set a maximum size (`0` means unlimited), a post-mount delay, notifications, optional auto-quarantine, and battery skipping. Review targets and results before opening files; never disconnect a device during its scan. Files on FUSE mounts are routed through clamd `--stream`; no configuration is required. If a mount does not start a scan, the debug log records the reason as `auto-scan skipped: … (<mount point>)` — for example disabled, disallowed type, over the size limit, on battery, or already scanned/queued.
 
 ## Speed and safety
 
