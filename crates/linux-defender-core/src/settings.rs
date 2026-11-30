@@ -142,6 +142,10 @@ pub fn default_settings() -> Value {
         "urlscan_api_key": null,
         "allow_plaintext_api_key_fallback": false,
         "virustotal_remember_no_key_action": "none",
+        // Opt-in: after a scan, check only file hashes at VirusTotal. Default
+        // off because it discloses hashes to a third party.
+        "virustotal_auto_hash_check": false,
+        "audit_limited_scan": false,
         "urlscan_remember_no_key_action": "none",
         "debug_log_level": "WARNING",
         "debug_log_max_size_mb": 5,

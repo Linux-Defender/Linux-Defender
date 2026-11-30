@@ -138,6 +138,7 @@ function parseAuditProgress(value: unknown): AuditSection | null {
 
 export default function Audit(): JSX.Element {
   const [sections, setSections] = useState<AuditSection[]>([]);
+  const [includeLimitedScan, setIncludeLimitedScan] = useState(false);
   const [running, setRunning] = useState(false);
   const [deepRunning, setDeepRunning] = useState<"lynis" | "chkrootkit" | "rkhunter" | "all" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -161,6 +162,21 @@ export default function Audit(): JSX.Element {
       const report = await request<AuditReport>("audit.run");
       if (runSequence.current !== sequence) return;
       setSections(report.sections.sort((left, right) => categoryIndex(left.category) - categoryIndex(right.category)));
+      if (includeLimitedScan) {
+        // Opt-in, bounded local scan: top-level files of a few critical paths,
+        // no recursion, so an audit stays predictable and transparent.
+        const limited = await request<{ status: string; scanned_files?: number; infected_count?: number }>("scanner.scan", {
+          id: `audit-limited-${Date.now()}`,
+          paths: ["/etc", "/home", "/tmp"],
+          recursive: false,
+        });
+        if (runSequence.current !== sequence) return;
+        notify(_(
+          // Translators: Preserve the {files} and {threats} placeholders.
+          "Limited local scan: {files} files checked, {threats} threats found",
+          { files: (limited.scanned_files ?? 0).toLocaleString(), threats: (limited.infected_count ?? 0).toLocaleString() },
+        ), "info");
+      }
       const summary = countSummary(report.sections);
       if (summary.fail > 0) notify(ngettext("{count} security issue needs attention", "{count} security issues need attention", summary.fail, { count: summary.fail }), "warning");
       else if (summary.warning > 0) notify(ngettext("{count} audit check needs review", "{count} audit checks need review", summary.warning, { count: summary.warning }), "warning");
@@ -170,6 +186,19 @@ export default function Audit(): JSX.Element {
     } finally {
       if (runSequence.current === sequence) setRunning(false);
     }
+  };
+  useEffect(() => {
+    let active = true;
+    void request<Record<string, unknown>>("settings.get")
+      .then((settings) => {
+        if (active) setIncludeLimitedScan(settings.audit_limited_scan === true);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  const toggleLimitedScan = (enabled: boolean): void => {
+    setIncludeLimitedScan(enabled);
+    void request("settings.update", { audit_limited_scan: enabled }).catch(() => undefined);
   };
   useEffect(() => {
     let active = true;
@@ -324,6 +353,7 @@ export default function Audit(): JSX.Element {
         </div>
         <div className="actions">
           <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
+          <label className="label-inline"><input type="checkbox" checked={includeLimitedScan} onChange={(event) => toggleLimitedScan(event.target.checked)} />{_("Include limited local malware scan")}</label>
           <button className="button" disabled={running || deepRunning !== null} onClick={() => void runAudit()} type="button"><Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}</button>
         </div>
       </header>

@@ -1608,10 +1608,89 @@ fn generated_id() -> String {
     format!("virustotal-{millis}-{sequence}")
 }
 
+/// Maximum files checked by the opt-in automatic hash lookup after a scan.
+const VT_AUTO_HASH_MAX_FILES: usize = 20;
+/// Maximum file size hashed by the automatic lookup (avoids expensive hashes).
+const VT_AUTO_HASH_MAX_BYTES: u64 = 100 * 1024 * 1024;
+
+/// Opt-in post-scan hash lookup. It never uploads a file: it computes SHA-256
+/// locally and asks VirusTotal only for an existing report. Both the opt-in
+/// setting and a configured key are required; everything else is skipped.
+fn auto_hash_check(ctx: &Context, args: &Value) -> AppResult<Value> {
+    let enabled = ctx
+        .settings()?
+        .get("virustotal_auto_hash_check")
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    if !enabled {
+        return Ok(json!({"enabled": false, "skipped": true, "reason": "disabled", "results": []}));
+    }
+    let key = match CredentialStore::new(ctx).get(Account::VirusTotalApiKey)? {
+        Some(key) => key,
+        None => {
+            return Ok(json!({"enabled": true, "skipped": true, "reason": "no_key", "results": []}))
+        }
+    };
+    let paths: Vec<String> =
+        serde_json::from_value(args.get("paths").cloned().unwrap_or_else(|| json!([])))
+            .map_err(|_| "Automatic hash check paths are invalid")?;
+    if paths.is_empty() {
+        return Ok(json!({"enabled": true, "skipped": true, "reason": "no_paths", "results": []}));
+    }
+    let client = VirusTotalClient::new_for_context(ctx, &key)?;
+    let cancelled = std::sync::atomic::AtomicBool::new(false);
+    let mut results = Vec::new();
+    let mut seen = std::collections::HashSet::new();
+    let mut checked = 0usize;
+    let mut skipped_files = 0usize;
+    for raw in paths {
+        if checked >= VT_AUTO_HASH_MAX_FILES {
+            break;
+        }
+        let path = std::path::Path::new(&raw);
+        let pinned = match PinnedFile::open(path) {
+            Ok(pinned) => pinned,
+            Err(_) => {
+                skipped_files += 1;
+                continue;
+            }
+        };
+        if pinned.identity.size > VT_AUTO_HASH_MAX_BYTES || !seen.insert(raw.clone()) {
+            skipped_files += 1;
+            continue;
+        }
+        let sha256 = match pinned.calculate_sha256(&cancelled, None) {
+            Ok(hash) if pinned.unchanged() => hash,
+            _ => {
+                skipped_files += 1;
+                continue;
+            }
+        };
+        checked += 1;
+        let mut result = client.check_file_hash(&sha256, &cancelled);
+        result.file_path = raw;
+        localize_result(ctx, &mut result);
+        save_log(ctx, &result);
+        if let Ok(value) = serde_json::to_value(&result) {
+            results.push(value);
+        }
+    }
+    let response = json!({
+        "enabled": true,
+        "skipped": false,
+        "checked": checked,
+        "skipped_files": skipped_files,
+        "results": results,
+    });
+    ctx.emit("virustotal-auto-complete", response.clone());
+    Ok(response)
+}
+
 /// Dispatches only the VirusTotal UI operation contract. It intentionally
 /// returns the full report to the caller but never a credential.
 pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
     match action {
+        "auto_hash_check" => auto_hash_check(ctx, &args),
         "folder_preview" => {
             let path = required_string(&args, "path")?;
             serde_json::to_value(preview_folder(path)?)

@@ -63,6 +63,10 @@ accessibility work while adopting safe upstream ideas additively.
   vertically and the chart grows by 120px per day. Keep Scan Activity between Timeframe and
   Scan Statistics: the chart belongs with the selected timeframe and the metric cards summarize
   it below.
+- **Adaptive checks**: the opt-in hash-only VirusTotal follow-up (`virustotal_auto_hash_check`,
+  limited to 20 files and 100 MB, never uploads contents) and the opt-in bounded local audit scan
+  (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,
+  visible in Preferences/Audit, and documented in the site reference.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,

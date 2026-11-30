@@ -434,9 +434,15 @@ export default function Scan() {
     activeIdRef.current = null;
     setProgress({});
     resultStore.remember("scan", scanResult);
+    // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
+    // enabled it and configured a key, and caps the file count and size. Never
+    // let a third-party check break the local scan result.
+    if (paths.length > 0) {
+      void request("virustotal.auto_hash_check", { paths }).catch(() => undefined);
+    }
     if (completedId) window.dispatchEvent(new CustomEvent("linux-defender-scan-state", { detail: { id: completedId, active: false } }));
     window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: scanResult }));
-  }, []);
+  }, [paths]);
 
   const [showLiveProgress, setShowLiveProgress] = useState(true);
   const selectedProfile = useMemo(() => profiles.find((profile) => profile.id === profileId) ?? null, [profileId, profiles]);

@@ -26,6 +26,15 @@ Pre-rename identifiers remain accepted as upgrade contracts: `clamui-apply-prefe
 
 The Rust native SNI/DBusMenu tray offers Show, Quick Scan, Full Scan, Update Database, scan profiles, and Quit. **Start in System Tray** hides ordinary launches only after the SNI item is accepted; launches with scan targets stay visible. Without a usable tray, closing the window quits instead of minimizing. On Sway/Hyprland install `waybar`, `grim`, and `dbus-send` with your package manager and run `bash scripts/validate-sway.sh`.
 
+## Adaptive checks
+
+Two bounded, opt-in checks complement ordinary scanning:
+
+- **Automatic VirusTotal hash check** (Preferences → VirusTotal → Behavior): after a local scan, at most 20 file hashes are looked up at VirusTotal. File contents are never uploaded; a configured key is required, and files over 100 MB are skipped.
+- **Limited local malware scan** (System security audit): adds a non-recursive local ClamAV pass over top-level files in `/etc`, `/home` and `/tmp` to the audit. It is off by default and visible as a checkbox on the Audit page.
+
+Both default to off and never submit data without your explicit opt-in.
+
 ## Host boundary
 
 Every integration runs host-installed `clamscan`, `clamdscan`, and `freshclam`. Flatpak reaches those tools through `flatpak-spawn --host`. No format bundles a scanner engine or signature database. Protected host configuration goes only through the version-matched privileged helper and polkit; no automated check invokes `pkexec`.

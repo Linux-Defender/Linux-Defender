@@ -528,6 +528,28 @@
           "install-dev-integrations"
         ]
       }
+    },
+    {
+      "id": "adaptive-checks",
+      "why": "Opt-in hash-only VirusTotal follow-up and bounded local audit scan must stay wired across core, runtime, frontend, site and docs.",
+      "layers": {
+        "core": [
+          "virustotal_auto_hash_check",
+          "audit_limited_scan",
+          "auto_hash_check"
+        ],
+        "frontend": [
+          "Automatic hash check",
+          "Include limited local malware scan"
+        ],
+        "site": [
+          "Automatic VirusTotal hash check",
+          "Limited local malware scan"
+        ],
+        "docs": [
+          "Adaptive checks"
+        ]
+      }
     }
   ]
 }
