@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 08:10-0500\n"
+"POT-Creation-Date: 2026-11-30 09:18-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2956,13 +2956,13 @@ msgstr ""
 msgid "Scan progress"
 msgstr ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:798
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:790
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:798
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:790
 #: desktop/src/pages/Statistics.tsx:53
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3028,7 +3028,7 @@ msgstr ""
 #: desktop/src/i18n.ts:96 desktop/src/pages/Audit.tsx:55
 #: desktop/src/pages/Audit.tsx:423 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
-#: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:232
+#: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
 #: desktop/src/pages/SettingsPreferences.tsx:547
@@ -3313,7 +3313,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:488 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:430
-#: desktop/src/pages/Scan.tsx:798 desktop/src/pages/Scan.tsx:803
+#: desktop/src/pages/Scan.tsx:790 desktop/src/pages/Scan.tsx:803
 #: desktop/src/pages/SettingsPreferences.tsx:571
 msgid "Copy"
 msgstr ""
@@ -4300,7 +4300,7 @@ msgstr ""
 msgid "Could not read updater status: {error}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:239
+#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:238
 msgid "Virus definitions"
 msgstr ""
 
@@ -4638,7 +4638,7 @@ msgid "Export Text"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:409 desktop/src/pages/Logs.tsx:419
-#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:790
 msgid "Fullscreen"
 msgstr ""
 
@@ -4768,7 +4768,7 @@ msgid "Refreshing…"
 msgstr ""
 
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:139
-#: desktop/src/pages/Overview.tsx:219
+#: desktop/src/pages/Overview.tsx:218
 #: desktop/src/pages/SettingsPreferences.tsx:563
 #: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Loading…"
@@ -4918,90 +4918,90 @@ msgstr ""
 msgid "Protection Status"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:247
+#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:246
 #: desktop/src/pages/Statistics.tsx:159
 msgid "Last Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Scan.tsx:788
 msgid "Start Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:183 desktop/src/pages/Results.tsx:269
-msgid "Last scanned"
-msgstr ""
-
-#: desktop/src/pages/Overview.tsx:183
-msgid "No target recorded"
-msgstr ""
-
-#: desktop/src/pages/Overview.tsx:184 desktop/src/pages/Results.tsx:225
-msgid "Files scanned"
-msgstr ""
-
-#: desktop/src/pages/Overview.tsx:185 desktop/src/pages/Results.tsx:227
-msgid "Threats found"
-msgstr ""
-
-#: desktop/src/pages/Overview.tsx:190 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Overview.tsx:185 desktop/src/pages/Scan.tsx:790
 #: desktop/src/pages/Statistics.tsx:145
 msgid "Latest scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Overview.tsx:191 desktop/src/pages/Results.tsx:269
+msgid "Last scanned"
+msgstr ""
+
+#: desktop/src/pages/Overview.tsx:191
+msgid "No target recorded"
+msgstr ""
+
+#: desktop/src/pages/Overview.tsx:192 desktop/src/pages/Results.tsx:225
+msgid "Files scanned"
+msgstr ""
+
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:227
+msgid "Threats found"
+msgstr ""
+
+#: desktop/src/pages/Overview.tsx:200 desktop/src/pages/Scan.tsx:790
 #: desktop/src/pages/Statistics.tsx:148
 msgid "View Results"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:202
+#: desktop/src/pages/Overview.tsx:201
 msgid "View Logs"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:209 desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:225
+#: desktop/src/pages/Overview.tsx:224
 msgid "Protection checks"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:231
+#: desktop/src/pages/Overview.tsx:230
 msgid "Scanner engine"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:258
+#: desktop/src/pages/Overview.tsx:257
 #: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Overview.tsx:268 desktop/src/pages/Statistics.tsx:179
+#: desktop/src/pages/Overview.tsx:267 desktop/src/pages/Statistics.tsx:179
 msgid "Quick Actions"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:272 desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Overview.tsx:271 desktop/src/pages/Statistics.tsx:180
 #: desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:275
+#: desktop/src/pages/Overview.tsx:274
 msgid "System Security Check"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:275
+#: desktop/src/pages/Overview.tsx:274
 msgid "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:278
+#: desktop/src/pages/Overview.tsx:277
 msgid "Keep virus definitions current"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Overview.tsx:280 desktop/src/pages/Statistics.tsx:180
 msgid "View Scan Logs"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:281 desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Overview.tsx:280 desktop/src/pages/Statistics.tsx:180
 msgid "See detailed scan history"
 msgstr ""
 
@@ -5682,7 +5682,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr ""
 
 #: desktop/src/pages/Results.tsx:244 desktop/src/pages/Results.tsx:245
-#: desktop/src/pages/Scan.tsx:798 desktop/src/pages/Scan.tsx:803
+#: desktop/src/pages/Scan.tsx:790 desktop/src/pages/Scan.tsx:803
 msgid "Scan details"
 msgstr ""
 
@@ -5851,11 +5851,11 @@ msgstr ""
 msgid "API key available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:788
 msgid "Scanning…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:788
 msgid "Scan with VirusTotal"
 msgstr ""
 
@@ -6030,7 +6030,7 @@ msgstr ""
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:768 desktop/src/pages/Scan.tsx:798
+#: desktop/src/pages/Scan.tsx:768 desktop/src/pages/Scan.tsx:790
 msgid "Details"
 msgstr ""
 
@@ -6046,30 +6046,30 @@ msgstr ""
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:790
+#: desktop/src/pages/Scan.tsx:788
+msgid "Run EICAR Test"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:788
+msgid "Select exactly one file before using VirusTotal"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:788
+msgid "Scan a folder with VirusTotal"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:794
 msgid "Full system security check"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:791
+#: desktop/src/pages/Scan.tsx:795
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
 "Runs in sequence with administrator authorization and takes several minutes."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:793
+#: desktop/src/pages/Scan.tsx:797
 msgid "Open Security Audit"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:796
-msgid "Run EICAR Test"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:796
-msgid "Select exactly one file before using VirusTotal"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:796
-msgid "Scan a folder with VirusTotal"
 msgstr ""
 
 #: desktop/src/pages/Scan.tsx:800

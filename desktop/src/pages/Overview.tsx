@@ -179,11 +179,6 @@ export default function Overview({ active }: { active: boolean }) {
       </div>
     </section>
 
-    {latestScan && <dl className="scan-summary-metrics latest-scan-strip">
-      <div><dt>{_("Last scanned")}</dt><dd className={latestScan.path ? undefined : "path-fallback"}>{latestScan.path ?? _("No target recorded")}</dd></div>
-      <div><dt>{_("Files scanned")}</dt><dd>{(latestScan as { scanned_files?: number }).scanned_files?.toLocaleString() ?? "—"}</dd></div>
-      <div><dt>{_("Threats found")}</dt><dd>{(latestScan as { infected_count?: number }).infected_count?.toLocaleString() ?? "—"}</dd></div>
-    </dl>}
     {latestScan && <section className="grouped-list overview-latest" aria-labelledby="overview-latest-heading">
       <div className="group-row">
         <div className="row-copy">
@@ -191,8 +186,12 @@ export default function Overview({ active }: { active: boolean }) {
           <p className="row-description">
             <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>
             {latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}
-            {latestScan.error_message ? <span> {latestScan.error_message}</span> : null}
           </p>
+          <dl className="scan-summary-metrics latest-scan-metrics">
+            <div><dt>{_("Last scanned")}</dt><dd className={latestScan.path ? undefined : "path-fallback"}>{latestScan.path ?? _("No target recorded")}</dd></div>
+            <div><dt>{_("Files scanned")}</dt><dd>{(latestScan as { scanned_files?: number }).scanned_files?.toLocaleString() ?? "—"}</dd></div>
+            <div><dt>{_("Threats found")}</dt><dd>{(latestScan as { infected_count?: number }).infected_count?.toLocaleString() ?? "—"}</dd></div>
+          </dl>
           {latestScan.threat_details && latestScan.threat_details.length > 0 ? <ul className="summary-list">
             {latestScan.threat_details.slice(0, 3).map((threat, index) => <li key={`${threat.file_path}-${index}`}><strong>{threat.threat_name}</strong><code className="path-value">{threat.file_path}</code></li>)}
           </ul> : null}

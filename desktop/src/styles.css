@@ -626,7 +626,7 @@ p.helper-install-error {
 .result-hero.infected, .result-hero.warning, .result-hero.error { border-color: var(--warning); background: var(--warning-bg); }
 .result-hero.infected > .ui-icon, .result-hero.warning > .ui-icon, .result-hero.error > .ui-icon { color: var(--warning); }
 .scan-summary-metrics dd.danger { color: var(--danger); font-weight: 700; }
-.latest-scan-strip { margin: 0 0 12px; }
+.latest-scan-metrics { margin-top: 8px; }
 
 .drag-handle { display: inline-flex; align-items: center; color: var(--muted); cursor: grab; }
 .drag-handle .ui-icon { inline-size: 14px; block-size: 14px; }
