@@ -20,7 +20,9 @@ accessibility work while adopting safe upstream ideas additively.
   The brand lives in the sidebar and the header shows the page title or Preferences
   with Back and an always-visible Save button, matching upstream ClamUI.
 - Header actions: Scan File or Folder split menu, Scan System (Quick Scan), direct About button, application
-  menu (Preferences / Quit): `App.tsx` header section.
+  menu (Preferences / Quit): `App.tsx` header section. Keep `.header-title` at `flex: 1 1 auto` and
+  `.header-actions` at `flex: 0 0 auto` in `styles.css`: a 100%-width title squeezes the actions into
+  a wrapped row that overlaps the page header at narrow window widths.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
   statistics, audit, network) plus a sidebar footer for Results, Profiles and
   Preferences (also reachable from the application menu): `App.tsx`, `desktop/src/pageId.ts`.
