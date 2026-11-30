@@ -1020,6 +1020,9 @@ export default function App(): ReactNode {
               <Icon name="system" className="header-action-icon" />
               {_("Scan System (Quick Scan)")}
             </button>
+            <button className="button icon-button" type="button" onClick={openAbout} aria-label={_("About")} title={_("About")}>
+              <Icon name="audit" className="header-action-icon" />
+            </button>
             <div className="application-menu" ref={applicationMenuRef}>
               <button
                 className="button icon-button"
@@ -1056,9 +1059,6 @@ export default function App(): ReactNode {
                   <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); selectPage("preferences"); }}>
                     <Icon name="settings" />
                     {_("Preferences")}
-                  </button>
-                  <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); applicationMenuButtonRef.current?.focus(); openAbout(); }}>
-                    {_("About")}
                   </button>
                   <button className="menu-item" role="menuitem" type="button" onClick={() => { setOpenMenu(null); applicationMenuButtonRef.current?.focus(); void requestQuit(); }}>
                     <Icon name="close" />

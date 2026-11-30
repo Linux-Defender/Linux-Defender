@@ -8,6 +8,7 @@ fn main() {
             "open_external",
             "open_path",
             "app_close",
+            "app_restart",
             "startup_state",
         ]),
     ))

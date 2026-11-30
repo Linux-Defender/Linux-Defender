@@ -200,6 +200,11 @@ export async function closeApplication(
   return invoke<{ action: "hide" | "quit" | "prompt" }>("app_close", { choice, remember });
 }
 
+/** Restart the app in place. The core refuses while a scan is active. */
+export async function restartApplication(): Promise<void> {
+  await invoke("app_restart");
+}
+
 export type StartupState = {
   paths: string[];
   virustotal: boolean;

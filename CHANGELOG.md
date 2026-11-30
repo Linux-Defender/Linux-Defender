@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Upstream 94af0ab port (2026-11-29)
+
+- Added a dedicated About button, device auto-scan skip diagnostics, themed number stepper/select controls with tests, and refined focus rings with Guardian tokens.
+- Added an in-app **Restart Now** action with a scan-active guard and translated errors; advanced the reviewed upstream pin and recorded every open upstream PR/issue disposition.
+
 ### Second full audit sweep (2026-11-29)
 
 - Fail-closed gates: vacuous-pass checks, contract neutering, self-satisfying workflow refs, crash paths, drift reporters and digest-pinned Flatpak container.

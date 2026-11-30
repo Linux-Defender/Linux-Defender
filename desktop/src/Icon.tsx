@@ -27,6 +27,7 @@ const paths = {
   trash: "M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7 M14 10v7",
   download: "M12 3v12 m-5-5 5 5 5-5 M5 16v5h14v-5",
   upload: "M12 15V3 m-5 5 5-5 5 5 M5 16v5h14v-5",
+  minus: "M5 12h14",
   plus: "M12 5v14 M5 12h14",
   play: "m8 5 12 7-12 7z",
   save: "M5 3h12l4 4v14H3V3z M7 3v6h10V3 M7 21v-8h10v8",

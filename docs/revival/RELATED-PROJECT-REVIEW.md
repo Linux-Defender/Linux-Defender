@@ -159,7 +159,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | Repository | Open issues | Open PRs | Default-branch head |
 |---|---|---|---|
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
-| `linx-systems/clamui` (current, 2026-11-29) | 53 | 0 | `59fc4255a6fc7fae844c7786f6bb71eefa2fb70c` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (current, 2026-11-29) | 32 open issues | 3 open PRs (#404, #408, #409) | `94af0ab3704389ae24e5b7e527a84cab7967e53d` (pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -438,6 +438,27 @@ Open upstream requests were evaluated, not skipped:
 - #391-style fuzz targets: optional test-only tooling, not production behavior; no fuzz workspace added here.
 
 No upstream change requires removing a Linux Defender feature.
+
+## ClamUI sweep after 59fc425 (2026-11-29)
+
+Live `master` moved from `59fc425` to `94af0ab3` (seven commits). Reviewed merged changes:
+
+- `#403` — dedicated header **About** button. **Ported additively**: Linux Defender now has a direct About button while keeping the existing application menu with Preferences and Quit, so no shortcut or exit path is lost.
+- `#412` — device auto-scan diagnostics. **Ported**: `DeviceScanPolicy::skip_reason` records why a newly mounted device was skipped in the debug log, retaining the existing dedupe/queue guards.
+- `#406` — modern select and number controls. **Ported**: `NumberStepper.tsx` with themed pointer-only +/- helpers, custom select chevron, and static tests; existing label/draft/blur contracts are preserved.
+- `#410` — focus-outline refinement. **Ported with Guardian tokens**: text entries show an accent edge on focus; buttons/links use a tighter keyboard-only ring; small toggles keep an outset ring.
+- `#407`, `#413`, `#414` — agent docs, `.gitignore`, README community link; no product behavior to port.
+- Bulk-closed legacy issues (#197/#201/#111/#130/#150/#153/#155/#162/#181/#183/#187/#196/#211/#217/#221/#231/#241/#246/#263/#264/#285/#315/#375) were reviewed: each is either already covered in this repository or a stale upstream-only report; none requires a code change here.
+
+Open upstream work reviewed, not silently skipped:
+
+- PR `#408` (Restart Now) — **ported additively** as a native `app_restart` command with a scan-active guard, a visible **Restart Now** button in Preferences → Language, and translated failure text. The explicit close path stays untouched.
+- PR `#404` (recheck helper version after failed protected save) — deferred: our helper-trust dialog already surfaces failed protected writes and offers install/recovery; an installed-version fingerprint needs a tested protocol change and is not merged upstream.
+- PR `#409` (client-side window decorations) and issue `#397` — deferred: replacing system decorations changes the close path that was just hardened and verified; Guardian/native titlebar remains the default.
+- Issue `#411` (tray busy animation) — cosmetic; deferred with no behavior impact.
+- Issue `#400` is satisfied by the Restart Now port; `#396`/`#398`/`#399`/`#402` are satisfied by the control and focus ports above.
+
+No upstream change required removing a Linux Defender feature.
 
 ## ClamUI #370 / #371 / #368 reviewed 2026-11-26
 

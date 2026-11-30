@@ -142,6 +142,19 @@ impl AppState {
     }
 }
 
+/// In-app restart (upstream #400 / PR #408): refuse while a scan is running
+/// so a restarted process cannot discard an active operation, then let the
+/// normal exit path close the window before Tauri relaunches the app.
+#[tauri::command]
+fn app_restart(app: tauri::AppHandle) -> Result<(), String> {
+    let state = app.state::<AppState>();
+    if state.scan_active() {
+        return Err("scan_active".to_owned());
+    }
+    state.exiting.store(true, Ordering::Release);
+    app.restart()
+}
+
 /// All exit paths must set `exiting` before calling `app.exit()`, otherwise
 /// `WindowEvent::CloseRequested` re-intercepts the exit and the window hangs.
 fn force_exit(app: &tauri::AppHandle) {
@@ -288,6 +301,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             open_external,
             open_path,
             app_close,
+            app_restart,
             startup_state
         ])
         .on_window_event(|window, event| match event {

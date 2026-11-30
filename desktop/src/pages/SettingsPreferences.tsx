@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
+import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, restartApplication, saveBinary } from "../api";
 import { _, activeCatalog, ngettext } from "../i18n";
 import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
+import { NumberStepper } from "../NumberStepper";
 function backendLabel(backend: string): string {
   if (backend === "keyring") return _("keyring");
   if (backend === "plaintext_fallback") return _("plaintext fallback");
@@ -292,7 +293,9 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { set
     <Section title={_("Language")} description={_("Override the application language. Restart Linux Defender to apply a language change.")}>
       <Field label={_("Language")}><select value={selectedLanguage} onChange={async (event) => {
         if (await saveSetting("language", event.target.value)) notify(_("Restart Linux Defender to apply the new language"), "info");
-      }}><option value="auto">{_("Automatic (System)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select></Field>
+      }}><option value="auto">{_("Automatic (System)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select>
+        <small className="muted">{_("Restart Linux Defender to apply the new language")} <button className="button" type="button" onClick={() => { void restartApplication().catch((error) => notify(_("Could not restart Linux Defender: {error}", { error: String(error) }), "error")); }}>{_("Restart Now")}</button></small>
+      </Field>
     </Section>
     {trayAvailable ? <Section title={_("Window Behavior")} description={_("Configure what happens when closing the main window.")}>
       <Field label={_("When closing window")}><select value={valueString(settings, "close_behavior", "ask")} onChange={(event) => void saveSetting("close_behavior", event.target.value)}>{CLOSE_BEHAVIOR.map((value) => <option key={value} value={value}>{closeBehaviorLabel(value)}</option>)}</select></Field>
@@ -304,7 +307,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isFlatpak }: { set
     </Section>
     <Section title={_("Database Updates")}>
       <Field label={_("Update inactivity timeout (minutes)")} detail={_("Minutes without output before stopping a manual database update. Active updates have no total time limit.")}>
-        <input type="number" min="1" max="1440" step="1" value={timeoutDraft ?? String(timeoutMinutes)} onChange={(event) => setTimeoutDraft(event.target.value)} onKeyDown={(event) => {
+        <NumberStepper min={1} max={1440} step="1" value={timeoutDraft ?? String(timeoutMinutes)} onChange={(event) => setTimeoutDraft(event.target.value)} onKeyDown={(event) => {
           if (event.key === "Enter") event.currentTarget.blur();
         }} onBlur={(event) => {
           const raw = event.target.value;
@@ -423,10 +426,10 @@ function DeviceScanPage({ settings, saveSetting }: { settings: Settings; saveSet
     const parsed = Number.parseInt(raw, 10);
     void saveSetting(key, Number.isFinite(parsed) ? Math.max(lower, Math.min(upper, parsed)) : lower);
   };
-  return <div className="settings-preferences"><Section title={_("General")} description={_("Automatically scan storage devices when they are connected.")}><Field label={_("Enable Device Auto-Scan")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_enabled", false)} onChange={(event) => void saveSetting("device_auto_scan_enabled", event.target.checked)} /></Field></Section><Section title={_("Device Types")} description={_("Select which kinds of mounted devices may be scanned.")}>{DEVICE_TYPES.map((type) => <Field key={type.id} label={type.label()} detail={type.detail()}><input type="checkbox" checked={selectedTypes.includes(type.id)} onChange={(event) => { const types = event.target.checked ? [...selectedTypes, type.id] : selectedTypes.filter((entry) => entry !== type.id); void saveSetting("device_auto_scan_types", types); }} /></Field>)}</Section><Section title={_("Options")}><Field label={_("Max Device Size (GB)")} detail={_("0 means no size limit; devices larger than 10,000 GB are not accepted.")}><input type="number" min="0" max="10000" step="1" value={valueNumber(settings, "device_auto_scan_max_size_gb", 32)} onChange={(event) => saveNumber("device_auto_scan_max_size_gb", event.target.value, 0, 10000)} /></Field><Field label={_("Scan Delay (seconds)")} detail={_(
+  return <div className="settings-preferences"><Section title={_("General")} description={_("Automatically scan storage devices when they are connected.")}><Field label={_("Enable Device Auto-Scan")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_enabled", false)} onChange={(event) => void saveSetting("device_auto_scan_enabled", event.target.checked)} /></Field></Section><Section title={_("Device Types")} description={_("Select which kinds of mounted devices may be scanned.")}>{DEVICE_TYPES.map((type) => <Field key={type.id} label={type.label()} detail={type.detail()}><input type="checkbox" checked={selectedTypes.includes(type.id)} onChange={(event) => { const types = event.target.checked ? [...selectedTypes, type.id] : selectedTypes.filter((entry) => entry !== type.id); void saveSetting("device_auto_scan_types", types); }} /></Field>)}</Section><Section title={_("Options")}><Field label={_("Max Device Size (GB)")} detail={_("0 means no size limit; devices larger than 10,000 GB are not accepted.")}><NumberStepper min={0} max={10000} step="1" value={valueNumber(settings, "device_auto_scan_max_size_gb", 32)} onChange={(event) => saveNumber("device_auto_scan_max_size_gb", event.target.value, 0, 10000)} /></Field><Field label={_("Scan Delay (seconds)")} detail={_(
     // Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
     "Wait after mounting before scanning (0–60 seconds).",
-  )}><input type="number" min="0" max="60" step="1" value={valueNumber(settings, "device_auto_scan_delay_seconds", 3)} onChange={(event) => saveNumber("device_auto_scan_delay_seconds", event.target.value, 0, 60)} /></Field><Field label={_("Auto-Quarantine Threats")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_auto_quarantine", false)} onChange={(event) => void saveSetting("device_auto_scan_auto_quarantine", event.target.checked)} /></Field><Field label={_("Notifications")} detail={_("Show desktop notifications for device scan events.")}><input type="checkbox" disabled={!valueBoolean(settings, "notifications_enabled", true)} checked={valueBoolean(settings, "device_auto_scan_notify", true)} onChange={(event) => void saveSetting("device_auto_scan_notify", event.target.checked)} /></Field>{!valueBoolean(settings, "notifications_enabled", true) && <p className="muted">{_("Desktop notifications are globally disabled in Behavior.")}</p>}<Field label={_("Skip on Battery")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_skip_on_battery", true)} onChange={(event) => void saveSetting("device_auto_scan_skip_on_battery", event.target.checked)} /></Field></Section></div>;
+  )}><NumberStepper min={0} max={60} step="1" value={valueNumber(settings, "device_auto_scan_delay_seconds", 3)} onChange={(event) => saveNumber("device_auto_scan_delay_seconds", event.target.value, 0, 60)} /></Field><Field label={_("Auto-Quarantine Threats")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_auto_quarantine", false)} onChange={(event) => void saveSetting("device_auto_scan_auto_quarantine", event.target.checked)} /></Field><Field label={_("Notifications")} detail={_("Show desktop notifications for device scan events.")}><input type="checkbox" disabled={!valueBoolean(settings, "notifications_enabled", true)} checked={valueBoolean(settings, "device_auto_scan_notify", true)} onChange={(event) => void saveSetting("device_auto_scan_notify", event.target.checked)} /></Field>{!valueBoolean(settings, "notifications_enabled", true) && <p className="muted">{_("Desktop notifications are globally disabled in Behavior.")}</p>}<Field label={_("Skip on Battery")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_skip_on_battery", true)} onChange={(event) => void saveSetting("device_auto_scan_skip_on_battery", event.target.checked)} /></Field></Section></div>;
 }
 
 function VirusTotalPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {

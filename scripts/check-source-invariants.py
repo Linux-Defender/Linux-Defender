@@ -212,6 +212,10 @@ def main() -> int:
         failures.append("Claude Code Stop hook lost the absolute project path")
 
     runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
+    if "fn app_restart" in runtime and "state.scan_active()" not in runtime:
+        failures.append("app_restart lost its scan-active guard")
+
+
     if runtime.count("app.exit(0)") > runtime.count("force_exit(") - 1:
         failures.append("an exit site in runtime.rs bypasses force_exit and the exiting guard")
 

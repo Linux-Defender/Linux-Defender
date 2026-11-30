@@ -26,7 +26,7 @@ For every raw key, default, location, and host boundary see [Configuration](/Lin
 
 ## Language
 
-Open **Preferences → Behavior → Language** to use **Automatic (System)** or choose `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, or `zh_CN`. Restart Linux Defender after changing the selection so the core, CLI, tray, and desktop load the same catalog. See [translation](/Linux-Defender/docs/contributing/translating/) for regional locale normalization and plural-form conventions.
+Open **Preferences → Behavior → Language** to use **Automatic (System)** or choose `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, or `zh_CN`. Restart Linux Defender after changing the selection so the core, CLI, tray, and desktop load the same catalog. The **Restart Now** button performs the restart in place and refuses while a scan is running. See [translation](/Linux-Defender/docs/contributing/translating/) for regional locale normalization and plural-form conventions.
 
 ## Database update timeout
 

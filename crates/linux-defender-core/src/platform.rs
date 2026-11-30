@@ -116,12 +116,28 @@ pub struct DeviceScanPolicy {
 
 impl DeviceScanPolicy {
     pub fn permits(&self, info: &MountInfo) -> bool {
-        self.enabled
-            && self.allowed_types.contains(&info.device_type)
-            && (self.max_size_gb == 0
-                || info.size_bytes == 0
-                || info.size_bytes <= self.max_size_gb.saturating_mul(1024 * 1024 * 1024))
-            && !(self.skip_on_battery && self.on_battery)
+        self.skip_reason(info).is_none()
+    }
+
+    /// Why a newly mounted device was skipped, for debug-log diagnostics.
+    /// `None` means the device is eligible for auto-scan.
+    pub fn skip_reason(&self, info: &MountInfo) -> Option<&'static str> {
+        if !self.enabled {
+            return Some("auto-scan disabled");
+        }
+        if !self.allowed_types.contains(&info.device_type) {
+            return Some("device type not allowed");
+        }
+        if self.max_size_gb != 0
+            && info.size_bytes != 0
+            && info.size_bytes > self.max_size_gb.saturating_mul(1024 * 1024 * 1024)
+        {
+            return Some("device exceeds size limit");
+        }
+        if self.skip_on_battery && self.on_battery {
+            return Some("running on battery power");
+        }
+        None
     }
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -1017,10 +1033,37 @@ impl MonitorShared {
     fn on_added(self: &Arc<Self>, mount: gio::Mount) {
         let info = mount_info(&mount);
         self.ctx.emit("device-added", mount_event(&info));
-        if info.mount_point.is_empty() || !self.should_scan(&info) {
+        if info.mount_point.is_empty() {
             return;
         }
-        self.schedule(info, self.delay());
+        match self
+            .device_policy()
+            .map(|policy| policy.skip_reason(&info))
+            .unwrap_or(Some("settings unavailable"))
+        {
+            None if self.should_scan(&info) => self.schedule(info, self.delay()),
+            None => {
+                let _ = crate::logs::write_debug(
+                    &self.ctx,
+                    "DEBUG",
+                    "device-monitor",
+                    &format!(
+                        "auto-scan skipped: already scanned or queued ({})",
+                        info.mount_point
+                    ),
+                );
+            }
+            Some(reason) => {
+                // Diagnose why a mount did not start a scan (upstream #405)
+                // without changing the eligibility decision itself.
+                let _ = crate::logs::write_debug(
+                    &self.ctx,
+                    "DEBUG",
+                    "device-monitor",
+                    &format!("auto-scan skipped: {reason} ({})", info.mount_point),
+                );
+            }
+        }
     }
 
     fn on_removed(self: &Arc<Self>, mount: gio::Mount) {
@@ -1052,10 +1095,8 @@ impl MonitorShared {
         self.ctx.emit("device-removed", mount_event(&info));
     }
 
-    fn policy_permits(&self, info: &MountInfo) -> bool {
-        let Ok(settings) = self.ctx.settings() else {
-            return false;
-        };
+    fn device_policy(&self) -> Option<DeviceScanPolicy> {
+        let settings = self.ctx.settings().ok()?;
         let allowed_types = settings
             .get("device_auto_scan_types")
             .and_then(Value::as_array)
@@ -1067,7 +1108,7 @@ impl MonitorShared {
                     .collect()
             })
             .unwrap_or_else(|| vec![DeviceType::Removable, DeviceType::External]);
-        DeviceScanPolicy {
+        Some(DeviceScanPolicy {
             enabled: setting_bool(&settings, "device_auto_scan_enabled", false),
             allowed_types,
             max_size_gb: settings
@@ -1076,8 +1117,12 @@ impl MonitorShared {
                 .unwrap_or(32),
             skip_on_battery: setting_bool(&settings, "device_auto_scan_skip_on_battery", true),
             on_battery: crate::host::on_battery(),
-        }
-        .permits(info)
+        })
+    }
+
+    fn policy_permits(&self, info: &MountInfo) -> bool {
+        self.device_policy()
+            .is_some_and(|policy| policy.permits(info))
     }
 
     fn should_scan(&self, info: &MountInfo) -> bool {

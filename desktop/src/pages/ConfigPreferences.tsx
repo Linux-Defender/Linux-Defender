@@ -2,6 +2,7 @@ import { forwardRef, type ReactNode, useCallback, useEffect, useImperativeHandle
 
 import { notify, openExternal, openPaths, request } from "../api";
 import { Icon } from "../Icon";
+import { NumberStepper } from "../NumberStepper";
 import { Modal } from "../Modal";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
@@ -245,7 +246,7 @@ function NumberField({ label, field, value: currentValue, min, max, onChange, no
   const id = fieldId(field);
   return <label className="field field-control" htmlFor={id}>
     <span>{label}</span>
-    <input id={id} type="number" min={min} max={max} step="1" value={currentValue} onChange={(event) => onChange(Number(event.target.value))} />
+    <NumberStepper id={id} min={min} max={max} step="1" value={currentValue} onChange={(event) => onChange(Number(event.target.value))} />
     {note && <small className="muted">{note}</small>}
   </label>;
 }
