@@ -9,6 +9,7 @@
 #   ./scripts/local-run.sh --verify             # Every local build/test/format/static gate (full matrix)
 #   ./scripts/local-run.sh --audit              # Canonical deep audit (quick static gates)
 #   ./scripts/local-run.sh --deps               # Sync locked Bun dependencies only
+#   ./scripts/local-run.sh --pull --integrations # Pull, install file-manager actions, dev run
 #
 # From any directory: ./scripts/local-run.sh is the single documented replacement for
 # `cd desktop && bun run tauri dev` and `bun run --cwd desktop tauri dev`.
@@ -20,6 +21,7 @@ SKIP_CHECKS=false
 VERIFY=false
 AUDIT=false
 PULL=false
+INTEGRATIONS=false
 APP_ARGS=()
 
 while [ "$#" -gt 0 ]; do
@@ -38,6 +40,9 @@ while [ "$#" -gt 0 ]; do
             ;;
         --pull)
             PULL=true
+            ;;
+        --integrations)
+            INTEGRATIONS=true
             ;;
         --)
             shift
@@ -116,6 +121,11 @@ printf 'Syncing locked Bun dependencies...\n'
 
 if [ "$DEPS_ONLY" = true ]; then
     exit 0
+fi
+
+if [ "$INTEGRATIONS" = true ]; then
+    printf 'Installing file-manager actions into your user XDG directories...\n'
+    "$PROJECT_ROOT/scripts/install-dev-integrations.sh"
 fi
 
 # A stale Vite dev server on 1420 makes `tauri dev` fail. Only kill our own

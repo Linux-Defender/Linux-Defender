@@ -16,7 +16,7 @@ The in-app **Preferences → Behavior → Configure Integration** manager is ava
 
 ### Running from a source checkout
 
-`cd ~/Linux-Defender && git pull --ff-only`, then `cd desktop && bun run tauri dev` starts the app, but a source run installs **no** file-manager launchers — the context menu will not show Linux Defender until you install the package or stage the actions yourself. From the repository root run `./scripts/install-dev-integrations.sh` once; it installs all eight actions for Nautilus, Nemo, Dolphin/Konqueror and Thunar into your user XDG directories, pointing them at the locally built `target/debug/linux-defender`. Use `--manager dolphin` to install only one file manager, and `--remove` to undo. It never uses root or `pkexec`. Restart the file manager if the entries do not appear immediately.
+`cd ~/Linux-Defender && git pull --ff-only`, then `cd desktop && bun run tauri dev` starts the app, but a source run installs **no** file-manager launchers — the context menu will not show Linux Defender until you install the package or stage the actions yourself. From the repository root run `./scripts/install-dev-integrations.sh` once; it installs all eight actions for Nautilus, Nemo, Dolphin/Konqueror and Thunar into your user XDG directories. A debug build loads its frontend from Vite on `127.0.0.1:1420`, so the generated launcher starts Vite if it is not already running, waits until it responds, and only then starts the app — no separate terminal and no stale release artifact. Use `--manager dolphin` to install only one file manager, and `--remove` to undo. It never uses root or `pkexec`. Restart the file manager if the entries do not appear immediately.
 
 ## Compatibility
 

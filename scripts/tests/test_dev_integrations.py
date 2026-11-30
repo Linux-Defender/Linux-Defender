@@ -26,10 +26,14 @@ class DevIntegrationsTest(unittest.TestCase):
             if asset.is_file():
                 self.assertIn(asset.name, self.text, asset.name)
 
-    def test_launchers_point_at_the_local_binary(self) -> None:
+    def test_launchers_wait_for_vite_instead_of_a_stale_release_build(self) -> None:
+        self.assertNotIn("target/release/linux-defender", self.text)
         self.assertIn("target/debug/linux-defender", self.text)
-        self.assertIn("Exec=$BIN_ESCAPED", self.text)
-        self.assertIn("LAUNCHER='$BIN'", self.text)
+        self.assertIn("dev-launcher.sh", self.text)
+        self.assertIn("127.0.0.1:1420", self.text)
+        self.assertIn("curl -fsS -o /dev/null", self.text)
+        self.assertIn("Exec=$WRAPPER_ESCAPED", self.text)
+        self.assertIn("LAUNCHER='$WRAPPER'", self.text)
 
     def test_dolphin_actions_are_executable_and_icons_resolve(self) -> None:
         self.assertIn("chmod 755", self.text)
@@ -46,6 +50,12 @@ class DevIntegrationsTest(unittest.TestCase):
             stripped = line.strip()
             self.assertFalse(stripped.startswith("sudo "), stripped)
             self.assertFalse(stripped.startswith("pkexec "), stripped)
+
+    def test_canonical_command_can_set_up_integrations(self) -> None:
+        local_run = (ROOT / "scripts/local-run.sh").read_text(encoding="utf-8")
+        self.assertIn("--integrations", local_run)
+        self.assertNotIn("cargo build --release", local_run)
+        self.assertIn("scripts/install-dev-integrations.sh", local_run)
 
     def test_documented_and_cross_layer_wired(self) -> None:
         scripts_index = (ROOT / "docs/documentation/SCRIPTS.md").read_text(encoding="utf-8")

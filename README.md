@@ -92,6 +92,7 @@ cargo test --workspace --locked
 ./scripts/local-run.sh                 # same run without pulling
 ./scripts/local-run.sh --verify        # every local build, test, format and static gate
 ./scripts/local-run.sh --audit         # canonical deep audit
+./scripts/local-run.sh --pull --integrations  # pull + file-manager actions + dev run
 ```
 
 Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audit` in Claude Code. See the [development guide](website/src/content/docs/docs/contributing/development.md) for the full validation and packaging workflow. Run `bash scripts/audit-consistency.sh` for a single full local consistency audit.

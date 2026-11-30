@@ -86,11 +86,12 @@ From the repository root, install the locked frontend dependencies and start Tau
 ./scripts/local-run.sh                 # same run without pulling
 ./scripts/local-run.sh --verify        # every local build, test, format and static gate
 ./scripts/local-run.sh --audit         # canonical deep audit
+./scripts/local-run.sh --pull --integrations  # pull, self-contained build, file-manager actions, dev run
 ```
 
 `local-run.sh` is the single canonical command. Running `cd desktop && bun run tauri dev`
 or `bun run --cwd desktop tauri dev` directly is equivalent but does not free a stale Vite
-server on port 1420, which makes `tauri dev` fail with "Port 1420 is already in use". Neither command installs file-manager actions; run `./scripts/install-dev-integrations.sh` once from the repository root if you need the Nautilus, Nemo, Dolphin/Konqueror or Thunar context menus while developing (see [Desktop integrations](/Linux-Defender/docs/reference/desktop-integrations/)).
+server on port 1420, which makes `tauri dev` fail with "Port 1420 is already in use". Neither command installs file-manager actions; run `./scripts/local-run.sh --pull --integrations` (or `./scripts/install-dev-integrations.sh` once from the repository root) if you need the Nautilus, Nemo, Dolphin/Konqueror or Thunar context menus while developing. The generated launcher starts Vite when needed, so the actions work without a separate terminal (see [Desktop integrations](/Linux-Defender/docs/reference/desktop-integrations/)).
 
 Use the Tauri command for desktop development; do not substitute direct `cargo run`. Tauri development uses its configured `build.devUrl`, while the native custom-protocol production binary embeds `frontendDist`. `scripts/local-run.sh` wraps the same workflow from the repository root (`--deps` syncs locked
 dependencies, `--run -- /path` passes a target, `--verify` runs everything and `--audit`
