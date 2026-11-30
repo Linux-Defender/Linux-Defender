@@ -440,4 +440,6 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 179 | Universal landing page | Rewrote the site install section from a CachyOS-only guide to one universal command with per-distro prerequisites and all six formats; corrected the stale "transitional identifiers / migration still being completed" copy in the landing page and guarded against recurrence across the landing page, README, download page, installation guide and getting-started guide. |
 
+| 181 | AI/contributor handoff map | Added a canonical handoff table to FINAL-REPORT.md covering features, ledger, parity records, checkers/gates, run/audit commands, reviewed assets and dependency advisories, with a source invariant so the map cannot go stale. |
+
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

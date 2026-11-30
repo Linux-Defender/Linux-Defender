@@ -15,6 +15,20 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 - **Site and visuals**: production-preview browser verification with Lighthouse 1.0 accessibility / 1.0 best practices / 1.0 SEO; all screenshots regenerated from the current UI and pinned in AppStream byte-for-byte; guides expanded to cover every package format and distribution, provenance verification, diagnostics, recovery, and CLI filters. Universal install guidance (one cross-distribution command, per-distro prerequisites, six formats) was re-verified on the production preview after that change.
 - **Automation**: 100+ read-only review agents across two full fleets, plus focused follow-up fleets; every confirmed finding was fixed or explicitly dispositioned in the parity matrix and ledger. Fail-closed guards wire new invariants into `check-all.sh`, CI, scripts index, gate wiring, doc indexes, and cross-layer contracts.
 
+## AI and contributor handoff map
+
+| Question | Canonical source |
+| --- | --- |
+| What features exist and how do they behave? | `docs/UI-INVENTORY.md`, `docs/DESIGN.md`, `website/src/content/docs/docs/` |
+| What was requested, where is it satisfied, which check re-verifies it? | `docs/revival/CHAT-AND-PROJECT-AUDIT.md` (ledger rows 1–180) |
+| What was ported, deferred, superseded, and from which upstream commit? | `docs/revival/RELATED-PROJECT-REVIEW.md`, `docs/clamui-fork/STATUS.md`, `parity-lock.json` |
+| Which checkers/gates/scripts exist and where are they wired? | `docs/documentation/SCRIPTS.md`, `scripts/check-all.sh`, `scripts/cross-layer-contracts.json` |
+| How do I run, test, audit and back up the tree? | `README.md`, `website/src/content/docs/docs/contributing/development.md`, this report |
+| Which assets/pins are reviewed? | `scripts/screenshot-manifest.json`, `data/io.github.linuxdefender.linuxdefender.metainfo.xml`, `scripts/check-screenshot-branding.py` |
+| Which dependencies/advisories are reviewed? | `dependencies.txt`, `osv-scanner.toml`, `SECURITY.md`, `scripts/check-dependencies-inventory.py` |
+
+Every row above is enforced by a checker in `check-all.sh` (doc index, dead-file, stale-phrase, gate-wiring, scripts-index, cross-layer and source-invariant gates). When adding a feature, update its owning row, add a guard, regenerate derived artifacts with `./scripts/update-all.sh`, and run the full audit before declaring done.
+
 ## Verification commands
 
 ```bash

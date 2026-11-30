@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### AI handoff (2026-11-30)
+
+- Added a canonical handoff map in `docs/revival/FINAL-REPORT.md` and a guard so future assistants and contributors can find every feature record, parity decision, checker, reviewed asset and run command without guessing.
+
 ### Final reconciliation (2026-11-30)
 
 - Corrected stale ledger evidence, historical pins, fuzz-workflow disposition and the `PIPESTATUS` record; added in-format fuzz seeds for the adapted harness.
