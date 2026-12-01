@@ -3734,6 +3734,16 @@ mod helper_failure_tests {
                 Some("untrusted-basic"),
                 "E: authorization: Basic [REDACTED_SECRET] diagnostics",
             ),
+            (
+                "E: x-apikey: untrusted-vt diagnostics",
+                Some("untrusted-vt"),
+                "E: x-apikey: [REDACTED_SECRET] diagnostics",
+            ),
+            (
+                "E: API-Key: untrusted-urlscan diagnostics",
+                Some("untrusted-urlscan"),
+                "E: API-Key: [REDACTED_SECRET] diagnostics",
+            ),
             ("E: bearer ", None, "E: bearer"),
             ("E: Authorization: ", None, "E: Authorization:"),
         ];

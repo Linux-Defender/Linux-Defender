@@ -206,8 +206,10 @@ pub fn config_file_exists(path: &str) -> bool {
             .unwrap_or(false);
     }
     Path::new(path)
-        .symlink_metadata()
-        .map(|metadata| metadata.file_type().is_file() && !metadata.file_type().is_symlink())
+        // Distro packaging (NixOS, alternatives) legitimately symlinks these
+        // configs, so follow links here but still require a regular file.
+        .metadata()
+        .map(|metadata| metadata.file_type().is_file())
         .unwrap_or(false)
 }
 
@@ -308,6 +310,23 @@ pub fn resolve_freshclam_conf_path(configured: Option<&str>) -> Option<String> {
         })
         .map(str::to_owned)
         .or_else(detect_freshclam_conf_path)
+}
+
+/// Whether a caller-supplied freshclam configuration path may be handed to a
+/// privileged `freshclam` run. freshclam configs can name hook commands, so an
+/// arbitrary path from the webview would let a compromised renderer turn the
+/// normal polkit prompt into root command execution. Only the distro configs
+/// this product detects are accepted.
+pub fn is_allowed_freshclam_conf_path(path: &str) -> bool {
+    let candidate = Path::new(path);
+    candidate.is_absolute()
+        && !path.chars().any(char::is_control)
+        && !candidate
+            .components()
+            .any(|component| matches!(component, std::path::Component::ParentDir))
+        && FRESHCLAM_CONFIGS
+            .iter()
+            .any(|allowed| candidate == Path::new(allowed))
 }
 
 pub fn is_allowed_database_dir(path: &str) -> bool {
@@ -1270,6 +1289,20 @@ mod tests {
         assert!(!is_allowed_database_dir(
             "/var/lib/clamav\nDatabaseCustomURL file:///x"
         ));
+    }
+
+    #[test]
+    fn caller_supplied_freshclam_config_is_limited_to_distro_paths() {
+        assert!(is_allowed_freshclam_conf_path("/etc/clamav/freshclam.conf"));
+        assert!(is_allowed_freshclam_conf_path("/etc/freshclam.conf"));
+        assert!(!is_allowed_freshclam_conf_path("/tmp/evil.conf"));
+        assert!(!is_allowed_freshclam_conf_path(
+            "/etc/freshclam.conf/../../tmp/evil.conf"
+        ));
+        assert!(!is_allowed_freshclam_conf_path(
+            "/etc/freshclam.conf\nOnUpdateExecute id"
+        ));
+        assert!(!is_allowed_freshclam_conf_path("etc/freshclam.conf"));
     }
 
     #[test]

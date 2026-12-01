@@ -1710,6 +1710,8 @@ pub(crate) fn redact_secrets(output: &mut String) {
         "secret=",
         "key=",
         "x-api-key:",
+        "x-apikey:",
+        "api-key:",
     ] {
         let mut offset = 0;
         while let Some(relative) = find_ascii_case_insensitive(&output[offset..], prefix) {

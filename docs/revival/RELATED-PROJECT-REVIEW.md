@@ -635,8 +635,16 @@ Reviewed at `ca283909` with 50+ read-only agents across every layer. These resid
 New residual risks recorded in wave 3 (fleet audit, ledger row 185):
 
 - **DNS-rebinding SSRF for online services** (`urlscan.rs:170-221`, `virustotal.rs:1414-1462`): private/loopback literals are rejected and redirects disabled, but a hostname resolving to a private address is not resolved at validation time. Fixing requires a trusted resolver plus IP pinning to close the TOCTOU window; deferred because it changes the network contract and needs dedicated tests.
-- **Generic secret redaction breadth** (`logs.rs`): URLhaus keys and `?key=`/`token=` query forms are redacted, but a raw VT/urlscan token in free text is not scrubbed. Fixing requires looking up configured credential values at every emission site; deferred until a redaction contract with tests is defined.
+- **Generic secret redaction breadth** (`logs.rs`): **narrowed in wave 4** — the `x-apikey:` and `API-Key:` header forms are now redacted with tests. A raw token appearing as bare free text (with no key name in front of it) is still not scrubbed; closing that needs a registered-secret contract so configured values are looked up at emission time.
 - **atomic_write parent symlink** (`common.rs:424-483`): the temp file itself is `O_NOFOLLOW`, but parent directories are created with `create_dir_all`, which follows existing symlinks. Fixing requires `openat`-based parent walking like the quarantine integration path.
 
+
+Wave 4 closed the other actionable findings from wave 3 (ledger row 186):
+
+- **`ReqwestTransport` key attachment**: the VirusTotal API key is now refused unless the request goes to `*.virustotal.com` over HTTPS, so a future caller deriving a URL from remote data cannot leak the key. Upload URLs remain pre-signed and unkeyed.
+- **Privileged `freshclam` config allowlist**: a webview-supplied `config_path` is accepted only when it is one of the distro freshclam configs (absolute, no `..`, no control characters); anything else falls back to the persisted/default path before any polkit run.
+- **Hourly minute discarded**: hourly schedules now honour the chosen minute in both the systemd calendar and the cron expression, with tests, instead of silently firing at `:00`.
+- **Duplicated program probe**: `program_available` and `host_program_available` were merged into the Flatpak-correct helper so `systemctl`/`crontab` detection cannot diverge between backends.
+- **Symlinked distro config regression**: wave 3 made `config_file_exists` reject symlinks; that broke legitimate NixOS/`alternatives` layouts. Detection now follows links again but still requires a regular file, while our own reads stay `O_NOFOLLOW`.
 
 Fixed in these waves (not deferred): MCP endpoint/path/mode, gettext plural and dynamic literals, scheduler launcher injection and dual-backend cleanup guard, quarantine overflow/fsync/name validation, CLI argv/flag/nested-action/path sanitization, Debian helper key embedding, AppImage squashfs permissions (upstream PR #378), VT stats fail-open, scanner id/output/history/stdin, rkhunter warning parsing, bounded CVD header, host probe sanitization, frontend races and IPC validation, fail-open gates, audit launch buttons, and six-format docs.

@@ -1162,7 +1162,12 @@ fn save_log(ctx: &Context, result: &UpdateResult, duration: Duration) {
 
 fn selected_config(ctx: &Context, requested: Option<&str>) -> Option<String> {
     if let Some(requested) = requested {
-        return Some(requested.to_owned());
+        // The webview is untrusted. A privileged freshclam run must only ever
+        // parse a distro configuration file; anything else falls back to the
+        // persisted/user-resolved path below.
+        if crate::host::is_allowed_freshclam_conf_path(requested) {
+            return Some(requested.to_owned());
+        }
     }
     let configured = ctx.settings().ok().and_then(|settings| {
         settings

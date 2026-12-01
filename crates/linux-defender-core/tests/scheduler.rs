@@ -28,6 +28,10 @@ fn calendar_and_cron_use_python_weekday_mapping_and_safe_month_days() {
         "*-*-* *:00:00"
     );
     assert_eq!(
+        on_calendar(ScheduleFrequency::Hourly, "14:30", 0, 1),
+        "*-*-* *:30:00"
+    );
+    assert_eq!(
         on_calendar(ScheduleFrequency::Daily, "bad", 0, 1),
         "*-*-* 02:00:00"
     );
@@ -54,6 +58,10 @@ fn calendar_and_cron_use_python_weekday_mapping_and_safe_month_days() {
     assert_eq!(
         cron_expression(ScheduleFrequency::Monthly, "14:30", 0, 0),
         "30 14 1 * *"
+    );
+    assert_eq!(
+        cron_expression(ScheduleFrequency::Hourly, "14:30", 0, 1),
+        "30 * * * *"
     );
 }
 

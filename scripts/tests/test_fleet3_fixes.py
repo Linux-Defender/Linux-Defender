@@ -12,7 +12,6 @@ class Fleet3FixesTest(unittest.TestCase):
         host = (ROOT / "crates/linux-defender-core/src/host.rs").read_text(encoding="utf-8")
         self.assertIn("libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK", host)
         self.assertIn("metadata.file_type().is_file()", host)
-        self.assertIn("symlink_metadata()", host)
 
     def test_daemon_log_reads_are_bounded_and_no_tail_on_arbitrary_path(self) -> None:
         logs = (ROOT / "crates/linux-defender-core/src/logs.rs").read_text(encoding="utf-8")
@@ -32,6 +31,16 @@ class Fleet3FixesTest(unittest.TestCase):
         self.assertIn("Component::ParentDir", config)
         self.assertIn("target.trim().is_empty()", scheduler)
         self.assertIn("target.chars().any(char::is_control)", scheduler)
+
+    def test_webview_freshclam_config_is_allowlisted_before_privileged_run(self) -> None:
+        updater = (ROOT / "crates/linux-defender-core/src/updater.rs").read_text(encoding="utf-8")
+        self.assertIn("crate::host::is_allowed_freshclam_conf_path(requested)", updater)
+        self.assertIn("fn is_allowed_freshclam_conf_path", (ROOT / "crates/linux-defender-core/src/host.rs").read_text(encoding="utf-8"))
+
+    def test_scheduler_hourly_keeps_the_chosen_minute(self) -> None:
+        scheduler = (ROOT / "crates/linux-defender-core/src/scheduler.rs").read_text(encoding="utf-8")
+        self.assertIn('ScheduleFrequency::Hourly => format!("*-*-* *:{minute:02}:00")', scheduler)
+        self.assertIn('ScheduleFrequency::Hourly => format!("{minute} * * * *")', scheduler)
 
 
 if __name__ == "__main__":

@@ -43,7 +43,10 @@ accessibility work while adopting safe upstream ideas additively.
 ## Desktop pages
 
 - **Overview** (`pages/Overview.tsx`): protection hero, metric cards, protection checks,
-  and the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
+  quick actions and Latest scan card. The four Scan Statistics cards use
+  `.statistics-grid-four`: two balanced rows at the default 900×700 window and four across
+  only when there is room, so a single orphan card can never sit alone on its own row.
+  Keep the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
   a separate row floating above it; keep the three values (target, files, threats) there.

@@ -417,7 +417,7 @@ fn disable_systemd(ctx: &Context) -> AppResult<()> {
         (SERVICE_NAME, TIMER_NAME),
         (LEGACY_SERVICE_NAME, LEGACY_TIMER_NAME),
     ] {
-        if !program_available("systemctl") {
+        if !host_program_available("systemctl") {
             if let Err(error) = remove_systemd_units(&dir, service, timer) {
                 failures.push(error);
             }
@@ -454,7 +454,7 @@ fn disable_systemd(ctx: &Context) -> AppResult<()> {
             failures.push(error);
         }
     }
-    if program_available("systemctl") {
+    if host_program_available("systemctl") {
         if let Err(error) = run_host("systemctl", &["--user", "daemon-reload"]) {
             failures.push(error);
         }
@@ -560,12 +560,8 @@ fn enable_cron(schedule: &ScheduleConfig) -> AppResult<()> {
     install_crontab(&format!("{}\n", lines.join("\n")))
 }
 
-fn program_available(name: &str) -> bool {
-    run_host("which", &[name]).is_ok_and(|output| output.status.success())
-}
-
 fn disable_cron_if_available() -> AppResult<()> {
-    if !program_available("crontab") {
+    if !host_program_available("crontab") {
         return Ok(());
     }
     disable_cron()
@@ -659,7 +655,9 @@ pub fn on_calendar(
 ) -> String {
     let (hour, minute) = parse_time(time);
     match frequency {
-        ScheduleFrequency::Hourly => "*-*-* *:00:00".to_owned(),
+        // Hourly reuses the chosen minute so the field is never silently
+        // ignored; the hour comes from the clock, not the stored time.
+        ScheduleFrequency::Hourly => format!("*-*-* *:{minute:02}:00"),
         ScheduleFrequency::Daily => format!("*-*-* {hour:02}:{minute:02}:00"),
         ScheduleFrequency::Weekly => {
             let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -683,7 +681,7 @@ pub fn cron_expression(
 ) -> String {
     let (hour, minute) = parse_time(time);
     match frequency {
-        ScheduleFrequency::Hourly => "0 * * * *".to_owned(),
+        ScheduleFrequency::Hourly => format!("{minute} * * * *"),
         ScheduleFrequency::Daily => format!("{minute} {hour} * * *"),
         ScheduleFrequency::Weekly => {
             format!("{minute} {hour} * * {}", (day_of_week + 1).rem_euclid(7))

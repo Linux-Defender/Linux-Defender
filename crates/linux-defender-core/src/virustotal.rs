@@ -548,6 +548,17 @@ impl HttpTransport for ReqwestTransport {
         // Keep the keyed builder inside the send expression so it cannot be
         // confused with error/log data by static analysis.
         let response = if request.include_api_key {
+            // Defence in depth: the API key must never be attached to a host
+            // outside VirusTotal, even if a future caller derives the URL from
+            // remote data. Upload URLs are pre-signed and never keyed.
+            let official = reqwest::Url::parse(&request.url).is_ok_and(|url| {
+                let host = url.host_str().unwrap_or_default();
+                url.scheme() == "https"
+                    && (host == "www.virustotal.com" || host.ends_with(".virustotal.com"))
+            });
+            if !official {
+                return Err(TransportError::Other);
+            }
             builder.header("x-apikey", self.api_key.clone()).send()
         } else {
             builder.send()

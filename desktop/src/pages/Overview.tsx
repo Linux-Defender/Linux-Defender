@@ -208,7 +208,7 @@ export default function Overview({ active }: { active: boolean }) {
         <div><h2 id="overview-statistics-heading">{_("Scan Statistics")}</h2></div>
       </header>
       {statistics
-        ? <div className="statistics-grid">
+        ? <div className="statistics-grid statistics-grid-four">
           {cards.map((card) => <article className={`metric-card${card.alert ? " error threat-detected" : ""}`} key={card.label}>
             <h3 className="row-title">{card.label}</h3>
             <strong>{card.value}</strong>

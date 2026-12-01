@@ -1649,6 +1649,16 @@ button.log-row:hover:not(:disabled),
   margin-bottom: 12px;
 }
 
+/* A four-card metric set must never leave one card stranded on its own row at
+   the default 900x700 window; use two balanced rows until four truly fit. */
+.statistics-grid-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1000px) {
+  .statistics-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .metric-card,
 .quick-actions > button {
   min-width: 0;
