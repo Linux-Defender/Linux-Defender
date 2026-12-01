@@ -139,6 +139,7 @@ function parseAuditProgress(value: unknown): AuditSection | null {
 export default function Audit(): JSX.Element {
   const [sections, setSections] = useState<AuditSection[]>([]);
   const [includeLimitedScan, setIncludeLimitedScan] = useState(false);
+  const [settingsReady, setSettingsReady] = useState(false);
   const [running, setRunning] = useState(false);
   const [deepRunning, setDeepRunning] = useState<"lynis" | "chkrootkit" | "rkhunter" | "all" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -193,7 +194,8 @@ export default function Audit(): JSX.Element {
       .then((settings) => {
         if (active) setIncludeLimitedScan(settings.audit_limited_scan === true);
       })
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => { if (active) setSettingsReady(true); });
     return () => { active = false; };
   }, []);
   const toggleLimitedScan = (enabled: boolean): void => {
@@ -201,6 +203,7 @@ export default function Audit(): JSX.Element {
     void request("settings.update", { audit_limited_scan: enabled }).catch(() => undefined);
   };
   useEffect(() => {
+    if (!settingsReady) return;
     let active = true;
     let unlisten: (() => void) | undefined;
     void onEvent((event) => {
@@ -224,7 +227,7 @@ export default function Audit(): JSX.Element {
       active = false;
       unlisten?.();
     };
-  }, []);
+  }, [settingsReady]);
 
   
 
