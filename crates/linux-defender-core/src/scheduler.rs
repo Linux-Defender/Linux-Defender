@@ -283,7 +283,18 @@ fn systemd_dir(ctx: &Context) -> PathBuf {
 }
 
 fn detect_backend() -> SchedulerBackend {
-    if is_flatpak() || systemctl_available() {
+    if is_flatpak() {
+        // The Flatpak sandbox cannot write the host's ~/.config/systemd/user,
+        // so a "successful" unit write there would silently never schedule.
+        // Host cron is reachable through `flatpak-spawn --host`; use it when
+        // present, otherwise fail closed instead of reporting a phantom timer.
+        return if host_program_available("crontab") {
+            SchedulerBackend::Cron
+        } else {
+            SchedulerBackend::None
+        };
+    }
+    if systemctl_available() {
         SchedulerBackend::Systemd
     } else if host_program_available("crontab") {
         SchedulerBackend::Cron
@@ -301,7 +312,7 @@ fn systemctl_available() -> bool {
 
 fn host_program_available(program: &str) -> bool {
     if is_flatpak() {
-        return true;
+        return run_host("which", &[program]).is_ok_and(|output| output.status.success());
     }
     find_on_path(program).is_some()
 }
@@ -623,13 +634,18 @@ pub fn validate_launcher_command(command: &[String]) -> AppResult<()> {
 
 pub fn validate_target_paths(targets: &[String]) -> AppResult<()> {
     for target in targets {
+        if target.trim().is_empty() {
+            return Err("Scheduled target path is empty".to_string());
+        }
         if target.contains('\n') || target.contains('\r') {
             return Err(format!(
                 "Invalid path contains newline characters: {target}"
             ));
         }
-        if target.contains('\0') {
-            return Err(format!("Invalid path contains null bytes: {target}"));
+        if target.chars().any(char::is_control) {
+            return Err(format!(
+                "Invalid path contains control characters: {target}"
+            ));
         }
     }
     Ok(())
@@ -722,7 +738,7 @@ pub fn service_file(command: &[String], schedule: &ScheduleConfig) -> String {
         command.replace('%', "%%").replace('$', "$$"),
         arguments.replace('$', "$$").replace('%', "%%")
     );
-    format!("[Unit]\nDescription=Linux Defender Scheduled Antivirus Scan\nAfter=network.target\n\n[Service]\nType=oneshot\nExecStart={command}\nNice=19\nIOSchedulingClass=idle\n\n[Install]\nWantedBy=default.target\n")
+    format!("[Unit]\nDescription=Linux Defender Scheduled Antivirus Scan\nAfter=network.target\n\n[Service]\nType=oneshot\nExecStart={command}\nNice=19\nIOSchedulingClass=idle\nTimeoutStartSec=infinity\n\n[Install]\nWantedBy=default.target\n")
 }
 
 pub fn timer_file(calendar: &str) -> String {
@@ -1221,6 +1237,9 @@ fn run_scheduled_inner(args: &[String], ctx: Context) -> AppResult<i32> {
             .into_iter()
             .flatten()
         {
+            if ctx.interrupted() {
+                return Ok(130);
+            }
             let Some(path) = threat.get("file_path").and_then(Value::as_str) else {
                 continue;
             };

@@ -471,32 +471,47 @@ fn daemon(ctx: &Context, args: &Value) -> AppResult<Value> {
         .and_then(Value::as_str)
         .filter(|path| !path.is_empty())
     {
-        configs.insert(0, config.to_owned());
+        // Only accept absolute, component-clean paths; read_host_bytes rejects
+        // symlinks and non-regular files.
+        if Path::new(config).is_absolute() && !config.contains("..") {
+            configs.insert(0, config.to_owned());
+        }
     }
     configs.sort();
     configs.dedup();
     for config in configs {
-        if let Ok(output) = crate::common::host_command("cat", &[config]).output() {
-            if output.status.success() {
-                candidates.extend(String::from_utf8_lossy(&output.stdout).lines().filter_map(
-                    |line| {
-                        let line = line.trim();
-                        line.strip_prefix("LogFile")
-                            .and_then(|value| value.split_whitespace().next())
-                            .map(ToOwned::to_owned)
-                    },
-                ));
-            }
+        if let Ok(bytes) = crate::host::read_host_bytes(&config) {
+            let content = String::from_utf8_lossy(&bytes);
+            candidates.extend(content.lines().filter_map(|line| {
+                let line = line.trim();
+                line.strip_prefix("LogFile")
+                    .and_then(|value| value.split_whitespace().next())
+                    .map(ToOwned::to_owned)
+            }));
         }
     }
     candidates.sort();
     candidates.dedup();
     for path in candidates {
-        let output = crate::common::host_command("tail", &["-n".into(), lines.to_string(), path])
-            .output()
-            .map_err(|error| format!("reading daemon log: {error}"))?;
-        if output.status.success() {
-            let content = private_text(&String::from_utf8_lossy(&output.stdout));
+        if !Path::new(&path).is_absolute() || path.contains("..") {
+            continue;
+        }
+        if let Ok(bytes) = crate::host::read_host_bytes(&path) {
+            let content = String::from_utf8_lossy(&bytes);
+            let tail = if lines as usize >= content.lines().count() {
+                content.to_string()
+            } else {
+                content
+                    .lines()
+                    .rev()
+                    .take(lines as usize)
+                    .collect::<Vec<_>>()
+                    .into_iter()
+                    .rev()
+                    .collect::<Vec<_>>()
+                    .join("\n")
+            };
+            let content = private_text(&tail);
             return Ok(
                 json!({"success": true, "content": if content.trim().is_empty() { "(Log file is empty)" } else { &content }, "source": "file"}),
             );

@@ -628,7 +628,15 @@ Reviewed at `ca283909` with 50+ read-only agents across every layer. These resid
 - **Profile storage invalid-shape backup / invalid entry drops** (`profiles.rs:446-477`): valid JSON with a bad shape or one invalid entry is overwritten without backup. Needs a normalization/backup contract like `settings.rs` plus compatibility tests.
 - **Config save validates untouched directives** (`config.rs:727`): a pre-existing invalid value blocks an unrelated save. Needs a split between submitted-key validation and merged-document cross-key invariants.
 - **Legacy migration symlinks and aside-name cap**: **resolved** — `common.rs` rejects symlinks on both sides and uses an unbounded aside search (ledger rows 160/170).
-- **Scheduler cancellation during auto-quarantine** (`scheduler.rs:1117-1153`): cancellation is checked after the scan but not inside the per-threat loop. Needs a prompt `Ok(130)` per iteration with rollback-safe state.
+- **Scheduler cancellation during auto-quarantine**: **resolved** — the per-threat loop checks `ctx.interrupted()` and returns `Ok(130)` (ledger row 185).
 - **Release tag preflight** (`release.yml:19-47`): tag/ref validation still runs in the final job after signed builds. Moving it earlier changes a human-only workflow and is deferred until a release is prepared.
+
+
+New residual risks recorded in wave 3 (fleet audit, ledger row 185):
+
+- **DNS-rebinding SSRF for online services** (`urlscan.rs:170-221`, `virustotal.rs:1414-1462`): private/loopback literals are rejected and redirects disabled, but a hostname resolving to a private address is not resolved at validation time. Fixing requires a trusted resolver plus IP pinning to close the TOCTOU window; deferred because it changes the network contract and needs dedicated tests.
+- **Generic secret redaction breadth** (`logs.rs`): URLhaus keys and `?key=`/`token=` query forms are redacted, but a raw VT/urlscan token in free text is not scrubbed. Fixing requires looking up configured credential values at every emission site; deferred until a redaction contract with tests is defined.
+- **atomic_write parent symlink** (`common.rs:424-483`): the temp file itself is `O_NOFOLLOW`, but parent directories are created with `create_dir_all`, which follows existing symlinks. Fixing requires `openat`-based parent walking like the quarantine integration path.
+
 
 Fixed in these waves (not deferred): MCP endpoint/path/mode, gettext plural and dynamic literals, scheduler launcher injection and dual-backend cleanup guard, quarantine overflow/fsync/name validation, CLI argv/flag/nested-action/path sanitization, Debian helper key embedding, AppImage squashfs permissions (upstream PR #378), VT stats fail-open, scanner id/output/history/stdin, rkhunter warning parsing, bounded CVD header, host probe sanitization, frontend races and IPC validation, fail-open gates, audit launch buttons, and six-format docs.

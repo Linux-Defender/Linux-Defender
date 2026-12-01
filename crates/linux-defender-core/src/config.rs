@@ -4,7 +4,7 @@ use chrono::Local;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::{Component, Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
 
 const SYSTEM_PATH_PREFIXES: [&str; 4] = ["/etc/", "/usr/", "/var/", "/opt/"];
@@ -895,8 +895,14 @@ fn absolute_path(raw: &str) -> AppResult<PathBuf> {
     // proposal must be absolute and contain no NUL; host writes still go
     // through needs_elevation/privileged::validate_destination.
     let path = PathBuf::from(raw);
-    if raw.trim().is_empty() || raw.contains('\0') || !path.is_absolute() {
-        return Err("Configuration path must be an absolute path without NUL bytes".to_owned());
+    if raw.trim().is_empty()
+        || raw.contains('\0')
+        || !path.is_absolute()
+        || path.components().any(|part| part == Component::ParentDir)
+    {
+        return Err(
+            "Configuration path must be an absolute, normalized path without NUL bytes".to_owned(),
+        );
     }
     Ok(path)
 }

@@ -76,6 +76,7 @@ application runtime dependencies.
 - `scripts/install-dev-integrations.sh` — user-level installer/remover for all eight file-manager actions when running the app from a source checkout (`--manager`, `--remove`); no root or `pkexec`.
 - `scripts/tests/test_dev_integrations.py` — regression tests for the source-checkout installer (all eight assets, local binary path, no privilege escalation).
 - `scripts/tests/test_adaptive_checks.py` — regression tests for the opt-in hash-only VirusTotal and bounded audit checks.
+- `scripts/tests/test_fleet3_fixes.py` — regression tests for the fleet wave 3 host-read, daemon-log, scheduler and path guards.
 
 ## Validation helpers
 

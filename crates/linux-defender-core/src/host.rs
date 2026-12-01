@@ -13,6 +13,7 @@ use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::fs;
 use std::io::Read;
+use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
 use std::process::Stdio;
 use std::time::{Duration, Instant};
@@ -204,7 +205,10 @@ pub fn config_file_exists(path: &str) -> bool {
             .map(|output| output.status.success())
             .unwrap_or(false);
     }
-    Path::new(path).is_file()
+    Path::new(path)
+        .symlink_metadata()
+        .map(|metadata| metadata.file_type().is_file() && !metadata.file_type().is_symlink())
+        .unwrap_or(false)
 }
 
 pub fn read_host_bytes(path: &str) -> AppResult<Vec<u8>> {
@@ -212,10 +216,21 @@ pub fn read_host_bytes(path: &str) -> AppResult<Vec<u8>> {
         return Err("Host path must be absolute".to_owned());
     }
     if !is_flatpak() {
+        // Do not follow a symlink or read a non-regular file: a path that
+        // was safe at validation time could have been replaced by then.
+        let file = fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK)
+            .open(path)
+            .map_err(|error| format!("Cannot read {path}: {error}"))?;
+        let metadata = file
+            .metadata()
+            .map_err(|error| format!("Cannot read {path}: {error}"))?;
+        if !metadata.file_type().is_file() || metadata.file_type().is_symlink() {
+            return Err(format!("Host path is not a regular file: {path}"));
+        }
         let mut bytes = Vec::new();
-        fs::File::open(path)
-            .map_err(|error| format!("Cannot read {path}: {error}"))?
-            .take(MAX_HOST_OUTPUT_BYTES + 1)
+        file.take(MAX_HOST_OUTPUT_BYTES + 1)
             .read_to_end(&mut bytes)
             .map_err(|error| format!("Cannot read {path}: {error}"))?;
         if bytes.len() as u64 > MAX_HOST_OUTPUT_BYTES {
