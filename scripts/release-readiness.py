@@ -32,7 +32,7 @@ RELEASE_NOTES = ROOT / "RELEASE_NOTES.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 SIGNING_KEY = ROOT / "signing-key.asc"
 SIGNING_DOC = ROOT / "website/src/content/docs/docs/contributing/signing.md"
-FINGERPRINT = "28CA212A766A6D51273EBBD277B8EC8622C91282"
+FINGERPRINT = "F0325E26C3FD0BD872B623D7507AED3D98148CD6"
 RELEASE_WORKFLOW = "release.yml"
 SEMVER = re.compile(r"^\d+\.\d+\.\d+([-+][0-9A-Za-z.]+)?$")
 

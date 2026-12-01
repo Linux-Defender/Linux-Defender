@@ -91,7 +91,7 @@ jobs:
       - name: Sign and verify RPM helper package
         if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
         env:
-          EXPECTED_FINGERPRINT: 28CA212A766A6D51273EBBD277B8EC8622C91282
+          EXPECTED_FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           RPM_ARCH: ${{ matrix.arch }}
         run: |

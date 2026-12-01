@@ -47,7 +47,7 @@ const LEGACY_HELPER_MODULES: [&str; 2] = [
     "/usr/lib/clamui/clamui_privileged_paths.py",
 ];
 const PINNED_SIGNING_KEY: &[u8] = include_bytes!("../../../signing-key.asc");
-const PINNED_SIGNING_FINGERPRINT: &str = "28CA212A766A6D51273EBBD277B8EC8622C91282";
+const PINNED_SIGNING_FINGERPRINT: &str = "F0325E26C3FD0BD872B623D7507AED3D98148CD6";
 const MAX_HELPER_METADATA_BYTES: usize = 256 * 1024;
 const MAX_HELPER_PACKAGE_BYTES: u64 = 64 * 1024 * 1024;
 const O_NOFOLLOW: i32 = 0o400000;
@@ -111,7 +111,7 @@ done
 keyring=$stage/trusted.gpg
 /usr/bin/cp -- "$gnupg/pubring.gpg" "$keyring" || exit 5
 sig=$(/usr/bin/dpkg-sig --verify --keyring "$keyring" "$target") || exit 5
-printf '%s\n' "$sig" | /usr/bin/grep -q '^GOODSIG _gpgbuilder 28CA212A766A6D51273EBBD277B8EC8622C91282 ' || exit 5
+printf '%s\n' "$sig" | /usr/bin/grep -q '^GOODSIG _gpgbuilder F0325E26C3FD0BD872B623D7507AED3D98148CD6 ' || exit 5
 set +e
 /usr/bin/timeout 300 /usr/bin/apt-get install -y -- "$target"
 status=$?
@@ -189,10 +189,10 @@ while IFS=: read -r kind _ _ _ _ _ _ _ _ fingerprint _; do
 done <<LINUX_DEFENDER_KEY_LISTING
 $key_listing
 LINUX_DEFENDER_KEY_LISTING
-[ "$key_count" -eq 1 ] && [ "$primary_fingerprint" = 28CA212A766A6D51273EBBD277B8EC8622C91282 ] || exit 6
+[ "$key_count" -eq 1 ] && [ "$primary_fingerprint" = "F0325E26C3FD0BD872B623D7507AED3D98148CD6" ] || exit 6
 "$gpg" --batch --no-options --homedir "$gnupg" --import "$key" || exit 6
 status=$("$gpg" --batch --no-options --homedir "$gnupg" --status-fd=1 --verify "$target_signature" "$target" 2>/dev/null) || exit 6
-case "$status" in *"[GNUPG:] VALIDSIG 28CA212A766A6D51273EBBD277B8EC8622C91282 "*) ;; *) exit 6;; esac
+case "$status" in *"[GNUPG:] VALIDSIG F0325E26C3FD0BD872B623D7507AED3D98148CD6 "*) ;; *) exit 6;; esac
 rpmdb=$stage/rpmdb
 /usr/bin/mkdir -m 700 -- "$rpmdb"
 /usr/bin/rpmkeys --dbpath "$rpmdb" --define '_keyring rpmdb' --define '_pkgverify_level all' --import "$key" || exit 6
