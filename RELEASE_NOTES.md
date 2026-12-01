@@ -1,6 +1,6 @@
-# Linux Defender 0.6.0 — development snapshot
+# Linux Defender 0.6.0 — release candidate
 
-This branch builds on the upstream v0.6.0 Rust/Tauri/React source baseline, then adds Linux Defender work. It is a development build; there are no signed Linux Defender release packages yet.
+This branch builds on the upstream v0.6.0 Rust/Tauri/React source baseline, then adds Linux Defender work. This is a release candidate build that accompanies the signed v0.6.0 release packages.
 
 Distribution note: draft release assets currently include DEB (app + helper), the signed RPM helper, and the signed AppImage. Flatpak and Snap are built and verified by CI (including on `v*` tags and in `Build All Packages`) but are not attached as release assets; neither has a published remote or store yet. AUR app and helper source recipes live in `aur/` and are not submitted to the AUR. Source recipes and per-format READMEs are in the repository.
 
