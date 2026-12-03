@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
-    "@astrojs/starlight": "0.43.1",
+    "@astrojs/starlight": "0.43.2",
     "astro": "7.4.13"
   },
   "overrides": {
@@ -29,7 +29,7 @@
     "@astrojs/check": "0.9.12",
     "@astrojs/markdown-satteri": "0.4.10",
     "@tailwindcss/vite": "4.3.5",
-    "@types/node": "26.6.6",
+    "@types/node": "26.6.11",
     "mermaid-isomorphic": "3.1.0",
     "playwright": "1.65.1",
     "satteri": "0.11.7",
