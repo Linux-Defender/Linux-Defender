@@ -34,6 +34,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Auto Assign](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/auto-assign.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/auto-assign.yml)
 [![REUSE](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/reuse.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/reuse.yml)
 [![Secret Scan](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/secret-scan.yml)
+[![Build SBOM](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-sbom.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-sbom.yml)
 
 </div>
 
