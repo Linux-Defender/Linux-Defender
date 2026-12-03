@@ -1,7 +1,7 @@
 # OSV-Scanner configuration, also read by the OpenSSF Scorecard
 # "Vulnerabilities" check. It sits next to Cargo.lock.
 #
-# Every entry below was reviewed against Cargo.lock on 2026-11-29. None is an
+# Every entry below was reviewed against Cargo.lock on 2026-12-03. None is an
 # exploitable vulnerability with a patched release available for the locked
 # dependency graph. `cargo audit` in CI keeps reporting all of them as
 # warnings, so they stay visible. Remove an entry as soon as its dependency
@@ -19,9 +19,9 @@ reason = "Informational unmaintained notice for chrono; no known vulnerability o
 id = "RUSTSEC-2024-0370"
 reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary."
 
-# The zbus 5 chain is pulled in by ksni, secret-service and two Tauri plugins.
-# Our direct zbus is already 6.5.0; no compatible patched release exists inside
-# those consumers' semver ranges yet.
+# The zbus 5 chain is pulled in by ksni and two Tauri plugins. Our direct zbus,
+# secret-service and notify-rust are on zbus 6.5.0; no compatible patched
+# release exists inside the remaining consumers' semver ranges yet.
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0370"
 reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."

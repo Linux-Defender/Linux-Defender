@@ -37,7 +37,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   reqwest 0.12 -> 0.13.5
   rusqlite 0.43 -> 0.43.0
   serde 1 -> 1.0.229
-  secret-service 5 -> 5.2.0
+  secret-service 6 -> 6.0.0
   serde_json 1 -> 1.0.154
   sha2 0.11 -> 0.11.2
   tempfile 3 -> 3.27.0

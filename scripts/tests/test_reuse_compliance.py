@@ -15,6 +15,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER = ROOT / "scripts/check-reuse-compliance.py"
 MASK = "0000000000000000000000000000000000000000000000000000000000000000"
+# Assembled at runtime so this test file does not itself look like a license
+# header (reuse lint scans the whole tree, including test fixtures).
+SPDX_TAG = "SPDX-License-" + "Identifier"
 
 REUSE_TOML = """version = 1
 SPDX-PackageName = "Fixture"
@@ -24,8 +27,8 @@ SPDX-PackageDownloadLocation = "https://example.invalid/fixture"
 path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Fixture Contributors"
-SPDX-License-Identifier = "MIT"
-"""
+@SPDX_TAG@ = "MIT"
+""".replace("@SPDX_TAG@", SPDX_TAG)
 
 GITLEAKS_TOML = """[extend]
 useDefault = true
@@ -165,7 +168,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
     def test_malformed_spdx_header_fails_closed(self) -> None:
         root = self.fixture()
         (root / "src/bad.rs").write_text(
-            "// SPDX-License-Identifier: MIT-2.0\nfn bad() {}\n", encoding="utf-8"
+            "// " + SPDX_TAG + ": MIT-2.0\nfn bad() {}\n", encoding="utf-8"
         )
         subprocess.run(["git", "add", "-A"], cwd=root, check=True)
         result = run(root)

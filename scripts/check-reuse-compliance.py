@@ -20,14 +20,14 @@ if len(sys.argv) == 3 and sys.argv[1] == "--root":
     ROOT = Path(sys.argv[2]).resolve()
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
-SPDX_HEADER = re.compile(r"SPDX-License-Identifier:\s*(.+)")
+SPDX_TAG = "SPDX-License-" + "Identifier"
+SPDX_HEADER = re.compile(SPDX_TAG + r":\s*(.+)")
 
 # Tooling that quotes the SPDX tag inside its own source; those literals are not
 # this file's license header.
 SPDX_QUOTING_TOOLS = frozenset(
     {
         "scripts/check-reuse-compliance.py",
-        "scripts/tests/test_reuse_compliance.py",
     }
 )
 
