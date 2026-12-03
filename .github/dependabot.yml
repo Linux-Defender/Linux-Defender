@@ -4,6 +4,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       cargo-minor-patch:
         applies-to: version-updates
@@ -16,6 +18,8 @@ updates:
     directory: "/desktop"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       desktop-minor-patch:
         applies-to: version-updates
@@ -37,6 +41,8 @@ updates:
     directory: "/website"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       website-minor-patch:
         applies-to: version-updates
@@ -57,10 +63,14 @@ updates:
     directory: "/mcp/linux-defender-assist"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       github-actions-minor-patch:
         applies-to: version-updates
