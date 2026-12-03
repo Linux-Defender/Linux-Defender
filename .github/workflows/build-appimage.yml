@@ -137,7 +137,16 @@ jobs:
           fi
           "${APPIMAGETOOL}" "${sign_args[@]}" squashfs-root/ "${appimage[0]}"
           signature="${appimage[0]}.sig"
-          test -f "$signature"
+          # appimagetool embeds an AppImage signature but does not write a
+          # detached .sig sidecar. Produce a detached signature for the
+          # release asset, then verify it against the exact final AppImage.
+          set +x
+          printf '%s\n' "$APPIMAGETOOL_SIGN_PASSPHRASE" | \
+            gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+              --local-user "$EXPECTED_FINGERPRINT" --output "$signature" \
+              --detach-sign "${appimage[0]}"
+          set -x
+          test -s "$signature"
           keyring="$(mktemp)"
           gpg --batch --export "$EXPECTED_FINGERPRINT" > "$keyring"
           gpgv --keyring "$keyring" "$signature" "${appimage[0]}"

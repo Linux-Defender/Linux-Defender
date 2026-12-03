@@ -11,6 +11,11 @@
 - The release-safe repository-state check accepts GitHub's detached pull-request checkout only when its base is `main`, while retaining the strict single-`main` rule for local release work.
 - Historical annotated version tags that point into the current history no longer block follow-up fixes; malformed, lightweight, unreachable, or duplicate-at-HEAD tags still fail closed.
 
+### Release artifacts
+
+- AppImage signing now creates a detached `.sig` after appimagetool embeds the image signature, then verifies the detached signature against the final AppImage with the pinned release key. This fixes the release job's false expectation that appimagetool creates a detached sidecar itself.
+- The release workflow now waits for both Flatpak architectures, attaches their bundles with the DEB/RPM/AppImage files, and generates a `SHA256SUMS` manifest. Snap remains a CI preview artifact rather than a published store package.
+
 ### Largest fine-comb review (2026-11-30)
 
 - Fixed an IPC-reachable panic, numeric-IP external-URL bypass, CLI terminal injection, close/quit flag and flush regressions, unbounded host/scanner limits, restart and scan-complete races, packaging/version drift and website a11y/content drift.

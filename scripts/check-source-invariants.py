@@ -199,13 +199,19 @@ def main() -> int:
             )
 
     release = read(ROOT / ".github/workflows/release.yml")
-    if "linux-defender-privileged-helper_*_amd64.deb" not in release:
-        failures.append("release.yml lost the privileged-helper DEB glob")
+    for required in ("debs/* rpms/* appimages/* flatpaks/*", "sha256sum -- * > SHA256SUMS", "files: release-assets/*"):
+        if required not in release:
+            failures.append(f"release.yml lost packaged release asset/checksum coverage: {required}")
 
     appimage = read(ROOT / "appimage/build-appimage.sh")
     for required in ("libwebkit2gtk-*.so*", "libgtk-3.so*"):
         if required not in appimage:
             failures.append(f"AppImage verification lost the {required} check")
+
+    appimage_workflow = read(ROOT / ".github/workflows/build-appimage.yml")
+    for required in ("--detach-sign", "--passphrase-fd 0", "--output \"$signature\"", "gpgv --keyring \"$keyring\""):
+        if required not in appimage_workflow:
+            failures.append(f"AppImage release verification lost {required}")
 
     claude = read(ROOT / ".claude/settings.json")
     if "CLAUDE_PROJECT_DIR" not in claude:
@@ -297,8 +303,11 @@ def main() -> int:
     if "universal source-build steps" not in getting:
         failures.append("getting-started.md lost the universal source-build link")
     install_text = read(ROOT / "website/src/content/docs/docs/installation.md")
-    if "SHA256SUMS" in install_text or "gh attestation verify" in install_text:
-        failures.append("installation.md documents verification artifacts the release workflow does not produce")
+    for required in ("SHA256SUMS", "linux-defender-x86_64.flatpak", "linux-defender-aarch64.flatpak"):
+        if required not in install_text:
+            failures.append(f"installation.md does not document the release verification/Flatpak asset: {required}")
+    if "gh attestation verify" in install_text:
+        failures.append("installation.md documents an attestation the release workflow does not produce")
     report = read(ROOT / "docs/revival/FINAL-REPORT.md")
     if "Universal install guidance" not in report or "2026-11-30" not in report:
         failures.append("FINAL-REPORT.md does not record the universal install re-verification")

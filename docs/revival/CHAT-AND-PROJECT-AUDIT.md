@@ -464,5 +464,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 191 | Overview and Statistics totals regression guard | Fixed the checker failure so CI verifies the actual Overview all-time scope label and Statistics default alongside the shared totals query; the existing tests reject changes that would make the two pages disagree again. |
 
+| 192 | Release asset signing and completeness | Fixed the AppImage release step to create and verify a detached signature after appimagetool embeds its signature; the release workflow now requires successful x86_64 and aarch64 Flatpak builds, attaches both bundles with DEB/RPM/AppImage assets, and generates SHA256SUMS. Local workflow and invariant checks pass; hosted signing still requires GitHub Actions because this environment cannot run gpg-agent. |
+
 
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

@@ -94,8 +94,8 @@ Linux Defender has no published release or signed installer packages yet, so non
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); no Linux Defender package release yet. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
 | Snap | Classic-confinement CI build target; no Snap Store release yet. |
-| Flatpak | CI build target for x86_64 and aarch64; not published on Flathub or another update remote. |
-| AppImage | x86_64 build target; the release workflow prepares a signed GitHub zsync feed, but no release/feed is published yet. |
+| Flatpak | CI build target for x86_64 and aarch64; release bundles are attached to GitHub releases when the signed release workflow succeeds. No Flathub listing is published. |
+| AppImage | x86_64 build target; the release workflow signs the image and detached signature, and prepares zsync metadata. No release/feed is published yet. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
@@ -207,13 +207,16 @@ yet. Build with `./appimage/build-appimage.sh`.
 
 ## Flatpak (sandboxed)
 
-CI builds x86_64 and aarch64 on GNOME Platform 51; nothing is published to
-Flathub or another remote yet. Host ClamAV is reached through
+CI builds x86_64 and aarch64 on GNOME Platform 51. The release workflow
+attaches `linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus a `SHA256SUMS` file to its draft release;
+the current `v0.6.0` tag did not produce a release, and nothing is published to
+Flathub or another update remote. Host ClamAV is reached through
 `flatpak-spawn --host`, and the host database directory is read host-side.
 Grant extra scan directories narrowly:
 
 ```bash
-flatpak install --user <bundle-or-remote> io.github.linuxdefender.linuxdefender
+sha256sum --ignore-missing -c SHA256SUMS
+flatpak install --user ./linux-defender-x86_64.flatpak
 flatpak run io.github.linuxdefender.linuxdefender
 flatpak override --user --filesystem=/path/to/directory io.github.linuxdefender.linuxdefender
 ```
@@ -249,13 +252,14 @@ Everything except protected host ClamAV settings works without it. Atomic and
 Flatpak hosts must not use the source installer against `/usr`. After
 installing, click **Save** in Preferences to retry pending changes.
 
-When future signed assets exist, verify them with the project's checked-in
-public key: `dpkg-sig --verify <app.deb>` and the same for the version-matched
-helper `.deb`; `gpg --verify <helper>.rpm.asc <helper>.rpm` followed by
+When future release assets exist, first verify `SHA256SUMS`, then verify
+signed packages with the project's checked-in public key: `dpkg-sig --verify
+<app.deb>` and the same for the version-matched helper `.deb`;
+`gpg --verify <helper>.rpm.asc <helper>.rpm` followed by
 `rpm --checksig <helper>.rpm`; and `gpgv --keyring <checked-in-keyring.gpg>
-<AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles use
-their own signature on `flatpak install --from`. No release assets are published
-yet.
+<AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles are
+checksum-verified and installed with Flatpak; they are not GPG-signed release
+assets. The failed `v0.6.0` run published no release assets.
 
 ## Safe testing
 

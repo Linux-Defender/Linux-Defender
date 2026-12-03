@@ -217,8 +217,8 @@ def main() -> int:
         if "linux-defender-apply-preferences" not in read(ROOT / rel):
             failures.append(f"helper path missing from {rel}")
     release = read(ROOT / ".github/workflows/release.yml")
-    if "linux-defender_" not in release or "Linux-Defender-" not in release:
-        failures.append("release workflow does not attach rebranded asset patterns")
+    if "files: release-assets/*" not in release or "SHA256SUMS" not in release:
+        failures.append("release workflow does not attach staged rebranded assets and checksums")
     if re.search(r"clamui[_-]", release, re.I):
         failures.append("release workflow still contains pre-rename asset patterns")
 
