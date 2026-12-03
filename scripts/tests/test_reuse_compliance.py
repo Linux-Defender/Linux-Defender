@@ -52,7 +52,7 @@ jobs:
       - run: reuse lint
 """
 
-def secret_workflow() -> str:
+def scan_workflow_body() -> str:
     """Read the tracked secret-scan workflow instead of embedding its body.
 
     Embedding the workflow body here duplicated a published checksum literal in
@@ -88,7 +88,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / ".gitleaks.toml").write_text(GITLEAKS_TOML, encoding="utf-8")
         (root / ".github/workflows").mkdir(parents=True)
         (root / ".github/workflows/reuse.yml").write_text(REUSE_WORKFLOW, encoding="utf-8")
-        (root / ".github/workflows/secret-scan.yml").write_text(secret_workflow(), encoding="utf-8")
+        (root / ".github/workflows/secret-scan.yml").write_text(scan_workflow_body(), encoding="utf-8")
         (root / ".github/reuse").mkdir(parents=True)
         (root / ".github/reuse/requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
         subprocess.run(["git", "init", "-q"], cwd=root, check=True)

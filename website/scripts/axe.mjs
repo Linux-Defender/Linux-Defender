@@ -1,7 +1,6 @@
 // Runs axe-core against the static build in dist/ and fails on violations.
 // Usage: bun run a11y [dist-dir]
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
