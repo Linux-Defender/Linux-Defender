@@ -551,7 +551,7 @@ were reviewed and deliberately deferred with reasons; none is a regression:
   matches, `support-parity-contracts.json` union-mode sanitization): tightening
   these regexes can create false failures on valid historical references; each
   needs a staged rollout with its own negative tests.
-- **Imported-skill payload wording**: `.agents/skills` payloads are hash-locked;
+- **Imported-skill payload wording**: `ai/skills` payloads are hash-locked;
   changing a line requires a reviewed upstream diff and both hashes in
   `skills-lock.json`, not an incidental edit.
 

@@ -126,7 +126,7 @@ import hashlib, json
 from pathlib import Path
 lock = json.load(open("skills-lock.json"))["skills"]
 for name, meta in lock.items():
-    p = Path(f".agents/skills/{name}/SKILL.md")
+    p = Path(f"ai/skills/{name}/SKILL.md")
     if not p.exists():
         raise SystemExit(f"missing imported skill: {name}")
     h = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -138,7 +138,7 @@ guides = "\n".join(
     Path(p).read_text() for p in ("AGENTS.md", "CLAUDE.md",
     "website/src/content/docs/docs/contributing/development.md") if Path(p).exists()
 )
-for skill in sorted(Path(".agents/skills").glob("*/SKILL.md")):
+for skill in sorted(Path("ai/skills").glob("*/SKILL.md")):
     name = skill.parent.name
     if name not in guides:
         raise SystemExit(f"skill not wired into AGENTS.md/CLAUDE.md/dev guide: {name}")
@@ -163,7 +163,7 @@ STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.lin
     --include='*.json' --include='*.yml' --include='*.yaml' --include='*.sh' \
     --include='*.md' --include='*.txt' --include='*.py' --include='*.mjs' \
     --include='*.css' --include='*.html' --include='*.awk' . 2>/dev/null \
-    | grep -vE '^\./(target|node_modules|\.git|po|\.agents|docs/revival|docs/clamui-fork)/' \
+    | grep -vE '^\./(target|node_modules|\.git|po|\.agents|ai/skills|docs/revival|docs/clamui-fork)/' \
     | grep -vE '^\./(AGENTS|CHANGELOG|LICENSE)(\.md)?:' \
     | grep -vE '^\./scripts/(audit-consistency|check-all)\.sh:' \
     | grep -viE '\.var/app/io\.github|uninstall\.sh.*remove_file' || true)

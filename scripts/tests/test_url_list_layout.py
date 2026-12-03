@@ -1,7 +1,9 @@
 """Negative tests for the URL-list layout contract."""
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import subprocess
 import sys
 import tempfile
@@ -49,10 +51,13 @@ class UpstreamUrlGateTests(unittest.TestCase):
             calls.append(url)
             return ("ok", "200") if len(calls) == 1 else ("skip", "offline")
         module.check = fake_check
+        original_probe = module.network_egress_available
+        module.network_egress_available = lambda: True
         try:
             self.assertEqual(module.main(), 1)
         finally:
             module.check = original
+            module.network_egress_available = original_probe
 
     def test_all_skipped_fails_closed(self):
         """A fully offline check must not report success."""
@@ -64,10 +69,33 @@ class UpstreamUrlGateTests(unittest.TestCase):
         spec.loader.exec_module(module)
         original = module.check
         module.check = lambda _url: ("skip", "offline")
+        original_probe = module.network_egress_available
+        module.network_egress_available = lambda: True
         try:
             self.assertEqual(module.main(), 1)
         finally:
             module.check = original
+            module.network_egress_available = original_probe
+
+    def test_no_egress_defers_without_claiming_success(self):
+        spec = importlib.util.spec_from_file_location(
+            "check_upstream_urls", ROOT / "scripts/check-upstream-urls.py"
+        )
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        original = module.check
+        original_probe = module.network_egress_available
+        module.check = lambda _url: ("skip", "offline")
+        module.network_egress_available = lambda: False
+        stderr = io.StringIO()
+        try:
+            with contextlib.redirect_stderr(stderr):
+                self.assertEqual(module.main(), 0)
+        finally:
+            module.check = original
+            module.network_egress_available = original_probe
+        self.assertIn("deferred", stderr.getvalue())
 
 
 if __name__ == "__main__":

@@ -4,6 +4,18 @@ This is the internal index for the repository's optional AI tooling. It is a
 contributor aid, not part of the application runtime, build, or published
 website. Keep its details here rather than in user-facing docs.
 
+## Single hub
+
+`ai/README.md` is the one map for every assistant entry point, and
+`ai/adapters.json` is the generated registry. Canonical content lives in
+`ai/skills/`, `ai/commands/`, `ai/plugins/linux-defender-enforcement/`, and
+`ai/enforcement/`; the paths the tools require (`.agents/skills`,
+`.claude/commands`, `.claude/plugins/linux-defender-enforcement`,
+`.editor-adapters/enforcement`) are symlinks into `ai/`, so there is exactly
+one copy and no assistant can miss a skill, command, or the enforcement
+module. `AGENTS.md`, `CLAUDE.md`, `AI-ENFORCEMENT.md`, and `CONTEXT.md` stay at
+the repository root because every assistant discovers them there.
+
 ## Universal rules
 
 - `AGENTS.md` — canonical contributor guide, tool-neutral.
@@ -35,7 +47,7 @@ all of them; adapters only add convenience.
 | Gemini CLI | `GEMINI.md`, `.gemini/settings.json` | Context file plus settings. |
 | GitHub Copilot | `.github/copilot-instructions.md`, `.vscode/mcp.json` | Repository instructions and MCP config. |
 | Junie / Kiro | `.junie/guidelines.md`, `.kiro/steering/linux-defender.md` | Project guidelines and always-included steering. |
-| Skills | `.agents/skills/`, linked from `.claude/skills/` | `linux-defender-parity`, `linux-defender-integrations`, `linux-defender-gettext`, `linux-defender-enforcement`, plus imported base skills. |
+| Skills | `ai/skills/`, linked from `.claude/skills/` | `linux-defender-parity`, `linux-defender-integrations`, `linux-defender-gettext`, `linux-defender-enforcement`, plus imported base skills. |
 | MCP server | `mcp/linux-defender-assist/` | Local stdio tools for translation review, desktop capture, tray/helper probing, online-service preflight, and read-only cross-layer support-parity reporting. Never performs privileged installs, catalog writes, or external submissions. |
 
 `scripts/check-ai-enforcement-wiring.py` verifies that every adapter still

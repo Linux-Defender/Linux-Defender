@@ -2,7 +2,7 @@
 """Generate the optional per-assistant adapter pointers.
 
 Every adapter points at the canonical rules (AGENTS.md and AI-ENFORCEMENT.md)
-and loads the repository skills from .agents/skills. None of them copies rules
+and loads the repository skills from ai/skills. None of them copies rules
 text, runs its own hooks, or becomes required for a build, so a contributor
 without these tools loses nothing. check-ai-enforcement-wiring.py validates
 each file below; keep the names in TOOL_ADAPTERS and the guides in sync.
@@ -65,7 +65,7 @@ def pointer_body(title, extra=""):
         "3. Add a ledger row to `docs/revival/CHAT-AND-PROJECT-AUDIT.md` for the change.",
         "4. Never create a `v*` tag or dispatch the Release workflow.",
         "",
-        "Project skills live in `.agents/skills/` (`linux-defender-parity`,",
+        "Project skills live in `ai/skills/` (`linux-defender-parity`,",
         "`linux-defender-integrations`, `linux-defender-gettext`,",
         "`linux-defender-enforcement`, `accessibility`, `rust-best-practices`,",
         "`vercel-react-best-practices`). Use `linux-defender-parity` for audit,",
@@ -99,7 +99,7 @@ def build():
         "---",
         "",
         "Read `AGENTS.md` and `AI-ENFORCEMENT.md` at the repository root, then use",
-        "the project skills in `.agents/skills/` (`linux-defender-parity`,",
+        "the project skills in `ai/skills/` (`linux-defender-parity`,",
         "`linux-defender-integrations`, `linux-defender-gettext`,",
         "`linux-defender-enforcement`, `accessibility`, `rust-best-practices`,",
         "`vercel-react-best-practices`). Run `bash scripts/check-all.sh` before",
@@ -152,6 +152,14 @@ def build():
         "",
         pointer_body("Kiro adapter"),
     ])
+    files["ai/adapters.json"] = json.dumps({
+        "canonical": ["AGENTS.md", "AI-ENFORCEMENT.md", "CONTEXT.md"],
+        "skills": "ai/skills",
+        "commands": "ai/commands",
+        "plugins": "ai/plugins/linux-defender-enforcement",
+        "enforcement": "ai/enforcement/index.ts",
+        "adapters": {name: path for name, (path, _how) in TOOL_ADAPTERS.items()},
+    }, indent=2, sort_keys=True) + "\n"
     return files
 
 

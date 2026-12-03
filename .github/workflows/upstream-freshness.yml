@@ -74,7 +74,7 @@ jobs:
           - Names: ${NAMES:-none}
           - Run: $RUN_URL
 
-          Review the upstream diff and license, update the imported payload in \`.agents/skills\`,
+          Review the upstream diff and license, update the imported payload in \`ai/skills\`,
           keep the Linux Defender enforcement section, then refresh \`upstreamHash\`,
           \`computedHash\`, and \`reviewedUpstreamAt\` in \`skills-lock.json\` in the same change.
           Never auto-merge unreviewed upstream content.

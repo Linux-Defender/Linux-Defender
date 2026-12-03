@@ -64,7 +64,7 @@ class DeepAuditTests(unittest.TestCase):
         plugin_cmd = read(".claude/plugins/linux-defender-enforcement/commands/deep-audit.md")
         self.assertTrue(plugin_cmd.startswith("---\n"), "plugin command needs top-of-file YAML frontmatter")
         self.assertIn("description:", plugin_cmd.split("---")[1])
-        for skill in ROOT.glob(".agents/skills/*/SKILL.md"):
+        for skill in ROOT.glob("ai/skills/*/SKILL.md"):
             self.assertIn("yk the drill", skill.read_text(encoding="utf-8"))
         for rel in ("AGENTS.md", "CLAUDE.md", "docs/ai-tooling/README.md"):
             self.assertIn("yk the drill", read(rel))

@@ -44,7 +44,7 @@ application runtime dependencies.
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
 - `scripts/check-doc-indexes.py` — every internal doc linked from its folder index.
 - `scripts/check-doc-links.py` — broken relative Markdown links.
-- `scripts/check-external-links.py` — dead external documentation links.
+- `scripts/check-external-links.py` — dead external documentation links (no egress defers; crates.io/npm pages that block link checkers are verified through their registry APIs).
 - `scripts/check-file-modes.py` — shebang and Debian maintainer scripts are executable.
 - `scripts/cross-layer-contracts.json`, `scripts/screenshot-manifest.json`, `scripts/support-parity-contracts.json` — declarative guard data.
 - `scripts/check-format-coverage.py` — all six formats stay documented in every master doc.

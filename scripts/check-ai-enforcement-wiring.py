@@ -60,7 +60,7 @@ def main() -> int:
     if (ROOT / ".opencode").exists():
         failures.append("old adapter directory still exists; current tree should stay neutral")
 
-        # Further optional adapters are generated from one template that points at
+    # Further optional adapters are generated from one template that points at
     # the canonical files, so a new assistant never duplicates the rules.
     sync_script = ROOT / "scripts/sync-ai-adapters.py"
     if not sync_script.exists():
@@ -74,6 +74,70 @@ def main() -> int:
             failures.append(f"AI adapter drift: {result.stderr.strip()}")
     if not read(".deepseek/AGENTS.md").strip():
         failures.append("DeepAI Code adapter (.deepseek/AGENTS.md) is missing")
+    # One AI hub: every adapter is registered in ai/adapters.json and the hub
+    # map names each of them, so no assistant can be silently dropped.
+    hub_readme = read("ai/README.md")
+    if "AI tooling hub" not in hub_readme:
+        failures.append("ai/README.md is missing or lost its hub heading")
+    try:
+        hub = json.loads(read("ai/adapters.json"))
+    except json.JSONDecodeError as exc:
+        failures.append(f"ai/adapters.json is invalid: {exc}")
+        hub = {}
+    for canonical in ("AGENTS.md", "AI-ENFORCEMENT.md", "CONTEXT.md"):
+        if canonical not in hub.get("canonical", []):
+            failures.append(f"ai/adapters.json does not list canonical file {canonical}")
+    hub_adapters = hub.get("adapters", {})
+    registered = [
+        ".deepseek/AGENTS.md",
+        "codex.rules.md",
+        ".cursor/rules/linux-defender.mdc",
+        ".continue/rules/linux-defender.md",
+        ".rules",
+        ".windsurf/rules/linux-defender.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".junie/guidelines.md",
+        ".kiro/steering/linux-defender.md",
+    ]
+    if len(hub_adapters) != len(registered):
+        failures.append(
+            f"ai/adapters.json lists {len(hub_adapters)} adapter(s); expected {len(registered)}"
+        )
+    for rel in registered:
+        if not (ROOT / rel).exists():
+            failures.append(f"registered adapter path is missing: {rel}")
+        if rel not in hub_adapters.values():
+            failures.append(f"ai/adapters.json does not register {rel}")
+        if rel not in hub_readme:
+            failures.append(f"ai/README.md does not map adapter path {rel}")
+    if not (ROOT / "ai/skills").is_dir():
+        failures.append("ai/skills is missing")
+    # Every assistant that reads a skills directory must expose every skill by
+    # symlink, so no tool silently has a smaller skill set than another.
+    skill_names = sorted(
+        entry.name
+        for entry in (ROOT / "ai/skills").iterdir()
+        if entry.is_dir() and (entry / "SKILL.md").exists()
+    ) if (ROOT / "ai/skills").is_dir() else []
+    if len(skill_names) < 7:
+        failures.append(f"ai/skills exposes only {len(skill_names)} skill(s); 7 are canonical")
+    for holder in (".claude/skills", ".deepseek/skills"):
+        for name in skill_names:
+            link = ROOT / holder / name
+            if not link.is_symlink():
+                failures.append(f"{holder}/{name} is not a symlink into ai/skills")
+            elif not link.resolve().samefile(ROOT / "ai/skills" / name):
+                failures.append(f"{holder}/{name} does not resolve to ai/skills/{name}")
+    if not (ROOT / "ai/commands").is_dir():
+        failures.append("ai/commands is missing")
+    if not (ROOT / "ai/plugins/linux-defender-enforcement").is_dir():
+        failures.append("ai/plugins/linux-defender-enforcement is missing")
+    if not (ROOT / "ai/enforcement/index.ts").exists():
+        failures.append("ai/enforcement/index.ts is missing")
+    if "ai/README.md" not in read("AGENTS.md"):
+        failures.append("AGENTS.md does not document the ai/ hub")
+
     for rel in (".deepseek/rules/linux-defender.md",
                 ".deepseek/skills/linux-defender/SKILL.md"):
         text = read(rel)
@@ -212,7 +276,7 @@ def main() -> int:
             failures.append(f"{guide} lists assistants in a biased order")
 
     # Pointer skill and contributor guides must name the canonical file/skill.
-    skill = read(".agents/skills/linux-defender-enforcement/SKILL.md")
+    skill = read("ai/skills/linux-defender-enforcement/SKILL.md")
     tooling = read("docs/ai-tooling/README.md")
     for tool in tools:
         if tool not in tooling:

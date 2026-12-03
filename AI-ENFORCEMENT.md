@@ -81,7 +81,7 @@ fail.
 - DeepAI Code (DeepSeek Harness): `.deepseek/AGENTS.md` is the first file of its
   AGENTS.md chain, with `.deepseek/rules/` and a `.deepseek/skills/` pointer;
   it reads this file at runtime just like every other adapter.
-- The thin `.agents/skills/linux-defender-enforcement/` skill points here, so
+- The thin `ai/skills/linux-defender-enforcement/` skill points here, so
   assistants that discover skills can find and load the rules. An optional
   Claude Code plugin package at `.claude/plugins/linux-defender-enforcement/`
   bundles a pointer skill, a capture command, and a reviewer agent; it declares

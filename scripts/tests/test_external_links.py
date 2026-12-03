@@ -76,6 +76,23 @@ class ExternalLinkTests(unittest.TestCase):
         finally:
             module.urllib.request.urlopen = original
 
+    def test_registry_verification_maps_bot_blocked_pages(self):
+        self.assertEqual(
+            module.registry_verification("https://crates.io/crates/pretty_assertions"),
+            "https://crates.io/api/v1/crates/pretty_assertions",
+        )
+        self.assertEqual(
+            module.registry_verification(
+                "https://www.npmjs.com/package/@rollup/plugin-dynamic-import-vars"
+            ),
+            "https://registry.npmjs.org/@rollup/plugin-dynamic-import-vars",
+        )
+        self.assertEqual(
+            module.registry_verification("https://www.npmjs.com/package/lodash?activeTab=readme"),
+            "https://registry.npmjs.org/lodash",
+        )
+        self.assertIsNone(module.registry_verification("https://example.com/x"))
+
     def test_403_is_dead(self):
         def fake_urlopen(_req, timeout=25):
             raise urllib.error.HTTPError("u", 403, "Forbidden", {}, io.BytesIO(b""))

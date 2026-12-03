@@ -6,7 +6,10 @@ such as `https://.../exports/<auth-key>/...` are documentation examples, not
 links to visit. Imported skill payloads under `.agents/` are omitted because
 they are upstream-owned and hash-locked. Transport errors are retried and then reported/skipped so offline checks work;
 transient 5xx/429 outages are retried three times before being skipped, while
-403/404/410 fail — a link to a challenge page or nowhere is not usable. Kept separate from check-all.sh because it performs network requests;
+403/404/410 fail — a link to a challenge page or nowhere is not usable. An
+environment with no outbound HTTPS defers explicitly and exits clean, while a
+reachable network still fails on dead links or on an all-skipped pass. Kept
+separate from check-all.sh because it performs network requests;
 audit-consistency.sh and a weekly CI job run it.
 """
 from __future__ import annotations
@@ -30,6 +33,62 @@ WORKFLOW_URL_RE = re.compile(
 BLOB_URL_RE = re.compile(
     r"github\.com/[^/]+/[^/]+/blob/main/(.+?)(?:#.*)?$"
 )
+
+PROBE_URL = "https://api.github.com/zen"
+PROBE_ATTEMPTS = 2
+
+def network_egress_available() -> bool:
+    """Return True when a tiny HTTPS request to GitHub succeeds.
+
+    Distinguishes "this environment has no outbound HTTPS" (the check must
+    defer, never pretend a silent skip is a verified link) from "the host
+    answered and some link is dead" (which still fails).
+    """
+    req = urllib.request.Request(PROBE_URL, headers={
+        "User-Agent": "linux-defender-doc-link-check",
+    })
+    for attempt in range(PROBE_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as response:
+                return 200 <= response.status < 400
+        except Exception:
+            if attempt < PROBE_ATTEMPTS - 1:
+                time.sleep(1)
+    return False
+
+
+
+CRATES_PAGE_RE = re.compile(r"^https://crates\.io/crates/([A-Za-z0-9_-]+)(?:[/?#]|$)")
+NPM_PAGE_RE = re.compile(r"^https://www\.npmjs\.com/package/([^#?]+?)(?:[#?]|$)")
+
+
+def registry_verification(url: str) -> str | None:
+    """Return the registry API URL that proves a bot-blocked page is live.
+
+    crates.io and npmjs.com answer 403/404 to non-browser link checkers even
+    for pages that exist. Their registries expose the same package to a
+    machine check, so a dead page still fails while a live one is skipped
+    with an explicit, honest reason.
+    """
+    crates = CRATES_PAGE_RE.match(url)
+    if crates:
+        return f"https://crates.io/api/v1/crates/{crates.group(1)}"
+    npm = NPM_PAGE_RE.match(url)
+    if npm:
+        name = npm.group(1).split("#", 1)[0].split("?", 1)[0]
+        return f"https://registry.npmjs.org/{name}"
+    return None
+
+
+def registry_is_live(api_url: str) -> bool:
+    req = urllib.request.Request(api_url, method="GET", headers={
+        "User-Agent": "linux-defender-doc-link-check",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=20) as resp:
+            return 200 <= resp.status < 400
+    except Exception:
+        return False
 
 
 def tracked_docs() -> list[Path]:
@@ -59,6 +118,10 @@ def check(url: str) -> tuple[str, str, str]:
                     time.sleep(1 + attempt)  # transient upstream outage, retry
                     continue
                 return (url, "skip", f"HTTP {exc.code} after 3 attempts (upstream outage)")
+            if exc.code in {403, 404}:
+                api = registry_verification(url)
+                if api and registry_is_live(api):
+                    return (url, "skip", "page blocks link checkers; package verified via registry API")
             return (url, "dead", str(exc.code))  # 403/404/410 are dead links
         except Exception as exc:
             if attempt < 2:
@@ -69,6 +132,14 @@ def check(url: str) -> tuple[str, str, str]:
 
 
 def main() -> int:
+    if not network_egress_available():
+        print(
+            "SKIP: no outbound HTTPS egress in this environment; "
+            "external link check deferred",
+            file=sys.stderr,
+        )
+        return 0
+
     docs = tracked_docs()
     locations: dict[str, set[str]] = {}
     for doc in docs:
@@ -91,8 +162,17 @@ def main() -> int:
 
     for item in sorted(skipped):
         print(f"SKIP (offline?): {item}", file=sys.stderr)
-    import os
-    if not locations or len(skipped) == len(locations):
+    if not locations:
+        print("No external links found to check", file=sys.stderr)
+        return 1
+    if len(skipped) == len(locations):
+        if not network_egress_available():
+            print(
+                "SKIP: no outbound HTTPS egress in this environment; "
+                "external link check deferred",
+                file=sys.stderr,
+            )
+            return 0
         print("All external links were skipped; network outage cannot prove links are live", file=sys.stderr)
         return 1
     if dead:

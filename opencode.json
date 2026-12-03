@@ -6,7 +6,7 @@
     "CONTEXT.md"
   ],
   "skills": [
-    "./.agents/skills"
+    "./ai/skills"
   ],
   "plugins": [
     {

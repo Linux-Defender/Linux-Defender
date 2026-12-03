@@ -12,7 +12,7 @@ Before replying "done":
 3. Add a ledger row to `docs/revival/CHAT-AND-PROJECT-AUDIT.md` for the change.
 4. Never create a `v*` tag or dispatch the Release workflow.
 
-Project skills live in `.agents/skills/` (`linux-defender-parity`,
+Project skills live in `ai/skills/` (`linux-defender-parity`,
 `linux-defender-integrations`, `linux-defender-gettext`,
 `linux-defender-enforcement`, `accessibility`, `rust-best-practices`,
 `vercel-react-best-practices`). Use `linux-defender-parity` for audit,

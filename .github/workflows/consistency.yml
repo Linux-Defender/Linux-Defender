@@ -99,6 +99,13 @@ jobs:
         working-directory: website
         run: bunx playwright install --with-deps chromium
 
+      - name: Install static-check Python dependencies
+        # check-all.sh parses every workflow with PyYAML; the hosted runner
+        # image does not ship it, so the gate failed closed with a tool error
+        # instead of validating workflows. Pin the exact version the checker
+        # names so local and CI use the same parser.
+        run: python3 -m pip install --disable-pip-version-check --user 'pyyaml==6.0.4'
+
       - name: Static checks (dead links, dead files, cross-layer parity, skills, gettext)
         run: bash scripts/check-all.sh
 

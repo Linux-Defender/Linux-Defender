@@ -127,7 +127,7 @@ The read-only `linux-defender-assist` MCP server exposes `ld_repo_status`, `ld_s
 
 ## Coding-agent skills
 
-Project-local coding-agent skills are optional development aids, not build or runtime dependencies. Their canonical imports are in `.agents/skills`; `.claude/skills` provides compatibility links. For installation details, see the [Development guide](website/src/content/docs/docs/contributing/development.md).
+Project-local coding-agent skills are optional development aids, not build or runtime dependencies. Their canonical imports live in `ai/skills` (linked as `.agents/skills`); `.claude/skills` provides compatibility links. Every assistant entry point, skill, command, plugin, and the editor enforcement module is mapped in `ai/README.md`, with the machine-readable registry in `ai/adapters.json`. For installation details, see the [Development guide](website/src/content/docs/docs/contributing/development.md).
 
 Three skills (`accessibility`, `rust-best-practices`, `vercel-react-best-practices`) are imported from upstream and locally adapted with Linux Defender enforcement rules. `skills-lock.json` records the source, selected path, reviewed upstream hash (`upstreamHash`), enforced local payload hash (`computedHash`), and review date — not a commit. Refresh only a deliberately selected upstream skill: review the diff, update the payload, and refresh both hashes/date in the same change. The `linux-defender-*` skills are maintained locally in this repo and are not in the lock file. `scripts/check-all.sh` verifies imported skills still match their locked hashes AND that every skill is named in this file, `CLAUDE.md`, or the development guide (so no skill is forgotten).
 
