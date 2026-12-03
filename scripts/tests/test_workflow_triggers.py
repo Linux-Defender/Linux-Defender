@@ -1,0 +1,81 @@
+"""Regression tests for the Pages deploy trigger guard.
+
+These prove `scripts/check-workflows.py` is fail-closed about the
+release-triggered Pages deploy: the real repository passes, and a copy that
+re-adds a release trigger (or drops the main-ref gate) is rejected.
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CHECKER = ROOT / "scripts/check-workflows.py"
+WORKFLOWS = ROOT / ".github/workflows"
+
+
+def run(root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(CHECKER), "--root", str(root)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+class WorkflowTriggerGuardTests(unittest.TestCase):
+    def fixture(self) -> Path:
+        tmp = tempfile.TemporaryDirectory(prefix="ld-workflow-guard-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        shutil.copytree(WORKFLOWS, root / ".github/workflows")
+        return root
+
+    def test_real_repository_passes(self) -> None:
+        result = run(ROOT)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Workflows OK", result.stdout)
+
+    def test_missing_deploy_workflow_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / ".github/workflows/deploy-website.yml").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("deploy-website.yml: missing", result.stderr)
+
+    def test_release_trigger_is_rejected(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/deploy-website.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("  schedule:", text)
+        text = text.replace("  schedule:", "  release:\n    types: [published]\n  schedule:", 1)
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("release-triggered Pages deploy returns", result.stderr)
+        self.assertIn("release", result.stderr)
+
+    def test_deploy_gate_cannot_widen_to_release_events(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/deploy-website.yml"
+        text = path.read_text(encoding="utf-8")
+        old = "if: github.ref == 'refs/heads/main'"
+        self.assertIn(old, text)
+        text = text.replace(
+            old,
+            "if: github.event_name == 'release' || github.ref == 'refs/heads/main'",
+            1,
+        )
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("deploy job must stay gated", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

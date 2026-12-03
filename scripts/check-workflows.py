@@ -18,6 +18,8 @@ except ImportError:
     raise SystemExit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
+if len(sys.argv) == 3 and sys.argv[1] == "--root":
+    ROOT = Path(sys.argv[2]).resolve()
 TRIGGERS = {
     "push", "pull_request", "schedule", "workflow_dispatch", "workflow_call",
     "release", "issue_comment", "pull_request_target", "repository_dispatch",
@@ -106,6 +108,42 @@ def main() -> int:
         stripped = line.strip()
         if stripped.startswith("image:") and "@sha256:" not in stripped:
             failures.append("build-flatpak.yml: container image is not digest-pinned")
+
+    # The Pages deploy must never run from a release event: deploy-pages
+    # fails there with an Azure BlobNotFound and leaves the site stale, so the
+    # site is published from main pushes plus the weekly cron rebuild.
+    deploy_path = ROOT / ".github/workflows/deploy-website.yml"
+    if not deploy_path.is_file():
+        failures.append("deploy-website.yml: missing; the site has no deploy workflow")
+    else:
+        deploy = {}
+        try:
+            deploy = yaml.safe_load(deploy_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            failures.append(f"deploy-website.yml: invalid YAML: {exc}")
+        if not isinstance(deploy, dict):
+            deploy = {}
+        deploy_on = deploy.get(True, deploy.get("on"))
+        if not isinstance(deploy_on, dict):
+            failures.append("deploy-website.yml: missing or malformed on: triggers")
+        else:
+            unexpected = sorted(set(deploy_on) - {"push", "schedule", "workflow_dispatch"})
+            if unexpected:
+                joined = ", ".join(unexpected)
+                failures.append(
+                    "deploy-website.yml: release-triggered Pages deploy returns "
+                    f"({joined}); deploy from main pushes and the weekly cron only"
+                )
+        deploy_job = (deploy.get("jobs") or {}).get("deploy") or {}
+        job_if = str(deploy_job.get("if", "")) if isinstance(deploy_job, dict) else ""
+        condition = job_if.strip()
+        if condition.startswith("$ {{") and condition.endswith("}}"):
+            condition = condition[3:-2].strip()
+        if condition != "github.ref == 'refs/heads/main'":
+            failures.append(
+                "deploy-website.yml: deploy job must stay gated to "
+                "github.ref == 'refs/heads/main'"
+            )
 
     if failures:
         print("Workflow failures:", file=sys.stderr)

@@ -64,7 +64,7 @@ application runtime dependencies.
 - `scripts/check-translations.sh` — gettext catalog validation gate.
 - `scripts/check-upstream-freshness.py` — imported skill drift.
 - `scripts/check-upstream-urls.py` — upstream inventory URLs.
-- `scripts/check-workflows.py` — workflow YAML parses, named, triggerable.
+- `scripts/check-workflows.py` — workflow YAML parses, named, triggerable; the Pages deploy stays on `main` pushes plus the weekly cron and never re-adds a `release` trigger (regression tests in `scripts/tests/test_workflow_triggers.py`).
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
 - `scripts/check-watchers.py` — every scheduled workflow is indexed in `WATCHERS.md`.
 - `scripts/check-website-a11y.py` — Starlight search-button accessible name and light-header hover contract.
