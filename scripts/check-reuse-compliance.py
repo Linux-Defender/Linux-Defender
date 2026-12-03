@@ -170,6 +170,15 @@ def check_gitleaks(failures: list[str], files: list[str]) -> None:
         return
     if data.get("extend", {}).get("useDefault") is not True:
         failures.append(".gitleaks.toml: [extend] useDefault must be true")
+    shallow = False
+    try:
+        probe = subprocess.run(
+            ["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"],
+            capture_output=True, text=True,
+        )
+        shallow = probe.returncode == 0 and probe.stdout.strip() == "true"
+    except OSError:
+        shallow = False
     for index, entry in enumerate(data.get("allowlists") or []):
         label = f".gitleaks.toml allowlist #{index + 1}"
         if not isinstance(entry, dict):
@@ -209,6 +218,12 @@ def check_gitleaks(failures: list[str], files: list[str]) -> None:
                 capture_output=True,
             )
             if result.returncode != 0:
+                if shallow:
+                    print(
+                        f"SKIP: shallow clone cannot verify historical allowlist commit {commit}",
+                        file=sys.stderr,
+                    )
+                    continue
                 failures.append(f"{label}: commit {commit} is not in this repository")
 
 

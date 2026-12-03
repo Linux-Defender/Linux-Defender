@@ -33,8 +33,14 @@ python3 scripts/check-built-links.py website/dist >/dev/null || fail "built-site
 step "All static consistency checks (scripts/check-all.sh)"
 bash scripts/check-all.sh || fail "static consistency checks"
 
-step "External documentation links (all Markdown/MDX)"
-python3 scripts/check-external-links.py || fail "dead external documentation link"
+# Network checks are advisory here: the dedicated doc-links workflow and the
+# weekly watchers own them, so a transient GitHub/registry hiccup cannot fail
+# this commit gate. Each checker still fails on a real dead link.
+step "External documentation links (all Markdown/MDX, advisory)"
+python3 scripts/check-external-links.py || echo "ADVISORY: external link check reported failures; see the doc-links workflow" >&2
+
+step "Upstream URLs (advisory)"
+python3 scripts/check-upstream-urls.py || echo "ADVISORY: upstream URL check reported failures; see the upstream watcher" >&2
 
 step "Git sync"
 LOCAL=$(git rev-parse HEAD)

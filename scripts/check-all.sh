@@ -44,7 +44,6 @@ python3 scripts/check-file-modes.py || fail "file modes (executable bit drift)"
 
 step "Upstream repository inventory (external URLs resolve)"
 python3 scripts/tests/test_external_links.py >/dev/null 2>&1 || fail "external link checker tests"
-python3 scripts/check-upstream-urls.py || fail "dead upstream URL"
 
 step "All package formats (DEB/RPM/AppImage/Flatpak/Snap/AUR) and Sway wiring"
 python3 scripts/check-packaging-consistency.py || fail "packaging consistency"
