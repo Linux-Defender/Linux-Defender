@@ -61,6 +61,13 @@ jobs:
             echo "  $tool: OK"
           done
 
+      # The static gate parses REUSE.toml, deny.toml and policy files with
+      # tomllib, so pin the interpreter instead of relying on the runner image.
+      - name: Install Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+
       - name: Install Rust
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:

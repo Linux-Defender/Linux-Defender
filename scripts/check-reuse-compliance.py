@@ -12,8 +12,12 @@ import fnmatch
 import re
 import subprocess
 import sys
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # the consistency runner's Python is older than 3.11
+    tomllib = None
 
 ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) == 3 and sys.argv[1] == "--root":
@@ -250,6 +254,14 @@ def check_workflows(failures: list[str]) -> None:
 
 def main() -> int:
     failures: list[str] = []
+    if tomllib is None:
+        # TOML parsing needs Python 3.11+; the runner may be older.
+        # Fail with the command instead of an opaque traceback.
+        print(
+            "REUSE/secret-scan FAIL: Python 3.11+ (tomllib) is required to parse REUSE.toml",
+            file=sys.stderr,
+        )
+        return 1
     files = tracked_files()
     licenses = check_reuse(failures, files)
     check_coverage(failures, files, licenses)

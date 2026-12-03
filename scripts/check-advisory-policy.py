@@ -9,8 +9,12 @@ misconfigured, so this check keeps them identical and fails closed.
 from __future__ import annotations
 
 import sys
-import tomllib
 from pathlib import Path
+
+try:
+    import tomllib
+except ModuleNotFoundError:  # the consistency runner's Python is older than 3.11
+    tomllib = None
 
 ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) == 3 and sys.argv[1] == "--root":
@@ -68,6 +72,13 @@ def osv_ids(root: Path) -> tuple[set[str], list[str]]:
 
 
 def main() -> int:
+    if tomllib is None:
+        # TOML parsing needs Python 3.11+; the runner may be older.
+        print(
+            "Advisory policy FAIL: Python 3.11+ (tomllib) is required to parse deny.toml",
+            file=sys.stderr,
+        )
+        return 1
     deny, failures = deny_ids(ROOT)
     osv, osv_failures = osv_ids(ROOT)
     failures.extend(osv_failures)
