@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "linux-defender-assist": {
+      "type": "stdio",
+      "command": "bun",
+      "args": [
+        "run",
+        "mcp/linux-defender-assist/src/index.ts"
+      ]
+    }
+  }
+}
