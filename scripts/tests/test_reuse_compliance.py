@@ -52,19 +52,15 @@ jobs:
       - run: reuse lint
 """
 
-SECRET_WORKFLOW = """name: Secret Scan
-on:
-  workflow_dispatch:
-jobs:
-  gitleaks:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    env:
-      GITLEAKS_SHA256: "0000000000000000000000000000000000000000000000000000000000000000"
-    steps:
-      - run: echo "$GITLEAKS_SHA256  g.tgz" | sha256sum -c -
-      - run: gitleaks git --ignore-gitleaks-allow .
-"""
+def secret_workflow() -> str:
+    """Read the tracked secret-scan workflow instead of embedding its body.
+
+    Embedding the workflow body here duplicated a published checksum literal in
+    a test file, which CodeQL correctly flagged as clear-text storage. Reading
+    the real file keeps one source of truth and also makes the fixture fail
+    when the shipped workflow regresses.
+    """
+    return (ROOT / ".github/workflows/secret-scan.yml").read_text(encoding="utf-8")
 
 REQUIREMENTS = "reuse==6.3.0 \\\n    --hash=sha256:" + MASK + "\n"
 
@@ -92,7 +88,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / ".gitleaks.toml").write_text(GITLEAKS_TOML, encoding="utf-8")
         (root / ".github/workflows").mkdir(parents=True)
         (root / ".github/workflows/reuse.yml").write_text(REUSE_WORKFLOW, encoding="utf-8")
-        (root / ".github/workflows/secret-scan.yml").write_text(SECRET_WORKFLOW, encoding="utf-8")
+        (root / ".github/workflows/secret-scan.yml").write_text(secret_workflow(), encoding="utf-8")
         (root / ".github/reuse").mkdir(parents=True)
         (root / ".github/reuse/requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
         subprocess.run(["git", "init", "-q"], cwd=root, check=True)
@@ -181,6 +177,18 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("has no wheel hash", result.stderr)
+
+    def test_embedded_secret_scan_body_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "scripts/tests").mkdir(parents=True)
+        # Concatenated so this fixture does not itself trip the rule it tests.
+        (root / "scripts/tests/test_reuse_compliance.py").write_text(
+            "GITLEAKS_" + "SHA256 = 0\n", encoding="utf-8"
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("embeds a workflow checksum literal", result.stderr)
 
     def test_missing_secret_scan_workflow_fails_closed(self) -> None:
         root = self.fixture()

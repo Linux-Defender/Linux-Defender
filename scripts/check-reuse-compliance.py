@@ -252,6 +252,25 @@ def check_workflows(failures: list[str]) -> None:
                 )
 
 
+def check_fixtures(failures: list[str]) -> None:
+    """Keep test fixtures reading the tracked workflows instead of copying them.
+
+    A copy of the secret-scan body embeds a published checksum literal next to a
+    "secret" filename, which CodeQL reports as py/clear-text-storage-sensitive-data.
+    The fixture must read the real file so there is one source of truth.
+    """
+    test_file = ROOT / "scripts/tests/test_reuse_compliance.py"
+    if not test_file.exists():
+        failures.append("scripts/tests/test_reuse_compliance.py: missing")
+        return
+    text = test_file.read_text(encoding="utf-8")
+    if "GITLEAKS_SHA256" in text:
+        failures.append(
+            "scripts/tests/test_reuse_compliance.py: embeds a workflow checksum literal; "
+            "read the tracked workflow instead (CodeQL py/clear-text-storage-sensitive-data)"
+        )
+
+
 def main() -> int:
     failures: list[str] = []
     if tomllib is None:
@@ -267,6 +286,7 @@ def main() -> int:
     check_coverage(failures, files, licenses)
     check_gitleaks(failures, files)
     check_workflows(failures)
+    check_fixtures(failures)
     if failures:
         print("REUSE/secret-scan failures:", file=sys.stderr)
         for failure in failures:
