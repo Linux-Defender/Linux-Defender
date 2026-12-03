@@ -10,11 +10,11 @@ on:
       - "icons/**"
       - "CHANGELOG.md"
       - "RELEASE_NOTES.md"
-  release:
-    types: [published]
   schedule:
     # Weekly rebuild so the latest-release tag in the nav stays current
-    # even if nothing else changed.
+    # even if nothing else changed. A `release`-triggered deploy previously
+    # failed with an Azure BlobNotFound from deploy-pages; published releases
+    # are reflected by the weekly build and by content pushes to main.
     - cron: "0 4 * * 1"
   workflow_dispatch:
 
@@ -75,7 +75,7 @@ jobs:
           path: website/dist
 
   deploy:
-    if: github.event_name == 'release' || github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
