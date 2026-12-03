@@ -172,7 +172,11 @@ install_packaging_assets() {
     # Tauri names its generated desktop file and icons after the product name,
     # so remove whatever it wrote before installing the canonical ID in both
     # locations expected by AppImage desktop integration.
-    find "$APPDIR" -maxdepth 1 -type f -name '*.desktop' -delete
+    # Include symlinks: Tauri leaves a root product-name desktop symlink that
+    # points into usr/share/applications. If that target is removed, the
+    # AppImage runtime finds the dangling symlink, fopen() returns NULL, and
+    # the runtime crashes in getdelim() before AppRun starts.
+    find "$APPDIR" -maxdepth 1 \( -type f -o -type l \) -name '*.desktop' -delete
     find "$APPDIR/usr/share/applications" -maxdepth 1 -type f \
         -name '*.desktop' ! -name "$APP_ID.desktop" -delete
     find "$APPDIR/usr/share/icons" -type f \

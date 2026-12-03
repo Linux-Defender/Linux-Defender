@@ -204,7 +204,13 @@ def main() -> int:
             failures.append(f"release.yml lost packaged release asset/checksum coverage: {required}")
 
     appimage = read(ROOT / "appimage/build-appimage.sh")
-    for required in ("libwebkit2gtk-*.so*", "libgtk-3.so*"):
+    for required in (
+        "libwebkit2gtk-*.so*",
+        "libgtk-3.so*",
+        # A dangling root product-name desktop symlink makes the AppImage
+        # runtime crash in getdelim() before the app's AppRun can start.
+        r"\( -type f -o -type l \) -name '*.desktop' -delete",
+    ):
         if required not in appimage:
             failures.append(f"AppImage verification lost the {required} check")
 
