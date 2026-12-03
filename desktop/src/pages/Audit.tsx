@@ -15,7 +15,7 @@ import {
   type AuditStatus,
 } from "../auditView";
 
-type AuditCategory = "clamav_health" | "firewall" | "mac_framework" | "auto_updates" | "intrusion_detection" | "ssh_hardening" | "portmaster" | "deep_scan_lynis" | "deep_scan_rootkit" | "deep_scan_rkhunter";
+type AuditCategory = "clamav_health" | "firewall" | "mac_framework" | "auto_updates" | "intrusion_detection" | "ssh_hardening" | "portmaster" | "deep_scan_lynis" | "deep_scan_rootkit";
 
 type AuditReport = { sections: AuditSection[]; timestamp: number };
 
@@ -69,8 +69,28 @@ function AuditStatusIndicator({ status }: { status: AuditStatus }): JSX.Element 
 }
 
 function replaceSection(sections: AuditSection[], next: AuditSection): AuditSection[] {
-  const current = sections.filter((section) => section.category !== next.category);
-  current.push(next);
+  // Deep scans share the "rootkit" category. Merge their checks instead of
+  // replacing the section, so a finished chkrootkit result stays visible
+  // while rkhunter is still running.
+  const existingIndex = sections.findIndex((section) => section.category === next.category);
+  if (existingIndex >= 0) {
+    const checks = [...sections[existingIndex].checks];
+    for (const check of next.checks) {
+      const key = check.id || check.name;
+      const index = checks.findIndex((item) => (item.id || item.name) === key);
+      if (index >= 0) checks[index] = check;
+      else checks.push(check);
+    }
+    const merged: AuditSection = {
+      ...sections[existingIndex],
+      checks,
+      overall_status: overallOf(checks),
+    };
+    const current = [...sections];
+    current[existingIndex] = merged;
+    return current.sort((left, right) => categoryIndex(left.category) - categoryIndex(right.category));
+  }
+  const current = [...sections, next];
   return current.sort((left, right) => categoryIndex(left.category) - categoryIndex(right.category));
 }
 
@@ -103,8 +123,7 @@ function parseAuditProgress(value: unknown): AuditSection | null {
     (
       !(CATEGORY_ORDER as readonly AuditCategory[]).includes(section.category as AuditCategory) &&
       section.category !== "deep_scan_lynis" &&
-      section.category !== "deep_scan_rootkit" &&
-      section.category !== "deep_scan_rkhunter"
+      section.category !== "deep_scan_rootkit"
     ) ||
     !["pass", "warning", "fail", "unknown", "skipped", "checking"].includes(section.overall_status)
   ) return null;

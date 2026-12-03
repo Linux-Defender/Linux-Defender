@@ -76,7 +76,6 @@ pub enum AuditCategory {
     ApplicationFirewalls,
     DeepScanLynis,
     DeepScanRootkit,
-    DeepScanRkhunter,
 }
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -1504,7 +1503,7 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             URL_CHKROOTKIT,
         ),
         "rkhunter" => (
-            AuditCategory::DeepScanRkhunter,
+            AuditCategory::DeepScanRootkit,
             "Rootkit Detection",
             "rkhunter",
             "rkhunter",
@@ -1771,6 +1770,14 @@ fn deep_rootkit(
             )
         };
         let mut row = check(ctx, tool, tr!("Rootkit Scan"), AuditStatus::Unknown, detail);
+        if tool == "chkrootkit" && row.detail.to_ascii_lowercase().contains("netstat") {
+            // Translators: Keep `chkrootkit` and `netstat` unchanged; they are tool names.
+            row.recommendation = Some(tr(
+                ctx,
+                tr!("Install net-tools so chkrootkit can inspect network state"),
+            ));
+            row.install_command = install_command("net-tools");
+        }
         row.info_url = Some(url.to_owned());
         section.push(row);
         return section;
@@ -2096,5 +2103,45 @@ mod open_ports_tests {
         assert_eq!(snapshot.sockets.len(), 1);
         assert_eq!(snapshot.sockets[0].local.port, Some(8080));
         assert!(snapshot.message.is_some());
+    }
+}
+
+#[cfg(test)]
+mod rootkit_tests {
+    use super::*;
+    use crate::common::Paths;
+    use tempfile::TempDir;
+
+    #[test]
+    fn chkrootkit_netstat_failure_is_actionable_in_one_rootkit_section() {
+        let temp = TempDir::new().unwrap();
+        let ctx = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config"),
+            data_dir: temp.path().join("data"),
+        })
+        .expect("test context");
+        let section = AuditSection::new(
+            &ctx,
+            AuditCategory::DeepScanRootkit,
+            "Rootkit Detection",
+            "system-run-symbolic",
+        );
+        let result = deep_rootkit(
+            &ctx,
+            section,
+            CommandOutput {
+                code: Some(1),
+                stdout: String::new(),
+                stderr: "chkrootkit: can't detect netstat variant".to_owned(),
+            },
+            URL_CHKROOTKIT,
+            "chkrootkit",
+        );
+        assert_eq!(result.category, AuditCategory::DeepScanRootkit);
+        assert!(result.checks[0]
+            .recommendation
+            .as_deref()
+            .is_some_and(|text| text.contains("net-tools")));
     }
 }

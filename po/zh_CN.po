@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-03 04:46-0500\n"
+"POT-Creation-Date: 2026-12-03 09:12-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -18,389 +18,393 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 23.08.5\n"
 
-#: crates/linux-defender-core/src/audit.rs:386
+#: crates/linux-defender-core/src/audit.rs:385
 msgid "ClamAV is not installed"
 msgstr "未安装 ClamAV"
 
-#: crates/linux-defender-core/src/audit.rs:388
+#: crates/linux-defender-core/src/audit.rs:387
 msgid "Install ClamAV to enable virus scanning"
 msgstr "安装 ClamAV 以启用病毒扫描"
 
-#: crates/linux-defender-core/src/audit.rs:406
+#: crates/linux-defender-core/src/audit.rs:405
 msgid "Installed: {version}"
 msgstr "已安装：{version}"
 
-#: crates/linux-defender-core/src/audit.rs:422
+#: crates/linux-defender-core/src/audit.rs:421
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "已是最新（构建于 {date}，距今 {days} 天）"
 
-#: crates/linux-defender-core/src/audit.rs:440
-#: crates/linux-defender-core/src/audit.rs:461
+#: crates/linux-defender-core/src/audit.rs:439
+#: crates/linux-defender-core/src/audit.rs:460
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "病毒库构建于 {date}（距今 {days} 天）"
 
-#: crates/linux-defender-core/src/audit.rs:449
+#: crates/linux-defender-core/src/audit.rs:448
 msgid "Update virus database to ensure protection"
 msgstr "更新病毒库以确保防护"
 
-#: crates/linux-defender-core/src/audit.rs:469
+#: crates/linux-defender-core/src/audit.rs:468
 msgid "Database is critically outdated. Update immediately."
 msgstr "病毒库已严重过期，请立即更新。"
 
-#: crates/linux-defender-core/src/audit.rs:490
+#: crates/linux-defender-core/src/audit.rs:489
 msgid "Database files exist but age could not be determined"
 msgstr "病毒库文件存在，但无法确定其生成时间"
 
-#: crates/linux-defender-core/src/audit.rs:495
+#: crates/linux-defender-core/src/audit.rs:494
 msgid "No virus database found"
 msgstr "未找到病毒库"
 
-#: crates/linux-defender-core/src/audit.rs:499
+#: crates/linux-defender-core/src/audit.rs:498
 msgid "Download virus database"
 msgstr "下载病毒库"
 
-#: crates/linux-defender-core/src/audit.rs:517
+#: crates/linux-defender-core/src/audit.rs:516
 msgid "Service {name} is running"
 msgstr "服务 {name} 正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:529
+#: crates/linux-defender-core/src/audit.rs:528
 msgid "Daemon is responding"
 msgstr "守护进程响应正常"
 
-#: crates/linux-defender-core/src/audit.rs:537
+#: crates/linux-defender-core/src/audit.rs:536
 msgid "ClamAV daemon is not running"
 msgstr "ClamAV 守护进程未运行"
 
-#: crates/linux-defender-core/src/audit.rs:539
+#: crates/linux-defender-core/src/audit.rs:538
 msgid "Start the daemon for faster scanning"
 msgstr "启动守护进程以加快扫描速度"
 
-#: crates/linux-defender-core/src/audit.rs:560
+#: crates/linux-defender-core/src/audit.rs:559
 msgid "Freshclam service is active"
 msgstr "Freshclam 服务正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:568
+#: crates/linux-defender-core/src/audit.rs:567
 msgid "Freshclam automatic update service is not running"
 msgstr "Freshclam 自动更新服务未运行"
 
-#: crates/linux-defender-core/src/audit.rs:573
+#: crates/linux-defender-core/src/audit.rs:572
 msgid "Enable automatic database updates"
 msgstr "启用病毒库自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:597
+#: crates/linux-defender-core/src/audit.rs:596
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:605
+#: crates/linux-defender-core/src/audit.rs:604
 msgid "Scheduled scans are not enabled"
 msgstr "尚未启用定时扫描"
 
-#: crates/linux-defender-core/src/audit.rs:607
+#: crates/linux-defender-core/src/audit.rs:606
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "请在“首选项 → 计划”中启用定时扫描"
 
-#: crates/linux-defender-core/src/audit.rs:618
+#: crates/linux-defender-core/src/audit.rs:617
 msgid "No scheduling backend is available on this system"
 msgstr "此系统上没有可用的计时调度后端"
 
-#: crates/linux-defender-core/src/audit.rs:623
+#: crates/linux-defender-core/src/audit.rs:622
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "定时扫描需要 systemd 用户会话或 cron"
 
-#: crates/linux-defender-core/src/audit.rs:813
+#: crates/linux-defender-core/src/audit.rs:812
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:819
+#: crates/linux-defender-core/src/audit.rs:818
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} 个端口正在监听，风险端口：{ports}"
 
-#: crates/linux-defender-core/src/audit.rs:830
+#: crates/linux-defender-core/src/audit.rs:829
 msgid "Review if these services need to be exposed"
 msgstr "确认这些服务是否需要对外开放"
 
-#: crates/linux-defender-core/src/audit.rs:837
+#: crates/linux-defender-core/src/audit.rs:836
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} 个端口正在监听"
 
-#: crates/linux-defender-core/src/audit.rs:845
+#: crates/linux-defender-core/src/audit.rs:844
 msgid "Review open ports and close unnecessary services"
 msgstr "检查开放端口并关闭不必要的服务"
 
-#: crates/linux-defender-core/src/audit.rs:858
+#: crates/linux-defender-core/src/audit.rs:857
 #: crates/linux-defender-core/src/network.rs:220
 msgid "Some network socket rows could not be read."
 msgstr "部分网络套接字记录无法读取。"
 
-#: crates/linux-defender-core/src/audit.rs:865
+#: crates/linux-defender-core/src/audit.rs:864
 msgid "No open ports detected"
 msgstr "未检测到开放端口"
 
-#: crates/linux-defender-core/src/audit.rs:917
+#: crates/linux-defender-core/src/audit.rs:916
 msgid "AppArmor is enabled"
 msgstr "AppArmor 已启用"
 
-#: crates/linux-defender-core/src/audit.rs:927
+#: crates/linux-defender-core/src/audit.rs:926
 msgid "AppArmor module is loaded but not enabled"
 msgstr "AppArmor 模块已加载但未启用"
 
-#: crates/linux-defender-core/src/audit.rs:929
+#: crates/linux-defender-core/src/audit.rs:928
 msgid "Enable AppArmor for application sandboxing"
 msgstr "启用 AppArmor 以实现应用程序沙箱隔离"
 
-#: crates/linux-defender-core/src/audit.rs:952
+#: crates/linux-defender-core/src/audit.rs:951
 msgid "SELinux is enforcing"
 msgstr "SELinux 处于强制模式"
 
-#: crates/linux-defender-core/src/audit.rs:960
+#: crates/linux-defender-core/src/audit.rs:959
 msgid "SELinux is in permissive mode"
 msgstr "SELinux 处于宽容模式"
 
-#: crates/linux-defender-core/src/audit.rs:962
+#: crates/linux-defender-core/src/audit.rs:961
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "建议切换到强制模式以增强防护"
 
-#: crates/linux-defender-core/src/audit.rs:974
+#: crates/linux-defender-core/src/audit.rs:973
 msgid "SELinux is disabled"
 msgstr "SELinux 已禁用"
 
-#: crates/linux-defender-core/src/audit.rs:977
+#: crates/linux-defender-core/src/audit.rs:976
 msgid "Enable SELinux for mandatory access control"
 msgstr "启用 SELinux 以实施强制访问控制"
 
-#: crates/linux-defender-core/src/audit.rs:985
-#: crates/linux-defender-core/src/audit.rs:996
+#: crates/linux-defender-core/src/audit.rs:984
+#: crates/linux-defender-core/src/audit.rs:995
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1023
+#: crates/linux-defender-core/src/audit.rs:1022
 msgid "Automatic security updates are enabled"
 msgstr "已启用自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1034
+#: crates/linux-defender-core/src/audit.rs:1033
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades 已安装但已禁用"
 
-#: crates/linux-defender-core/src/audit.rs:1036
+#: crates/linux-defender-core/src/audit.rs:1035
 msgid "Enable automatic security updates"
 msgstr "启用自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1050
+#: crates/linux-defender-core/src/audit.rs:1049
 msgid "DNF automatic updates are enabled"
 msgstr "已启用 DNF 自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:1061
+#: crates/linux-defender-core/src/audit.rs:1060
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic 已安装，但定时器未激活"
 
-#: crates/linux-defender-core/src/audit.rs:1066
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "Enable automatic updates"
 msgstr "启用自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1079
 msgid "Could not determine automatic update status"
 msgstr "无法确定自动更新状态"
 
-#: crates/linux-defender-core/src/audit.rs:1082
+#: crates/linux-defender-core/src/audit.rs:1081
 msgid "Configure automatic security updates"
 msgstr "配置自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1097
+#: crates/linux-defender-core/src/audit.rs:1096
 msgid "System reboot required to apply updates"
 msgstr "需要重启系统以应用更新"
 
-#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1098
 msgid "Reboot the system to apply pending security updates"
 msgstr "重启系统以应用待处理的安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1120
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1122
+#: crates/linux-defender-core/src/audit.rs:1121
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1129
+#: crates/linux-defender-core/src/audit.rs:1128
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1130
+#: crates/linux-defender-core/src/audit.rs:1129
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1145
+#: crates/linux-defender-core/src/audit.rs:1144
 msgid "{name} is installed but not running"
 msgstr "{name} 已安装但未运行"
 
-#: crates/linux-defender-core/src/audit.rs:1164
+#: crates/linux-defender-core/src/audit.rs:1163
 msgid "No intrusion detection system found"
 msgstr "未找到入侵检测系统"
 
-#: crates/linux-defender-core/src/audit.rs:1166
+#: crates/linux-defender-core/src/audit.rs:1165
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "安装 fail2ban 或 CrowdSec 以抵御攻击"
 
-#: crates/linux-defender-core/src/audit.rs:1193
+#: crates/linux-defender-core/src/audit.rs:1192
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "SSH 服务器未运行（无远程攻击面）"
 
-#: crates/linux-defender-core/src/audit.rs:1207
+#: crates/linux-defender-core/src/audit.rs:1206
 msgid "SSH server is running"
 msgstr "SSH 服务器正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:1217
+#: crates/linux-defender-core/src/audit.rs:1216
 msgid "Could not read SSH configuration"
 msgstr "无法读取 SSH 配置"
 
-#: crates/linux-defender-core/src/audit.rs:1236
+#: crates/linux-defender-core/src/audit.rs:1235
 msgid "Root login: {value}"
 msgstr "root 登录：{value}"
 
-#: crates/linux-defender-core/src/audit.rs:1248
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "Root login is allowed ({value})"
 msgstr "允许 root 登录（{value}）"
 
-#: crates/linux-defender-core/src/audit.rs:1254
+#: crates/linux-defender-core/src/audit.rs:1253
 msgid "Disable root SSH login for security"
 msgstr "禁用 root 用户的 SSH 登录以提高安全性"
 
-#: crates/linux-defender-core/src/audit.rs:1269
+#: crates/linux-defender-core/src/audit.rs:1268
 msgid "Password authentication is disabled (key-only)"
 msgstr "已禁用密码认证（仅允许密钥认证）"
 
-#: crates/linux-defender-core/src/audit.rs:1277
+#: crates/linux-defender-core/src/audit.rs:1276
 msgid "Password authentication is enabled"
 msgstr "已启用密码认证"
 
-#: crates/linux-defender-core/src/audit.rs:1279
+#: crates/linux-defender-core/src/audit.rs:1278
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "建议禁用密码认证，改用 SSH 密钥"
 
-#: crates/linux-defender-core/src/audit.rs:1297
+#: crates/linux-defender-core/src/audit.rs:1296
 msgid "X11 forwarding is disabled"
 msgstr "已禁用 X11 转发"
 
-#: crates/linux-defender-core/src/audit.rs:1305
+#: crates/linux-defender-core/src/audit.rs:1304
 msgid "X11 forwarding is enabled"
 msgstr "已启用 X11 转发"
 
-#: crates/linux-defender-core/src/audit.rs:1307
+#: crates/linux-defender-core/src/audit.rs:1306
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "禁用 X11 转发以缩小攻击面"
 
-#: crates/linux-defender-core/src/audit.rs:1370
+#: crates/linux-defender-core/src/audit.rs:1369
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1393
+#: crates/linux-defender-core/src/audit.rs:1392
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster 正在运行并保护网络连接"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1416
+#: crates/linux-defender-core/src/audit.rs:1415
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr "在 Portmaster 中授权 Linux Defender 查看各模块状态"
 
-#: crates/linux-defender-core/src/audit.rs:1422
+#: crates/linux-defender-core/src/audit.rs:1421
 msgid "Authorize"
 msgstr "授权"
 
-#: crates/linux-defender-core/src/audit.rs:1433
+#: crates/linux-defender-core/src/audit.rs:1432
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster 已安装但未运行"
 
-#: crates/linux-defender-core/src/audit.rs:1435
+#: crates/linux-defender-core/src/audit.rs:1434
 msgid "Start the Portmaster service to enable network protection"
 msgstr "启动 Portmaster 服务以启用网络保护"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1449
+#: crates/linux-defender-core/src/audit.rs:1448
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "未检测到 — 可选的网络监控工具和应用程序防火墙"
 
-#: crates/linux-defender-core/src/audit.rs:1465
+#: crates/linux-defender-core/src/audit.rs:1464
 msgid "Could not probe Portmaster: {error}"
 msgstr "无法探测 Portmaster：{error}"
 
-#: crates/linux-defender-core/src/audit.rs:1524
+#: crates/linux-defender-core/src/audit.rs:1523
 msgid "{name} is not installed"
 msgstr "未安装 {name}"
 
-#: crates/linux-defender-core/src/audit.rs:1531
+#: crates/linux-defender-core/src/audit.rs:1530
 msgid "Install {name} for comprehensive security auditing"
 msgstr "安装 {name} 以进行全面的安全审计"
 
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1536
 msgid "Install chkrootkit for rootkit detection"
 msgstr "安装 chkrootkit 以检测 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1540
+#: crates/linux-defender-core/src/audit.rs:1539
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
-#: crates/linux-defender-core/src/audit.rs:1560
+#: crates/linux-defender-core/src/audit.rs:1559
 msgid "Authentication was cancelled"
 msgstr "身份验证已取消"
 
-#: crates/linux-defender-core/src/audit.rs:1568
+#: crates/linux-defender-core/src/audit.rs:1567
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Lynis 审计在 5 分钟后超时"
 
-#: crates/linux-defender-core/src/audit.rs:1570
+#: crates/linux-defender-core/src/audit.rs:1569
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "rootkit 扫描在 5 分钟后超时"
 
-#: crates/linux-defender-core/src/audit.rs:1589
-#: crates/linux-defender-core/src/audit.rs:1636
+#: crates/linux-defender-core/src/audit.rs:1588
+#: crates/linux-defender-core/src/audit.rs:1635
 msgid "Failed to run Lynis: {error}"
 msgstr "运行 Lynis 失败：{error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1595
+#: crates/linux-defender-core/src/audit.rs:1594
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1665
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Score: {score}/100"
 msgstr "得分：{score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1672
+#: crates/linux-defender-core/src/audit.rs:1671
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "运行 'sudo lynis audit system' 以获取详细建议"
 
-#: crates/linux-defender-core/src/audit.rs:1689
+#: crates/linux-defender-core/src/audit.rs:1688
 msgid "Audit completed (exit code {code})"
 msgstr "审计已完成（退出码 {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1745
-#: crates/linux-defender-core/src/audit.rs:1759
+#: crates/linux-defender-core/src/audit.rs:1744
+#: crates/linux-defender-core/src/audit.rs:1758
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "无法完成 rootkit 扫描（退出码 {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1773
+#: crates/linux-defender-core/src/audit.rs:1772
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1794
+#: crates/linux-defender-core/src/audit.rs:1775
+msgid "Install net-tools so chkrootkit can inspect network state"
+msgstr "Install net-tools so chkrootkit can inspect network state"
+
+#: crates/linux-defender-core/src/audit.rs:1798
 msgid "No rootkits detected"
 msgstr "未检测到 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1806
+#: crates/linux-defender-core/src/audit.rs:1810
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "检测到 {count} 个疑似 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1814
+#: crates/linux-defender-core/src/audit.rs:1818
 msgid "Investigate the detected threats immediately"
 msgstr "请立即调查检测到的威胁"
 
-#: crates/linux-defender-core/src/audit.rs:1973
+#: crates/linux-defender-core/src/audit.rs:1977
 #: crates/linux-defender-core/src/audit/firewall.rs:793
 msgid "Firewall"
 msgstr "防火墙"
@@ -1545,31 +1549,31 @@ msgstr "clamd is not installed"
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1144
+#: crates/linux-defender-core/src/host.rs:1153
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1147
+#: crates/linux-defender-core/src/host.rs:1156
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1152
+#: crates/linux-defender-core/src/host.rs:1161
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1155
+#: crates/linux-defender-core/src/host.rs:1164
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1161
+#: crates/linux-defender-core/src/host.rs:1170
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1167
+#: crates/linux-defender-core/src/host.rs:1176
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1177
+#: crates/linux-defender-core/src/host.rs:1186
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -2896,7 +2900,7 @@ msgstr "复制内容"
 msgid "Configuration content"
 msgstr "配置内容"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:502
+#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:521
 msgid "Could not open documentation: {error}"
 msgstr "无法打开文档：{error}"
 
@@ -3089,7 +3093,7 @@ msgid "Cancelled"
 msgstr "已取消"
 
 #: desktop/src/i18n.ts:96 desktop/src/pages/Audit.tsx:55
-#: desktop/src/pages/Audit.tsx:456 desktop/src/pages/Components.tsx:150
+#: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
 #: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
@@ -3129,15 +3133,15 @@ msgstr "SSH 安全"
 msgid "Portmaster"
 msgstr "Portmaster"
 
-#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:385
+#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:404
 msgid "Checking"
 msgstr "正在检查"
 
-#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:402
 msgid "Pass"
 msgstr "通过"
 
-#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:402
 msgid "Warning"
 msgstr "警告"
 
@@ -3150,106 +3154,106 @@ msgid "Skipped"
 msgstr "已跳过"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:175
+#: desktop/src/pages/Audit.tsx:194
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr "有限的本地扫描：已检查 {files} 个文件，发现 {threats} 个威胁"
 
-#: desktop/src/pages/Audit.tsx:182
+#: desktop/src/pages/Audit.tsx:201
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} 个安全问题需要关注"
 
-#: desktop/src/pages/Audit.tsx:183
+#: desktop/src/pages/Audit.tsx:202
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} 项审计检查需要复核"
 
-#: desktop/src/pages/Audit.tsx:184
+#: desktop/src/pages/Audit.tsx:203
 msgid "Security audit completed"
 msgstr "安全审计已完成"
 
-#: desktop/src/pages/Audit.tsx:222
+#: desktop/src/pages/Audit.tsx:241
 msgid "Could not receive progressive audit results: {error}"
 msgstr "无法接收逐步返回的审计结果：{error}"
 
-#: desktop/src/pages/Audit.tsx:260
+#: desktop/src/pages/Audit.tsx:279
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "审计提供的 GUI 启动操作不受支持。"
 
-#: desktop/src/pages/Audit.tsx:265
+#: desktop/src/pages/Audit.tsx:284
 msgid "The selected application did not start"
 msgstr "所选应用程序未能启动"
 
-#: desktop/src/pages/Audit.tsx:278
+#: desktop/src/pages/Audit.tsx:297
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "已获得 Portmaster 授权，正在刷新审计结果。"
 
-#: desktop/src/pages/Audit.tsx:281
+#: desktop/src/pages/Audit.tsx:300
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmaster 授权已取消。"
 
-#: desktop/src/pages/Audit.tsx:283
+#: desktop/src/pages/Audit.tsx:302
 msgid "Portmaster authorization was not granted."
 msgstr "未获得 Portmaster 授权。"
 
-#: desktop/src/pages/Audit.tsx:354
+#: desktop/src/pages/Audit.tsx:373
 msgid "System security audit"
 msgstr "系统安全审计"
 
-#: desktop/src/pages/Audit.tsx:355
+#: desktop/src/pages/Audit.tsx:374
 msgid ""
 "Inspect your security posture and copy recommendations. Audit checks never "
 "change system configuration."
 msgstr "检查系统安全状况并复制建议。审计检查不会更改系统配置。"
 
-#: desktop/src/pages/Audit.tsx:359
+#: desktop/src/pages/Audit.tsx:378
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:360
+#: desktop/src/pages/Audit.tsx:379
 msgid "Include limited local malware scan"
 msgstr "包含有限的本地恶意软件扫描"
 
-#: desktop/src/pages/Audit.tsx:361
+#: desktop/src/pages/Audit.tsx:380
 msgid "Auditing…"
 msgstr "正在审计…"
 
-#: desktop/src/pages/Audit.tsx:361
+#: desktop/src/pages/Audit.tsx:380
 msgid "Refresh audit"
 msgstr "刷新审计结果"
 
-#: desktop/src/pages/Audit.tsx:368 desktop/src/protection.ts:126
+#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:126
 msgid "Protected"
 msgstr "受保护"
 
-#: desktop/src/pages/Audit.tsx:368
+#: desktop/src/pages/Audit.tsx:387
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:368
+#: desktop/src/pages/Audit.tsx:387
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:392
 msgid "Deep scans"
 msgstr "深度扫描"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:392
 msgid ""
 "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
 "security scans to perform every check in sequence; each may request "
@@ -3259,28 +3263,28 @@ msgstr ""
 "security scans to perform every check in sequence; each may request "
 "administrator authorization."
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:397
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:397
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:402
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] "{count} 个问题"
 
-#: desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:402
 msgid "unavailable or skipped"
 msgstr "不可用或已跳过"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:406
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:406
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -3288,11 +3292,11 @@ msgstr ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 
-#: desktop/src/pages/Audit.tsx:393
+#: desktop/src/pages/Audit.tsx:412
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
-#: desktop/src/pages/Audit.tsx:394
+#: desktop/src/pages/Audit.tsx:413
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3300,15 +3304,15 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:399
+#: desktop/src/pages/Audit.tsx:418
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:399
+#: desktop/src/pages/Audit.tsx:418
 msgid "Revoke"
 msgstr "Revoke"
 
-#: desktop/src/pages/Audit.tsx:403
+#: desktop/src/pages/Audit.tsx:422
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
@@ -3317,107 +3321,107 @@ msgstr ""
 "Protected status above."
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:449
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster——未检测到（可选）"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:435
+#: desktop/src/pages/Audit.tsx:454
 msgid "Portmaster — could not probe"
 msgstr "Portmaster——无法探测"
 
-#: desktop/src/pages/Audit.tsx:444
+#: desktop/src/pages/Audit.tsx:463
 msgid "No audit details were returned."
 msgstr "未返回任何审计详情。"
 
-#: desktop/src/pages/Audit.tsx:466
+#: desktop/src/pages/Audit.tsx:485
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:467
+#: desktop/src/pages/Audit.tsx:486
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:467
+#: desktop/src/pages/Audit.tsx:486
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:468 desktop/src/pages/Database.tsx:306
+#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:306
 #: desktop/src/pages/Overview.tsx:64
 msgid "Unavailable"
 msgstr "不可用"
 
-#: desktop/src/pages/Audit.tsx:472
+#: desktop/src/pages/Audit.tsx:491
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 
-#: desktop/src/pages/Audit.tsx:472
+#: desktop/src/pages/Audit.tsx:491
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:474
+#: desktop/src/pages/Audit.tsx:493
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:476 desktop/src/pages/Network.tsx:282
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:282
 msgid "Local address"
 msgstr "本地地址"
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:476 desktop/src/pages/Network.tsx:287
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:287
 msgid "Process"
 msgstr "进程"
 
-#: desktop/src/pages/Audit.tsx:510 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:192
 msgid "Command copied to clipboard"
 msgstr "命令已复制到剪贴板"
 
-#: desktop/src/pages/Audit.tsx:512 desktop/src/pages/Components.tsx:195
+#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:195
 msgid "Could not copy command: {error}"
 msgstr "无法复制命令：{error}"
 
-#: desktop/src/pages/Audit.tsx:521 desktop/src/pages/Components.tsx:278
+#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:430
 #: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:809
 #: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Copy"
 msgstr "复制"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Authorizing…"
 msgstr "正在授权…"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:522 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:441
 msgid "Open in browser"
 msgstr "在浏览器中打开"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Learn more"
 msgstr "了解更多"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Acknowledge"
 msgstr "Acknowledge"
 

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-03 04:46-0500\n"
+"POT-Creation-Date: 2026-12-03 09:12-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -18,404 +18,408 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: crates/linux-defender-core/src/audit.rs:386
+#: crates/linux-defender-core/src/audit.rs:385
 msgid "ClamAV is not installed"
 msgstr "A ClamAV nincs telepítve"
 
-#: crates/linux-defender-core/src/audit.rs:388
+#: crates/linux-defender-core/src/audit.rs:387
 msgid "Install ClamAV to enable virus scanning"
 msgstr "Telepítse a ClamAV-ot a víruskeresés engedélyezéséhez"
 
-#: crates/linux-defender-core/src/audit.rs:406
+#: crates/linux-defender-core/src/audit.rs:405
 msgid "Installed: {version}"
 msgstr "Telepítve: {version}"
 
-#: crates/linux-defender-core/src/audit.rs:422
+#: crates/linux-defender-core/src/audit.rs:421
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "Naprakész ({days} napos, létrehozva: {date})"
 msgstr[1] "Naprakész ({days} napos, létrehozva: {date})"
 
-#: crates/linux-defender-core/src/audit.rs:440
-#: crates/linux-defender-core/src/audit.rs:461
+#: crates/linux-defender-core/src/audit.rs:439
+#: crates/linux-defender-core/src/audit.rs:460
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "Az adatbázis {days} napos (létrehozva: {date})"
 msgstr[1] "Az adatbázis {days} napos (létrehozva: {date})"
 
-#: crates/linux-defender-core/src/audit.rs:449
+#: crates/linux-defender-core/src/audit.rs:448
 msgid "Update virus database to ensure protection"
 msgstr "Frissítse a vírusadatbázist a védelem biztosításához"
 
-#: crates/linux-defender-core/src/audit.rs:469
+#: crates/linux-defender-core/src/audit.rs:468
 msgid "Database is critically outdated. Update immediately."
 msgstr "Az adatbázis kritikusan elavult. Azonnal frissítse."
 
-#: crates/linux-defender-core/src/audit.rs:490
+#: crates/linux-defender-core/src/audit.rs:489
 msgid "Database files exist but age could not be determined"
 msgstr "Léteznek adatbázisfájlok, de a koruk nem állapítható meg"
 
-#: crates/linux-defender-core/src/audit.rs:495
+#: crates/linux-defender-core/src/audit.rs:494
 msgid "No virus database found"
 msgstr "Nem található vírusadatbázis"
 
-#: crates/linux-defender-core/src/audit.rs:499
+#: crates/linux-defender-core/src/audit.rs:498
 msgid "Download virus database"
 msgstr "Vírusadatbázis letöltése"
 
-#: crates/linux-defender-core/src/audit.rs:517
+#: crates/linux-defender-core/src/audit.rs:516
 msgid "Service {name} is running"
 msgstr "A(z) {name} szolgáltatás fut"
 
-#: crates/linux-defender-core/src/audit.rs:529
+#: crates/linux-defender-core/src/audit.rs:528
 msgid "Daemon is responding"
 msgstr "A démon válaszol"
 
-#: crates/linux-defender-core/src/audit.rs:537
+#: crates/linux-defender-core/src/audit.rs:536
 msgid "ClamAV daemon is not running"
 msgstr "A ClamAV démon nem fut"
 
-#: crates/linux-defender-core/src/audit.rs:539
+#: crates/linux-defender-core/src/audit.rs:538
 msgid "Start the daemon for faster scanning"
 msgstr "Indítsa el a démont a gyorsabb vizsgálathoz"
 
-#: crates/linux-defender-core/src/audit.rs:560
+#: crates/linux-defender-core/src/audit.rs:559
 msgid "Freshclam service is active"
 msgstr "A freshclam szolgáltatás aktív"
 
-#: crates/linux-defender-core/src/audit.rs:568
+#: crates/linux-defender-core/src/audit.rs:567
 msgid "Freshclam automatic update service is not running"
 msgstr "A freshclam automatikus frissítő szolgáltatás nem fut"
 
-#: crates/linux-defender-core/src/audit.rs:573
+#: crates/linux-defender-core/src/audit.rs:572
 msgid "Enable automatic database updates"
 msgstr "Automatikus adatbázis-frissítések engedélyezése"
 
-#: crates/linux-defender-core/src/audit.rs:597
+#: crates/linux-defender-core/src/audit.rs:596
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:605
+#: crates/linux-defender-core/src/audit.rs:604
 msgid "Scheduled scans are not enabled"
 msgstr "Az ütemezett vizsgálatok nincsenek engedélyezve"
 
-#: crates/linux-defender-core/src/audit.rs:607
+#: crates/linux-defender-core/src/audit.rs:606
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Engedélyezze az ütemezett vizsgálatokat itt: Beállítások → Ütemezés"
 
-#: crates/linux-defender-core/src/audit.rs:618
+#: crates/linux-defender-core/src/audit.rs:617
 msgid "No scheduling backend is available on this system"
 msgstr "Ezen a rendszeren nincs elérhető időzítő backend"
 
-#: crates/linux-defender-core/src/audit.rs:623
+#: crates/linux-defender-core/src/audit.rs:622
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr ""
 "Az ütemezett vizsgálatokhoz systemd felhasználói munkamenet vagy cron "
 "szükséges"
 
-#: crates/linux-defender-core/src/audit.rs:813
+#: crates/linux-defender-core/src/audit.rs:812
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:819
+#: crates/linux-defender-core/src/audit.rs:818
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} port figyel, kockázatos portok: {ports}"
 msgstr[1] "{count} port figyel, kockázatos portok: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:830
+#: crates/linux-defender-core/src/audit.rs:829
 msgid "Review if these services need to be exposed"
 msgstr ""
 "Ellenőrizze, hogy ezeket a szolgáltatásokat szükséges-e elérhetővé tenni"
 
-#: crates/linux-defender-core/src/audit.rs:837
+#: crates/linux-defender-core/src/audit.rs:836
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} port figyel"
 msgstr[1] "{count} port figyel"
 
-#: crates/linux-defender-core/src/audit.rs:845
+#: crates/linux-defender-core/src/audit.rs:844
 msgid "Review open ports and close unnecessary services"
 msgstr ""
 "Ellenőrizze a nyitott portokat, és zárja le a felesleges szolgáltatásokat"
 
-#: crates/linux-defender-core/src/audit.rs:858
+#: crates/linux-defender-core/src/audit.rs:857
 #: crates/linux-defender-core/src/network.rs:220
 msgid "Some network socket rows could not be read."
 msgstr "Néhány hálózati foglalatsor nem volt olvasható."
 
-#: crates/linux-defender-core/src/audit.rs:865
+#: crates/linux-defender-core/src/audit.rs:864
 msgid "No open ports detected"
 msgstr "Nem található nyitott port"
 
-#: crates/linux-defender-core/src/audit.rs:917
+#: crates/linux-defender-core/src/audit.rs:916
 msgid "AppArmor is enabled"
 msgstr "Az AppArmor engedélyezve van"
 
-#: crates/linux-defender-core/src/audit.rs:927
+#: crates/linux-defender-core/src/audit.rs:926
 msgid "AppArmor module is loaded but not enabled"
 msgstr "Az AppArmor modul betöltve, de nincs engedélyezve"
 
-#: crates/linux-defender-core/src/audit.rs:929
+#: crates/linux-defender-core/src/audit.rs:928
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Engedélyezze az AppArmort az alkalmazások elszigeteléséhez"
 
-#: crates/linux-defender-core/src/audit.rs:952
+#: crates/linux-defender-core/src/audit.rs:951
 msgid "SELinux is enforcing"
 msgstr "A SELinux kikényszerítő (enforcing) módban van"
 
-#: crates/linux-defender-core/src/audit.rs:960
+#: crates/linux-defender-core/src/audit.rs:959
 msgid "SELinux is in permissive mode"
 msgstr "A SELinux megengedő (permissive) módban van"
 
-#: crates/linux-defender-core/src/audit.rs:962
+#: crates/linux-defender-core/src/audit.rs:961
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "Fontolja meg az enforcing módra váltást a fokozott védelem érdekében"
 
-#: crates/linux-defender-core/src/audit.rs:974
+#: crates/linux-defender-core/src/audit.rs:973
 msgid "SELinux is disabled"
 msgstr "A SELinux le van tiltva"
 
-#: crates/linux-defender-core/src/audit.rs:977
+#: crates/linux-defender-core/src/audit.rs:976
 msgid "Enable SELinux for mandatory access control"
 msgstr "Engedélyezze a SELinuxot a kötelező hozzáférés-vezérléshez"
 
-#: crates/linux-defender-core/src/audit.rs:985
-#: crates/linux-defender-core/src/audit.rs:996
+#: crates/linux-defender-core/src/audit.rs:984
+#: crates/linux-defender-core/src/audit.rs:995
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1023
+#: crates/linux-defender-core/src/audit.rs:1022
 msgid "Automatic security updates are enabled"
 msgstr "Az automatikus biztonsági frissítések engedélyezve vannak"
 
-#: crates/linux-defender-core/src/audit.rs:1034
+#: crates/linux-defender-core/src/audit.rs:1033
 msgid "Unattended upgrades is installed but disabled"
 msgstr "A felügyelet nélküli frissítések telepítve vannak, de le vannak tiltva"
 
-#: crates/linux-defender-core/src/audit.rs:1036
+#: crates/linux-defender-core/src/audit.rs:1035
 msgid "Enable automatic security updates"
 msgstr "Automatikus biztonsági frissítések engedélyezése"
 
-#: crates/linux-defender-core/src/audit.rs:1050
+#: crates/linux-defender-core/src/audit.rs:1049
 msgid "DNF automatic updates are enabled"
 msgstr "A DNF automatikus frissítései engedélyezve vannak"
 
-#: crates/linux-defender-core/src/audit.rs:1061
+#: crates/linux-defender-core/src/audit.rs:1060
 msgid "DNF automatic is installed but timer is not active"
 msgstr "A DNF automatic telepítve van, de az időzítő nem aktív"
 
-#: crates/linux-defender-core/src/audit.rs:1066
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "Enable automatic updates"
 msgstr "Automatikus frissítések engedélyezése"
 
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1079
 msgid "Could not determine automatic update status"
 msgstr "Nem sikerült megállapítani az automatikus frissítés állapotát"
 
-#: crates/linux-defender-core/src/audit.rs:1082
+#: crates/linux-defender-core/src/audit.rs:1081
 msgid "Configure automatic security updates"
 msgstr "Automatikus biztonsági frissítések beállítása"
 
-#: crates/linux-defender-core/src/audit.rs:1097
+#: crates/linux-defender-core/src/audit.rs:1096
 msgid "System reboot required to apply updates"
 msgstr "A frissítések alkalmazásához újra kell indítani a rendszert"
 
-#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1098
 msgid "Reboot the system to apply pending security updates"
 msgstr ""
 "Indítsa újra a rendszert a függőben lévő biztonsági frissítések "
 "alkalmazásához"
 
-#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1120
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1122
+#: crates/linux-defender-core/src/audit.rs:1121
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1129
+#: crates/linux-defender-core/src/audit.rs:1128
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1130
+#: crates/linux-defender-core/src/audit.rs:1129
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1145
+#: crates/linux-defender-core/src/audit.rs:1144
 msgid "{name} is installed but not running"
 msgstr "A(z) {name} telepítve van, de nem fut"
 
-#: crates/linux-defender-core/src/audit.rs:1164
+#: crates/linux-defender-core/src/audit.rs:1163
 msgid "No intrusion detection system found"
 msgstr "Nem található behatolásészlelő rendszer"
 
-#: crates/linux-defender-core/src/audit.rs:1166
+#: crates/linux-defender-core/src/audit.rs:1165
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr ""
 "Telepítse a fail2ban vagy CrowdSec programot a támadások elleni védelemhez"
 
-#: crates/linux-defender-core/src/audit.rs:1193
+#: crates/linux-defender-core/src/audit.rs:1192
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "Az SSH-kiszolgáló nem fut (nincs távoli támadási felület)"
 
-#: crates/linux-defender-core/src/audit.rs:1207
+#: crates/linux-defender-core/src/audit.rs:1206
 msgid "SSH server is running"
 msgstr "Az SSH-kiszolgáló fut"
 
-#: crates/linux-defender-core/src/audit.rs:1217
+#: crates/linux-defender-core/src/audit.rs:1216
 msgid "Could not read SSH configuration"
 msgstr "Nem sikerült beolvasni az SSH-beállításokat"
 
-#: crates/linux-defender-core/src/audit.rs:1236
+#: crates/linux-defender-core/src/audit.rs:1235
 msgid "Root login: {value}"
 msgstr "Root bejelentkezés: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1248
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "Root login is allowed ({value})"
 msgstr "A root bejelentkezés engedélyezett ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1254
+#: crates/linux-defender-core/src/audit.rs:1253
 msgid "Disable root SSH login for security"
 msgstr "Biztonsági okból tiltsa le a root SSH-bejelentkezést"
 
-#: crates/linux-defender-core/src/audit.rs:1269
+#: crates/linux-defender-core/src/audit.rs:1268
 msgid "Password authentication is disabled (key-only)"
 msgstr "A jelszavas hitelesítés le van tiltva (csak kulcs alapú)"
 
-#: crates/linux-defender-core/src/audit.rs:1277
+#: crates/linux-defender-core/src/audit.rs:1276
 msgid "Password authentication is enabled"
 msgstr "A jelszavas hitelesítés engedélyezve van"
 
-#: crates/linux-defender-core/src/audit.rs:1279
+#: crates/linux-defender-core/src/audit.rs:1278
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Fontolja meg a jelszavas hitelesítés letiltását SSH-kulcsok javára"
 
-#: crates/linux-defender-core/src/audit.rs:1297
+#: crates/linux-defender-core/src/audit.rs:1296
 msgid "X11 forwarding is disabled"
 msgstr "Az X11-továbbítás le van tiltva"
 
-#: crates/linux-defender-core/src/audit.rs:1305
+#: crates/linux-defender-core/src/audit.rs:1304
 msgid "X11 forwarding is enabled"
 msgstr "Az X11-továbbítás engedélyezve van"
 
-#: crates/linux-defender-core/src/audit.rs:1307
+#: crates/linux-defender-core/src/audit.rs:1306
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Tiltsa le az X11-továbbítást a támadási felület csökkentéséhez"
 
-#: crates/linux-defender-core/src/audit.rs:1370
+#: crates/linux-defender-core/src/audit.rs:1369
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1393
+#: crates/linux-defender-core/src/audit.rs:1392
 msgid "Portmaster is running and protecting connections"
 msgstr "A Portmaster fut, és védi a kapcsolatokat"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1416
+#: crates/linux-defender-core/src/audit.rs:1415
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 "Engedélyezze a Linux Defendert a Portmasterben a modulonkénti állapot "
 "megtekintéséhez"
 
-#: crates/linux-defender-core/src/audit.rs:1422
+#: crates/linux-defender-core/src/audit.rs:1421
 msgid "Authorize"
 msgstr "Engedélyezés"
 
-#: crates/linux-defender-core/src/audit.rs:1433
+#: crates/linux-defender-core/src/audit.rs:1432
 msgid "Portmaster is installed but not running"
 msgstr "A Portmaster telepítve van, de nem fut"
 
-#: crates/linux-defender-core/src/audit.rs:1435
+#: crates/linux-defender-core/src/audit.rs:1434
 msgid "Start the Portmaster service to enable network protection"
 msgstr ""
 "Indítsa el a Portmaster szolgáltatást a hálózati védelem engedélyezéséhez"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1449
+#: crates/linux-defender-core/src/audit.rs:1448
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Nem található — opcionális hálózati megfigyelő és alkalmazástűzfal"
 
-#: crates/linux-defender-core/src/audit.rs:1465
+#: crates/linux-defender-core/src/audit.rs:1464
 msgid "Could not probe Portmaster: {error}"
 msgstr "A Portmaster nem ellenőrizhető: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1524
+#: crates/linux-defender-core/src/audit.rs:1523
 msgid "{name} is not installed"
 msgstr "A(z) {name} nincs telepítve"
 
-#: crates/linux-defender-core/src/audit.rs:1531
+#: crates/linux-defender-core/src/audit.rs:1530
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Telepítse a(z) {name} programot az átfogó biztonsági ellenőrzéshez"
 
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1536
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Telepítse a chkrootkitet a rootkitek észleléséhez"
 
-#: crates/linux-defender-core/src/audit.rs:1540
+#: crates/linux-defender-core/src/audit.rs:1539
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
-#: crates/linux-defender-core/src/audit.rs:1560
+#: crates/linux-defender-core/src/audit.rs:1559
 msgid "Authentication was cancelled"
 msgstr "A hitelesítés megszakítva"
 
-#: crates/linux-defender-core/src/audit.rs:1568
+#: crates/linux-defender-core/src/audit.rs:1567
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "A Lynis ellenőrzés 5 perc után időtúllépés miatt leállt"
 
-#: crates/linux-defender-core/src/audit.rs:1570
+#: crates/linux-defender-core/src/audit.rs:1569
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "A rootkitvizsgálat 5 perc után időtúllépés miatt leállt"
 
-#: crates/linux-defender-core/src/audit.rs:1589
-#: crates/linux-defender-core/src/audit.rs:1636
+#: crates/linux-defender-core/src/audit.rs:1588
+#: crates/linux-defender-core/src/audit.rs:1635
 msgid "Failed to run Lynis: {error}"
 msgstr "Nem sikerült futtatni a Lynis programot: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1595
+#: crates/linux-defender-core/src/audit.rs:1594
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1665
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Score: {score}/100"
 msgstr "Pontszám: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1672
+#: crates/linux-defender-core/src/audit.rs:1671
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "A részletes javaslatokért futtassa: 'sudo lynis audit system'"
 
-#: crates/linux-defender-core/src/audit.rs:1689
+#: crates/linux-defender-core/src/audit.rs:1688
 msgid "Audit completed (exit code {code})"
 msgstr "Az ellenőrzés befejeződött (kilépési kód: {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1745
-#: crates/linux-defender-core/src/audit.rs:1759
+#: crates/linux-defender-core/src/audit.rs:1744
+#: crates/linux-defender-core/src/audit.rs:1758
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "A rootkitvizsgálat nem fejezhető be (kilépési kód: {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1773
+#: crates/linux-defender-core/src/audit.rs:1772
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1794
+#: crates/linux-defender-core/src/audit.rs:1775
+msgid "Install net-tools so chkrootkit can inspect network state"
+msgstr "Install net-tools so chkrootkit can inspect network state"
+
+#: crates/linux-defender-core/src/audit.rs:1798
 msgid "No rootkits detected"
 msgstr "Nem található rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1806
+#: crates/linux-defender-core/src/audit.rs:1810
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "{count} lehetséges rootkit észlelve"
 msgstr[1] "{count} lehetséges rootkit észlelve"
 
-#: crates/linux-defender-core/src/audit.rs:1814
+#: crates/linux-defender-core/src/audit.rs:1818
 msgid "Investigate the detected threats immediately"
 msgstr "Vizsgálja ki azonnal az észlelt fenyegetéseket"
 
-#: crates/linux-defender-core/src/audit.rs:1973
+#: crates/linux-defender-core/src/audit.rs:1977
 #: crates/linux-defender-core/src/audit/firewall.rs:793
 msgid "Firewall"
 msgstr "Tűzfal"
@@ -1614,31 +1618,31 @@ msgstr "clamd is not installed"
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1144
+#: crates/linux-defender-core/src/host.rs:1153
 msgid "Daemon not responding: {error}"
 msgstr "A démon nem válaszol: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1147
+#: crates/linux-defender-core/src/host.rs:1156
 msgid "{binary} found but returned error: {error}"
 msgstr "A(z) {binary} megtalálható, de hibát adott vissza: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1152
+#: crates/linux-defender-core/src/host.rs:1161
 msgid "{service} is active"
 msgstr "A(z) {service} aktív"
 
-#: crates/linux-defender-core/src/host.rs:1155
+#: crates/linux-defender-core/src/host.rs:1164
 msgid "No virus database files found in {path}"
 msgstr "Nem találhatók vírusadatbázis-fájlok itt: {path}"
 
-#: crates/linux-defender-core/src/host.rs:1161
+#: crates/linux-defender-core/src/host.rs:1170
 msgid "Error accessing database {path}: {error}"
 msgstr "Hiba az adatbázis elérésekor ({path}): {error}"
 
-#: crates/linux-defender-core/src/host.rs:1167
+#: crates/linux-defender-core/src/host.rs:1176
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "A(z) {binary} nincs telepítve. Telepítse ezzel: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1177
+#: crates/linux-defender-core/src/host.rs:1186
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -3041,7 +3045,7 @@ msgstr "Konfigurációs tartalom másolása"
 msgid "Configuration content"
 msgstr "Konfigurációs tartalom"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:502
+#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:521
 msgid "Could not open documentation: {error}"
 msgstr "A dokumentáció nem nyitható meg: {error}"
 
@@ -3243,7 +3247,7 @@ msgid "Cancelled"
 msgstr "Megszakítva"
 
 #: desktop/src/i18n.ts:96 desktop/src/pages/Audit.tsx:55
-#: desktop/src/pages/Audit.tsx:456 desktop/src/pages/Components.tsx:150
+#: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
 #: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
@@ -3283,15 +3287,15 @@ msgstr "SSH-biztonság"
 msgid "Portmaster"
 msgstr "Portmaster"
 
-#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:385
+#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:404
 msgid "Checking"
 msgstr "Ellenőrzés"
 
-#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:402
 msgid "Pass"
 msgstr "Sikeres"
 
-#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:402
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
@@ -3304,58 +3308,58 @@ msgid "Skipped"
 msgstr "Kihagyva"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:175
+#: desktop/src/pages/Audit.tsx:194
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Korlátozott helyi vizsgálat: {files} fájl ellenőrizve, {threats} fenyegetés "
 "találva"
 
-#: desktop/src/pages/Audit.tsx:182
+#: desktop/src/pages/Audit.tsx:201
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} biztonsági probléma igényel figyelmet"
 msgstr[1] "{count} biztonsági probléma igényel figyelmet"
 
-#: desktop/src/pages/Audit.tsx:183
+#: desktop/src/pages/Audit.tsx:202
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} ellenőrzés felülvizsgálatot igényel"
 msgstr[1] "{count} ellenőrzés felülvizsgálatot igényel"
 
-#: desktop/src/pages/Audit.tsx:184
+#: desktop/src/pages/Audit.tsx:203
 msgid "Security audit completed"
 msgstr "Biztonsági ellenőrzés befejezve"
 
-#: desktop/src/pages/Audit.tsx:222
+#: desktop/src/pages/Audit.tsx:241
 msgid "Could not receive progressive audit results: {error}"
 msgstr "Nem fogadhatók az ellenőrzés részleges eredményei: {error}"
 
-#: desktop/src/pages/Audit.tsx:260
+#: desktop/src/pages/Audit.tsx:279
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr ""
 "Az ellenőrzés nem támogatott grafikus felületi indítási műveletet adott meg."
 
-#: desktop/src/pages/Audit.tsx:265
+#: desktop/src/pages/Audit.tsx:284
 msgid "The selected application did not start"
 msgstr "A kiválasztott alkalmazás nem indult el"
 
-#: desktop/src/pages/Audit.tsx:278
+#: desktop/src/pages/Audit.tsx:297
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "A Portmaster-engedélyt megadták; az ellenőrzés frissül."
 
-#: desktop/src/pages/Audit.tsx:281
+#: desktop/src/pages/Audit.tsx:300
 msgid "Portmaster authorization was cancelled."
 msgstr "A Portmaster engedélykérése megszakítva."
 
-#: desktop/src/pages/Audit.tsx:283
+#: desktop/src/pages/Audit.tsx:302
 msgid "Portmaster authorization was not granted."
 msgstr "A Portmaster nem kapott engedélyt."
 
-#: desktop/src/pages/Audit.tsx:354
+#: desktop/src/pages/Audit.tsx:373
 msgid "System security audit"
 msgstr "Rendszerbiztonsági ellenőrzés"
 
-#: desktop/src/pages/Audit.tsx:355
+#: desktop/src/pages/Audit.tsx:374
 msgid ""
 "Inspect your security posture and copy recommendations. Audit checks never "
 "change system configuration."
@@ -3363,54 +3367,54 @@ msgstr ""
 "Vizsgálja meg a biztonsági helyzetét, és másolja ki a javaslatokat. Az "
 "ellenőrzések soha nem módosítják a rendszer konfigurációját."
 
-#: desktop/src/pages/Audit.tsx:359
+#: desktop/src/pages/Audit.tsx:378
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:360
+#: desktop/src/pages/Audit.tsx:379
 msgid "Include limited local malware scan"
 msgstr "Korlátozott helyi kártékonyprogram-vizsgálat belefoglalása"
 
-#: desktop/src/pages/Audit.tsx:361
+#: desktop/src/pages/Audit.tsx:380
 msgid "Auditing…"
 msgstr "Ellenőrzés…"
 
-#: desktop/src/pages/Audit.tsx:361
+#: desktop/src/pages/Audit.tsx:380
 msgid "Refresh audit"
 msgstr "Ellenőrzés frissítése"
 
-#: desktop/src/pages/Audit.tsx:368 desktop/src/protection.ts:126
+#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:126
 msgid "Protected"
 msgstr "Védett"
 
-#: desktop/src/pages/Audit.tsx:368
+#: desktop/src/pages/Audit.tsx:387
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:368
+#: desktop/src/pages/Audit.tsx:387
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:369
+#: desktop/src/pages/Audit.tsx:388
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:392
 msgid "Deep scans"
 msgstr "Mély vizsgálatok"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:392
 msgid ""
 "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
 "security scans to perform every check in sequence; each may request "
@@ -3420,29 +3424,29 @@ msgstr ""
 "security scans to perform every check in sequence; each may request "
 "administrator authorization."
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:397
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:397
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:402
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] "{count} probléma"
 msgstr[1] "{count} probléma"
 
-#: desktop/src/pages/Audit.tsx:383
+#: desktop/src/pages/Audit.tsx:402
 msgid "unavailable or skipped"
 msgstr "nem érhető el vagy kihagyva"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:406
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:406
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -3450,11 +3454,11 @@ msgstr ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 
-#: desktop/src/pages/Audit.tsx:393
+#: desktop/src/pages/Audit.tsx:412
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
-#: desktop/src/pages/Audit.tsx:394
+#: desktop/src/pages/Audit.tsx:413
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3462,15 +3466,15 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:399
+#: desktop/src/pages/Audit.tsx:418
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:399
+#: desktop/src/pages/Audit.tsx:418
 msgid "Revoke"
 msgstr "Revoke"
 
-#: desktop/src/pages/Audit.tsx:403
+#: desktop/src/pages/Audit.tsx:422
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
@@ -3479,108 +3483,108 @@ msgstr ""
 "Protected status above."
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:449
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster — nem található (opcionális)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:435
+#: desktop/src/pages/Audit.tsx:454
 msgid "Portmaster — could not probe"
 msgstr "Portmaster — nem ellenőrizhető"
 
-#: desktop/src/pages/Audit.tsx:444
+#: desktop/src/pages/Audit.tsx:463
 msgid "No audit details were returned."
 msgstr "Nem érkeztek ellenőrzési részletek."
 
-#: desktop/src/pages/Audit.tsx:466
+#: desktop/src/pages/Audit.tsx:485
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:467
+#: desktop/src/pages/Audit.tsx:486
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:467
+#: desktop/src/pages/Audit.tsx:486
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:468 desktop/src/pages/Database.tsx:306
+#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:306
 #: desktop/src/pages/Overview.tsx:64
 msgid "Unavailable"
 msgstr "Nem érhető el"
 
-#: desktop/src/pages/Audit.tsx:472
+#: desktop/src/pages/Audit.tsx:491
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 msgstr[1] "{count} listener rows"
 
-#: desktop/src/pages/Audit.tsx:472
+#: desktop/src/pages/Audit.tsx:491
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:474
+#: desktop/src/pages/Audit.tsx:493
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:476 desktop/src/pages/Network.tsx:282
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:282
 msgid "Local address"
 msgstr "Helyi cím"
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:476
+#: desktop/src/pages/Audit.tsx:495
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:476 desktop/src/pages/Network.tsx:287
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:287
 msgid "Process"
 msgstr "Folyamat"
 
-#: desktop/src/pages/Audit.tsx:510 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:192
 msgid "Command copied to clipboard"
 msgstr "A parancs a vágólapra másolva"
 
-#: desktop/src/pages/Audit.tsx:512 desktop/src/pages/Components.tsx:195
+#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:195
 msgid "Could not copy command: {error}"
 msgstr "Nem másolható a parancs: {error}"
 
-#: desktop/src/pages/Audit.tsx:521 desktop/src/pages/Components.tsx:278
+#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:430
 #: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:809
 #: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Copy"
 msgstr "Másolás"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Authorizing…"
 msgstr "Engedélyezés…"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:522 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:441
 msgid "Open in browser"
 msgstr "Megnyitás böngészőben"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Learn more"
 msgstr "További információk"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:522
+#: desktop/src/pages/Audit.tsx:541
 msgid "Acknowledge"
 msgstr "Acknowledge"
 

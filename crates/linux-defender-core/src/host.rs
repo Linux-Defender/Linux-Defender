@@ -980,6 +980,7 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Debian, "lynis") => "sudo apt install lynis",
         (Distro::Debian, "chkrootkit") => "sudo apt install chkrootkit",
         (Distro::Debian, "rkhunter") => "sudo apt install rkhunter",
+        (Distro::Debian, "net-tools") => "sudo apt install net-tools",
         (Distro::Fedora, "clamav" | "clamscan") => "sudo dnf install clamav clamd",
         (Distro::Fedora, "freshclam") => "sudo dnf install clamav-freshclam",
         (Distro::Fedora, "clamdscan" | "clamd") => "sudo dnf install clamd",
@@ -992,6 +993,7 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Fedora, "lynis") => "sudo dnf install lynis",
         (Distro::Fedora, "chkrootkit") => "sudo dnf install chkrootkit",
         (Distro::Fedora, "rkhunter") => "sudo dnf install rkhunter",
+        (Distro::Fedora, "net-tools") => "sudo dnf install net-tools",
         (Distro::Arch, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
             "sudo pacman -S clamav"
         }
@@ -1001,7 +1003,9 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Arch, "firewall_gui") => "sudo pacman -S firewall-config",
         (Distro::Arch, "intrusion_prevention") => "sudo pacman -S fail2ban",
         (Distro::Arch, "lynis") => "sudo pacman -S lynis",
+        (Distro::Arch, "chkrootkit") => "sudo pacman -S chkrootkit",
         (Distro::Arch, "rkhunter") => "sudo pacman -S rkhunter",
+        (Distro::Arch, "net-tools") => "sudo pacman -S net-tools",
         (Distro::FedoraAtomic, "clamav" | "clamscan") => {
             "sudo rpm-ostree install clamav clamd\nsudo systemctl reboot"
         }
@@ -1018,6 +1022,9 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::FedoraAtomic, "rkhunter") => {
             "sudo rpm-ostree install rkhunter\nsudo systemctl reboot"
         }
+        (Distro::FedoraAtomic, "net-tools") => {
+            "sudo rpm-ostree install net-tools\nsudo systemctl reboot"
+        }
         (Distro::Suse, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
             "sudo zypper install clamav"
         }
@@ -1030,7 +1037,9 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         }
         (Distro::Suse, "intrusion_prevention") => "sudo zypper install fail2ban",
         (Distro::Suse, "lynis") => "sudo zypper install lynis",
+        (Distro::Suse, "chkrootkit") => "sudo zypper install chkrootkit",
         (Distro::Suse, "rkhunter") => "sudo zypper install rkhunter",
+        (Distro::Suse, "net-tools") => "sudo zypper install net-tools",
         _ => return None,
     };
     Some(command.to_owned())
@@ -1277,7 +1286,10 @@ mod tests {
         );
         assert!(install_command_for(Distro::Suse, "automatic_updates")
             .is_some_and(|command| command.contains("os-update.timer")));
-        assert_eq!(install_command_for(Distro::Suse, "chkrootkit"), None);
+        assert_eq!(
+            install_command_for(Distro::Suse, "chkrootkit").as_deref(),
+            Some("sudo zypper install chkrootkit")
+        );
     }
 
     #[test]

@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1639 translated messages. | 102 |
-| en | 1639 translated messages. | baseline |
-| es | 1639 translated messages. | 103 |
-| fr | 1639 translated messages. | 103 |
-| hu | 1639 translated messages. | 103 |
-| it | 1639 translated messages. | 103 |
-| nb | 1639 translated messages. | 103 |
-| pt_BR | 1639 translated messages. | 103 |
-| vi | 1639 translated messages. | 110 |
-| zh_CN | 1639 translated messages. | 103 |
+| de | 1640 translated messages. | 103 |
+| en | 1640 translated messages. | baseline |
+| es | 1640 translated messages. | 104 |
+| fr | 1640 translated messages. | 104 |
+| hu | 1640 translated messages. | 104 |
+| it | 1640 translated messages. | 104 |
+| nb | 1640 translated messages. | 104 |
+| pt_BR | 1640 translated messages. | 104 |
+| vi | 1640 translated messages. | 111 |
+| zh_CN | 1640 translated messages. | 104 |
 
 ## de
 
@@ -53,6 +53,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -62,8 +63,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 62 more
+- … 63 more
 
 ## es
 
@@ -97,6 +97,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -106,8 +107,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## fr
 
@@ -141,6 +141,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -150,8 +151,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## hu
 
@@ -185,6 +185,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -194,8 +195,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## it
 
@@ -229,6 +229,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -238,8 +239,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## nb
 
@@ -273,6 +273,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -282,8 +283,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## pt_BR
 
@@ -317,6 +317,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -326,8 +327,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## vi
 
@@ -367,11 +367,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 70 more
+- … 71 more
 
 ## zh_CN
 
@@ -405,6 +405,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
@@ -414,8 +415,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- `Network connection failed after retries`
-- … 63 more
+- … 64 more
 
 ## Review procedure
 
