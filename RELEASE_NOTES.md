@@ -2,7 +2,7 @@
 
 This branch builds on the upstream v0.6.0 Rust/Tauri/React source baseline, then adds Linux Defender work. This is a release candidate build that accompanies the signed v0.6.0 release packages.
 
-Distribution note: draft release assets currently include DEB (app + helper), the signed RPM helper, and the signed AppImage. Flatpak and Snap are built and verified by CI (including on `v*` tags and in `Build All Packages`) but are not attached as release assets; neither has a published remote or store yet. AUR app and helper source recipes live in `aur/` and are not submitted to the AUR. Source recipes and per-format READMEs are in the repository.
+Distribution note: draft release assets include DEB (app + helper), the signed RPM helper with its detached signature, the signed AppImage with its detached signature and zsync metadata, both Flatpak bundles (x86_64 and aarch64), and a `SHA256SUMS` manifest. The AppImage signature is verified against the exact final image; Flatpak bundles are checksum-verified but not GPG-signed. Snap is built and verified by CI as a preview artifact with no Snap Store publication, and AUR app/helper source recipes live in `aur/` without an AUR submission. Source recipes and per-format READMEs are in the repository.
 
 ## Included
 
