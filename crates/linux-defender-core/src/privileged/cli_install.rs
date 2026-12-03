@@ -300,9 +300,15 @@ fn validate_staging_ancestor(directory: &File, label: &Path) -> AppResult<()> {
         .map_err(|error| format!("cannot inspect directory {}: {error}", label.display()))?;
     let owner = metadata.uid();
     let caller = unsafe { libc::geteuid() };
-    if (owner != 0 && owner != caller)
-        || (metadata.mode() & 0o022 != 0 && metadata.mode() & 0o1000 == 0)
-    {
+    let untrusted_owner = owner != 0 && owner != caller;
+    let owner_writable = metadata.mode() & 0o200 != 0;
+    let sticky_shared = metadata.mode() & 0o022 != 0 && metadata.mode() & 0o1000 != 0;
+    let shared_writable_without_sticky =
+        metadata.mode() & 0o022 != 0 && metadata.mode() & 0o1000 == 0;
+    // Read-only mount roots from containers can be owned by an unmapped UID;
+    // accept those because that owner cannot replace entries in the path.
+    // Sticky shared directories such as /tmp are safe for caller-owned entries.
+    if (untrusted_owner && owner_writable && !sticky_shared) || shared_writable_without_sticky {
         return Err(format!(
             "Refusing to install through an unsafe staging parent directory: {}",
             label.display()
