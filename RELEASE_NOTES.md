@@ -2,7 +2,9 @@
 
 This branch builds on the upstream v0.6.0 Rust/Tauri/React source baseline, then adds Linux Defender work. This is a release candidate build that accompanies the signed v0.6.0 release packages.
 
-Distribution note: draft release assets include DEB (app + helper), the signed RPM helper with its detached signature, the signed AppImage with its detached signature and zsync metadata, both Flatpak bundles (x86_64 and aarch64), and a `SHA256SUMS` manifest. The AppImage signature is verified against the exact final image; Flatpak bundles are checksum-verified but not GPG-signed. Snap is built and verified by CI as a preview artifact with no Snap Store publication, and AUR app/helper source recipes live in `aur/` without an AUR submission. Source recipes and per-format READMEs are in the repository.
+Distribution note: release assets include DEB (app + helper), the signed RPM helper with its detached signature, the signed AppImage with its detached signature and zsync metadata, both Flatpak bundles (x86_64 and aarch64), and a `SHA256SUMS` manifest. The AppImage signature is verified against the exact final image; Flatpak bundles are checksum-verified but not GPG-signed. Snap is built and verified by CI as a preview artifact with no Snap Store publication, and AUR app/helper source recipes live in `aur/` without an AUR submission. Source recipes and per-format READMEs are in the repository.
+
+Download guide: on a normal x86_64 PC choose `Linux-Defender-0.6.0-x86_64.AppImage` and `linux-defender-x86_64.flatpak`. `linux-defender-aarch64.flatpak` is only for ARM64 machines and will not run on x86_64. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`. The AppImage needs host FUSE 2 (`libfuse2`); where FUSE is unavailable, run it as `APPIMAGE_EXTRACT_AND_RUN=1 ./Linux-Defender-0.6.0-x86_64.AppImage`.
 
 ## Included
 
