@@ -456,5 +456,7 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 187 | Overview four-card layout orphan fix | Diagnosed that the default 900x700 window left the fourth Scan Statistics card stranded alone on its row; added `.statistics-grid-four` (two balanced rows at the default size, four across only when room exists) and the fail-closed `check-metric-grid-layout.py` guard plus regression tests, after measuring grid behaviour in the browser harness at 360-1280px with no overflow.
 
+| 188 | Overview and Statistics totals disagreed | Overview requested all-time `logs.statistics` totals while Statistics opened on Week, so identical scan/file labels could show different values. Statistics now defaults to All Time, matching Overview; Overview labels its totals, and the metric-grid checker plus a negative regression test enforce the default-period contract. No new translation message was added. |
+
 
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

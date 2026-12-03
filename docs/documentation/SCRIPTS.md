@@ -22,7 +22,7 @@ application runtime dependencies.
 - `scripts/check-boot-diagnostics.py` — pre-React placeholder, CSP-safe boot script, host-aware log path, and blank-window probe.
 - `scripts/check-build-wiring.py` — `tauri dev` → Vite → `dist`, vendored glib patch.
 - `scripts/check-url-list-layout.py` — full-width provider URL rows with wrapped URLs and unsqueezed Remove buttons.
-- `scripts/check-metric-grid-layout.py` — the four-card Overview metric grid stays two balanced columns until four fit, so no single card sits alone on its own row.
+- `scripts/check-metric-grid-layout.py` — Overview and Statistics start on matching all-time totals, and the Overview four-card grid stays balanced until four columns fit.
 - `scripts/tests/test_metric_grid_layout.py` — negative tests proving the metric-grid guard fails closed when the balanced columns or the Overview class disappear.
 - `scripts/check-built-links.py` — built-site links, anchors, and HTML/CSS structure.
 - `scripts/check-compiled-catalogs.ts` — compiled catalog identity check.

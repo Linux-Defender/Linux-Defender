@@ -64,7 +64,7 @@ function TrendChart({ points }: { points: TrendPoint[] }) {
 }
 
 export default function Statistics({ active }: { active: boolean }) {
-  const [timeframe, setTimeframe] = useState<Timeframe>("week");
+  const [timeframe, setTimeframe] = useState<Timeframe>("all");
   const [statistics, setStatistics] = useState<Statistics | null>(null);
   const [latestScan, setLatestScan] = useState<LatestScan | null>(() => resultStore.recall("scan", isLatestScan));
   useEffect(() => {

@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-11-30 21:45-0500\n"
+"POT-Creation-Date: 2026-12-03 04:46-0500\n"
 "PO-Revision-Date: 2026-04-03 19:20+0200\n"
 "Last-Translator: Albano Battistella\n"
 "Language-Team: Italian\n"
@@ -1120,7 +1120,7 @@ msgstr ""
 "Impossibile mettere in quarantena:"
 
 #: crates/linux-defender-core/src/cli.rs:914
-#: crates/linux-defender-core/src/logs.rs:1470
+#: crates/linux-defender-core/src/logs.rs:1485
 msgid "Threats Detected"
 msgstr "Minacce rilevate"
 
@@ -1167,7 +1167,7 @@ msgid "No quarantined files."
 msgstr "Nessun file in quarantena."
 
 #: crates/linux-defender-core/src/cli.rs:1007
-#: crates/linux-defender-core/src/logs.rs:1153
+#: crates/linux-defender-core/src/logs.rs:1168
 msgid "ID"
 msgstr "ID"
 
@@ -1500,17 +1500,17 @@ msgid "No scan history found."
 msgstr "Nessuna cronologia di scansione trovata."
 
 #: crates/linux-defender-core/src/cli.rs:1921
-#: crates/linux-defender-core/src/logs.rs:1163
+#: crates/linux-defender-core/src/logs.rs:1178
 msgid "Type"
 msgstr "Tipo"
 
 #: crates/linux-defender-core/src/cli.rs:1922
-#: crates/linux-defender-core/src/logs.rs:1168
+#: crates/linux-defender-core/src/logs.rs:1183
 msgid "Status"
 msgstr "Stato"
 
 #: crates/linux-defender-core/src/cli.rs:1923
-#: crates/linux-defender-core/src/logs.rs:1187
+#: crates/linux-defender-core/src/logs.rs:1202
 msgid "Summary"
 msgstr "Riepilogo"
 
@@ -1602,7 +1602,7 @@ msgstr "Impossibile creare {path}: {error}"
 msgid "Cannot write {path}: {error}"
 msgstr "Impossibile scrivere {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:952
+#: crates/linux-defender-core/src/config.rs:958
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1610,40 +1610,40 @@ msgstr ""
 "La scansione all'accesso richiede almeno un'esclusione per la prevenzione "
 "dei cicli: Escludi nome utente, Escludi ID utente o Escludi utente root"
 
-#: crates/linux-defender-core/src/config.rs:979
+#: crates/linux-defender-core/src/config.rs:985
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:985
+#: crates/linux-defender-core/src/config.rs:991
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: valore booleano non valido: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1015
+#: crates/linux-defender-core/src/config.rs:1021
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: il valore {value} è inferiore al minimo {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1026
+#: crates/linux-defender-core/src/config.rs:1032
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: il valore {value} supera il massimo {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1038
+#: crates/linux-defender-core/src/config.rs:1044
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: non è un numero intero valido: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1047
+#: crates/linux-defender-core/src/config.rs:1053
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: la dimensione deve iniziare con un numero: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1064
+#: crates/linux-defender-core/src/config.rs:1070
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1084
+#: crates/linux-defender-core/src/config.rs:1090
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: il valore della stringa non può essere vuoto"
 
-#: crates/linux-defender-core/src/config.rs:1095
+#: crates/linux-defender-core/src/config.rs:1101
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: l'URL deve iniziare con http(s)://, ftp(s):// o file://"
 
@@ -1659,47 +1659,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr "Albano Battistella <albanobattistella@gmail.com>"
 
-#: crates/linux-defender-core/src/host.rs:488
+#: crates/linux-defender-core/src/host.rs:522
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:494
+#: crates/linux-defender-core/src/host.rs:528
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:500
+#: crates/linux-defender-core/src/host.rs:534
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:505
+#: crates/linux-defender-core/src/host.rs:539
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1110
+#: crates/linux-defender-core/src/host.rs:1144
 msgid "Daemon not responding: {error}"
 msgstr "Demone non risponde: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1113
+#: crates/linux-defender-core/src/host.rs:1147
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} trovato ma ha restituito un errore: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1118
+#: crates/linux-defender-core/src/host.rs:1152
 msgid "{service} is active"
 msgstr "{service} è attivo"
 
-#: crates/linux-defender-core/src/host.rs:1121
+#: crates/linux-defender-core/src/host.rs:1155
 msgid "No virus database files found in {path}"
 msgstr "Nessun file di database antivirus trovato in {path}"
 
-#: crates/linux-defender-core/src/host.rs:1127
+#: crates/linux-defender-core/src/host.rs:1161
 msgid "Error accessing database {path}: {error}"
 msgstr "Errore nell'accesso al database {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1133
+#: crates/linux-defender-core/src/host.rs:1167
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} non è installato. Installalo con: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1143
+#: crates/linux-defender-core/src/host.rs:1177
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1707,85 +1707,85 @@ msgstr ""
 "{binary} non è installato. Installa il pacchetto ClamAV richiesto per la tua "
 "distribuzione."
 
-#: crates/linux-defender-core/src/logs.rs:1146
+#: crates/linux-defender-core/src/logs.rs:1161
 msgid "SCAN LOG"
 msgstr "LOG SCANSIONE"
 
-#: crates/linux-defender-core/src/logs.rs:1148
+#: crates/linux-defender-core/src/logs.rs:1163
 msgid "UPDATE LOG"
 msgstr "LOG AGGIORNAMENTO"
 
-#: crates/linux-defender-core/src/logs.rs:1158
+#: crates/linux-defender-core/src/logs.rs:1173
 msgid "Timestamp"
 msgstr "Marca Temporale"
 
-#: crates/linux-defender-core/src/logs.rs:1173
+#: crates/linux-defender-core/src/logs.rs:1188
 msgid "Duration"
 msgstr "Durata"
 
-#: crates/linux-defender-core/src/logs.rs:1181
+#: crates/linux-defender-core/src/logs.rs:1196
 msgid "Full Output"
 msgstr "Output completo"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1212
+#: crates/linux-defender-core/src/logs.rs:1227
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} secondo"
 msgstr[1] "{count} secondi"
 
-#: crates/linux-defender-core/src/logs.rs:1221
+#: crates/linux-defender-core/src/logs.rs:1236
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1233
+#: crates/linux-defender-core/src/logs.rs:1248
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1457
+#: crates/linux-defender-core/src/logs.rs:1472
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Scansione Completata"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1460
+#: crates/linux-defender-core/src/logs.rs:1475
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Trovata {count} minaccia{suffix}"
 msgstr[1] "Trovate {count} minacce{suffix}"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1475
+#: crates/linux-defender-core/src/logs.rs:1490
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Scansione annullata"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1478
+#: crates/linux-defender-core/src/logs.rs:1493
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Errore di scansione"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1489
+#: crates/linux-defender-core/src/logs.rs:1504
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Analizzato: {count} file"
 msgstr[1] "Analizzati: {count} file"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1496
+#: crates/linux-defender-core/src/logs.rs:1511
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} directory"
 msgstr[1] "{count} directory"
 
 #
-#: crates/linux-defender-core/src/logs.rs:1507
+#: crates/linux-defender-core/src/logs.rs:1522
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Minaccia trovata: {count}"
@@ -2171,12 +2171,12 @@ msgstr[1] ""
 "essere stati sottoposti solo a una scansione parziale"
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1026
+#: crates/linux-defender-core/src/scheduler.rs:1040
 msgid "Scheduled scan cancelled"
 msgstr "Scansione pianificata annullata"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1045
+#: crates/linux-defender-core/src/scheduler.rs:1059
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2185,62 +2185,62 @@ msgstr ""
 "[--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1086
+#: crates/linux-defender-core/src/scheduler.rs:1100
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1095
+#: crates/linux-defender-core/src/scheduler.rs:1109
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "Scansione programmata saltata (su batteria)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1112
+#: crates/linux-defender-core/src/scheduler.rs:1126
 msgid "Warning: Target does not exist: {target}"
 msgstr "Avviso: La destinazione non esiste: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1124
+#: crates/linux-defender-core/src/scheduler.rs:1138
 msgid "Error: No valid scan targets found"
 msgstr "Errore: Nessuna destinazione di scansione valida trovata"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1128
+#: crates/linux-defender-core/src/scheduler.rs:1142
 msgid "Dry run mode — scan not executed"
 msgstr "Modalità di prova — scansione non eseguita"
 
-#: crates/linux-defender-core/src/scheduler.rs:1136
+#: crates/linux-defender-core/src/scheduler.rs:1150
 msgid "  Skip on battery: {value}"
 msgstr "  Salta su batteria: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1141
+#: crates/linux-defender-core/src/scheduler.rs:1155
 msgid "  Auto quarantine: {value}"
 msgstr "  Quarantena automatica: {value}"
 
 #
 #
-#: crates/linux-defender-core/src/scheduler.rs:1149
+#: crates/linux-defender-core/src/scheduler.rs:1163
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} destinazione: {targets:?}"
 msgstr[1] "  {count} destinazioni: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1173
+#: crates/linux-defender-core/src/scheduler.rs:1187
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "Scansione programmata fallita: ClamAV non disponibile"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1183
+#: crates/linux-defender-core/src/scheduler.rs:1197
 msgid "Error: ClamAV not available — {error}"
 msgstr "Errore: ClamAV non disponibile — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1192
+#: crates/linux-defender-core/src/scheduler.rs:1206
 msgid "Scheduled Scan Failed"
 msgstr "Scansione Programmata Fallita"
 
-#: crates/linux-defender-core/src/scheduler.rs:1193
+#: crates/linux-defender-core/src/scheduler.rs:1207
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV non è disponibile. Installa ClamAV."
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1262
+#: crates/linux-defender-core/src/scheduler.rs:1279
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
@@ -2252,19 +2252,19 @@ msgstr[1] ""
 "quarantena"
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1273
+#: crates/linux-defender-core/src/scheduler.rs:1290
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "La scansione pianificata ha rilevato {count} minaccia"
 msgstr[1] "La scansione pianificata ha rilevato {count} minacce"
 
-#: crates/linux-defender-core/src/scheduler.rs:1282
+#: crates/linux-defender-core/src/scheduler.rs:1299
 msgid "Scheduled scan completed with errors"
 msgstr "Scansione programmata completata con errori"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1285
+#: crates/linux-defender-core/src/scheduler.rs:1302
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] ""
@@ -2274,55 +2274,55 @@ msgstr[1] ""
 "Scansione pianificata completata — {count} file sottoposti a scansione, "
 "nessuna minaccia"
 
-#: crates/linux-defender-core/src/scheduler.rs:1300
+#: crates/linux-defender-core/src/scheduler.rs:1317
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "Durata scansione: {duration:.1f} secondi"
 
-#: crates/linux-defender-core/src/scheduler.rs:1302
+#: crates/linux-defender-core/src/scheduler.rs:1319
 msgid "Files Scanned: {count}"
 msgstr "File Scansionati: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1303
+#: crates/linux-defender-core/src/scheduler.rs:1320
 msgid "Threats Found: {count}"
 msgstr "Minacce Trovate: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1304
+#: crates/linux-defender-core/src/scheduler.rs:1321
 msgid "Targets: {targets}"
 msgstr "Destinazioni: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1308
+#: crates/linux-defender-core/src/scheduler.rs:1325
 msgid "Quarantined: {count}"
 msgstr "In Quarantena: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1313
+#: crates/linux-defender-core/src/scheduler.rs:1330
 msgid "Quarantine Failed: {count}"
 msgstr "Quarantena Fallita: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1341
+#: crates/linux-defender-core/src/scheduler.rs:1358
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "Scansione Programmata: Minacce Rilevate!"
 
-#: crates/linux-defender-core/src/scheduler.rs:1347
+#: crates/linux-defender-core/src/scheduler.rs:1364
 msgid "Scheduled Scan Completed"
 msgstr "Scansione Programmata Completata"
 
-#: crates/linux-defender-core/src/scheduler.rs:1348
+#: crates/linux-defender-core/src/scheduler.rs:1365
 msgid "Scan completed with some errors. Check logs for details."
 msgstr ""
 "Scansione completata con alcuni errori. Controlla i registri per i dettagli."
 
-#: crates/linux-defender-core/src/scheduler.rs:1356
+#: crates/linux-defender-core/src/scheduler.rs:1373
 msgid "Scheduled Scan Complete"
 msgstr "Scansione Programmata Completata"
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1369
+#: crates/linux-defender-core/src/scheduler.rs:1386
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "Impossibile mettere in quarantena: {count} file"
 msgstr[1] "Impossibile mettere in quarantena: {count} file"
 
-#: crates/linux-defender-core/src/scheduler.rs:1395
+#: crates/linux-defender-core/src/scheduler.rs:1412
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2331,16 +2331,16 @@ msgstr ""
 "Scansione saltata in base alle impostazioni della batteria."
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1400
+#: crates/linux-defender-core/src/scheduler.rs:1417
 msgid "Scan skipped due to battery-aware settings."
 msgstr "Scansione ignorata a causa delle impostazioni relative alla batteria."
 
-#: crates/linux-defender-core/src/scheduler.rs:1406
+#: crates/linux-defender-core/src/scheduler.rs:1423
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "Scansione saltata: in esecuzione con batteria ({percent:.0f}%)"
 
 #
-#: crates/linux-defender-core/src/scheduler.rs:1411
+#: crates/linux-defender-core/src/scheduler.rs:1428
 msgid "Skipping scan: running on battery power"
 msgstr "Scansione ignorata: esecuzione con alimentazione a batteria"
 
@@ -2465,17 +2465,17 @@ msgstr[1] "Aggiornamento del database completato — {count} database aggiornati
 msgid "Database update completed — Already up to date"
 msgstr "Aggiornamento del database completato — Già aggiornato"
 
-#: crates/linux-defender-core/src/updater.rs:1207
+#: crates/linux-defender-core/src/updater.rs:1212
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "La configurazione freshclam selezionata non esiste: {path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1245
+#: crates/linux-defender-core/src/updater.rs:1250
 msgid "Could not determine freshclam PID"
 msgstr "Impossibile determinare il PID di freshclam"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1255
+#: crates/linux-defender-core/src/updater.rs:1260
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2521,7 +2521,7 @@ msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr "URL must use HTTP or HTTPS and cannot contain login credentials"
 
 #: crates/linux-defender-core/src/urlscan.rs:300
-#: crates/linux-defender-core/src/virustotal.rs:1301
+#: crates/linux-defender-core/src/virustotal.rs:1312
 msgid "Private and local network addresses cannot be submitted"
 msgstr "Private and local network addresses cannot be submitted"
 
@@ -2529,144 +2529,144 @@ msgstr "Private and local network addresses cannot be submitted"
 msgid "urlscan response is too large"
 msgstr "urlscan response is too large"
 
-#: crates/linux-defender-core/src/virustotal.rs:1280
+#: crates/linux-defender-core/src/virustotal.rs:1291
 msgid "Scan cancelled"
 msgstr "Scan cancelled"
 
-#: crates/linux-defender-core/src/virustotal.rs:1281
+#: crates/linux-defender-core/src/virustotal.rs:1292
 msgid "API rate limit exceeded"
 msgstr "API rate limit exceeded"
 
-#: crates/linux-defender-core/src/virustotal.rs:1282
+#: crates/linux-defender-core/src/virustotal.rs:1293
 msgid "Invalid API key"
 msgstr "Invalid API key"
 
-#: crates/linux-defender-core/src/virustotal.rs:1283
+#: crates/linux-defender-core/src/virustotal.rs:1294
 msgid "Request timed out after retries"
 msgstr "Request timed out after retries"
 
-#: crates/linux-defender-core/src/virustotal.rs:1285
+#: crates/linux-defender-core/src/virustotal.rs:1296
 msgid "Network connection failed after retries"
 msgstr "Network connection failed after retries"
 
-#: crates/linux-defender-core/src/virustotal.rs:1287
+#: crates/linux-defender-core/src/virustotal.rs:1298
 msgid "Request failed"
 msgstr "Request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1288
+#: crates/linux-defender-core/src/virustotal.rs:1299
 msgid "API request failed"
 msgstr "API request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1289
+#: crates/linux-defender-core/src/virustotal.rs:1300
 msgid "Invalid JSON response from API"
 msgstr "Invalid JSON response from API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1290
+#: crates/linux-defender-core/src/virustotal.rs:1301
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1291
+#: crates/linux-defender-core/src/virustotal.rs:1302
 msgid "Analysis still in progress"
 msgstr "Analysis still in progress"
 
-#: crates/linux-defender-core/src/virustotal.rs:1293
+#: crates/linux-defender-core/src/virustotal.rs:1304
 msgid "Malformed response: missing analysis stats"
 msgstr "Malformed response: missing analysis stats"
 
-#: crates/linux-defender-core/src/virustotal.rs:1295
+#: crates/linux-defender-core/src/virustotal.rs:1306
 msgid "API key not configured"
 msgstr "API key not configured"
 
-#: crates/linux-defender-core/src/virustotal.rs:1296
+#: crates/linux-defender-core/src/virustotal.rs:1307
 msgid "Invalid URL"
 msgstr "Invalid URL"
 
-#: crates/linux-defender-core/src/virustotal.rs:1297
+#: crates/linux-defender-core/src/virustotal.rs:1308
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1305
+#: crates/linux-defender-core/src/virustotal.rs:1316
 msgid "API key lacks required permissions"
 msgstr "API key lacks required permissions"
 
-#: crates/linux-defender-core/src/virustotal.rs:1318
+#: crates/linux-defender-core/src/virustotal.rs:1329
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr "File troppo grande ({size}MB). La dimensione massima è {max}MB"
 
-#: crates/linux-defender-core/src/virustotal.rs:1322
+#: crates/linux-defender-core/src/virustotal.rs:1333
 msgid "Invalid file path"
 msgstr "Percorso del file non valido"
 
-#: crates/linux-defender-core/src/virustotal.rs:1324
+#: crates/linux-defender-core/src/virustotal.rs:1335
 msgid "Path is not a regular file"
 msgstr "Il percorso non è un file regolare"
 
-#: crates/linux-defender-core/src/virustotal.rs:1326
+#: crates/linux-defender-core/src/virustotal.rs:1337
 msgid "File changed while hashing"
 msgstr "Il file è stato modificato durante il calcolo dell'hash"
 
-#: crates/linux-defender-core/src/virustotal.rs:1328
+#: crates/linux-defender-core/src/virustotal.rs:1339
 msgid "File changed before upload"
 msgstr "Il file è stato modificato prima del caricamento"
 
-#: crates/linux-defender-core/src/virustotal.rs:1330
+#: crates/linux-defender-core/src/virustotal.rs:1341
 msgid "File changed during upload"
 msgstr "Il file è stato modificato durante il caricamento"
 
-#: crates/linux-defender-core/src/virustotal.rs:1339
+#: crates/linux-defender-core/src/virustotal.rs:1350
 msgid "VirusTotal: Clean scan"
 msgstr "VirusTotal: scansione pulita"
 
-#: crates/linux-defender-core/src/virustotal.rs:1342
+#: crates/linux-defender-core/src/virustotal.rs:1353
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr "VirusTotal: {detections}/{total} motori hanno rilevato minacce"
 
-#: crates/linux-defender-core/src/virustotal.rs:1349
+#: crates/linux-defender-core/src/virustotal.rs:1360
 msgid "VirusTotal: Threats detected"
 msgstr "VirusTotal: minacce rilevate"
 
-#: crates/linux-defender-core/src/virustotal.rs:1350
+#: crates/linux-defender-core/src/virustotal.rs:1361
 msgid "VirusTotal: Rate limit exceeded"
 msgstr "VirusTotal: limite di frequenza superato"
 
-#: crates/linux-defender-core/src/virustotal.rs:1351
+#: crates/linux-defender-core/src/virustotal.rs:1362
 msgid "VirusTotal: Analysis pending"
 msgstr "VirusTotal: analisi in attesa"
 
-#: crates/linux-defender-core/src/virustotal.rs:1354
+#: crates/linux-defender-core/src/virustotal.rs:1365
 msgid "VirusTotal: File not previously analyzed"
 msgstr "VirusTotal: file non analizzato in precedenza"
 
-#: crates/linux-defender-core/src/virustotal.rs:1356
+#: crates/linux-defender-core/src/virustotal.rs:1367
 msgid "VirusTotal: File too large for upload"
 msgstr "VirusTotal: file troppo grande per il caricamento"
 
-#: crates/linux-defender-core/src/virustotal.rs:1357
+#: crates/linux-defender-core/src/virustotal.rs:1368
 msgid "VirusTotal: Scan error"
 msgstr "VirusTotal: errore di scansione"
 
-#: crates/linux-defender-core/src/virustotal.rs:1362
+#: crates/linux-defender-core/src/virustotal.rs:1373
 msgid "Detections: {detections}/{total}"
 msgstr "Rilevazioni: {detections}/{total}"
 
-#: crates/linux-defender-core/src/virustotal.rs:1376
+#: crates/linux-defender-core/src/virustotal.rs:1387
 msgid "Error: {error}"
 msgstr "Errore: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1714
+#: crates/linux-defender-core/src/virustotal.rs:1725
 msgid "API key saved"
 msgstr "Chiave API salvata"
 
-#: crates/linux-defender-core/src/virustotal.rs:1727
+#: crates/linux-defender-core/src/virustotal.rs:1738
 msgid "API key deleted"
 msgstr "Chiave API eliminata"
 
-#: crates/linux-defender-core/src/virustotal.rs:1729
+#: crates/linux-defender-core/src/virustotal.rs:1740
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1731
+#: crates/linux-defender-core/src/virustotal.rs:1742
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -5426,6 +5426,10 @@ msgstr "View Logs"
 msgid "Scan Statistics"
 msgstr "Statistiche di scansione"
 
+#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:164
+msgid "All Time"
+msgstr "Sempre"
+
 #: desktop/src/pages/Overview.tsx:224
 msgid "Protection checks"
 msgstr "Controlli di protezione"
@@ -7494,10 +7498,6 @@ msgstr "Settimana"
 #: desktop/src/pages/Statistics.tsx:164
 msgid "Month"
 msgstr "Mese"
-
-#: desktop/src/pages/Statistics.tsx:164
-msgid "All Time"
-msgstr "Sempre"
 
 #: desktop/src/pages/Statistics.tsx:167
 msgid "Scan Activity"

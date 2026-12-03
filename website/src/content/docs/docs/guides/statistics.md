@@ -3,7 +3,7 @@ title: Read statistics
 description: Use protection status, trends, and quick actions without over-reading them.
 ---
 
-Open the [overview](/Linux-Defender/docs/guides/overview/) for protection status, all-time totals, quick actions, and the definition/engine checks. Open **Statistics** to see scan activity, detections, totals, duration, and a chart for Day, Week, Month, or All Time. Use **Refresh** after scans, updates, or quarantine actions; the views do not continuously refresh themselves.
+Open the [overview](/Linux-Defender/docs/guides/overview/) for protection status, all-time totals, quick actions, and the definition/engine checks. **Statistics** opens on **All Time**, so its scan and file totals initially match Overview. Choose Day, Week, or Month to filter the Statistics cards and chart to a shorter period. Use **Refresh** after scans, updates, or quarantine actions; the views do not continuously refresh themselves.
 
 ## Protection status
 

@@ -205,7 +205,7 @@ export default function Overview({ active }: { active: boolean }) {
 
     <section aria-labelledby="overview-statistics-heading">
       <header className="section-header">
-        <div><h2 id="overview-statistics-heading">{_("Scan Statistics")}</h2></div>
+        <div><h2 id="overview-statistics-heading">{_("Scan Statistics")}</h2><p>{_("All Time")}</p></div>
       </header>
       {statistics
         ? <div className="statistics-grid statistics-grid-four">

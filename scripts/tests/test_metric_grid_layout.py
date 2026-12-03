@@ -64,6 +64,36 @@ class MetricGridLayoutTests(unittest.TestCase):
             self.assertEqual(result.returncode, 1)
             self.assertIn("statistics-grid-four", result.stderr)
 
+    def test_statistics_week_default_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            statistics = Path(temp) / "Statistics.tsx"
+            statistics.write_text(
+                (ROOT / "desktop/src/pages/Statistics.tsx")
+                .read_text()
+                .replace('useState<Timeframe>("all")', 'useState<Timeframe>("week")')
+            )
+            result = run(ROOT, {
+                "METRIC_STATISTICS_TSX": str(statistics),
+                "LD_TEST_OVERRIDE": "1",
+            })
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Statistics default timeframe", result.stderr)
+
+    def test_overview_week_request_fails_closed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            overview = Path(temp) / "Overview.tsx"
+            overview.write_text(
+                (ROOT / "desktop/src/pages/Overview.tsx")
+                .read_text()
+                .replace('{ timeframe: "all" }', '{ timeframe: "week" }')
+            )
+            result = run(ROOT, {
+                "METRIC_TSX": str(overview),
+                "LD_TEST_OVERRIDE": "1",
+            })
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("Overview Scan Statistics must request all-time", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Statistics totals
+
+- Statistics now opens on All Time, matching Overview's all-time scan and file totals. Overview labels that scope explicitly, and the metric-layout guard prevents the default filters from drifting apart.
+
 ### Largest fine-comb review (2026-11-30)
 
 - Fixed an IPC-reachable panic, numeric-IP external-URL bypass, CLI terminal injection, close/quit flag and flush regressions, unbounded host/scanner limits, restart and scan-complete races, packaging/version drift and website a11y/content drift.

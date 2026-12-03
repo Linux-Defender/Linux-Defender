@@ -67,7 +67,8 @@ accessibility work while adopting safe upstream ideas additively.
   container and its `[role="list"]` child a row flex container; otherwise the day columns stack
   vertically and the chart grows by 120px per day. Keep Scan Activity between Timeframe and
   Scan Statistics: the chart belongs with the selected timeframe and the metric cards summarize
-  it below.
+  it below. The initial All Time selection matches Overview's lifetime counters; narrower
+  periods filter the Statistics cards and chart only.
 - **Adaptive checks**: the opt-in hash-only VirusTotal follow-up (`virustotal_auto_hash_check`,
   limited to 20 files and 100 MB, never uploads contents) and the opt-in bounded local audit scan
   (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,
