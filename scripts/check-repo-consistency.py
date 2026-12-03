@@ -24,6 +24,7 @@ EXPECTED_WORKFLOWS = {
     "lint.yml", "packaging-sync.yml", "proof-html.yml", "release.yml", "reuse.yml",
     "secret-scan.yml",
     "signature-database.yml", "test.yml", "upstream-freshness.yml", "website.yml",
+    "zizmor.yml",
 }
 EXPECTED_CHECKS = {
     "check-all.sh", "check-ai-enforcement-wiring.py", "check-aur-consistency.py", "check-badges.py",

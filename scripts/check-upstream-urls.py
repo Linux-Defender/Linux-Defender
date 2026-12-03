@@ -2,9 +2,11 @@
 """Verify external URLs in the canonical upstream repository inventory.
 
 Checks every bare URL in docs/revival/UPSTREAM-REPOSITORIES.md. 403/404/410
-fail; transient 5xx/429 outages are retried three times then skipped, and
-transport errors are skipped so the check works offline. This catches dead
-upstream links before they rot in the docs again.
+fail. A URL whose fetch ends in a transport error or a 429/5xx outage is
+retried across a small number of passes before it is skipped, so one flaky
+minute cannot fail the gate and true offline use still passes. The gate only
+fails when a link is dead or when fewer than half of the URLs could be
+verified after every pass.
 """
 from __future__ import annotations
 
@@ -18,6 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DOC = ROOT / "docs/revival/UPSTREAM-REPOSITORIES.md"
 URL_RE = re.compile(r"https://[^\s)>\]]+")
+ATTEMPTS_PER_PASS = 3
+PASSES = 3
+PASS_PAUSE_SECONDS = 5
 
 
 def check(url: str) -> tuple[str, str]:
@@ -25,23 +30,48 @@ def check(url: str) -> tuple[str, str]:
         "User-Agent": "linux-defender-doc-link-check",
         "Range": "bytes=0-0",
     })
-    for attempt in range(3):
+    for attempt_number in range(ATTEMPTS_PER_PASS):
         try:
             with urllib.request.urlopen(req, timeout=25) as response:
                 return ("ok", str(response.status))
         except urllib.error.HTTPError as exc:
             if exc.code in {429, 500, 502, 503, 504}:
-                if attempt < 2:
-                    time.sleep(1 + attempt)
+                if attempt_number < ATTEMPTS_PER_PASS - 1:
+                    time.sleep(1 + attempt_number)
                     continue
-                return ("skip", f"HTTP {exc.code} after 3 attempts (upstream outage)")
+                return ("transient", f"HTTP {exc.code} after {ATTEMPTS_PER_PASS} attempts")
+            # A definitive answer: the host replied and the URL is gone.
             return ("dead", str(exc.code))
         except Exception as exc:
-            if attempt < 2:
-                time.sleep(1 + attempt)
+            if attempt_number < ATTEMPTS_PER_PASS - 1:
+                time.sleep(1 + attempt_number)
                 continue
-            return ("skip", type(exc).__name__)
-    return ("skip", "unknown")
+            return ("transient", type(exc).__name__)
+    return ("transient", "unknown")
+
+
+def verify(urls: list[str]) -> tuple[list[str], list[str]]:
+    """Return (skipped, dead) after retrying transient results across passes."""
+    skipped: dict[str, str] = {}
+    dead: list[str] = []
+    pending = list(urls)
+    for pass_number in range(PASSES):
+        if pass_number:
+            time.sleep(PASS_PAUSE_SECONDS)
+        still_pending: list[str] = []
+        for url in pending:
+            status, detail = check(url)
+            if status == "ok":
+                skipped.pop(url, None)
+            elif status == "dead":
+                dead.append(f"{url} -> HTTP {detail}")
+            else:
+                skipped[url] = detail
+                still_pending.append(url)
+        pending = still_pending
+        if not pending:
+            break
+    return [f"{url} -> {detail}" for url, detail in sorted(skipped.items())], dead
 
 
 def main() -> int:
@@ -49,28 +79,24 @@ def main() -> int:
         print(f"FAIL: missing inventory: {DOC.relative_to(ROOT)}", file=sys.stderr)
         return 1
     urls = sorted(set(URL_RE.findall(DOC.read_text(encoding="utf-8"))))
-    dead: list[str] = []
-    skipped: list[str] = []
-    for url in urls:
-        status, detail = check(url)
-        if status == "dead":
-            dead.append(f"{url} -> HTTP {detail}")
-        elif status == "skip":
-            skipped.append(f"{url} -> {detail}")
+    skipped, dead = verify(urls)
     for item in skipped:
         print(f"SKIP (offline?): {item}", file=sys.stderr)
     if dead:
         print("Dead upstream URLs:", file=sys.stderr)
         for item in dead:
-            print(f"  {item}", file=sys.stderr)
+            print(f" {item}", file=sys.stderr)
         print(f"{len(dead)} dead URL(s)", file=sys.stderr)
         return 1
-    verified = len(urls) - len(skipped) - len(dead)
+    verified = len(urls) - len(skipped)
     required = max(1, len(urls) // 2)
     if verified < required:
-        print(f"FAIL: only {verified}/{len(urls)} upstream URL(s) were verified (need {required})", file=sys.stderr)
+        print(
+            f"FAIL: only {verified}/{len(urls)} upstream URL(s) were verified after {PASSES} passes (need {required})",
+            file=sys.stderr,
+        )
         return 1
-    print(f"Upstream URLs OK: {len(urls) - len(skipped)} verified, {len(skipped)} skipped")
+    print(f"Upstream URLs OK: {verified} verified, {len(skipped)} skipped")
     return 0
 
 
