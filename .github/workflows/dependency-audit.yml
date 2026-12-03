@@ -47,6 +47,24 @@ jobs:
       - name: Audit locked Rust dependencies
         run: cargo audit
 
+      # cargo-deny enforces the same reviewed advisory exceptions as
+      # osv-scanner.toml and adds license, source and duplicate-version policy.
+      # The release binary is verified instead of trusted from PATH.
+      - name: Check Cargo dependencies against policy
+        shell: bash
+        env:
+          CARGO_DENY_VERSION: "0.22.2"
+          CARGO_DENY_SHA256: "9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf"
+        run: |
+          release="cargo-deny-${CARGO_DENY_VERSION}-x86_64-unknown-linux-musl"
+          install_dir="$(mktemp -d "$RUNNER_TEMP/cargo-deny.XXXXXXXX")"
+          archive="$install_dir/$release.tar.gz"
+          curl -fsSL -o "$archive" \
+            "https://github.com/EmbarkStudios/cargo-deny/releases/download/${CARGO_DENY_VERSION}/$release.tar.gz"
+          echo "$CARGO_DENY_SHA256  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$install_dir" --strip-components=1 "$release/cargo-deny"
+          PATH="$install_dir:$PATH" cargo deny --locked check
+
       - name: Install Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:

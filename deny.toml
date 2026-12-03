@@ -1,0 +1,50 @@
+# cargo-deny policy, checked in CI by .github/workflows/dependency-audit.yml.
+# Keep the advisory IDs and reasons in sync with osv-scanner.toml.
+
+[advisories]
+ignore = [
+    { id = "RUSTSEC-2026-0543", reason = "Informational unmaintained notice for chrono; no known vulnerability or patched release. Used by linux-defender-core for timestamps. Migration to jiff/time is tracked separately." },
+    { id = "RUSTSEC-2024-0370", reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary." },
+    { id = "RUSTSEC-2026-0370", reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability. Pulled in by zbus 5.19 through ksni and two Tauri plugins; remove once those crates move to zbus 6." },
+    { id = "RUSTSEC-2026-0371", reason = "Informational unmaintained notice for zbus_names (merged into zbus 6). No vulnerability. Same dependency path as RUSTSEC-2026-0370." },
+    { id = "RUSTSEC-2026-0372", reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). No vulnerability. Same dependency path as RUSTSEC-2026-0370." },
+]
+
+# RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally absent: the
+# vendored glib 0.18.5 carries the upstream soundness fix, and both audits must
+# fail if that patch or its build wiring regresses.
+
+[licenses]
+allow = [
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MIT",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Zlib",
+]
+exceptions = [
+    # Windows clipboard support and its error types use Boost.
+    { crate = "clipboard-win", allow = ["BSL-1.0"] },
+    { crate = "error-code", allow = ["BSL-1.0"] },
+    # The Linux tray uses ksni, which declares the Unlicense.
+    { crate = "ksni", allow = ["Unlicense"] },
+    # Target triple definitions carry the LLVM exception.
+    { crate = "target-lexicon", allow = ["Apache-2.0 WITH LLVM-exception"] },
+    # Mozilla root certificates are distributed under CDLA Permissive 2.0.
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+]
+
+[bans]
+# Tauri and other transitive dependencies still use parallel major versions.
+multiple-versions = "warn"
+# The desktop crate uses a versionless path dependency on linux-defender-core.
+wildcards = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

@@ -148,6 +148,8 @@ python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
 step "Source invariants (apply path, retired event, CSP)"
 python3 scripts/check-dependencies-inventory.py --check || fail "dependency inventory"
+python3 scripts/check-advisory-policy.py || fail "cargo-deny and osv-scanner policy"
+python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory policy guard tests"
 python3 scripts/check-website-version.py || fail "website version"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"

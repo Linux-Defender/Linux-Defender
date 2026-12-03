@@ -68,6 +68,7 @@ application runtime dependencies.
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
 - `scripts/check-watchers.py` — every scheduled workflow is indexed in `WATCHERS.md`.
 - `scripts/check-reuse-compliance.py` — `REUSE.toml` covers every tracked file, `LICENSES/` matches the declared ids, `.gitleaks.toml` allowlists stay live (paths and commit SHAs), and the REUSE/Secret Scan workflows keep hash-pinned tooling (regression tests in `scripts/tests/test_reuse_compliance.py`).
+- `scripts/check-advisory-policy.py` — `deny.toml` and `osv-scanner.toml` name the same reviewed advisory exceptions with written reasons, and every deny.toml policy section stays present (regression tests in `scripts/tests/test_advisory_policy.py`).
 - `scripts/check-website-a11y.py` — Starlight search-button accessible name and light-header hover contract.
 - `scripts/extract-typescript-gettext.ts` — TS/TSX extraction.
 - `scripts/update-pot.sh` — Rust/Tauri POT regeneration.
