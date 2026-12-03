@@ -30,6 +30,9 @@ updates:
       - dependency-name: "@tauri-apps/api"
         versions:
           - ">= 2.13.0"
+      - dependency-name: "@tauri-apps/cli"
+        versions:
+          - ">= 2.13.0"
   - package-ecosystem: "bun"
     directory: "/website"
     schedule:
