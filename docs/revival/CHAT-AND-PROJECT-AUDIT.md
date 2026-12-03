@@ -458,5 +458,11 @@ This section exists so no request from the whole revival conversation is lost. I
 
 | 188 | Overview and Statistics totals disagreed | Overview requested all-time `logs.statistics` totals while Statistics opened on Week, so identical scan/file labels could show different values. Statistics now defaults to All Time, matching Overview; Overview labels its totals, and the metric-grid checker plus a negative regression test enforce the default-period contract. No new translation message was added. |
 
+| 189 | Dependabot PR consistency audit failed before checking release state | GitHub PR jobs check out a detached merge ref, so `check-repo-state.py` incorrectly demanded a local `main` branch and blocked the full audit. CI now validates that PRs target `main` and that non-PR runs use `main` or a versioned release tag; local release preparation still requires exactly one local `main` branch. Regression tests cover a detached PR checkout and reject a non-main target. |
+
+| 190 | Existing release tag blocked every follow-up commit | After `v0.6.0` was pushed, both repository-state and release-readiness checks treated the historical tag as invalid once `main` advanced. They now accept annotated semantic-version tags reachable from `HEAD`, allow at most one such tag at `HEAD` for release preparation, and reject lightweight, malformed, unreachable, or duplicate-at-HEAD tags. Added regression tests for historical and lightweight tags. |
+
+| 191 | Overview and Statistics totals regression guard | Fixed the checker failure so CI verifies the actual Overview all-time scope label and Statistics default alongside the shared totals query; the existing tests reject changes that would make the two pages disagree again. |
+
 
 Open (not closable by code alone): human translation decisions on the generated candidate list, deeper interactive tray/menu/minimize behavior on a real desktop, installed-package helper authorization on a packaged install, and real VirusTotal/urlscan requests. The Sway launch/SNI icon is validated; deeper tray interactions remain open. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.

@@ -6,6 +6,11 @@
 
 - Statistics now opens on All Time, matching Overview's all-time scan and file totals. Overview labels that scope explicitly, and the metric-layout guard prevents the default filters from drifting apart.
 
+### Pull request consistency checks
+
+- The release-safe repository-state check accepts GitHub's detached pull-request checkout only when its base is `main`, while retaining the strict single-`main` rule for local release work.
+- Historical annotated version tags that point into the current history no longer block follow-up fixes; malformed, lightweight, unreachable, or duplicate-at-HEAD tags still fail closed.
+
 ### Largest fine-comb review (2026-11-30)
 
 - Fixed an IPC-reachable panic, numeric-IP external-URL bypass, CLI terminal injection, close/quit flag and flush regressions, unbounded host/scanner limits, restart and scan-complete races, packaging/version drift and website a11y/content drift.

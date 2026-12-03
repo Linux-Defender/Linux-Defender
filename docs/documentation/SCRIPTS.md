@@ -46,7 +46,7 @@ application runtime dependencies.
 - `scripts/check-packaging-consistency.py` — all six formats.
 - `scripts/check-packaging-freshness.py` — reviewed packaging reference drift.
 - `scripts/check-potfiles.sh` — Rust/TS gettext source coverage.
-- `scripts/check-repo-state.py` — one `main` branch and no local tags except one annotated release tag at HEAD.
+- `scripts/check-repo-state.py` — local release work stays on one `main` branch with no extra tags; CI PR checkouts may be detached but must target `main`.
 - `scripts/check-unused-code-guard.py` — TypeScript configs reject unused locals/parameters before CodeQL.
 - `scripts/check-release-profile.py` — size-conscious release profile used by every package format.
 - `scripts/check-repo-consistency.py` — versions, identity, workflow/script inventory.
@@ -91,7 +91,7 @@ application runtime dependencies.
 - `scripts/recommend-format.sh` — read-only host detection that recommends one Linux Defender format with a universal fallback.
 - `scripts/inspect-blank-window.py` — read-only local WebKit inspector probe for blank-window diagnosis; never uploads data, and warns that the inspector itself can freeze startup.
 - `scripts/fix-yarn-lock-specs.py` — restores exact-version Yarn lockfile keys for offline Flatpak builds.
-- `scripts/release-readiness.py` — read-only release checks and safe local tag preparation (never pushes).
+- `scripts/release-readiness.py` — read-only release checks and safe local tag preparation (never pushes); validates that release tags are annotated and reachable, while permitting historical tags.
 - `scripts/validate-sway.sh` — interactive Sway checklist runner.
 - `scripts/hooks/ai-enforcement-context.py`, `scripts/hooks/install-hooks.sh`, `scripts/hooks/pre-commit`, `scripts/hooks/pre-push` — git/AI hooks.
 - `scripts/tests/test_capture_wiring.py`, `scripts/tests/test_deep_audit.py`, `scripts/tests/test_external_links.py`, `scripts/tests/test_fleet_fixes.py`, `scripts/tests/test_fleet2_fixes.py`, `scripts/tests/test_format_coverage.py`, `scripts/tests/test_clamav_upgrade_guidance.py`, `scripts/tests/test_yara_boundary.py`, `scripts/tests/test_release_profile.py`, `scripts/tests/test_update_all.py`, `scripts/tests/test_signature_check.py`, `scripts/tests/test_screenshot_branding.py`, `scripts/tests/test_support_parity.py`, `scripts/tests/test_ui_guards.py`, `scripts/tests/test_url_list_layout.py` — checker regression tests.

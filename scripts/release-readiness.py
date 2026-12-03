@@ -93,16 +93,29 @@ def main() -> int:
         notes.append("only local branch is main")
 
     tags = git("tag", "--list", "v*").splitlines()
-    annotated_at_head = False
-    if len(tags) == 1:
-        annotated_at_head = (
-            git("cat-file", "-t", tags[0], check=False) == "tag"
-            and git("rev-list", "-n", "1", tags[0], check=False) == head
-        )
-    if tags and not annotated_at_head:
-        problems.append(f"unexpected local v* tags: {tags}")
+    invalid_tags: list[str] = []
+    tags_at_head: list[str] = []
+    for tag in tags:
+        if not re.fullmatch(r"v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.]+)?", tag):
+            invalid_tags.append(tag)
+            continue
+        commit = git("rev-list", "-n", "1", tag, check=False)
+        annotated = git("cat-file", "-t", tag, check=False) == "tag"
+        reachable = bool(commit) and subprocess.run(
+            ["git", "merge-base", "--is-ancestor", commit, head], cwd=ROOT,
+            check=False, capture_output=True,
+        ).returncode == 0
+        if not annotated or not reachable:
+            invalid_tags.append(tag)
+        elif commit == head:
+            tags_at_head.append(tag)
+    if invalid_tags or len(tags_at_head) > 1:
+        bad = invalid_tags + (tags_at_head if len(tags_at_head) > 1 else [])
+        problems.append(f"unexpected local v* tags: {bad}")
+    elif tags_at_head:
+        notes.append(f"release-preparation tag at HEAD: {tags_at_head[0]}")
     else:
-        notes.append("no local release tag (or one annotated tag at HEAD for release prep)")
+        notes.append(f"{len(tags)} historical release tag(s) are annotated and reachable")
 
     consistency = subprocess.run(
         [sys.executable, "scripts/check-repo-consistency.py"], cwd=ROOT, capture_output=True, text=True
@@ -162,6 +175,8 @@ def main() -> int:
                 f"tag v{args.create_tag} does not match workspace version {version.group(1)}; "
                 "update all version declarations first"
             )
+        elif f"v{args.create_tag}" in tags:
+            problems.append(f"release tag v{args.create_tag} already exists; release versions cannot be retagged")
 
     print("Release readiness:")
     for note in notes:

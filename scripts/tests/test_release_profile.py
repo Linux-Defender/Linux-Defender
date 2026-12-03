@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import tempfile
 import subprocess
 import sys
@@ -44,14 +45,14 @@ class ReleaseProfileTests(unittest.TestCase):
 
 
 class RepoStateGuardTests(unittest.TestCase):
-    def run_guard(self, root: Path) -> subprocess.CompletedProcess[str]:
+    def run_guard(self, root: Path, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
         (root / "scripts").mkdir(parents=True, exist_ok=True)
         (root / "scripts/check-repo-state.py").write_text(
             (ROOT / "scripts/check-repo-state.py").read_text(encoding="utf-8")
         )
         return subprocess.run(
             [sys.executable, "scripts/check-repo-state.py"], cwd=root,
-            capture_output=True, text=True, check=False,
+            env=env, capture_output=True, text=True, check=False,
         )
 
     def make_repo(self, root: Path) -> None:
@@ -74,6 +75,32 @@ class RepoStateGuardTests(unittest.TestCase):
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_historical_release_tag_is_allowed_after_new_commit(self):
+        with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            subprocess.run(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+                 "tag", "-a", "v0.6.0", "-m", "release"], check=True,
+            )
+            (root / "README.md").write_text("follow-up fix\n")
+            subprocess.run(["git", "-C", str(root), "add", "README.md"], check=True)
+            subprocess.run(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+                 "commit", "-qm", "follow-up"], check=True,
+            )
+            result = self.run_guard(root)
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_lightweight_release_tag_fails_closed(self):
+        with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            subprocess.run(["git", "-C", str(root), "tag", "v0.6.0"], check=True)
+            result = self.run_guard(root)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("unexpected local tags", result.stderr)
+
     def test_extra_tag_fails_closed(self):
         with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
             root = Path(temp)
@@ -86,6 +113,33 @@ class RepoStateGuardTests(unittest.TestCase):
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 1)
             self.assertIn("unexpected local tags", result.stderr)
+
+    def test_pull_request_checkout_without_local_main_passes_for_main_target(self):
+        with tempfile.TemporaryDirectory(prefix="ld-pr-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            subprocess.run(["git", "-C", str(root), "checkout", "--detach", "HEAD"], check=True)
+            subprocess.run(["git", "-C", str(root), "branch", "-D", "main"], check=True)
+            result = self.run_guard(root, {
+                **os.environ,
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_BASE_REF": "main",
+                "GITHUB_REF": "refs/pull/1/merge",
+            })
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_pull_request_to_non_main_fails_in_ci(self):
+        with tempfile.TemporaryDirectory(prefix="ld-pr-repo-state-") as temp:
+            root = Path(temp)
+            self.make_repo(root)
+            result = self.run_guard(root, {
+                **os.environ,
+                "GITHUB_ACTIONS": "true",
+                "GITHUB_BASE_REF": "release",
+                "GITHUB_REF": "refs/pull/1/merge",
+            })
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("target must be main", result.stderr)
 
 
 class PackagingReproducibilityTests(unittest.TestCase):

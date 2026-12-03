@@ -5,7 +5,7 @@ description: Current Linux Defender release status and the verification rules fo
 
 ## Linux Defender artifacts
 
-Linux Defender 0.6.0 is a development snapshot. The repository has an official release signing key, but has not published signed Linux Defender packages or release checksums. Do not install an artifact presented as a Linux Defender release until it is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and its signature instructions are published here.
+The repository has a pushed `v0.6.0` tag, but no published Linux Defender release. Its tagged workflow did not complete AppImage signing, so there are no verified release packages or release checksums to install. Do not treat the tag or development builds as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -23,7 +23,7 @@ Build from a commit in the Linux-Defender/Linux-Defender repository, keep the co
 ## Preparing a release
 
 Use the readiness checker before creating a tag. It verifies a clean, synced
-checkout, one branch, no collision tags, version agreement, current release
+checkout, one branch, valid reachable annotated tags, version agreement, current release
 notes, the signing key/fingerprint, and optionally that CI on HEAD is green:
 
 ```bash
@@ -47,7 +47,7 @@ auto-merges upstream content.
 
 The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) is the only workflow that assembles and publishes them. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, and a signed AppImage with the repository's GPG secrets, then creates a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The draft is not published automatically: a human reviews the assets and signatures first.
 
-This is deliberately left to a human decision. There are no published Linux Defender release packages yet, and the repository has **no tags on GitHub** — local legacy tags were removed so `git push --tags` cannot accidentally start a signed release. Do not create or push a `v*` tag until the version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
+Starting a release remains a human decision. The `v0.6.0` tag is already on GitHub, but no release was published from it because signing did not finish successfully. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
 ## Quick check: build provenance
 
