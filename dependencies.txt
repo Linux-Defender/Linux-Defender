@@ -44,7 +44,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   url 2 -> 2.5.9
   uuid 1 -> 1.29.3
   walkdir 2 -> 2.5.1
-  zip 9.0.0 -> 9.8.2
+  zip 9.0.0 -> 9.9.0
 
 Direct desktop frontend dependencies - declared in desktop/package.json
 ------------------------------------------------------------------------
