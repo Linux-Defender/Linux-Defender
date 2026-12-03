@@ -1,0 +1,22 @@
+# gitleaks configuration: the default rules plus reviewed false positives.
+# Reviewed 2026-12-03.
+
+[extend]
+useDefault = true
+
+# Synthetic URLhaus export token used by the redaction test in the Rust core.
+# It is not a credential: the test asserts the value never leaves UpdateResult.
+[[allowlists]]
+description = "Synthetic redaction-test token in updater"
+condition = "AND"
+paths = ['''^crates/linux-defender-core/src/updater\.rs$''']
+regexes = ['''^4bf8c78f1e2c86892a179019b21653d9c6f8469596e87501$''']
+
+# Synthetic hex key in the Python keyring-format test. The Python app was
+# removed; only this historical commit still carries the literal.
+[[allowlists]]
+description = "Synthetic API key in removed Python test"
+condition = "AND"
+commits = ["48991866318c153398c723e94f641f5292cda016"]
+paths = ['''^tests/core/test_keyring_manager\.py$''']
+regexes = ['''^0123456789abcdefABCDEF$''']

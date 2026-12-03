@@ -1,0 +1,191 @@
+"""Regression tests for the REUSE and secret-scan compliance guard.
+
+They prove `scripts/check-reuse-compliance.py` passes on the real checkout and
+fails closed when REUSE metadata, license texts, gitleaks allowlists, or the
+compliance workflows regress.
+"""
+from __future__ import annotations
+
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CHECKER = ROOT / "scripts/check-reuse-compliance.py"
+MASK = "0000000000000000000000000000000000000000000000000000000000000000"
+
+REUSE_TOML = """version = 1
+SPDX-PackageName = "Fixture"
+SPDX-PackageDownloadLocation = "https://example.invalid/fixture"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Fixture Contributors"
+SPDX-License-Identifier = "MIT"
+"""
+
+GITLEAKS_TOML = """[extend]
+useDefault = true
+
+[[allowlists]]
+description = "fixture"
+condition = "AND"
+paths = ['''^src/main\\.rs$''']
+regexes = ['''^fixture$''']
+"""
+
+REUSE_WORKFLOW = """name: REUSE
+on:
+  workflow_dispatch:
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - run: pip install --require-hashes -r .github/reuse/requirements.txt
+      - run: reuse lint
+"""
+
+SECRET_WORKFLOW = """name: Secret Scan
+on:
+  workflow_dispatch:
+jobs:
+  gitleaks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      GITLEAKS_SHA256: "0000000000000000000000000000000000000000000000000000000000000000"
+    steps:
+      - run: echo "$GITLEAKS_SHA256  g.tgz" | sha256sum -c -
+      - run: gitleaks git --ignore-gitleaks-allow .
+"""
+
+REQUIREMENTS = "reuse==6.3.0 \\\n    --hash=sha256:" + MASK + "\n"
+
+
+def run(root: Path) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(CHECKER), "--root", str(root)],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+class ReuseComplianceGuardTests(unittest.TestCase):
+    def fixture(self) -> Path:
+        tmp = tempfile.TemporaryDirectory(prefix="ld-reuse-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "LICENSES").mkdir()
+        (root / "LICENSES/MIT.txt").write_text("MIT License\n", encoding="utf-8")
+        (root / "src").mkdir()
+        (root / "src/main.rs").write_text("fn main() {}\n", encoding="utf-8")
+        (root / "REUSE.toml").write_text(REUSE_TOML, encoding="utf-8")
+        (root / ".gitleaks.toml").write_text(GITLEAKS_TOML, encoding="utf-8")
+        (root / ".github/workflows").mkdir(parents=True)
+        (root / ".github/workflows/reuse.yml").write_text(REUSE_WORKFLOW, encoding="utf-8")
+        (root / ".github/workflows/secret-scan.yml").write_text(SECRET_WORKFLOW, encoding="utf-8")
+        (root / ".github/reuse").mkdir(parents=True)
+        (root / ".github/reuse/requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
+        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        subprocess.run(
+            ["git", "-c", "user.name=Fixture", "-c", "user.email=f@example.invalid",
+             "commit", "-q", "-m", "fixture", "--allow-empty"],
+            cwd=root,
+            check=True,
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        return root
+
+    def test_real_repository_passes(self) -> None:
+        result = run(ROOT)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("REUSE/secret-scan OK", result.stdout)
+
+    def test_missing_reuse_toml_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "REUSE.toml").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("REUSE.toml: missing", result.stderr)
+
+    def test_missing_license_text_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "LICENSES/MIT.txt").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("LICENSES/MIT.txt: referenced but missing", result.stderr)
+
+    def test_unused_license_text_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "LICENSES/BSD-3-Clause.txt").write_text("BSD\n", encoding="utf-8")
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("declared but never referenced", result.stderr)
+
+    def test_uncovered_file_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "docs").mkdir()
+        (root / "docs/note.md").write_text("note\n", encoding="utf-8")
+        text = (root / "REUSE.toml").read_text(encoding="utf-8")
+        (root / "REUSE.toml").write_text(
+            text.replace('path = "**"', 'path = "src/**"'), encoding="utf-8"
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no REUSE annotation covers this file", result.stderr)
+
+    def test_dead_gitleaks_path_fails_closed(self) -> None:
+        root = self.fixture()
+        text = (root / ".gitleaks.toml").read_text(encoding="utf-8")
+        (root / ".gitleaks.toml").write_text(
+            text.replace("^src/main\\.rs$", "^does-not-exist$"), encoding="utf-8"
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("matches no tracked file", result.stderr)
+
+    def test_gitleaks_commit_must_exist(self) -> None:
+        root = self.fixture()
+        text = (root / ".gitleaks.toml").read_text(encoding="utf-8")
+        stale = ('\n[[allowlists]]\ndescription = "stale"\ncondition = "AND"\n'
+                 'commits = ["' + "a" * 40 + '"]\n')
+        (root / ".gitleaks.toml").write_text(text + stale, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("is not in this repository", result.stderr)
+
+    def test_malformed_spdx_header_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "src/bad.rs").write_text(
+            "// SPDX-License-Identifier: MIT-2.0\nfn bad() {}\n", encoding="utf-8"
+        )
+        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("SPDX header 'MIT-2.0' has no LICENSES/ text", result.stderr)
+
+    def test_unhashed_requirement_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / ".github/reuse/requirements.txt").write_text("reuse==6.3.0\n", encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("has no wheel hash", result.stderr)
+
+    def test_missing_secret_scan_workflow_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / ".github/workflows/secret-scan.yml").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("secret-scan.yml: missing", result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
