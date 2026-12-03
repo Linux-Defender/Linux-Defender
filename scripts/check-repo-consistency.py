@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.linuxdefender.linuxdefender"
 EXPECTED_WORKFLOWS = {
-    "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-aur.yml", "build-deb.yml",
+    "a11y-desktop.yml", "auto-assign.yml", "build-all.yml", "build-appimage.yml", "build-aur.yml", "build-deb.yml",
     "build-flatpak.yml", "build-rpm.yml", "build-sbom.yml", "build-snap.yml", "codeql.yml",
     "consistency.yml", "dependabot-refresh.yml", "dependency-audit.yml",
     "dependency-review.yml", "deploy-website.yml", "doc-links.yml", "i18n.yml",
@@ -27,7 +27,7 @@ EXPECTED_WORKFLOWS = {
     "zizmor.yml",
 }
 EXPECTED_CHECKS = {
-    "check-all.sh", "check-ai-enforcement-wiring.py", "check-aur-consistency.py", "check-badges.py",
+    "check-all.sh", "check-ai-enforcement-wiring.py", "check-aur-consistency.py", "check-badges.py", "check-website-a11y.py",
     "check-build-wiring.py", "check-built-links.py", "check-cross-layer.py",
     "check-dead-files.py", "check-doc-indexes.py", "check-doc-links.py",
     "check-external-links.py", "check-host-tool-guidance.py", "check-integration-parity.py", "check-packaging-consistency.py",
@@ -42,7 +42,7 @@ EXPECTED_CHECKS = {
     "check-boot-diagnostics.py", "check-clamav-upgrade-guidance.py", "check-format-coverage.py",
     "check-release-profile.py", "check-screenshot-branding.py",
     "check-unused-code-guard.py", "check-install-guidance.py", "check-packaging-license.py",
-    "check-reuse-compliance.py", "check-advisory-policy.py",
+    "check-reuse-compliance.py", "check-advisory-policy.py", "sync-ai-adapters.py",
 }
 
 

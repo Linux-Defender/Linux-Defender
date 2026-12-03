@@ -19,6 +19,7 @@ on every page, and a second copy is dead code that drifts independently.
 """
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -77,14 +78,130 @@ def check(root: Path = ROOT) -> list[str]:
     return failures
 
 
+def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
+    """Fail closed when the axe suites, Lighthouse budgets, or adapter docs drift."""
+    failures: list[str] = []
+    required = [
+        "scripts/axe-support.mjs",
+        "website/lighthouserc.cjs",
+        "website/scripts/axe.mjs",
+        "website/scripts/lighthouse.mjs",
+        "website/scripts/axe-exemptions.json",
+        "website/public/scrollable-regions.js",
+        "desktop/vite.a11y.config.ts",
+        "desktop/a11y/axe.mjs",
+        "desktop/a11y/axe-exemptions.json",
+        "desktop/a11y/index.html",
+        "desktop/a11y/main.ts",
+        "desktop/a11y/mock-ipc.ts",
+        "desktop/a11y/package.json",
+        ".github/workflows/a11y-desktop.yml",
+    ]
+    for rel in required:
+        if not (root / rel).exists():
+            failures.append(f"missing accessibility file: {rel}")
+
+    support = read(root, "scripts/axe-support.mjs")
+    for token in ("AXE_TAGS", "wcag22aa", "serveStatic", "applyExemptions", "validateExemptions"):
+        if token not in support:
+            failures.append(f"scripts/axe-support.mjs lost {token}")
+
+    for rel in ("website/scripts/axe.mjs", "desktop/a11y/axe.mjs"):
+        text = read(root, rel)
+        if "../../scripts/axe-support.mjs" not in text or "AXE_TAGS" not in text:
+            failures.append(f"{rel} does not run the shared WCAG 2.2 rule set")
+        if "process.exit(1)" not in text:
+            failures.append(f"{rel} no longer fails the build on violations")
+        if "\"light\"" not in text or "\"dark\"" not in text:
+            failures.append(f"{rel} no longer checks both themes")
+        exemptions_path = root / rel.replace("axe.mjs", "axe-exemptions.json")
+        try:
+            exemptions = json.loads(exemptions_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            failures.append(f"{exemptions_path.relative_to(root)} is unreadable: {error}")
+            continue
+        if not isinstance(exemptions, list):
+            failures.append(f"{exemptions_path.relative_to(root)} exemptions are not a list")
+            continue
+        for entry in exemptions:
+            if not entry.get("rule") or len(str(entry.get("reason", "")).strip()) < 10:
+                failures.append(f"{exemptions_path.relative_to(root)} has an exemption without a rule and reason: {entry}")
+
+    config = read(root, "website/lighthouserc.cjs")
+    for needle in (
+        "categories:performance", "categories:accessibility",
+        "categories:best-practices", "categories:seo",
+        "minScore: 0.9", "minScore: 0.95",
+        "resource-summary:total:size", "LHCI_ORIGIN",
+    ):
+        if needle not in config:
+            failures.append(f"website/lighthouserc.cjs lost {needle}")
+    if config.count("minScore: 0.95") < 3:
+        failures.append("website/lighthouserc.cjs no longer asserts all three 0.95 categories")
+
+    website_workflow = read(root, ".github/workflows/website.yml")
+    for needle in ("bun run a11y", "bun run lighthouse", "CHROME_PATH"):
+        if needle not in website_workflow:
+            failures.append(f".github/workflows/website.yml lost: {needle}")
+    desktop_workflow = read(root, ".github/workflows/a11y-desktop.yml")
+    for needle in ("desktop/a11y", "bun run a11y", "playwright install", "branches: [main]"):
+        if needle not in desktop_workflow:
+            failures.append(f".github/workflows/a11y-desktop.yml lost: {needle}")
+    if "a11y-desktop.yml/badge.svg" not in read(root, "README.md"):
+        failures.append("README.md has no Desktop Accessibility badge")
+    if "a11y-desktop.yml" not in read(root, "docs/documentation/WATCHERS.md"):
+        failures.append("docs/documentation/WATCHERS.md does not list a11y-desktop.yml")
+
+    astro = read(root, "website/astro.config.mjs")
+    if "scrollable-regions.js" not in astro:
+        failures.append("website/astro.config.mjs no longer loads scrollable-regions.js")
+    regions = read(root, "website/public/scrollable-regions.js")
+    for token in ("tabindex", "role", "region"):
+        if token not in regions:
+            failures.append(f"website/public/scrollable-regions.js lost {token}")
+
+    try:
+        package = json.loads(read(root, "desktop/a11y/package.json") or "{}")
+    except ValueError as error:
+        failures.append(f"desktop/a11y/package.json is not valid JSON: {error}")
+        package = {}
+    if package.get("name") != "linux-defender-a11y":
+        failures.append("desktop/a11y/package.json is not the isolated Linux Defender harness")
+    mock = read(root, "desktop/a11y/mock-ipc.ts")
+    for needle in ("startup_state", "\"request\"", "\"logs.statistics\"", "\"scanner.scan\""):
+        if needle not in mock:
+            failures.append(f"desktop/a11y/mock-ipc.ts lost mocked operation {needle}")
+    if "../src/main" not in read(root, "desktop/a11y/main.ts"):
+        failures.append("desktop/a11y/main.ts no longer boots the real frontend")
+    if "linux-defender" not in mock:
+        failures.append("desktop/a11y/mock-ipc.ts uses a foreign product path")
+
+    scripts = read(root, "docs/documentation/SCRIPTS.md")
+    for rel in ("scripts/axe-support.mjs", "website/scripts/axe.mjs",
+                "website/scripts/lighthouse.mjs", "desktop/a11y/axe.mjs"):
+        if rel not in scripts:
+            failures.append(f"docs/documentation/SCRIPTS.md does not describe {rel}")
+
+    return failures
+
+
+def read(root: Path, rel: str) -> str:
+    path = root / rel
+    try:
+        return path.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+
+
 def main() -> int:
     failures = check()
+    failures.extend(check_accessibility_wiring())
     if failures:
         print("Website accessibility contract failures:", file=sys.stderr)
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         return 1
-    print("Website a11y OK: search label and light-header hover guarded")
+    print("Website a11y OK: search label, light-header hover, and accessibility wiring guarded")
     return 0
 
 

@@ -6,6 +6,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | Workflow | Schedule | Watches |
 | --- | --- | --- |
 | `consistency.yml` | Weekly | Full repo/app/site audit: static checks, builds, clippy, tests, git/CI sync. |
+| `a11y-desktop.yml` | Weekly | axe-core WCAG 2.2 A/AA over the desktop UI in light and dark themes, with a mocked native bridge. |
 | `codeql.yml` | Weekly | Code scanning for Actions workflows, TypeScript, Python, and Rust with security and quality queries. |
 | `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. |

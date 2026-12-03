@@ -1,6 +1,8 @@
 # Generated frontend and website assets
 desktop/dist/
 website/dist/
+desktop/.a11y-dist/
+desktop/a11y/node_modules/
 
 # Local Python utilities and external tooling
 __pycache__/

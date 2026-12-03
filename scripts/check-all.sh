@@ -115,7 +115,10 @@ for po in po/*.po; do
 done
 
 step "AI enforcement wiring (single source of truth, no duplicated rules)"
+python3 scripts/check-website-a11y.py || fail "website accessibility or Lighthouse wiring drift"
+python3 scripts/tests/test_website_a11y.py >/dev/null || fail "accessibility wiring guard tests"
 python3 scripts/check-ai-enforcement-wiring.py || fail "AI enforcement adapter drift"
+python3 scripts/tests/test_ai_enforcement_wiring.py >/dev/null || fail "AI adapter generator guard tests"
 
 step "Skill provenance + skill documentation wiring"
 python3 - <<'PY' || fail "skill check"

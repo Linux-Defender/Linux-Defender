@@ -70,6 +70,8 @@ export default defineConfig({
           tag: "script",
           content: `(function(){function sync(){var b=document.querySelector('button[data-open-modal]');if(!b)return;Array.prototype.slice.call(b.querySelectorAll('kbd')).forEach(function(k){k.setAttribute('aria-hidden','true')});}document.addEventListener('DOMContentLoaded',sync);document.addEventListener('astro:page-load',sync);if(document.readyState!=='loading')sync();setTimeout(sync,700);})();`,
         },
+        // Keyboard access to horizontally scrolling code blocks and tables.
+        { tag: "script", attrs: { src: "/scrollable-regions.js", defer: true } },
       ],
       logo: {
         src: "./src/assets/logo.svg",

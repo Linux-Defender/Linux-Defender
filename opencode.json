@@ -1,7 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "instructions": [
-    "AI-ENFORCEMENT.md"
+    "AI-ENFORCEMENT.md",
+    "AGENTS.md",
+    "CONTEXT.md"
   ],
   "skills": [
     "./.agents/skills"

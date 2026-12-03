@@ -60,7 +60,63 @@ def main() -> int:
     if (ROOT / ".opencode").exists():
         failures.append("old adapter directory still exists; current tree should stay neutral")
 
-    # Claude Code hooks.
+        # Further optional adapters are generated from one template that points at
+    # the canonical files, so a new assistant never duplicates the rules.
+    sync_script = ROOT / "scripts/sync-ai-adapters.py"
+    if not sync_script.exists():
+        failures.append("scripts/sync-ai-adapters.py is missing")
+    else:
+        result = subprocess.run(
+            [sys.executable, str(sync_script), "--check"],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+        if result.returncode != 0:
+            failures.append(f"AI adapter drift: {result.stderr.strip()}")
+    if not read(".deepseek/AGENTS.md").strip():
+        failures.append("DeepAI Code adapter (.deepseek/AGENTS.md) is missing")
+    for rel in (".deepseek/rules/linux-defender.md",
+                ".deepseek/skills/linux-defender/SKILL.md"):
+        text = read(rel)
+        if "AGENTS.md" not in text or "AI-ENFORCEMENT.md" not in text:
+            failures.append(f"{rel} does not point at the canonical files")
+    adapters = [
+        "codex.rules.md",
+        ".cursor/rules/linux-defender.mdc",
+        ".continue/rules/linux-defender.md",
+        ".rules",
+        ".windsurf/rules/linux-defender.md",
+        "GEMINI.md",
+        ".github/copilot-instructions.md",
+        ".junie/guidelines.md",
+        ".kiro/steering/linux-defender.md",
+    ]
+    for rel in adapters:
+        text = read(rel)
+        if "AGENTS.md" not in text or "AI-ENFORCEMENT.md" not in text:
+            failures.append(f"{rel} does not point at the canonical files")
+        if "Non-negotiable before you reply" in text:
+            failures.append(f"{rel} duplicates the rules instead of pointing at them")
+    mcp_configs = [
+        (".cursor/mcp.json", "mcpServers"),
+        (".windsurf/mcp_config.json", "mcpServers"),
+        (".vscode/mcp.json", "servers"),
+        (".zed/settings.json", "context_servers"),
+    ]
+    for rel, key in mcp_configs:
+        try:
+            payload = json.loads(read(rel))
+        except json.JSONDecodeError as exc:
+            failures.append(f"{rel} is invalid: {exc}")
+            continue
+        entry = payload.get(key, {}).get("linux-defender-assist")
+        if not entry:
+            failures.append(f"{rel} does not declare linux-defender-assist")
+        elif "mcp/linux-defender-assist/src/index.ts" not in json.dumps(entry):
+            failures.append(f"{rel} does not launch the canonical MCP server")
+    if "AGENTS.md" not in json.dumps(instructions) or "CONTEXT.md" not in json.dumps(instructions):
+        failures.append("opencode.json no longer loads AGENTS.md and CONTEXT.md")
+
+# Claude Code hooks.
     try:
         settings = json.loads(read(".claude/settings.json"))
     except json.JSONDecodeError as exc:
@@ -145,7 +201,7 @@ def main() -> int:
         failures.append("AGENTS.md does not document the tool-agnostic universal baseline")
     # Every supported assistant must be named in the tool-neutral guides, with
     # Claude Code first. No tool is dropped or presented as privileged.
-    tools = ["Claude Code", "OpenCode", "Codex", "Aider", "Cursor", "Continue", "Zed"]
+    tools = ["Claude Code", "OpenCode", "Codex", "Aider", "Cursor", "Continue", "Zed", "DeepAI Code"]
     for guide in ("AGENTS.md", "CLAUDE.md", "AI-ENFORCEMENT.md"):
         text = read(guide)
         for tool in tools:
@@ -157,6 +213,14 @@ def main() -> int:
 
     # Pointer skill and contributor guides must name the canonical file/skill.
     skill = read(".agents/skills/linux-defender-enforcement/SKILL.md")
+    tooling = read("docs/ai-tooling/README.md")
+    for tool in tools:
+        if tool not in tooling:
+            failures.append(f"docs/ai-tooling/README.md does not list supported assistant: {tool}")
+    for rel in (".deepseek/AGENTS.md", "scripts/sync-ai-adapters.py"):
+        if rel not in read("AGENTS.md"):
+            failures.append(f"AGENTS.md does not document {rel}")
+
     if "AI-ENFORCEMENT.md" not in skill:
         failures.append("pointer skill does not point to AI-ENFORCEMENT.md")
     if not (ROOT / ".claude/skills/linux-defender-enforcement").is_symlink():

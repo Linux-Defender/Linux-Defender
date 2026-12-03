@@ -352,3 +352,18 @@ html.light [data-copy]:hover[class~="text-white"] {
 
 /* Canonical Markdown docs supply their own H1; Starlight already rendered the page title. */
 .canonical-doc > .sl-heading-wrapper > h1:first-child { display: none; }
+
+/* WCAG 2.2 minimum target size. Marketing header, buttons and footer links
+   render as inline text with a 17px hit box, which axe-core flags. */
+header a,
+header button,
+footer a,
+.btn-primary,
+.btn-ghost,
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  min-width: 24px;
+}

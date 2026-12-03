@@ -25,6 +25,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Consistency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml)
 [![Dependency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml)
 [![Validate Website](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/website.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/website.yml)
+[![Desktop Accessibility](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml)
 [![Deploy website](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml)
 [![Build All Packages](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-all.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-all.yml)
 [![Refresh Dependabot sources](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependabot-refresh.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependabot-refresh.yml)

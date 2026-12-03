@@ -56,3 +56,43 @@
 /* Canonical Markdown pages render their own H1 inside a Starlight wrapper;
    the page title already supplies the document H1. */
 .canonical-doc .sl-heading-wrapper > h1:first-child { display: none; }
+
+/* WCAG 2.2 minimum target size (24 by 24 CSS pixels). Starlight renders the
+   skip link, header controls, sidebar and footer links as inline text with a
+   17px hit box; axe-core flags every one. Making them inline flex with a 24px
+   minimum keeps the reading rhythm and clears the standard. */
+.sl-skip-link,
+header a,
+header button,
+.sidebar-content a,
+.right-sidebar a,
+.pagination-links a,
+footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* Mermaid's dark theme puts its light grey edge labels on #585858, which is
+   4.43:1 and below the WCAG AA minimum of 4.5:1. Darken the label background.
+   The !important is needed because Mermaid scopes its own styles by element id. */
+.mermaid-diagram > svg[data-mermaid-theme="dark"] .edgeLabel,
+.mermaid-diagram > svg[data-mermaid-theme="dark"] .edgeLabel p {
+  background-color: #3a3a3a !important;
+}
+
+.mermaid-diagram > svg[data-mermaid-theme="dark"] .labelBkg {
+  background-color: #3a3a3a !important;
+}
+
+.mermaid-diagram > svg[data-mermaid-theme="dark"] .edgeLabel rect {
+  fill: #3a3a3a !important;
+}
+
+/* Inline code inside a link kept Starlight's grey chip background, leaving the
+   link colour at about 4.1:1. Use the high-contrast accent and drop the chip
+   fill so the link reads as one target. */
+.sl-markdown-content a > code {
+  color: var(--sl-color-accent-high);
+  background-color: transparent;
+}

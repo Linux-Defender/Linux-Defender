@@ -63,3 +63,16 @@ jobs:
 
       - name: Verify Starlight search index
         run: test -f website/dist/pagefind/pagefind.js
+
+      - name: Run Lighthouse CI on the built site
+        working-directory: website
+        run: |
+          # Serves the build under /Linux-Defender/ because lhci's staticDistDir
+          # cannot, then runs the budgets in lighthouserc.cjs against it.
+          CHROME_PATH="$(node -e "import('playwright').then((p) => console.log(p.chromium.executablePath()))")"
+          export CHROME_PATH
+          bun run lighthouse
+
+      - name: Check accessibility with axe-core
+        working-directory: website
+        run: bun run a11y

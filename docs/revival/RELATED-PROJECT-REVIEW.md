@@ -648,3 +648,27 @@ Wave 4 closed the other actionable findings from wave 3 (ledger row 186):
 - **Symlinked distro config regression**: wave 3 made `config_file_exists` reject symlinks; that broke legitimate NixOS/`alternatives` layouts. Detection now follows links again but still requires a regular file, while our own reads stay `O_NOFOLLOW`.
 
 Fixed in these waves (not deferred): MCP endpoint/path/mode, gettext plural and dynamic literals, scheduler launcher injection and dual-backend cleanup guard, quarantine overflow/fsync/name validation, CLI argv/flag/nested-action/path sanitization, Debian helper key embedding, AppImage squashfs permissions (upstream PR #378), VT stats fail-open, scanner id/output/history/stdin, rkhunter warning parsing, bounded CVD header, host probe sanitization, frontend races and IPC validation, fail-open gates, audit launch buttons, and six-format docs.
+
+## Upstream default branch `9792a045..6a6841f` (2026-12-03 review)
+
+Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardening commits (#440-#446) and the `@babel/parser` bump (#449) are already adopted locally; the product commits below are dispositioned against this divergent tree instead of being copied wholesale, because Linux Defender carries its own rebooted UI, restart flow, tray, and updater input handling.
+
+| Upstream | Disposition |
+| --- | --- |
+| #408/#432 Restart Now after a language change | Covered: `SettingsPreferences.tsx` already shows Restart Now on the language notice and listens for `linux-defender-restart`. |
+| #409 draw window controls | Not adopted: the window keeps native decorations; the custom headerbar in #409 is tied to upstream `window_chrome.rs` and would replace the OS titlebar. |
+| #417 secret-service 6.0.0 | Adopted locally in `748c032f` with regenerated Flatpak sources. |
+| #418 remove generic landing styling, #457 unify brand palette | Not adopted: the public site and app palette are deliberately product-specific (`guard-*` tokens) and already axe/Lighthouse clean. |
+| #422 isolate frontend test mocks | Adopted: `loadCatalog` takes an injectable `fetchCatalog` and `resetCatalogForTests` clears module state, so `desktop/tests/i18n.test.ts` no longer calls `mock.module` (Bun keeps that override for every later test file; verified with a probe). |
+| #423 pin firewall test language, #424 neutral locale | #424 adopted (row 205); #423 is covered by the neutral `LC_ALL`/`LANGUAGE` environment. |
+| #425 replace chrono with jiff, #429 invalid TZ transitions, #453 TZ day 365 | Not applicable: this tree still uses Chrono, whose local-time behavior is the reference for those fixes. |
+| #426 unreadable ClamAV database | Covered: `host.rs` reports unreadable database files before a standalone scan. |
+| #427 FreshClam custom signature failures, #458 verify service updates | Partially covered: updater parsing already recognizes custom-feed and updated-with-version lines. The service-update verification rewrite is deferred until our updater input handling is reconciled; it does not change the reported DB state today. |
+| #428 keep window open until restart confirms | Not adopted: our restart path already exits through `app_restart` and restores the window through `StartupBoundary`; the upstream confirmation protocol needs its own runtime socket. |
+| #430 FreshClam config discovery and protected paths | Covered: `resolve_freshclam_conf_path`, `detect_freshclam_conf_path`, and bounded path checks are already present. |
+| #448 network table/per-program/admin views | Not adopted: the Network page and snapshot cover interfaces and connections; the per-program and admin break-down is a larger UI feature that would need its own tests. |
+| #449 @babel/parser 8.1.3 | Adopted: `desktop/package.json`, `desktop/bun.lock`, and Flatpak sources all pin 8.1.3. |
+| #452 contrast and small-screen hero | Adopted selectively: footer meta and nav version chip raised to `text-white/60`. |
+| #454 tray busy state | Not adopted: the tray keeps the idle/protected icons; the scan page and notifications already surface progress. |
+| #455 scanner stdin fd/stream retry | Covered by our own scanner: stdin paths are split from file-list paths, opened with `O_NOFOLLOW`/`O_CLOEXEC`/`O_NONBLOCK`, attributed back to the real path, and streamed with `--stream` when needed. |
+| #460 blog with giscus comments | Not adopted: publishing a blog requires enabling giscus on a third-party origin; the documentation site stays script-free apart from Starlight plus the scrollable-region helper. |

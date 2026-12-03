@@ -33,13 +33,25 @@ function pluralIndex(activeCatalog: Catalog, count: number): number {
   return safeIndex;
 }
 
+/** Test-only: forget the loaded catalog so a test file leaves no state behind. */
+export function resetCatalogForTests(): void {
+  catalog = null;
+}
+
 function translations(): Record<string, string[]> {
   return catalog?.messages ?? {};
 }
 
-/** Load the native-generated gettext catalog before React mounts. */
-export async function loadCatalog(): Promise<Catalog> {
-  const result = await request<unknown>("i18n.catalog");
+/**
+ * Load the native-generated gettext catalog before React mounts.
+ *
+ * `fetchCatalog` exists for tests, so they can feed a catalog without replacing
+ * the api module: Bun keeps `mock.module` overrides for every later test file.
+ */
+export async function loadCatalog(
+  fetchCatalog: () => Promise<unknown> = () => request<unknown>("i18n.catalog"),
+): Promise<Catalog> {
+  const result = await fetchCatalog();
   if (!result || typeof result !== "object" || !("language" in result) || !("messages" in result)) {
     throw new Error("The translation catalog returned an invalid response");
   }

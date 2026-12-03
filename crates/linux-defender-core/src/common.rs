@@ -543,6 +543,10 @@ where
     let mut command = if is_flatpak() {
         let mut command = Command::new("flatpak-spawn");
         command.arg("--host");
+        // The portal starts the host process from its own environment, so the
+        // neutral locale has to be forwarded explicitly. LANGUAGE wins over
+        // LC_ALL in gettext, so it must be cleared too.
+        command.args(["--env=LC_ALL=C", "--env=LANGUAGE="]);
         if watch_bus {
             command.arg("--watch-bus");
         }
@@ -553,7 +557,7 @@ where
         command.args(args);
         command
     };
-    command.env("LC_ALL", "C");
+    command.env("LC_ALL", "C").env_remove("LANGUAGE");
     for variable in [
         "LD_LIBRARY_PATH",
         "LD_PRELOAD",
@@ -828,6 +832,8 @@ mod tests {
             ("GDK_PIXBUF_MODULEDIR", "/bundled/loaders"),
             ("APPIMAGE", "/tmp/LinuxDefender.AppImage"),
             ("APPDIR", "/bundled"),
+            // gettext checks LANGUAGE before LC_ALL; both must be neutral.
+            ("LANGUAGE", "de:fr"),
         ];
         if env::var_os(CHILD).is_none() {
             let status = Command::new(env::current_exe().expect("current test binary"))

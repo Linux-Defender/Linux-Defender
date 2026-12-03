@@ -369,7 +369,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       <header className="section-header"><div><h2 id="storage-heading">{_("Quarantine Storage")}</h2></div></header>
       <dl className="grouped-list summary-list">
         <div className="group-row"><dt>{_("Total Size")}</dt><dd>{data ? formatFileSize(data.totalSize) : _("Calculating…")}</dd></div>
-        <div className="group-row"><dt>{_("Items")}</dt><dd role="status" aria-live="polite">{appliedSearch
+        <div className="group-row"><dt>{_("Items")}</dt><dd>{appliedSearch
           ? ngettext("{filtered} of {total} item", "{filtered} of {total} items", data?.entryCount ?? 0, { filtered: data?.matchedCount ?? 0, total: data?.entryCount ?? 0 })
           : ngettext("{count} item", "{count} items", data?.entryCount ?? 0, { count: data?.entryCount ?? 0 })}</dd></div>
       </dl>

@@ -16,9 +16,13 @@ import DefaultSocialIcons from "@astrojs/starlight/components/SocialIcons.astro"
 
 <style>
   .report-issue {
-    color: var(--sl-color-text-accent);
+    display: inline-flex;
+    align-items: center;
+    /* accent-high clears 4.5:1 against both the light and dark header. */
+    color: var(--sl-color-accent-high);
     font-size: 0.8rem;
     padding: 0.35em 0.6em;
+    min-height: 24px;
     border: 1px solid var(--sl-color-hairline);
     border-radius: 0.4rem;
     white-space: nowrap;

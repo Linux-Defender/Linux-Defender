@@ -5,3 +5,4 @@ dist/
 public/screenshots/
 public/favicon.svg
 public/og-image.png
+.lighthouseci/
