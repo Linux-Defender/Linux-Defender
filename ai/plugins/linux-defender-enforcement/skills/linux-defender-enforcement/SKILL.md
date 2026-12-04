@@ -5,7 +5,7 @@ description: Read and follow the canonical Linux Defender AI rules before saying
 
 # Linux Defender enforcement (plugin skill)
 
-Read `${CLAUDE_PROJECT_DIR}/AI-ENFORCEMENT.md` at the project root and follow
+Read `${CLAUDE_PROJECT_DIR}/ai/AI-ENFORCEMENT.md` and follow
 every rule. Do **not** treat this file as the rules source — the canonical file
 is the only source of truth, and the always-on hooks in
 `${CLAUDE_PROJECT_DIR}/.claude/settings.json` already enforce it.

@@ -6,7 +6,7 @@ The public desktop, AppStream, and Flatpak identity and Tauri's private bundle i
 
 ## Mandatory enforcement (read first)
 
-Every AI model and contributor must follow [`AI-ENFORCEMENT.md`](AI-ENFORCEMENT.md), the canonical rules file with skill-style frontmatter. This repository is **tool-agnostic**: the universal enforcement path is this `AGENTS.md`, the git hooks, and CI — it works the same in Claude Code, OpenCode, Codex, Aider, Cursor, Continue, Zed, DeepAI Code, or any other assistant. Tool-specific adapters only *add* convenience; they never replace the universal checks. Rules are never copied into a plugin or hook. Before declaring any task done, run **`bash scripts/check-all.sh`** and fix every failure; for full verification run `bash scripts/audit-consistency.sh`. These are not optional: the same checks run in the pre-commit and pre-push hooks and in `Consistency Audit` CI. Cross-cutting features must be declared in `scripts/cross-layer-contracts.json` and wired in every consuming layer; dead links, dead files, stale docs/skills/site, version/identity drift, stale signature databases, and un-wired modules fail the check automatically. `scripts/check-repo-consistency.py` verifies versions and the app id agree across the workspace, Tauri crate, desktop package, AppStream metadata, and Flatpak release notes, and that every workflow and maintenance script is referenced. `scripts/check-signatures.py` verifies the host ClamAV database is current and detects EICAR; `scripts/check-signature-feeds.py` verifies the product-default URLhaus export with the Auth-Key redacted. The host engine and signature database are never bundled by any package format.
+Every AI model and contributor must follow [`ai/AI-ENFORCEMENT.md`](ai/AI-ENFORCEMENT.md), the canonical rules file with skill-style frontmatter. The hub is `ai/`: all AI rules, skills, commands, plugins, and the enforcement module live there, while `AGENTS.md` and `CLAUDE.md` stay at the repository root because every assistant discovers them there. The supported adapters are **Claude Code** and **DeepAI Code (DeepSeek Harness)**; both are thin links into `ai/`. This repository stays **tool-agnostic** because the universal enforcement path is this `AGENTS.md`, the git hooks, and CI — it works the same for either assistant. Adapters only *add* convenience; they never replace the universal checks. Rules are never copied into a plugin or hook. Before declaring any task done, run **`bash scripts/check-all.sh`** and fix every failure; for full verification run `bash scripts/audit-consistency.sh`. These are not optional: the same checks run in the pre-commit and pre-push hooks and in `Consistency Audit` CI. Cross-cutting features must be declared in `scripts/cross-layer-contracts.json` and wired in every consuming layer; dead links, dead files, stale docs/skills/site, version/identity drift, stale signature databases, and un-wired modules fail the check automatically. `scripts/check-repo-consistency.py` verifies versions and the app id agree across the workspace, Tauri crate, desktop package, AppStream metadata, and Flatpak release notes, and that every workflow and maintenance script is referenced. `scripts/check-signatures.py` verifies the host ClamAV database is current and detects EICAR; `scripts/check-signature-feeds.py` verifies the product-default URLhaus export with the Auth-Key redacted. The host engine and signature database are never bundled by any package format.
 
 ## Security first
 
@@ -125,23 +125,58 @@ Visual verification has two complementary paths: the browser harness (`bun run -
 
 The read-only `linux-defender-assist` MCP server exposes `ld_repo_status`, `ld_support_parity`, `ld_helper_probe`, `ld_tray_probe`, `ld_desktop_capture`, `ld_translation_candidates`, `ld_translation_suggest`, `ld_online_preflight`, and `ld_deep_audit`. It never runs `pkexec`, writes catalogs, or submits data externally. All 24 workflows are badged in README and indexed by `check-badges.py`/`check-watchers.py`; 9 scheduled workflows keep dependencies, skills, signatures, docs and packaging fresh. Scripts are inventoried in `docs/documentation/SCRIPTS.md` (`check-scripts-index.py`); checkers are wired into gates (`check-gate-wiring.py`). Release stays human-only: never create a `v*` tag or dispatch Release.
 
-## Coding-agent skills
+## AI hub and coding-agent skills
 
-Project-local coding-agent skills are optional development aids, not build or runtime dependencies. Their canonical imports live in `ai/skills` (linked as `.agents/skills`); `.claude/skills` provides compatibility links. Every assistant entry point, skill, command, plugin, and the editor enforcement module is mapped in `ai/README.md`, with the machine-readable registry in `ai/adapters.json`. For installation details, see the [Development guide](website/src/content/docs/docs/contributing/development.md).
+Everything the coding assistants load lives in `ai/`: the canonical rules
+(`ai/AI-ENFORCEMENT.md`), shared vocabulary (`ai/CONTEXT.md`), coding-agent
+skills (`ai/skills/`), slash commands (`ai/commands/`), the Claude Code plugin
+(`ai/plugins/linux-defender-enforcement/`), the editor enforcement module
+(`ai/enforcement/index.ts`), and the generated registry (`ai/adapters.json`).
+The map is [`ai/README.md`](ai/README.md). `AGENTS.md` and `CLAUDE.md` stay at
+the repository root; every other tool path is a symlink or pointer into `ai/`,
+so there is exactly one copy and no assistant can miss a skill or command.
 
-Three skills (`accessibility`, `rust-best-practices`, `vercel-react-best-practices`) are imported from upstream and locally adapted with Linux Defender enforcement rules. `skills-lock.json` records the source, selected path, reviewed upstream hash (`upstreamHash`), enforced local payload hash (`computedHash`), and review date — not a commit. Refresh only a deliberately selected upstream skill: review the diff, update the payload, and refresh both hashes/date in the same change. The `linux-defender-*` skills are maintained locally in this repo and are not in the lock file. `scripts/check-all.sh` verifies imported skills still match their locked hashes AND that every skill is named in this file, `CLAUDE.md`, or the development guide (so no skill is forgotten).
+Project-local coding-agent skills are optional development aids, not build or
+runtime dependencies. Seven skills live in `ai/skills/`: `accessibility`,
+`linux-defender-enforcement`, `linux-defender-gettext`,
+`linux-defender-integrations`, `linux-defender-parity`,
+`rust-best-practices`, and `vercel-react-best-practices`. The shared paths
+`.agents/skills`, `.claude/skills`, and `.deepseek/skills` all resolve to
+`ai/skills`.
 
-- AI rules: use the thin `linux-defender-enforcement` skill, which points to `AI-ENFORCEMENT.md` — it is a rules file with skill-style frontmatter, not a separate copy of the rules. An optional Claude Code plugin package at `.claude/plugins/linux-defender-enforcement/` bundles a pointer skill, `/capture-app` command, and an enforcement-reviewer agent; it declares no hooks, so it never duplicates the always-on settings hooks. Validate it with `claude plugin validate .claude/plugins/linux-defender-enforcement`.
+Three skills (`accessibility`, `rust-best-practices`,
+`vercel-react-best-practices`) are imported from upstream and locally adapted
+with Linux Defender enforcement rules. `skills-lock.json` records the source,
+selected path, reviewed upstream hash (`upstreamHash`), enforced local payload
+hash (`computedHash`), and review date - not a commit. Refresh only a
+deliberately selected upstream skill: review the diff, update the payload, and
+refresh both hashes/date in the same change. The `linux-defender-*` skills are
+maintained locally in this repo and are not in the lock file.
+`scripts/check-all.sh` verifies imported skills still match their locked hashes
+AND that every skill is named in this file, `CLAUDE.md`, or the development
+guide (so no skill is forgotten).
 
-**Universal baseline (all tools):** install the git hooks with `./scripts/hooks/install-hooks.sh` so pre-commit and pre-push enforce the same checks for every contributor and model regardless of assistant; CI repeats them for every push/PR. `AGENTS.md` and `AI-ENFORCEMENT.md` are the tool-neutral instructions any assistant can read.
+**Supported adapters (two, no tool is privileged):**
 
-**Optional adapters (no tool is privileged):**
+- **Claude Code:** `.claude/settings.json` injects `ai/AI-ENFORCEMENT.md` at
+  `SessionStart`, re-reminds on `UserPromptSubmit`, and runs `check-all.sh` on
+  `Stop`. `.claude/commands` links to `ai/commands`, `.claude/skills` to
+  `ai/skills`, and `.claude/plugins/linux-defender-enforcement` to the hub
+  plugin package; that plugin adds a pointer skill, the `/capture-app`
+  command, and a reviewer agent, and declares **no hooks**. Validate it with
+  `claude plugin validate .claude/plugins/linux-defender-enforcement`.
+- **DeepAI Code (DeepSeek Harness):** `.deepseek/AGENTS.md` is the first file of
+  its AGENTS.md chain, `.deepseek/rules/` re-states only the pointer,
+  `.deepseek/skills` links `ai/skills`, and the skill rules live in the hub.
+  `scripts/sync-ai-adapters.py` regenerates the pointer files and the registry;
+  `scripts/check-ai-enforcement-wiring.py` fails when they drift.
 
-- **Claude Code:** `.claude/settings.json` injects the rules at `SessionStart`, re-reminds on `UserPromptSubmit`, and runs `check-all.sh` on `Stop`. The optional plugin package and `.claude/skills` links add a pointer skill, command, and reviewer agent; no rules are copied.
-- **Aider:** `.aider.conf.yml` reads `AGENTS.md` and `AI-ENFORCEMENT.md` into every chat.
-- **OpenCode:** rules are loaded as instructions and via a configured adapter that reads the canonical file at runtime; this is one adapter among several.
-- **DeepAI Code (DeepSeek Harness):** `.deepseek/AGENTS.md` is the first file of its AGENTS.md chain, `.deepseek/rules/` re-states only the pointer, and `.deepseek/skills/` links the project skills; `scripts/sync-ai-adapters.py` regenerates it and `scripts/check-ai-enforcement-wiring.py` fails when it drifts. No rules are copied.
-- **Other AGENTS.md readers** (Cursor, Continue, Zed, Windsurf, etc.): the universal baseline above applies directly.
+**Universal baseline:** install the git hooks with
+`./scripts/hooks/install-hooks.sh` so pre-commit and pre-push enforce the same
+checks for every contributor and model; CI repeats them for every push/PR.
+`AGENTS.md`, `CLAUDE.md`, and `ai/AI-ENFORCEMENT.md` are the tool-neutral
+instructions. Retired per-assistant adapter trees are rejected by the wiring
+checker.
 
 A local MCP server in `mcp/linux-defender-assist/` exposes read-only/proposal tools for translation review, desktop capture, tray/helper probing, and online-service preflight; it never invokes `pkexec`, writes catalogs, or submits data externally.
 

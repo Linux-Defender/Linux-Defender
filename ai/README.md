@@ -1,43 +1,43 @@
 # AI tooling hub
 
-One folder for everything the coding assistants load. `AGENTS.md` and
-`CLAUDE.md` stay at the repository root because every assistant looks for
-them there; those are the only AI entry points outside this directory. All
-canonical content lives here and every tool-specific file at its required
-path is either a symlink into `ai/` or a generated pointer at the canonical
-rules (`AGENTS.md` and `AI-ENFORCEMENT.md`).
+`ai/` is the single home for everything the supported assistants read. The
+root keeps only `AGENTS.md` and `CLAUDE.md` because every assistant discovers
+them there; every other AI path is a link or pointer into this directory.
 
-| What | Canonical location | Consumed through |
+## Map
+
+| Path | Purpose | Read by |
 | --- | --- | --- |
-| Rules | `AGENTS.md`, `AI-ENFORCEMENT.md`, `CONTEXT.md` (root) | every adapter |
-| Skills | `ai/skills/` | `.agents/skills` symlink, `.claude/skills/*` |
-| Slash commands | `ai/commands/` | `.claude/commands` symlink |
-| Claude Code plugin | `ai/plugins/linux-defender-enforcement/` | `.claude/plugins/linux-defender-enforcement` symlink |
-| Editor enforcement plugin | `ai/enforcement/index.ts` | `.editor-adapters/enforcement` symlink, `opencode.json` |
-| MCP server | `mcp/linux-defender-assist/` | every assistant MCP config |
+| `AGENTS.md`, `CLAUDE.md` (root) | Tool-neutral contributor guide and the Claude Code stub — the only AI files outside the hub | both assistants |
+| `ai/AI-ENFORCEMENT.md` | Canonical rules with skill-style frontmatter; the single source of truth | both assistants, hooks, plugin |
+| `ai/CONTEXT.md` | Shared vocabulary and canonical records | both assistants |
+| `ai/skills/` | Project skills: `accessibility`, `linux-defender-enforcement`, `linux-defender-gettext`, `linux-defender-integrations`, `linux-defender-parity`, `rust-best-practices`, `vercel-react-best-practices` | both assistants via `.agents/skills`, `.claude/skills`, `.deepseek/skills` |
+| `ai/commands/` | Slash commands, including `/capture-app` and `/deep-audit` | Claude Code via `.claude/commands` |
+| `ai/plugins/linux-defender-enforcement/` | Claude Code plugin: pointer skill, `/capture-app`, reviewer agent, **no hooks** | Claude Code via `.claude/plugins/linux-defender-enforcement` |
+| `ai/enforcement/index.ts` | Editor enforcement module (read-only context, no duplicated rules) | editors that load it |
+| `ai/adapters.json` | Machine-readable registry generated from the hub | `scripts/check-ai-enforcement-wiring.py` |
 
 ## Generated adapters
 
 `scripts/sync-ai-adapters.py` owns every file below and writes
 `ai/adapters.json`, the machine-readable map of assistant -> adapter path.
-Run it after editing `AI-ENFORCEMENT.md`; `--check` fails on drift.
+Run it after editing `ai/AI-ENFORCEMENT.md`; `--check` fails on drift.
 
-| Assistant | Adapter path |
+| Assistant | Adapter paths |
 | --- | --- |
-| DeepSeek Harness | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills/linux-defender/SKILL.md` |
-| Codex | `codex.rules.md` |
-| Cursor | `.cursor/rules/linux-defender.mdc`, `.cursor/mcp.json` |
-| Continue | `.continue/rules/linux-defender.md` |
-| Zed | `.rules`, `.zed/settings.json` |
-| Windsurf | `.windsurf/rules/linux-defender.md`, `.windsurf/mcp_config.json` |
-| Gemini CLI | `GEMINI.md`, `.gemini/settings.json` |
-| GitHub Copilot | `.github/copilot-instructions.md`, `.vscode/mcp.json` |
-| Junie | `.junie/guidelines.md` |
-| Kiro | `.kiro/steering/linux-defender.md` |
-| Aider | `.aider.conf.yml` |
-| OpenCode | `opencode.json` |
+| Claude Code | `.claude/settings.json` (hooks), `.claude/commands -> ai/commands`, `.claude/skills -> ai/skills`, `.claude/plugins/linux-defender-enforcement -> ai/plugins/linux-defender-enforcement` |
+| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills -> ai/skills` |
 
 Every adapter is a pointer: it reads the canonical rules at runtime and never
-copies them. `scripts/check-ai-enforcement-wiring.py` fails if a pointer
-starts duplicating rules, if an adapter path is missing, or if this map and
-`ai/adapters.json` drift apart.
+copies them. `scripts/check-ai-enforcement-wiring.py` fails if an adapter
+starts duplicating rules, if an adapter path is missing, if the retired
+per-assistant trees return, or if this map and `ai/adapters.json` drift apart.
+
+## Skills
+
+Skills are optional development aids, not build or runtime dependencies. Three
+(`accessibility`, `rust-best-practices`, `vercel-react-best-practices`) are
+imported from upstream and locally adapted; `skills-lock.json` records their
+source and enforced payload hashes. The `linux-defender-*` skills are
+maintained locally. `bash scripts/check-all.sh` verifies the hashes and that
+every skill is documented.

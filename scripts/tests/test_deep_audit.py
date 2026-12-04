@@ -52,12 +52,10 @@ class DeepAuditTests(unittest.TestCase):
         context = read("docs/ai-tooling/CONTEXT.md")
         self.assertIn("yk the drill", context)
         self.assertIn("ld_deep_audit", context)
-        config = json.loads(read("opencode.json")) if "json" in globals() else None
-        if config is None:
-            import json as _json
-            config = _json.loads(read("opencode.json"))
-        self.assertIn("deep-audit", config["commands"])
-        self.assertIn("yk the drill", config["commands"]["deep-audit"]["template"])
+        for rel in (".deepseek/AGENTS.md", ".deepseek/rules/linux-defender.md"):
+            text = read(rel)
+            self.assertIn("yk the drill", text)
+            self.assertIn("ai/AI-ENFORCEMENT.md", text)
         self.assertIn("yk the drill", read(".claude/commands/deep-audit.md").replace("${CLAUDE_PROJECT_DIR}", ""))
         self.assertIn("yk the drill", read("mcp/linux-defender-assist/src/index.ts"))
         self.assertIn("yk the drill", read(".claude/plugins/linux-defender-enforcement/commands/deep-audit.md"))

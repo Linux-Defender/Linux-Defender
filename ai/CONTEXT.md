@@ -2,6 +2,9 @@
 
 Linux Defender configures host ClamAV tools and presents their scan outcomes.
 
+> AI assistants: the canonical rules live in `ai/AI-ENFORCEMENT.md` (this
+directory); read them and `AGENTS.md` before replying "done".
+
 ## Language
 
 **Save & Apply**:

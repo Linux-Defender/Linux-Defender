@@ -5,12 +5,12 @@ description: Mandatory Linux Defender rules injected into every AI model context
 
 # Linux Defender — mandatory rules for every AI model
 
-This is the **canonical** rules file for **every** assistant, not for one tool.
-The universal path is `AGENTS.md`, the git hooks, and CI; they work identically
-in Claude Code, OpenCode, Codex, Aider, Cursor, Continue, Zed, DeepAI Code, or any other assistant.
-Optional tool adapters only add convenience: Claude Code `SessionStart`/`Stop`
-hooks, an Aider config, and a thin `linux-defender-enforcement` skill all read
-this file at runtime. Do **not**
+This is the **canonical** rules file for **both** supported assistants. The
+universal path is `AGENTS.md`, the git hooks, and CI; it works identically in
+**Claude Code** and **DeepAI Code (DeepSeek Harness)**. Thin tool adapters only
+add convenience: the Claude Code `SessionStart`/`UserPromptSubmit`/`Stop`
+hooks and the `linux-defender-enforcement` plugin, plus the DeepAI Code
+`.deepseek/AGENTS.md` chain and its `.deepseek/skills` link. Do **not**
 copy these rules into a plugin or hook — adapters must read this file. The
 checks below are wired into hooks and CI; you cannot claim "done" while they
 fail.
@@ -72,21 +72,21 @@ fail.
   EICAR, and URLhaus feed health check.
 - `.github/workflows/upstream-freshness.yml` → weekly skill drift detection.
 - `.github/workflows/doc-links.yml` → weekly external documentation link check.
-- Claude Code: `.claude/settings.json` injects this file at `SessionStart` through
-  `scripts/hooks/ai-enforcement-context.py`, re-reminds on `UserPromptSubmit`,
-  and runs `check-all.sh` on `Stop`.
-- Aider: `.aider.conf.yml` reads `AGENTS.md` and this file into every chat.
-- OpenCode: instructions and a configured adapter read this file at runtime.
-- Cursor / Continue / Zed: the universal `AGENTS.md` baseline applies directly.
+- Claude Code: `.claude/settings.json` injects this file at `SessionStart`
+  through `scripts/hooks/ai-enforcement-context.py`, re-reminds on
+  `UserPromptSubmit`, and runs `check-all.sh` on `Stop`. `.claude/commands`,
+  `.claude/skills`, and `.claude/plugins/linux-defender-enforcement` are links
+  into `ai/`; the plugin adds a pointer skill, `/capture-app`, and a reviewer
+  agent and declares **no hooks**, so enforcement still comes only from the
+  always-on settings hooks. `claude plugin validate` validates that package.
 - DeepAI Code (DeepSeek Harness): `.deepseek/AGENTS.md` is the first file of its
-  AGENTS.md chain, with `.deepseek/rules/` and a `.deepseek/skills/` pointer;
-  it reads this file at runtime just like every other adapter.
-- The thin `ai/skills/linux-defender-enforcement/` skill points here, so
-  assistants that discover skills can find and load the rules. An optional
-  Claude Code plugin package at `.claude/plugins/linux-defender-enforcement/`
-  bundles a pointer skill, a capture command, and a reviewer agent; it declares
-  **no hooks**, so enforcement still comes only from the always-on settings
-  hooks. `claude plugin validate` validates that package.
+  AGENTS.md chain, with `.deepseek/rules/` and a `.deepseek/skills` link into
+  `ai/skills`; it reads this file at runtime through the same pointer rule.
+- The thin `ai/skills/linux-defender-enforcement/` skill points here, so both
+  assistants discover and load the rules; `.agents/skills` links the same
+  directory for any generic AGENTS.md reader. `scripts/sync-ai-adapters.py`
+  regenerates the pointer files and `ai/adapters.json`;
+  `scripts/check-ai-enforcement-wiring.py` fails when they drift.
 
 If you bypass a hook, you must still run the check it replaced and report the
 result. There is no "trust me" path.

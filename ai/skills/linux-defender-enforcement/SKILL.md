@@ -6,13 +6,13 @@ description: Read and follow the canonical Linux Defender AI rules before saying
 # Linux Defender enforcement (pointer skill)
 
 This skill is deliberately thin: **do not duplicate the rules here**. The
-canonical rules file is [`AI-ENFORCEMENT.md`](../../../AI-ENFORCEMENT.md) at the
-repository root. Project adapters and hooks inject it into model context at
+canonical rules file is [`ai/AI-ENFORCEMENT.md`](../../AI-ENFORCEMENT.md) in
+the AI hub. Project adapters and hooks inject it into model context at
 runtime; this skill exists so assistants that discover skills can find it too.
 
 When invoked:
 
-1. Read `AI-ENFORCEMENT.md` at the repository root and follow every rule.
+1. Read `ai/AI-ENFORCEMENT.md` and follow every rule.
 2. Run `bash scripts/check-all.sh` and fix every failure before declaring done;
    for full verification run `bash scripts/audit-consistency.sh`.
 3. For multi-layer, parity, or audit work, also load the `linux-defender-parity`
