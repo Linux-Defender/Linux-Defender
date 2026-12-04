@@ -14,7 +14,7 @@ def read(rel: str) -> str:
 
 class FleetFixTests(unittest.TestCase):
     def test_mcp_stays_local(self) -> None:
-        mcp = read("mcp/linux-defender-assist/src/index.ts")
+        mcp = read("ai/mcp/linux-defender-assist/src/index.ts")
         self.assertNotIn("endpoint: z.string().url()", mcp)
         self.assertIn("http://127.0.0.1:1234/v1/chat/completions", mcp)
         self.assertIn("/tmp/opencode", mcp)

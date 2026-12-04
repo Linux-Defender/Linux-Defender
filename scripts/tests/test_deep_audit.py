@@ -28,7 +28,7 @@ class DeepAuditTests(unittest.TestCase):
         script = read("scripts/deep-audit.sh")
         self.assertIn("REPORT=/dev/null", script)
         self.assertNotIn("${TMPDIR", script)
-        mcp = read("mcp/linux-defender-assist/src/index.ts")
+        mcp = read("ai/mcp/linux-defender-assist/src/index.ts")
         self.assertIn('"--no-report"', mcp)
         self.assertIn("annotations: READ,", mcp)
         self.assertIn("600_000", mcp)
@@ -39,8 +39,8 @@ class DeepAuditTests(unittest.TestCase):
         self.assertIn('"--check"', read("scripts/update-all.sh"))
 
     def test_wired_into_mcp_plugin_and_docs(self) -> None:
-        self.assertIn("ld_deep_audit", read("mcp/linux-defender-assist/src/index.ts"))
-        self.assertIn("ld_deep_audit", read("mcp/README.md"))
+        self.assertIn("ld_deep_audit", read("ai/mcp/linux-defender-assist/src/index.ts"))
+        self.assertIn("ld_deep_audit", read("ai/mcp/README.md"))
         command = ROOT / ".claude/plugins/linux-defender-enforcement/commands/deep-audit.md"
         self.assertTrue(command.exists())
         self.assertIn("deep-audit.sh", command.read_text())
@@ -57,7 +57,7 @@ class DeepAuditTests(unittest.TestCase):
             self.assertIn("yk the drill", text)
             self.assertIn("ai/AI-ENFORCEMENT.md", text)
         self.assertIn("yk the drill", read(".claude/commands/deep-audit.md").replace("${CLAUDE_PROJECT_DIR}", ""))
-        self.assertIn("yk the drill", read("mcp/linux-defender-assist/src/index.ts"))
+        self.assertIn("yk the drill", read("ai/mcp/linux-defender-assist/src/index.ts"))
         self.assertIn("yk the drill", read(".claude/plugins/linux-defender-enforcement/commands/deep-audit.md"))
         plugin_cmd = read(".claude/plugins/linux-defender-enforcement/commands/deep-audit.md")
         self.assertTrue(plugin_cmd.startswith("---\n"), "plugin command needs top-of-file YAML frontmatter")

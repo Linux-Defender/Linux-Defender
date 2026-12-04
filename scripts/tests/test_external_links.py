@@ -69,7 +69,7 @@ class ExternalLinkTests(unittest.TestCase):
         original = module.urllib.request.urlopen
         module.urllib.request.urlopen = fake_urlopen
         try:
-            url = "https://github.com/Linux-Defender/Linux-Defender/blob/main/mcp/README.md"
+            url = "https://github.com/Linux-Defender/Linux-Defender/blob/main/ai/mcp/README.md"
             status, detail = module.check(url)[1:]
             self.assertEqual(status, "skip")
             self.assertIn("not yet published", detail)

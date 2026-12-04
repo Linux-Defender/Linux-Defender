@@ -28,9 +28,18 @@ def read(rel: str) -> str:
 def main() -> int:
     failures: list[str] = []
 
-    for canonical in ("AGENTS.md", "CLAUDE.md", RULES_REL, "ai/CONTEXT.md"):
+    for canonical in ("AGENTS.md", "CLAUDE.md", RULES_REL, "ai/CONTEXT.md",
+                      "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
+                      "ai/deepseek/rules/linux-defender.md",
+                      "ai/mcp/linux-defender-assist/src/index.ts"):
         if not (ROOT / canonical).exists():
             failures.append(f"canonical AI file is missing: {canonical}")
+    if (ROOT / "mcp").exists():
+        failures.append("mcp/ belongs inside ai/ now; move it to ai/mcp/")
+    mcp_root_lines = [line for line in read("ai/mcp/linux-defender-assist/src/index.ts").splitlines()
+                      if line.startswith("const ROOT")]
+    if not mcp_root_lines or '"../../../.."' not in mcp_root_lines[0]:
+        failures.append("ai/mcp/linux-defender-assist must resolve ROOT four levels up")
     for legacy in ("AI-ENFORCEMENT.md", "CONTEXT.md"):
         if (ROOT / legacy).exists():
             failures.append(f"{legacy} belongs inside ai/ now; remove the root copy")
@@ -51,8 +60,11 @@ def main() -> int:
     links = {
         ".claude/commands": ROOT / "ai/commands",
         ".claude/skills": ROOT / "ai/skills",
+        ".claude/settings.json": ROOT / "ai/claude/settings.json",
         ".claude/plugins/linux-defender-enforcement": PLUGIN_ROOT,
         ".agents/skills": ROOT / "ai/skills",
+        ".deepseek/AGENTS.md": ROOT / "ai/deepseek/AGENTS.md",
+        ".deepseek/rules/linux-defender.md": ROOT / "ai/deepseek/rules/linux-defender.md",
         ".deepseek/skills": ROOT / "ai/skills",
     }
     for rel, target in links.items():
@@ -73,7 +85,9 @@ def main() -> int:
     if "AI tooling hub" not in hub_readme:
         failures.append("ai/README.md is missing or lost its hub heading")
     for rel in ("ai/skills", "ai/commands", "ai/plugins/linux-defender-enforcement",
-                "ai/enforcement/index.ts", RULES_REL, "ai/CONTEXT.md"):
+                "ai/enforcement/index.ts", RULES_REL, "ai/CONTEXT.md",
+                "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
+                "ai/deepseek/rules/linux-defender.md", "ai/mcp"):
         if rel not in hub_readme:
             failures.append(f"ai/README.md does not map {rel}")
 

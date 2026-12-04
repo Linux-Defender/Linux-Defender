@@ -13,7 +13,7 @@ application runtime dependencies.
 - `scripts/merge-catalogs.py` — regenerate POT and merge all active gettext catalogs.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
-- `scripts/sync-ai-adapters.py` — regenerate the DeepAI Code pointer files and `ai/adapters.json` from the `ai/` hub (`--check` fails closed on drift).
+- `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the Claude Code/DeepAI Code tool symlinks from the `ai/` hub (`--check` fails closed on drift).
 - `scripts/axe-support.mjs` — shared axe-core static server and exemption helpers for the website and desktop accessibility checks.
 - `website/scripts/axe.mjs` — axe-core WCAG 2.2 A/AA run over the built Starlight site in light and dark themes.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.
@@ -70,7 +70,7 @@ application runtime dependencies.
 - `scripts/check-signature-feeds.py` — URLhaus export health with key redacted.
 - `scripts/check-signatures.py` — host database age + EICAR.
 - `scripts/test-close-dialog.sh` — optional real-X11 test of the close dialog (Cancel, modal X, Minimize to tray, Quit); sends window-targeted events only and skips honestly on Wayland or without a window.
-- `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and mcp/README.md.
+- `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and ai/mcp/README.md.
 - `scripts/check-website-version.py` — verifies every website version literal matches the workspace version in Cargo.toml.
 - `scripts/check-dependencies-inventory.py` — regenerates and verifies `dependencies.txt` from Cargo.toml, Cargo.lock and desktop/package.json.
 - `scripts/check-source-invariants.py` — explicit-apply path, retired event channel, CSP.

@@ -8,7 +8,7 @@ desktop app.
 Claude Code and DeepAI Code can start it on demand; any MCP client can run:
 
 ```bash
-bun run mcp/linux-defender-assist/src/index.ts
+bun run ai/mcp/linux-defender-assist/src/index.ts
 ```
 
 ## Tools
@@ -30,4 +30,4 @@ This server deliberately does **not** install packages, start services, invoke
 actions stay with the user or the application, which has the explicit consent
 and Rust-side validation.
 
-Build check: `(cd mcp/linux-defender-assist && bun run build)`.
+Build check: `(cd ai/mcp/linux-defender-assist && bun run build)`.

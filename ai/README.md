@@ -11,6 +11,9 @@ them there; every other AI path is a link or pointer into this directory.
 | `AGENTS.md`, `CLAUDE.md` (root) | Tool-neutral contributor guide and the Claude Code stub — the only AI files outside the hub | both assistants |
 | `ai/AI-ENFORCEMENT.md` | Canonical rules with skill-style frontmatter; the single source of truth | both assistants, hooks, plugin |
 | `ai/CONTEXT.md` | Shared vocabulary and canonical records | both assistants |
+| `ai/claude/settings.json` | Claude Code hook config; `.claude/settings.json` is a symlink to it | Claude Code |
+| `ai/deepseek/` | DeepAI Code pointer files; `.deepseek/AGENTS.md` and `.deepseek/rules/linux-defender.md` are symlinks to it | DeepAI Code |
+| `ai/mcp/linux-defender-assist/` | Read-only/proposal MCP server for translation review, capture, probing, and preflight | MCP clients |
 | `ai/skills/` | Project skills: `accessibility`, `linux-defender-enforcement`, `linux-defender-gettext`, `linux-defender-integrations`, `linux-defender-parity`, `rust-best-practices`, `vercel-react-best-practices` | both assistants via `.agents/skills`, `.claude/skills`, `.deepseek/skills` |
 | `ai/commands/` | Slash commands, including `/capture-app` and `/deep-audit` | Claude Code via `.claude/commands` |
 | `ai/plugins/linux-defender-enforcement/` | Claude Code plugin: pointer skill, `/capture-app`, reviewer agent, **no hooks** | Claude Code via `.claude/plugins/linux-defender-enforcement` |
@@ -25,11 +28,11 @@ Run it after editing `ai/AI-ENFORCEMENT.md`; `--check` fails on drift.
 
 | Assistant | Adapter paths |
 | --- | --- |
-| Claude Code | `.claude/settings.json` (hooks), `.claude/commands -> ai/commands`, `.claude/skills -> ai/skills`, `.claude/plugins/linux-defender-enforcement -> ai/plugins/linux-defender-enforcement` |
-| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills -> ai/skills` |
+| Claude Code | `.claude/settings.json -> ai/claude/settings.json` (hooks), `.claude/commands -> ai/commands`, `.claude/skills -> ai/skills`, `.claude/plugins/linux-defender-enforcement -> ai/plugins/linux-defender-enforcement` |
+| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md -> ai/deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md -> ai/deepseek/rules/linux-defender.md`, `.deepseek/skills -> ai/skills` |
 
-Every adapter is a pointer: it reads the canonical rules at runtime and never
-copies them. `scripts/check-ai-enforcement-wiring.py` fails if an adapter
+Every adapter is a pointer: tool discovery paths are symlinks into `ai/`, and
+each reads the canonical rules at runtime and never copies them. `scripts/check-ai-enforcement-wiring.py` fails if an adapter
 starts duplicating rules, if an adapter path is missing, if the retired
 per-assistant trees return, or if this map and `ai/adapters.json` drift apart.
 

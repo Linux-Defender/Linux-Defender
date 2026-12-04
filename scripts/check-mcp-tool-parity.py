@@ -12,11 +12,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "mcp/linux-defender-assist/src/index.ts"
+SOURCE = ROOT / "ai/mcp/linux-defender-assist/src/index.ts"
 DOCS = (
     "AGENTS.md",
     "CLAUDE.md",
-    "mcp/README.md",
+    "ai/mcp/README.md",
 )
 
 

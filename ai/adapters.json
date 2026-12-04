@@ -7,7 +7,11 @@
     "AGENTS.md",
     "CLAUDE.md",
     "ai/AI-ENFORCEMENT.md",
-    "ai/CONTEXT.md"
+    "ai/CONTEXT.md",
+    "ai/claude/settings.json",
+    "ai/deepseek/AGENTS.md",
+    "ai/deepseek/rules/linux-defender.md",
+    "ai/mcp/linux-defender-assist"
   ],
   "commands": "ai/commands",
   "enforcement": "ai/enforcement/index.ts",

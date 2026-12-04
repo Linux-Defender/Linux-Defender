@@ -107,7 +107,7 @@ if [ "$VERIFY" = true ]; then
     cargo clippy --workspace --all-targets --locked -- -D warnings
     ( cd desktop && bun install --frozen-lockfile && bun run check && bun run build && bun test )
     ( cd website && bun install --frozen-lockfile && bun run check && bun run build )
-    ( cd mcp/linux-defender-assist && bun install --frozen-lockfile && bun run build )
+    ( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile && bun run build )
     python3 -m unittest discover -s scripts/tests -p 'test_*.py'
     bash scripts/check-all.sh
     python3 scripts/check-upstream-freshness.py

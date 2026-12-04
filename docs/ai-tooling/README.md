@@ -24,13 +24,17 @@ drifts or when a retired per-assistant adapter tree reappears.
 - `ai/AI-ENFORCEMENT.md` — canonical rules file with skill-style frontmatter.
   Every adapter reads it; no rules are duplicated.
 - `ai/CONTEXT.md` — shared vocabulary and canonical records for assistants.
+- `ai/claude/settings.json` — canonical Claude Code hook config;
+  `.claude/settings.json` is a symlink to it.
+- `ai/deepseek/` — canonical DeepAI Code pointer files;
+  `.deepseek/AGENTS.md` and `.deepseek/rules/linux-defender.md` are symlinks to it.
 
 ## Adapters
 
 | Assistant | Paths | What they add |
 | --- | --- | --- |
 | Claude Code | `.claude/settings.json`, `.claude/commands`, `.claude/skills`, `.claude/plugins/linux-defender-enforcement` | `SessionStart`/`UserPromptSubmit`/`Stop` hooks, `/capture-app`, `/deep-audit`, the shared skills, and a plugin with a pointer skill and reviewer agent. No rules are copied; the plugin declares no hooks. |
-| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/`, `.deepseek/skills` | First-file AGENTS.md chain, a rules pointer, and a link to the shared skills. |
+| DeepAI Code (DeepSeek Harness) | `.deepseek/AGENTS.md`, `.deepseek/rules/linux-defender.md`, `.deepseek/skills` | First-file AGENTS.md chain, a rules pointer, and a link to the shared skills; the files are symlinks into `ai/deepseek/` and `ai/skills/`. |
 
 Both assistants are equal: `AGENTS.md`, the git hooks, and CI enforce the same
 checks for both, and no adapter is required for a build. The phrase
@@ -40,8 +44,8 @@ checks for both, and no adapter is required for a build. The phrase
 ## MCP
 
 The read-only `linux-defender-assist` MCP server lives in
-`mcp/linux-defender-assist/`; start it with
-`bun run mcp/linux-defender-assist/src/index.ts`. It never runs `pkexec`,
+`ai/mcp/linux-defender-assist/`; start it with
+`bun run ai/mcp/linux-defender-assist/src/index.ts`. It never runs `pkexec`,
 writes catalogs, or submits data externally.
 
 ## Verification

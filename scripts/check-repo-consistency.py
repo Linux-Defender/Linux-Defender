@@ -93,7 +93,7 @@ def main() -> int:
 
     # CI pins Bun 1.3.14, which reads lockfileVersion 1. A newer local Bun can
     # silently write v2 and break frozen installs in CI.
-    mcp_lock = read("mcp/linux-defender-assist/bun.lock")
+    mcp_lock = read("ai/mcp/linux-defender-assist/bun.lock")
     if '"lockfileVersion": 1' not in mcp_lock:
         failures.append("MCP bun.lock is not lockfileVersion 1 (CI pins Bun 1.3.14)")
 

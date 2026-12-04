@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS = (
     "desktop/tsconfig.json",
-    "mcp/linux-defender-assist/tsconfig.json",
+    "ai/mcp/linux-defender-assist/tsconfig.json",
     "website/tsconfig.json",
 )
 OPTIONS = ("noUnusedLocals", "noUnusedParameters")

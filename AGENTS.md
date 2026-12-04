@@ -158,15 +158,16 @@ guide (so no skill is forgotten).
 
 **Supported adapters (two, no tool is privileged):**
 
-- **Claude Code:** `.claude/settings.json` injects `ai/AI-ENFORCEMENT.md` at
-  `SessionStart`, re-reminds on `UserPromptSubmit`, and runs `check-all.sh` on
+- **Claude Code:** `.claude/settings.json` (a symlink to
+  `ai/claude/settings.json`) injects `ai/AI-ENFORCEMENT.md` at `SessionStart`, re-reminds on `UserPromptSubmit`, and runs `check-all.sh` on
   `Stop`. `.claude/commands` links to `ai/commands`, `.claude/skills` to
   `ai/skills`, and `.claude/plugins/linux-defender-enforcement` to the hub
   plugin package; that plugin adds a pointer skill, the `/capture-app`
   command, and a reviewer agent, and declares **no hooks**. Validate it with
   `claude plugin validate .claude/plugins/linux-defender-enforcement`.
-- **DeepAI Code (DeepSeek Harness):** `.deepseek/AGENTS.md` is the first file of
-  its AGENTS.md chain, `.deepseek/rules/` re-states only the pointer,
+- **DeepAI Code (DeepSeek Harness):** `.deepseek/AGENTS.md` (a symlink to
+  `ai/deepseek/AGENTS.md`) is the first file of its AGENTS.md chain,
+  `.deepseek/rules/linux-defender.md` links the same way and re-states only the pointer,
   `.deepseek/skills` links `ai/skills`, and the skill rules live in the hub.
   `scripts/sync-ai-adapters.py` regenerates the pointer files and the registry;
   `scripts/check-ai-enforcement-wiring.py` fails when they drift.
@@ -178,7 +179,7 @@ checks for every contributor and model; CI repeats them for every push/PR.
 instructions. Retired per-assistant adapter trees are rejected by the wiring
 checker.
 
-A local MCP server in `mcp/linux-defender-assist/` exposes read-only/proposal tools for translation review, desktop capture, tray/helper probing, and online-service preflight; it never invokes `pkexec`, writes catalogs, or submits data externally.
+A local MCP server in `ai/mcp/linux-defender-assist/` exposes read-only/proposal tools for translation review, desktop capture, tray/helper probing, and online-service preflight; it never invokes `pkexec`, writes catalogs, or submits data externally.
 
 Tool-independent checks also run automatically: `Upstream Freshness` (`scripts/check-upstream-freshness.py`) opens a review issue when an imported skill drifts; `scripts/check-packaging-consistency.py` verifies all six formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) in every commit; `Packaging Sync` (`packaging-sync.yml`) checks the same plus reviewed packaging references in `packaging-lock.json` weekly; dependency auto-refresh is handled by `dependabot-refresh.yml`; `scripts/check-build-wiring.py` verifies the documented `bun run --cwd desktop tauri dev` path end to end (Vite port 1420, frontend dist, frozen lockfile, patched vendored glib); and `cargo machete` catches unused Rust dependencies. None of these depend on which assistant you use.
 

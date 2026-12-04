@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import * as z from "zod/v4";
 
 const runFile = promisify(execFile);
-const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../..");
+const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../../..");
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const LOCAL = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 

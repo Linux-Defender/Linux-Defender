@@ -66,7 +66,7 @@ python3 scripts/tests/test_release_profile.py >/dev/null || fail "release profil
 python3 scripts/check-url-list-layout.py || fail "custom URL list layout"
 python3 scripts/check-metric-grid-layout.py || fail "overview metric grid layout"
 ( cd desktop && bun test ) >/dev/null || fail "desktop unit tests"
-( cd mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build ) >/dev/null || fail "MCP assist server type-check"
+( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build ) >/dev/null || fail "MCP assist server type-check"
 
 step "Startup diagnostics and site accessibility guards"
 python3 scripts/check-boot-diagnostics.py || fail "boot diagnostics contract"

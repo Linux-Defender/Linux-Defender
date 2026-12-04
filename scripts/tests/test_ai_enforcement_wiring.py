@@ -18,8 +18,12 @@ def read(rel: str) -> str:
 class AiEnforcementWiringTests(unittest.TestCase):
     def test_canonical_files_and_single_copy(self) -> None:
         for rel in ("AGENTS.md", "CLAUDE.md", "ai/AI-ENFORCEMENT.md", "ai/CONTEXT.md",
-                    "ai/README.md", "ai/adapters.json"):
+                    "ai/README.md", "ai/adapters.json",
+                    "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
+                    "ai/deepseek/rules/linux-defender.md",
+                    "ai/mcp/linux-defender-assist/src/index.ts"):
             self.assertTrue((ROOT / rel).exists(), rel)
+        self.assertFalse((ROOT / "mcp").exists(), "mcp/ must live under ai/")
         for retired in ("AI-ENFORCEMENT.md", "CONTEXT.md", ".rules", ".aider.conf.yml",
                         "codex.rules.md", "GEMINI.md", "opencode.json",
                         ".github/copilot-instructions.md",
@@ -31,8 +35,11 @@ class AiEnforcementWiringTests(unittest.TestCase):
         links = {
             ".claude/commands": "ai/commands",
             ".claude/skills": "ai/skills",
+            ".claude/settings.json": "ai/claude/settings.json",
             ".claude/plugins/linux-defender-enforcement": "ai/plugins/linux-defender-enforcement",
             ".agents/skills": "ai/skills",
+            ".deepseek/AGENTS.md": "ai/deepseek/AGENTS.md",
+            ".deepseek/rules/linux-defender.md": "ai/deepseek/rules/linux-defender.md",
             ".deepseek/skills": "ai/skills",
         }
         for link, target in links.items():
@@ -85,13 +92,14 @@ class AiEnforcementWiringTests(unittest.TestCase):
                 cwd=ROOT, capture_output=True, text=True,
             )
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn(".deepseek/AGENTS.md", result.stderr)
+            self.assertIn("ai/deepseek/AGENTS.md", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
 
     def test_regenerator_detects_missing_pointer(self) -> None:
         target = ROOT / ".deepseek/rules/linux-defender.md"
         original = target.read_text(encoding="utf-8")
+        original_link = target.readlink()
         target.unlink()
         try:
             result = subprocess.run(
@@ -100,6 +108,21 @@ class AiEnforcementWiringTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(".deepseek/rules/linux-defender.md", result.stderr)
+        finally:
+            target.symlink_to(original_link)
+
+    def test_retired_assistant_in_live_doc_fails_closed(self) -> None:
+        target = ROOT / "ai/CONTEXT.md"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(original + "\nCursor\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/check-ai-enforcement-wiring.py")],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ai/CONTEXT.md", result.stderr)
+            self.assertIn("Cursor", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
 

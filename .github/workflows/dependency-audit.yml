@@ -88,9 +88,9 @@ jobs:
         run: bun audit
 
       - name: Verify locked MCP assist dependencies
-        working-directory: mcp/linux-defender-assist
+        working-directory: ai/mcp/linux-defender-assist
         run: bun install --frozen-lockfile
 
       - name: Audit MCP assist dependencies
-        working-directory: mcp/linux-defender-assist
+        working-directory: ai/mcp/linux-defender-assist
         run: bun audit
