@@ -1,6 +1,6 @@
 # Linux Defender 0.7.1
 
-Linux Defender 0.7.1 is a Flatpak reliability patch for the signed Linux desktop security scanner. It keeps the reviewed ClamUI Rust/Tauri/React source baseline and publishes the same signed DEB app/helper, RPM helper, AppImage, x86_64/aarch64 Flatpak bundles, CycloneDX SBOM, and `SHA256SUMS` asset set as 0.7.0.
+Linux Defender 0.7.1 is a Flatpak reliability patch for the signed Linux desktop security scanner. It keeps the reviewed ClamUI Rust/Tauri/React source baseline and publishes the same asset set as 0.7.0: signed DEB app/helper, RPM helper, and AppImage artifacts, checksummed x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`.
 
 The DEB app/helper, RPM helper, AppImage, and both Flatpak bundles are built and verified by CI. Snap and the AUR remain preview/source recipes rather than published store packages.
 
