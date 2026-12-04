@@ -86,13 +86,20 @@ STALE = {
     "linux defender 0.6.0 is a development snapshot": (
         "the current candidate is 0.7.0; historical release details stay dated"
     ),
+    "Linux Defender 0.6.0 is a development snapshot": (
+        "v0.6.0 is a published signed release, not a development snapshot"
+    ),
+    "Signed Linux Defender release packages are not available yet": (
+        "the v0.6.0 release publishes signed packages; historical metadata must say so"
+    ),
 }
 
 
 def main() -> int:
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True)
     files = [ROOT / p for p in out.stdout.splitlines()
-             if p.endswith((".md", ".mdx")) and not any(part in SKIP_PARTS for part in Path(p).parts)]
+             if (p.endswith((".md", ".mdx")) or p.endswith("metainfo.xml"))
+             and not any(part in SKIP_PARTS for part in Path(p).parts)]
     hits: list[str] = []
     for path in files:
         text = path.read_text(encoding="utf-8", errors="replace")
@@ -108,7 +115,7 @@ def main() -> int:
             print(f"  {hit}", file=sys.stderr)
         print(f"{len(hits)} stale phrase(s)", file=sys.stderr)
         return 1
-    print(f"Stale phrases OK: {len(STALE)} known-bad claims absent from {len(files)} docs")
+    print(f"Stale phrases OK: {len(STALE)} known-bad claims absent from {len(files)} files")
     return 0
 
 

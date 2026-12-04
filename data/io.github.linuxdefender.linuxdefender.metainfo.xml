@@ -119,7 +119,7 @@
     <releases>
         <release version="0.7.0" date="2026-12-04">
             <description>
-                <p>Linux Defender 0.7.0 is a release candidate prepared for signed packaging across all six supported formats.</p>
+                <p>Linux Defender 0.7.0 is a release candidate prepared across all six supported formats for the maintainer's release decision.</p>
                 <ul>
                     <li>Adds the Overview dashboard, the Guardian design system, bounded statistics totals, and readable scan-trend labels.</li>
                     <li>Adds quarantine re-scanning, rkhunter system scans, URLhaus signature support, and hardened privileged-helper, credential, scheduler, and external-URL handling.</li>
@@ -129,7 +129,7 @@
         </release>
         <release version="0.6.0" date="2026-11-11">
             <description>
-                <p>Linux Defender 0.6.0 is a development snapshot. Signed Linux Defender release packages are not available yet.</p>
+                <p>Linux Defender 0.6.0 is published with signed Debian and RPM helper packages, a signed AppImage, x86_64/aarch64 Flatpak bundles, and SHA256SUMS.</p>
                 <ul>
                     <li>Improves large-scan evidence retention, history and quarantine responsiveness, and daemon path handling.</li>
                     <li>Adds consent-based VirusTotal folder and URL analysis, urlscan URL checks, and visible upload progress.</li>
