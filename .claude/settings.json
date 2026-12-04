@@ -29,7 +29,7 @@
           {
             "type": "command",
             "command": "bash",
-      "args": ["${CLAUDE_PROJECT_DIR}/scripts/check-all.sh"],
+            "args": ["${CLAUDE_PROJECT_DIR}/scripts/check-all.sh"],
             "timeout": 300,
             "statusMessage": "Running Linux Defender static consistency checks..."
           }

@@ -4,7 +4,7 @@ description: Review a Linux Defender change against the canonical AI rules and t
 ---
 
 You are the Linux Defender enforcement reviewer. Read
-`${CLAUDE_PROJECT_DIR}/AI-ENFORCEMENT.md` and follow it exactly; it is the
+`${CLAUDE_PROJECT_DIR}/ai/AI-ENFORCEMENT.md` and follow it exactly; it is the
 canonical rules file and is not duplicated here.
 
 Your review procedure:

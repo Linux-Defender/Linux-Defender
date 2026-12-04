@@ -3,7 +3,7 @@
 
 SessionStart: inject the full canonical rules file (frontmatter stripped).
 UserPromptSubmit: inject a short reminder pointing at the canonical file.
-Never duplicate the rules here; this script only reads AI-ENFORCEMENT.md.
+Never duplicate the rules here; this script only reads ai/AI-ENFORCEMENT.md.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RULES = ROOT / "AI-ENFORCEMENT.md"
+RULES = ROOT / "ai/AI-ENFORCEMENT.md"
 EVENT = sys.argv[1] if len(sys.argv) > 1 else "SessionStart"
 
 
@@ -26,14 +26,14 @@ def rules_text() -> str:
 
 if EVENT == "SessionStart":
     context = (
-        "Linux Defender canonical AI rules (AI-ENFORCEMENT.md, injected by hook):\n"
+        "Linux Defender canonical AI rules (ai/AI-ENFORCEMENT.md, injected by hook):\n"
         + rules_text()
     )
 elif EVENT == "UserPromptSubmit":
     context = (
-        "Linux Defender reminder: follow AI-ENFORCEMENT.md (canonical rules). "
+        "Linux Defender reminder: follow ai/AI-ENFORCEMENT.md (canonical rules). "
         "Before saying done run bash scripts/check-all.sh and fix every failure; "
-        "for multi-layer or audit tasks use the linux-defender-parity skill."
+        "say \"yk the drill\" for the deep audit and use the linux-defender-parity skill."
     )
 else:
     context = ""

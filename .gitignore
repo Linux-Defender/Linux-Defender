@@ -73,19 +73,15 @@ coverage.xml
 .DS_Store
 Thumbs.db
 
-# Auto Claude (but keep the documented .claude/skills compatibility links)
-.auto-claude/
-.auto-claude-status
+# Assistant local state; the hub links and Claude Code settings stay tracked
 .claude_settings.json
 .claude/*
 !.claude/settings.json
-!.claude/commands/
-!.claude/commands/*
-!.claude/plugins/
-!.claude/plugins/**
-!.claude/skills/
-.claude/skills/*
-!.claude/skills/*
+!.claude/commands
+!.claude/skills
+!.claude/plugins
+.auto-claude/
+.auto-claude-status
 .tldr
 .codex
 .worktrees/

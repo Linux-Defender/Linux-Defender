@@ -5,7 +5,7 @@ read-only or proposal-only tools for the checks a human usually performs. It is
 **not** part of the application runtime and adds no dependency to the shipped
 desktop app.
 
-OpenCode loads it from `opencode.json`; other MCP clients can start it with:
+Claude Code and DeepAI Code can start it on demand; any MCP client can run:
 
 ```bash
 bun run mcp/linux-defender-assist/src/index.ts

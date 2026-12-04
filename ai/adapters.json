@@ -1,20 +1,13 @@
 {
   "adapters": {
-    "Codex": "codex.rules.md",
-    "Continue": ".continue/rules/linux-defender.md",
-    "Cursor": ".cursor/rules/linux-defender.mdc",
-    "DeepSeek Harness": ".deepseek/AGENTS.md",
-    "Gemini CLI": "GEMINI.md",
-    "GitHub Copilot": ".github/copilot-instructions.md",
-    "Junie": ".junie/guidelines.md",
-    "Kiro": ".kiro/steering/linux-defender.md",
-    "Windsurf": ".windsurf/rules/linux-defender.md",
-    "Zed": ".rules"
+    "Claude Code": ".claude/settings.json",
+    "DeepAI Code (DeepSeek Harness)": ".deepseek/AGENTS.md"
   },
   "canonical": [
     "AGENTS.md",
-    "AI-ENFORCEMENT.md",
-    "CONTEXT.md"
+    "CLAUDE.md",
+    "ai/AI-ENFORCEMENT.md",
+    "ai/CONTEXT.md"
   ],
   "commands": "ai/commands",
   "enforcement": "ai/enforcement/index.ts",

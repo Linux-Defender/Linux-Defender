@@ -57,7 +57,7 @@ class CaptureWiringTests(unittest.TestCase):
             "docs/DESIGN.md", "docs/documentation/SCRIPTS.md",
             "docs/DOC-MAP.md", "docs/translations/README.md",
             "docs/revival/README.md", "docs/clamui-fork/STATUS.md",
-            "docs/revival/CHAT-AND-PROJECT-AUDIT.md", "AI-ENFORCEMENT.md",
+            "docs/revival/CHAT-AND-PROJECT-AUDIT.md", "ai/AI-ENFORCEMENT.md",
         ):
             self.assertIn(doc, readme)
 
