@@ -119,7 +119,7 @@
     <releases>
         <release version="0.7.0" date="2026-12-04">
             <description>
-                <p>Linux Defender 0.7.0 is a release candidate prepared across all six supported formats for the maintainer's release decision.</p>
+                <p>Linux Defender 0.7.0 is the current release, built and verified across all six supported formats.</p>
                 <ul>
                     <li>Adds the Overview dashboard, the Guardian design system, bounded statistics totals, and readable scan-trend labels.</li>
                     <li>Adds quarantine re-scanning, rkhunter system scans, URLhaus signature support, and hardened privileged-helper, credential, scheduler, and external-URL handling.</li>

@@ -2,7 +2,7 @@
 
 ```xml
 <description>
-  <p>Linux Defender 0.7.0 is a release candidate for the Linux desktop security scanner.</p>
+  <p>Linux Defender 0.7.0 is released for the Linux desktop security scanner.</p>
   <ul>
     <li>Uses the host ClamAV installation and configured signature database for local scans.</li>
     <li>Provides explicit, consent-based VirusTotal file and URL checks, plus urlscan URL checks.</li>
