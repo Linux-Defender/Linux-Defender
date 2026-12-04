@@ -198,7 +198,6 @@ export default function Overview({ active }: { active: boolean }) {
         </div>
         <div className="actions">
           <button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button>
-          <button className="button" type="button" onClick={() => navigate("logs")}>{_("View Logs")}</button>
         </div>
       </div>
     </section>}

@@ -2,7 +2,7 @@ import { describe, expect, mock, test } from "bun:test";
 
 mock.module("../src/api", () => ({ request: async () => ({}) }));
 
-const { parseStatistics, protectionLabel, protectionMessage, formatDuration } = await import("../src/protection");
+const { parseStatistics, protectionLabel, protectionMessage, formatDuration, formatTrendDate } = await import("../src/protection");
 
 const protection = { level: "protected", message: "System is protected", last_scan_timestamp: "2026-11-16T10:00:00Z", last_scan_age_hours: 5 };
 
@@ -86,5 +86,14 @@ describe("protection formatting", () => {
     expect(formatDuration(1.25)).toBe("1.3s");
     expect(formatDuration(90)).toBe("1m 30s");
     expect(formatDuration(3660)).toBe("1h 1m");
+  });
+
+  test("formats trend buckets as compact month-and-day labels", () => {
+    const expected = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date(2026, 10, 5));
+    expect(formatTrendDate("2026-11-05")).toBe(expected);
+    expect(formatTrendDate("2026-11-05T10:00:00Z")).toBe(
+      new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(new Date("2026-11-05T10:00:00Z")),
+    );
+    expect(formatTrendDate("not-a-date")).toBe("not-a-date");
   });
 });

@@ -105,6 +105,16 @@ export function formatDate(value: string): string {
   return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString();
 }
 
+/** Short axis label for the statistics trend chart; the full date stays available to assistive technology. */
+export function formatTrendDate(value: string): string {
+  const dateOnly = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const date = dateOnly
+    ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+    : new Date(normalizedTimestamp(value));
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }).format(date);
+}
+
 export function formatLastScan(protection: Protection): string {
   if (!protection.lastScanTimestamp) return _("No scans recorded");
   const formatted = formatDateTime(protection.lastScanTimestamp);

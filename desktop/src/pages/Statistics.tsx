@@ -7,6 +7,7 @@ import {
   formatDateTime,
   formatDuration,
   formatLastScan,
+  formatTrendDate,
   parseStatistics,
   protectionLabel,
   protectionMessage,
@@ -56,7 +57,7 @@ function TrendChart({ points }: { points: TrendPoint[] }) {
           <span className="trend-bar scans" style={{ height: `${(point.scans / maximum) * 100}%` }} title={scans} />
           <span className="trend-bar threats" style={{ height: `${(point.threats / maximum) * 100}%` }} title={threats} />
         </div>
-        <span className="trend-label">{formatDate(point.label)}</span>
+        <span className="trend-label" title={formatDate(point.label)}>{formatTrendDate(point.label)}</span>
       </div>;
     })}
     </div>
@@ -174,10 +175,6 @@ export default function Statistics({ active }: { active: boolean }) {
         { range: `${formatDateTime(statistics.startDate)} – ${formatDateTime(statistics.endDate)}` },
       ) : _("Aggregated metrics for the selected timeframe")}</p></div></header>
       {loading ? <p className="muted">{_("Loading statistics…")}</p> : statistics && statistics.totalScans === 0 ? <p className="empty-state">{_("No scan history yet. Run your first scan to see statistics and protection status.")}</p> : <div className="statistics-grid">{cards.map(([label, value, description]) => <article className={`group-row metric-card ${label === _("Threats Detected") && statistics && statistics.threatsDetected > 0 ? "error threat-detected" : ""}`} key={label}><h3 className="row-title">{label}</h3><strong>{value}</strong><p className="row-description">{description}</p></article>)}</div>}
-    </section>
-    <section aria-labelledby="quick-actions-heading">
-      <header className="section-header"><div><h2 id="quick-actions-heading">{_("Quick Actions")}</h2></div></header>
-      <div className="quick-actions"><button className="group-row" type="button" onClick={() => navigate("scan", { quickScan: true })}>{_("Quick Scan")}<span>{_("Fast scan of the Downloads folder for quick threat detection")}</span></button><button className="group-row" type="button" onClick={() => navigate("logs")}>{_("View Scan Logs")}<span>{_("See detailed scan history")}</span></button></div>
     </section>
   </main>;
 }

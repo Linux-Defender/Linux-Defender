@@ -50,6 +50,8 @@ accessibility work while adopting safe upstream ideas additively.
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
   a separate row floating above it; keep the three values (target, files, threats) there.
+  The card's only action is **View Results**; scan logs are already one click away in
+  Quick Actions, so do not repeat that destination inside the card.
 - **Scan** (`pages/Scan.tsx`): Files/Website tabs, profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary above the Full system security check callout; the action
@@ -62,13 +64,16 @@ accessibility work while adopting safe upstream ideas additively.
   install commands (never auto-installed).
 - **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
   clear-old confirmation, restore/delete confirmation, focus-to-banner.
-- **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards, CSS trend
-  chart, Quick Scan/View Logs actions. In `styles.css`, `.trend-chart` must be a column flex
-  container and its `[role="list"]` child a row flex container; otherwise the day columns stack
-  vertically and the chart grows by 120px per day. Keep Scan Activity between Timeframe and
-  Scan Statistics: the chart belongs with the selected timeframe and the metric cards summarize
-  it below. The initial All Time selection matches Overview's lifetime counters; narrower
-  periods filter the Statistics cards and chart only.
+- **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards and CSS trend
+  chart. This is a read-only analysis page: do not repeat the Overview Quick Actions here; the
+  header and Overview remain the single place for shortcuts. In `styles.css`, `.trend-chart`
+  must be a column flex container and its `[role="list"]` child a row flex container; otherwise
+  the day columns stack vertically and the chart grows by 120px per day. Trend columns reserve
+  at least 44px and labels use compact month/day text with `white-space: nowrap` so buckets
+  never overlap; the full date stays in the item's accessible label and title. Keep Scan
+  Activity between Timeframe and Scan Statistics: the chart belongs with the selected timeframe
+  and the metric cards summarize it below. The initial All Time selection matches Overview's
+  lifetime counters; narrower periods filter the Statistics cards and chart only.
 - **Adaptive checks**: the opt-in hash-only VirusTotal follow-up (`virustotal_auto_hash_check`,
   limited to 20 files and 100 MB, never uploads contents) and the opt-in bounded local audit scan
   (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,

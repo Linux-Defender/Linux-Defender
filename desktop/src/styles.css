@@ -1879,9 +1879,9 @@ button.log-row:hover:not(:disabled),
 
 .trend-column {
   display: grid;
-  flex: 1 0 32px;
+  flex: 1 0 44px;
   gap: 4px;
-  min-width: 32px;
+  min-width: 44px;
   text-align: center;
 }
 
@@ -1893,6 +1893,7 @@ button.log-row:hover:not(:disabled),
 .legend-swatch.threats { background: var(--danger); }
 .trend-label,
 .trend-legend { color: var(--muted); font-size: 11px; }
+.trend-label { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .legend-swatch { display: inline-block; inline-size: 10px; block-size: 10px; margin: 0 4px 0 8px; border-radius: 2px; }
 
 .scan-page,

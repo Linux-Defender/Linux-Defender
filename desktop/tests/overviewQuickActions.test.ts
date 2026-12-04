@@ -27,4 +27,10 @@ describe("Overview quick actions", () => {
     expect(overview).toContain('navigate("quarantine")');
     expect(overview).toContain('navigate("scan", { quickScan: true })');
   });
+
+  test("does not repeat the scan-log destination inside the Latest scan card", () => {
+    const latest = overview.split('className="grouped-list overview-latest"')[1]?.split("</section>")[0] ?? "";
+    expect(latest).toContain('navigate("results")');
+    expect(latest).not.toContain('navigate("logs")');
+  });
 });

@@ -26,9 +26,18 @@
             }] };
             if (a === "logs.statistics") {
               const withThreat = new URLSearchParams(location.search).has("threats");
+              const counts = [3, 5, 2, 8, 4, 6, 1, 7, 5, 9, 2, 4];
+              const trends = counts.map((scans, index) => {
+                const date = new Date(Date.UTC(2026, 10, 3 + index * 2));
+                return {
+                  label: date.toISOString().slice(0, 10),
+                  scans,
+                  threats: withThreat && index === counts.length - 1 ? 1 : 0
+                };
+              });
               return {
-                total_scans: 12, files_scanned: 340, threats_detected: withThreat ? 1 : 0,
-                clean_scans: withThreat ? 11 : 12, average_duration: 1.2, trends: [],
+                total_scans: 56, files_scanned: 340, threats_detected: withThreat ? 1 : 0,
+                clean_scans: withThreat ? 55 : 56, average_duration: 1.2, trends,
                 protection_status: {
                   level: withThreat ? "at_risk" : "protected",
                   message: withThreat ? "1 threat found" : "No threats found",

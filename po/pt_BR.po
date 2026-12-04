@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.6.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-03 09:12-0500\n"
+"POT-Creation-Date: 2026-12-04 08:08-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -399,21 +399,21 @@ msgstr "Rootkit Scan"
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1798
+#: crates/linux-defender-core/src/audit.rs:1801
 msgid "No rootkits detected"
 msgstr "Nenhum rootkit detectado"
 
-#: crates/linux-defender-core/src/audit.rs:1810
+#: crates/linux-defender-core/src/audit.rs:1813
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "{count} possível rootkit detectado"
 msgstr[1] "{count} possíveis rootkits detectados"
 
-#: crates/linux-defender-core/src/audit.rs:1818
+#: crates/linux-defender-core/src/audit.rs:1821
 msgid "Investigate the detected threats immediately"
 msgstr "Investigue as ameaças detectadas imediatamente"
 
-#: crates/linux-defender-core/src/audit.rs:1977
+#: crates/linux-defender-core/src/audit.rs:1980
 #: crates/linux-defender-core/src/audit/firewall.rs:793
 msgid "Firewall"
 msgstr "Firewall"
@@ -2697,7 +2697,7 @@ msgid "Components"
 msgstr "Componentes"
 
 #: desktop/src/App.tsx:131 desktop/src/pages/Overview.tsx:176
-#: desktop/src/pages/Statistics.tsx:138
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Statistics"
 msgstr "Estatísticas"
 
@@ -3171,7 +3171,7 @@ msgstr[0] "{count} arquivo verificado"
 msgstr[1] "{count} arquivos verificados"
 
 #: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:53
+#: desktop/src/pages/Statistics.tsx:54
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} ameaça"
@@ -3192,9 +3192,9 @@ msgstr ""
 msgid "Cancel All"
 msgstr "Cancelar tudo"
 
-#: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:94
+#: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
 #: desktop/src/pages/Overview.tsx:44 desktop/src/pages/Results.tsx:79
-#: desktop/src/pages/Statistics.tsx:39 desktop/src/protection.ts:130
+#: desktop/src/pages/Statistics.tsx:40 desktop/src/protection.ts:140
 msgid "Error"
 msgstr "Erro"
 
@@ -3219,32 +3219,32 @@ msgstr "Only HTTPS addresses without credentials may be opened externally"
 msgid "Choose a file or folder first"
 msgstr "Escolha primeiro um arquivo ou uma pasta"
 
-#: desktop/src/i18n.ts:92 desktop/src/pages/Logs.tsx:111
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:111
 #: desktop/src/pages/Overview.tsx:42 desktop/src/pages/Results.tsx:77
-#: desktop/src/pages/Statistics.tsx:37
+#: desktop/src/pages/Statistics.tsx:38
 msgid "Clean"
 msgstr "Limpo"
 
-#: desktop/src/i18n.ts:93 desktop/src/pages/Overview.tsx:43
-#: desktop/src/pages/Statistics.tsx:38
+#: desktop/src/i18n.ts:105 desktop/src/pages/Overview.tsx:43
+#: desktop/src/pages/Statistics.tsx:39
 msgid "Infected"
 msgstr "Infectado"
 
-#: desktop/src/i18n.ts:95 desktop/src/pages/Overview.tsx:45
-#: desktop/src/pages/Statistics.tsx:40
+#: desktop/src/i18n.ts:107 desktop/src/pages/Overview.tsx:45
+#: desktop/src/pages/Statistics.tsx:41
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: desktop/src/i18n.ts:96 desktop/src/pages/Audit.tsx:55
+#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:55
 #: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
-#: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:231
+#: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:230
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
 #: desktop/src/pages/SettingsPreferences.tsx:553
 #: desktop/src/pages/SettingsPreferences.tsx:577
-#: desktop/src/pages/Statistics.tsx:42 desktop/src/pages/Urlscan.tsx:316
-#: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:131
+#: desktop/src/pages/Statistics.tsx:43 desktop/src/pages/Urlscan.tsx:316
+#: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:141
 msgid "Unknown"
 msgstr "Desconhecido"
 
@@ -3373,7 +3373,7 @@ msgstr "Auditando…"
 msgid "Refresh audit"
 msgstr "Atualizar auditoria"
 
-#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:126
+#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:136
 msgid "Protected"
 msgstr "Protegido"
 
@@ -4594,7 +4594,7 @@ msgstr ""
 msgid "Could not read updater status: {error}"
 msgstr "Não foi possível ler o status do atualizador: {error}"
 
-#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:238
+#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:237
 msgid "Virus definitions"
 msgstr "Definições de vírus"
 
@@ -4900,7 +4900,7 @@ msgstr "Operações anteriores de verificação e atualização"
 #: desktop/src/pages/SettingsPreferences.tsx:463
 #: desktop/src/pages/SettingsPreferences.tsx:490
 #: desktop/src/pages/SettingsPreferences.tsx:572
-#: desktop/src/pages/Statistics.tsx:139
+#: desktop/src/pages/Statistics.tsx:140
 msgid "Refresh"
 msgstr "Atualizar"
 
@@ -5085,7 +5085,7 @@ msgid "Refreshing…"
 msgstr "Atualizando…"
 
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:139
-#: desktop/src/pages/Overview.tsx:218
+#: desktop/src/pages/Overview.tsx:217
 #: desktop/src/pages/SettingsPreferences.tsx:569
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Loading…"
@@ -5188,52 +5188,52 @@ msgstr "No port, process information, or API key is sent by Linux Defender."
 msgid "Opening…"
 msgstr "Abrindo…"
 
-#: desktop/src/pages/Overview.tsx:46 desktop/src/pages/Statistics.tsx:41
+#: desktop/src/pages/Overview.tsx:46 desktop/src/pages/Statistics.tsx:42
 msgid "Partial"
 msgstr "Partial"
 
-#: desktop/src/pages/Overview.tsx:92 desktop/src/pages/Statistics.tsx:92
+#: desktop/src/pages/Overview.tsx:92 desktop/src/pages/Statistics.tsx:93
 msgid "Linux Defender received invalid statistics data."
 msgstr "Linux Defender received invalid statistics data."
 
-#: desktop/src/pages/Overview.tsx:113 desktop/src/pages/Statistics.tsx:120
+#: desktop/src/pages/Overview.tsx:113 desktop/src/pages/Statistics.tsx:121
 msgid "Statistics updates are unavailable: {error}"
 msgstr "As atualizações das estatísticas estão indisponíveis: {error}"
 
 #: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:155
-#: desktop/src/pages/Statistics.tsx:141
+#: desktop/src/pages/Statistics.tsx:142
 msgid "Unable to load statistics"
 msgstr "Não foi possível carregar as estatísticas"
 
-#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:127
+#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:128
 msgid "Checking protection status"
 msgstr "Verificando o status da proteção"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:129
+#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:130
 msgid "Total Scans"
 msgstr "Total de verificações"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:129
+#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:130
 msgid "Number of scans performed"
 msgstr "Número de verificações realizadas"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:131
 msgid "Files Scanned"
 msgstr "Arquivos verificados"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:131
 msgid "Total files checked"
 msgstr "Total de arquivos verificados"
 
-#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:131
+#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:132
 msgid "Malware and suspicious files found"
 msgstr "Malware e arquivos suspeitos encontrados"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:132
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:133
 msgid "Clean Scans"
 msgstr "Verificações sem ameaças"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:132
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:133
 msgid "Scans with no threats found"
 msgstr "Verificações sem ameaças encontradas"
 
@@ -5241,12 +5241,12 @@ msgstr "Verificações sem ameaças encontradas"
 msgid "Your protection at a glance."
 msgstr "Sua proteção em um relance."
 
-#: desktop/src/pages/Overview.tsx:160 desktop/src/pages/Statistics.tsx:154
+#: desktop/src/pages/Overview.tsx:160 desktop/src/pages/Statistics.tsx:155
 msgid "Protection Status"
 msgstr "Status da proteção"
 
-#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:246
-#: desktop/src/pages/Statistics.tsx:159
+#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:245
+#: desktop/src/pages/Statistics.tsx:160
 msgid "Last Scan"
 msgstr "Última verificação"
 
@@ -5255,7 +5255,7 @@ msgid "Start Scan"
 msgstr "Iniciar verificação"
 
 #: desktop/src/pages/Overview.tsx:185 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:145
+#: desktop/src/pages/Statistics.tsx:146
 msgid "Latest scan"
 msgstr "Verificação mais recente"
 
@@ -5276,64 +5276,59 @@ msgid "Threats found"
 msgstr "Ameaças encontradas"
 
 #: desktop/src/pages/Overview.tsx:200 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:148
+#: desktop/src/pages/Statistics.tsx:149
 msgid "View Results"
 msgstr "Ver resultados"
 
-#: desktop/src/pages/Overview.tsx:201
-msgid "View Logs"
-msgstr "View Logs"
-
-#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Overview.tsx:207 desktop/src/pages/Statistics.tsx:172
 msgid "Scan Statistics"
 msgstr "Estatísticas de verificação"
 
-#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Overview.tsx:207 desktop/src/pages/Statistics.tsx:165
 msgid "All Time"
 msgstr "Todo o período"
 
-#: desktop/src/pages/Overview.tsx:224
+#: desktop/src/pages/Overview.tsx:223
 msgid "Protection checks"
 msgstr "Verificações de proteção"
 
-#: desktop/src/pages/Overview.tsx:230
+#: desktop/src/pages/Overview.tsx:229
 msgid "Scanner engine"
 msgstr "Mecanismo de verificação"
 
-#: desktop/src/pages/Overview.tsx:257
+#: desktop/src/pages/Overview.tsx:256
 #: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} arquivo"
 msgstr[1] "{count} arquivos"
 
-#: desktop/src/pages/Overview.tsx:267 desktop/src/pages/Statistics.tsx:179
+#: desktop/src/pages/Overview.tsx:266
 msgid "Quick Actions"
 msgstr "Ações rápidas"
 
-#: desktop/src/pages/Overview.tsx:271 desktop/src/pages/Statistics.tsx:180
-#: desktop/src/profilePresentation.ts:30
+#: desktop/src/pages/Overview.tsx:270 desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr ""
 "Verificação rápida da pasta Downloads para detectar ameaças rapidamente"
 
-#: desktop/src/pages/Overview.tsx:274
+#: desktop/src/pages/Overview.tsx:273
 msgid "System Security Check"
 msgstr "System Security Check"
 
-#: desktop/src/pages/Overview.tsx:274
+#: desktop/src/pages/Overview.tsx:273
 msgid "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 msgstr "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 
-#: desktop/src/pages/Overview.tsx:277
+#: desktop/src/pages/Overview.tsx:276
 msgid "Keep virus definitions current"
 msgstr "Mantenha as definições de vírus atualizadas"
 
-#: desktop/src/pages/Overview.tsx:280 desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Overview.tsx:279
 msgid "View Scan Logs"
 msgstr "Ver registros de verificação"
 
-#: desktop/src/pages/Overview.tsx:280 desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Overview.tsx:279
 msgid "See detailed scan history"
 msgstr "Consultar o histórico detalhado de verificações"
 
@@ -7271,94 +7266,94 @@ msgstr[1] ""
 msgid "Delete Logs"
 msgstr "Excluir registros"
 
-#: desktop/src/pages/Statistics.tsx:46
+#: desktop/src/pages/Statistics.tsx:47
 msgid "No scan activity in this timeframe."
 msgstr "Não houve atividade de verificação neste período."
 
-#: desktop/src/pages/Statistics.tsx:49
+#: desktop/src/pages/Statistics.tsx:50
 msgid "Scans"
 msgstr "Verificações"
 
-#: desktop/src/pages/Statistics.tsx:49
+#: desktop/src/pages/Statistics.tsx:50
 msgid "Threats"
 msgstr "Ameaças"
 
-#: desktop/src/pages/Statistics.tsx:50
+#: desktop/src/pages/Statistics.tsx:51
 msgid "Scan activity trend"
 msgstr "Tendência da atividade de verificação"
 
-#: desktop/src/pages/Statistics.tsx:52
+#: desktop/src/pages/Statistics.tsx:53
 msgid "{count} scan"
 msgid_plural "{count} scans"
 msgstr[0] "{count} verificação"
 msgstr[1] "{count} verificações"
 
-#: desktop/src/pages/Statistics.tsx:97
+#: desktop/src/pages/Statistics.tsx:98
 msgid "Failed to load statistics: {error}"
 msgstr "Falha ao carregar as estatísticas: {error}"
 
-#: desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Statistics.tsx:134
 msgid "Average Scan Duration"
 msgstr "Duração média da verificação"
 
-#: desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Statistics.tsx:134
 msgid "Mean time per scan"
 msgstr "Tempo médio por verificação"
 
-#: desktop/src/pages/Statistics.tsx:138
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Scan history and current protection posture."
 msgstr "Histórico de verificações e estado atual da proteção."
 
-#: desktop/src/pages/Statistics.tsx:154
+#: desktop/src/pages/Statistics.tsx:155
 msgid "Current system security posture"
 msgstr "Estado atual da segurança do sistema"
 
-#: desktop/src/pages/Statistics.tsx:158
+#: desktop/src/pages/Statistics.tsx:159
 msgid "System Status"
 msgstr "Status do sistema"
 
-#: desktop/src/pages/Statistics.tsx:163
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Timeframe"
 msgstr "Período"
 
-#: desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Statistics.tsx:165
 msgid "Statistics timeframe"
 msgstr "Período das estatísticas"
 
-#: desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Statistics.tsx:165
 msgid "Day"
 msgstr "Dia"
 
-#: desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Statistics.tsx:165
 msgid "Week"
 msgstr "Semana"
 
-#: desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Statistics.tsx:165
 msgid "Month"
 msgstr "Mês"
 
-#: desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Statistics.tsx:168
 msgid "Scan Activity"
 msgstr "Atividade de verificação"
 
-#: desktop/src/pages/Statistics.tsx:167
+#: desktop/src/pages/Statistics.tsx:168
 msgid "Scan trends over the selected timeframe"
 msgstr "Tendências de verificação no período selecionado"
 
 #. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
-#: desktop/src/pages/Statistics.tsx:171
+#: desktop/src/pages/Statistics.tsx:172
 msgid "Statistics for: {range}"
 msgstr "Estatísticas de: {range}"
 
-#: desktop/src/pages/Statistics.tsx:175
+#: desktop/src/pages/Statistics.tsx:176
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "Métricas agregadas para o período selecionado"
 
-#: desktop/src/pages/Statistics.tsx:176
+#: desktop/src/pages/Statistics.tsx:177
 msgid "Loading statistics…"
 msgstr "Carregando estatísticas…"
 
-#: desktop/src/pages/Statistics.tsx:176
+#: desktop/src/pages/Statistics.tsx:177
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
@@ -7791,71 +7786,74 @@ msgid "Scan of the user's home directory and personal files"
 msgstr ""
 "Verificação do diretório pessoal do usuário e de seus arquivos pessoais"
 
-#: desktop/src/protection.ts:109
+#: desktop/src/protection.ts:119
 msgid "No scans recorded"
 msgstr "Nenhuma verificação registrada"
 
-#: desktop/src/protection.ts:112
+#: desktop/src/protection.ts:122
 msgid "less than an hour ago"
 msgstr "há menos de uma hora"
 
-#: desktop/src/protection.ts:115
+#: desktop/src/protection.ts:125
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "há {count} hora"
 msgstr[1] "há {count} horas"
 
-#: desktop/src/protection.ts:119
+#: desktop/src/protection.ts:129
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "há {count} dia"
 msgstr[1] "há {count} dias"
 
-#: desktop/src/protection.ts:122
+#: desktop/src/protection.ts:132
 msgid "{count} week ago"
 msgid_plural "{count} weeks ago"
 msgstr[0] "há {count} semana"
 msgstr[1] "há {count} semanas"
 
-#: desktop/src/protection.ts:127
+#: desktop/src/protection.ts:137
 msgid "At Risk"
 msgstr "Em risco"
 
-#: desktop/src/protection.ts:128
+#: desktop/src/protection.ts:138
 msgid "Unprotected"
 msgstr "Desprotegido"
 
-#: desktop/src/protection.ts:129
+#: desktop/src/protection.ts:139
 msgid "No Data"
 msgstr "Sem dados"
 
-#: desktop/src/protection.ts:135
+#: desktop/src/protection.ts:145
 msgid "No scans performed yet"
 msgstr "Nenhuma verificação realizada ainda"
 
-#: desktop/src/protection.ts:136
+#: desktop/src/protection.ts:146
 msgid "Last scan was over 30 days ago"
 msgstr "A última verificação foi há mais de 30 dias"
 
-#: desktop/src/protection.ts:137
+#: desktop/src/protection.ts:147
 msgid "Last scan was over a week ago"
 msgstr "A última verificação foi há mais de uma semana"
 
-#: desktop/src/protection.ts:138
+#: desktop/src/protection.ts:148
 msgid "Virus definitions are over 7 days old"
 msgstr "As definições de vírus têm mais de 7 dias"
 
-#: desktop/src/protection.ts:139
+#: desktop/src/protection.ts:149
 msgid "Virus definitions are over 1 day old"
 msgstr "As definições de vírus estão desatualizadas há mais de 1 dia"
 
-#: desktop/src/protection.ts:140
+#: desktop/src/protection.ts:150
 msgid "System is protected"
 msgstr "O sistema está protegido"
 
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid "View Logs"
+#~ msgstr "View Logs"
 
 #~ msgid "Add context menu actions for supported file managers."
 #~ msgstr ""
