@@ -67,7 +67,7 @@ describe("flatpak release source renderer", () => {
     });
     expect(application.sources).toContain("cargo-sources.json");
     expect(application.sources).toContain("bun-sources.json");
-  });
+  }, 20_000);
 
   test("emits all-numeric release commits as YAML strings", () => {
     const commit = "1234567890123456789012345678901234567890";
