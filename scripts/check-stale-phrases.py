@@ -55,6 +55,16 @@ STALE = {
     "4 existing helper tests": "the full Rust workspace suite now passes",
     "stalled in CLI subprocess tests": "the full Rust workspace suite now passes",
     "tests were stopped": "the full Rust workspace suite now passes",
+    "No Linux Defender signed installer packages are published": (
+        "the v0.6.0 release publishes signed Debian, RPM, and AppImage assets; "
+        "describe the release instead of denying it exists"
+    ),
+    "it is not the upstream ClamUI release and has no signed Linux Defender packages": (
+        "the public v0.6.0 release publishes signed local packages"
+    ),
+    "run still failed AppImage signing and produced no release": (
+        "the v0.6.0 release now exists with signed assets"
+    ),
 }
 
 
