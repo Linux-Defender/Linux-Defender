@@ -98,7 +98,6 @@ class AiEnforcementWiringTests(unittest.TestCase):
 
     def test_regenerator_detects_missing_pointer(self) -> None:
         target = ROOT / ".deepseek/rules/linux-defender.md"
-        original = target.read_text(encoding="utf-8")
         original_link = target.readlink()
         target.unlink()
         try:
