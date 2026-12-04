@@ -13,7 +13,7 @@ add-build-extensions:
     remove-after-build: true
 command: linux-defender
 # This checkout recipe is intentionally the source of truth while the Rust/Tauri
-# migration has no release tag. Generate a release manifest with
+# migration remains a release candidate. Generate a release manifest with
 # scripts/generate-flatpak-sources.sh --release-url URL --release-commit SHA
 # only after a published source commit and its generated locked sources exist.
 finish-args:

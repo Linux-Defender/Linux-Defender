@@ -2,7 +2,7 @@
 title: Get Linux Defender
 description: One starting point for every Linux desktop — one product, six formats, no feature fragmentation.
 badge:
-  text: Development snapshot
+  text: Release candidate
   variant: caution
 ---
 
@@ -10,7 +10,7 @@ Linux Defender is **one product**. DEB, RPM, AppImage, Flatpak, Snap, and AUR sh
 
 ## One path that works everywhere
 
-Linux Defender 0.6.0 is a development snapshot; no signed release packages are published yet. The single reproducible route on every distro is a source build from the repository:
+Linux Defender 0.7.0 is a release candidate; no `v0.7.0` release is published yet. The previous tagged release is published, and the reproducible route for the 0.7.0 candidate on every distro is a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
@@ -20,7 +20,7 @@ cd Linux-Defender
 
 The development guide has the [full source-build and validation workflow](/Linux-Defender/docs/contributing/development/).
 
-## Which packaged format when releases exist
+## Which packaged format
 
 You do not have to compare feature lists. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host — it makes no changes, downloads nothing, and requires no root. It detects the distribution and prints one answer plus a universal alternative.
 

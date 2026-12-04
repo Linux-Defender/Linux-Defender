@@ -2,13 +2,13 @@
 title: Getting started
 description: Update ClamAV, run a first scan, and handle its result.
 badge:
-  text: Development snapshot
+  text: Release candidate
   variant: caution
 ---
 
 ## 1. Launch the development build
 
-Linux Defender 0.6.0 is currently a source-build snapshot. There is no published Linux Defender Flatpak, AppImage, DEB, RPM, Snap, or AUR package yet. Follow the [universal source-build steps](/Linux-Defender/docs/installation/#build-and-run-from-source-all-distributions) or [the development guide](/Linux-Defender/docs/contributing/development/); its legacy commands and identifiers are compatibility details, not an installer.
+Linux Defender 0.7.0 is the current release candidate. The previous tagged GitHub release is published; no `v0.7.0` package is published yet and the AUR recipes remain unsubmitted. All six formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) share the same source and host-ClamAV boundary. Follow the [universal source-build steps](/Linux-Defender/docs/installation/#build-and-run-from-source-all-distributions) or [the development guide](/Linux-Defender/docs/contributing/development/); legacy commands and identifiers are compatibility details, not a signed installer.
 
 ## 2. Update definitions
 

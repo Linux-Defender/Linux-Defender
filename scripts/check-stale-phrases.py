@@ -65,6 +65,27 @@ STALE = {
     "run still failed AppImage signing and produced no release": (
         "the v0.6.0 release now exists with signed assets"
     ),
+    "no signed release assets are published yet": (
+        "the v0.6.0 release publishes signed assets; distinguish the prepared v0.7.0 candidate"
+    ),
+    "no signed release packages are published yet": (
+        "the v0.6.0 release publishes signed packages; distinguish the prepared v0.7.0 candidate"
+    ),
+    "no published Linux Defender release": (
+        "v0.6.0 is published; describe the prepared v0.7.0 candidate instead"
+    ),
+    "tag did not produce a release": (
+        "the v0.6.0 tag has published assets"
+    ),
+    "published no release assets": (
+        "the v0.6.0 release publishes signed assets"
+    ),
+    "development snapshot · 0.6.0": (
+        "the live site presents 0.7.0 as a release candidate"
+    ),
+    "linux defender 0.6.0 is a development snapshot": (
+        "the current candidate is 0.7.0; historical release details stay dated"
+    ),
 }
 
 

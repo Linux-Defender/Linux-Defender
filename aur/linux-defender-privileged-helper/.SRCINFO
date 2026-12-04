@@ -1,6 +1,6 @@
 pkgbase = linux-defender-privileged-helper
 	pkgdesc = Root-owned Linux Defender helper and PolicyKit policy for host ClamAV configuration
-	pkgver = 0.6.0
+	pkgver = 0.7.0
 	pkgrel = 1
 	url = https://github.com/Linux-Defender/Linux-Defender
 	arch = x86_64
@@ -14,7 +14,7 @@ pkgbase = linux-defender-privileged-helper
 	makedepends = openssl
 	depends = glibc
 	depends = polkit
-	source = linux-defender-privileged-helper-0.6.0-ad9cb701bfc736c8141c2c97290b3cc1f4c38192.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/ad9cb701bfc736c8141c2c97290b3cc1f4c38192.tar.gz
+	source = linux-defender-privileged-helper-0.7.0-ad9cb701bfc736c8141c2c97290b3cc1f4c38192.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/ad9cb701bfc736c8141c2c97290b3cc1f4c38192.tar.gz
 	sha256sums = 58b370cab09ac0d0e91254fcc8558fa381d6ee77692d70d4773e3289f66fab4c
 
 pkgname = linux-defender-privileged-helper

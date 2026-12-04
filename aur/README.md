@@ -2,7 +2,7 @@
 
 These are **source recipes** for Arch Linux and derivatives (including
 CachyOS). They are not yet submitted to the AUR; review and build them locally
-first. Linux Defender 0.6.0 is a development snapshot, so a successful build is
+first. Linux Defender 0.7.0 is a release candidate, so a successful build is
 not a release or a distribution-support claim.
 
 ```bash

@@ -2,7 +2,7 @@
 title: Configuration reference
 description: XDG data, settings, profiles, and the protected host ClamAV boundary.
 badge:
-  text: Development snapshot
+  text: Release candidate
   variant: caution
 ---
 

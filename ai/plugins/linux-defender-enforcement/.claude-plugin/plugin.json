@@ -1,7 +1,7 @@
 {
   "name": "linux-defender-enforcement",
   "displayName": "Linux Defender Enforcement",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Optional Claude Code package exposing the Linux Defender rules skill, app-capture command, and compliance reviewer agent. The always-on project hooks in .claude/settings.json remain the enforcement path; this plugin deliberately declares no hooks.",
   "author": {
     "name": "Kira (Linux-Defender)",

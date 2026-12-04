@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+### Release preparation
+
+- Raised the workspace, Tauri crate and bundle, desktop package, AppStream release, Flatpak release description, both AUR recipes, the AI MCP server and plugin, the visual harness, and all ten gettext catalogs to 0.7.0. The AUR source pin and checksum are advanced by a follow-up commit because they must reference the reviewed 0.7.0 tree.
+- Reworked the README, release notes, website installation/download/FAQ/getting-started/troubleshooting/development/signing/security pages, flathub notes, and source-consolidation status so they distinguish the published `v0.6.0` release from the prepared `v0.7.0` candidate instead of denying that a release exists.
+
 ### Statistics totals
 
 - Statistics now opens on All Time, matching Overview's all-time scan and file totals. Overview labels that scope explicitly, and the metric-layout guard prevents the default filters from drifting apart.

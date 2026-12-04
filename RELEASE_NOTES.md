@@ -1,34 +1,20 @@
-# Linux Defender 0.6.0 — release candidate
+# Linux Defender 0.7.0 — release candidate
 
-This branch builds on the upstream v0.6.0 Rust/Tauri/React source baseline, then adds Linux Defender work. This is a release candidate build that accompanies the signed v0.6.0 release packages.
+This branch builds on the reviewed ClamUI Rust/Tauri/React source baseline and packages the Linux Defender 0.7.0 release candidate. The latest published GitHub release remains `v0.6.0`; the signed `v0.7.0` assets are produced when the maintainer pushes the reviewed tag. Development builds and source checkouts are not signed release artifacts.
 
-Distribution note: release assets include DEB (app + helper), the signed RPM helper with its detached signature, the signed AppImage with its detached signature and zsync metadata, both Flatpak bundles (x86_64 and aarch64), and a `SHA256SUMS` manifest. The AppImage signature is verified against the exact final image; Flatpak bundles are checksum-verified but not GPG-signed. Snap is built and verified by CI as a preview artifact with no Snap Store publication, and AUR app/helper source recipes live in `aur/` without an AUR submission. Source recipes and per-format READMEs are in the repository.
+Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.0-x86_64.AppImage` and `linux-defender-x86_64.flatpak`. `linux-defender-aarch64.flatpak` is only for ARM64 machines and will not run on x86_64. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`. The AppImage needs host FUSE 2 (`libfuse2`); where FUSE is unavailable, run it as `APPIMAGE_EXTRACT_AND_RUN=1 ./Linux-Defender-0.7.0-x86_64.AppImage`.
 
-Download guide: on a normal x86_64 PC choose `Linux-Defender-0.6.0-x86_64.AppImage` and `linux-defender-x86_64.flatpak`. `linux-defender-aarch64.flatpak` is only for ARM64 machines and will not run on x86_64. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`. The AppImage needs host FUSE 2 (`libfuse2`); where FUSE is unavailable, run it as `APPIMAGE_EXTRACT_AND_RUN=1 ./Linux-Defender-0.6.0-x86_64.AppImage`.
+## Highlights
 
-## Included
+- Overview is the default dashboard, with all-time protection posture, engine and database state, quarantine count, and the documented Quick Actions. The post-`v0.6.0` scan and statistics views use bounded, consistent totals and readable trend labels.
+- The Guardian design system now covers every native and Flatpak surface with one safety-green accent, shared focus rings, themed number/select controls, a visible About action, and a restart flow that batches pending protected edits.
+- Scanning, quarantine, scheduling, database controls, system audit, and VirusTotal/urlscan checks remain one desktop app. Additions since `v0.6.0` include quarantine re-scanning, rkhunter alongside Lynis and chkrootkit, URLhaus provider support, and bounded updater/log behavior.
+- Security hardening covers the native and Flatpak privileged-helper boundaries, credential storage and redaction, quarantine and scheduler confinement, external-URL validation, log sanitization, and fail-closed release and dependency gates.
+- Every package format stays version-matched. Release assets are built and verified by CI; Snap and AUR source recipes remain CI-validated packaging paths rather than published store packages. Packaging stays synchronized across DEB, RPM helper, AppImage, Flatpak, Snap, and AUR. The release workflow attaches signed DEB, RPM, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` to a draft release for human review; Snap remains a CI preview and AUR remains a source recipe.
+- The website, installation and troubleshooting guides, AppStream metadata, gettext catalogs, AppImage zsync routing, and per-format documentation track the same 0.7.0 version and application identity.
 
-- Upstream v0.6.0 scan reliability and responsiveness improvements, including bounded history and quarantine views, complete large-scan findings, progress coalescing, long daemon-path handling, Flatpak host database detection, trusted helper checks, Wayland startup handling, and current dependency locks. Vietnamese (`vi`) is active in both desktop and CLI catalogs.
-- Upstream native build maintenance: Debian, RPM, and AppImage CI uses authenticated HTTPS Ubuntu Jammy mirrors and fails on repository update errors while retaining the Ubuntu 22.04 baseline, dependencies, and package signing.
-- Local ClamAV scans with the configured host database, selected local YARA rules for standalone scans, scan profiles and options, quarantine, history, scheduling, security audit, tray and file-manager integrations.
-- rkhunter joins Lynis and chkrootkit as a third opt-in deep system check, run in sequence from the Audit view with explicit administrator authorization.
-- Pre-React boot diagnostics show script/resource errors, unhandled rejections, and an eight-second stall with the host-aware debug log path; the blank-window inspector probe is read-only.
-- FUSE `--stream` scan routing for bounded large-file handling, and the URLhaus feed as a product-default source with its key redacted.
-- Size-conscious release profile (thin LTO, one codegen unit, optimized `opt-level`, panic abort, strip) shared by every package format.
-- Unified `scripts/update-all.sh` regeneration and `scripts/capture-all.sh` visual capture; UI guards lock quick-action order, boot diagnostics, website accessibility, and screenshot branding.
-- Explicit VirusTotal file, folder, and URL analysis with progress and confirmation, plus urlscan URL checks with visibility selection. VirusTotal and urlscan.io API keys can both be managed from Preferences. These services receive data only after the user confirms; their findings are reputation results, separate from a local ClamAV verdict.
-- A supported-database inventory and FreshClam status integration. The host package and service own the shared ClamAV definitions; Linux Defender does not yet install or maintain every third-party signature feed.
-- The canonical application identity is now `linux-defender` for the GUI and CLI, including `linux-defender-cli`, `linux-defender-scheduled-scan`, `/usr/bin/linux-defender-apply-preferences`, the event channel, keyring service, systemd units, logs, scheduler caches, and desktop integration. Pre-rename `clamui*` executables, units, cron entries, keyring entries, and `~/.config/clamui`/`~/.local/share/clamui` data are still read as compatibility aliases during upgrade.
-- The Linux Defender website and documentation source, rebranded for the Linux-Defender repository, with validated upstream website dependency updates.
-- The Guardian visual identity across the app, brand marks, and website: ink and paper surfaces with a single safety-green accent, documented in `docs/DESIGN.md`.
-- An Overview dashboard that opens on launch and stays reachable with `Ctrl+0`: protection posture, all-time totals, engine and definition checks, the quarantine count, and quick actions into the existing views.
-- The upstream updater inactivity fix, including a configurable timeout, UI, regression coverage, and updated docs/catalogs.
+## Release status
 
-## Before a public release
+`v0.6.0` is the latest published release. This candidate adds the post-release work on `main` and is ready for the maintainer's documented release decision; no `v0.7.0` tag was created by the automated preparation. Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR recipes are not submitted to the AUR. Host ClamAV and FreshClam remain required; no engine or signature database is bundled.
 
-- Finish ClamTk feature and data migration, especially legacy preferences, history, scheduled scans, quarantine records, and restore behavior. Reviewed issue/PR lists are not all fixed; keep the linked ledgers current. The Perl reference tree was retired after its parity capture, so the remaining behavior notes live in `docs/revival/`.
-- Keep the application ID `io.github.linuxdefender.linuxdefender` stable for desktop integration while validating the completed executable, desktop-file, and data-directory rename across upgrades.
-- Complete CachyOS desktop validation and signed package builds. The full Rust workspace suite passes locally with zero failures; two environment-gated tests (GTK clipboard under `xvfb-run`, signed-RPM bootstrap) remain ignored by design.
-- Finish licensing and attribution review, replace the inherited package maintainer contact with an owner-controlled address, and verify release signing/update feeds.
-
-Do not treat this snapshot as a guarantee of complete ClamTk parity, support for every distribution, or comprehensive malware protection. No file or URL was submitted to VirusTotal or urlscan during development checks.
+Verify every published artifact with the checked-in release key, fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and the release `SHA256SUMS` before installation. See the website's release-verification, installation, and troubleshooting pages for the exact per-format commands and current caveats.

@@ -11,7 +11,7 @@ Host ClamAV tools are reached through `flatpak-spawn --host`; no engine or
 signature database is bundled in the sandbox. Database detection reads the
 host's `DatabaseDirectory` read-only.
 
-No Flatpak is published to Flathub or another remote yet. See
+No Flatpak is listed on Flathub, but the `v0.6.0` GitHub release publishes x86_64/aarch64 bundles; the `v0.7.0` candidate follows the same signing flow. See
 [installation](/Linux-Defender/docs/installation/) for current status and the
 [development guide](/Linux-Defender/docs/contributing/development/) for local
 build prerequisites.

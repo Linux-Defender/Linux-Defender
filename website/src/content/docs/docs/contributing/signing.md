@@ -1,11 +1,11 @@
 ---
 title: Release verification
-description: Current Linux Defender release status and the verification rules for future packages.
+description: Current Linux Defender release status and the verification rules for signed packages.
 ---
 
 ## Linux Defender artifacts
 
-The repository has a pushed `v0.6.0` tag, but no published Linux Defender release. Its tagged workflow did not complete AppImage signing, so there are no verified release packages or release checksums to install. Do not treat the tag or development builds as a signed release.
+The previous tagged release is the latest published GitHub release. It provides signed Debian app and helper packages, the signed RPM helper, a signed AppImage with detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS`. `v0.7.0` is the current release candidate on `main`; no `v0.7.0` tag or release exists yet. Do not treat a tag, a development build, or a source checkout as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -45,9 +45,9 @@ auto-merges upstream content.
 
 ## When the release workflow runs
 
-The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, a signed AppImage, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The detached AppImage signature is verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
+The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, a signed AppImage, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The detached AppImage signature is verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
 
-Starting a release remains a human decision. The `v0.6.0` tag is already on GitHub, but no release was published from it because signing did not finish successfully. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
+Starting a release remains a human decision. The previous tag is published; the `v0.7.0` candidate becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
 ## Quick check: build provenance
 
@@ -62,6 +62,8 @@ The same command works for `.rpm` assets. Attestation confirms the artifact was 
 
 ## Verify published release assets by format
 
+Before installing, fetch `SHA256SUMS`, verify it with the checked-in public key, and confirm the exact asset name. Then verify the artifact itself:
+
 - **DEB app + helper**: verify both detached signatures with the checked-in public key and install only a matching version/architecture pair; `dpkg-sig --verify` on each `.deb`.
 - **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
 - **AppImage**: verify the detached `.sha256_sig`/`.sig_key` pair with `objcopy`/`bwrap` tooling before executing; do not run an unverified AppImage.
@@ -73,4 +75,4 @@ Never bypass a failed check with `--nogpgcheck` or an equivalent flag.
 
 ## Future packages
 
-Before Linux Defender publishes binaries, each release format needs a documented provenance and verification process. The release must provide trusted signing-key fingerprints, detached signatures or signed repository metadata, checksums, architecture-specific asset names, and a clear verification command. A checksum downloaded from the same untrusted location as a package does not authenticate it. Never bypass a failed or missing signature check.
+Before adding a new package format or update channel, document its provenance and verification process: trusted signing-key fingerprints, detached signatures or signed repository metadata, checksums, architecture-specific asset names, and a clear verification command. A checksum downloaded from the same untrusted location as a package does not authenticate it. Never bypass a failed or missing signature check.

@@ -117,6 +117,16 @@
     </keywords>
 
     <releases>
+        <release version="0.7.0" date="2026-12-04">
+            <description>
+                <p>Linux Defender 0.7.0 is a release candidate prepared for signed packaging across all six supported formats.</p>
+                <ul>
+                    <li>Adds the Overview dashboard, the Guardian design system, bounded statistics totals, and readable scan-trend labels.</li>
+                    <li>Adds quarantine re-scanning, rkhunter system scans, URLhaus signature support, and hardened privileged-helper, credential, scheduler, and external-URL handling.</li>
+                    <li>Keeps host ClamAV and FreshClam outside every package; release workflows publish signed DEB, RPM helper, and AppImage artifacts plus x86_64/aarch64 Flatpak bundles, SBOM, and checksums.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.6.0" date="2026-11-11">
             <description>
                 <p>Linux Defender 0.6.0 is a development snapshot. Signed Linux Defender release packages are not available yet.</p>

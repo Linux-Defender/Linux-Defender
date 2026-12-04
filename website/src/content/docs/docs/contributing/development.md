@@ -5,7 +5,7 @@ description: Build and validate the Linux Defender Rust core, Tauri desktop, pac
 
 ## Prerequisites
 
-Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.6.0 is a development snapshot built on the upstream v0.6.0 source baseline. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. Linux Defender packages are not yet published.
+Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.7.0 is a release candidate built on the reviewed ClamUI Rust/Tauri/React source baseline; the previous tagged release is published. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. No `v0.7.0` package is published yet; the release workflow produces all six formats when the maintainer pushes the reviewed tag.
 
 ### Debian or Ubuntu
 
@@ -150,7 +150,7 @@ sudo linux-defender install-privileged-helper
 linux-defender-scheduled-scan --dry-run
 ```
 
-`install-privileged-helper` is the inherited manual native/source-host path. Its real installation requires root and stages a compiled helper with its polkit policy; retain it only for **mutable** source hosts. Linux Defender has not published signed helper packages, so its release-driven helper installer is not ready for use. Fedora Atomic contributors must use verified RPM layering and reboot for manual repair, never this source installer against immutable `/usr`. The Flatpak rejects this host command, so do not use `sudo flatpak`.
+`install-privileged-helper` is the inherited manual native/source-host path. Its real installation requires root and stages a compiled helper with its polkit policy; retain it only for **mutable** source hosts. The published previous-release helper package is signed, and the `v0.7.0` helper follows the same release workflow. Never pair a helper with a GUI from a different version. Fedora Atomic contributors must use verified RPM layering and reboot for manual repair, never this source installer against immutable `/usr`. The Flatpak rejects this host command, so do not use `sudo flatpak`.
 
 For source-host development, build only the headless binaries, then use the non-privileged staging mode in a directory you own:
 
@@ -352,7 +352,7 @@ flatpak-builder --user --arch="$(flatpak --default-arch)" \
   flathub/io.github.linuxdefender.linuxdefender.release.yml
 ```
 
-This local build neither installs nor replaces a Flatpak, and it proves only the host architecture. The manifest retains legacy compatibility identifiers and is not ready to publish as a Linux Defender Flatpak. Complete an application-ID and data migration first, then validate `x86_64` and `aarch64`, obtain Flathub review, and publish only after signed release assets and migration behavior are ready. Linux Defender has no published Flathub package or signed release bundles yet.
+This local build neither installs nor replaces a Flatpak, and it proves only the host architecture. The manifest retains legacy compatibility identifiers. The previous tagged release publishes x86_64/aarch64 bundles, and the `v0.7.0` candidate follows the same signing flow; no Flathub listing is published. Validate `x86_64` and `aarch64`, obtain Flathub review, and keep the application-ID/data migration behavior under continuity tests before publishing a Flathub listing.
 
 Before publishing, inspect package payloads for the right architecture, native command names, helper/policy paths, and absence of a Python application runtime. Build compatibility still requires proof from the baseline environment and target package/OS; do not infer it from this development guide.
 
