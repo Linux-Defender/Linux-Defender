@@ -13,7 +13,7 @@ permissions:
 # A newer push to the same pull request cancels the older run. Runs on main
 # and manual runs are never cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: reuse-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # No path filter: any new file can bring its own SPDX tags, and the lint takes

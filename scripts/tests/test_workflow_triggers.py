@@ -60,6 +60,25 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("release-triggered Pages deploy returns", result.stderr)
         self.assertIn("release", result.stderr)
 
+    def test_reusable_workflow_concurrency_cannot_use_caller_name(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn(
+            "group: build-deb-${{ github.event.pull_request.number || github.run_id }}",
+            text,
+        )
+        path.write_text(
+            text.replace(
+                "group: build-deb-${{",
+                "group: ${{ github.workflow }}-$",
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("workflow_call concurrency group uses github.workflow", result.stderr)
+
     def test_self_repository_syntax_is_required(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/build-all.yml"

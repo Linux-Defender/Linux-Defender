@@ -18,7 +18,7 @@ permissions:
 # A newer push to the same PR cancels stale checks. Editor runs and reusable
 # calls keep unique runs and are never cancelled.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  group: build-sbom-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

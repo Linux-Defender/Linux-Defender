@@ -73,6 +73,18 @@ def main() -> int:
                     f"{path.name}: PR trigger without PR-scoped concurrency; "
                     "a newer push must cancel stale runs"
                 )
+        # A reusable workflow shares the caller's github.workflow value, so a
+        # `github.workflow`-prefixed concurrency group makes every called job
+        # in an aggregate run collide; only one caller can run, and the rest
+        # are cancelled. Each reusable workflow needs a static own prefix.
+        if "workflow_call" in triggers:
+            concurrency = data.get("concurrency")
+            group = str((concurrency or {}).get("group", "")) if isinstance(concurrency, dict) else ""
+            if "github.workflow" in group:
+                failures.append(
+                    f"{path.name}: workflow_call concurrency group uses github.workflow, "
+                    "which resolves to the caller and cancels sibling calls; use a static workflow prefix"
+                )
         # GitHub's dedicated self-repository syntax is `$/...`; zizmor
         # (and the Workflow Audit gate) rejects the older `./...` form for
         # same-repository reusable workflows. Both resolve to this checkout,
