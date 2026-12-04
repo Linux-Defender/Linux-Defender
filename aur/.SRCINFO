@@ -30,7 +30,7 @@ pkgbase = linux-defender
 	optdepends = nemo: Nemo context actions
 	optdepends = nautilus: Nautilus scripts
 	optdepends = dolphin: KDE service menus
-	source = linux-defender-0.7.0-dc27f4c08d422cb82d9d31c13e131befdcad6033.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/dc27f4c08d422cb82d9d31c13e131befdcad6033.tar.gz
-	sha256sums = aa48cab8a264886d381b11d8fc54e3733d2717a014db360ac57a41aa3c14bd4a
+	source = linux-defender-0.7.0-677c3ff483b69a65c6853e391abe3b48d5dee028.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/677c3ff483b69a65c6853e391abe3b48d5dee028.tar.gz
+	sha256sums = 3ac7eafedc1948ce39a4fe838c873331385730418848d5e52429cd11d8471057
 
 pkgname = linux-defender

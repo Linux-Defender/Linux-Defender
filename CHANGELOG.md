@@ -6,7 +6,7 @@
 
 ### Release preparation
 
-- Raised the workspace, Tauri crate and bundle, desktop package, AppStream release, Flatpak release description, both AUR recipes, the AI MCP server and plugin, the visual harness, and all ten gettext catalogs to 0.7.0. The AUR source pin and checksum are advanced by a follow-up commit because they must reference the reviewed 0.7.0 tree.
+- Raised the workspace, Tauri crate and bundle, desktop package, AppStream release, Flatpak release description, both AUR recipes, the AI MCP server and plugin, the visual harness, and all ten gettext catalogs to 0.7.0. The AUR source pin and checksum are advanced to the final reviewed 0.7.0 tree by a follow-up commit.
 - Reworked the README, release notes, website installation/download/FAQ/getting-started/troubleshooting/development/signing/security pages, flathub notes, and source-consolidation status so they distinguish the published `v0.6.0` release from the prepared `v0.7.0` candidate instead of denying that a release exists.
 - Refreshed all thirteen 900x700 UI captures from the 0.7.0 harness as the `2026-12d` set and completed the two-commit AppStream/manifest pin transition, so the website and metadata show the reviewed current screenshots and the branding guard verifies every pinned blob.
 - Corrected the historical 0.6.0 AppStream entry, which still described the published release as a development snapshot with no signed packages, and extended the stale-claim guard to AppStream metadata.
