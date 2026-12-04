@@ -33,6 +33,7 @@ class AiEnforcementWiringTests(unittest.TestCase):
 
     def test_tool_symlinks_resolve_into_the_hub(self) -> None:
         links = {
+            ".mcp.json": "ai/mcp/linux-defender-assist/mcp.json",
             ".claude/commands": "ai/commands",
             ".claude/skills": "ai/skills",
             ".claude/settings.json": "ai/claude/settings.json",
@@ -107,6 +108,28 @@ class AiEnforcementWiringTests(unittest.TestCase):
             )
             self.assertNotEqual(result.returncode, 0)
             self.assertIn(".deepseek/rules/linux-defender.md", result.stderr)
+        finally:
+            target.symlink_to(original_link)
+
+    def test_mcp_client_config_points_at_the_hub_server(self) -> None:
+        config = json.loads(read("ai/mcp/linux-defender-assist/mcp.json"))
+        server = config["mcpServers"]["linux-defender-assist"]
+        self.assertEqual(server["command"], "bun")
+        self.assertIn("ai/mcp/linux-defender-assist/src/index.ts", server["args"])
+        self.assertEqual((ROOT / ".mcp.json").resolve(),
+                         (ROOT / "ai/mcp/linux-defender-assist/mcp.json").resolve())
+
+    def test_regenerator_detects_missing_mcp_link(self) -> None:
+        target = ROOT / ".mcp.json"
+        original_link = target.readlink()
+        target.unlink()
+        try:
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/sync-ai-adapters.py"), "--check"],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(".mcp.json", result.stderr)
         finally:
             target.symlink_to(original_link)
 

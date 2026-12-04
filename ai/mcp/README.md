@@ -5,7 +5,9 @@ read-only or proposal-only tools for the checks a human usually performs. It is
 **not** part of the application runtime and adds no dependency to the shipped
 desktop app.
 
-Claude Code and DeepAI Code can start it on demand; any MCP client can run:
+Claude Code and DeepAI Code can start it on demand; the tracked root
+`.mcp.json` is a symlink to this directory's `mcp.json`, which registers the
+server at project scope. Any MCP client can run:
 
 ```bash
 bun run ai/mcp/linux-defender-assist/src/index.ts

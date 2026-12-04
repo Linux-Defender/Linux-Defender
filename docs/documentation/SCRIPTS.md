@@ -13,7 +13,7 @@ application runtime dependencies.
 - `scripts/merge-catalogs.py` — regenerate POT and merge all active gettext catalogs.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
-- `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the Claude Code/DeepAI Code tool symlinks from the `ai/` hub (`--check` fails closed on drift).
+- `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the tool symlinks (`.claude/*`, `.deepseek/*`, `.mcp.json`) from the `ai/` hub (`--check` fails closed on drift).
 - `scripts/axe-support.mjs` — shared axe-core static server and exemption helpers for the website and desktop accessibility checks.
 - `website/scripts/axe.mjs` — axe-core WCAG 2.2 A/AA run over the built Starlight site in light and dark themes.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.

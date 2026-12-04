@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "linux-defender-assist": {
+      "command": "bun",
+      "args": ["run", "ai/mcp/linux-defender-assist/src/index.ts"]
+    }
+  }
+}

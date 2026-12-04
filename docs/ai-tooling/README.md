@@ -28,6 +28,9 @@ drifts or when a retired per-assistant adapter tree reappears.
   `.claude/settings.json` is a symlink to it.
 - `ai/deepseek/` — canonical DeepAI Code pointer files;
   `.deepseek/AGENTS.md` and `.deepseek/rules/linux-defender.md` are symlinks to it.
+- `ai/mcp/linux-defender-assist/mcp.json` — canonical MCP client config;
+  the root `.mcp.json` is a symlink to it so MCP clients start the local
+  read-only/proposal server.
 
 ## Adapters
 

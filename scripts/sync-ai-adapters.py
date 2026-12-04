@@ -26,6 +26,7 @@ TOOL_ADAPTERS = {
 
 # Tool discovery path -> canonical file inside ai/.
 ADAPTER_LINKS = {
+    ".mcp.json": "ai/mcp/linux-defender-assist/mcp.json",
     ".claude/settings.json": "ai/claude/settings.json",
     ".deepseek/AGENTS.md": "ai/deepseek/AGENTS.md",
     ".deepseek/rules/linux-defender.md": "ai/deepseek/rules/linux-defender.md",
@@ -78,7 +79,8 @@ def build():
     files["ai/adapters.json"] = json.dumps({
         "canonical": ["AGENTS.md", "CLAUDE.md", "ai/AI-ENFORCEMENT.md", "ai/CONTEXT.md",
                       "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
-                      "ai/deepseek/rules/linux-defender.md", "ai/mcp/linux-defender-assist"],
+                      "ai/deepseek/rules/linux-defender.md",
+                      "ai/mcp/linux-defender-assist", "ai/mcp/linux-defender-assist/mcp.json"],
         "skills": "ai/skills",
         "commands": "ai/commands",
         "plugins": "ai/plugins/linux-defender-enforcement",

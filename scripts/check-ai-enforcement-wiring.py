@@ -31,7 +31,8 @@ def main() -> int:
     for canonical in ("AGENTS.md", "CLAUDE.md", RULES_REL, "ai/CONTEXT.md",
                       "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
                       "ai/deepseek/rules/linux-defender.md",
-                      "ai/mcp/linux-defender-assist/src/index.ts"):
+                      "ai/mcp/linux-defender-assist/src/index.ts",
+                      "ai/mcp/linux-defender-assist/mcp.json"):
         if not (ROOT / canonical).exists():
             failures.append(f"canonical AI file is missing: {canonical}")
     if (ROOT / "mcp").exists():
@@ -58,6 +59,7 @@ def main() -> int:
             failures.append(f"retired per-assistant adapter still exists: {stale}")
 
     links = {
+        ".mcp.json": ROOT / "ai/mcp/linux-defender-assist/mcp.json",
         ".claude/commands": ROOT / "ai/commands",
         ".claude/skills": ROOT / "ai/skills",
         ".claude/settings.json": ROOT / "ai/claude/settings.json",
@@ -74,6 +76,17 @@ def main() -> int:
         elif not link.resolve().samefile(target):
             failures.append(f"{rel} does not resolve to {target.relative_to(ROOT)}")
 
+    try:
+        mcp_config = json.loads(read("ai/mcp/linux-defender-assist/mcp.json"))
+    except json.JSONDecodeError as exc:
+        failures.append(f"ai/mcp/linux-defender-assist/mcp.json is invalid: {exc}")
+        mcp_config = {}
+    mcp_server = mcp_config.get("mcpServers", {}).get("linux-defender-assist", {})
+    if mcp_server.get("command") != "bun":
+        failures.append("mcp.json must start linux-defender-assist with bun")
+    if "ai/mcp/linux-defender-assist/src/index.ts" not in mcp_server.get("args", []):
+        failures.append("mcp.json must point at ai/mcp/linux-defender-assist/src/index.ts")
+
     skill_names = sorted(
         entry.name for entry in (ROOT / "ai/skills").iterdir()
         if entry.is_dir() and (entry / "SKILL.md").exists()
@@ -87,7 +100,8 @@ def main() -> int:
     for rel in ("ai/skills", "ai/commands", "ai/plugins/linux-defender-enforcement",
                 "ai/enforcement/index.ts", RULES_REL, "ai/CONTEXT.md",
                 "ai/claude/settings.json", "ai/deepseek/AGENTS.md",
-                "ai/deepseek/rules/linux-defender.md", "ai/mcp"):
+                "ai/deepseek/rules/linux-defender.md", "ai/mcp",
+                "ai/mcp/linux-defender-assist/mcp.json"):
         if rel not in hub_readme:
             failures.append(f"ai/README.md does not map {rel}")
 
@@ -194,7 +208,8 @@ def main() -> int:
     agents_doc = read("AGENTS.md")
     for needle in ("tool-agnostic", "Universal baseline", RULES_REL,
                    "ai/README.md", ".deepseek/AGENTS.md",
-                   "scripts/sync-ai-adapters.py", "Claude Code", "DeepAI Code"):
+                   "scripts/sync-ai-adapters.py", ".mcp.json",
+                   "Claude Code", "DeepAI Code"):
         if needle not in agents_doc:
             failures.append(f"AGENTS.md does not document {needle}")
     for guide in ("CLAUDE.md", "docs/ai-tooling/README.md",

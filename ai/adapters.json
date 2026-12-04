@@ -11,7 +11,8 @@
     "ai/claude/settings.json",
     "ai/deepseek/AGENTS.md",
     "ai/deepseek/rules/linux-defender.md",
-    "ai/mcp/linux-defender-assist"
+    "ai/mcp/linux-defender-assist",
+    "ai/mcp/linux-defender-assist/mcp.json"
   ],
   "commands": "ai/commands",
   "enforcement": "ai/enforcement/index.ts",

@@ -179,7 +179,7 @@ checks for every contributor and model; CI repeats them for every push/PR.
 instructions. Retired per-assistant adapter trees are rejected by the wiring
 checker.
 
-A local MCP server in `ai/mcp/linux-defender-assist/` exposes read-only/proposal tools for translation review, desktop capture, tray/helper probing, and online-service preflight; it never invokes `pkexec`, writes catalogs, or submits data externally.
+A local MCP server in `ai/mcp/linux-defender-assist/` exposes read-only/proposal tools for translation review, desktop capture, tray/helper probing, and online-service preflight; the tracked root `.mcp.json` symlink registers it for project scope with `bun run ai/mcp/linux-defender-assist/src/index.ts`. It never invokes `pkexec`, writes catalogs, or submits data externally.
 
 Tool-independent checks also run automatically: `Upstream Freshness` (`scripts/check-upstream-freshness.py`) opens a review issue when an imported skill drifts; `scripts/check-packaging-consistency.py` verifies all six formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) in every commit; `Packaging Sync` (`packaging-sync.yml`) checks the same plus reviewed packaging references in `packaging-lock.json` weekly; dependency auto-refresh is handled by `dependabot-refresh.yml`; `scripts/check-build-wiring.py` verifies the documented `bun run --cwd desktop tauri dev` path end to end (Vite port 1420, frontend dist, frozen lockfile, patched vendored glib); and `cargo machete` catches unused Rust dependencies. None of these depend on which assistant you use.
 
