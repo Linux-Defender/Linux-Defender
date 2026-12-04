@@ -29,6 +29,9 @@ python3 scripts/tests/test_url_list_layout.py >/dev/null || fail "URL list layou
 python3 scripts/tests/test_metric_grid_layout.py >/dev/null || fail "metric grid layout checker tests"
 python3 scripts/check-ipc-operations.py || fail "frontend calls an IPC action the core cannot serve"
 
+step "Single-branch push guard"
+python3 scripts/tests/test_check_push_ref.py >/dev/null || fail "single-branch push guard tests"
+
 step "Repo-wide consistency (versions, app id, workflow/script inventory)"
 python3 scripts/check-repo-consistency.py || fail "repo-wide consistency"
 python3 scripts/check-repo-state.py || fail "release-safe repo state"

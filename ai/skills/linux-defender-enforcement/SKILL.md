@@ -19,7 +19,7 @@ When invoked:
    skill. For native integrations load `linux-defender-integrations`; for
    gettext load `linux-defender-gettext`.
 
-`scripts/check-ai-enforcement-wiring.py` verifies that every adapter (Claude Code hooks, Aider config, this skill, and
+`scripts/check-ai-enforcement-wiring.py` verifies that every adapter (Claude Code hooks, DeepAI Code pointers, this skill, and
 the contributor guides) still reads the canonical file and that no rules are duplicated.
 
 ## Activation phrase

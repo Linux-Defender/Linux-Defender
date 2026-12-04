@@ -13,16 +13,18 @@ application runtime dependencies.
 - `scripts/merge-catalogs.py` — regenerate POT and merge all active gettext catalogs.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
-- `scripts/sync-ai-adapters.py` — regenerate every optional assistant adapter (DeepAI Code, Codex, Cursor, Continue, Zed, Windsurf, Gemini CLI, GitHub Copilot, Junie, Kiro) from one pointer template; `--check` fails closed on drift.
+- `scripts/sync-ai-adapters.py` — regenerate the DeepAI Code pointer files and `ai/adapters.json` from the `ai/` hub (`--check` fails closed on drift).
 - `scripts/axe-support.mjs` — shared axe-core static server and exemption helpers for the website and desktop accessibility checks.
 - `website/scripts/axe.mjs` — axe-core WCAG 2.2 A/AA run over the built Starlight site in light and dark themes.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.
 - `scripts/tests/test_ai_enforcement_wiring.py` — negative tests proving the adapter generator fails closed on drift and missing adapters.
+- `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 
 ## Static checks
 
 - `scripts/check-ai-enforcement-wiring.py` — AI adapters read the canonical rules.
+- `scripts/check-push-ref.py` — pre-push guard: only `main` may be pushed; stray-branch deletion is allowed; tags and main deletion are refused.
 - `scripts/check-website-a11y.py` — fail-closed guard for the Starlight search label and light-header contrast, plus the axe-core suites, Lighthouse budgets, both themes, and the desktop harness.
 - `desktop/a11y/axe.mjs` — axe-core WCAG 2.2 A/AA over the real desktop frontend with a mocked native bridge, in light and dark themes.
 - `desktop/a11y/mock-ipc.ts` — fixed answers for every desktop native operation used by the UI harness.

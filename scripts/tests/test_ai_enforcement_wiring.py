@@ -62,6 +62,19 @@ class AiEnforcementWiringTests(unittest.TestCase):
         self.assertIn("ai/AI-ENFORCEMENT.md", plugin_skill)
         self.assertIn("pointer, not a copy", plugin_skill)
 
+    def test_live_ai_docs_do_not_advertise_retired_assistants(self) -> None:
+        for guide in ("README.md", "ai/CONTEXT.md", "ai/README.md",
+                      "docs/ai-tooling/CONTEXT.md", "docs/documentation/SCRIPTS.md",
+                      "docs/clamui-fork/STATUS.md",
+                      "website/src/content/docs/docs/contributing/development.md",
+                      "ai/skills/linux-defender-enforcement/SKILL.md",
+                      "ai/skills/linux-defender-parity/SKILL.md",
+                      "ai/plugins/linux-defender-enforcement/skills/linux-defender-enforcement/SKILL.md"):
+            text = read(guide)
+            for retired in ("OpenCode", "Aider", "Cursor", "Continue", "Windsurf",
+                            "Gemini CLI", "GitHub Copilot", "Junie", "Kiro", "Zed"):
+                self.assertNotIn(retired, text, f"{guide} advertises {retired}")
+
     def test_regenerator_detects_pointer_drift(self) -> None:
         target = ROOT / ".deepseek/AGENTS.md"
         original = target.read_text(encoding="utf-8")

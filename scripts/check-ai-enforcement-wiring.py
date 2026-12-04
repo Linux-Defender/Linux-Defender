@@ -197,6 +197,20 @@ def main() -> int:
                         "Gemini CLI", "GitHub Copilot", "Junie", "Kiro", "Zed"):
             if retired in text:
                 failures.append(f"{guide} still advertises the retired assistant {retired}")
+    for guide in (
+        "README.md", "ai/CONTEXT.md", "ai/README.md",
+        "docs/ai-tooling/CONTEXT.md", "docs/documentation/SCRIPTS.md",
+        "docs/clamui-fork/STATUS.md",
+        "website/src/content/docs/docs/contributing/development.md",
+        "ai/skills/linux-defender-enforcement/SKILL.md",
+        "ai/skills/linux-defender-parity/SKILL.md",
+        "ai/plugins/linux-defender-enforcement/skills/linux-defender-enforcement/SKILL.md",
+    ):
+        text = read(guide)
+        for retired in ("OpenCode", "Aider", "Cursor", "Continue", "Windsurf",
+                        "Gemini CLI", "GitHub Copilot", "Junie", "Kiro", "Zed"):
+            if retired in text:
+                failures.append(f"{guide} still advertises the retired assistant {retired}")
 
     if RULES_REL not in read("ai/README.md"):
         failures.append("ai/README.md does not point at the canonical rules")
