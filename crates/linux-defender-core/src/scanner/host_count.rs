@@ -1,11 +1,11 @@
-#![allow(dead_code)]
-//! Host-side, bounded estimates for Flatpak clamscan targets.
+//! Host-side, bounded target inspection for Flatpak scans.
 
+use std::ffi::OsString;
 use std::io::{self, Read};
 use std::os::fd::AsRawFd;
-use std::os::unix::ffi::OsStrExt;
+use std::os::unix::ffi::{OsStrExt, OsStringExt};
 use std::os::unix::process::CommandExt;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -14,8 +14,36 @@ use super::{directory_regex, glob_regex, terminate_group, Exclusions};
 use crate::common::watched_host_command;
 use crate::AppResult;
 
-const COUNT_TIMEOUT: Duration = Duration::from_secs(30);
+const TARGET_TIMEOUT: Duration = Duration::from_secs(120);
+const COLLECT_TIMEOUT: Duration = Duration::from_secs(30 * 60);
 const POLL_INTERVAL: Duration = Duration::from_millis(25);
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum EntryKind {
+    Missing,
+    File,
+    Directory,
+    Other,
+}
+
+/// Inspects the target on the host. The Flatpak sandbox cannot see most host
+/// paths, so a local `Path::exists` check would reject valid scan targets.
+pub(crate) fn probe(path: &Path, cancelled: &AtomicBool) -> AppResult<EntryKind> {
+    let path = host_path(path)?;
+    let mut command = find_command(&path)?;
+    command.args(["-maxdepth", "0", "-printf", "%y"]);
+    let mut output = Vec::new();
+    run_stream(&mut command, cancelled, TARGET_TIMEOUT, &mut |bytes| {
+        output.extend_from_slice(bytes);
+        Ok(())
+    })?;
+    Ok(match output.as_slice() {
+        b"" => EntryKind::Missing,
+        b"f" => EntryKind::File,
+        b"d" => EntryKind::Directory,
+        _ => EntryKind::Other,
+    })
+}
 
 /// Counts regular host files without collecting their names. This is only an
 /// estimate: the filesystem and ClamAV's engine limits can change the result.
@@ -25,23 +53,82 @@ pub(super) fn count(
     exclusions: &Exclusions,
     cancelled: &AtomicBool,
 ) -> AppResult<u64> {
-    if cancelled.load(Ordering::Acquire) {
-        return Err("Host file count cancelled".into());
+    let path = host_path(path)?;
+    let mut command = find_command(&path)?;
+    command.args(find_expression(recursive, exclusions, "1"));
+    run_count(&mut command, cancelled, TARGET_TIMEOUT)
+}
+
+#[derive(Default)]
+pub(super) struct CollectedPaths {
+    pub file_paths: Vec<PathBuf>,
+    /// Files on FUSE mounts. clamd cannot inspect these through a passed
+    /// descriptor, so the caller scans them in a separate stream phase.
+    pub stream_paths: Vec<PathBuf>,
+}
+
+/// Enumerates regular host files for clamd, which must receive paths it can
+/// open from the host rather than sandbox-local paths.
+pub(super) fn collect(
+    path: &Path,
+    recursive: bool,
+    exclusions: &Exclusions,
+    cancelled: &AtomicBool,
+) -> AppResult<CollectedPaths> {
+    let path = host_path(path)?;
+    let mut command = find_command(&path)?;
+    command.args(find_expression(recursive, exclusions, "%F\\0%p\\0"));
+    let mut pending = Vec::new();
+    let mut collected = CollectedPaths::default();
+    let mut records = Vec::with_capacity(2);
+    run_stream(&mut command, cancelled, COLLECT_TIMEOUT, &mut |bytes| {
+        pending.extend_from_slice(bytes);
+        while let Some(index) = pending.iter().position(|byte| *byte == 0) {
+            let record: Vec<u8> = pending.drain(..=index).collect();
+            let value = &record[..record.len() - 1];
+            if !value.is_empty() {
+                records.push(OsString::from_vec(value.to_vec()));
+            }
+            if records.len() == 2 {
+                let fstype = records[0].clone();
+                let path = PathBuf::from(records.pop().unwrap_or_default());
+                records.clear();
+                if fstype.as_bytes().starts_with(b"fuse") {
+                    collected.stream_paths.push(path);
+                } else {
+                    collected.file_paths.push(path);
+                }
+            }
+        }
+        Ok(())
+    })?;
+    if !pending.is_empty() || !records.is_empty() {
+        return Err("Malformed host target list output".into());
     }
+    Ok(collected)
+}
+
+pub(crate) fn host_path(path: &Path) -> AppResult<PathBuf> {
+    if path.is_absolute() {
+        return Ok(path.to_path_buf());
+    }
+    std::env::current_dir()
+        .map(|cwd| cwd.join(path))
+        .map_err(|error| format!("Unable to resolve the host working directory: {error}"))
+}
+
+fn find_command(path: &Path) -> AppResult<Command> {
     // GNU find treats a starting point beginning with '-' as an expression.
     // Do not rewrite it: doing so would change the paths used by exclusions.
     if path.as_os_str().as_bytes().first() == Some(&b'-') {
-        return Err("Host file count needs an unambiguous starting path".into());
+        return Err("Host target inspection needs an unambiguous starting path".into());
     }
-
     let mut command = watched_host_command("find", &["-H".into()]);
-    command
-        .arg(path)
-        .args(find_expression(recursive, exclusions));
-    run_count(&mut command, cancelled, COUNT_TIMEOUT)
+    command.arg(path);
+    Ok(command)
 }
 
-fn find_expression(recursive: bool, exclusions: &Exclusions) -> Vec<String> {
+fn find_expression(recursive: bool, exclusions: &Exclusions, format: &str) -> Vec<String> {
     let mut args = vec![
         "-regextype".into(),
         "posix-extended".into(),
@@ -66,11 +153,20 @@ fn find_expression(recursive: bool, exclusions: &Exclusions) -> Vec<String> {
         args.extend([
             "!".into(),
             "-regex".into(),
-            format!(".*({}).*", glob_regex(pattern)),
+            format!(".*({}).*", file_pattern_regex(pattern)),
         ]);
     }
-    args.extend(["-printf".into(), "1".into(), ")".into()]);
+    args.extend(["-printf".into(), format.into(), ")".into()]);
     args
+}
+
+fn file_pattern_regex(pattern: &str) -> String {
+    if pattern.contains('/') || pattern.contains('\\') {
+        glob_regex(pattern)
+    } else {
+        // Match a basename at any depth, mirroring is_excluded's name check.
+        format!("(^|.*/){}", glob_regex(pattern).trim_start_matches('^'))
+    }
 }
 
 fn add_markers(total: &mut u64, bytes: &[u8]) -> AppResult<()> {
@@ -84,6 +180,22 @@ fn add_markers(total: &mut u64, bytes: &[u8]) -> AppResult<()> {
 }
 
 fn run_count(command: &mut Command, cancelled: &AtomicBool, timeout: Duration) -> AppResult<u64> {
+    let mut total = 0_u64;
+    run_stream(command, cancelled, timeout, &mut |bytes| {
+        add_markers(&mut total, bytes)
+    })?;
+    Ok(total)
+}
+
+fn run_stream(
+    command: &mut Command,
+    cancelled: &AtomicBool,
+    timeout: Duration,
+    consume: &mut dyn FnMut(&[u8]) -> AppResult<()>,
+) -> AppResult<()> {
+    if cancelled.load(Ordering::Acquire) {
+        return Err("Host target inspection cancelled".into());
+    }
     command
         .process_group(0)
         .stdin(Stdio::null())
@@ -91,46 +203,45 @@ fn run_count(command: &mut Command, cancelled: &AtomicBool, timeout: Duration) -
         .stderr(Stdio::null());
     let mut child = command
         .spawn()
-        .map_err(|error| format!("Unable to start host file count: {error}"))?;
+        .map_err(|error| format!("Unable to start host target inspection: {error}"))?;
     let result = (|| {
         let mut stdout = child
             .stdout
             .take()
-            .ok_or_else(|| "Unable to capture host file count".to_owned())?;
+            .ok_or_else(|| "Unable to capture host target inspection".to_owned())?;
         let fd = stdout.as_raw_fd();
         // Nonblocking reads keep cancellation and the deadline effective even
         // when find or a descendant keeps the pipe open without writing.
         let flags = unsafe { libc::fcntl(fd, libc::F_GETFL) };
         if flags < 0 || unsafe { libc::fcntl(fd, libc::F_SETFL, flags | libc::O_NONBLOCK) } < 0 {
             return Err(format!(
-                "Unable to read host file count: {}",
+                "Unable to read host target inspection: {}",
                 io::Error::last_os_error()
             ));
         }
         let started = Instant::now();
         let mut status = None;
         let mut closed = false;
-        let mut total = 0_u64;
         let mut buffer = [0_u8; 8192];
         loop {
             if cancelled.load(Ordering::Acquire) {
-                return Err("Host file count cancelled".into());
+                return Err("Host target inspection cancelled".into());
             }
             if started.elapsed() >= timeout {
-                return Err("Host file count timed out".into());
+                return Err("Host target inspection timed out".into());
             }
             if status.is_none() {
-                status = child
-                    .try_wait()
-                    .map_err(|error| format!("Unable to wait for host file count: {error}"))?;
+                status = child.try_wait().map_err(|error| {
+                    format!("Unable to wait for host target inspection: {error}")
+                })?;
             }
             if let Some(exit) = status {
-                // GNU find can report inaccessible paths while still counting other files.
+                // GNU find can report inaccessible paths while still listing other files.
                 if !matches!(exit.code(), Some(0 | 1)) {
-                    return Err(format!("Host file count failed: {exit}"));
+                    return Err(format!("Host target inspection failed: {exit}"));
                 }
                 if closed {
-                    return Ok(total);
+                    return Ok(());
                 }
             }
             let mut pollfd = libc::pollfd {
@@ -145,20 +256,22 @@ fn run_count(command: &mut Command, cancelled: &AtomicBool, timeout: Duration) -
                 if error.kind() == io::ErrorKind::Interrupted {
                     continue;
                 }
-                return Err(format!("Unable to poll host file count: {error}"));
+                return Err(format!("Unable to poll host target inspection: {error}"));
             }
             if ready == 0 || closed {
                 continue;
             }
             match stdout.read(&mut buffer) {
                 Ok(0) => closed = true,
-                Ok(length) => add_markers(&mut total, &buffer[..length])?,
+                Ok(length) => consume(&buffer[..length])?,
                 Err(error)
                     if matches!(
                         error.kind(),
                         io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
                     ) => {}
-                Err(error) => return Err(format!("Unable to read host file count: {error}")),
+                Err(error) => {
+                    return Err(format!("Unable to read host target inspection: {error}"));
+                }
             }
         }
     })();
@@ -258,7 +371,7 @@ mod tests {
         command
             .arg("-H")
             .arg(&root)
-            .args(find_expression(true, &Exclusions::default()));
+            .args(find_expression(true, &Exclusions::default(), "1"));
         if root_user {
             command.gid(65534).uid(65534);
         }
@@ -313,6 +426,8 @@ mod tests {
         fs::write(root.join("plain"), b"").unwrap();
         fs::write(root.join("skip.tmp"), b"").unwrap();
         fs::write(root.join(".hidden/keep"), b"").unwrap();
+        fs::write(root.join(".hidden/skip-name"), b"").unwrap();
+        fs::write(root.join(".hidden/keep-name"), b"").unwrap();
         fs::write(root.join("skipdir/ignored"), b"").unwrap();
         fs::write(
             root.join(OsString::from_vec(b"raw-\xff\nname".to_vec())),
@@ -324,10 +439,11 @@ mod tests {
         symlink(&root, &link).unwrap();
         let exclusions = Exclusions {
             directories: vec!["skipdir".into()],
-            patterns: vec!["*.tmp".into()],
+            patterns: vec!["*.tmp".into(), "skip-name".into()],
+            ..Exclusions::default()
         };
         let cancelled = AtomicBool::new(false);
-        assert_eq!(count(&link, true, &exclusions, &cancelled).unwrap(), 3);
+        assert_eq!(count(&link, true, &exclusions, &cancelled).unwrap(), 4);
         assert_eq!(count(&link, false, &exclusions, &cancelled).unwrap(), 2);
         assert_eq!(
             count(&root.join("child-link"), true, &exclusions, &cancelled).unwrap(),
@@ -392,5 +508,44 @@ mod tests {
             &AtomicBool::new(true)
         )
         .is_err());
+    }
+
+    #[test]
+    fn probe_distinguishes_files_directories_and_missing_targets() {
+        let fixture = tempfile::tempdir().unwrap();
+        let file = fixture.path().join("file");
+        fs::write(&file, b"").unwrap();
+        let cancelled = AtomicBool::new(false);
+        assert_eq!(probe(&file, &cancelled).unwrap(), EntryKind::File);
+        assert_eq!(
+            probe(fixture.path(), &cancelled).unwrap(),
+            EntryKind::Directory
+        );
+        assert_eq!(
+            probe(&fixture.path().join("missing"), &cancelled).unwrap(),
+            EntryKind::Missing
+        );
+    }
+
+    #[test]
+    fn collect_preserves_non_utf8_paths_and_exclusions() {
+        let fixture = tempfile::tempdir().unwrap();
+        let root = fixture.path().join("root");
+        fs::create_dir(&root).unwrap();
+        let odd = root.join(OsString::from_vec(b"raw-\xff\nname".to_vec()));
+        fs::write(&odd, b"").unwrap();
+        fs::write(root.join("plain"), b"").unwrap();
+        fs::create_dir(root.join("skipdir")).unwrap();
+        fs::write(root.join("skipdir/ignored"), b"").unwrap();
+        let exclusions = Exclusions {
+            directories: vec!["skipdir".into()],
+            patterns: Vec::new(),
+            ..Exclusions::default()
+        };
+        let paths = collect(&root, true, &exclusions, &AtomicBool::new(false)).unwrap();
+        assert_eq!(paths.file_paths.len(), 2);
+        assert!(paths.stream_paths.is_empty());
+        assert!(paths.file_paths.contains(&odd));
+        assert!(paths.file_paths.contains(&root.join("plain")));
     }
 }

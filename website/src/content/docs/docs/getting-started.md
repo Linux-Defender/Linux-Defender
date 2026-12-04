@@ -8,7 +8,7 @@ badge:
 
 ## 1. Install or launch Linux Defender
 
-Linux Defender 0.7.0 is the latest published release. Signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.7.0` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.0); the AUR recipes remain unsubmitted and Snap remains a CI preview. All six formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) share the same source and host-ClamAV boundary. Follow the [installation guide](/Linux-Defender/docs/installation/) for packaged installs or the [universal source-build steps](/Linux-Defender/docs/installation/#build-and-run-from-source-all-distributions) to test unreleased changes; legacy commands and identifiers are compatibility details, not a signed installer.
+Linux Defender 0.7.1 is the latest published release. Signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.7.1` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.1); the AUR recipes remain unsubmitted and Snap remains a CI preview. All six formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) share the same source and host-ClamAV boundary. Follow the [installation guide](/Linux-Defender/docs/installation/) for packaged installs or the [universal source-build steps](/Linux-Defender/docs/installation/#build-and-run-from-source-all-distributions) to test unreleased changes; legacy commands and identifiers are compatibility details, not a signed installer.
 
 ## 2. Update definitions
 

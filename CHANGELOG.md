@@ -2,11 +2,21 @@
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-04
+
+### Flatpak fixes
+
+- Quick, Home Folder, and Full scans now inspect and enumerate host targets through `flatpak-spawn`, so host-only paths such as `~/Downloads` work instead of failing a sandbox-local existence check. daemon scans receive host paths and keep FUSE files in the stream phase.
+- Flatpak bundles grant home access so quarantine, restore, and other file-backed actions work on detected home files. Scanning and helper operations outside home remain host-side; extra directories still need a narrow `flatpak override --filesystem=...`.
+- A trusted host helper on a distribution without a supported package manager (including Arch) is reported as installed instead of unsupported, and missing-helper guidance points to the source recipe.
+- The CLI resolves host-only scan paths under Flatpak instead of rejecting them during sandbox-local canonicalization.
+- Host-side file enumeration now applies the same exclusion matching as native scans, including nested basename patterns, and retains FUSE files for the stream phase.
+
 ## [0.7.0] - 2026-12-04
 
 ### Release preparation
 
-- Published the signed `v0.7.0` GitHub release with DEB app/helper, RPM helper, AppImage, both Flatpak bundles, the CycloneDX SBOM, and `SHA256SUMS`; `v0.7.0` is the latest release.
+- Published the signed `v0.7.0` GitHub release with DEB app/helper, RPM helper, AppImage, both Flatpak bundles, the CycloneDX SBOM, and `SHA256SUMS`; `v0.7.0` was the latest release at that point.
 - Raised the workspace, Tauri crate and bundle, desktop package, AppStream release, Flatpak release description, both AUR recipes, the AI MCP server and plugin, the visual harness, and all ten gettext catalogs to 0.7.0. The AUR source pin and checksum are advanced to the final reviewed 0.7.0 tree by a follow-up commit.
 - Reworked the README, release notes, website installation/download/FAQ/getting-started/troubleshooting/development/signing/security pages, flathub notes, and source-consolidation status so they distinguish the then-published `v0.6.0` release from the prepared `v0.7.0` release instead of denying that a release exists.
 - Refreshed all thirteen 900x700 UI captures from the 0.7.0 harness as the `2026-12d` set and completed the two-commit AppStream/manifest pin transition, so the website and metadata show the reviewed current screenshots and the branding guard verifies every pinned blob.
@@ -223,4 +233,5 @@
 - Made the escaped-writer deadline regression fixture wait for process readiness, eliminating a CI startup race without relaxing the deadline.
 
 [Unreleased]: https://github.com/Linux-Defender/Linux-Defender/compare/main...HEAD
+[0.7.1]: https://github.com/Linux-Defender/Linux-Defender/compare/v0.7.0...v0.7.1
 [Upstream history archive](https://github.com/Linux-Defender/Linux-Defender/blob/main/docs/revival/UPSTREAM-CHANGELOG.md) preserves the source project's earlier release notes for provenance; they are not Linux Defender releases.

@@ -27,6 +27,7 @@ const MAX_LOCAL_YARA_FILE_BYTES: u64 = 8 * 1024 * 1024;
 const MAX_LOCAL_YARA_TOTAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_YARA_ARGV_BYTES: u64 = 128 * 1024;
 const EICAR: &[u8] = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
+pub(crate) mod host_count;
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -735,7 +736,34 @@ fn scan_target(
         Ok(path) => path,
         Err(error) => return ScanResult::error(raw_path, error, backend),
     };
-    if raw_path.contains('\0') || !path.exists() {
+    if raw_path.contains('\0') {
+        return ScanResult::error(
+            raw_path,
+            "Scan target does not exist or contains an invalid NUL byte",
+            backend,
+        );
+    }
+    let flatpak = crate::common::is_flatpak();
+    if flatpak {
+        match host_count::probe(&path, &job.cancelled) {
+            Ok(host_count::EntryKind::Missing) => {
+                return ScanResult::error(
+                    raw_path,
+                    "Scan target does not exist or contains an invalid NUL byte",
+                    backend,
+                );
+            }
+            Ok(host_count::EntryKind::Other) => {
+                return ScanResult::error(
+                    raw_path,
+                    "Scan target is not a regular file or directory",
+                    backend,
+                );
+            }
+            Ok(host_count::EntryKind::File | host_count::EntryKind::Directory) => {}
+            Err(error) => return ScanResult::error(raw_path, error, backend),
+        }
+    } else if !path.exists() {
         return ScanResult::error(
             raw_path,
             "Scan target does not exist or contains an invalid NUL byte",
@@ -749,6 +777,31 @@ fn scan_target(
     };
     let count = if backend != "daemon" && is_root_level(&path) {
         TargetCount::default()
+    } else if flatpak {
+        if backend == "daemon" {
+            // clamd runs on the host, so it must receive host paths. Enumerating
+            // the sandbox view would hand clamd runtime files that do not match
+            // what the user selected.
+            match host_count::collect(&path, recursive, exclusions, &job.cancelled) {
+                Ok(collected) => TargetCount {
+                    files: (collected.file_paths.len() + collected.stream_paths.len()) as u64,
+                    file_paths: collected.file_paths,
+                    stream_paths: collected.stream_paths,
+                    ..TargetCount::default()
+                },
+                Err(error) => return ScanResult::error(raw_path, error, backend),
+            }
+        } else {
+            // Standalone scans only use this count for progress. A host-side
+            // enumeration failure must not turn a valid scan into an error.
+            match host_count::count(&path, recursive, exclusions, &job.cancelled) {
+                Ok(files) => TargetCount {
+                    files,
+                    ..TargetCount::default()
+                },
+                Err(_) => TargetCount::default(),
+            }
+        }
     } else {
         match count_targets(&path, exclusions, &job.cancelled, traversal_mode, recursive) {
             Ok(count) => count,

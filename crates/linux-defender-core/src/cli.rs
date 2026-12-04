@@ -1,5 +1,5 @@
 use serde_json::{json, Value};
-use std::{fs, path::Path, time::Instant};
+use std::{fs, path::Path, sync::atomic::AtomicBool, time::Instant};
 
 use crate::{
     common::{atomic_write, expand_path, sanitize_line},
@@ -737,6 +737,20 @@ fn validate_scan_paths(ctx: &Context, paths: &[String]) -> Vec<String> {
 /// that with `Path::display` would scan a corrupted replacement-character path.
 fn resolve_scan_path(path: &str) -> Option<String> {
     let expanded = expand_path(path);
+    if crate::common::is_flatpak() {
+        // The sandbox cannot resolve host paths, but the host scanner can.
+        // Keep the user's path rather than canonicalizing it inside the
+        // sandbox, which would reject Downloads and other host-only targets.
+        let host = crate::scanner::host_count::host_path(Path::new(&expanded)).ok()?;
+        let cancelled = AtomicBool::new(false);
+        return match crate::scanner::host_count::probe(&host, &cancelled) {
+            Ok(
+                crate::scanner::host_count::EntryKind::File
+                | crate::scanner::host_count::EntryKind::Directory,
+            ) => Some(crate::common::path_to_wire(&host)),
+            _ => None,
+        };
+    }
     fs::canonicalize(&expanded)
         .ok()
         .map(|resolved| crate::common::path_to_wire(&resolved))

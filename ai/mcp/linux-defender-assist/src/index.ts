@@ -59,7 +59,7 @@ function text(value: unknown): string {
   return JSON.stringify(value, null, 2);
 }
 
-const server = new McpServer({ name: "linux-defender-assist", version: "0.7.0" });
+const server = new McpServer({ name: "linux-defender-assist", version: "0.7.1" });
 
 server.registerTool(
   "ld_repo_status",

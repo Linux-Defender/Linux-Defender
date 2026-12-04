@@ -117,9 +117,19 @@
     </keywords>
 
     <releases>
+        <release version="0.7.1" date="2026-12-04">
+            <description>
+                <p>Linux Defender 0.7.1 is a Flatpak reliability patch for host scans, quarantine, and privileged-helper detection.</p>
+                <ul>
+                    <li>Quick, Home Folder, and Full scans now inspect and enumerate host targets through flatpak-spawn, so host-only paths such as Downloads scan correctly.</li>
+                    <li>Flatpak bundles grant home access for quarantine and restore, while extra paths outside home remain opt-in.</li>
+                    <li>A trusted host helper on Arch and other hosts without a supported package backend is now reported as installed.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.7.0" date="2026-12-04">
             <description>
-                <p>Linux Defender 0.7.0 is the current release, built and verified across all six supported formats.</p>
+                <p>Linux Defender 0.7.0 is the previous release, built and verified across all six supported formats.</p>
                 <ul>
                     <li>Adds the Overview dashboard, the Guardian design system, bounded statistics totals, and readable scan-trend labels.</li>
                     <li>Adds quarantine re-scanning, rkhunter system scans, URLhaus signature support, and hardened privileged-helper, credential, scheduler, and external-URL handling.</li>

@@ -37,6 +37,11 @@ finish-args:
 
   # Host ClamAV, systemd user scheduling, and file-manager integrations remain
   # host integrations. Linux Defender does not ship a scanner engine or virus database.
+  #
+  # Quarantine moves the user's own file into app data with fd-relative,
+  # no-follow checks. Host scanning works without this permission through
+  # flatpak-spawn, but quarantining a detected home file needs the file visible.
+  - --filesystem=home
   - --filesystem=xdg-run/gvfsd
   - --talk-name=org.freedesktop.Flatpak
 

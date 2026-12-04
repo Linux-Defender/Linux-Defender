@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.7.0\n"
+"Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-04 08:08-0500\n"
+"POT-Creation-Date: 2026-12-04 16:28-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -810,10 +810,10 @@ msgstr "Az OpenSnitch grafikus felületét nem sikerült elindítani: {error}"
 #: crates/linux-defender-core/src/cli.rs:557
 #: crates/linux-defender-core/src/cli.rs:589
 #: crates/linux-defender-core/src/cli.rs:629
-#: crates/linux-defender-core/src/cli.rs:1351
-#: crates/linux-defender-core/src/cli.rs:1393
-#: crates/linux-defender-core/src/cli.rs:2016
-#: crates/linux-defender-core/src/cli.rs:2021
+#: crates/linux-defender-core/src/cli.rs:1365
+#: crates/linux-defender-core/src/cli.rs:1407
+#: crates/linux-defender-core/src/cli.rs:2030
+#: crates/linux-defender-core/src/cli.rs:2035
 msgid "error"
 msgstr "Hiba"
 
@@ -979,7 +979,7 @@ msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
 #: crates/linux-defender-core/src/cli.rs:519
-#: crates/linux-defender-core/src/cli.rs:1864
+#: crates/linux-defender-core/src/cli.rs:1878
 msgid "unrecognized argument: {argument}"
 msgstr "fel nem ismert argumentum: {argument}"
 
@@ -1030,17 +1030,17 @@ msgstr ""
 msgid "Path not found: {path}"
 msgstr "Az útvonal nem található: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:755
+#: crates/linux-defender-core/src/cli.rs:769
 msgid "Profile not found: {name}"
 msgstr "A profil nem található: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:854
+#: crates/linux-defender-core/src/cli.rs:868
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "Megvizsgálva {count} fájl {duration:.1f} mp alatt"
 msgstr[1] "Megvizsgálva {count} fájl {duration:.1f} mp alatt"
 
-#: crates/linux-defender-core/src/cli.rs:867
+#: crates/linux-defender-core/src/cli.rs:881
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1054,7 +1054,7 @@ msgstr[1] ""
 "\n"
 "Talált fenyegetések: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:892
+#: crates/linux-defender-core/src/cli.rs:906
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1068,7 +1068,7 @@ msgstr[1] ""
 "\n"
 "Karanténba helyezve: {count} fájl"
 
-#: crates/linux-defender-core/src/cli.rs:902
+#: crates/linux-defender-core/src/cli.rs:916
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1076,12 +1076,12 @@ msgstr ""
 "\n"
 "Karanténba helyezés sikertelen:"
 
-#: crates/linux-defender-core/src/cli.rs:914
+#: crates/linux-defender-core/src/cli.rs:928
 #: crates/linux-defender-core/src/logs.rs:1485
 msgid "Threats Detected"
 msgstr "Fenyegetés észlelve"
 
-#: crates/linux-defender-core/src/cli.rs:920
+#: crates/linux-defender-core/src/cli.rs:934
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1089,320 +1089,320 @@ msgstr ""
 "\n"
 "A vizsgálat hibákkal fejeződött be:"
 
-#: crates/linux-defender-core/src/cli.rs:925
+#: crates/linux-defender-core/src/cli.rs:939
 msgid "No threats found."
 msgstr "Nem található fenyegetés."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:934
-#: crates/linux-defender-core/src/cli.rs:956
+#: crates/linux-defender-core/src/cli.rs:948
+#: crates/linux-defender-core/src/cli.rs:970
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Használat: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:944
+#: crates/linux-defender-core/src/cli.rs:958
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Használat: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:948
+#: crates/linux-defender-core/src/cli.rs:962
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Használat: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:952
+#: crates/linux-defender-core/src/cli.rs:966
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Használat: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:969
+#: crates/linux-defender-core/src/cli.rs:983
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:990
+#: crates/linux-defender-core/src/cli.rs:1004
 msgid "No quarantined files."
 msgstr "Nincs karanténba helyezett fájl."
 
-#: crates/linux-defender-core/src/cli.rs:1007
+#: crates/linux-defender-core/src/cli.rs:1021
 #: crates/linux-defender-core/src/logs.rs:1168
 msgid "ID"
 msgstr "Azonosító"
 
-#: crates/linux-defender-core/src/cli.rs:1008
+#: crates/linux-defender-core/src/cli.rs:1022
 msgid "File"
 msgstr "Fájl"
 
-#: crates/linux-defender-core/src/cli.rs:1009
+#: crates/linux-defender-core/src/cli.rs:1023
 msgid "Threat"
 msgstr "Fenyegetés"
 
-#: crates/linux-defender-core/src/cli.rs:1010
-#: crates/linux-defender-core/src/cli.rs:1920
+#: crates/linux-defender-core/src/cli.rs:1024
+#: crates/linux-defender-core/src/cli.rs:1934
 msgid "Date"
 msgstr "Dátum"
 
-#: crates/linux-defender-core/src/cli.rs:1011
+#: crates/linux-defender-core/src/cli.rs:1025
 msgid "Size"
 msgstr "Méret"
 
-#: crates/linux-defender-core/src/cli.rs:1026
+#: crates/linux-defender-core/src/cli.rs:1040
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} bejegyzés (összesen {size})"
 msgstr[1] "{count} bejegyzés (összesen {size})"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1044
 #: crates/linux-defender-core/src/cli.rs:1058
+#: crates/linux-defender-core/src/cli.rs:1072
 msgid "quarantine {action} requires ID"
 msgstr "A quarantine {action} művelethez ID szükséges"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1074
+#: crates/linux-defender-core/src/cli.rs:1088
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1105
+#: crates/linux-defender-core/src/cli.rs:1119
 msgid "Restored"
 msgstr "Visszaállítva"
 
-#: crates/linux-defender-core/src/cli.rs:1107
+#: crates/linux-defender-core/src/cli.rs:1121
 msgid "Deleted"
 msgstr "Törölve"
 
-#: crates/linux-defender-core/src/cli.rs:1114
+#: crates/linux-defender-core/src/cli.rs:1128
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1124
+#: crates/linux-defender-core/src/cli.rs:1138
 msgid "Restore failed"
 msgstr "Visszaállítás sikertelen"
 
-#: crates/linux-defender-core/src/cli.rs:1126
+#: crates/linux-defender-core/src/cli.rs:1140
 msgid "Delete failed"
 msgstr "Törlés sikertelen"
 
-#: crates/linux-defender-core/src/cli.rs:1133
+#: crates/linux-defender-core/src/cli.rs:1147
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1147
+#: crates/linux-defender-core/src/cli.rs:1161
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1214
+#: crates/linux-defender-core/src/cli.rs:1228
 #: crates/linux-defender-core/src/quarantine.rs:508
 #: crates/linux-defender-core/src/quarantine.rs:545
 msgid "Quarantine entry not found: {id}"
 msgstr "A karantén-bejegyzés nem található: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1227
-#: crates/linux-defender-core/src/cli.rs:1253
+#: crates/linux-defender-core/src/cli.rs:1241
+#: crates/linux-defender-core/src/cli.rs:1267
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Használat: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1237
+#: crates/linux-defender-core/src/cli.rs:1251
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Használat: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1241
+#: crates/linux-defender-core/src/cli.rs:1255
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Használat: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1245
+#: crates/linux-defender-core/src/cli.rs:1259
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Használat: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1249
+#: crates/linux-defender-core/src/cli.rs:1263
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Használat: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1266
+#: crates/linux-defender-core/src/cli.rs:1280
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1286
+#: crates/linux-defender-core/src/cli.rs:1300
 msgid "No scan profiles configured."
 msgstr "Nincs beállított vizsgálati profil."
 
-#: crates/linux-defender-core/src/cli.rs:1302
+#: crates/linux-defender-core/src/cli.rs:1316
 msgid " (+{n} more)"
 msgstr " (+{n} további)"
 
-#: crates/linux-defender-core/src/cli.rs:1307
+#: crates/linux-defender-core/src/cli.rs:1321
 msgid "(none)"
 msgstr "(nincs)"
 
-#: crates/linux-defender-core/src/cli.rs:1312
-#: crates/linux-defender-core/src/cli.rs:1518
+#: crates/linux-defender-core/src/cli.rs:1326
+#: crates/linux-defender-core/src/cli.rs:1532
 msgid "yes"
 msgstr "igen"
 
-#: crates/linux-defender-core/src/cli.rs:1314
-#: crates/linux-defender-core/src/cli.rs:1520
+#: crates/linux-defender-core/src/cli.rs:1328
+#: crates/linux-defender-core/src/cli.rs:1534
 msgid "no"
 msgstr "nem"
 
-#: crates/linux-defender-core/src/cli.rs:1322
+#: crates/linux-defender-core/src/cli.rs:1336
 msgid "Name"
 msgstr "Név"
 
-#: crates/linux-defender-core/src/cli.rs:1323
+#: crates/linux-defender-core/src/cli.rs:1337
 msgid "Targets"
 msgstr "Célok"
 
-#: crates/linux-defender-core/src/cli.rs:1324
+#: crates/linux-defender-core/src/cli.rs:1338
 msgid "Default"
 msgstr "Alapértelmezett"
 
-#: crates/linux-defender-core/src/cli.rs:1325
+#: crates/linux-defender-core/src/cli.rs:1339
 msgid "Updated"
 msgstr "Frissítve"
 
-#: crates/linux-defender-core/src/cli.rs:1333
+#: crates/linux-defender-core/src/cli.rs:1347
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} profil"
 msgstr[1] "{count} profil"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1370
-#: crates/linux-defender-core/src/cli.rs:1382
+#: crates/linux-defender-core/src/cli.rs:1384
+#: crates/linux-defender-core/src/cli.rs:1396
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1408
+#: crates/linux-defender-core/src/cli.rs:1422
 msgid "Exported '{name}' to {path}"
 msgstr "'{name}' exportálva ide: {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1428
-#: crates/linux-defender-core/src/cli.rs:1440
+#: crates/linux-defender-core/src/cli.rs:1442
+#: crates/linux-defender-core/src/cli.rs:1454
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1453
+#: crates/linux-defender-core/src/cli.rs:1467
 msgid "Imported profile: {name}"
 msgstr "Importált profil: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1463
+#: crates/linux-defender-core/src/cli.rs:1477
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1477
-#: crates/linux-defender-core/src/cli.rs:1490
+#: crates/linux-defender-core/src/cli.rs:1491
+#: crates/linux-defender-core/src/cli.rs:1504
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} használatához NAME és az opcionális --json szükséges"
 
-#: crates/linux-defender-core/src/cli.rs:1513
+#: crates/linux-defender-core/src/cli.rs:1527
 msgid "Name:        {name}"
 msgstr "Név:         {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1516
+#: crates/linux-defender-core/src/cli.rs:1530
 msgid "ID:          {id}"
 msgstr "Azonosító:   {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1524
+#: crates/linux-defender-core/src/cli.rs:1538
 msgid "Default:     {value}"
 msgstr "Alapértelmezett: {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1533
+#: crates/linux-defender-core/src/cli.rs:1547
 msgid "Description: {description}"
 msgstr "Leírás:      {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1543
+#: crates/linux-defender-core/src/cli.rs:1557
 msgid "Created:     {created}"
 msgstr "Létrehozva:  {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1552
+#: crates/linux-defender-core/src/cli.rs:1566
 msgid "Updated:     {updated}"
 msgstr "Frissítve:   {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1558
+#: crates/linux-defender-core/src/cli.rs:1572
 msgid "Targets:"
 msgstr "Célok:"
 
-#: crates/linux-defender-core/src/cli.rs:1567
+#: crates/linux-defender-core/src/cli.rs:1581
 msgid "  (none)"
 msgstr "  (nincs)"
 
-#: crates/linux-defender-core/src/cli.rs:1578
+#: crates/linux-defender-core/src/cli.rs:1592
 msgid "Exclusions:"
 msgstr "Kizárások:"
 
-#: crates/linux-defender-core/src/cli.rs:1583
+#: crates/linux-defender-core/src/cli.rs:1597
 msgid "  path:    {path}"
 msgstr "  útvonal:   {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1590
+#: crates/linux-defender-core/src/cli.rs:1604
 msgid "  pattern: {pattern}"
 msgstr "  minta:     {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1602
+#: crates/linux-defender-core/src/cli.rs:1616
 msgid "Options:"
 msgstr "Beállítások:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1616
+#: crates/linux-defender-core/src/cli.rs:1630
 msgid "Usage: linux-defender status [--json]"
 msgstr "Használat: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1627
+#: crates/linux-defender-core/src/cli.rs:1641
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1677
+#: crates/linux-defender-core/src/cli.rs:1691
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1682
+#: crates/linux-defender-core/src/cli.rs:1696
 msgid "  Version:  {version}"
 msgstr "  Verzió:      {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1689
+#: crates/linux-defender-core/src/cli.rs:1703
 msgid "  Status:   not available"
 msgstr "  Állapot:     nem érhető el"
 
-#: crates/linux-defender-core/src/cli.rs:1693
+#: crates/linux-defender-core/src/cli.rs:1707
 msgid "  Error:    {error}"
 msgstr "  Hiba:        {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1699
+#: crates/linux-defender-core/src/cli.rs:1713
 msgid "  Backend:  {backend}"
 msgstr "  Háttérrendszer: {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1708
+#: crates/linux-defender-core/src/cli.rs:1722
 msgid "  Daemon:   {daemon}"
 msgstr "  Démon:   {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1710
+#: crates/linux-defender-core/src/cli.rs:1724
 msgid "Quarantine"
 msgstr "Karanténba helyezés"
 
-#: crates/linux-defender-core/src/cli.rs:1714
-#: crates/linux-defender-core/src/cli.rs:1733
+#: crates/linux-defender-core/src/cli.rs:1728
+#: crates/linux-defender-core/src/cli.rs:1747
 msgid "  Entries:  {count}"
 msgstr "  Bejegyzések: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1723
+#: crates/linux-defender-core/src/cli.rs:1737
 msgid "  Size:     {size}"
 msgstr "  Méret:       {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1725
+#: crates/linux-defender-core/src/cli.rs:1739
 msgid "Scan History"
 msgstr "Vizsgálati előzmények"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1746
+#: crates/linux-defender-core/src/cli.rs:1760
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1411,55 +1411,55 @@ msgstr ""
 "virustotal] [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1766
+#: crates/linux-defender-core/src/cli.rs:1780
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1777
 #: crates/linux-defender-core/src/cli.rs:1791
 #: crates/linux-defender-core/src/cli.rs:1805
+#: crates/linux-defender-core/src/cli.rs:1819
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1818
+#: crates/linux-defender-core/src/cli.rs:1832
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1827
-#: crates/linux-defender-core/src/cli.rs:1840
-#: crates/linux-defender-core/src/cli.rs:1853
+#: crates/linux-defender-core/src/cli.rs:1841
+#: crates/linux-defender-core/src/cli.rs:1854
+#: crates/linux-defender-core/src/cli.rs:1867
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1883
+#: crates/linux-defender-core/src/cli.rs:1897
 msgid "Failed to load history: {error}"
 msgstr "Nem sikerült betölteni az előzményeket: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1898
+#: crates/linux-defender-core/src/cli.rs:1912
 msgid "No scan history found."
 msgstr "Nem található vizsgálati előzmény."
 
-#: crates/linux-defender-core/src/cli.rs:1921
+#: crates/linux-defender-core/src/cli.rs:1935
 #: crates/linux-defender-core/src/logs.rs:1178
 msgid "Type"
 msgstr "Típus"
 
-#: crates/linux-defender-core/src/cli.rs:1922
+#: crates/linux-defender-core/src/cli.rs:1936
 #: crates/linux-defender-core/src/logs.rs:1183
 msgid "Status"
 msgstr "Állapot"
 
-#: crates/linux-defender-core/src/cli.rs:1923
+#: crates/linux-defender-core/src/cli.rs:1937
 #: crates/linux-defender-core/src/logs.rs:1202
 msgid "Summary"
 msgstr "Összegzés"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1941
+#: crates/linux-defender-core/src/cli.rs:1955
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] ""
@@ -1470,12 +1470,12 @@ msgstr[1] ""
 "limit kapcsolót."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1976
+#: crates/linux-defender-core/src/cli.rs:1990
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1993
+#: crates/linux-defender-core/src/cli.rs:2007
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
@@ -1867,7 +1867,7 @@ msgid "Reading configuration"
 msgstr "Konfiguráció olvasása"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3168
+#: crates/linux-defender-core/src/privileged.rs:3197
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -2039,12 +2039,12 @@ msgstr "A(z) {path} nem helyezhető karanténba: {error}"
 msgid "File hash mismatch — file may be corrupted"
 msgstr "A fájl kivonata nem egyezik — a fájl sérült lehet"
 
-#: crates/linux-defender-core/src/scanner.rs:517
+#: crates/linux-defender-core/src/scanner.rs:518
 msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 "Nem találhatók ClamAV-adatbázisfájlok a szokásos gazdarendszerbeli helyeken"
 
-#: crates/linux-defender-core/src/scanner.rs:611
+#: crates/linux-defender-core/src/scanner.rs:612
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2052,39 +2052,39 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:2462
+#: crates/linux-defender-core/src/scanner.rs:2515
 msgid "Scan cancelled by user"
 msgstr "A felhasználó megszakította a vizsgálatot"
 
-#: crates/linux-defender-core/src/scanner.rs:2469
+#: crates/linux-defender-core/src/scanner.rs:2522
 msgid "No files could be scanned"
 msgstr "Egyetlen fájl sem volt megvizsgálható"
 
-#: crates/linux-defender-core/src/scanner.rs:2475
+#: crates/linux-defender-core/src/scanner.rs:2528
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "A vizsgálati cél nem létezik, vagy érvénytelen NUL bájtot tartalmaz"
 
-#: crates/linux-defender-core/src/scanner.rs:2482
+#: crates/linux-defender-core/src/scanner.rs:2535
 msgid "Scan target is not a regular file or directory"
 msgstr "A vizsgálati cél nem szabályos fájl vagy könyvtár"
 
-#: crates/linux-defender-core/src/scanner.rs:2491
+#: crates/linux-defender-core/src/scanner.rs:2544
 msgid "Threats were detected, but details are unavailable."
 msgstr "Fenyegetéseket észleltünk, de a részletek nem érhetők el."
 
-#: crates/linux-defender-core/src/scanner.rs:2503
+#: crates/linux-defender-core/src/scanner.rs:2556
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "{count} fájl nem volt elérhető"
 msgstr[1] "{count} fájl nem volt elérhető"
 
-#: crates/linux-defender-core/src/scanner.rs:2516
+#: crates/linux-defender-core/src/scanner.rs:2569
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} fájl nem volt olvasható"
 msgstr[1] "{count} fájl nem volt olvasható"
 
-#: crates/linux-defender-core/src/scanner.rs:2535
+#: crates/linux-defender-core/src/scanner.rs:2588
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"

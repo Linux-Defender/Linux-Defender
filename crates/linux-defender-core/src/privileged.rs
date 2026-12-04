@@ -2645,6 +2645,7 @@ fn installed_helper_status(version: String) -> PrivilegedHelperStatus {
 fn trusted_helper_status(
     version: String,
     flatpak_host: bool,
+    package_verification_unavailable: bool,
     backend_installable: bool,
     package_matches: AppResult<bool>,
 ) -> PrivilegedHelperStatus {
@@ -2688,6 +2689,21 @@ fn trusted_helper_status(
             needs_onboarding: true,
         },
         Err(_) if !flatpak_host => installed_helper_status(version),
+        Err(_) if package_verification_unavailable => PrivilegedHelperStatus {
+            // The helper's root ownership and immutability are already checked.
+            // Without a supported package manager, there is no package record to
+            // compare, but keeping onboarding open would make a working host
+            // helper unusable on distributions such as Arch.
+            state: "installed".to_owned(),
+            package_name: HELPER_PACKAGE.to_owned(),
+            version,
+            detail: Some(
+                "A trusted host helper is installed. This host has no supported package manager, so its package version could not be verified.".to_owned(),
+            ),
+            installed: true,
+            installable: false,
+            needs_onboarding: false,
+        },
         Err(_) => PrivilegedHelperStatus {
             state: "unsupported".to_owned(),
             package_name: HELPER_PACKAGE.to_owned(),
@@ -2720,7 +2736,13 @@ pub fn status() -> PrivilegedHelperStatus {
             let backend_installable = flatpak_host
                 && package_matches.as_ref().is_ok_and(|matches| !*matches)
                 && backend.is_some_and(helper_backend_available);
-            trusted_helper_status(version, flatpak_host, backend_installable, package_matches)
+            trusted_helper_status(
+                version,
+                flatpak_host,
+                backend.is_none(),
+                backend_installable,
+                package_matches,
+            )
         }
         Err(detail) => {
             let state = if flatpak_host {
@@ -2755,11 +2777,18 @@ pub fn status() -> PrivilegedHelperStatus {
                     "The Atomic host already has a privileged-helper RPM. Repair or upgrade it manually; Linux Defender only performs new add-only live installations.".to_owned(),
                 )
             } else if backend.is_none() && state == CanonicalHelperState::Missing {
-                unavailable_helper_status(
-                    version,
-                    state,
-                    "Automatic privileged-helper installation is currently supported only on Debian and Fedora hosts.".to_owned(),
-                )
+                let detail = match crate::host::distro() {
+                    Some(crate::host::Distro::Arch) => {
+                        "Automatic privileged-helper installation is not available on Arch. Build and install the linux-defender-privileged-helper recipe from the Linux Defender source tree, then reopen Linux Defender.".to_owned()
+                    }
+                    Some(crate::host::Distro::Suse) => {
+                        "Automatic privileged-helper installation is not available on openSUSE. Install the matching helper manually, then reopen Linux Defender.".to_owned()
+                    }
+                    _ => {
+                        "Automatic privileged-helper installation is currently supported only on Debian and Fedora hosts.".to_owned()
+                    }
+                };
+                unavailable_helper_status(version, state, detail)
             } else {
                 unavailable_helper_status(version, state, detail)
             }
@@ -3605,6 +3634,7 @@ mod helper_status_tests {
                 "0.5.1".to_owned(),
                 false,
                 false,
+                false,
                 Err("the host package manager is unavailable".to_owned()),
             ),
             "installed",
@@ -3619,7 +3649,7 @@ mod helper_status_tests {
         // A trusted helper is present and usable; a host package version
         // mismatch is informational and must not reopen onboarding on launch.
         assert_status(
-            trusted_helper_status("0.5.1".to_owned(), false, true, Ok(false)),
+            trusted_helper_status("0.5.1".to_owned(), false, false, true, Ok(false)),
             "outdated",
             true,
             false,
@@ -3630,7 +3660,26 @@ mod helper_status_tests {
     #[test]
     fn verified_flatpak_helper_match_is_installed() {
         assert_status(
-            trusted_helper_status("0.5.1".to_owned(), true, true, Ok(true)),
+            trusted_helper_status("0.5.1".to_owned(), true, false, true, Ok(true)),
+            "installed",
+            true,
+            false,
+            false,
+        );
+    }
+
+    #[test]
+    fn trusted_flatpak_helper_without_package_manager_is_installed() {
+        // Arch and other hosts without a supported package backend still use
+        // the canonical helper, whose root ownership is already verified.
+        assert_status(
+            trusted_helper_status(
+                "0.5.1".to_owned(),
+                true,
+                true,
+                false,
+                Err("the host package manager is unavailable".to_owned()),
+            ),
             "installed",
             true,
             false,
@@ -3641,14 +3690,14 @@ mod helper_status_tests {
     #[test]
     fn flatpak_package_checks_remain_strict() {
         assert_status(
-            trusted_helper_status("0.5.1".to_owned(), true, true, Ok(false)),
+            trusted_helper_status("0.5.1".to_owned(), true, false, true, Ok(false)),
             "installable",
             false,
             true,
             true,
         );
         assert_status(
-            trusted_helper_status("0.5.1".to_owned(), true, false, Ok(false)),
+            trusted_helper_status("0.5.1".to_owned(), true, false, false, Ok(false)),
             "outdated",
             false,
             false,
@@ -3658,6 +3707,7 @@ mod helper_status_tests {
             trusted_helper_status(
                 "0.5.1".to_owned(),
                 true,
+                false,
                 true,
                 Err("cannot inspect host package metadata".to_owned()),
             ),

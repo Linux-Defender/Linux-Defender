@@ -1,15 +1,12 @@
-# Linux Defender 0.7.0 release description
+# Linux Defender 0.7.1 release description
 
-```xml
-<description>
-  <p>Linux Defender 0.7.0 is released for the Linux desktop security scanner.</p>
-  <ul>
-    <li>Uses the host ClamAV installation and configured signature database for local scans.</li>
-    <li>Provides explicit, consent-based VirusTotal file and URL checks, plus urlscan URL checks.</li>
-    <li>Preserves existing user settings, scan history, quarantine records, and profiles during the application identity migration.</li>
-    <li>Includes the Guardian design, Overview dashboard, bounded scan statistics, hardened privileged-helper boundaries, and synchronized native packaging.</li>
-  </ul>
-</description>
-```
+![Linux Defender icon](https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/main/icons/io.github.linuxdefender.linuxdefender.png)
 
-This description is prepared for store review. The `v0.7.0` GitHub release is published; a Flathub listing would be created only by a maintainer's reviewed submission, and none is currently published.
+<p align="center">
+  <strong>Linux Defender 0.7.1 is released for the Linux desktop security scanner.</strong><br>
+  Host ClamAV, quarantine, and a native GTK experience in one sandboxed app.
+</p>
+
+This patch fixes Flatpak host scanning, quarantine and restore for home files, and trusted-helper detection on Arch. It also makes the Flatpak and CLI resolve host-only paths consistently.
+
+This description is prepared for store review. The `v0.7.1` GitHub release is published; a Flathub listing would be created only by a maintainer's reviewed submission, and none is currently published.
