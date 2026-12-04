@@ -23,11 +23,11 @@ Yes. Choose **Website URL** in Scan: **Both services** is the default and checks
 
 ## Is Linux Defender 0.7.0 ready to install?
 
-0.7.0 is a release candidate; no `v0.7.0` release is published yet. Use the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/), or install the published previous-release artifacts from the releases page. Signed 0.7.0 packages are attached when the maintainer pushes the reviewed tag. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
+Yes. 0.7.0 is the latest published release, with signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS` attached to the [`v0.7.0` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.0). Use the packaged artifacts or the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/) to test unreleased changes. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
 
 ## What distributions are supported?
 
-No distribution has a support claim for 0.7.0. The published previous release provides x86_64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles; 0.7.0 targets the same matrix. Snap and AUR remain local source/preview paths. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
+No distribution has a formal support claim for 0.7.0. The `v0.7.0` release provides x86_64/arm64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles. Snap and AUR remain local source/preview paths. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
 
 ## Does it run on Ubuntu 22.04 or Pop!_OS 22.04?
 

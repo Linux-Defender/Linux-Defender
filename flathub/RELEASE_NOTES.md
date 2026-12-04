@@ -12,4 +12,4 @@
 </description>
 ```
 
-This description is prepared for store review. The Flathub listing and the `v0.7.0` GitHub release are created only by the maintainer's reviewed release process; no Flathub listing is currently published.
+This description is prepared for store review. The `v0.7.0` GitHub release is published; a Flathub listing would be created only by a maintainer's reviewed submission, and none is currently published.

@@ -2,8 +2,8 @@
 title: Configuration reference
 description: XDG data, settings, profiles, and the protected host ClamAV boundary.
 badge:
-  text: Release candidate
-  variant: caution
+  text: Latest release
+  variant: success
 ---
 
 Linux Defender uses its own XDG data directory and Flatpak app ID. On first launch, it moves previous ClamUI settings and data into the Linux Defender locations without changing file contents. If both old and new directories contain files, startup merges the legacy files into the current tree and renames the old directory `<name>.migrated`; it does not delete either copy. Back up these paths before changing installs. Most application preferences save immediately. **Scheduled Scans** and host ClamAV configuration use **Save & Apply** because they can change both local settings and host state. Direct JSON edits take effect after restart; ensure the file remains a JSON object before restarting.
@@ -105,7 +105,7 @@ Built-in defaults are Quick Scan, Full Scan, and Home Folder. Their IDs are gene
 
 ## Host ClamAV settings
 
-**Database**, **Scanner**, and **On-Access** Preferences target host `freshclam.conf` and `clamd.conf`, including from Flatpak. They never write sandbox copies. The native `/usr/bin/linux-defender-apply-preferences` helper and its legacy policy ID authorize only allowlisted host configurations through the compatible protocol-v4 boundary. Linux Defender's signed helper package is not published yet, so automatic installation from a Linux Defender release is unavailable. Keep a trusted existing helper if already installed, and do not install an unrelated release's helper. Missing trust, invalid input, or denied authorization fails closed without changing host configuration. See [troubleshooting](/Linux-Defender/docs/troubleshooting/) for current recovery guidance.
+**Database**, **Scanner**, and **On-Access** Preferences target host `freshclam.conf` and `clamd.conf`, including from Flatpak. They never write sandbox copies. The native `/usr/bin/linux-defender-apply-preferences` helper and its legacy policy ID authorize only allowlisted host configurations through the compatible protocol-v4 boundary. The matching signed helper package is attached to the `v0.7.0` release for Debian/Ubuntu and Fedora/RHEL; install the package for your architecture. The app does not fetch or replace a missing helper automatically. Do not install an unrelated release's helper. Missing trust, invalid input, or denied authorization fails closed without changing host configuration. See [troubleshooting](/Linux-Defender/docs/troubleshooting/) for current recovery guidance.
 
 **Save & Apply** validates the snapshot captured when you click it. Configuration files, schedule settings, and timer/cron changes are not one atomic operation: later failures can leave earlier groups durable. Review each reported durable group and failure before retrying.
 

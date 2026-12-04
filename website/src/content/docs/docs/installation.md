@@ -1,14 +1,14 @@
 ---
 title: Installation and testing
-description: Development-build status, per-format choices, and source-build guidance for every Linux desktop.
+description: Release status, per-format choices, and source-build guidance for every Linux desktop.
 badge:
-  text: Release candidate
-  variant: caution
+  text: Latest release
+  variant: success
 ---
 
 ## Release status
 
-Linux Defender **0.7.0 is a release candidate** prepared for the signed `v0.7.0` release. The previous tagged release is published with signed DEB app/helper, RPM helper, AppImage, x86_64/aarch64 Flatpak bundles, SBOM, and `SHA256SUMS`. No `v0.7.0` package is published yet. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; use the source checkout or those recipes to test 0.7.0. An upstream app package is a different product build.
+Linux Defender **0.7.0 is the latest published release**. The `v0.7.0` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
 
@@ -79,23 +79,23 @@ The **Database** page shows the same host database version and update-service st
 
 ## Software updates
 
-ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Once releases are available, Linux Defender should update through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with signed `.zsync` metadata for an AppImage.
+ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
 
-Linux Defender does not ship a universal in-app self-updater. The previous tagged release provides signed x86_64 DEB, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles; the `v0.7.0` candidate follows the same workflow. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+Linux Defender does not ship a universal in-app self-updater. The `v0.7.0` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
 
 ## Compatibility status
 
 | Target | Current project status |
 | --- | --- |
 | CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
-| Debian / Ubuntu | DEB build workflow targets amd64 and arm64; no Linux Defender package release yet. |
-| Fedora | RPM workflow packages the privileged helper only, not the full desktop app. |
+| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.7.0` release. |
+| Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
-| openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); no Linux Defender package release yet. |
+| openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
-| Snap | Classic-confinement CI build target; no Snap Store release yet. |
-| Flatpak | CI build target for x86_64 and aarch64; the previous tagged release publishes both bundles and the `v0.7.0` candidate follows the same workflow. No Flathub listing is published. |
-| AppImage | x86_64 build target; the previous tagged AppImage is published with a detached signature. No signed zsync feed is published yet. |
+| Snap | Classic-confinement CI build target; no Snap Store publication yet. |
+| Flatpak | CI builds x86_64 and aarch64; the `v0.7.0` release publishes both bundles. No Flathub listing is published. |
+| AppImage | The `v0.7.0` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
@@ -156,9 +156,9 @@ Tauri's native desktop build needs Rust, Bun, GTK 3, WebKitGTK 4.1, and the dist
 ## Native DEB (Debian / Ubuntu)
 
 CI builds `linux-defender_<version>_<arch>.deb` and the version-matched
-`linux-defender-privileged-helper_<version>_<arch>.deb` for amd64 and arm64; no
-release is published yet. When artifacts are available, install the pair
-together and do not mix versions or architectures:
+`linux-defender-privileged-helper_<version>_<arch>.deb` for amd64 and arm64; the
+`v0.7.0` release attaches all four signed packages. Install the pair together
+and do not mix versions or architectures:
 
 ```bash
 DEB_ARCH="$(dpkg --print-architecture)"
@@ -197,19 +197,20 @@ WebKitGTK 4.1 keeps its glibc floor. Host ClamAV is still required; no engine
 or signature database is bundled.
 
 ```bash
-chmod +x Linux-Defender-<version>-x86_64.AppImage
-./Linux-Defender-<version>-x86_64.AppImage
+chmod +x Linux-Defender-0.7.0-x86_64.AppImage
+./Linux-Defender-0.7.0-x86_64.AppImage
 ```
 
-Verify the detached signature first. The optional `.zsync` sidecar enables
-delta updates with the external AppImageUpdate tool; no signed feed is published
-yet. Build with `./appimage/build-appimage.sh`.
+Verify the detached `.sig` against the pinned release key first. The release
+`.zsync` sidecar enables delta updates with the external AppImageUpdate tool;
+the signed AppImage and `SHA256SUMS` remain the trust roots. Build with
+`./appimage/build-appimage.sh`.
 
 ## Flatpak (sandboxed)
 
-CI builds x86_64 and aarch64 on GNOME Platform 51. The release workflow
-attaches `linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus a `SHA256SUMS` file to its draft release;
-The previous tagged release published both bundles and their signatures through the same workflow. No
+CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.7.0` release attaches
+`linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus
+`SHA256SUMS`; the bundles are not GPG-signed, so verify the checksum. No
 Flathub listing or other update remote is published. Host ClamAV is reached through
 `flatpak-spawn --host`, and the host database directory is read host-side.
 Grant extra scan directories narrowly:
@@ -227,7 +228,7 @@ locally with the `.local.yml` recipe in `flathub/`.
 ## Snap (classic confinement)
 
 `snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; no Snap Store
-release exists. Classic confinement is required because the app runs host
+publication exists. Classic confinement is required because the app runs host
 ClamAV, edits host configuration through Polkit, and manages user systemd
 timers. Install a locally built snap deliberately:
 

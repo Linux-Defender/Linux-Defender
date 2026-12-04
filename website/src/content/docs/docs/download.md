@@ -2,15 +2,15 @@
 title: Get Linux Defender
 description: One starting point for every Linux desktop — one product, six formats, no feature fragmentation.
 badge:
-  text: Release candidate
-  variant: caution
+  text: Latest release
+  variant: success
 ---
 
 Linux Defender is **one product**. DEB, RPM, AppImage, Flatpak, Snap, and AUR share one version, application id and host-ClamAV boundary; the full app packages (DEB, AppImage, Flatpak, Snap, AUR) ship the same file-manager actions, while the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. There is no reduced "universal" build and no format with extra features.
 
 ## One path that works everywhere
 
-Linux Defender 0.7.0 is a release candidate; no `v0.7.0` release is published yet. The previous tagged release is published, and the reproducible route for the 0.7.0 candidate on every distro is a source build from the repository:
+Linux Defender 0.7.0 is the latest published release. Signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.7.0` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.0). The reproducible route for every distro remains a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
