@@ -125,6 +125,20 @@ def main() -> int:
         if name not in build_all:
             failures.append(f"build-all.yml no longer calls {name}")
 
+    # The universal guide must state the real workflow counts: a stale number
+    # here is exactly the kind of quiet drift the audit exists to catch.
+    workflow_files = sorted((ROOT / ".github/workflows").glob("*.yml"))
+    scheduled = sum(
+        1 for p in workflow_files if "schedule:" in p.read_text(encoding="utf-8", errors="replace")
+    )
+    agents = read("AGENTS.md")
+    claimed_workflows = match(r"All (\d+) workflows are badged", agents, "AGENTS.md workflow count", failures)
+    claimed_scheduled = match(r"(\d+) scheduled workflows", agents, "AGENTS.md scheduled workflow count", failures)
+    if claimed_workflows and int(claimed_workflows) != len(workflow_files):
+        failures.append(f"AGENTS.md claims {claimed_workflows} workflows; found {len(workflow_files)}")
+    if claimed_scheduled and int(claimed_scheduled) != scheduled:
+        failures.append(f"AGENTS.md claims {claimed_scheduled} scheduled workflows; found {scheduled}")
+
     texts = tracked_texts()
     corpus = "\n".join(texts.values())
 

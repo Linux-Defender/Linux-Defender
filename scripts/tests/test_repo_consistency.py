@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Fail-closed guard for live workflow counts in the universal guide."""
+from __future__ import annotations
+
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+class RepoConsistencyWorkflowCountTests(unittest.TestCase):
+    def run_checker(self) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, str(ROOT / "scripts/check-repo-consistency.py")],
+            cwd=ROOT, capture_output=True, text=True,
+        )
+
+    def test_workflow_counts_match_the_tree(self) -> None:
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_wrong_workflow_count_fails_closed(self) -> None:
+        target = ROOT / "AGENTS.md"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(original.replace("All 29 workflows", "All 28 workflows"), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("AGENTS.md claims 28 workflows", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_wrong_scheduled_count_fails_closed(self) -> None:
+        target = ROOT / "AGENTS.md"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(original.replace("11 scheduled workflows", "10 scheduled workflows"), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("AGENTS.md claims 10 scheduled workflows", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    unittest.main()
