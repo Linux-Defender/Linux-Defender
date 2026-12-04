@@ -43,18 +43,19 @@ jobs:
           key=/tmp/flathub.gpg
           curl -fsSL --retry 3 --retry-delay 5 \
             https://dl.flathub.org/repo/flathub.gpg -o "$key"
-          flatpak remote-add --if-not-exists --user --gpg-import="$key" \
+          flatpak remote-add --system --if-not-exists --gpg-import="$key" \
             flathub https://dl.flathub.org/repo/
           # The Flathub CDN occasionally serves a self-redirect for the signed
-          # summary index. Fall back to the USTC mirror, whose content is still
+          # summary index. Flatpak's builder installs dependencies system-wide,
+          # so switch that remote to the USTC mirror. Its content is still
           # authenticated by the Flathub key imported above.
-          if ! flatpak remote-info --user flathub org.freedesktop.Sdk.Extension.node24//26.08 >/dev/null 2>&1; then
+          if ! flatpak remote-info --system flathub org.freedesktop.Sdk.Extension.node24//26.08 >/dev/null 2>&1; then
             echo 'Flathub summary index unavailable; retrying through the USTC mirror.'
-            flatpak remote-modify --user --url=https://mirrors.ustc.edu.cn/flathub/ flathub
+            flatpak remote-modify --system --url=https://mirrors.ustc.edu.cn/flathub/ flathub
           fi
-          flatpak remote-info --user flathub org.freedesktop.Sdk.Extension.node24//26.08 >/dev/null
-          flatpak remote-info --user flathub org.freedesktop.Sdk.Extension.rust-stable//26.08 >/dev/null
-          flatpak install --user --noninteractive flathub \
+          flatpak remote-info --system flathub org.freedesktop.Sdk.Extension.node24//26.08 >/dev/null
+          flatpak remote-info --system flathub org.freedesktop.Sdk.Extension.rust-stable//26.08 >/dev/null
+          flatpak install --system --noninteractive flathub \
             org.freedesktop.Sdk.Extension.node24//26.08 \
             org.freedesktop.Sdk.Extension.rust-stable//26.08
 
