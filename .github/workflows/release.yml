@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-deb:
-    uses: ./.github/workflows/build-deb.yml
+    uses: $/.github/workflows/build-deb.yml
     permissions:
       contents: read
     with:
@@ -27,7 +27,7 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-rpm:
-    uses: ./.github/workflows/build-rpm.yml
+    uses: $/.github/workflows/build-rpm.yml
     permissions:
       contents: read
     with:
@@ -37,7 +37,7 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-appimage:
-    uses: ./.github/workflows/build-appimage.yml
+    uses: $/.github/workflows/build-appimage.yml
     permissions:
       contents: read
     with:
@@ -47,14 +47,14 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-flatpak:
-    uses: ./.github/workflows/build-flatpak.yml
+    uses: $/.github/workflows/build-flatpak.yml
     permissions:
       contents: read
 
   # SBOM is generated in the same run as the packages, so the release ships a
   # dependency inventory that matches the exact lockfiles it was built from.
   build-sbom:
-    uses: ./.github/workflows/build-sbom.yml
+    uses: $/.github/workflows/build-sbom.yml
     permissions:
       contents: read
 
