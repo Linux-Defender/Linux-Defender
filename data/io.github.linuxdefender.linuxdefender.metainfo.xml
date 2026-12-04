@@ -31,55 +31,55 @@
     <screenshots>
         <screenshot type="default">
             <caption>Main application window with protection status and quick actions</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/main_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/main_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Scan view with profiles and targets</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/scan_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/scan_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Protection status after a detected threat</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/main_view_with_scan_result-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/main_view_with_scan_result-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Detected threats with quarantine and exclude actions</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/results_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/results_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Quarantine management</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/quarantine_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/quarantine_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Virus definition updates with host FreshClam</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/database_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/database_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Scan and update history</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/history_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/history_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Scan statistics and trends</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/analysis_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/analysis_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Host ClamAV components and setup guidance</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/components_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/components_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>System security audit</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/audit_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/audit_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Network connections and listening ports</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/network_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/network_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Configuration settings</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/config_view-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/config_view-2026-12d.png</image>
         </screenshot>
         <screenshot>
             <caption>Scan profile management</caption>
-            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/2503d88553ad1a28fbd26dd2a4d7780cf23c2248/screenshots/profile_management-2026-11d.png</image>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/dc27f4c08d422cb82d9d31c13e131befdcad6033/screenshots/profile_management-2026-12d.png</image>
         </screenshot>
     </screenshots>
     <launchable type="desktop-id">io.github.linuxdefender.linuxdefender.desktop</launchable>
