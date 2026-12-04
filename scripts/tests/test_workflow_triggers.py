@@ -60,6 +60,19 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("release-triggered Pages deploy returns", result.stderr)
         self.assertIn("release", result.stderr)
 
+    def test_local_reusable_workflow_paths_must_be_relative(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-all.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("uses: ./.github/workflows/build-deb.yml", text)
+        path.write_text(
+            text.replace("uses: ./.github/workflows/", "uses: $/.github/workflows/"),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("local reusable workflow must start with ./", result.stderr)
+
     def test_deploy_gate_cannot_widen_to_release_events(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/deploy-website.yml"

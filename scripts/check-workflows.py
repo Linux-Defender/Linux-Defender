@@ -73,6 +73,16 @@ def main() -> int:
                     f"{path.name}: PR trigger without PR-scoped concurrency; "
                     "a newer push must cancel stale runs"
                 )
+        # Reusable workflow paths must be real relative paths. A `$/...`
+        # value parses as YAML but GitHub cancels the called jobs.
+        for use in re.findall(r"^\s*uses:\s*(\S+)\s*$", path.read_text(encoding="utf-8"), re.M):
+            if ".github/workflows/" not in use:
+                continue
+            if not use.startswith("./"):
+                failures.append(f"{path.name}: local reusable workflow must start with ./: {use}")
+                continue
+            if not (ROOT / use[2:]).is_file():
+                failures.append(f"{path.name}: reusable workflow does not exist: {use}")
         for job_name, job in (data.get("jobs") or {}).items():
             if not isinstance(job, dict):
                 continue
