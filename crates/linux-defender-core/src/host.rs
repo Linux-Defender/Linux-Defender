@@ -1309,7 +1309,7 @@ mod tests {
         if let Some(path) = trusted_host_binary("freshclam") {
             assert!(
                 fallback_binary_paths("freshclam").contains(&path),
-                "unexpected privileged freshclam path: {path}"
+                "privileged freshclam path must stay inside the fixed system paths"
             );
         }
     }
