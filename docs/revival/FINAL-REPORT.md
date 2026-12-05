@@ -1,6 +1,16 @@
 # Final revival and release-readiness report
 
-Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-11-30; current handoff state 2026-12-05. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+
+## Current handoff state (2026-12-05, for the next model)
+
+- **Tip before this handoff report:** `691093e09207eba5e234c995631ec9f0384ee351` (`docs: pin AppStream to fresh 2026-12e screenshots`); this report is committed on top, so use `git rev-parse HEAD` for the current tip and `git ls-remote origin refs/heads/main` to confirm the push. Clean tree, only branch `main`.
+- **Recent commits:** `e88bbd74` MDX kept as non-built reference copies; `2f654532` reverted the fragile live MDX conversion; `aad4b045` (superseded) was that conversion; `37ff9c64` + `691093e0` staged and pinned the fresh `2026-12e` screenshot set; `25140553` ClamUI v0.6.2 parity; `ae278bc7` CodeQL alert fix; `948b8365` shared-history correction.
+- **Verified in this handoff pass:** `bash scripts/check-all.sh` rc=0; `bash scripts/deep-audit.sh --no-report` rc=0 (`DEEP AUDIT OK: 0 failure(s)`); 14/14 CI workflows `completed/success` on HEAD; `check-repo-consistency.py` version 0.7.1 / id `io.github.linuxdefender.linuxdefender`; `check-cross-layer.py` and `check-ipc-operations.py` (149 literal operations) OK; 10 translation catalogs at 1,645 messages; `check-screenshot-branding.py` 18 reviewed assets; all 13 pinned AppStream URLs HTTP 200; website build 31 pages with no broken local links; browser-loaded pages with 0 console errors; Lighthouse 3/3 and axe 26 runs / 0 violations; MDX reference sync test 3/3.
+- **Internal "matching":** one version across workspace/Tauri/desktop/AppStream/Flatpak/AUR/AI/harness/catalogs; one app id in all six formats; IPC allowlist and frontend operations agree; POT and all 10 catalogs agree; published Markdown and the 14 non-built MDX reference copies agree by test; screenshot hashes and AppStream pin agree byte-for-byte.
+- **Release state:** latest published release is **v0.7.1**; tags `v0.6.0`, `v0.7.0`, `v0.7.1` exist and are untouched. No new tag was created and no Release was dispatched. Release remains human-only.
+- **Explicit deferrals (not failures):** upstream ClamUI tray busy state (#411), network per-program/admin views (#448), custom window decorations (#409/#397), jiff migration (#425), blog/giscus/IndexNow and Weblate are dispositioned with reasons in `RELATED-PROJECT-REVIEW.md`; the live site stays on Markdown with MDX as a non-built second representation.
+- **Next-model checklist for a release:** re-read this file and the requirement ledger; run `./scripts/update-all.sh --check`, `bash scripts/check-all.sh`, `bash scripts/audit-consistency.sh`, `bash scripts/deep-audit.sh --no-report`; confirm CI 14/14; then let a human create the `v*` tag and dispatch Release — never do those from automation.
 
 ## Product shape
 
