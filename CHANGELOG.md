@@ -23,6 +23,10 @@
 
 ## [0.7.0] - 2026-12-04
 
+### Current UI captures
+
+- Refreshed all thirteen 900x700 UI captures as the `2026-12e` set from the current visual harness, including the corrected per-user history note in Logs and Statistics, and completed the two-commit AppStream/manifest pin transition so the website and metadata show the reviewed new blobs.
+
 ### Release preparation
 
 - Published the signed `v0.7.0` GitHub release with DEB app/helper, RPM helper, AppImage, both Flatpak bundles, the CycloneDX SBOM, and `SHA256SUMS`; `v0.7.0` was the latest release at that point.
