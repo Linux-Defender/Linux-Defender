@@ -66,7 +66,7 @@ fn load_and_save_retain_comments_order_and_repeated_directives() {
                 "kind": "freshclam",
                 "path": path,
                 "values": {
-                    "FutureClamavOption": ["retained"],
+                    "FutureClamavOption": ["existing"],
                     "DatabaseMirror": ["first.example", "replacement.example"],
                     "Checks": ["24"]
                 }
@@ -77,14 +77,71 @@ fn load_and_save_retain_comments_order_and_repeated_directives() {
     assert_eq!(saved["status"], "applied");
     assert_eq!(saved["manual_configurations"], json!([]));
     assert_eq!(saved["config_paths"]["changed"], true);
-    assert_eq!(saved["config_paths"]["durable"], true);
+    // A user-writable freshclam config may be edited, but it must not become
+    // the privileged updater's selected configuration.
+    assert_eq!(saved["config_paths"]["durable"], false);
+    assert_eq!(saved["config_paths"]["durable_keys"], json!([]));
     assert_eq!(
-        saved["config_paths"]["durable_keys"],
-        json!(["freshclam_conf_path"])
+        fixture.context.settings().expect("settings")["freshclam_conf_path"],
+        ""
     );
     assert_eq!(
         fs::read_to_string(path).expect("saved document"),
-        "# Keep this comment\nFutureClamavOption retained\nDatabaseMirror first.example\n\nDatabaseMirror replacement.example\nChecks 24\n"
+        "# Keep this comment\nFutureClamavOption existing\nDatabaseMirror first.example\n\nDatabaseMirror replacement.example\nChecks 24\n"
+    );
+}
+
+#[test]
+fn freshclam_command_hooks_and_root_owners_are_rejected() {
+    let fixture = TestContext::new();
+    let path = fixture.config("freshclam.conf");
+    fs::create_dir_all(&fixture.root).expect("root");
+    fs::write(&path, "Checks 12\n").expect("config fixture");
+
+    for (key, values) in [
+        ("DatabaseOwner", json!(["root"])),
+        ("DatabaseOwner", json!(["0"])),
+        ("DatabaseOwner", json!(["toor"])),
+        ("OnUpdateExecute", json!(["/tmp/payload"])),
+        ("OnErrorExecute", json!(["/tmp/payload"])),
+        ("OnOutdatedExecute", json!(["/tmp/payload"])),
+    ] {
+        let mut proposed = serde_json::Map::new();
+        proposed.insert(key.to_owned(), values);
+        let error = dispatch(
+            &fixture.context,
+            "save",
+            json!({"configs": [{"kind": "freshclam", "path": path, "values": proposed}]}),
+        )
+        .expect_err("dangerous freshclam directive must be rejected");
+        assert!(error.contains(key), "unexpected error for {key}: {error}");
+        assert_eq!(fs::read_to_string(&path).expect("config"), "Checks 12\n");
+    }
+}
+
+#[test]
+fn new_unknown_directives_are_rejected_but_existing_ones_are_preserved() {
+    let fixture = TestContext::new();
+    let path = fixture.config("freshclam.conf");
+    fs::create_dir_all(&fixture.root).expect("root");
+    fs::write(&path, "FutureClamavOption existing\n").expect("config fixture");
+
+    let error = dispatch(
+        &fixture.context,
+        "save",
+        json!({
+            "configs": [{
+                "kind": "freshclam",
+                "path": path,
+                "values": {"FutureClamavOption": ["new"], "NewUnknownDirective": ["value"]}
+            }]
+        }),
+    )
+    .expect_err("unknown directive changes must be rejected");
+    assert!(error.contains("FutureClamavOption"), "{error}");
+    assert_eq!(
+        fs::read_to_string(&path).expect("config"),
+        "FutureClamavOption existing\n"
     );
 }
 

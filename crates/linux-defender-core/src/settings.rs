@@ -7,7 +7,7 @@ use serde_json::{json, Value};
 use std::{
     collections::HashSet,
     fs::{self, OpenOptions},
-    io::ErrorKind,
+    io::{ErrorKind, Read},
     os::unix::fs::{OpenOptionsExt, PermissionsExt},
     path::Path,
 };
@@ -259,9 +259,21 @@ pub fn normalize_exclusion_patterns(exclusions: Option<&Value>) -> Value {
     Value::Array(normalized)
 }
 
+fn read_settings_bytes(path: &Path) -> std::io::Result<Vec<u8>> {
+    let mut file = OpenOptions::new()
+        .read(true)
+        // Settings live in a user-owned directory, but a same-user symlink must
+        // not redirect a settings read into another file.
+        .custom_flags(libc::O_NOFOLLOW)
+        .open(path)?;
+    let mut bytes = Vec::new();
+    file.read_to_end(&mut bytes)?;
+    Ok(bytes)
+}
+
 fn read_unlocked(paths: &Paths) -> AppResult<(Value, bool)> {
     let settings_path = paths.config_dir.join(SETTINGS_FILE);
-    let loaded = match fs::read(&settings_path) {
+    let loaded = match read_settings_bytes(&settings_path) {
         Ok(contents) => match serde_json::from_slice::<Value>(&contents) {
             Ok(value) if value.is_object() => value,
             Ok(_) | Err(_) => {
@@ -324,6 +336,7 @@ fn with_settings_lock<T>(paths: &Paths, operation: impl FnOnce() -> AppResult<T>
         .create(true)
         .truncate(false)
         .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW)
         .open(&lock_path)
         .map_err(|error| format!("failed to open settings lock: {error}"))?;
     file.set_permissions(fs::Permissions::from_mode(0o600))
@@ -367,6 +380,21 @@ mod tests {
             config_dir: temp.path().join("config/linux-defender"),
             data_dir: temp.path().join("data/linux-defender"),
         }
+    }
+
+    #[test]
+    fn settings_symlink_is_not_followed() {
+        use std::os::unix::fs::symlink;
+
+        let temp = TempDir::new().expect("temporary directory");
+        let paths = paths(&temp);
+        fs::create_dir_all(&paths.config_dir).expect("config directory");
+        let target = temp.path().join("outside.json");
+        fs::write(&target, br#"{"outside":true}"#).expect("target settings");
+        symlink(&target, paths.config_dir.join(SETTINGS_FILE)).expect("symlink");
+
+        let error = read(&paths).expect_err("symlinked settings must be rejected");
+        assert!(error.contains("failed to read"), "{error}");
     }
 
     #[test]

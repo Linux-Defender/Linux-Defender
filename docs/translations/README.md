@@ -8,7 +8,8 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   locales `de en es fr hu it nb pt_BR vi zh_CN`.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,638 source messages.
+  catalog contains all 1,641 source messages. Three new configuration
+  directive rejection strings currently use the documented English fallback.
 - **Human status: still open.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English
   strings that remain identical in non-English catalogs. Some are legitimate

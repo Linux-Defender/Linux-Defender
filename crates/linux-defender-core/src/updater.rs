@@ -2,7 +2,7 @@ use crate::common::{host_command, sanitize_line, sanitize_text, Context};
 use crate::host::{
     check_tool, config_file_exists, database_status, detect_freshclam_conf_path,
     freshclam_database_dir, host_binary, is_allowed_database_dir, resolve_freshclam_conf_path,
-    run_host,
+    run_host, trusted_host_binary,
 };
 use crate::AppResult;
 use serde::Serialize;
@@ -646,7 +646,7 @@ fn signal_service(ctx: &Context, pid: &str) -> AppResult<String> {
         return Ok(message());
     }
     let stderr = String::from_utf8_lossy(&signal.stderr).trim().to_owned();
-    let Some(pkexec) = host_binary("pkexec") else {
+    let Some(pkexec) = trusted_host_binary("pkexec") else {
         return Err(format!("Failed to send signal: {stderr}"));
     };
     let signal = run_host(
@@ -717,8 +717,16 @@ command -v clamdscan >/dev/null 2>&1 && clamdscan --reload >/dev/null 2>&1 || :
 }
 
 fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> {
-    let freshclam =
-        host_binary("freshclam").ok_or_else(|| "freshclam executable not found".to_owned())?;
+    // Resolve pkexec from a fixed root-owned path, never PATH. The same rule
+    // applies to freshclam when it is passed to pkexec: a user-writable binary
+    // earlier in PATH must not become root code execution.
+    let pkexec = trusted_host_binary("pkexec");
+    let freshclam = if pkexec.is_some() {
+        trusted_host_binary("freshclam")
+    } else {
+        host_binary("freshclam")
+    }
+    .ok_or_else(|| "freshclam executable not found".to_owned())?;
     let config = config_path.map(|path| format!("--config-file={path}"));
     if force {
         let database_dir = freshclam_database_dir(config_path);
@@ -735,7 +743,7 @@ fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> 
             freshclam,
         ];
         args.push(config.unwrap_or_default());
-        if let Some(pkexec) = host_binary("pkexec") {
+        if let Some(pkexec) = pkexec {
             return Ok(host_command(
                 &pkexec,
                 &[
@@ -756,7 +764,7 @@ fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> 
         args.push(config);
     }
     args.push("--verbose".to_owned());
-    if let Some(pkexec) = host_binary("pkexec") {
+    if let Some(pkexec) = pkexec {
         Ok(host_command(&pkexec, &args))
     } else {
         Ok(host_command(&args[0], &args[1..]))
@@ -1173,7 +1181,10 @@ fn selected_config(ctx: &Context, requested: Option<&str>) -> Option<String> {
         settings
             .get("freshclam_conf_path")
             .and_then(Value::as_str)
-            .filter(|path| !path.is_empty())
+            // Settings writes are restricted to config.save, but this filter
+            // is the final boundary for upgraded profiles that predate that
+            // restriction. Never parse a user-writable config as root.
+            .filter(|path| !path.is_empty() && crate::host::is_allowed_freshclam_conf_path(path))
             .map(str::to_owned)
     });
     resolve_freshclam_conf_path(configured.as_deref())
@@ -1344,6 +1355,27 @@ mod tests {
         assert!(!use_service_for_update(true, true, false, false));
         assert!(!use_service_for_update(true, false, true, true));
         assert!(!use_service_for_update(false, false, false, true));
+    }
+
+    #[test]
+    fn privileged_config_rejects_requested_and_persisted_custom_paths() {
+        let root = tempfile::tempdir().unwrap();
+        let ctx = context(root.path());
+        std::fs::create_dir_all(&ctx.paths.config_dir).unwrap();
+        std::fs::write(
+            ctx.paths.config_dir.join("settings.json"),
+            br#"{"freshclam_conf_path":"/tmp/attacker.conf"}"#,
+        )
+        .unwrap();
+
+        assert_ne!(
+            super::selected_config(&ctx, Some("/tmp/attacker.conf")),
+            Some("/tmp/attacker.conf".to_owned())
+        );
+        assert_ne!(
+            super::selected_config(&ctx, None),
+            Some("/tmp/attacker.conf".to_owned())
+        );
     }
 
     #[test]

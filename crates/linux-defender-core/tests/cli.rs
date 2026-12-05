@@ -551,12 +551,12 @@ fn privileged_helper_rejects_root_missing_and_non_numeric_pkexec_uid() {
 }
 
 #[test]
-fn privileged_helper_wrapper_keeps_protocol_mismatch_exit_code() {
+fn privileged_helper_wrapper_rejects_non_root_effective_uid() {
     let output = preferences_helper()
         .env("PKEXEC_UID", "1000")
         .output()
         .expect("run linux-defender-apply-preferences without protocol");
-    assert_eq!(output.status.code(), Some(4));
+    assert_eq!(output.status.code(), Some(3));
 }
 
 #[test]

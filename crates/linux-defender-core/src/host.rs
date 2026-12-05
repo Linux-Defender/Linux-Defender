@@ -163,6 +163,21 @@ pub fn host_binary(binary: &str) -> Option<String> {
         .find(|candidate| host_regular_executable(candidate))
 }
 
+/// Resolve an executable that may be handed to a privileged launcher. PATH is
+/// deliberately ignored: only fixed system locations whose final target is a
+/// root-owned, non-writable regular file are accepted.
+pub fn trusted_host_binary(binary: &str) -> Option<String> {
+    if !binary
+        .chars()
+        .all(|character| character.is_ascii_alphanumeric() || character == '-' || character == '_')
+    {
+        return None;
+    }
+    fallback_binary_paths(binary)
+        .into_iter()
+        .find(|candidate| crate::privileged::trusted_host_program(candidate, true, is_flatpak()))
+}
+
 /// Fixed system locations used when `which` is unavailable (minimal images).
 fn fallback_binary_paths(binary: &str) -> [String; 4] {
     [
@@ -1270,6 +1285,17 @@ mod tests {
         // which_host_binary returns None on spawn failure instead of
         // short-circuiting host_binary.
         assert!(paths.iter().all(|path| path.starts_with('/')));
+    }
+
+    #[test]
+    fn privileged_binary_resolution_uses_only_fixed_system_paths() {
+        assert_eq!(trusted_host_binary("../freshclam"), None);
+        if let Some(path) = trusted_host_binary("freshclam") {
+            assert!(
+                fallback_binary_paths("freshclam").contains(&path),
+                "unexpected privileged freshclam path: {path}"
+            );
+        }
     }
 
     #[test]

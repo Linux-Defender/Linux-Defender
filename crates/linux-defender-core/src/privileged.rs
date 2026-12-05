@@ -317,7 +317,7 @@ fn host_metadata_is_trusted(metadata: &[u8], executable: bool) -> bool {
 
 // Host tools may be root-provided symlinks, so inspect the resolved executable.
 // Its fixed format makes any extra or malformed host output fail closed.
-fn trusted_host_program(path: &str, executable: bool, flatpak: bool) -> bool {
+pub(crate) fn trusted_host_program(path: &str, executable: bool, flatpak: bool) -> bool {
     host_command_in_environment(
         HOST_STAT,
         &["--dereference", "--format=%f:%u", "--", path],
@@ -2409,6 +2409,12 @@ pub fn run_helper(args: &[String]) -> i32 {
             return 3;
         }
     };
+    // Defence in depth: a setuid regression in packaging must not let the
+    // helper perform configuration writes as an unprivileged user.
+    if unsafe { libc::geteuid() } != 0 {
+        eprintln!("Error: privileged helper must run as root");
+        return 3;
+    }
     let Some(protocol) = args.first() else {
         eprintln!("Error: missing --protocol=4");
         return 4;

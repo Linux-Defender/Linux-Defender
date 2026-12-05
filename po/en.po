@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 02:18-0500\n"
+"POT-Creation-Date: 2026-12-05 04:33-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: English\n"
@@ -1454,67 +1454,79 @@ msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
-#: crates/linux-defender-core/src/config.rs:330
-#: crates/linux-defender-core/src/config.rs:349
+#: crates/linux-defender-core/src/config.rs:431
+#: crates/linux-defender-core/src/config.rs:450
 msgid "Configuration file not found"
 msgstr "Configuration file not found"
 
-#: crates/linux-defender-core/src/config.rs:414
+#: crates/linux-defender-core/src/config.rs:515
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "Invalid scheduled scan configuration: {error}"
 
-#: crates/linux-defender-core/src/config.rs:473
-#: crates/linux-defender-core/src/config.rs:531
+#: crates/linux-defender-core/src/config.rs:574
+#: crates/linux-defender-core/src/config.rs:632
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr "Not attempted because an earlier direct configuration write failed"
 
-#: crates/linux-defender-core/src/config.rs:511
+#: crates/linux-defender-core/src/config.rs:612
 msgid "Protected configuration write failed"
 msgstr "Protected configuration write failed"
 
-#: crates/linux-defender-core/src/config.rs:586
+#: crates/linux-defender-core/src/config.rs:695
 msgid "Cannot save configuration paths: {error}"
 msgstr "Cannot save configuration paths: {error}"
 
-#: crates/linux-defender-core/src/config.rs:616
-#: crates/linux-defender-core/src/config.rs:650
+#: crates/linux-defender-core/src/config.rs:725
+#: crates/linux-defender-core/src/config.rs:759
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "Cannot save scheduled scan preferences: {error}"
 
-#: crates/linux-defender-core/src/config.rs:629
-#: crates/linux-defender-core/src/config.rs:638
+#: crates/linux-defender-core/src/config.rs:738
+#: crates/linux-defender-core/src/config.rs:747
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr "Failed to apply scheduled scan configuration: {error}"
 
-#: crates/linux-defender-core/src/config.rs:712
+#: crates/linux-defender-core/src/config.rs:821
 msgid "Configuration path appears more than once: {path}"
 msgstr "Configuration path appears more than once: {path}"
 
-#: crates/linux-defender-core/src/config.rs:720
+#: crates/linux-defender-core/src/config.rs:829
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "Configuration kinds sharing {setting} must use the same path"
 
-#: crates/linux-defender-core/src/config.rs:731
+#: crates/linux-defender-core/src/config.rs:840
 msgid "Cannot prepare {path}: {error}"
 msgstr "Cannot prepare {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:824
+#: crates/linux-defender-core/src/config.rs:938
 msgid "Cannot read {path}: {error}"
 msgstr "Cannot read {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:834
+#: crates/linux-defender-core/src/config.rs:948
 msgid "Configuration is not a regular file: {path}"
 msgstr "Configuration is not a regular file: {path}"
 
-#: crates/linux-defender-core/src/config.rs:840
+#: crates/linux-defender-core/src/config.rs:954
 msgid "Cannot create {path}: {error}"
 msgstr "Cannot create {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:849
+#: crates/linux-defender-core/src/config.rs:963
 msgid "Cannot write {path}: {error}"
 msgstr "Cannot write {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:961
+#: crates/linux-defender-core/src/config.rs:1088
+msgid "Configuration directive {key} cannot be changed through Linux Defender"
+msgstr "Configuration directive {key} cannot be changed through Linux Defender"
+
+#: crates/linux-defender-core/src/config.rs:1108
+msgid "{key}: command hooks are not allowed in Linux Defender configuration"
+msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
+
+#: crates/linux-defender-core/src/config.rs:1120
+msgid "{key}: running ClamAV as root is not allowed"
+msgstr "{key}: running ClamAV as root is not allowed"
+
+#: crates/linux-defender-core/src/config.rs:1137
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1522,40 +1534,40 @@ msgstr ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
 
-#: crates/linux-defender-core/src/config.rs:988
+#: crates/linux-defender-core/src/config.rs:1164
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:994
+#: crates/linux-defender-core/src/config.rs:1170
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: invalid boolean value: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1024
+#: crates/linux-defender-core/src/config.rs:1200
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: value {value} is below minimum {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1035
+#: crates/linux-defender-core/src/config.rs:1211
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: value {value} exceeds maximum {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1047
+#: crates/linux-defender-core/src/config.rs:1223
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: not a valid integer: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1056
+#: crates/linux-defender-core/src/config.rs:1232
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: size must start with a number: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1073
+#: crates/linux-defender-core/src/config.rs:1249
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1093
+#: crates/linux-defender-core/src/config.rs:1269
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: string value cannot be empty"
 
-#: crates/linux-defender-core/src/config.rs:1104
+#: crates/linux-defender-core/src/config.rs:1280
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 
@@ -1569,47 +1581,47 @@ msgstr "Stored in settings file (keyring unavailable — less secure)"
 msgid "translator-credits"
 msgstr "translator-credits"
 
-#: crates/linux-defender-core/src/host.rs:522
+#: crates/linux-defender-core/src/host.rs:537
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:528
+#: crates/linux-defender-core/src/host.rs:543
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:534
+#: crates/linux-defender-core/src/host.rs:549
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:539
+#: crates/linux-defender-core/src/host.rs:554
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1153
+#: crates/linux-defender-core/src/host.rs:1168
 msgid "Daemon not responding: {error}"
 msgstr "Daemon not responding: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1156
+#: crates/linux-defender-core/src/host.rs:1171
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} found but returned error: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1161
+#: crates/linux-defender-core/src/host.rs:1176
 msgid "{service} is active"
 msgstr "{service} is active"
 
-#: crates/linux-defender-core/src/host.rs:1164
+#: crates/linux-defender-core/src/host.rs:1179
 msgid "No virus database files found in {path}"
 msgstr "No virus database files found in {path}"
 
-#: crates/linux-defender-core/src/host.rs:1170
+#: crates/linux-defender-core/src/host.rs:1185
 msgid "Error accessing database {path}: {error}"
 msgstr "Error accessing database {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1176
+#: crates/linux-defender-core/src/host.rs:1191
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} is not installed. Please install it with: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1186
+#: crates/linux-defender-core/src/host.rs:1201
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1823,7 +1835,7 @@ msgid "Reading configuration"
 msgstr "Reading configuration"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3197
+#: crates/linux-defender-core/src/privileged.rs:3203
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -2293,7 +2305,7 @@ msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "Update signal sent to freshclam service (PID {pid})"
 
 #. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:961
+#: crates/linux-defender-core/src/updater.rs:969
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
@@ -2301,7 +2313,7 @@ msgstr ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
 
-#: crates/linux-defender-core/src/updater.rs:991
+#: crates/linux-defender-core/src/updater.rs:999
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
@@ -2309,28 +2321,28 @@ msgstr[1] "Update timed out after {minutes} minutes without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1130
+#: crates/linux-defender-core/src/updater.rs:1138
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "Database update completed — {count} database updated"
 msgstr[1] "Database update completed — {count} databases updated"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1140
+#: crates/linux-defender-core/src/updater.rs:1148
 msgid "Database update completed — Already up to date"
 msgstr "Database update completed — Already up to date"
 
-#: crates/linux-defender-core/src/updater.rs:1212
+#: crates/linux-defender-core/src/updater.rs:1223
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Selected freshclam config does not exist: {path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1250
+#: crates/linux-defender-core/src/updater.rs:1261
 msgid "Could not determine freshclam PID"
 msgstr "Could not determine freshclam PID"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1260
+#: crates/linux-defender-core/src/updater.rs:1271
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2575,43 +2587,43 @@ msgstr "Scanning Device"
 msgid "Device Scan Complete"
 msgstr "Device Scan Complete"
 
-#: desktop/src-tauri/src/runtime.rs:499
+#: desktop/src-tauri/src/runtime.rs:525
 msgid "Quick Scan"
 msgstr "Quick Scan"
 
-#: desktop/src-tauri/src/runtime.rs:500
+#: desktop/src-tauri/src/runtime.rs:526
 msgid "Full Scan"
 msgstr "Full Scan"
 
-#: desktop/src-tauri/src/runtime.rs:501
+#: desktop/src-tauri/src/runtime.rs:527
 msgid "Home Folder"
 msgstr "Home Folder"
 
-#: desktop/src-tauri/src/runtime.rs:502
+#: desktop/src-tauri/src/runtime.rs:528
 msgid "Update Database"
 msgstr "Update Database"
 
-#: desktop/src-tauri/src/runtime.rs:503
+#: desktop/src-tauri/src/runtime.rs:529
 msgid "Scan Profile"
 msgstr "Scan Profile"
 
-#: desktop/src-tauri/src/runtime.rs:504
+#: desktop/src-tauri/src/runtime.rs:530
 msgid "Quit"
 msgstr "Quit"
 
-#: desktop/src-tauri/src/runtime.rs:894
+#: desktop/src-tauri/src/runtime.rs:922
 msgid "Add Folders"
 msgstr "Add Folders"
 
-#: desktop/src-tauri/src/runtime.rs:896
+#: desktop/src-tauri/src/runtime.rs:924
 msgid "Add Files"
 msgstr "Add Files"
 
-#: desktop/src-tauri/src/runtime.rs:981
+#: desktop/src-tauri/src/runtime.rs:1009
 msgid "Export"
 msgstr "Export"
 
-#: desktop/src-tauri/src/runtime.rs:1217
+#: desktop/src-tauri/src/runtime.rs:1245
 msgid "Open"
 msgstr "Open"
 
@@ -7727,7 +7739,6 @@ msgstr "System is protected"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
-
 
 #~ msgid "View Logs"
 #~ msgstr "View Logs"

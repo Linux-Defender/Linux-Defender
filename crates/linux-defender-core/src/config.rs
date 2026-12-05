@@ -3,6 +3,7 @@ use crate::{host, AppResult};
 use chrono::Local;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::ffi::CString;
 use std::fs;
 use std::path::{Component, Path, PathBuf};
 use std::sync::{LazyLock, Mutex};
@@ -12,6 +13,106 @@ const CLAMD_SIZE_DIRECTIVES: [&str; 3] = ["MaxFileSize", "MaxScanSize", "OnAcces
 
 static AUTHORIZED_DOCUMENTS: LazyLock<Mutex<BTreeMap<PathBuf, ConfigDocument>>> =
     LazyLock::new(|| Mutex::new(BTreeMap::new()));
+/// Directives that may be added or changed through the renderer. Existing
+/// directives outside these lists are preserved only while unchanged; a new or
+/// modified unknown directive is rejected. This is intentionally an allowlist:
+/// ClamAV configuration is consumed by privileged daemons, so an unknown key
+/// must not become a privileged execution or file-write primitive.
+const SAFE_CLAMD_DIRECTIVES: &[&str] = &[
+    "AlertBrokenExecutables",
+    "CommandReadTimeout",
+    "CrossFilesystems",
+    "DatabaseDirectory",
+    "DetectPUA",
+    "ExcludeFile",
+    "ExcludePath",
+    "FollowDirectorySymlinks",
+    "FollowFileSymlinks",
+    "Foreground",
+    "IdleTimeout",
+    "LocalSocket",
+    "LogFile",
+    "LogFileMaxSize",
+    "LogRotate",
+    "LogSyslog",
+    "LogTime",
+    "LogVerbose",
+    "MaxDirectoryRecursion",
+    "MaxEmbeddedPE",
+    "MaxFileSize",
+    "MaxFiles",
+    "MaxHTMLNormalize",
+    "MaxHTMLNoTags",
+    "MaxIconsPE",
+    "MaxPartitions",
+    "MaxRecursion",
+    "MaxScanSize",
+    "MaxScanTime",
+    "MaxScriptNormalize",
+    "MaxThreads",
+    "MaxZipTypeRcg",
+    "OnAccessCurlTimeout",
+    "OnAccessDenyOnError",
+    "OnAccessDisableDDD",
+    "OnAccessExcludePath",
+    "OnAccessExcludeRootUID",
+    "OnAccessExcludeUID",
+    "OnAccessExcludeUname",
+    "OnAccessExtraScanning",
+    "OnAccessIncludePath",
+    "OnAccessMaxFileSize",
+    "OnAccessMaxThreads",
+    "OnAccessMountPath",
+    "OnAccessPrevention",
+    "OnAccessRetryAttempts",
+    "PidFile",
+    "ReadTimeout",
+    "ScanArchive",
+    "ScanELF",
+    "ScanHTML",
+    "ScanMail",
+    "ScanOLE2",
+    "ScanPDF",
+    "ScanPE",
+    "ScanSWF",
+    "SendBufTimeout",
+    "StreamMaxLength",
+    "TemporaryDirectory",
+    "User",
+];
+
+const SAFE_FRESHCLAM_DIRECTIVES: &[&str] = &[
+    "Checks",
+    "ConnectTimeout",
+    "DatabaseCustomURL",
+    "DatabaseDirectory",
+    "DatabaseMirror",
+    "DatabaseOwner",
+    "HTTPProxyPassword",
+    "HTTPProxyPort",
+    "HTTPProxyServer",
+    "HTTPProxyUsername",
+    "LogFile",
+    "LogFileMaxSize",
+    "LogFacility",
+    "LogRotate",
+    "LogSyslog",
+    "LogTime",
+    "LogVerbose",
+    "MaxAttempts",
+    "NotifyClamd",
+    "PidFile",
+    "PrivateMirror",
+    "ReceiveTimeout",
+    "ScriptedUpdates",
+    "UpdateLogFile",
+];
+
+/// freshclam runs these after a database update. A renderer-supplied value here
+/// would turn a normal update prompt into root command execution.
+const COMMAND_HOOK_DIRECTIVES: &[&str] =
+    &["OnErrorExecute", "OnOutdatedExecute", "OnUpdateExecute"];
+
 const BOOLEAN_DIRECTIVES: &[&str] = &[
     "LogVerbose",
     "LogSyslog",
@@ -143,8 +244,9 @@ impl ConfigDocument {
 
     fn replace_values(&self, proposed: BTreeMap<String, Vec<String>>) -> Self {
         // Only submitted directives change. Unmentioned keys (including
-        // unknown/future directives) are preserved; removal is expressed by
-        // sending an empty array for a key.
+        // unknown/future directives) are preserved; a changed or newly added
+        // unknown key is rejected by validate_proposed_changes. Removal is
+        // expressed by sending an empty array for a key.
         let mut updated = self.clone();
         for (key, entries) in proposed {
             let old_lines = updated.line_numbers.remove(&key).unwrap_or_default();
@@ -559,6 +661,14 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
     let mut successful_paths = outcomes
         .iter()
         .filter(|outcome| outcome.error.is_none())
+        // A custom freshclam configuration is user-editable, but the updater
+        // may only hand a distro config to privileged freshclam. Persisting an
+        // arbitrary path here would later turn a normal update prompt into
+        // parsing attacker-controlled hooks as root.
+        .filter(|outcome| {
+            outcome.kind != ConfigKind::Freshclam
+                || host::is_allowed_freshclam_conf_path(&outcome.path.to_string_lossy())
+        })
         .map(|outcome| {
             (
                 outcome.kind.settings_key().to_owned(),
@@ -735,6 +845,11 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
         };
         if loaded.encoding == "latin-1" {
             return Err("This configuration uses non-UTF-8 bytes; refusing to rewrite it. Edit the file on the host.".into());
+        }
+        let structural_errors =
+            validate_proposed_changes(ctx, kind, &loaded.values, &proposed_values);
+        if !structural_errors.is_empty() {
+            return Err(structural_errors.join("\n"));
         }
         let mut proposal = loaded.replace_values(proposed_values);
         proposal.normalize_size_units();
@@ -939,6 +1054,81 @@ fn values(arguments: &Map<String, Value>) -> AppResult<BTreeMap<String, Vec<Stri
         .collect()
 }
 
+fn is_safe_directive(kind: ConfigKind, key: &str) -> bool {
+    match kind.resolved_kind() {
+        ConfigKind::Freshclam => SAFE_FRESHCLAM_DIRECTIVES.contains(&key),
+        ConfigKind::Clamd => SAFE_CLAMD_DIRECTIVES.contains(&key),
+        ConfigKind::Onaccess => unreachable!("on-access configurations use the clamd allowlist"),
+    }
+}
+
+fn passwd_uid(name: &str) -> Option<u32> {
+    let name = CString::new(name).ok()?;
+    let mut entry = unsafe { std::mem::zeroed::<libc::passwd>() };
+    let mut buffer = vec![0; 16 * 1024];
+    let mut result = std::ptr::null_mut();
+    let status = unsafe {
+        libc::getpwnam_r(
+            name.as_ptr(),
+            &mut entry,
+            buffer.as_mut_ptr(),
+            buffer.len(),
+            &mut result,
+        )
+    };
+    (status == 0 && !result.is_null()).then_some(entry.pw_uid)
+}
+
+fn is_root_identity(value: &str) -> bool {
+    let value = value.trim();
+    value.eq_ignore_ascii_case("root")
+        || value.parse::<u32>().is_ok_and(|uid| uid == 0)
+        || passwd_uid(value) == Some(0)
+}
+
+/// Reject changes that would add or rewrite a directive the renderer has no
+/// reviewed support for. Unchanged future directives are preserved, so a newer
+/// ClamAV configuration can still be edited without silently dropping keys.
+fn validate_proposed_changes(
+    ctx: &Context,
+    kind: ConfigKind,
+    loaded: &BTreeMap<String, Vec<String>>,
+    proposed: &BTreeMap<String, Vec<String>>,
+) -> Vec<String> {
+    let mut errors = Vec::new();
+    for (key, entries) in proposed {
+        // Removing a directive is always allowed; it cannot introduce a new
+        // capability. Replacing an existing directive with an identical value
+        // is also not a change.
+        if entries.is_empty() || loaded.get(key) == Some(entries) {
+            continue;
+        }
+        // Identity directives are not exposed by the editor. Reject every
+        // change, not just a literal "root": a passwd alias can also map to
+        // uid 0, and these values alter the privilege of the daemon process.
+        if matches!(key.as_str(), "DatabaseOwner" | "User") {
+            errors.push(
+                crate::i18n::translate(
+                    ctx,
+                    "Configuration directive {key} cannot be changed through Linux Defender",
+                )
+                .replace("{key}", key),
+            );
+            continue;
+        }
+        if !is_safe_directive(kind, key) {
+            errors.push(
+                crate::i18n::translate(
+                    ctx,
+                    "Configuration directive {key} cannot be changed through Linux Defender",
+                )
+                .replace("{key}", key),
+            );
+        }
+    }
+    errors
+}
+
 fn validate_values(
     ctx: &Context,
     kind: ConfigKind,
@@ -946,6 +1136,25 @@ fn validate_values(
 ) -> Vec<String> {
     let mut errors = Vec::new();
     for (key, entries) in values {
+        if COMMAND_HOOK_DIRECTIVES.contains(&key.as_str()) && !entries.is_empty() {
+            errors.push(
+                crate::i18n::translate(
+                    ctx,
+                    "{key}: command hooks are not allowed in Linux Defender configuration",
+                )
+                .replace("{key}", key),
+            );
+            continue;
+        }
+        if matches!(key.as_str(), "DatabaseOwner" | "User")
+            && entries.iter().any(|entry| is_root_identity(entry))
+        {
+            errors.push(
+                crate::i18n::translate(ctx, "{key}: running ClamAV as root is not allowed")
+                    .replace("{key}", key),
+            );
+            continue;
+        }
         for value in entries {
             if let Some(error) = validate_option(ctx, key, value) {
                 errors.push(error);
@@ -1211,6 +1420,16 @@ mod tests {
     use super::*;
     use std::collections::BTreeMap;
     use std::path::PathBuf;
+
+    #[test]
+    fn root_identity_detection_includes_passwd_aliases() {
+        assert!(is_root_identity("root"));
+        assert!(is_root_identity("0"));
+        assert!(!is_root_identity("clamav"));
+        if let Some(uid) = passwd_uid("root") {
+            assert_eq!(uid, 0);
+        }
+    }
 
     #[test]
     fn manual_configurations_preserve_native_text_for_failed_or_unconfirmed_writes() {

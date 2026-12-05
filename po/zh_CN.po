@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 02:18-0500\n"
+"POT-Creation-Date: 2026-12-05 04:33-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1418,67 +1418,79 @@ msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
-#: crates/linux-defender-core/src/config.rs:330
-#: crates/linux-defender-core/src/config.rs:349
+#: crates/linux-defender-core/src/config.rs:431
+#: crates/linux-defender-core/src/config.rs:450
 msgid "Configuration file not found"
 msgstr "未找到配置文件"
 
-#: crates/linux-defender-core/src/config.rs:414
+#: crates/linux-defender-core/src/config.rs:515
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "定时扫描配置无效：{error}"
 
-#: crates/linux-defender-core/src/config.rs:473
-#: crates/linux-defender-core/src/config.rs:531
+#: crates/linux-defender-core/src/config.rs:574
+#: crates/linux-defender-core/src/config.rs:632
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr "由于此前直接写入配置失败，未尝试执行"
 
-#: crates/linux-defender-core/src/config.rs:511
+#: crates/linux-defender-core/src/config.rs:612
 msgid "Protected configuration write failed"
 msgstr "写入受保护配置失败"
 
-#: crates/linux-defender-core/src/config.rs:586
+#: crates/linux-defender-core/src/config.rs:695
 msgid "Cannot save configuration paths: {error}"
 msgstr "无法保存配置路径：{error}"
 
-#: crates/linux-defender-core/src/config.rs:616
-#: crates/linux-defender-core/src/config.rs:650
+#: crates/linux-defender-core/src/config.rs:725
+#: crates/linux-defender-core/src/config.rs:759
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "无法保存定时扫描首选项：{error}"
 
-#: crates/linux-defender-core/src/config.rs:629
-#: crates/linux-defender-core/src/config.rs:638
+#: crates/linux-defender-core/src/config.rs:738
+#: crates/linux-defender-core/src/config.rs:747
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr "应用定时扫描配置失败：{error}"
 
-#: crates/linux-defender-core/src/config.rs:712
+#: crates/linux-defender-core/src/config.rs:821
 msgid "Configuration path appears more than once: {path}"
 msgstr "配置路径重复出现：{path}"
 
-#: crates/linux-defender-core/src/config.rs:720
+#: crates/linux-defender-core/src/config.rs:829
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "共享 {setting} 的配置类型必须使用相同的路径"
 
-#: crates/linux-defender-core/src/config.rs:731
+#: crates/linux-defender-core/src/config.rs:840
 msgid "Cannot prepare {path}: {error}"
 msgstr "无法准备 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:824
+#: crates/linux-defender-core/src/config.rs:938
 msgid "Cannot read {path}: {error}"
 msgstr "无法读取 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:834
+#: crates/linux-defender-core/src/config.rs:948
 msgid "Configuration is not a regular file: {path}"
 msgstr "配置文件不是普通文件：{path}"
 
-#: crates/linux-defender-core/src/config.rs:840
+#: crates/linux-defender-core/src/config.rs:954
 msgid "Cannot create {path}: {error}"
 msgstr "无法创建 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:849
+#: crates/linux-defender-core/src/config.rs:963
 msgid "Cannot write {path}: {error}"
 msgstr "无法写入 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:961
+#: crates/linux-defender-core/src/config.rs:1088
+msgid "Configuration directive {key} cannot be changed through Linux Defender"
+msgstr "Configuration directive {key} cannot be changed through Linux Defender"
+
+#: crates/linux-defender-core/src/config.rs:1108
+msgid "{key}: command hooks are not allowed in Linux Defender configuration"
+msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
+
+#: crates/linux-defender-core/src/config.rs:1120
+msgid "{key}: running ClamAV as root is not allowed"
+msgstr "{key}: running ClamAV as root is not allowed"
+
+#: crates/linux-defender-core/src/config.rs:1137
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1486,40 +1498,40 @@ msgstr ""
 "访问时扫描至少需要一项防循环排除规则：排除用户名、排除用户 ID 或排除 root 用"
 "户"
 
-#: crates/linux-defender-core/src/config.rs:988
+#: crates/linux-defender-core/src/config.rs:1164
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:994
+#: crates/linux-defender-core/src/config.rs:1170
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}：无效的布尔值：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1024
+#: crates/linux-defender-core/src/config.rs:1200
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}：值 {value} 小于最小值 {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1035
+#: crates/linux-defender-core/src/config.rs:1211
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}：值 {value} 超过最大值 {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1047
+#: crates/linux-defender-core/src/config.rs:1223
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}：无效的整数：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1056
+#: crates/linux-defender-core/src/config.rs:1232
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}：大小值必须以数字开头：{value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1073
+#: crates/linux-defender-core/src/config.rs:1249
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1093
+#: crates/linux-defender-core/src/config.rs:1269
 msgid "{key}: string value cannot be empty"
 msgstr "{key}：字符串值不能为空"
 
-#: crates/linux-defender-core/src/config.rs:1104
+#: crates/linux-defender-core/src/config.rs:1280
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}：URL 必须以 http(s)://、ftp(s):// 或 file:// 开头"
 
@@ -1533,47 +1545,47 @@ msgstr "存储在设置文件中（密钥环不可用 — 安全性较低）"
 msgid "translator-credits"
 msgstr "Markson Hosben <marksonhosben@proton.me>"
 
-#: crates/linux-defender-core/src/host.rs:522
+#: crates/linux-defender-core/src/host.rs:537
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:528
+#: crates/linux-defender-core/src/host.rs:543
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:534
+#: crates/linux-defender-core/src/host.rs:549
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:539
+#: crates/linux-defender-core/src/host.rs:554
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1153
+#: crates/linux-defender-core/src/host.rs:1168
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1156
+#: crates/linux-defender-core/src/host.rs:1171
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1161
+#: crates/linux-defender-core/src/host.rs:1176
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1164
+#: crates/linux-defender-core/src/host.rs:1179
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1170
+#: crates/linux-defender-core/src/host.rs:1185
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1176
+#: crates/linux-defender-core/src/host.rs:1191
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1186
+#: crates/linux-defender-core/src/host.rs:1201
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1772,7 +1784,7 @@ msgid "Reading configuration"
 msgstr "读取配置"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3197
+#: crates/linux-defender-core/src/privileged.rs:3203
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr "特权助手安装失败。请重试或手动安装。"
@@ -2225,7 +2237,7 @@ msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "已向 freshclam 服务（PID {pid}）发送更新信号"
 
 #. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:961
+#: crates/linux-defender-core/src/updater.rs:969
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
@@ -2233,34 +2245,34 @@ msgstr ""
 "另一个 freshclam 实例正在运行（PID {pid}）。请先停止它：sudo systemctl stop "
 "clamav-freshclam"
 
-#: crates/linux-defender-core/src/updater.rs:991
+#: crates/linux-defender-core/src/updater.rs:999
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1130
+#: crates/linux-defender-core/src/updater.rs:1138
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "数据库更新已完成 — 已更新 {count} 个数据库"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1140
+#: crates/linux-defender-core/src/updater.rs:1148
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1212
+#: crates/linux-defender-core/src/updater.rs:1223
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1250
+#: crates/linux-defender-core/src/updater.rs:1261
 msgid "Could not determine freshclam PID"
 msgstr "无法确定 freshclam 的 PID"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1260
+#: crates/linux-defender-core/src/updater.rs:1271
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2504,43 +2516,43 @@ msgstr "正在扫描设备"
 msgid "Device Scan Complete"
 msgstr "设备扫描完成"
 
-#: desktop/src-tauri/src/runtime.rs:499
+#: desktop/src-tauri/src/runtime.rs:525
 msgid "Quick Scan"
 msgstr "快速扫描"
 
-#: desktop/src-tauri/src/runtime.rs:500
+#: desktop/src-tauri/src/runtime.rs:526
 msgid "Full Scan"
 msgstr "全盘扫描"
 
-#: desktop/src-tauri/src/runtime.rs:501
+#: desktop/src-tauri/src/runtime.rs:527
 msgid "Home Folder"
 msgstr "主文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:502
+#: desktop/src-tauri/src/runtime.rs:528
 msgid "Update Database"
 msgstr "更新数据库"
 
-#: desktop/src-tauri/src/runtime.rs:503
+#: desktop/src-tauri/src/runtime.rs:529
 msgid "Scan Profile"
 msgstr "扫描配置方案"
 
-#: desktop/src-tauri/src/runtime.rs:504
+#: desktop/src-tauri/src/runtime.rs:530
 msgid "Quit"
 msgstr "退出"
 
-#: desktop/src-tauri/src/runtime.rs:894
+#: desktop/src-tauri/src/runtime.rs:922
 msgid "Add Folders"
 msgstr "添加文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:896
+#: desktop/src-tauri/src/runtime.rs:924
 msgid "Add Files"
 msgstr "添加文件"
 
-#: desktop/src-tauri/src/runtime.rs:981
+#: desktop/src-tauri/src/runtime.rs:1009
 msgid "Export"
 msgstr "导出"
 
-#: desktop/src-tauri/src/runtime.rs:1217
+#: desktop/src-tauri/src/runtime.rs:1245
 msgid "Open"
 msgstr "打开"
 
@@ -7563,7 +7575,6 @@ msgstr "系统已受到保护"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
-
 
 #~ msgid "View Logs"
 #~ msgstr "View Logs"

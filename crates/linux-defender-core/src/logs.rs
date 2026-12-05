@@ -8,7 +8,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs,
-    io::{Cursor, Write},
+    io::{Cursor, Read, Write},
     os::unix::fs::{MetadataExt, OpenOptionsExt},
     path::{Component, Path, PathBuf},
     sync::LazyLock,
@@ -252,6 +252,8 @@ pub fn write_debug(ctx: &Context, level: &str, target: &str, message: &str) -> A
         .create(true)
         .append(true)
         .mode(0o600)
+        // A same-user symlink must not redirect diagnostics into another file.
+        .custom_flags(libc::O_NOFOLLOW)
         .open(&path)
         .map_err(|error| format!("opening debug log: {error}"))?;
     file.write_all(line.as_bytes())
@@ -575,8 +577,7 @@ fn debug_list(ctx: &Context) -> AppResult<Value> {
 fn debug_read(ctx: &Context, args: &Value) -> AppResult<Value> {
     let name = required_debug_name(args)?;
     let path = debug_dir(ctx).join(name);
-    let content =
-        fs::read_to_string(&path).map_err(|error| format!("reading debug log: {error}"))?;
+    let content = read_debug_text(&path).map_err(|error| format!("reading debug log: {error}"))?;
     Ok(json!({"name": name, "content": private_text(&content)}))
 }
 
@@ -622,7 +623,7 @@ fn debug_export(ctx: &Context) -> AppResult<Value> {
             .map_err(|error| error.to_string())?;
         archive
             .write_all(
-                private_text(&fs::read_to_string(&path).map_err(|error| error.to_string())?)
+                private_text(&read_debug_text(&path).map_err(|error| error.to_string())?)
                     .as_bytes(),
             )
             .map_err(|error| error.to_string())?;
@@ -1559,6 +1560,25 @@ fn safe_debug_name(name: &str) -> bool {
         })
 }
 
+/// Read a debug log without following a symlink. The debug directory is
+/// app-owned, but a same-user process can still plant a link; diagnostics must
+/// never turn that into a read of an arbitrary file.
+fn read_debug_text(path: &Path) -> AppResult<String> {
+    let mut file = fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW)
+        .open(path)
+        .map_err(|error| error.to_string())?;
+    let metadata = file.metadata().map_err(|error| error.to_string())?;
+    if !metadata.is_file() {
+        return Err("debug log is not a regular file".to_owned());
+    }
+    let mut content = String::new();
+    file.read_to_string(&mut content)
+        .map_err(|error| error.to_string())?;
+    Ok(content)
+}
+
 fn debug_files(dir: &Path) -> AppResult<Vec<PathBuf>> {
     migrate_legacy_debug_files(dir);
     if !dir.exists() {
@@ -1604,7 +1624,7 @@ fn migrate_legacy_debug_files(dir: &Path) {
         let target = dir.join(format!("{DEBUG_FILE}{suffix}"));
         if !target.exists() {
             let _ = fs::rename(&path, &target);
-        } else if let Ok(text) = fs::read_to_string(&path) {
+        } else if let Ok(text) = read_debug_text(&path) {
             // Never leave plaintext secrets in an unrotated legacy log.
             let _ = crate::common::atomic_write(&path, private_text(&text).as_bytes(), 0o600);
         }
@@ -1615,7 +1635,7 @@ fn migrate_debug(dir: &Path) -> AppResult<()> {
     // Always adopt pre-rename log names first, even on an install whose
     // privacy marker was already written by an earlier canonical run.
     migrate_legacy_debug_files(dir);
-    if fs::read_to_string(dir.join(DEBUG_PRIVACY_MARKER))
+    if read_debug_text(&dir.join(DEBUG_PRIVACY_MARKER))
         .ok()
         .as_deref()
         == Some(PRIVACY_VERSION)
@@ -1623,7 +1643,7 @@ fn migrate_debug(dir: &Path) -> AppResult<()> {
         return Ok(());
     }
     for path in debug_files(dir)? {
-        let redacted = private_text(&fs::read_to_string(&path).map_err(|error| error.to_string())?);
+        let redacted = private_text(&read_debug_text(&path).map_err(|error| error.to_string())?);
         crate::common::atomic_write(&path, redacted.as_bytes(), 0o600)?;
     }
     crate::common::atomic_write(
@@ -1988,11 +2008,30 @@ fn restrict_file(path: &Path) -> AppResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::valid_id;
+    use super::{read_debug_text, valid_id};
+    use std::{fs, os::unix::fs::symlink};
+    use tempfile::TempDir;
 
     #[test]
     fn reserved_index_name_is_not_a_log_id() {
         assert!(!valid_id("log_index"));
         assert!(valid_id("scan-1"));
+    }
+
+    #[test]
+    fn debug_reads_do_not_follow_symlinks() {
+        let temp = TempDir::new().expect("temporary directory");
+        let target = temp.path().join("outside.txt");
+        fs::write(&target, "outside secret").expect("target");
+        let link = temp.path().join("linux-defender.log");
+        symlink(&target, &link).expect("symlink");
+        assert!(read_debug_text(&link).is_err());
+
+        let regular = temp.path().join("linux-defender.log.1");
+        fs::write(&regular, "diagnostic").expect("regular");
+        assert_eq!(
+            read_debug_text(&regular).expect("regular read"),
+            "diagnostic"
+        );
     }
 }
