@@ -344,6 +344,22 @@ pub fn is_allowed_freshclam_conf_path(path: &str) -> bool {
             .any(|allowed| candidate == Path::new(allowed))
 }
 
+/// Whether a caller-supplied clamd configuration may be named by a
+/// freshclam `NotifyClamd` directive. Only the distro configs this product
+/// detects are accepted; an arbitrary file could point at an attacker-owned
+/// PID file and turn a privileged update into a signal to another process.
+pub fn is_allowed_clamd_conf_path(path: &str) -> bool {
+    let candidate = Path::new(path);
+    candidate.is_absolute()
+        && !path.chars().any(char::is_control)
+        && !candidate
+            .components()
+            .any(|component| matches!(component, std::path::Component::ParentDir))
+        && CLAMD_CONFIGS
+            .iter()
+            .any(|allowed| candidate == Path::new(allowed))
+}
+
 pub fn is_allowed_database_dir(path: &str) -> bool {
     if path.is_empty()
         || path.chars().any(|character| character.is_control())

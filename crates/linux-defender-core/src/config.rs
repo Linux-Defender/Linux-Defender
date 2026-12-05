@@ -1189,6 +1189,26 @@ fn has_onaccess_loop_prevention(values: &BTreeMap<String, Vec<String>>) -> bool 
             .is_some_and(|entries| entries.iter().any(|entry| boolean(entry) == Some(true)))
 }
 
+/// Path directives that decide where a privileged ClamAV process reads or
+/// writes. Keep renderer changes inside the standard locations; a custom file
+/// can still be edited by hand, but the unprivileged configuration page must
+/// not become an arbitrary root file-write or signal primitive.
+fn path_directive_stays_safe(key: &str, value: &str) -> bool {
+    let path = Path::new(value);
+    match key {
+        "LogFile" | "UpdateLogFile" => value != "/var/log" && path.starts_with("/var/log"),
+        "PidFile" | "LocalSocket" => {
+            value != "/run"
+                && value != "/var/run"
+                && (path.starts_with("/run") || path.starts_with("/var/run"))
+        }
+        "TemporaryDirectory" => path.starts_with("/tmp") || path.starts_with("/var/tmp"),
+        "DatabaseDirectory" => host::is_allowed_database_dir(value),
+        "NotifyClamd" => host::is_allowed_clamd_conf_path(value),
+        _ => true,
+    }
+}
+
 fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
     // Rendered ClamAV directives are newline-separated; a control character in
     // a value could inject arbitrary directives into host configuration.
@@ -1283,6 +1303,26 @@ fn validate_option(ctx: &Context, key: &str, value: &str) -> Option<String> {
                 ctx,
                 // Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
                 "{key}: path must be non-empty and cannot traverse with '..'",
+            )
+            .replace("{key}", key),
+        );
+    }
+    if matches!(
+        key,
+        "DatabaseDirectory"
+            | "UpdateLogFile"
+            | "LogFile"
+            | "NotifyClamd"
+            | "PidFile"
+            | "LocalSocket"
+            | "TemporaryDirectory"
+    ) && !path_directive_stays_safe(key, value)
+    {
+        return Some(
+            crate::i18n::translate(
+                ctx,
+                // Translators: {key} is a setting name; the quoted paths are fixed locations.
+                "{key}: path must stay inside the standard ClamAV directories",
             )
             .replace("{key}", key),
         );

@@ -120,6 +120,50 @@ fn freshclam_command_hooks_and_root_owners_are_rejected() {
 }
 
 #[test]
+fn path_directives_stay_inside_standard_clamav_locations() {
+    let fixture = TestContext::new();
+    let freshclam = fixture.config("freshclam.conf");
+    let clamd = fixture.config("clamd.conf");
+    fs::create_dir_all(&fixture.root).expect("root");
+    fs::write(&freshclam, "Checks 12\n").expect("freshclam fixture");
+    fs::write(&clamd, "LogFile /var/log/clamav/clamd.log\n").expect("clamd fixture");
+
+    for (kind, path, key, value) in [
+        (
+            "freshclam",
+            &freshclam,
+            "UpdateLogFile",
+            "/etc/cron.d/payload",
+        ),
+        ("freshclam", &freshclam, "NotifyClamd", "/tmp/attacker.conf"),
+        ("freshclam", &freshclam, "DatabaseDirectory", "/etc"),
+        ("clamd", &clamd, "LogFile", "/etc/cron.d/payload"),
+        ("clamd", &clamd, "PidFile", "/tmp/attacker.pid"),
+    ] {
+        let mut values = serde_json::Map::new();
+        values.insert(key.to_owned(), json!([value]));
+        let error = dispatch(
+            &fixture.context,
+            "save",
+            json!({"configs": [{"kind": kind, "path": path, "values": values}]}),
+        )
+        .expect_err("unsafe path directive must be rejected");
+        assert!(
+            error.contains("standard ClamAV directories"),
+            "{key}: {error}"
+        );
+    }
+
+    let saved = dispatch(
+        &fixture.context,
+        "save",
+        json!({"configs": [{"kind": "freshclam", "path": freshclam, "values": {"UpdateLogFile": ["/var/log/clamav/freshclam.log"]}}]}),
+    )
+    .expect("standard log path must be accepted");
+    assert_eq!(saved["status"], "applied");
+}
+
+#[test]
 fn new_unknown_directives_are_rejected_but_existing_ones_are_preserved() {
     let fixture = TestContext::new();
     let path = fixture.config("freshclam.conf");

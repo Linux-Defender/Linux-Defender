@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 04:33-0500\n"
+"POT-Creation-Date: 2026-12-05 05:45-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: German\n"
@@ -1091,7 +1091,7 @@ msgstr ""
 "Quarantäne fehlgeschlagen:"
 
 #: crates/linux-defender-core/src/cli.rs:928
-#: crates/linux-defender-core/src/logs.rs:1485
+#: crates/linux-defender-core/src/logs.rs:1486
 msgid "Threats Detected"
 msgstr "Bedrohungen erkannt"
 
@@ -1138,7 +1138,7 @@ msgid "No quarantined files."
 msgstr "Keine Dateien in Quarantäne."
 
 #: crates/linux-defender-core/src/cli.rs:1021
-#: crates/linux-defender-core/src/logs.rs:1168
+#: crates/linux-defender-core/src/logs.rs:1169
 msgid "ID"
 msgstr "ID"
 
@@ -1457,17 +1457,17 @@ msgid "No scan history found."
 msgstr "Kein Scan-Verlauf gefunden."
 
 #: crates/linux-defender-core/src/cli.rs:1935
-#: crates/linux-defender-core/src/logs.rs:1178
+#: crates/linux-defender-core/src/logs.rs:1179
 msgid "Type"
 msgstr "Typ"
 
 #: crates/linux-defender-core/src/cli.rs:1936
-#: crates/linux-defender-core/src/logs.rs:1183
+#: crates/linux-defender-core/src/logs.rs:1184
 msgid "Status"
 msgstr "Status"
 
 #: crates/linux-defender-core/src/cli.rs:1937
-#: crates/linux-defender-core/src/logs.rs:1202
+#: crates/linux-defender-core/src/logs.rs:1203
 msgid "Summary"
 msgstr "Zusammenfassung"
 
@@ -1493,85 +1493,86 @@ msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
-#: crates/linux-defender-core/src/config.rs:431
-#: crates/linux-defender-core/src/config.rs:450
+#: crates/linux-defender-core/src/config.rs:432
+#: crates/linux-defender-core/src/config.rs:451
 msgid "Configuration file not found"
 msgstr "Konfigurationsdatei nicht gefunden"
 
-#: crates/linux-defender-core/src/config.rs:515
+#: crates/linux-defender-core/src/config.rs:516
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "Ungültige Konfiguration für geplante Scans: {error}"
 
-#: crates/linux-defender-core/src/config.rs:574
-#: crates/linux-defender-core/src/config.rs:632
+#: crates/linux-defender-core/src/config.rs:575
+#: crates/linux-defender-core/src/config.rs:633
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr ""
 "Nicht versucht, weil ein früherer direkter Schreibvorgang der Konfiguration "
 "fehlgeschlagen ist"
 
-#: crates/linux-defender-core/src/config.rs:612
+#: crates/linux-defender-core/src/config.rs:613
 msgid "Protected configuration write failed"
 msgstr "Schreiben der geschützten Konfiguration fehlgeschlagen"
 
-#: crates/linux-defender-core/src/config.rs:695
+#: crates/linux-defender-core/src/config.rs:696
 msgid "Cannot save configuration paths: {error}"
 msgstr "Konfigurationspfade konnten nicht gespeichert werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:725
-#: crates/linux-defender-core/src/config.rs:759
+#: crates/linux-defender-core/src/config.rs:726
+#: crates/linux-defender-core/src/config.rs:760
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr ""
 "Einstellungen für geplante Scans konnten nicht gespeichert werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:738
-#: crates/linux-defender-core/src/config.rs:747
+#: crates/linux-defender-core/src/config.rs:739
+#: crates/linux-defender-core/src/config.rs:748
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr ""
 "Konfiguration für geplante Scans konnte nicht angewendet werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:821
+#: crates/linux-defender-core/src/config.rs:822
 msgid "Configuration path appears more than once: {path}"
 msgstr "Konfigurationspfad kommt mehrfach vor: {path}"
 
-#: crates/linux-defender-core/src/config.rs:829
+#: crates/linux-defender-core/src/config.rs:830
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr ""
 "Konfigurationsarten, die {setting} gemeinsam verwenden, müssen denselben "
 "Pfad verwenden"
 
-#: crates/linux-defender-core/src/config.rs:840
+#: crates/linux-defender-core/src/config.rs:841
 msgid "Cannot prepare {path}: {error}"
 msgstr "{path} kann nicht vorbereitet werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:938
+#: crates/linux-defender-core/src/config.rs:939
 msgid "Cannot read {path}: {error}"
 msgstr "{path} kann nicht gelesen werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:948
+#: crates/linux-defender-core/src/config.rs:949
 msgid "Configuration is not a regular file: {path}"
 msgstr "Die Konfiguration ist keine reguläre Datei: {path}"
 
-#: crates/linux-defender-core/src/config.rs:954
+#: crates/linux-defender-core/src/config.rs:955
 msgid "Cannot create {path}: {error}"
 msgstr "{path} kann nicht erstellt werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:963
+#: crates/linux-defender-core/src/config.rs:964
 msgid "Cannot write {path}: {error}"
 msgstr "{path} kann nicht geschrieben werden: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1088
+#: crates/linux-defender-core/src/config.rs:1111
+#: crates/linux-defender-core/src/config.rs:1121
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr "Configuration directive {key} cannot be changed through Linux Defender"
 
-#: crates/linux-defender-core/src/config.rs:1108
+#: crates/linux-defender-core/src/config.rs:1141
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
 
-#: crates/linux-defender-core/src/config.rs:1120
+#: crates/linux-defender-core/src/config.rs:1153
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr "{key}: running ClamAV as root is not allowed"
 
-#: crates/linux-defender-core/src/config.rs:1137
+#: crates/linux-defender-core/src/config.rs:1170
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1580,40 +1581,45 @@ msgstr ""
 "Schleifenvermeidung: Benutzernamen ausschließen, Benutzer-ID ausschließen "
 "oder Root-Benutzer ausschließen"
 
-#: crates/linux-defender-core/src/config.rs:1164
+#: crates/linux-defender-core/src/config.rs:1217
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:1170
+#: crates/linux-defender-core/src/config.rs:1223
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: ungültiger boolescher Wert: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1200
+#: crates/linux-defender-core/src/config.rs:1253
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: Wert {value} liegt unter dem Minimum {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1211
+#: crates/linux-defender-core/src/config.rs:1264
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: Wert {value} überschreitet das Maximum {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1223
+#: crates/linux-defender-core/src/config.rs:1276
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: keine gültige Ganzzahl: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1232
+#: crates/linux-defender-core/src/config.rs:1285
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: Größe muss mit einer Zahl beginnen: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1249
+#: crates/linux-defender-core/src/config.rs:1302
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
-#: crates/linux-defender-core/src/config.rs:1269
+#. Translators: {key} is a setting name; the quoted paths are fixed locations.
+#: crates/linux-defender-core/src/config.rs:1322
+msgid "{key}: path must stay inside the standard ClamAV directories"
+msgstr "{key}: path must stay inside the standard ClamAV directories"
+
+#: crates/linux-defender-core/src/config.rs:1342
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: Zeichenfolgenwert darf nicht leer sein"
 
-#: crates/linux-defender-core/src/config.rs:1280
+#: crates/linux-defender-core/src/config.rs:1353
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL muss mit http(s)://, ftp(s):// oder file:// beginnen"
 
@@ -1629,47 +1635,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr "translator-credits"
 
-#: crates/linux-defender-core/src/host.rs:537
+#: crates/linux-defender-core/src/host.rs:553
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:543
+#: crates/linux-defender-core/src/host.rs:559
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:549
+#: crates/linux-defender-core/src/host.rs:565
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:554
+#: crates/linux-defender-core/src/host.rs:570
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1168
+#: crates/linux-defender-core/src/host.rs:1184
 msgid "Daemon not responding: {error}"
 msgstr "Daemon antwortet nicht: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1171
+#: crates/linux-defender-core/src/host.rs:1187
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} gefunden, hat aber einen Fehler zurückgegeben: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1176
+#: crates/linux-defender-core/src/host.rs:1192
 msgid "{service} is active"
 msgstr "{service} ist aktiv"
 
-#: crates/linux-defender-core/src/host.rs:1179
+#: crates/linux-defender-core/src/host.rs:1195
 msgid "No virus database files found in {path}"
 msgstr "Keine Virendatenbankdateien in {path} gefunden"
 
-#: crates/linux-defender-core/src/host.rs:1185
+#: crates/linux-defender-core/src/host.rs:1201
 msgid "Error accessing database {path}: {error}"
 msgstr "Fehler beim Zugriff auf Datenbank {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1191
+#: crates/linux-defender-core/src/host.rs:1207
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} ist nicht installiert. Installieren Sie es mit: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1201
+#: crates/linux-defender-core/src/host.rs:1217
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1677,78 +1683,78 @@ msgstr ""
 "{binary} ist nicht installiert. Installieren Sie das erforderliche ClamAV-"
 "Paket für Ihre Distribution."
 
-#: crates/linux-defender-core/src/logs.rs:1161
+#: crates/linux-defender-core/src/logs.rs:1162
 msgid "SCAN LOG"
 msgstr "SCAN-LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1163
+#: crates/linux-defender-core/src/logs.rs:1164
 msgid "UPDATE LOG"
 msgstr "AKTUALISIERUNGS-LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1173
+#: crates/linux-defender-core/src/logs.rs:1174
 msgid "Timestamp"
 msgstr "Zeitstempel"
 
-#: crates/linux-defender-core/src/logs.rs:1188
+#: crates/linux-defender-core/src/logs.rs:1189
 msgid "Duration"
 msgstr "Dauer"
 
-#: crates/linux-defender-core/src/logs.rs:1196
+#: crates/linux-defender-core/src/logs.rs:1197
 msgid "Full Output"
 msgstr "Vollständige Ausgabe"
 
-#: crates/linux-defender-core/src/logs.rs:1227
+#: crates/linux-defender-core/src/logs.rs:1228
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} Sekunde"
 msgstr[1] "{count} Sekunden"
 
-#: crates/linux-defender-core/src/logs.rs:1236
+#: crates/linux-defender-core/src/logs.rs:1237
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1248
+#: crates/linux-defender-core/src/logs.rs:1249
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1472
+#: crates/linux-defender-core/src/logs.rs:1473
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Scan abgeschlossen"
 
-#: crates/linux-defender-core/src/logs.rs:1475
+#: crates/linux-defender-core/src/logs.rs:1476
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "  {count} Bedrohung gefunden{suffix}"
 msgstr[1] "  {count} Bedrohungen gefunden{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1490
+#: crates/linux-defender-core/src/logs.rs:1491
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Scan abgebrochen"
 
-#: crates/linux-defender-core/src/logs.rs:1493
+#: crates/linux-defender-core/src/logs.rs:1494
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Scan-Fehler"
 
-#: crates/linux-defender-core/src/logs.rs:1504
+#: crates/linux-defender-core/src/logs.rs:1505
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Gescannt: {count} Datei"
 msgstr[1] "Gescannt: {count} Dateien"
 
-#: crates/linux-defender-core/src/logs.rs:1511
+#: crates/linux-defender-core/src/logs.rs:1512
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} Verzeichnis"
 msgstr[1] "{count} Verzeichnisse"
 
-#: crates/linux-defender-core/src/logs.rs:1522
+#: crates/linux-defender-core/src/logs.rs:1523
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Bedrohung gefunden: {count}"

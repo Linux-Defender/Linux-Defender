@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 04:48-0500\n"
+"POT-Creation-Date: 2026-12-05 05:45-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1465,40 +1465,45 @@ msgid ""
 "Username, Exclude User ID, or Exclude Root User"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1197
+#: crates/linux-defender-core/src/config.rs:1217
 msgid "{key}: value contains a control character"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1203
+#: crates/linux-defender-core/src/config.rs:1223
 msgid "{key}: invalid boolean value: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1233
+#: crates/linux-defender-core/src/config.rs:1253
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1244
+#: crates/linux-defender-core/src/config.rs:1264
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1256
+#: crates/linux-defender-core/src/config.rs:1276
 msgid "{key}: not a valid integer: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1265
+#: crates/linux-defender-core/src/config.rs:1285
 msgid "{key}: size must start with a number: {value}"
 msgstr ""
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1282
+#: crates/linux-defender-core/src/config.rs:1302
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1302
+#. Translators: {key} is a setting name; the quoted paths are fixed locations.
+#: crates/linux-defender-core/src/config.rs:1322
+msgid "{key}: path must stay inside the standard ClamAV directories"
+msgstr ""
+
+#: crates/linux-defender-core/src/config.rs:1342
 msgid "{key}: string value cannot be empty"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1313
+#: crates/linux-defender-core/src/config.rs:1353
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr ""
 
@@ -1512,47 +1517,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:537
+#: crates/linux-defender-core/src/host.rs:553
 msgid "clamd daemon is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:543
+#: crates/linux-defender-core/src/host.rs:559
 msgid "clamd service is installed but not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:549
+#: crates/linux-defender-core/src/host.rs:565
 msgid "clamd is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:554
+#: crates/linux-defender-core/src/host.rs:570
 msgid "clamd daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1168
+#: crates/linux-defender-core/src/host.rs:1184
 msgid "Daemon not responding: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1171
+#: crates/linux-defender-core/src/host.rs:1187
 msgid "{binary} found but returned error: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1176
+#: crates/linux-defender-core/src/host.rs:1192
 msgid "{service} is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1179
+#: crates/linux-defender-core/src/host.rs:1195
 msgid "No virus database files found in {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1185
+#: crates/linux-defender-core/src/host.rs:1201
 msgid "Error accessing database {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1191
+#: crates/linux-defender-core/src/host.rs:1207
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1201
+#: crates/linux-defender-core/src/host.rs:1217
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
