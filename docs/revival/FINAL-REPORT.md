@@ -1,6 +1,6 @@
 # Final revival and release-readiness report
 
-Date: 2026-11-30; current handoff state 2026-12-05. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-05, for the next model)
 
