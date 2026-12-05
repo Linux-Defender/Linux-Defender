@@ -92,6 +92,18 @@ STALE = {
     "Signed Linux Defender release packages are not available yet": (
         "the v0.6.0 release publishes signed packages; historical metadata must say so"
     ),
+    "Flatpak, AppImage, Snap, and distribution packages do not share it": (
+        "native packages, the AppImage, and the classic Snap share the normal "
+        "per-user history store; only Flatpak is sandboxed"
+    ),
+    "AppImage, Flatpak, Snap, and distribution packages keep separate histories": (
+        "native packages, the AppImage, and the classic Snap share the normal "
+        "per-user history store; only Flatpak is sandboxed"
+    ),
+    "AppImage, Flatpak, Snap, DEB/RPM, and AUR installations do not merge history": (
+        "native packages, the AppImage, and the classic Snap share the normal "
+        "per-user history store; only Flatpak is sandboxed"
+    ),
 }
 
 

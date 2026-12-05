@@ -386,7 +386,7 @@ export default function Logs({ active }: { active: boolean }) {
             <button className="button icon-button" type="button" title={_("Export JSON")} aria-label={_("Export JSON")} onClick={() => void exportLogs("json")} disabled={!entries.length}><Icon name="file-json" /></button>
             <button className="button destructive icon-button" type="button" title={_("Clear All")} aria-label={_("Clear All")} onClick={() => setClearConfirming(true)} disabled={!entries.length}><Icon name="trash" /></button>
           </div></header>
-          <p className="muted">{_("History is local to this installation; Flatpak, AppImage, Snap, and distribution packages do not share it. Clear All removes only this installation's history.")}</p>
+          <p className="muted">{_("Native packages, the AppImage, and the Snap share this per-user history; Flatpak keeps a separate sandboxed copy. Clear All clears the store used by this build.")}</p>
           <div className="grouped-list">
             {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
               <div className="log-list">

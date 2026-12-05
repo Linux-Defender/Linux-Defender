@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 07:41-0500\n"
+"POT-Creation-Date: 2026-12-05 09:20-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -4876,10 +4876,10 @@ msgstr "Xóa tất cả"
 
 #: desktop/src/pages/Logs.tsx:389
 msgid ""
-"History is local to this installation; Flatpak, AppImage, Snap, and "
-"distribution packages do not share it. Clear All removes only this "
-"installation's history."
-msgstr "History is local to this installation; Flatpak, AppImage, Snap, and distribution packages do not share it. Clear All removes only this installation's history."
+"Native packages, the AppImage, and the Snap share this per-user history; "
+"Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
+"this build."
+msgstr "Native packages, the AppImage, and the Snap share this per-user history; Flatpak keeps a separate sandboxed copy. Clear All clears the store used by this build."
 
 #: desktop/src/pages/Logs.tsx:391
 msgid "Loading logs…"
@@ -7272,11 +7272,9 @@ msgstr ""
 
 #: desktop/src/pages/Statistics.tsx:176
 msgid ""
-"Scan history is stored locally for this installation. AppImage, Flatpak, "
-"Snap, and distribution packages keep separate histories."
-msgstr ""
-"Scan history is stored locally for this installation. AppImage, Flatpak, "
-"Snap, and distribution packages keep separate histories."
+"Scan history is stored locally. Native packages, the AppImage, and the Snap "
+"share the normal per-user store; Flatpak keeps a separate sandboxed store."
+msgstr "Scan history is stored locally. Native packages, the AppImage, and the Snap share the normal per-user store; Flatpak keeps a separate sandboxed store."
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29
@@ -7768,6 +7766,22 @@ msgstr "Hệ thống đang được bảo vệ"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid ""
+#~ "History is local to this installation; Flatpak, AppImage, Snap, and "
+#~ "distribution packages do not share it. Clear All removes only this "
+#~ "installation's history."
+#~ msgstr ""
+#~ "History is local to this installation; Flatpak, AppImage, Snap, and "
+#~ "distribution packages do not share it. Clear All removes only this "
+#~ "installation's history."
+
+#~ msgid ""
+#~ "Scan history is stored locally for this installation. AppImage, Flatpak, "
+#~ "Snap, and distribution packages keep separate histories."
+#~ msgstr ""
+#~ "Scan history is stored locally for this installation. AppImage, Flatpak, "
+#~ "Snap, and distribution packages keep separate histories."
 
 #~ msgid "View Logs"
 #~ msgstr "View Logs"
