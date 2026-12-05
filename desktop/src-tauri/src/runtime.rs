@@ -186,6 +186,17 @@ fn normalize_wire_path(raw: &str) -> Option<PathBuf> {
     normalize_absolute(&path_from_wire(raw).ok()?)
 }
 
+fn grant_threat_paths(grants: &PathGrants, result: &Value) {
+    let Some(threats) = result.get("threat_details").and_then(Value::as_array) else {
+        return;
+    };
+    for threat in threats {
+        if let Some(path) = threat.get("file_path").and_then(Value::as_str) {
+            grants.grant_exact_wire(path);
+        }
+    }
+}
+
 fn check_exact_grant(grants: &PathGrants, value: &Value, label: &str) -> Result<(), String> {
     let path = value
         .as_str()
@@ -226,6 +237,16 @@ fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Re
                 .get("path")
                 .ok_or_else(|| "VirusTotal operations require a selected path".to_owned())?;
             check_exact_grant(grants, path, "VirusTotal path")?;
+        }
+        // Quarantine moves the source file out of its directory. Only allow a
+        // native selection or a path returned as a detected threat by this
+        // process; otherwise a compromised renderer could relocate any file
+        // the user can read.
+        "quarantine.quarantine" => {
+            let path = args
+                .get("path")
+                .ok_or_else(|| "quarantine.quarantine requires a path".to_owned())?;
+            check_exact_grant(grants, path, "quarantine path")?;
         }
         "config.save" | "config.apply" => {
             if let Some(configs) = args.get("configs") {
@@ -860,6 +881,9 @@ async fn request(
         if let Some(path) = value.get("path").and_then(Value::as_str) {
             state.path_grants.grant_exact_wire(path);
         }
+    }
+    if matches!(action.as_str(), "scanner.scan" | "scanner.eicar") {
+        grant_threat_paths(&state.path_grants, &value);
     }
     if action.starts_with("profiles.") {
         let ctx = state.ctx.clone();
@@ -1602,6 +1626,32 @@ mod tests {
             &grants
         )
         .is_err());
+    }
+
+    #[test]
+    fn quarantine_requires_a_selected_or_detected_path() {
+        let grants = PathGrants::default();
+        assert!(validate_request_paths(
+            "quarantine.quarantine",
+            &json!({"path": "/etc/passwd", "threat_name": "Test"}),
+            &grants
+        )
+        .is_err());
+        grants.grant_exact(Path::new("/tmp/linux-defender-selected"));
+        assert!(validate_request_paths(
+            "quarantine.quarantine",
+            &json!({"path": "/tmp/linux-defender-selected", "threat_name": "Test"}),
+            &grants
+        )
+        .is_ok());
+        let scan = json!({"threat_details": [{"file_path": "/tmp/linux-defender-detected"}]});
+        grant_threat_paths(&grants, &scan);
+        assert!(validate_request_paths(
+            "quarantine.quarantine",
+            &json!({"path": "/tmp/linux-defender-detected", "threat_name": "Test"}),
+            &grants
+        )
+        .is_ok());
     }
 
     #[test]
