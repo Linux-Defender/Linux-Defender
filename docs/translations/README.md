@@ -47,6 +47,6 @@ duplicate msgids, plurals, and multiline strings.
 
 ## Related docs
 
-- [Translator guide](../../website/src/content/docs/docs/contributing/translating.mdx) — published conventions and language-specific notes.
+- [Translator guide](../../website/src/content/docs/docs/contributing/translating.md) — published conventions and language-specific notes.
 - [`../clamui-fork/`](../clamui-fork/) — fork status and porting record.
 - [`../revival/RELATED-PROJECT-REVIEW.md`](../revival/RELATED-PROJECT-REVIEW.md) — upstream parity matrix.

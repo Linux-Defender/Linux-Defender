@@ -268,7 +268,7 @@ def main() -> int:
         failures.append("scanner size limits are unbounded again")
     if "$pkgver" not in read(ROOT / "aur/PKGBUILD"):
         failures.append("AUR helper dependency is not derived from pkgver")
-    faq = read(ROOT / "website/src/content/docs/docs/guides/faq.mdx")
+    faq = read(ROOT / "website/src/content/docs/docs/guides/faq.md")
     for stale in ("## Is quarantine safe? See", "## Can I scan USB, external, or network drives? See"):
         if stale in faq:
             failures.append("FAQ headings carry markdown links again")
@@ -294,13 +294,13 @@ def main() -> int:
         if required not in landing:
             failures.append(f"landing page lost universal install guidance: {required}")
     for stale in ("transitional Linux Defender", "while migration is designed", "transitional launch, helper, and data identifiers"):
-        for rel in ("README.md", "website/src/content/docs/docs/download.md", "website/src/content/docs/docs/installation.mdx"):
+        for rel in ("README.md", "website/src/content/docs/docs/download.md", "website/src/content/docs/docs/installation.md"):
             if stale in read(ROOT / rel):
                 failures.append(f"{rel} retains stale identity claim: {stale}")
-    troubleshooting_doc = read(ROOT / "website/src/content/docs/docs/troubleshooting.mdx")
+    troubleshooting_doc = read(ROOT / "website/src/content/docs/docs/troubleshooting.md")
     for required in ("ClamAV daemon uses high CPU or memory", "clamdscan --ping 1", "another product's data path"):
         if required not in troubleshooting_doc:
-            failures.append(f"troubleshooting.mdx lost daemon-resource guidance: {required}")
+            failures.append(f"troubleshooting.md lost daemon-resource guidance: {required}")
 
     getting = read(ROOT / "website/src/content/docs/docs/getting-started.md")
     for stale in ("the CachyOS build steps", "on CachyOS, use the system FreshClam"):
@@ -308,7 +308,7 @@ def main() -> int:
             failures.append(f"getting-started.md retains Arch-only guidance: {stale}")
     if "universal source-build steps" not in getting:
         failures.append("getting-started.md lost the universal source-build link")
-    install_text = read(ROOT / "website/src/content/docs/docs/installation.mdx")
+    install_text = read(ROOT / "website/src/content/docs/docs/installation.md")
     for required in ("SHA256SUMS", "linux-defender-x86_64.flatpak", "linux-defender-aarch64.flatpak"):
         if required not in install_text:
             failures.append(f"installation.md does not document the release verification/Flatpak asset: {required}")
@@ -325,12 +325,12 @@ def main() -> int:
 
     docs_root = ROOT / "website/src/content/docs/docs"
     doc_checks = {
-        "guides/faq.mdx": ("Does Linux Defender protect in real time?", "Ubuntu 22.04"),
+        "guides/faq.md": ("Does Linux Defender protect in real time?", "Ubuntu 22.04"),
         "guides/overview.md": ("About and credits",),
-        "guides/settings.mdx": ("Entering numeric values", "Diagnostics and system information"),
-        "guides/history.mdx": ("Query history from the CLI",),
-        "troubleshooting.mdx": ("Restart Now does nothing",),
-        "contributing/signing.mdx": ("gh attestation verify", "Verify published release assets by format"),
+        "guides/settings.md": ("Entering numeric values", "Diagnostics and system information"),
+        "guides/history.md": ("Query history from the CLI",),
+        "troubleshooting.md": ("Restart Now does nothing",),
+        "contributing/signing.md": ("gh attestation verify", "Verify published release assets by format"),
     }
     for rel, markers in doc_checks.items():
         text = read(docs_root / rel)

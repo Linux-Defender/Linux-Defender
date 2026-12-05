@@ -7,7 +7,7 @@ description: Maintain Linux Defender gettext messages, catalogs, plural forms, t
 
 Use this skill when changing user-visible gettext source messages, `po/` catalogs, plural behavior, translator comments, or an extraction failure. Production extraction covers Rust in `crates/` and `desktop/src-tauri/`, plus TypeScript/TSX in `desktop/src/`; it has no Python runtime or build dependency. Extend this existing gettext path rather than adding a translation framework.
 
-Read the repository-root `website/src/content/docs/docs/contributing/translating.mdx` for catalog-editing guidance. Treat `po/LINGUAS` as the active-locale authority: `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, and `zh_CN`.
+Read the repository-root `website/src/content/docs/docs/contributing/translating.md` for catalog-editing guidance. Treat `po/LINGUAS` as the active-locale authority: `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `vi`, and `zh_CN`.
 
 ## Source-message rules
 
@@ -38,7 +38,7 @@ Apply this only when changing `crates/linux-defender-core/src/cli.rs` root help 
 
 ## Source pointers
 
-- `website/src/content/docs/docs/contributing/translating.mdx` — public translator workflow and language-specific rules.
+- `website/src/content/docs/docs/contributing/translating.md` — public translator workflow and language-specific rules.
 - `scripts/update-pot.sh` and `scripts/extract-typescript-gettext.ts` — supported extraction shapes and `--check` behavior.
 - `scripts/check-translations.sh`, `scripts/check-potfiles.sh`, and `.github/workflows/i18n.yml` — validation and CI contracts.
 - `crates/linux-defender-core/src/i18n.rs`, `desktop/src/i18n.ts`, and `crates/linux-defender-core/src/cli.rs` — runtime, plural, and CLI-help implementations.

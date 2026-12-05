@@ -104,7 +104,7 @@ Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audi
 
 ## Documentation
 
-- [Installation](website/src/content/docs/docs/installation.mdx) — runtime and package requirements.
+- [Installation](website/src/content/docs/docs/installation.md) — runtime and package requirements.
 - [First scan](website/src/content/docs/docs/getting-started.md) — get a local scan running.
 - [User guides and troubleshooting](website/src/content/docs/docs/) — scanning, quarantine, schedules, privacy, recovery.
 - [Development, architecture, and packaging](website/src/content/docs/docs/contributing/development.md) — source, validation, packaging.
@@ -112,7 +112,7 @@ Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audi
 - [Contributor rules](AGENTS.md) and [canonical enforcement](ai/AI-ENFORCEMENT.md) — AI/tool-neutral rules and the single source of truth; the [AI hub](ai/README.md) maps every skill, command, plugin, and adapter.
 - [Script inventory](docs/documentation/SCRIPTS.md) — every maintenance script and checker, including `update-all.sh`, `local-run.sh`, and `capture-all.sh [out-dir] [--verify] [--agent]`.
 - [Generated documentation map](docs/DOC-MAP.md) — every tracked project document.
-- [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.mdx) — catalogs, plural forms, human review.
+- [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.
 - [Revival research index](docs/revival/README.md), [upstream inventory](docs/revival/UPSTREAM-REPOSITORIES.md), [parity matrix](docs/revival/RELATED-PROJECT-REVIEW.md), and [fork status](docs/clamui-fork/STATUS.md) — what was ported, deferred, or superseded.
 - [Full requirement ledger](docs/revival/CHAT-AND-PROJECT-AUDIT.md) — every request and where it is satisfied.
 - [Final revival and release-readiness report](docs/revival/FINAL-REPORT.md).
@@ -120,7 +120,7 @@ Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audi
 
 ## One product, one choice made for you
 
-All six formats ship the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation; RPM is helper-only for desktop integrations. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.mdx) for details.
+All six formats ship the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation; RPM is helper-only for desktop integrations. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
 
 ## Scanner boundary
 

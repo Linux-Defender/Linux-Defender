@@ -23,7 +23,7 @@ def check(root: Path = ROOT) -> list[str]:
     test = root / "desktop/tests/bootDiagnostics.test.ts"
     probe = root / "scripts/inspect-blank-window.py"
     scripts_index = root / "docs/documentation/SCRIPTS.md"
-    troubleshooting = root / "website/src/content/docs/docs/troubleshooting.mdx"
+    troubleshooting = root / "website/src/content/docs/docs/troubleshooting.md"
 
     if not html.exists():
         failures.append("desktop/index.html is missing")

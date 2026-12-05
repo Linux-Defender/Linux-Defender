@@ -3,16 +3,9 @@ title: Translate Linux Defender
 description: Maintain Linux Defender's gettext catalogs for the Rust core and Tauri frontend.
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
 Linux Defender keeps GNU gettext catalogs in `po/`. `po/linux-defender.pot` is the source template, `po/LINGUAS` is the authoritative list of active catalogs, and each supported translation is `po/<LANG>.po`. The application ships **German (`de`)**, **English (`en`)**, **Spanish (`es`)**, **French (`fr`)**, **Hungarian (`hu`)**, **Italian (`it`)**, **Norwegian Bokmål (`nb`)**, **Brazilian Portuguese (`pt_BR`)**, **Vietnamese (`vi`)**, and **Simplified Chinese (`zh_CN`)**. Rust build tooling and packaging export every catalog listed in `LINGUAS` for the headless core and React UI; generated runtime files are not committed.
 
 Localized historical scan-summary recognition is retained as bounded embedded Rust data, not as inactive full catalogs. It does not make a locale selectable, packaged, or synchronized to the current template. Catalog extraction, loading, and packaging have no Python runtime dependency.
-
-<Aside type="note" title="English fallback">
-New source strings enter every active catalog with the documented English fallback; a human translator must review them before they are real translations.
-</Aside>
-
 
 ## Add a supported language
 Install gettext, then initialize a catalog:

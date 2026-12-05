@@ -27,7 +27,7 @@ def main() -> int:
         if token not in pkg:
             failures.append(f"AUR recipe has no Sway/wlroots optdepend for {token}")
 
-    install_doc = read("website/src/content/docs/docs/installation.mdx")
+    install_doc = read("website/src/content/docs/docs/installation.md")
     tray_doc = read("website/src/content/docs/docs/guides/tray.md")
     for token in ("Sway", "xdg-desktop-portal-wlr"):
         if token not in install_doc or token not in tray_doc:

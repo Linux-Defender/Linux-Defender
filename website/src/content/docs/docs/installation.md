@@ -6,13 +6,6 @@ badge:
   variant: success
 ---
 
-import { Aside } from '@astrojs/starlight/components';
-
-<Aside type="note" title="Host ClamAV boundary">
-Linux Defender never bundles ClamAV. Every format calls the host `clamscan` and `freshclam`; daemon scans additionally need `clamd` and `clamdscan`.
-</Aside>
-
-
 ## Release status
 
 Linux Defender **0.7.1 is the latest published release**. The `v0.7.1` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.

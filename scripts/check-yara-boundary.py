@@ -57,8 +57,8 @@ def check(root: Path = ROOT) -> list[str]:
                 failures.append(f"local YARA bound {marker} is missing")
 
     for rel in (
-        "website/src/content/docs/docs/reference/scan-backends.mdx",
-        "website/src/content/docs/docs/guides/settings.mdx",
+        "website/src/content/docs/docs/reference/scan-backends.md",
+        "website/src/content/docs/docs/guides/settings.md",
     ):
         path = root / rel
         if not path.exists():
@@ -98,7 +98,7 @@ def check(root: Path = ROOT) -> list[str]:
                     parsed = None
                 if parsed != expected:
                     failures.append("app example rules drifted from assets/yara/linux-defender-examples.yar.example")
-        docs = root / "website/src/content/docs/docs/reference/scan-backends.mdx"
+        docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
         if docs.exists() and "linux-defender-examples.yar.example" not in docs.read_text(encoding="utf-8"):
             failures.append("YARA example is not documented")
 

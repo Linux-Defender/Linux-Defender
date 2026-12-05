@@ -44,8 +44,8 @@ class YaraBoundaryTests(unittest.TestCase):
             (core / "settings.rs").write_text('"yara_rules_directory": ""\n')
             (core / "scanner.rs").write_text("MAX_LOCAL_YARA_FILES MAX_LOCAL_YARA_FILE_BYTES MAX_LOCAL_YARA_TOTAL_BYTES provision_default_yara\n")
             for rel in (
-                "website/src/content/docs/docs/reference/scan-backends.mdx",
-                "website/src/content/docs/docs/guides/settings.mdx",
+                "website/src/content/docs/docs/reference/scan-backends.md",
+                "website/src/content/docs/docs/guides/settings.md",
             ):
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
@@ -59,7 +59,7 @@ class YaraBoundaryTests(unittest.TestCase):
             example_dir.mkdir(parents=True, exist_ok=True)
             example = example_dir / "linux-defender-examples.yar.example"
             example.write_text("rule ok { strings: $a = \"x\" condition: $a }\n")
-            docs = root / "website/src/content/docs/docs/reference/scan-backends.mdx"
+            docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
             docs.write_text("linux-defender-examples.yar.example; ClamAV subset and host database are required.\n")
             source = desktop / "suggestedYara.ts"
             import json
