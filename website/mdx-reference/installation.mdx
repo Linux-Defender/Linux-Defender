@@ -1,0 +1,277 @@
+---
+title: Installation and testing
+description: Release status, per-format choices, and source-build guidance for every Linux desktop.
+badge:
+  text: Latest release
+  variant: success
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note" title="Host ClamAV boundary">
+Linux Defender never bundles ClamAV. Every format calls the host `clamscan` and `freshclam`; daemon scans additionally need `clamd` and `clamdscan`.
+</Aside>
+
+
+## Release status
+
+Linux Defender **0.7.1 is the latest published release**. The `v0.7.1` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
+
+Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
+
+## Which format?
+
+You do not have to choose from a matrix. All six formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak and Snap add sandboxing or store updates when available.
+
+## Host ClamAV
+
+Linux Defender calls the host-installed ClamAV tools. Install `clamscan` and `freshclam` using your distribution's package manager. Daemon scans also require `clamd` and `clamdscan`. FreshClam owns the shared signature database through the service or timer configured by your distribution; Linux Defender does not bundle a second database or automatically install arbitrary third-party feeds.
+
+On Debian or Ubuntu:
+
+```bash
+sudo apt install clamav clamav-freshclam
+sudo systemctl enable --now clamav-freshclam
+# Optional daemon scanning:
+sudo apt install clamav-daemon
+sudo systemctl enable --now clamav-daemon
+```
+
+On Fedora Workstation:
+
+```bash
+sudo dnf install clamav clamav-freshclam
+sudo freshclam
+sudo systemctl enable --now clamav-freshclam
+# Optional daemon scanning:
+sudo dnf install clamd
+sudo systemctl enable --now clamd@scan
+```
+
+On CachyOS or Arch, the package is `clamav`:
+
+```bash
+sudo pacman -S --needed clamav
+# To upgrade the engine later: sudo pacman -Syu && sudo pacman -S clamav
+# then verify clamscan --version, clamd --version, freshclam --version and
+# restart the daemon. See the troubleshooting guide. ClamTk is not required.
+sudo freshclam
+sudo systemctl enable --now clamav-freshclam
+# Optional daemon scanning:
+sudo systemctl enable --now clamav-daemon
+```
+
+On openSUSE Tumbleweed or Leap, the package is also `clamav`:
+
+```bash
+sudo zypper install clamav
+sudo freshclam
+# Optional daemon scanning:
+sudo systemctl enable --now clamd
+```
+
+If you already enabled `clamav-freshclam-once.timer`, leave updates to that timer. You can check the ClamAV database version and update-service status from the Linux Defender Database page; to inspect that one-shot timer specifically, run `systemctl status clamav-freshclam-once.timer`.
+
+### Verify host ClamAV
+
+Confirm the tools the app calls are present and the optional daemon is reachable:
+
+```bash
+clamscan --version
+freshclam --version
+clamdscan --ping 1 && echo "daemon reachable"   # only if you enabled clamd
+```
+
+The **Database** page shows the same host database version and update-service status. While `clamav-freshclam` runs, a manual `sudo freshclam` can report a locked log file; that is expected.
+
+## Software updates
+
+ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
+
+Linux Defender does not ship a universal in-app self-updater. The `v0.7.1` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+
+## Compatibility status
+
+| Target | Current project status |
+| --- | --- |
+| CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
+| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.7.1` release. |
+| Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
+| Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
+| openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
+| AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
+| Snap | Classic-confinement CI build target; no Snap Store publication yet. |
+| Flatpak | CI builds x86_64 and aarch64; the `v0.7.1` release publishes both bundles. No Flathub listing is published. |
+| AppImage | The `v0.7.1` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. |
+| Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
+
+The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
+
+File-manager integrations ship in two format-correct variants: native packages use `linux-defender ...` launchers, while Flatpak uses `flatpak run io.github.linuxdefender.linuxdefender ...`. Both sets contain the same eight Nautilus, Nemo, Dolphin, and Thunar actions, checked by `scripts/check-integration-parity.py` on every commit. Dolphin and Konqueror service menus cover all file types and directories, so text files, images, and archives also offer the scan actions. Every action passes all selected paths to the scanner; the exception is the Nautilus VirusTotal script, which submits only the first selected file. VirusTotal folder analysis submits up to 100 files individually.
+
+## Build and run from source (all distributions)
+
+One command works on every supported desktop after installing the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution:
+
+```bash
+cd "$HOME/Linux-Defender"
+git switch main
+./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs
+```
+
+### Arch / CachyOS prerequisites
+
+Shared prerequisites are Rust, Bun, GTK 3 and WebKitGTK 4.1. Use the distro-specific package lists in the development guide: [Debian or Ubuntu](/Linux-Defender/docs/contributing/development/#debian-or-ubuntu), [Fedora](/Linux-Defender/docs/contributing/development/#fedora), [Fedora Atomic](/Linux-Defender/docs/contributing/development/#fedora-atomic), [openSUSE](/Linux-Defender/docs/contributing/development/#opensuse-tumbleweed--leap), and [Arch / CachyOS](#arch--cachyos-prerequisites).
+
+Install Tauri's current Arch build dependencies, Rust, and Bun:
+
+```bash
+sudo pacman -S --needed rust bun webkit2gtk-4.1 base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg xdotool
+```
+
+From the Linux Defender checkout:
+
+```bash
+cd Linux-Defender
+git switch main
+cargo test --workspace --locked
+./scripts/local-run.sh --pull   # preferred: prerequisites, deps, free port 1420, run
+```
+
+The full Rust workspace suite (`cargo test --workspace --locked`) passes locally with zero failures. Two environment-gated tests stay ignored by design: the GTK clipboard test (needs `xvfb-run`) and the signed-RPM bootstrap test (needs a built signed helper RPM). A successful app launch does not replace interactive desktop validation.
+
+### AUR source build (Arch and derivatives)
+
+From a checkout, build and install the application recipe, then the optional
+version-matched helper recipe:
+
+```bash
+cd aur && makepkg -si
+cd linux-defender-privileged-helper && makepkg -si
+```
+
+Both recipes pin the same source commit and verify its SHA-256. Install
+`clamav` separately; no engine or signature database is bundled. On Sway,
+install `waybar` with a tray module and `xdg-desktop-portal-wlr` for native
+dialogs. See the [tray guide](/Linux-Defender/docs/guides/tray/) and the `aur/README.md`
+in your repository checkout.
+
+## Distribution-specific prerequisites
+
+Tauri's native desktop build needs Rust, Bun, GTK 3, WebKitGTK 4.1, and the distribution's build tools. Package names and available versions differ. See the [Tauri Linux prerequisites](https://v2.tauri.app/start/prerequisites/) and the [development guide](/Linux-Defender/docs/contributing/development/). A distribution is not supported until its build, package, and desktop behavior have been tested.
+
+## Native DEB (Debian / Ubuntu)
+
+CI builds `linux-defender_<version>_<arch>.deb` and the version-matched
+`linux-defender-privileged-helper_<version>_<arch>.deb` for amd64 and arm64; the
+`v0.7.1` release attaches all four signed packages. Install the pair together
+and do not mix versions or architectures:
+
+```bash
+DEB_ARCH="$(dpkg --print-architecture)"
+sudo apt install "./linux-defender_<version>_${DEB_ARCH}.deb" \
+  "./linux-defender-privileged-helper_<version>_${DEB_ARCH}.deb"
+```
+
+The application ships `linux-defender` and `linux-defender-scheduled-scan`; the
+helper ships `/usr/bin/linux-defender-apply-preferences` and its Polkit policy.
+Build locally with `./debian/build-deb.sh` and
+`./debian/build-privileged-helper-deb.sh`.
+
+## Fedora / RHEL helper RPM
+
+There is no Linux Defender GUI RPM: install the desktop app from Flatpak or as
+an AppImage, then add the helper to edit host ClamAV settings from **Preferences**.
+CI builds `linux-defender-privileged-helper-<version>-1.x86_64.rpm` (and
+`aarch64`) with a detached signature. A locally built RPM is unsigned; only a
+matching signed RPM is an eligible in-app installer asset.
+
+- Workstation / Server: accept the in-app helper offer and install the host
+  signing key deliberately.
+- Atomic (Silverblue, Kinoite): use verified `rpm-ostree` layering and reboot.
+
+```bash
+sudo rpm-ostree install <signed-helper>.rpm
+sudo reboot
+```
+
+Never run the source helper installer against immutable `/usr`.
+
+## AppImage (any distro)
+
+x86_64 only, built on an Ubuntu 22.04-compatible baseline so bundled GTK 3 /
+WebKitGTK 4.1 keeps its glibc floor. Host ClamAV is still required; no engine
+or signature database is bundled.
+
+```bash
+chmod +x Linux-Defender-0.7.1-x86_64.AppImage
+./Linux-Defender-0.7.1-x86_64.AppImage
+```
+
+Verify the detached `.sig` against the pinned release key first. The release
+`.zsync` sidecar enables delta updates with the external AppImageUpdate tool;
+the signed AppImage and `SHA256SUMS` remain the trust roots. Build with
+`./appimage/build-appimage.sh`.
+
+## Flatpak (sandboxed)
+
+CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.7.1` release attaches
+`linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus
+`SHA256SUMS`; the bundles are not GPG-signed, so verify the checksum. No
+Flathub listing or other update remote is published. Host ClamAV is reached through
+`flatpak-spawn --host`, and the host database directory is read host-side.
+Home is available for scanning and quarantine. Grant extra directories outside home narrowly:
+
+```bash
+sha256sum --ignore-missing -c SHA256SUMS
+flatpak install --user ./linux-defender-x86_64.flatpak
+flatpak run io.github.linuxdefender.linuxdefender
+flatpak override --user --filesystem=/path/to/directory io.github.linuxdefender.linuxdefender
+```
+
+App data lives under `~/.var/app/io.github.linuxdefender.linuxdefender/`. Build
+locally with the `.local.yml` recipe in `flathub/`.
+
+## Snap (classic confinement)
+
+`snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; no Snap Store
+publication exists. Classic confinement is required because the app runs host
+ClamAV, edits host configuration through Polkit, and manages user systemd
+timers. Install a locally built snap deliberately:
+
+```bash
+snapcraft pack
+sudo snap install --dangerous --classic ./linux-defender_*_amd64.snap
+```
+
+Scheduled scans use `/snap/bin/linux-defender.scheduled-scan`, which survives
+refreshes. Protected settings still need the version-matched helper.
+
+## Privileged helper by format
+
+| Format | Helper |
+| --- | --- |
+| Native DEB | Version- and architecture-matched `.deb` installed as a pair |
+| Fedora/RHEL RPM | Signed helper-only RPM; GUI comes from Flatpak/AppImage |
+| Flatpak, AppImage, AUR, source | No packaged helper; source builds may offer the in-app installer |
+| Snap | Version-matched helper; classic confinement |
+
+Everything except protected host ClamAV settings works without it. Atomic and
+Flatpak hosts must not use the source installer against `/usr`. After
+installing, click **Save** in Preferences to retry pending changes.
+
+Before installing any release asset, first verify `SHA256SUMS`, then verify
+signed packages with the project's checked-in public key: `dpkg-sig --verify
+<app.deb>` and the same for the version-matched helper `.deb`;
+`gpg --verify <helper>.rpm.asc <helper>.rpm` followed by
+`rpm --checksig <helper>.rpm`; and `gpgv --keyring <checked-in-keyring.gpg>
+<AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles are
+checksum-verified and installed with Flatpak; they are not GPG-signed release
+assets. Use the release page's `SHA256SUMS` and signatures for the published set.
+
+## Safe testing
+
+- Use the built-in EICAR test or another harmless test fixture; do not download real malware.
+- Keep VirusTotal and urlscan checks opt-in. Read the confirmation each time; submitted files or URLs may be retained or shared by those services.
+- Test quarantine and restore with disposable files before trusting it with important data.
+- Back up the legacy ClamUI directories before upgrading: startup merges them into the Linux Defender locations and renames the old directory `<name>.migrated` (nothing is deleted). Importing ClamTk preferences, history, schedules, and quarantine is still incomplete.
