@@ -217,6 +217,16 @@ fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Re
                 check_exact_grant(grants, path, "path")?;
             }
         }
+        // Uploading a file or folder to VirusTotal is an irreversible data
+        // disclosure. Require the same native-selection grant as config
+        // writes so a compromised renderer cannot upload arbitrary readable
+        // files; the folder chooser grants the selected directory exactly.
+        "virustotal.scan" | "virustotal.folder_preview" | "virustotal.folder_scan" => {
+            let path = args
+                .get("path")
+                .ok_or_else(|| "VirusTotal operations require a selected path".to_owned())?;
+            check_exact_grant(grants, path, "VirusTotal path")?;
+        }
         "config.save" | "config.apply" => {
             if let Some(configs) = args.get("configs") {
                 let configs = configs
@@ -1560,6 +1570,38 @@ mod tests {
         assert!(
             validate_request_paths("config.detect", &json!({"kind": "clamd"}), &grants).is_ok()
         );
+    }
+
+    #[test]
+    fn virustotal_uploads_require_native_path_grants() {
+        let grants = PathGrants::default();
+        grants.grant_exact(Path::new("/tmp/linux-defender-vt-file"));
+        assert!(validate_request_paths(
+            "virustotal.scan",
+            &json!({"path": "/tmp/linux-defender-vt-file"}),
+            &grants
+        )
+        .is_ok());
+        assert!(validate_request_paths(
+            "virustotal.scan",
+            &json!({"path": "/etc/passwd"}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths("virustotal.folder_preview", &json!({}), &grants).is_err());
+        grants.grant_exact(Path::new("/tmp/linux-defender-vt-folder"));
+        assert!(validate_request_paths(
+            "virustotal.folder_scan",
+            &json!({"path": "/tmp/linux-defender-vt-folder"}),
+            &grants
+        )
+        .is_ok());
+        assert!(validate_request_paths(
+            "virustotal.folder_scan",
+            &json!({"path": "/tmp/linux-defender-vt-folder/child"}),
+            &grants
+        )
+        .is_err());
     }
 
     #[test]
