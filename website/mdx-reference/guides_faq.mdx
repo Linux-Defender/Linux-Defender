@@ -23,7 +23,7 @@ Yes. Choose **Website URL** in Scan: **Both services** is the default and checks
 
 ## Is Linux Defender 0.7.2 ready to install?
 
-Yes. 0.7.2 is the latest published release, with signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS` attached to the [`v0.7.2` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.2). Use the packaged artifacts or the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/) to test unreleased changes. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
+Yes. 0.7.2 is the latest published release, with signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS` attached to the [`v0.7.2` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). Use the packaged artifacts or the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/) to test unreleased changes. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
 
 ## What distributions are supported?
 

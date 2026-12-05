@@ -10,7 +10,7 @@ Linux Defender is **one product**. DEB, RPM, AppImage, Flatpak, Snap, and AUR sh
 
 ## One path that works everywhere
 
-Linux Defender 0.7.2 is the latest published release. Signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.7.2` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.2). The reproducible route for every distro remains a source build from the repository:
+Linux Defender 0.7.2 is the latest published release. Signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS` are attached to the [`v0.7.2` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). The reproducible route for every distro remains a source build from the repository:
 
 ```bash
 git clone https://github.com/Linux-Defender/Linux-Defender.git
