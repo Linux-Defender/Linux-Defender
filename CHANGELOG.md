@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Security hardening
+
+- Closed the renderer path-authorization gap: the generic Tauri `request` command now accepts only the closed set of operations the frontend actually uses, and `config.load`, `config.read_authorized`, `config.needs_elevation`, `config.save`, `config.apply`, and `profiles.import` require exact paths selected through a native dialog, drop, or successful config detection. `config.detect` no longer accepts a caller-supplied path, the generic settings patch rejects configuration-path keys so detection cannot be redirected, and `profiles.export` returns content only; the native save dialog chooses the destination. Added negative regression tests for `/etc/passwd` reads, profile-export overwrites, unwrapped directory writes, and unknown operations.
+- Removed the unnecessary `http://tauri.localhost` production navigation allowance and made reload recovery use the scanner operation ID instead of an internal job label, so a recovered scan can actually be cancelled.
+
 ## [0.7.1] - 2026-12-04
 
 ### Flatpak fixes

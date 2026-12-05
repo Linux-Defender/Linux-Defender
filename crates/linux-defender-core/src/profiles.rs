@@ -97,7 +97,10 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
         "export" => {
             let arguments = require_object(args)?;
             let id = required_string(&arguments, "id")?;
-            manager.export(&id, arguments.get("path"))
+            if arguments.contains_key("path") {
+                return Err("profiles.export returns content only; choose a destination with the native save dialog".into());
+            }
+            manager.export(&id)
         }
         _ => Err(format!("Unknown profiles action: {action}")),
     }
@@ -376,7 +379,7 @@ impl<'a> ProfileManager<'a> {
         Ok(profile)
     }
 
-    fn export(&self, id: &str, path: Option<&Value>) -> AppResult<Value> {
+    fn export(&self, id: &str) -> AppResult<Value> {
         let profile = self
             .profiles
             .iter()
@@ -393,15 +396,7 @@ impl<'a> ProfileManager<'a> {
                 &[("error", &error.to_string())],
             )
         })?;
-        match path {
-            None | Some(Value::Null) => Ok(json!({"id": id, "content": content})),
-            Some(Value::String(path)) if !path.trim().is_empty() => {
-                let path = PathBuf::from(path);
-                atomic_write(&path, content.as_bytes(), 0o600)?;
-                Ok(json!({"id": id, "path": path}))
-            }
-            Some(_) => Err(tr(self.ctx, "Export path must be a non-empty string")),
-        }
+        Ok(json!({"id": id, "content": content}))
     }
 
     fn restore_defaults(&mut self) -> AppResult<usize> {

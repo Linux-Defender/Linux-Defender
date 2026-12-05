@@ -56,7 +56,7 @@ application runtime dependencies.
 - `scripts/check-install-guidance.py` — every distro and package format stays documented in README/site/format READMEs.
 - `scripts/check-host-tool-guidance.py` — app/site ClamAV commands.
 - `scripts/check-integration-parity.py` — Flatpak vs native launcher assets.
-- `scripts/check-ipc-operations.py` — every literal frontend IPC operation resolves to a core handler.
+- `scripts/check-ipc-operations.py` — every literal frontend IPC operation resolves to a core handler, and the runtime's closed `FRONTEND_OPERATIONS` allowlist stays in exact two-way sync with the frontend.
 - `scripts/check-packaging-license.py` — every format ships LICENSE and no build-only signing key.
 - `scripts/check-packaging-consistency.py` — all six formats.
 - `scripts/check-packaging-freshness.py` — reviewed packaging reference drift.

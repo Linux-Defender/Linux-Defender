@@ -221,7 +221,7 @@ fn imports_versioned_numeric_descriptions_and_keeps_duplicate_names_unique() {
 }
 
 #[test]
-fn profile_transfer_paths_keep_a_literal_tilde() {
+fn profile_export_is_content_only_and_rejects_a_destination_path() {
     let test = TestContext::new();
     let created = dispatch(
         &test.context,
@@ -229,33 +229,62 @@ fn profile_transfer_paths_keep_a_literal_tilde() {
         json!({"name": "Literal path", "targets": ["/tmp"]}),
     )
     .unwrap();
-    let literal_directory =
-        PathBuf::from("~").join(format!("linux-defender-profile-{}", Uuid::new_v4()));
-    let literal_path = literal_directory.join("profile.json");
-    let literal_path_string = literal_path.to_string_lossy().into_owned();
+    let destination =
+        std::env::temp_dir().join(format!("linux-defender-profile-{}.json", Uuid::new_v4()));
 
-    let exported = dispatch(
+    let exported = dispatch(&test.context, "export", json!({"id": created["id"]})).unwrap();
+    assert!(exported["content"]
+        .as_str()
+        .unwrap()
+        .contains("Literal path"));
+    assert!(exported.get("path").is_none());
+
+    let rejected = dispatch(
         &test.context,
         "export",
-        json!({"id": created["id"], "path": &literal_path_string}),
+        json!({"id": created["id"], "path": destination.to_string_lossy()}),
+    )
+    .unwrap_err();
+    assert!(rejected.contains("content only"), "{rejected}");
+    assert!(!destination.exists());
+}
+
+#[test]
+fn profile_import_keeps_a_literal_tilde_path() {
+    let test = TestContext::new();
+    dispatch(
+        &test.context,
+        "create",
+        json!({"name": "Literal path", "targets": ["/tmp"]}),
     )
     .unwrap();
-    assert_eq!(exported["path"], literal_path_string);
-    assert!(literal_path.exists());
+    let literal_directory =
+        PathBuf::from("~").join(format!("linux-defender-profile-{}", Uuid::new_v4()));
+    fs::create_dir_all(&literal_directory).unwrap();
+    let literal_path = literal_directory.join("profile.json");
+    fs::write(
+        &literal_path,
+        serde_json::to_vec(&json!({
+            "export_version": 1,
+            "profile": {"name": "Literal path", "targets": ["/tmp"], "exclusions": {}},
+        }))
+        .unwrap(),
+    )
+    .unwrap();
+
+    let imported = dispatch(
+        &test.context,
+        "import",
+        json!({"path": literal_path.to_string_lossy()}),
+    )
+    .unwrap();
+    assert_eq!(imported["name"], "Literal path (2)");
     if let Some(home) = std::env::var_os("HOME") {
         let expanded_path = PathBuf::from(home)
             .join(literal_directory.strip_prefix("~").unwrap())
             .join("profile.json");
         assert!(!expanded_path.exists());
     }
-
-    let imported = dispatch(
-        &test.context,
-        "import",
-        json!({"path": &literal_path_string}),
-    )
-    .unwrap();
-    assert_eq!(imported["name"], "Literal path (2)");
     fs::remove_dir_all(literal_directory).unwrap();
 }
 

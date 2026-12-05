@@ -14,9 +14,9 @@ use linux_defender_core::{
 };
 use serde_json::{json, Value};
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     env,
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
     sync::{
         atomic::{AtomicBool, AtomicU64, Ordering},
         Arc, Condvar, Mutex,
@@ -34,10 +34,219 @@ use tauri_plugin_notification::{Action, ActionType, NotificationExt};
 const CANONICAL_LINUX_APPLICATION_ID: &str = "io.github.linuxdefender.linuxdefender";
 const MAX_EXPORT_BYTES: usize = 64 * 1024 * 1024;
 
+/// The complete set of operations the webview may request through the generic
+/// `request` command. This is deliberately a closed allowlist: adding a core
+/// action must not silently add it to the untrusted renderer's IPC surface.
+/// `scripts/check-ipc-operations.py` compares this list with the frontend's
+/// literal `request(...)` calls in both directions.
+const FRONTEND_OPERATIONS: &[&str] = &[
+    "app.credits",
+    "app.startup_ready",
+    "audit.acknowledge",
+    "audit.deep",
+    "audit.launch",
+    "audit.portmaster_authorize",
+    "audit.revoke",
+    "audit.run",
+    "audit.ufw_status",
+    "components.install_commands",
+    "components.status",
+    "config.apply",
+    "config.detect",
+    "config.load",
+    "config.needs_elevation",
+    "config.read_authorized",
+    "config.validate",
+    "i18n.catalog",
+    "logs.clear",
+    "logs.daemon",
+    "logs.debug_clear",
+    "logs.debug_export",
+    "logs.debug_info",
+    "logs.export",
+    "logs.get",
+    "logs.list",
+    "logs.statistics",
+    "network.snapshot",
+    "platform.integrations_install",
+    "platform.integrations_remove",
+    "platform.integrations_status",
+    "platform.system_info",
+    "privileged.install",
+    "privileged.status",
+    "profiles.create",
+    "profiles.delete",
+    "profiles.duplicate",
+    "profiles.export",
+    "profiles.import",
+    "profiles.list",
+    "profiles.restore_defaults",
+    "profiles.update",
+    "quarantine.cleanup",
+    "quarantine.delete",
+    "quarantine.list",
+    "quarantine.quarantine",
+    "quarantine.rescan",
+    "quarantine.restore",
+    "scanner.cancel",
+    "scanner.eicar",
+    "scanner.scan",
+    "scanner.status",
+    "settings.get",
+    "settings.update",
+    "updater.cancel",
+    "updater.status",
+    "updater.update",
+    "urlhaus.feed_url",
+    "urlscan.key_delete",
+    "urlscan.key_save",
+    "urlscan.key_status",
+    "urlscan.submit",
+    "virustotal.auto_hash_check",
+    "virustotal.cancel",
+    "virustotal.folder_preview",
+    "virustotal.folder_scan",
+    "virustotal.key_delete",
+    "virustotal.key_save",
+    "virustotal.key_status",
+    "virustotal.scan",
+    "virustotal.url_scan",
+];
+
+const MAX_PATH_GRANTS: usize = 4096;
+
+fn request_allowed(action: &str) -> bool {
+    FRONTEND_OPERATIONS.contains(&action)
+}
+
+/// Exact paths the user explicitly selected through a native dialog or dropped
+/// onto the window. Configuration writes deliberately require an exact grant,
+/// so selecting a directory for scanning cannot authorize writes to every file
+/// below it.
+#[derive(Default)]
+struct PathGrants {
+    exact: Mutex<HashSet<PathBuf>>,
+}
+
+impl PathGrants {
+    fn grant_exact(&self, path: &Path) {
+        if let Some(path) = normalize_absolute(path) {
+            let mut paths = self.exact.lock().expect("path grants poisoned");
+            if paths.len() < MAX_PATH_GRANTS {
+                paths.insert(path);
+            }
+        }
+    }
+
+    fn grant_selected(&self, path: &Path) {
+        self.grant_exact(path);
+    }
+
+    fn grant_selected_wire(&self, raw: &str) {
+        if let Ok(path) = path_from_wire(raw) {
+            self.grant_selected(&path);
+        }
+    }
+
+    fn grant_exact_wire(&self, raw: &str) {
+        if let Ok(path) = path_from_wire(raw) {
+            self.grant_exact(&path);
+        }
+    }
+
+    fn allows_exact(&self, raw: &str) -> bool {
+        let Some(path) = normalize_wire_path(raw) else {
+            return false;
+        };
+        self.exact
+            .lock()
+            .expect("path grants poisoned")
+            .contains(&path)
+    }
+}
+
+fn normalize_absolute(path: &Path) -> Option<PathBuf> {
+    if !path.is_absolute() {
+        return None;
+    }
+    let mut normalized = PathBuf::new();
+    for component in path.components() {
+        match component {
+            Component::RootDir => normalized.push(component.as_os_str()),
+            Component::Normal(part) => normalized.push(part),
+            Component::CurDir => {}
+            Component::ParentDir => return None,
+            _ => return None,
+        }
+    }
+    Some(normalized)
+}
+
+fn normalize_wire_path(raw: &str) -> Option<PathBuf> {
+    normalize_absolute(&path_from_wire(raw).ok()?)
+}
+
+fn check_exact_grant(grants: &PathGrants, value: &Value, label: &str) -> Result<(), String> {
+    let path = value
+        .as_str()
+        .ok_or_else(|| format!("{label} must be a string"))?;
+    if !grants.allows_exact(path) {
+        return Err(format!(
+            "{label} was not selected through the system dialog"
+        ));
+    }
+    Ok(())
+}
+
+fn validate_request_paths(action: &str, args: &Value, grants: &PathGrants) -> Result<(), String> {
+    match action {
+        "config.detect" => {
+            if args.get("path").is_some() {
+                return Err("config.detect does not accept a path".into());
+            }
+        }
+        "config.load" => {
+            if let Some(path) = args.get("path") {
+                if !path.is_null() {
+                    check_exact_grant(grants, path, "configuration path")?;
+                }
+            }
+        }
+        "config.read_authorized" | "config.needs_elevation" | "profiles.import" => {
+            if let Some(path) = args.get("path") {
+                check_exact_grant(grants, path, "path")?;
+            }
+        }
+        "config.save" | "config.apply" => {
+            if let Some(configs) = args.get("configs") {
+                let configs = configs
+                    .as_array()
+                    .ok_or_else(|| "configuration list must be an array".to_owned())?;
+                for config in configs {
+                    if let Some(path) = config.get("path") {
+                        if !path.is_null() {
+                            check_exact_grant(grants, path, "configuration path")?;
+                        }
+                    }
+                }
+            }
+        }
+        "profiles.export" if args.get("path").is_some() => {
+            return Err(
+                "profiles.export returns content only; choose a destination with the native save dialog"
+                    .into(),
+            );
+        }
+        _ => {}
+    }
+    Ok(())
+}
+
 pub struct AppState {
     ctx: Context,
     initial: Mutex<StartupState>,
     active_jobs: RunningJobs,
+    path_grants: PathGrants,
     scan_progress: Mutex<ScanProgressCoalescer>,
     start_minimized_pending: AtomicBool,
     /// Set just before app.exit() so CloseRequested stops intercepting the
@@ -54,6 +263,7 @@ pub struct AppState {
 
 struct RunningJobs {
     entries: Mutex<HashMap<u64, String>>,
+    scan_operations: Mutex<Vec<String>>,
     next_token: AtomicU64,
     accepting: AtomicBool,
     idle: Condvar,
@@ -62,10 +272,23 @@ struct RunningJobs {
 struct OperationGuard<'a> {
     jobs: &'a RunningJobs,
     token: u64,
+    scan_id: Option<String>,
 }
 
 impl RunningJobs {
     fn register(&self, action: String) -> Result<OperationGuard<'_>, String> {
+        self.register_inner(action, None)
+    }
+
+    fn register_scan(&self, action: String, scan_id: String) -> Result<OperationGuard<'_>, String> {
+        self.register_inner(action, Some(scan_id))
+    }
+
+    fn register_inner(
+        &self,
+        action: String,
+        scan_id: Option<String>,
+    ) -> Result<OperationGuard<'_>, String> {
         if !self.accepting.load(Ordering::Acquire) {
             return Err("Linux Defender is shutting down".into());
         }
@@ -75,7 +298,30 @@ impl RunningJobs {
             return Err("Linux Defender is shutting down".into());
         }
         entries.insert(token, action);
-        Ok(OperationGuard { jobs: self, token })
+        if let Some(scan_id) = &scan_id {
+            let mut operations = self
+                .scan_operations
+                .lock()
+                .expect("scan job state poisoned");
+            if operations.contains(scan_id) {
+                entries.remove(&token);
+                return Err("scan operation identifier already in use".into());
+            }
+            operations.push(scan_id.clone());
+        }
+        Ok(OperationGuard {
+            jobs: self,
+            token,
+            scan_id,
+        })
+    }
+
+    fn scan_operation_id(&self) -> Option<String> {
+        self.scan_operations
+            .lock()
+            .expect("scan job state poisoned")
+            .first()
+            .cloned()
     }
 
     fn scan_active(&self) -> bool {
@@ -115,6 +361,13 @@ impl Drop for OperationGuard<'_> {
     fn drop(&mut self) {
         let mut entries = self.jobs.entries.lock().expect("job state poisoned");
         entries.remove(&self.token);
+        if let Some(scan_id) = &self.scan_id {
+            self.jobs
+                .scan_operations
+                .lock()
+                .expect("scan job state poisoned")
+                .retain(|active| active != scan_id);
+        }
         if entries.is_empty() {
             self.jobs.idle.notify_all();
         }
@@ -262,14 +515,17 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                 .to_string_lossy()
                 .into_owned(),
             active_jobs: Vec::new(),
+            active_scan_id: None,
             accent: None,
         }),
         active_jobs: RunningJobs {
             entries: Mutex::new(HashMap::new()),
+            scan_operations: Mutex::new(Vec::new()),
             next_token: AtomicU64::new(1),
             accepting: AtomicBool::new(true),
             idle: Condvar::new(),
         },
+        path_grants: PathGrants::default(),
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
         exiting: AtomicBool::new(false),
@@ -344,6 +600,10 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                     .store(false, Ordering::Release);
             }
             WindowEvent::DragDrop(DragDropEvent::Drop { paths, .. }) => {
+                let state = window.app_handle().state::<AppState>();
+                for path in paths.iter() {
+                    state.path_grants.grant_selected(path);
+                }
                 let paths = paths.iter().map(|path| path_to_wire(path)).collect::<Vec<_>>();
                 let _ = window.emit(
                     "linux-defender-event",
@@ -520,34 +780,50 @@ async fn request(
     {
         return Err("invalid operation identifier".into());
     }
+    if !request_allowed(&action) {
+        return Err("operation is not available to the desktop UI".into());
+    }
     let estimated_args = serde_json::to_string(&args)
         .map(|value| value.len())
         .unwrap_or(usize::MAX);
     if estimated_args > 4 * 1024 * 1024 {
         return Err("operation arguments are too large".into());
     }
+    validate_request_paths(&action, &args, &state.path_grants)?;
+    let scan_id = if action == "scanner.scan" {
+        match args.get("id") {
+            Some(value) => match value.as_str() {
+                Some(operation_id) if valid_operation_id(operation_id) => {
+                    Some(operation_id.to_owned())
+                }
+                _ => return Err("invalid scan operation identifier".into()),
+            },
+            None => None,
+        }
+    } else {
+        None
+    };
     app.state::<StartupTrace>().note_request(&action);
-    let _operation = state.active_jobs.register(action.clone())?;
+    let _operation = match scan_id.as_deref() {
+        Some(operation_id) => state
+            .active_jobs
+            .register_scan(action.clone(), operation_id.to_owned())?,
+        None => state.active_jobs.register(action.clone())?,
+    };
     if action == "app.startup_ready" {
         state.frontend_ready.store(true, Ordering::Release);
         app.state::<StartupTrace>()
             .mark("frontend mounted (app.startup_ready)");
     }
-    let progress_registration = if action == "scanner.scan" {
-        match args.get("id").and_then(Value::as_str) {
-            Some(operation_id) if valid_operation_id(operation_id) => {
-                let registration = state
-                    .scan_progress
-                    .lock()
-                    .expect("scan progress state poisoned")
-                    .register(operation_id);
-                match registration {
-                    Some(registration) => Some((operation_id.to_owned(), registration)),
-                    None => return Err("scan operation id already in use".into()),
-                }
-            }
-            Some(_) => return Err("invalid scan operation identifier".into()),
-            None => None,
+    let progress_registration = if let Some(operation_id) = scan_id.as_deref() {
+        let registration = state
+            .scan_progress
+            .lock()
+            .expect("scan progress state poisoned")
+            .register(operation_id);
+        match registration {
+            Some(registration) => Some((operation_id.to_owned(), registration)),
+            None => return Err("scan operation id already in use".into()),
         }
     } else {
         None
@@ -570,6 +846,11 @@ async fn request(
             });
     }
     let value = result??;
+    if matches!(action.as_str(), "config.detect" | "config.load") {
+        if let Some(path) = value.get("path").and_then(Value::as_str) {
+            state.path_grants.grant_exact_wire(path);
+        }
+    }
     if action.starts_with("profiles.") {
         let ctx = state.ctx.clone();
         let tray = state.tray.clone();
@@ -613,7 +894,7 @@ async fn choose_paths(
     for filter in filters {
         dialog = dialog.add_filter(filter.name, &filter.extensions);
     }
-    tauri::async_runtime::spawn_blocking(move || {
+    let chosen = tauri::async_runtime::spawn_blocking(move || -> Result<ChosenPaths, String> {
         let paths = match (directory, multiple) {
             (true, true) => dialog.pick_folders().unwrap_or_default(),
             (true, false) => dialog.pick_folder().into_iter().collect(),
@@ -625,7 +906,11 @@ async fn choose_paths(
         })
     })
     .await
-    .map_err(|error| error.to_string())?
+    .map_err(|error| error.to_string())??;
+    for path in &chosen.paths {
+        state.path_grants.grant_selected_wire(path);
+    }
+    Ok(chosen)
 }
 
 fn validate_filters(filters: &[crate::model::FileFilter]) -> Result<(), String> {
@@ -914,6 +1199,7 @@ fn startup_state(app: AppHandle, state: State<'_, AppState>) -> StartupState {
         .clone();
     startup.tray_available = state.tray.available();
     startup.active_jobs = state.active_jobs.snapshot();
+    startup.active_scan_id = state.active_jobs.scan_operation_id();
     startup.accent = app.state::<crate::accent_color::AccentColor>().current();
     startup.debug_log = linux_defender_core::logs::debug_log_path(&state.ctx)
         .to_string_lossy()
@@ -1000,11 +1286,12 @@ fn allow_navigation(url: &url::Url) -> bool {
     if !url.username().is_empty() || url.password().is_some() {
         return false;
     }
+    // Only the Tauri custom-protocol origin is trusted in production. The
+    // HTTP loopback origin is not the app origin on Linux and must not be
+    // treated as equivalent: doing so would widen navigation to any page
+    // served through it.
     let production_origin =
-        (url.scheme() == "tauri" && url.host_str() == Some("localhost") && url.port().is_none())
-            || (url.scheme() == "http"
-                && url.host_str() == Some("tauri.localhost")
-                && matches!(url.port(), None | Some(80)));
+        url.scheme() == "tauri" && url.host_str() == Some("localhost") && url.port().is_none();
     let development_origin = cfg!(debug_assertions)
         && url.scheme() == "http"
         && url.host_str() == Some("127.0.0.1")
@@ -1068,12 +1355,10 @@ mod tests {
 
     #[test]
     fn navigation_allowlist_rejects_untrusted_origins() {
-        let allowed = [
-            "tauri://localhost",
+        let allowed = ["tauri://localhost"];
+        let rejected = [
             "http://tauri.localhost",
             "http://tauri.localhost:80",
-        ];
-        let rejected = [
             "https://tauri.localhost",
             "file:///etc/passwd",
             "data:text/html,<script>alert(1)</script>",
@@ -1158,6 +1443,7 @@ mod tests {
     fn concurrent_same_action_workers_remain_active_until_each_finishes() {
         let jobs = RunningJobs {
             entries: Mutex::new(HashMap::new()),
+            scan_operations: Mutex::new(Vec::new()),
             next_token: AtomicU64::new(1),
             accepting: AtomicBool::new(true),
             idle: Condvar::new(),
@@ -1169,5 +1455,134 @@ mod tests {
         assert_eq!(jobs.snapshot().len(), 1);
         drop(second);
         assert!(!jobs.scan_active());
+    }
+
+    #[test]
+    fn active_scan_id_is_the_operation_id_not_the_internal_job_label() {
+        let jobs = RunningJobs {
+            entries: Mutex::new(HashMap::new()),
+            scan_operations: Mutex::new(Vec::new()),
+            next_token: AtomicU64::new(1),
+            accepting: AtomicBool::new(true),
+            idle: Condvar::new(),
+        };
+        let operation = jobs
+            .register_scan("scanner.scan".into(), "scanner-scan-7".into())
+            .unwrap();
+        assert_eq!(jobs.scan_operation_id().as_deref(), Some("scanner-scan-7"));
+        assert_eq!(jobs.snapshot().len(), 1);
+        drop(operation);
+        assert_eq!(jobs.scan_operation_id(), None);
+    }
+
+    #[test]
+    fn active_scan_ids_are_unique() {
+        let jobs = RunningJobs {
+            entries: Mutex::new(HashMap::new()),
+            scan_operations: Mutex::new(Vec::new()),
+            next_token: AtomicU64::new(1),
+            accepting: AtomicBool::new(true),
+            idle: Condvar::new(),
+        };
+        let operation = jobs
+            .register_scan("scanner.scan".into(), "scanner-scan-7".into())
+            .unwrap();
+        let error = jobs
+            .register_scan("scanner.scan".into(), "scanner-scan-7".into())
+            .err()
+            .expect("duplicate scan id must be rejected");
+        assert!(error.contains("already in use"));
+        assert_eq!(jobs.snapshot().len(), 1);
+        drop(operation);
+        assert_eq!(jobs.scan_operation_id(), None);
+    }
+
+    #[test]
+    fn renderer_operations_are_a_closed_allowlist() {
+        assert!(request_allowed("scanner.scan"));
+        assert!(request_allowed("quarantine.restore"));
+        assert!(!request_allowed("config.save"));
+        assert!(!request_allowed("scanner.scan#7"));
+        assert!(!request_allowed("profiles.export.path"));
+    }
+
+    #[test]
+    fn config_paths_require_exact_native_selection() {
+        let grants = PathGrants::default();
+        grants.grant_exact(Path::new("/tmp/linux-defender-test.conf"));
+        assert!(validate_request_paths(
+            "config.load",
+            &json!({"path": "/tmp/linux-defender-test.conf"}),
+            &grants
+        )
+        .is_ok());
+        assert!(
+            validate_request_paths("config.load", &json!({"path": "/etc/passwd"}), &grants)
+                .is_err()
+        );
+        assert!(validate_request_paths("config.load", &json!({}), &grants).is_ok());
+        assert!(validate_request_paths(
+            "config.apply",
+            &json!({"configs": [{"path": "/tmp/linux-defender-test.conf"}]}),
+            &grants
+        )
+        .is_ok());
+        assert!(validate_request_paths(
+            "config.apply",
+            &json!({"configs": [{"path": "/tmp/linux-defender-test.conf/child"}]}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "config.save",
+            &json!({"configs": [{"path": "/etc/passwd"}]}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "config.read_authorized",
+            &json!({"path": "/etc/passwd"}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "profiles.import",
+            &json!({"path": "/etc/passwd"}),
+            &grants
+        )
+        .is_err());
+        assert!(validate_request_paths(
+            "config.detect",
+            &json!({"kind": "clamd", "path": "/etc/passwd"}),
+            &grants
+        )
+        .is_err());
+        assert!(
+            validate_request_paths("config.detect", &json!({"kind": "clamd"}), &grants).is_ok()
+        );
+    }
+
+    #[test]
+    fn path_grants_are_exact_and_reject_traversal() {
+        let grants = PathGrants::default();
+        grants.grant_exact(Path::new("/tmp/linux-defender-tree"));
+        assert!(grants.allows_exact("/tmp/linux-defender-tree"));
+        assert!(!grants.allows_exact("/tmp/linux-defender-tree/child"));
+        assert!(!grants.allows_exact("/tmp/linux-defender-tree-evil"));
+        assert!(normalize_wire_path("/tmp/linux-defender-tree/../escape").is_none());
+        assert!(normalize_wire_path("relative/path").is_none());
+    }
+
+    #[test]
+    fn renderer_cannot_supply_a_profile_export_destination() {
+        let grants = PathGrants::default();
+        assert!(validate_request_paths("profiles.export", &json!({"id": "x"}), &grants).is_ok());
+        let error = validate_request_paths(
+            "profiles.export",
+            &json!({"id": "x", "path": "/home/user/.bashrc"}),
+            &grants,
+        )
+        .unwrap_err();
+        assert!(error.contains("content only"));
     }
 }

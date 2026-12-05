@@ -217,6 +217,7 @@ export type StartupState = {
   version: string;
   debug_log?: string;
   active_jobs?: string[];
+  active_scan_id?: string;
   accent?: string | null;
 };
 

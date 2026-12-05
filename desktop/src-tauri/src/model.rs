@@ -9,6 +9,11 @@ pub struct StartupState {
     pub debug_log: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub active_jobs: Vec<String>,
+    /// The operation id of an active scanner.scan, if one survived a WebView
+    /// reload. active_jobs also exposes internal job labels, which are not
+    /// valid scanner.cancel ids.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub active_scan_id: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub accent: Option<String>,
 }

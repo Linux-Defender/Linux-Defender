@@ -867,7 +867,7 @@ export default function App(): ReactNode {
       } else {
         notify(helperResult.reason instanceof Error ? helperResult.reason.message : String(helperResult.reason), "error");
       }
-      const scanJob = state.active_jobs?.find((job) => job.startsWith("scanner.scan#"));
+      const scanJob = state.active_scan_id;
       if (scanJob) {
         scanJobIdRef.current = scanJob;
         setScanJobId(scanJob);

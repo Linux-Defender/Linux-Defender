@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1639 translated messages. | 103 |
-| en | 1639 translated messages. | baseline |
-| es | 1639 translated messages. | 104 |
-| fr | 1639 translated messages. | 104 |
-| hu | 1639 translated messages. | 104 |
-| it | 1639 translated messages. | 104 |
-| nb | 1639 translated messages. | 104 |
-| pt_BR | 1639 translated messages. | 104 |
-| vi | 1639 translated messages. | 111 |
-| zh_CN | 1639 translated messages. | 104 |
+| de | 1638 translated messages. | 103 |
+| en | 1638 translated messages. | baseline |
+| es | 1638 translated messages. | 104 |
+| fr | 1638 translated messages. | 104 |
+| hu | 1638 translated messages. | 104 |
+| it | 1638 translated messages. | 104 |
+| nb | 1638 translated messages. | 104 |
+| pt_BR | 1638 translated messages. | 104 |
+| vi | 1638 translated messages. | 111 |
+| zh_CN | 1638 translated messages. | 104 |
 
 ## de
 

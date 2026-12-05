@@ -20,7 +20,9 @@ This checker joins both sides statically:
 Literal operations must resolve to a handled action. A template operation such
 as ``quarantine.${action}`` cannot be resolved here, so only its literal domain
 is verified. Extra core actions are fine: the CLI, tray, and events use the
-same dispatcher.
+same dispatcher. The renderer, however, is untrusted: the generic ``request``
+command must enforce a closed ``FRONTEND_OPERATIONS`` allowlist, and this
+checker keeps that list in exact sync with the frontend in both directions.
 """
 from __future__ import annotations
 
@@ -46,6 +48,10 @@ MODULE_DISPATCH = re.compile(r"(\w+)::dispatch")
 LITERAL_ARM = re.compile(r'"([a-z0-9_]+)"\s*=>')
 ACTION_COMPARE = re.compile(r'action\s*(?:==|!=)\s*"([a-z0-9_]+)"')
 MATCHES_ACTION = re.compile(r"matches!\(\s*action\s*,([^)]*)\)")
+RUNTIME_ALLOWLIST = re.compile(
+    r"const\s+FRONTEND_OPERATIONS\s*:\s*&\[&str\]\s*=\s*&\[(.*?)\];", re.S
+)
+DYNAMIC_OPERATIONS = {"quarantine.delete", "quarantine.restore"}
 
 
 def frontend_operations() -> dict[str, set[str]]:
@@ -94,6 +100,15 @@ def module_file(module: str) -> Path | None:
         if candidate.is_file():
             return candidate
     return None
+
+
+def runtime_allowlist() -> set[str]:
+    """Read the renderer's closed request allowlist from runtime.rs."""
+    text = (ROOT / "desktop/src-tauri/src/runtime.rs").read_text(encoding="utf-8")
+    match = RUNTIME_ALLOWLIST.search(text)
+    if not match:
+        return set()
+    return set(re.findall(r'"([a-z][a-z0-9_]*\.[a-z0-9_]+)"', match.group(1)))
 
 
 def handled_actions(path: Path) -> set[str]:
@@ -149,6 +164,30 @@ def main() -> int:
                 f"(used in {sources}; handled: {handled})"
             )
         checked += 1
+
+    allowlist = runtime_allowlist()
+    if not allowlist:
+        failures.append(
+            "desktop/src-tauri/src/runtime.rs has no FRONTEND_OPERATIONS allowlist"
+        )
+    else:
+        expected = {
+            operation
+            for operation in operations
+            if "$" not in operation and "{" not in operation
+        }
+        expected |= DYNAMIC_OPERATIONS
+        for operation in sorted(expected - allowlist):
+            failures.append(
+                f"{operation}: frontend request is missing from the runtime "
+                "FRONTEND_OPERATIONS allowlist"
+            )
+        for operation in sorted(allowlist - expected):
+            failures.append(
+                f"{operation}: runtime FRONTEND_OPERATIONS allows an operation "
+                "no frontend request uses"
+            )
+        checked += len(allowlist)
 
     runtime = ROOT / "desktop/src-tauri/src/runtime.rs"
     handler = GENERATED_HANDLERS.search(runtime.read_text(encoding="utf-8"))

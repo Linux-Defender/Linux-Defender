@@ -310,9 +310,12 @@ fn needs_elevation_check(_ctx: &Context, args: Value) -> AppResult<Value> {
 fn detect(ctx: &Context, args: Value) -> AppResult<Value> {
     let object = object(args)?;
     let kind = ConfigKind::parse(required_string(&object, "kind")?.as_str())?;
-    let explicit_path = optional_string(&object, "path")?;
-    let path = explicit_path
-        .or_else(|| configured_path(ctx, kind).ok().flatten())
+    // Detection is intentionally path-free: it may only inspect the configured
+    // or system-detected file. A caller-supplied path would turn detection into
+    // a filesystem probe and could authorize an unrelated path for config.load.
+    let path = configured_path(ctx, kind)
+        .ok()
+        .flatten()
         .or_else(|| detected_path(kind));
     let Some(path) = path else {
         return Ok(

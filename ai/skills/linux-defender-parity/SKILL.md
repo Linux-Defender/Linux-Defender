@@ -49,7 +49,9 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
    both sides of the dispatcher; `scripts/check-ipc-operations.py` joins every
    literal `request("domain.action")` under `desktop/src` with the
    `domain -> module::dispatch` table and each module's handled actions, so a
-   renamed or misspelled operation fails here instead of at runtime.
+   renamed or misspelled operation fails here instead of at runtime. The same
+   checker enforces the runtime's closed `FRONTEND_OPERATIONS` allowlist in
+   both directions, so a new frontend operation must be added there too.
 5. **Dead code.** Every ported frontend module must be imported by a live
    caller or removed/superseded. Use the dead-module section of the audit
    script. Rust dead code is caught by `cargo clippy -- -D warnings`.
@@ -133,7 +135,7 @@ instead. To add one:
 | `check-gate-wiring.py` | a checker no gate runs, or a gate naming a deleted script |
 | `check-file-modes.py` | a shebang script or Debian maintainer script losing `100755` |
 | `check-source-invariants.py` | URLhaus draft auto-applied, retired `clamui-event` channel, CSP relaxation |
-| `check-ipc-operations.py` | frontend `request("domain.action")` missing from the core dispatcher, or a direct `invoke` disagreeing with `generate_handler!` |
+| `check-ipc-operations.py` | frontend `request("domain.action")` missing from the core dispatcher, a runtime `FRONTEND_OPERATIONS` allowlist drifting from the frontend, or a direct `invoke` disagreeing with `generate_handler!` |
 | `check-translations.sh` | documented catalog count disagreeing with the real catalogs |
 | `check-integration-parity.py` | integration assets/copies drifting or losing the exec bit |
 | `check-packaging-consistency.py` | AUR source pin not an ancestor of HEAD, or format drift |
