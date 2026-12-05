@@ -5,7 +5,7 @@ description: Current Linux Defender release status and the verification rules fo
 
 ## Linux Defender artifacts
 
-The `v0.7.1` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
+The `v0.7.2` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -47,7 +47,7 @@ auto-merges upstream content.
 
 The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, a signed AppImage, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The detached AppImage signature is verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
 
-Starting a release remains a human decision. The `v0.7.1` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
+Starting a release remains a human decision. The `v0.7.2` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
 ## Quick check: build provenance
 

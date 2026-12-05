@@ -4,7 +4,7 @@
 # was copied. Host ClamAV and its database are NOT bundled.
 
 pkgname=linux-defender
-pkgver=0.7.1
+pkgver=0.7.2
 pkgrel=1
 pkgdesc="Linux desktop frontend for host-installed ClamAV (Rust/Tauri/React)"
 arch=('x86_64' 'aarch64')

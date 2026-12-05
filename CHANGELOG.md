@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-05
+
 ### Security hardening
 
 - Closed the renderer path-authorization gap: the generic Tauri `request` command now accepts only the closed set of operations the frontend actually uses, and `config.load`, `config.read_authorized`, `config.needs_elevation`, `config.save`, `config.apply`, and `profiles.import` require exact paths selected through a native dialog, drop, or successful config detection. `config.detect` no longer accepts a caller-supplied path, the generic settings patch rejects configuration-path keys so detection cannot be redirected, and `profiles.export` returns content only; the native save dialog chooses the destination. Added negative regression tests for `/etc/passwd` reads, profile-export overwrites, unwrapped directory writes, and unknown operations.
@@ -10,6 +12,23 @@
 - Privileged database updates and service signalling now resolve `pkexec` and `freshclam` only from fixed root-owned system paths instead of `PATH`, and the helper refuses to run without effective uid 0 so a packaging regression cannot silently turn it into a user-writable privileged primitive. Root identity checks also resolve `/etc/passwd` aliases, and debug-log/settings reads and append locks refuse symlinks instead of following same-user redirections.
 - Removed the unnecessary `http://tauri.localhost` production navigation allowance and made reload recovery use the scanner operation ID instead of an internal job label, so a recovered scan can actually be cancelled.
 - Cleared the website's `glob` advisory by overriding `chrome-launcher` to 1.2.3, removing the old `rimraf`/`glob` chain; `bun audit` now reports no vulnerabilities while Lighthouse CI, axe, and the built-site checks still pass.
+
+### History and statistics
+
+- Scan history now persists a non-identifying target count, keeps it when history is read back through the privacy sanitizer, and shows it on the latest-scan card after a restart instead of claiming that no target was recorded. The Logs and Statistics notes, the history guide, and the user docs now distinguish the shared per-user store used by native DEB/RPM/AUR, AppImage, and Snap from the sandboxed Flatpak copy, and no longer imply that target paths are retained. Added regression coverage for scan and non-scan entries.
+
+### Packaging and upstream parity
+
+- Reviewed ClamUI v0.6.2 (45 commits, 16 recorded dispositions) and ported its WebKitGTK blank-window fontconfig workaround into both Flatpak manifests, with a fail-closed guard and a test so a manifest regression cannot silently drop it.
+- Added the CC-BY-4.0 license text with REUSE overrides for both Contributor Covenant derivatives, so every tracked document has a declared license.
+
+### Website and documentation
+
+- Kept MDX as a second, non-built representation of the product docs after reverting the Starlight migration, and staged the fresh `2026-12e` set of thirteen 900x700 UI captures with AppStream and the website pinned to the reviewed blobs.
+
+### Release preparation
+
+- Raised the workspace, Tauri crate and bundle, desktop package, AppStream release, Flatpak release description, both AUR recipes, the AI MCP server and plugin, the visual harness, and all ten gettext catalogs to 0.7.2. The AUR source pin and checksum advance to the final reviewed 0.7.2 tree in a follow-up commit.
 
 ## [0.7.1] - 2026-12-04
 

@@ -117,6 +117,16 @@
     </keywords>
 
     <releases>
+        <release version="0.7.2" date="2026-12-05">
+            <description>
+                <p>Linux Defender 0.7.2 is a security-hardening patch for the privileged helper, the renderer boundary, and file actions.</p>
+                <ul>
+                    <li>The privileged configuration editor only accepts reviewed directives and confines ClamAV paths to fixed standard locations, and privileged updates and signals resolve only trusted root-owned binaries.</li>
+                    <li>Uploads and quarantine moves require a path selected through a native dialog, drop, or a just-detected threat instead of accepting arbitrary renderer input.</li>
+                    <li>Scan history keeps its target count across restarts, and the Flatpak manifests carry the WebKitGTK blank-window fontconfig workaround.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.7.1" date="2026-12-04">
             <description>
                 <p>Linux Defender 0.7.1 is a Flatpak reliability patch for host scans, quarantine, and privileged-helper detection.</p>
