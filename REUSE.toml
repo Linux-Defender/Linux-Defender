@@ -18,3 +18,17 @@ path = "data/io.github.linuxdefender.linuxdefender.metainfo.xml"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Linux Defender Contributors"
 SPDX-License-Identifier = "CC0-1.0"
+
+# Adapted from the Contributor Covenant 2.1, which is licensed under CC-BY-4.0
+# (https://github.com/EthicalSource/contributor_covenant/blob/2.1/LICENSE.md).
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = ["Contributor Covenant contributors", "2026 Linux Defender Contributors"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "website/src/content/docs/docs/contributing/code-of-conduct.md"
+precedence = "override"
+SPDX-FileCopyrightText = ["Contributor Covenant contributors", "2026 Linux Defender Contributors"]
+SPDX-License-Identifier = "CC-BY-4.0"

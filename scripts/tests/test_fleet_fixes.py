@@ -62,6 +62,18 @@ class FleetFixTests(unittest.TestCase):
         self.assertIn("rm -rf \"$BUILD_DIR\"", read("appimage/build-appimage.sh"))
         self.assertIn("Invalid locale name", read("debian/build-deb.sh"))
 
+    def test_flatpak_woff_blank_window_guard(self) -> None:
+        self.assertIn("verify_flatpak_fontconfig(failures)", read("scripts/check-packaging-consistency.py"))
+        conf = read("flathub/fontconfig-local.conf")
+        self.assertIn("<glob>*.woff</glob>", conf)
+        self.assertIn("<glob>*.woff2</glob>", conf)
+        install = "install -Dm644 flathub/fontconfig-local.conf /app/etc/fonts/local.conf"
+        for rel in (
+            "flathub/io.github.linuxdefender.linuxdefender.yml",
+            "flathub/io.github.linuxdefender.linuxdefender.local.yml",
+        ):
+            self.assertIn(install, read(rel))
+
     def test_contracts_and_advisories(self) -> None:
         contracts = json.loads(read("scripts/cross-layer-contracts.json"))
         ids = {feature["id"] for feature in contracts["features"]}

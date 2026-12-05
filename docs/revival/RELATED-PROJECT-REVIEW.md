@@ -1,6 +1,6 @@
 # Related project and UI merger review
 
-Review snapshots: 2026-11-11 → 2026-11-28 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit.
+Review snapshots: 2026-11-11 → 2026-12-05 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The latest review covers ClamUI's published v0.6.2 release and the `ffb1444d` default-branch head; see the final section for the complete disposition of that delta.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); Snap remains a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -160,6 +160,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 |---|---|---|---|
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
 | `linx-systems/clamui` (reviewed 2026-11-30) | 26 open (issues+PRs) | 2 open PRs (#408, #409) | `9792a045a9b365280937b22ee24a74d212945a42` (pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (v0.6.2 review 2026-12-05) | 21 open issues | 0 open PRs (164 closed issues, 290 closed PRs) | `ffb1444dc51535361ed82a93006824d291f0b7e3` (v0.6.2 tag `7cdcfb8e`, pinned in `parity-lock.json`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -672,3 +673,20 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | #454 tray busy state | Not adopted: the tray keeps the idle/protected icons; the scan page and notifications already surface progress. |
 | #455 scanner stdin fd/stream retry | Covered by our own scanner: stdin paths are split from file-list paths, opened with `O_NOFOLLOW`/`O_CLOEXEC`/`O_NONBLOCK`, attributed back to the real path, and streamed with `--stream` when needed. |
 | #460 blog with giscus comments | Not adopted: publishing a blog requires enabling giscus on a third-party origin; the documentation site stays script-free apart from Starlight plus the scrollable-region helper. |
+
+## Upstream v0.6.2 and the final 16 commits (`6a6841f..ffb1444d`, 2026-12-05 review)
+
+Reviewed the published [v0.6.2 release](https://github.com/linx-systems/clamui/releases/tag/v0.6.2) (16 assets, tag `7cdcfb8e`) and the 16 commits after the previous `6a6841f` review. GitHub REST snapshot: 21 open issues, 0 open PRs, 164 closed issues, 290 closed PRs; Code, Issues, Pull requests, Releases, and Actions were read, while upstream code-scanning alerts are not readable with this token. `parity-lock.json` now pins the reviewed default-branch head `ffb1444d`.
+
+| Upstream | Disposition |
+| --- | --- |
+| #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `aur/README.md` and the site; GitHub workflow badges cover all 29 workflows. A store badge for Flathub is not added because this build is not published there. |
+| #460/#461/#466/#467/#468/#469/#470/#471/#473/#474 blog, giscus comments, SEO/IndexNow, share button, covers and post-card changes | Not adopted: the blog depends on a third-party comment service and IndexNow ping; keeping the documentation site script-free is an explicit privacy decision. No behavior gap in the scanner or docs. |
+| #462 Starlight 0.43.2 | Adopted: `website/package.json` pins `@astrojs/starlight` 0.43.2. |
+| #463/#465 Weblate link and cover image | Not adopted: Linux Defender has no hosted Weblate project; linking ClamUI's Weblate would send translations to the wrong project. Translators use the documented local gettext workflow. |
+| #475 flatpak WOFF/WOFF2 fontconfig workaround (#361, WebKit 325185) | **Adopted this pass:** `flathub/fontconfig-local.conf` rejects WOFF/WOFF2 fonts and is installed as `/app/etc/fonts/local.conf` by both Flatpak manifests, preventing the GNOME 51 fontconfig 2.17 + WebKitGTK 2.54 blank window. |
+| #476/#477 v0.6.2 release preparation and release-branch sync | Not applicable: Linux Defender publishes its own independently versioned assets and enforces exactly one branch (`main`). Upstream version strings are not imported. |
+| License provenance from #444 | **Closed this pass:** added `LICENSES/CC-BY-4.0.txt` and a REUSE override for the root and site `CODE_OF_CONDUCT.md`, which are Contributor Covenant 2.1 derivatives; previously they were incorrectly covered by the blanket MIT annotation. |
+| Content format count | Upstream ships 16 MDX content pages; Linux Defender has 2 MDX pages and 258 Markdown pages. Starlight renders both formats, so this is not a behavior gap. MDX conversion is deferred until a page actually needs an Astro component. |
+
+No upstream catalog contains our reworded per-user history strings, so no translated phrases can be reused for them; the documented English fallback remains the correct first-pass state and the entries stay on the human translation-review list.

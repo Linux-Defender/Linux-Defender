@@ -2,6 +2,43 @@
 
 The entries below are preserved from the inherited source project for code and change provenance. Versions before Linux Defender 0.6.0 are not Linux Defender releases.
 
+## [0.6.2] - 2026-12-05
+
+Upstream ClamUI release, reviewed 2026-12-05 (tag `7cdcfb8e`, 16 assets). Not a Linux Defender release.
+
+### Fixed
+
+- Hid host WOFF/WOFF2 fonts in the Flatpak to prevent a blank window on GNOME 51 hosts with fontconfig 2.17 and WebKitGTK 2.54 (#361); **adopted here** through `flathub/fontconfig-local.conf`.
+- Daemon scans of files with line breaks or very long paths work with AppArmor-confined clamd (#451); existing paths named like CLI subcommands open in the scan view (#379).
+- Reported unreadable ClamAV databases, failing custom signature sources, and freshclam services that did not actually update the database with their causes (#172, #306).
+
+### Changed
+
+- Own window controls and About button in the header bar with a setting to restore system decorations (#397, #398); Restart Now for language/title-bar changes (#400); tray busy indicator during scans and updates (#411).
+- Network page gained table and per-program views plus an administrator process snapshot (#448).
+- Unified brand palette/tokens and focus outlines, helper recheck after a failed protected save, `chrono` replaced by `jiff`, CycloneDX SBOM in every release, and new cargo-deny, gitleaks, zizmor, axe-core and Lighthouse CI checks.
+
+### Documentation
+
+- Added a site blog with giscus comments, SEO/IndexNow, share buttons and cover images, a Weblate translator link, a README screenshot, Flathub badges and Arch Linux install guidance. These site features are dispositioned in `RELATED-PROJECT-REVIEW.md` and are not adopted here.
+
+## [0.6.1] - 2026-11-28
+
+Upstream ClamUI release, not a Linux Defender release.
+
+### Fixed
+
+- Flatpak blank window: force WebKitGTK shared-memory rendering instead of disabling DMA-BUF entirely (#315, #282).
+- Daemon scans of FUSE-mounted files including AppImage mounts, "View Results" after very large scans, Flatpak progress estimates for host files, and helper/tool discovery on systems without `which` or with `getenforce` outside PATH (#369, #225, #304, #367, #368).
+
+### Changed
+
+- OpenSnitch checks in the security audit (#241); acknowledgeable audit warnings (#329, #322); startup diagnostics for blank windows (#361); new dashboard/scan/results layout and system accent color (#351, #325); auto-saving preferences with a single authorization prompt (#346).
+
+### Maintenance
+
+- AppImage AppDir and AppStream screenshots refreshed; `cookie` and `url` updated for RUSTSEC-2026-0594 and RUSTSEC-2026-0592; toolchain dependencies refreshed.
+
 ## [0.5.1] - 2026-11-01
 ### Fixed
 

@@ -98,6 +98,17 @@ def verify_aur_tarball_hash(failures: list[str]) -> None:
         failures.append("AUR sha256sum does not match the pinned source tarball")
 
 
+def verify_flatpak_fontconfig(failures: list[str]) -> None:
+    """Keep the WOFF/WOFF2 blank-window workaround in both Flatpak manifests."""
+    conf = ROOT / "flathub/fontconfig-local.conf"
+    if not conf.is_file() or "*.woff2" not in read(conf):
+        failures.append("Flatpak WOFF fontconfig workaround is missing or incomplete")
+    install_line = "install -Dm644 flathub/fontconfig-local.conf /app/etc/fonts/local.conf"
+    for rel in (f"flathub/{APP_ID}.yml", f"flathub/{APP_ID}.local.yml"):
+        if install_line not in read(ROOT / rel):
+            failures.append(f"{rel} does not install the WOFF fontconfig workaround")
+
+
 def verify_flatpak_sources(failures: list[str]) -> None:
     """Offline Flatpak sources must match the locked Cargo and Bun inputs."""
     import base64
@@ -297,6 +308,7 @@ def main() -> int:
             )
 
     verify_flatpak_sources(failures)
+    verify_flatpak_fontconfig(failures)
     verify_aur_tarball_hash(failures)
 
     if failures:
