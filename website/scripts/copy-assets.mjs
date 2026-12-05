@@ -21,7 +21,7 @@ const tasks = [
   // Reviewed Linux Defender captures are generated into public/screenshots/
   // at build time. The screenshot brand guard verifies the reviewed sources;
   // this script prunes stale generated copies before writing the current set.
-  ...["main_view_with_scan_result-2026-12d.png", "results_view-2026-12d.png", "audit_view-2026-12d.png"].map((name) => ({
+  ...["main_view_with_scan_result-2026-12e.png", "results_view-2026-12e.png", "audit_view-2026-12e.png"].map((name) => ({
     from: resolve(websiteRoot, `../screenshots/${name}`),
     to: resolve(websiteRoot, `public/screenshots/${name}`),
   })),

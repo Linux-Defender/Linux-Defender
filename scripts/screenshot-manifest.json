@@ -17,6 +17,19 @@
     "screenshots/profile_management-2026-12d.png": "8146f9cb2f288e2770cff65f50f22325244bc0fb985ec139a3c5d7d911da3748",
     "screenshots/quarantine_view-2026-12d.png": "000913e402bbc4a7e358d5972a49a322150499a38c2a97e7837f1de82a7e04bc",
     "screenshots/results_view-2026-12d.png": "7134f829712e768a42956b97cbaf677a2e78ce6277d9a2065ad254f1058197f7",
-    "screenshots/scan_view-2026-12d.png": "475337b51a26553923533a6c27806becebbb85fd67e6b78b7fb6f10ae2d0acdb"
+    "screenshots/scan_view-2026-12d.png": "475337b51a26553923533a6c27806becebbb85fd67e6b78b7fb6f10ae2d0acdb",
+    "screenshots/analysis_view-2026-12e.png": "7257306cf13f369c3c90f812283a545ce4c61621a1e3fd2de674819433a63d3a",
+    "screenshots/audit_view-2026-12e.png": "babb26a59efe569980f2bc0330f809b636fbf25726f66d49c70f81cb9e870a81",
+    "screenshots/components_view-2026-12e.png": "a0108c5ec412d4ccde9926369d997313242b72ad7f265bd9957435c3b926d193",
+    "screenshots/config_view-2026-12e.png": "0a8113618255236bc0cc8dbe2e00600c5df612bc98d8f2c18ba052be83447bf9",
+    "screenshots/database_view-2026-12e.png": "e8da562d6d3de9eaeee3d4bef8df0573dff922c5d1e0d402280941f20c902750",
+    "screenshots/history_view-2026-12e.png": "44572b8e6033ee10ff5b40af418d00a041d42507620ff00c610a752015c16856",
+    "screenshots/main_view-2026-12e.png": "915b4fa09c9adc17e2a328d530578245ec64ed3202b0f679cd16b5d6f1d84b62",
+    "screenshots/main_view_with_scan_result-2026-12e.png": "32e86fb2b84aad9f0a9fb021fa129d211d7ea2626240f2b64152197ccde947a4",
+    "screenshots/network_view-2026-12e.png": "4ef884d566b0f7a33fdce2cf4ef142456dc519530c2f440d80c134410bb1d2e7",
+    "screenshots/profile_management-2026-12e.png": "dcc332fb2de54e7ee36bf4be4ef5d03b7ad30b56a384d76d049f18affc88fb68",
+    "screenshots/quarantine_view-2026-12e.png": "300d785a5fb757828b9e830d622a7de52ca844070e97d14fcc946960a6726e75",
+    "screenshots/results_view-2026-12e.png": "45f831ab89fb6c0700db065316a3e1d7598c73f5d2b9fa8db23e16418fb153ff",
+    "screenshots/scan_view-2026-12e.png": "648c6d8dd762315943fb05f7224e50186114ddec4d010b01e3788a5570e9871d"
   }
 }

@@ -278,7 +278,7 @@ def main() -> int:
         failures.append("scan-complete no longer marks state completed before finish")
 
     design = read(ROOT / "docs/DESIGN.md")
-    for required in ("2026-12d", "Number stepper", "focus-visible", "social-preview"):
+    for required in ("2026-12e", "Number stepper", "focus-visible", "social-preview"):
         if required.lower() not in design.lower():
             failures.append(f"DESIGN.md lost {required} guidance")
     manifest = read(ROOT / "scripts/screenshot-manifest.json")
