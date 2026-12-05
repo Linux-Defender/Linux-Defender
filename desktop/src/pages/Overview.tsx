@@ -3,10 +3,15 @@ import { navigate, notify, onEvent, request } from "../api";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import {
+  formatDateTime,
   formatLastScan,
+  latestScanTarget,
+  mergeLatestScan,
+  parseLatestScan,
   parseStatistics,
   protectionLabel,
   protectionMessage,
+  type LatestScan,
   type Statistics,
 } from "../protection";
 import { useActivityRefresh } from "./useActivityRefresh";
@@ -20,23 +25,6 @@ type ScannerStatus = {
   database_error?: string;
   error?: string;
 };
-
-type Threat = { file_path: string; threat_name: string; category?: string; severity?: string };
-
-type LatestScan = {
-  id?: string;
-  status: string;
-  path?: string;
-  scanned_files?: number;
-  infected_count?: number;
-  threat_details?: Threat[];
-  error_message?: string | null;
-};
-
-function isLatestScan(value: unknown): value is LatestScan {
-  return typeof value === "object" && value !== null && !Array.isArray(value)
-    && typeof (value as { status?: unknown }).status === "string";
-}
 
 function scanStatusLabel(status: string): string {
   if (status === "clean") return _("Clean");
@@ -119,12 +107,15 @@ export default function Overview({ active }: { active: boolean }) {
     };
   }, [refreshOverview]);
 
-  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => resultStore.recall("scan", isLatestScan));
+  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => parseLatestScan(resultStore.recall("scan", (value): value is Record<string, unknown> => (
+    typeof value === "object" && value !== null && !Array.isArray(value)
+  ))));
   useEffect(() => {
     let active = true;
     const onResult = (event: Event): void => {
       const detail = (event as CustomEvent<unknown>).detail;
-      if (active && isLatestScan(detail)) setLatestScan(detail);
+      const parsed = parseLatestScan(detail);
+      if (active && parsed) setLatestScan(parsed);
     };
     window.addEventListener("linux-defender-scan-result", onResult);
     return () => {
@@ -132,6 +123,11 @@ export default function Overview({ active }: { active: boolean }) {
       window.removeEventListener("linux-defender-scan-result", onResult);
     };
   }, []);
+  // A restart empties resultStore but not scan history. Recover the durable
+  // latest-scan summary so the card never silently disappears.
+  useEffect(() => {
+    setLatestScan((current) => mergeLatestScan(current, statistics?.lastScan ?? null));
+  }, [statistics]);
 
   const protection = statistics?.protection ?? (error
     ? { level: "error", message: _("Unable to load statistics") }
@@ -185,12 +181,12 @@ export default function Overview({ active }: { active: boolean }) {
           <h2 id="overview-latest-heading" className="row-title">{_("Latest scan")}</h2>
           <p className="row-description">
             <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>
-            {latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}
           </p>
           <dl className="scan-summary-metrics latest-scan-metrics">
-            <div><dt>{_("Last scanned")}</dt><dd className={latestScan.path ? undefined : "path-fallback"}>{latestScan.path ?? _("No target recorded")}</dd></div>
-            <div><dt>{_("Files scanned")}</dt><dd>{(latestScan as { scanned_files?: number }).scanned_files?.toLocaleString() ?? "—"}</dd></div>
-            <div><dt>{_("Threats found")}</dt><dd>{(latestScan as { infected_count?: number }).infected_count?.toLocaleString() ?? "—"}</dd></div>
+            <div><dt>{_("Last scanned")}</dt><dd>{latestScan.timestamp ? formatDateTime(latestScan.timestamp) : "—"}</dd></div>
+            <div><dt>{_("Scan target")}</dt><dd className={latestScan.path || latestScan.target_count ? undefined : "path-fallback"}>{latestScanTarget(latestScan)}</dd></div>
+            <div><dt>{_("Files scanned")}</dt><dd>{latestScan.scanned_files?.toLocaleString() ?? "—"}</dd></div>
+            <div><dt>{_("Threats found")}</dt><dd>{latestScan.infected_count?.toLocaleString() ?? "—"}</dd></div>
           </dl>
           {latestScan.threat_details && latestScan.threat_details.length > 0 ? <ul className="summary-list">
             {latestScan.threat_details.slice(0, 3).map((threat, index) => <li key={`${threat.file_path}-${index}`}><strong>{threat.threat_name}</strong><code className="path-value">{threat.file_path}</code></li>)}

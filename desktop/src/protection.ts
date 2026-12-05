@@ -2,6 +2,19 @@ import { _, ngettext } from "./i18n";
 
 export type TrendPoint = { label: string; scans: number; threats: number };
 export type Protection = { level: string; message: string; lastScanTimestamp?: string; lastScanAgeHours?: number };
+export type LatestThreat = { file_path: string; threat_name: string; category?: string; severity?: string };
+/** The durable, privacy-safe subset of a scan result kept for the latest-scan card. */
+export type LatestScan = {
+  id?: string;
+  status: string;
+  path?: string;
+  target_count?: number;
+  scanned_files?: number;
+  infected_count?: number;
+  timestamp?: string;
+  error_message?: string | null;
+  threat_details?: LatestThreat[];
+};
 export type Statistics = {
   totalScans: number;
   filesScanned: number;
@@ -12,6 +25,7 @@ export type Statistics = {
   endDate?: string;
   trends: TrendPoint[];
   protection: Protection;
+  lastScan?: LatestScan;
 };
 
 function fieldValue(object: object, snake: string, camel: string): unknown {
@@ -44,6 +58,83 @@ function parseTrend(value: unknown): TrendPoint[] {
   });
 }
 
+function parseLatestThreats(value: unknown): LatestThreat[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const threats = value.flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const filePath = readText(item, "file_path", "filePath");
+    const threatName = readText(item, "threat_name", "threatName");
+    if (!filePath || !threatName) return [];
+    const category = readText(item, "category", "category");
+    const severity = readText(item, "severity", "severity");
+    return [{
+      file_path: filePath,
+      threat_name: threatName,
+      ...(category ? { category } : {}),
+      ...(severity ? { severity } : {}),
+    }];
+  });
+  return threats.length > 0 ? threats : undefined;
+}
+
+/** Parse `logs.statistics.last_scan` or a scan-complete payload tolerantly. */
+export function parseLatestScan(value: unknown): LatestScan | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const status = readText(value, "status", "status");
+  if (!status) return null;
+  const id = readText(value, "id", "id");
+  const rawPath = fieldValue(value, "path", "path");
+  const path = typeof rawPath === "string" && rawPath.trim() ? rawPath : undefined;
+  const targetCount = optionalNumber(value, "target_count", "targetCount");
+  const scannedFiles = optionalNumber(value, "scanned_files", "scannedFiles");
+  const infectedCount = optionalNumber(value, "infected_count", "infectedCount");
+  const timestamp = readText(value, "timestamp", "timestamp");
+  const rawError = fieldValue(value, "error_message", "errorMessage");
+  const errorMessage = typeof rawError === "string" || rawError === null ? rawError : undefined;
+  const threats = parseLatestThreats(fieldValue(value, "threat_details", "threatDetails"));
+  return {
+    status,
+    ...(id ? { id } : {}),
+    ...(path ? { path } : {}),
+    ...(targetCount && targetCount.value > 0 ? { target_count: targetCount.value } : {}),
+    ...(scannedFiles ? { scanned_files: scannedFiles.value } : {}),
+    ...(infectedCount ? { infected_count: infectedCount.value } : {}),
+    ...(timestamp ? { timestamp } : {}),
+    ...(errorMessage !== undefined ? { error_message: errorMessage } : {}),
+    ...(threats ? { threat_details: threats } : {}),
+  };
+}
+
+/** A persisted history entry is authoritative, but an in-session result is
+ * richer. Keep the in-session copy when it is the same scan, and otherwise
+ * prefer the newer timestamped result. */
+export function mergeLatestScan(current: LatestScan | null, persisted: LatestScan | null): LatestScan | null {
+  if (!persisted) return current;
+  if (!current) return persisted;
+  if (current.id && persisted.id && current.id === persisted.id) return current;
+  const currentTime = current.timestamp ? Date.parse(current.timestamp) : Number.NaN;
+  const persistedTime = persisted.timestamp ? Date.parse(persisted.timestamp) : Number.NaN;
+  if (Number.isFinite(currentTime) && Number.isFinite(persistedTime)) {
+    return persistedTime > currentTime ? persisted : current;
+  }
+  return current.id && !persisted.id ? current : persisted;
+}
+
+/** A human-readable target summary that never claims a target is missing when
+ * the durable record only retained a count. */
+export function latestScanTarget(scan: LatestScan): string {
+  const path = scan.path?.trim();
+  const count = scan.target_count;
+  if (path) {
+    return count && count > 1
+      ? path + " · " + ngettext("{count} target", "{count} targets", count, { count })
+      : path;
+  }
+  if (count && count > 0) return ngettext("{count} target", "{count} targets", count, { count });
+  if (scan.scanned_files !== undefined || scan.infected_count !== undefined) return _("Target details not retained");
+  return _("No target recorded");
+}
+
 /** Parse the `logs.statistics` payload, tolerating both snake_case and camelCase keys. */
 export function parseStatistics(value: unknown): Statistics | null {
   if (!value || typeof value !== "object") return null;
@@ -62,6 +153,7 @@ export function parseStatistics(value: unknown): Statistics | null {
   const endDate = readText(value, "end_date", "endDate");
   const lastScanTimestamp = readText(protectionValue, "last_scan_timestamp", "lastScanTimestamp");
   const lastScanAgeHours = optionalNumber(protectionValue, "last_scan_age_hours", "lastScanAgeHours");
+  const lastScan = parseLatestScan(fieldValue(value, "last_scan", "lastScan"));
   return {
     totalScans: totalScans?.value ?? 0,
     filesScanned: filesScanned?.value ?? 0,
@@ -77,6 +169,7 @@ export function parseStatistics(value: unknown): Statistics | null {
       ...(lastScanTimestamp ? { lastScanTimestamp } : {}),
       ...(lastScanAgeHours !== null ? { lastScanAgeHours: lastScanAgeHours.value } : {}),
     },
+    ...(lastScan ? { lastScan } : {}),
   };
 }
 

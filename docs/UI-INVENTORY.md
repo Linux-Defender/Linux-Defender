@@ -51,7 +51,9 @@ accessibility work while adopting safe upstream ideas additively.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
   a separate row floating above it; keep the three values (target, files, threats) there.
   The card's only action is **View Results**; scan logs are already one click away in
-  Quick Actions, so do not repeat that destination inside the card.
+  Quick Actions, so do not repeat that destination inside the card. After a restart the
+  target row recovers the persisted non-identifying target count from history instead of
+  claiming that no target was recorded; the in-session path remains visible until then.
 - **Scan** (`pages/Scan.tsx`): Files/Website tabs, profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary above the Full system security check callout; the action
@@ -59,7 +61,9 @@ accessibility work while adopting safe upstream ideas additively.
 - **Database** (`pages/Database.tsx`): host FreshClam/service status, official base
   databases, custom signature providers, normal/force/cancel update and terminal log.
 - **Logs** (`pages/Logs.tsx`): Historical/ClamAV Daemon tabs, CSV/JSON/text export,
-  clear-all, live daemon refresh, fullscreen log viewport.
+  clear-all, live daemon refresh, fullscreen log viewport. Keep the visible note that
+  history is local to each installation format and that **Clear All** affects only that
+  installation.
 - **Components** (`pages/Components.tsx`): host-tool status and copy-only per-distro
   install commands (never auto-installed).
 - **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,

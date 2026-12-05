@@ -18,6 +18,6 @@ When no definition timestamp is available, status falls back to scan recency alo
 
 ## Interpret trends
 
-A rise in files scanned normally reflects larger targets. A rise in detections deserves investigation, but a count does not distinguish severity; open Logs for the affected paths and detection names. Gaps in green scan bars may indicate skipped scheduled scans. Individual scan details live in [Logs](/Linux-Defender/docs/guides/history/).
+A rise in files scanned normally reflects larger targets. A rise in detections deserves investigation, but a count does not distinguish severity; open Logs for the retained detection names and counts. Target paths are deliberately not retained, so rerun the relevant scan target when path-level detail is needed. Gaps in green scan bars may indicate skipped scheduled scans. Individual scan details live in [Logs](/Linux-Defender/docs/guides/history/).
 
 Quick actions navigate to the relevant view and do not make a hidden change. Overview offers Quick Scan, the [System Security Check](/Linux-Defender/docs/guides/security-audit/), Database, Logs, and Quarantine; Statistics offers Quick Scan and Logs only.

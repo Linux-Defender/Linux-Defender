@@ -2267,8 +2267,16 @@ fn aggregate_result(
         .iter()
         .filter_map(|result| result.error_message.clone())
         .collect::<Vec<_>>();
+    let target_count = results.len() as u64;
+    let target_path = results
+        .first()
+        .map(|result| result.path.clone())
+        .unwrap_or_default();
     json!({
         "id": id,
+        "timestamp": crate::common::now_iso(),
+        "path": target_path,
+        "target_count": target_count,
         "status": status.as_str(),
         "scanned_files": results.iter().map(|result| result.scanned_files).sum::<u64>(),
         "scanned_dirs": results.iter().map(|result| result.scanned_dirs).sum::<u64>(),
@@ -2298,6 +2306,7 @@ fn save_result(ctx: &Context, id: &str, aggregate: &Value, scheduled: bool) -> A
         "logs.save",
         json!({
             "type": "scan", "id": id, "status": aggregate["status"], "path": Value::Null,
+            "timestamp": aggregate["timestamp"], "target_count": aggregate["target_count"],
             "scanned_files": aggregate["scanned_files"], "scanned_dirs": aggregate["scanned_dirs"],
             "infected_count": aggregate["infected_count"], "threat_details": aggregate["threat_details"],
             "error_message": aggregate["error_message"], "duration": aggregate["duration_seconds"],
@@ -3490,6 +3499,11 @@ mod tests {
         assert_eq!(result["infected_count"], 1);
         assert_eq!(result["scanned_files"], 3);
         assert_eq!(result["skipped_count"], 1);
+        assert_eq!(result["target_count"], 2);
+        assert_eq!(result["path"], "/tmp");
+        assert!(result["timestamp"]
+            .as_str()
+            .is_some_and(|timestamp| timestamp.contains('T')));
         assert_eq!(
             result["warning_message"],
             "Bedrohungen wurden erkannt, aber es sind keine Details verfügbar."

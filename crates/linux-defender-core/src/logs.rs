@@ -135,8 +135,9 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 ///
 /// The established fields remain compatible with the Python implementation:
 /// `{id,timestamp,type,status,summary,details,path,duration,scheduled}`.
-/// Scan entries also retain optional structured `scanned_files` and `infected_count` values.
-/// `path` is always persisted as null, even when callers provide it.
+/// Scan entries also retain optional structured `scanned_files`, `infected_count`, and
+/// non-identifying `target_count` values. `path` is always persisted as null, even when
+/// callers provide it.
 pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let raw = entry
         .as_object()
@@ -178,6 +179,12 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let infected_count = (log_type == "scan")
         .then(|| raw.get("infected_count").and_then(Value::as_u64))
         .flatten();
+    // The number of requested targets is useful for the latest-scan summary
+    // without retaining the target paths themselves.
+    let target_count = (log_type == "scan")
+        .then(|| raw.get("target_count").and_then(Value::as_u64))
+        .flatten()
+        .filter(|count| *count > 0);
     let mut stored = json!({
         "id": id,
         "timestamp": timestamp,
@@ -194,6 +201,9 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     }
     if let Some(infected_count) = infected_count {
         stored["infected_count"] = json!(infected_count);
+    }
+    if let Some(target_count) = target_count {
+        stored["target_count"] = json!(target_count);
     }
     let dir = logs_dir(ctx);
     fs::create_dir_all(&dir).map_err(|error| format!("creating log directory: {error}"))?;
@@ -752,6 +762,10 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     let infected_count = (log_type == "scan")
         .then(|| object.get("infected_count").and_then(Value::as_u64))
         .flatten();
+    let target_count = (log_type == "scan")
+        .then(|| object.get("target_count").and_then(Value::as_u64))
+        .flatten()
+        .filter(|count| *count > 0);
     let mut entry = json!({
         "id": id,
         "timestamp": timestamp.map(ToOwned::to_owned).unwrap_or_else(now_iso),
@@ -768,6 +782,9 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     }
     if let Some(infected_count) = infected_count {
         entry["infected_count"] = json!(infected_count);
+    }
+    if let Some(target_count) = target_count {
+        entry["target_count"] = json!(target_count);
     }
     Ok((entry, generated_timestamp))
 }
@@ -2008,7 +2025,9 @@ fn restrict_file(path: &Path) -> AppResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{read_debug_text, valid_id};
+    use super::{load_entries, logs_dir, read_debug_text, save, valid_id};
+    use crate::common::{Context, Paths};
+    use serde_json::json;
     use std::{fs, os::unix::fs::symlink};
     use tempfile::TempDir;
 
@@ -2016,6 +2035,76 @@ mod tests {
     fn reserved_index_name_is_not_a_log_id() {
         assert!(!valid_id("log_index"));
         assert!(valid_id("scan-1"));
+    }
+
+    #[test]
+    fn scan_history_keeps_target_count_without_paths() {
+        let temp = TempDir::new().expect("temporary directory");
+        let context = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config/linux-defender"),
+            data_dir: temp.path().join("data/linux-defender"),
+        })
+        .expect("context");
+        let saved = save(
+            &context,
+            json!({
+                "id": "scan-target-count",
+                "type": "scan",
+                "status": "clean",
+                "path": "/home/user/private",
+                "target_count": 2,
+                "scanned_files": 4,
+                "infected_count": 0,
+            }),
+        )
+        .expect("saved scan");
+        assert_eq!(saved["target_count"], 2);
+        assert!(saved["path"].is_null());
+        let stored_path = context
+            .paths
+            .data_dir
+            .join("logs")
+            .join("scan-target-count.json");
+        let stored: serde_json::Value =
+            serde_json::from_slice(&fs::read(stored_path).expect("stored scan")).expect("json");
+        assert_eq!(stored["target_count"], 2);
+        assert!(stored["path"].is_null());
+        // Reading history rebuilds the privacy-safe shape from a whitelist;
+        // the durable target count must survive that path too.
+        let loaded = load_entries(&context, &logs_dir(&context)).expect("loaded history");
+        assert_eq!(loaded.len(), 1);
+        assert_eq!(loaded[0]["target_count"], 2);
+        assert!(loaded[0]["path"].is_null());
+        assert_eq!(loaded[0]["scanned_files"], 4);
+        let statistics =
+            super::statistics(&context, &json!({"timeframe": "all"})).expect("statistics");
+        assert_eq!(statistics["last_scan"]["target_count"], 2);
+        assert!(statistics["last_scan"]["path"].is_null());
+    }
+
+    #[test]
+    fn non_scan_entries_do_not_store_target_count() {
+        let temp = TempDir::new().expect("temporary directory");
+        let context = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config/linux-defender"),
+            data_dir: temp.path().join("data/linux-defender"),
+        })
+        .expect("context");
+        save(
+            &context,
+            json!({
+                "id": "update-target-count",
+                "type": "update",
+                "status": "success",
+                "target_count": 9,
+            }),
+        )
+        .expect("saved update");
+        let loaded = load_entries(&context, &logs_dir(&context)).expect("loaded history");
+        assert_eq!(loaded.len(), 1);
+        assert!(loaded[0].get("target_count").is_none());
     }
 
     #[test]

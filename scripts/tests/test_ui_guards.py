@@ -118,12 +118,14 @@ class UIGuardTests(unittest.TestCase):
 
 
 class LatestScanOverviewTests(unittest.TestCase):
-    """The latest-scan strip must explain an absent target instead of a bare dash."""
+    """The latest-scan strip must explain a missing or count-only target instead of a bare dash."""
 
     def test_missing_target_has_a_translated_fallback(self) -> None:
         overview = (ROOT / "desktop/src/pages/Overview.tsx").read_text(encoding="utf-8")
+        protection = (ROOT / "desktop/src/protection.ts").read_text(encoding="utf-8")
         css = (ROOT / "desktop/src/styles.css").read_text(encoding="utf-8")
-        self.assertIn('_("No target recorded")', overview)
+        self.assertIn("latestScanTarget(latestScan)", overview)
+        self.assertIn('_("No target recorded")', protection)
         self.assertIn('dd.path-fallback { color: var(--muted)', css)
         pot = (ROOT / "po/linux-defender.pot").read_text(encoding="utf-8")
         self.assertIn('msgid "No target recorded"', pot)

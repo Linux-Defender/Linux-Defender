@@ -2,7 +2,16 @@ import { describe, expect, mock, test } from "bun:test";
 
 mock.module("../src/api", () => ({ request: async () => ({}) }));
 
-const { parseStatistics, protectionLabel, protectionMessage, formatDuration, formatTrendDate } = await import("../src/protection");
+const {
+  parseStatistics,
+  parseLatestScan,
+  mergeLatestScan,
+  latestScanTarget,
+  protectionLabel,
+  protectionMessage,
+  formatDuration,
+  formatTrendDate,
+} = await import("../src/protection");
 
 const protection = { level: "protected", message: "System is protected", last_scan_timestamp: "2026-11-16T10:00:00Z", last_scan_age_hours: 5 };
 
@@ -47,6 +56,36 @@ describe("parseStatistics", () => {
     });
   });
 
+  test("keeps a privacy-safe latest scan summary from history", () => {
+    const parsed = parseStatistics({
+      total_scans: 1,
+      files_scanned: 4,
+      threats_detected: 0,
+      clean_scans: 1,
+      average_duration: 1,
+      trends: [],
+      protection_status: protection,
+      last_scan: {
+        id: "scan-1",
+        status: "clean",
+        path: null,
+        target_count: 2,
+        scanned_files: 4,
+        infected_count: 0,
+        timestamp: "2026-11-16T10:00:00Z",
+      },
+    });
+
+    expect(parsed?.lastScan).toEqual({
+      id: "scan-1",
+      status: "clean",
+      target_count: 2,
+      scanned_files: 4,
+      infected_count: 0,
+      timestamp: "2026-11-16T10:00:00Z",
+    });
+  });
+
   test("keeps a dark protection message so the view can localize it", () => {
     const parsed = parseStatistics({
       total_scans: 1,
@@ -67,6 +106,42 @@ describe("parseStatistics", () => {
     expect(parseStatistics({ ...totals, protection_status: protection })).toBeNull();
     expect(parseStatistics({ ...totals, protection_status: protection, trends: {} })).toBeNull();
     expect(parseStatistics(null)).toBeNull();
+  });
+});
+
+describe("latest scan presentation", () => {
+  test("uses the target count instead of claiming no target", () => {
+    expect(latestScanTarget({ status: "clean", target_count: 2 })).toBe("2 targets");
+    expect(latestScanTarget({ status: "clean", path: "/home/user", target_count: 2 })).toContain("/home/user");
+    expect(latestScanTarget({ status: "clean", path: "/home/user", target_count: 2 })).toContain("2 targets");
+  });
+
+  test("does not invent a path for legacy entries that only retained counts", () => {
+    expect(latestScanTarget({ status: "clean", scanned_files: 4 })).toBe("Target details not retained");
+  });
+
+  test("keeps the richer in-session result for the same scan id", () => {
+    const current = { id: "scan-1", status: "clean", path: "/home/user/file", target_count: 1 };
+    const persisted = { id: "scan-1", status: "clean", target_count: 1, scanned_files: 4 };
+    expect(mergeLatestScan(current, persisted)).toBe(current);
+  });
+
+  test("prefers a newer persisted scan over a stale session result", () => {
+    const current = { id: "scan-1", status: "clean", timestamp: "2026-11-16T09:00:00Z" };
+    const persisted = { id: "scan-2", status: "clean", timestamp: "2026-11-16T10:00:00Z" };
+    expect(mergeLatestScan(current, persisted)).toBe(persisted);
+    expect(mergeLatestScan(null, persisted)).toBe(persisted);
+    expect(mergeLatestScan(current, null)).toBe(current);
+  });
+
+  test("parses camelCase and rejects malformed values", () => {
+    expect(parseLatestScan({ status: "clean", targetCount: 3, scannedFiles: 8 })).toEqual({
+      status: "clean",
+      target_count: 3,
+      scanned_files: 8,
+    });
+    expect(parseLatestScan({ targetCount: 3 })).toBeNull();
+    expect(parseLatestScan(null)).toBeNull();
   });
 });
 

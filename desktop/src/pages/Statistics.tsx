@@ -8,9 +8,13 @@ import {
   formatDuration,
   formatLastScan,
   formatTrendDate,
+  latestScanTarget,
+  mergeLatestScan,
+  parseLatestScan,
   parseStatistics,
   protectionLabel,
   protectionMessage,
+  type LatestScan,
   type Statistics,
   type TrendPoint,
 } from "../protection";
@@ -21,17 +25,6 @@ type Timeframe = "day" | "week" | "month" | "all";
 
 function readableError(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
-}
-
-type LatestScan = { status: string; path?: string; infected_count?: number; scanned_files?: number; error_message?: string | null };
-function isLatestScan(value: unknown): value is LatestScan {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
-  const record = value as { status?: unknown; path?: unknown; error_message?: unknown; scanned_files?: unknown; infected_count?: unknown };
-  return typeof record.status === "string"
-    && (record.path === undefined || record.path === null || typeof record.path === "string")
-    && (record.error_message === undefined || record.error_message === null || typeof record.error_message === "string")
-    && (record.scanned_files === undefined || typeof record.scanned_files === "number")
-    && (record.infected_count === undefined || typeof record.infected_count === "number");
 }
 
 function scanStatusLabel(status: string): string {
@@ -67,12 +60,15 @@ function TrendChart({ points }: { points: TrendPoint[] }) {
 export default function Statistics({ active }: { active: boolean }) {
   const [timeframe, setTimeframe] = useState<Timeframe>("all");
   const [statistics, setStatistics] = useState<Statistics | null>(null);
-  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => resultStore.recall("scan", isLatestScan));
+  const [latestScan, setLatestScan] = useState<LatestScan | null>(() => parseLatestScan(resultStore.recall("scan", (value): value is Record<string, unknown> => (
+    typeof value === "object" && value !== null && !Array.isArray(value)
+  ))));
   useEffect(() => {
     let active = true;
     const onResult = (event: Event): void => {
       const detail = (event as CustomEvent<unknown>).detail;
-      if (active && isLatestScan(detail)) setLatestScan(detail);
+      const parsed = parseLatestScan(detail);
+      if (active && parsed) setLatestScan(parsed);
     };
     window.addEventListener("linux-defender-scan-result", onResult);
     return () => {
@@ -80,6 +76,9 @@ export default function Statistics({ active }: { active: boolean }) {
       window.removeEventListener("linux-defender-scan-result", onResult);
     };
   }, []);
+  useEffect(() => {
+    setLatestScan((current) => mergeLatestScan(current, statistics?.lastScan ?? null));
+  }, [statistics]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const previousTimeframe = useRef(timeframe);
@@ -144,7 +143,7 @@ export default function Statistics({ active }: { active: boolean }) {
       <div className="group-row">
         <div className="row-copy">
           <h2 id="statistics-latest-heading" className="row-title">{_("Latest scan")}</h2>
-          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>{latestScan.path ? <code className="path-value"> {latestScan.path}</code> : null}{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
+          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span><code className="path-value"> {latestScanTarget(latestScan)}</code>{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
         </div>
         <div className="actions"><button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button></div>
       </div>
@@ -174,7 +173,7 @@ export default function Statistics({ active }: { active: boolean }) {
         "Statistics for: {range}",
         { range: `${formatDateTime(statistics.startDate)} – ${formatDateTime(statistics.endDate)}` },
       ) : _("Aggregated metrics for the selected timeframe")}</p></div></header>
-      {loading ? <p className="muted">{_("Loading statistics…")}</p> : statistics && statistics.totalScans === 0 ? <p className="empty-state">{_("No scan history yet. Run your first scan to see statistics and protection status.")}</p> : <div className="statistics-grid">{cards.map(([label, value, description]) => <article className={`group-row metric-card ${label === _("Threats Detected") && statistics && statistics.threatsDetected > 0 ? "error threat-detected" : ""}`} key={label}><h3 className="row-title">{label}</h3><strong>{value}</strong><p className="row-description">{description}</p></article>)}</div>}
+      {loading ? <p className="muted">{_("Loading statistics…")}</p> : statistics && statistics.totalScans === 0 ? <><p className="empty-state">{_("No scan history yet. Run your first scan to see statistics and protection status.")}</p><p className="muted">{_("Scan history is stored locally for this installation. AppImage, Flatpak, Snap, and distribution packages keep separate histories.")}</p></> : <div className="statistics-grid">{cards.map(([label, value, description]) => <article className={`group-row metric-card ${label === _("Threats Detected") && statistics && statistics.threatsDetected > 0 ? "error threat-detected" : ""}`} key={label}><h3 className="row-title">{label}</h3><strong>{value}</strong><p className="row-description">{description}</p></article>)}</div>}
     </section>
   </main>;
 }

@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 05:45-0500\n"
+"POT-Creation-Date: 2026-12-05 07:41-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -1126,7 +1126,7 @@ msgstr ""
 "Kunne ikke settes i karantene:"
 
 #: crates/linux-defender-core/src/cli.rs:928
-#: crates/linux-defender-core/src/logs.rs:1486
+#: crates/linux-defender-core/src/logs.rs:1503
 msgid "Threats Detected"
 msgstr "Trusler oppdaget"
 
@@ -1173,7 +1173,7 @@ msgid "No quarantined files."
 msgstr "Ingen filer i karantene."
 
 #: crates/linux-defender-core/src/cli.rs:1021
-#: crates/linux-defender-core/src/logs.rs:1169
+#: crates/linux-defender-core/src/logs.rs:1186
 msgid "ID"
 msgstr "ID"
 
@@ -1492,17 +1492,17 @@ msgid "No scan history found."
 msgstr "Fant ingen skannehistorikk."
 
 #: crates/linux-defender-core/src/cli.rs:1935
-#: crates/linux-defender-core/src/logs.rs:1179
+#: crates/linux-defender-core/src/logs.rs:1196
 msgid "Type"
 msgstr "Type"
 
 #: crates/linux-defender-core/src/cli.rs:1936
-#: crates/linux-defender-core/src/logs.rs:1184
+#: crates/linux-defender-core/src/logs.rs:1201
 msgid "Status"
 msgstr "Status"
 
 #: crates/linux-defender-core/src/cli.rs:1937
-#: crates/linux-defender-core/src/logs.rs:1203
+#: crates/linux-defender-core/src/logs.rs:1220
 msgid "Summary"
 msgstr "Sammendrag"
 
@@ -1707,78 +1707,78 @@ msgstr ""
 "{binary} er ikke installert. Installer den nødvendige ClamAV-pakken for "
 "distribusjonen din."
 
-#: crates/linux-defender-core/src/logs.rs:1162
+#: crates/linux-defender-core/src/logs.rs:1179
 msgid "SCAN LOG"
 msgstr "SKANNELOGG"
 
-#: crates/linux-defender-core/src/logs.rs:1164
+#: crates/linux-defender-core/src/logs.rs:1181
 msgid "UPDATE LOG"
 msgstr "OPPDATERINGSLOGG"
 
-#: crates/linux-defender-core/src/logs.rs:1174
+#: crates/linux-defender-core/src/logs.rs:1191
 msgid "Timestamp"
 msgstr "Tidsstempel"
 
-#: crates/linux-defender-core/src/logs.rs:1189
+#: crates/linux-defender-core/src/logs.rs:1206
 msgid "Duration"
 msgstr "Varighet"
 
-#: crates/linux-defender-core/src/logs.rs:1197
+#: crates/linux-defender-core/src/logs.rs:1214
 msgid "Full Output"
 msgstr "Fullstendig utdata"
 
-#: crates/linux-defender-core/src/logs.rs:1228
+#: crates/linux-defender-core/src/logs.rs:1245
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} sekund"
 msgstr[1] "{count} sekunder"
 
-#: crates/linux-defender-core/src/logs.rs:1237
+#: crates/linux-defender-core/src/logs.rs:1254
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1249
+#: crates/linux-defender-core/src/logs.rs:1266
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1473
+#: crates/linux-defender-core/src/logs.rs:1490
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Skanning fullført"
 
-#: crates/linux-defender-core/src/logs.rs:1476
+#: crates/linux-defender-core/src/logs.rs:1493
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Fant {count} trussel{suffix}"
 msgstr[1] "Fant {count} trusler{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1491
+#: crates/linux-defender-core/src/logs.rs:1508
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Skanning avbrutt"
 
-#: crates/linux-defender-core/src/logs.rs:1494
+#: crates/linux-defender-core/src/logs.rs:1511
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Skannefeil"
 
-#: crates/linux-defender-core/src/logs.rs:1505
+#: crates/linux-defender-core/src/logs.rs:1522
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Skannet: {count} fil"
 msgstr[1] "Skannet: {count} filer"
 
-#: crates/linux-defender-core/src/logs.rs:1512
+#: crates/linux-defender-core/src/logs.rs:1529
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} mappe"
 msgstr[1] "{count} mapper"
 
-#: crates/linux-defender-core/src/logs.rs:1523
+#: crates/linux-defender-core/src/logs.rs:1540
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Trussel funnet: {count}"
@@ -2096,39 +2096,39 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:2515
+#: crates/linux-defender-core/src/scanner.rs:2524
 msgid "Scan cancelled by user"
 msgstr "Skanning avbrutt av brukeren"
 
-#: crates/linux-defender-core/src/scanner.rs:2522
+#: crates/linux-defender-core/src/scanner.rs:2531
 msgid "No files could be scanned"
 msgstr "Ingen filer kunne skannes"
 
-#: crates/linux-defender-core/src/scanner.rs:2528
+#: crates/linux-defender-core/src/scanner.rs:2537
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "Skannemål eksisterer ikke eller inneholder en ugyldig NUL-byte"
 
-#: crates/linux-defender-core/src/scanner.rs:2535
+#: crates/linux-defender-core/src/scanner.rs:2544
 msgid "Scan target is not a regular file or directory"
 msgstr "Skannemål er ikke en vanlig fil eller mappe"
 
-#: crates/linux-defender-core/src/scanner.rs:2544
+#: crates/linux-defender-core/src/scanner.rs:2553
 msgid "Threats were detected, but details are unavailable."
 msgstr "Trusler ble oppdaget, men detaljer er ikke tilgjengelige."
 
-#: crates/linux-defender-core/src/scanner.rs:2556
+#: crates/linux-defender-core/src/scanner.rs:2565
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "{count} fil var utilgjengelig"
 msgstr[1] "{count} filer var utilgjengelige"
 
-#: crates/linux-defender-core/src/scanner.rs:2569
+#: crates/linux-defender-core/src/scanner.rs:2578
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} fil kunne ikke leses"
 msgstr[1] "{count} filer kunne ikke leses"
 
-#: crates/linux-defender-core/src/scanner.rs:2588
+#: crates/linux-defender-core/src/scanner.rs:2597
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2715,7 +2715,7 @@ msgstr "Eksporter"
 msgid "Open"
 msgstr "Åpne"
 
-#: desktop/src/App.tsx:119 desktop/src/pages/Overview.tsx:149
+#: desktop/src/App.tsx:119 desktop/src/pages/Overview.tsx:145
 msgid "Overview"
 msgstr "Oversikt"
 
@@ -2737,8 +2737,8 @@ msgstr "Logger"
 msgid "Components"
 msgstr "Komponenter"
 
-#: desktop/src/App.tsx:131 desktop/src/pages/Overview.tsx:176
-#: desktop/src/pages/Statistics.tsx:139
+#: desktop/src/App.tsx:131 desktop/src/pages/Overview.tsx:172
+#: desktop/src/pages/Statistics.tsx:138
 msgid "Statistics"
 msgstr "Statistikk"
 
@@ -2936,7 +2936,7 @@ msgstr "Husk valget mitt"
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:381
-#: desktop/src/pages/Logs.tsx:429 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Logs.tsx:430 desktop/src/pages/Network.tsx:441
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:806 desktop/src/pages/SettingsPreferences.tsx:463
@@ -3180,8 +3180,8 @@ msgstr "Se konfigurasjon"
 msgid "Target {index}/{count}: {path}"
 msgstr "Mål {index}/{count}: {path}"
 
-#: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Results.tsx:140
-#: desktop/src/pages/Scan.tsx:735
+#: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:187
+#: desktop/src/pages/Results.tsx:140 desktop/src/pages/Scan.tsx:735
 msgid "Scan target"
 msgstr "Skannemål"
 
@@ -3210,7 +3210,7 @@ msgstr[0] "{count} fil skannet"
 msgstr[1] "{count} filer skannet"
 
 #: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:54
+#: desktop/src/pages/Statistics.tsx:47
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} trussel"
@@ -3232,8 +3232,8 @@ msgid "Cancel All"
 msgstr "Avbryt alle"
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
-#: desktop/src/pages/Overview.tsx:44 desktop/src/pages/Results.tsx:79
-#: desktop/src/pages/Statistics.tsx:40 desktop/src/protection.ts:140
+#: desktop/src/pages/Overview.tsx:32 desktop/src/pages/Results.tsx:79
+#: desktop/src/pages/Statistics.tsx:33 desktop/src/protection.ts:233
 msgid "Error"
 msgstr "Feil"
 
@@ -3259,31 +3259,31 @@ msgid "Choose a file or folder first"
 msgstr "Velg en fil eller mappe først"
 
 #: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/Overview.tsx:42 desktop/src/pages/Results.tsx:77
-#: desktop/src/pages/Statistics.tsx:38
+#: desktop/src/pages/Overview.tsx:30 desktop/src/pages/Results.tsx:77
+#: desktop/src/pages/Statistics.tsx:31
 msgid "Clean"
 msgstr "Ren"
 
-#: desktop/src/i18n.ts:105 desktop/src/pages/Overview.tsx:43
-#: desktop/src/pages/Statistics.tsx:39
+#: desktop/src/i18n.ts:105 desktop/src/pages/Overview.tsx:31
+#: desktop/src/pages/Statistics.tsx:32
 msgid "Infected"
 msgstr "Infisert"
 
-#: desktop/src/i18n.ts:107 desktop/src/pages/Overview.tsx:45
-#: desktop/src/pages/Statistics.tsx:41
+#: desktop/src/i18n.ts:107 desktop/src/pages/Overview.tsx:33
+#: desktop/src/pages/Statistics.tsx:34
 msgid "Cancelled"
 msgstr "Kansellert"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:55
 #: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
-#: desktop/src/pages/Overview.tsx:62 desktop/src/pages/Overview.tsx:230
+#: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
 #: desktop/src/pages/SettingsPreferences.tsx:553
 #: desktop/src/pages/SettingsPreferences.tsx:577
-#: desktop/src/pages/Statistics.tsx:43 desktop/src/pages/Urlscan.tsx:316
-#: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:141
+#: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
+#: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
 msgstr "Ukjent"
 
@@ -3409,7 +3409,7 @@ msgstr "Revisjon …"
 msgid "Refresh audit"
 msgstr "Oppdater revisjonen"
 
-#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:136
+#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:229
 msgid "Protected"
 msgstr "Beskyttet"
 
@@ -3535,7 +3535,7 @@ msgid "IPv4"
 msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:306
-#: desktop/src/pages/Overview.tsx:64
+#: desktop/src/pages/Overview.tsx:52
 msgid "Unavailable"
 msgstr "Utilgjengelig"
 
@@ -3584,7 +3584,7 @@ msgid "Could not copy command: {error}"
 msgstr "Kunne ikke kopiere kommandoen: {error}"
 
 #: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
-#: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:430
+#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:431
 #: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:809
 #: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Copy"
@@ -4623,7 +4623,7 @@ msgstr ""
 msgid "Could not read updater status: {error}"
 msgstr "Kunne ikke lese oppdateringsstatus: {error}"
 
-#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:237
+#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:233
 msgid "Virus definitions"
 msgstr "Virusdefinisjoner"
 
@@ -4645,7 +4645,7 @@ msgstr "Sjekker freshclam …"
 msgid "No freshclam status returned"
 msgstr "Ingen freshclam-status returnert"
 
-#: desktop/src/pages/Database.tsx:306 desktop/src/pages/Overview.tsx:64
+#: desktop/src/pages/Database.tsx:306 desktop/src/pages/Overview.tsx:52
 msgid "Available"
 msgstr "Tilgjengelig"
 
@@ -4836,7 +4836,7 @@ msgid "Failed to load log details: {error}"
 msgstr "Kunne ikke laste inn loggdetaljer: {error}"
 
 #: desktop/src/pages/Logs.tsx:282 desktop/src/pages/Logs.tsx:292
-#: desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:419
 msgid "Text"
 msgstr "Tekst"
 
@@ -4914,7 +4914,7 @@ msgstr "Loggkilde"
 msgid "Historical Logs"
 msgstr "Tidligere logger"
 
-#: desktop/src/pages/Logs.tsx:378 desktop/src/pages/Logs.tsx:415
+#: desktop/src/pages/Logs.tsx:378 desktop/src/pages/Logs.tsx:416
 msgid "ClamAV Daemon"
 msgstr "ClamAV-tjeneste"
 
@@ -4922,106 +4922,113 @@ msgstr "ClamAV-tjeneste"
 msgid "Previous scan and update operations"
 msgstr "Tidligere skanninger og oppdateringer"
 
-#: desktop/src/pages/Logs.tsx:384 desktop/src/pages/Logs.tsx:417
-#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:151
+#: desktop/src/pages/Logs.tsx:384 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
 #: desktop/src/pages/SettingsPreferences.tsx:463
 #: desktop/src/pages/SettingsPreferences.tsx:490
 #: desktop/src/pages/SettingsPreferences.tsx:572
-#: desktop/src/pages/Statistics.tsx:140
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Oppdater"
 
-#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:407
+#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:408
 msgid "Export CSV"
 msgstr "Eksporter CSV"
 
-#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:408
+#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:409
 #: desktop/src/pages/Results.tsx:269
 msgid "Export JSON"
 msgstr "Eksporter JSON"
 
-#: desktop/src/pages/Logs.tsx:387 desktop/src/pages/Logs.tsx:429
+#: desktop/src/pages/Logs.tsx:387 desktop/src/pages/Logs.tsx:430
 #: desktop/src/pages/Scan.tsx:788
 msgid "Clear All"
 msgstr "Tøm alle"
 
-#: desktop/src/pages/Logs.tsx:390
+#: desktop/src/pages/Logs.tsx:389
+msgid ""
+"History is local to this installation; Flatpak, AppImage, Snap, and "
+"distribution packages do not share it. Clear All removes only this "
+"installation's history."
+msgstr "History is local to this installation; Flatpak, AppImage, Snap, and distribution packages do not share it. Clear All removes only this installation's history."
+
+#: desktop/src/pages/Logs.tsx:391
 msgid "Loading logs…"
 msgstr "Laster inn logger …"
 
-#: desktop/src/pages/Logs.tsx:390
+#: desktop/src/pages/Logs.tsx:391
 msgid "No historical logs yet."
 msgstr "Ingen historiske logger ennå."
 
-#: desktop/src/pages/Logs.tsx:397
+#: desktop/src/pages/Logs.tsx:398
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} av {total} lastet logg vist"
 msgstr[1] "{shown} av {total} innlastede logger vist"
 
-#: desktop/src/pages/Logs.tsx:398 desktop/src/pages/Network.tsx:430
+#: desktop/src/pages/Logs.tsx:399 desktop/src/pages/Network.tsx:430
 msgid "Load More"
 msgstr "Last inn mer"
 
-#: desktop/src/pages/Logs.tsx:398
+#: desktop/src/pages/Logs.tsx:399
 msgid "Show All ({count})"
 msgstr "Vis alle ({count})"
 
-#: desktop/src/pages/Logs.tsx:404 desktop/src/pages/Logs.tsx:409
+#: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:410
 msgid "Log Details"
 msgstr "Loggdetaljer"
 
-#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Logs.tsx:419
 msgid "Export Text"
 msgstr "Eksporter tekst"
 
-#: desktop/src/pages/Logs.tsx:409 desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:410 desktop/src/pages/Logs.tsx:420
 #: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:796
 msgid "Fullscreen"
 msgstr "Fullskjerm"
 
-#: desktop/src/pages/Logs.tsx:415
+#: desktop/src/pages/Logs.tsx:416
 msgid "Live host daemon log output."
 msgstr "Direkte loggutdata fra vertens tjeneste."
 
-#: desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:417
 msgid "Stop Live Updates"
 msgstr "Stopp direkteoppdateringer"
 
-#: desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:417
 msgid "Start Live Updates"
 msgstr "Start direkteoppdateringer"
 
-#: desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:419
 msgid "Exported daemon logs."
 msgstr "Eksporterte tjenestelogger."
 
-#: desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:419
 msgid "Failed to export daemon logs"
 msgstr "Kunne ikke eksportere tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:420
 msgid "Daemon Logs"
 msgstr "Tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:422
+#: desktop/src/pages/Logs.tsx:423
 msgid "Checking daemon status…"
 msgstr "Kontrollerer tjenestestatus …"
 
-#: desktop/src/pages/Logs.tsx:423
+#: desktop/src/pages/Logs.tsx:424
 msgid "Live refresh is active every 3 seconds."
 msgstr "Direkteoppdatering er aktiv hvert tredje sekund."
 
-#: desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:425
 msgid "Daemon logs will appear here after a successful read."
 msgstr "Tjenestelogger vises her etter en vellykket lesing."
 
-#: desktop/src/pages/Logs.tsx:429
+#: desktop/src/pages/Logs.tsx:430
 msgid "Clear All Logs?"
 msgstr "Tømme alle loggene?"
 
-#: desktop/src/pages/Logs.tsx:429
+#: desktop/src/pages/Logs.tsx:430
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -5109,8 +5116,8 @@ msgstr ""
 msgid "Refreshing…"
 msgstr "Oppdaterer …"
 
-#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:139
-#: desktop/src/pages/Overview.tsx:217
+#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Overview.tsx:213
 #: desktop/src/pages/SettingsPreferences.tsx:569
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Loading…"
@@ -5212,146 +5219,142 @@ msgstr "No port, process information, or API key is sent by Linux Defender."
 msgid "Opening…"
 msgstr "Åpning…"
 
-#: desktop/src/pages/Overview.tsx:46 desktop/src/pages/Statistics.tsx:42
+#: desktop/src/pages/Overview.tsx:34 desktop/src/pages/Statistics.tsx:35
 msgid "Partial"
 msgstr "Partial"
 
-#: desktop/src/pages/Overview.tsx:92 desktop/src/pages/Statistics.tsx:93
+#: desktop/src/pages/Overview.tsx:80 desktop/src/pages/Statistics.tsx:92
 msgid "Linux Defender received invalid statistics data."
 msgstr "Linux Defender received invalid statistics data."
 
-#: desktop/src/pages/Overview.tsx:113 desktop/src/pages/Statistics.tsx:121
+#: desktop/src/pages/Overview.tsx:101 desktop/src/pages/Statistics.tsx:120
 msgid "Statistics updates are unavailable: {error}"
 msgstr "Statistikkoppdateringer er utilgjengelige: {error}"
 
-#: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:155
-#: desktop/src/pages/Statistics.tsx:142
+#: desktop/src/pages/Overview.tsx:133 desktop/src/pages/Overview.tsx:151
+#: desktop/src/pages/Statistics.tsx:141
 msgid "Unable to load statistics"
 msgstr "Kan ikke laste statistikken"
 
-#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:128
+#: desktop/src/pages/Overview.tsx:134 desktop/src/pages/Statistics.tsx:127
 msgid "Checking protection status"
 msgstr "Sjekker beskyttelsesstatus"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Statistics.tsx:129
 msgid "Total Scans"
 msgstr "Skanninger totalt"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Statistics.tsx:129
 msgid "Number of scans performed"
 msgstr "Antall skanninger som er utført"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:131
+#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:130
 msgid "Files Scanned"
 msgstr "Filer skannet"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:131
+#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Statistics.tsx:130
 msgid "Total files checked"
 msgstr "Antall filer kontrollert"
 
-#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:132
+#: desktop/src/pages/Overview.tsx:139 desktop/src/pages/Statistics.tsx:131
 msgid "Malware and suspicious files found"
 msgstr "Skadevare og mistenkelige filer som er funnet"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Overview.tsx:140 desktop/src/pages/Statistics.tsx:132
 msgid "Clean Scans"
 msgstr "Rene skanninger"
 
-#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Overview.tsx:140 desktop/src/pages/Statistics.tsx:132
 msgid "Scans with no threats found"
 msgstr "Skanninger uten funn av trusler"
 
-#: desktop/src/pages/Overview.tsx:149
+#: desktop/src/pages/Overview.tsx:145
 msgid "Your protection at a glance."
 msgstr "Beskyttelsen din i et øyeblikk."
 
-#: desktop/src/pages/Overview.tsx:160 desktop/src/pages/Statistics.tsx:155
+#: desktop/src/pages/Overview.tsx:156 desktop/src/pages/Statistics.tsx:154
 msgid "Protection Status"
 msgstr "Beskyttelsesstatus"
 
-#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Overview.tsx:245
-#: desktop/src/pages/Statistics.tsx:160
+#: desktop/src/pages/Overview.tsx:159 desktop/src/pages/Overview.tsx:241
+#: desktop/src/pages/Statistics.tsx:159
 msgid "Last Scan"
 msgstr "Siste skanning"
 
-#: desktop/src/pages/Overview.tsx:173 desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Scan.tsx:794
 msgid "Start Scan"
 msgstr "Start skanning"
 
-#: desktop/src/pages/Overview.tsx:185 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:146
+#: desktop/src/pages/Overview.tsx:181 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Statistics.tsx:145
 msgid "Latest scan"
 msgstr "Siste skanning"
 
-#: desktop/src/pages/Overview.tsx:191 desktop/src/pages/Results.tsx:269
+#: desktop/src/pages/Overview.tsx:186 desktop/src/pages/Results.tsx:269
 msgid "Last scanned"
 msgstr "Sist skannet"
 
-#: desktop/src/pages/Overview.tsx:191
-msgid "No target recorded"
-msgstr "Ingen mål registrert"
-
-#: desktop/src/pages/Overview.tsx:192 desktop/src/pages/Results.tsx:225
+#: desktop/src/pages/Overview.tsx:188 desktop/src/pages/Results.tsx:225
 msgid "Files scanned"
 msgstr "Filer skannet"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:227
+#: desktop/src/pages/Overview.tsx:189 desktop/src/pages/Results.tsx:227
 msgid "Threats found"
 msgstr "Trusler funnet"
 
-#: desktop/src/pages/Overview.tsx:200 desktop/src/pages/Scan.tsx:796
-#: desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Statistics.tsx:148
 msgid "View Results"
 msgstr "Vis resultater"
 
-#: desktop/src/pages/Overview.tsx:207 desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Statistics.tsx:171
 msgid "Scan Statistics"
 msgstr "Skannestatistikk"
 
-#: desktop/src/pages/Overview.tsx:207 desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Statistics.tsx:164
 msgid "All Time"
 msgstr "Hele perioden"
 
-#: desktop/src/pages/Overview.tsx:223
+#: desktop/src/pages/Overview.tsx:219
 msgid "Protection checks"
 msgstr "Beskyttelseskontroller"
 
-#: desktop/src/pages/Overview.tsx:229
+#: desktop/src/pages/Overview.tsx:225
 msgid "Scanner engine"
 msgstr "Skannemotor"
 
-#: desktop/src/pages/Overview.tsx:256
+#: desktop/src/pages/Overview.tsx:252
 #: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fil"
 msgstr[1] "{count} filer"
 
-#: desktop/src/pages/Overview.tsx:266
+#: desktop/src/pages/Overview.tsx:262
 msgid "Quick Actions"
 msgstr "Hurtighandlinger"
 
-#: desktop/src/pages/Overview.tsx:270 desktop/src/profilePresentation.ts:30
+#: desktop/src/pages/Overview.tsx:266 desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr "Rask skanning av nedlastingsmappen for rask trusseldeteksjon"
 
-#: desktop/src/pages/Overview.tsx:273
+#: desktop/src/pages/Overview.tsx:269
 msgid "System Security Check"
 msgstr "System Security Check"
 
-#: desktop/src/pages/Overview.tsx:273
+#: desktop/src/pages/Overview.tsx:269
 msgid "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 msgstr "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 
-#: desktop/src/pages/Overview.tsx:276
+#: desktop/src/pages/Overview.tsx:272
 msgid "Keep virus definitions current"
 msgstr "Hold virusdefinisjonene oppdatert"
 
-#: desktop/src/pages/Overview.tsx:279
+#: desktop/src/pages/Overview.tsx:275
 msgid "View Scan Logs"
 msgstr "Vis skannelogger"
 
-#: desktop/src/pages/Overview.tsx:279
+#: desktop/src/pages/Overview.tsx:275
 msgid "See detailed scan history"
 msgstr "Se detaljert skannehistorikk"
 
@@ -5549,7 +5552,8 @@ msgstr "Laster inn profiler …"
 msgid "No profiles available"
 msgstr "Ingen profiler er tilgjengelige"
 
-#: desktop/src/pages/Profiles.tsx:230
+#: desktop/src/pages/Profiles.tsx:230 desktop/src/protection.ts:130
+#: desktop/src/protection.ts:133
 msgid "{count} target"
 msgid_plural "{count} targets"
 msgstr[0] "{count} mål"
@@ -7264,100 +7268,108 @@ msgstr[1] ""
 msgid "Delete Logs"
 msgstr "Slett logger"
 
-#: desktop/src/pages/Statistics.tsx:47
+#: desktop/src/pages/Statistics.tsx:40
 msgid "No scan activity in this timeframe."
 msgstr "Ingen skanneaktivitet i denne tidsrammen."
 
-#: desktop/src/pages/Statistics.tsx:50
+#: desktop/src/pages/Statistics.tsx:43
 msgid "Scans"
 msgstr "Skanninger"
 
-#: desktop/src/pages/Statistics.tsx:50
+#: desktop/src/pages/Statistics.tsx:43
 msgid "Threats"
 msgstr "Trusler"
 
-#: desktop/src/pages/Statistics.tsx:51
+#: desktop/src/pages/Statistics.tsx:44
 msgid "Scan activity trend"
 msgstr "Skanningsaktivitetstrend"
 
-#: desktop/src/pages/Statistics.tsx:53
+#: desktop/src/pages/Statistics.tsx:46
 msgid "{count} scan"
 msgid_plural "{count} scans"
 msgstr[0] "{count} skanning"
 msgstr[1] "{count} skanninger"
 
-#: desktop/src/pages/Statistics.tsx:98
+#: desktop/src/pages/Statistics.tsx:97
 msgid "Failed to load statistics: {error}"
 msgstr "Kunne ikke laste inn statistikk: {error}"
 
-#: desktop/src/pages/Statistics.tsx:134
+#: desktop/src/pages/Statistics.tsx:133
 msgid "Average Scan Duration"
 msgstr "Gjennomsnittlig skannetid"
 
-#: desktop/src/pages/Statistics.tsx:134
+#: desktop/src/pages/Statistics.tsx:133
 msgid "Mean time per scan"
 msgstr "Gjennomsnittlig tid per skanning"
 
-#: desktop/src/pages/Statistics.tsx:139
+#: desktop/src/pages/Statistics.tsx:138
 msgid "Scan history and current protection posture."
 msgstr "Skannehistorikk og gjeldende beskyttelsesstatus."
 
-#: desktop/src/pages/Statistics.tsx:155
+#: desktop/src/pages/Statistics.tsx:154
 msgid "Current system security posture"
 msgstr "Gjeldende sikkerhetstilstand for systemet"
 
-#: desktop/src/pages/Statistics.tsx:159
+#: desktop/src/pages/Statistics.tsx:158
 msgid "System Status"
 msgstr "Systemstatus"
 
-#: desktop/src/pages/Statistics.tsx:164
+#: desktop/src/pages/Statistics.tsx:163
 msgid "Timeframe"
 msgstr "Tidsrom"
 
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Statistics timeframe"
 msgstr "Tidsramme for statistikk"
 
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Day"
 msgstr "Dag"
 
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Week"
 msgstr "Uke"
 
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:164
 msgid "Month"
 msgstr "Måned"
 
-#: desktop/src/pages/Statistics.tsx:168
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Scan Activity"
 msgstr "Skanneaktivitet"
 
-#: desktop/src/pages/Statistics.tsx:168
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Scan trends over the selected timeframe"
 msgstr "Skannetrender i det valgte tidsrommet"
 
 #. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:171
 msgid "Statistics for: {range}"
 msgstr "Statistikk for: {range}"
 
-#: desktop/src/pages/Statistics.tsx:176
+#: desktop/src/pages/Statistics.tsx:175
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "Samlede tall for det valgte tidsrommet"
 
-#: desktop/src/pages/Statistics.tsx:177
+#: desktop/src/pages/Statistics.tsx:176
 msgid "Loading statistics…"
 msgstr "Laster inn statistikk …"
 
-#: desktop/src/pages/Statistics.tsx:177
+#: desktop/src/pages/Statistics.tsx:176
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr ""
 "Ingen skannehistorikk ennå. Kjør din første skanning for å se statistikk og "
 "beskyttelsesstatus."
+
+#: desktop/src/pages/Statistics.tsx:176
+msgid ""
+"Scan history is stored locally for this installation. AppImage, Flatpak, "
+"Snap, and distribution packages keep separate histories."
+msgstr ""
+"Scan history is stored locally for this installation. AppImage, Flatpak, "
+"Snap, and distribution packages keep separate histories."
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29
@@ -7780,65 +7792,73 @@ msgstr "Omfattende systemomfattende skanning av alle tilgjengelige mapper"
 msgid "Scan of the user's home directory and personal files"
 msgstr "Skanning av brukerens hjemmemappe og personlige filer"
 
-#: desktop/src/protection.ts:119
+#: desktop/src/protection.ts:134
+msgid "Target details not retained"
+msgstr "Target details not retained"
+
+#: desktop/src/protection.ts:135
+msgid "No target recorded"
+msgstr "Ingen mål registrert"
+
+#: desktop/src/protection.ts:212
 msgid "No scans recorded"
 msgstr "Ingen skanninger er registrert"
 
-#: desktop/src/protection.ts:122
+#: desktop/src/protection.ts:215
 msgid "less than an hour ago"
 msgstr "for under en time siden"
 
-#: desktop/src/protection.ts:125
+#: desktop/src/protection.ts:218
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "{count} time siden"
 msgstr[1] "{count} timer siden"
 
-#: desktop/src/protection.ts:129
+#: desktop/src/protection.ts:222
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "{count} dag siden"
 msgstr[1] "{count} dager siden"
 
-#: desktop/src/protection.ts:132
+#: desktop/src/protection.ts:225
 msgid "{count} week ago"
 msgid_plural "{count} weeks ago"
 msgstr[0] "{count} uke siden"
 msgstr[1] "{count} uker siden"
 
-#: desktop/src/protection.ts:137
+#: desktop/src/protection.ts:230
 msgid "At Risk"
 msgstr "I faresonen"
 
-#: desktop/src/protection.ts:138
+#: desktop/src/protection.ts:231
 msgid "Unprotected"
 msgstr "Ubeskyttet"
 
-#: desktop/src/protection.ts:139
+#: desktop/src/protection.ts:232
 msgid "No Data"
 msgstr "Ingen data"
 
-#: desktop/src/protection.ts:145
+#: desktop/src/protection.ts:238
 msgid "No scans performed yet"
 msgstr "Ingen skanninger utført ennå"
 
-#: desktop/src/protection.ts:146
+#: desktop/src/protection.ts:239
 msgid "Last scan was over 30 days ago"
 msgstr "Siste skanning var for over 30 dager siden"
 
-#: desktop/src/protection.ts:147
+#: desktop/src/protection.ts:240
 msgid "Last scan was over a week ago"
 msgstr "Siste skanning var for over en uke siden"
 
-#: desktop/src/protection.ts:148
+#: desktop/src/protection.ts:241
 msgid "Virus definitions are over 7 days old"
 msgstr "Virusdefinisjoner er over 7 dager gamle"
 
-#: desktop/src/protection.ts:149
+#: desktop/src/protection.ts:242
 msgid "Virus definitions are over 1 day old"
 msgstr "Virusdefinisjonene er over 1 dag gamle"
 
-#: desktop/src/protection.ts:150
+#: desktop/src/protection.ts:243
 msgid "System is protected"
 msgstr "Systemet er beskyttet"
 

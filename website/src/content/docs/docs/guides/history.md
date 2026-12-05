@@ -2,7 +2,7 @@
 title: Review logs and history
 description: Inspect scan and update records, daemon output, and exports.
 ---
-Open **Logs** and select **Historical Logs**. Entries are newest first and the initial view loads up to 100 entries with pagination. Each has an operation type, status, target, timestamp, duration, summary, and full output. Timestamps in visible details use the application's localized display format; this does not change the canonical raw timestamp data used by **Copy** or text, CSV, and JSON exports.
+Open **Logs** and select **Historical Logs**. Entries are newest first and the initial view loads up to 100 entries with pagination. Each has an operation type, status, timestamp, duration, summary, and full output. Stored records deliberately do not carry the target path; scan records keep a non-identifying target count so the latest-scan summary can still report how many targets were scanned. Timestamps in visible details use the application's localized display format; this does not change the canonical raw timestamp data used by **Copy** or text, CSV, and JSON exports.
 
 The footer beneath the list shows how many loaded records have been revealed. **Load More** reveals the next 20 records; **Show All** reveals the whole currently loaded set, up to 100 records. These controls sit outside the list's own scroll area. Hover an action icon to read its label.
 
@@ -19,7 +19,7 @@ linux-defender history --help
 linux-defender history --json
 ```
 
-Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak logs are under `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/`.
+Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak logs are under `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/`. These stores are intentionally separate: AppImage, Flatpak, Snap, DEB/RPM, and AUR installations do not merge history, and **Clear All** affects only the installation you are using.
 
 ## Daemon output
 

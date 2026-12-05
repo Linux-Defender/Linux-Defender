@@ -18,7 +18,7 @@ Each card and row is read-only except the actions. **Refresh** re-reads the curr
 
 A green **Protected** status means a scan ran within the last seven days and the definitions Linux Defender knows about were updated within the last day. It does not mean ClamAV is watching new files: Linux Defender runs scans on demand or on your schedule, so a clean result only describes what was scanned at that time. [Read statistics](/Linux-Defender/docs/guides/statistics/) explains the exact thresholds and how to interpret counts.
 
-An **At risk** or **Unprotected** badge usually means the last scan is old or the definitions are stale, not that something was detected. If **Threats Detected** is above zero, open [Logs](/Linux-Defender/docs/guides/history/) to see which files matched and what the detection names were before you decide anything.
+An **At risk** or **Unprotected** badge usually means the last scan is old or the definitions are stale, not that something was detected. If **Threats Detected** is above zero, open [Logs](/Linux-Defender/docs/guides/history/) to see the retained detection names and counts. Target paths are not stored; if you need the exact path, rerun the relevant scan target before you decide anything.
 
 If **Virus definitions** shows **Unavailable**, the host database is missing or unreadable. Fix that in **Database** first; an out-of-date engine is the most common reason a clean scan is not meaningful. [Scan backends and definitions](/Linux-Defender/docs/reference/scan-backends/) covers how the host database is located.
 
