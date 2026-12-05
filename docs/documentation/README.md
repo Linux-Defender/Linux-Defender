@@ -17,7 +17,7 @@ See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — 
 
 ## Documentation guides
 
-- **Troubleshooting:** [`website/src/content/docs/docs/troubleshooting.md`](../../website/src/content/docs/docs/troubleshooting.md)
+- **Troubleshooting:** [`website/src/content/docs/docs/troubleshooting.mdx`](../../website/src/content/docs/docs/troubleshooting.mdx)
 - **Architecture:** [`website/src/content/docs/docs/contributing/architecture.md`](../../website/src/content/docs/docs/contributing/architecture.md)
 - **Configuration:** [`website/src/content/docs/docs/reference/configuration.md`](../../website/src/content/docs/docs/reference/configuration.md)
 - **Development:** [`website/src/content/docs/docs/contributing/development.md`](../../website/src/content/docs/docs/contributing/development.md)
@@ -29,4 +29,4 @@ See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — 
   `website/src/content/docs/docs/`. Use repository-page `/Linux-Defender/docs/.../` links.
 - **Internal docs** (rebrand, migration, parity, contributor guides): add files
   here under `docs/clamui-fork/`, `docs/revival/`, or this `docs/documentation/` folder.
-- **Translator notes, po/PO extraction details:** [`website/src/content/docs/docs/contributing/translating.md`](../../website/src/content/docs/docs/contributing/translating.md).
+- **Translator notes, po/PO extraction details:** [`website/src/content/docs/docs/contributing/translating.mdx`](../../website/src/content/docs/docs/contributing/translating.mdx).

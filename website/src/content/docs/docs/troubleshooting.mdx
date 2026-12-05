@@ -3,6 +3,13 @@ title: Troubleshooting
 description: Resolve host ClamAV, Wayland, daemon, helper, online-check, and scan issues.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
+<Aside type="note" title="Start here">
+Check **Database** for engine and signature age before changing application settings; Linux Defender reads the host ClamAV installation.
+</Aside>
+
+
 ## ClamAV is missing or definitions are old
 
 Linux Defender uses the host ClamAV tools and the database directory selected by host configuration. Check the engine and database versions in **Database**, or run:

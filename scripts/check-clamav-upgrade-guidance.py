@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 
 def check(root: Path = ROOT) -> list[str]:
-    doc = root / "website/src/content/docs/docs/troubleshooting.md"
+    doc = root / "website/src/content/docs/docs/troubleshooting.mdx"
     if not doc.exists():
         return ["host-ClamAV upgrade guidance is missing"]
     text = doc.read_text(encoding="utf-8")

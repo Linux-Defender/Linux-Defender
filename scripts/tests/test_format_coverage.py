@@ -30,7 +30,7 @@ class FormatCoverageTests(unittest.TestCase):
         self.assertTrue((ROOT / "scripts/recommend-format.sh").exists())
         self.assertIn("scripts/recommend-format.sh", (ROOT / "docs/documentation/SCRIPTS.md").read_text())
         self.assertIn("scripts/recommend-format.sh", (ROOT / "README.md").read_text())
-        self.assertIn("scripts/recommend-format.sh", (ROOT / "website/src/content/docs/docs/installation.md").read_text())
+        self.assertIn("scripts/recommend-format.sh", (ROOT / "website/src/content/docs/docs/installation.mdx").read_text())
 
     def test_integration_note_must_include_appimage(self) -> None:
         with tempfile.TemporaryDirectory(prefix="ld-format-") as tmp:
@@ -57,7 +57,7 @@ class FormatCoverageTests(unittest.TestCase):
             (root / "RELEASE_NOTES.md").write_text(
                 "deb rpm appimage flatpak snap aur; signed; built and verified by CI; source recipes\n"
             )
-            (root / "website/src/content/docs/docs/troubleshooting.md").write_text(
+            (root / "website/src/content/docs/docs/troubleshooting.mdx").write_text(
                 "Configure Integration staging includes AppImage and Snap\n"
             )
             self.assertEqual(guard.check(root), [])

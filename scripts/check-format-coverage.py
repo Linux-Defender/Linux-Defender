@@ -22,7 +22,7 @@ MASTER_DOCS = (
     "README.md",
     "SECURITY.md",
     "RELEASE_NOTES.md",
-    "website/src/content/docs/docs/installation.md",
+    "website/src/content/docs/docs/installation.mdx",
     "website/src/content/docs/docs/getting-started.md",
     "website/src/content/docs/docs/contributing/development.md",
     "website/src/content/docs/docs/contributing/security.md",
@@ -64,7 +64,7 @@ def check(root: Path = ROOT) -> list[str]:
 
     integration_docs = (
         "README.md",
-        "website/src/content/docs/docs/troubleshooting.md",
+        "website/src/content/docs/docs/troubleshooting.mdx",
     )
     for rel in integration_docs:
         path = root / rel

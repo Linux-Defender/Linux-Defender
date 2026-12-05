@@ -37,14 +37,14 @@ class ClamavUpgradeTests(unittest.TestCase):
         self.assertIn("check-signatures.py", text)
         self.assertNotIn("sudo pacman", text)
         self.assertIn("scripts/check-clamav-host.sh", (ROOT / "docs/documentation/SCRIPTS.md").read_text())
-        self.assertIn("scripts/check-clamav-host.sh", (ROOT / "website/src/content/docs/docs/troubleshooting.md").read_text())
+        self.assertIn("scripts/check-clamav-host.sh", (ROOT / "website/src/content/docs/docs/troubleshooting.mdx").read_text())
 
     def test_detection_rate_claim_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             doc = root / "website/src/content/docs/docs"
             doc.mkdir(parents=True)
-            text = (ROOT / "website/src/content/docs/docs/troubleshooting.md").read_text()
+            text = (ROOT / "website/src/content/docs/docs/troubleshooting.mdx").read_text()
             text = text.replace("does **not** claim a higher malware detection rate", "claims a higher detection rate")
             (doc / "troubleshooting.md").write_text(text)
             failures = guard.check(root)

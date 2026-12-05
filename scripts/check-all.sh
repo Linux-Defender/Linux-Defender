@@ -197,7 +197,7 @@ if not sidebar_docs:
     raise SystemExit("sidebar has no documented pages")
 for doc_id in sidebar_docs:
     base = Path(f"website/src/content/docs/{doc_id}")
-    if not any(p.exists() for p in (base.with_suffix(".md"), base.with_suffix(".mdx"), base / "index.md")):
+    if not any(p.exists() for p in (base.with_suffix(".md"), base.with_suffix(".mdx"), base / "index.md", base / "index.mdx")):
         raise SystemExit(f"sidebar target missing: {doc_id}")
 PY
 python3 - <<'PY' || fail "unused website component"

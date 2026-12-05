@@ -33,7 +33,7 @@ BOOT_FILES = (
     "desktop/src-tauri/src/runtime.rs",
     "scripts/inspect-blank-window.py",
     "docs/documentation/SCRIPTS.md",
-    "website/src/content/docs/docs/troubleshooting.md",
+    "website/src/content/docs/docs/troubleshooting.mdx",
 )
 A11Y_FILES = (
     "website/astro.config.mjs",
@@ -129,6 +129,16 @@ class LatestScanOverviewTests(unittest.TestCase):
         self.assertIn('dd.path-fallback { color: var(--muted)', css)
         pot = (ROOT / "po/linux-defender.pot").read_text(encoding="utf-8")
         self.assertIn('msgid "No target recorded"', pot)
+
+
+    def test_mdx_sidebar_and_invariant_guards_accept_mdx_pages(self) -> None:
+        gate = (ROOT / "scripts/check-all.sh").read_text(encoding="utf-8")
+        self.assertIn('base / "index.mdx"', gate)
+        invariants = (ROOT / "scripts/check-source-invariants.py").read_text(encoding="utf-8")
+        for rel in ("guides/faq.mdx", "guides/settings.mdx", "guides/history.mdx",
+                    "troubleshooting.mdx", "contributing/signing.mdx"):
+            self.assertIn(rel, invariants)
+        self.assertIn("guides/overview.md", invariants)
 
 
 if __name__ == "__main__":

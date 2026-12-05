@@ -21,9 +21,9 @@ def read(rel: str) -> str:
 def main() -> int:
     failures: list[str] = []
     readme = read("README.md")
-    install = read("website/src/content/docs/docs/installation.md")
+    install = read("website/src/content/docs/docs/installation.mdx")
     dev = read("website/src/content/docs/docs/contributing/development.md")
-    daemons = read("website/src/content/docs/docs/reference/scan-backends.md")
+    daemons = read("website/src/content/docs/docs/reference/scan-backends.mdx")
 
     # Host ClamAV install commands for every documented family.
     for label, command in (

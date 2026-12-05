@@ -3,7 +3,14 @@ title: Set preferences
 description: Choose app behavior, host ClamAV options, device scans, and diagnostics.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save immediately. **Scheduled** needs **Save & Apply** to persist their settings and provision the scheduler; changes to host `freshclam.conf` or `clamd.conf` also need **Save & Apply** and elevated host access. Non-privileged edits save on section exit, and all pending privileged edits are batched into one save when you leave Preferences or quit.
+
+<Aside type="note" title="Saving preferences">
+Most preferences save immediately; only **Scheduled** needs **Save & Apply**. Protected ClamAV settings always require the trusted privileged helper.
+</Aside>
+
 
 ## Choose the right page
 

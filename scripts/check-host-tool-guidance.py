@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "desktop/src/pages/Components.tsx"
-SITE = ROOT / "website/src/content/docs/docs/reference/scan-backends.md"
+SITE = ROOT / "website/src/content/docs/docs/reference/scan-backends.mdx"
 MATRIX = ROOT / "docs/revival/RELATED-PROJECT-REVIEW.md"
 POT = ROOT / "po/linux-defender.pot"
 

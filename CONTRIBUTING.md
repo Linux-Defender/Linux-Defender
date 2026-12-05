@@ -6,8 +6,8 @@ The repository's development guides are maintained in [`website/src/content/docs
 
 - [Development and packaging](website/src/content/docs/docs/contributing/development.md)
 - [Rust/Tauri architecture](website/src/content/docs/docs/contributing/architecture.md)
-- [Translation](website/src/content/docs/docs/contributing/translating.md)
-- [Package signing](website/src/content/docs/docs/contributing/signing.md)
+- [Translation](website/src/content/docs/docs/contributing/translating.mdx)
+- [Package signing](website/src/content/docs/docs/contributing/signing.mdx)
 - [Security](website/src/content/docs/docs/contributing/security.md)
 - [Code of conduct](CODE_OF_CONDUCT.md)
 
