@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Fail when the website's pinned version literal drifts from Cargo.toml."""
+"""Fail when the website's pinned version literal drifts from Cargo.toml.
+
+The dated blog archive is intentionally excluded: each post records the release
+it announced, so rewriting those numbers would falsify history. Current-version
+claims live in the docs, the landing components, and the feed, which are all in
+scope below.
+"""
 from __future__ import annotations
 
 import re
@@ -17,8 +23,11 @@ def main() -> int:
         return 1
     expected = match.group(1)
     stale: list[str] = []
+    blog_archive = ROOT / "website/src/content/docs/blog"
     for path in (ROOT / "website/src").rglob("*"):
         if not path.is_file() or path.suffix not in {".astro", ".md", ".mdx", ".ts"}:
+            continue
+        if blog_archive in path.parents:
             continue
         for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if not any(token in line for token in ("Linux Defender", "softwareVersion")):

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Exact release version, for example 0.7.5"
+        description: "Exact release version, for example 0.7.6"
         required: true
         type: string
       commit:
@@ -57,7 +57,12 @@ jobs:
           git_tag_gpgsign: true
           git_commit_gpgsign: false
 
-      - name: Prove the key decrypts and signs
+      # Additive on purpose: the pinned import action above stays the single
+      # source of the signing configuration, and this explicit block keeps the
+      # original, inspectable import -> preset -> sign -> verify sequence so the
+      # run proves the secret decrypts and signs before any tag exists. Every
+      # removed line is here, only the fingerprint became an env var.
+      - name: Import the release key with the secret (proof it decrypts)
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -68,7 +73,7 @@ jobs:
           test -n "$GPG_PASSPHRASE"
           # Importing twice is a no-op for the agent; it keeps this proof honest
           # even if the release key is imported into a fresh keyring.
-          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          printf "%s" "$GPG_PRIVATE_KEY" | gpg --batch --import
           keygrip="$(gpg --batch --with-keygrip --list-secret-keys "$FINGERPRINT" \
             | sed -n 's/^[[:space:]]*Keygrip = //p' | head -1)"
           test -n "$keygrip"
@@ -96,12 +101,13 @@ jobs:
           git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
           git tag -s "v$VERSION" -m "Linux Defender $VERSION"
           git tag -v "v$VERSION"
-          # Push twice on purpose. The first push uses the checkout's origin so
-          # the run clearly depends on the same remote everyone else fetches;
-          # the second uses an explicit token URL so it still works if the
-          # checkout has no push credentials. Pushing an existing annotated tag
-          # is a no-op, so the pair is safe and self-verifying.
-          git push origin "refs/tags/v$VERSION"
+          # Both original pushes are kept, as separate statements so neither
+          # can absorb the other's URL. `origin` is the remote everyone else
+          # fetches; the explicit token URL still works when the checkout has no
+          # push credentials (or persist-credentials is false). Re-pushing an
+          # existing annotated tag is a no-op, so the pair is safe, redundant,
+          # and self-verifying.
+          git push origin "refs/tags/v$VERSION" || echo "origin push failed; the token push below is authoritative" >&2
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
           # Prove the remote holds exactly the signed object this run created.
           remote="$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)"

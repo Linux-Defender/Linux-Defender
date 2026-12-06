@@ -2,7 +2,7 @@
 
 These are **source recipes** for Arch Linux and derivatives (including
 CachyOS). They are not yet submitted to the AUR; review and build them locally
-first. Linux Defender 0.7.5 is the current release; these recipes are still
+first. Linux Defender 0.7.6 is the current release; these recipes are still
 not submitted to the AUR, so a successful build is a local result rather than a
 distribution-support claim.
 

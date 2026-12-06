@@ -117,9 +117,20 @@
     </keywords>
 
     <releases>
-        <release version="0.7.5" date="2026-12-06">
+        <release version="0.7.6" date="2026-12-06">
             <description>
-                <p>Linux Defender 0.7.5 adds ClamUI-parity tray, Network and window controls, a daemon stdin retry for rejected descriptors, and Swedish translations.</p>
+                <p>Linux Defender 0.7.6 describes socket reachability, makes the project blog and its feed easy to find, and hardens the tag signer and the documentation guards.</p>
+                <ul>
+                    <li>Every socket says whether it is reachable from the network, this computer only, or an outgoing/connected flow, and well-known ports are named beside the endpoint.</li>
+                    <li>The blog is linked from the site navigation, the home page, and the documentation landing page, and every documentation page advertises the RSS feed.</li>
+                    <li>The tag signer proves the release key decrypts and signs before tagging, pushes through both remotes, and verifies the published object.</li>
+                    <li>The documentation and upstream link gates resolve generated feeds and require independent egress probes before deferring.</li>
+                </ul>
+            </description>
+        </release>
+        <release version="0.7.6" date="2026-12-06">
+            <description>
+                <p>Linux Defender 0.7.6 adds ClamUI-parity tray, Network and window controls, a daemon stdin retry for rejected descriptors, and Swedish translations.</p>
                 <ul>
                     <li>The tray icon animates during scans and updates, and its tooltip and menu show the busy state.</li>
                     <li>The Network page groups sockets by program with PID and socket counts while keeping unknown owners visible.</li>

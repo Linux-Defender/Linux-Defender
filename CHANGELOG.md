@@ -2,18 +2,25 @@
 
 ## [Unreleased]
 
-### Interface
 
-- The Network page describes each socket's reachability (reachable from the network, this computer only, or an outgoing/connected flow) and names well-known ports such as `HTTPS · 443`. Interface-bound wildcards (`*%eth0`), scoped peers, and IPv4-mapped loopback addresses are classified exactly as `ss` prints them, and the snapshot carries the numeric address, scope, service, and identifying port so other clients do not have to re-parse.
+## [0.7.6] - 2026-12-06
+
+### Network
+
+- The Network page describes each socket's reachability (reachable from the network, this computer only, or an outgoing/connected flow) and names well-known ports such as `HTTPS · 443`. A connection reports the port that names its service rather than a meaningless ephemeral local port, uncommon ports stay unlabelled, and search matches the reachability, service, and port.
+- Interface-bound wildcards (`*%eth0`), scoped peers, and IPv4-mapped loopback addresses are classified exactly as `ss` prints them, and the snapshot carries the numeric address, scope, service, and identifying port so other clients do not have to re-parse. The three reachability strings are translated in all ten catalogs, now 1,678 messages each.
 
 ### Signing
 
-- The tag-signer workflow proves the release key decrypts and signs (`gpg-preset-passphrase` plus a loopback detach-sign of `RELEASE_NOTES.md`) before it creates a tag, and pushes the signed tag through both the checkout's `origin` and the explicit token URL before verifying the remote object.
+- The tag-signer workflow proves the release key decrypts and signs (`gpg-preset-passphrase` plus a loopback detach-sign of `RELEASE_NOTES.md`) before it creates a tag, pushes the signed tag through both the checkout's `origin` and the explicit token URL, and compares the remote object with the local one. An agent that cannot cache the passphrase logs that instead of failing the run.
 
 ### Website
 
-- The blog is reachable from the primary navigation, the home page lists the latest posts, the documentation landing page links the archive and the feed, and every documentation page advertises the RSS feed for browsers and feed readers.
+- The blog is reachable from the primary navigation and an RSS shortcut, the home page lists the latest posts, the documentation landing page links the archive and the feed, and every documentation page advertises the RSS feed for browsers and feed readers.
 
+### Guards
+
+- The documentation link gate resolves the blog feeds the Starlight build generates through the site configuration instead of a checked-in build artifact, and the upstream URL gate probes two independent hosts and requires a rounded-up half of the inventory before it may defer.
 
 ## [0.7.5] - 2026-12-06
 

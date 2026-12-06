@@ -6,7 +6,7 @@ This directory is the sole development checkout: `/home/kiras/Linux-Defender`. T
 
 | Source | Snapshot included here | Integration status |
 | --- | --- | --- |
-| `Linux-Defender/Linux-Defender` | Public repository; `main` is the single branch and is fully pushed, containing the merged PR #1–#3 brand/revival work | The `v0.7.5` release is the latest published release, with signed DEB/RPM/AppImage assets, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS`; `v0.7.4` and earlier tags remain available. The Astro website deploys from the single `deploy-website.yml` workflow on `main`. |
+| `Linux-Defender/Linux-Defender` | Public repository; `main` is the single branch and is fully pushed, containing the merged PR #1–#3 brand/revival work | The `v0.7.6` release is the latest published release, with signed DEB/RPM/AppImage assets, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS`; `v0.7.4` and earlier tags remain available. The Astro website deploys from the single `deploy-website.yml` workflow on `main`. |
 | `linx-systems/clamui` | Its Rust, Tauri, React, packaging, docs, and translations form the app at the repository root. Upstream base `32270d5`. | Selected as the single UI foundation. The product identity was later migrated to Linux Defender; see `REBRAND-AUDIT.md`. |
 | Local `ClamUI-REBORN` | Its only source commit beyond ClamUI upstream, YARA rules commit `f648f9d`, is integrated here as `ec133dc`. | Its redundant checkout has no unique app source after that port. |
 | `dave-theunsub/clamtk` | Base `694833d` is the parent of the retired revival branch. | Source is no longer in-repo; behavior parity is recorded in this directory. |

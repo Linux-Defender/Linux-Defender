@@ -676,7 +676,7 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | #452 contrast and small-screen hero | Adopted selectively: footer meta and nav version chip raised to `text-white/60`. |
 | #454 tray busy state | Adopted: the pure-Rust tray renders animated busy frames during scans and updates, updates its tooltip and menu labels, and reuses the existing translated status strings. |
 | #455 scanner stdin fd/stream retry | Adopted in addition to the existing safe stdin paths: clamd descriptor rejections retry once through stdin using a private scan file and the effective `StreamMaxLength`, and oversized or all-skipped streams are reported instead of treated as clean. |
-| #460 blog with giscus comments | Blog adopted: `starlight-blog` publishes the 0.7.5 release post, an RSS feed, author/tag routes and header navigation. Giscus remains opt-in and off until a project-owned comments repository and the giscus GitHub App are installed; the site does not embed a widget that cannot create discussions. |
+| #460 blog with giscus comments | Blog adopted: `starlight-blog` publishes the 0.7.6 release post, an RSS feed, author/tag routes and header navigation. Giscus remains opt-in and off until a project-owned comments repository and the giscus GitHub App are installed; the site does not embed a widget that cannot create discussions. |
 
 ## Upstream v0.6.2 and the final 16 commits (`6a6841f..ffb1444d`, 2026-12-05 review)
 

@@ -183,6 +183,7 @@ complete cross-check that nothing is forgotten or orphaned.
 - [website/mdx-reference/troubleshooting](../website/mdx-reference/troubleshooting.mdx)
 - [website/src/content/docs/404](../website/src/content/docs/404.md)
 - [website/src/content/docs/blog/2026-12-06-linux-defender-0-7-5](../website/src/content/docs/blog/2026-12-06-linux-defender-0-7-5.md)
+- [website/src/content/docs/blog/2026-12-06-linux-defender-0-7-6](../website/src/content/docs/blog/2026-12-06-linux-defender-0-7-6.md)
 - [website/src/content/docs/docs/contributing/architecture](../website/src/content/docs/docs/contributing/architecture.md)
 - [website/src/content/docs/docs/contributing/code-of-conduct](../website/src/content/docs/docs/contributing/code-of-conduct.md)
 - [website/src/content/docs/docs/contributing/development](../website/src/content/docs/docs/contributing/development.md)
