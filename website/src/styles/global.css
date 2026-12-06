@@ -128,6 +128,11 @@ summary:focus-visible,
     @apply p-4 sm:p-5;
   }
 
+  /* The shared `btn` utility sets display:inline-flex. Tailwind's `hidden`
+     utility has the same specificity, so pair it with `!hidden` wherever a
+     button must disappear at a breakpoint; wrapping it in a `hidden sm:block`
+     span is the other supported pattern. Without this the nav Install button
+     stayed visible on phones and pushed the header past the viewport. */
   .btn-primary {
     @apply btn bg-guard-forest text-white border-guard-forest/0 hover:bg-guard-forest-deep shadow-[0_1px_0_rgba(255,255,255,0.08)_inset];
   }

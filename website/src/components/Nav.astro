@@ -29,56 +29,56 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </a>
     </div>
 
-    <nav aria-label="Primary" class="hidden lg:flex items-center gap-1 whitespace-nowrap text-sm text-white/70">
-      <a href="#features" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Features</a>
-      <a href="#why" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Why one workspace?</a>
-      <a href="#install" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Install</a>
-      <a href="#build-and-test" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Build &amp; test</a>
-      <a href={`${base}/blog/`} class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Blog</a>
-      <a
-        href="https://github.com/Linux-Defender/Linux-Defender"
-        rel="noopener"
-        class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]"
-      >
-        GitHub
-      </a>
+    <nav aria-label="Primary" class="hidden xl:flex items-center gap-0.5 whitespace-nowrap text-sm text-white/70">
+      <a href="#features" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Features</a>
+      <a href="#why" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Why one workspace?</a>
+      <a href="#install" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Install</a>
+      <a href={`${base}/docs/`} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Docs</a>
+      <a href="#build-and-test" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Developers</a>
+      <a href={`${base}/blog/`} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Blog</a>
       <a
         href="https://github.com/Linux-Defender/Linux-Defender/stargazers"
         rel="noopener"
-        class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]"
+        class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]"
       >
         Star
       </a>
-      <a
-        href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose"
-        rel="noopener"
-        class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]"
-      >
-        Report issue
-      </a>
     </nav>
 
-    <div class="flex items-center gap-2">
-      <a
-        href={`${base}/docs/`}
-        class="inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
-      >
-        <span class="sm:hidden">Docs</span>
-        <span class="hidden sm:inline">Documentation</span>
-      </a>
+    <details class="site-menu relative xl:hidden">
+      <summary class="flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-md px-2.5 text-sm text-white/80 hover:bg-white/[0.04] hover:text-white [&::-webkit-details-marker]:hidden">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <span class="sr-only sm:not-sr-only">Menu</span>
+      </summary>
+      <div class="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border hairline bg-guard-slate-ink/95 p-2 text-sm text-white/80 shadow-pop backdrop-blur">
+        <a href="#features" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Features</a>
+        <a href="#why" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Why one workspace?</a>
+        <a href="#install" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Install</a>
+        <a href="#build-and-test" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Developers</a>
+        <a href={`${base}/docs/`} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Documentation</a>
+        <a href={`${base}/blog/`} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Blog</a>
+        <a href="https://github.com/Linux-Defender/Linux-Defender" rel="noopener" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">GitHub repository</a>
+        <a href="https://github.com/Linux-Defender/Linux-Defender/stargazers" rel="noopener" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Star on GitHub</a>
+        <a href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose" rel="noopener" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Report an issue</a>
+      </div>
+    </details>
+
+    <div class="flex shrink-0 items-center gap-1.5">
       <a
         href={`${base}/blog/rss.xml`}
         title="Blog RSS feed"
-        class="hidden sm:inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
+        class="hidden xl:inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
       >
         RSS
       </a>
       <ThemeToggle />
       <a
         href="#install"
-        class="btn-primary hidden sm:inline-flex"
+        class="btn-primary !hidden sm:!inline-flex"
       >
-        Build &amp; test
+        Install
       </a>
     </div>
   </div>
