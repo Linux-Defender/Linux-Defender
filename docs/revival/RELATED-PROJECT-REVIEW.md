@@ -43,7 +43,7 @@ Checked ClamTk's `lib/GUI.pm`, `Shortcuts.pm`, `Prefs.pm`, and feature modules (
 |---|---|---|
 | Configuration: Settings | Preferences pages for behavior, exclusions, scanner, schedule, YARA, VirusTotal, device/on-access scanning | Broad counterpart exists. Legacy preferences import and exact default/edge behavior are not complete. |
 | Configuration: Whitelist | Preferences → Exclusions | Counterpart exists; compare each ClamTk pattern/path rule and prove migration preserves it. |
-| Configuration: Network / HTTP proxy | Preferences → Network | UI exists. VirusTotal and urlscan transports deliberately avoid inherited proxy settings in current implementation; verify whether proxy support is required and implement without weakening TLS checks. |
+| Configuration: Network / HTTP proxy | Preferences → Network | UI exists. VirusTotal and urlscan follow `HTTPS_PROXY`/`ALL_PROXY`/`NO_PROXY` when set and otherwise ask the desktop proxy resolver (GNOME settings or the Flatpak portal); SOCKS-only answers are refused, TLS still uses bundled web roots, and redirects are not followed. This implements upstream ClamUI PR #493's behavior for both online providers. |
 | Configuration: Scheduler | Schedules page and user systemd scheduling | Counterpart exists; not the same cron format or lifecycle. Migrate schedule definitions and validate missed-run/offline behavior on CachyOS. |
 | Updates: Update signatures | Database page and FreshClam status/update controls | Uses host FreshClam/shared database. Per-user `single` database mode is not a parity target because it creates a duplicate definition store; communicate this clearly and migrate only when a concrete supported need exists. |
 | Updates: Update Assistant | Database/audit views and system timer status | Partial. ClamTk-specific update-mode assistant and all service variants are not ported; FreshClam's system service/timer remains owned by the distro. |
@@ -161,6 +161,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
 | `linx-systems/clamui` (reviewed 2026-11-30) | 26 open (issues+PRs) | 2 open PRs (#408, #409) | `9792a045a9b365280937b22ee24a74d212945a42` (pinned in `parity-lock.json`) |
 | `linx-systems/clamui` (v0.6.2 review 2026-12-05) | 21 open issues | 0 open PRs (164 closed issues, 290 closed PRs) | `ffb1444dc51535361ed82a93006824d291f0b7e3` (v0.6.2 tag `7cdcfb8e`, pinned in `parity-lock.json`) |
+| `linx-systems/clamui` (0.7.4 review 2026-12-06) | 20 open issues | 2 open PRs (#493, #489) (61 issues closed since v0.6.1) | `a513852dfcaec4063c188c034a9c8dc5e86a2bcb` (pinned in `parity-lock.json`; #493 reviewed at `3a7571a`) |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
@@ -693,3 +694,16 @@ Reviewed the published [v0.6.2 release](https://github.com/linx-systems/clamui/r
 | Content format count | Upstream ships 16 MDX content pages (66,775 bytes); the published Linux Defender site deliberately keeps 2 built MDX pages plus Markdown product pages, so an MDX syntax error cannot break `astro build`. The 14 rebranded pages are preserved as non-built MDX reference copies in `website/mdx-reference/` (89,139 bytes), with Starlight imports and `Aside` callouts, and `scripts/tests/test_mdx_reference.py` keeps them in sync with the published Markdown. Intentional redundancy: parity of format without fragility in the live site. |
 
 No upstream catalog contains our reworded per-user history strings, so no translated phrases can be reused for them; the documented English fallback remains the correct first-pass state and the entries stay on the human translation-review list.
+
+## ClamUI v0.6.2..master and open PR reviews (2026-12-06)
+
+Reviewed the default branch at `a513852` (no commits beyond #492), all 20 open issues, the 61 issues closed since v0.6.1, and both open pull requests. `parity-lock.json` pins `a513852`; the merged history checks out clean.
+
+| Upstream | Disposition |
+| --- | --- |
+| #478-#485 VirusTotal reports | **Adopted:** #478/#480 by the consent and cancellation split, #479 by neutral `not_found`/`pending` presentation, #481 by applying the saved missing-key action, #482/#483/#485 by the history identity, notification result and engine-total fixes, and #484 by configurable limits plus the persistent daily quota. Rows 249-251 in the audit ledger record the evidence. |
+| PR #493 system proxy (`3a7571a`) | **Adopted and extended:** environment proxy wins, then the GIO/GNOME/Flatpak-portal resolver; SOCKS-only answers fail closed, redirects stay off, TLS uses bundled roots, and the route is resolved before any quota is booked so a lookup failure spends nothing. urlscan shares the same resolver for cross-provider consistency. |
+| PR #489 Swedish catalog (`9add9ff`) | **Deferred:** it adds `sv` with 1,399 upstream messages. Our catalogs contain 1,661 messages, including product-specific and reworded history strings absent upstream; shipping it would require 262 unreviewed translations or English fallbacks in a newly advertised locale. Adding a tenth locale also changes packaging, the language picker, and release checks, so it needs its own reviewed change rather than a catalog merge. |
+| #486 system proxy ignored | Closed upstream by PR #493; covered by the adopted behavior above. |
+| #416 osv-scanner ignores, #401 helper symlink, #277 NixOS/COSMIC, #252 spoofed-domain logs, #245 polkit terminal, #233 network manager, #216 auto shutdown, #208 rootkit engine choice, #207 HIPS, #195 ARM64 AppImage, #170/#169/#143/#142/#136/#122/#92/#57/#11 | Reviewed; these are upstream environment reports or feature requests that either do not apply to this MIT product boundary or remain deliberate design choices. None has a source fix in the reviewed range that is missing here. |
+| #193 bundle ClamAV engine | Not planned: this product intentionally uses the host `clamscan`/`freshclam`/`clamd` boundary and never bundles an engine or signature database. |

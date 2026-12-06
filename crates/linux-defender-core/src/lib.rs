@@ -12,6 +12,7 @@ pub mod host;
 mod host_probe;
 pub mod i18n;
 pub mod logs;
+mod net;
 pub mod network;
 pub mod platform;
 pub mod portmaster;

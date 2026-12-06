@@ -1,17 +1,21 @@
 use crate::credentials::{Account, CredentialStatus, CredentialStore};
 use crate::i18n::translate as tr;
+use crate::net::{desktop_route, environment_proxy_configured, ProxyLookupError, ProxyRoute};
 use crate::{AppResult, Context};
 use reqwest::blocking::Client;
 use reqwest::redirect::Policy;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use url::Url;
 use uuid::Uuid;
 
 pub const URLSCAN_API_URL: &str = "https://urlscan.io/api/v1/scan";
 const URLSCAN_TIMEOUT: Duration = Duration::from_secs(30);
 const URLSCAN_MAX_URL_BYTES: usize = 8192;
+const PROXY_LOOKUP_TIMEOUT: Duration = Duration::from_secs(10);
+const URLSCAN_CONNECTION_FAILED: &str = "Could not connect to urlscan. If your network requires a proxy, set it in the system proxy settings or in HTTPS_PROXY.";
+const URLSCAN_PROXY_UNSUPPORTED: &str = "The system proxy settings only offer a SOCKS proxy, which urlscan lookups cannot use. Configure an HTTP proxy or set HTTPS_PROXY.";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -55,19 +59,39 @@ pub trait HttpTransport: Send + Sync {
 }
 
 struct ReqwestTransport {
-    client: Client,
+    /// HTTPS_PROXY or ALL_PROXY is set; reqwest then routes every request itself.
+    environment_proxy: bool,
 }
 
 impl ReqwestTransport {
-    fn new() -> AppResult<Self> {
-        let client = Client::builder()
-            .timeout(URLSCAN_TIMEOUT)
-            .no_proxy()
+    fn new() -> Self {
+        Self {
+            environment_proxy: environment_proxy_configured(),
+        }
+    }
+
+    // reqwest applies HTTPS_PROXY, ALL_PROXY and NO_PROXY itself. Without them,
+    // follow the desktop proxy (GNOME settings, or the proxy portal inside Flatpak).
+    // TLS still ends at urlscan and only trusts the bundled web roots.
+    fn client_for(&self, url: &str) -> Result<Client, String> {
+        let mut builder = Client::builder()
             .redirect(Policy::none())
-            .user_agent(concat!("LinuxDefender/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("LinuxDefender/", env!("CARGO_PKG_VERSION")));
+        if !self.environment_proxy {
+            match desktop_route(url, PROXY_LOOKUP_TIMEOUT).map_err(|error| match error {
+                ProxyLookupError::Connection | ProxyLookupError::Other => URLSCAN_CONNECTION_FAILED,
+            })? {
+                ProxyRoute::Direct => builder = builder.no_proxy(),
+                ProxyRoute::Http(proxy) => {
+                    builder = builder
+                        .proxy(reqwest::Proxy::all(proxy).map_err(|_| URLSCAN_CONNECTION_FAILED)?);
+                }
+                ProxyRoute::Unsupported => return Err(URLSCAN_PROXY_UNSUPPORTED.to_owned()),
+            }
+        }
+        builder
             .build()
-            .map_err(|_| "Unable to initialize urlscan connection")?;
-        Ok(Self { client })
+            .map_err(|_| "Unable to initialize urlscan connection".to_owned())
     }
 }
 
@@ -78,9 +102,15 @@ impl HttpTransport for ReqwestTransport {
         url: &str,
         visibility: Visibility,
     ) -> Result<HttpResponse, String> {
-        let response = self
-            .client
+        let started = Instant::now();
+        let client = self.client_for(URLSCAN_API_URL)?;
+        let timeout = URLSCAN_TIMEOUT
+            .checked_sub(started.elapsed())
+            .filter(|left| !left.is_zero())
+            .ok_or_else(|| "urlscan request timed out".to_owned())?;
+        let response = client
             .post(URLSCAN_API_URL)
+            .timeout(timeout)
             .header("API-Key", api_key)
             .json(&json!({ "url": url, "visibility": visibility.as_str() }))
             .send()
@@ -88,7 +118,7 @@ impl HttpTransport for ReqwestTransport {
                 if error.is_timeout() {
                     "urlscan request timed out".to_owned()
                 } else {
-                    "Unable to connect to urlscan".to_owned()
+                    URLSCAN_CONNECTION_FAILED.to_owned()
                 }
             })?;
         let status = response.status().as_u16();
@@ -120,7 +150,7 @@ impl UrlscanClient {
         }
         Ok(Self {
             api_key: api_key.to_owned(),
-            transport: Box::new(ReqwestTransport::new()?),
+            transport: Box::new(ReqwestTransport::new()),
         })
     }
 
@@ -302,6 +332,16 @@ fn localize_submit_error(ctx: &Context, error: String) -> String {
             "Private and local network addresses cannot be submitted",
         ),
         "urlscan response is too large" => tr(ctx, "urlscan response is too large"),
+        URLSCAN_CONNECTION_FAILED => tr(
+            ctx,
+            // Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+            "Could not connect to urlscan. If your network requires a proxy, set it in the system proxy settings or in HTTPS_PROXY.",
+        ),
+        URLSCAN_PROXY_UNSUPPORTED => tr(
+            ctx,
+            // Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+            "The system proxy settings only offer a SOCKS proxy, which urlscan lookups cannot use. Configure an HTTP proxy or set HTTPS_PROXY.",
+        ),
         other => other.to_owned(),
     }
 }

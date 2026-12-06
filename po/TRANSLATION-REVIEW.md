@@ -10,15 +10,15 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1653 translated messages. | 103 |
-| es | 1653 translated messages. | 104 |
-| fr | 1653 translated messages. | 104 |
-| hu | 1653 translated messages. | 104 |
-| it | 1653 translated messages. | 104 |
-| nb | 1653 translated messages. | 104 |
-| pt_BR | 1653 translated messages. | 104 |
-| vi | 1653 translated messages. | 111 |
-| zh_CN | 1653 translated messages. | 104 |
+| de | 1661 translated messages. | 102 |
+| es | 1661 translated messages. | 103 |
+| fr | 1661 translated messages. | 103 |
+| hu | 1661 translated messages. | 103 |
+| it | 1661 translated messages. | 103 |
+| nb | 1661 translated messages. | 103 |
+| pt_BR | 1661 translated messages. | 103 |
+| vi | 1661 translated messages. | 110 |
+| zh_CN | 1661 translated messages. | 103 |
 
 ## de
 
@@ -62,7 +62,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 63 more
+- … 62 more
 
 ## es
 
@@ -106,7 +106,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## fr
 
@@ -150,7 +150,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## hu
 
@@ -194,7 +194,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## it
 
@@ -238,7 +238,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## nb
 
@@ -282,7 +282,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## pt_BR
 
@@ -326,7 +326,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## vi
 
@@ -370,7 +370,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
-- … 71 more
+- … 70 more
 
 ## zh_CN
 
@@ -414,7 +414,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
-- … 64 more
+- … 63 more
 
 ## Review procedure
 

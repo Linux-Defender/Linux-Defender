@@ -154,7 +154,7 @@ fn credential_attributes_and_key_format_match_python_keyring_records() {
 }
 
 #[test]
-fn fake_http_hash_lookup_projects_all_engine_buckets_without_uploading() {
+fn fake_http_hash_lookup_counts_only_engines_that_scanned_without_uploading() {
     let fake = Arc::new(FakeHttp::scripted(vec![json_response(200, &report(1, 1))]));
     let client =
         VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
@@ -164,7 +164,8 @@ fn fake_http_hash_lookup_projects_all_engine_buckets_without_uploading() {
 
     assert_eq!(result.status, VTScanStatus::Detected);
     assert_eq!(result.detections, 2);
-    assert_eq!(result.total_engines, 57);
+    // timeout and unknown buckets are not engines that scanned the file
+    assert_eq!(result.total_engines, 52);
     assert_eq!(result.detection_details.len(), 2);
     assert_eq!(
         result.scan_date.as_deref(),

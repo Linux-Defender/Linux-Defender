@@ -8,6 +8,12 @@
 
 - A file that VirusTotal has never seen is no longer uploaded just because a lookup was requested. The scan dialog asks for a second, explicit decision, explains that uploaded files may be shared with premium customers, and sends the reviewed SHA-256 with the request. The core re-hashes the file immediately before the network call and refuses the upload if it changed; folder scans remain lookup-only.
 - Every VirusTotal lookup, folder preview, URL scan and upload is cancellable. A scan registry with deferred cancellations, a bounded 60-second memory and a single finish/cancel winner prevents a cancelled scan from later emitting a completion event or leaving a stuck dialog.
+- VirusTotal history keeps a non-identifying file name and SHA-256, never the directory; completion notifications show the file and the actual verdict, and engine totals count only engines that scanned the file.
+- Request limits are configurable for keys above the free tier, and the daily count now survives restarts in an owner-only, file-locked quota record. A value of `0` disables a local limit; Settings → Request Limits documents both keys.
+
+### Network and privacy
+
+- VirusTotal and urlscan lookups now honor `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`, then the desktop proxy (GNOME settings or the Flatpak proxy portal). SOCKS-only settings are refused with guidance instead of silently connecting directly; redirects remain disabled and TLS still verifies against bundled roots.
 
 ### Database updates
 
@@ -21,11 +27,12 @@
 ### Accessibility and translations
 
 - Modal dialogs return focus to the control that opened them and keep keyboard-visible focus rings.
-- English is the gettext source language and is no longer listed in `LINGUAS`; the build injects it and rejects duplicate or source-language entries. The template and all nine translated catalogs were regenerated to 1,653 messages with the new updater, consent and database strings translated.
+- English is the gettext source language and is no longer listed in `LINGUAS`; the build injects it and rejects duplicate or source-language entries. The template and all nine translated catalogs were regenerated to 1,661 messages with the new updater, consent, database and proxy strings translated.
 
 ### Upstream parity
 
-- Reviewed the upstream ClamUI history from v0.6.1 through master (`c458021`) and adopted the applicable VirusTotal consent/cancel, database diagnostic, FreshClam verification, proxy-redaction and translation-source changes. Remaining upstream changes were either already present in this tree or are recorded with technical reasons in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
+- Reviewed the upstream ClamUI history from v0.6.1 through master (`a513852`) plus open PR #493 (`3a7571a`) and adopted the applicable VirusTotal consent/cancel/history/limits, proxy, database diagnostic, FreshClam verification and translation-source changes; urlscan shares the proxy behavior for provider consistency. Remaining upstream changes were either already present in this tree or are recorded with technical reasons in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
+
 ## [0.7.3] - 2026-12-06
 
 ### Fixes

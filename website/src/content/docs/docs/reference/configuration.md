@@ -17,6 +17,7 @@ Linux Defender uses its own XDG data directory and Flatpak app ID. On first laun
 | Logs | `~/.local/share/linux-defender/logs/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/` |
 | Quarantine database and payloads | `~/.local/share/linux-defender/quarantine.db`, `quarantine/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/` |
 | Debug logs | `~/.local/share/linux-defender/debug/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/debug/` |
+| VirusTotal daily count | `~/.local/share/linux-defender/virustotal-quota.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/virustotal-quota.json` |
 
 `XDG_CONFIG_HOME` and `XDG_DATA_HOME` change native base paths. In Flatpak they apply inside the sandbox. Back up both locations, not only `settings.json`:
 
@@ -46,6 +47,8 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `virustotal_api_key` / `urlscan_api_key` | `null` | Compatibility fields; the system keyring is preferred |
 | `allow_plaintext_api_key_fallback` | `false` | Explicitly permits less-private fallback storage |
 | `virustotal_remember_no_key_action` / `urlscan_remember_no_key_action` | `"none"` | Missing-key behavior for an online inspection: `none` asks, `open_website` opens the provider website, and `prompt` shows a notification only |
+| `virustotal_requests_per_minute` | `4` | Requests sent per minute, 0–10000. `0` turns the local limit off and leaves throttling to VirusTotal; invalid values use 4 |
+| `virustotal_requests_per_day` | `500` | Requests per rolling 24 hours, 0–10000000. The count is stored on disk (see the paths above), so it survives restarts and is shared by every Linux Defender process. `0` turns the local limit off; invalid values use 500 |
 
 VirusTotal and urlscan API keys are not returned to the frontend in settings data. Do not submit private files, hashes, or URLs that you are not authorized to share.
 

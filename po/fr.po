@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 07:28-0500\n"
+"POT-Creation-Date: 2026-12-06 09:19-0500\n"
 "PO-Revision-Date: 2026-06-30 13:00+0200\n"
 "Last-Translator: Robin GUY <contact@robinguy.fr>\n"
 "Language-Team: French\n"
@@ -1095,7 +1095,7 @@ msgstr ""
 "Échec de mise en quarantaine :"
 
 #: crates/linux-defender-core/src/cli.rs:928
-#: crates/linux-defender-core/src/logs.rs:1503
+#: crates/linux-defender-core/src/logs.rs:1531
 msgid "Threats Detected"
 msgstr "Menaces détectées"
 
@@ -1142,7 +1142,7 @@ msgid "No quarantined files."
 msgstr "Aucun fichier dans la quarantaine."
 
 #: crates/linux-defender-core/src/cli.rs:1021
-#: crates/linux-defender-core/src/logs.rs:1186
+#: crates/linux-defender-core/src/logs.rs:1214
 msgid "ID"
 msgstr "ID"
 
@@ -1461,17 +1461,17 @@ msgid "No scan history found."
 msgstr "Aucun historique d'analyse trouvé."
 
 #: crates/linux-defender-core/src/cli.rs:1935
-#: crates/linux-defender-core/src/logs.rs:1196
+#: crates/linux-defender-core/src/logs.rs:1224
 msgid "Type"
 msgstr "Type"
 
 #: crates/linux-defender-core/src/cli.rs:1936
-#: crates/linux-defender-core/src/logs.rs:1201
+#: crates/linux-defender-core/src/logs.rs:1229
 msgid "Status"
 msgstr "État"
 
 #: crates/linux-defender-core/src/cli.rs:1937
-#: crates/linux-defender-core/src/logs.rs:1220
+#: crates/linux-defender-core/src/logs.rs:1248
 msgid "Summary"
 msgstr "Résumé"
 
@@ -1685,78 +1685,78 @@ msgstr ""
 "{binary} n’est pas installé. Installez le paquet ClamAV requis pour votre "
 "distribution."
 
-#: crates/linux-defender-core/src/logs.rs:1179
+#: crates/linux-defender-core/src/logs.rs:1207
 msgid "SCAN LOG"
 msgstr "JOURNAL D'ANALYSE"
 
-#: crates/linux-defender-core/src/logs.rs:1181
+#: crates/linux-defender-core/src/logs.rs:1209
 msgid "UPDATE LOG"
 msgstr "JOURNAL DE MISE À JOUR"
 
-#: crates/linux-defender-core/src/logs.rs:1191
+#: crates/linux-defender-core/src/logs.rs:1219
 msgid "Timestamp"
 msgstr "Horodatage"
 
-#: crates/linux-defender-core/src/logs.rs:1206
+#: crates/linux-defender-core/src/logs.rs:1234
 msgid "Duration"
 msgstr "Durée"
 
-#: crates/linux-defender-core/src/logs.rs:1214
+#: crates/linux-defender-core/src/logs.rs:1242
 msgid "Full Output"
 msgstr "Sortie complète"
 
-#: crates/linux-defender-core/src/logs.rs:1245
+#: crates/linux-defender-core/src/logs.rs:1273
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} seconde"
 msgstr[1] "{count} secondes"
 
-#: crates/linux-defender-core/src/logs.rs:1254
+#: crates/linux-defender-core/src/logs.rs:1282
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1266
+#: crates/linux-defender-core/src/logs.rs:1294
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1490
+#: crates/linux-defender-core/src/logs.rs:1518
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Analyse terminée"
 
-#: crates/linux-defender-core/src/logs.rs:1493
+#: crates/linux-defender-core/src/logs.rs:1521
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "  {count} menace détectée{suffix}"
 msgstr[1] "  {count} menaces détectées{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1508
+#: crates/linux-defender-core/src/logs.rs:1536
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Analyse annulée"
 
-#: crates/linux-defender-core/src/logs.rs:1511
+#: crates/linux-defender-core/src/logs.rs:1539
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Erreur d’analyse"
 
-#: crates/linux-defender-core/src/logs.rs:1522
+#: crates/linux-defender-core/src/logs.rs:1550
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Analyse : {count} fichier"
 msgstr[1] "Analyse : {count} fichiers"
 
-#: crates/linux-defender-core/src/logs.rs:1529
+#: crates/linux-defender-core/src/logs.rs:1557
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} dossier"
 msgstr[1] "{count} dossiers"
 
-#: crates/linux-defender-core/src/logs.rs:1540
+#: crates/linux-defender-core/src/logs.rs:1568
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Menace détectée : {count}"
@@ -2092,7 +2092,10 @@ msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
 "group), or use the ClamAV daemon backend."
-msgstr "ClamAV n'a pas pu lire sa base de virus. Vérifiez que les fichiers de base de données existent et que vous disposez d'un accès en lecture (par exemple via le groupe « clamav »), ou utilisez le backend du démon ClamAV."
+msgstr ""
+"ClamAV n'a pas pu lire sa base de virus. Vérifiez que les fichiers de base "
+"de données existent et que vous disposez d'un accès en lecture (par exemple "
+"via le groupe « clamav »), ou utilisez le backend du démon ClamAV."
 
 #: crates/linux-defender-core/src/scanner.rs:2547
 msgid "No files could be scanned"
@@ -2443,7 +2446,9 @@ msgstr "Impossible de déterminer le PID de freshclam"
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
-msgstr "Le service freshclam a accepté la demande de mise à jour, mais aucune base de données plus récente n'est apparue. Consultez le journal du service."
+msgstr ""
+"Le service freshclam a accepté la demande de mise à jour, mais aucune base "
+"de données plus récente n'est apparue. Consultez le journal du service."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
 #: crates/linux-defender-core/src/updater.rs:1419
@@ -2463,7 +2468,7 @@ msgid "URLhaus Auth-Key deleted"
 msgstr "URLhaus Auth-Key deleted"
 
 #: crates/linux-defender-core/src/urlhaus.rs:113
-#: crates/linux-defender-core/src/urlscan.rs:259
+#: crates/linux-defender-core/src/urlscan.rs:289
 msgid "Keyring is unavailable; the stored key could not be checked"
 msgstr "Keyring is unavailable; the stored key could not be checked"
 
@@ -2471,173 +2476,222 @@ msgstr "Keyring is unavailable; the stored key could not be checked"
 msgid "No URLhaus Auth-Key was configured"
 msgstr "No URLhaus Auth-Key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:241
+#: crates/linux-defender-core/src/urlscan.rs:271
 msgid "urlscan API key saved"
 msgstr "urlscan API key saved"
 
-#: crates/linux-defender-core/src/urlscan.rs:255
+#: crates/linux-defender-core/src/urlscan.rs:285
 msgid "urlscan API key deleted"
 msgstr "urlscan API key deleted"
 
-#: crates/linux-defender-core/src/urlscan.rs:261
+#: crates/linux-defender-core/src/urlscan.rs:291
 msgid "No urlscan API key was configured"
 msgstr "No urlscan API key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:291
+#: crates/linux-defender-core/src/urlscan.rs:321
 msgid "Enter a valid HTTP or HTTPS URL"
 msgstr "Enter a valid HTTP or HTTPS URL"
 
-#: crates/linux-defender-core/src/urlscan.rs:295
+#: crates/linux-defender-core/src/urlscan.rs:325
 msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr "URL must use HTTP or HTTPS and cannot contain login credentials"
 
-#: crates/linux-defender-core/src/urlscan.rs:300
-#: crates/linux-defender-core/src/virustotal.rs:1396
+#: crates/linux-defender-core/src/urlscan.rs:330
+#: crates/linux-defender-core/src/virustotal.rs:1772
 msgid "Private and local network addresses cannot be submitted"
 msgstr "Private and local network addresses cannot be submitted"
 
-#: crates/linux-defender-core/src/urlscan.rs:304
+#: crates/linux-defender-core/src/urlscan.rs:334
 msgid "urlscan response is too large"
 msgstr "urlscan response is too large"
 
-#: crates/linux-defender-core/src/virustotal.rs:1375
+#. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+#: crates/linux-defender-core/src/urlscan.rs:335
+msgid ""
+"Could not connect to urlscan. If your network requires a proxy, set it in "
+"the system proxy settings or in HTTPS_PROXY."
+msgstr ""
+"Impossible de se connecter à urlscan. Si votre réseau nécessite un proxy, "
+"configurez-le dans les paramètres de proxy du système ou dans HTTPS_PROXY."
+
+#. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+#: crates/linux-defender-core/src/urlscan.rs:340
+msgid ""
+"The system proxy settings only offer a SOCKS proxy, which urlscan lookups "
+"cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
+msgstr ""
+"Les paramètres de proxy du système ne proposent qu'un proxy SOCKS, que les "
+"requêtes urlscan ne peuvent pas utiliser. Configurez un proxy HTTP ou "
+"définissez HTTPS_PROXY."
+
+#: crates/linux-defender-core/src/virustotal.rs:1743
 msgid "Scan cancelled"
 msgstr "Scan cancelled"
 
-#: crates/linux-defender-core/src/virustotal.rs:1376
+#: crates/linux-defender-core/src/virustotal.rs:1744
 msgid "API rate limit exceeded"
 msgstr "API rate limit exceeded"
 
-#: crates/linux-defender-core/src/virustotal.rs:1377
+#: crates/linux-defender-core/src/virustotal.rs:1745
+msgid ""
+"Daily VirusTotal request limit reached. Try again later or raise the limit "
+"in Preferences."
+msgstr ""
+"La limite quotidienne de requêtes VirusTotal est atteinte. Réessayez plus "
+"tard ou augmentez la limite dans les préférences."
+
+#: crates/linux-defender-core/src/virustotal.rs:1746
 msgid "Invalid API key"
 msgstr "Invalid API key"
 
-#: crates/linux-defender-core/src/virustotal.rs:1378
+#: crates/linux-defender-core/src/virustotal.rs:1747
 msgid "Request timed out after retries"
 msgstr "Request timed out after retries"
 
-#: crates/linux-defender-core/src/virustotal.rs:1380
-msgid "Network connection failed after retries"
-msgstr "Network connection failed after retries"
+#. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+#: crates/linux-defender-core/src/virustotal.rs:1748
+msgid ""
+"Could not connect to VirusTotal. If your network requires a proxy, set it in "
+"the system proxy settings or in HTTPS_PROXY."
+msgstr ""
+"Impossible de se connecter à VirusTotal. Si votre réseau nécessite un proxy, "
+"configurez-le dans les paramètres de proxy du système ou dans HTTPS_PROXY."
 
-#: crates/linux-defender-core/src/virustotal.rs:1382
+#. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
+#: crates/linux-defender-core/src/virustotal.rs:1753
+msgid ""
+"The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
+"cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
+msgstr ""
+"Les paramètres de proxy du système ne proposent qu'un proxy SOCKS, que les "
+"requêtes VirusTotal ne peuvent pas utiliser. Configurez un proxy HTTP ou "
+"définissez HTTPS_PROXY."
+
+#: crates/linux-defender-core/src/virustotal.rs:1758
 msgid "Request failed"
 msgstr "Request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1383
+#: crates/linux-defender-core/src/virustotal.rs:1759
 msgid "API request failed"
 msgstr "API request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1384
+#: crates/linux-defender-core/src/virustotal.rs:1760
 msgid "Invalid JSON response from API"
 msgstr "Invalid JSON response from API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1385
+#: crates/linux-defender-core/src/virustotal.rs:1761
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1386
+#: crates/linux-defender-core/src/virustotal.rs:1762
 msgid "Analysis still in progress"
 msgstr "Analysis still in progress"
 
-#: crates/linux-defender-core/src/virustotal.rs:1388
+#: crates/linux-defender-core/src/virustotal.rs:1764
 msgid "Malformed response: missing analysis stats"
 msgstr "Malformed response: missing analysis stats"
 
-#: crates/linux-defender-core/src/virustotal.rs:1390
+#: crates/linux-defender-core/src/virustotal.rs:1766
 msgid "API key not configured"
 msgstr "API key not configured"
 
-#: crates/linux-defender-core/src/virustotal.rs:1391
+#: crates/linux-defender-core/src/virustotal.rs:1767
 msgid "Invalid URL"
 msgstr "Invalid URL"
 
-#: crates/linux-defender-core/src/virustotal.rs:1392
+#: crates/linux-defender-core/src/virustotal.rs:1768
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1400
+#: crates/linux-defender-core/src/virustotal.rs:1776
 msgid "API key lacks required permissions"
 msgstr "API key lacks required permissions"
 
-#: crates/linux-defender-core/src/virustotal.rs:1413
+#: crates/linux-defender-core/src/virustotal.rs:1789
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr "Fichier trop gros ({size} Mo). La taille maximum est de {max} Mo"
 
-#: crates/linux-defender-core/src/virustotal.rs:1417
+#: crates/linux-defender-core/src/virustotal.rs:1793
 msgid "Invalid file path"
 msgstr "Chemin de fichier non valide"
 
-#: crates/linux-defender-core/src/virustotal.rs:1419
+#: crates/linux-defender-core/src/virustotal.rs:1795
 msgid "Path is not a regular file"
 msgstr "Le chemin n’est pas un fichier ordinaire"
 
-#: crates/linux-defender-core/src/virustotal.rs:1421
+#: crates/linux-defender-core/src/virustotal.rs:1797
 msgid "File changed while hashing"
 msgstr "Le fichier a été modifié lors du calcul du hachage"
 
-#: crates/linux-defender-core/src/virustotal.rs:1423
+#: crates/linux-defender-core/src/virustotal.rs:1799
 msgid "File changed before upload"
 msgstr "Le fichier a été modifié avant le téléversement"
 
-#: crates/linux-defender-core/src/virustotal.rs:1425
+#: crates/linux-defender-core/src/virustotal.rs:1801
 msgid "File changed during upload"
 msgstr "Le fichier a été modifié pendant le téléversement"
 
-#: crates/linux-defender-core/src/virustotal.rs:1434
+#: crates/linux-defender-core/src/virustotal.rs:1810
+#: desktop/src-tauri/src/notifications.rs:173
 msgid "VirusTotal: Clean scan"
 msgstr "VirusTotal : analyse sans menace détectée"
 
-#: crates/linux-defender-core/src/virustotal.rs:1437
+#: crates/linux-defender-core/src/virustotal.rs:1813
+#: desktop/src-tauri/src/notifications.rs:175
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr "VirusTotal : {detections}/{total} moteurs ont détecté des menaces"
 
-#: crates/linux-defender-core/src/virustotal.rs:1444
+#: crates/linux-defender-core/src/virustotal.rs:1820
+#: desktop/src-tauri/src/notifications.rs:179
 msgid "VirusTotal: Threats detected"
 msgstr "VirusTotal : menaces détectées"
 
-#: crates/linux-defender-core/src/virustotal.rs:1445
+#: crates/linux-defender-core/src/virustotal.rs:1821
+#: desktop/src-tauri/src/notifications.rs:181
 msgid "VirusTotal: Rate limit exceeded"
 msgstr "VirusTotal : limite de débit dépassée"
 
-#: crates/linux-defender-core/src/virustotal.rs:1446
+#: crates/linux-defender-core/src/virustotal.rs:1822
+#: desktop/src-tauri/src/notifications.rs:180
 msgid "VirusTotal: Analysis pending"
 msgstr "VirusTotal : analyse en attente"
 
-#: crates/linux-defender-core/src/virustotal.rs:1449
+#: crates/linux-defender-core/src/virustotal.rs:1825
 msgid "VirusTotal: File not previously analyzed"
 msgstr "VirusTotal : fichier non analysé auparavant"
 
-#: crates/linux-defender-core/src/virustotal.rs:1451
+#: crates/linux-defender-core/src/virustotal.rs:1827
+#: desktop/src-tauri/src/notifications.rs:182
 msgid "VirusTotal: File too large for upload"
 msgstr "VirusTotal : fichier trop volumineux pour le téléversement"
 
-#: crates/linux-defender-core/src/virustotal.rs:1452
+#: crates/linux-defender-core/src/virustotal.rs:1828
+#: desktop/src-tauri/src/notifications.rs:183
 msgid "VirusTotal: Scan error"
 msgstr "VirusTotal : erreur d’analyse"
 
-#: crates/linux-defender-core/src/virustotal.rs:1457
+#: crates/linux-defender-core/src/virustotal.rs:1833
 msgid "Detections: {detections}/{total}"
 msgstr "Détections : {detections}/{total}"
 
-#: crates/linux-defender-core/src/virustotal.rs:1471
+#: crates/linux-defender-core/src/virustotal.rs:1847
 msgid "Error: {error}"
 msgstr "Erreur : {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1997
+#: crates/linux-defender-core/src/virustotal.rs:2391
 msgid "API key saved"
 msgstr "Clef API enregistrée"
 
-#: crates/linux-defender-core/src/virustotal.rs:2010
+#: crates/linux-defender-core/src/virustotal.rs:2404
 msgid "API key deleted"
 msgstr "Clé API supprimée"
 
-#: crates/linux-defender-core/src/virustotal.rs:2012
+#: crates/linux-defender-core/src/virustotal.rs:2406
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:2014
+#: crates/linux-defender-core/src/virustotal.rs:2408
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -2680,15 +2734,11 @@ msgstr "Mise à jour de la base de données annulée"
 msgid "Database Update Failed"
 msgstr "Échec de la mise à jour de la base de données"
 
-#: desktop/src-tauri/src/notifications.rs:170
-msgid "VirusTotal Analysis Complete"
-msgstr "Analyse VirusTotal terminée"
-
-#: desktop/src-tauri/src/notifications.rs:177
+#: desktop/src-tauri/src/notifications.rs:209
 msgid "Scanning Device"
 msgstr "Analyse de l’appareil en cours"
 
-#: desktop/src-tauri/src/notifications.rs:184
+#: desktop/src-tauri/src/notifications.rs:216
 msgid "Device Scan Complete"
 msgstr "Analyse de l’appareil terminée"
 
@@ -2746,7 +2796,7 @@ msgstr "Analyse"
 msgid "Database"
 msgstr "Base virale"
 
-#: desktop/src/App.tsx:125 desktop/src/pages/Logs.tsx:357
+#: desktop/src/App.tsx:125 desktop/src/pages/Logs.tsx:365
 msgid "Logs"
 msgstr "Journaux"
 
@@ -2954,13 +3004,13 @@ msgstr "Se souvenir de mon choix"
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:430 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:441
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:584
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Annuler"
@@ -3282,7 +3332,7 @@ msgstr "Only HTTPS addresses without credentials may be opened externally"
 msgid "Choose a file or folder first"
 msgstr "Choisissez d’abord un fichier ou un dossier"
 
-#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:111
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:119
 #: desktop/src/pages/Overview.tsx:30 desktop/src/pages/Results.tsx:77
 #: desktop/src/pages/Statistics.tsx:31
 msgid "Clean"
@@ -3300,12 +3350,12 @@ msgstr "Annulé"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:55
 #: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
-#: desktop/src/pages/Logs.tsx:105 desktop/src/pages/Logs.tsx:120
+#: desktop/src/pages/Logs.tsx:113 desktop/src/pages/Logs.tsx:128
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:582
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
@@ -3355,7 +3405,7 @@ msgstr "Avertissement"
 msgid "Fail"
 msgstr "Échec"
 
-#: desktop/src/pages/Audit.tsx:54 desktop/src/pages/Logs.tsx:119
+#: desktop/src/pages/Audit.tsx:54 desktop/src/pages/Logs.tsx:127
 msgid "Skipped"
 msgstr "Ignoré"
 
@@ -3611,9 +3661,9 @@ msgid "Could not copy command: {error}"
 msgstr "Impossible de copier la commande : {error}"
 
 #: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
-#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:431
+#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:439
 #: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Copy"
 msgstr "Copier"
 
@@ -3710,7 +3760,7 @@ msgstr ""
 "socket permissions and run: clamdscan --config-file=/etc/clamd.d/scan.conf --"
 "ping 3"
 
-#: desktop/src/pages/Components.tsx:147 desktop/src/pages/Logs.tsx:99
+#: desktop/src/pages/Components.tsx:147 desktop/src/pages/Logs.tsx:107
 msgid "Running"
 msgstr "En cours d’exécution"
 
@@ -3719,11 +3769,11 @@ msgstr "En cours d’exécution"
 msgid "Installed"
 msgstr "Installé"
 
-#: desktop/src/pages/Components.tsx:148 desktop/src/pages/Logs.tsx:101
+#: desktop/src/pages/Components.tsx:148 desktop/src/pages/Logs.tsx:109
 msgid "Stopped"
 msgstr "Arrêté"
 
-#: desktop/src/pages/Components.tsx:149 desktop/src/pages/Logs.tsx:103
+#: desktop/src/pages/Components.tsx:149 desktop/src/pages/Logs.tsx:111
 #: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Not installed"
 msgstr "Non installé"
@@ -4442,7 +4492,7 @@ msgstr ""
 "personnel sans l’enregistrer comme cible explicite."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1064
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "Skip on Battery"
 msgstr "Ne pas lancer sur batterie"
 
@@ -4602,7 +4652,9 @@ msgstr "jusqu’à"
 
 #: desktop/src/pages/Database.tsx:110
 msgid "The freshclam service replaced a database file, confirming the update."
-msgstr "Le service freshclam a remplacé un fichier de base de données, confirmant la mise à jour."
+msgstr ""
+"Le service freshclam a remplacé un fichier de base de données, confirmant la "
+"mise à jour."
 
 #: desktop/src/pages/Database.tsx:111
 msgid ""
@@ -4818,103 +4870,103 @@ msgstr ""
 "jusqu’à ce que le remplacement réussisse ; elles sont restaurées si la mise "
 "en service échoue."
 
-#: desktop/src/pages/Logs.tsx:77
+#: desktop/src/pages/Logs.tsx:83
 msgid "{seconds} second"
 msgid_plural "{seconds} seconds"
 msgstr[0] "{seconds} seconde"
 msgstr[1] "{seconds} secondes"
 
-#: desktop/src/pages/Logs.tsx:84
+#: desktop/src/pages/Logs.tsx:90
 msgid "VIRUSTOTAL LOG"
 msgstr "VIRUSTOTAL LOG"
 
-#: desktop/src/pages/Logs.tsx:90 desktop/src/pages/Profiles.tsx:106
+#: desktop/src/pages/Logs.tsx:96 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Quarantine.tsx:390
 msgid "Path"
 msgstr "Chemin"
 
-#: desktop/src/pages/Logs.tsx:112 desktop/src/pages/Results.tsx:78
+#: desktop/src/pages/Logs.tsx:120 desktop/src/pages/Results.tsx:78
 msgid "Detected"
 msgstr "Détecté"
 
-#: desktop/src/pages/Logs.tsx:113 desktop/src/pages/Results.tsx:80
+#: desktop/src/pages/Logs.tsx:121 desktop/src/pages/Results.tsx:80
 msgid "Pending"
 msgstr "En attente"
 
-#: desktop/src/pages/Logs.tsx:114 desktop/src/pages/Results.tsx:81
+#: desktop/src/pages/Logs.tsx:122 desktop/src/pages/Results.tsx:81
 msgid "Rate limited"
 msgstr "Limite de requêtes atteinte"
 
-#: desktop/src/pages/Logs.tsx:115 desktop/src/pages/Results.tsx:82
+#: desktop/src/pages/Logs.tsx:123 desktop/src/pages/Results.tsx:82
 msgid "Not found"
 msgstr "Introuvable"
 
-#: desktop/src/pages/Logs.tsx:116 desktop/src/pages/Results.tsx:83
+#: desktop/src/pages/Logs.tsx:124 desktop/src/pages/Results.tsx:83
 msgid "File too large"
 msgstr "Fichier trop volumineux"
 
-#: desktop/src/pages/Logs.tsx:117
+#: desktop/src/pages/Logs.tsx:125
 msgid "Success"
 msgstr "Succès"
 
-#: desktop/src/pages/Logs.tsx:118
+#: desktop/src/pages/Logs.tsx:126
 msgid "Up to date"
 msgstr "À jour"
 
-#: desktop/src/pages/Logs.tsx:162
+#: desktop/src/pages/Logs.tsx:170
 msgid "Failed to load historical logs: {error}"
 msgstr "Échec du chargement de l’historique des journaux : {error}"
 
-#: desktop/src/pages/Logs.tsx:177
+#: desktop/src/pages/Logs.tsx:185
 msgid "Log updates are unavailable: {error}"
 msgstr "L’actualisation des journaux est indisponible : {error}"
 
-#: desktop/src/pages/Logs.tsx:190 desktop/src/pages/Logs.tsx:206
+#: desktop/src/pages/Logs.tsx:198 desktop/src/pages/Logs.tsx:214
 msgid "Unable to determine ClamAV daemon status."
 msgstr "Impossible de déterminer l’état du démon ClamAV."
 
-#: desktop/src/pages/Logs.tsx:199
+#: desktop/src/pages/Logs.tsx:207
 msgid "ClamAV daemon is not running."
 msgstr "Le démon ClamAV n’est pas en cours d’exécution."
 
-#: desktop/src/pages/Logs.tsx:202
+#: desktop/src/pages/Logs.tsx:210
 msgid "ClamAV daemon is not installed."
 msgstr "Le démon ClamAV n’est pas installé."
 
-#: desktop/src/pages/Logs.tsx:233
+#: desktop/src/pages/Logs.tsx:241
 msgid "Unable to load daemon logs."
 msgstr "Impossible de charger les journaux du démon."
 
-#: desktop/src/pages/Logs.tsx:271
+#: desktop/src/pages/Logs.tsx:279
 msgid "Linux Defender received an incomplete log entry."
 msgstr "Linux Defender received an incomplete log entry."
 
-#: desktop/src/pages/Logs.tsx:274
+#: desktop/src/pages/Logs.tsx:282
 msgid "Failed to load log details: {error}"
 msgstr "Échec du chargement des détails du journal : {error}"
 
-#: desktop/src/pages/Logs.tsx:282 desktop/src/pages/Logs.tsx:292
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:290 desktop/src/pages/Logs.tsx:300
+#: desktop/src/pages/Logs.tsx:427
 msgid "Text"
 msgstr "Texte"
 
-#: desktop/src/pages/Logs.tsx:283 desktop/src/pages/Logs.tsx:293
+#: desktop/src/pages/Logs.tsx:291 desktop/src/pages/Logs.tsx:301
 msgid "Exported selected log."
 msgstr "Le journal sélectionné a été exporté."
 
-#: desktop/src/pages/Logs.tsx:283
+#: desktop/src/pages/Logs.tsx:291
 msgid "Exported all logs."
 msgstr "Tous les journaux ont été exportés."
 
-#: desktop/src/pages/Logs.tsx:285
+#: desktop/src/pages/Logs.tsx:293
 msgid "Failed to export logs"
 msgstr "Échec de l’exportation des journaux"
 
-#: desktop/src/pages/Logs.tsx:295
+#: desktop/src/pages/Logs.tsx:303
 msgid "Failed to export log"
 msgstr "Échec de l’exportation du journal"
 
-#: desktop/src/pages/Logs.tsx:303
+#: desktop/src/pages/Logs.tsx:311
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
@@ -4922,23 +4974,23 @@ msgstr ""
 "Les détails du journal sont trop volumineux pour le presse-papiers. "
 "Choisissez plutôt une destination d’exportation."
 
-#: desktop/src/pages/Logs.tsx:309
+#: desktop/src/pages/Logs.tsx:317
 msgid "Log details copied to clipboard"
 msgstr "Détails du journal copiés dans le presse-papiers"
 
-#: desktop/src/pages/Logs.tsx:311
+#: desktop/src/pages/Logs.tsx:319
 msgid "Failed to copy log details"
 msgstr "Échec de la copie des détails du journal"
 
-#: desktop/src/pages/Logs.tsx:323
+#: desktop/src/pages/Logs.tsx:331
 msgid "Daemon logs copied to clipboard"
 msgstr "Journaux du démon copiés dans le presse-papiers"
 
-#: desktop/src/pages/Logs.tsx:325
+#: desktop/src/pages/Logs.tsx:333
 msgid "Failed to copy daemon logs"
 msgstr "Échec de la copie des journaux du démon"
 
-#: desktop/src/pages/Logs.tsx:336
+#: desktop/src/pages/Logs.tsx:344
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] ""
@@ -4947,67 +4999,67 @@ msgstr[1] ""
 "L’historique des journaux a été effacé, avec {count} échecs lors du "
 "nettoyage."
 
-#: desktop/src/pages/Logs.tsx:342
+#: desktop/src/pages/Logs.tsx:350
 msgid "Historical logs cleared."
 msgstr "Historique des journaux effacé."
 
-#: desktop/src/pages/Logs.tsx:345
+#: desktop/src/pages/Logs.tsx:353
 msgid "Failed to clear logs: {error}"
 msgstr "Échec de l’effacement des journaux : {error}"
 
-#: desktop/src/pages/Logs.tsx:350
+#: desktop/src/pages/Logs.tsx:358
 msgid "Select a log entry to view details."
 msgstr "Sélectionnez une entrée de journal pour en afficher les détails."
 
-#: desktop/src/pages/Logs.tsx:351
+#: desktop/src/pages/Logs.tsx:359
 msgid "Error loading daemon logs"
 msgstr "Erreur lors du chargement des journaux du démon"
 
-#: desktop/src/pages/Logs.tsx:357
+#: desktop/src/pages/Logs.tsx:365
 msgid "Review previous scan and update operations."
 msgstr "Consultez les opérations d’analyse et de mise à jour précédentes."
 
-#: desktop/src/pages/Logs.tsx:361
+#: desktop/src/pages/Logs.tsx:369
 msgid "Log source"
 msgstr "Source des journaux"
 
-#: desktop/src/pages/Logs.tsx:377 desktop/src/pages/Logs.tsx:383
+#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:391
 msgid "Historical Logs"
 msgstr "Historique des journaux"
 
-#: desktop/src/pages/Logs.tsx:378 desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:424
 msgid "ClamAV Daemon"
 msgstr "Démon ClamAV"
 
-#: desktop/src/pages/Logs.tsx:383
+#: desktop/src/pages/Logs.tsx:391
 msgid "Previous scan and update operations"
 msgstr "Opérations d’analyse et de mise à jour précédentes"
 
-#: desktop/src/pages/Logs.tsx:384 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:577
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:408
+#: desktop/src/pages/Logs.tsx:393 desktop/src/pages/Logs.tsx:416
 msgid "Export CSV"
 msgstr "Exporter en CSV"
 
-#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:409
+#: desktop/src/pages/Logs.tsx:394 desktop/src/pages/Logs.tsx:417
 #: desktop/src/pages/Results.tsx:269
 msgid "Export JSON"
 msgstr "Exporter en JSON"
 
-#: desktop/src/pages/Logs.tsx:387 desktop/src/pages/Logs.tsx:430
+#: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Logs.tsx:438
 #: desktop/src/pages/Scan.tsx:810
 msgid "Clear All"
 msgstr "Tout effacer"
 
-#: desktop/src/pages/Logs.tsx:389
+#: desktop/src/pages/Logs.tsx:397
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
@@ -5017,83 +5069,83 @@ msgstr ""
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 
-#: desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:399
 msgid "Loading logs…"
 msgstr "Chargement des journaux…"
 
-#: desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:399
 msgid "No historical logs yet."
 msgstr "Aucun journal dans l’historique pour le moment."
 
-#: desktop/src/pages/Logs.tsx:398
+#: desktop/src/pages/Logs.tsx:406
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} journal affiché sur {total} chargé"
 msgstr[1] "{shown} journaux affichés sur {total} chargés"
 
-#: desktop/src/pages/Logs.tsx:399 desktop/src/pages/Network.tsx:430
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:430
 msgid "Load More"
 msgstr "Charger la suite"
 
-#: desktop/src/pages/Logs.tsx:399
+#: desktop/src/pages/Logs.tsx:407
 msgid "Show All ({count})"
 msgstr "Tout afficher ({count})"
 
-#: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:410
+#: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:418
 msgid "Log Details"
 msgstr "Détails du journal"
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:427
 msgid "Export Text"
 msgstr "Exporter au format texte"
 
-#: desktop/src/pages/Logs.tsx:410 desktop/src/pages/Logs.tsx:420
+#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Logs.tsx:428
 #: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:818
 msgid "Fullscreen"
 msgstr "Plein écran"
 
-#: desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:424
 msgid "Live host daemon log output."
 msgstr "Affichage en direct des journaux du démon de l’hôte."
 
-#: desktop/src/pages/Logs.tsx:417
+#: desktop/src/pages/Logs.tsx:425
 msgid "Stop Live Updates"
 msgstr "Arrêter l’actualisation en direct"
 
-#: desktop/src/pages/Logs.tsx:417
+#: desktop/src/pages/Logs.tsx:425
 msgid "Start Live Updates"
 msgstr "Démarrer l’actualisation en direct"
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:427
 msgid "Exported daemon logs."
 msgstr "Les journaux du démon ont été exportés."
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:427
 msgid "Failed to export daemon logs"
 msgstr "Échec de l’exportation des journaux du démon"
 
-#: desktop/src/pages/Logs.tsx:420
+#: desktop/src/pages/Logs.tsx:428
 msgid "Daemon Logs"
 msgstr "Journaux du démon"
 
-#: desktop/src/pages/Logs.tsx:423
+#: desktop/src/pages/Logs.tsx:431
 msgid "Checking daemon status…"
 msgstr "Vérification de l’état du démon…"
 
-#: desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:432
 msgid "Live refresh is active every 3 seconds."
 msgstr ""
 "L’actualisation en direct est active et s’effectue toutes les 3 secondes."
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:433
 msgid "Daemon logs will appear here after a successful read."
 msgstr "Les journaux du démon s’afficheront ici après une lecture réussie."
 
-#: desktop/src/pages/Logs.tsx:430
+#: desktop/src/pages/Logs.tsx:438
 msgid "Clear All Logs?"
 msgstr "Effacer tous les journaux ?"
 
-#: desktop/src/pages/Logs.tsx:430
+#: desktop/src/pages/Logs.tsx:438
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -5186,8 +5238,8 @@ msgstr "Actualisation…"
 
 #: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:569
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Loading…"
 msgstr "Chargement…"
 
@@ -5398,7 +5450,7 @@ msgid "Scanner engine"
 msgstr "Moteur d'analyse"
 
 #: desktop/src/pages/Overview.tsx:252
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fichier"
@@ -5435,8 +5487,8 @@ msgid "See detailed scan history"
 msgstr "Consulter l’historique détaillé des analyses"
 
 #: desktop/src/pages/Preferences.tsx:21
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Behavior"
 msgstr "Comportement"
 
@@ -5651,8 +5703,8 @@ msgstr "Dupliquer"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:393 desktop/src/pages/Quarantine.tsx:408
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -6330,8 +6382,8 @@ msgstr "Analyse en cours…"
 msgid "Scan with VirusTotal"
 msgstr "Analyser avec VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "API Key"
 msgstr "Clé d’API"
 
@@ -6649,8 +6701,8 @@ msgid "Quit completely"
 msgstr "Quit completely"
 
 #: desktop/src/pages/SettingsPreferences.tsx:147
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Always ask"
 msgstr "Toujours demander"
 
@@ -6947,89 +6999,89 @@ msgstr "Directory"
 msgid "Remove {pattern}"
 msgstr "Supprimer {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "General"
 msgstr "Général"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Automatically scan storage devices when they are connected."
 msgstr ""
 "Analyser automatiquement les périphériques de stockage lors de leur "
 "connexion."
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Enable Device Auto-Scan"
 msgstr "Activer l’analyse automatique des périphériques"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Device Types"
 msgstr "Types de périphériques"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Sélectionnez les types de périphériques montés pouvant être analysés."
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Options"
 msgstr "Options"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Max Device Size (GB)"
 msgstr "Taille maximale des périphériques (Go)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 signifie qu’il n’y a pas de limite de taille ; les périphériques de plus "
 "de 10 000 Go ne sont pas acceptés."
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Scan Delay (seconds)"
 msgstr "Délai avant analyse (secondes)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Attendre après le montage avant de lancer l’analyse (0 à 60 secondes)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "Auto-Quarantine Threats"
 msgstr "Mettre automatiquement les menaces en quarantaine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "Notifications"
 msgstr "Notifications"
 
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "Show desktop notifications for device scan events."
 msgstr ""
 "Afficher des notifications de bureau pour les événements liés à l’analyse "
 "des périphériques."
 
-#: desktop/src/pages/SettingsPreferences.tsx:438
+#: desktop/src/pages/SettingsPreferences.tsx:442
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr ""
 "Les notifications de bureau sont désactivées globalement dans la section "
 "« Comportement »."
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:455
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 "Les clés API de VirusTotal doivent comporter exactement 64 caractères "
 "hexadécimaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:454
-#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:458
+#: desktop/src/pages/SettingsPreferences.tsx:486
 msgid "Unable to save the API key"
 msgstr "Impossible d’enregistrer la clé API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:460
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:464
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Unable to delete the API key"
 msgstr "Impossible de supprimer la clé API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7038,71 +7090,71 @@ msgstr ""
 "ou via la solution de repli pour la compatibilité, si celle-ci est "
 "explicitement activée ; elles ne sont jamais renvoyées à l’interface."
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Configurée ({masked}) via {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "masquée"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Keyring is locked"
 msgstr "Le trousseau de clés est verrouillé"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Keyring unavailable"
 msgstr "Trousseau de clés indisponible"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Non configurée"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Exactement 64 caractères hexadécimaux."
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Save Key"
 msgstr "Enregistrer la clé"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "Get a free API key"
 msgstr "Obtenir une clé API gratuite"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Delete Key"
 msgstr "Supprimer la clé"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "When API key is missing"
 msgstr "En l’absence de clé API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "Open VirusTotal website"
 msgstr "Ouvrir le site web de VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Show notification only"
 msgstr "Afficher uniquement une notification"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "Automatic hash check"
 msgstr "Vérification automatique du hachage"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7111,12 +7163,37 @@ msgstr ""
 "fichiers ne sont pas téléversés. Nécessite une clé configurée ; limite de 20 "
 "fichiers par analyse."
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+msgid "Request Limits"
+msgstr "Limites de requêtes"
+
+#: desktop/src/pages/SettingsPreferences.tsx:468
+msgid ""
+"The defaults match the free tier. Raise them if your API key allows more "
+"requests; 0 turns a limit off and leaves throttling to VirusTotal."
+msgstr ""
+"Les valeurs par défaut correspondent au forfait gratuit. Augmentez-les si "
+"votre clé API autorise plus de requêtes ; 0 désactive une limite et laisse "
+"la limitation à VirusTotal."
+
+#: desktop/src/pages/SettingsPreferences.tsx:468
+msgid "Requests per Minute"
+msgstr "Requêtes par minute"
+
+#: desktop/src/pages/SettingsPreferences.tsx:468
+msgid "Requests per Day"
+msgstr "Requêtes par jour"
+
+#: desktop/src/pages/SettingsPreferences.tsx:468
+msgid "Counted across restarts."
+msgstr "Comptabilisé entre les redémarrages."
+
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Information"
 msgstr "Informations"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7124,16 +7201,16 @@ msgstr ""
 "Offre gratuite : 4 requêtes par minute, 500 par jour. Les fichiers d’une "
 "taille maximale de 650 Mo peuvent être analysés."
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "Delete VirusTotal API key"
 msgstr "Supprimer la clé API de VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7141,29 +7218,29 @@ msgstr ""
 "Cette action supprime la clé du stockage sécurisé. Vous devrez la saisir à "
 "nouveau pour effectuer des analyses avec VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:482
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Open urlscan.io website"
 msgstr "Ouvrir le site web urlscan.io"
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7171,7 +7248,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7181,11 +7258,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7193,189 +7270,189 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:505
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Unable to read debug logs: {error}"
 msgstr "Impossible de lire les journaux de débogage : {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:513
+#: desktop/src/pages/SettingsPreferences.tsx:518
 msgid "Unable to read system information: {error}"
 msgstr "Impossible de lire les informations système : {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:520
+#: desktop/src/pages/SettingsPreferences.tsx:525
 msgid "ZIP archives"
 msgstr "Archives ZIP"
 
-#: desktop/src/pages/SettingsPreferences.tsx:521
+#: desktop/src/pages/SettingsPreferences.tsx:526
 msgid "All files"
 msgstr "Tous les fichiers"
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:528
 msgid "Logs exported successfully"
 msgstr "Journaux exportés avec succès"
 
-#: desktop/src/pages/SettingsPreferences.tsx:525
+#: desktop/src/pages/SettingsPreferences.tsx:530
 msgid "Unable to export logs: {error}"
 msgstr "Impossible d’exporter les journaux : {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:537
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} fichier journal effacé"
 msgstr[1] "{count} fichiers journaux effacés"
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid "Unable to clear logs: {error}"
 msgstr "Impossible d’effacer les journaux : {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:547
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:554
 msgid "Installation Type: {value}"
 msgstr "Type d’installation : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:550
+#: desktop/src/pages/SettingsPreferences.tsx:555
 msgid "Distribution: {value}"
 msgstr "Distribution : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:551
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Desktop Environment: {value}"
 msgstr "Environnement de bureau : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:557
 msgid "Rust Runtime: {value}"
 msgstr "Environnement d’exécution Rust : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid "Tauri Runtime: {value}"
 msgstr "Environnement d’exécution Tauri : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:554
+#: desktop/src/pages/SettingsPreferences.tsx:559
 msgid "Platform: {value}"
 msgstr "Plateforme : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:560
 msgid "Architecture: {value}"
 msgstr "Architecture : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:561
 msgid "Version: {value}"
 msgstr "Version : {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "System information copied to clipboard"
 msgstr "Informations système copiées dans le presse-papiers"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Unable to copy system information: {error}"
 msgstr "Impossible de copier les informations système : {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Logging Settings"
 msgstr "Paramètres de journalisation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 "Les niveaux plus élevés produisent des journaux plus détaillés et "
 "s’appliquent immédiatement."
 
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:573
 msgid "Log Level"
 msgstr "Niveau de journalisation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:574
 msgid "Log File Location"
 msgstr "Emplacement du fichier journal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:576
 msgid "Log Management"
 msgstr "Gestion des journaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:576
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Exporter une archive ZIP pour l’assistance ou effacer définitivement les "
 "journaux de l’application."
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Current Log Size"
 msgstr "Taille actuelle des journaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:573
+#: desktop/src/pages/SettingsPreferences.tsx:578
 msgid "Export Logs"
 msgstr "Exporter les journaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:573
+#: desktop/src/pages/SettingsPreferences.tsx:578
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr ""
 "Enregistrer tous les journaux de débogage expurgés des données sensibles "
 "dans une archive ZIP."
 
-#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Clear Logs"
 msgstr "Effacer les journaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "This permanently deletes all debug log files."
 msgstr ""
 "Cette action supprime définitivement tous les fichiers journaux de débogage."
 
-#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Clear"
 msgstr "Effacer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:576
+#: desktop/src/pages/SettingsPreferences.tsx:581
 msgid "System Information"
 msgstr "Informations système"
 
-#: desktop/src/pages/SettingsPreferences.tsx:576
+#: desktop/src/pages/SettingsPreferences.tsx:581
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Utiles pour le dépannage et les rapports de bogues."
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Installation Type"
 msgstr "Type d’installation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Distribution"
 msgstr "Distribution"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Desktop Environment"
 msgstr "Environnement de bureau"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Rust Runtime"
 msgstr "Environnement d’exécution Rust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Tauri Runtime"
 msgstr "Environnement d’exécution Tauri"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Platform"
 msgstr "Plateforme"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Copy System Info"
 msgstr "Copier les informations système"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Copy all system information to the clipboard."
 msgstr "Copier toutes les informations système dans le presse-papiers."
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Loading system information…"
 msgstr "Chargement des informations système…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Clear logs"
 msgstr "Effacer les journaux"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7389,7 +7466,7 @@ msgstr[1] ""
 "Cette action supprime définitivement {count} fichiers journaux, pour une "
 "taille totale de {size}. Elle est irréversible."
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Delete Logs"
 msgstr "Supprimer les journaux"
 
@@ -7992,6 +8069,12 @@ msgstr "Le système est protégé"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid "Network connection failed after retries"
+#~ msgstr "Network connection failed after retries"
+
+#~ msgid "VirusTotal Analysis Complete"
+#~ msgstr "Analyse VirusTotal terminée"
 
 #~ msgid ""
 #~ "VirusTotal uploads one file at a time. Only send files you are authorized "

@@ -124,6 +124,8 @@
                     <li>VirusTotal uploads require a second explicit confirmation and a re-checked SHA-256; folder scans stay lookup-only.</li>
                     <li>VirusTotal lookups, folder previews, URL scans and uploads can be cancelled without a late completion event.</li>
                     <li>freshclam service updates are confirmed against the database files or reported as a warning, and proxy credentials are masked.</li>
+                    <li>VirusTotal history keeps the file name and hash without the directory, notifications show the verdict, engine totals ignore engines that did not scan, and request limits are configurable with a persistent daily count.</li>
+                    <li>VirusTotal and urlscan lookups honor environment and desktop proxy settings, refuse SOCKS-only configurations instead of bypassing them, and never follow redirects.</li>
                     <li>Unreadable ClamAV databases explain the permission and daemon-backend options, and dialogs restore focus to their opener.</li>
                 </ul>
             </description>

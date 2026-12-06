@@ -11,6 +11,12 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.4-x86_64.AppIma
 - Unknown files are uploaded only after a second, explicit confirmation. The dialog explains that VirusTotal may share uploaded files with premium customers, and the core verifies the reviewed SHA-256 again before sending anything.
 - Folder scans stay lookup-only, so selecting a folder never mass-uploads its contents.
 - Lookups, folder previews, URL scans and uploads are cancellable; a cancelled operation cannot later report completion.
+- History entries keep the file name and SHA-256 without the directory, notifications show the verdict, and engine totals count only engines that actually scanned.
+- Request limits are configurable in **Settings → VirusTotal**, and the daily count survives restarts; `0` disables a local limit.
+
+## Network lookups
+
+- VirusTotal and urlscan honor `HTTPS_PROXY`, `ALL_PROXY` and `NO_PROXY`, then the desktop proxy (GNOME settings or the Flatpak proxy portal). SOCKS-only settings are refused with guidance instead of falling back to a direct connection. Redirects stay disabled and TLS uses bundled roots.
 
 ## Database updates
 
@@ -20,7 +26,7 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.4-x86_64.AppIma
 ## Accessibility and translations
 
 - Modal dialogs restore focus to their opener, with visible keyboard focus preserved.
-- English is detected as the gettext source language instead of being listed in `LINGUAS`; all nine translated catalogs were updated to 1,653 messages.
+- English is detected as the gettext source language instead of being listed in `LINGUAS`; all nine translated catalogs were updated to 1,661 messages.
 
 ## Release status
 

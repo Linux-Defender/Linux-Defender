@@ -136,8 +136,9 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 /// The established fields remain compatible with the Python implementation:
 /// `{id,timestamp,type,status,summary,details,path,duration,scheduled}`.
 /// Scan entries also retain optional structured `scanned_files`, `infected_count`, and
-/// non-identifying `target_count` values. `path` is always persisted as null, even when
-/// callers provide it.
+/// non-identifying `target_count` values. VirusTotal entries retain a bare file `file_name`
+/// and a validated `sha256` so History can identify the scan without a directory.
+/// `path` is always persisted as null, even when callers provide it.
 pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let raw = entry
         .as_object()
@@ -205,6 +206,7 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     if let Some(target_count) = target_count {
         stored["target_count"] = json!(target_count);
     }
+    retain_virustotal_identity(&log_type, raw, &mut stored);
     let dir = logs_dir(ctx);
     fs::create_dir_all(&dir).map_err(|error| format!("creating log directory: {error}"))?;
     migrate_logs(ctx, &dir)?;
@@ -786,7 +788,33 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     if let Some(target_count) = target_count {
         entry["target_count"] = json!(target_count);
     }
+    retain_virustotal_identity(&log_type, object, &mut entry);
     Ok((entry, generated_timestamp))
+}
+
+/// Keeps which file a VirusTotal entry is about without storing where it lives:
+/// only a bare file name (no directory) and a well-formed SHA-256 survive.
+/// The hash is structured because free text redacts hex runs as secrets.
+fn retain_virustotal_identity(log_type: &str, raw: &Map<String, Value>, entry: &mut Value) {
+    if log_type != "virustotal" {
+        return;
+    }
+    if let Some(name) = raw
+        .get("file_name")
+        .and_then(Value::as_str)
+        .filter(|name| !name.contains(['/', '\\']) && name.chars().count() <= 255)
+        .map(private_line)
+        .filter(|name| !name.trim().is_empty())
+    {
+        entry["file_name"] = json!(name);
+    }
+    if let Some(sha256) = raw
+        .get("sha256")
+        .and_then(Value::as_str)
+        .filter(|hash| hash.len() == 64 && hash.bytes().all(|byte| byte.is_ascii_hexdigit()))
+    {
+        entry["sha256"] = json!(sha256.to_ascii_lowercase());
+    }
 }
 
 fn migrate_logs(ctx: &Context, dir: &Path) -> AppResult<()> {
@@ -2105,6 +2133,62 @@ mod tests {
         let loaded = load_entries(&context, &logs_dir(&context)).expect("loaded history");
         assert_eq!(loaded.len(), 1);
         assert!(loaded[0].get("target_count").is_none());
+    }
+
+    #[test]
+    fn virustotal_entries_keep_a_bare_file_name_and_valid_hash() {
+        let temp = TempDir::new().expect("temporary directory");
+        let context = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config/linux-defender"),
+            data_dir: temp.path().join("data/linux-defender"),
+        })
+        .expect("context");
+        let hash = "AB".repeat(32);
+        save(
+            &context,
+            json!({
+                "type": "virustotal",
+                "status": "clean",
+                "summary": "VirusTotal: Clean scan",
+                "path": "/home/user/a.exe",
+                "file_name": "a.exe",
+                "sha256": hash,
+            }),
+        )
+        .expect("saved virustotal entry");
+        let loaded = load_entries(&context, &logs_dir(&context)).expect("loaded history");
+        assert_eq!(loaded.len(), 1);
+        assert_eq!(loaded[0]["file_name"], "a.exe");
+        assert_eq!(loaded[0]["sha256"], "ab".repeat(32));
+        assert_eq!(loaded[0]["path"], serde_json::Value::Null);
+        let serialized = loaded[0].to_string();
+        assert!(!serialized.contains("home/user"));
+        assert!(!serialized.contains("a.exe/"));
+    }
+
+    #[test]
+    fn non_virustotal_entries_drop_file_identity() {
+        let temp = TempDir::new().expect("temporary directory");
+        let context = Context::with_paths(Paths {
+            home: temp.path().join("home"),
+            config_dir: temp.path().join("config/linux-defender"),
+            data_dir: temp.path().join("data/linux-defender"),
+        })
+        .expect("context");
+        save(
+            &context,
+            json!({
+                "type": "scan",
+                "status": "clean",
+                "file_name": "a.exe",
+                "sha256": "AB".repeat(32),
+            }),
+        )
+        .expect("saved scan entry");
+        let loaded = load_entries(&context, &logs_dir(&context)).expect("loaded history");
+        assert!(loaded[0].get("file_name").is_none());
+        assert!(loaded[0].get("sha256").is_none());
     }
 
     #[test]
