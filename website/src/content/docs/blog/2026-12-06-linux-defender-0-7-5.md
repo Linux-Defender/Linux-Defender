@@ -1,7 +1,7 @@
 ---
 title: "Linux Defender 0.7.5 released"
 description: "Tray activity, grouped network sockets, optional in-window title bars, daemon stdin retries, and Swedish translations."
-date: 2026-12-06
+date: 2026-12-06T14:23:48-05:00
 authors:
   - linuxdefender
 excerpt: "0.7.5 brings the ClamUI parity work into the signed release: a busy tray, per-program network sockets, optional window controls, a clamd descriptor retry, and a complete Swedish catalog."

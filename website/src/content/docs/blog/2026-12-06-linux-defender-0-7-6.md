@@ -1,7 +1,7 @@
 ---
 title: "Linux Defender 0.7.6 released"
 description: "Socket reachability, a findable blog and feed, and a tag signer that proves the key before it tags."
-date: 2026-12-06
+date: 2026-12-06T17:30:00-05:00
 authors:
   - linuxdefender
 excerpt: "0.7.6 answers the question a socket list should answer first: is this thing reachable from the network or only from this computer? It also puts the blog where people look for it, names well-known services, and hardens the release signing path."
