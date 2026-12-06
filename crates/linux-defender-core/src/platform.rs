@@ -1821,7 +1821,7 @@ mod appimage_integration_tests {
         let temporary = tempfile::tempdir().expect("temporary AppImage directory");
         let image = temporary
             .path()
-            .join("Linux-Defender-0.7.2-x86_64.AppImage");
+            .join("Linux-Defender-0.7.3-x86_64.AppImage");
         fs::write(&image, b"image").expect("write fake AppImage");
         assert_eq!(
             appimage_launcher_from(

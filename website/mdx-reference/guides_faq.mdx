@@ -21,13 +21,13 @@ ClamAV loads compatible signature files from its configured database directory. 
 
 Yes. Choose **Website URL** in Scan: **Both services** is the default and checks the URL with VirusTotal and urlscan together, or choose one service explicitly. VirusTotal also accepts file and confirmed folder uploads. These are online reputation checks: Linux Defender asks before sending data and keeps their results separate from the local ClamAV verdict. Review the provider's privacy and visibility terms before submitting.
 
-## Is Linux Defender 0.7.2 ready to install?
+## Is Linux Defender 0.7.3 ready to install?
 
-Yes. 0.7.2 is the latest published release, with signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS` attached to the [`v0.7.2` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). Use the packaged artifacts or the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/) to test unreleased changes. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
+Yes. 0.7.3 is the latest published release, with signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, an SBOM, and `SHA256SUMS` attached to the [`v0.7.3` GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases). Use the packaged artifacts or the source-build steps in [Installation and testing](/Linux-Defender/docs/installation/) to test unreleased changes. ClamTk data migration remains incomplete. An initial Sway/CachyOS tray and window pass is recorded in the [tray guide](/Linux-Defender/docs/guides/tray/); right-click actions, minimize/restore during a scan, and portal dialogs still need interactive validation.
 
 ## What distributions are supported?
 
-No distribution has a formal support claim for 0.7.2. The `v0.7.2` release provides x86_64/arm64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles. Snap and AUR remain local source/preview paths. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
+No distribution has a formal support claim for 0.7.3. The `v0.7.3` release provides x86_64/arm64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles. Snap and AUR remain local source/preview paths. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
 
 ## Does it run on Ubuntu 22.04 or Pop!_OS 22.04?
 

@@ -7,7 +7,7 @@ description: Report vulnerabilities privately and use Linux Defender securely.
 
 **Do not open a public issue with vulnerability details.** Use [GitHub's private vulnerability reporting](https://github.com/Linux-Defender/Linux-Defender/security/advisories/new). If the form is unavailable, contact the maintainers privately without posting exploit details. Include a description, impact, reproduction steps or proof of concept, affected version, and any suggested mitigation.
 
-Linux Defender has no security response-time SLA yet. The `v0.7.2` GitHub release publishes signed binaries and checksums; its assets are produced by the release workflow. All six build formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) keep the same host-ClamAV boundary. The release workflow signs DEB, RPM, and AppImage artifacts; it attaches x86_64/aarch64 Flatpak bundles with SHA256 checksums, but those bundles are not GPG-signed. Snap remains a CI artifact and AUR is source-only.
+Linux Defender has no security response-time SLA yet. The `v0.7.3` GitHub release publishes signed binaries and checksums; its assets are produced by the release workflow. All six build formats (DEB, RPM, AppImage, Flatpak, Snap, AUR) keep the same host-ClamAV boundary. The release workflow signs DEB, RPM, and AppImage artifacts; it attaches x86_64/aarch64 Flatpak bundles with SHA256 checksums, but those bundles are not GPG-signed. Snap remains a CI artifact and AUR is source-only.
 
 ## Relevant reports
 

@@ -117,6 +117,16 @@
     </keywords>
 
     <releases>
+        <release version="0.7.3" date="2026-12-06">
+            <description>
+                <p>Linux Defender 0.7.3 makes file-manager integration available in every packaged format.</p>
+                <ul>
+                    <li>The in-app manager now lists Nemo, Nautilus, Dolphin and Thunar on native, AppImage and Flatpak builds instead of only Flatpak.</li>
+                    <li>AppImage launchers point at the exact running image so context-menu actions work without a system-wide linux-defender command.</li>
+                    <li>Builds on the 0.7.2 security fixes for the privileged helper, renderer path authorization and file actions.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.7.2" date="2026-12-05">
             <description>
                 <p>Linux Defender 0.7.2 is a security-hardening patch for the privileged helper, the renderer boundary, and file actions.</p>
