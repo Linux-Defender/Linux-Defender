@@ -11,9 +11,9 @@ url="https://github.com/Linux-Defender/Linux-Defender"
 license=('MIT')
 depends=('glibc' 'polkit')
 makedepends=('base-devel' 'rust' 'cargo' 'pkgconf' 'glib2' 'openssl')
-_commit=3e23619530a320751b094f737ec797aabca72b35
+_commit=c2682500d2802e013b8047184a0928418396c96d
 source=("$pkgname-$pkgver-$_commit.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/$_commit.tar.gz")
-sha256sums=('3618b1797ff0de4207fa41df71c7f1a93135780a8512a27884fa40bcaee77674')
+sha256sums=('4e435a53236940f53f3b759d8e01a473249a3021b74c0ac164a57f266da83323')
 
 build() {
   cd "$srcdir/Linux-Defender-$_commit"
