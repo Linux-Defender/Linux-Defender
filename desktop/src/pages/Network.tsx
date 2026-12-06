@@ -270,7 +270,7 @@ function Endpoint({ endpoint, label, onVirusTotal }: { endpoint: NetworkEndpoint
   </div>;
 }
 
-function SocketRow({ socket, onVirusTotal }: { socket: NetworkSocket; onVirusTotal: (endpoint: NetworkEndpoint) => void }): JSX.Element {
+function SocketRow({ socket, onVirusTotal, showProcesses = true }: { socket: NetworkSocket; onVirusTotal: (endpoint: NetworkEndpoint) => void; showProcesses?: boolean }): JSX.Element {
   return <article className="network-row" role="listitem">
     <div className="network-socket-summary">
       <div className="network-badges">
@@ -283,7 +283,7 @@ function SocketRow({ socket, onVirusTotal }: { socket: NetworkSocket; onVirusTot
         <Endpoint endpoint={socket.remote} label={_("Remote address")} onVirusTotal={onVirusTotal} />
       </div>
     </div>
-    <div className="network-processes">
+    {showProcesses ? <div className="network-processes">
       <span className="network-endpoint-label">{_("Process")}</span>
       {socket.processes.length > 0 ? <ul className="network-process-list">
         {socket.processes.map((process) => <li key={`${process.pid}-${process.name}`}><span className="network-process-name">{process.name}</span><span className="network-pid">{_(
@@ -292,8 +292,39 @@ function SocketRow({ socket, onVirusTotal }: { socket: NetworkSocket; onVirusTot
           { pid: process.pid },
         )}</span></li>)}
       </ul> : <span className="muted">{_("Process information unavailable")}</span>}
-    </div>
+    </div> : null}
   </article>;
+}
+
+type NetworkView = "sockets" | "programs";
+
+type ProgramGroup = {
+  key: string;
+  name: string;
+  pid: number | null;
+  sockets: NetworkSocket[];
+};
+
+function programGroups(sockets: NetworkSocket[]): ProgramGroup[] {
+  const groups = new Map<string, ProgramGroup>();
+  for (const socket of sockets) {
+    const process = socket.processes[0];
+    const key = process ? `${process.pid}:${process.name}` : "unknown";
+    let group = groups.get(key);
+    if (!group) {
+      group = {
+        key,
+        name: process?.name ?? _("Unknown process"),
+        pid: process?.pid ?? null,
+        sockets: [],
+      };
+      groups.set(key, group);
+    }
+    group.sockets.push(socket);
+  }
+  return [...groups.values()].sort((left, right) =>
+    left.name.localeCompare(right.name) || (left.pid ?? 0) - (right.pid ?? 0),
+  );
 }
 
 export default function Network(): JSX.Element {
@@ -301,6 +332,7 @@ export default function Network(): JSX.Element {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [filter, setFilter] = useState<SocketFilter>("all");
+  const [view, setView] = useState<NetworkView>("sockets");
   const [search, setSearch] = useState("");
   const [shown, setShown] = useState(PAGE_SIZE);
   const [confirmation, setConfirmation] = useState<VirusTotalConfirmation | null>(null);
@@ -346,6 +378,7 @@ export default function Network(): JSX.Element {
     (filter === "all" || socket.kind === filter) && socketMatches(socket, normalizedSearch)
   )) ?? [], [filter, normalizedSearch, snapshot]);
   const visibleSockets = sockets.slice(0, shown);
+  const groups = useMemo(() => programGroups(visibleSockets), [visibleSockets]);
   const isUnavailable = snapshot?.status === "unavailable";
 
   const selectVirusTotal = (endpoint: NetworkEndpoint): void => {
@@ -415,10 +448,37 @@ export default function Network(): JSX.Element {
           <button aria-pressed={filter === "listener"} onClick={() => resetFilters("listener")} type="button" data-network-filter="listener">{_("Listening and bound")}</button>
           <button aria-pressed={filter === "connection"} onClick={() => resetFilters("connection")} type="button" data-network-filter="connection">{_("Connections")}</button>
         </div>
+        <div className="segmented-control" role="group" aria-label={_("Network view")}>
+          <button aria-pressed={view === "sockets"} onClick={() => { setView("sockets"); setShown(PAGE_SIZE); }} type="button" data-network-view="sockets">{_("Sockets")}</button>
+          <button aria-pressed={view === "programs"} onClick={() => { setView("programs"); setShown(PAGE_SIZE); }} type="button" data-network-view="programs">{_("By Program")}</button>
+        </div>
         <label className="search-field network-search"><span className="sr-only">{_("Search sockets")}</span><input value={search} onChange={(event) => { setSearch(event.currentTarget.value); setShown(PAGE_SIZE); }} placeholder={_("Search address, port, process, or PID")} type="search" /></label>
       </div>
       <p className="network-permissions-notice notice">{_("Process ownership depends on system permissions. Unavailable process information does not mean that no process owns the socket.")}</p>
-      {snapshot.sockets.length === 0 ? <div className="grouped-list empty-state">{snapshot.status === "partial" || snapshot.unparsed_lines > 0 ? _("No socket records could be read from this snapshot.") : _("No network sockets were found in this snapshot.")}</div> : sockets.length === 0 ? <div className="grouped-list empty-state">{_("No sockets match the current filters.")}</div> : <section className="grouped-list network-list" aria-label={_("Network sockets")} role="list">
+      {snapshot.sockets.length === 0 ? <div className="grouped-list empty-state">{snapshot.status === "partial" || snapshot.unparsed_lines > 0 ? _("No socket records could be read from this snapshot.") : _("No network sockets were found in this snapshot.")}</div> : sockets.length === 0 ? <div className="grouped-list empty-state">{_("No sockets match the current filters.")}</div> : view === "programs" ? <section className="network-programs" aria-label={_("Network sockets by program")}>
+        {groups.map((group) => <article className="network-program" key={group.key}>
+          <header className="network-program-header">
+            <div>
+              <h2>{group.name}</h2>
+              {group.pid !== null ? <span className="network-pid">{_(
+                // Translators: Preserve the {pid} placeholder. It is a numeric process ID.
+                "PID {pid}",
+                { pid: group.pid },
+              )}</span> : null}
+            </div>
+            <span className="badge">{ngettext(
+              // Translators: Preserve the {count} placeholder. It is a socket count.
+              "{count} socket",
+              "{count} sockets",
+              group.sockets.length,
+              { count: group.sockets.length },
+            )}</span>
+          </header>
+          <div className="network-program-sockets">
+            {group.sockets.map((socket, index) => <SocketRow key={`${socket.protocol}-${socket.kind}-${socket.state}-${formatEndpoint(socket.local)}-${socket.remote ? formatEndpoint(socket.remote) : "none"}-${index}`} socket={socket} onVirusTotal={selectVirusTotal} showProcesses={false} />)}
+          </div>
+        </article>)}
+      </section> : <section className="grouped-list network-list" aria-label={_("Network sockets")} role="list">
         {visibleSockets.map((socket, index) => <SocketRow key={`${socket.protocol}-${socket.kind}-${socket.state}-${formatEndpoint(socket.local)}-${socket.remote ? formatEndpoint(socket.remote) : "none"}-${index}`} socket={socket} onVirusTotal={selectVirusTotal} />)}
       </section>}
       {sockets.length > 0 ? <div className="network-pagination"><p>{ngettext(

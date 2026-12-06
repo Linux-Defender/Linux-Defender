@@ -4,6 +4,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    ignore:
+      # secret-service 6 uses zbus 6, which breaks the keyring inside Flatpak
+      # with xdg-dbus-proxy < 0.1.6 (#494). Revisit once those proxies are gone.
+      - dependency-name: "secret-service"
+        update-types: ["version-update:semver-major"]
+      # linux-defender-core matches secret-service zbus 5 errors directly.
+      - dependency-name: "zbus"
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
     groups:

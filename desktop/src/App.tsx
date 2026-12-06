@@ -38,10 +38,11 @@ import Quarantine from "./pages/Quarantine";
 import Results from "./pages/Results";
 import Scan from "./pages/Scan";
 import Statistics from "./pages/Statistics";
+import { WindowControls } from "./WindowControls";
 
 type NavigationDetail = { page: PageId; args: Record<string, unknown> };
 type Toast = { id: number; message: string; type: "success" | "error" | "info" | "warning" };
-type StartupInfo = { version: string; trayAvailable: boolean };
+type StartupInfo = { version: string; trayAvailable: boolean; systemTitlebar: boolean };
 type HelperStatus = {
   version: string;
   detail: string | null;
@@ -252,7 +253,7 @@ export default function App(): ReactNode {
   const applicationMenuRef = useRef<HTMLDivElement>(null);
   const targetMenuButtonRef = useRef<HTMLButtonElement>(null);
   const applicationMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const [startupInfo, setStartupInfo] = useState<StartupInfo>({ version: "", trayAvailable: false });
+  const [startupInfo, setStartupInfo] = useState<StartupInfo>({ version: "", trayAvailable: false, systemTitlebar: true });
   const [rememberCloseChoice, setRememberCloseChoice] = useState(false);
   const [closeIntent, setCloseIntent] = useState<"window" | "quit">("window");
   const [updateStartRequest, setUpdateStartRequest] = useState(0);
@@ -838,7 +839,7 @@ export default function App(): ReactNode {
       }
 
       const state = startupResult.value;
-      setStartupInfo({ version: state.version, trayAvailable: state.tray_available });
+      setStartupInfo({ version: state.version, trayAvailable: state.tray_available, systemTitlebar: state.system_titlebar !== false });
       if (state.accent) applyAccentColor(state.accent);
       let skippedHelperVersion = "";
       if (settingsResult.status === "fulfilled") {
@@ -975,9 +976,9 @@ export default function App(): ReactNode {
   const closeInFlight = useRef(false);
 
   return (
-    <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}`}>
+    <div className={`app-shell${preferencesOpen ? " preferences-shell" : ""}${startupInfo.systemTitlebar ? "" : " client-decorations"}`}>
       <a className="skip-link" href="#main-content">{_("Skip to main content")}</a>
-      <header className="headerbar">
+      <header className="headerbar" data-tauri-drag-region={startupInfo.systemTitlebar ? undefined : ""}>
         {!preferencesOpen ? <div className="header-title">{pageLabel(activePage)}</div> : null}
         {preferencesOpen ? (
           <div className="header-title">
@@ -1093,6 +1094,7 @@ export default function App(): ReactNode {
             </div>
           </div>
         ) : null}
+        {!startupInfo.systemTitlebar ? <WindowControls onError={(error) => notify(error instanceof Error ? error.message : String(error), "error")} /> : null}
       </header>
       <aside className="sidebar" aria-label={_("Main navigation")}>
         <div className="brand" aria-label={_("Linux Defender")}>

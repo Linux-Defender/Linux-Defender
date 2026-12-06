@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-06
+
+### Interface
+
+- The tray icon now animates while a scan or database update is running and its menu and tooltip identify the busy state instead of showing a static shield.
+- The Network page can group sockets by program as well as list individual sockets; unknown owners stay labelled instead of disappearing.
+- An optional in-window title bar draws minimize, maximize/restore, and close controls when the system title bar is turned off in Settings → Window Appearance. The setting applies on restart and the system title bar stays the default.
+
+### Scanner
+
+- A daemon file that clamd cannot `fstat` (`fd[N]: Not a regular file`) is retried as a stream only after that exact reply. The stream limit is read from the same `clamd.conf` load as the scan, quoted and octal sizes are parsed like ClamAV, a file that grows past the limit is reported as skipped instead of clean, and a scan where every file was skipped becomes an error. Flatpak daemon scans of files with line breaks or long paths get the same fallback.
+
+### Translations
+
+- Added Swedish (`sv`) with 1,675 translated messages and synced every catalog to the regenerated template, including the tray, Network and window controls strings.
+
 ## [0.7.4] - 2026-12-06
 
 ### VirusTotal

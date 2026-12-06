@@ -10,15 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1661 translated messages. | 102 |
-| es | 1661 translated messages. | 103 |
-| fr | 1661 translated messages. | 103 |
-| hu | 1661 translated messages. | 103 |
-| it | 1661 translated messages. | 103 |
-| nb | 1661 translated messages. | 103 |
-| pt_BR | 1661 translated messages. | 103 |
-| vi | 1661 translated messages. | 110 |
-| zh_CN | 1661 translated messages. | 103 |
+| de | 1675 translated messages. | 102 |
+| es | 1675 translated messages. | 103 |
+| fr | 1675 translated messages. | 103 |
+| hu | 1675 translated messages. | 103 |
+| it | 1675 translated messages. | 103 |
+| nb | 1675 translated messages. | 103 |
+| pt_BR | 1675 translated messages. | 103 |
+| vi | 1675 translated messages. | 110 |
+| zh_CN | 1675 translated messages. | 103 |
+| sv | 1675 translated messages. | 1 |
 
 ## de
 
@@ -415,6 +416,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
 - `Malformed response: missing analysis stats`
 - … 63 more
+
+## sv
+
+- `linux-defender {name} — {summary}\n`
 
 ## Review procedure
 

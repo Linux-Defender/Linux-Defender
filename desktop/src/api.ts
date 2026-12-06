@@ -214,6 +214,7 @@ export type StartupState = {
   paths: string[];
   virustotal: boolean;
   tray_available: boolean;
+  system_titlebar: boolean;
   version: string;
   debug_log?: string;
   active_jobs?: string[];
@@ -223,6 +224,10 @@ export type StartupState = {
 
 export function startupState(): Promise<StartupState> {
   return invoke<StartupState>("startup_state");
+}
+
+export function windowControl(action: "minimize" | "toggle-maximize" | "is-maximized" | "close"): Promise<boolean> {
+  return invoke<boolean>("window_control", { action });
 }
 
 export type NetworkEndpoint = {

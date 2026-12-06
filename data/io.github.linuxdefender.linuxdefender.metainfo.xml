@@ -117,6 +117,19 @@
     </keywords>
 
     <releases>
+        <release version="0.7.5" date="2026-12-06">
+            <description>
+                <p>Linux Defender 0.7.5 adds ClamUI-parity tray, Network and window controls, a daemon stdin retry for rejected descriptors, and Swedish translations.</p>
+                <ul>
+                    <li>The tray icon animates during scans and updates, and its tooltip and menu show the busy state.</li>
+                    <li>The Network page groups sockets by program with PID and socket counts while keeping unknown owners visible.</li>
+                    <li>An optional in-window title bar draws minimize, maximize/restore and close controls; the system title bar remains the default.</li>
+                    <li>Daemon scans retry clamd descriptor rejections through stdin with the effective stream limit, and all-skipped scans become errors.</li>
+                    <li>The Flatpak keyring uses secret-service 5 with Rust crypto and one retry for transient D-Bus arguments errors.</li>
+                    <li>Swedish joins all nine translated catalogs at 1,675 messages.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.7.4" date="2026-12-06">
             <description>
                 <p>Linux Defender 0.7.4 adopts the applicable post-0.6.1 ClamUI fixes and hardens upload consent, cancellation and database updates.</p>

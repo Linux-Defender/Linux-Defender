@@ -166,7 +166,7 @@ impl CredentialStore {
     }
 
     pub fn get(&self, account: Account) -> AppResult<Option<String>> {
-        match keyring_get(account) {
+        match keyring_get(&self.ctx, account) {
             Ok(Some(secret)) => Ok(Some(secret.trim().to_owned())),
             Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
             Ok(None) | Err(KeyringFailure::Unavailable) => self.fallback_get(account),
@@ -174,7 +174,7 @@ impl CredentialStore {
     }
 
     pub fn status(&self, account: Account) -> AppResult<CredentialInfo> {
-        match keyring_get(account) {
+        match keyring_get(&self.ctx, account) {
             Ok(Some(secret)) => Ok(CredentialInfo {
                 present: true,
                 backend: CredentialBackend::Keyring,
@@ -214,7 +214,7 @@ impl CredentialStore {
             }
         }
 
-        match keyring_set(account, secret) {
+        match keyring_set(&self.ctx, account, secret) {
             Ok(()) => {
                 // A previously stored plaintext fallback must not survive a
                 // successful keyring write; otherwise the stale secret is
@@ -230,7 +230,7 @@ impl CredentialStore {
             Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
             Err(KeyringFailure::Unavailable) if self.plaintext_fallback_allowed()? => {
                 // A returning keyring must not shadow a newer fallback secret.
-                keyring_delete(account).map_err(|_| {
+                keyring_delete(&self.ctx, account).map_err(|_| {
                     "could not clear the stale keyring credential before saving the fallback"
                         .to_owned()
                 })?;
@@ -252,7 +252,7 @@ impl CredentialStore {
     /// Delete is deliberately best-effort per backing store, but a settings
     /// write error remains visible because a plaintext secret could remain.
     pub fn delete(&self, account: Account) -> AppResult<bool> {
-        let keyring_deleted = keyring_delete(account).unwrap_or(false);
+        let keyring_deleted = keyring_delete(&self.ctx, account).unwrap_or(false);
         let fallback_deleted = self.clear_fallback(account)?;
         Ok(keyring_deleted || fallback_deleted)
     }
@@ -315,14 +315,145 @@ impl CredentialStore {
     }
 }
 
-fn keyring_get(account: Account) -> Result<Option<String>, KeyringFailure> {
-    match keyring_get_for(SERVICE_NAME, account) {
+/// Records why the Secret Service failed, so "keyring unavailable" has a cause
+/// in the debug log. Only the step and a fixed cause are logged, never free text
+/// from the service or zbus, which could carry paths, addresses or tokens.
+fn unavailable(ctx: &Context, step: &str, error: &secret_service::Error) -> KeyringFailure {
+    log_unavailable(ctx, step, &secret_service_cause(error))
+}
+
+fn log_unavailable(ctx: &Context, step: &str, cause: &str) -> KeyringFailure {
+    let _ = crate::logs::write_debug(
+        ctx,
+        "WARNING",
+        "linux-defender-core.credentials",
+        &format!("Secret Service {step} failed: {cause}"),
+    );
+    KeyringFailure::Unavailable
+}
+
+fn secret_service_cause(error: &secret_service::Error) -> String {
+    use secret_service::Error;
+    match error {
+        Error::Crypto(reason) => format!("encryption error ({reason})"),
+        Error::Zbus(error) => zbus_cause(error),
+        Error::ZbusFdo(error) => dbus_error_name(error),
+        Error::Zvariant(_) => "D-Bus message encoding error".into(),
+        Error::Locked => "collection is locked".into(),
+        Error::NoResult => "no matching object".into(),
+        Error::Prompt => "authorization prompt dismissed".into(),
+        Error::PromptDisconnected => "connection closed during authorization prompt".into(),
+        Error::Unavailable => "no Secret Service provider".into(),
+        _ => "unknown Secret Service error".into(),
+    }
+}
+
+fn zbus_cause(error: &zbus5::Error) -> String {
+    use zbus5::Error;
+    match error {
+        Error::Handshake(_) => "D-Bus handshake failed".into(),
+        Error::InputOutput(error) | Error::Connection(error, _) => {
+            format!("D-Bus I/O error ({:?})", error.kind())
+        }
+        Error::Address(_) => "invalid D-Bus address".into(),
+        Error::MethodError(name, _, _) => known_error_name(name.as_str())
+            .map(|name| format!("D-Bus error {name}"))
+            .unwrap_or_else(|| "D-Bus method error".into()),
+        Error::FDO(error) => dbus_error_name(error),
+        Error::InterfaceNotFound => "D-Bus interface not found".into(),
+        Error::InvalidReply => "invalid D-Bus reply".into(),
+        Error::Unsupported => "unsupported D-Bus operation".into(),
+        _ => "D-Bus error".into(),
+    }
+}
+
+fn dbus_error_name(error: &zbus5::fdo::Error) -> String {
+    use zbus5::DBusError;
+    match error {
+        zbus5::fdo::Error::ZBus(error) => zbus_cause(error),
+        error => format!("D-Bus error {}", error.name().as_str()),
+    }
+}
+
+/// Error names the bus or a Secret Service provider may return. The provider
+/// chooses the name, so anything outside this list is not logged.
+const KNOWN_ERROR_NAMES: &[&str] = &[
+    "org.freedesktop.DBus.Error.AccessDenied",
+    "org.freedesktop.DBus.Error.AuthFailed",
+    "org.freedesktop.DBus.Error.Disconnected",
+    "org.freedesktop.DBus.Error.Failed",
+    "org.freedesktop.DBus.Error.InvalidArgs",
+    "org.freedesktop.DBus.Error.LimitsExceeded",
+    "org.freedesktop.DBus.Error.NameHasNoOwner",
+    "org.freedesktop.DBus.Error.NoReply",
+    "org.freedesktop.DBus.Error.NoServer",
+    "org.freedesktop.DBus.Error.NotSupported",
+    "org.freedesktop.DBus.Error.ServiceUnknown",
+    "org.freedesktop.DBus.Error.Spawn.ExecFailed",
+    "org.freedesktop.DBus.Error.Spawn.ServiceNotFound",
+    "org.freedesktop.DBus.Error.TimedOut",
+    "org.freedesktop.DBus.Error.Timeout",
+    "org.freedesktop.DBus.Error.UnknownInterface",
+    "org.freedesktop.DBus.Error.UnknownMethod",
+    "org.freedesktop.DBus.Error.UnknownObject",
+    "org.freedesktop.Secret.Error.IsLocked",
+    "org.freedesktop.Secret.Error.NoSession",
+    "org.freedesktop.Secret.Error.NoSuchObject",
+];
+
+fn known_error_name(name: &str) -> Option<&'static str> {
+    KNOWN_ERROR_NAMES
+        .iter()
+        .copied()
+        .find(|known| *known == name)
+}
+
+/// Opens a Secret Service session. secret-service 5 sends DH keys that start
+/// with a zero byte one byte short, and KWallet refuses those sessions with
+/// InvalidArgs (about 1 in 256, secret-service-rs#127). Only that refusal is
+/// tried once more, with a fresh key.
+fn connect(ctx: &Context) -> Result<SecretService<'static>, KeyringFailure> {
+    retry_once_if(
+        || SecretService::connect(EncryptionType::Dh),
+        is_refused_session,
+    )
+    .map_err(|error| unavailable(ctx, "connect", &error))
+}
+
+fn is_refused_session(error: &secret_service::Error) -> bool {
+    const INVALID_ARGS: &str = "org.freedesktop.DBus.Error.InvalidArgs";
+    match error {
+        secret_service::Error::Zbus(zbus5::Error::MethodError(name, _, _)) => {
+            name.as_str() == INVALID_ARGS
+        }
+        secret_service::Error::Zbus(zbus5::Error::FDO(error)) => {
+            matches!(**error, zbus5::fdo::Error::InvalidArgs(_))
+        }
+        secret_service::Error::ZbusFdo(error) => {
+            matches!(error, zbus5::fdo::Error::InvalidArgs(_))
+        }
+        _ => false,
+    }
+}
+
+fn retry_once_if<T, E>(
+    mut attempt: impl FnMut() -> Result<T, E>,
+    retry: impl Fn(&E) -> bool,
+) -> Result<T, E> {
+    match attempt() {
+        Err(error) if retry(&error) => attempt(),
+        result => result,
+    }
+}
+
+fn keyring_get(ctx: &Context, account: Account) -> Result<Option<String>, KeyringFailure> {
+    match keyring_get_for(ctx, SERVICE_NAME, account) {
         // A key written before the rename is copied to the canonical service
         // and removed from the legacy one, so this fallback runs only once.
-        Ok(None) => match keyring_get_for(LEGACY_SERVICE_NAME, account) {
+        Ok(None) => match keyring_get_for(ctx, LEGACY_SERVICE_NAME, account) {
             Ok(Some(secret)) => {
-                if keyring_set(account, &secret).is_ok() {
-                    let _ = keyring_delete_for(LEGACY_SERVICE_NAME, account);
+                if keyring_set(ctx, account, &secret).is_ok() {
+                    let _ = keyring_delete_for(ctx, LEGACY_SERVICE_NAME, account);
                 }
                 Ok(Some(secret))
             }
@@ -333,19 +464,21 @@ fn keyring_get(account: Account) -> Result<Option<String>, KeyringFailure> {
 }
 
 fn keyring_get_for(
+    ctx: &Context,
     service_name: &'static str,
     account: Account,
 ) -> Result<Option<String>, KeyringFailure> {
-    let service =
-        SecretService::connect(EncryptionType::Dh).map_err(|_| KeyringFailure::Unavailable)?;
+    let service = connect(ctx)?;
     let items = service
         .search_items(attributes_for(service_name, account))
-        .map_err(|_| KeyringFailure::Unavailable)?;
+        .map_err(|error| unavailable(ctx, "search", &error))?;
     if let Some(item) = items.unlocked.first() {
-        let secret = item.get_secret().map_err(|_| KeyringFailure::Unavailable)?;
+        let secret = item
+            .get_secret()
+            .map_err(|error| unavailable(ctx, "read", &error))?;
         return String::from_utf8(secret)
             .map(Some)
-            .map_err(|_| KeyringFailure::Unavailable);
+            .map_err(|_| log_unavailable(ctx, "read", "stored value is not UTF-8"));
     }
     if !items.locked.is_empty() {
         return Err(KeyringFailure::Locked);
@@ -353,15 +486,14 @@ fn keyring_get_for(
     Ok(None)
 }
 
-fn keyring_set(account: Account, secret: &str) -> Result<(), KeyringFailure> {
-    let service =
-        SecretService::connect(EncryptionType::Dh).map_err(|_| KeyringFailure::Unavailable)?;
+fn keyring_set(ctx: &Context, account: Account, secret: &str) -> Result<(), KeyringFailure> {
+    let service = connect(ctx)?;
     let collection = service
         .get_default_collection()
-        .map_err(|_| KeyringFailure::Unavailable)?;
+        .map_err(|error| unavailable(ctx, "default collection", &error))?;
     if collection
         .is_locked()
-        .map_err(|_| KeyringFailure::Unavailable)?
+        .map_err(|error| unavailable(ctx, "lock state", &error))?
     {
         return Err(KeyringFailure::Locked);
     }
@@ -374,14 +506,14 @@ fn keyring_set(account: Account, secret: &str) -> Result<(), KeyringFailure> {
             "text/plain",
         )
         .map(|_| ())
-        .map_err(|_| KeyringFailure::Unavailable)
+        .map_err(|error| unavailable(ctx, "write", &error))
 }
 
-fn keyring_delete(account: Account) -> Result<bool, KeyringFailure> {
+fn keyring_delete(ctx: &Context, account: Account) -> Result<bool, KeyringFailure> {
     // Attempt both services independently: a locked canonical service must
     // not prevent removal of a pre-rename copy (or vice versa).
-    let canonical = keyring_delete_for(SERVICE_NAME, account);
-    let legacy = keyring_delete_for(LEGACY_SERVICE_NAME, account);
+    let canonical = keyring_delete_for(ctx, SERVICE_NAME, account);
+    let legacy = keyring_delete_for(ctx, LEGACY_SERVICE_NAME, account);
     match (canonical, legacy) {
         (Ok(a), Ok(b)) => Ok(a || b),
         (Err(KeyringFailure::Locked), _) | (_, Err(KeyringFailure::Locked)) => {
@@ -393,20 +525,21 @@ fn keyring_delete(account: Account) -> Result<bool, KeyringFailure> {
 }
 
 fn keyring_delete_for(
+    ctx: &Context,
     service_name: &'static str,
     account: Account,
 ) -> Result<bool, KeyringFailure> {
-    let service =
-        SecretService::connect(EncryptionType::Dh).map_err(|_| KeyringFailure::Unavailable)?;
+    let service = connect(ctx)?;
     let items = service
         .search_items(attributes_for(service_name, account))
-        .map_err(|_| KeyringFailure::Unavailable)?;
+        .map_err(|error| unavailable(ctx, "search for deletion", &error))?;
     if !items.locked.is_empty() {
         return Err(KeyringFailure::Locked);
     }
     let mut deleted = false;
     for item in items.unlocked {
-        item.delete().map_err(|_| KeyringFailure::Unavailable)?;
+        item.delete()
+            .map_err(|error| unavailable(ctx, "delete", &error))?;
         deleted = true;
     }
     Ok(deleted)

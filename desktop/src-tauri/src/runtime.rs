@@ -528,6 +528,8 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             update_database: translate(&ctx, "Update Database"),
             scan_profile: translate(&ctx, "Scan Profile"),
             quit: translate(&ctx, "Quit"),
+            scanning: translate(&ctx, "Scanning…"),
+            updating: translate(&ctx, "Updating…"),
         },
         path_to_wire(&ctx.paths.home),
         tauri_context
@@ -535,6 +537,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             .expect("Tauri context must contain the bundled application icon"),
     );
     trace.mark("tray requested");
+    let system_titlebar = ctx
+        .settings()
+        .ok()
+        .and_then(|settings| settings.get("use_system_titlebar").and_then(Value::as_bool))
+        .unwrap_or(true);
     let state = AppState {
         ctx: ctx.clone(),
         initial: Mutex::new(StartupState {
@@ -542,6 +549,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             virustotal: targets.virustotal,
             tray_available: false,
             version: env!("CARGO_PKG_VERSION").into(),
+            system_titlebar,
             debug_log: linux_defender_core::logs::debug_log_path(&ctx)
                 .to_string_lossy()
                 .into_owned(),
@@ -598,6 +606,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             open_path,
             app_close,
             app_restart,
+            window_control,
             startup_state
         ])
         .on_window_event(|window, event| match event {
@@ -647,10 +656,17 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             let trace = trace.clone();
             move |app| {
             trace.mark("setup entered");
+            let system_titlebar = app
+                .state::<AppState>()
+                .initial
+                .lock()
+                .expect("startup state poisoned")
+                .system_titlebar;
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("Linux Defender")
                 .inner_size(900.0, 700.0)
                 .min_inner_size(360.0, 480.0)
+                .decorations(system_titlebar)
                 .resizable(true)
                 .on_navigation(allow_navigation)
                 .on_new_window(|_, _| NewWindowResponse::Deny)
@@ -1222,6 +1238,31 @@ fn request_close(
     let (action, result) = decide_close(app, requested, remember)?;
     queue_close_action(app, action);
     Ok(result)
+}
+
+#[tauri::command]
+fn window_control(window: tauri::WebviewWindow, action: String) -> Result<bool, String> {
+    match action.as_str() {
+        "minimize" => window
+            .minimize()
+            .map_err(|error| error.to_string())
+            .map(|()| false),
+        "toggle-maximize" => {
+            if window.is_maximized().map_err(|error| error.to_string())? {
+                window.unmaximize().map_err(|error| error.to_string())?;
+                Ok(false)
+            } else {
+                window.maximize().map_err(|error| error.to_string())?;
+                Ok(true)
+            }
+        }
+        "is-maximized" => window.is_maximized().map_err(|error| error.to_string()),
+        "close" => {
+            window.close().map_err(|error| error.to_string())?;
+            Ok(false)
+        }
+        _ => Err("unsupported window action".into()),
+    }
 }
 
 #[tauri::command]

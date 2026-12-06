@@ -32,6 +32,7 @@ const paths = {
   play: "m8 5 12 7-12 7z",
   save: "M5 3h12l4 4v14H3V3z M7 3v6h10V3 M7 21v-8h10v8",
   expand: "M9 3H3v6 M15 3h6v6 M21 15v6h-6 M3 15v6h6",
+  collapse: "M9 3v6H3 M15 3v6h6 M21 15h-6v6 M3 15h6v6",
   close: "m5 5 14 14 M19 5 5 19",
 } as const;
 

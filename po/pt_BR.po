@@ -5,10 +5,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.7.4\n"
+"Project-Id-Version: Linux Defender 0.7.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 09:19-0500\n"
+"POT-Creation-Date: 2026-12-06 13:06-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -2037,13 +2037,13 @@ msgstr "Não foi possível colocar {path} em quarentena: {error}"
 msgid "File hash mismatch — file may be corrupted"
 msgstr "Hash do arquivo não corresponde — o arquivo pode estar corrompido"
 
-#: crates/linux-defender-core/src/scanner.rs:521
+#: crates/linux-defender-core/src/scanner.rs:528
 msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 "Nenhum arquivo de banco de dados do ClamAV foi encontrado nos locais padrão "
 "do host"
 
-#: crates/linux-defender-core/src/scanner.rs:615
+#: crates/linux-defender-core/src/scanner.rs:622
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2051,12 +2051,12 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:2527
+#: crates/linux-defender-core/src/scanner.rs:2833
 msgid "Scan cancelled by user"
 msgstr "Verificação cancelada pelo usuário"
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:2534
+#: crates/linux-defender-core/src/scanner.rs:2840
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2066,35 +2066,35 @@ msgstr ""
 "arquivos do banco de dados existem e se você tem acesso de leitura (por "
 "exemplo, pelo grupo 'clamav'), ou use o backend do daemon ClamAV."
 
-#: crates/linux-defender-core/src/scanner.rs:2547
+#: crates/linux-defender-core/src/scanner.rs:2853
 msgid "No files could be scanned"
 msgstr "Nenhum arquivo pôde ser verificado"
 
-#: crates/linux-defender-core/src/scanner.rs:2553
+#: crates/linux-defender-core/src/scanner.rs:2859
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "O alvo da verificação não existe ou contém um byte NUL inválido"
 
-#: crates/linux-defender-core/src/scanner.rs:2560
+#: crates/linux-defender-core/src/scanner.rs:2866
 msgid "Scan target is not a regular file or directory"
 msgstr "O alvo da verificação não é um arquivo regular nem um diretório"
 
-#: crates/linux-defender-core/src/scanner.rs:2569
+#: crates/linux-defender-core/src/scanner.rs:2875
 msgid "Threats were detected, but details are unavailable."
 msgstr "Ameaças foram detectadas, mas os detalhes não estão disponíveis."
 
-#: crates/linux-defender-core/src/scanner.rs:2581
+#: crates/linux-defender-core/src/scanner.rs:2887
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Não foi possível acessar {count} arquivo"
 msgstr[1] "Não foi possível acessar {count} arquivos"
 
-#: crates/linux-defender-core/src/scanner.rs:2594
+#: crates/linux-defender-core/src/scanner.rs:2900
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "Não foi possível ler {count} arquivo"
 msgstr[1] "Não foi possível ler {count} arquivos"
 
-#: crates/linux-defender-core/src/scanner.rs:2613
+#: crates/linux-defender-core/src/scanner.rs:2919
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2736,228 +2736,236 @@ msgstr "Perfil de verificação"
 msgid "Quit"
 msgstr "Sair"
 
-#: desktop/src-tauri/src/runtime.rs:922
+#: desktop/src-tauri/src/runtime.rs:531
+msgid "Scanning…"
+msgstr "Verificando…"
+
+#: desktop/src-tauri/src/runtime.rs:532
+msgid "Updating…"
+msgstr "Atualizando…"
+
+#: desktop/src-tauri/src/runtime.rs:938
 msgid "Add Folders"
 msgstr "Adicionar pastas"
 
-#: desktop/src-tauri/src/runtime.rs:924
+#: desktop/src-tauri/src/runtime.rs:940
 msgid "Add Files"
 msgstr "Adicionar arquivos"
 
-#: desktop/src-tauri/src/runtime.rs:1009
+#: desktop/src-tauri/src/runtime.rs:1025
 msgid "Export"
 msgstr "Exportar"
 
-#: desktop/src-tauri/src/runtime.rs:1245
+#: desktop/src-tauri/src/runtime.rs:1286
 msgid "Open"
 msgstr "Abrir"
 
-#: desktop/src/App.tsx:119 desktop/src/pages/Overview.tsx:145
+#: desktop/src/App.tsx:120 desktop/src/pages/Overview.tsx:145
 msgid "Overview"
 msgstr "Visão geral"
 
-#: desktop/src/App.tsx:121 desktop/src/App.tsx:1172
+#: desktop/src/App.tsx:122 desktop/src/App.tsx:1174
 #: desktop/src/pages/Scan.tsx:766 desktop/src/pages/Scan.tsx:768
 msgid "Scan"
 msgstr "Verificação"
 
-#: desktop/src/App.tsx:123 desktop/src/pages/Database.tsx:287
+#: desktop/src/App.tsx:124 desktop/src/pages/Database.tsx:287
 #: desktop/src/pages/Preferences.tsx:23
 msgid "Database"
 msgstr "Banco de dados"
 
-#: desktop/src/App.tsx:125 desktop/src/pages/Logs.tsx:365
+#: desktop/src/App.tsx:126 desktop/src/pages/Logs.tsx:365
 msgid "Logs"
 msgstr "Registros"
 
-#: desktop/src/App.tsx:127
+#: desktop/src/App.tsx:128
 msgid "Components"
 msgstr "Componentes"
 
-#: desktop/src/App.tsx:131 desktop/src/pages/Overview.tsx:172
+#: desktop/src/App.tsx:132 desktop/src/pages/Overview.tsx:172
 #: desktop/src/pages/Statistics.tsx:138
 msgid "Statistics"
 msgstr "Estatísticas"
 
-#: desktop/src/App.tsx:133
+#: desktop/src/App.tsx:134
 msgid "Audit"
 msgstr "Auditoria"
 
-#: desktop/src/App.tsx:135
+#: desktop/src/App.tsx:136
 msgid "Network"
 msgstr "Rede"
 
-#: desktop/src/App.tsx:137 desktop/src/App.tsx:988 desktop/src/App.tsx:1085
-#: desktop/src/App.tsx:1174 desktop/src/pages/Preferences.tsx:183
+#: desktop/src/App.tsx:138 desktop/src/App.tsx:989 desktop/src/App.tsx:1086
+#: desktop/src/App.tsx:1176 desktop/src/pages/Preferences.tsx:183
 msgid "Preferences"
 msgstr "Preferências"
 
-#: desktop/src/App.tsx:139
+#: desktop/src/App.tsx:140
 msgid "Profiles"
 msgstr "Perfis"
 
-#: desktop/src/App.tsx:141 desktop/src/pages/Results.tsx:339
+#: desktop/src/App.tsx:142 desktop/src/pages/Results.tsx:339
 #: desktop/src/pages/Results.tsx:340
 msgid "Results"
 msgstr "Resultados"
 
-#: desktop/src/App.tsx:315 desktop/src/pages/ConfigPreferences.tsx:624
+#: desktop/src/App.tsx:316 desktop/src/pages/ConfigPreferences.tsx:624
 msgid "Could not open link"
 msgstr "Não foi possível abrir o link"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:456 desktop/src/App.tsx:471 desktop/src/App.tsx:489
+#: desktop/src/App.tsx:457 desktop/src/App.tsx:472 desktop/src/App.tsx:490
 #: desktop/src/pages/Scan.tsx:545
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Verificação em andamento — aguarde seu término antes de alterar os destinos"
 
-#: desktop/src/App.tsx:535
+#: desktop/src/App.tsx:536
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "A instalação do auxiliar com privilégios retornou um status inválido."
 
-#: desktop/src/App.tsx:542
+#: desktop/src/App.tsx:543
 msgid "The privileged helper was installed successfully."
 msgstr "O auxiliar com privilégios foi instalado com sucesso."
 
-#: desktop/src/App.tsx:544
+#: desktop/src/App.tsx:545
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "O auxiliar com privilégios ainda não está disponível. Tente novamente ou "
 "instale-o manualmente."
 
-#: desktop/src/App.tsx:860
+#: desktop/src/App.tsx:861
 msgid "The privileged-helper status returned an invalid response."
 msgstr "O status do auxiliar com privilégios retornou uma resposta inválida."
 
-#: desktop/src/App.tsx:979
+#: desktop/src/App.tsx:980
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:986
+#: desktop/src/App.tsx:987
 msgid "Back"
 msgstr "Voltar"
 
-#: desktop/src/App.tsx:994 desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/App.tsx:995 desktop/src/pages/ConfigPreferences.tsx:1080
 #: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:285
 msgid "Saving…"
 msgstr "Salvando…"
 
-#: desktop/src/App.tsx:994 desktop/src/pages/Preferences.tsx:32
+#: desktop/src/App.tsx:995 desktop/src/pages/Preferences.tsx:32
 msgid "Save"
 msgstr "Salvar"
 
-#: desktop/src/App.tsx:1017
+#: desktop/src/App.tsx:1018
 msgid "Scan File or Folder"
 msgstr "Verificar arquivo ou pasta"
 
-#: desktop/src/App.tsx:1024
+#: desktop/src/App.tsx:1025
 msgid "Choose scan targets"
 msgstr "Escolha os alvos da verificação"
 
-#: desktop/src/App.tsx:1034
+#: desktop/src/App.tsx:1035
 msgid "Scan Files"
 msgstr "Verificar arquivos"
 
-#: desktop/src/App.tsx:1038
+#: desktop/src/App.tsx:1039
 msgid "Scan Folders"
 msgstr "Verificar pastas"
 
-#: desktop/src/App.tsx:1045
+#: desktop/src/App.tsx:1046
 msgid "Scan System (Quick Scan)"
 msgstr "Verificar sistema (verificação rápida)"
 
-#: desktop/src/App.tsx:1047
+#: desktop/src/App.tsx:1048
 msgid "About"
 msgstr "Sobre"
 
-#: desktop/src/App.tsx:1055 desktop/src/App.tsx:1056
+#: desktop/src/App.tsx:1056 desktop/src/App.tsx:1057
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:1075
+#: desktop/src/App.tsx:1076
 msgid "Application menu"
 msgstr "Menu do aplicativo"
 
-#: desktop/src/App.tsx:1097
+#: desktop/src/App.tsx:1099
 msgid "Main navigation"
 msgstr "Navegação principal"
 
-#: desktop/src/App.tsx:1098
+#: desktop/src/App.tsx:1100
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1102
+#: desktop/src/App.tsx:1104
 msgid "Views"
 msgstr "Visualizações"
 
-#: desktop/src/App.tsx:1119
+#: desktop/src/App.tsx:1121
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1136 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1138 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: desktop/src/App.tsx:1161
+#: desktop/src/App.tsx:1163
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1162
+#: desktop/src/App.tsx:1164
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1164
+#: desktop/src/App.tsx:1166
 msgid "Version"
 msgstr "Versão"
 
-#: desktop/src/App.tsx:1165 desktop/src/pages/SettingsPreferences.tsx:299
+#: desktop/src/App.tsx:1167 desktop/src/pages/SettingsPreferences.tsx:299
 #: desktop/src/pages/SettingsPreferences.tsx:300
 msgid "Language"
 msgstr "Idioma"
 
-#: desktop/src/App.tsx:1166
+#: desktop/src/App.tsx:1168
 msgid "License"
 msgstr "Licença"
 
-#: desktop/src/App.tsx:1169
+#: desktop/src/App.tsx:1171
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
 
-#: desktop/src/App.tsx:1179
+#: desktop/src/App.tsx:1181
 msgid "Project website"
 msgstr "Site do projeto"
 
-#: desktop/src/App.tsx:1180 desktop/src/pages/ConfigPreferences.tsx:993
+#: desktop/src/App.tsx:1182 desktop/src/pages/ConfigPreferences.tsx:993
 msgid "Documentation"
 msgstr "Documentação"
 
-#: desktop/src/App.tsx:1181
+#: desktop/src/App.tsx:1183
 msgid "Issue tracker"
 msgstr "Rastreador de problemas"
 
-#: desktop/src/App.tsx:1183
+#: desktop/src/App.tsx:1185
 msgid "Could not load contributor credits: {error}"
 msgstr "Não foi possível carregar os créditos dos colaboradores: {error}"
 
-#: desktop/src/App.tsx:1188
+#: desktop/src/App.tsx:1190
 msgid "Contributors"
 msgstr "Colaboradores"
 
-#: desktop/src/App.tsx:1197
+#: desktop/src/App.tsx:1199
 msgid "Translator credits"
 msgstr "Créditos dos tradutores"
 
-#: desktop/src/App.tsx:1200
+#: desktop/src/App.tsx:1202
 msgid "Loading contributor credits…"
 msgstr "Carregando créditos dos colaboradores…"
 
-#: desktop/src/App.tsx:1202
+#: desktop/src/App.tsx:1204
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1203
+#: desktop/src/App.tsx:1205
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2965,59 +2973,60 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1204 desktop/src/pages/Scan.tsx:286
+#: desktop/src/App.tsx:1206 desktop/src/pages/Scan.tsx:286
 msgid "Remember my choice"
 msgstr "Lembre-se da minha escolha"
 
-#: desktop/src/App.tsx:1205 desktop/src/App.tsx:1209
+#: desktop/src/App.tsx:1207 desktop/src/App.tsx:1211
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:501
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:591
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: desktop/src/App.tsx:1205 desktop/src/pages/SettingsPreferences.tsx:145
+#: desktop/src/App.tsx:1207 desktop/src/pages/SettingsPreferences.tsx:145
 msgid "Minimize to tray"
 msgstr "Minimizar para bandeja"
 
-#: desktop/src/App.tsx:1207
+#: desktop/src/App.tsx:1209
 msgid "Scan in Progress"
 msgstr "Verificação em andamento"
 
-#: desktop/src/App.tsx:1208
+#: desktop/src/App.tsx:1210
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr ""
 "Uma verificação ainda está em execução. Cancelá-la pode deixar resultados "
 "parciais."
 
-#: desktop/src/App.tsx:1209
+#: desktop/src/App.tsx:1211
 msgid "Keep Scanning"
 msgstr "Continuar verificando"
 
-#: desktop/src/App.tsx:1209
+#: desktop/src/App.tsx:1211
 msgid "Cancel Scan and Close"
 msgstr "Cancelar verificação e fechar"
 
-#: desktop/src/App.tsx:1209 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1211 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
-#: desktop/src/pages/Scan.tsx:379 desktop/src/pages/Scan.tsx:385
-#: desktop/src/pages/Scan.tsx:397 desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:379
+#: desktop/src/pages/Scan.tsx:385 desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Close"
 msgstr "Fechar"
 
-#: desktop/src/App.tsx:1211
+#: desktop/src/App.tsx:1213
 msgid "Install Privileged Helper"
 msgstr "Instalar auxiliar com privilégios"
 
-#: desktop/src/App.tsx:1212
+#: desktop/src/App.tsx:1214
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3025,12 +3034,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1214 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1216 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "A instalação do auxiliar requer autorização de administrador."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1215
+#: desktop/src/App.tsx:1217
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -3038,27 +3047,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1220 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Instalando auxiliar com privilégios…"
 
-#: desktop/src/App.tsx:1222
+#: desktop/src/App.tsx:1224
 msgid "Not now"
 msgstr "Agora não"
 
-#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Instalando…"
 
-#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Tentar novamente"
 
-#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Instalar auxiliar"
 
-#: desktop/src/App.tsx:1222
+#: desktop/src/App.tsx:1224
 msgid "Open Preferences"
 msgstr "Abrir preferências"
 
@@ -3278,9 +3287,25 @@ msgid "Error"
 msgstr "Erro"
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:40
-#: desktop/src/pages/Network.tsx:402 desktop/src/pages/Network.tsx:403
+#: desktop/src/pages/Network.tsx:435 desktop/src/pages/Network.tsx:436
 msgid "Retry"
 msgstr "Tentar novamente"
+
+#: desktop/src/WindowControls.tsx:35
+msgid "Window controls"
+msgstr "Controles da janela"
+
+#: desktop/src/WindowControls.tsx:36
+msgid "Minimize"
+msgstr "Minimizar"
+
+#: desktop/src/WindowControls.tsx:37 desktop/src/pages/Quarantine.tsx:393
+msgid "Restore"
+msgstr "Restaurar"
+
+#: desktop/src/WindowControls.tsx:37
+msgid "Maximize"
+msgstr "Maximizar"
 
 #: desktop/src/api.ts:77
 msgid "The contributor credits response was invalid."
@@ -3320,8 +3345,8 @@ msgstr "Cancelado"
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
-#: desktop/src/pages/SettingsPreferences.tsx:558
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:565
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
@@ -3629,7 +3654,7 @@ msgstr "Não foi possível copiar o comando: {error}"
 #: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:439
 #: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Copy"
 msgstr "Copiar"
 
@@ -3641,7 +3666,7 @@ msgstr "Autorizando…"
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:501
 msgid "Open in browser"
 msgstr "Abrir no navegador"
 
@@ -3730,7 +3755,7 @@ msgid "Running"
 msgstr "Em execução"
 
 #: desktop/src/pages/Components.tsx:147
-#: desktop/src/pages/SettingsPreferences.tsx:336
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Installed"
 msgstr "Instalado"
 
@@ -3739,7 +3764,7 @@ msgid "Stopped"
 msgstr "Parado"
 
 #: desktop/src/pages/Components.tsx:149 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:338
+#: desktop/src/pages/SettingsPreferences.tsx:345
 msgid "Not installed"
 msgstr "Não instalado"
 
@@ -3898,7 +3923,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:309
 #: desktop/src/pages/ConfigPreferences.tsx:372
-#: desktop/src/pages/SettingsPreferences.tsx:416
+#: desktop/src/pages/SettingsPreferences.tsx:423
 msgid "Add"
 msgstr "Adicionar"
 
@@ -3931,7 +3956,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:390
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:811
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "Remove"
 msgstr "Remover"
 
@@ -4052,7 +4077,7 @@ msgid "Changes saved."
 msgstr "Changes saved."
 
 #: desktop/src/pages/ConfigPreferences.tsx:934
-#: desktop/src/pages/SettingsPreferences.tsx:314
+#: desktop/src/pages/SettingsPreferences.tsx:321
 msgid "Database Updates"
 msgstr "Atualizações do banco de dados"
 
@@ -4450,7 +4475,7 @@ msgstr ""
 "pessoal sem salvá-lo como alvo explícito."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1064
-#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Skip on Battery"
 msgstr "Pular na bateria"
 
@@ -4783,10 +4808,6 @@ msgstr ""
 "substituições antes de promovê-las, restaurando bancos de dados anteriores "
 "caso falhem."
 
-#: desktop/src/pages/Database.tsx:357
-msgid "Updating…"
-msgstr "Atualizando…"
-
 #: desktop/src/pages/Database.tsx:358 desktop/src/pages/Database.tsx:386
 msgid "Force update"
 msgstr "Forçar atualização"
@@ -4984,11 +5005,11 @@ msgid "Previous scan and update operations"
 msgstr "Operações anteriores de verificação e atualização"
 
 #: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
-#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:147
+#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:584
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Atualizar"
@@ -5031,7 +5052,7 @@ msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} de {total} registros carregados exibidos"
 msgstr[1] "{shown} de {total} registros carregados exibidos"
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:430
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:490
 msgid "Load More"
 msgstr "Carregar mais"
 
@@ -5100,7 +5121,7 @@ msgstr ""
 "Isso excluirá permanentemente todos os registros históricos. Esta ação não "
 "pode ser desfeita."
 
-#: desktop/src/pages/Network.tsx:224 desktop/src/pages/Network.tsx:415
+#: desktop/src/pages/Network.tsx:224 desktop/src/pages/Network.tsx:448
 msgid "Listening and bound"
 msgstr "Escutando e vinculado"
 
@@ -5130,7 +5151,7 @@ msgstr "Endereço copiado para a área de transferência"
 msgid "Could not copy address: {error}"
 msgstr "Não foi possível copiar o endereço: {error}"
 
-#: desktop/src/pages/Network.tsx:260 desktop/src/pages/Network.tsx:433
+#: desktop/src/pages/Network.tsx:260 desktop/src/pages/Network.tsx:493
 msgid "Open VirusTotal IP report"
 msgstr "Abrir relatório de IP do VirusTotal"
 
@@ -5147,7 +5168,7 @@ msgid "Remote address"
 msgstr "Endereço remoto"
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:289
+#: desktop/src/pages/Network.tsx:289 desktop/src/pages/Network.tsx:463
 msgid "PID {pid}"
 msgstr "PID {pid}"
 
@@ -5155,46 +5176,50 @@ msgstr "PID {pid}"
 msgid "Process information unavailable"
 msgstr "Informações do processo indisponíveis"
 
-#: desktop/src/pages/Network.tsx:328
+#: desktop/src/pages/Network.tsx:317
+msgid "Unknown process"
+msgstr "Processo desconhecido"
+
+#: desktop/src/pages/Network.tsx:360
 msgid "Could not load network connections. Try again."
 msgstr "Não foi possível carregar as conexões de rede. Tente novamente."
 
-#: desktop/src/pages/Network.tsx:366
+#: desktop/src/pages/Network.tsx:399
 msgid "The VirusTotal report address was invalid."
 msgstr "O endereço do relatório do VirusTotal é inválido."
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:375
+#: desktop/src/pages/Network.tsx:408
 msgid "Could not open VirusTotal: {error}"
 msgstr "Não foi possível abrir o VirusTotal: {error}"
 
-#: desktop/src/pages/Network.tsx:393
+#: desktop/src/pages/Network.tsx:426
 msgid "Network Connections"
 msgstr "Conexões de rede"
 
-#: desktop/src/pages/Network.tsx:394
+#: desktop/src/pages/Network.tsx:427
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 "Veja as portas de escuta e os pares de soquete atuais a partir de um único "
 "instantâneo local."
 
-#: desktop/src/pages/Network.tsx:397
+#: desktop/src/pages/Network.tsx:430
 msgid "Refreshing…"
 msgstr "Atualizando…"
 
-#: desktop/src/pages/Network.tsx:397 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:574
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:581
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Loading…"
 msgstr "Carregando…"
 
-#: desktop/src/pages/Network.tsx:401
+#: desktop/src/pages/Network.tsx:434
 msgid "Loading network connections…"
 msgstr "Carregando conexões de rede…"
 
-#: desktop/src/pages/Network.tsx:403
+#: desktop/src/pages/Network.tsx:436
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -5202,43 +5227,55 @@ msgstr ""
 "As informações de rede estão indisponíveis. Verifique se a ferramenta de "
 "soquete do sistema está instalada e tente novamente."
 
-#: desktop/src/pages/Network.tsx:406
+#: desktop/src/pages/Network.tsx:439
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 "A lista de soquetes foi limitada. Este instantâneo pode estar incompleto."
 
-#: desktop/src/pages/Network.tsx:406
+#: desktop/src/pages/Network.tsx:439
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 "Não foi possível ler alguns registros de soquete. Este instantâneo pode "
 "estar incompleto."
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:407
+#: desktop/src/pages/Network.tsx:440
 msgid "Captured at {time}"
 msgstr "Capturado em {time}"
 
-#: desktop/src/pages/Network.tsx:413
+#: desktop/src/pages/Network.tsx:446
 msgid "Network socket filter"
 msgstr "Filtro de soquetes de rede"
 
-#: desktop/src/pages/Network.tsx:414
+#: desktop/src/pages/Network.tsx:447
 msgid "All"
 msgstr "Todos"
 
-#: desktop/src/pages/Network.tsx:416
+#: desktop/src/pages/Network.tsx:449
 msgid "Connections"
 msgstr "Conexões"
 
-#: desktop/src/pages/Network.tsx:418
+#: desktop/src/pages/Network.tsx:451
+msgid "Network view"
+msgstr "Visualização de rede"
+
+#: desktop/src/pages/Network.tsx:452
+msgid "Sockets"
+msgstr "Soquetes"
+
+#: desktop/src/pages/Network.tsx:453
+msgid "By Program"
+msgstr "Por programa"
+
+#: desktop/src/pages/Network.tsx:455
 msgid "Search sockets"
 msgstr "Pesquisar soquetes"
 
-#: desktop/src/pages/Network.tsx:418
+#: desktop/src/pages/Network.tsx:455
 msgid "Search address, port, process, or PID"
 msgstr "Pesquisar endereço, porta, processo ou PID"
 
-#: desktop/src/pages/Network.tsx:420
+#: desktop/src/pages/Network.tsx:457
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
@@ -5247,31 +5284,42 @@ msgstr ""
 "indisponibilidade de informações sobre o processo não significa que nenhum "
 "processo seja proprietário do soquete."
 
-#: desktop/src/pages/Network.tsx:421
+#: desktop/src/pages/Network.tsx:458
 msgid "No socket records could be read from this snapshot."
 msgstr "Não foi possível ler nenhum registro de soquete deste instantâneo."
 
-#: desktop/src/pages/Network.tsx:421
+#: desktop/src/pages/Network.tsx:458
 msgid "No network sockets were found in this snapshot."
 msgstr "Nenhum soquete de rede foi encontrado neste instantâneo."
 
-#: desktop/src/pages/Network.tsx:421
+#: desktop/src/pages/Network.tsx:458
 msgid "No sockets match the current filters."
 msgstr "Nenhum soquete corresponde aos filtros atuais."
 
-#: desktop/src/pages/Network.tsx:421
+#: desktop/src/pages/Network.tsx:458
+msgid "Network sockets by program"
+msgstr "Soquetes de rede por programa"
+
+#. Translators: Preserve the {count} placeholder. It is a socket count.
+#: desktop/src/pages/Network.tsx:469
+msgid "{count} socket"
+msgid_plural "{count} sockets"
+msgstr[0] "{count} soquete"
+msgstr[1] "{count} soquetes"
+
+#: desktop/src/pages/Network.tsx:481
 msgid "Network sockets"
 msgstr "Soquetes de rede"
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:424
+#: desktop/src/pages/Network.tsx:484
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] "Exibindo {shown} de {count} soquete correspondente"
 msgstr[1] "Exibindo {shown} de {count} soquetes correspondentes"
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:434
+#: desktop/src/pages/Network.tsx:494
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
@@ -5279,11 +5327,11 @@ msgstr ""
 "Ao abrir este relatório, o endereço IP {address} será enviado ao VirusTotal "
 "pelo navegador. Não consulte endereços IP confidenciais."
 
-#: desktop/src/pages/Network.tsx:439
+#: desktop/src/pages/Network.tsx:499
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr "No port, process information, or API key is sent by Linux Defender."
 
-#: desktop/src/pages/Network.tsx:441
+#: desktop/src/pages/Network.tsx:501
 msgid "Opening…"
 msgstr "Abrindo…"
 
@@ -5392,7 +5440,7 @@ msgid "Scanner engine"
 msgstr "Mecanismo de verificação"
 
 #: desktop/src/pages/Overview.tsx:252
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} arquivo"
@@ -5428,8 +5476,8 @@ msgid "See detailed scan history"
 msgstr "Consultar o histórico detalhado de verificações"
 
 #: desktop/src/pages/Preferences.tsx:21
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Behavior"
 msgstr "Comportamento"
 
@@ -5531,7 +5579,7 @@ msgid "Add Path"
 msgstr "Adicionar caminho"
 
 #: desktop/src/pages/Profiles.tsx:104 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:428
 msgid "Pattern"
 msgstr "Padrão"
 
@@ -5642,8 +5690,8 @@ msgstr "Duplicar"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:393 desktop/src/pages/Quarantine.tsx:408
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Delete"
 msgstr "Excluir"
 
@@ -5884,10 +5932,6 @@ msgstr "Ameaça desconhecida"
 #: desktop/src/pages/Results.tsx:240
 msgid "Quarantined"
 msgstr "Em quarentena"
-
-#: desktop/src/pages/Quarantine.tsx:393
-msgid "Restore"
-msgstr "Restaurar"
 
 #: desktop/src/pages/Quarantine.tsx:395
 msgid "Previous"
@@ -6313,15 +6357,11 @@ msgid "API key available"
 msgstr "Chave de API disponível"
 
 #: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:816
-msgid "Scanning…"
-msgstr "Verificando…"
-
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:816
 msgid "Scan with VirusTotal"
 msgstr "Verificar com o VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "API Key"
 msgstr "Chave de API"
 
@@ -6637,8 +6677,8 @@ msgid "Quit completely"
 msgstr "Quit completely"
 
 #: desktop/src/pages/SettingsPreferences.tsx:147
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Always ask"
 msgstr "Sempre perguntar"
 
@@ -6808,31 +6848,55 @@ msgstr ""
 "da janela exigem uma bandeja do sistema ativa."
 
 #: desktop/src/pages/SettingsPreferences.tsx:310
+msgid "Window Appearance"
+msgstr "Aparência da janela"
+
+#: desktop/src/pages/SettingsPreferences.tsx:310
+msgid "Choose how the application window frame is drawn."
+msgstr "Escolha como a moldura da janela do aplicativo é desenhada."
+
+#: desktop/src/pages/SettingsPreferences.tsx:311
+msgid "Use System Title Bar"
+msgstr "Usar a barra de título do sistema"
+
+#: desktop/src/pages/SettingsPreferences.tsx:311
+msgid ""
+"Turn this off to draw minimize, maximize, and close controls inside Linux "
+"Defender. Restart to apply."
+msgstr ""
+"Desative isto para desenhar os controles de minimizar, maximizar e fechar "
+"dentro do Linux Defender. Reinicie para aplicar."
+
+#: desktop/src/pages/SettingsPreferences.tsx:313
+msgid "Restart Linux Defender to apply the title bar change"
+msgstr "Reinicie o Linux Defender para aplicar a alteração da barra de título"
+
+#: desktop/src/pages/SettingsPreferences.tsx:317
 msgid "Scan Behavior"
 msgstr "Comportamento da verificação"
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:318
 msgid "Show Live Scan Progress"
 msgstr "Mostrar progresso da verificação em tempo real"
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:318
 msgid "Display files being scanned in real time."
 msgstr "Exiba os arquivos que estão sendo verificados em tempo real."
 
-#: desktop/src/pages/SettingsPreferences.tsx:312
+#: desktop/src/pages/SettingsPreferences.tsx:319
 msgid "Desktop Notifications"
 msgstr "Notificações da área de trabalho"
 
-#: desktop/src/pages/SettingsPreferences.tsx:312
+#: desktop/src/pages/SettingsPreferences.tsx:319
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr ""
 "Permitir notificações de verificação, atualização, dispositivos e VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:322
 msgid "Update inactivity timeout (minutes)"
 msgstr "Tempo limite de inatividade da atualização (minutos)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:322
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -6840,12 +6904,12 @@ msgstr ""
 "Minutes without output before stopping a manual database update.Active "
 "updates have no total time limit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:328
-#: desktop/src/pages/SettingsPreferences.tsx:329
+#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "File Manager Integration"
 msgstr "Integração com gerenciador de arquivos"
 
-#: desktop/src/pages/SettingsPreferences.tsx:328
+#: desktop/src/pages/SettingsPreferences.tsx:335
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -6854,60 +6918,60 @@ msgstr ""
 "compatíveis. Pacotes instalados configuram isso automaticamente; outros "
 "formatos podem adicionar aqui."
 
-#: desktop/src/pages/SettingsPreferences.tsx:328
+#: desktop/src/pages/SettingsPreferences.tsx:335
 msgid "Configure Integration"
 msgstr "Configurar integração"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:330
+#: desktop/src/pages/SettingsPreferences.tsx:337
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:339
+#: desktop/src/pages/SettingsPreferences.tsx:346
 msgid "Partially installed"
 msgstr "Parcialmente instalado"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:348
 msgid "Not available"
 msgstr "Não disponível"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:348
 msgid "missing"
 msgstr "ausente"
 
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "Repair"
 msgstr "Reparar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:373
+#: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "This exclusion already exists"
 msgstr "Esta exclusão já existe"
 
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:396
 msgid "Unable to choose exclusions: {error}"
 msgstr "Não foi possível escolher exclusões: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:398
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Preset Exclusions"
 msgstr "Exclusões predefinidas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:398
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Diretórios comuns a excluir da verificação. As alterações são salvas "
 "imediatamente."
 
-#: desktop/src/pages/SettingsPreferences.tsx:409
+#: desktop/src/pages/SettingsPreferences.tsx:416
 msgid "Custom Exclusions"
 msgstr "Exclusões personalizadas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:409
+#: desktop/src/pages/SettingsPreferences.tsx:416
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -6915,106 +6979,106 @@ msgstr ""
 "Selecione arquivos ou pastas, ou insira um caminho absoluto de arquivo ou "
 "padrão. As alterações são salvas imediatamente."
 
-#: desktop/src/pages/SettingsPreferences.tsx:415
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:415
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude ou *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:428
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:430
 msgid "Remove {pattern}"
 msgstr "Remover {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "General"
 msgstr "Geral"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Automatically scan storage devices when they are connected."
 msgstr ""
 "Verifique automaticamente os dispositivos de armazenamento quando forem "
 "conectados."
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Enable Device Auto-Scan"
 msgstr "Ativar verificação automática de dispositivos"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Device Types"
 msgstr "Tipos de dispositivo"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Selecione quais tipos de dispositivos montados podem ser verificados."
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Options"
 msgstr "Opções"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Max Device Size (GB)"
 msgstr "Tamanho máximo do dispositivo (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 significa sem limite de tamanho; dispositivos com mais de 10.000 GB não "
 "são aceitos."
 
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Scan Delay (seconds)"
 msgstr "Atraso da verificação (segundos)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/pages/SettingsPreferences.tsx:446
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr ""
 "Aguarde após a montagem antes de iniciar a verificação (0–60 segundos)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Auto-Quarantine Threats"
 msgstr "Colocar ameaças em quarentena automaticamente"
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Notifications"
 msgstr "Notificações"
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Show desktop notifications for device scan events."
 msgstr ""
 "Exiba notificações da área de trabalho sobre eventos de verificação de "
 "dispositivos."
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr ""
 "As notificações da área de trabalho estão desativadas globalmente em "
 "Comportamento."
 
-#: desktop/src/pages/SettingsPreferences.tsx:455
+#: desktop/src/pages/SettingsPreferences.tsx:462
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 "As chaves de API do VirusTotal devem ter exatamente 64 caracteres "
 "hexadecimais"
 
-#: desktop/src/pages/SettingsPreferences.tsx:458
-#: desktop/src/pages/SettingsPreferences.tsx:486
+#: desktop/src/pages/SettingsPreferences.tsx:465
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid "Unable to save the API key"
 msgstr "Não foi possível salvar a chave de API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:464
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:471
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Unable to delete the API key"
 msgstr "Não foi possível excluir a chave de API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7023,71 +7087,71 @@ msgstr ""
 "alternativo de compatibilidade ativado explicitamente; elas nunca são "
 "retornadas à interface."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Configurada ({masked}) usando {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "mascarada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Keyring is locked"
 msgstr "O chaveiro está bloqueado"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Keyring unavailable"
 msgstr "Chaveiro indisponível"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Não configurada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Exatamente 64 caracteres hexadecimais."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Save Key"
 msgstr "Salvar chave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Get a free API key"
 msgstr "Obter uma chave de API gratuita"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Delete Key"
 msgstr "Excluir chave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "When API key is missing"
 msgstr "Quando a chave de API estiver ausente"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Open VirusTotal website"
 msgstr "Abrir o site do VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Show notification only"
 msgstr "Mostrar apenas uma notificação"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Automatic hash check"
 msgstr "Verificação automática de hash"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7096,11 +7160,11 @@ msgstr ""
 "arquivos não são enviados. Requer uma chave configurada; limite de 20 "
 "arquivos por verificação."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Request Limits"
 msgstr "Limites de solicitações"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7109,24 +7173,24 @@ msgstr ""
 "API permitir mais solicitações; 0 desativa um limite e deixa a limitação "
 "para o VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Requests per Minute"
 msgstr "Solicitações por minuto"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Requests per Day"
 msgstr "Solicitações por dia"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Counted across restarts."
 msgstr "Contabilizado entre reinicializações."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Information"
 msgstr "Informações"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7134,16 +7198,16 @@ msgstr ""
 "Plano gratuito: 4 solicitações por minuto, 500 por dia. É possível verificar "
 "arquivos de até 650 MB."
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Delete VirusTotal API key"
 msgstr "Excluir chave da API do VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7151,29 +7215,29 @@ msgstr ""
 "Isso remove a chave do armazenamento seguro. Você precisará informá-la "
 "novamente para usar a verificação do VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:482
+#: desktop/src/pages/SettingsPreferences.tsx:489
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Open urlscan.io website"
 msgstr "Abrir o site do urlscan.io"
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7181,7 +7245,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7191,11 +7255,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7203,187 +7267,187 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:517
 msgid "Unable to read debug logs: {error}"
 msgstr "Não foi possível ler os registros de depuração: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:518
+#: desktop/src/pages/SettingsPreferences.tsx:525
 msgid "Unable to read system information: {error}"
 msgstr "Não foi possível ler as informações do sistema: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:525
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "ZIP archives"
 msgstr "Arquivos ZIP"
 
-#: desktop/src/pages/SettingsPreferences.tsx:526
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "All files"
 msgstr "Todos os arquivos"
 
-#: desktop/src/pages/SettingsPreferences.tsx:528
+#: desktop/src/pages/SettingsPreferences.tsx:535
 msgid "Logs exported successfully"
 msgstr "Registros exportados com sucesso"
 
-#: desktop/src/pages/SettingsPreferences.tsx:530
+#: desktop/src/pages/SettingsPreferences.tsx:537
 msgid "Unable to export logs: {error}"
 msgstr "Não foi possível exportar os registros: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:549
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} arquivo de registro apagado"
 msgstr[1] "{count} arquivos de registro apagados"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Unable to clear logs: {error}"
 msgstr "Não foi possível apagar os registros: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:559
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:554
+#: desktop/src/pages/SettingsPreferences.tsx:561
 msgid "Installation Type: {value}"
 msgstr "Tipo de instalação: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Distribution: {value}"
 msgstr "Distribuição: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:563
 msgid "Desktop Environment: {value}"
 msgstr "Ambiente de desktop: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:557
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Rust Runtime: {value}"
 msgstr "Ambiente de execução do Rust: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Tauri Runtime: {value}"
 msgstr "Ambiente de execução do Tauri: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Platform: {value}"
 msgstr "Plataforma: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Architecture: {value}"
 msgstr "Arquitetura: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Version: {value}"
 msgstr "Versão: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:565
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "System information copied to clipboard"
 msgstr "Informações do sistema copiadas para a área de transferência"
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:574
 msgid "Unable to copy system information: {error}"
 msgstr "Não foi possível copiar as informações do sistema: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Logging Settings"
 msgstr "Configurações de registro"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 "Níveis mais altos geram registros mais detalhados e são aplicados "
 "imediatamente."
 
-#: desktop/src/pages/SettingsPreferences.tsx:573
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Log Level"
 msgstr "Nível de registro"
 
-#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:581
 msgid "Log File Location"
 msgstr "Localização do arquivo de registro"
 
-#: desktop/src/pages/SettingsPreferences.tsx:576
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Log Management"
 msgstr "Gerenciamento de registros"
 
-#: desktop/src/pages/SettingsPreferences.tsx:576
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Exporte um arquivo ZIP para obter suporte ou apague permanentemente os "
 "registros do aplicativo."
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Current Log Size"
 msgstr "Tamanho atual dos registros"
 
-#: desktop/src/pages/SettingsPreferences.tsx:578
+#: desktop/src/pages/SettingsPreferences.tsx:585
 msgid "Export Logs"
 msgstr "Exportar registros"
 
-#: desktop/src/pages/SettingsPreferences.tsx:578
+#: desktop/src/pages/SettingsPreferences.tsx:585
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Salve todos os registros de depuração sanitizados em um arquivo ZIP."
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Clear Logs"
 msgstr "Apagar registros"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "This permanently deletes all debug log files."
 msgstr ""
 "Isso exclui permanentemente todos os arquivos de registro de depuração."
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Clear"
 msgstr "Apagar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:581
+#: desktop/src/pages/SettingsPreferences.tsx:588
 msgid "System Information"
 msgstr "Informações do sistema"
 
-#: desktop/src/pages/SettingsPreferences.tsx:581
+#: desktop/src/pages/SettingsPreferences.tsx:588
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Útil para solucionar problemas e relatar bugs."
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Installation Type"
 msgstr "Tipo de instalação"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Distribution"
 msgstr "Distribuição"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Desktop Environment"
 msgstr "Ambiente de desktop"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Rust Runtime"
 msgstr "Ambiente de execução do Rust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Tauri Runtime"
 msgstr "Ambiente de execução do Tauri"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Platform"
 msgstr "Plataforma"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Copy System Info"
 msgstr "Copiar informações do sistema"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Copy all system information to the clipboard."
 msgstr "Copie todas as informações do sistema para a área de transferência."
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Loading system information…"
 msgstr "Carregando informações do sistema…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:591
 msgid "Clear logs"
 msgstr "Apagar registros"
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:591
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7397,7 +7461,7 @@ msgstr[1] ""
 "Isso exclui permanentemente {count} arquivos de registro, totalizando "
 "{size}. Esta ação não pode ser desfeita."
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:591
 msgid "Delete Logs"
 msgstr "Excluir registros"
 

@@ -287,6 +287,13 @@ struct CapturedOutput {
     evidence: StreamEvidence,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum StdinReply {
+    Scanned,
+    RejectedDescriptor,
+    Oversized,
+}
+
 struct DaemonPhase<'a> {
     arguments: &'a [String],
     stdin: Option<File>,
@@ -920,6 +927,7 @@ fn scan_daemon_target(
     target_count: usize,
     overall_files: u64,
 ) -> ScanResult {
+    let config_path = clamd_config_path(ctx);
     let base_arguments = match daemon_arguments(ctx, force_stream) {
         Ok(arguments) => arguments,
         Err(error) => return ScanResult::error(raw_path, error, "daemon"),
@@ -971,7 +979,8 @@ fn scan_daemon_target(
                 },
                 count.files,
                 &mut progress,
-            );
+            )
+            .0;
             directories_left = 0;
             let _ = fs::remove_file(list);
             accumulator.add(phase);
@@ -1020,88 +1029,382 @@ fn scan_daemon_target(
             },
             count.files,
             &mut progress,
-        );
+        )
+        .0;
         directories_left = 0;
         let _ = fs::remove_file(list);
         accumulator.add(phase);
     }
 
-    for (arguments, paths) in [
-        (&base_arguments, &fd_stdin),
-        (&stream_arguments, &stream_stdin),
-    ] {
-        for path in paths {
-            if job.cancelled.load(Ordering::Acquire) {
-                stopped_for_cancellation = true;
-                break;
-            }
-            let wire_path = path_to_wire(path);
-            let file = match open_daemon_stdin_file(path) {
-                Ok(file) => file,
+    let mut retry_config: Option<AppResult<StreamRetryConfig>> = None;
+    let mut oversized_streams = 0u64;
+    let stdin_targets = fd_stdin
+        .iter()
+        .map(|path| (*path, false))
+        .chain(stream_stdin.iter().map(|path| (*path, true)));
+    for (path, streamed) in stdin_targets {
+        if job.cancelled.load(Ordering::Acquire) {
+            stopped_for_cancellation = true;
+            break;
+        }
+        let wire_path = path_to_wire(path);
+        let arguments = if streamed {
+            &stream_arguments
+        } else {
+            &base_arguments
+        };
+        let (mut phase, mut reply) = run_daemon_stdin_file(
+            ctx,
+            job,
+            DaemonStdinTarget {
+                raw_path,
+                path,
+                wire_path: &wire_path,
+                arguments,
+                directories: stdin_directories,
+                total: count.files,
+                stream_limit: None,
+            },
+            &mut progress,
+        );
+        if !streamed
+            && reply == StdinReply::RejectedDescriptor
+            && !job.cancelled.load(Ordering::Acquire)
+        {
+            let retry = retry_config.get_or_insert_with(|| {
+                stream_retry_config(ctx, config_path.as_deref(), &stream_arguments)
+            });
+            let (mut retried, retried_reply) = match retry {
+                Ok(retry) => run_daemon_stdin_file(
+                    ctx,
+                    job,
+                    DaemonStdinTarget {
+                        raw_path,
+                        path,
+                        wire_path: &wire_path,
+                        arguments: &retry.arguments,
+                        directories: stdin_directories,
+                        total: count.files,
+                        stream_limit: Some(retry.limit),
+                    },
+                    &mut progress,
+                ),
                 Err(error) => {
-                    // One unreadable input must not poison the whole daemon
-                    // verdict: clamd's own open failure is a skipped file.
-                    let mut result = ScanResult {
-                        status: ScanStatus::Clean,
-                        path: raw_path.into(),
-                        stdout: String::new(),
-                        stderr: String::new(),
-                        exit_code: 0,
-                        infected_files: Vec::new(),
-                        scanned_files: 0,
-                        scanned_dirs: 0,
-                        infected_count: 0,
-                        error_message: None,
-                        threat_details: Vec::new(),
-                        skipped_files: Vec::new(),
-                        skipped_count: 0,
-                        warning_message: Some(format!("Skipped unreadable scan input: {error}")),
-                        nonfatal_warnings: Vec::new(),
-                        backend: "daemon".into(),
-                    };
-                    result.skipped_files.push(wire_path);
+                    let mut result = ScanResult::error(raw_path, error.clone(), "daemon");
+                    result.skipped_files.push(wire_path.clone());
                     result.skipped_count = 1;
-                    accumulator.add(result);
-                    continue;
+                    (result, StdinReply::Scanned)
                 }
             };
-            let mut arguments = arguments.clone();
-            arguments.push("-".into());
-            let phase = run_daemon_phase(
-                ctx,
-                job,
-                raw_path,
-                DaemonPhase {
-                    arguments: &arguments,
-                    stdin: Some(file),
-                    files: 1,
-                    directories: stdin_directories,
-                    stdin_path: Some(&wire_path),
-                },
-                count.files,
-                &mut progress,
-            );
-            if phase.status != ScanStatus::Cancelled && phase.exit_code != -1 {
-                stdin_directories = 0;
+            if retried.status != ScanStatus::Cancelled {
+                retried.scanned_dirs = phase.scanned_dirs;
             }
-            accumulator.add(phase);
-            if job.cancelled.load(Ordering::Acquire) {
-                stopped_for_cancellation = true;
-                break;
-            }
+            (phase, reply) = (retried, retried_reply);
         }
-        if stopped_for_cancellation {
+        if reply == StdinReply::Oversized {
+            oversized_streams += 1;
+        }
+        if phase.status != ScanStatus::Cancelled && phase.exit_code != -1 {
+            stdin_directories = 0;
+        }
+        accumulator.add(phase);
+        if job.cancelled.load(Ordering::Acquire) {
+            stopped_for_cancellation = true;
             break;
         }
     }
 
     let mut result = accumulator.finish();
+    if oversized_streams > 0 && result.warning_message.is_none() {
+        result.warning_message = Some(oversized_streams_message(oversized_streams));
+    }
+    if result.status == ScanStatus::Clean && result.scanned_files == 0 && result.skipped_count > 0 {
+        result.status = ScanStatus::Error;
+        if result.exit_code == 0 {
+            result.exit_code = 2;
+        }
+        result.error_message = Some(
+            result
+                .warning_message
+                .take()
+                .unwrap_or_else(|| "No files could be scanned".into()),
+        );
+    }
     if stopped_for_cancellation && result.status != ScanStatus::Cancelled {
         result.status = ScanStatus::Cancelled;
         result.exit_code = -1;
         result.error_message = Some("Scan cancelled by user".into());
     }
     result
+}
+
+struct DaemonStdinTarget<'a> {
+    raw_path: &'a str,
+    path: &'a Path,
+    wire_path: &'a str,
+    arguments: &'a [String],
+    directories: u64,
+    total: u64,
+    stream_limit: Option<u64>,
+}
+
+fn run_daemon_stdin_file(
+    ctx: &Context,
+    job: &Job,
+    target: DaemonStdinTarget<'_>,
+    progress: &mut ProgressState,
+) -> (ScanResult, StdinReply) {
+    let DaemonStdinTarget {
+        raw_path,
+        path,
+        wire_path,
+        arguments,
+        directories,
+        total,
+        stream_limit,
+    } = target;
+    let file = match open_daemon_stdin_file(path) {
+        Ok(file) => file,
+        Err(error) => {
+            // One unreadable input must not poison the whole daemon verdict:
+            // clamd's own open failure is a skipped file.
+            let mut result = ScanResult {
+                status: ScanStatus::Clean,
+                path: raw_path.into(),
+                stdout: String::new(),
+                stderr: String::new(),
+                exit_code: 0,
+                infected_files: Vec::new(),
+                scanned_files: 0,
+                scanned_dirs: 0,
+                infected_count: 0,
+                error_message: None,
+                threat_details: Vec::new(),
+                skipped_files: Vec::new(),
+                skipped_count: 0,
+                warning_message: Some(format!("Skipped unreadable scan input: {error}")),
+                nonfatal_warnings: Vec::new(),
+                backend: "daemon".into(),
+            };
+            result.skipped_files.push(wire_path.into());
+            result.skipped_count = 1;
+            return (result, StdinReply::Scanned);
+        }
+    };
+    let exceeds = |file: &File, limit: u64| file.metadata().is_ok_and(|meta| meta.len() > limit);
+    let mut size_probe = None;
+    if let Some(limit) = stream_limit {
+        if exceeds(&file, limit) {
+            return (
+                oversized_stream_result(raw_path, wire_path, directories, limit),
+                StdinReply::Oversized,
+            );
+        }
+        size_probe = file.try_clone().ok().map(|probe| (probe, limit));
+    }
+    let mut arguments = arguments.to_vec();
+    arguments.push("-".into());
+    let before_files = progress.files_scanned;
+    let (phase, rejected_descriptor) = run_daemon_phase(
+        ctx,
+        job,
+        raw_path,
+        DaemonPhase {
+            arguments: &arguments,
+            stdin: Some(file),
+            files: 1,
+            directories,
+            stdin_path: Some(wire_path),
+        },
+        total,
+        progress,
+    );
+    // Only a clean verdict depends on having read the whole stream.
+    if let Some((probe, limit)) = size_probe {
+        if phase.status == ScanStatus::Clean && exceeds(&probe, limit) {
+            progress.files_scanned = before_files;
+            progress.infected_paths.remove(wire_path);
+            return (
+                oversized_stream_result(raw_path, wire_path, directories, limit),
+                StdinReply::Oversized,
+            );
+        }
+    }
+    (
+        phase,
+        if rejected_descriptor {
+            StdinReply::RejectedDescriptor
+        } else {
+            StdinReply::Scanned
+        },
+    )
+}
+
+struct StreamRetryConfig {
+    arguments: Vec<String>,
+    limit: u64,
+    copy: PathBuf,
+}
+
+impl Drop for StreamRetryConfig {
+    fn drop(&mut self) {
+        let _ = fs::remove_file(&self.copy);
+    }
+}
+
+fn stream_retry_config(
+    ctx: &Context,
+    config_path: Option<&str>,
+    stream_arguments: &[String],
+) -> AppResult<StreamRetryConfig> {
+    let path = config_path.ok_or_else(|| {
+        "Cannot stream this file to clamd: the clamd configuration with its StreamMaxLength was not found".to_owned()
+    })?;
+    let bytes = crate::config::read_config_bytes(ctx, Path::new(path))?;
+    let limit = stream_max_length(&bytes).ok_or_else(|| {
+        format!("Cannot stream this file to clamd: StreamMaxLength in {path} is not a valid size")
+    })?;
+    let copy = write_private_scan_file(ctx, "conf", |file| file.write_all(&bytes))
+        .map_err(|error| format!("Unable to copy the clamd configuration: {error}"))?;
+    let mut arguments = vec![
+        "--config-file".to_owned(),
+        copy.to_string_lossy().into_owned(),
+    ];
+    let mut rest = stream_arguments.iter();
+    if stream_arguments
+        .first()
+        .is_some_and(|argument| argument == "--config-file")
+    {
+        rest.nth(1);
+    }
+    arguments.extend(rest.cloned());
+    Ok(StreamRetryConfig {
+        arguments,
+        limit,
+        copy,
+    })
+}
+
+fn write_private_scan_file(
+    ctx: &Context,
+    extension: &str,
+    write: impl FnOnce(&mut File) -> std::io::Result<()>,
+) -> AppResult<PathBuf> {
+    fs::create_dir_all(&ctx.paths.data_dir)
+        .map_err(|error| format!("Unable to create private scan directory: {error}"))?;
+    let sequence = REQUEST_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+    let path = ctx.paths.data_dir.join(format!(
+        ".linux-defender-clamdscan-{}-{sequence}.{extension}",
+        std::process::id()
+    ));
+    let result = (|| -> AppResult<()> {
+        let mut file = OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .mode(0o600)
+            .open(&path)
+            .map_err(|error| format!("Unable to create private clamd file: {error}"))?;
+        write(&mut file)
+            .and_then(|_| file.sync_all())
+            .map_err(|error| format!("Unable to write private clamd file: {error}"))
+    })();
+    if let Err(error) = result {
+        let _ = fs::remove_file(&path);
+        return Err(error);
+    }
+    Ok(path)
+}
+
+fn rejected_descriptor_reply(stdout: &[u8]) -> bool {
+    stdout.split(|byte| *byte == b'\n').any(|line| {
+        let line = String::from_utf8_lossy(line);
+        line.starts_with("fd[") && line.ends_with(": Not a regular file ERROR")
+    })
+}
+
+const DEFAULT_STREAM_MAX_LENGTH: u64 = 100 * 1024 * 1024;
+
+fn stream_max_length(config: &[u8]) -> Option<u64> {
+    let mut limit = None;
+    for line in config.split(|byte| *byte == b'\n') {
+        let line = line.trim_ascii_start();
+        let Some(value) = line.strip_prefix(b"StreamMaxLength") else {
+            continue;
+        };
+        if !value
+            .first()
+            .is_some_and(|byte| matches!(byte, b' ' | b'\t'))
+        {
+            continue;
+        }
+        let size = parse_clamd_size(std::str::from_utf8(value).ok()?)?;
+        limit.get_or_insert(size);
+    }
+    Some(limit.unwrap_or(DEFAULT_STREAM_MAX_LENGTH))
+}
+
+fn parse_clamd_size(value: &str) -> Option<u64> {
+    let value = value.trim();
+    let value = match value.strip_prefix('"') {
+        Some(quoted) => &quoted[..quoted.rfind('"')?],
+        None => value,
+    };
+    let (digits, factor) = match value.as_bytes().last()? {
+        b'k' | b'K' => (&value[..value.len() - 1], 1 << 10),
+        b'm' | b'M' => (&value[..value.len() - 1], 1 << 20),
+        b'g' | b'G' => (&value[..value.len() - 1], 1 << 30),
+        _ => (value, 1),
+    };
+    let (digits, radix) = match digits.strip_prefix('0') {
+        Some(octal) if !octal.is_empty() => (octal, 8),
+        _ => (digits, 10),
+    };
+    if digits.is_empty() || !digits.chars().all(|digit| digit.is_digit(radix)) {
+        return None;
+    }
+    let bytes = u64::from_str_radix(digits, radix)
+        .ok()
+        .and_then(|number| number.checked_mul(factor))
+        .filter(|bytes| (1..=i64::MAX as u64).contains(bytes))
+        .unwrap_or(i64::MAX as u64);
+    Some(bytes)
+}
+
+fn oversized_stream_result(
+    raw_path: &str,
+    wire_path: &str,
+    directories: u64,
+    limit: u64,
+) -> ScanResult {
+    let message = format!(
+        "{wire_path}: Not scanned because clamd cannot read it directly and it exceeds StreamMaxLength ({limit} bytes)"
+    );
+    ScanResult {
+        status: ScanStatus::Clean,
+        path: raw_path.into(),
+        stdout: String::new(),
+        stderr: String::new(),
+        exit_code: 2,
+        infected_files: Vec::new(),
+        scanned_files: 0,
+        scanned_dirs: directories,
+        infected_count: 0,
+        error_message: None,
+        threat_details: Vec::new(),
+        skipped_files: vec![wire_path.into()],
+        skipped_count: 1,
+        warning_message: None,
+        nonfatal_warnings: vec![message],
+        backend: "daemon".into(),
+    }
+}
+
+fn oversized_streams_message(count: u64) -> String {
+    if count == 1 {
+        "1 file was too large to stream to clamd and was not scanned".into()
+    } else {
+        format!("{count} files were too large to stream to clamd and were not scanned")
+    }
 }
 
 fn run_daemon_phase(
@@ -1111,7 +1414,7 @@ fn run_daemon_phase(
     phase: DaemonPhase<'_>,
     total: u64,
     progress: &mut ProgressState,
-) -> ScanResult {
+) -> (ScanResult, bool) {
     let DaemonPhase {
         arguments,
         stdin,
@@ -1127,9 +1430,11 @@ fn run_daemon_phase(
     });
     let output = match output {
         Ok(output) => output,
-        Err(error) => return ScanResult::error(raw_path, error, "daemon"),
+        Err(error) => return (ScanResult::error(raw_path, error, "daemon"), false),
     };
-    finalize_daemon_phase(
+    let rejected_descriptor =
+        stdin_path.is_some() && rejected_descriptor_reply(&output.stdout_bytes);
+    let result = finalize_daemon_phase(
         raw_path,
         DaemonPhaseEvidence {
             output,
@@ -1138,7 +1443,8 @@ fn run_daemon_phase(
             stdin_path,
             scanned_files: progress.files_scanned.saturating_sub(before_files),
         },
-    )
+    );
+    (result, rejected_descriptor)
 }
 
 fn finalize_daemon_phase(raw_path: &str, evidence: DaemonPhaseEvidence<'_>) -> ScanResult {
@@ -3599,6 +3905,55 @@ mod tests {
         let (safe, stdin) = split_daemon_stdin_paths(&paths);
         assert_eq!(safe, vec![&short]);
         assert_eq!(stdin, vec![&long]);
+    }
+
+    #[test]
+    fn stream_max_length_follows_clamd_syntax() {
+        assert_eq!(parse_clamd_size("5M"), Some(5 << 20));
+        assert_eq!(parse_clamd_size("010"), Some(8));
+        assert_eq!(parse_clamd_size("\"2K\""), Some(2048));
+        assert_eq!(parse_clamd_size("0"), Some(i64::MAX as u64));
+        assert_eq!(parse_clamd_size("1.5M"), None);
+        assert_eq!(parse_clamd_size("10T"), None);
+    }
+
+    #[test]
+    fn stream_max_length_keeps_the_first_value_and_rejects_invalid_later_ones() {
+        assert_eq!(
+            stream_max_length(b"# comment\nStreamMaxLength 5M\nStreamMaxLength 1M\n"),
+            Some(5 << 20)
+        );
+        assert_eq!(
+            stream_max_length(b"StreamMaxLength 5M\nStreamMaxLength nope\n"),
+            None
+        );
+        assert_eq!(
+            stream_max_length(b"streammaxlength 5M\n"),
+            Some(DEFAULT_STREAM_MAX_LENGTH)
+        );
+    }
+
+    #[test]
+    fn only_fd_descriptor_rejections_are_retried() {
+        assert!(rejected_descriptor_reply(
+            b"fd[10]: Not a regular file ERROR\n/tmp/file: OK\n"
+        ));
+        assert!(!rejected_descriptor_reply(
+            b"stream: Not a regular file ERROR\n"
+        ));
+        assert!(!rejected_descriptor_reply(b"fd[10]: Access denied ERROR\n"));
+    }
+
+    #[test]
+    fn oversized_stream_warning_uses_the_right_plural() {
+        assert_eq!(
+            oversized_streams_message(1),
+            "1 file was too large to stream to clamd and was not scanned"
+        );
+        assert_eq!(
+            oversized_streams_message(2),
+            "2 files were too large to stream to clamd and were not scanned"
+        );
     }
 
     #[test]

@@ -38,6 +38,7 @@ url.workspace = true
 uuid.workspace = true
 walkdir.workspace = true
 zip.workspace = true
+zbus5.workspace = true
 
 
 [dev-dependencies]

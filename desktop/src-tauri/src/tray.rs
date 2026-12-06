@@ -1,13 +1,15 @@
 use ksni::{
     menu::{StandardItem, SubMenu},
-    MenuItem, Status, Tray, TrayMethods,
+    MenuItem, Status, ToolTip, Tray, TrayMethods,
 };
+
+mod busy_icon;
 use linux_defender_core::common::{expand_path, is_flatpak, path_to_wire};
 use serde_json::{json, Value};
 use std::{
     sync::{
         atomic::{AtomicBool, Ordering},
-        mpsc::{self, Sender},
+        mpsc::{self, RecvTimeoutError, Sender},
         Arc, Mutex,
     },
     thread,
@@ -24,6 +26,8 @@ pub struct TrayLabels {
     pub update_database: String,
     pub scan_profile: String,
     pub quit: String,
+    pub scanning: String,
+    pub updating: String,
 }
 
 pub struct TrayController {
@@ -54,6 +58,7 @@ impl TrayController {
     ) -> Arc<Self> {
         let available = Arc::new(AtomicBool::new(false));
         let availability_emit = emit.clone();
+        let busy_frames = busy_frames(protected_icon);
         let tray = NativeTray {
             emit,
             available: available.clone(),
@@ -62,6 +67,8 @@ impl TrayController {
             profiles: Vec::new(),
             quick_scan_fallback,
             protected_icon: sni_icon(protected_icon),
+            busy_frames,
+            frame: 0,
         };
         let controller = Arc::new(Self {
             available,
@@ -82,7 +89,29 @@ impl TrayController {
                     mark_unavailable();
                     return;
                 };
-                while let Ok(update) = receiver.recv() {
+                let mut busy = false;
+                let mut frame = 0usize;
+                loop {
+                    let update = match receiver.recv_timeout(std::time::Duration::from_millis(250))
+                    {
+                        Ok(update) => update,
+                        Err(RecvTimeoutError::Disconnected) => break,
+                        Err(RecvTimeoutError::Timeout) => {
+                            if !busy {
+                                continue;
+                            }
+                            frame = (frame + 1) % busy_icon::FRAME_COUNT;
+                            if tauri::async_runtime::block_on(
+                                handle.update(move |tray| tray.frame = frame),
+                            )
+                            .is_none()
+                            {
+                                mark_unavailable();
+                                break;
+                            }
+                            continue;
+                        }
+                    };
                     match update {
                         TrayUpdate::Profiles(profiles) => {
                             if tauri::async_runtime::block_on(
@@ -95,9 +124,12 @@ impl TrayController {
                             }
                         }
                         TrayUpdate::Status(status) => {
-                            if tauri::async_runtime::block_on(
-                                handle.update(move |tray| tray.status = status),
-                            )
+                            busy = status.is_busy();
+                            frame = 0;
+                            if tauri::async_runtime::block_on(handle.update(move |tray| {
+                                tray.status = status;
+                                tray.frame = 0;
+                            }))
                             .is_none()
                             {
                                 mark_unavailable();
@@ -163,6 +195,7 @@ impl TrayController {
     pub fn apply_event(&self, event: &str, data: &Value) {
         let status = match event {
             "scan-progress" => Some(TrayStatus::Scanning),
+            "update-progress" => Some(TrayStatus::Updating),
             "scan-complete" => match data
                 .get("result")
                 .and_then(|result| result.get("status"))
@@ -227,7 +260,14 @@ enum TrayStatus {
     Protected,
     Warning,
     Scanning,
+    Updating,
     Threat,
+}
+
+impl TrayStatus {
+    fn is_busy(self) -> bool {
+        matches!(self, Self::Scanning | Self::Updating)
+    }
 }
 
 struct NativeTray {
@@ -238,6 +278,8 @@ struct NativeTray {
     profiles: Vec<Value>,
     quick_scan_fallback: String,
     protected_icon: ksni::Icon,
+    busy_frames: Vec<ksni::Icon>,
+    frame: usize,
 }
 
 impl NativeTray {
@@ -287,7 +329,10 @@ impl NativeTray {
 }
 
 fn sni_icon(image: &tauri::image::Image<'_>) -> ksni::Icon {
-    let rgba = image.rgba();
+    rgba_icon(image.width(), image.height(), image.rgba())
+}
+
+fn rgba_icon(width: u32, height: u32, rgba: &[u8]) -> ksni::Icon {
     let (pixels, remainder) = rgba.as_chunks::<4>();
     debug_assert!(remainder.is_empty());
     let mut data = Vec::with_capacity(rgba.len());
@@ -295,10 +340,17 @@ fn sni_icon(image: &tauri::image::Image<'_>) -> ksni::Icon {
         data.extend_from_slice(&[alpha, red, green, blue]);
     }
     ksni::Icon {
-        width: i32::try_from(image.width()).expect("bundled tray icon width exceeds SNI limits"),
-        height: i32::try_from(image.height()).expect("bundled tray icon height exceeds SNI limits"),
+        width: i32::try_from(width).expect("bundled tray icon width exceeds SNI limits"),
+        height: i32::try_from(height).expect("bundled tray icon height exceeds SNI limits"),
         data,
     }
+}
+
+fn busy_frames(image: &tauri::image::Image<'_>) -> Vec<ksni::Icon> {
+    busy_icon::frames(image.rgba(), image.width(), image.height())
+        .into_iter()
+        .map(|rgba| rgba_icon(busy_icon::FRAME_SIZE, busy_icon::FRAME_SIZE, &rgba))
+        .collect()
 }
 
 impl Tray for NativeTray {
@@ -312,7 +364,7 @@ impl Tray for NativeTray {
 
     fn status(&self) -> Status {
         match self.status {
-            TrayStatus::Protected | TrayStatus::Scanning => Status::Active,
+            TrayStatus::Protected | TrayStatus::Scanning | TrayStatus::Updating => Status::Active,
             TrayStatus::Warning | TrayStatus::Threat => Status::NeedsAttention,
         }
     }
@@ -321,7 +373,7 @@ impl Tray for NativeTray {
         match self.status {
             TrayStatus::Protected => String::new(),
             TrayStatus::Warning => "dialog-warning".into(),
-            TrayStatus::Scanning => "view-refresh".into(),
+            TrayStatus::Scanning | TrayStatus::Updating => String::new(),
             TrayStatus::Threat => "dialog-error".into(),
         }
     }
@@ -329,7 +381,26 @@ impl Tray for NativeTray {
     fn icon_pixmap(&self) -> Vec<ksni::Icon> {
         match self.status {
             TrayStatus::Protected => vec![self.protected_icon.clone()],
-            TrayStatus::Warning | TrayStatus::Scanning | TrayStatus::Threat => Vec::new(),
+            TrayStatus::Scanning | TrayStatus::Updating => self
+                .busy_frames
+                .get(self.frame % self.busy_frames.len())
+                .cloned()
+                .into_iter()
+                .collect(),
+            TrayStatus::Warning | TrayStatus::Threat => Vec::new(),
+        }
+    }
+
+    fn tool_tip(&self) -> ToolTip {
+        let description = match self.status {
+            TrayStatus::Scanning => self.labels.scanning.clone(),
+            TrayStatus::Updating => self.labels.updating.clone(),
+            _ => String::new(),
+        };
+        ToolTip {
+            title: "Linux Defender".into(),
+            description,
+            ..Default::default()
         }
     }
 
@@ -369,7 +440,22 @@ impl Tray for NativeTray {
             }
         }
         let quick_scan = self.quick_scan_event();
-        let mut menu = vec![
+        let mut menu = Vec::new();
+        if self.status.is_busy() {
+            let (label, action) = if self.status == TrayStatus::Updating {
+                (&self.labels.updating, "show-update")
+            } else {
+                (&self.labels.scanning, "show-scan")
+            };
+            menu.push(Self::item(
+                label,
+                "view-refresh",
+                self.emit.clone(),
+                "notification-activated",
+                json!({ "action": action }),
+            ));
+        }
+        menu.extend(vec![
             Self::item(
                 &self.labels.show,
                 "security-high",
@@ -398,7 +484,7 @@ impl Tray for NativeTray {
                 "start-update",
                 json!({}),
             ),
-        ];
+        ]);
         if !profile_items.is_empty() {
             menu.push(
                 SubMenu {

@@ -8,6 +8,7 @@
   "permissions": [
     "core:event:allow-listen",
     "core:event:allow-unlisten",
+    "core:window:allow-start-dragging",
     "allow-request",
     "allow-choose-paths",
     "allow-save-export",
@@ -16,6 +17,7 @@
     "allow-open-path",
     "allow-app-close",
     "allow-app-restart",
+    "allow-window-control",
     "allow-startup-state"
   ]
 }

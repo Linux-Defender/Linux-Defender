@@ -203,6 +203,7 @@ pub fn default_settings() -> Value {
         "device_auto_scan_auto_quarantine": false,
         "device_auto_scan_skip_on_battery": true
     });
+    settings["use_system_titlebar"] = Value::Bool(true);
     settings["virustotal_requests_per_minute"] =
         Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_MINUTE);
     settings["virustotal_requests_per_day"] = Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_DAY);

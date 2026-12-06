@@ -89,7 +89,7 @@ Online lookups follow `HTTPS_PROXY`, `ALL_PROXY`, and `NO_PROXY` when set. Other
 
 ## A privileged settings change is blocked
 
-Protected host settings require a trusted helper and graphical Polkit authorization. Linux Defender 0.7.4 is the latest published release, and the matching signed helper package is attached to `v0.7.4`. Legacy helper protocol and package identifiers remain for upgrade compatibility. Use only a helper whose owner, permissions, protocol, version, and architecture have been independently verified, and never install a helper from a different product release or bypass trust checks.
+Protected host settings require a trusted helper and graphical Polkit authorization. Linux Defender 0.7.5 is the latest published release, and the matching signed helper package is attached to `v0.7.5`. Legacy helper protocol and package identifiers remain for upgrade compatibility. Use only a helper whose owner, permissions, protocol, version, and architecture have been independently verified, and never install a helper from a different product release or bypass trust checks.
 
 If authorization is cancelled or a helper check fails, the protected write remains blocked. Review the exact failure and retry only after a verified helper is available. If an apply fails after some host files were written, use **See Configuration** to inspect each target before manually changing it; the view is read-only. Settings saved before the failure stay saved; the failure only affects the remaining protected writes.
 
