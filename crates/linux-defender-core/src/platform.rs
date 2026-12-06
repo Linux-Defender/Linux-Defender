@@ -895,7 +895,7 @@ fn asset_matches_on_disk(paths: &IntegrationPaths, asset: &IntegrationAsset) -> 
         // Never read through a symlink. A non-regular file is treated as a
         // mismatch so write_asset can reject it under O_NOFOLLOW.
         Ok(metadata) if metadata.file_type().is_file() => fs::read(&destination)
-            .map(|bytes| bytes == asset.bytes)
+            .map(|bytes| bytes.as_slice() == asset.bytes.as_ref())
             .unwrap_or(false),
         _ => false,
     }
