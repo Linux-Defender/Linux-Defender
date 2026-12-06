@@ -17,7 +17,7 @@ Verify that your desktop actually shows the icon before relying on background st
 
 ## Tray actions
 
-Right-click the icon to show/hide the window, run Quick Scan or Full Scan, select a saved profile, update definitions, or quit. The normal protected state uses Linux Defender's bundled official logo, so source, AppImage, Flatpak, and Debian installs do not depend on a host icon-theme asset. Temporary warning, scanning, and threat states retain their desktop status indicators. Scans continue when the window is hidden; quitting cancels them.
+Right-click the icon to show/hide the window, run Quick Scan or Full Scan, select a saved profile, update definitions, or quit. The normal protected state uses Linux Defender's bundled official logo, so source, AppImage, Flatpak, and Debian installs do not depend on a host icon-theme asset. Temporary warning, scanning, and threat states retain their desktop status indicators. While a scan or definition update is running, the tray icon animates and its tooltip and menu identify the busy state; the scan and update actions stay unavailable until that operation finishes. Scans continue when the window is hidden; quitting cancels them.
 
 ## Autostart
 

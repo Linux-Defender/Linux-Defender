@@ -457,7 +457,7 @@ Open upstream work reviewed, not silently skipped:
 
 - PR `#408` (Restart Now) — **ported additively** as a native `app_restart` command with a scan-active guard, a visible **Restart Now** button in Preferences → Language, and translated failure text. The explicit close path stays untouched.
 - PR `#404` (recheck helper version after failed protected save) — **merged upstream in `9792a045` on 2026-11-30**; deferred here because our helper-trust dialog already surfaces failed protected writes and offers install/recovery, and an installed-version fingerprint needs a tested protocol change. The earlier "not merged" statement is superseded.
-- PR `#409` (client-side window decorations) and issue `#397` — deferred: replacing system decorations changes the close path that was just hardened and verified; Guardian/native titlebar remains the default.
+- PR `#409` (client-side window decorations) and issue `#397` — adopted as an opt-in: the default remains the system title bar and the hardened native close path, while the new Window Appearance setting enables an in-window header bar with minimize, maximize/restore and close controls after restart.
 - Issue `#411` (tray busy animation) — cosmetic; deferred with no behavior impact.
 - Issue `#400` is satisfied by the Restart Now port; `#396`/`#398`/`#399`/`#402` are satisfied by the control and focus ports above.
 
@@ -661,7 +661,7 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | Upstream | Disposition |
 | --- | --- |
 | #408/#432 Restart Now after a language change | Covered: `SettingsPreferences.tsx` already shows Restart Now on the language notice and listens for `linux-defender-restart`. |
-| #409 draw window controls | Not adopted: the window keeps native decorations; the custom headerbar in #409 is tied to upstream `window_chrome.rs` and would replace the OS titlebar. |
+| #409 draw window controls | Adopted as an opt-in in-window title bar. The system title bar stays the default; the setting stores `use_system_titlebar`, applies after restart, and routes minimize/maximize/close through the existing native window policy. |
 | #417 secret-service 6.0.0 | Adopted locally in `748c032f` with regenerated Flatpak sources. |
 | #418 remove generic landing styling, #457 unify brand palette | Not adopted: the public site and app palette are deliberately product-specific (`guard-*` tokens) and already axe/Lighthouse clean. |
 | #422 isolate frontend test mocks | Adopted: `loadCatalog` takes an injectable `fetchCatalog` and `resetCatalogForTests` clears module state, so `desktop/tests/i18n.test.ts` no longer calls `mock.module` (Bun keeps that override for every later test file; verified with a probe). |
@@ -671,11 +671,11 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | #427 FreshClam custom signature failures, #458 verify service updates | Partially covered: updater parsing already recognizes custom-feed and updated-with-version lines. The service-update verification rewrite is deferred until our updater input handling is reconciled; it does not change the reported DB state today. |
 | #428 keep window open until restart confirms | Not adopted: our restart path already exits through `app_restart` and restores the window through `StartupBoundary`; the upstream confirmation protocol needs its own runtime socket. |
 | #430 FreshClam config discovery and protected paths | Covered: `resolve_freshclam_conf_path`, `detect_freshclam_conf_path`, and bounded path checks are already present. |
-| #448 network table/per-program/admin views | Not adopted: the Network page and snapshot cover interfaces and connections; the per-program and admin break-down is a larger UI feature that would need its own tests. |
+| #448 network table/per-program/admin views | Adopted the per-program view: the Network page toggles between individual sockets and program-group cards with PID and socket counts, while unattributed sockets remain in an unknown-owner group. The separate administrator process snapshot remains out of scope. |
 | #449 @babel/parser 8.1.3 | Adopted: `desktop/package.json`, `desktop/bun.lock`, and Flatpak sources all pin 8.1.3. |
 | #452 contrast and small-screen hero | Adopted selectively: footer meta and nav version chip raised to `text-white/60`. |
-| #454 tray busy state | Not adopted: the tray keeps the idle/protected icons; the scan page and notifications already surface progress. |
-| #455 scanner stdin fd/stream retry | Covered by our own scanner: stdin paths are split from file-list paths, opened with `O_NOFOLLOW`/`O_CLOEXEC`/`O_NONBLOCK`, attributed back to the real path, and streamed with `--stream` when needed. |
+| #454 tray busy state | Adopted: the pure-Rust tray renders animated busy frames during scans and updates, updates its tooltip and menu labels, and reuses the existing translated status strings. |
+| #455 scanner stdin fd/stream retry | Adopted in addition to the existing safe stdin paths: clamd descriptor rejections retry once through stdin using a private scan file and the effective `StreamMaxLength`, and oversized or all-skipped streams are reported instead of treated as clean. |
 | #460 blog with giscus comments | Not adopted: publishing a blog requires enabling giscus on a third-party origin; the documentation site stays script-free apart from Starlight plus the scrollable-region helper. |
 
 ## Upstream v0.6.2 and the final 16 commits (`6a6841f..ffb1444d`, 2026-12-05 review)
