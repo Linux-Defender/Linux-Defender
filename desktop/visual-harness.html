@@ -12,14 +12,14 @@
       };
       window.__TAURI_INTERNALS__ = {
         invoke: async (cmd, args) => {
-          if (cmd === "startup_state") return { version: "0.7.4", tray_available: false, active_jobs: [], accent: null };
+          if (cmd === "startup_state") return { version: "0.7.5", tray_available: false, active_jobs: [], accent: null };
           if (cmd === "plugin:event|listen") return "harness-event";
           if (cmd === "plugin:event|unlisten") return null;
           if (cmd === "request") {
             const a = args && args.action;
             if (a === "i18n.catalog") return { language: "en", messages: {}, languages: [{ code: "en", name: "English" }] };
             if (a === "settings.get") return {};
-            if (a === "privileged.status") return { installed: true, installable: false, needs_onboarding: false, version: "0.7.4", state: "installed", detail: null };
+            if (a === "privileged.status") return { installed: true, installable: false, needs_onboarding: false, version: "0.7.5", state: "installed", detail: null };
             if (a === "profiles.list") return { profiles: [{
               id: "quick", name: "Quick Scan", targets: [], exclusions: { paths: [], patterns: [] },
               is_default: true, description: "Fast scan of the Downloads folder for quick threat detection", options: {}
@@ -70,7 +70,7 @@
             if (a === "logs.list" || a === "logs.get" || a === "logs.daemon") return [];
             if (a === "logs.debug_info") return {};
             if (a === "quarantine.list") return { entries: [], total_size: 0, entry_count: 0, matched_count: 0, cursor: null, next_cursor: null };
-            if (a === "platform.system_info") return { installation_type: "native", distribution: "CachyOS", desktop_environment: "Sway", platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.7.4", rust_runtime: "stable", tauri_runtime: "2" };
+            if (a === "platform.system_info") return { installation_type: "native", distribution: "CachyOS", desktop_environment: "Sway", platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.7.5", rust_runtime: "stable", tauri_runtime: "2" };
             if (a === "platform.integrations_status") return { integrations: [] };
             if (a === "config.load" || a === "config.detect" || a === "config.validate") return {};
             if (a === "urlhaus.feed_url") return {};

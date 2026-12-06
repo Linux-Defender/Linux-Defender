@@ -24,11 +24,16 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_wrong_workflow_count_fails_closed(self) -> None:
         target = ROOT / "AGENTS.md"
         original = target.read_text(encoding="utf-8")
+        live = len(list((ROOT / ".github/workflows").glob("*.yml")))
+        wrong = live - 1
         try:
-            target.write_text(original.replace("All 29 workflows", "All 28 workflows"), encoding="utf-8")
+            target.write_text(
+                original.replace(f"All {live} workflows", f"All {wrong} workflows"),
+                encoding="utf-8",
+            )
             result = self.run_checker()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("AGENTS.md claims 28 workflows", result.stderr)
+            self.assertIn(f"AGENTS.md claims {wrong} workflows", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
 

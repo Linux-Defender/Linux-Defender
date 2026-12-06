@@ -17,7 +17,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `zizmor.yml` | Weekly | Workflow/action security audit: unpinned actions, over-broad permissions, template injection, credential persistence; weekly schedule catches newly known-vulnerable actions. |
 | `upstream-freshness.yml` | Weekly | Imported skill hashes in `skills-lock.json` and every reviewed upstream head in `parity-lock.json` (ClamUI, Lenspect, ClamTk, ClamAV Bytecode Compiler, four ClamTk desktop plugins, ClamTk build files, Thunar Shredder). |
 
-Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`,
+Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
 `i18n.yml`, `website.yml`, `dependency-review.yml`,
 `dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events. Every
 workflow also declares `workflow_dispatch` so it can be triggered manually for

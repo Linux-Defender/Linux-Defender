@@ -1,0 +1,75 @@
+name: Sign Release Tag
+
+# One-time, input-locked tag signer for a prepared release commit. The
+# release private key and passphrase come from repository secrets, so the
+# tag can be signed without exposing the key to a workstation.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Exact release version, for example 0.7.5"
+        required: true
+        type: string
+      commit:
+        description: "Full commit SHA that the tag must point at"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.commit }}
+
+      - name: Validate the requested tag
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^0\.[0-9]+\.[0-9]+$ ]] || { echo "invalid version" >&2; exit 1; }
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid commit" >&2; exit 1; }
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git rev-parse origin/main)" = "$COMMIT"
+          test "$(git show HEAD:Cargo.toml | sed -n "s/^version = \"\\(.*\\)\"/\\1/p" | head -1)" = "$VERSION"
+          test "$(git show HEAD:RELEASE_NOTES.md | grep -c "\`v$VERSION\` is the latest published release")" -eq 1
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
+
+      - name: Import the release key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          test -n "$GPG_PRIVATE_KEY"
+          test -n "$GPG_PASSPHRASE"
+          printf "%s" "$GPG_PRIVATE_KEY" | gpg --batch --import
+          fingerprint="F0325E26C3FD0BD872B623D7507AED3D98148CD6"
+          keygrip="$(gpg --batch --with-keygrip --list-secret-keys "$fingerprint" | sed -n "s/^[[:space:]]*Keygrip = //p" | head -1)"
+          test -n "$keygrip"
+          preset="$(command -v gpg-preset-passphrase || true)"
+          if [ -z "$preset" ]; then preset=/usr/lib/gnupg/gpg-preset-passphrase; fi
+          test -x "$preset"
+          printf "%s" "$GPG_PASSPHRASE" | "$preset" --preset "$keygrip"
+          printf "%s" "$GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$fingerprint" --detach-sign --output /tmp/import-proof.sig RELEASE_NOTES.md
+          gpg --batch --verify /tmp/import-proof.sig RELEASE_NOTES.md
+
+      - name: Create and push the signed tag
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git config user.name "Linux Defender Release Signing"
+          git config user.email "Shivelydanie777@gmail.com"
+          git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          git tag -s "v$VERSION" -m "Linux Defender $VERSION"
+          git tag -v "v$VERSION"
+          git push origin "refs/tags/v$VERSION"
