@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+No unreleased changes yet.
+
 ## [0.7.5] - 2026-12-06
 
 ### Interface
