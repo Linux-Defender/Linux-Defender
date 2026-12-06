@@ -676,7 +676,7 @@ Reviewed all 30 commits above the previous `9792a045` parity pin. The CI hardeni
 | #452 contrast and small-screen hero | Adopted selectively: footer meta and nav version chip raised to `text-white/60`. |
 | #454 tray busy state | Adopted: the pure-Rust tray renders animated busy frames during scans and updates, updates its tooltip and menu labels, and reuses the existing translated status strings. |
 | #455 scanner stdin fd/stream retry | Adopted in addition to the existing safe stdin paths: clamd descriptor rejections retry once through stdin using a private scan file and the effective `StreamMaxLength`, and oversized or all-skipped streams are reported instead of treated as clean. |
-| #460 blog with giscus comments | Not adopted: publishing a blog requires enabling giscus on a third-party origin; the documentation site stays script-free apart from Starlight plus the scrollable-region helper. |
+| #460 blog with giscus comments | Blog adopted: `starlight-blog` publishes the 0.7.5 release post, an RSS feed, author/tag routes and header navigation. Giscus remains opt-in and off until a project-owned comments repository and the giscus GitHub App are installed; the site does not embed a widget that cannot create discussions. |
 
 ## Upstream v0.6.2 and the final 16 commits (`6a6841f..ffb1444d`, 2026-12-05 review)
 
@@ -685,7 +685,7 @@ Reviewed the published [v0.6.2 release](https://github.com/linx-systems/clamui/r
 | Upstream | Disposition |
 | --- | --- |
 | #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `aur/README.md` and the site; GitHub workflow badges cover all 29 workflows. A store badge for Flathub is not added because this build is not published there. |
-| #460/#461/#466/#467/#468/#469/#470/#471/#473/#474 blog, giscus comments, SEO/IndexNow, share button, covers and post-card changes | Not adopted: the blog depends on a third-party comment service and IndexNow ping; keeping the documentation site script-free is an explicit privacy decision. No behavior gap in the scanner or docs. |
+| #460/#461/#466/#467/#468/#469/#470/#471/#473/#474 blog, giscus comments, SEO/IndexNow, share button, covers and post-card changes | Blog, RSS and IndexNow adopted: the deploy workflow collects sitemap URLs, posts a keyed IndexNow request from the deploy job, and never fails a deploy when the API is unavailable. The key file lives under `website/public`. Giscus stays off until a project-owned discussions repository and GitHub App installation exist; no upstream comment repository is reused. |
 | #462 Starlight 0.43.2 | Adopted: `website/package.json` pins `@astrojs/starlight` 0.43.2. |
 | #463/#465 Weblate link and cover image | Not adopted: Linux Defender has no hosted Weblate project; linking ClamUI's Weblate would send translations to the wrong project. Translators use the documented local gettext workflow. |
 | #475 flatpak WOFF/WOFF2 fontconfig workaround (#361, WebKit 325185) | **Adopted this pass:** `flathub/fontconfig-local.conf` rejects WOFF/WOFF2 fonts and is installed as `/app/etc/fonts/local.conf` by both Flatpak manifests, preventing the GNOME 51 fontconfig 2.17 + WebKitGTK 2.54 blank window. |

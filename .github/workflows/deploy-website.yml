@@ -32,6 +32,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      urls: ${{ steps.urls.outputs.urls }}
     permissions:
       contents: read
     steps:
@@ -68,6 +70,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: bun run build
 
+      - name: Collect page URLs for IndexNow
+        id: urls
+        if: github.event_name != 'schedule'
+        continue-on-error: true
+        working-directory: website
+        run: |
+          urls=$(grep -o '<loc>[^<]*' dist/sitemap-0.xml | sed 's/<loc>//' | jq -R . | jq -sc .)
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
@@ -89,3 +100,16 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      # Tell participating search engines that the published pages changed.
+      # The key file is served from the project Pages base path, so the request
+      # is advisory and never blocks a deploy.
+      - name: Notify search engines (IndexNow)
+        if: github.event_name != 'schedule' && needs.build.outputs.urls != ''
+        continue-on-error: true
+        env:
+          URLS: ${{ needs.build.outputs.urls }}
+          INDEXNOW_KEY: 5594d63eaa4ab5ea93c618335b17c072
+        run: |
+          jq -n --argjson urls "$URLS" --arg key "$INDEXNOW_KEY" '{host: "linux-defender.github.io", key: $key, keyLocation: "https://linux-defender.github.io/Linux-Defender/\($key).txt", urlList: $urls}' > indexnow.json
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" --fail -H "Content-Type: application/json; charset=utf-8" --data @indexnow.json https://api.indexnow.org/indexnow

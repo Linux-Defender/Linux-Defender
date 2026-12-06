@@ -2,6 +2,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import { satteri } from "@astrojs/markdown-satteri";
 import starlight from "@astrojs/starlight";
+import starlightBlog from "starlight-blog";
 import tailwindcss from "@tailwindcss/vite";
 import { mermaidSatteriPlugin } from "./scripts/mermaid-satteri.mjs";
 
@@ -83,6 +84,20 @@ export default defineConfig({
           label: "Linux Defender on GitHub",
           href: "https://github.com/Linux-Defender/Linux-Defender",
         },
+      ],
+      plugins: [
+        starlightBlog({
+          title: "Blog",
+          prefix: "blog",
+          rss: true,
+          navigation: "header-end",
+          authors: {
+            linuxdefender: {
+              name: "Linux Defender",
+              url: "https://github.com/Linux-Defender",
+            },
+          },
+        }),
       ],
       components: {
         SocialIcons: "./src/components/StarlightSocialIcons.astro",

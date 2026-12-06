@@ -43,6 +43,27 @@ release versions are reviewed manually (latest reviewed: ClamUI `v0.6.1`); the
 weekly `Upstream Freshness` workflow watches pinned heads and skills, and never
 auto-merges upstream content.
 
+### Signing a tag without a local passphrase
+
+The release key and its passphrase live in the `GPG_PRIVATE_KEY` and
+`GPG_PASSPHRASE` repository secrets. A maintainer can sign an already reviewed
+commit without importing the secret key locally:
+
+1. Open **Actions → Sign Release Tag → Run workflow** on `main`.
+2. Enter the exact version (for example `0.7.5`) and the full 40-character
+   commit SHA that is currently the head of `main`.
+3. Run it. The workflow fails unless the version, the `RELEASE_NOTES.md`
+   headline, `origin/main`, and the checked-out commit all agree, and unless
+   the tag does not already exist.
+4. It imports the key from the secrets, creates a signed annotated tag, verifies
+   the signature locally, and pushes only that tag.
+
+The workflow is intentionally locked to exact inputs and never signs an
+arbitrary tree. After the tag exists, dispatch **Release** against the tag (a
+tag pushed with the workflow's `GITHUB_TOKEN` does not itself trigger another
+workflow run), review the draft, and publish it only after verifying the
+signatures and checksums.
+
 ## When the release workflow runs
 
 The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, a signed AppImage, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The detached AppImage signature is verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.

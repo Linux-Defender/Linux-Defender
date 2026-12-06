@@ -29,10 +29,13 @@ def resolve(link: str, doc: Path) -> Path | None:
         return None
     if path in PLACEHOLDER_TARGETS:
         return None
-    # Website root-relative doc links.
+    # Website root-relative doc and blog links.
     for prefix in ("/Linux-Defender/docs/", "/docs/"):
         if path.startswith(prefix):
             return ROOT / "website/src/content/docs/docs" / path[len(prefix):].rstrip("/")
+    for prefix in ("/Linux-Defender/blog/", "/blog/"):
+        if path.startswith(prefix):
+            return ROOT / "website/src/content/docs/blog" / path[len(prefix):].rstrip("/")
     if path.startswith("/"):
         # Other absolute paths map to website content root or public assets.
         candidate = ROOT / "website" / path.lstrip("/")
