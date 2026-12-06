@@ -1,7 +1,6 @@
-# Active, shipped Linux Defender gettext catalogs (one code per line).
-# Keep this manifest and the top-level po/*.po files in exact agreement.
+# Shipped Linux Defender translations (one code per line).
+# English (po/en.po) is the source language: it always ships and is not listed.
 de
-en
 es
 fr
 hu

@@ -47,7 +47,7 @@ type UpdaterStatus = {
 };
 
 type UpdateResult = {
-  status: "success" | "up_to_date" | "error" | "cancelled";
+  status: "success" | "up_to_date" | "warning" | "error" | "cancelled";
   stdout: string;
   stderr: string;
   exit_code: number;
@@ -57,6 +57,7 @@ type UpdateResult = {
   updated_databases: string[];
   up_to_date_databases: string[];
   rate_limited_databases: Record<string, string | null>;
+  service_confirmed?: boolean;
 };
 
 type DatabaseProps = {
@@ -105,7 +106,9 @@ function formatResultSummary(result: UpdateResult): string {
     lines.push(_("Rate limited: {database}{cooldown}", { database, cooldown: cooldown ? ` ${_("until")} ${cooldown}` : "" }));
   }
   if (result.update_method === "service_signal" && result.status === "success") {
-    lines.push(_("The service accepted the signal; it performs the update asynchronously. Check its logs for completion."));
+    lines.push(result.service_confirmed
+      ? _("The freshclam service replaced a database file, confirming the update.")
+      : _("The service accepted the signal; it performs the update asynchronously. Check its logs for completion."));
   }
   if (result.error_message) lines.push(_("Error: {error}", { error: result.error_message }));
   return lines.join("\n");
@@ -239,6 +242,7 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
       setResult(update);
       if (update.status === "error") notify(update.error_message || _("Database update failed"), "error");
       else if (update.status === "cancelled") notify(_("Database update cancelled"), "warning");
+      else if (update.status === "warning") notify(update.error_message || _("Database update could not be confirmed"), "warning");
       else if (update.update_method === "service_signal") notify(_("Update signal accepted by the freshclam service"), "info");
       else notify(update.status === "success" ? _("Database update completed") : _("Database is already up to date"), "success");
       await refreshStatus();

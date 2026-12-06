@@ -105,12 +105,19 @@ def main() -> int:
         if '_("Documentation")' not in app_source:
             failures.append("in-app documentation button does not reuse an existing gettext ID")
 
-    # 3. Active locales must match shipped catalogs.
+    # 3. Active locales must match shipped catalogs. English is the gettext
+    # source language: po/en.po is compiled but intentionally not in LINGUAS.
+    source_language = "en"
     linguas = [l.strip() for l in read("po/LINGUAS").splitlines()
                if l.strip() and not l.strip().startswith("#")]
-    catalogs = sorted(p.stem for p in (ROOT / "po").glob("*.po"))
+    catalogs = sorted(p.stem for p in (ROOT / "po").glob("*.po")
+                      if p.stem != source_language)
     if sorted(linguas) != catalogs:
         failures.append(f"po/LINGUAS {sorted(linguas)} != catalogs {catalogs}")
+    if source_language in linguas:
+        failures.append(f"po/LINGUAS must not list the source language {source_language}")
+    if not (ROOT / "po" / f"{source_language}.po").exists():
+        failures.append(f"source-language catalog po/{source_language}.po is missing")
 
     # 4. Declarative cross-layer feature matrix.
     cfg = json.loads(CONTRACTS.read_text(encoding="utf-8"))

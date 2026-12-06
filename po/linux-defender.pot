@@ -6,10 +6,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.7.3\n"
+"Project-Id-Version: Linux Defender 0.7.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 04:20-0500\n"
+"POT-Creation-Date: 2026-12-06 07:38-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1908,49 +1908,57 @@ msgstr ""
 msgid "File hash mismatch — file may be corrupted"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:518
+#: crates/linux-defender-core/src/scanner.rs:521
 msgid "No ClamAV database files were found in standard host locations"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:612
+#: crates/linux-defender-core/src/scanner.rs:615
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2524
+#: crates/linux-defender-core/src/scanner.rs:2527
 msgid "Scan cancelled by user"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2531
+#. Translators: Keep the Linux group name 'clamav' unchanged.
+#: crates/linux-defender-core/src/scanner.rs:2534
+msgid ""
+"ClamAV could not read its virus database. Check that the database files "
+"exist and that you have read access (for example, through the 'clamav' "
+"group), or use the ClamAV daemon backend."
+msgstr ""
+
+#: crates/linux-defender-core/src/scanner.rs:2547
 msgid "No files could be scanned"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2537
+#: crates/linux-defender-core/src/scanner.rs:2553
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2544
+#: crates/linux-defender-core/src/scanner.rs:2560
 msgid "Scan target is not a regular file or directory"
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2553
+#: crates/linux-defender-core/src/scanner.rs:2569
 msgid "Threats were detected, but details are unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/scanner.rs:2565
+#: crates/linux-defender-core/src/scanner.rs:2581
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/scanner.rs:2578
+#: crates/linux-defender-core/src/scanner.rs:2594
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/scanner.rs:2597
+#: crates/linux-defender-core/src/scanner.rs:2613
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2113,93 +2121,93 @@ msgstr ""
 msgid "Skipping scan: running on battery power"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:155
-#: crates/linux-defender-core/src/updater.rs:210
+#: crates/linux-defender-core/src/updater.rs:216
+#: crates/linux-defender-core/src/updater.rs:271
 msgid "Update cancelled by user"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:160
+#: crates/linux-defender-core/src/updater.rs:221
 msgctxt "updater-custom-database-failure"
 msgid ""
 "Custom database {file} from {host} failed to update. Later custom databases "
 "may not have been attempted."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:169
+#: crates/linux-defender-core/src/updater.rs:230
 msgid ""
 "Update process output did not close after cleanup; result cannot be "
 "classified."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:172
+#: crates/linux-defender-core/src/updater.rs:233
 msgid ""
 "Authentication cancelled. Database update requires administrator privileges."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:175
+#: crates/linux-defender-core/src/updater.rs:236
 msgid "Authorization failed. You are not authorized to update the database."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:178
+#: crates/linux-defender-core/src/updater.rs:239
 msgid "Update rate limited by mirror. Please wait a few minutes and try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:181
+#: crates/linux-defender-core/src/updater.rs:242
 msgid ""
 "Update blocked by CDN. This may be due to rate limiting. Please wait and try "
 "again later."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:184
+#: crates/linux-defender-core/src/updater.rs:245
 msgid "ClamAV mirror is currently unavailable. Please try again later."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:187
+#: crates/linux-defender-core/src/updater.rs:248
 msgid "SSL/TLS certificate error. The mirror may have configuration issues."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:190
+#: crates/linux-defender-core/src/updater.rs:251
 msgid "Connection timed out. Please check your network connection."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:193
+#: crates/linux-defender-core/src/updater.rs:254
 msgid "Authorization failed. Please try again and enter your password."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:196
+#: crates/linux-defender-core/src/updater.rs:257
 msgid "Database is locked. Another freshclam instance may be running."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:199
+#: crates/linux-defender-core/src/updater.rs:260
 msgid ""
 "Permission denied. You may need elevated privileges to update the database."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:202
+#: crates/linux-defender-core/src/updater.rs:263
 msgid "Connection error. Please check your network connection."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:205
+#: crates/linux-defender-core/src/updater.rs:266
 msgid "DNS resolution failed. Please check your network settings."
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:208
+#: crates/linux-defender-core/src/updater.rs:269
 msgid "Update failed with an unknown error. Check the logs for details."
 msgstr ""
 
 #. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:638
+#: crates/linux-defender-core/src/updater.rs:752
 msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr ""
 
 #. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:969
+#: crates/linux-defender-core/src/updater.rs:1083
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
 "systemctl stop clamav-freshclam"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:999
+#: crates/linux-defender-core/src/updater.rs:1113
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] ""
@@ -2207,28 +2215,38 @@ msgstr[1] ""
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1138
+#: crates/linux-defender-core/src/updater.rs:1252
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] ""
 msgstr[1] ""
 
+#: crates/linux-defender-core/src/updater.rs:1262
+msgid "Database update was requested but could not be confirmed"
+msgstr ""
+
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1148
+#: crates/linux-defender-core/src/updater.rs:1266
 msgid "Database update completed — Already up to date"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:1223
+#: crates/linux-defender-core/src/updater.rs:1341
 msgid "Selected freshclam config does not exist: {path}"
 msgstr ""
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1261
+#: crates/linux-defender-core/src/updater.rs:1379
 msgid "Could not determine freshclam PID"
 msgstr ""
 
+#: crates/linux-defender-core/src/updater.rs:1410
+msgid ""
+"The freshclam service accepted the update request, but no newer database "
+"appeared. Check the service log."
+msgstr ""
+
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1271
+#: crates/linux-defender-core/src/updater.rs:1419
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2272,7 +2290,7 @@ msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr ""
 
 #: crates/linux-defender-core/src/urlscan.rs:300
-#: crates/linux-defender-core/src/virustotal.rs:1312
+#: crates/linux-defender-core/src/virustotal.rs:1396
 msgid "Private and local network addresses cannot be submitted"
 msgstr ""
 
@@ -2280,144 +2298,144 @@ msgstr ""
 msgid "urlscan response is too large"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1291
+#: crates/linux-defender-core/src/virustotal.rs:1375
 msgid "Scan cancelled"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1292
+#: crates/linux-defender-core/src/virustotal.rs:1376
 msgid "API rate limit exceeded"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1293
+#: crates/linux-defender-core/src/virustotal.rs:1377
 msgid "Invalid API key"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1294
+#: crates/linux-defender-core/src/virustotal.rs:1378
 msgid "Request timed out after retries"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1296
+#: crates/linux-defender-core/src/virustotal.rs:1380
 msgid "Network connection failed after retries"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1298
+#: crates/linux-defender-core/src/virustotal.rs:1382
 msgid "Request failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1299
+#: crates/linux-defender-core/src/virustotal.rs:1383
 msgid "API request failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1300
+#: crates/linux-defender-core/src/virustotal.rs:1384
 msgid "Invalid JSON response from API"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1301
+#: crates/linux-defender-core/src/virustotal.rs:1385
 msgid "Upload failed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1302
+#: crates/linux-defender-core/src/virustotal.rs:1386
 msgid "Analysis still in progress"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1304
+#: crates/linux-defender-core/src/virustotal.rs:1388
 msgid "Malformed response: missing analysis stats"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1306
+#: crates/linux-defender-core/src/virustotal.rs:1390
 msgid "API key not configured"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1307
+#: crates/linux-defender-core/src/virustotal.rs:1391
 msgid "Invalid URL"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1308
+#: crates/linux-defender-core/src/virustotal.rs:1392
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1316
+#: crates/linux-defender-core/src/virustotal.rs:1400
 msgid "API key lacks required permissions"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1329
+#: crates/linux-defender-core/src/virustotal.rs:1413
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1333
+#: crates/linux-defender-core/src/virustotal.rs:1417
 msgid "Invalid file path"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1335
+#: crates/linux-defender-core/src/virustotal.rs:1419
 msgid "Path is not a regular file"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1337
+#: crates/linux-defender-core/src/virustotal.rs:1421
 msgid "File changed while hashing"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1339
+#: crates/linux-defender-core/src/virustotal.rs:1423
 msgid "File changed before upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1341
+#: crates/linux-defender-core/src/virustotal.rs:1425
 msgid "File changed during upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1350
+#: crates/linux-defender-core/src/virustotal.rs:1434
 msgid "VirusTotal: Clean scan"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1353
+#: crates/linux-defender-core/src/virustotal.rs:1437
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1360
+#: crates/linux-defender-core/src/virustotal.rs:1444
 msgid "VirusTotal: Threats detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1361
+#: crates/linux-defender-core/src/virustotal.rs:1445
 msgid "VirusTotal: Rate limit exceeded"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1362
+#: crates/linux-defender-core/src/virustotal.rs:1446
 msgid "VirusTotal: Analysis pending"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1365
+#: crates/linux-defender-core/src/virustotal.rs:1449
 msgid "VirusTotal: File not previously analyzed"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1367
+#: crates/linux-defender-core/src/virustotal.rs:1451
 msgid "VirusTotal: File too large for upload"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1368
+#: crates/linux-defender-core/src/virustotal.rs:1452
 msgid "VirusTotal: Scan error"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1373
+#: crates/linux-defender-core/src/virustotal.rs:1457
 msgid "Detections: {detections}/{total}"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1387
+#: crates/linux-defender-core/src/virustotal.rs:1471
 msgid "Error: {error}"
 msgstr ""
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:1725
+#: crates/linux-defender-core/src/virustotal.rs:1997
 msgid "API key saved"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1738
+#: crates/linux-defender-core/src/virustotal.rs:2010
 msgid "API key deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1740
+#: crates/linux-defender-core/src/virustotal.rs:2012
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr ""
 
-#: crates/linux-defender-core/src/virustotal.rs:1742
+#: crates/linux-defender-core/src/virustotal.rs:2014
 msgid "No API key was configured"
 msgstr ""
 
@@ -2516,11 +2534,11 @@ msgid "Overview"
 msgstr ""
 
 #: desktop/src/App.tsx:121 desktop/src/App.tsx:1172
-#: desktop/src/pages/Scan.tsx:744 desktop/src/pages/Scan.tsx:746
+#: desktop/src/pages/Scan.tsx:766 desktop/src/pages/Scan.tsx:768
 msgid "Scan"
 msgstr ""
 
-#: desktop/src/App.tsx:123 desktop/src/pages/Database.tsx:283
+#: desktop/src/App.tsx:123 desktop/src/pages/Database.tsx:287
 #: desktop/src/pages/Preferences.tsx:23
 msgid "Database"
 msgstr ""
@@ -2566,7 +2584,7 @@ msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:456 desktop/src/App.tsx:471 desktop/src/App.tsx:489
-#: desktop/src/pages/Scan.tsx:523
+#: desktop/src/pages/Scan.tsx:545
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 
@@ -2596,7 +2614,7 @@ msgid "Back"
 msgstr ""
 
 #: desktop/src/App.tsx:994 desktop/src/pages/ConfigPreferences.tsx:1080
-#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:263
+#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:285
 msgid "Saving…"
 msgstr ""
 
@@ -2719,18 +2737,19 @@ msgid ""
 "it completely."
 msgstr ""
 
-#: desktop/src/App.tsx:1204 desktop/src/pages/Scan.tsx:264
+#: desktop/src/App.tsx:1204 desktop/src/pages/Scan.tsx:286
 msgid "Remember my choice"
 msgstr ""
 
 #: desktop/src/App.tsx:1205 desktop/src/App.tsx:1209
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
-#: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:381
+#: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
 #: desktop/src/pages/Logs.tsx:430 desktop/src/pages/Network.tsx:441
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
-#: desktop/src/pages/Scan.tsx:806 desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
+#: desktop/src/pages/SettingsPreferences.tsx:463
 #: desktop/src/pages/SettingsPreferences.tsx:490
 #: desktop/src/pages/SettingsPreferences.tsx:579
 #: desktop/src/pages/Urlscan.tsx:380
@@ -2758,9 +2777,9 @@ msgid "Cancel Scan and Close"
 msgstr ""
 
 #: desktop/src/App.tsx:1209 desktop/src/ConfigurationRecovery.tsx:94
-#: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:114
-#: desktop/src/pages/Scan.tsx:357 desktop/src/pages/Scan.tsx:363
-#: desktop/src/pages/Scan.tsx:375 desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
+#: desktop/src/pages/Scan.tsx:379 desktop/src/pages/Scan.tsx:385
+#: desktop/src/pages/Scan.tsx:397 desktop/src/pages/SettingsPreferences.tsx:345
 msgid "Close"
 msgstr ""
 
@@ -2947,7 +2966,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr ""
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:187
-#: desktop/src/pages/Results.tsx:140 desktop/src/pages/Scan.tsx:735
+#: desktop/src/pages/Results.tsx:140 desktop/src/pages/Scan.tsx:757
 msgid "Scan target"
 msgstr ""
 
@@ -2969,13 +2988,13 @@ msgstr ""
 msgid "Scan progress"
 msgstr ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:796
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:818
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:796
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:818
 #: desktop/src/pages/Statistics.tsx:47
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3285,7 +3304,7 @@ msgstr ""
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:306
+#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:310
 #: desktop/src/pages/Overview.tsx:52
 msgid "Unavailable"
 msgstr ""
@@ -3335,7 +3354,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
 #: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:431
-#: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
 #: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Copy"
 msgstr ""
@@ -3454,12 +3473,12 @@ msgid ""
 msgstr ""
 
 #: desktop/src/pages/Components.tsx:208 desktop/src/pages/Components.tsx:232
-#: desktop/src/pages/Database.tsx:287 desktop/src/pages/Database.tsx:310
+#: desktop/src/pages/Database.tsx:291 desktop/src/pages/Database.tsx:314
 msgid "Checking…"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:208 desktop/src/pages/Database.tsx:287
-#: desktop/src/pages/Scan.tsx:747
+#: desktop/src/pages/Components.tsx:208 desktop/src/pages/Database.tsx:291
+#: desktop/src/pages/Scan.tsx:769
 msgid "Refresh status"
 msgstr ""
 
@@ -3623,7 +3642,7 @@ msgstr ""
 #: desktop/src/pages/ConfigPreferences.tsx:328
 #: desktop/src/pages/ConfigPreferences.tsx:390
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
-#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:789
+#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:811
 #: desktop/src/pages/SettingsPreferences.tsx:342
 msgid "Remove"
 msgstr ""
@@ -4106,7 +4125,7 @@ msgid "Used for monthly scans."
 msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:1062
-#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:810
 msgid "Scan Targets"
 msgstr ""
 
@@ -4170,275 +4189,283 @@ msgstr ""
 msgid "Discard and open"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:74
+#: desktop/src/pages/Database.tsx:75
 msgid "Active (PID {pid})"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:74
+#: desktop/src/pages/Database.tsx:75
 msgid "Active"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:76
+#: desktop/src/pages/Database.tsx:77
 msgid "Installed but stopped"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:78
+#: desktop/src/pages/Database.tsx:79
 msgid "No freshclam service detected; updates run manually"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:80
+#: desktop/src/pages/Database.tsx:81
 msgid "Service state could not be determined"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:85
+#: desktop/src/pages/Database.tsx:86
 msgid "Database freshness information is unavailable"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:86
+#: desktop/src/pages/Database.tsx:87
 msgid "No readable virus database was found"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:88
+#: desktop/src/pages/Database.tsx:89
 msgid "{count} day old"
 msgid_plural "{count} days old"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:90
+#: desktop/src/pages/Database.tsx:91
 msgid "last updated {timestamp}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:91
+#: desktop/src/pages/Database.tsx:92
 msgid "freshness could not be determined"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:92
+#: desktop/src/pages/Database.tsx:93
 msgid "Virus database available"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:97 desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Database.tsx:98 desktop/src/pages/Urlscan.tsx:289
 msgid "Status: {status}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:98
+#: desktop/src/pages/Database.tsx:99
 msgid "Method: {method}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:98
+#: desktop/src/pages/Database.tsx:99
 msgid "freshclam service signal accepted"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:98
+#: desktop/src/pages/Database.tsx:99
 msgid "manual freshclam"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:99
+#: desktop/src/pages/Database.tsx:100
 msgid "Exit code: {code}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:101
+#: desktop/src/pages/Database.tsx:102
 msgid "Database updated: {count}"
 msgid_plural "Databases updated: {count}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:102
+#: desktop/src/pages/Database.tsx:103
 msgid "Updated: {databases}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:103
+#: desktop/src/pages/Database.tsx:104
 msgid "Already current: {databases}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:105
+#: desktop/src/pages/Database.tsx:106
 msgid "Rate limited: {database}{cooldown}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:105
+#: desktop/src/pages/Database.tsx:106
 msgid "until"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:108
+#: desktop/src/pages/Database.tsx:110
+msgid "The freshclam service replaced a database file, confirming the update."
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:111
 msgid ""
 "The service accepted the signal; it performs the update asynchronously. "
 "Check its logs for completion."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:116
+#: desktop/src/pages/Database.tsx:119
 msgid "freshclam output:"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:119
+#: desktop/src/pages/Database.tsx:122
 msgid "Error output:"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:216
+#: desktop/src/pages/Database.tsx:219
 msgid "Could not listen for update progress: {error}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:233
+#: desktop/src/pages/Database.tsx:236
 msgid ""
 "Force update requested: preserving existing databases until replacement "
 "succeeds."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:233
+#: desktop/src/pages/Database.tsx:236
 msgid "Update requested."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:240
+#: desktop/src/pages/Database.tsx:243
 msgid "Database update failed"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:241
+#: desktop/src/pages/Database.tsx:244
 msgid "Database update cancelled"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:242
+#: desktop/src/pages/Database.tsx:245
+msgid "Database update could not be confirmed"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:246
 msgid "Update signal accepted by the freshclam service"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:243
+#: desktop/src/pages/Database.tsx:247
 msgid "Database update completed"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:243
+#: desktop/src/pages/Database.tsx:247
 msgid "Database is already up to date"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:270
+#: desktop/src/pages/Database.tsx:274
 msgid "No matching update operation could be cancelled."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:271
+#: desktop/src/pages/Database.tsx:275
 msgid "Cancellation requested; waiting for freshclam to stop."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:284
+#: desktop/src/pages/Database.tsx:288
 msgid "Update ClamAV virus definitions and inspect their current state."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:291
+#: desktop/src/pages/Database.tsx:295
 msgid "Could not read updater status: {error}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:296 desktop/src/pages/Overview.tsx:233
+#: desktop/src/pages/Database.tsx:300 desktop/src/pages/Overview.tsx:233
 msgid "Virus definitions"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:298
+#: desktop/src/pages/Database.tsx:302
 msgid ""
 "Updates here refresh signatures through the host FreshClam service. Engine "
 "upgrades come from your distribution package manager; Linux Defender never "
 "installs or bundles the engine."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:303
+#: desktop/src/pages/Database.tsx:307
 msgid "Checking freshclam…"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:303
+#: desktop/src/pages/Database.tsx:307
 msgid "No freshclam status returned"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:306 desktop/src/pages/Overview.tsx:52
+#: desktop/src/pages/Database.tsx:310 desktop/src/pages/Overview.tsx:52
 msgid "Available"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:309
+#: desktop/src/pages/Database.tsx:313
 msgid "Update service"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:314
+#: desktop/src/pages/Database.tsx:318
 msgid "Database freshness"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:321
+#: desktop/src/pages/Database.tsx:325
 msgid "Base databases"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:322
+#: desktop/src/pages/Database.tsx:326
 msgid ""
 "Official ClamAV databases found in the configured database directory. A "
 "missing entry is downloaded by the next successful freshclam update."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:324
+#: desktop/src/pages/Database.tsx:328
 msgid "{name}: present"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:324
+#: desktop/src/pages/Database.tsx:328
 msgid "{name}: missing"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:325
+#: desktop/src/pages/Database.tsx:329
 msgid "{count} custom signature file"
 msgid_plural "{count} custom signature files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:331
+#: desktop/src/pages/Database.tsx:335
 msgid "Recognized database and signature files"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:332
+#: desktop/src/pages/Database.tsx:336
 msgid ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:334
+#: desktop/src/pages/Database.tsx:338
 msgid "Show {count} recognized file"
 msgid_plural "Show {count} recognized files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:338
+#: desktop/src/pages/Database.tsx:342
 msgid "{count} detected"
 msgid_plural "{count} detected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:346 desktop/src/pages/Database.tsx:353
+#: desktop/src/pages/Database.tsx:350 desktop/src/pages/Database.tsx:357
 msgid "Update database"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:347
+#: desktop/src/pages/Database.tsx:351
 msgid ""
 "A normal update asks an active freshclam service to update when possible. A "
 "force update bypasses the service and stages replacements before promoting "
 "them, restoring prior databases if that replacement fails."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:353
+#: desktop/src/pages/Database.tsx:357
 msgid "Updating…"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:354 desktop/src/pages/Database.tsx:382
+#: desktop/src/pages/Database.tsx:358 desktop/src/pages/Database.tsx:386
 msgid "Force update"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:358
+#: desktop/src/pages/Database.tsx:362
 msgid "Install freshclam before requesting database updates."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:359
+#: desktop/src/pages/Database.tsx:363
 msgid "Preparing the update progress listener…"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:365 desktop/src/pages/Database.tsx:368
+#: desktop/src/pages/Database.tsx:369 desktop/src/pages/Database.tsx:372
 msgid "Update log"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:373
+#: desktop/src/pages/Database.tsx:377
 msgid "No update has been requested in this session."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:378
+#: desktop/src/pages/Database.tsx:382
 msgid "Force database update?"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:379
+#: desktop/src/pages/Database.tsx:383
 msgid ""
 "This bypasses the freshclam service and stages replacement databases. "
 "Existing definitions remain available until a replacement succeeds; they are "
@@ -4625,7 +4652,7 @@ msgid "Export JSON"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:387 desktop/src/pages/Logs.tsx:430
-#: desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Scan.tsx:810
 msgid "Clear All"
 msgstr ""
 
@@ -4667,7 +4694,7 @@ msgid "Export Text"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:410 desktop/src/pages/Logs.tsx:420
-#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:818
 msgid "Fullscreen"
 msgstr ""
 
@@ -4952,11 +4979,11 @@ msgstr ""
 msgid "Last Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Scan.tsx:816
 msgid "Start Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:181 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Overview.tsx:181 desktop/src/pages/Scan.tsx:818
 #: desktop/src/pages/Statistics.tsx:145
 msgid "Latest scan"
 msgstr ""
@@ -4973,7 +5000,7 @@ msgstr ""
 msgid "Threats found"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Scan.tsx:818
 #: desktop/src/pages/Statistics.tsx:148
 msgid "View Results"
 msgstr ""
@@ -5124,7 +5151,7 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:789
+#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:811
 msgid "No targets added"
 msgstr ""
 
@@ -5707,7 +5734,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr ""
 
 #: desktop/src/pages/Results.tsx:244 desktop/src/pages/Results.tsx:245
-#: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
 msgid "Scan details"
 msgstr ""
 
@@ -5754,7 +5781,7 @@ msgstr ""
 msgid "Copy Hash"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:269 desktop/src/pages/Scan.tsx:374
+#: desktop/src/pages/Results.tsx:269 desktop/src/pages/Scan.tsx:396
 msgid "View on VirusTotal"
 msgstr ""
 
@@ -5807,7 +5834,7 @@ msgstr[1] ""
 msgid "Scan cancelled — partial results are available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:122 desktop/src/pages/Scan.tsx:737
+#: desktop/src/pages/Scan.tsx:122 desktop/src/pages/Scan.tsx:759
 msgid "Scan error"
 msgstr ""
 
@@ -5815,297 +5842,311 @@ msgstr ""
 msgid "Unknown error"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:185 desktop/src/pages/Scan.tsx:362
+#: desktop/src/pages/Scan.tsx:186 desktop/src/pages/Scan.tsx:384
 #: desktop/src/pages/Urlscan.tsx:264
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:212
+#: desktop/src/pages/Scan.tsx:226
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:244 desktop/src/pages/Scan.tsx:346
+#: desktop/src/pages/Scan.tsx:258 desktop/src/pages/Scan.tsx:368
 msgid "VirusTotal cancellation did not take effect"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:245 desktop/src/pages/Scan.tsx:347
+#: desktop/src/pages/Scan.tsx:259 desktop/src/pages/Scan.tsx:369
 msgid "Unable to cancel VirusTotal scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:248
+#: desktop/src/pages/Scan.tsx:262
 msgid "VirusTotal Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:249
-msgid ""
-"VirusTotal uploads one file at a time. Only send files you are authorized to "
-"share."
+#: desktop/src/pages/Scan.tsx:264
+msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:252
+#: desktop/src/pages/Scan.tsx:265
+msgid "VirusTotal does not know this file. Upload it?"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:268
 msgid "Calculating file hash…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:252
+#: desktop/src/pages/Scan.tsx:268
 msgid "Checking the VirusTotal file report…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:252
+#: desktop/src/pages/Scan.tsx:268
 msgid "Uploading file to VirusTotal…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:252
+#: desktop/src/pages/Scan.tsx:268
 msgid "VirusTotal is analyzing the file…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:253
+#: desktop/src/pages/Scan.tsx:269
 msgid "Upload progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:254 desktop/src/pages/Scan.tsx:369
+#: desktop/src/pages/Scan.tsx:270 desktop/src/pages/Scan.tsx:391
 #: desktop/src/pages/Urlscan.tsx:290 desktop/src/pages/Urlscan.tsx:320
 msgid "Open VirusTotal analysis"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:255 desktop/src/pages/Scan.tsx:370
+#: desktop/src/pages/Scan.tsx:271 desktop/src/pages/Scan.tsx:392
 msgid "Cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:259
+#: desktop/src/pages/Scan.tsx:275
+msgid "VirusTotal may share uploaded files with its premium customers."
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:277
+msgid "Uploading…"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:277
+msgid "Upload"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:281
 msgid "API key available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:816
 msgid "Scanning…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:816
 msgid "Scan with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:262 desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:463
 #: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "API Key"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:263
+#: desktop/src/pages/Scan.tsx:285
 msgid "Save & Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:265
+#: desktop/src/pages/Scan.tsx:287
 msgid "Upload file manually"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:351
+#: desktop/src/pages/Scan.tsx:373
 msgid "VirusTotal Folder Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:352
+#: desktop/src/pages/Scan.tsx:374
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:353
+#: desktop/src/pages/Scan.tsx:375
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:356
+#: desktop/src/pages/Scan.tsx:378
 msgid "Preparing folder preview…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:359
+#: desktop/src/pages/Scan.tsx:381
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:360
+#: desktop/src/pages/Scan.tsx:382
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:361
+#: desktop/src/pages/Scan.tsx:383
 msgid "No readable files were found in this folder."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:363
+#: desktop/src/pages/Scan.tsx:385
 msgid "Upload and scan folder"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:366
+#: desktop/src/pages/Scan.tsx:388
 msgid "File {current} of {total}: {stage}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:366
+#: desktop/src/pages/Scan.tsx:388
 msgid "hashing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:366
+#: desktop/src/pages/Scan.tsx:388
 msgid "uploading"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:366
+#: desktop/src/pages/Scan.tsx:388
 msgid "analyzing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:367
+#: desktop/src/pages/Scan.tsx:389
 msgid "Folder scan progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:395
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:395
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:395
 msgid "cancelled"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:417
+#: desktop/src/pages/Scan.tsx:439
 msgid "Unable to load scan profiles"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:424
+#: desktop/src/pages/Scan.tsx:446
 msgid "Unable to check scanner status"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:460 desktop/src/pages/Scan.tsx:541
+#: desktop/src/pages/Scan.tsx:482 desktop/src/pages/Scan.tsx:563
 msgid "Please select a file or folder to scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:474
+#: desktop/src/pages/Scan.tsx:496
 msgid "Starting scan…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:541
+#: desktop/src/pages/Scan.tsx:563
 msgid "Quick Scan profile has no valid targets"
 msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:555 desktop/src/pages/Scan.tsx:659
-#: desktop/src/pages/Scan.tsx:721
+#: desktop/src/pages/Scan.tsx:577 desktop/src/pages/Scan.tsx:681
+#: desktop/src/pages/Scan.tsx:743
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:575
+#: desktop/src/pages/Scan.tsx:597
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:590 desktop/src/pages/Scan.tsx:730
+#: desktop/src/pages/Scan.tsx:612 desktop/src/pages/Scan.tsx:752
 msgid "Only local files and folders can be scanned"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:668
+#: desktop/src/pages/Scan.tsx:690
 msgid "Unable to choose scan targets"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:677
+#: desktop/src/pages/Scan.tsx:699
 msgid "Unable to open the folder picker"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:685
+#: desktop/src/pages/Scan.tsx:707
 msgid "The scan had already finished; no cancellation was needed."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:686
+#: desktop/src/pages/Scan.tsx:708
 msgid "Cancelling scan…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:688
+#: desktop/src/pages/Scan.tsx:710
 msgid "Unable to cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:704
+#: desktop/src/pages/Scan.tsx:726
 msgid "Running EICAR test…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:746
+#: desktop/src/pages/Scan.tsx:768
 msgid "Backend"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:747
+#: desktop/src/pages/Scan.tsx:769
 msgid "Manage Profiles"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:752
+#: desktop/src/pages/Scan.tsx:774
 msgid "Scan type"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:770
+#: desktop/src/pages/Scan.tsx:792
 msgid "Files & Folders"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:771 desktop/src/pages/Urlscan.tsx:305
+#: desktop/src/pages/Scan.tsx:793 desktop/src/pages/Urlscan.tsx:305
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:774 desktop/src/pages/Scan.tsx:796
+#: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Scan.tsx:818
 msgid "Details"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:778
+#: desktop/src/pages/Scan.tsx:800
 msgid "Profile"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:784
+#: desktop/src/pages/Scan.tsx:806
 msgid "No Profile (Manual)"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:788
+#: desktop/src/pages/Scan.tsx:810
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:816
 msgid "Run EICAR Test"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:816
 msgid "Select exactly one file before using VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:816
 msgid "Scan a folder with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:800
+#: desktop/src/pages/Scan.tsx:822
 msgid "Full system security check"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:823
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
 "Runs in sequence with administrator authorization and takes several minutes."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:803
+#: desktop/src/pages/Scan.tsx:825
 msgid "Open Security Audit"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:828
 msgid "Virus database is not available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:828
 msgid "Update the database before starting a scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:828
 msgid "Open Database Updates"
 msgstr ""
 

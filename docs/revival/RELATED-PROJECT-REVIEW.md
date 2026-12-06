@@ -532,9 +532,12 @@ The 23-agent read-only fleet found no new upstream behavior to port (all ten
 pinned heads match; ClamUI had no open PRs at that 2026-11-27 sweep; PRs #390 and #391 are open as of 2026-11-28). The following local residuals
 were reviewed and deliberately deferred with reasons; none is a regression:
 
-- **VirusTotal in-flight cancellation** (`virustotal.rs:507-569`): requires a
-  transport API change to abort a blocking read; polling, folder loops and
-  sleeps already honor cancellation.
+- **VirusTotal in-flight cancellation — resolved 2026-12-06:** every VirusTotal
+  file, folder and URL operation registers in `VtScans`, and cancellation now
+  wins a single compare-exchange against completion, is remembered for deferred
+  requests, and suppresses late completion events (ledger row 247). The
+  transport itself still cannot abort a blocking read, so cancellation takes
+  effect at the next poll or sleep boundary.
 - **systemd/cron directory ownership hardening** (`scheduler.rs:316-334`):
   host-specific permission semantics; needs per-distro verification before a
   fail-closed rule can be enforced safely.

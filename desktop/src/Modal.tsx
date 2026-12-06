@@ -32,6 +32,7 @@ function tabbableDescendants(dialog: HTMLElement): HTMLElement[] {
 export function Modal({ title, children, onClose, className, busy = false }: ModalProps): ReactNode {
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const lastInputRef = useRef<"pointer" | "keyboard" | null>(null);
   const onCloseRef = useRef(onClose);
   const busyRef = useRef(busy);
   const titleId = useId();
@@ -87,11 +88,28 @@ export function Modal({ title, children, onClose, className, busy = false }: Mod
       (event.shiftKey ? last : first).focus({ preventScroll: true });
     };
     dialog.addEventListener("keydown", onKeyDown);
+    // Return focus to the opener with a ring only after keyboard use, matching
+    // :focus-visible for the opening click.
+    const markPointer = (): void => { lastInputRef.current = "pointer"; };
+    const markKeyboard = (): void => { lastInputRef.current = "keyboard"; };
+    dialog.addEventListener("pointerdown", markPointer);
+    dialog.addEventListener("keydown", markKeyboard);
     return () => {
       dialog.removeEventListener("keydown", onKeyDown);
+      dialog.removeEventListener("pointerdown", markPointer);
+      dialog.removeEventListener("keydown", markKeyboard);
       for (const element of inerted) element.removeAttribute("inert");
-      if (lastFocusedRef.current?.isConnected) {
-        lastFocusedRef.current.focus({ preventScroll: true });
+      const opener = lastFocusedRef.current;
+      if (opener?.isConnected) {
+        // An overlay may already have refocused the opener with a ring; refocus it explicitly.
+        if (document.activeElement === opener) {
+          opener.blur();
+        }
+        const options: FocusOptions & { focusVisible?: boolean } = { preventScroll: true };
+        if (lastInputRef.current) {
+          options.focusVisible = lastInputRef.current === "keyboard";
+        }
+        opener.focus(options);
       }
     };
   }, []);

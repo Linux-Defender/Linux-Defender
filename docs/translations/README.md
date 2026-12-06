@@ -4,11 +4,11 @@ Status and instructions for the **Linux Defender** gettext catalogs.
 
 ## TL;DR
 
-- Catalogs: `po/linux-defender.pot` (template) + `po/*.po` for the 10 active
-  locales `de en es fr hu it nb pt_BR vi zh_CN`.
+- Catalogs: `po/linux-defender.pot` (template), the source-language
+  `po/en.po`, and 9 translated catalogs `de es fr hu it nb pt_BR vi zh_CN`.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,644 source messages. Four configuration directive
+  catalog contains all 1,653 source messages. Four configuration directive
   rejection strings, two latest-scan strings, and one history note currently
   use the documented English fallback.
 - **Human status: still open.** The generated

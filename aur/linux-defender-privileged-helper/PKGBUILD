@@ -3,7 +3,7 @@
 # Keep the version matched to the linux-defender application package.
 
 pkgname=linux-defender-privileged-helper
-pkgver=0.7.3
+pkgver=0.7.4
 pkgrel=1
 pkgdesc="Root-owned Linux Defender helper and PolicyKit policy for host ClamAV configuration"
 arch=('x86_64' 'aarch64')

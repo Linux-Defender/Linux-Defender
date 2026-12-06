@@ -28,6 +28,9 @@ const MAX_LOCAL_YARA_TOTAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_YARA_ARGV_BYTES: u64 = 128 * 1024;
 const EICAR: &[u8] = b"X5O!P%@AP[4\\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*";
 pub(crate) mod host_count;
+
+pub(crate) const DATABASE_READ_ERROR: &str = "ClamAV could not read its virus database. Check that the database files exist and that you have read access (for example, through the 'clamav' group), or use the ClamAV daemon backend.";
+
 static REQUEST_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -2522,6 +2525,19 @@ fn trnf(
 fn localize_result(ctx: &Context, result: &mut ScanResult) {
     if result.error_message.as_deref() == Some("Scan cancelled by user") {
         result.error_message = Some(crate::i18n::translate(ctx, "Scan cancelled by user"));
+    } else if let Some(suffix) = result
+        .error_message
+        .as_deref()
+        .and_then(|message| message.strip_prefix(DATABASE_READ_ERROR))
+        .filter(|suffix| suffix.is_empty() || suffix.starts_with('\n'))
+    {
+        let mut translated = crate::i18n::translate(
+            ctx,
+            // Translators: Keep the Linux group name 'clamav' unchanged.
+            "ClamAV could not read its virus database. Check that the database files exist and that you have read access (for example, through the 'clamav' group), or use the ClamAV daemon backend.",
+        );
+        translated.push_str(suffix);
+        result.error_message = Some(translated);
     } else if let Some(suffix) = result
         .error_message
         .as_deref()

@@ -118,7 +118,7 @@ accessibility work while adopting safe upstream ideas additively.
   tablists, switches, progress bars, terminal-style log, skeleton/empty states,
   `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
-  literals; 10 active locales in `po/LINGUAS`. Reuse IDs, do not rename them casually.
+  literals; 9 translated locales in `po/LINGUAS` plus the source-language `po/en.po`. Reuse IDs, do not rename them casually.
 
 ## Unique features that must not be dropped in a merge
 
@@ -126,7 +126,7 @@ accessibility work while adopting safe upstream ideas additively.
   confirmation, conservative verdict, per-service errors and two-way key-page deep links.
 - System security audit with read-only checks and optional privileged deep scans.
 - Network Connections view with explicit IP-report disclosure.
-- Bounded VirusTotal file/folder scans with progress, cancellation and manual upload path.
+- Bounded VirusTotal file/folder scans with progress, cancellation, and an explicit-consent upload path pinned to the reviewed SHA-256.
 - Privileged-helper lifecycle: onboarding, trust errors, config recovery, protocol v4.
 - Device auto-scan, Flatpak file-manager integration, live daemon logs, EICAR self-test,
   profile import/export, quarantine integrity rescan, system accent color, tray actions.

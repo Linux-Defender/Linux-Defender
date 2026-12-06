@@ -149,3 +149,6 @@ desktop/.vite/
 /TODO.md
 # MCP server local dependencies
 ai/mcp/**/node_modules/
+
+# Local research notes
+.knowledge/

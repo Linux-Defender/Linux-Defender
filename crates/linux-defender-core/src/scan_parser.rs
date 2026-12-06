@@ -1,5 +1,5 @@
 use crate::common::path_to_wire;
-use crate::scanner::{ScanResult, ScanStatus, ThreatDetail};
+use crate::scanner::{ScanResult, ScanStatus, ThreatDetail, DATABASE_READ_ERROR};
 use crate::threat::{categorize, classify_severity};
 use std::ffi::OsStr;
 use std::os::unix::ffi::OsStrExt;
@@ -148,6 +148,10 @@ impl StreamEvidence {
                     self.total_errors = value.trim().parse().ok();
                 }
             }
+        }
+        if is_database_read_error(line) {
+            self.warnings.hard_errors.push((line.to_owned(), displayed));
+            return;
         }
         if let Some(path) = skipped_path(&decoded) {
             let path = wire_path(raw, &decoded, path);
@@ -373,6 +377,23 @@ fn genuine_error(line: &str) -> bool {
     line.ends_with(" ERROR") || line.starts_with("ERROR:") || line.starts_with("LibClamAV Error:")
 }
 
+fn is_database_read_error(line: &str) -> bool {
+    let Some(diagnostic) = line.strip_prefix("LibClamAV Error: ") else {
+        return false;
+    };
+    if let Some(reason) = diagnostic
+        .strip_prefix("cl_load: ")
+        .or_else(|| diagnostic.strip_prefix("cl_load(): "))
+    {
+        // ClamAV 1.4 uses cl_load(), while 1.5 uses cl_load.
+        return reason.starts_with("No such file or directory: ")
+            || reason.starts_with("Access denied for path: ");
+    }
+    diagnostic.starts_with("cli_load(): Can't open file ")
+        || diagnostic.starts_with("cli_loaddbdir: Can't open directory ")
+        || diagnostic.starts_with("cli_loaddbdir: No supported database files found in ")
+}
+
 fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
     let ScanEvidence {
         backend,
@@ -429,6 +450,11 @@ fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
         infected_count = infected_files_summary.unwrap_or(1).max(1);
         warning_message = Some("Threats were detected, but details are unavailable.".into());
     } else if exit_code == 2 {
+        let database_read_failed = backend == BackendEvidence::Clamscan
+            && evidence
+                .hard_errors
+                .iter()
+                .any(|(line, _)| is_database_read_error(line));
         let positive = !evidence.skipped_files.is_empty()
             || !evidence.nonfatal_warnings.is_empty()
             || total_errors > 0;
@@ -440,7 +466,9 @@ fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
         } else {
             scanned_files == 0
         };
-        if positive && evidence.hard_errors.is_empty() && !all_failed {
+        if database_read_failed {
+            error_message = Some(DATABASE_READ_ERROR.into());
+        } else if positive && evidence.hard_errors.is_empty() && !all_failed {
             status = ScanStatus::Clean;
             warning_message = if !evidence.skipped_files.is_empty() {
                 let count = evidence.skipped_files.len();
@@ -531,6 +559,49 @@ fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
 mod anonymous_error_tests {
     use super::*;
 
+    #[test]
+    fn recognizes_upstream_database_load_diagnostics() {
+        assert!(is_database_read_error(
+            "LibClamAV Error: cl_load: No such file or directory: /var/lib/clamav/daily.cld"
+        ));
+        assert!(is_database_read_error(
+            "LibClamAV Error: cl_load(): Access denied for path: /var/lib/clamav"
+        ));
+        assert!(is_database_read_error(
+            "LibClamAV Error: cli_loaddbdir: No supported database files found in /var/lib/clamav"
+        ));
+        assert!(!is_database_read_error(
+            "LibClamAV Error: cl_load: checksum mismatch"
+        ));
+        assert!(!is_database_read_error("/tmp/file: Access denied ERROR"));
+    }
+
+    #[test]
+    fn unreadable_database_is_a_database_error_not_a_skipped_file() {
+        let result = interpret_clamscan(
+            "/tmp",
+            "----------- SCAN SUMMARY -----------\nScanned files: 0\nInfected files: 0\n",
+            "LibClamAV Error: cli_load(): Can't open file /var/lib/clamav/daily.cld\n",
+            2,
+            0,
+        );
+        assert_eq!(result.status, ScanStatus::Error);
+        assert_eq!(result.error_message.as_deref(), Some(DATABASE_READ_ERROR));
+        assert!(result.skipped_files.is_empty());
+    }
+
+    #[test]
+    fn a_readable_database_still_scans_when_an_alternate_daily_file_is_unreadable() {
+        let result = interpret_clamscan(
+            "/tmp",
+            "----------- SCAN SUMMARY -----------\nScanned files: 1\nInfected files: 0\n",
+            "LibClamAV Error: cl_load(): Access denied for path: /var/lib/clamav/daily.cld\n",
+            0,
+            1,
+        );
+        assert_eq!(result.status, ScanStatus::Clean);
+        assert!(result.error_message.is_none());
+    }
     #[test]
     fn attributes_fd_and_stream_errors_to_the_real_path() {
         let path = "/home/u/mount/file";

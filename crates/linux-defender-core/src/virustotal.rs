@@ -8,11 +8,12 @@ use reqwest::header::HeaderValue;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
+use std::collections::HashMap;
 use std::fs::{self, File, OpenOptions};
 use std::io::{Read, Seek, SeekFrom};
 use std::os::unix::fs::{MetadataExt, OpenOptionsExt};
 use std::path::{Path, PathBuf};
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, AtomicU8, Ordering};
 use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
@@ -581,6 +582,14 @@ impl HttpTransport for ReqwestTransport {
     }
 }
 
+/// Whether a hash lookup miss may upload the file to VirusTotal. An upload
+/// requires explicit consent and is bound to the SHA-256 the user reviewed.
+#[derive(Clone, Copy)]
+enum UploadPolicy<'a> {
+    LookupOnly,
+    Allowed { expected_sha256: &'a str },
+}
+
 pub struct VirusTotalClient {
     base_url: String,
     transport: Arc<dyn HttpTransport>,
@@ -640,12 +649,19 @@ impl VirusTotalClient {
             .calculate_sha256(cancelled, None)
     }
 
+    /// Look up the file's hash without uploading its contents.
     pub fn scan_file(
         &self,
         file_path: &str,
         cancelled: &std::sync::atomic::AtomicBool,
     ) -> VTScanResult {
-        self.scan_file_with_progress(file_path, cancelled, Arc::new(|_| {}))
+        self.scan_file_with_policy(
+            file_path,
+            UploadPolicy::LookupOnly,
+            cancelled,
+            Arc::new(|_| {}),
+            None,
+        )
     }
 
     pub fn scan_file_with_progress(
@@ -654,7 +670,45 @@ impl VirusTotalClient {
         cancelled: &std::sync::atomic::AtomicBool,
         progress: ProgressCallback,
     ) -> VTScanResult {
-        self.scan_file_with_expected_identity(file_path, cancelled, progress, None)
+        self.scan_file_with_policy(
+            file_path,
+            UploadPolicy::LookupOnly,
+            cancelled,
+            progress,
+            None,
+        )
+    }
+
+    /// Permit upload after a lookup miss. The expected hash binds the user's
+    /// consent to the exact bytes that were reviewed, so a changed file is refused.
+    pub fn scan_file_with_upload(
+        &self,
+        file_path: &str,
+        expected_sha256: &str,
+        cancelled: &std::sync::atomic::AtomicBool,
+    ) -> VTScanResult {
+        self.scan_file_with_upload_and_progress(
+            file_path,
+            expected_sha256,
+            cancelled,
+            Arc::new(|_| {}),
+        )
+    }
+
+    pub fn scan_file_with_upload_and_progress(
+        &self,
+        file_path: &str,
+        expected_sha256: &str,
+        cancelled: &std::sync::atomic::AtomicBool,
+        progress: ProgressCallback,
+    ) -> VTScanResult {
+        self.scan_file_with_policy(
+            file_path,
+            UploadPolicy::Allowed { expected_sha256 },
+            cancelled,
+            progress,
+            None,
+        )
     }
 
     fn scan_file_with_expected_identity(
@@ -664,11 +718,33 @@ impl VirusTotalClient {
         progress: ProgressCallback,
         expected_identity: Option<FileIdentity>,
     ) -> VTScanResult {
+        self.scan_file_with_policy(
+            file_path,
+            UploadPolicy::LookupOnly,
+            cancelled,
+            progress,
+            expected_identity,
+        )
+    }
+
+    fn scan_file_with_policy(
+        &self,
+        file_path: &str,
+        upload: UploadPolicy<'_>,
+        cancelled: &std::sync::atomic::AtomicBool,
+        progress: ProgressCallback,
+        expected_identity: Option<FileIdentity>,
+    ) -> VTScanResult {
         let started = Instant::now();
         let mut result = match path_from_wire(file_path) {
-            Ok(path) => {
-                self.scan_file_inner(&path, file_path, cancelled, &progress, expected_identity)
-            }
+            Ok(path) => self.scan_file_inner(
+                &path,
+                file_path,
+                upload,
+                cancelled,
+                &progress,
+                expected_identity,
+            ),
             Err(_) => VTScanResult::error(file_path, "", "Invalid file path"),
         };
         result.duration = started.elapsed().as_secs_f64();
@@ -813,6 +889,7 @@ impl VirusTotalClient {
         &self,
         path: &Path,
         file_path: &str,
+        upload: UploadPolicy<'_>,
         cancelled: &std::sync::atomic::AtomicBool,
         progress: &ProgressCallback,
         expected_identity: Option<FileIdentity>,
@@ -855,6 +932,11 @@ impl VirusTotalClient {
                 )
             }
         };
+        if let UploadPolicy::Allowed { expected_sha256 } = upload {
+            if !sha256.eq_ignore_ascii_case(expected_sha256) {
+                return VTScanResult::error(file_path, &sha256, "File changed before upload");
+            }
+        }
         progress(VTProgress {
             stage: "checking",
             bytes_sent: size,
@@ -864,10 +946,12 @@ impl VirusTotalClient {
         let mut result = self.check_file_hash(&sha256, cancelled);
         result.file_path = file_path.into();
         if result.status == VTScanStatus::NotFound {
-            if !file.unchanged() {
-                return VTScanResult::error(file_path, &sha256, "File changed before upload");
+            if let UploadPolicy::Allowed { .. } = upload {
+                if !file.unchanged() {
+                    return VTScanResult::error(file_path, &sha256, "File changed before upload");
+                }
+                result = self.upload_file(&file, file_path, &sha256, size, cancelled, progress);
             }
-            result = self.upload_file(&file, file_path, &sha256, size, cancelled, progress);
         }
         result
     }
@@ -1619,6 +1703,194 @@ fn generated_id() -> String {
     format!("virustotal-{millis}-{sequence}")
 }
 
+const SCAN_RUNNING: u8 = 0;
+const SCAN_CANCELLED: u8 = 1;
+const SCAN_FINISHED: u8 = 2;
+/// How long a cancel for a scan id that has not registered yet, or the outcome
+/// of an ended scan, is remembered.
+const SCAN_MEMORY_TTL: Duration = Duration::from_secs(60);
+/// Upper bound for each remembered list; the oldest entry is dropped first.
+const SCAN_MEMORY_LIMIT: usize = 32;
+
+/// Whether one scan ended as finished or cancelled. Finishing and cancelling
+/// both go through the same compare-exchange, so exactly one of them wins.
+struct ScanOutcome {
+    state: AtomicU8,
+    cancelled: Arc<AtomicBool>,
+}
+
+impl ScanOutcome {
+    /// Returns true when the scan is (now) cancelled, false when it already finished.
+    fn cancel(&self) -> bool {
+        match self.state.compare_exchange(
+            SCAN_RUNNING,
+            SCAN_CANCELLED,
+            Ordering::AcqRel,
+            Ordering::Acquire,
+        ) {
+            Ok(_) | Err(SCAN_CANCELLED) => {
+                self.cancelled.store(true, Ordering::Release);
+                true
+            }
+            Err(_) => false,
+        }
+    }
+
+    /// Returns true when the scan finished normally, false when it was cancelled.
+    fn finish(&self) -> bool {
+        // Shutdown and SIGINT set the job flag without going through `cancel`.
+        if self.cancelled.load(Ordering::Acquire) {
+            let _ = self.state.compare_exchange(
+                SCAN_RUNNING,
+                SCAN_CANCELLED,
+                Ordering::AcqRel,
+                Ordering::Acquire,
+            );
+            return false;
+        }
+        self.state
+            .compare_exchange(
+                SCAN_RUNNING,
+                SCAN_FINISHED,
+                Ordering::AcqRel,
+                Ordering::Acquire,
+            )
+            .is_ok()
+    }
+}
+
+/// VirusTotal scans by id. Cancels that arrive before a scan registered are
+/// kept here, so other job types registered through `Context::job` never see them.
+#[derive(Default)]
+struct VtScans {
+    inner: Mutex<VtScansInner>,
+}
+
+#[derive(Default)]
+struct VtScansInner {
+    running: HashMap<String, Arc<ScanOutcome>>,
+    deferred: Vec<(String, Instant)>,
+    ended: Vec<(String, Arc<ScanOutcome>, Instant)>,
+}
+
+impl VtScansInner {
+    fn expire(&mut self) {
+        self.deferred
+            .retain(|(_, at)| at.elapsed() < SCAN_MEMORY_TTL);
+        self.ended
+            .retain(|(_, _, at)| at.elapsed() < SCAN_MEMORY_TTL);
+    }
+}
+
+/// A registered VirusTotal scan. Dropping it unregisters the scan and its job.
+struct VtScan {
+    scans: Arc<VtScans>,
+    id: String,
+    outcome: Arc<ScanOutcome>,
+    job: crate::common::Job,
+}
+
+impl Drop for VtScan {
+    fn drop(&mut self) {
+        if let Ok(mut inner) = self.scans.inner.lock() {
+            inner.running.remove(&self.id);
+            inner.expire();
+            if inner.ended.len() >= SCAN_MEMORY_LIMIT {
+                inner.ended.remove(0);
+            }
+            inner
+                .ended
+                .push((self.id.clone(), Arc::clone(&self.outcome), Instant::now()));
+        }
+    }
+}
+
+fn register_scan(ctx: &Context, id: &str) -> AppResult<VtScan> {
+    let scans = ctx.shared_state(VtScans::default)?;
+    let mut inner = scans
+        .inner
+        .lock()
+        .map_err(|_| "VirusTotal scan registry lock is poisoned".to_owned())?;
+    let job = ctx.job(id)?;
+    let outcome = Arc::new(ScanOutcome {
+        state: AtomicU8::new(SCAN_RUNNING),
+        cancelled: Arc::clone(&job.cancelled),
+    });
+    inner.expire();
+    inner.ended.retain(|(ended, _, _)| ended != id);
+    if let Some(index) = inner.deferred.iter().position(|(pending, _)| pending == id) {
+        inner.deferred.remove(index);
+        outcome.cancel();
+    }
+    inner.running.insert(id.to_owned(), Arc::clone(&outcome));
+    drop(inner);
+    Ok(VtScan {
+        scans,
+        id: id.to_owned(),
+        outcome,
+        job,
+    })
+}
+
+/// Cancels a VirusTotal scan. Returns false when the scan already finished;
+/// a cancel for an id that has not registered yet is remembered for a minute.
+fn cancel_scan(ctx: &Context, id: &str) -> AppResult<bool> {
+    let scans = ctx.shared_state(VtScans::default)?;
+    let mut inner = scans
+        .inner
+        .lock()
+        .map_err(|_| "VirusTotal scan registry lock is poisoned".to_owned())?;
+    if let Some(outcome) = inner.running.get(id) {
+        return Ok(outcome.cancel());
+    }
+    inner.expire();
+    if let Some((_, outcome, _)) = inner.ended.iter().find(|(ended, _, _)| ended == id) {
+        return Ok(outcome.cancel());
+    }
+    if !inner.deferred.iter().any(|(pending, _)| pending == id) {
+        if inner.deferred.len() >= SCAN_MEMORY_LIMIT {
+            inner.deferred.remove(0);
+        }
+        inner.deferred.push((id.to_owned(), Instant::now()));
+    }
+    Ok(true)
+}
+
+/// Records a finished scan and announces it, unless it was cancelled.
+///
+/// Finishing and cancelling race through one compare-exchange: a response
+/// that arrives after a successful cancel is reported as "Scan cancelled" and
+/// emits no `virustotal-complete`; a cancel after the scan finished reports
+/// `cancelled: false`.
+fn finish_scan(
+    ctx: &Context,
+    id: &str,
+    path: &str,
+    outcome: &ScanOutcome,
+    mut result: VTScanResult,
+) -> AppResult<Value> {
+    let finished = outcome.finish();
+    if !finished {
+        let file_path = if result.file_path.is_empty() {
+            path.to_owned()
+        } else {
+            result.file_path.clone()
+        };
+        result = VTScanResult::error(file_path, result.sha256.clone(), "Scan cancelled");
+    }
+    localize_result(ctx, &mut result);
+    save_log(ctx, &result);
+    let result_value =
+        serde_json::to_value(&result).map_err(|_| "Unable to serialize VirusTotal result")?;
+    if finished {
+        ctx.emit(
+            "virustotal-complete",
+            json!({"id": id, "result": result_value.clone()}),
+        );
+    }
+    Ok(result_value)
+}
+
 /// Maximum files checked by the opt-in automatic hash lookup after a scan.
 const VT_AUTO_HASH_MAX_FILES: usize = 20;
 /// Maximum file size hashed by the automatic lookup (avoids expensive hashes).
@@ -1751,15 +2023,32 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
         }
         "scan" => {
             let path = required_string(&args, "path")?;
+            // Uploading file contents is only allowed after the user reviewed
+            // the file: the caller must send allow_upload plus the SHA-256 that
+            // was shown, and a changed file is refused instead of uploaded.
+            let allow_upload = match args.get("allow_upload") {
+                None => false,
+                Some(Value::Bool(value)) => *value,
+                Some(_) => return Err("Invalid allow_upload argument".into()),
+            };
+            let expected_sha256 = match (allow_upload, args.get("expected_sha256")) {
+                (false, None) => None,
+                (true, Some(Value::String(hash)))
+                    if hash.len() == 64 && hash.bytes().all(|byte| byte.is_ascii_hexdigit()) =>
+                {
+                    Some(hash.as_str())
+                }
+                _ => return Err("Invalid expected_sha256 argument".into()),
+            };
             let id = args
                 .get("id")
                 .and_then(Value::as_str)
                 .filter(|id| !id.is_empty())
                 .map(str::to_owned)
                 .unwrap_or_else(generated_id);
-            let job = ctx.job(&id)?;
+            let scan = register_scan(ctx, &id)?;
             let key = CredentialStore::new(ctx).get(Account::VirusTotalApiKey)?;
-            let mut result = match key {
+            let result = match key {
                 Some(key) => {
                     let event_ctx = ctx.clone();
                     let event_id = id.clone();
@@ -1771,23 +2060,20 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                             );
                         }
                     });
-                    VirusTotalClient::new_for_context(ctx, &key)?.scan_file_with_progress(
-                        path,
-                        &job.cancelled,
-                        progress,
-                    )
+                    let client = VirusTotalClient::new_for_context(ctx, &key)?;
+                    match expected_sha256 {
+                        Some(hash) => client.scan_file_with_upload_and_progress(
+                            path,
+                            hash,
+                            &scan.job.cancelled,
+                            progress,
+                        ),
+                        None => client.scan_file_with_progress(path, &scan.job.cancelled, progress),
+                    }
                 }
                 None => VTScanResult::error(path, "", "API key not configured"),
             };
-            localize_result(ctx, &mut result);
-            save_log(ctx, &result);
-            let result_value = serde_json::to_value(&result)
-                .map_err(|_| "Unable to serialize VirusTotal result")?;
-            ctx.emit(
-                "virustotal-complete",
-                json!({"id": id, "result": result_value.clone()}),
-            );
-            Ok(result_value)
+            finish_scan(ctx, &id, path, &scan.outcome, result)
         }
         "folder_scan" => {
             let path = required_string(&args, "path")?;
@@ -1807,7 +2093,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                 .filter(|id| !id.is_empty())
                 .map(str::to_owned)
                 .unwrap_or_else(generated_id);
-            let job = ctx.job(&id)?;
+            let scan = register_scan(ctx, &id)?;
             let key = CredentialStore::new(ctx)
                 .get(Account::VirusTotalApiKey)?
                 .ok_or("Configure a VirusTotal API key before scanning this folder")?;
@@ -1815,7 +2101,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             let total = preview.files.len();
             let mut results = Vec::with_capacity(total);
             for (index, file) in preview.files.iter().enumerate() {
-                if job.cancelled.load(Ordering::Relaxed) {
+                if scan.job.cancelled.load(Ordering::Relaxed) {
                     break;
                 }
                 let event_ctx = ctx.clone();
@@ -1837,7 +2123,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                 });
                 let mut result = client.scan_file_with_expected_identity(
                     &file.path,
-                    &job.cancelled,
+                    &scan.job.cancelled,
                     progress,
                     Some(file.identity),
                 );
@@ -1847,12 +2133,13 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             }
             let result_value = serde_json::to_value(&results)
                 .map_err(|_| "Unable to serialize VirusTotal folder results")?;
+            let cancelled = !scan.outcome.finish();
             let response = json!({
                 "folder_path": preview.folder_path,
                 "total_files": total,
                 "scanned_files": results.len(),
                 "skipped_entries": preview.skipped_entries,
-                "cancelled": job.cancelled.load(Ordering::Relaxed),
+                "cancelled": cancelled,
                 "results": result_value,
             });
             ctx.emit(
@@ -1869,28 +2156,34 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                 .filter(|id| !id.is_empty())
                 .map(str::to_owned)
                 .unwrap_or_else(generated_id);
-            let job = ctx.job(&id)?;
+            let scan = register_scan(ctx, &id)?;
             let key = CredentialStore::new(ctx).get(Account::VirusTotalApiKey)?;
             let mut result = match key {
                 Some(key) => {
-                    VirusTotalClient::new_for_context(ctx, &key)?.scan_url(url, &job.cancelled)
+                    VirusTotalClient::new_for_context(ctx, &key)?.scan_url(url, &scan.job.cancelled)
                 }
                 None => VTUrlScanResult::error(url, "API key not configured"),
             };
+            let finished = scan.outcome.finish();
+            if !finished {
+                result = VTUrlScanResult::error(url, "Scan cancelled");
+            }
             if let Some(message) = result.error_message.take() {
                 result.error_message = Some(localize_known(ctx, &message));
             }
             let result_value = serde_json::to_value(&result)
                 .map_err(|_| "Unable to serialize VirusTotal URL result")?;
-            ctx.emit(
-                "virustotal-url-complete",
-                json!({"id": id, "result": result_value.clone()}),
-            );
+            if finished {
+                ctx.emit(
+                    "virustotal-url-complete",
+                    json!({"id": id, "result": result_value.clone()}),
+                );
+            }
             Ok(result_value)
         }
         "cancel" => {
             let id = required_string(&args, "id")?;
-            Ok(json!({"cancelled": ctx.cancel(id)}))
+            Ok(json!({"cancelled": cancel_scan(ctx, id)?}))
         }
         _ => Err(format!("Unknown virustotal action: {action}")),
     }
@@ -1936,5 +2229,93 @@ mod progress_reader_tests {
         assert_eq!(contents.len(), 300 * 1024);
         assert_eq!(events.last().unwrap().bytes_sent, 300 * 1024);
         assert_eq!(events.last().unwrap().bytes_total, 300 * 1024);
+    }
+}
+
+#[cfg(test)]
+mod cancel_tests {
+    use super::*;
+    use crate::common::Paths;
+    use std::sync::atomic::Ordering;
+    use tempfile::TempDir;
+
+    fn context() -> (TempDir, Context, Arc<Mutex<Vec<String>>>) {
+        let directory = tempfile::tempdir().expect("tempdir");
+        let home = directory.path().join("home");
+        for path in [&home, &home.join(".config"), &home.join(".local/share")] {
+            std::fs::create_dir_all(path).expect("state directory");
+        }
+        let events = Arc::new(Mutex::new(Vec::new()));
+        let captured = Arc::clone(&events);
+        let ctx = Context::with_paths(Paths {
+            home,
+            config_dir: directory.path().join("home/.config"),
+            data_dir: directory.path().join("home/.local/share"),
+        })
+        .expect("context")
+        .with_emitter(move |event| captured.lock().unwrap().push(event.event));
+        (directory, ctx, events)
+    }
+
+    #[test]
+    fn deferred_cancel_waits_for_the_scan_and_leaves_other_jobs_alone() {
+        let (_directory, ctx, _events) = context();
+        assert!(cancel_scan(&ctx, "vt-x").unwrap());
+        let scanner_job = ctx.job("vt-x").expect("scanner job");
+        assert!(!scanner_job.cancelled.load(Ordering::Acquire));
+        drop(scanner_job);
+
+        let scan = register_scan(&ctx, "vt-x").expect("scan");
+        assert!(scan.job.cancelled.load(Ordering::Acquire));
+    }
+
+    #[test]
+    fn cancel_during_scan_reports_true_and_suppresses_completion() {
+        let (_directory, ctx, events) = context();
+        let scan = register_scan(&ctx, "vt-live").expect("scan");
+        assert!(cancel_scan(&ctx, "vt-live").unwrap());
+
+        let result = finish_scan(
+            &ctx,
+            "vt-live",
+            "/tmp/sample",
+            &scan.outcome,
+            VTScanResult::empty(VTScanStatus::Clean, "/tmp/sample", "abc"),
+        )
+        .expect("result");
+
+        assert_eq!(result.get("status").and_then(Value::as_str), Some("error"));
+        assert_eq!(
+            result.get("error_message").and_then(Value::as_str),
+            Some("Scan cancelled")
+        );
+        assert!(!events
+            .lock()
+            .unwrap()
+            .iter()
+            .any(|event| event == "virustotal-complete"));
+    }
+
+    #[test]
+    fn cancel_after_finish_reports_false() {
+        let (_directory, ctx, _events) = context();
+        let scan = register_scan(&ctx, "vt-done").expect("scan");
+        assert!(scan.outcome.finish());
+        drop(scan);
+
+        assert!(!cancel_scan(&ctx, "vt-done").unwrap());
+    }
+
+    #[test]
+    fn deferred_cancels_are_bounded() {
+        let (_directory, ctx, _events) = context();
+        for index in 0..=SCAN_MEMORY_LIMIT {
+            assert!(cancel_scan(&ctx, &format!("vt-{index}")).unwrap());
+        }
+
+        let oldest = register_scan(&ctx, "vt-0").expect("oldest");
+        assert!(!oldest.job.cancelled.load(Ordering::Acquire));
+        let newest = register_scan(&ctx, &format!("vt-{SCAN_MEMORY_LIMIT}")).expect("newest");
+        assert!(newest.job.cancelled.load(Ordering::Acquire));
     }
 }

@@ -2,6 +2,30 @@
 
 ## [Unreleased]
 
+## [0.7.4] - 2026-12-06
+
+### VirusTotal
+
+- A file that VirusTotal has never seen is no longer uploaded just because a lookup was requested. The scan dialog asks for a second, explicit decision, explains that uploaded files may be shared with premium customers, and sends the reviewed SHA-256 with the request. The core re-hashes the file immediately before the network call and refuses the upload if it changed; folder scans remain lookup-only.
+- Every VirusTotal lookup, folder preview, URL scan and upload is cancellable. A scan registry with deferred cancellations, a bounded 60-second memory and a single finish/cancel winner prevents a cancelled scan from later emitting a completion event or leaving a stuck dialog.
+
+### Database updates
+
+- A freshclam service request is no longer reported as a completed update on faith. The updater signals the service's current MainPID and then watches the database files for up to 15 seconds; a changed file sets `service_confirmed`, while a stale database produces a warning with the service-log hint instead of success.
+- FreshClam proxy diagnostics are scrubbed for `user:password@` before they reach logs, the database page or notifications, without hiding the proxy host.
+
+### Scan diagnostics
+
+- An unreadable ClamAV database is reported as a database problem, not as an infected or skipped file: both `cl_load` spellings, `cli_load` and `cli_loaddbdir` diagnostics are recognized, and the message explains the read-permission/`clamav` group and daemon-backend options.
+
+### Accessibility and translations
+
+- Modal dialogs return focus to the control that opened them and keep keyboard-visible focus rings.
+- English is the gettext source language and is no longer listed in `LINGUAS`; the build injects it and rejects duplicate or source-language entries. The template and all nine translated catalogs were regenerated to 1,653 messages with the new updater, consent and database strings translated.
+
+### Upstream parity
+
+- Reviewed the upstream ClamUI history from v0.6.1 through master (`c458021`) and adopted the applicable VirusTotal consent/cancel, database diagnostic, FreshClam verification, proxy-redaction and translation-source changes. Remaining upstream changes were either already present in this tree or are recorded with technical reasons in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
 ## [0.7.3] - 2026-12-06
 
 ### Fixes

@@ -8,7 +8,7 @@ badge:
 
 ## Release status
 
-Linux Defender **0.7.3 is the latest published release**. The `v0.7.3` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
+Linux Defender **0.7.4 is the latest published release**. The `v0.7.4` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
 
@@ -81,21 +81,21 @@ The **Database** page shows the same host database version and update-service st
 
 ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
 
-Linux Defender does not ship a universal in-app self-updater. The `v0.7.3` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+Linux Defender does not ship a universal in-app self-updater. The `v0.7.4` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
 
 ## Compatibility status
 
 | Target | Current project status |
 | --- | --- |
 | CachyOS / Arch | AUR `PKGBUILD` recipes for the app and the matching helper exist in `aur/`, but are not published to the AUR. An initial Sway/window validation pass is recorded in the tray guide; interactive menu and dialog checks remain open. A tray watcher such as `waybar` is expected. |
-| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.7.3` release. |
+| Debian / Ubuntu | Signed amd64 and arm64 DEB app and helper packages are attached to the `v0.7.4` release. |
 | Fedora | The signed RPM package is the matching privileged helper only, not the full desktop app; use the AppImage for the desktop. |
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
 | Snap | Classic-confinement CI build target; no Snap Store publication yet. |
-| Flatpak | CI builds x86_64 and aarch64; the `v0.7.3` release publishes both bundles. No Flathub listing is published. |
-| AppImage | The `v0.7.3` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. |
+| Flatpak | CI builds x86_64 and aarch64; the `v0.7.4` release publishes both bundles. No Flathub listing is published. |
+| AppImage | The `v0.7.4` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
@@ -157,7 +157,7 @@ Tauri's native desktop build needs Rust, Bun, GTK 3, WebKitGTK 4.1, and the dist
 
 CI builds `linux-defender_<version>_<arch>.deb` and the version-matched
 `linux-defender-privileged-helper_<version>_<arch>.deb` for amd64 and arm64; the
-`v0.7.3` release attaches all four signed packages. Install the pair together
+`v0.7.4` release attaches all four signed packages. Install the pair together
 and do not mix versions or architectures:
 
 ```bash
@@ -197,8 +197,8 @@ WebKitGTK 4.1 keeps its glibc floor. Host ClamAV is still required; no engine
 or signature database is bundled.
 
 ```bash
-chmod +x Linux-Defender-0.7.3-x86_64.AppImage
-./Linux-Defender-0.7.3-x86_64.AppImage
+chmod +x Linux-Defender-0.7.4-x86_64.AppImage
+./Linux-Defender-0.7.4-x86_64.AppImage
 ```
 
 Verify the detached `.sig` against the pinned release key first. The release
@@ -208,7 +208,7 @@ the signed AppImage and `SHA256SUMS` remain the trust roots. Build with
 
 ## Flatpak (sandboxed)
 
-CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.7.3` release attaches
+CI builds x86_64 and aarch64 on GNOME Platform 51. The `v0.7.4` release attaches
 `linux-defender-x86_64.flatpak` and `linux-defender-aarch64.flatpak` plus
 `SHA256SUMS`; the bundles are not GPG-signed, so verify the checksum. No
 Flathub listing or other update remote is published. Host ClamAV is reached through

@@ -242,8 +242,10 @@ fn progress_callback_reports_hash_lookup_and_analysis_link() {
     let path = temporary_file(&fixture, "progress", b"content needing upload");
     let events = Arc::new(Mutex::new(Vec::new()));
     let captured = Arc::clone(&events);
-    let result = client.scan_file_with_progress(
+    let expected = VirusTotalClient::calculate_sha256(&path, &AtomicBool::new(false)).unwrap();
+    let result = client.scan_file_with_upload_and_progress(
         path.to_str().unwrap(),
+        &expected,
         &AtomicBool::new(false),
         Arc::new(move |event| captured.lock().unwrap().push(event)),
     );
@@ -272,7 +274,9 @@ fn fake_http_unknown_file_uses_direct_streaming_upload_then_poll_and_hash_lookup
         VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
     let fixture = fixture_dir();
     let path = temporary_file(&fixture, "unknown", b"previously unknown content");
-    let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(false));
+    let expected = VirusTotalClient::calculate_sha256(&path, &AtomicBool::new(false)).unwrap();
+    let result =
+        client.scan_file_with_upload(path.to_str().unwrap(), &expected, &AtomicBool::new(false));
 
     assert_eq!(result.status, VTScanStatus::Clean);
     let requests = fake.requests();
@@ -297,7 +301,12 @@ fn path_substitution_is_rejected_before_upload() {
     let client =
         VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
 
-    let result = client.scan_file(selected.to_str().unwrap(), &AtomicBool::new(false));
+    let expected = VirusTotalClient::calculate_sha256(&selected, &AtomicBool::new(false)).unwrap();
+    let result = client.scan_file_with_upload(
+        selected.to_str().unwrap(),
+        &expected,
+        &AtomicBool::new(false),
+    );
 
     assert_eq!(result.status, VTScanStatus::Error);
     assert_eq!(
@@ -327,7 +336,9 @@ fn fake_http_large_file_requests_one_time_url_before_streaming_upload() {
         .unwrap()
         .set_len(32 * 1024 * 1024 + 1)
         .unwrap();
-    let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(false));
+    let expected = VirusTotalClient::calculate_sha256(&path, &AtomicBool::new(false)).unwrap();
+    let result =
+        client.scan_file_with_upload(path.to_str().unwrap(), &expected, &AtomicBool::new(false));
 
     assert_eq!(result.status, VTScanStatus::Clean);
     let requests = fake.requests();
@@ -430,5 +441,41 @@ fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
         let result = client.scan_url(url, &AtomicBool::new(false));
         assert_eq!(result.status, VTScanStatus::Error);
     }
+    assert!(fake.requests().is_empty());
+}
+
+#[test]
+fn lookup_only_reports_unknown_files_without_uploading_them() {
+    let fake = Arc::new(FakeHttp::scripted(vec![json_response(404, "{}")]));
+    let client =
+        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+    let fixture = fixture_dir();
+    let path = temporary_file(&fixture, "private", b"private bytes");
+
+    let result = client.scan_file(path.to_str().unwrap(), &AtomicBool::new(false));
+
+    assert_eq!(result.status, VTScanStatus::NotFound);
+    let requests = fake.requests();
+    assert_eq!(requests.len(), 1);
+    assert!(matches!(requests[0].body, HttpBody::Empty));
+}
+
+#[test]
+fn upload_is_refused_when_the_reviewed_hash_does_not_match() {
+    let fake = Arc::new(FakeHttp::default());
+    let client =
+        VirusTotalClient::with_transport("a1", "http://fake/api/v3", fake.clone()).unwrap();
+    let fixture = fixture_dir();
+    let path = temporary_file(&fixture, "consent", b"consent sample");
+    let wrong = "0".repeat(64);
+
+    let result =
+        client.scan_file_with_upload(path.to_str().unwrap(), &wrong, &AtomicBool::new(false));
+
+    assert_eq!(result.status, VTScanStatus::Error);
+    assert_eq!(
+        result.error_message.as_deref(),
+        Some("File changed before upload")
+    );
     assert!(fake.requests().is_empty());
 }

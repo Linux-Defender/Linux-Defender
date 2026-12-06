@@ -10,7 +10,10 @@ use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::io::Read;
 use std::process::{Command, Stdio};
-use std::sync::{mpsc, Arc, Mutex};
+use std::sync::{
+    atomic::{AtomicBool, Ordering},
+    mpsc, Arc, Mutex,
+};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -42,6 +45,8 @@ fn trnf(
 pub enum UpdateStatus {
     Success,
     UpToDate,
+    /// The update was requested or only partly completed; the UI shows it as a caution.
+    Warning,
     Error,
     Cancelled,
 }
@@ -74,6 +79,10 @@ pub struct UpdateResult {
     pub updated_databases: Vec<String>,
     pub up_to_date_databases: Vec<String>,
     pub rate_limited_databases: BTreeMap<String, Option<String>>,
+    /// The freshclam service visibly replaced a database file after the wake-up
+    /// signal. Without it, a service update is only requested.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub service_confirmed: bool,
 }
 
 impl UpdateResult {
@@ -90,6 +99,7 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            service_confirmed: false,
         }
     }
 
@@ -105,6 +115,7 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            service_confirmed: false,
         }
     }
 
@@ -123,18 +134,68 @@ impl UpdateResult {
             updated_databases: Vec::new(),
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
+            service_confirmed: false,
         }
     }
+}
+
+/// Masks `user:password@` inside a line. FreshClam prints proxy credentials
+/// without a scheme, so URL redaction alone does not cover them.
+fn mask_proxy_userinfo(text: &str) -> String {
+    let mut output = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(at) = rest.find('@') {
+        let prefix = &rest[..at];
+        let boundary = prefix
+            .rfind(|character: char| {
+                character.is_whitespace() || matches!(character, '"' | '\'' | '<' | '(')
+            })
+            .map_or(0, |index| index + 1);
+        let candidate = &prefix[boundary..];
+        output.push_str(&prefix[..boundary]);
+        if candidate.contains(':') && !candidate.contains("://") {
+            output.push_str("[REDACTED_CREDENTIALS]@");
+        } else {
+            output.push_str(candidate);
+            output.push('@');
+        }
+        rest = &rest[at + 1..];
+    }
+    output.push_str(rest);
+    output
+}
+
+fn redact_proxy_lines(text: &str) -> String {
+    text.lines()
+        .map(|line| {
+            let lower = line.to_ascii_lowercase();
+            if lower.contains("proxy")
+                || lower.contains("connecting via")
+                || lower.contains("curlopt_proxy")
+            {
+                mask_proxy_userinfo(line)
+            } else {
+                line.to_owned()
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// External freshclam output can contain the URLhaus Auth-Key embedded in a
 /// custom feed URL. Persisted logs are redacted separately; live IPC replies
 /// and notifications must be redacted too.
 fn redact_result(result: &mut UpdateResult) {
-    result.stdout = crate::logs::redact(&crate::common::sanitize_text(&result.stdout));
-    result.stderr = crate::logs::redact(&crate::common::sanitize_text(&result.stderr));
+    result.stdout = redact_proxy_lines(&crate::logs::redact(&crate::common::sanitize_text(
+        &result.stdout,
+    )));
+    result.stderr = redact_proxy_lines(&crate::logs::redact(&crate::common::sanitize_text(
+        &result.stderr,
+    )));
     if let Some(message) = result.error_message.take() {
-        result.error_message = Some(crate::logs::redact(&crate::common::sanitize_line(&message)));
+        result.error_message = Some(redact_proxy_lines(&crate::logs::redact(
+            &crate::common::sanitize_line(&message),
+        )));
     }
     result.rate_limited_databases = result
         .rate_limited_databases
@@ -552,6 +613,7 @@ pub fn interpret_result(stdout: String, stderr: String, exit_code: i32) -> Updat
         updated_databases,
         up_to_date_databases,
         rate_limited_databases,
+        service_confirmed: false,
     }
 }
 
@@ -589,15 +651,7 @@ pub fn freshclam_service() -> (FreshclamServiceStatus, Option<String>) {
             .trim()
             .to_ascii_lowercase();
         if output.status.success() && state == "active" {
-            let pid = run_host("pidof", &["freshclam".to_owned()], Some(5))
-                .ok()
-                .filter(|output| output.status.success())
-                .and_then(|output| {
-                    String::from_utf8_lossy(&output.stdout)
-                        .split_whitespace()
-                        .next()
-                        .map(str::to_owned)
-                });
+            let pid = service_main_pid(name).or_else(pidof_freshclam);
             return (FreshclamServiceStatus::Running, pid);
         }
         if matches!(
@@ -615,6 +669,27 @@ pub fn freshclam_service() -> (FreshclamServiceStatus, Option<String>) {
     }
 }
 
+/// The main process of a systemd unit, so a restarted service is never
+/// signalled at a stale PID.
+fn service_main_pid(unit: &str) -> Option<String> {
+    run_host(
+        "systemctl",
+        &[
+            "show".to_owned(),
+            "--property=MainPID".to_owned(),
+            "--value".to_owned(),
+            unit.to_owned(),
+        ],
+        Some(5),
+    )
+    .ok()
+    .filter(|output| output.status.success())
+    .and_then(|output| {
+        let pid = String::from_utf8_lossy(&output.stdout).trim().to_owned();
+        (pid.parse::<u32>().is_ok() && pid != "0").then_some(pid)
+    })
+}
+
 fn pidof_freshclam() -> Option<String> {
     run_host("pidof", &["freshclam".to_owned()], Some(5))
         .ok()
@@ -625,6 +700,45 @@ fn pidof_freshclam() -> Option<String> {
                 .next()
                 .map(str::to_owned)
         })
+}
+
+/// Identity of the newest ClamAV database file, used to verify that the
+/// freshclam service actually replaced a database after the wake-up signal.
+fn database_marker() -> Option<String> {
+    let dir = freshclam_database_dir(None);
+    let script = "for name in daily.cld daily.cvd main.cvd main.cld bytecode.cvd bytecode.cld; do f=\"$1/$name\"; [ -f \"$f\" ] && stat -c '%n %s %Y' \"$f\"; done";
+    let output = run_host(
+        "sh",
+        &[
+            "-c".to_owned(),
+            script.to_owned(),
+            "linux-defender-db-marker".to_owned(),
+            dir,
+        ],
+        Some(5),
+    )
+    .ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let marker = String::from_utf8_lossy(&output.stdout).trim().to_owned();
+    (!marker.is_empty()).then_some(marker)
+}
+
+fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool {
+    let Some(before) = before else {
+        return false;
+    };
+    for _ in 0..15 {
+        if cancelled.load(Ordering::Acquire) {
+            return false;
+        }
+        thread::sleep(Duration::from_secs(1));
+        if database_marker().as_deref() != Some(before) {
+            return true;
+        }
+    }
+    false
 }
 
 fn signal_service(ctx: &Context, pid: &str) -> AppResult<String> {
@@ -1145,6 +1259,10 @@ fn save_log(ctx: &Context, result: &UpdateResult, duration: Duration) {
                 &[("{count}", &count)],
             )
         }
+        UpdateStatus::Warning => crate::i18n::translate(
+            ctx,
+            "Database update was requested but could not be confirmed",
+        ),
         UpdateStatus::UpToDate => crate::i18n::translate(
             ctx,
             // Translators: The em dash separates the completion state from the result.
@@ -1266,7 +1384,37 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                         })
                         .and_then(|service_pid| signal_service(ctx, service_pid))
                     {
-                        Ok(message) => UpdateResult { status: UpdateStatus::Success, stdout: message, stderr: String::new(), exit_code: 0, databases_updated: 0, error_message: None, update_method: UpdateMethod::ServiceSignal, updated_databases: Vec::new(), up_to_date_databases: Vec::new(), rate_limited_databases: BTreeMap::new() },
+                        Ok(message) => {
+                            let before = database_marker();
+                            let mut result = UpdateResult {
+                                status: UpdateStatus::Success,
+                                stdout: message,
+                                stderr: String::new(),
+                                exit_code: 0,
+                                databases_updated: 0,
+                                error_message: None,
+                                update_method: UpdateMethod::ServiceSignal,
+                                updated_databases: Vec::new(),
+                                up_to_date_databases: Vec::new(),
+                                rate_limited_databases: BTreeMap::new(),
+                                service_confirmed: false,
+                            };
+                            if confirm_service_update(before.as_deref(), &job.cancelled) {
+                                result.service_confirmed = true;
+                            } else {
+                                let age = database_status(None)
+                                    .get("age_days")
+                                    .and_then(Value::as_u64);
+                                if age.is_none_or(|days| days > 3) {
+                                    result.status = UpdateStatus::Warning;
+                                    result.error_message = Some(crate::i18n::translate(
+                                        ctx,
+                                        "The freshclam service accepted the update request, but no newer database appeared. Check the service log.",
+                                    ));
+                                }
+                            }
+                            result
+                        }
                         Err(error) => UpdateResult::error(
                             crate::i18n::translate(
                                 ctx,
@@ -1299,6 +1447,14 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn proxy_credentials_are_masked_without_hiding_the_host() {
+        let masked = super::redact_proxy_lines("Using proxy: alice:s3cret@proxy.example:8080");
+        assert!(!masked.contains("s3cret"), "{masked}");
+        assert!(!masked.contains("alice"), "{masked}");
+        assert!(masked.contains("proxy.example:8080"), "{masked}");
+    }
+
     #[test]
     fn concrete_causes_outweight_mirror_and_blocked_phrases() {
         let timeout = super::interpret_result(

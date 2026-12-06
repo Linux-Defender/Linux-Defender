@@ -126,6 +126,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
   const [keyStatus, setKeyStatus] = useState<{ present?: boolean; masked?: string } | null>(null);
   const [key, setKey] = useState("");
   const [remember, setRemember] = useState(false);
+  const [uploadHash, setUploadHash] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState<{ stage: string; bytes_sent: number; bytes_total: number; analysis_url?: string } | null>(null);
@@ -189,14 +190,27 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
     return () => { active = false; };
   }, []);
 
-  const start = async () => {
+  const start = async (expectedSha256?: string) => {
     setBusy(true);
     setError(null);
     setProgress(null);
     try {
       const id = `vt-${crypto.randomUUID()}`;
       operationId.current = id;
-      const result = await request<Record<string, unknown>>("virustotal.scan", { id, path });
+      const result = await request<Record<string, unknown>>("virustotal.scan", {
+        id,
+        path,
+        ...(expectedSha256 === undefined ? {} : { allow_upload: true, expected_sha256: expectedSha256 }),
+      });
+      if (result.status === "not_found") {
+        // Consent cannot be implied: stop here and let the user decide.
+        setUploadHash(typeof result.sha256 === "string" ? result.sha256 : "");
+        return;
+      }
+      if (result.status === "error" && result.error_message === "Scan cancelled") {
+        onClose();
+        return;
+      }
       resultStore.remember("virustotal", result);
       window.dispatchEvent(new CustomEvent("linux-defender-vt-result", { detail: { id, result } }));
       onClose();
@@ -246,7 +260,9 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
   };
 
   return <Modal title={_("VirusTotal Scan")} busy={busy} onClose={onClose}>
-    <p>{_("VirusTotal uploads one file at a time. Only send files you are authorized to share.")}</p>
+    {uploadHash === null
+      ? <p>{_("Linux Defender checks the file hash on VirusTotal first.")}</p>
+      : <p>{_("VirusTotal does not know this file. Upload it?")}</p>}
     <p className="monospace">{path}</p>
     {busy && progress && <div className="progress-block" role="status" aria-live="polite">
       <p>{progress.stage === "hashing" ? _("Calculating file hash…") : progress.stage === "checking" ? _("Checking the VirusTotal file report…") : progress.stage === "uploading" ? _("Uploading file to VirusTotal…") : _("VirusTotal is analyzing the file…")}</p>
@@ -255,7 +271,13 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       <button className="button" type="button" onClick={() => void cancel()}>{_("Cancel scan")}</button>
     </div>}
     {error && <p className="error" role="alert">{error}</p>}
-    {keyStatus?.present ? <>
+    {uploadHash !== null ? <>
+      <p className="notice warning">{_("VirusTotal may share uploaded files with its premium customers.")}</p>
+      <div className="dialog-actions">
+        <button className="button primary" onClick={() => void start(uploadHash)} disabled={busy || !uploadHash}>{busy ? _("Uploading…") : _("Upload")}</button>
+        <button className="button" onClick={onClose} disabled={busy}>{_("Cancel")}</button>
+      </div>
+    </> : keyStatus?.present ? <>
       <p className="muted">{_("API key available")}{keyStatus.masked ? ` (${keyStatus.masked})` : ""}</p>
       <button className="button primary" onClick={() => void start()} disabled={busy}>{busy ? _("Scanning…") : _("Scan with VirusTotal")}</button>
     </> : <>
