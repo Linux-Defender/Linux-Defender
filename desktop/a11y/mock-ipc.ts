@@ -198,6 +198,7 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     unparsed_lines: 0,
     limited: false,
     message: null,
+    scope: "user",
   }),
   "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
   "config.detect": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, exists: true, readable: true }),

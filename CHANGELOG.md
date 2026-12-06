@@ -8,7 +8,7 @@
 ### Network
 
 - The Network page describes each socket's reachability (reachable from the network, this computer only, or an outgoing/connected flow) and names well-known ports such as `HTTPS · 443`. A connection reports the port that names its service rather than a meaningless ephemeral local port, uncommon ports stay unlabelled, and search matches the reachability, service, and port.
-- Interface-bound wildcards (`*%eth0`), scoped peers, and IPv4-mapped loopback addresses are classified exactly as `ss` prints them, and the snapshot carries the numeric address, scope, service, and identifying port so other clients do not have to re-parse. The three reachability strings are translated in all ten catalogs, now 1,678 messages each.
+- Interface-bound wildcards (`*%eth0`), scoped peers, and IPv4-mapped loopback addresses are classified exactly as `ss` prints them, and the snapshot carries the numeric address, scope, service, and identifying port so other clients do not have to re-parse. The snapshot also names the session it was read in (`scope: user`, with `privileged` reserved for an escalated read the app never takes). The three reachability strings are translated in all ten catalogs, now 1,678 messages each.
 
 ### Signing
 

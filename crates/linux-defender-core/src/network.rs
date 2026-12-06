@@ -107,6 +107,21 @@ pub struct NetworkSnapshot {
     pub unparsed_lines: usize,
     pub limited: bool,
     pub message: Option<String>,
+    /// Whether this listing came from the user's own session.
+    ///
+    /// The app never escalates on its own, so this is always
+    /// [`NetworkScope::User`]; it is published anyway so the wire format names
+    /// the scope explicitly instead of leaving a client to infer it.
+    pub scope: NetworkScope,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NetworkScope {
+    /// Sockets visible to the unprivileged session that ran the listing.
+    User,
+    /// A listing read with administrator rights.
+    Privileged,
 }
 
 fn tr(ctx: &Context, message: &str) -> String {
@@ -212,6 +227,7 @@ fn snapshot_from_output(ctx: &Context, output: &LimitedCommandOutput) -> Network
             unparsed_lines: 0,
             limited: false,
             message: Some(message),
+            scope: NetworkScope::User,
         };
     }
 
@@ -230,6 +246,7 @@ fn snapshot_from_output(ctx: &Context, output: &LimitedCommandOutput) -> Network
         unparsed_lines: parsed.unparsed_lines,
         limited: parsed.limited,
         message,
+        scope: NetworkScope::User,
     }
 }
 
@@ -924,6 +941,25 @@ mod tests {
         assert!(dispatch(&ctx, "other", serde_json::json!({})).is_err());
         assert!(dispatch(&ctx, "snapshot", serde_json::Value::Null).is_err());
         assert!(dispatch(&ctx, "snapshot", serde_json::json!({"ignored": true})).is_err());
+    }
+
+    #[test]
+    fn snapshot_names_the_unprivileged_scope_it_was_read_in() {
+        // Parsing an empty listing exercises the real constructor without
+        // depending on this host's sockets, and proves the wire keeps naming
+        // the session scope even though the app never escalates on its own.
+        let ctx = test_context();
+        let output = LimitedCommandOutput {
+            code: Some(0),
+            stdout: String::new(),
+            timed_out: false,
+            truncated: false,
+            invalid_utf8: false,
+        };
+        let snapshot = snapshot_from_output(&ctx, &output);
+        assert_eq!(snapshot.scope, NetworkScope::User);
+        let wire = serde_json::to_value(&snapshot).expect("snapshot serializes");
+        assert_eq!(wire.get("scope").and_then(Value::as_str), Some("user"));
     }
 
     fn test_context() -> Context {

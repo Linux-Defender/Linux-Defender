@@ -164,6 +164,8 @@ function snapshotFrom(value: unknown): NetworkSnapshot | null {
     !("unparsed_lines" in value) ||
     !("limited" in value) ||
     !("message" in value) ||
+    !("scope" in value) ||
+    (value.scope !== "user" && value.scope !== "privileged") ||
     (value.status !== "available" && value.status !== "partial" && value.status !== "unavailable") ||
     typeof value.captured_at !== "string" ||
     !Array.isArray(value.sockets) ||
@@ -190,6 +192,7 @@ function snapshotFrom(value: unknown): NetworkSnapshot | null {
     unparsed_lines: value.unparsed_lines,
     limited: value.limited,
     message: value.message,
+    scope: value.scope,
   };
 }
 

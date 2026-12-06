@@ -269,6 +269,11 @@ export type NetworkSnapshot = {
   unparsed_lines: number;
   limited: boolean;
   message: string | null;
+  /**
+   * Session the listing was read in. The app never escalates on its own, so this
+   * is always "user"; the field is named so the wire format stays explicit.
+   */
+  scope: "user" | "privileged";
 };
 
 /** Request one current local socket snapshot with no filters or process arguments. */
