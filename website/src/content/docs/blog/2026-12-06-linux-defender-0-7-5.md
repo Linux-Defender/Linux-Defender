@@ -1,6 +1,8 @@
 ---
 title: "Linux Defender 0.7.5 released"
 description: "Tray activity, grouped network sockets, optional in-window title bars, daemon stdin retries, and Swedish translations."
+# The release was created at 2026-12-06T19:23:48Z and published from draft
+# fifteen minutes later; the creation time is the release itself.
 date: 2026-12-06T14:23:48-05:00
 authors:
   - linuxdefender
