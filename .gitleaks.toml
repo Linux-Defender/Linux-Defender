@@ -20,3 +20,11 @@ condition = "AND"
 commits = ["48991866318c153398c723e94f641f5292cda016"]
 paths = ['''^tests/core/test_keyring_manager\.py$''']
 regexes = ['''^0123456789abcdefABCDEF$''']
+
+# IndexNow keys are public verification tokens served from the site itself;
+# they authorize nothing and are meant to be readable by search engines.
+[[allowlists]]
+description = "Public IndexNow verification key"
+condition = "AND"
+paths = ['''^\.github/workflows/deploy-website\.yml$''']
+regexes = ['''^5594d63eaa4ab5ea93c618335b17c072$''']
