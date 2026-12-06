@@ -97,6 +97,22 @@ def verify_aur_tarball_hash(failures: list[str]) -> None:
     if digest.hexdigest() != checksum.group(1):
         failures.append("AUR sha256sum does not match the pinned source tarball")
 
+    # Both recipes build the same tree, so a pin that disagrees between the app
+    # and the helper would ship two different sources under one version.
+    helper = read(HELPER_PKG)
+    helper_commit = re.search(r"^_commit=([0-9a-f]+)$", helper, re.M)
+    helper_sum = re.search(r"^sha256sums=\('([0-9a-f]+)'\)", helper, re.M)
+    helper_version = re.search(r"^pkgver=(\S+)$", helper, re.M)
+    app_version = re.search(r"^pkgver=(\S+)$", pkgbuild, re.M)
+    if not helper_commit or not helper_sum:
+        failures.append("privileged-helper PKGBUILD commit pin or sha256sum is missing")
+    elif helper_commit.group(1) != commit.group(1):
+        failures.append("AUR recipes pin different commits; run scripts/pin-aur-release.py")
+    elif helper_sum.group(1) != checksum.group(1):
+        failures.append("AUR recipes pin different sha256sums; run scripts/pin-aur-release.py")
+    if app_version and helper_version and app_version.group(1) != helper_version.group(1):
+        failures.append("AUR recipes declare different pkgver values")
+
 
 def verify_flatpak_fontconfig(failures: list[str]) -> None:
     """Keep the WOFF/WOFF2 blank-window workaround in both Flatpak manifests."""

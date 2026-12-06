@@ -137,10 +137,11 @@ the repository root; every other tool path is a symlink or pointer into `ai/`,
 so there is exactly one copy and no assistant can miss a skill or command.
 
 Project-local coding-agent skills are optional development aids, not build or
-runtime dependencies. Seven skills live in `ai/skills/`: `accessibility`,
+runtime dependencies. Eight skills live in `ai/skills/`: `accessibility`,
 `linux-defender-enforcement`, `linux-defender-gettext`,
 `linux-defender-integrations`, `linux-defender-parity`,
-`rust-best-practices`, and `vercel-react-best-practices`. The shared paths
+`linux-defender-release`, `rust-best-practices`, and
+`vercel-react-best-practices`. The shared paths
 `.agents/skills`, `.claude/skills`, and `.deepseek/skills` all resolve to
 `ai/skills`.
 
@@ -188,6 +189,7 @@ Tool-independent checks also run automatically: `Upstream Freshness` (`scripts/c
 - Accessibility work: use `accessibility`, then validate the actual Tauri/WebKitGTK desktop rather than relying only on browser scores.
 - Gettext messages, catalogs, plural forms, translator notes, or extraction: use `linux-defender-gettext` and the translation guide it points to.
 - Porting/parity, cross-file consistency, dead code, stale branding, or "is everything synced": use `linux-defender-parity` and run `bash scripts/check-all.sh`, then `bash scripts/audit-consistency.sh`.
+- Cutting or publishing a release, or a tag/draft/AUR pin looks stale: use `linux-defender-release` and follow it step by step; never improvise a version push.
 - Integrations (file-manager actions, tray/D-Bus, host ClamAV, privileged helper, safe open/export/clipboard, VirusTotal/urlscan, scheduling): use `linux-defender-integrations`.
 - Globally managed IPC and release skills remain optional; contributors do not need them to work on Linux Defender.
 
