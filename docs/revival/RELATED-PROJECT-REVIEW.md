@@ -684,7 +684,7 @@ Reviewed the published [v0.6.2 release](https://github.com/linx-systems/clamui/r
 
 | Upstream | Disposition |
 | --- | --- |
-| #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `aur/README.md` and the site; GitHub workflow badges cover all 29 workflows. A store badge for Flathub is not added because this build is not published there. |
+| #459 README screenshot, Flathub badges, Arch Linux install | Partly present: Arch/AUR installation is documented in `aur/README.md` and the site; GitHub workflow badges cover all 30 workflows. A store badge for Flathub is not added because this build is not published there. |
 | #460/#461/#466/#467/#468/#469/#470/#471/#473/#474 blog, giscus comments, SEO/IndexNow, share button, covers and post-card changes | Blog, RSS and IndexNow adopted: the deploy workflow collects sitemap URLs, posts a keyed IndexNow request from the deploy job, and never fails a deploy when the API is unavailable. The key file lives under `website/public`. Giscus stays off until a project-owned discussions repository and GitHub App installation exist; no upstream comment repository is reused. |
 | #462 Starlight 0.43.2 | Adopted: `website/package.json` pins `@astrojs/starlight` 0.43.2. |
 | #463/#465 Weblate link and cover image | Not adopted: Linux Defender has no hosted Weblate project; linking ClamUI's Weblate would send translations to the wrong project. Translators use the documented local gettext workflow. |
