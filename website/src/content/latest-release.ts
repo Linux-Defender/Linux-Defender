@@ -1,3 +1,10 @@
+/**
+ * Version this site documents. `scripts/check-website-version.py` keeps it equal
+ * to the workspace manifest, so the landing page, the install cards, and the
+ * docs can never advertise different releases.
+ */
+export const DOCUMENTED_VERSION = "0.7.6";
+
 const RELEASES_URL = "https://github.com/Linux-Defender/Linux-Defender/releases";
 const LATEST_RELEASE_API =
   "https://api.github.com/repos/Linux-Defender/Linux-Defender/releases/latest";

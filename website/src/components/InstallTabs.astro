@@ -1,21 +1,163 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const testCommands = `git clone https://github.com/Linux-Defender/Linux-Defender.git "$HOME/Linux-Defender"
-cd "$HOME/Linux-Defender"
-git switch main
-./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs`;
+const repo = "https://github.com/Linux-Defender/Linux-Defender";
+const releases = `${repo}/releases`;
+// One source of truth for the documented release, shared with the hero badge.
+import { DOCUMENTED_VERSION as version } from "../content/latest-release";
+const flatpakId = "io.github.linuxdefender.linuxdefender";
+const testCommands =
+  "git clone " + repo + ".git \"$HOME/Linux-Defender\"\n" +
+  "cd \"$HOME/Linux-Defender\"\ngit switch main\n" +
+  "./scripts/local-run.sh --pull   # pulls, installs locked deps, frees port 1420, runs";
+
+interface Format {
+  id: string;
+  name: string;
+  badge: string;
+  summary: string;
+  command?: string;
+  note?: string;
+  links: { label: string; href: string }[];
+}
+
+const formats: Format[] = [
+  {
+    id: "install-flatpak",
+    name: "Flathub",
+    badge: "Flatpak",
+    summary: "Sandboxed desktop app that updates with the rest of your Flatpak applications, on x86_64 and aarch64.",
+    command: `flatpak install flathub ${flatpakId}`,
+    note: "Flathub not set up yet? Run flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo first. The Flatpak bundles attached to the release are the same app for machines without Flathub access.",
+    links: [{ label: "Flatpak installation guide", href: `${base}/docs/installation/` }],
+  },
+  {
+    id: "install-deb",
+    name: "Native DEB",
+    badge: "Debian / Ubuntu",
+    summary: "Installs both the desktop app and the privileged helper, so the elevation prompt is answered by a helper you can review rather than by the app itself.",
+    command: `# download the matching app and helper for your architecture first
+DEB_ARCH="$(dpkg --print-architecture)"
+// DEB_ARCH below is a shell variable, read by the reader's shell, not here.
+sudo apt install "./linux-defender_${version}_${'${DEB_ARCH}'}.deb" \
+  "./linux-defender-privileged-helper_${version}_${'${DEB_ARCH}'}.deb`,
+    note: "Both packages come from GitHub Releases and carry the same version. Installed together, they share one app id and the helper answers the elevation prompt.",
+    links: [{ label: "DEB installation guide", href: `${base}/docs/installation/` }],
+  },
+  {
+    id: "install-arch",
+    name: "Arch Linux",
+    badge: "AUR source build",
+    summary: "Builds from the recipes in the repository's aur/ directory. They are not submitted to the AUR, so there is no AUR update channel yet; rebuild after pulling to update.",
+    command: `git clone ` + repo + `.git" "$HOME/Linux-Defender"
+cd "$HOME/Linux-Defender/aur"
+makepkg -si                # desktop app
+cd linux-defender-privileged-helper
+makepkg -si                # matching helper`,
+    note: "CachyOS and other Arch derivatives use the same recipes. The install guide records the current Sway/waybar validation status.",
+    links: [{ label: "AUR source build guide", href: `${base}/docs/installation/#aur-source-build-arch-and-derivatives` }],
+  },
+  {
+    id: "install-appimage",
+    name: "AppImage",
+    badge: "Any distribution",
+    summary: "One file that runs without installing, for hosts where no native package fits.",
+    command: `chmod +x Linux-Defender-${version}-x86_64.AppImage
+./Linux-Defender-${version}-x86_64.AppImage`,
+    note: "Download the signed AppImage from GitHub Releases and verify it against SHA256SUMS first.",
+    links: [{ label: "AppImage guide", href: `${base}/docs/installation/` }],
+  },
+  {
+    id: "install-snap",
+    name: "Snap",
+    badge: "Preview",
+    summary: "A classic-confinement build target produced by CI. It is not published to the Snap Store yet, so treat it as a preview path rather than an update channel.",
+    links: [{ label: "Format compatibility matrix", href: `${base}/docs/installation/` }],
+  },
+  {
+    id: "install-source",
+    name: "From source",
+    badge: "All distributions",
+    summary: "Build, test, and run unreleased changes. This is the same tree CI validates, so it is the fastest way to check work that is not in a release yet.",
+    links: [{ label: "Build and test", href: "#build-and-test" }, { label: "Development guide", href: `${base}/docs/contributing/development/` }],
+  },
+];
 ---
 
 <section id="install" class="container-tight py-20 sm:py-28">
   <div class="max-w-3xl">
-    <span class="eyebrow">Source build · 0.7.6</span>
-    <h2 class="mt-3 section-title">Build and test Linux Defender on any desktop</h2>
+    <span class="eyebrow">Install · {version}</span>
+    <h2 class="mt-3 section-title">Two steps: ClamAV, then Linux Defender</h2>
     <p class="mt-4 lede">
-      Linux Defender 0.7.6 is the latest published release. Signed DEB, RPM helper, AppImage, and x86_64/aarch64 Flatpak assets are attached to <a class="text-guard-sage hover:text-white" href="https://github.com/Linux-Defender/Linux-Defender/releases">GitHub Releases</a>. The one command below pulls <code>main</code>, installs locked dependencies, frees port 1420, and starts the source build for testing. Install the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution first — Debian/Ubuntu, Fedora, Fedora Atomic, openSUSE, Arch/CachyOS and other desktops are documented in the install guide.
+      Linux Defender is the interface; the scanner is ClamAV from your distribution, so it receives security updates from your system. Install the engine first, then choose the app format that suits the host. Every format ships one version, one app id, and the same host-ClamAV boundary.
     </p>
   </div>
 
-  <div class="mt-10 overflow-hidden rounded-2xl border hairline bg-white/[0.02]">
+  <div class="mt-8 grid gap-4 lg:grid-cols-2">
+    <div class="card">
+      <span class="eyebrow">Step 1 · Required</span>
+      <h3 class="mt-2 font-semibold text-white">Install host ClamAV and virus definitions</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/65">
+        Install <code>clamav</code> and <code>clamav-freshclam</code> with your package manager, then enable the FreshClam timer. The first definition download takes a few minutes. The scan daemon is optional: Linux Defender uses it automatically when it is running.
+      </p>
+      <a class="mt-3 inline-block text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Per-distribution commands</a>
+    </div>
+    <div class="card">
+      <span class="eyebrow">Step 2 · Choose a format</span>
+      <h3 class="mt-2 font-semibold text-white">Install the desktop app</h3>
+      <p class="mt-2 text-sm leading-relaxed text-white/65">
+        Six formats share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, and the AUR recipes provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host.
+      </p>
+      <a class="mt-3 inline-block text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Which format fits?</a>
+    </div>
+  </div>
+
+  <div class="mt-10 space-y-4">
+    {formats.map((format) => (
+      <article id={format.id} class="overflow-hidden rounded-2xl border hairline bg-white/[0.02]">
+        <div class="flex flex-wrap items-baseline justify-between gap-3 border-b hairline px-5 py-4 sm:px-7">
+          <div class="flex items-baseline gap-3">
+            <h3 class="font-semibold text-white">{format.name}</h3>
+            <span class="rounded border border-white/10 px-1.5 py-0.5 text-[11px] font-mono uppercase tracking-wider text-white/60">{format.badge}</span>
+          </div>
+          <div class="flex flex-wrap gap-x-4 text-sm">
+            {format.links.map((link) => (
+              <a href={link.href} class="text-guard-sage hover:text-white">{link.label}</a>
+            ))}
+          </div>
+        </div>
+        <div class="px-5 py-4 sm:px-7">
+          <p class="text-sm leading-relaxed text-white/65">{format.summary}</p>
+          {format.command ? (
+            <div class="relative mt-3">
+              <pre class="term term-body !m-0 whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{format.command}</code></pre>
+              <button type="button" data-copy data-copy-text={format.command} class="absolute right-4 top-4 rounded-md border border-white/10 bg-black/40 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-white/70 transition hover:bg-black/60 hover:text-white">Copy</button>
+            </div>
+          ) : null}
+          {format.note ? (
+            <p class="mt-3 text-xs leading-relaxed text-white/50">{format.note}</p>
+          ) : null}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <a href={releases} rel="noopener" class="text-guard-sage hover:text-white">Linux Defender releases</a>
+    <a class="text-guard-sage hover:text-white" href={`${base}/docs/download/`}>Download status</a>
+    <a class="text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Install guide (all formats)</a>
+    <a href="https://github.com/Linux-Defender/Linux-Defender/issues" rel="noopener" class="text-guard-sage hover:text-white">Report a bug</a>
+  </div>
+</section>
+
+<section id="build-and-test" class="container-tight pb-20 sm:pb-28">
+  <div class="max-w-3xl">
+    <span class="eyebrow">Developers · secondary</span>
+    <h2 class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Build and test on any desktop</h2>
+    <p class="mt-3 text-sm leading-relaxed text-white/60">
+      Install the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution first (Debian/Ubuntu, Fedora, Fedora Atomic, openSUSE, Arch/CachyOS and other desktops are documented in the install guide). The one command below pulls <code>main</code>, installs locked dependencies, frees port 1420, and starts the source build.
+    </p>
+  </div>
+  <div class="mt-6 overflow-hidden rounded-2xl border hairline bg-white/[0.02]">
     <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline px-5 py-4 sm:px-7">
       <div>
         <p class="font-semibold text-white">All distributions — one command</p>
@@ -27,24 +169,6 @@ git switch main
       <pre class="term term-body !m-0 whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{testCommands}</code></pre>
       <button type="button" data-copy data-copy-text={testCommands} class="absolute right-8 top-8 rounded-md border border-white/10 bg-black/40 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-white/70 transition hover:bg-black/60 hover:text-white">Copy</button>
     </div>
-  </div>
-  <div class="mt-6 grid gap-4 sm:grid-cols-2">
-    <div class="card">
-      <h3 class="font-semibold text-white">Local engine and definitions</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/65">Install host ClamAV and let the system's FreshClam service or timer update its shared database. Linux Defender does not bundle ClamAV or create a second signature database.</p>
-    </div>
-    <div class="card">
-      <h3 class="font-semibold text-white">Choose a format</h3>
-      <p class="mt-2 text-sm leading-relaxed text-white/65">Every format uses the same core, version, app id and host-ClamAV boundary. Native DEB ships app + helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage and AUR provide the desktop app. Legacy <code>clamui</code> identifiers are completed, tested compatibility aliases. The <code>v0.7.6</code> release publishes signed native and AppImage assets plus checksummed x86_64/aarch64 Flatpak bundles; Snap and AUR remain source/preview paths.</p>
-    </div>
-  </div>
-
-  <div class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-    <a href={`${base}/docs/installation/`} class="text-guard-sage hover:text-white">Install guide (all formats)</a>
-    <a href={`${base}/docs/download/`} class="text-guard-sage hover:text-white">Download status</a>
-    <a href={`${base}/docs/contributing/development/`} class="text-guard-sage hover:text-white">Build guide</a>
-    <a href="https://github.com/Linux-Defender/Linux-Defender/releases" rel="noopener" class="text-guard-sage hover:text-white">Linux Defender releases</a>
-    <a href="https://github.com/Linux-Defender/Linux-Defender/issues" rel="noopener" class="text-guard-sage hover:text-white">Report a bug</a>
   </div>
 </section>
 

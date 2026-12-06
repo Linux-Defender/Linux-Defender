@@ -23,7 +23,15 @@ class FormatCoverageTests(unittest.TestCase):
         download = ROOT / "website/src/content/docs/docs/download.md"
         self.assertTrue(download.exists())
         self.assertIn("docs/download", (ROOT / "website/astro.config.mjs").read_text())
-        self.assertIn("Get Linux Defender", (ROOT / "website/src/components/Hero.astro").read_text())
+        # The landing page must carry one obvious universal entry point. The
+        # wording moved to "Install Linux Defender" when the hero became
+        # install-first, so accept either label but never neither.
+        hero = (ROOT / "website/src/components/Hero.astro").read_text()
+        self.assertTrue(
+            any(label in hero for label in ("Get Linux Defender", "Install Linux Defender")),
+            "Hero.astro is missing a universal install entry point",
+        )
+        self.assertIn('href="#install"', hero)
         self.assertIn("docs/download/", (ROOT / "README.md").read_text())
 
     def test_universal_format_chooser_is_linked(self) -> None:
