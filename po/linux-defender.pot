@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 14:08-0500\n"
+"POT-Creation-Date: 2026-12-06 15:52-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -137,7 +137,7 @@ msgid "Review open ports and close unnecessary services"
 msgstr ""
 
 #: crates/linux-defender-core/src/audit.rs:857
-#: crates/linux-defender-core/src/network.rs:220
+#: crates/linux-defender-core/src/network.rs:242
 msgid "Some network socket rows could not be read."
 msgstr ""
 
@@ -1640,38 +1640,38 @@ msgid_plural "Threats found: {count}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/network.rs:96
+#: crates/linux-defender-core/src/network.rs:118
 msgid "Network action is not supported."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:100
+#: crates/linux-defender-core/src/network.rs:122
 msgid "Network snapshot accepts no arguments."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:216
+#: crates/linux-defender-core/src/network.rs:238
 msgid ""
 "Some network socket rows could not be read, and the list was limited to 4096 "
 "rows."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:221
+#: crates/linux-defender-core/src/network.rs:243
 msgid "Network socket list was limited to 4096 rows."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:228
+#: crates/linux-defender-core/src/network.rs:250
 msgid "Network socket listing timed out. Try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:232
+#: crates/linux-defender-core/src/network.rs:254
 msgid "Network socket listing could not be completed safely. Try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:239
+#: crates/linux-defender-core/src/network.rs:261
 msgid ""
 "Network socket listing returned invalid text and could not be read safely."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:246
+#: crates/linux-defender-core/src/network.rs:268
 msgid ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -2786,7 +2786,7 @@ msgstr ""
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:553
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
@@ -3063,7 +3063,7 @@ msgid "Error"
 msgstr ""
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:40
-#: desktop/src/pages/Network.tsx:435 desktop/src/pages/Network.tsx:436
+#: desktop/src/pages/Network.tsx:487 desktop/src/pages/Network.tsx:488
 msgid "Retry"
 msgstr ""
 
@@ -3386,7 +3386,7 @@ msgstr ""
 msgid "Protocol"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:282
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:334
 msgid "Local address"
 msgstr ""
 
@@ -3398,7 +3398,7 @@ msgstr ""
 msgid "Binding"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:287
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:339
 msgid "Process"
 msgstr ""
 
@@ -3425,7 +3425,7 @@ msgstr ""
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:553
 msgid "Open in browser"
 msgstr ""
 
@@ -4687,7 +4687,7 @@ msgid "Previous scan and update operations"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
-#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:147
+#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
 #: desktop/src/pages/SettingsPreferences.tsx:475
 #: desktop/src/pages/SettingsPreferences.tsx:502
@@ -4731,7 +4731,7 @@ msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:490
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:542
 msgid "Load More"
 msgstr ""
 
@@ -4798,203 +4798,215 @@ msgid ""
 "undone."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:224 desktop/src/pages/Network.tsx:448
+#: desktop/src/pages/Network.tsx:247 desktop/src/pages/Network.tsx:500
 msgid "Listening and bound"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:224
+#: desktop/src/pages/Network.tsx:247
 msgid "Connection"
 msgstr ""
 
+#: desktop/src/pages/Network.tsx:253
+msgid "Reachable from the network"
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:255
+msgid "This computer only"
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:257
+msgid "Outgoing or connected"
+msgstr ""
+
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
-#: desktop/src/pages/Network.tsx:230
+#: desktop/src/pages/Network.tsx:280
 msgid "Copy {label}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:235
+#: desktop/src/pages/Network.tsx:285
 msgid ""
 "VirusTotal reports are unavailable for private, special, scoped, or wildcard "
 "addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:242
+#: desktop/src/pages/Network.tsx:292
 msgid "Address copied to clipboard"
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical clipboard error.
-#: desktop/src/pages/Network.tsx:244
+#: desktop/src/pages/Network.tsx:294
 msgid "Could not copy address: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:260 desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Network.tsx:310 desktop/src/pages/Network.tsx:545
 msgid "Open VirusTotal IP report"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:265
+#: desktop/src/pages/Network.tsx:315
 msgid "No remote address observed"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:266
+#: desktop/src/pages/Network.tsx:316
 msgid "No remote address is available to copy."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:283
+#: desktop/src/pages/Network.tsx:335
 msgid "Remote address"
 msgstr ""
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:289 desktop/src/pages/Network.tsx:463
+#: desktop/src/pages/Network.tsx:341 desktop/src/pages/Network.tsx:515
 msgid "PID {pid}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:294
+#: desktop/src/pages/Network.tsx:346
 msgid "Process information unavailable"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:317
+#: desktop/src/pages/Network.tsx:369
 msgid "Unknown process"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:360
+#: desktop/src/pages/Network.tsx:412
 msgid "Could not load network connections. Try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:399
+#: desktop/src/pages/Network.tsx:451
 msgid "The VirusTotal report address was invalid."
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:408
+#: desktop/src/pages/Network.tsx:460
 msgid "Could not open VirusTotal: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:426
+#: desktop/src/pages/Network.tsx:478
 msgid "Network Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:427
+#: desktop/src/pages/Network.tsx:479
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:430
+#: desktop/src/pages/Network.tsx:482
 msgid "Refreshing…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
 #: desktop/src/pages/SettingsPreferences.tsx:581
 #: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Loading…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:434
+#: desktop/src/pages/Network.tsx:486
 msgid "Loading network connections…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:436
+#: desktop/src/pages/Network.tsx:488
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:439
+#: desktop/src/pages/Network.tsx:491
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:439
+#: desktop/src/pages/Network.tsx:491
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:440
+#: desktop/src/pages/Network.tsx:492
 msgid "Captured at {time}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:446
+#: desktop/src/pages/Network.tsx:498
 msgid "Network socket filter"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:447
+#: desktop/src/pages/Network.tsx:499
 msgid "All"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:449
+#: desktop/src/pages/Network.tsx:501
 msgid "Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:451
+#: desktop/src/pages/Network.tsx:503
 msgid "Network view"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:452
+#: desktop/src/pages/Network.tsx:504
 msgid "Sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:453
+#: desktop/src/pages/Network.tsx:505
 msgid "By Program"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:455
+#: desktop/src/pages/Network.tsx:507
 msgid "Search sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:455
+#: desktop/src/pages/Network.tsx:507
 msgid "Search address, port, process, or PID"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:457
+#: desktop/src/pages/Network.tsx:509
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No socket records could be read from this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No network sockets were found in this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No sockets match the current filters."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "Network sockets by program"
 msgstr ""
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:469
+#: desktop/src/pages/Network.tsx:521
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Network.tsx:481
+#: desktop/src/pages/Network.tsx:533
 msgid "Network sockets"
 msgstr ""
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:484
+#: desktop/src/pages/Network.tsx:536
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:494
+#: desktop/src/pages/Network.tsx:546
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:551
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Network.tsx:553
 msgid "Opening…"
 msgstr ""
 

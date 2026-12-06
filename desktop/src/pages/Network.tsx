@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from "react";
 
-import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, type NetworkSnapshot, type NetworkSocket } from "../api";
+import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, type NetworkReachability, type NetworkSnapshot, type NetworkSocket } from "../api";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -79,15 +79,19 @@ function endpointFrom(value: unknown): NetworkEndpoint | null {
     value === null ||
     Array.isArray(value) ||
     !("address" in value) ||
+    !("ip" in value) ||
+    !("scope" in value) ||
     !("port" in value) ||
     !("virustotal_url" in value) ||
     typeof value.address !== "string" ||
+    typeof value.ip !== "string" ||
+    (value.scope !== null && typeof value.scope !== "string") ||
     (value.port !== null && (typeof value.port !== "number" || !Number.isSafeInteger(value.port) || value.port < 0 || value.port > 65535)) ||
     (value.virustotal_url !== null && typeof value.virustotal_url !== "string")
   ) {
     return null;
   }
-  return { address: value.address, port: value.port, virustotal_url: value.virustotal_url };
+  return { address: value.address, ip: value.ip, scope: value.scope, port: value.port, virustotal_url: value.virustotal_url };
 }
 
 function socketFrom(value: unknown): NetworkSocket | null {
@@ -98,11 +102,17 @@ function socketFrom(value: unknown): NetworkSocket | null {
     !("protocol" in value) ||
     !("kind" in value) ||
     !("state" in value) ||
+    !("reachability" in value) ||
+    !("service" in value) ||
+    !("port" in value) ||
     !("local" in value) ||
     !("remote" in value) ||
     !("processes" in value) ||
     (value.protocol !== "tcp" && value.protocol !== "udp") ||
     (value.kind !== "listener" && value.kind !== "connection") ||
+    (value.reachability !== "network" && value.reachability !== "local" && value.reachability !== "connection") ||
+    (value.service !== null && typeof value.service !== "string") ||
+    (value.port !== null && (typeof value.port !== "number" || !Number.isSafeInteger(value.port) || value.port < 0 || value.port > 65535)) ||
     typeof value.state !== "string" ||
     !Array.isArray(value.processes)
   ) {
@@ -130,7 +140,17 @@ function socketFrom(value: unknown): NetworkSocket | null {
     }
     processes.push({ name: process.name, pid: process.pid });
   }
-  return { protocol: value.protocol, state: value.state, kind: value.kind, local, remote, processes };
+  return {
+    protocol: value.protocol,
+    state: value.state,
+    kind: value.kind,
+    reachability: value.reachability,
+    service: value.service,
+    port: value.port,
+    local,
+    remote,
+    processes,
+  };
 }
 
 function snapshotFrom(value: unknown): NetworkSnapshot | null {
@@ -213,6 +233,9 @@ function socketMatches(socket: NetworkSocket, query: string): boolean {
     socket.protocol,
     socket.kind,
     socket.state,
+    socket.reachability,
+    socket.service ?? "",
+    socket.port === null ? "" : String(socket.port),
     formatEndpoint(socket.local),
     socket.remote ? formatEndpoint(socket.remote) : "",
     ...socket.processes.flatMap((process) => [process.name, String(process.pid)]),
@@ -222,6 +245,33 @@ function socketMatches(socket: NetworkSocket, query: string): boolean {
 
 function kindLabel(kind: NetworkSocket["kind"]): string {
   return kind === "listener" ? _("Listening and bound") : _("Connection");
+}
+
+function reachabilityLabel(reachability: NetworkReachability): string {
+  switch (reachability) {
+    case "network":
+      return _("Reachable from the network");
+    case "local":
+      return _("This computer only");
+    case "connection":
+      return _("Outgoing or connected");
+  }
+}
+
+/** Colour plus words, never colour alone, so the pill survives greyscale. */
+function ReachabilityPill({ reachability }: { reachability: NetworkReachability }): JSX.Element {
+  return <span className={`network-pill ${reachability}`} data-network-reachability={reachability}>{reachabilityLabel(reachability)}</span>;
+}
+
+/** Service name and identifying port, e.g. `HTTPS · 443`, or the bare port. */
+function serviceLabel(socket: NetworkSocket): string | null {
+  if (socket.service && socket.port !== null) {
+    return `${socket.service} · ${socket.port}`;
+  }
+  if (socket.service) {
+    return socket.service;
+  }
+  return socket.port === null ? null : String(socket.port);
 }
 
 function Endpoint({ endpoint, label, onVirusTotal }: { endpoint: NetworkEndpoint | null; label: string; onVirusTotal: (endpoint: NetworkEndpoint) => void }): JSX.Element {
@@ -277,6 +327,8 @@ function SocketRow({ socket, onVirusTotal, showProcesses = true }: { socket: Net
         <span className="badge">{socket.protocol.toUpperCase()}</span>
         <span className="badge">{kindLabel(socket.kind)}</span>
         <span className="badge">{socket.state}</span>
+        <ReachabilityPill reachability={socket.reachability} />
+        {serviceLabel(socket) ? <span className="badge network-service">{serviceLabel(socket)}</span> : null}
       </div>
       <div className="network-endpoints">
         <Endpoint endpoint={socket.local} label={_("Local address")} onVirusTotal={onVirusTotal} />
@@ -395,7 +447,7 @@ export default function Network(): JSX.Element {
       return;
     }
     const expected = `${VIRUSTOTAL_PREFIX}${confirmation.address}${VIRUSTOTAL_SUFFIX}`;
-    if (confirmation.url !== expected || virustotalUrl({ address: confirmation.address, port: null, virustotal_url: confirmation.url }) !== expected) {
+    if (confirmation.url !== expected || virustotalUrl({ address: confirmation.address, ip: confirmation.address, scope: null, port: null, virustotal_url: confirmation.url }) !== expected) {
       setReportError(_("The VirusTotal report address was invalid."));
       return;
     }

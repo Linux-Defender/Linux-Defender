@@ -44,6 +44,9 @@ jobs:
           test "$(git show HEAD:RELEASE_NOTES.md | grep -c "\`v$VERSION\` is the latest published release")" -eq 1
           if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
 
+      # The action configures git and caches the passphrase; the explicit steps
+      # below prove the key decrypts and can sign before a tag exists, so a wrong
+      # passphrase fails here instead of at `git tag -s`.
       - name: Import the release key
         uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
         with:
@@ -53,6 +56,34 @@ jobs:
           git_user_signingkey: true
           git_tag_gpgsign: true
           git_commit_gpgsign: false
+
+      - name: Prove the key decrypts and signs
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+        run: |
+          set -euo pipefail
+          test -n "$GPG_PRIVATE_KEY"
+          test -n "$GPG_PASSPHRASE"
+          # Importing twice is a no-op for the agent; it keeps this proof honest
+          # even if the release key is imported into a fresh keyring.
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --import
+          keygrip="$(gpg --batch --with-keygrip --list-secret-keys "$FINGERPRINT" \
+            | sed -n 's/^[[:space:]]*Keygrip = //p' | head -1)"
+          test -n "$keygrip"
+          preset="$(command -v gpg-preset-passphrase || true)"
+          if [ -z "$preset" ]; then preset=/usr/lib/gnupg/gpg-preset-passphrase; fi
+          test -x "$preset"
+          # Presetting is an optimisation for `git tag -s`, not the proof: gpg
+          # agents without control-socket passphrase caching legitimately answer
+          # "Not supported". The loopback detach-sign below is what must work.
+          preset_output="$(printf '%s' "$GPG_PASSPHRASE" | "$preset" --preset "$keygrip" 2>&1)" || \
+            printf 'passphrase preset not cached (%s); continuing with loopback signing\n' "$preset_output"
+          printf '%s' "$GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --local-user "$FINGERPRINT" \
+            --detach-sign --output /tmp/import-proof.sig RELEASE_NOTES.md
+          gpg --batch --verify /tmp/import-proof.sig RELEASE_NOTES.md
 
       - name: Create and push the signed tag
         env:
@@ -65,4 +96,13 @@ jobs:
           git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
           git tag -s "v$VERSION" -m "Linux Defender $VERSION"
           git tag -v "v$VERSION"
+          # Push twice on purpose. The first push uses the checkout's origin so
+          # the run clearly depends on the same remote everyone else fetches;
+          # the second uses an explicit token URL so it still works if the
+          # checkout has no push credentials. Pushing an existing annotated tag
+          # is a no-op, so the pair is safe and self-verifying.
+          git push origin "refs/tags/v$VERSION"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
+          # Prove the remote holds exactly the signed object this run created.
+          remote="$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)"
+          test "$remote" = "$(git rev-parse "refs/tags/v$VERSION")"

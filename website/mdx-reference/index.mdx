@@ -19,6 +19,13 @@ Linux Defender is a Linux desktop interface for [ClamAV](https://www.clamav.net/
 - [Fix an installation, daemon, tray, or scan problem](/Linux-Defender/docs/troubleshooting/)
 - [Configure settings and ClamAV integration](/Linux-Defender/docs/reference/configuration/)
 
+## Release notes
+
+Every release publishes a short post with what changed and how to upgrade.
+
+- [Read the blog](/Linux-Defender/blog/) for the full history.
+- [Subscribe to the RSS feed](/Linux-Defender/blog/rss.xml) in any reader.
+
 ## Contributors
 
 - [Set up development and packaging](/Linux-Defender/docs/contributing/development/)

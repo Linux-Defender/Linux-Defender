@@ -45,7 +45,7 @@ application runtime dependencies.
 - `scripts/check-support-parity.py` — declarative cross-service support invariants (VT/urlscan/urlhaus, frontend validators, scheduler, quarantine, capabilities, sanitization).
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
 - `scripts/check-doc-indexes.py` — every internal doc linked from its folder index.
-- `scripts/check-doc-links.py` — broken relative Markdown links.
+- `scripts/check-doc-links.py` — broken relative Markdown links; blog feeds/indexes that the Starlight build generates (for example `/Linux-Defender/blog/rss.xml`) resolve through `website/astro.config.mjs`, and `bun run build` remains the second guard.
 - `scripts/check-external-links.py` — dead external documentation links (no egress defers; crates.io/npm pages that block link checkers are verified through their registry APIs).
 - `scripts/check-file-modes.py` — shebang and Debian maintainer scripts are executable.
 - `scripts/cross-layer-contracts.json`, `scripts/screenshot-manifest.json`, `scripts/support-parity-contracts.json` — declarative guard data.
@@ -78,7 +78,7 @@ application runtime dependencies.
 - `scripts/check-sway-integration.py` — Sway wiring (build-time).
 - `scripts/check-translations.sh` — gettext catalog validation gate.
 - `scripts/check-upstream-freshness.py` — imported skill drift.
-- `scripts/check-upstream-urls.py` — upstream inventory URLs.
+- `scripts/check-upstream-urls.py` — upstream inventory URLs; the egress probe tries two independent hosts and at least half of the inventory (rounded up) must verify after the retry passes.
 - `scripts/check-workflows.py` — workflow YAML parses, named, triggerable; the Pages deploy stays on `main` pushes plus the weekly cron and never re-adds a `release` trigger (regression tests in `scripts/tests/test_workflow_triggers.py`).
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
 - `scripts/check-watchers.py` — every scheduled workflow is indexed in `WATCHERS.md`.

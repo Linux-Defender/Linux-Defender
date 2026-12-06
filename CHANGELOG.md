@@ -2,7 +2,18 @@
 
 ## [Unreleased]
 
-No unreleased changes yet.
+### Interface
+
+- The Network page describes each socket's reachability (reachable from the network, this computer only, or an outgoing/connected flow) and names well-known ports such as `HTTPS · 443`. Interface-bound wildcards (`*%eth0`), scoped peers, and IPv4-mapped loopback addresses are classified exactly as `ss` prints them, and the snapshot carries the numeric address, scope, service, and identifying port so other clients do not have to re-parse.
+
+### Signing
+
+- The tag-signer workflow proves the release key decrypts and signs (`gpg-preset-passphrase` plus a loopback detach-sign of `RELEASE_NOTES.md`) before it creates a tag, and pushes the signed tag through both the checkout's `origin` and the explicit token URL before verifying the remote object.
+
+### Website
+
+- The blog is reachable from the primary navigation, the home page lists the latest posts, the documentation landing page links the archive and the feed, and every documentation page advertises the RSS feed for browsers and feed readers.
+
 
 ## [0.7.5] - 2026-12-06
 

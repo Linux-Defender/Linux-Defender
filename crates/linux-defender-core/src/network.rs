@@ -42,7 +42,11 @@ pub enum NetworkSnapshotStatus {
 
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct NetworkEndpoint {
+    /// Canonical numeric address, with the scope appended as `%scope` when present.
     pub address: String,
+    /// Numeric address on its own, so consumers never have to split the scope.
+    pub ip: String,
+    pub scope: Option<String>,
     pub port: Option<u16>,
     pub virustotal_url: Option<String>,
 }
@@ -67,11 +71,29 @@ pub enum NetworkSocketKind {
     Connection,
 }
 
+/// Who can reach a listening socket, or whether it is an established flow.
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum NetworkReachability {
+    /// Bound to an address other machines can reach.
+    Network,
+    /// Bound to loopback or to the loopback interface only.
+    Local,
+    /// An outgoing or established connection rather than a listener.
+    Connection,
+}
+
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
 pub struct NetworkSocket {
     pub protocol: NetworkProtocol,
     pub state: String,
     pub kind: NetworkSocketKind,
+    pub reachability: NetworkReachability,
+    /// Well-known service name for the identifying port, when one exists.
+    pub service: Option<String>,
+    /// Port that identifies the socket: the local port of a listener, and for
+    /// a connection the port that `service` names, otherwise the peer's port.
+    pub port: Option<u16>,
     pub local: NetworkEndpoint,
     pub remote: Option<NetworkEndpoint>,
     pub processes: Vec<NetworkProcess>,
@@ -310,13 +332,73 @@ fn parse_socket_line(line: &str) -> Option<NetworkSocket> {
         _ => return None,
     };
 
+    let reachability = match kind {
+        NetworkSocketKind::Connection => NetworkReachability::Connection,
+        NetworkSocketKind::Listener if local.is_loopback => NetworkReachability::Local,
+        NetworkSocketKind::Listener => NetworkReachability::Network,
+    };
+    let local_port = local.endpoint.port;
+    let remote_port = remote.as_ref().and_then(|endpoint| endpoint.port);
+    let named =
+        |port: Option<u16>| port.and_then(|port| Some((port, service_name(protocol, port)?)));
+    // A connection's ephemeral local port says nothing about the service, so
+    // name the side whose port is well known, preferring the peer.
+    let (port, service) = match kind {
+        NetworkSocketKind::Listener => (local_port, named(local_port).map(|(_, name)| name)),
+        NetworkSocketKind::Connection => match named(remote_port).or_else(|| named(local_port)) {
+            Some((port, name)) => (Some(port), Some(name)),
+            None => (remote_port.or(local_port), None),
+        },
+    };
+
     Some(NetworkSocket {
         protocol,
         state: state.to_owned(),
         kind,
+        reachability,
+        service: service.map(str::to_owned),
+        port,
         local: local.endpoint,
         remote,
         processes: parse_processes(remainder),
+    })
+}
+
+/// Well-known ports worth naming in the socket list. The table is deliberately
+/// short: a wrong label would be worse than none, so uncommon ports stay bare.
+fn service_name(protocol: NetworkProtocol, port: u16) -> Option<&'static str> {
+    use NetworkProtocol::{Tcp, Udp};
+
+    Some(match (protocol, port) {
+        (Tcp, 21) => "FTP",
+        (Tcp, 22) => "SSH",
+        (Tcp, 23) => "Telnet",
+        (Tcp, 25 | 465 | 587) => "SMTP",
+        (_, 53) => "DNS",
+        (Udp, 67 | 68) => "DHCP",
+        (Tcp, 80) => "HTTP",
+        (Tcp, 110) => "POP3",
+        (Udp, 123) => "NTP",
+        (Udp, 137 | 138) | (Tcp, 139) => "NetBIOS",
+        (Tcp, 143) => "IMAP",
+        (Udp, 161 | 162) => "SNMP",
+        (_, 389) => "LDAP",
+        (_, 443) => "HTTPS",
+        (Tcp, 445) => "SMB",
+        (Udp, 546 | 547) => "DHCPv6",
+        (Tcp, 631) => "IPP",
+        (Tcp, 636) => "LDAPS",
+        (Tcp, 993) => "IMAPS",
+        (Tcp, 995) => "POP3S",
+        (_, 1194) => "OpenVPN",
+        (Udp, 1900) => "SSDP",
+        (_, 3389) => "RDP",
+        (Udp, 5353) => "mDNS",
+        (_, 5355) => "LLMNR",
+        (Tcp, 5900) => "VNC",
+        (Tcp, 8080) => "HTTP-Alt",
+        (Udp, 51820) => "WireGuard",
+        _ => return None,
     })
 }
 
@@ -364,22 +446,12 @@ struct EndpointParts<'a> {
 struct ParsedEndpoint {
     endpoint: NetworkEndpoint,
     is_wildcard: bool,
+    is_loopback: bool,
 }
 
 fn parse_endpoint(value: &str) -> Option<ParsedEndpoint> {
     let parts = split_endpoint(value)?;
     let port = parse_port(parts.port)?;
-    if parts.address == "*" && parts.scope.is_none() {
-        return Some(ParsedEndpoint {
-            endpoint: NetworkEndpoint {
-                address: "*".to_owned(),
-                port,
-                virustotal_url: None,
-            },
-            is_wildcard: true,
-        });
-    }
-
     let (raw_ip, legacy_scope) = match parts.address.split_once('%') {
         Some((ip, scope)) if !scope.is_empty() && !scope.contains('%') => (ip, Some(scope)),
         Some(_) => return None,
@@ -389,27 +461,41 @@ fn parse_endpoint(value: &str) -> Option<ParsedEndpoint> {
         return None;
     }
     let scope = parts.scope.or(legacy_scope);
-    let ip = raw_ip.parse::<IpAddr>().ok()?;
     if !scope.is_none_or(valid_scope) {
         return None;
     }
 
-    let mut canonical = ip.to_string();
+    // `ss` prints an unbound wildcard as `*`, and an interface-bound wildcard
+    // as `*%eth0`. Both stay address-less, but the scope still decides whether
+    // the listener is reachable from the network.
+    let ip = if raw_ip == "*" {
+        None
+    } else {
+        Some(raw_ip.parse::<IpAddr>().ok()?)
+    };
+    let numeric_ip = ip.map_or_else(|| "*".to_owned(), |ip| ip.to_string());
+    let mut canonical = numeric_ip.clone();
     if let Some(scope) = scope {
         canonical.push('%');
         canonical.push_str(scope);
     }
-    let is_wildcard = ip.is_unspecified();
-    let virustotal_url = (!is_wildcard && scope.is_none())
-        .then(|| public_ip::virustotal_url(ip))
-        .flatten();
+    let is_wildcard = ip.is_none_or(|ip| ip.is_unspecified());
+    // Binding to the loopback interface is as local as binding to an address
+    // on it, so a listener on `%lo` is never reported as network reachable.
+    let is_loopback = scope == Some("lo") || ip.is_some_and(|ip| ip.to_canonical().is_loopback());
+    let virustotal_url = ip
+        .filter(|_| !is_wildcard && scope.is_none())
+        .and_then(public_ip::virustotal_url);
     Some(ParsedEndpoint {
         endpoint: NetworkEndpoint {
             address: canonical,
+            ip: numeric_ip,
+            scope: scope.map(str::to_owned),
             port,
             virustotal_url,
         },
         is_wildcard,
+        is_loopback,
     })
 }
 
@@ -629,6 +715,129 @@ mod tests {
         let udp_connection = parse("udp ESTAB 0 0 192.0.2.2:5353 192.0.2.3:5354");
         assert_eq!(udp_connection.kind, NetworkSocketKind::Connection);
         assert!(parse_socket_line("tcp ESTAB 0 0 127.0.0.1:1 0.0.0.0:*").is_none());
+    }
+
+    #[test]
+    fn reports_reachability_and_services_for_scoped_and_unscoped_sockets() {
+        use NetworkReachability::{Connection, Local, Network};
+
+        for (row, reachability, service) in [
+            (
+                "udp UNCONN 0 0 192.168.122.1:53 0.0.0.0:*",
+                Network,
+                Some("DNS"),
+            ),
+            (
+                "udp UNCONN 0 0 127.0.0.53%lo:53 0.0.0.0:*",
+                Local,
+                Some("DNS"),
+            ),
+            (
+                "udp UNCONN 0 0 0.0.0.0%virbr0:67 0.0.0.0:*",
+                Network,
+                Some("DHCP"),
+            ),
+            (
+                "udp ESTAB 0 0 192.168.1.35%enp191s0:68 192.168.1.1:67",
+                Connection,
+                Some("DHCP"),
+            ),
+            (
+                "tcp LISTEN 0 1 0.0.0.0:2021 0.0.0.0:* users:((\"bambustu_main\",pid=12,fd=3))",
+                Network,
+                None,
+            ),
+            (
+                "udp UNCONN 0 0 0.0.0.0:5353 0.0.0.0:* users:((\"openmausbot\",pid=13,fd=4))",
+                Network,
+                Some("mDNS"),
+            ),
+            ("tcp LISTEN 0 1 [::1]:631 [::]:*", Local, Some("IPP")),
+            (
+                "tcp LISTEN 0 1 [::ffff:127.0.0.2]:53 [::]:*",
+                Local,
+                Some("DNS"),
+            ),
+            (
+                "tcp LISTEN 0 1 [fe80::1]%eth0:80 [::]:*",
+                Network,
+                Some("HTTP"),
+            ),
+            ("udp UNCONN 0 0 *:* *:*", Network, None),
+            ("tcp LISTEN 0 1 [::]:67 [::]:*", Network, None),
+            (
+                "tcp ESTAB 0 0 192.0.2.1:80 192.0.2.2:443",
+                Connection,
+                Some("HTTPS"),
+            ),
+            (
+                "tcp ESTAB 0 0 192.0.2.1:80 192.0.2.2:49152",
+                Connection,
+                Some("HTTP"),
+            ),
+        ] {
+            let socket = parse(row);
+            assert_eq!(socket.reachability, reachability, "{row}");
+            assert_eq!(socket.service.as_deref(), service, "{row}");
+        }
+    }
+
+    #[test]
+    fn shows_the_service_port_of_connections_and_the_local_port_of_listeners() {
+        for (row, port, service) in [
+            (
+                "tcp ESTAB 0 0 192.168.1.35:51234 140.82.121.4:443 users:((\"firefox\",pid=9,fd=7))",
+                Some(443),
+                Some("HTTPS"),
+            ),
+            (
+                "tcp ESTAB 0 0 192.168.1.35:22 192.168.1.20:51234",
+                Some(22),
+                Some("SSH"),
+            ),
+            (
+                "tcp ESTAB 0 0 192.168.1.35:51234 192.0.2.7:40000",
+                Some(40000),
+                None,
+            ),
+            ("tcp LISTEN 0 1 0.0.0.0:443 0.0.0.0:*", Some(443), Some("HTTPS")),
+            ("tcp LISTEN 0 1 0.0.0.0:2021 0.0.0.0:*", Some(2021), None),
+            ("udp UNCONN 0 0 *:* *:*", None, None),
+        ] {
+            let socket = parse(row);
+            assert_eq!(socket.port, port, "{row}");
+            assert_eq!(socket.service.as_deref(), service, "{row}");
+        }
+        let wire =
+            serde_json::to_value(parse("tcp ESTAB 0 0 10.0.0.2:51234 192.0.2.9:443")).unwrap();
+        assert_eq!(wire["port"], 443);
+        assert_eq!(wire["local"]["port"], 51234);
+        assert_eq!(wire["reachability"], "connection");
+    }
+
+    #[test]
+    fn classifies_interface_bound_wildcards_and_preserves_the_scope() {
+        use NetworkReachability::{Local, Network};
+
+        for (endpoint, ip, scope, reachability) in [
+            ("0.0.0.0%lo:53", "0.0.0.0", "lo", Local),
+            ("*%lo:53", "*", "lo", Local),
+            ("[::]%lo:53", "::", "lo", Local),
+            ("0.0.0.0%virbr0:67", "0.0.0.0", "virbr0", Network),
+            ("*%lo0:53", "*", "lo0", Network),
+        ] {
+            let row = parse(&format!("udp UNCONN 0 0 {endpoint} *:*"));
+            assert_eq!(row.reachability, reachability, "{endpoint}");
+            assert_eq!(row.local.ip, ip);
+            assert_eq!(row.local.scope.as_deref(), Some(scope));
+            assert_eq!(row.local.address, format!("{ip}%{scope}"));
+            assert!(row.local.virustotal_url.is_none());
+        }
+        assert!(parse_socket_line("udp UNCONN 0 0 *%bad/scope:53 *:*").is_none());
+        let unscoped = parse("tcp LISTEN 0 1 127.0.0.1:80 0.0.0.0:*");
+        assert_eq!(unscoped.local.ip, "127.0.0.1");
+        assert!(unscoped.local.scope.is_none());
+        assert_eq!(unscoped.reachability, NetworkReachability::Local);
     }
 
     #[test]

@@ -26,6 +26,10 @@
   --danger-fg: #ffffff;
   --success: #147535;
   --warning: #805b00;
+  /* Network reachability: colour is always paired with words in the pill. */
+  --reach-network: #9a4a00;
+  --reach-local: #147535;
+  --reach-connection: #1a4f9c;
   --notice-bg: #eef5ef;
   --notice-line: #b3d2bb;
   --warn-bg: #fdf6df;
@@ -2570,6 +2574,9 @@ button.log-row:hover:not(:disabled),
     --danger-fg: #180a0c;
     --success: #7ce38b;
     --warning: #f4b740;
+    --reach-network: #ffab63;
+    --reach-local: #7ce38b;
+    --reach-connection: #8db8ff;
     --notice-bg: #101813;
     --notice-line: #25412f;
     --warn-bg: #211c0f;
@@ -2661,6 +2668,30 @@ button.log-row:hover:not(:disabled),
 .network-socket-summary {
   display: grid;
   gap: 10px;
+}
+
+/* Reachability pills: colour plus words, never colour alone. */
+.network-pill {
+  --pill-color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 1px 8px;
+  border: 1px solid var(--pill-color);
+  border-radius: 999px;
+  color: var(--pill-color);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.network-pill.network { --pill-color: var(--reach-network); }
+.network-pill.local { --pill-color: var(--reach-local); }
+.network-pill.connection { --pill-color: var(--reach-connection); }
+
+.network-service {
+  font-variant-numeric: tabular-nums;
 }
 
 .network-badges,

@@ -33,6 +33,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <a href="#features" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Features</a>
       <a href="#why" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Why one workspace?</a>
       <a href="#install" class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Test the build</a>
+      <a href={`${base}/blog/`} class="px-3 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Blog</a>
       <a
         href="https://github.com/Linux-Defender/Linux-Defender"
         rel="noopener"
@@ -56,6 +57,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       >
         <span class="sm:hidden">Docs</span>
         <span class="hidden sm:inline">Documentation</span>
+      </a>
+      <a
+        href={`${base}/blog/rss.xml`}
+        title="Blog RSS feed"
+        class="hidden sm:inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
+      >
+        RSS
       </a>
       <ThemeToggle />
       <a

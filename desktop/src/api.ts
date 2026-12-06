@@ -231,10 +231,17 @@ export function windowControl(action: "minimize" | "toggle-maximize" | "is-maxim
 }
 
 export type NetworkEndpoint = {
+  /** Canonical numeric address, with the interface scope appended as `%scope`. */
   address: string;
+  /** Numeric address on its own, so consumers never have to split the scope. */
+  ip: string;
+  scope: string | null;
   port: number | null;
   virustotal_url: string | null;
 };
+
+/** Who can reach a listening socket, or whether it is an established flow. */
+export type NetworkReachability = "network" | "local" | "connection";
 
 export type NetworkProcess = {
   name: string;
@@ -245,6 +252,11 @@ export type NetworkSocket = {
   protocol: "tcp" | "udp";
   state: string;
   kind: "listener" | "connection";
+  reachability: NetworkReachability;
+  /** Well-known service name for the identifying port, when one exists. */
+  service: string | null;
+  /** Port that identifies the socket: a listener's local port, or the named port of a connection. */
+  port: number | null;
   local: NetworkEndpoint;
   remote: NetworkEndpoint | null;
   processes: NetworkProcess[];

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.5\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 13:06-0500\n"
+"POT-Creation-Date: 2026-12-06 15:52-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -132,7 +132,7 @@ msgid "Review open ports and close unnecessary services"
 msgstr "检查开放端口并关闭不必要的服务"
 
 #: crates/linux-defender-core/src/audit.rs:857
-#: crates/linux-defender-core/src/network.rs:220
+#: crates/linux-defender-core/src/network.rs:242
 msgid "Some network socket rows could not be read."
 msgstr "部分网络套接字记录无法读取。"
 
@@ -1667,38 +1667,38 @@ msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "发现威胁：{count} 个"
 
-#: crates/linux-defender-core/src/network.rs:96
+#: crates/linux-defender-core/src/network.rs:118
 msgid "Network action is not supported."
 msgstr "不支持网络操作。"
 
-#: crates/linux-defender-core/src/network.rs:100
+#: crates/linux-defender-core/src/network.rs:122
 msgid "Network snapshot accepts no arguments."
 msgstr "网络快照不接受任何参数。"
 
-#: crates/linux-defender-core/src/network.rs:216
+#: crates/linux-defender-core/src/network.rs:238
 msgid ""
 "Some network socket rows could not be read, and the list was limited to 4096 "
 "rows."
 msgstr "部分网络套接字记录无法读取，且列表已限制为 4096 行。"
 
-#: crates/linux-defender-core/src/network.rs:221
+#: crates/linux-defender-core/src/network.rs:243
 msgid "Network socket list was limited to 4096 rows."
 msgstr "网络套接字列表已限制为 4096 行。"
 
-#: crates/linux-defender-core/src/network.rs:228
+#: crates/linux-defender-core/src/network.rs:250
 msgid "Network socket listing timed out. Try again."
 msgstr "获取网络套接字列表超时。请重试。"
 
-#: crates/linux-defender-core/src/network.rs:232
+#: crates/linux-defender-core/src/network.rs:254
 msgid "Network socket listing could not be completed safely. Try again."
 msgstr "获取网络套接字列表的操作无法安全完成。请重试。"
 
-#: crates/linux-defender-core/src/network.rs:239
+#: crates/linux-defender-core/src/network.rs:261
 msgid ""
 "Network socket listing returned invalid text and could not be read safely."
 msgstr "获取网络套接字列表时返回了无效文本，无法安全读取。"
 
-#: crates/linux-defender-core/src/network.rs:246
+#: crates/linux-defender-core/src/network.rs:268
 msgid ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -2844,7 +2844,7 @@ msgstr "记住我的选择"
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:553
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
@@ -3136,7 +3136,7 @@ msgid "Error"
 msgstr "错误"
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:40
-#: desktop/src/pages/Network.tsx:435 desktop/src/pages/Network.tsx:436
+#: desktop/src/pages/Network.tsx:487 desktop/src/pages/Network.tsx:488
 msgid "Retry"
 msgstr "重试"
 
@@ -3466,7 +3466,7 @@ msgstr ""
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:282
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:334
 msgid "Local address"
 msgstr "本地地址"
 
@@ -3478,7 +3478,7 @@ msgstr "Port"
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:287
+#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:339
 msgid "Process"
 msgstr "进程"
 
@@ -3505,7 +3505,7 @@ msgstr "正在授权…"
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:553
 msgid "Open in browser"
 msgstr "在浏览器中打开"
 
@@ -4806,7 +4806,7 @@ msgid "Previous scan and update operations"
 msgstr "以往的扫描和更新操作"
 
 #: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
-#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:147
+#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
 #: desktop/src/pages/SettingsPreferences.tsx:475
 #: desktop/src/pages/SettingsPreferences.tsx:502
@@ -4852,7 +4852,7 @@ msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "已加载 {total} 条日志，当前显示 {shown} 条"
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:490
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:542
 msgid "Load More"
 msgstr "加载更多"
 
@@ -4919,153 +4919,165 @@ msgid ""
 "undone."
 msgstr "这将永久删除所有历史日志。此操作无法撤销。"
 
-#: desktop/src/pages/Network.tsx:224 desktop/src/pages/Network.tsx:448
+#: desktop/src/pages/Network.tsx:247 desktop/src/pages/Network.tsx:500
 msgid "Listening and bound"
 msgstr "已绑定并正在监听"
 
-#: desktop/src/pages/Network.tsx:224
+#: desktop/src/pages/Network.tsx:247
 msgid "Connection"
 msgstr "连接"
 
+#: desktop/src/pages/Network.tsx:253
+msgid "Reachable from the network"
+msgstr "可从网络访问"
+
+#: desktop/src/pages/Network.tsx:255
+msgid "This computer only"
+msgstr "仅本机"
+
+#: desktop/src/pages/Network.tsx:257
+msgid "Outgoing or connected"
+msgstr "出站或已连接"
+
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
-#: desktop/src/pages/Network.tsx:230
+#: desktop/src/pages/Network.tsx:280
 msgid "Copy {label}"
 msgstr "复制{label}"
 
-#: desktop/src/pages/Network.tsx:235
+#: desktop/src/pages/Network.tsx:285
 msgid ""
 "VirusTotal reports are unavailable for private, special, scoped, or wildcard "
 "addresses."
 msgstr ""
 "VirusTotal 不提供私有地址、特殊地址、带作用域标识的地址或通配地址的报告。"
 
-#: desktop/src/pages/Network.tsx:242
+#: desktop/src/pages/Network.tsx:292
 msgid "Address copied to clipboard"
 msgstr "地址已复制到剪贴板"
 
 #. Translators: Preserve the {error} placeholder. It is a technical clipboard error.
-#: desktop/src/pages/Network.tsx:244
+#: desktop/src/pages/Network.tsx:294
 msgid "Could not copy address: {error}"
 msgstr "无法复制地址：{error}"
 
-#: desktop/src/pages/Network.tsx:260 desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Network.tsx:310 desktop/src/pages/Network.tsx:545
 msgid "Open VirusTotal IP report"
 msgstr "打开 VirusTotal 的 IP 地址报告"
 
-#: desktop/src/pages/Network.tsx:265
+#: desktop/src/pages/Network.tsx:315
 msgid "No remote address observed"
 msgstr "未发现远程地址"
 
-#: desktop/src/pages/Network.tsx:266
+#: desktop/src/pages/Network.tsx:316
 msgid "No remote address is available to copy."
 msgstr "没有可供复制的远程地址。"
 
-#: desktop/src/pages/Network.tsx:283
+#: desktop/src/pages/Network.tsx:335
 msgid "Remote address"
 msgstr "远程地址"
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:289 desktop/src/pages/Network.tsx:463
+#: desktop/src/pages/Network.tsx:341 desktop/src/pages/Network.tsx:515
 msgid "PID {pid}"
 msgstr "进程号 {pid}"
 
-#: desktop/src/pages/Network.tsx:294
+#: desktop/src/pages/Network.tsx:346
 msgid "Process information unavailable"
 msgstr "进程信息不可用"
 
-#: desktop/src/pages/Network.tsx:317
+#: desktop/src/pages/Network.tsx:369
 msgid "Unknown process"
 msgstr "未知进程"
 
-#: desktop/src/pages/Network.tsx:360
+#: desktop/src/pages/Network.tsx:412
 msgid "Could not load network connections. Try again."
 msgstr "无法加载网络连接。请重试。"
 
-#: desktop/src/pages/Network.tsx:399
+#: desktop/src/pages/Network.tsx:451
 msgid "The VirusTotal report address was invalid."
 msgstr "VirusTotal 报告地址无效。"
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:408
+#: desktop/src/pages/Network.tsx:460
 msgid "Could not open VirusTotal: {error}"
 msgstr "无法打开 VirusTotal：{error}"
 
-#: desktop/src/pages/Network.tsx:426
+#: desktop/src/pages/Network.tsx:478
 msgid "Network Connections"
 msgstr "网络连接"
 
-#: desktop/src/pages/Network.tsx:427
+#: desktop/src/pages/Network.tsx:479
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr "通过一次本地快照查看当前的监听端口和套接字对端。"
 
-#: desktop/src/pages/Network.tsx:430
+#: desktop/src/pages/Network.tsx:482
 msgid "Refreshing…"
 msgstr "正在刷新…"
 
-#: desktop/src/pages/Network.tsx:430 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
 #: desktop/src/pages/SettingsPreferences.tsx:581
 #: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: desktop/src/pages/Network.tsx:434
+#: desktop/src/pages/Network.tsx:486
 msgid "Loading network connections…"
 msgstr "正在加载网络连接…"
 
-#: desktop/src/pages/Network.tsx:436
+#: desktop/src/pages/Network.tsx:488
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr "无法获取网络信息。请确认已安装系统套接字工具，然后重试。"
 
-#: desktop/src/pages/Network.tsx:439
+#: desktop/src/pages/Network.tsx:491
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr "套接字列表受到限制。此快照可能不完整。"
 
-#: desktop/src/pages/Network.tsx:439
+#: desktop/src/pages/Network.tsx:491
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr "部分套接字记录无法读取。此快照可能不完整。"
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:440
+#: desktop/src/pages/Network.tsx:492
 msgid "Captured at {time}"
 msgstr "采集时间：{time}"
 
-#: desktop/src/pages/Network.tsx:446
+#: desktop/src/pages/Network.tsx:498
 msgid "Network socket filter"
 msgstr "网络套接字筛选器"
 
-#: desktop/src/pages/Network.tsx:447
+#: desktop/src/pages/Network.tsx:499
 msgid "All"
 msgstr "全部"
 
-#: desktop/src/pages/Network.tsx:449
+#: desktop/src/pages/Network.tsx:501
 msgid "Connections"
 msgstr "连接"
 
-#: desktop/src/pages/Network.tsx:451
+#: desktop/src/pages/Network.tsx:503
 msgid "Network view"
 msgstr "网络视图"
 
-#: desktop/src/pages/Network.tsx:452
+#: desktop/src/pages/Network.tsx:504
 msgid "Sockets"
 msgstr "套接字"
 
-#: desktop/src/pages/Network.tsx:453
+#: desktop/src/pages/Network.tsx:505
 msgid "By Program"
 msgstr "按程序"
 
-#: desktop/src/pages/Network.tsx:455
+#: desktop/src/pages/Network.tsx:507
 msgid "Search sockets"
 msgstr "搜索套接字"
 
-#: desktop/src/pages/Network.tsx:455
+#: desktop/src/pages/Network.tsx:507
 msgid "Search address, port, process, or PID"
 msgstr "搜索地址、端口、进程或进程号"
 
-#: desktop/src/pages/Network.tsx:457
+#: desktop/src/pages/Network.tsx:509
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
@@ -5073,40 +5085,40 @@ msgstr ""
 "能否查看套接字所属进程取决于系统权限。进程信息不可用并不表示该套接字没有所属"
 "进程。"
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No socket records could be read from this snapshot."
 msgstr "未能读取此快照中的任何套接字记录。"
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No network sockets were found in this snapshot."
 msgstr "此快照中未找到网络套接字。"
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "No sockets match the current filters."
 msgstr "没有符合当前筛选条件的套接字。"
 
-#: desktop/src/pages/Network.tsx:458
+#: desktop/src/pages/Network.tsx:510
 msgid "Network sockets by program"
 msgstr "按程序查看网络套接字"
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:469
+#: desktop/src/pages/Network.tsx:521
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] "{count} 个套接字"
 
-#: desktop/src/pages/Network.tsx:481
+#: desktop/src/pages/Network.tsx:533
 msgid "Network sockets"
 msgstr "网络套接字"
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:484
+#: desktop/src/pages/Network.tsx:536
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] "共 {count} 个匹配的套接字，当前显示 {shown} 个"
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:494
+#: desktop/src/pages/Network.tsx:546
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
@@ -5114,11 +5126,11 @@ msgstr ""
 "打开此报告会通过您的浏览器将 IP 地址 {address} 发送给 VirusTotal。请勿查询敏"
 "感的 IP 地址。"
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:551
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr "No port, process information, or API key is sent by Linux Defender."
 
-#: desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Network.tsx:553
 msgid "Opening…"
 msgstr "正在打开…"
 

@@ -73,6 +73,18 @@ export default defineConfig({
         },
         // Keyboard access to horizontally scrolling code blocks and tables.
         { tag: "script", attrs: { src: "/scrollable-regions.js", defer: true } },
+        // Feed readers and browsers discover the blog through the page head, so
+        // pasting any docs URL is enough to offer the RSS subscription.
+        {
+          tag: "link",
+          attrs: {
+            rel: "alternate",
+            type: "application/rss+xml",
+            title: "Linux Defender blog",
+            href: "https://linux-defender.github.io/Linux-Defender/blog/rss.xml",
+          },
+        },
+
       ],
       logo: {
         src: "./src/assets/logo.svg",
@@ -90,6 +102,9 @@ export default defineConfig({
           title: "Blog",
           prefix: "blog",
           rss: true,
+          // The header link plus the home-page and docs-landing post lists are
+          // the primary entry points; this keeps the tab-level link as well so
+          // the blog never depends on one discovery path.
           navigation: "header-end",
           authors: {
             linuxdefender: {

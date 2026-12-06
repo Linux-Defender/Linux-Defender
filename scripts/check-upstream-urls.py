@@ -12,6 +12,7 @@ push on an isolated runner; a reachable network still enforces the threshold.
 """
 from __future__ import annotations
 
+import math
 import re
 import sys
 import time
@@ -25,8 +26,15 @@ URL_RE = re.compile(r"https://[^\s)>\]]+")
 ATTEMPTS_PER_PASS = 3
 PASSES = 3
 PASS_PAUSE_SECONDS = 5
+# Transport skipping is proportional to the size of the inventory: with 20
+# upstream URLs, three unpublished third-party repositories may legitimately
+# fail at once, but a wholesale outage must never be reported as "verified".
+MIN_VERIFIED_FRACTION = 0.5
 
-PROBE_URL = "https://api.github.com/zen"
+# Two independent probes: a single endpoint can be rate-limited or briefly
+# unreachable while the rest of the network is fine, which would wrongly defer
+# a real link failure. Either probe succeeding means egress exists.
+PROBE_URLS = ("https://api.github.com/zen", "https://www.clamav.net/")
 PROBE_ATTEMPTS = 2
 
 def network_egress_available() -> bool:
@@ -36,16 +44,19 @@ def network_egress_available() -> bool:
     defer, never pretend a silent skip is a verified link) from "the host
     answered and some link is dead" (which still fails).
     """
-    req = urllib.request.Request(PROBE_URL, headers={
-        "User-Agent": "linux-defender-doc-link-check",
-    })
-    for attempt in range(PROBE_ATTEMPTS):
-        try:
-            with urllib.request.urlopen(req, timeout=15) as response:
-                return 200 <= response.status < 400
-        except Exception:
-            if attempt < PROBE_ATTEMPTS - 1:
-                time.sleep(1)
+    for probe_url in PROBE_URLS:
+        req = urllib.request.Request(probe_url, headers={
+            "User-Agent": "linux-defender-doc-link-check",
+        })
+        for attempt in range(PROBE_ATTEMPTS):
+            try:
+                with urllib.request.urlopen(req, timeout=15) as response:
+                    if 200 <= response.status < 400:
+                        return True
+                    break
+            except Exception:
+                if attempt < PROBE_ATTEMPTS - 1:
+                    time.sleep(1)
     return False
 
 
@@ -120,7 +131,7 @@ def main() -> int:
         print(f"{len(dead)} dead URL(s)", file=sys.stderr)
         return 1
     verified = len(urls) - len(skipped)
-    required = max(1, len(urls) // 2)
+    required = max(1, math.ceil(len(urls) * MIN_VERIFIED_FRACTION))
     if verified < required:
         if not network_egress_available():
             print(
