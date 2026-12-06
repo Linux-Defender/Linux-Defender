@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixes
+
+- The file-manager integration manager now lists Nemo, Nautilus, Dolphin and Thunar in every packaged build. Previously it returned an empty list outside Flatpak, so AppImage users saw a dialog with only a Close button. Native/AppImage builds install the `linux-defender` launchers; an AppImage rewrites them to the exact running image so context-menu actions work without a system-wide `linux-defender` command. An unrelated AppImage in `APPIMAGE` is never used as a launcher.
+
 ## [0.7.2] - 2026-12-05
 
 ### Security hardening

@@ -280,3 +280,45 @@ fn removal_rejects_symlinked_managed_parent_without_touching_target() {
     fs::remove_dir_all(root).expect("remove temporary integration root");
     fs::remove_dir_all(outside).expect("remove temporary external root");
 }
+
+fn native_paths(root: PathBuf) -> IntegrationPaths {
+    IntegrationPaths {
+        local_share: root,
+        flatpak: false,
+        kde_session_version: None,
+    }
+}
+
+#[test]
+fn native_builds_install_format_correct_launchers() {
+    let root = temporary_share("native-integrations");
+    let paths = native_paths(root.clone());
+    assert_eq!(status(&paths, "nemo"), "not_installed");
+
+    install_integration_at(&paths, "nemo", false).expect("install native Nemo action");
+    install_integration_at(&paths, "nautilus", false).expect("install native Nautilus script");
+    install_integration_at(&paths, "dolphin", false).expect("install native Dolphin menu");
+    install_integration_at(&paths, "thunar", false).expect("install native Thunar action");
+
+    for manager in ["nemo", "nautilus", "dolphin", "thunar"] {
+        assert_eq!(status(&paths, manager), "installed", "{manager}");
+    }
+
+    let action = fs::read_to_string(
+        root.join("nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action"),
+    )
+    .expect("read native Nemo action");
+    assert!(action.contains("Exec=linux-defender %F"));
+    assert!(!action.contains("flatpak run"));
+
+    let scan = fs::read_to_string(root.join("nautilus/scripts/Scan with Linux Defender"))
+        .expect("read native Nautilus script");
+    assert!(scan.contains("LAUNCHER=linux-defender"));
+    assert!(!scan.contains("flatpak run"));
+
+    for manager in ["nemo", "nautilus", "dolphin", "thunar"] {
+        remove_integration_at(&paths, manager).expect("remove native integration");
+        assert_eq!(status(&paths, manager), "not_installed", "{manager}");
+    }
+    fs::remove_dir_all(root).expect("remove temporary integration root");
+}

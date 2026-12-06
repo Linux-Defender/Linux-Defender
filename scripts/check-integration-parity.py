@@ -90,6 +90,10 @@ def main() -> int:
     platform = read(ROOT / "crates/linux-defender-core/src/platform.rs")
     if "../assets/integrations/" not in platform:
         failures.append("Rust platform.rs no longer embeds the Flatpak integration set")
+    if "../../../assets/integrations-native/" not in platform:
+        failures.append("Rust platform.rs no longer embeds the native integration set")
+    if "Not running as Flatpak" in platform:
+        failures.append("Rust platform.rs still refuses file-manager actions on packaged non-Flatpak builds")
     if "thunar" not in platform:
         failures.append("Rust platform.rs lost Thunar integration support")
 

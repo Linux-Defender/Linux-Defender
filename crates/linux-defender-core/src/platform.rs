@@ -1,4 +1,5 @@
 use std::{
+    borrow::Cow,
     collections::{HashMap, VecDeque},
     ffi::{CStr, CString},
     fs,
@@ -42,7 +43,7 @@ const NAUTILUS_VIRUSTOTAL: &[u8] =
 const LEGACY_NAUTILUS_SCAN: &[IntegrationAsset] = &[IntegrationAsset {
     source: "legacy-nautilus-scan",
     destination: "nautilus/scripts/Scan with ClamUI",
-    bytes: b"",
+    bytes: Cow::Borrowed(b""),
     executable: true,
 }];
 const DOLPHIN_SCAN: &[u8] =
@@ -55,6 +56,32 @@ const THUNAR_SCAN: &[u8] = include_bytes!(
 );
 const THUNAR_VIRUSTOTAL: &[u8] = include_bytes!(
     "../assets/integrations/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop"
+);
+
+// Native formats stage these format-correct launchers from the repository
+// root. The in-app manager uses the same set so a packaged AppImage can add
+// working context-menu actions without a system-wide `linux-defender` command.
+const NATIVE_NEMO_SCAN: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.nemo_action"
+);
+const NATIVE_NEMO_VIRUSTOTAL: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.nemo_action"
+);
+const NATIVE_NAUTILUS_SCAN: &[u8] =
+    include_bytes!("../../../assets/integrations-native/linux-defender-scan-nautilus.sh");
+const NATIVE_NAUTILUS_VIRUSTOTAL: &[u8] =
+    include_bytes!("../../../assets/integrations-native/linux-defender-virustotal-nautilus.sh");
+const NATIVE_DOLPHIN_SCAN: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.service.desktop"
+);
+const NATIVE_DOLPHIN_VIRUSTOTAL: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.desktop"
+);
+const NATIVE_THUNAR_SCAN: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.thunar-scan.desktop"
+);
+const NATIVE_THUNAR_VIRUSTOTAL: &[u8] = include_bytes!(
+    "../../../assets/integrations-native/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop"
 );
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
@@ -204,11 +231,11 @@ impl IntegrationStatus {
     }
 }
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Debug)]
 struct IntegrationAsset {
     source: &'static str,
     destination: &'static str,
-    bytes: &'static [u8],
+    bytes: Cow<'static, [u8]>,
     executable: bool,
 }
 
@@ -216,13 +243,13 @@ const NEMO_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender.nemo_action",
         destination: "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
-        bytes: NEMO_SCAN,
+        bytes: Cow::Borrowed(NEMO_SCAN),
         executable: false,
     },
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
         destination: "nemo/actions/io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
-        bytes: NEMO_VIRUSTOTAL,
+        bytes: Cow::Borrowed(NEMO_VIRUSTOTAL),
         executable: false,
     },
 ];
@@ -230,13 +257,13 @@ const NAUTILUS_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
         source: "linux-defender-scan-nautilus.sh",
         destination: "nautilus/scripts/Scan with Linux Defender",
-        bytes: NAUTILUS_SCAN,
+        bytes: Cow::Borrowed(NAUTILUS_SCAN),
         executable: true,
     },
     IntegrationAsset {
         source: "linux-defender-virustotal-nautilus.sh",
         destination: "nautilus/scripts/Scan with VirusTotal",
-        bytes: NAUTILUS_VIRUSTOTAL,
+        bytes: Cow::Borrowed(NAUTILUS_VIRUSTOTAL),
         executable: true,
     },
 ];
@@ -244,13 +271,13 @@ const DOLPHIN_MODERN_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender.service.desktop",
         destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
-        bytes: DOLPHIN_SCAN,
+        bytes: Cow::Borrowed(DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
         destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
-        bytes: DOLPHIN_VIRUSTOTAL,
+        bytes: Cow::Borrowed(DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
@@ -259,14 +286,14 @@ const DOLPHIN_LEGACY_ASSETS: &[IntegrationAsset] = &[
         source: "io.github.linuxdefender.linuxdefender.service.desktop",
         destination:
             "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender.service.desktop",
-        bytes: DOLPHIN_SCAN,
+        bytes: Cow::Borrowed(DOLPHIN_SCAN),
         executable: true,
     },
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
         destination:
             "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
-        bytes: DOLPHIN_VIRUSTOTAL,
+        bytes: Cow::Borrowed(DOLPHIN_VIRUSTOTAL),
         executable: true,
     },
 ];
@@ -274,17 +301,170 @@ const THUNAR_ASSETS: &[IntegrationAsset] = &[
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
         destination: "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
-        bytes: THUNAR_SCAN,
+        bytes: Cow::Borrowed(THUNAR_SCAN),
         executable: false,
     },
     IntegrationAsset {
         source: "io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
         destination:
             "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
-        bytes: THUNAR_VIRUSTOTAL,
+        bytes: Cow::Borrowed(THUNAR_VIRUSTOTAL),
         executable: false,
     },
 ];
+
+const NATIVE_NEMO_ASSETS: &[IntegrationAsset] = &[
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender.nemo_action",
+        destination: "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
+        bytes: Cow::Borrowed(NATIVE_NEMO_SCAN),
+        executable: false,
+    },
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
+        destination: "nemo/actions/io.github.linuxdefender.linuxdefender-virustotal.nemo_action",
+        bytes: Cow::Borrowed(NATIVE_NEMO_VIRUSTOTAL),
+        executable: false,
+    },
+];
+const NATIVE_NAUTILUS_ASSETS: &[IntegrationAsset] = &[
+    IntegrationAsset {
+        source: "linux-defender-scan-nautilus.sh",
+        destination: "nautilus/scripts/Scan with Linux Defender",
+        bytes: Cow::Borrowed(NATIVE_NAUTILUS_SCAN),
+        executable: true,
+    },
+    IntegrationAsset {
+        source: "linux-defender-virustotal-nautilus.sh",
+        destination: "nautilus/scripts/Scan with VirusTotal",
+        bytes: Cow::Borrowed(NATIVE_NAUTILUS_VIRUSTOTAL),
+        executable: true,
+    },
+];
+const NATIVE_DOLPHIN_MODERN_ASSETS: &[IntegrationAsset] = &[
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender.service.desktop",
+        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
+        bytes: Cow::Borrowed(NATIVE_DOLPHIN_SCAN),
+        executable: true,
+    },
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        destination: "kio/servicemenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        bytes: Cow::Borrowed(NATIVE_DOLPHIN_VIRUSTOTAL),
+        executable: true,
+    },
+];
+const NATIVE_DOLPHIN_LEGACY_ASSETS: &[IntegrationAsset] = &[
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender.service.desktop",
+        destination:
+            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender.service.desktop",
+        bytes: Cow::Borrowed(NATIVE_DOLPHIN_SCAN),
+        executable: true,
+    },
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        destination:
+            "kservices5/ServiceMenus/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+        bytes: Cow::Borrowed(NATIVE_DOLPHIN_VIRUSTOTAL),
+        executable: true,
+    },
+];
+const NATIVE_THUNAR_ASSETS: &[IntegrationAsset] = &[
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
+        destination: "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-scan.desktop",
+        bytes: Cow::Borrowed(NATIVE_THUNAR_SCAN),
+        executable: false,
+    },
+    IntegrationAsset {
+        source: "io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+        destination:
+            "Thunar/sendto/io.github.linuxdefender.linuxdefender.thunar-virustotal.desktop",
+        bytes: Cow::Borrowed(NATIVE_THUNAR_VIRUSTOTAL),
+        executable: false,
+    },
+];
+
+/// The AppImage runtime exports the running image as `APPIMAGE`. Installed
+/// launchers must target that absolute image: a file manager does not inherit
+/// the AppImage's `PATH`, so a bare `linux-defender` command would fail.
+fn appimage_launcher() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    appimage_launcher_from(
+        std::env::var_os("APPIMAGE").map(PathBuf::from),
+        &exe,
+        is_flatpak(),
+    )
+}
+
+/// `APPIMAGE` can name an unrelated AppImage when this binary is native. Only
+/// trust it when the running executable comes from an AppImage mount or the
+/// image is clearly a Linux Defender AppImage.
+fn appimage_launcher_from(image: Option<PathBuf>, exe: &Path, flatpak: bool) -> Option<PathBuf> {
+    if flatpak {
+        return None;
+    }
+    let path = image?;
+    if !path.is_absolute() || !path.is_file() {
+        return None;
+    }
+    let from_mount = exe.components().any(|component| {
+        component
+            .as_os_str()
+            .to_string_lossy()
+            .starts_with(".mount_")
+    });
+    let named_for_us = path
+        .file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.to_ascii_lowercase().starts_with("linux-defender"));
+    (from_mount || named_for_us).then_some(path)
+}
+
+fn desktop_quote(value: &str) -> String {
+    if value
+        .bytes()
+        .all(|byte| byte.is_ascii_alphanumeric() || b"/_-.".contains(&byte))
+    {
+        value.to_owned()
+    } else {
+        format!("\"{}\"", value.replace('\\', "\\\\").replace('"', "\\\""))
+    }
+}
+
+fn shell_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+fn rewrite_for_appimage(asset: IntegrationAsset, launcher: &Path) -> IntegrationAsset {
+    let bytes = match &asset.bytes {
+        Cow::Borrowed(bytes) => bytes,
+        Cow::Owned(_) => return asset,
+    };
+    let Ok(text) = std::str::from_utf8(bytes) else {
+        return asset;
+    };
+    let launcher = launcher.to_string_lossy();
+    let rewritten = if text.contains("Exec=linux-defender") {
+        text.replace(
+            "Exec=linux-defender",
+            &format!("Exec={}", desktop_quote(&launcher)),
+        )
+    } else if text.contains("LAUNCHER=linux-defender") {
+        text.replace(
+            "LAUNCHER=linux-defender",
+            &format!("LAUNCHER={}", shell_quote(&launcher)),
+        )
+    } else {
+        return asset;
+    };
+    IntegrationAsset {
+        bytes: Cow::Owned(rewritten.into_bytes()),
+        ..asset
+    }
+}
 
 /// Runtime paths are injectable so the copy/repair/remove behavior is deterministic in tests.
 #[derive(Clone, Debug)]
@@ -311,18 +491,34 @@ impl IntegrationPaths {
         }
     }
 
-    fn dolphin_assets(&self) -> &'static [IntegrationAsset] {
-        match self.dolphin_parent() {
-            "kservices5" => DOLPHIN_LEGACY_ASSETS,
-            _ => DOLPHIN_MODERN_ASSETS,
-        }
+    fn dolphin_assets(&self) -> Vec<IntegrationAsset> {
+        let assets = if self.flatpak {
+            match self.dolphin_parent() {
+                "kservices5" => DOLPHIN_LEGACY_ASSETS,
+                _ => DOLPHIN_MODERN_ASSETS,
+            }
+        } else {
+            match self.dolphin_parent() {
+                "kservices5" => NATIVE_DOLPHIN_LEGACY_ASSETS,
+                _ => NATIVE_DOLPHIN_MODERN_ASSETS,
+            }
+        };
+        assets.to_vec()
     }
 
-    fn dolphin_legacy_assets(&self) -> &'static [IntegrationAsset] {
-        match self.dolphin_parent() {
-            "kservices5" => DOLPHIN_MODERN_ASSETS,
-            _ => DOLPHIN_LEGACY_ASSETS,
-        }
+    fn dolphin_legacy_assets(&self) -> Vec<IntegrationAsset> {
+        let assets = if self.flatpak {
+            match self.dolphin_parent() {
+                "kservices5" => DOLPHIN_MODERN_ASSETS,
+                _ => DOLPHIN_LEGACY_ASSETS,
+            }
+        } else {
+            match self.dolphin_parent() {
+                "kservices5" => NATIVE_DOLPHIN_MODERN_ASSETS,
+                _ => NATIVE_DOLPHIN_LEGACY_ASSETS,
+            }
+        };
+        assets.to_vec()
     }
 
     fn dolphin_parent(&self) -> &'static str {
@@ -335,12 +531,40 @@ impl IntegrationPaths {
         }
     }
 
-    fn assets(&self, manager: FileManager) -> &'static [IntegrationAsset] {
-        match manager {
-            FileManager::Nemo => NEMO_ASSETS,
-            FileManager::Nautilus => NAUTILUS_ASSETS,
+    fn assets(&self, manager: FileManager) -> Vec<IntegrationAsset> {
+        let base = match manager {
+            FileManager::Nemo => {
+                if self.flatpak {
+                    NEMO_ASSETS.to_vec()
+                } else {
+                    NATIVE_NEMO_ASSETS.to_vec()
+                }
+            }
+            FileManager::Nautilus => {
+                if self.flatpak {
+                    NAUTILUS_ASSETS.to_vec()
+                } else {
+                    NATIVE_NAUTILUS_ASSETS.to_vec()
+                }
+            }
             FileManager::Dolphin => self.dolphin_assets(),
-            FileManager::Thunar => THUNAR_ASSETS,
+            FileManager::Thunar => {
+                if self.flatpak {
+                    THUNAR_ASSETS.to_vec()
+                } else {
+                    NATIVE_THUNAR_ASSETS.to_vec()
+                }
+            }
+        };
+        if self.flatpak {
+            return base;
+        }
+        match appimage_launcher() {
+            Some(launcher) => base
+                .into_iter()
+                .map(|asset| rewrite_for_appimage(asset, &launcher))
+                .collect(),
+            None => base,
         }
     }
 }
@@ -475,9 +699,6 @@ fn rust_runtime() -> String {
 
 fn integrations_status(ctx: &Context) -> Value {
     let paths = IntegrationPaths::from_context(ctx);
-    if !paths.flatpak {
-        return json!({ "integrations": [] });
-    }
     let integrations = [
         FileManager::Nemo,
         FileManager::Nautilus,
@@ -509,9 +730,6 @@ fn integration_info(paths: &IntegrationPaths, manager: FileManager) -> Value {
 fn install_dispatch(ctx: &Context, args: Value) -> AppResult<Value> {
     let manager = manager_arg(&args)?;
     let paths = IntegrationPaths::from_context(ctx);
-    if !paths.flatpak {
-        return Err(crate::i18n::translate(ctx, "Not running as Flatpak"));
-    }
     let repair = args.get("repair").and_then(Value::as_bool).unwrap_or(false);
     install_integration(&paths, manager, repair)
         .map_err(|error| localize_integration_error(ctx, error))?;
@@ -526,9 +744,6 @@ fn install_dispatch(ctx: &Context, args: Value) -> AppResult<Value> {
 fn remove_dispatch(ctx: &Context, args: Value) -> AppResult<Value> {
     let manager = manager_arg(&args)?;
     let paths = IntegrationPaths::from_context(ctx);
-    if !paths.flatpak {
-        return Err(crate::i18n::translate(ctx, "Not running as Flatpak"));
-    }
     remove_integration(&paths, manager).map_err(|error| localize_integration_error(ctx, error))?;
     let (status, _) = integration_status(&paths, manager);
     Ok(json!({
@@ -620,7 +835,8 @@ pub fn integration_status_at(paths: &IntegrationPaths, file_manager: &str) -> Ap
 }
 
 /// Copy the embedded, version-matched integration files into an explicit root.
-/// Callers that expose this to users must still require Flatpak mode.
+/// The asset variant follows `IntegrationPaths::flatpak`; no caller needs an
+/// additional format gate.
 pub fn install_integration_at(
     paths: &IntegrationPaths,
     file_manager: &str,
@@ -693,13 +909,13 @@ fn install_integration(
     for asset in paths.assets(manager) {
         // Repair must restore modified or stale managed actions too, not just
         // missing ones: an upgrade can leave an old asset with the right name.
-        if repair && asset_matches_on_disk(paths, asset) {
+        if repair && asset_matches_on_disk(paths, &asset) {
             continue;
         }
-        write_asset(paths, asset)?;
+        write_asset(paths, &asset)?;
     }
     if manager == FileManager::Dolphin {
-        remove_assets(paths, paths.dolphin_legacy_assets())?;
+        remove_assets(paths, &paths.dolphin_legacy_assets())?;
         refresh_dolphin_cache();
     } else if manager == FileManager::Nautilus {
         remove_assets(paths, LEGACY_NAUTILUS_SCAN)?;
@@ -708,9 +924,9 @@ fn install_integration(
 }
 
 fn remove_integration(paths: &IntegrationPaths, manager: FileManager) -> AppResult<()> {
-    remove_assets(paths, paths.assets(manager))?;
+    remove_assets(paths, &paths.assets(manager))?;
     if manager == FileManager::Dolphin {
-        remove_assets(paths, paths.dolphin_legacy_assets())?;
+        remove_assets(paths, &paths.dolphin_legacy_assets())?;
         refresh_dolphin_cache();
     } else if manager == FileManager::Nautilus {
         remove_assets(paths, LEGACY_NAUTILUS_SCAN)?;
@@ -730,7 +946,7 @@ fn write_asset(paths: &IntegrationPaths, asset: &IntegrationAsset) -> AppResult<
     )
     .map_err(|error| format!("Failed to create {}: {error}", destination.display()))?;
     output
-        .write_all(asset.bytes)
+        .write_all(&asset.bytes)
         .and_then(|()| output.sync_all())
         .map_err(|error| format!("Failed to write {}: {error}", destination.display()))?;
     if asset.executable {
@@ -1570,5 +1786,93 @@ mod monitor_lifecycle_tests {
         release_tx.send(()).expect("release active worker");
         completed_rx.recv().expect("worker completed");
         returned_rx.recv().expect("public handle stop returned");
+    }
+}
+
+#[cfg(test)]
+mod appimage_integration_tests {
+    use super::*;
+    use std::fs;
+
+    #[test]
+    fn unrelated_appimage_is_never_used_as_a_launcher() {
+        let temporary = tempfile::tempdir().expect("temporary AppImage directory");
+        let unrelated = temporary.path().join("DeepAI-Code-x86_64.AppImage");
+        fs::write(&unrelated, b"image").expect("write fake AppImage");
+        let native_exe = Path::new("/usr/bin/linux-defender");
+
+        assert_eq!(
+            appimage_launcher_from(Some(unrelated.clone()), native_exe, false),
+            None
+        );
+        assert_eq!(
+            appimage_launcher_from(Some(unrelated.clone()), native_exe, true),
+            None
+        );
+        let mounted_exe = Path::new("/tmp/.mount_Linux/usr/bin/linux-defender");
+        assert_eq!(
+            appimage_launcher_from(Some(unrelated.clone()), mounted_exe, false),
+            Some(unrelated)
+        );
+    }
+
+    #[test]
+    fn named_linux_defender_image_is_a_valid_launcher() {
+        let temporary = tempfile::tempdir().expect("temporary AppImage directory");
+        let image = temporary
+            .path()
+            .join("Linux-Defender-0.7.2-x86_64.AppImage");
+        fs::write(&image, b"image").expect("write fake AppImage");
+        assert_eq!(
+            appimage_launcher_from(
+                Some(image.clone()),
+                Path::new("/usr/bin/linux-defender"),
+                false
+            ),
+            Some(image)
+        );
+    }
+
+    fn asset(bytes: &'static [u8]) -> IntegrationAsset {
+        IntegrationAsset {
+            source: "test",
+            destination: "test/action",
+            bytes: Cow::Borrowed(bytes),
+            executable: false,
+        }
+    }
+
+    #[test]
+    fn appimage_rewrite_quotes_exec_paths_with_spaces() {
+        let rewritten = rewrite_for_appimage(
+            asset(b"Exec=linux-defender %F\n"),
+            Path::new("/opt/My App/Image.AppImage"),
+        );
+        assert_eq!(
+            String::from_utf8_lossy(&rewritten.bytes),
+            "Exec=\"/opt/My App/Image.AppImage\" %F\n"
+        );
+    }
+
+    #[test]
+    fn appimage_rewrite_quotes_shell_launcher_safely() {
+        let rewritten = rewrite_for_appimage(
+            asset(b"LAUNCHER=linux-defender\n"),
+            Path::new("/opt/it's/Image.AppImage"),
+        );
+        assert_eq!(
+            String::from_utf8_lossy(&rewritten.bytes),
+            "LAUNCHER='/opt/it'\\''s/Image.AppImage'\n"
+        );
+    }
+
+    #[test]
+    fn appimage_rewrite_leaves_unrelated_assets_untouched() {
+        let original = asset(b"Name=Unrelated\n");
+        let rewritten = rewrite_for_appimage(original, Path::new("/opt/Image.AppImage"));
+        assert_eq!(
+            rewritten.bytes,
+            Cow::Borrowed(b"Name=Unrelated\n".as_slice())
+        );
     }
 }

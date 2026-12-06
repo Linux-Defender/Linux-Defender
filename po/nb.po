@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-05 09:20-0500\n"
+"POT-Creation-Date: 2026-12-06 04:03-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -1826,40 +1826,35 @@ msgstr ""
 "Nettverkssokkellisten er utilgjengelig. Kontroller at systemets "
 "sokkelverktøy er installert, og prøv igjen."
 
-#: crates/linux-defender-core/src/platform.rs:513
-#: crates/linux-defender-core/src/platform.rs:530
-msgid "Not running as Flatpak"
-msgstr "Kjører ikke som Flatpak"
-
-#: crates/linux-defender-core/src/platform.rs:552
+#: crates/linux-defender-core/src/platform.rs:767
 msgid "Invalid integration destination: {path}"
 msgstr "Invalid integration destination: {path}"
 
-#: crates/linux-defender-core/src/platform.rs:556
+#: crates/linux-defender-core/src/platform.rs:771
 msgid "Integration destination escapes {path}"
 msgstr "Integration destination escapes {path}"
 
-#: crates/linux-defender-core/src/platform.rs:560
+#: crates/linux-defender-core/src/platform.rs:775
 msgid "Integration destination contains a symlink: {path}"
 msgstr "Integration destination contains a symlink: {path}"
 
-#: crates/linux-defender-core/src/platform.rs:577
+#: crates/linux-defender-core/src/platform.rs:792
 msgid "Failed to create {path}: {error}"
 msgstr "Failed to create {path}: {error}"
 
-#: crates/linux-defender-core/src/platform.rs:580
+#: crates/linux-defender-core/src/platform.rs:795
 msgid "Failed to write {path}: {error}"
 msgstr "Failed to write {path}: {error}"
 
-#: crates/linux-defender-core/src/platform.rs:583
+#: crates/linux-defender-core/src/platform.rs:798
 msgid "Failed to inspect {path}: {error}"
 msgstr "Failed to inspect {path}: {error}"
 
-#: crates/linux-defender-core/src/platform.rs:586
+#: crates/linux-defender-core/src/platform.rs:801
 msgid "Failed to set permissions on {path}: {error}"
 msgstr "Failed to set permissions on {path}: {error}"
 
-#: crates/linux-defender-core/src/platform.rs:589
+#: crates/linux-defender-core/src/platform.rs:804
 msgid "Failed to remove {path}: {error}"
 msgstr "Failed to remove {path}: {error}"
 
@@ -4951,7 +4946,10 @@ msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
-msgstr "Native packages, the AppImage, and the Snap share this per-user history; Flatpak keeps a separate sandboxed copy. Clear All clears the store used by this build."
+msgstr ""
+"Native packages, the AppImage, and the Snap share this per-user history; "
+"Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
+"this build."
 
 #: desktop/src/pages/Logs.tsx:391
 msgid "Loading logs…"
@@ -7367,7 +7365,9 @@ msgstr ""
 msgid ""
 "Scan history is stored locally. Native packages, the AppImage, and the Snap "
 "share the normal per-user store; Flatpak keeps a separate sandboxed store."
-msgstr "Scan history is stored locally. Native packages, the AppImage, and the Snap share the normal per-user store; Flatpak keeps a separate sandboxed store."
+msgstr ""
+"Scan history is stored locally. Native packages, the AppImage, and the Snap "
+"share the normal per-user store; Flatpak keeps a separate sandboxed store."
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
 #: desktop/src/pages/Urlscan.tsx:29
@@ -7863,6 +7863,9 @@ msgstr "Systemet er beskyttet"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid "Not running as Flatpak"
+#~ msgstr "Kjører ikke som Flatpak"
 
 #~ msgid ""
 #~ "History is local to this installation; Flatpak, AppImage, Snap, and "
