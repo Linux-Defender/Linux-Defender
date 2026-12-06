@@ -28,6 +28,7 @@ jobs:
         with:
           fetch-depth: 0
           ref: ${{ inputs.commit }}
+          persist-credentials: false
 
       - name: Validate the requested tag
         env:
@@ -44,27 +45,19 @@ jobs:
           if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
 
       - name: Import the release key
-        env:
-          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-        run: |
-          set -euo pipefail
-          test -n "$GPG_PRIVATE_KEY"
-          test -n "$GPG_PASSPHRASE"
-          printf "%s" "$GPG_PRIVATE_KEY" | gpg --batch --import
-          fingerprint="F0325E26C3FD0BD872B623D7507AED3D98148CD6"
-          keygrip="$(gpg --batch --with-keygrip --list-secret-keys "$fingerprint" | sed -n "s/^[[:space:]]*Keygrip = //p" | head -1)"
-          test -n "$keygrip"
-          preset="$(command -v gpg-preset-passphrase || true)"
-          if [ -z "$preset" ]; then preset=/usr/lib/gnupg/gpg-preset-passphrase; fi
-          test -x "$preset"
-          printf "%s" "$GPG_PASSPHRASE" | "$preset" --preset "$keygrip"
-          printf "%s" "$GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --local-user "$fingerprint" --detach-sign --output /tmp/import-proof.sig RELEASE_NOTES.md
-          gpg --batch --verify /tmp/import-proof.sig RELEASE_NOTES.md
+        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7
+        with:
+          gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+          fingerprint: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          git_user_signingkey: true
+          git_tag_gpgsign: true
+          git_commit_gpgsign: false
 
       - name: Create and push the signed tag
         env:
           VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           git config user.name "Linux Defender Release Signing"
@@ -72,4 +65,4 @@ jobs:
           git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
           git tag -s "v$VERSION" -m "Linux Defender $VERSION"
           git tag -v "v$VERSION"
-          git push origin "refs/tags/v$VERSION"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
