@@ -4,7 +4,7 @@
 # SPDX-FileCopyrightText: 2026 Markson Hosben <marksonhosben@proton.me>
 msgid ""
 msgstr ""
-"Project-Id-Version: Linux Defender 0.7.5\n"
+"Project-Id-Version: Linux Defender 0.7.4\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
 "POT-Creation-Date: 2026-12-06 13:06-0500\n"

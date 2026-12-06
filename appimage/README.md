@@ -14,7 +14,7 @@ update metadata. The AppImage uses host ClamAV; it must not bundle an
 engine or signature database. Native dialogs and the SNI tray are provided by
 the runtime/desktop, not by a Python helper.
 
-The `v0.7.5` GitHub release attaches the x86_64 AppImage, a detached GPG
+The `v0.7.4` GitHub release attaches the x86_64 AppImage, a detached GPG
 signature, and `.zsync` metadata. Use the release asset URL with AppImageUpdate
 for delta updates, and verify the detached signature against the pinned release
 key and the published `SHA256SUMS` before running the AppImage. See

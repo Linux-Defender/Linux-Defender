@@ -2,8 +2,6 @@
 
 ## [Unreleased]
 
-## [0.7.5] - 2026-12-06
-
 ### Interface
 
 - The tray icon now animates while a scan or database update is running and its menu and tooltip identify the busy state instead of showing a static shield.
