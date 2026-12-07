@@ -89,6 +89,34 @@ def target_path(site: Path, target_url: str) -> Path | None:
     return next((candidate for candidate in candidates if candidate.is_file()), None)
 
 
+def check_feed_page(site: Path, pages: dict[Path, PageParser]) -> list[str]:
+    # The RSS buttons used to open the raw XML, which a browser renders as a
+    # warning banner, and the page linking to a third-party preview was not
+    # ours to keep correct. These assertions make the reader page prove it
+    # still carries every post and every subscription route.
+    path = site / "blog" / "feed" / "index.html"
+    if not path.is_file():
+        return ["blog/feed/index.html: the blog feed page is missing"]
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    feed = site / "blog" / "rss.xml"
+    items = feed.read_text(encoding="utf-8", errors="ignore").count("<item>") if feed.is_file() else 0
+    problems: list[str] = []
+    if items and text.count("Read the release notes") != items:
+        problems.append(
+            "blog/feed/index.html: lists " + str(text.count("Read the release notes"))
+            + " post(s) while the feed carries " + str(items),
+        )
+    for required, reason in (
+        ("/blog/rss.xml", "the XML subscription target"),
+        ("application/rss+xml", "the feed advertisement"),
+        ("rss.bloople.net/?url=", "the reader link"),
+        ("Open the XML feed", "the XML feed button"),
+    ):
+        if required not in text:
+            problems.append("blog/feed/index.html: missing " + reason)
+    return problems
+
+
 def is_local(url: str) -> bool:
     parsed = urlsplit(url)
     if parsed.scheme.lower() in IGNORED_SCHEMES:
@@ -138,6 +166,8 @@ def check_site(site: Path) -> list[str]:
             target_parser = pages.get(target)
             if fragment and target_parser and fragment not in target_parser.anchors:
                 errors.append(f"{reference}: missing anchor #{fragment}")
+
+    errors.extend(check_feed_page(site, pages))
 
     # CSS blocks must be balanced. Modern at-rules and custom properties are
     # valid here; only structural corruption is rejected (a third-party Nu

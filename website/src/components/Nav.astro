@@ -2,8 +2,16 @@
 import ThemeToggle from "./ThemeToggle.astro";
 import { getLatestRelease } from "../content/latest-release";
 
+export interface Props {
+  // Section anchors only exist on the landing page, so every other page
+  // renders this header with homeHref pointing at the landing page first.
+  homeHref?: string;
+}
+
+const { homeHref = "" } = Astro.props;
 const release = await getLatestRelease();
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const section = (anchor: string) => `${homeHref}#${anchor}`;
 ---
 
 <header class="sticky top-0 z-40 backdrop-blur-md bg-guard-slate-ink/70 border-b hairline">
@@ -30,11 +38,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
 
     <nav aria-label="Primary" class="hidden xl:flex items-center gap-0.5 whitespace-nowrap text-sm text-white/70">
-      <a href="#features" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Features</a>
-      <a href="#why" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Why one workspace?</a>
-      <a href="#install" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Install</a>
+      <a href={section("features")} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Features</a>
+      <a href={section("why")} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Why one workspace?</a>
+      <a href={section("install")} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Install</a>
       <a href={`${base}/docs/`} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Docs</a>
-      <a href="#build-and-test" class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Source</a>
+      <a href={section("build-and-test")} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Source</a>
       <a href={`${base}/blog/`} class="px-2.5 py-2 rounded-md hover:text-white hover:bg-white/[0.04]">Blog</a>
       <a
         href="https://github.com/Linux-Defender/Linux-Defender/stargazers"
@@ -53,10 +61,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <span class="sr-only sm:not-sr-only">Menu</span>
       </summary>
       <div class="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border hairline bg-guard-slate-ink/95 p-2 text-sm text-white/80 shadow-pop backdrop-blur">
-        <a href="#features" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Features</a>
-        <a href="#why" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Why one workspace?</a>
-        <a href="#install" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Install</a>
-        <a href="#build-and-test" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Source install</a>
+        <a href={section("features")} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Features</a>
+        <a href={section("why")} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Why one workspace?</a>
+        <a href={section("install")} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Install</a>
+        <a href={section("build-and-test")} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Source install</a>
         <a href={`${base}/docs/`} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Documentation</a>
         <a href={`${base}/blog/`} class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">Blog</a>
         <a href="https://github.com/Linux-Defender/Linux-Defender" rel="noopener" class="block rounded-md px-3 py-2 hover:bg-white/[0.06] hover:text-white">GitHub repository</a>
@@ -67,17 +75,15 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <div class="flex shrink-0 items-center gap-1.5">
       <a
-        href={`https://rss.bloople.net/?url=https://linux-defender.github.io${base}/blog/rss.xml`}
-        title="Blog RSS feed"
-        type="application/rss+xml"
-        rel="alternate"
+        href={`https://linux-defender.github.io${base}/blog/feed/`}
+        title="Blog feed: every post, newest first"
         class="hidden xl:inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
       >
         RSS
       </a>
       <ThemeToggle />
       <a
-        href="#install"
+        href={section("install")}
         class="btn-primary !hidden sm:!inline-flex"
       >
         Install

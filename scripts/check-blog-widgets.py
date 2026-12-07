@@ -29,7 +29,13 @@ def main() -> int:
     giscus_enabled = "const GISCUS_ENABLED = true" in source
     expected = "giscus-widget" if giscus_enabled else "comments-invite"
 
-    posts = sorted(p for p in (DIST / "blog").glob("*/index.html") if p.parent.name != "blog")
+    # Only posts carry a share control and one comment surface. Other pages under
+    # /blog/ (the index, the feed reader, tags, authors) are navigational and are
+    # checked by check-built-links.py instead.
+    posts = sorted(
+        page for page in (DIST / "blog").glob("*/index.html")
+        if page.parent.name not in {"blog", "feed", "tags", "authors"}
+    )
     problems: list[str] = []
     if not posts:
         problems.append("no blog posts found to check")
