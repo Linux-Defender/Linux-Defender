@@ -156,15 +156,19 @@ def check(url: str) -> tuple[str, str, str]:
                 api = registry_verification(url)
                 if api and registry_is_live(api):
                     return (url, "skip", "page blocks link checkers; package verified via registry API")
-                if exc.code == 403:
+                # One browser-UA probe answers for both codes: a 403 means the
+                # account page blocks plain clients, a 404 that it is gone. Asking
+                # twice wasted a request against x.com's rate limiter, which is
+                # why the weekly run started failing (2026-12-07).
+                if exc.code in {403, 404} and X_PROFILE_RE.match(url):
                     live = x_profile_is_live(url)
                     if live is True:
-                        return (url, "skip", "social profile blocks link checkers; verified with a browser user agent")
-                if exc.code == 404:
-                    live = x_profile_is_live(url)
-                    if live is not None:
                         return (url, "skip", "social profile blocks link checkers; browser user agent says it exists")
-                    return (url, "dead", "404")
+                    if live is False:
+                        return (url, "dead", str(exc.code))
+                    # A challenged or rate-limited probe proves nothing; retrying
+                    # would only spend more of the same budget.
+                    return (url, "skip", "social profile probe was challenged or rate limited")
             return (url, "dead", str(exc.code))  # 403/404/410 are dead links
         except Exception as exc:
             if attempt < 2:

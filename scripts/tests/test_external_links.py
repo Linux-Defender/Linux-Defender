@@ -48,6 +48,54 @@ class ExternalLinkTests(unittest.TestCase):
             module.urllib.request.urlopen = original
             module.time.sleep = original_sleep
 
+    def test_social_profile_is_probed_once_not_per_status_code(self):
+        probes = []
+
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 403, "Forbidden", {}, io.BytesIO(b""))
+
+        def fake_probe(url):
+            probes.append(url)
+            return True
+
+        original = module.urllib.request.urlopen
+        original_probe = module.x_profile_is_live
+        module.urllib.request.urlopen = fake_urlopen
+        module.x_profile_is_live = fake_probe
+        try:
+            self.assertEqual(module.check("https://x.com/shuding")[1], "skip")
+            self.assertEqual(len(probes), 1)
+        finally:
+            module.urllib.request.urlopen = original
+            module.x_profile_is_live = original_probe
+
+    def test_social_profile_that_is_gone_is_dead(self):
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 404, "Not Found", {}, io.BytesIO(b""))
+
+        original = module.urllib.request.urlopen
+        original_probe = module.x_profile_is_live
+        module.urllib.request.urlopen = fake_urlopen
+        module.x_profile_is_live = lambda url: False
+        try:
+            self.assertEqual(module.check("https://x.com/removed-account")[1], "dead")
+        finally:
+            module.urllib.request.urlopen = original
+            module.x_profile_is_live = original_probe
+
+    def test_challenged_social_probe_does_not_fail_the_week(self):
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 403, "Forbidden", {}, io.BytesIO(b""))
+
+        original = module.urllib.request.urlopen
+        original_probe = module.x_profile_is_live
+        module.urllib.request.urlopen = fake_urlopen
+        module.x_profile_is_live = lambda url: None
+        try:
+            self.assertEqual(module.check("https://x.com/shuding")[1], "skip")
+        finally:
+            module.urllib.request.urlopen = original
+            module.x_profile_is_live = original_probe
     def test_unpublished_workflow_badge_is_skipped(self):
         def fake_urlopen(_req, timeout=25):
             raise urllib.error.HTTPError("u", 404, "Not Found", {}, io.BytesIO(b""))
