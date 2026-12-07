@@ -46,11 +46,15 @@ superseded row says so and points at the replacement.
 | Record everything | `docs/revival/CHAT-AND-PROJECT-AUDIT.md` | Rows 263-270 cover the release, the recovery, the caption, the skill, the RSS root and the caution colours |
 | Documentation for every script | `docs/documentation/SCRIPTS.md` | New entries for each guard |
 
+| 272 | Every shipped screenshot must show the current UI | `screenshots/*-2026-12e.png` | Regenerated all 13 at the AppStream 900x700 size with `scripts/capture-screenshots.mjs` (new, documented); every view renders its own page, OCR finds no ClamUI/Dashboard words, no duplicates, manifest refreshed, AppStream re-pinned to `9cb59f60` |
+| 273 | Port the remaining upstream components | `ShareButton.astro`, `Versioned.astro`, `Comments.astro`, `StarlightMarkdownContent.astro` | Share works from a blog post, `@VERSION@` renders `0.7.6` on the release-notes page, comment section renders on posts only; `scripts/check-blog-widgets.py` follows the giscus switch and was proven to fail when a widget is removed |
+| 274 | Translation parity (#497/#498) | `po/*.po` | `bash scripts/check-translations.sh` passes: 1678/1678 in every one of the ten locales; the POT is current (regenerating it only moved the creation date) |
+| 275 | Stale repository metadata | GitHub repo settings | Description now names Rust + GTK + system ClamAV; topics lost the stale `python` and gained `tauri`, `gtk`; Discussions enabled for the comment section |
+
 ## Open
 
-| Request | Why it is open |
-| --- | --- |
-| Regenerate every screenshot for the current UI | The shipped set predates the amber change. Refreshing it needs a new capture pass plus an AppStream re-pin to the commit that adds the images (the pin is a blob at a full SHA), so it is a two-commit change, not an edit. |
-| Port the remaining upstream components (`ShareButton`, `Comments`, `Versioned`) | Additive ports, not started; comments need a giscus decision. |
-| Translation parity (#497/#498) | Catalogues lag the newest strings. |
-| Upload the repo to DeepWiki | The repository is not indexed there yet, so the tool answers "Repository not found". |
+| Request | Why it is open | What closes it |
+| --- | --- | --- |
+| Turn the giscus widget on | The component and the guard are ready, but `https://giscus.app/api/discussions?repo=Linux-Defender/Linux-Defender` answers "giscus is not installed on this repository", so the section links GitHub Discussions instead of pretending to be a comment box. | Install https://github.com/apps/giscus on the repository, then set `GISCUS_ENABLED = true` in `website/src/components/Comments.astro`. The check follows the switch automatically. |
+| Upload the repo to DeepWiki | DeepWiki only exposes read tools here; indexing is requested on their site by a signed-in user, so the tool still answers "Repository not found". | Index https://github.com/Linux-Defender/Linux-Defender at https://deepwiki.com once; the read tools then work. |
+| Store packages for 0.7.6 | The release assets are complete; Flathub, Snap and the AUR still need their own submissions (each is a separate repository or store queue). | Submit each; the recipes and manifests are in `packaging/`, `snap/`, `aur/`. |
