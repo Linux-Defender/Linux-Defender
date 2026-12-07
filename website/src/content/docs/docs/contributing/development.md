@@ -188,6 +188,21 @@ bunx skills@1.7.4 add addyosmani/web-quality-skills --skill accessibility
 
 Do not use `-g` or bulk-install an upstream repository. Imported payloads belong in `ai/skills`; `.claude/skills` provides compatibility links. The three imported skills are locally adapted with Linux Defender enforcement rules. `skills-lock.json` records each source, selected `skillPath`, the reviewed upstream hash (`upstreamHash`), the enforced local payload hash (`computedHash`), a `locallyAdapted` flag, and the review date. Refresh only a named skill intentionally: review the upstream diff, update the imported file, and refresh both hashes and the date in the same change. `bash scripts/check-all.sh` verifies every imported skill still matches its locked local hash and that every skill is named in `AGENTS.md`, `CLAUDE.md`, or this guide, so no skill is forgotten.
 
+### Blog comments and the website security headers
+
+Blog posts carry a share control and a comment section; docs pages have neither, and `scripts/check-blog-widgets.py` fails if that flips either way. Comments are stored as
+GitHub Discussions through [giscus](https://giscus.app), which needs the giscus GitHub App
+installed on this repository - without it the widget renders an installation notice, so
+the switch lives in `website/src/components/Comments.astro` (`GISCUS_ENABLED`).
+When it is on, `website/public/_headers` must allow `frame-src https://giscus.app`,
+and `scripts/check-site-security-headers.py` keeps the two in step. GitHub Pages ignores
+that file and serves the widget anyway; Cloudflare or Netlify honour it, so the allowance
+matters for anyone hosting the static bundle elsewhere.
+
+The widget follows the page theme in both directions, including the theme selector
+Starlight adds to docs and blog pages; the switch reads `<html data-theme>` on the client
+because a static build cannot know a reader's choice.
+
 ### Automatic consistency enforcement
 
 `ai/AI-ENFORCEMENT.md` is the canonical rules file for every assistant; the `linux-defender-enforcement` skill points to it. Everything AI lives in the `ai/` hub (see `ai/README.md`): rules, shared vocabulary, skills, commands, the Claude Code plugin, and the editor enforcement module. Only **Claude Code** and **DeepAI Code** have adapters, and both are thin links into the hub; they never replace `AGENTS.md`, git hooks, and CI. The rules are enforced, not merely documented:
