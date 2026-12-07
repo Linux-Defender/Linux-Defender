@@ -200,6 +200,7 @@ stage_locales() {
     local language source destination
     local po_dir="$PROJECT_ROOT/po"
     local linguas="$po_dir/LINGUAS"
+    local drafts=" "
 
     if [ ! -f "$linguas" ]; then
         log_error "Locale manifest not found: $linguas"
@@ -208,6 +209,15 @@ stage_locales() {
 
     # English is the source language: po/en.po always ships and LINGUAS lists
     # only the translations.
+    # A code in po/DRAFT_LINGUAS is tracked by Weblate but does not ship yet.
+    if [ -f "$po_dir/DRAFT_LINGUAS" ]; then
+        while IFS= read -r language || [ -n "$language" ]; do
+            language="${language%%#*}"
+            language="${language//[[:space:]]/}"
+            [ -n "$language" ] && drafts+="$language "
+        done < "$po_dir/DRAFT_LINGUAS"
+    fi
+
     local manifest
     if ! manifest="$(cat "$linguas")"; then
         log_error "Locale manifest could not be read: $linguas"
@@ -218,6 +228,7 @@ stage_locales() {
         language="${language%%#*}"
         language="${language//[[:space:]]/}"
         [ -z "$language" ] && continue
+        [[ "$drafts" == *" $language "* ]] && continue
         source="$po_dir/$language.po"
         destination="$BUILD_DIR/usr/share/locale/$language/LC_MESSAGES"
         if [[ ! "$language" =~ ^[A-Za-z][A-Za-z0-9_@-]*$ ]]; then

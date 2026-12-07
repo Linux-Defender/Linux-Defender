@@ -7,7 +7,9 @@
 #      and preserved named brace placeholders.
 #   3. po/en.po (source language) exists and LINGUAS names exactly the other
 #      shipped catalogs, as Weblate's LINGUAS add-on maintains it.
-#   4. Generated MO files are not committed.
+#   4. Draft catalogs (po/DRAFT_LINGUAS) do not ship yet: a code listed
+#      there must also be tracked in LINGUAS, and it never ships.
+#   5. Generated MO files are not committed.
 
 set -euo pipefail
 
@@ -16,6 +18,7 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 cd "$PROJECT_ROOT"
 
 LINGUAS="po/LINGUAS"
+DRAFT_LINGUAS="po/DRAFT_LINGUAS"
 POT="po/linux-defender.pot"
 SOURCE_LANGUAGE="en"
 # Translations that must stay shipped. New languages may be added on top once
@@ -93,6 +96,35 @@ for language in "${REQUIRED_TRANSLATIONS[@]}"; do
         ERRORS=$((ERRORS + 1))
     fi
 done
+# Draft catalogs are tracked by Weblate but never ship, so a draft code has
+# to be in LINGUAS, and it is an error for one to reach a shipped build.
+DRAFT_CODES=()
+if [ -f "$DRAFT_LINGUAS" ]; then
+    while IFS= read -r line || [ -n "$line" ]; do
+        line="${line%%#*}"
+        line="${line#"${line%%[![:space:]]*}"}"
+        line="${line%"${line##*[![:space:]]}"}"
+        [ -z "$line" ] && continue
+        if [[ "$line" =~ [[:space:]] ]]; then
+            echo "::error file=$DRAFT_LINGUAS::List one language code per line"
+            ERRORS=$((ERRORS + 1))
+            continue
+        fi
+        DRAFT_CODES+=("$line")
+    done < "$DRAFT_LINGUAS"
+fi
+for language in "${DRAFT_CODES[@]}"; do
+    [ -n "$language" ] || continue
+    if [ "$language" = "$SOURCE_LANGUAGE" ]; then
+        echo "::error file=$DRAFT_LINGUAS::Draft list must not name the source language"
+        ERRORS=$((ERRORS + 1))
+    fi
+    if [[ " ${LINGUAS_CODES[*]} " != *" $language "* ]]; then
+        echo "::error file=$LINGUAS::Draft language '$language' is not tracked in LINGUAS"
+        ERRORS=$((ERRORS + 1))
+    fi
+done
+
 for language in "${LINGUAS_CODES[@]}"; do
     if [ "$language" != "$SOURCE_LANGUAGE" ] && [[ " ${SUPPORTED_CODES[*]} " != *" $language "* ]]; then
         echo "::error file=$LINGUAS::Language '$language' needs a display name in crates/linux-defender-core/build.rs and a date format in crates/linux-defender-core/src/i18n.rs"

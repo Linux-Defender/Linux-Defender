@@ -63,6 +63,11 @@ def main() -> int:
     elif "frame-src" in csp and "giscus" in csp:
         problems.append("giscus is switched off but the CSP still allows its frame")
 
+    # The RSS buttons point at the feed through rss.bloople.net, which is the
+    # only frame the blog may load; a raw XML page cannot be subscribed to.
+    if "frame-src https://giscus.app https://rss.bloople.net;" not in csp:
+        problems.append("CSP does not allow the feed preview frame https://rss.bloople.net")
+
     if problems:
         print("Site security header failures:", file=sys.stderr)
         for problem in problems:

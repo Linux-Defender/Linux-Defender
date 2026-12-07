@@ -67,8 +67,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <div class="flex shrink-0 items-center gap-1.5">
       <a
-        href={`${base}/blog/rss.xml`}
+        href={`https://rss.bloople.net/?url=https://linux-defender.github.io${base}/blog/rss.xml`}
         title="Blog RSS feed"
+        type="application/rss+xml"
+        rel="alternate"
         class="hidden xl:inline-flex items-center rounded-md px-2 py-1 text-sm font-medium text-white/80 transition-colors hover:bg-white/[0.04] hover:text-white"
       >
         RSS
