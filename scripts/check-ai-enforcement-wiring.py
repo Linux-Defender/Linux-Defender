@@ -91,8 +91,8 @@ def main() -> int:
         entry.name for entry in (ROOT / "ai/skills").iterdir()
         if entry.is_dir() and (entry / "SKILL.md").exists()
     ) if (ROOT / "ai/skills").is_dir() else []
-    if len(skill_names) < 7:
-        failures.append(f"ai/skills exposes only {len(skill_names)} skill(s); 7 are canonical")
+    if len(skill_names) < 8:
+        failures.append(f"ai/skills exposes only {len(skill_names)} skill(s); 8 are canonical")
 
     hub_readme = read("ai/README.md")
     if "AI tooling hub" not in hub_readme:

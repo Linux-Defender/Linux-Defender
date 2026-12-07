@@ -15,7 +15,7 @@ them there; every other AI path is a link or pointer into this directory.
 | `ai/deepseek/` | DeepAI Code pointer files; `.deepseek/AGENTS.md` and `.deepseek/rules/linux-defender.md` are symlinks to it | DeepAI Code |
 | `ai/mcp/linux-defender-assist/` | Read-only/proposal MCP server for translation review, capture, probing, and preflight | MCP clients |
 | `ai/mcp/linux-defender-assist/mcp.json` | MCP client config; the root `.mcp.json` is a symlink to it | MCP clients |
-| `ai/skills/` | Project skills: `accessibility`, `linux-defender-enforcement`, `linux-defender-gettext`, `linux-defender-integrations`, `linux-defender-parity`, `linux-defender-release`, `rust-best-practices`, `vercel-react-best-practices` | both assistants via `.agents/skills`, `.claude/skills`, `.deepseek/skills` |
+| `ai/skills/` | Project skills: `accessibility`, `linux-defender-enforcement`, `linux-defender-gettext`, `linux-defender-integrations`, `linux-defender-parity`, `linux-defender-release`, `linux-defender-website`, `rust-best-practices`, `vercel-react-best-practices` | both assistants via `.agents/skills`, `.claude/skills`, `.deepseek/skills` |
 | `ai/commands/` | Slash commands, including `/capture-app` and `/deep-audit` | Claude Code via `.claude/commands` |
 | `ai/plugins/linux-defender-enforcement/` | Claude Code plugin: pointer skill, `/capture-app`, reviewer agent, **no hooks** | Claude Code via `.claude/plugins/linux-defender-enforcement` |
 | `ai/enforcement/index.ts` | Editor enforcement module (read-only context, no duplicated rules) | editors that load it |

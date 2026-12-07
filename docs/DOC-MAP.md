@@ -43,6 +43,7 @@ complete cross-check that nothing is forgotten or orphaned.
 - [ai/skills/linux-defender-integrations/SKILL](../ai/skills/linux-defender-integrations/SKILL.md)
 - [ai/skills/linux-defender-parity/SKILL](../ai/skills/linux-defender-parity/SKILL.md)
 - [ai/skills/linux-defender-release/SKILL](../ai/skills/linux-defender-release/SKILL.md)
+- [ai/skills/linux-defender-website/SKILL](../ai/skills/linux-defender-website/SKILL.md)
 - [ai/skills/rust-best-practices/SKILL](../ai/skills/rust-best-practices/SKILL.md)
 - [ai/skills/rust-best-practices/references/chapter_01](../ai/skills/rust-best-practices/references/chapter_01.md)
 - [ai/skills/rust-best-practices/references/chapter_02](../ai/skills/rust-best-practices/references/chapter_02.md)
