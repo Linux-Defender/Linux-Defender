@@ -86,6 +86,17 @@ summary:focus-visible,
     --cta-bg: #7ce38b;
     --cta-bg-hover: #9aefa6;
     --cta-fg: #06110a;
+    /* Protection-state colours, copied from desktop/src/styles.css. The site
+       explains the states the app renders, so it must read them with the same
+       four hues rather than inventing its own. check-palette-parity.py keeps
+       this block byte-equal to the app tokens. */
+    --status-ok: #7ce38b;
+    --status-caution: #f4b740;
+    --status-danger: #f0707a;
+    --status-unknown: #93a39b;
+    --status-ok-bg: #0f2018;
+    --status-caution-bg: #211c0f;
+    --status-danger-bg: #231216;
   }
   html.light {
     color-scheme: light;
@@ -94,6 +105,13 @@ summary:focus-visible,
     --cta-bg: #157f3d;
     --cta-bg-hover: #116932;
     --cta-fg: #ffffff;
+    --status-ok: #147535;
+    --status-caution: #805b00;
+    --status-danger: #b52330;
+    --status-unknown: #56655d;
+    --status-ok-bg: #e7f4eb;
+    --status-caution-bg: #fdf6df;
+    --status-danger-bg: #fceff0;
   }
 
   body {

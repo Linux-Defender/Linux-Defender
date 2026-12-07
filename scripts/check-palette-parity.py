@@ -83,13 +83,37 @@ def main() -> int:
         elif site_value != app_value:
             problems.append(label + ": " + site_value + " != " + app_value)
 
+    # The protection-state tokens describe states the app renders, so each one
+    # must equal the app value it mirrors in the same colour scheme.
+    status_tokens = {
+        "--status-ok": "--success",
+        "--status-caution": "--warning",
+        "--status-danger": "--danger",
+        "--status-unknown": "--muted",
+        "--status-ok-bg": "--ok-bg",
+        "--status-caution-bg": "--warn-bg",
+        "--status-danger-bg": "--error-bg",
+    }
+    for token, app_name in status_tokens.items():
+        site_value = site.get(token)
+        app_value = dark.get(app_name)
+        if site_value is None or app_value is None:
+            problems.append("site dark " + token + " <-> app dark " + app_name + ": missing token (" + str(site_value) + " vs " + str(app_value) + ")")
+        elif site_value != app_value:
+            problems.append("site dark " + token + " <-> app dark " + app_name + ": " + site_value + " != " + app_value)
+
     # The light-mode CTA block must exist and agree with the app light accent.
     site_text = SITE.read_text(encoding="utf-8")
     if "html.light" not in site_text:
         problems.append("website has no html.light CTA block")
     else:
         block = dict(re.findall(r"(--[a-z-]+):\s*(#[0-9a-fA-F]{6})", first_block(site_text, "html.light")))
-        for token, app_name in (("--cta-bg", "--accent"), ("--cta-bg-hover", "--accent-hover"), ("--cta-fg", "--accent-fg")):
+        light_pairs = [
+            ("--cta-bg", "--accent"),
+            ("--cta-bg-hover", "--accent-hover"),
+            ("--cta-fg", "--accent-fg"),
+        ] + [(token, app_name) for token, app_name in status_tokens.items()]
+        for token, app_name in light_pairs:
             got = block.get(token, "").lower()
             want = light.get(app_name, "")
             if got != want:
@@ -101,7 +125,7 @@ def main() -> int:
             print("  - " + problem, file=sys.stderr)
         return 1
 
-    print("Palette parity OK: app and site share accent, hover, foreground, warning")
+    print("Palette parity OK: app and site share accent, foreground, warning, danger and every protection-state token")
     return 0
 
 

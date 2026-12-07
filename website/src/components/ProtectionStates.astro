@@ -1,0 +1,56 @@
+---
+// Explains the four protection states with the exact colours the app paints,
+// so the site and the app read as one product. Values come from
+// --status-* in global.css, which mirrors desktop/src/styles.css.
+const states = [
+  {
+    label: "Protected",
+    tone: "ok",
+    text: "A scan finished in the last seven days and the definitions are under a day old. It describes what was scanned, not that every new file is watched.",
+  },
+  {
+    label: "At risk",
+    tone: "caution",
+    text: "The last scan is older than a week or the definitions have gone stale. Nothing was detected; the report is simply out of date.",
+  },
+  {
+    label: "Threat found",
+    tone: "danger",
+    text: "The last scan matched signatures. The detection names and counts stay in Logs; files can be held in Quarantine and restored from it.",
+  },
+  {
+    label: "Unknown",
+    tone: "unknown",
+    text: "The host database could not be read, or no scan has run yet. Fix Database first: a clean result means little without current definitions.",
+  },
+];
+---
+
+<section id="protection-states" class="container-tight py-10 sm:py-16">
+  <div class="max-w-2xl">
+    <h2 class="section-title">How to read protection status</h2>
+    <p class="mt-4 lede">
+      The overview answers one question first: is the last report current? These are the four
+      states it can show, in the same colours the desktop app uses.
+    </p>
+  </div>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+    {states.map((state) => (
+      <li class="card p-5" style={`border-left:3px solid var(--status-${state.tone});`}>
+        <p class="flex items-center gap-2 font-semibold">
+          <span
+            aria-hidden="true"
+            class="inline-block h-2.5 w-2.5 rounded-full"
+            style={`background: var(--status-${state.tone});`}
+          ></span>
+          {state.label}
+        </p>
+        <p class="mt-2 text-sm text-guard-sage/80">{state.text}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 text-sm text-guard-sage/70">
+    The <a href="/Linux-Defender/docs/guides/overview/">overview guide</a> explains each card, and
+    <a href="/Linux-Defender/docs/guides/statistics/">statistics</a> gives the exact thresholds.
+  </p>
+</section>
