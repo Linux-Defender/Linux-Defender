@@ -40,12 +40,16 @@ def main() -> int:
         rel = post.relative_to(DIST)
         if shares < 1:
             problems.append(str(rel) + " has no share control")
+        # The switch in Comments.astro decides which of the two surfaces a post
+        # must render, and exactly one of them per post.
         if giscus_enabled:
             widgets = text.count("<giscus-widget")
             if widgets != 1:
                 problems.append(str(rel) + " has " + str(widgets) + " giscus widgets, expected 1")
+            elif text.count("<" + expected) > 1:
+                problems.append(str(rel) + " renders the comment surface more than once")
         elif "comments-invite" not in text:
-            problems.append(str(rel) + " has no comment section")
+            problems.append(str(rel) + " has no comment section (expected " + expected + ")")
         elif "<giscus-widget" in text:
             problems.append(str(rel) + " embeds giscus while the switch is off")
 

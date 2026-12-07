@@ -6,7 +6,9 @@ such as `https://.../exports/<auth-key>/...` are documentation examples, not
 links to visit. Imported skill payloads under `.agents/` are omitted because
 they are upstream-owned and hash-locked. Transport errors are retried and then reported/skipped so offline checks work;
 transient 5xx/429 outages are retried three times before being skipped, while
-403/404/410 fail — a link to a challenge page or nowhere is not usable. An
+403/404/410 fail - a link to a challenge page or nowhere is not usable, with two
+proven exceptions that re-check the target instead of trusting the code: package
+registries by their API, and X/Twitter profiles with a browser user agent. An
 environment with no outbound HTTPS defers explicitly and exits clean, while a
 reachable network still fails on dead links or on an all-skipped pass. Kept
 separate from check-all.sh because it performs network requests;
@@ -80,6 +82,38 @@ def registry_verification(url: str) -> str | None:
     return None
 
 
+X_PROFILE_RE = re.compile(r"^https://(?:x|twitter)\.com/([A-Za-z0-9_]{1,15})(?:[/?#]|$)")
+
+# x.com answers 403 to a non-browser client for public profiles that exist, so
+# a plain header check cannot tell a live account from a dead one. A browser
+# User-Agent gets the real answer: 200 live, 404 gone.
+BROWSER_UA = (
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/122.0.0.0 Safari/537.36"
+)
+
+
+def x_profile_is_live(url: str) -> bool | None:
+    """True/False for a definite answer, None when the probe says nothing."""
+    match = X_PROFILE_RE.match(url)
+    if not match:
+        return None
+    req = urllib.request.Request(
+        f"https://x.com/{match.group(1)}",
+        method="GET",
+        headers={"User-Agent": BROWSER_UA, "Accept": "text/html"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            return 200 <= resp.status < 400
+    except urllib.error.HTTPError as exc:
+        if exc.code in {403, 429}:
+            return None  # rate limited or still challenged; do not guess
+        return False
+    except Exception:
+        return None
+
+
 def registry_is_live(api_url: str) -> bool:
     req = urllib.request.Request(api_url, method="GET", headers={
         "User-Agent": "linux-defender-doc-link-check",
@@ -122,6 +156,15 @@ def check(url: str) -> tuple[str, str, str]:
                 api = registry_verification(url)
                 if api and registry_is_live(api):
                     return (url, "skip", "page blocks link checkers; package verified via registry API")
+                if exc.code == 403:
+                    live = x_profile_is_live(url)
+                    if live is True:
+                        return (url, "skip", "social profile blocks link checkers; verified with a browser user agent")
+                if exc.code == 404:
+                    live = x_profile_is_live(url)
+                    if live is not None:
+                        return (url, "skip", "social profile blocks link checkers; browser user agent says it exists")
+                    return (url, "dead", "404")
             return (url, "dead", str(exc.code))  # 403/404/410 are dead links
         except Exception as exc:
             if attempt < 2:

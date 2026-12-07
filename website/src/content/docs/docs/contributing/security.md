@@ -39,3 +39,9 @@ used by `ksni` and notification plugins). The direct `zbus` dependency is
 already on 6.5.0. These are allowed warnings, not vulnerabilities; GitHub
 Dependabot has zero open alerts. Revisit when a patched release exists or when
 the GTK/zbus 5 stacks can be migrated with locked, tested changes.
+
+Two *vulnerable* advisories were fixed rather than allowed: RUSTSEC-2026-0649
+(unvalidated `RawValue` built from a Map) and RUSTSEC-2026-0650 (stack overflow
+on crafted input) affect `serde_json` below 1.0.157, so the lockfile moved to
+1.0.157 and `flathub/cargo-sources.json` was regenerated with the pinned
+generator, which the packaging gate verifies by checksum.

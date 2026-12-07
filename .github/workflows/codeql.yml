@@ -86,3 +86,34 @@ jobs:
 
       - name: Perform CodeQL analysis
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+
+  # Code scanning uploads only from the default branch and its schedule, so a
+  # pull request was blind to the alerts it introduced (2026-12-07: an unused
+  # local variable in a new checker reached `main` before CodeQL reported it).
+  # `analyze` refuses to upload for a non-default ref, so a pull request reviews
+  # the same queries without uploading and the scheduled run stays the record.
+  codeql-review:
+    name: CodeQL review (no upload)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          languages: actions,javascript-typescript,python,rust
+          build-mode: none
+          queries: +security-and-quality
+
+      - name: Review without uploading
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4
+        with:
+          upload: never
+          category: "/language:all/review"

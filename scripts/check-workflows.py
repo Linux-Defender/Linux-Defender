@@ -31,6 +31,10 @@ TRIGGERS = {
 CONCURRENCY_EXEMPT = {"auto-assign.yml", "dependabot-refresh.yml"}
 EXTERNAL_USE = re.compile(r"uses:\s*[A-Za-z0-9._-]+/[A-Za-z0-9._/-]+@([^\s#]+)")
 PINNED = re.compile(r"^[0-9a-f]{40}$")
+# `uses: owner/repo@<sha> # v1.2.3`. The trailing version is the tag that SHA
+# was pinned from, and `check-action-pins.py` resolves it against the upstream
+# tags so a moved tag cannot go unnoticed between weekly zizmor runs.
+VERSION_COMMENT = re.compile(r"#[ ]*(v?[0-9][^\s]*|stable|beta|nightly|main|master)\s*$", re.M)
 
 
 def main() -> int:
@@ -107,6 +111,15 @@ def main() -> int:
                 continue
             if "runs-on" in job and "timeout-minutes" not in job:
                 failures.append(f"{path.name}: job '{job_name}' has no timeout-minutes")
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not EXTERNAL_USE.search(line) or not PINNED.match(EXTERNAL_USE.search(line).group(1)):
+                continue
+            # Every pinned action names the tag it was resolved from; without it
+            # a moved upstream tag is invisible to reviewers and to the auditor.
+            if not VERSION_COMMENT.search(line.split("uses:", 1)[1]):
+                failures.append(
+                    f"{path.name}: pinned action has no version comment: {line.strip()}"
+                )
         for ref in EXTERNAL_USE.findall(path.read_text(encoding="utf-8")):
             if not PINNED.match(ref):
                 failures.append(

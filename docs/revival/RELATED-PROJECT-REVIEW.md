@@ -161,7 +161,7 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | `linx-systems/clamui` | 57 | 7 (dated snapshot) | `d14019b` era head (see dated refresh sections) |
 | `linx-systems/clamui` (reviewed 2026-11-30) | 26 open (issues+PRs) | 2 open PRs (#408, #409) | `9792a045a9b365280937b22ee24a74d212945a42` (pinned in `parity-lock.json`) |
 | `linx-systems/clamui` (v0.6.2 review 2026-12-05) | 21 open issues | 0 open PRs (164 closed issues, 290 closed PRs) | `ffb1444dc51535361ed82a93006824d291f0b7e3` (v0.6.2 tag `7cdcfb8e`, pinned in `parity-lock.json`) |
-| `linx-systems/clamui` (0.7.4 review 2026-12-06) | 20 open issues | 2 open PRs (#493, #489) (61 issues closed since v0.6.1) | `a513852dfcaec4063c188c034a9c8dc5e86a2bcb` (pinned in `parity-lock.json`; #493 reviewed at `3a7571a`) |
+| `linx-systems/clamui` (0.7.5 review 2026-12-07) | 20 open issues | 0 open PRs of the reviewed set (#493, #489, #495, #497, #498 merged) | `28f06358d9211d6fe6f89da1c096b874ec179be5` (pinned in `parity-lock.json`). Re-reviewed 19 commits: the two behavioural fixes, #493 proxy handling and #495 `secret-service` 5 inside Flatpak, were already carried by our own tree (no port needed); `serde_json` 1.0.154 shared the two advisories fixed in #514, now on 1.0.157 |
 | `vmkspv/lenspect` | 0 | 0 | `a5507a6c8ec1bdf1f2222e7397d053ff365b3d70` |
 | `dave-theunsub/clamtk` | 23 | 4 (#168, #169, #170, #141) | `694833d27c800e7c3ac4ff6dd44f0b2e65025260` |
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |

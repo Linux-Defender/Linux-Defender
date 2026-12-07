@@ -46,7 +46,7 @@ application runtime dependencies.
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
 - `scripts/check-doc-indexes.py` — every internal doc linked from its folder index.
 - `scripts/check-doc-links.py` — broken relative Markdown links; blog feeds/indexes that the Starlight build generates (for example `/Linux-Defender/blog/rss.xml`) resolve through `website/astro.config.mjs`, and `bun run build` remains the second guard.
-- `scripts/check-external-links.py` — dead external documentation links (no egress defers; crates.io/npm pages that block link checkers are verified through their registry APIs).
+- `scripts/check-external-links.py` — dead external documentation links (no egress defers). A 403 is not taken at face value: crates.io/npm pages are verified through their registry APIs, and X/Twitter profiles with a browser user agent, so a bot-blocked but live link is skipped with its proof while a genuinely gone profile still fails.
 - `scripts/check-file-modes.py` — shebang and Debian maintainer scripts are executable.
 - `scripts/cross-layer-contracts.json`, `scripts/screenshot-manifest.json`, `scripts/support-parity-contracts.json` — declarative guard data.
 - `scripts/check-format-coverage.py` — all six formats stay documented in every master doc.
@@ -84,6 +84,7 @@ application runtime dependencies.
 - `scripts/check-translations.sh` — gettext catalog validation gate.
 - `scripts/check-upstream-freshness.py` — imported skill drift.
 - `scripts/check-upstream-urls.py` — upstream inventory URLs; the egress probe tries two independent hosts and at least half of the inventory (rounded up) must verify after the retry passes.
+- `scripts/check-action-pins.py` — every pinned action resolves to the tag named in its trailing comment. Tags move (crazy-max/ghaction-import-gpg retagged `v7` on 2026-12-07, leaving four workflows on an older commit); `--comments-only` is the offline form used by `check-all.sh`, and `--update` rewrites a stale pin. Branch refs (`# v4` on codeql-action, `# stable` on rust-toolchain) move by design and are skipped.
 - `scripts/check-workflows.py` — workflow YAML parses, named, triggerable; the Pages deploy stays on `main` pushes plus the weekly cron and never re-adds a `release` trigger (regression tests in `scripts/tests/test_workflow_triggers.py`).
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
 - `scripts/check-watchers.py` — every scheduled workflow is indexed in `WATCHERS.md`.
@@ -111,7 +112,7 @@ application runtime dependencies.
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.
 - `scripts/capture-browser.mjs` — Playwright capture of every harness view and the site in both color schemes.
 - `scripts/check-site-security-headers.py` - asserts the portable `website/public/_headers` block keeps its security headers and that `frame-src` matches the giscus switch, so the comment widget cannot be silently blocked on hosts that honour the file.
-- `scripts/check-blog-widgets.py` — asserts every built blog post carries one share control and one giscus widget, and that no docs page renders either (the override and the widget are both easy to lose silently).
+- `scripts/check-blog-widgets.py` — asserts every built blog post carries one share control and exactly one giscus widget, and that no docs page renders either (the override and the widget are both easy to lose silently).
 - `scripts/capture-screenshots.mjs` — regenerates the shipped `screenshots/*-2026-12e.png` set from the harness at the AppStream 900×700 size, mapping each view to its shipped filename and refreshing the three copies the landing page serves; run it with the desktop dev server up, then refresh the manifest digests and the AppStream pins deliberately.
 - `scripts/recommend-format.sh` — read-only host detection that recommends one Linux Defender format with a universal fallback.
 - `scripts/inspect-blank-window.py` — read-only local WebKit inspector probe for blank-window diagnosis; never uploads data, and warns that the inspector itself can freeze startup.

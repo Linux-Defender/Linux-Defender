@@ -53,6 +53,15 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `ai/skills/linux-defender-website/SKILL.md`, which records the install-first
   hero, palette parity, base path, pinned screenshots, blog widgets, giscus and
   the CSP rule with the command that proves each one.
+- **Scheduled CI is honest again (2026-12-07).** Three scheduled runs were red
+  for real reasons, all now fixed: the weekly Workflow Audit found a moved tag
+  (`ghaction-import-gpg` `v7` retagged under four workflows), Doc Links failed on
+  an X profile that only blocks bots, and Upstream Freshness caught ClamUI's
+  `serde_json` bump that also fixes two *vulnerable* advisories we shared
+  (RUSTSEC-2026-0649/-0650, patched in 1.0.157). New guards: `check-action-pins.py`
+  resolves every pin against its upstream tag (`--comments-only` in the fast gate),
+  the link checker re-probes X with a browser user agent, and a pull request now
+  reviews CodeQL findings without uploading, so an alert cannot arrive unnoticed.
 - **Open, needs a human:** submit Flathub, Snap and AUR. The recipes, manifests,
   CI builds and checksums exist; publishing each is a store submission or an AUR
   push that needs an account only the owner holds. DeepWiki's own summary of this
