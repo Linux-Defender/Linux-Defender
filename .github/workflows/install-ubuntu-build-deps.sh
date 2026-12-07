@@ -9,8 +9,9 @@ fi
 
 arch="$(dpkg --print-architecture)"
 case "$arch" in
-  amd64) archive=ubuntu ;;
-  arm64) archive=ubuntu-ports ;;
+  amd64) archive=ubuntu; archive_host=archive.ubuntu.com ;;
+  # ubuntu-ports is its own host, not a path under the amd64 archive.
+  arm64) archive=ubuntu-ports; archive_host=ports.ubuntu.com ;;
   *) echo "Unsupported Ubuntu architecture." >&2; exit 1 ;;
 esac
 
@@ -20,7 +21,7 @@ trap 'rm -rf "$apt_dir"' EXIT
 chmod 755 "$apt_dir"
 mkdir -p "$apt_dir/lists/partial" "$apt_dir/cache/archives/partial"
 for pocket in jammy jammy-updates jammy-security jammy-backports; do
-  echo "deb [arch=$arch signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/$archive/ $pocket main restricted universe multiverse" >> "$apt_dir/sources.list"
+  echo "deb [arch=$arch signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://$archive_host/$archive/ $pocket main restricted universe multiverse" >> "$apt_dir/sources.list"
 done
 
 apt_options=(
