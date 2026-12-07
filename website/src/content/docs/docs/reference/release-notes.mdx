@@ -4,5 +4,8 @@ description: Published from the canonical release notes input.
 ---
 
 import ReleaseNotes from '../../../../../../RELEASE_NOTES.md';
+import Versioned from '../../../../components/Versioned.astro';
+
+<Versioned><p>This page documents release <strong>@VERSION@</strong>. Older versions stay listed below, newest first.</p></Versioned>
 
 <div class="canonical-doc"><ReleaseNotes /></div>

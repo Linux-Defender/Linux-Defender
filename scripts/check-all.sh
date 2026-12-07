@@ -162,7 +162,8 @@ python3 scripts/check-button-display.py || fail "button display utilities"
 python3 scripts/check-palette-parity.py || fail "app/site palette parity"
 python3 scripts/check-release-copy.py || fail "release copy"
 python3 scripts/check-semantic-colors.py || fail "caution states must not use error colours"
-python3 scripts/check-rss-feed.py || fail "RSS feed"
+python3 scripts/check-rss-feed.py
+python3 scripts/check-blog-widgets.py || fail "RSS feed"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 
@@ -209,6 +210,9 @@ PY
 python3 - <<'PY' || fail "unused website component"
 from pathlib import Path
 sources = [p.read_text() for p in Path("website/src").rglob("*.astro")]
+# MDX docs may import a component directly (Versioned does), which is a real
+# consumer even though no .astro file mentions it.
+sources += [p.read_text() for p in Path("website/src").rglob("*.mdx")]
 # Component overrides can be wired from Astro's config (e.g. Starlight's
 # SocialIcons), not only imported by another .astro file.
 config = Path("website/astro.config.mjs")

@@ -158,6 +158,7 @@ export default defineConfig({
       ],
       components: {
         SocialIcons: "./src/components/StarlightSocialIcons.astro",
+        MarkdownContent: "./src/components/StarlightMarkdownContent.astro",
       },
       sidebar: [
         {

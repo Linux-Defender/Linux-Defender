@@ -1,0 +1,15 @@
+---
+// Starlight MarkdownContent override: blog posts get a share control above the
+// body and giscus comments below it, everything else renders untouched. The
+// blog route filter is upstream ClamUI's: skip the index, tag pages and author
+// pages so only a real post carries the widget.
+import BlogMarkdownContent from "starlight-blog/overrides/MarkdownContent.astro";
+import Comments from "./Comments.astro";
+import ShareButton from "./ShareButton.astro";
+
+const { id } = Astro.locals.starlightRoute;
+const isBlogPost = /^blog\/(?!(\d+\/?|tags\/.+|authors\/.+)$).+$/.test(id);
+---
+
+<BlogMarkdownContent>{isBlogPost && <ShareButton />}<slot /></BlogMarkdownContent>
+{isBlogPost && <Comments />}

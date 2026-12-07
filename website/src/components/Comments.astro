@@ -1,0 +1,75 @@
+---
+// Comments for blog posts, backed by GitHub Discussions in this repository.
+// Ported from upstream ClamUI. Two states, one switch:
+//
+//   GISCUS_ENABLED = true   the bundled giscus widget, once the giscus GitHub
+//                           App is installed on Linux-Defender/Linux-Defender
+//                           (https://github.com/apps/giscus). Without that app
+//                           the widget renders "giscus is not installed on this
+//                           repository", so it must not be embedded blindly.
+//   GISCUS_ENABLED = false  a plain invitation to the Discussions tab, which
+//                           works today and does not pretend to be a comment box.
+//
+// Verified 2026-12-06: GET https://giscus.app/api/discussions?repo=... returned
+// {"error":"giscus is not installed on this repository"}, hence the default.
+const GISCUS_ENABLED = false;
+
+const REPO = "Linux-Defender/Linux-Defender";
+const REPO_ID = "R_kgDOVqPT6w";
+const CATEGORY = "Announcements";
+const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
+---
+
+<section class="comments" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">Comments</h2>
+  {GISCUS_ENABLED ? (
+    <>
+      <p class="comments-note">
+        Comments use <a href="https://giscus.app" rel="noopener">giscus</a> and a GitHub account. They are stored as
+        GitHub Discussions in <a href={`https://github.com/${REPO}/discussions`} rel="noopener">{REPO}</a>.
+      </p>
+      <giscus-widget
+        repo={REPO}
+        repoid={REPO_ID}
+        category={CATEGORY}
+        categoryid={CATEGORY_ID}
+        mapping="pathname"
+        strict="1"
+        reactionsenabled="1"
+        emitmetadata="0"
+        inputposition="top"
+        theme="preferred_color_scheme"
+        lang="en"
+        loading="lazy"></giscus-widget>
+    </>
+  ) : (
+    <p class="comments-invite">
+      Comments are open in <a href={`https://github.com/${REPO}/discussions`} rel="noopener">GitHub Discussions</a>.
+      Start a thread there and it will be linked from here.
+    </p>
+  )}
+</section>
+
+{GISCUS_ENABLED && (
+  <script>
+    import "giscus";
+  </script>
+)}
+
+<style>
+  .comments {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--color-hairline, rgba(255, 255, 255, 0.12));
+  }
+  .comments h2 {
+    font-size: var(--sl-text-lg);
+    margin-block: 0 0.5rem;
+  }
+  .comments-note,
+  .comments-invite {
+    color: var(--color-guard-sage);
+    font-size: var(--sl-text-sm);
+    margin-block-end: 1rem;
+  }
+</style>

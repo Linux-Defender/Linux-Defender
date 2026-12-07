@@ -1,0 +1,18 @@
+---
+// Marks prose that names the current release. Write @VERSION@ where the number
+// goes and it is replaced at build time from DOCUMENTED_VERSION, which
+// scripts/check-website-version.py keeps equal to the workspace manifest. Ported
+// from upstream ClamUI, but build-time only: this site never ships a version
+// that disagrees with the release it documents.
+import { DOCUMENTED_VERSION } from "../content/latest-release";
+
+interface Props {
+  inline?: boolean;
+}
+
+const { inline = false } = Astro.props;
+const html = (await Astro.slots.render("default")).replaceAll("@VERSION@", DOCUMENTED_VERSION);
+const Tag = inline ? "span" : "div";
+---
+
+<Tag data-linux-defender-version={DOCUMENTED_VERSION} set:html={html} />
