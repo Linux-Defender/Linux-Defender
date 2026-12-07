@@ -94,6 +94,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ inputs.commit }}
         run: |
           set -euo pipefail
           git config user.name "Linux Defender Release Signing"
@@ -101,6 +102,13 @@ jobs:
           git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
           git tag -s "v$VERSION" -m "Linux Defender $VERSION"
           git tag -v "v$VERSION"
+          # Every fact the validation step established is re-proved here, so a
+          # rerun cannot sign a tag for a commit that moved after validation.
+          test "$(git rev-parse HEAD)" = "$COMMIT"
+          test "$(git rev-parse origin/main)" = "$COMMIT"
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
+          # The remote must not hold this tag either before it is created.
+          test -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")"
           # Both original pushes are kept, as separate statements so neither
           # can absorb the other's URL. `origin` is the remote everyone else
           # fetches; the explicit token URL still works when the checkout has no
@@ -110,5 +118,16 @@ jobs:
           git push origin "refs/tags/v$VERSION" || echo "origin push failed; the token push below is authoritative" >&2
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
           # Prove the remote holds exactly the signed object this run created.
-          remote="$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)"
-          test "$remote" = "$(git rev-parse "refs/tags/v$VERSION")"
+          fetched="$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)"
+          test "$fetched" = "$(git rev-parse "refs/tags/v$VERSION")"
+          test "$fetched" = "$COMMIT"
+          # Prove the fetched object carries a good signature from the release key.
+          # --no-tags keeps this clone from pulling every other tag, and the
+          # explicit refspec still brings the tag object itself, so the
+          # verification below can only be about the tag this run created.
+          # (`git fetch --no-tags origin refs/tags/vX` writes no tag at all.)
+          checkout="$(mktemp -d "$RUNNER_TEMP/verified-tag.XXXXXXXX")"
+          git clone --quiet --no-checkout --no-tags --filter=blob:none origin "$checkout"
+          git -C "$checkout" fetch --quiet origin "refs/tags/v$VERSION:refs/tags/v$VERSION"
+          test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION")" = "$COMMIT"
+          git -C "$checkout" tag -v "v$VERSION"
