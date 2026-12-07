@@ -42,8 +42,8 @@ answer sheet with an Open table; run the checks before trusting any number here.
   about this repository against an independent summary.
 - **Guards added this pass** (each proven by reintroducing the defect):
   `check-release-copy.py`, `check-semantic-colors.py`, `check-rss-feed.py`,
-  `check-blog-widgets.py`, and the light-token comparisons inside
-  `check-palette-parity.py`.
+  `check-blog-widgets.py`, `check-site-security-headers.py`, and the
+  light-token comparisons inside `check-palette-parity.py`.
 - **giscus and DeepWiki are done and recorded:** the app is installed and the
   widget is live; the repository is indexed at
   <https://deepwiki.com/Linux-Defender/Linux-Defender> and
