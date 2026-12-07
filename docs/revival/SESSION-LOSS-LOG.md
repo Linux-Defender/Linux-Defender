@@ -19,8 +19,15 @@ owner actions that were promised but never written down. Nothing here replaces a
 ## Owner actions that cannot be done from this repository
 
 These need an account, a token, or a review that belongs to the maintainer. The repository side
-is finished: every recipe, manifest, checksum file and CI workflow that builds these formats
-exists and runs green on `main`.
+is finished: the Flathub manifest, its generated sources, and the CI that builds it exist and run
+green on `main`.
+
+Maintainer decision: Flathub is the only store submission that is pursued. The Snap Store
+and the AUR are deliberately not submitted, so their recipes stay in the repository as
+buildable artifacts and nothing here asks for an account or a token.
+
+Status: the new-app form has not been submitted yet, so the app page
+https://flathub.org/apps/io.github.linuxdefender.linuxdefender answers 404.
 
 ### Flathub
 
@@ -35,27 +42,6 @@ inline). To publish it:
    `new-pr`.
 4. Flathub builds the manifest in its own CI. A reviewer checks the sandbox and the licence,
    which are already documented in the file's comments.
-
-### Snap Store
-
-`snap/snapcraft.yaml` builds in CI but the name is not registered yet
-(`api.snapcraft.io` answers 404 for it). From a machine signed into the store account:
-
-1. `snapcraft login`
-2. `snapcraft register linux-defender`
-3. Attach the built file: `snapcraft upload --release=edge snap/local/linux-defender_*.snap`
-   (the CI artifact is the source of that file), then release to stable once a scan passes.
-
-### AUR
-
-There is no AUR package yet. Create an account at https://aur.archlinux.org, add your SSH key,
-then:
-
-1. `git clone ssh://aur@aur.archlinux.org/linux-defender-bin.git` for a binary package, or
-   `linux-defender-git.git` for one that builds from source.
-2. Copy the recipe from `aur/` in this repository, refresh `pkgver` and the checksum against
-   the signed release, run `makepkg --printsrcinfo > .SRCINFO`.
-3. Commit and push. The AUR validates the PKGBUILD on push.
 
 ## Fork draft action failure (known, not blocking)
 

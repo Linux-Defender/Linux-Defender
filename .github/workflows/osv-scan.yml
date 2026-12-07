@@ -1,0 +1,79 @@
+name: OSV Scan
+
+# Scans every lockfile in the tree (Cargo.lock, fuzz/Cargo.lock, the bun.lock
+# files) with Google's OSV-Scanner, which covers RustSec and GHSA advisories
+# and the GitHub Advisory Database for npm. cargo audit only sees Cargo.lock,
+# and OSV-Scanner is the same engine the GitHub security page runs.
+#
+# Pinned advisory ignores live in osv-scanner.toml and are kept aligned with
+# deny.toml by scripts/check-advisory-policy.py.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "15 6 * * 1"
+  workflow_dispatch:
+
+# A newer push to the same PR cancels stale checks. Pushes to main, manual
+# runs, schedules, and reusable calls keep unique runs and are never cancelled.
+concurrency:
+  group: osv-scan-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install OSV-Scanner
+        env:
+          OSV_VERSION: "2.7.1"
+          OSV_SHA256: "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8"
+        run: |
+          set -euo pipefail
+          install_dir="$(mktemp -d "$RUNNER_TEMP/osv-scanner.XXXXXXXX")"
+          binary="$install_dir/osv-scanner"
+          curl -fsSL -o "$binary" \
+            "https://github.com/google/osv-scanner/releases/download/v${OSV_VERSION}/osv-scanner_linux_amd64"
+          echo "$OSV_SHA256  $binary" | sha256sum -c -
+          chmod +x "$binary"
+          echo "$install_dir" >> "$GITHUB_PATH"
+
+      # The explicit lockfile list plus --config is the invocation verified
+      # locally: a recursive source scan feeds osv-scanner.toml to every
+      # lockfile and treats the version-level overrides as unused, while these
+      # flags filter every listed lockfile with the reviewed policy.
+      # Exit code 1 means advisories were found; anything else is a scanner
+      # or network failure and must not read as a clean scan.
+      - name: Scan every lockfile
+        run: |
+          set +e
+          osv-scanner \
+            -L Cargo.lock \
+            -L fuzz/Cargo.lock \
+            -L desktop/bun.lock \
+            -L website/bun.lock \
+            -L ai/mcp/linux-defender-assist/bun.lock \
+            --config=osv-scanner.toml --format table
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "OSV scan OK: no advisory outside the reviewed policy"
+            exit 0
+          fi
+          if [ "$status" -eq 1 ]; then
+            echo "OSV scan found advisories outside the reviewed policy" >&2
+            exit 1
+          fi
+          echo "OSV scan failed to run (exit $status)" >&2
+          exit "$status"

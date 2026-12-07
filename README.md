@@ -24,6 +24,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Upstream Freshness](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml)
 [![Consistency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml)
 [![Dependency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml)
+[![OSV Scan](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/osv-scan.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/osv-scan.yml)
 [![Validate Website](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/website.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/website.yml)
 [![Desktop Accessibility](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml)
 [![Deploy website](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml)

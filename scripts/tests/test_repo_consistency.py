@@ -40,14 +40,21 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_wrong_scheduled_count_fails_closed(self) -> None:
         target = ROOT / "AGENTS.md"
         original = target.read_text(encoding="utf-8")
+        live = sum(
+            1 for p in (ROOT / ".github/workflows").glob("*.yml")
+            if "schedule:" in p.read_text(encoding="utf-8", errors="replace")
+        )
+        wrong = live - 1
         try:
-            target.write_text(original.replace("11 scheduled workflows", "10 scheduled workflows"), encoding="utf-8")
+            target.write_text(
+                original.replace(f"{live} scheduled workflows", f"{wrong} scheduled workflows"),
+                encoding="utf-8",
+            )
             result = self.run_checker()
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("AGENTS.md claims 10 scheduled workflows", result.stderr)
+            self.assertIn(f"AGENTS.md claims {wrong} scheduled workflows", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
-
 
 if __name__ == "__main__":
     unittest.main()

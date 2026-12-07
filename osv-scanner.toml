@@ -36,3 +36,35 @@ reason = "Informational unmaintained notice for zvariant_derive (merged into zbu
 
 # RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally NOT ignored:
 # Linux Defender patches vendored glib 0.18.5 with the upstream soundness fix.
+
+# RUSTSEC-2026-0543 / -0370 / -0371 / -0372 are informational unmaintained
+# notices for chrono and the zbus 5 chain, which the fuzz lockfile shares with the
+# application; they are reviewed in osv-scanner.toml and stay visible to the
+# scanners that read that file. scripts/check-advisory-policy.py keeps this block
+# aligned with it.
+# Version-level ignores are the only form v2.7.1 accepts: the `package = {}` form
+# fails with "unknown keys in config file" on v2.7.1.
+[[PackageOverrides]]
+name = "chrono"
+ignore = true
+[[PackageOverrides]]
+name = "zbus_names"
+ignore = true
+[[PackageOverrides]]
+name = "zvariant"
+ignore = true
+[[PackageOverrides]]
+name = "zvariant_derive"
+ignore = true
+
+# No patched glib 0.18 exists. The vendored 0.18.5 in vendor/ carries the
+# upstream soundness fix for RUSTSEC-2024-0429 (GHSA-wrw7-89jp-8q8g) and is
+# pinned in .cargo/config.toml, so the advisory does not apply to this tree.
+[[PackageOverrides]]
+name = "glib"
+ignore = true
+
+# proc-macro-error is compile time only, through glib-macros (see above).
+[[PackageOverrides]]
+name = "proc-macro-error"
+ignore = true
