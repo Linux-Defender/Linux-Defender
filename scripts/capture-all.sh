@@ -50,6 +50,9 @@ else
     echo "SKIP: start 'bun run --cwd desktop tauri dev' to capture the native window"
 fi
 
+# The shipped screenshot set has its own entry point: capture-screenshots.mjs
+# writes the exact 900x700 files AppStream pins, while this script produces a
+# review directory. Run it separately when refreshing the published images.
 echo "== React views + website =="
 HARNESS_URL="${HARNESS_URL:-http://127.0.0.1:1420/visual-harness.html}"
 SITE_URL="${SITE_URL:-http://127.0.0.1:4321/Linux-Defender/}"
