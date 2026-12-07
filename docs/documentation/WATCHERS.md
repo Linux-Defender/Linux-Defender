@@ -23,5 +23,13 @@ Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-
 workflow also declares `workflow_dispatch` so it can be triggered manually for
 verification, and every workflow is listed in the README badges index.
 
+## Not automatable: third-party indexes
+
+[DeepWiki](https://deepwiki.com/Linux-Defender/Linux-Defender) re-indexes this
+repository on its own schedule and exposes no freshness signal, so no workflow can
+watch it. Re-check it after a release or a large refactor: follow
+[DEEPWIKI.md](./DEEPWIKI.md), which keeps it advisory and names the commands that
+settle a claim against the tree.
+
 A moved upstream head creates a review issue; nothing is auto-merged. The
 host ClamAV engine and database are never bundled by any package format.
