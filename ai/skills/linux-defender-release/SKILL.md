@@ -55,26 +55,39 @@ Confirm CI is green for that exact commit before tagging:
 gh run list --branch main --limit 5 --json headSha,conclusion,workflowName
 ```
 
-## 2. Create the annotated tag (never pushed by the script)
+## 2. Check readiness, then let the signer create the tag
 
 ```bash
-python3 scripts/release-readiness.py --create-tag X.Y.Z
+python3 scripts/release-readiness.py            # must print READY: no tag created.
 ```
 
-## 3. Push the tag, which signs it and builds the draft
-
-Pushing the tag triggers `sign-release-tag.yml` (imports the release key,
-detaches a signature over `RELEASE_NOTES.md`, verifies it, pushes the signed
-tag) and `release.yml` (builds, verifies, uploads assets, opens a draft).
+The signer creates and pushes the signed tag itself. It refuses to run when
+`refs/tags/vX.Y.Z` already exists, so never create or push the tag yourself.
+Doing that once started a Release build against an unsigned tag and forced a
+delete-and-redo; the release notes still named the wrong commit for a while.
 
 ```bash
-git push origin vX.Y.Z
+gh workflow run sign-release-tag.yml \
+  -f version=X.Y.Z -f commit=$(git rev-parse HEAD)
 gh run watch --workflow sign-release-tag.yml --exit-status   # must succeed
+git fetch --tags --force && git tag -v vX.Y.Z                # must print Good signature
+```
+
+## 3. Build and publish the draft on the signed tag
+
+`release.yml` runs on a tag push; when the signer already pushed the tag, start
+it explicitly against the signed ref (the workflow is idempotent and refuses a
+ref that does not match the tag):
+
+```bash
+gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
 gh run watch --workflow release.yml --exit-status            # must succeed
 ```
 
-If the signer fails, stop. Re-run the workflow; do not hand-push an unsigned
-tag and do not delete the tag to retry.
+If the signer fails, stop. Re-run the signer; do not hand-push an unsigned tag.
+If a tag was pushed unsigned by mistake and no release was published, delete it
+(`gh api -X DELETE repos/OWNER/REPO/git/refs/tags/vX.Y.Z`) and start again from
+the signer, after cancelling the runs the unsigned tag started.
 
 ## 4. Review the draft before it exists publicly
 

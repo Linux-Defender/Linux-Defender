@@ -20,7 +20,14 @@ ROOT = Path(__file__).resolve().parent.parent
 # Shipped, human-facing copy only. Upstream skill references and vendored
 # tool output are not our claims about this product.
 SEARCH = [ROOT / "website/src", ROOT / "docs", ROOT / "README.md"]
-SKIP_PARTS = ("node_modules", "/dist/", "/.lighthouseci/", "/.astro/")
+SKIP_PARTS = (
+    "node_modules",
+    "/dist/",
+    "/.lighthouseci/",
+    "/.astro/",
+    # The revival ledger must be free to quote a sentence it recorded as wrong.
+    "/docs/revival/",
+)
 
 PATTERNS = [
     r"linux defender is (still |currently )?(in|under) development",
