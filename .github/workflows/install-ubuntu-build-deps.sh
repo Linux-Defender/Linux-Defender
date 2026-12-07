@@ -20,7 +20,7 @@ trap 'rm -rf "$apt_dir"' EXIT
 chmod 755 "$apt_dir"
 mkdir -p "$apt_dir/lists/partial" "$apt_dir/cache/archives/partial"
 for pocket in jammy jammy-updates jammy-security jammy-backports; do
-  echo "deb [arch=$arch signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://ftp.tu-chemnitz.de/pub/linux/$archive/ $pocket main restricted universe multiverse" >> "$apt_dir/sources.list"
+  echo "deb [arch=$arch signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] http://archive.ubuntu.com/$archive/ $pocket main restricted universe multiverse" >> "$apt_dir/sources.list"
 done
 
 apt_options=(
