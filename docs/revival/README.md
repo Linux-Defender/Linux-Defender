@@ -21,6 +21,7 @@ for any upstream project.
 | Rebrand and consolidation | [REBRAND-AUDIT.md](REBRAND-AUDIT.md), [SOURCE-CONSOLIDATION.md](SOURCE-CONSOLIDATION.md). |
 | Local validation | [CACHYOS-TEST-SETUP.md](CACHYOS-TEST-SETUP.md). |
 | Final report | [FINAL-REPORT.md](FINAL-REPORT.md) — release-readiness summary, verification commands and human-only boundaries. |
+| Session losses and store submissions | [SESSION-LOSS-LOG.md](SESSION-LOSS-LOG.md) - what a lost turn looked like, what holds each one now, and the Flathub, Snap Store and AUR steps that need an owner account. |
 | Conversation record | [CHAT-AND-PROJECT-AUDIT.md](CHAT-AND-PROJECT-AUDIT.md) — consolidated requirement ledger for the whole revival conversation. |
 
 ClamUI-fork-specific porting status lives in
