@@ -20,16 +20,20 @@ concurrency:
   group: codeql-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Least privilege: only the job that uploads results may write to code
+# scanning, so a pull request (review, no upload) can never reach that scope.
 permissions:
-  security-events: write
   contents: read
-  actions: read
 
 jobs:
   analyze:
     name: Analyze Rust and TypeScript
     runs-on: ubuntu-22.04
     timeout-minutes: 30
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
     steps:
       - name: Verify dispatched commit
         if: inputs.expected_sha != ''
