@@ -17,10 +17,6 @@
 // installed on this repository", which is what kept the switch off.
 const GISCUS_ENABLED = true;
 
-// Follow the site toggle rather than the OS: the header switch is what the
-// reader actually pressed, and the widget should not disagree with the page.
-const isLight = Astro.locals.starlightRoute?.theme === "light";
-
 const REPO = "Linux-Defender/Linux-Defender";
 const REPO_ID = "R_kgDOVqPT6w";
 const CATEGORY = "Announcements";
@@ -45,7 +41,7 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
         reactionsenabled="1"
         emitmetadata="0"
         inputposition="top"
-        theme={isLight ? "light" : "dark"}
+        theme="light"
         lang="en"
         loading="lazy"></giscus-widget>
     </>
@@ -60,6 +56,42 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
 {GISCUS_ENABLED && (
   <script>
     import "giscus";
+
+    // A static build cannot know a reader's theme, and Starlight stores it in
+    // <html data-theme> client-side. Track that attribute so the widget and the
+    // page never disagree, whether the reader picked a theme or the OS moved.
+    const currentTheme = () =>
+      document.documentElement.dataset.theme === "light" ||
+      document.documentElement.classList.contains("light")
+        ? "light"
+        : "dark";
+
+    const syncComments = () => {
+      const theme = currentTheme();
+      const widget = document.querySelector("giscus-widget");
+      if (!widget) return;
+      widget.setAttribute("theme", theme);
+      // The widget puts its iframe inside a shadow root, so a document-level
+      // query never finds it; include it explicitly.
+      const frames = Array.from(
+        document.querySelectorAll('iframe[src^="https://giscus.app"]'),
+      );
+      const inner = (widget as HTMLElement).shadowRoot?.querySelector("iframe");
+      if (inner) frames.push(inner);
+      frames.forEach((frame) => {
+        (frame as HTMLIFrameElement).contentWindow?.postMessage(
+          { giscus: { setConfig: { theme } } },
+          "https://giscus.app",
+        );
+      });
+    };
+
+    syncComments();
+    document.addEventListener("astro:page-load", syncComments);
+    new MutationObserver(syncComments).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme", "class"],
+    });
   </script>
 )}
 

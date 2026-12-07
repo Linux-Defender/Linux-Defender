@@ -53,6 +53,22 @@
         localStorage.setItem("starlight-theme", isLight ? "light" : "dark");
         document.documentElement.dataset.theme = isLight ? "light" : "dark";
         btn.setAttribute("aria-pressed", isLight ? "true" : "false");
+        // The comment widget is a third-party iframe that picks its theme once,
+        // at mount. giscus documents a postMessage config update, so send it that
+        // instead of reloading the iframe (which would lose a half-written reply).
+        const theme = isLight ? "light" : "dark";
+        const widget = document.querySelector("giscus-widget");
+        const frames = Array.from(
+          document.querySelectorAll('iframe[src^="https://giscus.app"]'),
+        );
+        const inner = widget && (widget as HTMLElement).shadowRoot?.querySelector("iframe");
+        if (inner) frames.push(inner);
+        frames.forEach((frame) => {
+          (frame as HTMLIFrameElement).contentWindow?.postMessage(
+            { giscus: { setConfig: { theme } } },
+            "https://giscus.app",
+          );
+        });
       } catch (_) {}
     });
   };
