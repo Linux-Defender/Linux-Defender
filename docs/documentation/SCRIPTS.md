@@ -14,6 +14,7 @@ application runtime dependencies.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
 - `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the tool symlinks (`.claude/*`, `.deepseek/*`, `.mcp.json`) from the `ai/` hub (`--check` fails closed on drift).
+- `scripts/link-user-agent-skills.sh` — link the shared skills into the user roots an assistant scans outside a repository (`~/.agents/skills`, `$DSH_HOME/skills`); `--check` verifies them.
 - `scripts/axe-support.mjs` — shared axe-core static server and exemption helpers for the website and desktop accessibility checks.
 - `website/scripts/axe.mjs` — axe-core WCAG 2.2 A/AA run over the built Starlight site in light and dark themes.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.

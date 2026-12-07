@@ -72,5 +72,35 @@ class TerminalBoxTests(unittest.TestCase):
         self.assertIn("overflow-wrap: anywhere", css)
 
 
+
+
+class SkillFrontmatterTests(unittest.TestCase):
+    def load(self):
+        return load("check_ai_wiring", ROOT / "scripts/check-ai-enforcement-wiring.py")
+
+    def test_every_skill_parses_today(self) -> None:
+        wiring = self.load()
+        self.assertEqual(wiring.check_skill_frontmatter(ROOT / "ai/skills"), [])
+
+    def test_an_unquoted_colon_fails_closed(self) -> None:
+        wiring = self.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "demo"
+            skill.mkdir()
+            path = skill / "SKILL.md"
+            path.write_text("---\nname: demo\ndescription: ship it: now\n---\nbody\n", encoding="utf-8")
+            problems = wiring.check_skill_frontmatter(Path(tmp))
+            self.assertTrue(any("invalid YAML" in p for p in problems), problems)
+            path.write_text("---\nname: demo\ndescription: 'ship it: now'\n---\nbody\n", encoding="utf-8")
+            self.assertEqual(wiring.check_skill_frontmatter(Path(tmp)), [])
+
+    def test_a_name_mismatch_fails_closed(self) -> None:
+        wiring = self.load()
+        with tempfile.TemporaryDirectory() as tmp:
+            skill = Path(tmp) / "demo"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text("---\nname: other\ndescription: x\n---\n", encoding="utf-8")
+            self.assertTrue(wiring.check_skill_frontmatter(Path(tmp)))
+
 if __name__ == "__main__":
     unittest.main()

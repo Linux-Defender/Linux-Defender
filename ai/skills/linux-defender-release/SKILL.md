@@ -1,6 +1,6 @@
 ---
 name: linux-defender-release
-description: Publish a Linux Defender release end to end, safely and repeatably: preflight, tag, sign, draft, publish, verify assets, then re-pin the AUR recipes. Use when asked to "release", "publish", "cut a version", "ship the patch", or when a release draft, tag, or AUR pin looks stale.
+description: 'Publish a Linux Defender release end to end, safely and repeatably: preflight, tag, sign, draft, publish, verify assets, then re-pin the AUR recipes. Use when asked to "release", "publish", "cut a version", "ship the patch", or when a release draft, tag, or AUR pin looks stale.'
 ---
 
 # Linux Defender release

@@ -10,6 +10,7 @@ check-all.sh on every commit.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -23,6 +24,47 @@ PLUGIN_ROOT = ROOT / "ai/plugins/linux-defender-enforcement"
 def read(rel: str) -> str:
     p = ROOT / rel
     return p.read_text(encoding="utf-8", errors="replace") if p.exists() else ""
+
+
+def check_skill_frontmatter(skills_dir: Path) -> list[str]:
+    """Every SKILL.md must parse and declare a safe, unique name."""
+    try:
+        import yaml
+    except ImportError:
+        return ["PyYAML is required to validate skill frontmatter"]
+    failures: list[str] = []
+    if not skills_dir.is_dir():
+        return [f"{skills_dir} is missing"]
+    seen: dict[str, str] = {}
+    for entry in sorted(skills_dir.iterdir()):
+        skill = entry / "SKILL.md"
+        if not entry.is_dir() or not skill.exists():
+            continue
+        text = skill.read_text(encoding="utf-8", errors="replace")
+        match = re.match(r"^---[ \t]*\r?\n(.*?)\r?\n---", text, re.S)
+        if not match:
+            failures.append(f"ai/skills/{entry.name}/SKILL.md has no frontmatter")
+            continue
+        try:
+            meta = yaml.safe_load(match.group(1))
+        except yaml.YAMLError as exc:
+            first = str(exc).splitlines()[0] if str(exc) else "unparseable"
+            failures.append(f"ai/skills/{entry.name}/SKILL.md frontmatter is invalid YAML: {first}")
+            continue
+        if not isinstance(meta, dict):
+            failures.append(f"ai/skills/{entry.name}/SKILL.md frontmatter is not a mapping")
+            continue
+        declared = str(meta.get("name") or "")
+        if declared != entry.name:
+            failures.append(f"ai/skills/{entry.name}/SKILL.md declares name {declared!r}")
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", declared):
+            failures.append(f"ai/skills/{entry.name}/SKILL.md name must be lowercase-hyphen")
+        if not str(meta.get("description") or "").strip():
+            failures.append(f"ai/skills/{entry.name}/SKILL.md has no description")
+        if declared in seen:
+            failures.append(f"skill name {declared} is declared twice")
+        seen[declared] = entry.name
+    return failures
 
 
 def main() -> int:
@@ -93,6 +135,7 @@ def main() -> int:
     ) if (ROOT / "ai/skills").is_dir() else []
     if len(skill_names) < 8:
         failures.append(f"ai/skills exposes only {len(skill_names)} skill(s); 8 are canonical")
+    failures.extend(check_skill_frontmatter(ROOT / "ai/skills"))
 
     hub_readme = read("ai/README.md")
     if "AI tooling hub" not in hub_readme:

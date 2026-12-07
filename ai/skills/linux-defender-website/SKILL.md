@@ -1,6 +1,6 @@
 ---
 name: linux-defender-website
-description: Change the Linux Defender website and blog without losing what is already shipped: install-first hero, format chips, Guardian palette parity, the /Linux-Defender base path, reviewed screenshots, blog-only widgets, giscus and a portable CSP. Use when asked to touch the landing page, docs site, blog, theme, screenshots, share or comment widgets, or when a site check fails.
+description: 'Change the Linux Defender website and blog without losing what is already shipped: install-first hero, format chips, Guardian palette parity, the /Linux-Defender base path, reviewed screenshots, blog-only widgets, giscus and a portable CSP. Use when asked to touch the landing page, docs site, blog, theme, screenshots, share or comment widgets, or when a site check fails.'
 ---
 
 # Linux Defender website and blog

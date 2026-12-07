@@ -51,6 +51,33 @@ The read-only `linux-defender-assist` MCP server lives in
 `bun run ai/mcp/linux-defender-assist/src/index.ts`. It never runs `pkexec`,
 writes catalogs, or submits data externally.
 
+## Making the skills and the MCP server visible in an app session
+
+An assistant only sees what is on the roots it scans. The app reads project
+skills from the session workspace (`.agents/skills`, `.agent/skills`,
+`.gemini/skills`) and user skills from `~/.agents/skills` and the harness
+home `$DSH_HOME/skills`. A thread whose workspace is a scratch directory
+never sees the repository's `.agents/skills`, so the skills tab and the
+`skill` tool stay empty even though the repository is correct.
+
+Link the shared skills into the user roots once per machine:
+
+```bash
+bash scripts/link-user-agent-skills.sh          # create the links
+bash scripts/link-user-agent-skills.sh --check  # verify them
+```
+
+`scripts/check-all.sh` requires the repository side to be intact, including
+that every `ai/skills/*/SKILL.md` parses as YAML with a safe, unique name. An
+unquoted `: ` in a description used to hide a skill from every assistant;
+the wiring check now fails instead.
+
+The MCP server is registered separately for each app: this app keeps its
+server list in its own settings, so add `linux-defender-assist` there with
+the command `bun` and the argument `ai/mcp/linux-defender-assist/src/index.ts`,
+started from the repository root. The repository's `.mcp.json` serves clients
+that read project scope files.
+
 ## Verification
 
 Run `python3 scripts/sync-ai-adapters.py --check` after editing
