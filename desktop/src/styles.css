@@ -1279,8 +1279,9 @@ details.audit-row > .audit-details {
 .status-badge.error,
 .status-badge.infected,
 .status-badge.fail,
-.status-badge.unprotected,
 .badge.error { border-color: var(--danger); color: var(--danger); }
+/* Unprotected is a caution ("scan has not run recently"), not a detection. */
+.status-badge.unprotected { border-color: var(--warning); color: var(--warning); }
 .status-badge.warning,
 .status-badge.at_risk,
 .status-badge.unknown,
@@ -1753,8 +1754,16 @@ button.log-row:hover:not(:disabled),
   color: var(--fg);
 }
 
+/* Caution states are amber, not error red: "no scan in seven days" is not a
+   finding. Only a real error keeps the red wash, so the app reads green with
+   an amber caution instead of glowing pink on a healthy machine. */
 .overview-hero.at_risk,
-.overview-hero.unprotected,
+.overview-hero.unprotected {
+  background:
+    radial-gradient(120% 160% at 100% 0%, var(--warn-bg), transparent 62%),
+    var(--surface);
+}
+
 .overview-hero.error {
   background:
     radial-gradient(120% 160% at 100% 0%, var(--error-bg), transparent 62%),
@@ -1779,7 +1788,12 @@ button.log-row:hover:not(:disabled),
 }
 
 .overview-hero.at_risk .overview-hero-mark,
-.overview-hero.unprotected .overview-hero-mark,
+.overview-hero.unprotected .overview-hero-mark {
+  border-color: var(--warn-line);
+  background: var(--warn-bg);
+  color: var(--warning);
+}
+
 .overview-hero.error .overview-hero-mark {
   border-color: var(--error-line);
   background: var(--error-bg);
@@ -1854,7 +1868,10 @@ button.log-row:hover:not(:disabled),
 }
 
 .overview-hero .status-badge.at_risk,
-.overview-hero .status-badge.unprotected,
+.overview-hero .status-badge.unprotected {
+  background: var(--warn-bg);
+}
+
 .overview-hero .status-badge.error {
   background: var(--error-bg);
 }

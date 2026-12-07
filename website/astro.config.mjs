@@ -6,6 +6,47 @@ import starlightBlog from "starlight-blog";
 import tailwindcss from "@tailwindcss/vite";
 import { mermaidSatteriPlugin } from "./scripts/mermaid-satteri.mjs";
 
+// starlight-blog builds the RSS channel <link> from `site` alone, so it drops
+// the /Linux-Defender base and every reader resolves the feed against the
+// wrong root. Feed items are correct; only the channel link needs the base.
+function rssBasePathIntegration() {
+  return {
+    name: "rss-base-path",
+    hooks: {
+      "astro:build:done": async ({ dir, logger }) => {
+        const { readFile, writeFile, readdir } = await import("node:fs/promises");
+        const { join } = await import("node:path");
+        const root = dir.pathname;
+        const candidates = ["blog/rss.xml"];
+        try {
+          const archiveDir = await readdir(join(root, "blog", "rss"));
+          for (const name of archiveDir) {
+            if (name.endsWith(".xml")) candidates.push(`blog/rss/${name}`);
+          }
+        } catch {
+          // No archive feeds yet; only the main feed needs rewriting.
+        }
+        let rewritten = 0;
+        for (const relative of candidates) {
+          const file = join(root, relative);
+          let xml;
+          try {
+            xml = await readFile(file, "utf8");
+          } catch {
+            continue;
+          }
+          const fixed = xml.replace(/(<link>)(https:\/\/linux-defender\.github\.io)(\/?)(<\/link>)/g, "$1$2/Linux-Defender$4");
+          if (fixed !== xml) {
+            await writeFile(file, fixed);
+            rewritten += 1;
+          }
+        }
+        logger.info(`RSS channel links include the base path (${rewritten} feed(s) rewritten)`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: "https://linux-defender.github.io",
   base: "/Linux-Defender",
@@ -23,6 +64,7 @@ export default defineConfig({
   },
   integrations: [
     sitemap(),
+    rssBasePathIntegration(),
     starlight({
       title: "Linux Defender Documentation",
       description: "Install, use, configure, and contribute to Linux Defender.",
