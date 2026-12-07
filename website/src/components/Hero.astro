@@ -52,8 +52,8 @@ const starUrl = `${repo}/stargazers`;
           Install Linux Defender
         </a>
         <a href={starUrl} rel="noopener" class="btn-ghost inline-flex items-center gap-2">
-          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04 0-.338-.01-.354-.008-.39.113-.39C4.505 17.166 5.5 18.55 8.5 18.55c2.5 0 3.9-.7 4.9-1.6.6-.55.9-1.3.9-2.1 0-1.9-1.2-2.9-2.5-3.2.6-.15 1.1-.5 1.4-.95.3-.45.5-1.05.5-1.75 0-.85-.3-1.55-.8-2 0 0-2 .05-3-2.9-.95-.65-2-.95-3-.95-1 .3-2.05.6-3 1.25-1 -2.95-3-2.9-3-2.9-.5.45-.8 1.15-.8 2 0 .7.2 1.3.5 1.75.3.45.8.8 1.4.95C4.7 12.05 3.5 13.05 3.5 14.95c0 .8.3 1.55.9 2.1 1 .9 2.4 1.6 4.9 1.6 3 0 3.995-1.384 4.985-3.002.26.032.554.052.77.052 0 1 -.004 1.75-.014 2.04 0 .32.22.69.83.58C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+          <svg class="h-4 w-4 text-guard-amber" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.6l2.9 5.9 6.5.95-4.7 4.58 1.11 6.47L12 17.45 6.19 20.5 7.3 14.03 2.6 9.45l6.5-.95z"></path>
           </svg>
           Star on GitHub
         </a>
@@ -67,23 +67,15 @@ const starUrl = `${repo}/stargazers`;
           </>
         ))}
       </p>
-      <dl class="mt-8 grid gap-x-5 gap-y-2 text-xs font-mono text-white/50 sm:grid-cols-1">
-        <div class="flex gap-2">
-          <dt class="w-16 shrink-0 uppercase tracking-[0.14em] text-white/40">Engine</dt>
-          <dd class="text-white/75">Host ClamAV, never bundled</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="w-16 shrink-0 uppercase tracking-[0.14em] text-white/40">Runtime</dt>
-          <dd class="text-white/75">GTK 3 + WebKitGTK 4.1</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="w-16 shrink-0 uppercase tracking-[0.14em] text-white/40">License</dt>
-          <dd class="text-white/75">MIT</dd>
-        </div>
-        <div class="flex gap-2">
-          <dt class="w-16 shrink-0 uppercase tracking-[0.14em] text-white/40">Formats</dt>
-          <dd class="text-white/75">DEB · RPM helper · AppImage · Flatpak · Snap · AUR</dd>
-        </div>
+      <dl class="mt-8 grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-xs leading-relaxed">
+        <dt class="font-mono tracking-[0.12em] text-white/40">Engine</dt>
+        <dd class="text-white/75">Host ClamAV, never bundled</dd>
+        <dt class="font-mono tracking-[0.12em] text-white/40">Runtime</dt>
+        <dd class="text-white/75">GTK 3 + WebKitGTK 4.1</dd>
+        <dt class="font-mono tracking-[0.12em] text-white/40">License</dt>
+        <dd class="text-white/75">MIT</dd>
+        <dt class="font-mono tracking-[0.12em] text-white/40">Formats</dt>
+        <dd class="text-white/75">DEB · RPM helper · AppImage · Flatpak · Snap · AUR</dd>
       </dl>
       <p class="mt-4 text-xs text-white/50">
         <a class="text-guard-sage hover:text-white" href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose" rel="noopener">Report an issue</a> or read the

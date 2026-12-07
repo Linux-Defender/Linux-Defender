@@ -71,6 +71,7 @@ application runtime dependencies.
 - `scripts/check-signatures.py` — host database age + EICAR.
 - `scripts/test-close-dialog.sh` — optional real-X11 test of the close dialog (Cancel, modal X, Minimize to tray, Quit); sends window-targeted events only and skips honestly on Wayland or without a window.
 - `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and ai/mcp/README.md.
+- `scripts/check-palette-parity.py` — parses `desktop/src/styles.css` and `website/src/styles/global.css` and fails when the app and site disagree on accent, accent-hover, accent-foreground, or warning; the two products had drifted to forest-with-white-text on the site versus sage-with-dark-text in the app.
 - `scripts/check-button-display.py` — fails when an unprefixed Tailwind `hidden` sits next to `btn`/`btn-primary`/`btn-ghost`; the component display rule outranks that utility, so the element never hides and the header overflows on phones.
 - `scripts/check-website-version.py` — verifies every website version literal matches the workspace version in Cargo.toml.
 - `scripts/check-dependencies-inventory.py` — regenerates and verifies `dependencies.txt` from Cargo.toml, Cargo.lock and desktop/package.json.

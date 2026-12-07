@@ -159,6 +159,7 @@ python3 scripts/check-advisory-policy.py || fail "cargo-deny and osv-scanner pol
 python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory policy guard tests"
 python3 scripts/check-website-version.py || fail "website version"
 python3 scripts/check-button-display.py || fail "button display utilities"
+python3 scripts/check-palette-parity.py || fail "app/site palette parity"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 

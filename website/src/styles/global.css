@@ -77,6 +77,25 @@ summary:focus-visible,
     color-scheme: dark;
   }
 
+  /* One accent across app and site. The desktop app musters bright sage on the
+     dark shell (--accent: #7ce38b, --accent-fg: #06110a) and falls back to
+     forest green on white in light mode; the site's dark buttons used forest
+     with white text instead, so the same action looked like a different
+     product. These two tokens mirror the app exactly. */
+  :root {
+    --cta-bg: #7ce38b;
+    --cta-bg-hover: #9aefa6;
+    --cta-fg: #06110a;
+  }
+  html.light {
+    color-scheme: light;
+    /* Same trio the app resolves in light mode, so a screenshot of either
+       product reads as one design. */
+    --cta-bg: #157f3d;
+    --cta-bg-hover: #116932;
+    --cta-fg: #ffffff;
+  }
+
   body {
     @apply bg-guard-slate-ink text-guard-sage-pale font-sans;
     background-image:
@@ -134,7 +153,7 @@ summary:focus-visible,
      span is the other supported pattern. Without this the nav Install button
      stayed visible on phones and pushed the header past the viewport. */
   .btn-primary {
-    @apply btn bg-guard-forest text-white border-guard-forest/0 hover:bg-guard-forest-deep shadow-[0_1px_0_rgba(255,255,255,0.08)_inset];
+    @apply btn border-transparent bg-[var(--cta-bg)] text-[var(--cta-fg)] shadow-[0_1px_0_rgba(255,255,255,0.08)_inset] hover:bg-[var(--cta-bg-hover)];
   }
   .btn-ghost {
     @apply btn bg-white/[0.03] text-guard-sage-pale border-white/10 hover:bg-white/[0.06];
