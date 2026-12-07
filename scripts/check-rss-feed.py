@@ -18,6 +18,35 @@ FEED = ROOT / "website/dist/blog/rss.xml"
 BASE = "https://linux-defender.github.io/Linux-Defender"
 
 
+def check_subscription_routes() -> list[str]:
+    """A button must never drop a browser into raw XML.
+
+    The feed is advertised in every page head, which is what readers use. A
+    page may still link the XML for people who want to paste it somewhere, but
+    only when that same page also offers the reader page, so a click always has
+    a path that renders as HTML.
+    """
+    site = FEED.parent.parent
+    problems: list[str] = []
+    pages = sorted(site.rglob("*.html"))
+    if not pages:
+        return problems
+    raw = BASE + "/blog/rss.xml"
+    reader = BASE + "/blog/feed/"
+    for page in pages:
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        # Only a clickable anchor matters here; the <link rel="alternate"> in every
+        # head is the correct advertisement and never sends a browser anywhere.
+        body = text.split("<body", 1)[-1]
+        if 'href="' + raw in body and reader not in body:
+            problems.append(
+                str(page.relative_to(site)) + " links the raw feed without offering " + reader
+            )
+    if not (site / "blog" / "feed" / "index.html").is_file():
+        problems.append("blog/feed/index.html is missing although the site links it")
+    return problems
+
+
 def main() -> int:
     if not FEED.is_file():
         print("RSS feed OK: no build present, nothing to validate")
@@ -52,7 +81,16 @@ def main() -> int:
         for problem in problems:
             print("  - " + problem, file=sys.stderr)
         return 1
-    print("RSS feed OK: " + str(len(items)) + " item(s), channel link carries the base path")
+    problems.extend(check_subscription_routes())
+    if problems:
+        print("RSS feed problems:", file=sys.stderr)
+        for problem in problems:
+            print("  - " + problem, file=sys.stderr)
+        return 1
+    print(
+        "RSS feed OK: " + str(len(items)) + " item(s), channel link carries the base path, "
+        "every raw-feed link also offers the reader page"
+    )
     return 0
 
 

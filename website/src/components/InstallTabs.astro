@@ -129,7 +129,7 @@ makepkg -si                # matching helper`,
           <p class="text-sm leading-relaxed text-white/65">{format.summary}</p>
           {format.command ? (
             <div class="relative mt-3">
-              <pre class="term term-body !m-0 whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{format.command}</code></pre>
+              <pre class="term term-body !m-0 w-full max-w-full whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{format.command}</code></pre>
               <button type="button" data-copy data-copy-text={format.command} class="absolute right-4 top-4 rounded-md border border-white/10 bg-black/40 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-white/70 transition hover:bg-black/60 hover:text-white">Copy</button>
             </div>
           ) : null}
@@ -166,7 +166,7 @@ makepkg -si                # matching helper`,
       <a class="text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Per-distro prerequisites</a>
     </div>
     <div class="relative p-5 sm:p-7">
-      <pre class="term term-body !m-0 whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{testCommands}</code></pre>
+      <pre class="term term-body !m-0 w-full max-w-full whitespace-pre overflow-x-auto text-[13px] leading-relaxed"><code>{testCommands}</code></pre>
       <button type="button" data-copy data-copy-text={testCommands} class="absolute right-8 top-8 rounded-md border border-white/10 bg-black/40 px-2.5 py-1.5 text-[11px] font-mono uppercase tracking-wider text-white/70 transition hover:bg-black/60 hover:text-white">Copy</button>
     </div>
   </div>

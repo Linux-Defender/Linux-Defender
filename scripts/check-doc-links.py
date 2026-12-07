@@ -29,7 +29,13 @@ WEBSITE_CONFIG = ROOT / "website" / "astro.config.mjs"
 
 
 def website_generates(name: str) -> bool:
-    """Whether starlight-blog generates `name` for the site."""
+    """Whether this repository publishes `name` under /blog/.
+
+    """
+    # The reader page is our own route, not a Markdown file: its component
+    # builds the post list from the same collection the feed is built from.
+    if name == "feed":
+        return (ROOT / "website/src/pages/blog/feed.astro").is_file()
     if name not in {"rss.xml", "atom.xml", "authors", "tags"}:
         return False
     try:

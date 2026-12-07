@@ -140,6 +140,14 @@ export default defineConfig({
           label: "Linux Defender on GitHub",
           href: "https://github.com/Linux-Defender/Linux-Defender",
         },
+        // starlight-blog adds this icon itself unless one is configured, and it
+        // points at the raw feed. Point it at the reader page instead: a click
+        // should land on posts, with the XML one link away for real readers.
+        {
+          icon: "rss",
+          label: "Blog feed",
+          href: "https://linux-defender.github.io/Linux-Defender/blog/feed/",
+        },
       ],
       plugins: [
         starlightBlog({

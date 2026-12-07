@@ -168,6 +168,19 @@ summary:focus-visible,
   .term {
     @apply rounded-xl border border-white/10 bg-[#0b0f0d] font-mono text-[13px] leading-[1.55] text-guard-sage-pale/90 shadow-window overflow-hidden;
   }
+  /* A long command must scroll inside its own box. The wrapper hides overflow
+     horizontally, so without a hard width limit a wide line still stretched the
+     landing page to 921 CSS pixels on a 375 pixel phone. */
+  .term,
+  .term pre,
+  .term code { max-width: 100%; }
+  /* A command typed on one line has nothing for overflow-x-auto to clip, so on a
+     narrow screen it also breaks. Desktop keeps the exact single-line copy.
+     overflow-wrap: anywhere is what lets a URL without separators break. */
+  @media (width < 40rem) {
+    .term pre,
+    .term code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  }
   .term-body {
     @apply p-4 sm:p-5;
   }
