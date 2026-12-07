@@ -151,15 +151,26 @@ fn each_cli_topic_has_a_subprocess_help_path() {
         let mut command = cli();
         let root = isolated_xdg(&mut command);
         let output = command.args(args).output().expect("run command help");
-        assert!(output.status.success(), "{args:?}: {}", stderr(&output));
+        // Every assertion names its own subject: a bare stderr string made a
+        // recorded failure unreadable once the stream was empty.
+        assert!(
+            output.status.success(),
+            "{args:?} exited with {:?}: stderr {:?}",
+            output.status.code(),
+            stderr(&output)
+        );
         let rendered = stdout(&output);
         for expected in required {
             assert!(
                 rendered.contains(expected),
-                "{args:?} omitted documented help contract {expected}: {rendered}"
+                "{args:?} omitted documented help contract {expected}: stdout {rendered:?}"
             );
         }
-        assert!(stderr(&output).is_empty(), "{args:?}: {}", stderr(&output));
+        assert!(
+            stderr(&output).is_empty(),
+            "{args:?} wrote to stderr: {:?}",
+            stderr(&output)
+        );
         let _ = std::fs::remove_dir_all(root);
     }
 }
