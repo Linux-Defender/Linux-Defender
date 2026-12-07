@@ -1,5 +1,9 @@
 # Revival research index
 
+`REQUEST-LEDGER.md` is the per-request answer sheet: every ask from the working
+session, the file that carries it, and the check that proves it, with an explicit
+Open table so unfinished work cannot be reported as done.
+
 This folder holds the research and decisions behind the Linux Defender revival:
 the rebrand and source consolidation, and the behavior parity work for all
 related scanners — not just ClamUI. Start here to find the authoritative record

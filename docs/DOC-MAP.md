@@ -159,6 +159,7 @@ complete cross-check that nothing is forgotten or orphaned.
 - [docs/revival/README](revival/README.md)
 - [docs/revival/REBRAND-AUDIT](revival/REBRAND-AUDIT.md)
 - [docs/revival/RELATED-PROJECT-REVIEW](revival/RELATED-PROJECT-REVIEW.md)
+- [docs/revival/REQUEST-LEDGER](revival/REQUEST-LEDGER.md)
 - [docs/revival/SOURCE-CONSOLIDATION](revival/SOURCE-CONSOLIDATION.md)
 - [docs/revival/UPSTREAM-CHANGELOG](revival/UPSTREAM-CHANGELOG.md)
 - [docs/revival/UPSTREAM-REPOSITORIES](revival/UPSTREAM-REPOSITORIES.md)

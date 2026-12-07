@@ -245,6 +245,9 @@ textarea:focus:not(:focus-visible),
   left: -9999px;
   top: 0;
   z-index: 1000;
+  /* Without a colour the focused link renders in the browser default blue,
+     which is the only place either product ever showed that hue. */
+  color: var(--accent);
 }
 .skip-link:focus {
   left: 0;

@@ -112,6 +112,12 @@ def main() -> int:
             ("--cta-bg", "--accent"),
             ("--cta-bg-hover", "--accent-hover"),
             ("--cta-fg", "--accent-fg"),
+            # The dark-mode sage and amber used to survive into light mode, so the
+            # site painted #7ce38b text and #f4b740 marks on white while the app
+            # used forest and deep amber. These must equal the app light values.
+            ("--color-guard-sage", "--accent"),
+            ("--color-guard-sage-pale", "--fg"),
+            ("--color-guard-amber", "--warning"),
         ] + [(token, app_name) for token, app_name in status_tokens.items()]
         for token, app_name in light_pairs:
             got = block.get(token, "").lower()

@@ -112,6 +112,13 @@ summary:focus-visible,
     --status-ok-bg: #e7f4eb;
     --status-caution-bg: #fdf6df;
     --status-danger-bg: #fceff0;
+    /* Without these the dark-mode sage and amber survived into light mode: the
+       site painted #7ce38b text and #f4b740 marks on white while the app used
+       the forest and deep-amber values below, so the same page looked like two
+       products. Each line mirrors the app light token named in the comment. */
+    --color-guard-sage: #157f3d; /* app --accent */
+    --color-guard-sage-pale: #14201a; /* app --fg */
+    --color-guard-amber: #805b00; /* app --warning */
   }
 
   body {
