@@ -160,6 +160,7 @@ python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory polic
 python3 scripts/check-website-version.py || fail "website version"
 python3 scripts/check-button-display.py || fail "button display utilities"
 python3 scripts/check-palette-parity.py || fail "app/site palette parity"
+python3 scripts/check-release-copy.py || fail "release copy"
 python3 scripts/check-source-invariants.py || fail "source invariants"
 python3 scripts/check-mcp-tool-parity.py || fail "MCP tool parity"
 
