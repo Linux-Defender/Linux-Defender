@@ -8,8 +8,9 @@ reviewing, or migrating around the project.
 
 ## In this folder
 
-| Folder | Contents |
+| Document or folder | Contents |
 |---|---|
+| [DEEPWIKI.md](./DEEPWIKI.md) | How the project uses the third-party DeepWiki index: advisory only, never canonical, with the verification steps to run before repeating an answer |
 | [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the rebrand state, and the upstream parity matrix in `../revival/RELATED-PROJECT-REVIEW.md` |
 | [`../revival/`](../revival/README.md) | Revival/rework index: link-checked upstream repository inventory, ClamTk/Lenspect/ClamUI parity reviews, rebrand audits, upstream changelog |
 

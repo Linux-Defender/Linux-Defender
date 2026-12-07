@@ -17,6 +17,10 @@
 // installed on this repository", which is what kept the switch off.
 const GISCUS_ENABLED = true;
 
+// Follow the site toggle rather than the OS: the header switch is what the
+// reader actually pressed, and the widget should not disagree with the page.
+const isLight = Astro.locals.starlightRoute?.theme === "light";
+
 const REPO = "Linux-Defender/Linux-Defender";
 const REPO_ID = "R_kgDOVqPT6w";
 const CATEGORY = "Announcements";
@@ -41,7 +45,7 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
         reactionsenabled="1"
         emitmetadata="0"
         inputposition="top"
-        theme="preferred_color_scheme"
+        theme={isLight ? "light" : "dark"}
         lang="en"
         loading="lazy"></giscus-widget>
     </>

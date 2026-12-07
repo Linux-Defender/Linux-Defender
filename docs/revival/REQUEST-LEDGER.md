@@ -57,4 +57,6 @@ superseded row says so and points at the replacement.
 
 | Request | Why it is open | What closes it |
 | --- | --- | --- |
+| DeepWiki usage and staleness policy | `docs/documentation/DEEPWIKI.md` | Records the 2026-12-06 index, its nine sections, and the rule that it is advisory: code, guards, DOC-MAP and this ledger stay canonical; a claim is verified with `check-all.sh`, `git grep` or `gh release list` before it is repeated. Linked from the documentation index. |
+| giscus security | `_headers`, `Comments.astro` | CSP now allows exactly `https://giscus.app` (it had no `frame-src`, so hosts honouring the file would block the widget); `strict=1`, pathname mapping, public repo, Discussions category for announcements, no secrets; `check-site-security-headers.py` ties the allowance to the switch. Widget theme follows the site toggle. |
 | Store packages for 0.7.6 | The GitHub release is complete (15 assets), but building a package is not publishing it: there is no Flathub listing, no Snap Store release and no AUR package. DeepWiki's summary of the repository agrees: "none is currently live in its external store". | Flathub: open a submission PR with the manifest from `flathub/` and pass review. Snap: `snapcraft upload` with a store account and a registered name. AUR: push `aur/` recipes with an AUR account's SSH key. Each needs an account only you hold. |

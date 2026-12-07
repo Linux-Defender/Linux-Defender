@@ -147,6 +147,7 @@ complete cross-check that nothing is forgotten or orphaned.
 - [docs/ai-tooling/README](ai-tooling/README.md)
 - [docs/clamui-fork/README](clamui-fork/README.md)
 - [docs/clamui-fork/STATUS](clamui-fork/STATUS.md)
+- [docs/documentation/DEEPWIKI](documentation/DEEPWIKI.md)
 - [docs/documentation/README](documentation/README.md)
 - [docs/documentation/SCRIPTS](documentation/SCRIPTS.md)
 - [docs/documentation/WATCHERS](documentation/WATCHERS.md)

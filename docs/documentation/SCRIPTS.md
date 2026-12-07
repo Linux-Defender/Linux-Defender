@@ -110,6 +110,7 @@ application runtime dependencies.
 - `scripts/capture-all.sh` — one entry point combining the native window, all browser/site captures, optional pre-capture gates (`--verify`) and an agent-desktop accessibility snapshot (`--agent`) (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.
 - `scripts/capture-browser.mjs` — Playwright capture of every harness view and the site in both color schemes.
+- `scripts/check-site-security-headers.py` - asserts the portable `website/public/_headers` block keeps its security headers and that `frame-src` matches the giscus switch, so the comment widget cannot be silently blocked on hosts that honour the file.
 - `scripts/check-blog-widgets.py` — asserts every built blog post carries one share control and one giscus widget, and that no docs page renders either (the override and the widget are both easy to lose silently).
 - `scripts/capture-screenshots.mjs` — regenerates the shipped `screenshots/*-2026-12e.png` set from the harness at the AppStream 900×700 size, mapping each view to its shipped filename and refreshing the three copies the landing page serves; run it with the desktop dev server up, then refresh the manifest digests and the AppStream pins deliberately.
 - `scripts/recommend-format.sh` — read-only host detection that recommends one Linux Defender format with a universal fallback.

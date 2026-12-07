@@ -134,8 +134,16 @@ accessibility work while adopting safe upstream ideas additively.
 ## Website
 
 - Landing page and components: `website/src/pages/index.astro`, `Nav.astro`, `Hero.astro`,
-  `ProductPreview.astro`, `TerminalDemo.astro`, `ValuePillars.astro`, `FeatureRow.astro`,
-  `WhyLinuxAV.astro`, `InstallTabs.astro`, `Footer.astro`, `ThemeToggle.astro`.
+  `ProductPreview.astro`, `ProductShots.astro`, `ProtectionStates.astro`, `LatestPosts.astro`,
+  `TerminalDemo.astro`, `ValuePillars.astro`, `FeatureRow.astro`, `WhyLinuxAV.astro`,
+  `InstallTabs.astro`, `Footer.astro`, `ThemeToggle.astro`, `StarlightSocialIcons.astro`.
+- Blog-only components, wired through the Starlight `MarkdownContent` override
+  (`astro.config.mjs` -> `StarlightMarkdownContent.astro` -> `starlight-blog`):
+  `ShareButton.astro` (system sheet or copy-the-link) and `Comments.astro` (giscus,
+  gated by `GISCUS_ENABLED`, following the site theme). `Versioned.astro` fills
+  `@VERSION@` from `DOCUMENTED_VERSION` on the release-notes page. Docs pages and the
+  blog index must never render either blog widget; `scripts/check-blog-widgets.py`
+  asserts both directions.
 - Theme/SEO: `Base.astro` (canonical/OG/Twitter/JSON-LD and theme bootstrap),
   `website/src/styles/global.css` (Guardian tokens), `starlight.css` (dark/light docs),
   `astro.config.mjs` sidebar groups and ToC range.
@@ -146,7 +154,13 @@ accessibility work while adopting safe upstream ideas additively.
   three reviewed captures are generated into `website/public/screenshots/` and shown
   with alt text and captions in `ProductShots.astro` on the landing page.
 - Site-specific identity: `/Linux-Defender` base path, GitHub Pages deployment, own
-  signing guide, no custom domain or upstream branding.
+  signing guide, no custom domain or upstream branding. Every root-relative asset URL
+  inherits that base (`/Linux-Defender/scrollable-regions.js`); `check-website-a11y.py`
+  matches the full URL precisely because a bare file name once shipped root-relative.
+- Portable security headers: `website/public/_headers` carries the CSP, including
+  `frame-src https://giscus.app` while the comment widget is enabled;
+  `scripts/check-site-security-headers.py` keeps the two in step. GitHub Pages ignores
+  the file, Cloudflare and Netlify honour it.
 
 ## Cross-cutting invariants for any rehaul
 
