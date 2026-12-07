@@ -32,7 +32,11 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `StarlightMarkdownContent.astro`; `@VERSION@` renders `DOCUMENTED_VERSION`.
   `GISCUS_ENABLED` is **on**: the giscus app is installed, the API returns
   "Discussion not found" (repository authorised) and a browser run renders the
-  widget. The first comment creates the thread.
+  widget. The first comment creates the thread. The portable CSP in
+  `website/public/_headers` allows exactly `frame-src https://giscus.app`
+  (`check-site-security-headers.py` ties it to the switch), and the widget
+  follows `<html data-theme>`; measured on the deployed page: the comment box
+  goes white to rgb(13, 17, 23) on a theme flip.
 - **DeepWiki:** <https://github.com/Linux-Defender/Linux-Defender> is indexed
   there and answers structure and codebase questions; use it to check claims
   about this repository against an independent summary.
@@ -40,10 +44,19 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `check-release-copy.py`, `check-semantic-colors.py`, `check-rss-feed.py`,
   `check-blog-widgets.py`, and the light-token comparisons inside
   `check-palette-parity.py`.
-- **Open, needs a human:** install the giscus GitHub App; index
-  <https://github.com/Linux-Defender/Linux-Defender> at deepwiki.com (only read
-  tools are exposed here, so it still answers "Repository not found"); submit
-  Flathub, Snap and AUR (the recipes exist; each is its own repository or queue).
+- **giscus and DeepWiki are done and recorded:** the app is installed and the
+  widget is live; the repository is indexed at
+  <https://deepwiki.com/Linux-Defender/Linux-Defender> and
+  `docs/documentation/DEEPWIKI.md` fixes its role as advisory only (code, gates,
+  DOC-MAP and the ledger stay canonical).
+- **AI hub:** nine skills, including the new
+  `ai/skills/linux-defender-website/SKILL.md`, which records the install-first
+  hero, palette parity, base path, pinned screenshots, blog widgets, giscus and
+  the CSP rule with the command that proves each one.
+- **Open, needs a human:** submit Flathub, Snap and AUR. The recipes, manifests,
+  CI builds and checksums exist; publishing each is a store submission or an AUR
+  push that needs an account only the owner holds. DeepWiki's own summary of this
+  repository agrees that none is live.
 - **Next-model checklist:** read this section, then `REQUEST-LEDGER.md`; run
   `bash scripts/check-all.sh` and `bash scripts/deep-audit.sh --no-report`; confirm
   CI on the tip; only then touch a release tag, and only through
