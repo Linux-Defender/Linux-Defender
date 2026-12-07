@@ -10,9 +10,12 @@
 //   GISCUS_ENABLED = false  a plain invitation to the Discussions tab, which
 //                           works today and does not pretend to be a comment box.
 //
-// Verified 2026-12-06: GET https://giscus.app/api/discussions?repo=... returned
-// {"error":"giscus is not installed on this repository"}, hence the default.
-const GISCUS_ENABLED = false;
+// Verified 2026-12-06: with the app installed, GET
+// https://giscus.app/api/discussions?repo=...&term=/blog/<slug>/ answers
+// {"error":"Discussion not found"} - the repository is authorized and the first
+// comment creates the thread. Before installation it answered "giscus is not
+// installed on this repository", which is what kept the switch off.
+const GISCUS_ENABLED = true;
 
 const REPO = "Linux-Defender/Linux-Defender";
 const REPO_ID = "R_kgDOVqPT6w";

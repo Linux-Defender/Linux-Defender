@@ -153,8 +153,15 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
         failures.append("docs/documentation/WATCHERS.md does not list a11y-desktop.yml")
 
     astro = read(root, "website/astro.config.mjs")
-    if "scrollable-regions.js" not in astro:
-        failures.append("website/astro.config.mjs no longer loads scrollable-regions.js")
+    # The site is served from the /Linux-Defender base. Matching the file name
+    # alone let a root-relative "/scrollable-regions.js" ship, which 404s on
+    # every deployed page (found on 2026-12-06 in the giscus check). The whole
+    # URL must carry the base.
+    if 'src: "/Linux-Defender/scrollable-regions.js"' not in astro:
+        failures.append(
+            "website/astro.config.mjs must load /Linux-Defender/scrollable-regions.js "
+            "(with the site base, not root-relative)"
+        )
     regions = read(root, "website/public/scrollable-regions.js")
     for token in ("tabindex", "role", "region"):
         if token not in regions:

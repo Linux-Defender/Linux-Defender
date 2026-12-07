@@ -114,7 +114,9 @@ export default defineConfig({
           content: `(function(){function sync(){var b=document.querySelector('button[data-open-modal]');if(!b)return;Array.prototype.slice.call(b.querySelectorAll('kbd')).forEach(function(k){k.setAttribute('aria-hidden','true')});}document.addEventListener('DOMContentLoaded',sync);document.addEventListener('astro:page-load',sync);if(document.readyState!=='loading')sync();setTimeout(sync,700);})();`,
         },
         // Keyboard access to horizontally scrolling code blocks and tables.
-        { tag: "script", attrs: { src: "/scrollable-regions.js", defer: true } },
+        // The site is served from the /Linux-Defender base, so this URL needs it
+        // too: a root-relative src 404s on every page of the deployed site.
+        { tag: "script", attrs: { src: "/Linux-Defender/scrollable-regions.js", defer: true } },
         // Feed readers and browsers discover the blog through the page head, so
         // pasting any docs URL is enough to offer the RSS subscription.
         {

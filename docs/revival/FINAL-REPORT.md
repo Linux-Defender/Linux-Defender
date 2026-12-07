@@ -30,8 +30,12 @@ answer sheet with an Open table; run the checks before trusting any number here.
   palette instead of leaking the dark sage and amber.
 - **Blog:** share control and comment section on posts only, via
   `StarlightMarkdownContent.astro`; `@VERSION@` renders `DOCUMENTED_VERSION`.
-  `GISCUS_ENABLED` is **off** because giscus is not installed on the repository;
-  the section links GitHub Discussions instead. Install the app, flip the constant.
+  `GISCUS_ENABLED` is **on**: the giscus app is installed, the API returns
+  "Discussion not found" (repository authorised) and a browser run renders the
+  widget. The first comment creates the thread.
+- **DeepWiki:** <https://github.com/Linux-Defender/Linux-Defender> is indexed
+  there and answers structure and codebase questions; use it to check claims
+  about this repository against an independent summary.
 - **Guards added this pass** (each proven by reintroducing the defect):
   `check-release-copy.py`, `check-semantic-colors.py`, `check-rss-feed.py`,
   `check-blog-widgets.py`, and the light-token comparisons inside
