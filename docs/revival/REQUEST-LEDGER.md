@@ -56,6 +56,7 @@ superseded row says so and points at the replacement.
 | 279 | Two RUSTSEC advisories for `serde_json` | `Cargo.lock`, `flathub/` | RUSTSEC-2026-0649 (unvalidated `RawValue` from a Map) and -0650 (stack overflow on crafted input) affect <1.0.157; bumped to 1.0.157, workspace builds, Flathub cargo sources regenerated with the pinned generator and the packaging gate passes | |
 | 280 | Doc Links failed on an X profile | `scripts/check-external-links.py` | `https://x.com/shuding` answered 403 to the bot client while the profile is live (a browser user agent gets 200); the checker now re-probes X/Twitter with that agent, and registry-style pages already went through their API | |
 | 281 | Code-scanning alert `expected` unused | `scripts/check-blog-widgets.py` | The variable is now used: the comment surface must appear once and match the `GISCUS_ENABLED` switch, proven to fail on a duplicated widget |
+| 282 | Clear a log selection by clicking it again | `desktop/src/pages/Logs.tsx` | Ported from ClamUI #511: clicking the selected history row deselects it and hides the detail panel, exactly one row is announced with `aria-current`, and a detail answer or error that settles after the selection changed is dropped instead of naming another row. `desktop/tests/logsSelection.test.ts` fails on the previous code and passes now |
 
 ## Open
 

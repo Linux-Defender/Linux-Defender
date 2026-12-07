@@ -12,6 +12,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import urllib.request
 from pathlib import Path
@@ -38,6 +39,18 @@ def default_branch(source: str) -> str:
     if not isinstance(branch, str) or not branch:
         raise RuntimeError(f"no default_branch for {source}")
     return branch
+
+
+def gh_head(source: str) -> str | None:
+    """Current default-branch commit through the authenticated gh client."""
+    result = subprocess.run(
+        ["gh", "api", f"repos/{source}/commits?per_page=1", "--jq", ".[0].sha"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    sha = result.stdout.strip()
+    return sha if result.returncode == 0 and len(sha) == 40 else None
 
 
 def main() -> int:
@@ -77,8 +90,16 @@ def main() -> int:
                 errors.append(f"{name}: parity-lock.json lost commit pin")
                 continue
             try:
-                data = json.loads(fetch(f"https://api.github.com/repos/{meta['source']}/commits?per_page=1"))
-                actual = data[0]["sha"]
+                try:
+                    data = json.loads(fetch(f"https://api.github.com/repos/{meta['source']}/commits?per_page=1"))
+                    actual = data[0]["sha"]
+                except Exception:
+                    # The anonymous API is rate limited to 60 requests an hour on
+                    # a shared runner; the authenticated client answers the same
+                    # question and a genuinely wrong pin still fails here.
+                    actual = gh_head(meta["source"])
+                    if not actual:
+                        raise
                 if actual != expected:
                     drift.append({
                         "source": name,

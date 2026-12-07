@@ -145,6 +145,15 @@ export default function Logs({ active }: { active: boolean }) {
   const [tab, setTab] = useState<"history" | "daemon">("history");
   const [entries, setEntries] = useState<LogEntry[]>([]);
   const [selected, setSelected] = useState<LogEntry | null>(null);
+  // Bumped on every selection change so a late answer or error is only
+  // applied while it belongs to the current selection.
+  const selectionTicketRef = useRef(0);
+  let selectionTicket = selectionTicketRef.current;
+  const nextSelection = () => {
+    selectionTicketRef.current += 1;
+    selectionTicket = selectionTicketRef.current;
+    return selectionTicket;
+  };
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(1);
   const [showAll, setShowAll] = useState(false);
@@ -271,14 +280,25 @@ export default function Logs({ active }: { active: boolean }) {
     return () => window.clearInterval(timer);
   }, [active, daemonState, live, refreshDaemon, tab]);
 
+  // Clicking the selected row again clears the selection and hides the detail
+  // panel; the click toggles rather than re-requesting the same entry.
   const selectEntry = async (entry: LogEntry) => {
+    if (selected?.id === entry.id) {
+      setSelected(null);
+      return;
+    }
+    const ticket = nextSelection();
     setSelected(entry);
     try {
       const result = await request<unknown>("logs.get", { id: entry.id });
       const complete = parseLogEntry(result);
       if (!complete) throw new Error(_("Linux Defender received an incomplete log entry."));
+      if (ticket !== selectionTicket) return;
       setSelected((current) => current?.id === entry.id ? complete : current);
     } catch (error) {
+      // A request that failed after the selection changed is no longer this
+      // entry's problem, so it must not show an error for another row.
+      if (ticket !== selectionTicket) return;
       notify(_("Failed to load log details: {error}", { error: readableError(error) }), "error");
     }
   };
@@ -398,7 +418,7 @@ export default function Logs({ active }: { active: boolean }) {
           <div className="grouped-list">
             {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
               <div className="log-list">
-                {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} onClick={() => void selectEntry(entry)}>
+                {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} aria-current={selected?.id === entry.id ? "true" : undefined} onClick={() => void selectEntry(entry)}>
                   <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}{entry.file_name && <span className="metadata-item">{entry.file_name}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
                 </button>)}
               </div>
