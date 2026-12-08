@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 16:58-0500\n"
+"POT-Creation-Date: 2026-12-07 19:36-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,657 +19,673 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/linux-defender-core/src/audit.rs:385
+#: crates/linux-defender-core/src/audit.rs:447
 msgid "ClamAV is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:387
+#: crates/linux-defender-core/src/audit.rs:449
 msgid "Install ClamAV to enable virus scanning"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:405
+#: crates/linux-defender-core/src/audit.rs:467
 msgid "Installed: {version}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:421
+#: crates/linux-defender-core/src/audit.rs:483
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:439
-#: crates/linux-defender-core/src/audit.rs:460
+#: crates/linux-defender-core/src/audit.rs:501
+#: crates/linux-defender-core/src/audit.rs:522
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:448
+#: crates/linux-defender-core/src/audit.rs:510
 msgid "Update virus database to ensure protection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:468
+#: crates/linux-defender-core/src/audit.rs:530
 msgid "Database is critically outdated. Update immediately."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:489
+#: crates/linux-defender-core/src/audit.rs:551
 msgid "Database files exist but age could not be determined"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:494
+#: crates/linux-defender-core/src/audit.rs:556
 msgid "No virus database found"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:498
+#: crates/linux-defender-core/src/audit.rs:560
 msgid "Download virus database"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:516
+#: crates/linux-defender-core/src/audit.rs:578
 msgid "Service {name} is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:528
+#: crates/linux-defender-core/src/audit.rs:590
 msgid "Daemon is responding"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:536
+#: crates/linux-defender-core/src/audit.rs:598
 msgid "ClamAV daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:538
+#: crates/linux-defender-core/src/audit.rs:600
 msgid "Start the daemon for faster scanning"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:559
+#: crates/linux-defender-core/src/audit.rs:621
 msgid "Freshclam service is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:567
+#: crates/linux-defender-core/src/audit.rs:629
 msgid "Freshclam automatic update service is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:572
+#: crates/linux-defender-core/src/audit.rs:634
 msgid "Enable automatic database updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:596
+#: crates/linux-defender-core/src/audit.rs:658
 msgid "Scheduled scans are enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:604
+#: crates/linux-defender-core/src/audit.rs:666
 msgid "Scheduled scans are not enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:606
+#: crates/linux-defender-core/src/audit.rs:668
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:617
+#: crates/linux-defender-core/src/audit.rs:679
 msgid "No scheduling backend is available on this system"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:622
+#: crates/linux-defender-core/src/audit.rs:684
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:812
+#: crates/linux-defender-core/src/audit.rs:874
 msgid "Open Ports"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:818
+#: crates/linux-defender-core/src/audit.rs:880
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:829
+#: crates/linux-defender-core/src/audit.rs:891
 msgid "Review if these services need to be exposed"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:836
+#: crates/linux-defender-core/src/audit.rs:898
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:844
+#: crates/linux-defender-core/src/audit.rs:906
 msgid "Review open ports and close unnecessary services"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:857
-#: crates/linux-defender-core/src/network.rs:242
+#: crates/linux-defender-core/src/audit.rs:919
+#: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:864
+#: crates/linux-defender-core/src/audit.rs:926
 msgid "No open ports detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:916
+#: crates/linux-defender-core/src/audit.rs:978
 msgid "AppArmor is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:926
+#: crates/linux-defender-core/src/audit.rs:988
 msgid "AppArmor module is loaded but not enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:928
+#: crates/linux-defender-core/src/audit.rs:990
 msgid "Enable AppArmor for application sandboxing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:951
+#: crates/linux-defender-core/src/audit.rs:1013
 msgid "SELinux is enforcing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:959
+#: crates/linux-defender-core/src/audit.rs:1021
 msgid "SELinux is in permissive mode"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:961
+#: crates/linux-defender-core/src/audit.rs:1023
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:973
+#: crates/linux-defender-core/src/audit.rs:1035
 msgid "SELinux is disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:976
+#: crates/linux-defender-core/src/audit.rs:1038
 msgid "Enable SELinux for mandatory access control"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:984
-#: crates/linux-defender-core/src/audit.rs:995
+#: crates/linux-defender-core/src/audit.rs:1046
+#: crates/linux-defender-core/src/audit.rs:1057
 msgid "SELinux status could not be determined"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1022
+#: crates/linux-defender-core/src/audit.rs:1084
 msgid "Automatic security updates are enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1033
+#: crates/linux-defender-core/src/audit.rs:1095
 msgid "Unattended upgrades is installed but disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1035
+#: crates/linux-defender-core/src/audit.rs:1097
 msgid "Enable automatic security updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1049
+#: crates/linux-defender-core/src/audit.rs:1111
 msgid "DNF automatic updates are enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1060
+#: crates/linux-defender-core/src/audit.rs:1122
 msgid "DNF automatic is installed but timer is not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1127
 msgid "Enable automatic updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1079
+#: crates/linux-defender-core/src/audit.rs:1141
 msgid "Could not determine automatic update status"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1081
+#: crates/linux-defender-core/src/audit.rs:1143
 msgid "Configure automatic security updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1096
+#: crates/linux-defender-core/src/audit.rs:1158
 msgid "System reboot required to apply updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1098
+#: crates/linux-defender-core/src/audit.rs:1160
 msgid "Reboot the system to apply pending security updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1120
+#: crates/linux-defender-core/src/audit.rs:1182
 msgid "fail2ban is active and protecting services"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1183
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1128
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "CrowdSec is active with community threat intelligence"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1129
+#: crates/linux-defender-core/src/audit.rs:1191
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1144
+#: crates/linux-defender-core/src/audit.rs:1206
 msgid "{name} is installed but not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1163
+#: crates/linux-defender-core/src/audit.rs:1225
 msgid "No intrusion detection system found"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1165
+#: crates/linux-defender-core/src/audit.rs:1227
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1192
+#: crates/linux-defender-core/src/audit.rs:1254
 msgid "SSH server is not running (no remote attack surface)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1206
+#: crates/linux-defender-core/src/audit.rs:1268
 msgid "SSH server is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1216
+#: crates/linux-defender-core/src/audit.rs:1278
 msgid "Could not read SSH configuration"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1235
+#: crates/linux-defender-core/src/audit.rs:1297
 msgid "Root login: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1247
+#: crates/linux-defender-core/src/audit.rs:1309
 msgid "Root login is allowed ({value})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1253
+#: crates/linux-defender-core/src/audit.rs:1315
 msgid "Disable root SSH login for security"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1268
+#: crates/linux-defender-core/src/audit.rs:1330
 msgid "Password authentication is disabled (key-only)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1276
+#: crates/linux-defender-core/src/audit.rs:1338
 msgid "Password authentication is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1278
+#: crates/linux-defender-core/src/audit.rs:1340
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1296
+#: crates/linux-defender-core/src/audit.rs:1358
 msgid "X11 forwarding is disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1304
+#: crates/linux-defender-core/src/audit.rs:1366
 msgid "X11 forwarding is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1306
+#: crates/linux-defender-core/src/audit.rs:1368
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1369
+#: crates/linux-defender-core/src/audit.rs:1431
 msgid "Application firewalls"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1392
+#: crates/linux-defender-core/src/audit.rs:1454
 msgid "Portmaster is running and protecting connections"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1415
+#: crates/linux-defender-core/src/audit.rs:1480
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1421
+#: crates/linux-defender-core/src/audit.rs:1486
 msgid "Authorize"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1432
+#: crates/linux-defender-core/src/audit.rs:1497
 msgid "Portmaster is installed but not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1434
+#: crates/linux-defender-core/src/audit.rs:1499
 msgid "Start the Portmaster service to enable network protection"
 msgstr ""
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1448
+#: crates/linux-defender-core/src/audit.rs:1513
 msgid "Not detected — optional network monitor and application firewall"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1464
+#: crates/linux-defender-core/src/audit.rs:1529
 msgid "Could not probe Portmaster: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1523
+#: crates/linux-defender-core/src/audit.rs:1588
 msgid "{name} is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1530
+#: crates/linux-defender-core/src/audit.rs:1595
 msgid "Install {name} for comprehensive security auditing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1536
+#: crates/linux-defender-core/src/audit.rs:1601
 msgid "Install chkrootkit for rootkit detection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1539
+#: crates/linux-defender-core/src/audit.rs:1604
 msgid "Install rkhunter for rootkit detection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1559
+#: crates/linux-defender-core/src/audit.rs:1624
 msgid "Authentication was cancelled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1567
+#: crates/linux-defender-core/src/audit.rs:1632
 msgid "Lynis audit timed out after 5 minutes"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1569
+#: crates/linux-defender-core/src/audit.rs:1634
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1588
-#: crates/linux-defender-core/src/audit.rs:1635
+#: crates/linux-defender-core/src/audit.rs:1654
+#: crates/linux-defender-core/src/audit.rs:1701
 msgid "Failed to run Lynis: {error}"
 msgstr ""
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1594
+#: crates/linux-defender-core/src/audit.rs:1660
 msgid "Failed to run {name}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1664
+#: crates/linux-defender-core/src/audit.rs:1730
 msgid "Score: {score}/100"
 msgstr ""
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1671
+#: crates/linux-defender-core/src/audit.rs:1738
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1688
+#: crates/linux-defender-core/src/audit.rs:1755
 msgid "Audit completed (exit code {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1744
-#: crates/linux-defender-core/src/audit.rs:1758
+#: crates/linux-defender-core/src/audit.rs:1812
+#: crates/linux-defender-core/src/audit.rs:1826
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1772
+#: crates/linux-defender-core/src/audit.rs:1840
 msgid "Rootkit Scan"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1775
+#: crates/linux-defender-core/src/audit.rs:1843
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1801
+#: crates/linux-defender-core/src/audit.rs:1869
 msgid "No rootkits detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1881
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:1821
+#: crates/linux-defender-core/src/audit.rs:1889
 msgid "Investigate the detected threats immediately"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1980
-#: crates/linux-defender-core/src/audit/firewall.rs:793
+#: crates/linux-defender-core/src/audit.rs:2050
+#: crates/linux-defender-core/src/audit/firewall.rs:901
 msgid "Firewall"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:90
+#: crates/linux-defender-core/src/audit/firewall.rs:93
+msgid "UFW Firewall (last administrator check)"
+msgstr ""
+
+#. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
+#: crates/linux-defender-core/src/audit/firewall.rs:102
+msgid "Last check with administrator access on {date}: {result}"
+msgstr ""
+
+#. Translators: UFW is the name of the firewall application.
+#: crates/linux-defender-core/src/audit/firewall.rs:111
+msgid ""
+"This saved result does not count toward the current status until UFW is "
+"checked again with administrator access."
+msgstr ""
+
+#: crates/linux-defender-core/src/audit/firewall.rs:189
 msgid "Firewall manager overlap"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:91
+#: crates/linux-defender-core/src/audit/firewall.rs:190
 msgid ""
 "UFW is active while Firewalld owns its D-Bus name; their rule interaction "
 "was not evaluated."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:209
+#: crates/linux-defender-core/src/audit/firewall.rs:308
 msgid "UFW was not found at a trusted system path."
 msgstr ""
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:212
-#: crates/linux-defender-core/src/audit/firewall.rs:246
+#: crates/linux-defender-core/src/audit/firewall.rs:311
+#: crates/linux-defender-core/src/audit/firewall.rs:345
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:234
+#: crates/linux-defender-core/src/audit/firewall.rs:333
 msgid "The UFW status check timed out."
 msgstr ""
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:237
-#: crates/linux-defender-core/src/audit/firewall.rs:267
+#: crates/linux-defender-core/src/audit/firewall.rs:336
+#: crates/linux-defender-core/src/audit/firewall.rs:366
 msgid "The UFW status check returned incomplete or invalid output."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:255
+#: crates/linux-defender-core/src/audit/firewall.rs:354
 msgid "The UFW status check failed."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:384
+#: crates/linux-defender-core/src/audit/firewall.rs:492
 msgid ""
 "UFW is active; the default incoming policy is deny. Listed rules may allow "
 "exceptions."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:391
+#: crates/linux-defender-core/src/audit/firewall.rs:499
 msgid ""
 "UFW is active; the default incoming policy is reject. Listed rules may allow "
 "exceptions."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:398
+#: crates/linux-defender-core/src/audit/firewall.rs:506
 msgid "UFW is active; the default incoming policy is deny."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:402
+#: crates/linux-defender-core/src/audit/firewall.rs:510
 msgid "UFW is active; the default incoming policy is reject."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:406
+#: crates/linux-defender-core/src/audit/firewall.rs:514
 msgid "UFW is active, but the default incoming policy allows traffic."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:413
+#: crates/linux-defender-core/src/audit/firewall.rs:521
 msgid "UFW is active, but its default incoming policy could not be verified."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:417
+#: crates/linux-defender-core/src/audit/firewall.rs:525
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:421
+#: crates/linux-defender-core/src/audit/firewall.rs:529
 msgid "UFW reports inactive."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:422
+#: crates/linux-defender-core/src/audit/firewall.rs:530
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:426
+#: crates/linux-defender-core/src/audit/firewall.rs:534
 msgid "UFW status could not be inspected safely."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:438
+#: crates/linux-defender-core/src/audit/firewall.rs:546
 msgid "UFW Firewall"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:443
+#: crates/linux-defender-core/src/audit/firewall.rs:551
 msgid "Check UFW with administrator access"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:445
+#: crates/linux-defender-core/src/audit/firewall.rs:553
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:483
+#: crates/linux-defender-core/src/audit/firewall.rs:591
 msgid "Firewalld"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:485
+#: crates/linux-defender-core/src/audit/firewall.rs:593
 msgid ""
 "Firewalld owns its D-Bus name; readiness and firewall policy were not "
 "queried."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:489
+#: crates/linux-defender-core/src/audit/firewall.rs:597
 msgid ""
 "No Firewalld D-Bus owner was observed; this does not establish kernel "
 "firewall policy."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:493
+#: crates/linux-defender-core/src/audit/firewall.rs:601
 msgid ""
 "Firewalld ownership could not be verified; readiness and firewall policy "
 "were not queried."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:508
+#: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "firewall-cmd"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:514
+#: crates/linux-defender-core/src/audit/firewall.rs:622
 msgid "firewall-cmd is installed; it was not executed."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:521
+#: crates/linux-defender-core/src/audit/firewall.rs:629
 msgid "firewall-cmd could not be confirmed without executing it."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:659
+#: crates/linux-defender-core/src/audit/firewall.rs:767
 msgid "nftables (native rules)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:661
+#: crates/linux-defender-core/src/audit/firewall.rs:769
 msgid ""
 "nftables has restrictive default input policies for IPv4 and IPv6; "
 "individual rules may allow exceptions."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:665
+#: crates/linux-defender-core/src/audit/firewall.rs:773
 msgid ""
 "nftables reports a permissive default input policy; remaining coverage may "
 "be incomplete"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:669
+#: crates/linux-defender-core/src/audit/firewall.rs:777
 msgid ""
 "nftables input policy coverage could not be verified for both IPv4 and IPv6"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:729
+#: crates/linux-defender-core/src/audit/firewall.rs:837
 msgid "iptables (IPv4)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:731
+#: crates/linux-defender-core/src/audit/firewall.rs:839
 msgid ""
 "iptables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:735
+#: crates/linux-defender-core/src/audit/firewall.rs:843
 msgid "iptables has a permissive INPUT default policy"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:736
+#: crates/linux-defender-core/src/audit/firewall.rs:844
 msgid "iptables INPUT policy could not be verified"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:742
+#: crates/linux-defender-core/src/audit/firewall.rs:850
 msgid "iptables (IPv6)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:744
+#: crates/linux-defender-core/src/audit/firewall.rs:852
 msgid ""
 "ip6tables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:748
+#: crates/linux-defender-core/src/audit/firewall.rs:856
 msgid "ip6tables has a permissive INPUT default policy"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:749
+#: crates/linux-defender-core/src/audit/firewall.rs:857
 msgid "ip6tables INPUT policy could not be verified"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:796
+#: crates/linux-defender-core/src/audit/firewall.rs:904
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:801
+#: crates/linux-defender-core/src/audit/firewall.rs:909
 msgid "Firewalld is active and managing the firewall."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:806
+#: crates/linux-defender-core/src/audit/firewall.rs:914
 msgid "No active firewall manager was detected."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:810
+#: crates/linux-defender-core/src/audit/firewall.rs:918
 msgid "Enable UFW or Firewalld to protect the system."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:813
+#: crates/linux-defender-core/src/audit/firewall.rs:921
 msgid "The active firewall manager could not be verified."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:829
+#: crates/linux-defender-core/src/audit/firewall.rs:937
 msgid "Gufw"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:835
+#: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Gufw is available."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:838
+#: crates/linux-defender-core/src/audit/firewall.rs:946
 msgid ""
 "Gufw was not confirmed; this optional inventory does not affect firewall "
 "policy analysis."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:846
+#: crates/linux-defender-core/src/audit/firewall.rs:954
 msgid "Open Gufw"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:852
+#: crates/linux-defender-core/src/audit/firewall.rs:960
 msgid "Firewall Config"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:858
+#: crates/linux-defender-core/src/audit/firewall.rs:966
 msgid "Firewall Config is available."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:861
+#: crates/linux-defender-core/src/audit/firewall.rs:969
 msgid ""
 "Firewall Config was not confirmed; this optional inventory does not affect "
 "firewall policy analysis."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:869
+#: crates/linux-defender-core/src/audit/firewall.rs:977
 msgid "Open Firewall Config"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:907
+#: crates/linux-defender-core/src/audit/firewall.rs:1015
 msgid "Plasma Firewall"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:913
+#: crates/linux-defender-core/src/audit/firewall.rs:1021
 msgid "Plasma Firewall is installed; it manages an existing firewall backend."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/firewall.rs:923
+#: crates/linux-defender-core/src/audit/firewall.rs:1031
 msgid "Plasma Firewall was not confirmed; it is only a management module."
 msgstr ""
 
@@ -1640,38 +1656,38 @@ msgid_plural "Threats found: {count}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/network.rs:118
+#: crates/linux-defender-core/src/network.rs:133
 msgid "Network action is not supported."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:122
+#: crates/linux-defender-core/src/network.rs:137
 msgid "Network snapshot accepts no arguments."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:238
+#: crates/linux-defender-core/src/network.rs:255
 msgid ""
 "Some network socket rows could not be read, and the list was limited to 4096 "
 "rows."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:243
+#: crates/linux-defender-core/src/network.rs:260
 msgid "Network socket list was limited to 4096 rows."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:250
+#: crates/linux-defender-core/src/network.rs:267
 msgid "Network socket listing timed out. Try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:254
+#: crates/linux-defender-core/src/network.rs:271
 msgid "Network socket listing could not be completed safely. Try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:261
+#: crates/linux-defender-core/src/network.rs:278
 msgid ""
 "Network socket listing returned invalid text and could not be read safely."
 msgstr ""
 
-#: crates/linux-defender-core/src/network.rs:268
+#: crates/linux-defender-core/src/network.rs:285
 msgid ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -2522,51 +2538,51 @@ msgstr ""
 msgid "Device Scan Complete"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:525
+#: desktop/src-tauri/src/runtime.rs:529
 msgid "Quick Scan"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:526
+#: desktop/src-tauri/src/runtime.rs:530
 msgid "Full Scan"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:527
+#: desktop/src-tauri/src/runtime.rs:531
 msgid "Home Folder"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:528
+#: desktop/src-tauri/src/runtime.rs:532
 msgid "Update Database"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:529
+#: desktop/src-tauri/src/runtime.rs:533
 msgid "Scan Profile"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:530
+#: desktop/src-tauri/src/runtime.rs:534
 msgid "Quit"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:531
+#: desktop/src-tauri/src/runtime.rs:535
 msgid "Scanning…"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:532
+#: desktop/src-tauri/src/runtime.rs:536
 msgid "Updating…"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:938
+#: desktop/src-tauri/src/runtime.rs:973
 msgid "Add Folders"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:940
+#: desktop/src-tauri/src/runtime.rs:975
 msgid "Add Files"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1025
+#: desktop/src-tauri/src/runtime.rs:1060
 msgid "Export"
 msgstr ""
 
-#: desktop/src-tauri/src/runtime.rs:1286
+#: desktop/src-tauri/src/runtime.rs:1322
 msgid "Open"
 msgstr ""
 
@@ -2584,7 +2600,7 @@ msgstr ""
 msgid "Database"
 msgstr ""
 
-#: desktop/src/App.tsx:126 desktop/src/pages/Logs.tsx:365
+#: desktop/src/App.tsx:126 desktop/src/pages/Logs.tsx:385
 msgid "Logs"
 msgstr ""
 
@@ -2786,7 +2802,7 @@ msgstr ""
 #: desktop/src/ScanProgressPanel.tsx:32
 #: desktop/src/pages/ConfigPreferences.tsx:1105
 #: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Logs.tsx:458 desktop/src/pages/Network.tsx:556
 #: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
@@ -2916,7 +2932,7 @@ msgstr ""
 msgid "Configuration content"
 msgstr ""
 
-#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:521
+#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:546
 msgid "Could not open documentation: {error}"
 msgstr ""
 
@@ -3063,7 +3079,7 @@ msgid "Error"
 msgstr ""
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:40
-#: desktop/src/pages/Network.tsx:487 desktop/src/pages/Network.tsx:488
+#: desktop/src/pages/Network.tsx:490 desktop/src/pages/Network.tsx:491
 msgid "Retry"
 msgstr ""
 
@@ -3116,7 +3132,7 @@ msgid "Cancelled"
 msgstr ""
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:55
-#: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
+#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:113 desktop/src/pages/Logs.tsx:128
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
@@ -3156,15 +3172,15 @@ msgstr ""
 msgid "Portmaster"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:404
+#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:429
 msgid "Checking"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:427
 msgid "Pass"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:427
 msgid "Warning"
 msgstr ""
 
@@ -3177,267 +3193,267 @@ msgid "Skipped"
 msgstr ""
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:194
+#: desktop/src/pages/Audit.tsx:219
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:201
+#: desktop/src/pages/Audit.tsx:226
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:202
+#: desktop/src/pages/Audit.tsx:227
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:203
+#: desktop/src/pages/Audit.tsx:228
 msgid "Security audit completed"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:241
+#: desktop/src/pages/Audit.tsx:266
 msgid "Could not receive progressive audit results: {error}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:279
+#: desktop/src/pages/Audit.tsx:304
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:284
+#: desktop/src/pages/Audit.tsx:309
 msgid "The selected application did not start"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:297
+#: desktop/src/pages/Audit.tsx:322
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:300
+#: desktop/src/pages/Audit.tsx:325
 msgid "Portmaster authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:302
+#: desktop/src/pages/Audit.tsx:327
 msgid "Portmaster authorization was not granted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:398
 msgid "System security audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:374
+#: desktop/src/pages/Audit.tsx:399
 msgid ""
 "Inspect your security posture and copy recommendations. Audit checks never "
 "change system configuration."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:403
 msgid "Hide missing optional items"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:379
+#: desktop/src/pages/Audit.tsx:404
 msgid "Include limited local malware scan"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:405
 msgid "Auditing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:405
 msgid "Refresh audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:229
+#: desktop/src/pages/Audit.tsx:412 desktop/src/protection.ts:229
 msgid "Protected"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:412
 msgid "Checking your system…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:412
 msgid "Action recommended"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid "Essential security checks are passing."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid "Running the essential security checks."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:392
+#: desktop/src/pages/Audit.tsx:417
 msgid "Deep scans"
 msgstr ""
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:392
+#: desktop/src/pages/Audit.tsx:417
 msgid ""
 "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
 "security scans to perform every check in sequence; each may request "
 "administrator authorization."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:422
 msgid "Running all security scans…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:422
 msgid "Run all security scans"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:427
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:427
 msgid "unavailable or skipped"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:431
 msgid "Essentials"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:431
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:412
+#: desktop/src/pages/Audit.tsx:437
 msgid "Acknowledged"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:413
+#: desktop/src/pages/Audit.tsx:438
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:443
 msgid "Revoking…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:443
 msgid "Revoke"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:422
+#: desktop/src/pages/Audit.tsx:447
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:449
+#: desktop/src/pages/Audit.tsx:474
 msgid "Portmaster — not detected (optional)"
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:454
+#: desktop/src/pages/Audit.tsx:479
 msgid "Portmaster — could not probe"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:463
+#: desktop/src/pages/Audit.tsx:488
 msgid "No audit details were returned."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:485
+#: desktop/src/pages/Audit.tsx:510
 msgid "All interfaces"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:486
+#: desktop/src/pages/Audit.tsx:511
 msgid "IPv6"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:486
+#: desktop/src/pages/Audit.tsx:511
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:310
+#: desktop/src/pages/Audit.tsx:512 desktop/src/pages/Database.tsx:310
 #: desktop/src/pages/Overview.tsx:52
 msgid "Unavailable"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:491
+#: desktop/src/pages/Audit.tsx:516
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:491
+#: desktop/src/pages/Audit.tsx:516
 msgid "Snapshot limit reached"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:493
+#: desktop/src/pages/Audit.tsx:518
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Protocol"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:334
+#: desktop/src/pages/Audit.tsx:520 desktop/src/pages/Network.tsx:337
 msgid "Local address"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Port"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Binding"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:339
+#: desktop/src/pages/Audit.tsx:520 desktop/src/pages/Network.tsx:342
 msgid "Process"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:554 desktop/src/pages/Components.tsx:192
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:195
+#: desktop/src/pages/Audit.tsx:556 desktop/src/pages/Components.tsx:195
 msgid "Could not copy command: {error}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
-#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:439
+#: desktop/src/pages/Audit.tsx:565 desktop/src/pages/Components.tsx:278
+#: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Copy"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Authorizing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Audit.tsx:566 desktop/src/pages/Network.tsx:556
 msgid "Open in browser"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Learn more"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Acknowledging…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Acknowledge"
 msgstr ""
 
@@ -4569,125 +4585,125 @@ msgstr ""
 msgid "Up to date"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:170
+#: desktop/src/pages/Logs.tsx:179
 msgid "Failed to load historical logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:185
+#: desktop/src/pages/Logs.tsx:194
 msgid "Log updates are unavailable: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:198 desktop/src/pages/Logs.tsx:214
+#: desktop/src/pages/Logs.tsx:207 desktop/src/pages/Logs.tsx:223
 msgid "Unable to determine ClamAV daemon status."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:207
+#: desktop/src/pages/Logs.tsx:216
 msgid "ClamAV daemon is not running."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:210
+#: desktop/src/pages/Logs.tsx:219
 msgid "ClamAV daemon is not installed."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:241
+#: desktop/src/pages/Logs.tsx:250
 msgid "Unable to load daemon logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:279
+#: desktop/src/pages/Logs.tsx:295
 msgid "Linux Defender received an incomplete log entry."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:282
+#: desktop/src/pages/Logs.tsx:302
 msgid "Failed to load log details: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:290 desktop/src/pages/Logs.tsx:300
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:310 desktop/src/pages/Logs.tsx:320
+#: desktop/src/pages/Logs.tsx:447
 msgid "Text"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:291 desktop/src/pages/Logs.tsx:301
+#: desktop/src/pages/Logs.tsx:311 desktop/src/pages/Logs.tsx:321
 msgid "Exported selected log."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:291
+#: desktop/src/pages/Logs.tsx:311
 msgid "Exported all logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:293
+#: desktop/src/pages/Logs.tsx:313
 msgid "Failed to export logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:303
+#: desktop/src/pages/Logs.tsx:323
 msgid "Failed to export log"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:311
+#: desktop/src/pages/Logs.tsx:331
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:317
+#: desktop/src/pages/Logs.tsx:337
 msgid "Log details copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:319
+#: desktop/src/pages/Logs.tsx:339
 msgid "Failed to copy log details"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:331
+#: desktop/src/pages/Logs.tsx:351
 msgid "Daemon logs copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:333
+#: desktop/src/pages/Logs.tsx:353
 msgid "Failed to copy daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:344
+#: desktop/src/pages/Logs.tsx:364
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:350
+#: desktop/src/pages/Logs.tsx:370
 msgid "Historical logs cleared."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:353
+#: desktop/src/pages/Logs.tsx:373
 msgid "Failed to clear logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:358
+#: desktop/src/pages/Logs.tsx:378
 msgid "Select a log entry to view details."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:359
+#: desktop/src/pages/Logs.tsx:379
 msgid "Error loading daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:365
+#: desktop/src/pages/Logs.tsx:385
 msgid "Review previous scan and update operations."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:369
+#: desktop/src/pages/Logs.tsx:389
 msgid "Log source"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:411
 msgid "Historical Logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:444
 msgid "ClamAV Daemon"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:411
 msgid "Previous scan and update operations"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
-#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:147
+#: desktop/src/pages/Logs.tsx:412 desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
 #: desktop/src/pages/SettingsPreferences.tsx:475
 #: desktop/src/pages/SettingsPreferences.tsx:502
@@ -4696,317 +4712,317 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:393 desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:436
 msgid "Export CSV"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:394 desktop/src/pages/Logs.tsx:417
+#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:437
 #: desktop/src/pages/Results.tsx:269
 msgid "Export JSON"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:458
 #: desktop/src/pages/Scan.tsx:810
 msgid "Clear All"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:397
+#: desktop/src/pages/Logs.tsx:417
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:399
+#: desktop/src/pages/Logs.tsx:419
 msgid "Loading logs…"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:399
+#: desktop/src/pages/Logs.tsx:419
 msgid "No historical logs yet."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:406
+#: desktop/src/pages/Logs.tsx:426
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:542
+#: desktop/src/pages/Logs.tsx:427 desktop/src/pages/Network.tsx:545
 msgid "Load More"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:407
+#: desktop/src/pages/Logs.tsx:427
 msgid "Show All ({count})"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:433 desktop/src/pages/Logs.tsx:438
 msgid "Log Details"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:435 desktop/src/pages/Logs.tsx:447
 msgid "Export Text"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Logs.tsx:428
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Logs.tsx:448
 #: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:818
 msgid "Fullscreen"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:444
 msgid "Live host daemon log output."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:445
 msgid "Stop Live Updates"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:445
 msgid "Start Live Updates"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:447
 msgid "Exported daemon logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:447
 msgid "Failed to export daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:428
+#: desktop/src/pages/Logs.tsx:448
 msgid "Daemon Logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:431
+#: desktop/src/pages/Logs.tsx:451
 msgid "Checking daemon status…"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:432
+#: desktop/src/pages/Logs.tsx:452
 msgid "Live refresh is active every 3 seconds."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:433
+#: desktop/src/pages/Logs.tsx:453
 msgid "Daemon logs will appear here after a successful read."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:458
 msgid "Clear All Logs?"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:458
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:247 desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:250 desktop/src/pages/Network.tsx:503
 msgid "Listening and bound"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:247
+#: desktop/src/pages/Network.tsx:250
 msgid "Connection"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:253
+#: desktop/src/pages/Network.tsx:256
 msgid "Reachable from the network"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:255
+#: desktop/src/pages/Network.tsx:258
 msgid "This computer only"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:257
+#: desktop/src/pages/Network.tsx:260
 msgid "Outgoing or connected"
 msgstr ""
 
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
-#: desktop/src/pages/Network.tsx:280
+#: desktop/src/pages/Network.tsx:283
 msgid "Copy {label}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:285
+#: desktop/src/pages/Network.tsx:288
 msgid ""
 "VirusTotal reports are unavailable for private, special, scoped, or wildcard "
 "addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:292
+#: desktop/src/pages/Network.tsx:295
 msgid "Address copied to clipboard"
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical clipboard error.
-#: desktop/src/pages/Network.tsx:294
+#: desktop/src/pages/Network.tsx:297
 msgid "Could not copy address: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:310 desktop/src/pages/Network.tsx:545
+#: desktop/src/pages/Network.tsx:313 desktop/src/pages/Network.tsx:548
 msgid "Open VirusTotal IP report"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:315
+#: desktop/src/pages/Network.tsx:318
 msgid "No remote address observed"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:316
+#: desktop/src/pages/Network.tsx:319
 msgid "No remote address is available to copy."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:335
+#: desktop/src/pages/Network.tsx:338
 msgid "Remote address"
 msgstr ""
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:341 desktop/src/pages/Network.tsx:515
+#: desktop/src/pages/Network.tsx:344 desktop/src/pages/Network.tsx:518
 msgid "PID {pid}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:346
+#: desktop/src/pages/Network.tsx:349
 msgid "Process information unavailable"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:369
+#: desktop/src/pages/Network.tsx:372
 msgid "Unknown process"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:412
+#: desktop/src/pages/Network.tsx:415
 msgid "Could not load network connections. Try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:451
+#: desktop/src/pages/Network.tsx:454
 msgid "The VirusTotal report address was invalid."
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:460
+#: desktop/src/pages/Network.tsx:463
 msgid "Could not open VirusTotal: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:478
+#: desktop/src/pages/Network.tsx:481
 msgid "Network Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:479
+#: desktop/src/pages/Network.tsx:482
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:482
+#: desktop/src/pages/Network.tsx:485
 msgid "Refreshing…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
 #: desktop/src/pages/SettingsPreferences.tsx:581
 #: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Loading…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:486
+#: desktop/src/pages/Network.tsx:489
 msgid "Loading network connections…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:488
+#: desktop/src/pages/Network.tsx:491
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:491
+#: desktop/src/pages/Network.tsx:494
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:491
+#: desktop/src/pages/Network.tsx:494
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:492
+#: desktop/src/pages/Network.tsx:495
 msgid "Captured at {time}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:498
+#: desktop/src/pages/Network.tsx:501
 msgid "Network socket filter"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:502
 msgid "All"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Network.tsx:504
 msgid "Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:503
+#: desktop/src/pages/Network.tsx:506
 msgid "Network view"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:504
+#: desktop/src/pages/Network.tsx:507
 msgid "Sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:505
+#: desktop/src/pages/Network.tsx:508
 msgid "By Program"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:510
 msgid "Search sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:510
 msgid "Search address, port, process, or PID"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:509
+#: desktop/src/pages/Network.tsx:512
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No socket records could be read from this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No network sockets were found in this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No sockets match the current filters."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "Network sockets by program"
 msgstr ""
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:521
+#: desktop/src/pages/Network.tsx:524
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Network.tsx:533
+#: desktop/src/pages/Network.tsx:536
 msgid "Network sockets"
 msgstr ""
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:536
+#: desktop/src/pages/Network.tsx:539
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:546
+#: desktop/src/pages/Network.tsx:549
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:551
+#: desktop/src/pages/Network.tsx:554
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Network.tsx:556
 msgid "Opening…"
 msgstr ""
 

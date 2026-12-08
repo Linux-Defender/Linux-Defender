@@ -18,6 +18,7 @@ export type AuditCheck = {
   launch_label?: string | null;
   optional_missing?: boolean;
   essential?: boolean;
+  previous_result?: boolean;
   listening_ports?: unknown;
 };
 
@@ -33,8 +34,10 @@ const STATUS_PRIORITY: readonly AuditStatus[] = [
   "fail", "warning", "unknown", "pass", "skipped", "checking",
 ];
 
-/** Core-equivalent overall status: acknowledged checks never contribute. */
-export function overallOf(checks: readonly AuditCheck[]): AuditStatus {
+/** Core-equivalent overall status: acknowledged checks never contribute, and
+ * neither does a saved earlier result. */
+export function overallOf(all: readonly AuditCheck[]): AuditStatus {
+  const checks = all.filter((check) => check.previous_result !== true);
   const outstanding = checks.filter((check) => !check.acknowledged);
   if (checks.length > 0 && outstanding.length === 0) return "pass";
   for (const candidate of STATUS_PRIORITY) {
@@ -69,7 +72,8 @@ export function countOutstanding(sections: readonly AuditSection[]): {
 } {
   const summary = { pass: 0, warning: 0, fail: 0, unknown: 0 };
   for (const check of sections.flatMap((section) => section.checks)) {
-    if (check.acknowledged || check.status === "checking") continue;
+    // A saved earlier result is shown for context and never adds to the totals.
+    if (check.acknowledged || check.previous_result === true || check.status === "checking") continue;
     if (check.status === "pass") summary.pass += 1;
     else if (check.status === "warning") summary.warning += 1;
     else if (check.status === "fail") summary.fail += 1;

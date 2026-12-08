@@ -5,6 +5,7 @@ use crate::{
     policy::{decode_open_target, is_safe_external_url, select_close_action, CloseAction},
     scan_progress::ScanProgressCoalescer,
     tray::{TrayController, TrayEvent, TrayLabels},
+    window_state::{self, WindowState},
 };
 use base64::{engine::general_purpose::STANDARD, Engine};
 use linux_defender_core::{
@@ -44,6 +45,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "app.startup_ready",
     "audit.acknowledge",
     "audit.deep",
+    "audit.last",
     "audit.launch",
     "audit.portmaster_authorize",
     "audit.revoke",
@@ -288,6 +290,8 @@ pub struct AppState {
     restarting: AtomicBool,
     frontend_ready: Arc<AtomicBool>,
     tray: Arc<TrayController>,
+    /// Size and maximized state of the main window, saved for the next start.
+    window_state: window_state::Tracker,
     monitor: Mutex<Option<linux_defender_core::platform::MonitorHandle>>,
     notifications: Notifications,
 }
@@ -542,6 +546,19 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         .ok()
         .and_then(|settings| settings.get("use_system_titlebar").and_then(Value::as_bool))
         .unwrap_or(true);
+    let (saved_window, window_state_invalid) =
+        match window_state::load(&ctx.paths.config_dir, (360.0, 480.0)) {
+            Ok(state) => (state, false),
+            Err(error) => {
+                let _ = linux_defender_core::logs::write_debug(
+                    &ctx,
+                    "WARNING",
+                    "native-runtime",
+                    &error,
+                );
+                (WindowState::default(), true)
+            }
+        };
     let state = AppState {
         ctx: ctx.clone(),
         initial: Mutex::new(StartupState {
@@ -567,6 +584,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         path_grants: PathGrants::default(),
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
+        window_state: window_state::Tracker::new(saved_window, window_state_invalid),
         exiting: AtomicBool::new(false),
         restarting: AtomicBool::new(false),
         frontend_ready: Arc::new(AtomicBool::new(false)),
@@ -610,6 +628,14 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             startup_state
         ])
         .on_window_event(|window, event| match event {
+            WindowEvent::Resized(size) if window.label() == "main" => {
+                if let Some(size) = window_state::restorable_size(window, *size) {
+                    window.app_handle().state::<AppState>().window_state.observe(
+                        size,
+                        window.is_maximized().unwrap_or(false),
+                    );
+                }
+            }
             WindowEvent::CloseRequested { api, .. } => {
                 // During an explicit quit, let Tauri close the window. Always
                 // preventing close here makes app.exit() hang forever.
@@ -664,7 +690,8 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                 .system_titlebar;
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
                 .title("Linux Defender")
-                .inner_size(900.0, 700.0)
+                .inner_size(saved_window.width, saved_window.height)
+                .maximized(saved_window.maximized)
                 .min_inner_size(360.0, 480.0)
                 .decorations(system_titlebar)
                 .resizable(true)
@@ -782,7 +809,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
                 // here would race it. Still perform a bounded best-effort
                 // shutdown so active jobs and the tray are not abandoned.
                 let cleanup = handle.clone();
-                std::thread::spawn(move || cleanup.state::<AppState>().shutdown());
+                std::thread::spawn(move || {
+                    let state = cleanup.state::<AppState>();
+                    persist_window_state(&state);
+                    state.shutdown();
+                });
                 return;
             }
             // Never block the GTK main loop during exit: a stuck job, monitor
@@ -792,7 +823,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             // join or job can never block the GTK main loop during exit.
             let cleanup_handle = handle.clone();
             std::thread::spawn(move || {
-                cleanup_handle.state::<AppState>().shutdown();
+                let state = cleanup_handle.state::<AppState>();
+                // Write the window size before the window is gone, so a quit
+                // that never saw a hide event still restores where it ended.
+                persist_window_state(&state);
+                state.shutdown();
                 std::process::exit(0);
             });
             std::thread::spawn(|| {
@@ -1213,6 +1248,7 @@ fn queue_close_action(app: &AppHandle, action: CloseAction) {
                 if let Some(window) = handle.get_webview_window("main") {
                     let _ = window.hide();
                 }
+                persist_window_state(&state);
             }
             CloseAction::Quit => {
                 force_exit(&handle);
@@ -1400,6 +1436,27 @@ fn apply_start_minimize(app: &AppHandle) {
     }
 }
 
+/// Saves the main window's size and maximized state when they changed.
+fn persist_window_state(state: &AppState) {
+    if let Err(error) = state
+        .window_state
+        .save_if_changed(&state.ctx.paths.config_dir)
+    {
+        let _ = linux_defender_core::logs::write_debug(
+            &state.ctx,
+            "WARNING",
+            "native-runtime",
+            &format!("window state was not saved: {error}"),
+        );
+    }
+}
+
+/// [`persist_window_state`] off the UI thread, for a window going to the tray.
+fn persist_window_state_later(app: &AppHandle) {
+    let app = app.clone();
+    tauri::async_runtime::spawn_blocking(move || persist_window_state(&app.state::<AppState>()));
+}
+
 fn show_window(app: &AppHandle) -> Result<(), String> {
     app.state::<AppState>()
         .start_minimized_pending
@@ -1418,6 +1475,7 @@ fn toggle_window(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
         if window.is_visible().unwrap_or(true) {
             let _ = window.hide();
+            persist_window_state_later(app);
         } else {
             let _ = show_window(app);
         }

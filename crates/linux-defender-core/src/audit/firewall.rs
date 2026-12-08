@@ -1,8 +1,10 @@
 use super::{
-    tr, AuditCategory, AuditCheck, AuditSection, AuditStatus, Context, URL_FIREWALLD, URL_NFTABLES,
-    URL_UFW,
+    text, tr, AuditCategory, AuditCheck, AuditSection, AuditStatus, Context, URL_FIREWALLD,
+    URL_NFTABLES, URL_UFW,
 };
+use crate::common::atomic_write;
 use crate::host_probe::{run_limited_command, LimitedCommandOutput};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, VecDeque};
 use std::path::{Path, PathBuf};
@@ -12,11 +14,107 @@ const PROBE_TIMEOUT: Duration = Duration::from_secs(2);
 const AUTH_TIMEOUT: Duration = Duration::from_secs(120);
 const PROBE_OUTPUT_LIMIT: usize = 256 * 1024;
 const UFW_PATHS: [&str; 3] = ["/usr/sbin/ufw", "/usr/bin/ufw", "/sbin/ufw"];
+const VERIFIED_UFW_FILE: &str = "audit_ufw_status.json";
+
+/// Id of the row that shows the saved result of the last UFW check with
+/// administrator access. Its acknowledgement is stored under "ufw".
+pub(super) const PREVIOUS_UFW_ID: &str = "ufw_previous";
 
 pub(super) fn check_firewall(ctx: &Context) -> AuditSection {
     let ufw = inspect_ufw(&probe("ufw", &["status", "verbose"]));
     let ufw_service_active = ufw == UfwState::Unknown && ufw_unprivileged_signal();
-    build_firewall(ctx, ufw, ufw_service_active)
+    let mut section = build_firewall(ctx, ufw, ufw_service_active);
+    // A saved result says nothing once UFW is no longer installed.
+    if ufw == UfwState::Unknown && trusted_ufw_path().is_some() {
+        if let Some(verified) = load_verified_ufw(ctx, ufw_service_active) {
+            add_previous_ufw(ctx, &mut section, &verified);
+        }
+    }
+    section
+}
+
+/// The last UFW status read with administrator access. Without root the
+/// quick check cannot read it again, so it is shown as its own dated row
+/// that keeps its acknowledgement but never counts toward any status. A new
+/// check with administrator access replaces it.
+#[derive(Debug, Deserialize, Serialize)]
+struct VerifiedUfw {
+    state: UfwState,
+    /// Whether another firewall manager made an inactive UFW a pass.
+    #[serde(default)]
+    other_manager_active: bool,
+    /// When the check ran, as an RFC 3339 timestamp.
+    checked_at: String,
+}
+
+fn store_verified_ufw(ctx: &Context, state: UfwState, other_manager_active: bool) {
+    let record = VerifiedUfw {
+        state,
+        other_manager_active,
+        checked_at: chrono::Utc::now().to_rfc3339(),
+    };
+    let result = serde_json::to_vec(&record)
+        .map_err(|error| error.to_string())
+        .and_then(|bytes| {
+            std::fs::create_dir_all(&ctx.paths.data_dir).map_err(|error| error.to_string())?;
+            atomic_write(&ctx.paths.data_dir.join(VERIFIED_UFW_FILE), &bytes, 0o600)
+        });
+    if let Err(error) = result {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "WARNING",
+            "linux-defender-core.audit",
+            &format!("The verified UFW status was not saved: {error}"),
+        );
+    }
+}
+
+/// The stored result while it still agrees with what can be seen without
+/// root: an active UFW must still be running and an inactive one must not.
+fn load_verified_ufw(ctx: &Context, service_active: bool) -> Option<VerifiedUfw> {
+    let bytes = std::fs::read(ctx.paths.data_dir.join(VERIFIED_UFW_FILE)).ok()?;
+    let mut verified = serde_json::from_slice::<VerifiedUfw>(&bytes).ok()?;
+    let consistent = match verified.state {
+        UfwState::Active { .. } => service_active,
+        UfwState::Inactive => !service_active,
+        _ => false,
+    };
+    let checked_at = chrono::DateTime::parse_from_rfc3339(&verified.checked_at).ok()?;
+    verified.checked_at = crate::i18n::format_local_date_time(ctx, checked_at);
+    consistent.then_some(verified)
+}
+
+/// Shows the saved result as its own row with the status, cause and
+/// fingerprint the check with administrator access had, so its
+/// acknowledgement is shown and can be revoked.
+fn add_previous_ufw(ctx: &Context, section: &mut AuditSection, verified: &VerifiedUfw) {
+    // Translators: UFW is the name of the firewall application.
+    let name = tr(ctx, "UFW Firewall (last administrator check)");
+    let mut row = ufw_status_check(
+        ctx,
+        name,
+        verified.state,
+        verified.other_manager_active,
+        false,
+    );
+    row.id = PREVIOUS_UFW_ID.to_owned();
+    row.detail = text(
+        ctx,
+        // Translators: {date} is a date and time, {result} the earlier UFW result sentence.
+        "Last check with administrator access on {date}: {result}",
+        &[
+            ("{date}", verified.checked_at.clone()),
+            ("{result}", std::mem::take(&mut row.detail)),
+        ],
+    );
+    row.recommendation = Some(tr(
+        ctx,
+        // Translators: UFW is the name of the firewall application.
+        "This saved result does not count toward the current status until UFW is checked again with administrator access.",
+    ));
+    row.info_url = Some(URL_UFW.to_owned());
+    row.previous_result = true;
+    section.push(row);
 }
 
 /// Without root, `ufw status` itself cannot be read, but UFW's active/enabled
@@ -271,6 +369,13 @@ fn finish_ufw_status(
         ));
     }
     let mut section = build(state);
+    // An inactive UFW passes only when another firewall manager is active.
+    let other_manager_active = state == UfwState::Inactive
+        && section
+            .checks
+            .iter()
+            .any(|row| row.id == "ufw" && row.status == AuditStatus::Pass);
+    store_verified_ufw(ctx, state, other_manager_active);
     super::acknowledgements::apply(ctx, &mut section);
     ctx.emit(
         "audit-progress",
@@ -288,7 +393,8 @@ fn usable(output: &LimitedCommandOutput) -> bool {
     )
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
 enum InputPolicy {
     Deny,
     Reject,
@@ -296,7 +402,8 @@ enum InputPolicy {
     Unverified,
 }
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
 enum UfwState {
     Active {
         incoming: InputPolicy,

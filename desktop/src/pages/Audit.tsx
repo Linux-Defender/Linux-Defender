@@ -100,6 +100,19 @@ function categoryIndex(category: string): number {
   return category === "deep_scan_lynis" ? 100 : 101;
 }
 
+function isDeepSection(section: AuditSection): boolean {
+  return section.category === "deep_scan_lynis" || section.category === "deep_scan_rootkit";
+}
+
+/** The valid sections of the last stored report, sorted for display; empty when there is none. */
+export function parseLastReport(value: unknown): AuditSection[] {
+  if (typeof value !== "object" || value === null || !("sections" in value) || !Array.isArray(value.sections)) return [];
+  return value.sections
+    .map((section: unknown) => parseAuditProgress({ section }))
+    .filter((section): section is AuditSection => section !== null)
+    .sort((left, right) => categoryIndex(left.category) - categoryIndex(right.category));
+}
+
 function parseAuditProgress(value: unknown): AuditSection | null {
   if (
     typeof value !== "object" ||
@@ -148,6 +161,7 @@ function parseAuditProgress(value: unknown): AuditSection | null {
       ("acknowledged" in check && typeof check.acknowledged !== "boolean") ||
       ("essential" in check && typeof check.essential !== "boolean") ||
       ("optional_missing" in check && typeof check.optional_missing !== "boolean") ||
+      ("previous_result" in check && typeof check.previous_result !== "boolean") ||
       ("listening_ports" in check && check.listening_ports !== null
         && (typeof check.listening_ports !== "object" || Array.isArray(check.listening_ports)))
     ) return null;
@@ -169,6 +183,17 @@ export default function Audit(): JSX.Element {
 
   const applySection = (section: AuditSection): void => {
     setSections((current) => replaceSection(current, section));
+  };
+
+  // Brings back the deep scans of the last audit. The quick checks are run
+  // again right away, so their stored results are not shown.
+  const restoreLastReport = async (): Promise<void> => {
+    try {
+      const restored = parseLastReport(await request<unknown>("audit.last")).filter(isDeepSection);
+      setSections((current) => current.length > 0 ? current : restored);
+    } catch {
+      // Without a stored report the page simply starts a fresh audit.
+    }
   };
 
 
@@ -232,14 +257,14 @@ export default function Audit(): JSX.Element {
     }).then((cleanup) => {
       if (active) {
         unlisten = cleanup;
-        void runAudit();
+        void restoreLastReport().then(() => { if (active) void runAudit(); });
       } else {
         cleanup();
       }
     }).catch((eventError) => {
       if (active) {
         setError(_("Could not receive progressive audit results: {error}", { error: errorText(eventError) }));
-        void runAudit();
+        void restoreLastReport().then(() => { if (active) void runAudit(); });
       }
     });
     return () => {
@@ -364,7 +389,7 @@ export default function Audit(): JSX.Element {
   // on-screen promise that acknowledged findings stop counting.
   const heroStatus = overallOf(essentials);
   const tierSections = CATEGORY_ORDER.map((category) => sections.find((section) => section.category === category)).filter((section): section is AuditSection => section !== undefined);
-  const deepSections = sections.filter((section) => section.category.startsWith("deep_scan_"));
+  const deepSections = sections.filter(isDeepSection);
 
   return (
     <main className="page audit-page" aria-labelledby="audit-title">

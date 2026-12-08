@@ -498,6 +498,22 @@ msgstr "UFW 已启用，但无法验证其默认入站策略。"
 msgid "UFW status could not be inspected safely."
 msgstr "无法安全地检查 UFW 状态。"
 
+#: crates/linux-defender-core/src/audit/firewall.rs:93
+msgid "UFW Firewall (last administrator check)"
+msgstr "UFW 防火墙（上次管理员检查）"
+
+#. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
+#: crates/linux-defender-core/src/audit/firewall.rs:102
+msgid "Last check with administrator access on {date}: {result}"
+msgstr "上次使用管理员权限检查于 {date}：{result}"
+
+#. Translators: UFW is the name of the firewall application.
+#: crates/linux-defender-core/src/audit/firewall.rs:111
+msgid ""
+"This saved result does not count toward the current status until UFW is "
+"checked again with administrator access."
+msgstr "在再次使用管理员权限检查 UFW 之前，此已保存的结果不计入当前状态。"
+
 #: crates/linux-defender-core/src/audit/firewall.rs:438
 msgid "UFW Firewall"
 msgstr "UFW 防火墙"

@@ -535,6 +535,22 @@ msgstr ""
 msgid "UFW status could not be inspected safely."
 msgstr "L’état d’UFW n’a pas pu être examiné en toute sécurité."
 
+#: crates/linux-defender-core/src/audit/firewall.rs:93
+msgid "UFW Firewall (last administrator check)"
+msgstr "Pare-feu UFW (dernière vérification avec les droits d’administrateur)"
+
+#. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
+#: crates/linux-defender-core/src/audit/firewall.rs:102
+msgid "Last check with administrator access on {date}: {result}"
+msgstr "Dernière vérification avec les droits d’administrateur le {date} : {result}"
+
+#. Translators: UFW is the name of the firewall application.
+#: crates/linux-defender-core/src/audit/firewall.rs:111
+msgid ""
+"This saved result does not count toward the current status until UFW is "
+"checked again with administrator access."
+msgstr "Ce résultat enregistré ne compte pas dans l’état actuel tant qu’UFW n’a pas été vérifié à nouveau avec les droits d’administrateur."
+
 #: crates/linux-defender-core/src/audit/firewall.rs:438
 msgid "UFW Firewall"
 msgstr "Pare-feu UFW"

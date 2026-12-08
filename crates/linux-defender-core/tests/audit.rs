@@ -14,6 +14,8 @@ fn audit_check(status: AuditStatus) -> AuditCheck {
         name: "fixture".to_owned(),
         status,
         detail: "fixture".to_owned(),
+        cause: String::new(),
+        previous_result: false,
         optional_missing: false,
         essential: false,
         recommendation: None,
