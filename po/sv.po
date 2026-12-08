@@ -7172,16 +7172,16 @@ msgstr ""
 
 #: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Request Limits"
-msgstr "Begär begränsningar"
+msgstr "Begränsningar för förfrågningar"
 
 #: desktop/src/pages/SettingsPreferences.tsx:475
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
 msgstr ""
-"Standardvärdena matchar den gratis nivån. Öka dem om din API-nyckel tillåter "
-"fler begäranden; 0 stänger av en begränsning och lämnar throttling till "
-"VirusTotal."
+"Standardvärdena motsvarar den kostnadsfria nivån. Höj dem om din API-nyckel "
+"tillåter fler förfrågningar. 0 stänger av en gräns och överlåter "
+"begränsningen till VirusTotal."
 
 #: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Requests per Minute"
@@ -7193,7 +7193,7 @@ msgstr "Begäranden per dag"
 
 #: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Counted across restarts."
-msgstr "Räknas över omstarter."
+msgstr "Räkningen behålls vid omstart."
 
 #: desktop/src/pages/SettingsPreferences.tsx:475
 #: desktop/src/pages/SettingsPreferences.tsx:502

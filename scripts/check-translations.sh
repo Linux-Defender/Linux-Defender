@@ -4,7 +4,8 @@
 # Checks:
 #   1. POT and catalog syntax plus gettext format-string consistency.
 #   2. Every active catalog has exact compiled coverage, complete plural forms,
-#      and preserved named brace placeholders.
+#      and preserved named brace placeholders. Plurals are also checked in the
+#      PO source, because msgfmt drops some half-translated entries.
 #   3. po/en.po (source language) exists and LINGUAS names exactly the other
 #      shipped catalogs, as Weblate's LINGUAS add-on maintains it.
 #   4. Draft catalogs (po/DRAFT_LINGUAS) do not ship yet: a code listed
@@ -32,20 +33,29 @@ ERRORS=0
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
+# One language code per line; `#` starts a comment. Only ASCII whitespace is
+# trimmed and a line must be exactly one code such as `de`, `pt_BR` or
+# `sr@latin`, so "e t" can never be misread as "et". build.rs and
+# debian/build-deb.sh use the same format.
+manifest_code() {
+    local LC_ALL=C
+    local line="${1%%#*}"
+    line="${line#"${line%%[![:space:]]*}"}"
+    line="${line%"${line##*[![:space:]]}"}"
+    printf '%s' "$line"
+    [ -z "$line" ] || [[ "$line" =~ ^[A-Za-z]{2,3}(_[A-Za-z0-9]+)?(@[A-Za-z0-9]+)?$ ]]
+}
+
 mapfile -t PO_FILES < <(find po/ -maxdepth 1 -type f -name "*.po" -printf '%f\n' | sort)
 LINGUAS_CODES=()
 if [ -f "$LINGUAS" ]; then
     while IFS= read -r line || [ -n "$line" ]; do
-        line="${line%%#*}"
-        line="${line#"${line%%[![:space:]]*}"}"
-        line="${line%"${line##*[![:space:]]}"}"
-        [ -z "$line" ] && continue
-        if [[ "$line" =~ [[:space:]] ]]; then
-            echo "::error file=$LINGUAS::List one language code per line: '$line'"
+        if ! line="$(manifest_code "$line")"; then
+            echo "::error file=$LINGUAS::Not a language code: '$line'"
             ERRORS=$((ERRORS + 1))
             continue
         fi
-        LINGUAS_CODES+=("$line")
+        [ -n "$line" ] && LINGUAS_CODES+=("$line")
     done < "$LINGUAS"
     mapfile -t LINGUAS_CODES < <(printf '%s\n' "${LINGUAS_CODES[@]}" | grep -v '^$' | sort)
 else
@@ -101,16 +111,12 @@ done
 DRAFT_CODES=()
 if [ -f "$DRAFT_LINGUAS" ]; then
     while IFS= read -r line || [ -n "$line" ]; do
-        line="${line%%#*}"
-        line="${line#"${line%%[![:space:]]*}"}"
-        line="${line%"${line##*[![:space:]]}"}"
-        [ -z "$line" ] && continue
-        if [[ "$line" =~ [[:space:]] ]]; then
-            echo "::error file=$DRAFT_LINGUAS::List one language code per line"
+        if ! line="$(manifest_code "$line")"; then
+            echo "::error file=$DRAFT_LINGUAS::Not a language code: '$line'"
             ERRORS=$((ERRORS + 1))
             continue
         fi
-        DRAFT_CODES+=("$line")
+        [ -n "$line" ] && DRAFT_CODES+=("$line")
     done < "$DRAFT_LINGUAS"
 fi
 for language in "${DRAFT_CODES[@]}"; do
@@ -157,6 +163,13 @@ else
 fi
 
 echo "Validating active catalogs..."
+# msgfmt drops a plural entry whose first form is empty, so a half-translated
+# plural would never reach the compiled-catalog check below.
+if [ "$BUN_AVAILABLE" = true ] && [ "${#PO_FILES[@]}" -gt 0 ] \
+    && ! bun "$SCRIPT_DIR/check-po-plurals.ts" "${PO_FILES[@]/#/po/}"; then
+    echo "::error::Translated plural entries must fill every form"
+    ERRORS=$((ERRORS + 1))
+fi
 COMPILED_CATALOGS=()
 for po in "${PO_FILES[@]}"; do
     language="${po%.po}"
@@ -168,12 +181,24 @@ for po in "${PO_FILES[@]}"; do
         continue
     fi
 
-    if [ -f "$POT" ] && ! msgcmp "$po_path" "$POT" >/dev/null; then
+    msgcmp_options=()
+    if [[ " ${DRAFT_CODES[*]} " == *" $language "* ]]; then
+        # Untranslated and fuzzy entries in a draft still count as present.
+        # Compiling ignores fuzzy entries, so they never ship.
+        msgcmp_options=(--use-untranslated --use-fuzzy)
+    fi
+    if [ -f "$POT" ] && ! msgcmp "${msgcmp_options[@]}" "$po_path" "$POT" >/dev/null; then
         echo "::error file=$po_path::Active catalog is incompatible with $POT"
         ERRORS=$((ERRORS + 1))
     fi
 
-    COMPILED_CATALOGS+=("$language=$compiled_catalog")
+    # Draft catalogs do not ship: untranslated entries are allowed there, but
+    # check-compiled-catalogs.ts still validates every translated entry.
+    if [[ " ${DRAFT_CODES[*]} " == *" $language "* ]]; then
+        COMPILED_CATALOGS+=("draft:$language=$compiled_catalog")
+    else
+        COMPILED_CATALOGS+=("$language=$compiled_catalog")
+    fi
 done
 
 if [ -f "$POT" ] && [ "${#COMPILED_CATALOGS[@]}" -eq "${#PO_FILES[@]}" ]; then

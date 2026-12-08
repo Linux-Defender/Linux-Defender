@@ -26,6 +26,7 @@ python3 scripts/check-unused-code-guard.py || fail "TypeScript unused-code guard
 python3 scripts/check-support-parity.py || fail "cross-service support parity"
 python3 scripts/tests/test_support_parity.py >/dev/null || fail "support parity checker tests"
 python3 scripts/tests/test_url_list_layout.py >/dev/null || fail "URL list layout checker tests"
+python3 scripts/tests/test_upstream_urls.py >/dev/null || fail "Upstream URL fallback tests"
 python3 scripts/tests/test_metric_grid_layout.py >/dev/null || fail "metric grid layout checker tests"
 python3 scripts/check-ipc-operations.py || fail "frontend calls an IPC action the core cannot serve"
 

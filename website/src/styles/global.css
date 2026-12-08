@@ -374,6 +374,10 @@ html.light .product-preview [class~="border-white/10"] { border-color: rgba(255,
    on them instead of the light-mode ink override, which fails AA contrast. */
 html.light .term [class~="text-guard-sage"],
 html.light .product-preview [class~="text-guard-sage"] { color: #7ce38b; }
+/* The same applies to the warning token: deep-amber on the dark terminal was
+   only 3.14:1 in light mode. Keep the dark-surface amber in both themes. */
+html.light .term [class~="text-guard-amber"],
+html.light .product-preview [class~="text-guard-amber"] { color: #f4b740; }
 
 /* FAQ number bubble */
 html.light details summary span[class~="bg-guard-forest/20"] {

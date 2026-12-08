@@ -13,7 +13,10 @@ push on an isolated runner; a reachable network still enforces the threshold.
 from __future__ import annotations
 
 import math
+import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -60,6 +63,34 @@ def network_egress_available() -> bool:
     return False
 
 
+def curl_status(url: str) -> int | None:
+    """Second transport for a URL whose urllib fetch raised a transport error.
+
+    Some runners allow curl but reject Python's urllib (or vice versa). A
+    transport-only failure must not look like a dead link; a definitive HTTP
+    answer from either transport still is one.
+    """
+    if not shutil.which("curl"):
+        return None
+    try:
+        result = subprocess.run(
+            [
+                "curl", "-sS", "-L", "-o", os.devnull,
+                "-w", "%{http_code}", "--max-time", "25",
+                "-A", "linux-defender-doc-link-check",
+                url,
+            ],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=False,
+        )
+    except Exception:
+        return None
+    code = result.stdout.strip()
+    return int(code) if code.isdigit() else None
+
+
 def check(url: str) -> tuple[str, str]:
     req = urllib.request.Request(url, method="GET", headers={
         "User-Agent": "linux-defender-doc-link-check",
@@ -78,6 +109,16 @@ def check(url: str) -> tuple[str, str]:
             # A definitive answer: the host replied and the URL is gone.
             return ("dead", str(exc.code))
         except Exception as exc:
+            # A transport error says nothing about the URL. Ask curl, which
+            # uses a different network path on runners where urllib is blocked.
+            fallback = curl_status(url)
+            if fallback is not None:
+                if 200 <= fallback < 400:
+                    return ("ok", str(fallback))
+                if fallback in {403, 404, 410}:
+                    return ("dead", str(fallback))
+                if fallback in {429, 500, 502, 503, 504}:
+                    return ("transient", f"HTTP {fallback} via curl")
             if attempt_number < ATTEMPTS_PER_PASS - 1:
                 time.sleep(1 + attempt_number)
                 continue

@@ -11,8 +11,10 @@ Two regressions are guarded here:
     rules, so scoped hover colors must stay present or the nav becomes hard to
     read on light backgrounds.
   * Light mode must not repaint the intentionally-dark terminal/preview with
-    dark ink, and small secondary text and FAQ number bubbles must keep AA
-    contrast. These were found by a light-mode Lighthouse run.
+    dark ink. Both the sage and the amber token need their dark-surface colour
+    there; deep-amber on the dark terminal measured only 3.14:1. Small secondary
+    text and FAQ number bubbles must keep AA contrast too. These were found by
+    light-mode Lighthouse runs and a browser contrast sweep.
 
 A duplicate copy in Base.astro is rejected too: the head script already runs
 on every page, and a second copy is dead code that drifts independently.
@@ -59,6 +61,8 @@ def check(root: Path = ROOT) -> list[str]:
             'html.light header.sticky #theme-toggle:hover',
             'html.light .term [class~="text-guard-sage"]',
             'html.light .product-preview [class~="text-guard-sage"]',
+            'html.light .term [class~="text-guard-amber"]',
+            'html.light .product-preview [class~="text-guard-amber"]',
             'text-white/50"] { color: rgba(20, 32, 26, 0.72); }',
             'text-white/45"] { color: rgba(20, 32, 26, 0.72); }',
             'text-white/40"] { color: rgba(20, 32, 26, 0.70); }',
