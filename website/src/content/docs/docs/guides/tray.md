@@ -21,7 +21,7 @@ Right-click the icon to show/hide the window, run Quick Scan or Full Scan, selec
 
 ## Autostart
 
-Enable **Start in System Tray**, then create a user autostart entry if you want launch-on-login. Keep path scans separate: passing a file or folder deliberately opens the window.
+**Preferences → Startup → Launch at login** writes a user autostart entry so Linux Defender starts when you sign in; turning it off removes the entry. The entry is owned by the current user and starts the installed app directly (Flatpak installs use `flatpak run`). Keep path scans separate: passing a file or folder deliberately opens the window. The setting is stored as `launch_at_login` in `settings.json`, so no manual `.desktop` file is needed.
 
 ### Validate on Sway
 

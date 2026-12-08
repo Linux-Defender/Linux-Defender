@@ -550,6 +550,24 @@
           "Adaptive checks"
         ]
       }
+    },
+    {
+      "id": "launch-at-login",
+      "why": "The login-start preference writes a user autostart entry from the core and must stay visible in the UI, documented on the site, and recorded in the parity ledger.",
+      "layers": {
+        "core": [
+          "launch_at_login"
+        ],
+        "frontend": [
+          "launch_at_login"
+        ],
+        "site": [
+          "launch_at_login"
+        ],
+        "docs": [
+          "launch_at_login"
+        ]
+      }
     }
   ]
 }

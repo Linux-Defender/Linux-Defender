@@ -8145,6 +8145,14 @@ msgstr "System ist geschützt"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#: desktop/src/pages/SettingsPreferences.tsx:310
+msgid "Startup"
+msgstr "Startup"
+
+#: desktop/src/pages/SettingsPreferences.tsx:311
+msgid "Launch at login"
+msgstr "Launch at login"
+
 #~ msgid "Network connection failed after retries"
 #~ msgstr "Network connection failed after retries"
 

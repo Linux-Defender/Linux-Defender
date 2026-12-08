@@ -307,6 +307,9 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
       <Field label={_("When closing window")}><select value={valueString(settings, "close_behavior", "ask")} onChange={(event) => void saveSetting("close_behavior", event.target.value)}>{CLOSE_BEHAVIOR.map((value) => <option key={value} value={value}>{closeBehaviorLabel(value)}</option>)}</select></Field>
       <Field label={_("Start in System Tray")} detail={_("Launch in the background and show only the tray icon.")}><input type="checkbox" checked={valueBoolean(settings, "start_minimized", false)} onChange={(event) => void saveSetting("start_minimized", event.target.checked)} /></Field>
     </Section> : <Section title={_("Window Behavior")} description={_("System tray is not available. Window behavior settings require an active system tray.")} />}
+    <Section title={_("Startup")}>
+      <Field label={_("Launch at login")}><input type="checkbox" checked={valueBoolean(settings, "launch_at_login", false)} onChange={(event) => void saveSetting("launch_at_login", event.target.checked)} /></Field>
+    </Section>
     <Section title={_("Window Appearance")} description={_("Choose how the application window frame is drawn.")}>
       <Field label={_("Use System Title Bar")} detail={_("Turn this off to draw minimize, maximize, and close controls inside Linux Defender. Restart to apply.")}>
         <input type="checkbox" checked={valueBoolean(settings, "use_system_titlebar", true)} onChange={async (event) => {

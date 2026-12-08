@@ -31,6 +31,8 @@ upstream README, the published reviews, and GitHub's repository API.
 | Thunar Send To Shredder | <https://github.com/dave-theunsub/thunar-sendto-shredder> | URL active / unmaintained (2019-04-11) | Peripheral Thunar Send-To `.desktop` pattern reference. Its destructive shredding behavior is deliberately not ported. |
 | sPROFFEs/ClamAV-GUI | <https://github.com/sPROFFEs/ClamAV-GUI> | Active 2026-11-28 (non-commercial license) | C#/Avalonia behavior reference only. Its structured scan reports and proxy documentation informed independent additions; no code copied. |
 | wusel1007/clamav-gui | <https://github.com/wusel1007/clamav-gui> | Active 2026-11-17 (GPL-3.0) | C++/Qt6 behavior reference only. Profiles, scheduling, service menus and multi-select are already implemented independently in this MIT project. |
+| asmerovski/KlamAV | <https://github.com/asmerovski/KlamAV> | Active 2026-11-18 (GPL-3.0) | Modern Qt 6/C++ KDE frontend reviewed at `1d3d540a`. Its startup-login preference was the one feature not already carried, and is now an independent `launch_at_login` setting; daily/weekly systemd scheduling, quarantine permission retention, bounded/async scan options, symlink/archive handling, the Dolphin action and the tray busy tooltip were already covered. Behavior reference only; no GPL code copied. |
+| KlamAV (historical) | <https://sourceforge.net/projects/klamav/> and <https://community.linuxmint.com/software/view/klamav> | Stale (SourceForge last updated 2013, Alpha, GPLv2) | Listings for the original C++/KDE KlamAV (on-access and mail scanning, virus browser, scheduler). The GitHub project above is a separate modern rewrite that shares the name. Behavior reference only. |
 | ClamShield (project) | <https://sourceforge.net/projects/clamshield/> | Beta, Windows-only (GPL discrepancy) | Behavior reference only. Idle-only scheduling and YARA bounds reviewed; Windows-specific, Electron and cloud behaviors deliberately not ported. |
 | ClamShield (source) | <https://github.com/orloxgr/ClamShield> | Active 2026-11-05 (GPL-2.0 per LICENSE) | Actual code host; GPL-2.0 vs SourceForge GPLv3 discrepancy recorded. No code copied. |
 | AUR `clamav-gui` | <https://aur.archlinux.org/packages/clamav-gui> | Active (packaging for wusel1007, x86_64 only) | Packaging comparison only. Linux Defender's own AUR recipes cover x86_64 + aarch64. |
@@ -38,7 +40,7 @@ upstream README, the published reviews, and GitHub's repository API.
 ## Repository ownership and licensing
 
 - **MIT**: ClamUI and this repository. Preserve original notices when adopting upstream work.
-- **GPL-3.0**: Lenspect. Its behavior may be implemented independently, but its code must not be copied into Linux Defender without an explicit licensing decision.
+- **GPL-3.0**: Lenspect and the modern asmerovski/KlamAV rewrite. Their behavior may be implemented independently, but their code must not be copied into Linux Defender without an explicit licensing decision.
 - **GPL-2.0**: ClamAV Bytecode Compiler. Reference only; no code or build dependency was adopted.
 - **Perl/Artistic/GPL mix**: ClamTk and its plugins. Treat as behavior reference only; the Perl reference tree was retired after parity was captured. The four desktop plugins are GPL-1-or-later **or** Artistic, with BSD-style translation files (`clamtk-gnome` is GPL/Artistic without the BSD translation clause). No plugin code was copied; matching behaviors were implemented independently under MIT.
 

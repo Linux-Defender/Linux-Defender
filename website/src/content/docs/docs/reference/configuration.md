@@ -36,6 +36,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `notifications_enabled` | `true` | Global application notifications |
 | `minimize_to_tray` / `start_minimized` | `false` | `start_minimized` is authoritative; `minimize_to_tray` is a retained compatibility key |
 | `close_behavior` | `null` | `minimize`, `quit`, or `ask` (`null` uses the default) |
+| `launch_at_login` | `false` | Write a user autostart entry that starts Linux Defender when you sign in. Turning it off removes the entry; Flatpak installs start through `flatpak run` |
 | `scan_backend` | `"auto"` | `auto`, `daemon`, or `clamscan` |
 | `daemon_socket_path` | `""` | Optional daemon socket override |
 | `show_live_progress` | `true` | Detailed scan progress |

@@ -2,6 +2,7 @@ pub type AppResult<T> = Result<T, String>;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 pub mod audit;
+mod autostart;
 pub mod cli;
 pub mod common;
 pub mod config;

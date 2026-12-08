@@ -8072,6 +8072,14 @@ msgstr "Systemet är skyddat"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "En skanning pågår — avsluta den innan du startar om"
 
+#: desktop/src/pages/SettingsPreferences.tsx:310
+msgid "Startup"
+msgstr "Startup"
+
+#: desktop/src/pages/SettingsPreferences.tsx:311
+msgid "Launch at login"
+msgstr "Launch at login"
+
 #~ msgid "AppArmor is not in use because SELinux is active"
 #~ msgstr "AppArmor används inte eftersom SELinux är aktivt"
 

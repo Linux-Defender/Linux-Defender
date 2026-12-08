@@ -86,6 +86,19 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
             for key in SECRET_SETTING_KEYS {
                 patch.remove(*key);
             }
+            if let Some(value) = patch.get(crate::autostart::SETTING_KEY) {
+                if !value.is_boolean() {
+                    return Err("launch_at_login must be true or false".into());
+                }
+            }
+            let launch_at_login = patch
+                .get(crate::autostart::SETTING_KEY)
+                .and_then(Value::as_bool);
+            let previous_launch_at_login = ctx
+                .settings()?
+                .get(crate::autostart::SETTING_KEY)
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
             let fallback_key = crate::credentials::PLAINTEXT_FALLBACK_SETTING;
             let was_allowed = ctx
                 .settings()?
@@ -93,6 +106,19 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 .and_then(Value::as_bool)
                 .unwrap_or(false);
             let updated = ctx.update_settings(Value::Object(patch))?;
+            if let Some(enabled) = launch_at_login {
+                if let Err(error) = crate::autostart::apply(enabled) {
+                    let mut revert = serde_json::Map::new();
+                    revert.insert(
+                        crate::autostart::SETTING_KEY.to_owned(),
+                        Value::Bool(previous_launch_at_login),
+                    );
+                    let _ = ctx.update_settings(Value::Object(revert));
+                    return Err(format!(
+                        "Unable to update the login start preference: {error}"
+                    ));
+                }
+            }
             // Derive the new state from what was actually persisted, and fail
             // closed on null/non-boolean values so disabling the fallback can
             // never leave plaintext secrets in settings.json.
@@ -204,6 +230,7 @@ pub fn default_settings() -> Value {
         "device_auto_scan_skip_on_battery": true
     });
     settings["use_system_titlebar"] = Value::Bool(true);
+    settings["launch_at_login"] = Value::Bool(false);
     settings["virustotal_requests_per_minute"] =
         Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_MINUTE);
     settings["virustotal_requests_per_day"] = Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_DAY);
