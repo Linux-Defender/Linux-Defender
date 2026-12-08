@@ -16,7 +16,7 @@ Most preferences save immediately; only **Scheduled** needs **Save & Apply**. Pr
 
 | Task | Page |
 | --- | --- |
-| Language, close behavior, tray startup, live progress, manual update timeout, window title bar | Behavior |
+| Language, launch at login, close behavior, tray startup, live progress, manual update timeout, window title bar | Behavior |
 | Select ClamAV mode and socket | Scanner |
 | Schedule recurring scans | Scheduled |
 | Definition update settings | Database |
@@ -30,6 +30,10 @@ Most preferences save immediately; only **Scheduled** needs **Save & Apply**. Pr
 | Explicit batched save of pending privileged edits | Save |
 
 For every raw key, default, location, and host boundary see [Configuration](/Linux-Defender/docs/reference/configuration/).
+
+## Start at login
+
+**Preferences → Behavior → Startup → Launch at login** writes a user autostart entry so Linux Defender starts when you sign in; turning it off removes the entry. Flatpak installs start through `flatpak run`. The choice is stored as `launch_at_login` and is separate from **Start in System Tray**, which only hides the window on an ordinary launch.
 
 ## Window appearance
 
