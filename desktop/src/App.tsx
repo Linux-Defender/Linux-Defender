@@ -227,7 +227,11 @@ function helperStatusFrom(value: unknown): HelperStatus | null {
   };
 }
 
-export default function App(): ReactNode {
+/**
+ * `initialSystemTitlebar` comes from the startup state read before the first
+ * render, so the header bar does not change after the window appears.
+ */
+export default function App({ initialSystemTitlebar = null }: { initialSystemTitlebar?: boolean | null } = {}): ReactNode {
   const [activePage, setActivePage] = useState<PageId>("overview");
   const activePageRef = useRef<PageId>("overview");
   const lastFocusedPage = useRef<PageId | null>(null);
@@ -253,7 +257,7 @@ export default function App(): ReactNode {
   const applicationMenuRef = useRef<HTMLDivElement>(null);
   const targetMenuButtonRef = useRef<HTMLButtonElement>(null);
   const applicationMenuButtonRef = useRef<HTMLButtonElement>(null);
-  const [startupInfo, setStartupInfo] = useState<StartupInfo>({ version: "", trayAvailable: false, systemTitlebar: true });
+  const [startupInfo, setStartupInfo] = useState<StartupInfo>({ version: "", trayAvailable: false, systemTitlebar: initialSystemTitlebar ?? true });
   const [rememberCloseChoice, setRememberCloseChoice] = useState(false);
   const [closeIntent, setCloseIntent] = useState<"window" | "quit">("window");
   const [updateStartRequest, setUpdateStartRequest] = useState(0);

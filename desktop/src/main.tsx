@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import App from "./App";
+import { applyAccentColor } from "./accentColor";
 import { UiErrorBoundary } from "./UiErrorBoundary";
 import { _, loadCatalog } from "./i18n";
 import { startupState } from "./api";
@@ -12,19 +13,24 @@ if (!rootElement) {
   throw new Error("Linux Defender could not find its application root");
 }
 
-void startupState()
+// Read the startup state before the first render, so the system accent and
+// the title bar are in place before the window draws instead of changing
+// after it appears.
+const startup = startupState()
   .then((state) => {
     (window as Window & { __linuxDefenderStartup?: unknown }).__linuxDefenderStartup = state;
+    if (state.accent) applyAccentColor(state.accent);
+    return state.system_titlebar !== false;
   })
-  .catch(() => undefined);
+  .catch(() => null);
 
 const root = createRoot(rootElement);
-void loadCatalog()
-  .then(() => {
+void Promise.all([loadCatalog(), startup])
+  .then(([, systemTitlebar]) => {
     root.render(
       <StrictMode>
         <UiErrorBoundary>
-          <App />
+          <App initialSystemTitlebar={systemTitlebar} />
         </UiErrorBoundary>
       </StrictMode>,
     );
