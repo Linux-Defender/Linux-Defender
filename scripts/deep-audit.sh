@@ -101,6 +101,10 @@ if [ "$QUICK_ONLY" -ne 1 ]; then
     run "audit-consistency.sh" env -u GITHUB_ACTIONS SKIP_SELF_CI=1 bash scripts/audit-consistency.sh
 
     step "GitHub Actions status on HEAD"
+    # The cloud gate is the authoritative one: it requires a green run for the
+    # exact tip for every workflow that runs on every push to main, and treats
+    # queued, cancelled, skipped, and requestable runs as not green.
+    run "check-cloud-actions.py" python3 scripts/check-cloud-actions.py
     if command -v gh >/dev/null 2>&1 && [ -z "${GITHUB_ACTIONS:-}" ]; then
         SHA="$(git rev-parse HEAD)"
         CI_OUT=$(gh api "repos/Linux-Defender/Linux-Defender/actions/runs?head_sha=$SHA&per_page=100" \

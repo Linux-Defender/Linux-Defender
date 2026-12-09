@@ -9,12 +9,16 @@
 - The shared AppStream metadata lists the 0.7.5 notes under 0.7.5 instead of repeating them as a second 0.7.6 release, so software centers show one entry per version.
 - The site and README describe what the release ships: Flatpak is installed from the checksummed GitHub bundle because no Flathub listing exists, the install chips no longer duplicate an unpublished channel, and the integration manager is described as available in every packaged build rather than Flatpak only.
 - The Snap build ships x86_64 and aarch64 bundles as release assets from the next tag. It retries once after an Ubuntu mirror fault and resets snapcraft's provider between attempts, because a failed apt install left the base marked "not setup" and the second attempt died in seconds instead of reinstalling.
+- The download page and the install tabs count the release as five app packages plus a Fedora/RHEL helper package, and the illustrative home-page preview shows the same navigation the desktop app has.
 
 ### Guards
 
 - Dependabot is pull-requests-only: updates are grouped per ecosystem (majors included), capped by `open-pull-requests-limit`, never rebased, and nothing auto-merges. GitHub's approval setting covers fork pull requests only, so the merge click stays the human gate; `dependabot-refresh.yml` regenerates the Flatpak sources on demand, and the repo-state guard accepts exactly the `dependabot/**` namespace in CI so a refreshed branch can pass the full audit.
 - Main Health sweeps every other workflow every two hours instead of reacting to each completion, so one push no longer fans out into dozens of duplicate runs, and every API call and issue write retries before the job can go red on a transient error.
 - The upstream URL egress probe now requires both independent hosts through urllib or curl before enforcing the half-inventory threshold. A partial or total egress outage defers explicitly; a proven dead link still fails.
+- `scripts/check-cloud-actions.py` proves the pushed state: every workflow that runs on every push to `main` must have a green run for the exact tip commit, and queued, cancelled, skipped, or requestable runs count as not green. It defers loudly when the GitHub API is unreachable and runs inside `deep-audit.sh`, so "all green" can no longer be inferred from a local pass.
+- Documentation is now owned by folder and checked: external research lives in `docs/upstream/`, our decisions and evidence in `docs/revival/`, and the ClamUI fork status in `docs/clamui-fork/`. `scripts/check-doc-ownership.py` (with its own tests) fails when a folder, its owner declaration, the `docs/README.md` table, or the new `linux-defender-docs` skill drifts, and `scripts/check-doc-indexes.py` covers every `docs/` sub-folder.
+- After an interrupted turn (provider error, cancelled run, truncated reply) the recovery protocol in `docs/revival/SESSION-LOSS-LOG.md` re-establishes state from git, the static gate, the cloud gate, and the request ledger instead of from memory.
 
 ## [0.7.6] - 2026-12-06
 
@@ -356,4 +360,4 @@
 
 [Unreleased]: https://github.com/Linux-Defender/Linux-Defender/compare/main...HEAD
 [0.7.1]: https://github.com/Linux-Defender/Linux-Defender/compare/v0.7.0...v0.7.1
-[Upstream history archive](https://github.com/Linux-Defender/Linux-Defender/blob/main/docs/revival/UPSTREAM-CHANGELOG.md) preserves the source project's earlier release notes for provenance; they are not Linux Defender releases.
+[Upstream history archive](https://github.com/Linux-Defender/Linux-Defender/blob/main/docs/upstream/CHANGELOG.md) preserves the source project's earlier release notes for provenance; they are not Linux Defender releases.

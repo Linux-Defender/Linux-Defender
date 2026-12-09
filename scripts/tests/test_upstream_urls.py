@@ -49,7 +49,7 @@ class UpstreamUrlFallbackTests(TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
-        doc = root / "UPSTREAM-REPOSITORIES.md"
+        doc = root / "REPOSITORIES.md"
         names = ("one", "two", "three")[:count]
         urls = [f"https://{name}.invalid" for name in names]
         doc.write_text("\n".join(urls), encoding="utf-8")

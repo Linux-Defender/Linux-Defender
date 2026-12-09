@@ -16,6 +16,25 @@ owner actions that were promised but never written down. Nothing here replaces a
 | A green CI habit mistaken for a nightly failure | `Doc Links` and `Upstream Freshness` last ran red on `ce3cc8a5`, before the fixes | both are fixed on `main` (`1e1ad755`, `41b8abcd`); the scheduled run of 06:43 predates them, and the same checks pass locally against the same URLs |
 | Test noise read as a code defect | `each_cli_topic_has_a_subprocess_help_path` failed once, then passed on retry | recorded as a flake. The assertion that fired checked an empty stderr, so the log named no cause; every assertion in that test now names the stream it read |
 
+## Provider and thread failures: the recovery protocol
+
+A provider error, a cancelled turn, or a truncated reply is not a reason to
+re-derive state from memory — memory is exactly what was lost. Recover in this
+order, and let the repository answer instead of the conversation:
+
+| Step | Command | What it re-establishes |
+| --- | --- | --- |
+| 1. Where was I? | `git status --short && git log --oneline -5` | Which work is committed, which is uncommitted, and on which commit the last turn stopped |
+| 2. Is the tree sound? | `bash scripts/check-all.sh` | Every static gate, on the actual files — not on what a previous reply claimed |
+| 3. Is the pushed tip green? | `python3 scripts/check-cloud-actions.py` | Whether the commit on `main` is green in every workflow that runs on every push (queued/cancelled/skipped runs count as not green) |
+| 4. Is nothing forgotten? | the Open table in [REQUEST-LEDGER.md](REQUEST-LEDGER.md) | Every outstanding ask, with its proof |
+| 5. What was lost? | this page | Add a row for any ask that vanished with the turn, and the guard that would have caught it |
+
+The same five steps are the first thing `AGENTS.md` asks for after an
+interruption, and they never create a tag, dispatch Release, or run `pkexec`.
+If a turn is lost again, append a row above rather than reopening the question:
+the ledger and the gates hold the state, not the chat.
+
 ## Owner actions that cannot be done from this repository
 
 These need an account, a token, or a review that belongs to the maintainer. The repository side

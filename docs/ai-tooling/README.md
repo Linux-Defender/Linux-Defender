@@ -78,6 +78,36 @@ the command `bun` and the argument `ai/mcp/linux-defender-assist/src/index.ts`,
 started from the repository root. The repository's `.mcp.json` serves clients
 that read project scope files.
 
+## Making the tooling actually get used
+
+Registering a tool is not the same as using it. Three layers keep the skills,
+the MCP server, and the documentation layout in play:
+
+1. **Discovery** — `AGENTS.md` names every skill, and `scripts/check-all.sh`
+   fails when a skill is not named there, so a new skill cannot go unread.
+   Every MCP tool is documented in `AGENTS.md`, `CLAUDE.md`, and
+   `ai/mcp/README.md`; `scripts/check-mcp-tool-parity.py` fails on any drift.
+2. **Reach** — the `skill` tool and the MCP client only see roots in the
+   session workspace and the user roots. `bash scripts/link-user-agent-skills.sh`
+   links the skills into `~/.agents/skills` and the MCP entry into the app's
+   own server list so a thread started outside the repository still finds them.
+3. **Proof** — a claim about parity, repository state, translations, or the
+   helper's trust state is answered *with* the matching read-only tool
+   (`ld_support_parity`, `ld_repo_status`, `ld_translation_candidates`,
+   `ld_helper_probe`, `ld_deep_audit`) and the result is recorded as a row in
+   `docs/revival/CHAT-AND-PROJECT-AUDIT.md`. Re-running an angry-sounding
+   claim from memory is exactly the failure mode this ledger prevents.
+
+## Where each record lives
+
+Assistant tooling is documented in this folder, but the facts it talks about
+have one owner each: upstream research in [`../upstream/`](../upstream/README.md),
+our decisions in [`../revival/`](../revival/README.md), fork status in
+[`../clamui-fork/`](../clamui-fork/README.md), and published guides in
+[`../../website/src/content/docs/`](../../website/src/content/docs/). Move or
+rename a document with [the docs skill](../../ai/skills/linux-defender-docs/SKILL.md),
+never by hand.
+
 ## Verification
 
 Run `python3 scripts/sync-ai-adapters.py --check` after editing

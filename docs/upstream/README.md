@@ -1,0 +1,31 @@
+# Upstream and related projects (external research)
+
+Everything in this folder is about code we do **not** own: ClamUI, ClamTk,
+Lenspect, their plugin repositories, and the signature-format references the
+revival targeted. It is evidence, not a promise — nothing here describes Linux
+Defender's own state.
+
+| Document | What it records |
+| --- | --- |
+| [REPOSITORIES.md](REPOSITORIES.md) | Canonical, link-checked inventory of every external repository and site (ClamUI, ClamTk, Lenspect, their plugin repos, the ClamAV bytecode compiler, and the extra ClamAV GUI references). |
+| [CHANGELOG.md](CHANGELOG.md) | Upstream ClamUI release history, preserved for code provenance. Not a Linux Defender release log. |
+| [CLAMTK-RESEARCH.md](CLAMTK-RESEARCH.md) | ClamTk first-pass research log, preserved from the retired Perl reference tree. |
+| [CLAMTK-ISSUES.md](CLAMTK-ISSUES.md) | ClamTk and fork issue/PR findings with the disposition we chose. |
+| [LENSPECT.md](LENSPECT.md) | Lenspect (GPL-3.0) behavior review, license boundary, and what we implemented independently. |
+
+## Where our side lives
+
+- Decisions, parity matrix, and evidence: [`../revival/`](../revival/README.md)
+- ClamUI fork relationship and porting status: [`../clamui-fork/STATUS.md`](../clamui-fork/STATUS.md)
+- Published user and contributor docs: [`../../website/src/content/docs/`](../../website/src/content/docs)
+
+## Rules
+
+1. Record what upstream **does**, with a date and a link; never restate what we
+   do here — link to `../revival/` instead.
+2. Every repository added here also gets a row in
+   [REPOSITORIES.md](REPOSITORIES.md); `bash scripts/check-upstream-urls.py`
+   proves each URL still resolves.
+3. Never copy GPL or non-free code from these projects; the review notes record
+   only behavior.
+

@@ -48,7 +48,7 @@ The authoritative fork status — what was ported from upstream ClamUI, what is 
 
 The generated [documentation map](docs/DOC-MAP.md) links every tracked Markdown/MDX document, and `scripts/generate-doc-map.py --check` enforces it on every commit. Run `python3 scripts/generate-doc-map.py` after adding or removing a doc.
 
-The [revival research index](docs/revival/README.md) is the entry point for all related-project work: the link-checked [upstream repository inventory](docs/revival/UPSTREAM-REPOSITORIES.md) (ClamUI, ClamTk, Lenspect), the parity matrix, the ClamTk and Lenspect reviews, and the rebrand records. Keep the inventory's URLs current; `scripts/check-upstream-urls.py` verifies them on every commit, and `scripts/check-external-links.py` verifies every external link in all tracked documentation in the full audit and in the weekly `Doc Links` workflow. Reviewed upstream heads for ClamUI and Lenspect are pinned with all ten reviewed upstream sources in `parity-lock.json` and watched by the weekly `Upstream Freshness` workflow.
+The [revival research index](docs/revival/README.md) is the entry point for all related-project work: the link-checked [upstream repository inventory](docs/upstream/REPOSITORIES.md) (ClamUI, ClamTk, Lenspect), the parity matrix, the ClamTk and Lenspect reviews, and the rebrand records. Keep the inventory's URLs current; `scripts/check-upstream-urls.py` verifies them on every commit, and `scripts/check-external-links.py` verifies every external link in all tracked documentation in the full audit and in the weekly `Doc Links` workflow. Reviewed upstream heads for ClamUI and Lenspect are pinned with all ten reviewed upstream sources in `parity-lock.json` and watched by the weekly `Upstream Freshness` workflow.
 
 The consolidated [revival-chat requirement ledger](docs/revival/CHAT-AND-PROJECT-AUDIT.md) records every request from the whole conversation, where it is satisfied, and which check re-verifies it. Keep it current when new requests arrive.
 
@@ -63,7 +63,9 @@ Before declaring any port or refactor done, run `bash scripts/audit-consistency.
 - **Stale references:** `grep -rniE 'clamui\.com|linx.systems|clamui@|rooki\.xyz|io\.github\.linx'` in live files must return only intentional historical/compat references (docs/revival, CHANGELOG, LICENSE, upstream fork docs). Fix anything else.
 - **Generated files:** never hand-edit `po/*.mo`, `desktop/dist/`, `website/public/` generated assets, or `desktop/src-tauri/gen/`. Refresh the POT with `./scripts/update-pot.sh` and merge catalogs with `msgmerge`, then verify with `msgfmt -c` and `msgcmp`.
 - **Wiring and modes:** `scripts/check-gate-wiring.py` fails on a checker no gate runs or a gate pointing at a missing script; `scripts/check-file-modes.py` fails when a shebang script or Debian maintainer script loses its executable bit; `scripts/check-source-invariants.py` fails if the URLhaus draft is auto-applied, the retired `clamui-event` channel returns, or the Tauri CSP loosens.
-- **CI parity:** before pushing, make sure the full workflow set is green (builds for every package format, Test, Lint, CodeQL, Dependency Audit, Translations, Website). A failure on HEAD is not acceptable even if the code "looks fine" locally.
+- **CI parity:** before pushing, make sure the full workflow set is green (builds for every package format, Test, Lint, CodeQL, Dependency Audit, Translations, Website). A failure on HEAD is not acceptable even if the code "looks fine" locally. After pushing, `python3 scripts/check-cloud-actions.py` proves it from the cloud side: every workflow that runs on every push to `main` must have a green run for the exact tip commit. Queued, cancelled, skipped, or requestable runs count as not green, so "all green" can never be inferred from a local pass alone.
+
+- **After an interrupted turn** (provider error, cancelled run, truncated reply): do not rebuild state from memory. Run `git status --short && git log --oneline -5`, then `bash scripts/check-all.sh`, then `python3 scripts/check-cloud-actions.py`, then read the Open table in [`docs/revival/REQUEST-LEDGER.md`](docs/revival/REQUEST-LEDGER.md). Follow the recovery protocol in [`docs/revival/SESSION-LOSS-LOG.md`](docs/revival/SESSION-LOSS-LOG.md).
 
 ## Build and test entry points
 
@@ -137,10 +139,11 @@ the repository root; every other tool path is a symlink or pointer into `ai/`,
 so there is exactly one copy and no assistant can miss a skill or command.
 
 Project-local coding-agent skills are optional development aids, not build or
-runtime dependencies. Eight skills live in `ai/skills/`: `accessibility`,
-`linux-defender-enforcement`, `linux-defender-gettext`,
-`linux-defender-integrations`, `linux-defender-parity`,
-`linux-defender-release`, `linux-defender-website`, `rust-best-practices`, and
+runtime dependencies. Nine skills live in `ai/skills/`: `accessibility`,
+`linux-defender-docs`, `linux-defender-enforcement`,
+`linux-defender-gettext`, `linux-defender-integrations`,
+`linux-defender-parity`, `linux-defender-release`,
+`linux-defender-website`, `rust-best-practices`, and
 `vercel-react-best-practices`. The shared paths
 `.agents/skills`, `.claude/skills`, and `.deepseek/skills` all resolve to
 `ai/skills`.
@@ -191,6 +194,7 @@ Tool-independent checks also run automatically: `Upstream Freshness` (`scripts/c
 - Porting/parity, cross-file consistency, dead code, stale branding, or "is everything synced": use `linux-defender-parity` and run `bash scripts/check-all.sh`, then `bash scripts/audit-consistency.sh`.
 - Touching the landing page, docs site, blog, theme, screenshots, share or comment widgets, or a site check failed: use `linux-defender-website` and follow it step by step; the install action stays primary and nothing already shipped is removed.
 - Cutting or publishing a release, or a tag/draft/AUR pin looks stale: use `linux-defender-release` and follow it step by step; never improvise a version push.
+- Adding, moving, renaming, or linking a document, a README, or the doc map, or a doc-index/DOC-MAP/broken-link gate failed: use `linux-defender-docs`. Fact ownership is fixed: external research in `docs/upstream/`, our decisions and evidence in `docs/revival/`, ClamUI fork status in `docs/clamui-fork/`, published guides in `website/src/content/docs/`. Never copy a fact between them; link to its owner.
 - Integrations (file-manager actions, tray/D-Bus, host ClamAV, privileged helper, safe open/export/clipboard, VirusTotal/urlscan, scheduling): use `linux-defender-integrations`.
 - Globally managed IPC and release skills remain optional; contributors do not need them to work on Linux Defender.
 

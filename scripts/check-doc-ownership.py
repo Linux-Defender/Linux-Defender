@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Fail when the docs layout stops stating who owns what.
+
+`docs/` is split by ownership: external research in `docs/upstream/`, our
+decisions and evidence in `docs/revival/`, the ClamUI fork status in
+`docs/clamui-fork/`, contributor operations in `docs/documentation/`, the
+translation workflow in `docs/translations/`, and assistant tooling in
+`docs/ai-tooling/`. This guard makes that contract executable:
+
+1. every owning folder still has a `README.md`;
+2. that index declares what it owns (its first lines name the owner);
+3. `docs/README.md` links it;
+4. `ai/skills/linux-defender-docs/SKILL.md` still teaches the same folders, so
+   an assistant is told the same rule a human reads.
+
+Together with check-doc-indexes.py (a document must be named by its index) this
+is what stops a fact from being copied into two folders or hidden in a third.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+SKILL = ROOT / "ai/skills/linux-defender-docs/SKILL.md"
+
+# folder -> phrase its index must carry, so the owner is stated, not implied.
+OWNERS = {
+    "upstream": "external research",
+    "revival": "our decisions and evidence",
+    "clamui-fork": "fork",
+    "documentation": "contributor",
+    "translations": "translation",
+    "ai-tooling": "assistant",
+}
+
+
+def main() -> int:
+    failures: list[str] = []
+    root_index = (DOCS / "README.md").read_text(encoding="utf-8", errors="replace")
+    if not SKILL.is_file():
+        failures.append("ai/skills/linux-defender-docs/SKILL.md is missing")
+        skill_text = ""
+    else:
+        skill_text = SKILL.read_text(encoding="utf-8", errors="replace")
+
+    for folder, phrase in OWNERS.items():
+        index = DOCS / folder / "README.md"
+        if not index.is_file():
+            failures.append(f"docs/{folder}/README.md is missing")
+            continue
+        text = index.read_text(encoding="utf-8", errors="replace")
+        header = "\n".join(text.splitlines()[:12]).lower()
+        if phrase not in header:
+            failures.append(
+                f"docs/{folder}/README.md does not declare what it owns (expected {phrase!r} near the top)"
+            )
+        if f"{folder}/" not in root_index:
+            failures.append(f"docs/README.md does not list the {folder}/ folder")
+        if f"docs/{folder}/" not in skill_text:
+            failures.append(f"the docs skill does not mention docs/{folder}/")
+
+    if failures:
+        print("Doc ownership failures:", file=sys.stderr)
+        for failure in failures:
+            print(f"  {failure}", file=sys.stderr)
+        print(f"{len(failures)} doc ownership failure(s)", file=sys.stderr)
+        return 1
+    print(f"Doc ownership OK: {len(OWNERS)} folders declare what they own, in the docs index and in the skill")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -119,7 +119,7 @@ Dependabot only opens pull requests. Its updates are grouped per ecosystem, capp
 - [Script inventory](docs/documentation/SCRIPTS.md) — every maintenance script and checker, including `update-all.sh`, `local-run.sh`, and `capture-all.sh [out-dir] [--verify] [--agent]`.
 - [Generated documentation map](docs/DOC-MAP.md) — every tracked project document.
 - [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.
-- [Revival research index](docs/revival/README.md), [upstream inventory](docs/revival/UPSTREAM-REPOSITORIES.md), [parity matrix](docs/revival/RELATED-PROJECT-REVIEW.md), and [fork status](docs/clamui-fork/STATUS.md) — what was ported, deferred, or superseded.
+- [Revival research index](docs/revival/README.md), [upstream inventory](docs/upstream/REPOSITORIES.md), [parity matrix](docs/revival/RELATED-PROJECT-REVIEW.md), and [fork status](docs/clamui-fork/STATUS.md) — what was ported, deferred, or superseded.
 - [Full requirement ledger](docs/revival/CHAT-AND-PROJECT-AUDIT.md) — every request and where it is satisfied.
 - [Final revival and release-readiness report](docs/revival/FINAL-REPORT.md).
 - [Security policy](SECURITY.md) and [rebrand audit](docs/revival/REBRAND-AUDIT.md) — private reporting and retained upstream notices.

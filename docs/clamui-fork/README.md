@@ -1,20 +1,33 @@
-# Linux Defender — ClamUI Fork
+# Linux Defender — the ClamUI fork relationship
 
 Linux Defender is a rebranded fork of [ClamUI](https://github.com/linx-systems/clamui),
-a ClamAV-based desktop frontend. This folder documents the fork itself: why it
-exists, what was ported from the ClamUI upstream, the rebrand state, and the
-parity matrix in `../revival/RELATED-PROJECT-REVIEW.md`.
+a ClamAV-based desktop frontend. This folder answers exactly one question:
+**where do we stand against ClamUI?** — why the fork exists, which ClamUI
+features we ported or deliberately superseded, and how far the rebrand goes.
 
-- The upstream repository: <https://github.com/linx-systems/clamui>
+- Upstream repository: <https://github.com/linx-systems/clamui>
 - This product: <https://github.com/Linux-Defender/Linux-Defender>
+- Fork-wide porting status: [STATUS.md](STATUS.md)
+
+## Where the other records live
+
+| Question | Record |
+| --- | --- |
+| What does ClamUI (or ClamTk, Lenspect) *do*? | [../upstream/](../upstream/README.md) — external research only |
+| How do we compare on *every* related project? | [../revival/RELATED-PROJECT-REVIEW.md](../revival/RELATED-PROJECT-REVIEW.md) — the parity matrix |
+| What did we decide, and why? | [../revival/](../revival/README.md) |
+| How do I install or use Linux Defender? | [published docs](../../website/src/content/docs/) |
+
+Nothing in this folder is research about someone else's code: it is the fork's
+own status, dated and checkable against the code in this repository.
 
 ## Why a fork?
 
 Linux Defender continues the ClamUI feature set — and improves on it — while
 rebranding everything user-facing to **Linux Defender**. The upstream project
 remains available for reference; it is not a second application shipped here.
-All upstream repos/features referenced here are listed in the canonical
-[upstream repository inventory](../revival/UPSTREAM-REPOSITORIES.md), which
+All upstream repositories and features referenced here are listed in the canonical
+[upstream repository inventory](../upstream/REPOSITORIES.md), which
 covers ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode compiler.
 
 ## What was ported from ClamUI
@@ -43,8 +56,3 @@ covers ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode com
   (`clamscan`, `clamdscan`, `freshclam`) — correct, since Linux Defender runs
   host-installed ClamAV.
 
-## Parity matrix
-
-See [docs/revival/RELATED-PROJECT-REVIEW.md](../revival/RELATED-PROJECT-REVIEW.md)
-for the live ClamUI/ClamTk/Lenspect parity matrix — status of each
-upstream feature, whether ported, and why.

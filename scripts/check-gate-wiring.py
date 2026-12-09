@@ -39,6 +39,11 @@ INFORMATIONAL = {
     "scripts/check-upstream-freshness.py": ".github/workflows/upstream-freshness.yml",
     # A read-only host report: CI runners may not have the host engine at all.
     "scripts/check-clamav-host.sh": None,
+    # The cloud gate asks GitHub for the status of the *pushed* commit. It runs
+    # after a push (and inside deep-audit.sh), never in pre-commit/pre-push or
+    # CI: there is no run to prove yet, and an API hiccup must never block a
+    # commit. It defers instead of failing when the API is unreachable.
+    "scripts/check-cloud-actions.py": None,
 }
 BLOCKING_GATES = {
     "scripts/check-all.sh",

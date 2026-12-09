@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify external URLs in the canonical upstream repository inventory.
 
-Checks every bare URL in docs/revival/UPSTREAM-REPOSITORIES.md. 403/404/410
+Checks every bare URL in docs/upstream/REPOSITORIES.md. 403/404/410
 fail. A URL whose fetch ends in a transport error or a 429/5xx outage is
 retried across a small number of passes before it is skipped, so one flaky
 minute cannot fail the gate and true offline use still passes. The gate only
@@ -25,7 +25,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = ROOT / "docs/revival/UPSTREAM-REPOSITORIES.md"
+DOC = ROOT / "docs/upstream/REPOSITORIES.md"
 URL_RE = re.compile(r"https://[^\s)>\]]+")
 ATTEMPTS_PER_PASS = 3
 PASSES = 3

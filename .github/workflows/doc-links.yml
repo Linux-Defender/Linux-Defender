@@ -56,7 +56,7 @@ jobs:
           Fix the URLs in the owning document. Do not delete historical context:
           point to stable advisory, repository, or documentation pages instead of
           per-resource URLs that may be closed or renamed. See
-          \`docs/revival/UPSTREAM-REPOSITORIES.md\` for the canonical project inventory.
+          \`docs/upstream/REPOSITORIES.md\` for the canonical project inventory.
           EOF
           )
           existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \

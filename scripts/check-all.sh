@@ -73,6 +73,8 @@ python3 scripts/check-metric-grid-layout.py || fail "overview metric grid layout
 ( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build ) >/dev/null || fail "MCP assist server type-check"
 
 step "Startup diagnostics and site accessibility guards"
+python3 scripts/check-website-a11y.py || fail "website accessibility or Lighthouse wiring drift"
+python3 scripts/tests/test_website_a11y.py >/dev/null || fail "accessibility wiring guard tests"
 python3 scripts/check-boot-diagnostics.py || fail "boot diagnostics contract"
 python3 scripts/check-website-a11y.py || fail "website accessibility contract"
 python3 scripts/tests/test_ui_guards.py >/dev/null || fail "UI guard regression tests"
@@ -124,8 +126,6 @@ for po in po/*.po; do
 done
 
 step "AI enforcement wiring (single source of truth, no duplicated rules)"
-python3 scripts/check-website-a11y.py || fail "website accessibility or Lighthouse wiring drift"
-python3 scripts/tests/test_website_a11y.py >/dev/null || fail "accessibility wiring guard tests"
 python3 scripts/check-ai-enforcement-wiring.py || fail "AI enforcement adapter drift"
 python3 scripts/tests/test_ai_enforcement_wiring.py >/dev/null || fail "AI adapter generator guard tests"
 
@@ -153,8 +153,10 @@ for skill in sorted(Path("ai/skills").glob("*/SKILL.md")):
         raise SystemExit(f"skill not wired into AGENTS.md/CLAUDE.md/dev guide: {name}")
 PY
 
-step "Doc indexes, complete map, and known-stale claims"
+step "Doc indexes, ownership contract, complete map, and known-stale claims"
 python3 scripts/check-doc-indexes.py || fail "doc index coverage"
+python3 scripts/check-doc-ownership.py || fail "doc ownership contract (folder must declare what it owns)"
+python3 scripts/tests/test_doc_ownership.py >/dev/null || fail "doc ownership guard tests"
 python3 scripts/generate-doc-map.py --check || fail "documentation map stale (run generate-doc-map.py)"
 python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
@@ -179,7 +181,7 @@ STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.lin
     --include='*.json' --include='*.yml' --include='*.yaml' --include='*.sh' \
     --include='*.md' --include='*.txt' --include='*.py' --include='*.mjs' \
     --include='*.css' --include='*.html' --include='*.awk' . 2>/dev/null \
-    | grep -vE '^\./(target|node_modules|\.git|po|\.agents|ai/skills|docs/revival|docs/clamui-fork)/' \
+    | grep -vE '^\./(target|node_modules|\.git|po|\.agents|ai/skills|docs/upstream|docs/revival|docs/clamui-fork)/' \
     | grep -vE '^\./(AGENTS|CHANGELOG|LICENSE)(\.md)?:' \
     | grep -vE '^\./scripts/(audit-consistency|check-all)\.sh:' \
     | grep -viE '\.var/app/io\.github|uninstall\.sh.*remove_file' || true)
