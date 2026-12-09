@@ -43,10 +43,23 @@ inline). To publish it:
 4. Flathub builds the manifest in its own CI. A reviewer checks the sandbox and the licence,
    which are already documented in the file's comments.
 
-## Fork draft action failure (known, not blocking)
+## Fork draft action failure (resolved 2026-12-09)
 
-`Refresh Dependabot sources` fails on Dependabot branches with `startup_failure`: the
-repository secrets are not readable from a fork's `dependabot/*` branch. The scheduled run on
-`main` is green, and Dependabot cannot open pull requests in this repository anyway, so the
-workflow exists for future use.
+`Refresh Dependabot sources` used to fail on Dependabot branches with `startup_failure`. The
+original note blamed the fork secrets; the evidence now points at the updater itself. Every
+failure was a `pull_request_target` run at 2026-12-03 12:24-13:46 with zero jobs, the last
+success (17:52 the day before) used the identical workflow file, and the PR that prompted
+them, #29, was titled `"Bump softprops/action-gh-release ... in the github-actions-minor-patch
+group"`: quoted, with no group name. The `github-actions` group asked for `update-types`,
+which GitHub's Dependabot docs list for the package managers only, so the updater could not
+resolve the group and opened the PR ungrouped; the run then aborted before any job started.
+
+`scripts/check-dependabot-config.py` now fails closed on that combination (regression tests
+in `scripts/tests/test_dependabot_config.py`), the `github-actions-minor-patch` group keeps
+`patterns` without `update-types`, and the new `Main Health` tracker opens an issue when any
+workflow fails on `main`, so a red run cannot sit unnoticed again. The confirmation is the
+next `pull_request_target` run on a Dependabot PR. If that still fails, this hypothesis is
+wrong; the next step is then to reproduce with a manual `workflow_dispatch` run on `main`
+using the failing PR number and read the step log, because `startup_failure` runs have no
+logs at all.
 

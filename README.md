@@ -21,6 +21,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Packaging Sync](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/packaging-sync.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/packaging-sync.yml)
 [![Signature Database](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/signature-database.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/signature-database.yml)
 [![Doc Links](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/doc-links.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/doc-links.yml)
+[![Main Health](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/main-health.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/main-health.yml)
 [![Upstream Freshness](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml)
 [![Consistency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml)
 [![Dependency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml)

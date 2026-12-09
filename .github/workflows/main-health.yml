@@ -1,0 +1,140 @@
+name: Main Health
+
+# Push failures on main used to be visible only by reading the Actions tab: a
+# wedged Ubuntu mirror broke Build Snap and a drifting upstream pin broke
+# Upstream Freshness, and both stayed red until someone happened to look. This
+# watchdog turns a failed run on main into one issue that it refreshes on the
+# next failure and closes when main is green again, so a red build leaves a
+# durable, subscribable record. Workflows that already open a qualified issue
+# (Doc Links, Upstream Freshness, Signature Database) are listed here so the
+# table stays complete; the tracker never duplicates their detail.
+on:
+  workflow_run:
+    workflows:
+      - Auto Assign
+      - Build All Packages
+      - Build AUR
+      - Build AppImage
+      - Build Debian Package
+      - Build Flatpak
+      - Build RPM Helper Package
+      - Build SBOM
+      - Build Snap
+      - CodeQL
+      - Consistency Audit
+      - Deploy website
+      - Dependency Audit
+      - Desktop Accessibility
+      - Doc Links
+      - Lint
+      - OSV Scan
+      - Packaging Sync
+      - Proof HTML
+      - REUSE
+      - Secret Scan
+      - Signature Database
+      - Test
+      - Translations
+      - Upstream Freshness
+      - Validate Website
+      - Workflow Audit
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+# One tracker at a time: two failures landing together refresh the same issue
+# instead of racing to open two.
+concurrency:
+  group: main-health
+  cancel-in-progress: false
+
+jobs:
+  track:
+    name: Track failed runs on main
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.name != 'Main Health')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - name: Collect failed runs on main
+        id: collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          table="$RUNNER_TEMP/failures.md"
+          {
+            echo '| Workflow | Event | Failed run | Commit | Attempt |'
+            echo '|---|---|---|---|---|'
+            gh api --paginate \
+              "repos/$REPO/actions/runs?branch=main&status=failure&per_page=100" \
+              --jq '.workflow_runs[] | select(.name != "Main Health") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
+              | awk '!seen[$0]++' | head -n 20
+          } > "$table"
+          count="$(tail -n +3 "$table" | wc -l)"
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          head -n 3 "$table"
+
+      - name: Write workflow summary
+        env:
+          COUNT: ${{ steps.collect.outputs.count }}
+        run: |
+          {
+            echo "## Failed runs on main"
+            echo
+            echo "Failed run(s) recorded: $COUNT"
+            echo
+            cat "$RUNNER_TEMP/failures.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open, refresh, or close the tracker issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          COUNT: ${{ steps.collect.outputs.count }}
+        run: |
+          set -euo pipefail
+          title="Failed runs on main"
+          existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
+            | head -n 1 || true)"
+          if [ "$COUNT" = "0" ]; then
+            if [ -n "$existing" ]; then
+              gh issue close "$existing" --repo "$REPO" \
+                --comment "Every workflow that has run on main now passes. Closed by $RUN_URL." >/dev/null
+            fi
+            echo "Main is green; nothing to track."
+            exit 0
+          fi
+          body=$(
+            cat <<EOF
+          At least one workflow failed on `main`. Every run listed below is a real
+          red result, not a superseded one: re-run the failing workflow and, if it
+          is green, close this issue. It reopens by itself on the next failure.
+
+          $(cat "$RUNNER_TEMP/failures.md")
+
+          - Last recorded by: $RUN_URL
+
+          Recurring causes already fixed once: a wedged Ubuntu archive mirror in the
+          Snap build, and a drifted upstream pin caught by Upstream Freshness. When
+          a run fails on a transient fetch, re-run it from the Actions tab rather
+          than weakening the check.
+          EOF
+          )
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/$REPO/issues/$existing" -f body="$body" >/dev/null
+            echo "Refreshed issue #$existing"
+          else
+            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
+            echo "Opened the tracker issue"
+          fi

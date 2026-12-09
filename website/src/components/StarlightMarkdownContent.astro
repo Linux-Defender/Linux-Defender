@@ -9,7 +9,12 @@ import ShareButton from "./ShareButton.astro";
 
 const { id } = Astro.locals.starlightRoute;
 const isBlogPost = /^blog\/(?!(\d+\/?|tags\/.+|authors\/.+)$).+$/.test(id);
+// giscus "specific" mapping takes a term plus a body marker. Deriving both from
+// the route keeps one thread per post without asking the API for a discussion
+// on every page view before anyone has commented.
+const commentsTerm = `Linux Defender blog: ${id}`;
+const commentsMarker = `<!-- giscus-thread: ${id} -->`;
 ---
 
 <BlogMarkdownContent>{isBlogPost && <ShareButton />}<slot /></BlogMarkdownContent>
-{isBlogPost && <Comments />}
+{isBlogPost && <Comments term={commentsTerm} marker={commentsMarker} />}

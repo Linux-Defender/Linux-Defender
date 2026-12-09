@@ -1,0 +1,14 @@
+name: Failed runs on main
+about: Tracked automatically by the Main Health workflow; comment here and it stays open.
+title: "Failed runs on main"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is maintained by the `Main Health` workflow. It refreshes with the
+        latest failed runs whenever a workflow fails on `main`, and closes itself once
+        every workflow that ran on `main` passes again.
+
+        To clear it: re-run the failing workflow from the Actions tab once the cause is
+        fixed, or push the fix to `main`. Do not delete the issue to silence a real red
+        build; if a check is wrong, fix the check in the same change.

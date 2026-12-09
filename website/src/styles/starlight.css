@@ -96,3 +96,18 @@ footer a {
   color: var(--sl-color-accent-high);
   background-color: transparent;
 }
+
+/* The blog header links ("Blog", "All posts") draw the accent on the nav
+   surface: forest on the light paper nav measured 4.48:1 and the mobile search
+   "Cancel" button 4.38:1, both under WCAG AA for body text, which is why every
+   light-mode axe run flagged them. The deeper accent reads 5.7:1 on #edf2ed and
+   6.4:1 on white while staying the same green family as the app. */
+:root[data-theme="light"] .sl-blog-header-link,
+:root[data-theme="light"] [data-close-modal] {
+  color: var(--sl-color-accent-high);
+}
+
+:root[data-theme="light"] .sl-blog-header-link:hover,
+:root[data-theme="light"] [data-close-modal]:hover {
+  color: var(--sl-color-accent);
+}

@@ -38,7 +38,9 @@ BOOT_FILES = (
 A11Y_FILES = (
     "website/astro.config.mjs",
     "website/src/styles/global.css",
+    "website/src/styles/starlight.css",
     "website/src/layouts/Base.astro",
+    "website/src/components/Comments.astro",
 )
 
 
@@ -108,6 +110,39 @@ class UIGuardTests(unittest.TestCase):
         )
         failures = a11y.check(root)
         self.assertTrue(any("text-guard-sage" in failure for failure in failures))
+
+    def test_a11y_guard_rejects_accent_tint_regression(self) -> None:
+        root = fixture(self, A11Y_FILES)
+        css = root / "website/src/styles/global.css"
+        css.write_text(
+            css.read_text(encoding="utf-8").replace(
+                'html.light [class~="text-guard-sage/80"]',
+                'html.light [class~="text-guard-sage/79"]',
+            )
+        )
+        failures = a11y.check(root)
+        self.assertTrue(any("text-guard-sage/80" in failure for failure in failures))
+
+    def test_a11y_guard_rejects_starlight_header_contrast_regression(self) -> None:
+        root = fixture(self, A11Y_FILES)
+        starlight = root / "website/src/styles/starlight.css"
+        starlight.write_text(
+            starlight.read_text(encoding="utf-8").replace(
+                ':root[data-theme="light"] .sl-blog-header-link,',
+                ":root[data-theme=light] .sl-blog-header-link,",
+            )
+        )
+        failures = a11y.check(root)
+        self.assertTrue(any("Starlight light header contrast" in failure for failure in failures))
+
+    def test_a11y_guard_rejects_giscus_pathname_mapping(self) -> None:
+        root = fixture(self, A11Y_FILES)
+        comments = root / "website/src/components/Comments.astro"
+        comments.write_text(
+            comments.read_text(encoding="utf-8").replace('mapping="specific"', 'mapping="pathname"')
+        )
+        failures = a11y.check(root)
+        self.assertTrue(any("pathname" in failure for failure in failures))
 
     def test_a11y_guard_rejects_duplicate_base_script(self) -> None:
         root = fixture(self, A11Y_FILES)

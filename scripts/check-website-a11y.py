@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guard the site fixes found by the production-preview Lighthouse audit.
 
-Two regressions are guarded here:
+The regressions guarded here:
 
   * Starlight's search button shows "Search documentation Ctrl K" but ships a
     static aria-label of only "Search documentation". On every navigation the
@@ -15,6 +15,12 @@ Two regressions are guarded here:
     there; deep-amber on the dark terminal measured only 3.14:1. Small secondary
     text and FAQ number bubbles must keep AA contrast too. These were found by
     light-mode Lighthouse runs and a browser contrast sweep.
+  * Accent tints written as Tailwind opacity utilities (text-guard-sage/80)
+    resolve to color-mix, so the plain attribute override never matched them and
+    the blog header links measured 4.48:1 and the protection-state copy 3.4:1 in
+    light mode. The per-step overrides in global.css and the Starlight header
+    rules must stay, and giscus must map by "specific" so a first page view does
+    not ask the API for a discussion that cannot exist yet.
 
 A duplicate copy in Base.astro is rejected too: the head script already runs
 on every page, and a second copy is dead code that drifts independently.
@@ -68,9 +74,38 @@ def check(root: Path = ROOT) -> list[str]:
             'text-white/40"] { color: rgba(20, 32, 26, 0.70); }',
             'html.light footer a:hover,',
             'color: #116932;',
+            # Found by bun run a11y on 2026-12-09: Tailwind 4 writes these
+            # tints as color-mix, so attribute selectors that ignore the
+            # opacity modifier left the blog header links at 4.48:1 and the
+            # protection-state copy at 3.4:1 in light mode.
+            'html.light [class~="text-guard-sage/80"]',
+            'html.dark [class~="text-guard-sage/80"]',
         ):
             if marker not in text:
                 failures.append(f"light-header hover rule lost ({marker})")
+
+    starlight = root / "website/src/styles/starlight.css"
+    if not starlight.exists():
+        failures.append("website/src/styles/starlight.css is missing")
+    else:
+        text = starlight.read_text(encoding="utf-8")
+        for marker in (
+            ':root[data-theme="light"] .sl-blog-header-link,',
+            ':root[data-theme="light"] [data-close-modal] {',
+        ):
+            if marker not in text:
+                failures.append(f"Starlight light header contrast rule lost ({marker})")
+
+    comments = root / "website/src/components/Comments.astro"
+    if comments.exists():
+        text = comments.read_text(encoding="utf-8")
+        if 'mapping="pathname"' in text:
+            failures.append(
+                "giscus must not map by pathname: the first page view asks the API for a "
+                "discussion that cannot exist yet and logs a 404"
+            )
+        if 'mapping="specific"' not in text:
+            failures.append("giscus lost its specific mapping (term + comment marker)")
 
     if base.exists():
         base_text = base.read_text(encoding="utf-8")

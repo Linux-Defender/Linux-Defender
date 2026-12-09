@@ -80,10 +80,10 @@ updates:
     cooldown:
       default-days: 7
     groups:
+      # No update-types here: the updater supports update-types for the package
+      # managers listed in GitHub's docs, not for github-actions, and a group it
+      # cannot resolve opens ungrouped PRs that break Refresh Dependabot sources.
       github-actions-minor-patch:
         applies-to: version-updates
         patterns:
           - "*"
-        update-types:
-          - "minor"
-          - "patch"

@@ -15,7 +15,20 @@
 // {"error":"Discussion not found"} - the repository is authorized and the first
 // comment creates the thread. Before installation it answered "giscus is not
 // installed on this repository", which is what kept the switch off.
+//
+// Mapping is "specific" (title + body marker), not "pathname". With pathname
+// giscus called the discussions API with the full site path on every post and
+// got a 404 back, which surfaced as a console error on the live site before
+// anyone had commented. A marker per post keeps threads unique per slug while
+// the first load never asks the API for a thread that cannot exist yet.
 const GISCUS_ENABLED = true;
+
+interface Props {
+  term: string;
+  marker: string;
+}
+
+const { term, marker } = Astro.props;
 
 const REPO = "Linux-Defender/Linux-Defender";
 const REPO_ID = "R_kgDOVqPT6w";
@@ -36,8 +49,10 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
         repoid={REPO_ID}
         category={CATEGORY}
         categoryid={CATEGORY_ID}
-        mapping="pathname"
+        mapping="specific"
         strict="1"
+        term={term}
+        comment={marker}
         reactionsenabled="1"
         emitmetadata="0"
         inputposition="top"

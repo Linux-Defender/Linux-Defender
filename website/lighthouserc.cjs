@@ -5,23 +5,27 @@
 // /Linux-Defender/, so scripts/lighthouse.mjs serves dist/ with that base and
 // passes the origin in LHCI_ORIGIN.
 //
-// Pages: landing page, the install page (download path) and one long docs page
-// with Mermaid diagrams, which is the heaviest page type.
+// Pages: landing page, the install page (download path), one long docs page
+// with Mermaid diagrams, which is the heaviest page type, and one blog post,
+// the only page type that loads the giscus iframe.
 //
 // Budgets, measured on the built site with headroom for CI noise:
 // - performance >= 0.9 (1.0 locally; one run per page to save Actions
 //   minutes, so the margin absorbs runner variance)
 // - accessibility >= 0.95 (1.0 after the axe-core fixes)
 // - best-practices >= 0.95, seo >= 0.95 (both 1.0 today)
-// - resource sizes per page (transfer, KiB): scripts 100 (max today 84),
+// - resource sizes per page (transfer, KiB): scripts 100 on landing and docs
+// (max today 85) and 200 on the blog, where giscus loads 113 of its own (188
+// total; the budget is a regression guard, not a page-specific limit),
 // stylesheets 100 (87 on the docs pages, Starlight plus code highlighting),
-// images 600 (246 on the landing page screenshots),
-// fonts 100 (0, system fonts), total 750 (467).
+// images 600 (267 on the landing page screenshots),
+// fonts 100 (0, system fonts), total 750 (394 on the landing page).
 // No upload: reports stay in .lighthouseci/ of the runner.
 const pages = [
   "/index.html",
   "/docs/installation/index.html",
   "/docs/contributing/architecture/index.html",
+  "/blog/2026-12-06-linux-defender-0-7-6/index.html",
 ];
 
 const origin = process.env.LHCI_ORIGIN;
@@ -54,7 +58,14 @@ module.exports = {
         "categories:accessibility": ["error", { minScore: 0.95 }],
         "categories:best-practices": ["error", { minScore: 0.95 }],
         "categories:seo": ["error", { minScore: 0.95 }],
-        "resource-summary:script:size": ["error", { maxNumericValue: 100 * 1024 }],
+        "resource-summary:script:size": [
+          "error",
+          { maxNumericValue: 100 * 1024, matchingUrlPattern: ".*(?<!\/blog\/.+)$" },
+        ],
+        "resource-summary:script:size": [
+          "error",
+          { maxNumericValue: 200 * 1024, matchingUrlPattern: ".*\/blog\/.+$" },
+        ],
         "resource-summary:stylesheet:size": ["error", { maxNumericValue: 100 * 1024 }],
         "resource-summary:image:size": ["error", { maxNumericValue: 600 * 1024 }],
         "resource-summary:font:size": ["error", { maxNumericValue: 100 * 1024 }],

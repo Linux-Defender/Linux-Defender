@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""Prove scripts/check-dependabot-config.py fails closed.
+
+Regression: PR #29 on 2026-12-03 was titled in quotes with no group name because
+the github-actions group asked for update-types the updater cannot resolve, and
+every Refresh Dependabot sources run for it ended in startup_failure.
+"""
+from __future__ import annotations
+
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+SPEC = importlib.util.spec_from_file_location(
+    "check_dependabot_config", ROOT / "scripts" / "check-dependabot-config.py"
+)
+assert SPEC and SPEC.loader
+CHECKER = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(CHECKER)
+
+
+def write(text: str) -> Path:
+    handle = tempfile.NamedTemporaryFile("w", suffix=".yml", delete=False, encoding="utf-8")
+    handle.write(text)
+    handle.close()
+    return Path(handle.name)
+
+
+class DependabotConfigTests(unittest.TestCase):
+    def test_shipped_config_passes(self) -> None:
+        self.assertEqual(CHECKER.check(), [])
+
+    def test_update_types_on_github_actions_group_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"github-actions\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+            "    groups:\n"
+            "      actions:\n"
+            "        patterns:\n"
+            "          - \"*\"\n"
+            "        update-types:\n"
+            "          - \"minor\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("update-types is not supported" in p for p in problems), problems)
+
+    def test_update_types_on_cargo_group_is_allowed(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+            "    groups:\n"
+            "      cargo-minor-patch:\n"
+            "        patterns:\n"
+            "          - \"*\"\n"
+            "        update-types:\n"
+            "          - \"minor\"\n"
+        )
+        self.assertEqual(CHECKER.check(path), [])
+
+    def test_missing_schedule_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("missing schedule" in p for p in problems), problems)
+
+    def test_package_without_groups_passes(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"github-actions\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+        )
+        self.assertEqual(CHECKER.check(path), [])
+
+
+if __name__ == "__main__":
+    sys.exit(0 if unittest.main(verbosity=0).result.wasSuccessful() else 1)

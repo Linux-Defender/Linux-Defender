@@ -42,6 +42,28 @@
   }
 }
 
+/* Text tinted with the accent or with an opacity modifier. Tailwind 4 writes
+   color-mix/oklab, so the [class~="text-guard-sage"] attribute override misses
+   every /80 variant: the protection-state copy measured 3.4:1 on the light
+   card (found by `bun run a11y` on 2026-12-09). The accent halves use the deep
+   forest, which reads 5.7:1 on the paper nav and 6.4:1 on white. These are
+   unlayered rules, so they still beat the layered utilities. */
+html.light [class~="text-guard-sage/90"],
+html.light [class~="text-guard-sage/80"],
+html.light [class~="text-guard-sage/75"],
+html.light [class~="text-guard-sage/70"],
+html.light [class~="text-guard-sage/65"],
+html.light [class~="text-guard-sage/60"] {
+  color: #116932;
+}
+
+/* Dark mode keeps the bright sage, pinned so a nested surface cannot resolve
+   the color-mix to something darker. */
+html.dark [class~="text-guard-sage/80"],
+html.dark [class~="text-guard-sage/70"] {
+  color: #9be8a7;
+}
+
 /* Tailwind 4 requires @utility for custom classes that other rules @apply.
    The .btn-primary / .btn-ghost rules below @apply btn, so btn must be a
    real utility, not a @layer components class. */
@@ -322,6 +344,14 @@ html.light [class~="bg-white/[0.06]"] { background-color: rgba(20, 32, 26, 0.05)
 
 /* 2. Terminal re-establishment - higher specificity wins over the blanket
    overrides above, keeping the terminal dark in both themes. */
+/* The terminal's own text token inherits into <pre> and <code>. Tailwind 4
+   resolves its opacity modifier to oklab(... / 0.9), so the blanket
+   text-guard-sage-pale override above matched it and painted ink on the dark
+   terminal (1.15:1 in light mode). Re-assert the light-on-dark token. */
+html.light .term,
+html.light .term code,
+html.light .term [class~="text-guard-sage-pale"],
+html.light .term [class~="text-guard-sage-pale/90"] { color: #e6ede9; }
 html.light .term[class~="text-white"],
 html.light .term [class~="text-white"] { color: rgb(255, 255, 255); }
 html.light .term[class~="text-white/85"],

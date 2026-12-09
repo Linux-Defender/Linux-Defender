@@ -24,6 +24,14 @@ Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-
 workflow also declares `workflow_dispatch` so it can be triggered manually for
 verification, and every workflow is listed in the README badges index.
 
+One event workflow is a watchdog rather than a check of its own: `main-health.yml`
+listens for completed runs of every other workflow (`workflow_run`), opens a single
+"Failed runs on main" issue listing the red runs, refreshes it on each new failure,
+and closes it once `main` is green again. It is the redundant layer that makes a
+failed push visible without reading the Actions tab, and it is why a transient
+failure (the 2026-12-03 Ubuntu mirror 404 in the Snap build, the drifted `clamui`
+pin in Upstream Freshness) can no longer sit red unnoticed.
+
 ## Not automatable: third-party indexes
 
 [DeepWiki](https://deepwiki.com/Linux-Defender/Linux-Defender) re-indexes this

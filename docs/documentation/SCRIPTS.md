@@ -20,6 +20,7 @@ application runtime dependencies.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.
 - `scripts/tests/test_ai_enforcement_wiring.py` — negative tests proving the adapter generator fails closed on drift and missing adapters.
 - `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
+- `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 
 ## Static checks
@@ -46,6 +47,7 @@ application runtime dependencies.
 - `scripts/check-cross-layer.py` — IPC/CLI/locale/feature contracts from source.
 - `scripts/check-support-parity.py` — declarative cross-service support invariants (VT/urlscan/urlhaus, frontend validators, scheduler, quarantine, capabilities, sanitization).
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
+- `scripts/check-dependabot-config.py` — Dependabot groups the updater can resolve (no `update-types` for `github-actions`, whose grouped PRs otherwise open ungrouped and stall `Refresh Dependabot sources`).
 - `scripts/check-doc-indexes.py` — every internal doc linked from its folder index.
 - `scripts/check-doc-links.py` — broken relative Markdown links; blog feeds/indexes that the Starlight build generates (for example `/Linux-Defender/blog/rss.xml`) resolve through `website/astro.config.mjs`, and `bun run build` remains the second guard.
 - `scripts/check-external-links.py` — dead external documentation links (no egress defers). A 403 is not taken at face value: crates.io/npm pages are verified through their registry APIs, and X/Twitter profiles with a browser user agent, so a bot-blocked but live link is skipped with its proof while a genuinely gone profile still fails.
