@@ -79,7 +79,7 @@ This pass does not complete ClamTk feature/data parity, create a Linux Defender 
 4. Validate both URL provider flows, key storage, and confirmation on CachyOS without submitting sensitive URLs; translate the new/renamed UI strings fully and review the remaining ClamTk Analysis features for parity.
 5. Finish package/app/CLI identity migration, complete license and secret-history review, build the CachyOS/Arch package, then add distro CI before any public release.
 
-Supporting evidence: [issue/PR tracker](../../upstream/CLAMTK-ISSUES.md), [related project review](../../clamui-fork/PARITY-MATRIX.md), [Lenspect review](../../upstream/LENSPECT.md), [source consolidation](SOURCE-CONSOLIDATION.md), and [CachyOS setup](../../documentation/CACHYOS-TEST-SETUP.md).
+Supporting evidence: [issue/PR tracker](../clamtk/ISSUES.md), [related project review](../../clamui-fork/PARITY-MATRIX.md), [Lenspect review](../../upstream/LENSPECT.md), [source consolidation](SOURCE-CONSOLIDATION.md), and [CachyOS setup](../../documentation/CACHYOS-TEST-SETUP.md).
 
 ClamTk's concrete page-by-page migration status is in the “ClamTk screen-by-screen parity check” section of [`../../clamui-fork/PARITY-MATRIX.md`](../../clamui-fork/PARITY-MATRIX.md). Treat any row marked partial/open as unfinished parity, even when Linux Defender has a similarly named page.
 

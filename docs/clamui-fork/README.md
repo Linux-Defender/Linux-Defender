@@ -15,7 +15,9 @@ features we ported or deliberately superseded, and how far the rebrand goes.
 
 | Question | Record |
 | --- | --- |
-| What does ClamUI (or ClamTk, Lenspect) *do*? | [../upstream/](../upstream/README.md) — external research only |
+| What does ClamUI *do*, release by release? | [../upstream/CHANGELOG.md](../upstream/CHANGELOG.md) and [../upstream/REPOSITORIES.md](../upstream/REPOSITORIES.md) |
+| What did the abandoned ClamTk line do? | [../revival/clamtk/](../revival/clamtk/README.md) — dead ancestry, kept by the revival |
+| What does Lenspect *do*? | [../upstream/LENSPECT.md](../upstream/LENSPECT.md) |
 | How do we compare on *every* related project? | [PARITY-MATRIX.md](PARITY-MATRIX.md) — the parity matrix |
 | Is any upstream branding left in the product? | [REBRAND.md](REBRAND.md) |
 | What did the revival decide, and is it ready to ship? | [../revival/](../revival/README.md) |

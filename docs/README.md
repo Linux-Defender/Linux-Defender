@@ -9,8 +9,8 @@ states the rule, and the gates below enforce it.
 | Folder (docs/<name>/) | Owns | Ask it when you want to know |
 | --- | --- | --- |
 | `docs/README.md` (this page) | The ownership table itself and the guards below | *Where does a record live?* |
-| [`upstream/`](upstream/README.md) | External research only: ClamUI, ClamTk, Lenspect, their plugin repos, the upstream changelog snapshot, the link-checked repository inventory | *What does upstream do?* |
-| [`revival/`](revival/README.md) | Revival decisions and release evidence only: [release-readiness report](revival/RELEASE-READINESS.md), and the [ledger](revival/ledger/README.md) of request proof, losses, and source of truth | *What did we decide, is it ready to ship, and did you actually do it?* |
+| [`upstream/`](upstream/README.md) | External research on live projects we did **not** write and did **not** fork: ClamUI's changelog snapshot, Lenspect, the plugin repos, and the link-checked repository inventory | *What does upstream do?* |
+| [`revival/`](revival/README.md) | Revival decisions and release evidence, plus the abandoned line that started it: [release-readiness report](revival/RELEASE-READINESS.md), [ClamTk research and dispositions](revival/clamtk/README.md), and the [ledger](revival/ledger/README.md) of request proof, losses, and source of truth | *What did we decide, is it ready to ship, and did you actually do it?* |
 | [`clamui-fork/`](clamui-fork/README.md) | The fork relationship: why it exists, [ported/superseded status](clamui-fork/STATUS.md), the [parity matrix](clamui-fork/PARITY-MATRIX.md) against related projects, and the [rebrand audit](clamui-fork/REBRAND.md) | *Where do we stand against ClamUI?* |
 | [`documentation/`](documentation/) | Contributor operations: [scripts index](documentation/SCRIPTS.md), [watchers index](documentation/WATCHERS.md), DeepWiki notes, [CachyOS host setup and smoke test](documentation/CACHYOS-TEST-SETUP.md) | *Which script or automation does X, and how do I build here?* |
 | [`translations/`](translations/) | Gettext catalog status and the human-review workflow | *How do I finish a translation?* |

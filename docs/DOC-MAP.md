@@ -222,6 +222,9 @@ forgotten or orphaned.
 
 - [docs/revival/README](revival/README.md)
 - [docs/revival/RELEASE-READINESS](revival/RELEASE-READINESS.md)
+- [docs/revival/clamtk/ISSUES](revival/clamtk/ISSUES.md)
+- [docs/revival/clamtk/README](revival/clamtk/README.md)
+- [docs/revival/clamtk/RESEARCH](revival/clamtk/RESEARCH.md)
 - [docs/revival/ledger/HISTORY](revival/ledger/HISTORY.md)
 - [docs/revival/ledger/README](revival/ledger/README.md)
 - [docs/revival/ledger/REQUESTS](revival/ledger/REQUESTS.md)
@@ -235,8 +238,6 @@ forgotten or orphaned.
 ## External research: upstream and related projects
 
 - [docs/upstream/CHANGELOG](upstream/CHANGELOG.md)
-- [docs/upstream/CLAMTK-ISSUES](upstream/CLAMTK-ISSUES.md)
-- [docs/upstream/CLAMTK-RESEARCH](upstream/CLAMTK-RESEARCH.md)
 - [docs/upstream/LENSPECT](upstream/LENSPECT.md)
 - [docs/upstream/README](upstream/README.md)
 - [docs/upstream/REPOSITORIES](upstream/REPOSITORIES.md)

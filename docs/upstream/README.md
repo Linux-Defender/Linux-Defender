@@ -1,16 +1,17 @@
 # Upstream and related projects (external research)
 
-Everything in this folder is about code we do **not** own: ClamUI, ClamTk,
-Lenspect, their plugin repositories, and the signature-format references the
-revival targeted. It is evidence, not a promise — nothing here describes Linux
-Defender's own state.
+Everything in this folder is about code we do **not** own: ClamUI (the base we
+forked), Lenspect, the ClamTk plugin repositories, and the signature-format
+references the revival targeted. It is evidence, not a promise — nothing here
+describes Linux Defender's own state.
+
+ClamTk itself is abandoned, and its research and dispositions are part of the
+revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not this folder.
 
 | Document | What it records |
 | --- | --- |
 | [REPOSITORIES.md](REPOSITORIES.md) | Canonical, link-checked inventory of every external repository and site (ClamUI, ClamTk, Lenspect, their plugin repos, the ClamAV bytecode compiler, and the extra ClamAV GUI references). |
 | [CHANGELOG.md](CHANGELOG.md) | Upstream ClamUI release history, preserved for code provenance. Not a Linux Defender release log. |
-| [CLAMTK-RESEARCH.md](CLAMTK-RESEARCH.md) | ClamTk first-pass research log, preserved from the retired Perl reference tree. |
-| [CLAMTK-ISSUES.md](CLAMTK-ISSUES.md) | ClamTk and fork issue/PR findings with the disposition we chose. |
 | [LENSPECT.md](LENSPECT.md) | Lenspect (GPL-3.0) behavior review, license boundary, and what we implemented independently. |
 
 ## Where our side lives

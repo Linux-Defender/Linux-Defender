@@ -15,7 +15,8 @@ Use these terms exactly so every assistant and human means the same thing.
 
 | Term | Home | Meaning |
 | --- | --- | --- |
-| **Upstream record** | `docs/upstream/` | What another project (ClamUI, ClamTk, Lenspect) does, dated and linked. Never a statement about Linux Defender. |
+| **Upstream record** | `docs/upstream/` | What another live project (ClamUI's releases, Lenspect) does, dated and linked. Never a statement about Linux Defender. |
+| **Dead ancestry** | `docs/revival/clamtk/` | What the abandoned ClamTk line did and what we took from it; part of the revival record. |
 | **Decision record** | `docs/revival/` | Revival decisions and release evidence: the release-readiness report, plus `ledger/` for request proof, losses, and the source of truth. |
 | **Fork status** | `docs/clamui-fork/` | Where Linux Defender stands against ClamUI and the related projects: porting status, parity matrix, rebrand audit. |
 | **Published docs** | `website/src/content/docs/` | What a user or contributor reads on the site. |

@@ -10,8 +10,8 @@ one home. Read this before adding, moving, or deleting any document.
 
 | Folder | Owns | Never holds |
 | --- | --- | --- |
-| `docs/upstream/` | Everything *external*: ClamUI, ClamTk, Lenspect, their plugin repos, the upstream changelog snapshot, the link-checked repository inventory, and the live issue/PR tracker. Research about someone else's code. | Our decisions, our porting status, our plans |
-| `docs/revival/` | Revival *decisions and release evidence*: the release-readiness report, plus `ledger/` — the per-request answer sheet and its Open table, the dated history, the session-loss log, and the single-source-of-truth record. | Upstream research, fork parity status, rebrand audits, host setup, published user docs |
+| `docs/upstream/` | External research on live projects: ClamUI's upstream changelog snapshot, Lenspect, the plugin repos, and the link-checked repository inventory. Research about someone else's code. | ClamTk (dead ancestry), our decisions, our porting status |
+| `docs/revival/` | Revival *decisions and release evidence*, plus the dead line it came from: the release-readiness report, `clamtk/` (abandoned ClamTk research and dispositions), and `ledger/` — the per-request answer sheet and its Open table, the dated history, the session-loss log, and the single-source-of-truth record. | Live upstream research, fork parity status, rebrand audits, host setup, published user docs |
 | `docs/clamui-fork/` | The *fork relationship*: why the fork exists, the ported/superseded status per ClamUI feature (`STATUS.md`), the parity matrix against every related project (`PARITY-MATRIX.md`), and the rebrand audit (`REBRAND.md`). Research it cites stays in `docs/upstream/`. | Revival request proof, host setup, upstream research |
 | `docs/documentation/` | Contributor-facing operational reference: the script index, the watchers/automation index, DeepWiki notes, Arch/CachyOS host setup and smoke test, and the folder index. | Product or user docs |
 | `docs/translations/` | Gettext catalog status and the human-review workflow. | Translation source strings (those live in `po/`) |
@@ -44,8 +44,9 @@ one home. Read this before adding, moving, or deleting any document.
 
 ## Where a question is answered
 
-- *What does upstream do?* -> `docs/upstream/`
+- *What does a live upstream project do?* -> `docs/upstream/`
 - *Where do we stand against ClamUI, or how far did the rebrand go?* -> `docs/clamui-fork/`
+- *What did the abandoned ClamTk line do?* -> `docs/revival/clamtk/` (dead ancestry, not upstream)
 - *What did the revival decide, and is it ready to ship?* -> `docs/revival/`
 - *What is still missing?* -> the Open table in `docs/revival/ledger/REQUESTS.md`
 - *Did an earlier turn already do this?* -> `docs/revival/ledger/HISTORY.md`

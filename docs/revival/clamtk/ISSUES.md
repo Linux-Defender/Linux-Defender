@@ -75,7 +75,7 @@ The GitHub forks API returned 55 forks. Compared each fork's default-branch head
 
 ## Related UI and desktop integrations
 
-The full point-in-time review of [ClamUI, its 60 open and 12 closed issues, both open PRs, the KDE/GNOME/Nemo/Thunar integrations and their issues/PRs, and MidnightBSD mports PR #1935](../clamui-fork/PARITY-MATRIX.md) is in the companion report. ClamUI is now the Rust/Tauri/React application at this repository's root; ClamTk is preserved as a migration reference subtree and is not part of the packaged runtime.
+The full point-in-time review of [ClamUI, its 60 open and 12 closed issues, both open PRs, the KDE/GNOME/Nemo/Thunar integrations and their issues/PRs, and MidnightBSD mports PR #1935](../../clamui-fork/PARITY-MATRIX.md) is in the companion report. ClamUI is now the Rust/Tauri/React application at this repository's root; ClamTk is preserved as a migration reference subtree and is not part of the packaged runtime.
 
 The chosen target is one installable product with one main UI and preserved ClamTk capabilities/data/CLI behavior, tracking both upstreams and reviewing updates individually. ClamUI master at `32270d5` is the selected base. The separate `main` branch head `6836eea` is an ancestor of master; its changes were not merged because later master commits restore scanner error/path handling and tests. This branch comparison is point-in-time and does not replace a future complete branch review.
 
