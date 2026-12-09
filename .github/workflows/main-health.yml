@@ -3,12 +3,18 @@ name: Main Health
 # Push failures on main used to be visible only by reading the Actions tab: a
 # wedged Ubuntu mirror broke Build Snap and a drifting upstream pin broke
 # Upstream Freshness, and both stayed red until someone happened to look. This
-# watchdog turns a failed run on main into one issue that it refreshes on the
-# next failure and closes when main is green again, so a red build leaves a
-# durable, subscribable record. Workflows that already open a qualified issue
-# (Doc Links, Upstream Freshness, Signature Database) are listed here so the
-# table stays complete; the tracker never duplicates their detail.
+# watchdog turns a red workflow on main into one issue it refreshes and closes
+# by itself, so a red build leaves a durable, subscribable record.
+# "Red" means the workflow's most recent run on main failed, so a re-run that
+# goes green drops the row and an empty table closes the issue. Every workflow
+# is watched; Doc Links, Upstream Freshness, and Signature Database also open
+# their own detailed issues, and this table links to the run either way.
+# workflow_run is safe here by construction:
+# the job only reads run metadata through the API with issues: write, never
+# checks out or executes anything from the triggering branch, pins every
+# action by SHA, and ignores its own runs.
 on:
+  # zizmor: ignore[dangerous-triggers] -- see the comment above
   workflow_run:
     workflows:
       - Auto Assign
@@ -71,13 +77,31 @@ jobs:
         run: |
           set -euo pipefail
           table="$RUNNER_TEMP/failures.md"
+          # The question is not "has main ever failed" but "is any workflow red
+          # on main right now", so ask each workflow for its most recent run on
+          # main and keep the failures. A first version listed twenty historical
+          # rows (nine workflows, several already re-run green) and reopened the
+          # issue on a green main; this closes it by itself once the last red
+          # workflow goes green.
+          : > "$RUNNER_TEMP/rows.md"
+          # Two workflows are not a signal for main. Release only runs for v* tags
+          # and a manual dispatch; its one main-branch run from 2026-11-27 failed
+          # and was superseded by tag releases v0.7.1 to v0.7.6, all green, so
+          # listing it would keep the issue open forever. Main Health cannot list
+          # itself without recursing. Everything else is judged on its own.
+          skip='"\(.path)" != ".github/workflows/main-health.yml" and .path != ".github/workflows/release.yml"'
+          gh api --paginate "repos/$REPO/actions/workflows?per_page=100" \
+            --jq ".workflows[] | select(.state == \"active\" and $skip) | \"\(.id)\"" \
+            > "$RUNNER_TEMP/workflows.txt"
+          while IFS= read -r wf; do
+            gh api "repos/$REPO/actions/workflows/$wf/runs?branch=main&per_page=1" \
+              --jq '.workflow_runs[] | select(.conclusion == "failure") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
+              >> "$RUNNER_TEMP/rows.md"
+          done < "$RUNNER_TEMP/workflows.txt"
           {
-            echo '| Workflow | Event | Failed run | Commit | Attempt |'
+            echo '| Workflow | Event | Last failed run on main | Commit | Attempt |'
             echo '|---|---|---|---|---|'
-            gh api --paginate \
-              "repos/$REPO/actions/runs?branch=main&status=failure&per_page=100" \
-              --jq '.workflow_runs[] | select(.name != "Main Health") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
-              | awk '!seen[$0]++' | head -n 20
+            awk '!seen[$0]++' "$RUNNER_TEMP/rows.md" | sed -n '1,20p'
           } > "$table"
           count="$(tail -n +3 "$table" | wc -l)"
           echo "count=$count" >> "$GITHUB_OUTPUT"
@@ -101,40 +125,44 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           COUNT: ${{ steps.collect.outputs.count }}
+          FAILURES: ${{ runner.temp }}/failures.md
         run: |
           set -euo pipefail
           title="Failed runs on main"
+          quote='`'
           existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \
             --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
             | head -n 1 || true)"
           if [ "$COUNT" = "0" ]; then
             if [ -n "$existing" ]; then
               gh issue close "$existing" --repo "$REPO" \
-                --comment "Every workflow that has run on main now passes. Closed by $RUN_URL." >/dev/null
+                --comment "No workflow is red on ${quote}main${quote}: every one's most recent run passed. Closed by $RUN_URL." >/dev/null
             fi
             echo "Main is green; nothing to track."
             exit 0
           fi
-          body=$(
-            cat <<EOF
-          At least one workflow failed on `main`. Every run listed below is a real
-          red result, not a superseded one: re-run the failing workflow and, if it
-          is green, close this issue. It reopens by itself on the next failure.
-
-          $(cat "$RUNNER_TEMP/failures.md")
-
-          - Last recorded by: $RUN_URL
-
-          Recurring causes already fixed once: a wedged Ubuntu archive mirror in the
-          Snap build, and a drifted upstream pin caught by Upstream Freshness. When
-          a run fails on a transient fetch, re-run it from the Actions tab rather
-          than weakening the check.
-          EOF
-          )
+          # Build the body in a file. A heredoc with $(cat ...) and backticks
+          # re-interprets the table's own Markdown instead of quoting it.
+          body="$RUNNER_TEMP/body.md"
+          {
+            echo "The most recent run on ${quote}main${quote} failed for the workflows below. A run"
+            echo "that is re-run green drops off this list, and the issue closes by itself"
+            echo "once the list is empty, so it always mirrors the current state."
+            echo
+            cat "$FAILURES"
+            echo
+            echo "- Last recorded by: $RUN_URL"
+            echo
+            echo "To clear an entry: fix it, or re-run it from the Actions tab when the failure"
+            echo "was a transient fetch. Recurring causes already fixed once: a wedged Ubuntu"
+            echo "archive mirror in the Snap build, a drifted upstream pin caught by Upstream"
+            echo "Freshness, and a zizmor finding on a new workflow (the workflow_run below is"
+            echo "annotated inline and verified against the version CI pins)."
+          } > "$body"
           if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$REPO/issues/$existing" -f body="$body" >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$existing" -F body=@"$body" >/dev/null
             echo "Refreshed issue #$existing"
           else
-            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
+            gh issue create --repo "$REPO" --title "$title" --body-file "$body" >/dev/null
             echo "Opened the tracker issue"
           fi
