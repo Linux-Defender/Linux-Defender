@@ -63,3 +63,20 @@ wrong; the next step is then to reproduce with a manual `workflow_dispatch` run 
 using the failing PR number and read the step log, because `startup_failure` runs have no
 logs at all.
 
+## Dependabot refresh trigger (re-diagnosed 2026-12-09)
+
+The `update-types` hypothesis was wrong. With the guard in place and a grouped
+`cargo-minor-patch` PR (#46), the automatic `pull_request_target` run still ended in
+`startup_failure` with zero jobs, while `workflow_dispatch` for the same PR number ran both
+jobs to success. The updater is not the cause; the event is.
+
+What the dispatch exposed is a second bug: the refresh republishes generated files and then
+dispatching `consistency.yml` on the update branch made `check-repo-state.py` fail, because
+that guard only accepted `main` or a release tag in CI. The guard now also accepts the
+`dependabot/<ecosystem>/**` namespace — and nothing else, because a normal feature branch
+still has to prove it targets `main` — so a refreshed Dependabot branch can run the full
+audit. Refreshing a Dependabot pull request is therefore an explicit
+`gh workflow run dependabot-refresh.yml -f pr_number=<n>` until GitHub fixes the bot
+`pull_request_target` trigger; the manual run publishes the regenerated sources and
+dispatches verification exactly as the automatic path was meant to.
+

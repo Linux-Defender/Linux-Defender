@@ -39,11 +39,11 @@ current release flow is not a signal about `main`.
 
 ## Dependabot: pull requests only
 
-Dependabot never writes to `main` and never starts a build by itself. The
-repository requires approval for every external contributor, and
-`dependabot[bot]` counts as one, so each Dependabot branch waits in
-`action_required` until a maintainer approves the run in the Actions tab. The
-updater is configured for noise control rather than speed:
+Dependabot never writes to `main` and never merges. GitHub's approval setting
+applies to fork pull requests, not to branches inside the repository, so the
+checks of a Dependabot pull request do run when it opens (`all_external_contributors`
+was verified not to hold them); the human gate is the merge, and the refresh
+step below. The updater is configured for noise control rather than speed:
 
 - `.github/dependabot.yml` groups every ecosystem into a minor/patch group and a
   major group, so one weekly sweep opens at most two PRs per ecosystem instead
@@ -53,9 +53,16 @@ updater is configured for noise control rather than speed:
   Dependabot from force-pushing a branch every time `main` moves.
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
   the PR, which triggers the full matrix exactly once.
-- `dependabot-refresh.yml` still regenerates the Flatpak/Dependabot sources, but
-  only after that approval, and `check-dependabot-config.py` rejects a group the
-  updater cannot resolve.
+- `dependabot-refresh.yml` republishes the generated Flatpak/Dependabot sources and
+  re-dispatches verification. GitHub currently ends its automatic
+  `pull_request_target` trigger on bot branches in `startup_failure` with zero
+  jobs, so run it explicitly before merging:
+
+      gh workflow run dependabot-refresh.yml -f pr_number=<n>
+
+  `check-repo-state.py` accepts that one `dependabot/<ecosystem>/**` namespace in CI
+  (nothing else) so the refreshed branch can pass the full audit, and
+  `check-dependabot-config.py` rejects a group the updater cannot resolve.
 
 ## Not automatable: third-party indexes
 

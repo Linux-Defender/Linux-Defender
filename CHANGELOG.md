@@ -10,7 +10,7 @@
 
 ### Guards
 
-- Dependabot is pull-requests-only: updates are grouped per ecosystem (majors included), capped by `open-pull-requests-limit`, never rebased, and every branch waits for maintainer approval before a workflow runs. Nothing auto-merges, and merging triggers the full matrix exactly once.
+- Dependabot is pull-requests-only: updates are grouped per ecosystem (majors included), capped by `open-pull-requests-limit`, never rebased, and nothing auto-merges. GitHub's approval setting covers fork pull requests only, so the merge click stays the human gate; `dependabot-refresh.yml` regenerates the Flatpak sources on demand, and the repo-state guard accepts exactly the `dependabot/**` namespace in CI so a refreshed branch can pass the full audit.
 - Main Health sweeps every other workflow every two hours instead of reacting to each completion, so one push no longer fans out into dozens of duplicate runs, and every API call and issue write retries before the job can go red on a transient error.
 - The upstream URL egress probe now requires both independent hosts through urllib or curl before enforcing the half-inventory threshold. A partial or total egress outage defers explicitly; a proven dead link still fails.
 

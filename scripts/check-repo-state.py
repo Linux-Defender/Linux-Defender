@@ -33,7 +33,14 @@ def main() -> int:
         if base_ref and base_ref != "main":
             print("check-repo-state: pull request target must be main", file=sys.stderr)
             return 1
-        if not base_ref and ref != "refs/heads/main" and not re.fullmatch(
+        # The Dependabot refresh workflow dispatches verification on the
+        # update branch, where there is no base ref and the single-branch
+        # invariant cannot hold. Other branches still fail: only the bot
+        # namespace is exempt, and local runs keep the strict check.
+        dependabot_branch = re.fullmatch(
+            r"refs/heads/dependabot/(?:cargo|bun|npm_and_yarn)/[A-Za-z0-9._/+~-]+", ref
+        )
+        if not base_ref and ref != "refs/heads/main" and not dependabot_branch and not re.fullmatch(
             r"refs/tags/v\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.]+)?", ref
         ):
             print("check-repo-state: CI ref must be main or a versioned release tag", file=sys.stderr)
@@ -71,7 +78,10 @@ def main() -> int:
         print(f"check-repo-state: unexpected local tags: {bad}", file=sys.stderr)
         return 1
     release_prep = len(tags_at_head) == 1
-    branch_mode = "CI target main" if os.environ.get("GITHUB_ACTIONS", "").lower() == "true" else "main only"
+    if os.environ.get("GITHUB_ACTIONS", "").lower() == "true":
+        branch_mode = "Dependabot update branch" if os.environ.get("GITHUB_REF", "").startswith("refs/heads/dependabot/") else "CI target main"
+    else:
+        branch_mode = "main only"
     tag_mode = "one release tag at HEAD" if release_prep else f"{len(tags)} reachable release tag(s)"
     print(f"Repo state OK: {branch_mode}, {tag_mode}")
     return 0
