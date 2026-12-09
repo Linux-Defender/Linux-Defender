@@ -54,9 +54,10 @@ step below. The updater is configured for noise control rather than speed:
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
   the PR, which triggers the full matrix exactly once.
 - `dependabot-refresh.yml` republishes the generated Flatpak/Dependabot sources and
-  re-dispatches verification. GitHub currently ends its automatic
-  `pull_request_target` trigger on bot branches in `startup_failure` with zero
-  jobs, so run it explicitly before merging:
+  re-dispatches verification. Its automatic trigger is off because GitHub ended
+  every bot-branch `pull_request_target` run in `startup_failure` with zero jobs
+  (the same workflow succeeds when dispatched), so run it explicitly before
+  merging:
 
       gh workflow run dependabot-refresh.yml -f pr_number=<n>
 

@@ -1,21 +1,12 @@
 name: Refresh Dependabot sources
 
 on:
-  # Deliberate and gated: only Dependabot PRs reach the generate job, all
-  # scripts are pinned and checked out from the base branch, and the token is
-  # read-only. A plain pull_request trigger cannot see the Dependabot branch.
-  # zizmor: ignore[dangerous-triggers] -- Dependabot PRs are trusted by the job guard
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    branches: [main]
-    paths:
-      - Cargo.lock
-      - Cargo.toml
-      - 'crates/**/Cargo.toml'
-      - desktop/src-tauri/Cargo.toml
-      - desktop/package.json
-      - desktop/bun.lock
-      - desktop/yarn.lock
+  # Explicit only. The former pull_request_target trigger ended in
+  # startup_failure with zero jobs on every Dependabot branch (the updater is
+  # not the cause: the same workflow runs to success via workflow_dispatch), so
+  # it is off instead of leaving a red run next to each update. A maintainer
+  # runs this before merging:
+  #   gh workflow run dependabot-refresh.yml -f pr_number=<n>
   workflow_dispatch:
     inputs:
       pr_number:

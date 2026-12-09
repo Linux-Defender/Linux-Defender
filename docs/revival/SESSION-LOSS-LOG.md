@@ -80,3 +80,8 @@ audit. Refreshing a Dependabot pull request is therefore an explicit
 `pull_request_target` trigger; the manual run publishes the regenerated sources and
 dispatches verification exactly as the automatic path was meant to.
 
+The automatic trigger is now removed rather than left in place: it could only produce a
+red `startup_failure` run next to every Dependabot pull request, and it never reached a
+job. Re-adding it is one `on: pull_request_target:` block once a probe shows it working
+again.
+
