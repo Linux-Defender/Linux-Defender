@@ -26,6 +26,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORKFLOWS = ROOT / ".github/workflows"
 PENDING = {"queued", "in_progress", "waiting", "requested", "pending", "stale"}
+# Push filters that decide whether the push to main runs at all.
+LIST_KEYS = {"branches", "branches-ignore", "paths", "paths-ignore", "tags", "tags-ignore"}
 PAGE_SIZE = 100
 
 
@@ -60,6 +62,7 @@ def triggers(path: Path) -> dict:
     body = re.split(r"^\S", text[on_block.end():], maxsplit=1, flags=re.M)[0]
     triggers: dict = {}
     current: str | None = None
+    last_key: str | None = None
     for raw in body.splitlines():
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
@@ -68,7 +71,7 @@ def triggers(path: Path) -> dict:
         if indent == 2:
             current = key.strip()
             triggers[current] = {"branches": None, "paths": None}
-        elif indent == 4 and current and key.strip() in {"branches", "paths"}:
+        elif indent == 4 and current and key.strip() in LIST_KEYS:
             items: list[str] = []
             rest = value.strip()
             # A list can start on the key line or on the indented lines below
@@ -79,17 +82,32 @@ def triggers(path: Path) -> dict:
             elif rest:
                 items = [rest.strip('"').strip("'")]
             if pending_set and not items:
+                # `paths:` / `branches:` with no inline list: the items follow
+                # on deeper-indented "- ..." lines further down.
                 triggers[current][key.strip()] = []
+                last_key = key.strip()
                 continue
             triggers[current][key.strip()] = [item for item in items if item] or None
+            last_key = key.strip()
+        elif indent >= 4 and current and last_key in LIST_KEYS \
+                and isinstance(triggers[current].get(last_key), list) \
+                and raw.strip().startswith("- "):
+            item = raw.strip()[2:].strip().strip('"').strip("'")
+            if item:
+                triggers[current][last_key].append(item)
     if inline and inline not in {"", "~", "null"}:
         return {}
     return triggers
 
 
 def runs_on_main_push(path: Path) -> bool:
+    """True when a push to main can start this workflow at all.
+
+    A push filtered to tags (for example `tags: ["v*"]`) never runs on main, so
+    requiring a main run for it would ask for a run that cannot exist.
+    """
     push = triggers(path).get("push")
-    if push is None:
+    if push is None or push.get("tags"):
         return False
     branches = push.get("branches")
     return branches is None or "main" in branches

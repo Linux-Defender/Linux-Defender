@@ -156,6 +156,7 @@ PY
 step "Doc indexes, ownership contract, complete map, and known-stale claims"
 python3 scripts/check-doc-indexes.py || fail "doc index coverage"
 python3 scripts/check-doc-ownership.py || fail "doc ownership contract (folder must declare what it owns)"
+python3 scripts/tests/test_cloud_actions.py >/dev/null || fail "cloud actions trigger tests"
 python3 scripts/tests/test_doc_ownership.py >/dev/null || fail "doc ownership guard tests"
 python3 scripts/generate-doc-map.py --check || fail "documentation map stale (run generate-doc-map.py)"
 python3 scripts/check-stale-phrases.py || fail "stale documentation claim"

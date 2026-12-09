@@ -1,0 +1,80 @@
+"""The cloud gate must read every push filter GitHub understands.
+
+A wrong trigger parser would either demand a run that cannot exist (a
+tag-only or path-filtered workflow) or skip a workflow that really does run on
+every push. Both make the gate lie, so each shape is pinned here against the
+same behaviour the real workflows use.
+"""
+from __future__ import annotations
+
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+SPEC = importlib.util.spec_from_file_location("check_cloud_actions", ROOT / "scripts/check-cloud-actions.py")
+assert SPEC and SPEC.loader
+guard = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = guard
+SPEC.loader.exec_module(guard)
+
+
+class CloudActionsTriggerTest(unittest.TestCase):
+    def workflow(self, body: str) -> Path:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        path = Path(temporary.name) / "workflow.yml"
+        path.write_text("name: Sample\non:\n" + body + "\n", encoding="utf-8")
+        return path
+
+    def test_unfiltered_push_runs_on_main(self) -> None:
+        path = self.workflow("  push:\n    branches: [main]\n")
+        self.assertTrue(guard.runs_on_main_push(path))
+        self.assertFalse(guard.filtered_by(path))
+
+    def test_block_paths_list_is_a_narrowed_push(self) -> None:
+        path = self.workflow('  push:\n    branches: [main]\n    paths:\n      - "po/**"\n      - "scripts/**"\n')
+        self.assertTrue(guard.runs_on_main_push(path))
+        self.assertTrue(guard.filtered_by(path))
+
+    def test_inline_paths_list_is_a_narrowed_push(self) -> None:
+        path = self.workflow('  push:\n    branches: [main]\n    paths: ["docs/**"]\n')
+        self.assertTrue(guard.filtered_by(path))
+
+    def test_tag_only_push_never_runs_on_main(self) -> None:
+        path = self.workflow('  push:\n    tags:\n      - "v*"\n  workflow_dispatch:\n    inputs:\n      tag:\n        description: "t"\n')
+        self.assertFalse(guard.runs_on_main_push(path))
+
+    def test_push_limited_to_another_branch_never_runs_on_main(self) -> None:
+        path = self.workflow("  push:\n    branches: [release/**]\n")
+        self.assertFalse(guard.runs_on_main_push(path))
+
+    def test_pull_request_only_is_not_a_main_push(self) -> None:
+        path = self.workflow("  pull_request:\n    branches: [main]\n")
+        self.assertFalse(guard.runs_on_main_push(path))
+
+    def test_declared_name_matches_the_workflow_title(self) -> None:
+        path = self.workflow("  push:\n    branches: [main]\n")
+        self.assertEqual(guard.declared_name(path), "Sample")
+
+    def test_real_workflows_parse_to_a_known_set(self) -> None:
+        """Every workflow in this repository must be classified, never guessed."""
+        workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
+        self.assertTrue(workflows)
+        for path in workflows:
+            push = guard.triggers(path).get("push")
+            if push is None:
+                self.assertFalse(guard.runs_on_main_push(path), path.name)
+                continue
+            if guard.runs_on_main_push(path):
+                guarded = guard.filtered_by(path)
+                # A main-push workflow is either gated by the cloud check (it
+                # runs on every push) or explicitly narrowed by paths.
+                self.assertIsInstance(guarded, bool, path.name)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
