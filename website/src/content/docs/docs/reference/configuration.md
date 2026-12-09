@@ -39,6 +39,9 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `launch_at_login` | `false` | Write a user autostart entry that starts Linux Defender when you sign in. Turning it off removes the entry; Flatpak installs start through `flatpak run` |
 | `scan_backend` | `"auto"` | `auto`, `daemon`, or `clamscan` |
 | `daemon_socket_path` | `""` | Optional daemon socket override |
+| `yara_rules_directory` | `""` | Folder of local YARA rules passed to standalone `clamscan` scans; empty keeps the bundled EICAR-test-only rule under `<data-dir>/yara/` |
+| `virustotal_auto_hash_check` | `false` | Opt-in: after a scan, look up the SHA-256 of at most 20 files (100 MiB each) at VirusTotal. It never uploads a file and needs a configured API key; see [Desktop integrations](/Linux-Defender/docs/reference/desktop-integrations/) for the privacy bounds |
+| `audit_limited_scan` | `false` | The Security audit page also runs a bounded non-recursive scan of the top-level files in `/etc`, `/home`, and `/tmp` |
 | `show_live_progress` | `true` | Detailed scan progress |
 | `update_inactivity_timeout_minutes` | `10` | Whole minutes from 1–1440 without stdout or stderr output before a manual or forced database update is stopped; malformed or out-of-range values, including zero, use 10 |
 | `quarantine_directory` | `""` | Optional payload directory override |
