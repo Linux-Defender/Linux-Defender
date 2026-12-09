@@ -76,13 +76,18 @@ jobs:
         run: |
           set -euo pipefail
           table="$RUNNER_TEMP/failures.md"
+          # Collect first, trim last. Under `pipefail`, any `head` downstream of a
+          # producer that can outlive it turns a short read into SIGPIPE (exit 141),
+          # which is how the first run of this job died; `sed -n '1,Np'` reads to
+          # the end of its input instead.
+          gh api --paginate \
+            "repos/$REPO/actions/runs?branch=main&status=failure&per_page=100" \
+            --jq '.workflow_runs[] | select(.name != "Main Health") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
+            > "$RUNNER_TEMP/rows.md"
           {
             echo '| Workflow | Event | Failed run | Commit | Attempt |'
             echo '|---|---|---|---|---|'
-            gh api --paginate \
-              "repos/$REPO/actions/runs?branch=main&status=failure&per_page=100" \
-              --jq '.workflow_runs[] | select(.name != "Main Health") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
-              | awk '!seen[$0]++' | head -n 20
+            awk '!seen[$0]++' "$RUNNER_TEMP/rows.md" | sed -n '1,20p'
           } > "$table"
           count="$(tail -n +3 "$table" | wc -l)"
           echo "count=$count" >> "$GITHUB_OUTPUT"
@@ -106,6 +111,7 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           COUNT: ${{ steps.collect.outputs.count }}
+          FAILURES: ${{ runner.temp }}/failures.md
         run: |
           set -euo pipefail
           title="Failed runs on main"
@@ -120,26 +126,28 @@ jobs:
             echo "Main is green; nothing to track."
             exit 0
           fi
-          body=$(
-            cat <<EOF
-          At least one workflow failed on `main`. Every run listed below is a real
-          red result, not a superseded one: re-run the failing workflow and, if it
-          is green, close this issue. It reopens by itself on the next failure.
-
-          $(cat "$RUNNER_TEMP/failures.md")
-
-          - Last recorded by: $RUN_URL
-
-          Recurring causes already fixed once: a wedged Ubuntu archive mirror in the
-          Snap build, and a drifted upstream pin caught by Upstream Freshness. When
-          a run fails on a transient fetch, re-run it from the Actions tab rather
-          than weakening the check.
-          EOF
-          )
+          # Build the body in a file. A heredoc with $(cat ...) and backticks
+          # re-interprets the table's own Markdown instead of quoting it.
+          body="$RUNNER_TEMP/body.md"
+          quote='`'
+          {
+            echo "At least one workflow failed on ${quote}main${quote}. Every run listed below is a real"
+            echo "red result, not a superseded one: re-run the failing workflow and, if it"
+            echo "is green, close this issue. It reopens by itself on the next failure."
+            echo
+            cat "$FAILURES"
+            echo
+            echo "- Last recorded by: $RUN_URL"
+            echo
+            echo "Recurring causes already fixed once: a wedged Ubuntu archive mirror in the"
+            echo "Snap build, and a drifted upstream pin caught by Upstream Freshness. When"
+            echo "a run fails on a transient fetch, re-run it from the Actions tab rather"
+            echo "than weakening the check."
+          } > "$body"
           if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$REPO/issues/$existing" -f body="$body" >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$existing" -F body=@"$body" >/dev/null
             echo "Refreshed issue #$existing"
           else
-            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
+            gh issue create --repo "$REPO" --title "$title" --body-file "$body" >/dev/null
             echo "Opened the tracker issue"
           fi
