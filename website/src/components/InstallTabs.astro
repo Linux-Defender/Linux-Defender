@@ -60,10 +60,10 @@ makepkg -si                # matching helper`,
     id: "install-appimage",
     name: "AppImage",
     badge: "Any distribution",
-    summary: "One file that runs without installing, for hosts where no native package fits.",
+    summary: "One file that runs without installing, built natively for x86_64 and aarch64.",
     command: `chmod +x Linux-Defender-${version}-x86_64.AppImage
 ./Linux-Defender-${version}-x86_64.AppImage`,
-    note: "Download the signed AppImage from GitHub Releases and verify it against SHA256SUMS first.",
+    note: `The ${version} release is x86_64; the aarch64 build ships from the next release. Download the signed AppImage from GitHub Releases, verify its detached .sig and SHA256SUMS, then run it.`,
     links: [{ label: "AppImage guide", href: `${base}/docs/installation/` }],
   },
   {

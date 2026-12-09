@@ -22,18 +22,19 @@ case "$ID" in
         reason="signed helper RPM for privileged configuration; portable AppImage for the GUI" ;;
     arch|cachyos|manjaro|endeavouros)
         recommend="AUR (app + version-matched helper)"
-        reason="source recipes pinned to one commit with matching 0.6.0 helper" ;;
+        reason="source recipes pinned to one commit with a version-matched helper" ;;
     opensuse*|sles)
         recommend="AppImage app + host ClamAV from zypper"
         reason="universal portable app; host tools installed with the distribution package manager" ;;
     *)
-        if [ "$(uname -m)" = x86_64 ]; then
-            recommend="AppImage"
-            reason="portable x86_64 single file with bundled GTK3/WebKitGTK 4.1 and host ClamAV"
-        else
-            recommend="architecture-matched AUR, DEB or RPM source recipe"
-            reason="the AppImage is x86_64-only; build from the matching source recipe on this architecture"
-        fi ;;
+        case "$(uname -m)" in
+            x86_64|aarch64)
+                recommend="AppImage"
+                reason="portable $(uname -m) single file with bundled GTK3/WebKitGTK 4.1 and host ClamAV" ;;
+            *)
+                recommend="architecture-matched AUR, DEB or RPM source recipe"
+                reason="no native AppImage build exists for this architecture; build from the matching source recipe" ;;
+        esac ;;
 esac
 
 alt=""
@@ -48,5 +49,5 @@ fi
 printf 'Recommended for this host (%s): %s\n' "${ID:-unknown}" "$recommend"
 printf 'Why: %s\n' "$reason"
 printf 'Universal alternative: %s\n' "$alt"
-printf 'All formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, and AppImage is x86_64-only.\n'
+printf 'All formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, and the AppImage builds natively for x86_64 and aarch64.\n'
 printf 'Details: website/src/content/docs/docs/installation.md and the repository README.\n'

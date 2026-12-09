@@ -268,13 +268,13 @@ This is the same check the weekly Consistency Audit workflow runs. Fix every fai
 
 Exercise the real CLI and persisted compatibility fixtures in addition to unit tests. Test clean, EICAR, cancellation, scheduling dry-run, privileged-helper rejection, and compatible CLI output. For desktop work, manually verify Tauri startup, navigation, events, native dialogs, tray behavior, and file-argument forwarding.
 
-Recorded migration evidence includes Rust workspace tests and strict Clippy, real Tauri/AppImage/Flatpak EICAR scans through the host bridge, prior XDG JSON/SQLite/keyring compatibility, and desktop copy/ZIP-export coverage. It is not a zero-regression guarantee and does not claim exercised protected host writes, VirusTotal uploads, physical-device hardware, Wayland, or an aarch64 build of the current migration revision.
+Recorded migration evidence includes Rust workspace tests and strict Clippy, real Tauri/AppImage/Flatpak EICAR scans through the host bridge, prior XDG JSON/SQLite/keyring compatibility, and desktop copy/ZIP-export coverage. It is not a zero-regression guarantee and does not claim exercised protected host writes, VirusTotal uploads, physical-device hardware, Wayland, or an interactive aarch64 desktop session.
 
 ## Packaging boundaries
 
-Linux Defender currently has build definitions for all six formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), an x86_64 AppImage, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, and a classic-confinement Snap (amd64/arm64). CachyOS/Arch has AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); they are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.7.6` release publishes the signed native, AppImage, and Flatpak artifacts.
+Linux Defender currently has build definitions for all six formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, and a classic-confinement Snap (amd64/arm64). CachyOS/Arch has AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); they are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.7.6` release publishes the signed native, AppImage, and Flatpak artifacts.
 
-A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage remains x86_64. Fedora RPMs are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
+A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage builds natively for `x86_64` and `aarch64`; there is no cross-compilation. Fedora RPMs are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
 
 Build with the maintained native packaging entry points:
 
@@ -282,7 +282,9 @@ Build with the maintained native packaging entry points:
 ./debian/build-deb.sh
 # Package the three binaries built on the Ubuntu 22.04-compatible baseline.
 LINUX_DEFENDER_ARTIFACT_DIR=/absolute/path/to/ubuntu22/target/release ./debian/build-deb.sh dist
-UPDATE_INFORMATION='gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-x86_64.AppImage.zsync' ./appimage/build-appimage.sh
+UPDATE_INFORMATION="gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-$(uname -m).AppImage.zsync" ./appimage/build-appimage.sh
+# CI pins the embedded runtime; set APPIMAGE_RUNTIME=/absolute/path/to/runtime-$(uname -m)
+# to do the same locally.
 ```
 
 ### Fedora helper RPM packaging

@@ -199,7 +199,7 @@ def main() -> int:
             )
 
     release = read(ROOT / ".github/workflows/release.yml")
-    for required in ("debs/* rpms/* appimages/* flatpaks/*", "sha256sum -- * > SHA256SUMS", "files: release-assets/*"):
+    for required in ("debs/* rpms/* appimages/* flatpaks/*", "sha256sum -- * > SHA256SUMS", "files: release-assets/*", "pattern: appimage-package-*"):
         if required not in release:
             failures.append(f"release.yml lost packaged release asset/checksum coverage: {required}")
 
@@ -210,14 +210,36 @@ def main() -> int:
         # A dangling root product-name desktop symlink makes the AppImage
         # runtime crash in getdelim() before the app's AppRun can start.
         r"\( -type f -o -type l \) -name '*.desktop' -delete",
+        "x86_64|aarch64",
+        'ARCH="$HOST_ARCH"',
+        "--runtime-file",
+        "${HOST_ARCH}.AppImage",
     ):
         if required not in appimage:
-            failures.append(f"AppImage verification lost the {required} check")
+            failures.append(f"AppImage build/verification lost {required}")
 
     appimage_workflow = read(ROOT / ".github/workflows/build-appimage.yml")
-    for required in ("--detach-sign", "--passphrase-fd 0", "--output \"$signature\"", "gpgv --keyring \"$keyring\""):
+    for required in (
+        "--detach-sign",
+        "--passphrase-fd 0",
+        "--output \"$signature\"",
+        "gpgv --keyring \"$keyring\"",
+        "ubuntu-22.04-arm",
+        "Verify runner architecture",
+        "RUNTIME_SHA256",
+        "APPIMAGE_RUNTIME=$GITHUB_WORKSPACE",
+        "--appimage-extract-and-run",
+        "--runtime-file",
+        'ARCH="$ARCHITECTURE"',
+        "name: appimage-package-${{ matrix.architecture }}",
+    ):
         if required not in appimage_workflow:
             failures.append(f"AppImage release verification lost {required}")
+
+    extract_step = appimage_workflow.find("Extract AppImage for signing")
+    key_step = appimage_workflow.find("Import GPG key")
+    if extract_step == -1 or key_step == -1 or extract_step >= key_step:
+        failures.append("AppImage signing must extract the output before importing the GPG key")
 
     claude = read(ROOT / ".claude/settings.json")
     if "CLAUDE_PROJECT_DIR" not in claude:

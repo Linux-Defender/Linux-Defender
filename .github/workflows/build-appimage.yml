@@ -34,7 +34,19 @@ permissions:
 
 jobs:
   build-appimage:
-    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: x86_64
+            runner: ubuntu-22.04
+            appimagetool_sha256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+            runtime_sha256: 2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d
+          - architecture: aarch64
+            runner: ubuntu-22.04-arm
+            appimagetool_sha256: f0837e7448a0c1e4e650a93bb3e85802546e60654ef287576f46c71c126a9158
+            runtime_sha256: 00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     steps:
       - name: Checkout repository
@@ -42,6 +54,11 @@ jobs:
         with:
           persist-credentials: false
           submodules: recursive
+
+      - name: Verify runner architecture
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: test "$(uname -m)" = "$ARCHITECTURE"
 
       - name: Install native build dependencies
         run: |
@@ -66,28 +83,41 @@ jobs:
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
 
 
-      - name: Install pinned AppImage tool
+      - name: Install pinned AppImage tool and runtime
         env:
           APPIMAGETOOL_VERSION: "1.9.1"
-          APPIMAGETOOL_SHA256: ed4ce84f0d9caff66f50bcca6ff6f35aae54ce8135408b3fa33abfc3cb384eb0
+          APPIMAGETOOL_SHA256: ${{ matrix.appimagetool_sha256 }}
+          RUNTIME_VERSION: "20251108"
+          RUNTIME_SHA256: ${{ matrix.runtime_sha256 }}
+          ARCHITECTURE: ${{ matrix.architecture }}
         run: |
+          tool="appimagetool-${ARCHITECTURE}.AppImage"
           curl --fail --location --retry 3 \
-            "https://github.com/AppImage/appimagetool/releases/download/${APPIMAGETOOL_VERSION}/appimagetool-x86_64.AppImage" \
-            --output appimagetool-x86_64.AppImage
-          echo "${APPIMAGETOOL_SHA256}  appimagetool-x86_64.AppImage" | sha256sum --check
-          chmod +x appimagetool-x86_64.AppImage
-          echo "APPIMAGETOOL=$GITHUB_WORKSPACE/appimagetool-x86_64.AppImage" >> "$GITHUB_ENV"
+            "https://github.com/AppImage/appimagetool/releases/download/${APPIMAGETOOL_VERSION}/${tool}" \
+            --output "${tool}"
+          echo "${APPIMAGETOOL_SHA256}  ${tool}" | sha256sum --check
+          chmod +x "${tool}"
+          echo "APPIMAGETOOL=$GITHUB_WORKSPACE/${tool}" >> "$GITHUB_ENV"
+          # Without a runtime file appimagetool downloads an unverified one
+          # from a mutable release and embeds it in the AppImage.
+          runtime="runtime-${ARCHITECTURE}"
+          curl --fail --location --retry 3 \
+            "https://github.com/AppImage/type2-runtime/releases/download/${RUNTIME_VERSION}/${runtime}" \
+            --output "${runtime}"
+          echo "${RUNTIME_SHA256}  ${runtime}" | sha256sum --check
+          echo "APPIMAGE_RUNTIME=$GITHUB_WORKSPACE/${runtime}" >> "$GITHUB_ENV"
 
 
       - name: Install Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
         with:
           bun-version: "1.3.14"
+          no-cache: true
 
       - name: Build AppImage with update metadata
         if: ${{ startsWith(github.ref, 'refs/tags/') || inputs.sign == true }}
         env:
-          UPDATE_INFORMATION: gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-x86_64.AppImage.zsync
+          UPDATE_INFORMATION: gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-${{ matrix.architecture }}.AppImage.zsync
         run: ./appimage/build-appimage.sh
 
       - name: Build AppImage
@@ -95,9 +125,11 @@ jobs:
         run: ./appimage/build-appimage.sh
 
       - name: Smoke-test native AppImage
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           set -euo pipefail
-          appimage=(Linux-Defender-*-x86_64.AppImage)
+          appimage=(Linux-Defender-*-"${ARCHITECTURE}".AppImage)
           test "${#appimage[@]}" -eq 1
           chmod +x "${appimage[0]}"
           "./${appimage[0]}" --appimage-extract
@@ -107,6 +139,20 @@ jobs:
           squashfs-root/usr/bin/linux-defender --help
           squashfs-root/usr/bin/linux-defender-scheduled-scan --help
           rm -rf squashfs-root
+
+      # Runs the AppImage's own runtime, so it happens before the key is loaded.
+      - name: Extract AppImage for signing
+        if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: |
+          set -euo pipefail
+          appimage=(Linux-Defender-*-"${ARCHITECTURE}".AppImage)
+          test "${#appimage[@]}" -eq 1
+          "./${appimage[0]}" --appimage-extract
+          # Extraction recreates owner-only directories; keep the re-signed
+          # AppImage readable for loop mounts (firejail, catalog test).
+          chmod -R u+rwX,go+rX,go-w squashfs-root
 
       - name: Import GPG key
         if: startsWith(github.ref, 'refs/tags/') || inputs.sign == true
@@ -121,22 +167,21 @@ jobs:
         env:
           APPIMAGETOOL_SIGN_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           EXPECTED_FINGERPRINT: F0325E26C3FD0BD872B623D7507AED3D98148CD6
+          ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           set -euo pipefail
           public_fingerprint="$(gpg --batch --show-keys --with-colons signing-key.asc | grep '^fpr:' | head -n 1 | cut -d: -f10)"
           test "$public_fingerprint" = "$EXPECTED_FINGERPRINT"
           imported_fingerprint="$(gpg --batch --with-colons --fingerprint "$EXPECTED_FINGERPRINT" | grep '^fpr:' | head -n 1 | cut -d: -f10)"
           test "$imported_fingerprint" = "$EXPECTED_FINGERPRINT"
-          appimage=(Linux-Defender-*-x86_64.AppImage)
+          appimage=(Linux-Defender-*-"${ARCHITECTURE}".AppImage)
           test "${#appimage[@]}" -eq 1
-          "./${appimage[0]}" --appimage-extract
-          # Re-signing preserves squashfs modes; keep entries readable/traversable.
-          chmod -R u+rwX,go+rX,go-w squashfs-root
-          sign_args=(--sign --sign-key "$EXPECTED_FINGERPRINT")
+          sign_args=(--appimage-extract-and-run --runtime-file "$APPIMAGE_RUNTIME")
+          sign_args+=(--sign --sign-key "$EXPECTED_FINGERPRINT")
           if [[ "${{ startsWith(github.ref, 'refs/tags/') || inputs.sign == true }}" == "true" ]]; then
-            sign_args+=(-u "gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-x86_64.AppImage.zsync")
+            sign_args+=(-u "gh-releases-zsync|Linux-Defender|Linux-Defender|latest|Linux-Defender-*-${ARCHITECTURE}.AppImage.zsync")
           fi
-          "${APPIMAGETOOL}" "${sign_args[@]}" squashfs-root/ "${appimage[0]}"
+          ARCH="$ARCHITECTURE" "${APPIMAGETOOL}" "${sign_args[@]}" squashfs-root/ "${appimage[0]}"
           signature="${appimage[0]}.sig"
           # appimagetool embeds an AppImage signature but does not write a
           # detached .sig sidecar. Produce a detached signature for the
@@ -157,10 +202,10 @@ jobs:
       - name: Upload AppImage artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: appimage-package
+          name: appimage-package-${{ matrix.architecture }}
           path: |
-            Linux-Defender-*-x86_64.AppImage
-            Linux-Defender-*-x86_64.AppImage.zsync
-            Linux-Defender-*-x86_64.AppImage.sig
+            Linux-Defender-*-${{ matrix.architecture }}.AppImage
+            Linux-Defender-*-${{ matrix.architecture }}.AppImage.zsync
+            Linux-Defender-*-${{ matrix.architecture }}.AppImage.sig
           if-no-files-found: error
           retention-days: 7

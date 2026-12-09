@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Packaging
+
+- The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
+- The AppImage build script selects the host architecture, rejects unsupported ones, and accepts a pinned `APPIMAGE_RUNTIME`; release downloads merge both per-architecture artifacts.
+
+### Guards
+
+- The upstream URL egress probe now requires both independent hosts through urllib or curl before enforcing the half-inventory threshold. A partial or total egress outage defers explicitly; a proven dead link still fails.
 
 ## [0.7.6] - 2026-12-06
 

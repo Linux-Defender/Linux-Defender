@@ -8,7 +8,7 @@ badge:
 
 ## Release status
 
-Linux Defender **0.7.6 is the latest published release**. The `v0.7.6` GitHub release attaches signed DEB app/helper, RPM helper, and AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
+Linux Defender **0.7.6 is the latest published release**. The `v0.7.6` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
 
@@ -81,7 +81,7 @@ The **Database** page shows the same host database version and update-service st
 
 ClamAV signature updates and Linux Defender software updates use separate channels. FreshClam updates signatures through the service or timer supplied by the Linux distribution. Linux Defender updates through its installation source: a configured system package repository for native packages, the Flatpak remote for a Flatpak installation, or the external AppImageUpdate tool with the release `.zsync` metadata for an AppImage.
 
-Linux Defender does not ship a universal in-app self-updater. The `v0.7.6` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
+Linux Defender does not ship a universal in-app self-updater. The `v0.7.6` release provides signed x86_64/arm64 DEB app and helper packages, signed RPM helper packages, a signed x86_64 AppImage, and x86_64/aarch64 Flatpak bundles; the AppImage workflow now builds both architectures natively, and the aarch64 asset ships from the next release. Update through the source you installed from. CachyOS/Arch has local AUR source recipes but no published AUR package or update channel. The project is not yet validated across all distributions.
 
 ## Compatibility status
 
@@ -95,7 +95,7 @@ Linux Defender does not ship a universal in-app self-updater. The `v0.7.6` relea
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
 | Snap | Classic-confinement CI build target; no Snap Store publication yet. |
 | Flatpak | CI builds x86_64 and aarch64; the `v0.7.6` release publishes both bundles. No Flathub listing is published. |
-| AppImage | The `v0.7.6` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. |
+| AppImage | The `v0.7.6` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. The CI matrix also builds a native aarch64 image, which ships from the next release. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
 
 The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV paths, services, desktop menus, and release channels differ. A successful source build alone does not establish distribution support.
@@ -192,19 +192,23 @@ Never run the source helper installer against immutable `/usr`.
 
 ## AppImage (any distro)
 
-x86_64 only, built on an Ubuntu 22.04-compatible baseline so bundled GTK 3 /
-WebKitGTK 4.1 keeps its glibc floor. Host ClamAV is still required; no engine
-or signature database is bundled.
+Native x86_64 and aarch64 builds, produced on an Ubuntu 22.04-compatible
+baseline so bundled GTK 3 / WebKitGTK 4.1 keeps its glibc floor. The `v0.7.6`
+release attaches the x86_64 image; the aarch64 image ships from the next
+release. Host ClamAV is still required; no engine or signature database is
+bundled.
 
 ```bash
+# v0.7.6 is x86_64; the next release adds aarch64.
 chmod +x Linux-Defender-0.7.6-x86_64.AppImage
 ./Linux-Defender-0.7.6-x86_64.AppImage
 ```
 
 Verify the detached `.sig` against the pinned release key first. The release
 `.zsync` sidecar enables delta updates with the external AppImageUpdate tool;
-the signed AppImage and `SHA256SUMS` remain the trust roots. Build with
-`./appimage/build-appimage.sh`.
+each architecture has its own update metadata, so a delta never crosses
+architectures. The signed AppImage and `SHA256SUMS` remain the trust roots.
+Build with `./appimage/build-appimage.sh` on the matching architecture.
 
 ## Flatpak (sandboxed)
 

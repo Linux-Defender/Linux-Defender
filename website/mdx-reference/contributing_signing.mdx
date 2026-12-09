@@ -5,7 +5,7 @@ description: Current Linux Defender release status and the verification rules fo
 
 ## Linux Defender artifacts
 
-The `v0.7.6` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
+The `v0.7.6` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix also produces a native aarch64 image for the next release. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -39,7 +39,7 @@ python3 scripts/release-readiness.py --create-tag X.Y.Z
 
 It never pushes. Pushing that tag is the moment you decide to start
 `Release`; review the notes and the resulting draft release first. Upstream
-release versions are reviewed manually (latest reviewed: ClamUI `v0.6.1`); the
+release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, pinned at `66176e7e`); the
 weekly `Upstream Freshness` workflow watches pinned heads and skills, and never
 auto-merges upstream content.
 
@@ -66,7 +66,7 @@ signatures and checksums.
 
 ## When the release workflow runs
 
-The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, a signed AppImage, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. The detached AppImage signature is verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
+The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
 
 Starting a release remains a human decision. The `v0.7.6` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
@@ -83,11 +83,11 @@ The same command works for `.rpm` assets. Attestation confirms the artifact was 
 
 ## Verify published release assets by format
 
-Before installing, fetch `SHA256SUMS`, verify it with the checked-in public key, and confirm the exact asset name. Then verify the artifact itself:
+Before installing, fetch `SHA256SUMS` and the checked-in public key, confirm the exact asset name, and verify the artifact's detached signature. A checksum from the same release corroborates the download but does not replace the signature:
 
 - **DEB app + helper**: verify both detached signatures with the checked-in public key and install only a matching version/architecture pair; `dpkg-sig --verify` on each `.deb`.
 - **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
-- **AppImage**: verify the detached `.sha256_sig`/`.sig_key` pair with `objcopy`/`bwrap` tooling before executing; do not run an unverified AppImage.
+- **AppImage**: verify the detached `.sig` with `gpgv --keyring <release-keyring.gpg> <AppImage>.sig <AppImage>` and confirm the asset name in `SHA256SUMS`; use the image for your architecture and do not run an unverified AppImage.
 - **Flatpak**: verify the commit/bundle signature with `flatpak install --from`; no host engine is bundled.
 - **Snap**: check the assertion and publisher before `snap install --dangerous --classic`.
 - **AUR**: source recipes only; verify the pinned commit and SHA-256 in `PKGBUILD`/`.SRCINFO`.

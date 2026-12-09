@@ -27,7 +27,7 @@ and the AUR are deliberately not submitted, so their recipes stay in the reposit
 buildable artifacts and nothing here asks for an account or a token.
 
 Status: the new-app form has not been submitted yet, so the app page
-https://flathub.org/apps/io.github.linuxdefender.linuxdefender answers 404.
+`https://flathub.org/apps/io.github.linuxdefender.linuxdefender` answers 404.
 
 ### Flathub
 
