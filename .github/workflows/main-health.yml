@@ -9,42 +9,19 @@ name: Main Health
 # goes green drops the row and an empty table closes the issue. Every workflow
 # is watched; Doc Links, Upstream Freshness, and Signature Database also open
 # their own detailed issues, and this table links to the run either way.
-# workflow_run is safe here by construction:
-# the job only reads run metadata through the API with issues: write, never
-# checks out or executes anything from the triggering branch, pins every
-# action by SHA, and ignores its own runs.
+#
+# Why a schedule and not workflow_run: the first version ran after every
+# completed workflow, so one push produced ~15 runs of this workflow, a busy
+# afternoon produced 31 cancelled duplicates, and the Actions tab was noisier
+# than the reds it was meant to surface. The sweep reads the same state either
+# way, so it now runs every two hours (and on demand): a red run is recorded
+# within two hours, a fixed one closes within two hours, and the tab stays
+# quiet. It only reads run metadata through the API with issues: write; it
+# never checks out or executes anything.
 on:
-  # zizmor: ignore[dangerous-triggers] -- see the comment above
-  workflow_run:
-    workflows:
-      - Auto Assign
-      - Build All Packages
-      - Build AUR
-      - Build AppImage
-      - Build Debian Package
-      - Build Flatpak
-      - Build RPM Helper Package
-      - Build SBOM
-      - Build Snap
-      - CodeQL
-      - Consistency Audit
-      - Deploy website
-      - Dependency Audit
-      - Desktop Accessibility
-      - Doc Links
-      - Lint
-      - OSV Scan
-      - Packaging Sync
-      - Proof HTML
-      - REUSE
-      - Secret Scan
-      - Signature Database
-      - Test
-      - Translations
-      - Upstream Freshness
-      - Validate Website
-      - Workflow Audit
-    types: [completed]
+  schedule:
+    # Every two hours, off the hour so it does not race the scheduled watchers.
+    - cron: "23 */2 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -58,10 +35,6 @@ concurrency:
 jobs:
   track:
     name: Track failed runs on main
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.head_branch == 'main' &&
-       github.event.workflow_run.name != 'Main Health')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -88,7 +61,7 @@ jobs:
           # and a manual dispatch; its one main-branch run from 2026-11-27 failed
           # and was superseded by tag releases v0.7.1 to v0.7.6, all green, so
           # listing it would keep the issue open forever. Main Health cannot list
-          # itself without recursing. Everything else is judged on its own.
+          # its own scheduled run. Everything else is judged on its own.
           skip='"\(.path)" != ".github/workflows/main-health.yml" and .path != ".github/workflows/release.yml"'
           gh api --paginate "repos/$REPO/actions/workflows?per_page=100" \
             --jq ".workflows[] | select(.state == \"active\" and $skip) | \"\(.id)\"" \
