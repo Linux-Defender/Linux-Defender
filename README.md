@@ -126,7 +126,7 @@ Dependabot only opens pull requests. Its updates are grouped per ecosystem, capp
 
 ## One product, one choice made for you
 
-All six formats ship the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation; RPM is helper-only for desktop integrations. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
+Every package shares the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation. Five of them install the app (DEB, AppImage, Flatpak, Snap, AUR); the RPM carries only the privileged helper for Fedora/RHEL, whose desktop actions come from the AppImage or the source build. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
 
 ## Scanner boundary
 
