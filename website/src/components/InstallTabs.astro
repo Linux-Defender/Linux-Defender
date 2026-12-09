@@ -23,11 +23,14 @@ interface Format {
 const formats: Format[] = [
   {
     id: "install-flatpak",
-    name: "Flathub",
-    badge: "Flatpak",
-    summary: "Sandboxed desktop app that updates with the rest of your Flatpak applications, on x86_64 and aarch64.",
-    command: `flatpak install flathub ${flatpakId}`,
-    note: "Flathub not set up yet? Run flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo first. The Flatpak bundles attached to the release are the same app for machines without Flathub access.",
+    name: "Flatpak",
+    badge: "Release bundle",
+    summary: "Sandboxed desktop app on x86_64 and aarch64. No Flathub listing is published yet, so install the checksummed bundle from GitHub Releases.",
+    command: `# download linux-defender-x86_64.flatpak (or -aarch64) and SHA256SUMS
+sha256sum --ignore-missing -c SHA256SUMS
+flatpak install --user ./linux-defender-x86_64.flatpak
+flatpak run ${flatpakId}`,
+    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. A Flathub listing, once published, will update the same app id.",
     links: [{ label: "Flatpak installation guide", href: `${base}/docs/installation/` }],
   },
   {
@@ -37,7 +40,6 @@ const formats: Format[] = [
     summary: "Installs both the desktop app and the privileged helper, so the elevation prompt is answered by a helper you can review rather than by the app itself.",
     command: `# download the matching app and helper for your architecture first
 DEB_ARCH="$(dpkg --print-architecture)"
-// DEB_ARCH below is a shell variable, read by the reader's shell, not here.
 sudo apt install "./linux-defender_${version}_${'${DEB_ARCH}'}.deb" \
   "./linux-defender-privileged-helper_${version}_${'${DEB_ARCH}'}.deb`,
     note: "Both packages come from GitHub Releases and carry the same version. Installed together, they share one app id and the helper answers the elevation prompt.",
@@ -48,7 +50,7 @@ sudo apt install "./linux-defender_${version}_${'${DEB_ARCH}'}.deb" \
     name: "Arch Linux",
     badge: "AUR source build",
     summary: "Builds from the recipes in the repository's aur/ directory. They are not submitted to the AUR, so there is no AUR update channel yet; rebuild after pulling to update.",
-    command: `git clone ` + repo + `.git" "$HOME/Linux-Defender"
+    command: `git clone ` + repo + `.git "$HOME/Linux-Defender"
 cd "$HOME/Linux-Defender/aur"
 makepkg -si                # desktop app
 cd linux-defender-privileged-helper

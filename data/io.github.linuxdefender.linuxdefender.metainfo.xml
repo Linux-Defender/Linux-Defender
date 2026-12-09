@@ -128,9 +128,9 @@
                 </ul>
             </description>
         </release>
-        <release version="0.7.6" date="2026-12-06">
+        <release version="0.7.5" date="2026-12-06">
             <description>
-                <p>Linux Defender 0.7.6 adds ClamUI-parity tray, Network and window controls, a daemon stdin retry for rejected descriptors, and Swedish translations.</p>
+                <p>Linux Defender 0.7.5 adds ClamUI-parity tray, Network and window controls, a daemon stdin retry for rejected descriptors, and Swedish translations.</p>
                 <ul>
                     <li>The tray icon animates during scans and updates, and its tooltip and menu show the busy state.</li>
                     <li>The Network page groups sockets by program with PID and socket counts while keeping unknown owners visible.</li>
@@ -151,6 +151,15 @@
                     <li>VirusTotal history keeps the file name and hash without the directory, notifications show the verdict, engine totals ignore engines that did not scan, and request limits are configurable with a persistent daily count.</li>
                     <li>VirusTotal and urlscan lookups honor environment and desktop proxy settings, refuse SOCKS-only configurations instead of bypassing them, and never follow redirects.</li>
                     <li>Unreadable ClamAV databases explain the permission and daemon-backend options, and dialogs restore focus to their opener.</li>
+                </ul>
+            </description>
+        </release>
+        <release version="0.7.3" date="2026-12-06">
+            <description>
+                <p>Linux Defender 0.7.3 makes the file-manager integration manager work in every packaged build.</p>
+                <ul>
+                    <li>The integration manager lists Nemo, Nautilus, Dolphin and Thunar outside Flatpak instead of showing an empty list.</li>
+                    <li>Native and AppImage builds install the linux-defender launchers, and an AppImage rewrites them to the running image so context-menu actions work without a system-wide command.</li>
                 </ul>
             </description>
         </release>

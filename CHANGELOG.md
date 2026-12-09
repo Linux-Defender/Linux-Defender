@@ -6,6 +6,8 @@
 
 - The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
 - The AppImage build script selects the host architecture, rejects unsupported ones, and accepts a pinned `APPIMAGE_RUNTIME`; release downloads merge both per-architecture artifacts.
+- The shared AppStream metadata lists the 0.7.5 notes under 0.7.5 instead of repeating them as a second 0.7.6 release, so software centers show one entry per version.
+- The site and README describe what the release ships: Flatpak is installed from the checksummed GitHub bundle because no Flathub listing exists, the install chips no longer duplicate an unpublished channel, and the integration manager is described as available in every packaged build rather than Flatpak only.
 - The Snap build ships x86_64 and aarch64 bundles as release assets from the next tag. It retries once after an Ubuntu mirror fault and resets snapcraft's provider between attempts, because a failed apt install left the base marked "not setup" and the second attempt died in seconds instead of reinstalling.
 
 ### Guards

@@ -83,9 +83,9 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 
 - The Rust/Tauri/React foundation provides scanning, quarantine, scheduling, history, database controls, a system audit, and VirusTotal/urlscan integration.
 - Scan supports Files & Folders and Website URL modes with explicit consent before any online submission.
-- Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, and opt-in VirusTotal hash checks; the Flatpak build also configures file-manager integration from the app.
+- Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, and opt-in VirusTotal hash checks.
 - Protected host settings go through the version-matched `linux-defender-apply-preferences` helper and Polkit policy; source builds can install the locally built helper from the blocked-settings dialog.
-- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every format. The in-app **Preferences → Behavior → Configure Integration** manager is available only in the Flatpak build. DEB, Snap, AppImage, and AUR stage the native file-manager actions; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
+- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
 - Remaining parity work is tracked in [the revival records](docs/revival/RELATED-PROJECT-REVIEW.md) and [the fork status](docs/clamui-fork/STATUS.md).
 
 ## For source development

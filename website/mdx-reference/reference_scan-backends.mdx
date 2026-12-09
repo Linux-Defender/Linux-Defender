@@ -21,7 +21,7 @@ Both ClamAV backends use the host's configured database directory, including com
 
 Linux Defender ships **one active, MIT-authored YARA rule by default**: it matches only the standard EICAR test string and is applied to standalone `clamscan` scans alongside the host database. It cannot match legitimate content, and daemon scans keep their original behavior. Clear or replace `<data-dir>/yara/linux-defender-default.yar`, or configure your own rules folder, to change it. No other `.yar`/`.yara` file is bundled in any package format. A ClamAV-validated example (`assets/yara/linux-defender-examples.yar.example`) is included and can be copied from **Preferences → YARA Rules**; it stays inert until you save it into your rules folder as `.yar`.
 
-```yara
+```c
 rule LinuxDefender_Example_EICAR_Test {
     strings:
         $eicar = "EICAR-STANDARD-ANTIVIRUS-TEST-FILE"

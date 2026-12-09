@@ -1,12 +1,12 @@
 ---
 title: Get Linux Defender
-description: One starting point for every Linux desktop — one product, six formats, no feature fragmentation.
+description: One starting point for every Linux desktop — one product, five app packages and a Fedora/RHEL helper, no feature fragmentation.
 badge:
   text: Latest release
   variant: success
 ---
 
-Linux Defender is **one product**. DEB, RPM, AppImage, Flatpak, Snap, and AUR share one version, application id and host-ClamAV boundary; the full app packages (DEB, AppImage, Flatpak, Snap, AUR) ship the same file-manager actions, while the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. There is no reduced "universal" build and no format with extra features.
+Linux Defender is **one product**. DEB, AppImage, Flatpak, Snap, and AUR share one version, application id and host-ClamAV boundary, and all five ship the same file-manager actions; AUR builds from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
 
 ## One path that works everywhere
 
@@ -27,7 +27,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 - **DEB** (Debian/Ubuntu) and **AUR** (Arch/CachyOS): deepest native integration, including systemd timers and package-installed file-manager actions.
 - **RPM helper + AppImage** (Fedora/RHEL): signed privileged helper, portable app.
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
-- **Flatpak**: sandboxed and distributed through Flathub; host tools via `flatpak-spawn --host`.
+- **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
 - **Snap**: classic confinement for hosts managed by snapd.
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.
