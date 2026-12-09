@@ -21,6 +21,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,6 +30,9 @@ PENDING = {"queued", "in_progress", "waiting", "requested", "pending", "stale"}
 # Push filters that decide whether the push to main runs at all.
 LIST_KEYS = {"branches", "branches-ignore", "paths", "paths-ignore", "tags", "tags-ignore"}
 PAGE_SIZE = 100
+# Longer than any legitimate run in this repository takes, so a run this old is
+# a stall rather than a slow job.
+STALE_AFTER = timedelta(hours=4)
 
 
 def git(*args: str) -> str | None:
@@ -134,6 +138,20 @@ def api(url: str) -> dict:
         return json.load(response)
 
 
+def run_started_at_is_stale(value: str) -> bool:
+    """True when a run has been unfinished longer than any healthy run takes.
+
+    A four-hour-old queued or in-progress run is not progress, it is a stall
+    (usually a job the runner never picked up). Naming it as stuck points at
+    the one action that fixes it: cancel and re-run.
+    """
+    try:
+        started = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return datetime.now(timezone.utc) - started > STALE_AFTER
+
+
 def latest_runs(repo: str) -> dict[str, dict]:
     runs: dict[str, dict] = {}
     page = 1
@@ -187,7 +205,12 @@ def main() -> int:
             continue
         status, conclusion = run.get("status"), run.get("conclusion")
         if status in PENDING or conclusion is None:
-            failures.append(f"{path.name}: run #{run.get('run_number')} is still {status}")
+            if isinstance(run.get("run_started_at"), str) and run_started_at_is_stale(run["run_started_at"]):
+                failures.append(
+                    f"{path.name}: run #{run.get('run_number')} has been {status} since {run['run_started_at'][:16]}; it is stuck, so cancel it and re-run the workflow"
+                )
+            else:
+                failures.append(f"{path.name}: run #{run.get('run_number')} is still {status}")
         elif conclusion != "success":
             failures.append(f"{path.name}: run #{run.get('run_number')} finished {conclusion}")
     if failures:

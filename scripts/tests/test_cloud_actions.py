@@ -56,6 +56,17 @@ class CloudActionsTriggerTest(unittest.TestCase):
         path = self.workflow("  pull_request:\n    branches: [main]\n")
         self.assertFalse(guard.runs_on_main_push(path))
 
+    def test_recent_run_is_progress_not_a_stall(self) -> None:
+        recent = guard.datetime.now(guard.timezone.utc).isoformat()
+        self.assertFalse(guard.run_started_at_is_stale(recent))
+
+    def test_hours_old_run_is_reported_as_stuck(self) -> None:
+        stuck = (guard.datetime.now(guard.timezone.utc) - guard.timedelta(hours=5)).isoformat()
+        self.assertTrue(guard.run_started_at_is_stale(stuck))
+
+    def test_unparseable_timestamp_is_not_called_stuck(self) -> None:
+        self.assertFalse(guard.run_started_at_is_stale('not-a-timestamp'))
+
     def test_declared_name_matches_the_workflow_title(self) -> None:
         path = self.workflow("  push:\n    branches: [main]\n")
         self.assertEqual(guard.declared_name(path), "Sample")
