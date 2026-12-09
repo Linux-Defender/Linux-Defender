@@ -223,6 +223,7 @@ forgotten or orphaned.
 - [docs/revival/README](revival/README.md)
 - [docs/revival/RELEASE-READINESS](revival/RELEASE-READINESS.md)
 - [docs/revival/ledger/HISTORY](revival/ledger/HISTORY.md)
+- [docs/revival/ledger/README](revival/ledger/README.md)
 - [docs/revival/ledger/REQUESTS](revival/ledger/REQUESTS.md)
 - [docs/revival/ledger/SESSION-LOSS-LOG](revival/ledger/SESSION-LOSS-LOG.md)
 - [docs/revival/ledger/SOURCE-CONSOLIDATION](revival/ledger/SOURCE-CONSOLIDATION.md)
