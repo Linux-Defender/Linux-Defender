@@ -129,13 +129,14 @@ jobs:
         run: |
           set -euo pipefail
           title="Failed runs on main"
+          quote='`'
           existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \
             --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
             | head -n 1 || true)"
           if [ "$COUNT" = "0" ]; then
             if [ -n "$existing" ]; then
               gh issue close "$existing" --repo "$REPO" \
-                --comment "Every workflow that has run on main now passes. Closed by $RUN_URL." >/dev/null
+                --comment "No workflow is red on ${quote}main${quote}: every one's most recent run passed. Closed by $RUN_URL." >/dev/null
             fi
             echo "Main is green; nothing to track."
             exit 0
@@ -143,7 +144,6 @@ jobs:
           # Build the body in a file. A heredoc with $(cat ...) and backticks
           # re-interprets the table's own Markdown instead of quoting it.
           body="$RUNNER_TEMP/body.md"
-          quote='`'
           {
             echo "The most recent run on ${quote}main${quote} failed for the workflows below. A run"
             echo "that is re-run green drops off this list, and the issue closes by itself"
