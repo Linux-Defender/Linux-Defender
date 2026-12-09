@@ -8,7 +8,12 @@ name: Main Health
 # durable, subscribable record. Workflows that already open a qualified issue
 # (Doc Links, Upstream Freshness, Signature Database) are listed here so the
 # table stays complete; the tracker never duplicates their detail.
+# workflow_run is safe here by construction:
+# the job only reads run metadata through the API with issues: write, never
+# checks out or executes anything from the triggering branch, pins every
+# action by SHA, and ignores its own runs.
 on:
+  # zizmor: ignore[dangerous-triggers] -- see the comment above
   workflow_run:
     workflows:
       - Auto Assign
