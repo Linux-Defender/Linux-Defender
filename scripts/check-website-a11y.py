@@ -177,6 +177,25 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
             failures.append(f"website/lighthouserc.cjs lost {needle}")
     if config.count("minScore: 0.95") < 3:
         failures.append("website/lighthouserc.cjs no longer asserts all three 0.95 categories")
+    # The blog carries giscus and Mermaid; every other page stays under 100 KiB.
+    # matchingUrlPattern belongs to an assert block, and two script keys in one
+    # object literal would silently keep only the last one (the
+    # CodeQL js/overwritten-property alert), so the matrix is the contract.
+    for needle in ("assertMatrix", "matchingUrlPattern"):
+        if needle not in config:
+            failures.append(f"website/lighthouserc.cjs lost {needle}")
+    if config.count('"resource-summary:script:size": [') != 2:
+        failures.append(
+            "website/lighthouserc.cjs must budget scripts once per matrix entry "
+            "(two script keys in one object drop the first budget)"
+        )
+    for budget in ('"resource-summary:script:size": ["error", { maxNumericValue: 100 * 1024 }]',
+                   '"resource-summary:script:size": ["error", { maxNumericValue: 200 * 1024 }]'):
+        if budget not in config:
+            failures.append(f"website/lighthouserc.cjs lost the script budget {budget}")
+    for pattern in (r'".*\/blog\/.+$"', r'"^(?!.*\/blog\/).*$"'):
+        if pattern not in config:
+            failures.append(f"website/lighthouserc.cjs lost the matrix pattern {pattern}")
 
     website_workflow = read(root, ".github/workflows/website.yml")
     for needle in ("bun run a11y", "bun run lighthouse", "CHROME_PATH"):

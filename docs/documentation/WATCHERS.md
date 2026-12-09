@@ -11,6 +11,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. |
 | `doc-links.yml` | Weekly | Every external documentation link. |
+| `main-health.yml` | Every two hours | The most recent run on `main` of every other workflow; opens one "Failed runs on main" issue, refreshes it, and closes it once nothing is red. |
 | `proof-html.yml` | Weekly | Built-site HTML structure (DOCTYPE, duplicate IDs, alt text); installs Playwright for Mermaid and validates a throwaway copy with the `/Linux-Defender/` base path rewritten to root. |
 | `packaging-sync.yml` | Weekly | All six package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
 | `signature-database.yml` | Weekly | Host ClamAV database age, EICAR detection, and the product-default URLhaus export. |
@@ -24,10 +25,10 @@ Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-
 workflow also declares `workflow_dispatch` so it can be triggered manually for
 verification, and every workflow is listed in the README badges index.
 
-One event workflow is a watchdog rather than a check of its own: `main-health.yml`
-listens for completed runs of every other workflow (`workflow_run`), opens a single
-"Failed runs on main" issue, refreshes it after each run, and closes it once the
-table is empty. A row means the workflow's most recent run on `main` failed;
+One workflow is a watchdog rather than a check of its own: `main-health.yml`
+sweeps every other workflow every two hours (and on demand), opens a single
+"Failed runs on main" issue, refreshes it, and closes it once the table is empty.
+A row means the workflow's most recent run on `main` failed;
 re-running it green drops the row, so the issue always mirrors the current state
 rather than the repo's history. It is the redundant layer that makes a failed push
 visible without reading the Actions tab, and it is why a transient failure (the
