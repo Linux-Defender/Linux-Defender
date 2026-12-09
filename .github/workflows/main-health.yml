@@ -80,9 +80,11 @@ jobs:
           # producer that can outlive it turns a short read into SIGPIPE (exit 141),
           # which is how the first run of this job died; `sed -n '1,Np'` reads to
           # the end of its input instead.
+          # The runs list endpoint ignores status=, so every page comes back and
+          # the filter on the next line decides what counts as red.
           gh api --paginate \
-            "repos/$REPO/actions/runs?branch=main&status=failure&per_page=100" \
-            --jq '.workflow_runs[] | select(.name != "Main Health") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
+            "repos/$REPO/actions/runs?branch=main&per_page=100" \
+            --jq '.workflow_runs[] | select(.name != "Main Health" and .conclusion == "failure") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
             > "$RUNNER_TEMP/rows.md"
           {
             echo '| Workflow | Event | Failed run | Commit | Attempt |'
