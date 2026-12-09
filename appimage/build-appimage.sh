@@ -234,6 +234,12 @@ unset VIRTUAL_ENV CONDA_PREFIX CONDA_DEFAULT_ENV
 unset GTK_PATH GTK_DATA_PREFIX GTK_EXE_PREFIX GTK_THEME GI_TYPELIB_PATH
 unset GDK_PIXBUF_MODULE_FILE GDK_PIXBUF_MODULEDIR GSETTINGS_SCHEMA_DIR
 unset LD_LIBRARY_PATH LD_PRELOAD
+# The file-manager actions and service menus shipped in the image call
+# "$APPIMAGE". Exporting the absolute path here makes them work from a
+# terminal, a desktop launcher, and a file manager alike, even when the
+# desktop session does not export APPIMAGE itself.
+APPIMAGE="$HERE/$(basename -- "$0")"
+export APPIMAGE
 exec "$HERE/AppRun.tauri" "$@"
 EOF
     chmod 0755 "$APPDIR/AppRun"
