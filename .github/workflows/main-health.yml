@@ -76,20 +76,36 @@ jobs:
         run: |
           set -euo pipefail
           table="$RUNNER_TEMP/failures.md"
-          # Collect first, trim last. Under `pipefail`, any `head` downstream of a
-          # producer that can outlive it turns a short read into SIGPIPE (exit 141),
-          # which is how the first run of this job died; `sed -n '1,Np'` reads to
-          # the end of its input instead.
           # The runs list endpoint ignores status=, so every page comes back and
-          # the filter on the next line decides what counts as red.
+          # the filter on the next line decides what counts as red: only runs
+          # whose own conclusion is failure. Re-runs and transient build failures
+          # are still real until someone re-runs them, which the issue says.
+          # Collect first, trim last: under `pipefail`, a `head` downstream of a
+          # producer that can outlive it turns a short read into SIGPIPE (exit 141),
+          # which is how the first run of this job died.
           gh api --paginate \
             "repos/$REPO/actions/runs?branch=main&per_page=100" \
             --jq '.workflow_runs[] | select(.name != "Main Health" and .conclusion == "failure") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
             > "$RUNNER_TEMP/rows.md"
+          # One row per workflow event, newest first (the API returns newest
+          # first), so the open issue is a short list of workflows to re-run
+          # rather than nine historical rows that have since gone green.
+          latest="$RUNNER_TEMP/latest-decisions.json"
           {
             echo '| Workflow | Event | Failed run | Commit | Attempt |'
             echo '|---|---|---|---|---|'
-            awk '!seen[$0]++' "$RUNNER_TEMP/rows.md" | sed -n '1,20p'
+            limit="${MAX_ROWS:-12}"
+            while IFS= read -r row; do
+              key="$(printf '%s\n' "$row" | cut -d'|' -f2,3)"
+              if grep -qF "\"$key\"" "$latest" 2>/dev/null; then
+                continue
+              fi
+              printf '"%s"\n' "$key" >> "$latest"
+              if [ "$limit" -gt 0 ]; then
+                printf '%s\n' "$row"
+                limit="$((limit - 1))"
+              fi
+            done < "$RUNNER_TEMP/rows.md"
           } > "$table"
           count="$(tail -n +3 "$table" | wc -l)"
           echo "count=$count" >> "$GITHUB_OUTPUT"
