@@ -155,6 +155,13 @@
     },
     {
         "type": "file",
+        "url": "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.1.2.tgz",
+        "sha512": "f6bd5c0ed0f44f134117d955a16dd78f6f71cbe2beeb9f35c3848dfbec29a820e9f8f1bb8ba84bd6253a1f7a71cb450b900a402da867e2cf2ebcdfc0b0a00858",
+        "dest-filename": "@rolldown-pluginutils-1.1.2.tgz",
+        "dest": "flatpak-node/yarn-mirror"
+    },
+    {
+        "type": "file",
         "url": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.12.5.tgz",
         "sha512": "1bd40832de5fcc40fe692e108552b7c351d62caa4b2301ff327a42afdcf5ba01841e74b63919aaacb91cd2e00b3a344ae2a5c9cbee188b0f0b0e5fca89c0b51e",
         "dest-filename": "@tauri-apps-api-2.12.5.tgz",
@@ -400,9 +407,9 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.3.0.tgz",
-        "sha512": "1fd13de79695bc3d85e333470b0e1e2196c87c5eb12a576587b30dbbe85253bc7043387ae6523f37e0895aa99f862d0f1230d722dfc7ed3ec9ff8c14eb72898b",
-        "dest-filename": "@vitejs-plugin-react-6.3.0.tgz",
+        "url": "https://registry.npmjs.org/@vitejs/plugin-react/-/plugin-react-6.3.1.tgz",
+        "sha512": "91873f99067c867a455cd25776b6e6ea451b2f26be57e439a375768f4ead47ee25552c98f4f831d1e070f9e61356c78d522318da1affdcf33f10754e60d2ae1f",
+        "dest-filename": "@vitejs-plugin-react-6.3.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
@@ -615,7 +622,7 @@
             "nodedir=$(dirname \"$(dirname \"$(which node)\")\")",
             "mkdir -p \"flatpak-node/cache/node-gyp/$version\"",
             "ln -s \"$nodedir/include\" \"flatpak-node/cache/node-gyp/$version/include\"",
-            "echo 11 > \"flatpak-node/cache/node-gyp/$version/installVersion\""
+            "echo 9 > \"flatpak-node/cache/node-gyp/$version/installVersion\""
         ],
         "dest-filename": "setup_sdk_node_headers.sh",
         "dest": "flatpak-node"

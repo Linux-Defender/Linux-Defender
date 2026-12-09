@@ -45,7 +45,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 
 ## Development status
 
-Linux Defender 0.7.6 is the latest published release (Rust core, Tauri desktop runtime, React/TypeScript UI). The `v0.7.6` GitHub release attaches signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. Snap previews, AUR source recipes, and a Flathub listing remain separate or unpublished. Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the ClamUI identity/data migration is complete; importing ClamTk preferences, history, schedules, and quarantine remains incomplete (see the FAQ and installation guide). Do not treat unreviewed development builds as signed release artifacts. Automated checks never invoke `pkexec` or submit real data to VirusTotal/urlscan; authorization and external submissions stay human-only.
+Linux Defender 0.7.6 is the latest published release (Rust core, Tauri desktop runtime, React/TypeScript UI). The `v0.7.6` GitHub release attaches signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. Snap bundles build for x86_64 and aarch64 and attach to the next release, with no Snap Store listing; AUR source recipes and a Flathub listing remain separate or unpublished. Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the ClamUI identity/data migration is complete; importing ClamTk preferences, history, schedules, and quarantine remains incomplete (see the FAQ and installation guide). Do not treat unreviewed development builds as signed release artifacts. Automated checks never invoke `pkexec` or submit real data to VirusTotal/urlscan; authorization and external submissions stay human-only.
 
 ## Host ClamAV boundary
 
@@ -105,6 +105,8 @@ cargo test --workspace --locked
 ```
 
 Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audit` in Claude Code. See the [development guide](website/src/content/docs/docs/contributing/development.md) for the full validation and packaging workflow. Run `bash scripts/audit-consistency.sh` for a single full local consistency audit.
+
+Dependabot only opens pull requests. Its updates are grouped per ecosystem, capped by `open-pull-requests-limit`, and never rebased onto a moving `main`; the repository requires approval for every external contributor, so no workflow runs on a Dependabot branch until a maintainer approves the run, and nothing auto-merges. `main-health.yml` sweeps every other workflow every two hours and keeps a single "Failed runs on main" issue that mirrors the current state; the schedule watches the repo instead of reacting to each completion, so one push cannot fan out into dozens of duplicate runs.
 
 ## Documentation
 

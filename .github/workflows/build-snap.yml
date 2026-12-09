@@ -64,6 +64,22 @@ jobs:
         continue-on-error: true
         uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
 
+      - name: Reset the snapcraft provider after a failed attempt
+        # A failed apt install inside the build instance leaves craft-providers'
+        # base marked "not setup", and the next attempt dies in seconds with
+        # "Incompatible base detected" instead of retrying the install. Drop the
+        # project state and every LXD instance snapcraft created on this runner
+        # so the retry starts from a clean provider, not from that corpse.
+        if: steps.snapcraft.outcome == 'failure'
+        run: |
+          set -uo pipefail
+          sudo snapcraft clean || true
+          sudo lxc list --format csv -c n 2>/dev/null | while IFS= read -r instance; do
+            if [ -n "$instance" ]; then
+              sudo lxc delete --force "$instance" || true
+            fi
+          done
+
       - name: Retry the snap build once after a mirror fault
         if: steps.snapcraft.outcome == 'failure'
         id: snapcraft-retry

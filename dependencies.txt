@@ -36,7 +36,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   regex 1 -> 1.13.2
   reqwest 0.12 -> 0.13.5
   rusqlite 0.43 -> 0.43.0
-  serde 1 -> 1.0.229
+  serde 1 -> 1.0.230
   secret-service 5 -> 5.2.0
   serde_json 1 -> 1.0.157
   sha2 0.11 -> 0.11.3
@@ -55,7 +55,7 @@ Direct desktop frontend dependencies - declared in desktop/package.json
   @tauri-apps/cli ^2.12.6 (devDependencies)
   @types/react ^19.3.3 (devDependencies)
   @types/react-dom ^19.0.0 (devDependencies)
-  @vitejs/plugin-react ^6.3.0 (devDependencies)
+  @vitejs/plugin-react ^6.3.1 (devDependencies)
   typescript ^7.0.2 (devDependencies)
   vite ^8.4.1 (devDependencies)
 

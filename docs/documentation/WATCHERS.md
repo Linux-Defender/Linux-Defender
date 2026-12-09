@@ -37,6 +37,26 @@ Upstream Freshness) can no longer sit red unnoticed. Release is excluded: it run
 for `v*` tags and manual dispatches only, and a main-branch run from before the
 current release flow is not a signal about `main`.
 
+## Dependabot: pull requests only
+
+Dependabot never writes to `main` and never starts a build by itself. The
+repository requires approval for every external contributor, and
+`dependabot[bot]` counts as one, so each Dependabot branch waits in
+`action_required` until a maintainer approves the run in the Actions tab. The
+updater is configured for noise control rather than speed:
+
+- `.github/dependabot.yml` groups every ecosystem into a minor/patch group and a
+  major group, so one weekly sweep opens at most two PRs per ecosystem instead
+  of one per dependency.
+- `open-pull-requests-limit` caps the queue (two for Cargo, desktop and site;
+  one for the assist server and Actions), and `rebase-strategy: disabled` stops
+  Dependabot from force-pushing a branch every time `main` moves.
+- No auto-merge exists on the repository or in a workflow: a maintainer merges
+  the PR, which triggers the full matrix exactly once.
+- `dependabot-refresh.yml` still regenerates the Flatpak/Dependabot sources, but
+  only after that approval, and `check-dependabot-config.py` rejects a group the
+  updater cannot resolve.
+
 ## Not automatable: third-party indexes
 
 [DeepWiki](https://deepwiki.com/Linux-Defender/Linux-Defender) re-indexes this

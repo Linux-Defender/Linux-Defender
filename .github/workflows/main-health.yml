@@ -49,6 +49,18 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          # A transient 5xx or a secondary rate limit must not turn a green main
+          # red. Every API call below retries four times with a growing pause.
+          gh_retry() {
+            local attempt
+            for attempt in 1 2 3 4; do
+              if "$@"; then
+                return 0
+              fi
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
           table="$RUNNER_TEMP/failures.md"
           # The question is not "has main ever failed" but "is any workflow red
           # on main right now", so ask each workflow for its most recent run on
@@ -63,11 +75,11 @@ jobs:
           # listing it would keep the issue open forever. Main Health cannot list
           # its own scheduled run. Everything else is judged on its own.
           skip='"\(.path)" != ".github/workflows/main-health.yml" and .path != ".github/workflows/release.yml"'
-          gh api --paginate "repos/$REPO/actions/workflows?per_page=100" \
+          gh_retry gh api --paginate "repos/$REPO/actions/workflows?per_page=100" \
             --jq ".workflows[] | select(.state == \"active\" and $skip) | \"\(.id)\"" \
             > "$RUNNER_TEMP/workflows.txt"
           while IFS= read -r wf; do
-            gh api "repos/$REPO/actions/workflows/$wf/runs?branch=main&per_page=1" \
+            gh_retry gh api "repos/$REPO/actions/workflows/$wf/runs?branch=main&per_page=1" \
               --jq '.workflow_runs[] | select(.conclusion == "failure") | "|\(.name)|\(.event)|[\(.id)](\(.html_url))|`\(.head_sha[0:12])`|\(.run_attempt)|"' \
               >> "$RUNNER_TEMP/rows.md"
           done < "$RUNNER_TEMP/workflows.txt"
@@ -101,14 +113,26 @@ jobs:
           FAILURES: ${{ runner.temp }}/failures.md
         run: |
           set -euo pipefail
+          # Same retry policy as the read step: a closed issue or a refreshed
+          # body must survive an API hiccup.
+          gh_retry() {
+            local attempt
+            for attempt in 1 2 3 4; do
+              if "$@"; then
+                return 0
+              fi
+              sleep $((attempt * 5))
+            done
+            return 1
+          }
           title="Failed runs on main"
           quote='`'
-          existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \
+          existing="$(gh_retry gh api "repos/$REPO/issues?state=open&per_page=100" \
             --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
             | head -n 1 || true)"
           if [ "$COUNT" = "0" ]; then
             if [ -n "$existing" ]; then
-              gh issue close "$existing" --repo "$REPO" \
+              gh_retry gh issue close "$existing" --repo "$REPO" \
                 --comment "No workflow is red on ${quote}main${quote}: every one's most recent run passed. Closed by $RUN_URL." >/dev/null
             fi
             echo "Main is green; nothing to track."
@@ -128,14 +152,14 @@ jobs:
             echo
             echo "To clear an entry: fix it, or re-run it from the Actions tab when the failure"
             echo "was a transient fetch. Recurring causes already fixed once: a wedged Ubuntu"
-            echo "archive mirror in the Snap build, a drifted upstream pin caught by Upstream"
-            echo "Freshness, and a zizmor finding on a new workflow (the workflow_run below is"
-            echo "annotated inline and verified against the version CI pins)."
+            echo "archive mirror in the Snaps build (now retried from a cleaned provider), a"
+            echo "drifted upstream pin caught by Upstream Freshness, and a zizmor finding on a"
+            echo "new workflow (annotated inline and verified against the version CI pins)."
           } > "$body"
           if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$REPO/issues/$existing" -F body=@"$body" >/dev/null
+            gh_retry gh api -X PATCH "repos/$REPO/issues/$existing" -F body=@"$body" >/dev/null
             echo "Refreshed issue #$existing"
           else
-            gh issue create --repo "$REPO" --title "$title" --body-file "$body" >/dev/null
+            gh_retry gh issue create --repo "$REPO" --title "$title" --body-file "$body" >/dev/null
             echo "Opened the tracker issue"
           fi

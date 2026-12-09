@@ -1,9 +1,17 @@
 version: 2
+# Dependabot opens pull requests and nothing else: it never pushes to main and
+# no workflow runs on its branches until a maintainer approves the run in the
+# Actions tab (the repository requires approval for every external contributor,
+# which includes dependabot[bot]). Grouping keeps the branch list short, the
+# open-pull-requests-limit caps it, and rebase-strategy: disabled stops the
+# updater from force-pushing a branch every time main moves.
 updates:
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    rebase-strategy: "disabled"
     ignore:
       # secret-service 6 uses zbus 6, which breaks the keyring inside Flatpak
       # with xdg-dbus-proxy < 0.1.6 (#494). Revisit once those proxies are gone.
@@ -22,10 +30,18 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      cargo-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "bun"
     directory: "/desktop"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    rebase-strategy: "disabled"
     cooldown:
       default-days: 7
     groups:
@@ -36,6 +52,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      desktop-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
     ignore:
       # Tauri 2.13's Rust GTK dependency conflicts with Linux Defender's GTK 0.18 / patched GLib stack.
       # Re-enable after that native dependency migration is built and tested across all package targets.
@@ -49,6 +71,8 @@ updates:
     directory: "/website"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 2
+    rebase-strategy: "disabled"
     cooldown:
       default-days: 7
     groups:
@@ -59,6 +83,12 @@ updates:
         update-types:
           - "minor"
           - "patch"
+      website-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
     ignore:
       # `astro check` still rejects TypeScript 7. Astro documents TypeScript 6
       # as the supported compiler and experimental support for 7.1+ behind
@@ -71,12 +101,30 @@ updates:
     directory: "/ai/mcp/linux-defender-assist"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 1
+    rebase-strategy: "disabled"
     cooldown:
       default-days: 7
+    groups:
+      assist-minor-patch:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      assist-major:
+        applies-to: version-updates
+        patterns:
+          - "*"
+        update-types:
+          - "major"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    open-pull-requests-limit: 1
+    rebase-strategy: "disabled"
     cooldown:
       default-days: 7
     groups:
