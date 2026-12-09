@@ -205,11 +205,14 @@ forgotten or orphaned.
 
 ## ClamUI fork relationship and porting status
 
+- [docs/clamui-fork/PARITY-MATRIX](clamui-fork/PARITY-MATRIX.md)
 - [docs/clamui-fork/README](clamui-fork/README.md)
+- [docs/clamui-fork/REBRAND](clamui-fork/REBRAND.md)
 - [docs/clamui-fork/STATUS](clamui-fork/STATUS.md)
 
 ## Contributor operations: scripts and automation
 
+- [docs/documentation/CACHYOS-TEST-SETUP](documentation/CACHYOS-TEST-SETUP.md)
 - [docs/documentation/DEEPWIKI](documentation/DEEPWIKI.md)
 - [docs/documentation/README](documentation/README.md)
 - [docs/documentation/SCRIPTS](documentation/SCRIPTS.md)
@@ -217,15 +220,12 @@ forgotten or orphaned.
 
 ## Our decisions and evidence: revival records
 
-- [docs/revival/CACHYOS-TEST-SETUP](revival/CACHYOS-TEST-SETUP.md)
-- [docs/revival/CHAT-AND-PROJECT-AUDIT](revival/CHAT-AND-PROJECT-AUDIT.md)
-- [docs/revival/FINAL-REPORT](revival/FINAL-REPORT.md)
 - [docs/revival/README](revival/README.md)
-- [docs/revival/REBRAND-AUDIT](revival/REBRAND-AUDIT.md)
-- [docs/revival/RELATED-PROJECT-REVIEW](revival/RELATED-PROJECT-REVIEW.md)
-- [docs/revival/REQUEST-LEDGER](revival/REQUEST-LEDGER.md)
-- [docs/revival/SESSION-LOSS-LOG](revival/SESSION-LOSS-LOG.md)
-- [docs/revival/SOURCE-CONSOLIDATION](revival/SOURCE-CONSOLIDATION.md)
+- [docs/revival/RELEASE-READINESS](revival/RELEASE-READINESS.md)
+- [docs/revival/ledger/HISTORY](revival/ledger/HISTORY.md)
+- [docs/revival/ledger/REQUESTS](revival/ledger/REQUESTS.md)
+- [docs/revival/ledger/SESSION-LOSS-LOG](revival/ledger/SESSION-LOSS-LOG.md)
+- [docs/revival/ledger/SOURCE-CONSOLIDATION](revival/ledger/SOURCE-CONSOLIDATION.md)
 
 ## Translation review workflow
 

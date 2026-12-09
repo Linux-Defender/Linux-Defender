@@ -1,10 +1,12 @@
 # Session loss log and store submissions
 
+Index: [ledger](README.md). Request proof lives in [REQUESTS.md](REQUESTS.md).
+
 Written 2026-12-07 after the requests "account for errors and make sure nothing ever lost" and 
 "PROVIDER ERROR HAPPENED YET AGAIN". Earlier runs kept losing the same asks between provider
 failures, so this page adds what the ledger cannot: what a lost turn looked like, and the two
 owner actions that were promised but never written down. Nothing here replaces a row in
-[REQUEST-LEDGER.md](REQUEST-LEDGER.md); each item names the row, file, or command that proves it.
+[`REQUESTS.md`](REQUESTS.md); each item names the row, file, or command that proves it.
 
 ## Losses in this session, and what now holds each one
 
@@ -28,7 +30,7 @@ order, and let the repository answer instead of the conversation:
 | 1. Where was I? | `git status --short && git log --oneline -5` | Which work is committed, which is uncommitted, and on which commit the last turn stopped |
 | 2. Is the tree sound? | `bash scripts/check-all.sh` | Every static gate, on the actual files — not on what a previous reply claimed |
 | 3. Is the pushed tip green? | `python3 scripts/check-cloud-actions.py` | Whether the commit on `main` is green in every workflow that runs on every push (queued/cancelled/skipped runs count as not green) |
-| 4. Is nothing forgotten? | the Open table in [REQUEST-LEDGER.md](REQUEST-LEDGER.md) | Every outstanding ask, with its proof |
+| 4. Is nothing forgotten? | the Open table in [`REQUESTS.md`](REQUESTS.md) | Every outstanding ask, with its proof |
 | 5. What was lost? | this page | Add a row for any ask that vanished with the turn, and the guard that would have caught it |
 
 The same five steps are the first thing `AGENTS.md` asks for after an

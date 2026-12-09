@@ -86,7 +86,7 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 - Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, and opt-in VirusTotal hash checks.
 - Protected host settings go through the version-matched `linux-defender-apply-preferences` helper and Polkit policy; source builds can install the locally built helper from the blocked-settings dialog.
 - File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
-- Remaining parity work is tracked in [the revival records](docs/revival/RELATED-PROJECT-REVIEW.md) and [the fork status](docs/clamui-fork/STATUS.md).
+- Remaining parity work is tracked in [the revival records](docs/clamui-fork/PARITY-MATRIX.md) and [the fork status](docs/clamui-fork/STATUS.md).
 
 ## For source development
 
@@ -117,12 +117,12 @@ Dependabot only opens pull requests. Its updates are grouped per ecosystem, capp
 - [Visual identity and screenshot regeneration](docs/DESIGN.md) — color tokens, components, brand assets.
 - [Contributor rules](AGENTS.md) and [canonical enforcement](ai/AI-ENFORCEMENT.md) — AI/tool-neutral rules and the single source of truth; the [AI hub](ai/README.md) maps every skill, command, plugin, and adapter.
 - [Script inventory](docs/documentation/SCRIPTS.md) — every maintenance script and checker, including `update-all.sh`, `local-run.sh`, and `capture-all.sh [out-dir] [--verify] [--agent]`.
-- [Generated documentation map](docs/DOC-MAP.md) — every tracked project document.
+- [Documentation index](docs/README.md) — which folder owns which record — and the [generated documentation map](docs/DOC-MAP.md) — every tracked project document.
 - [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.
-- [Revival research index](docs/revival/README.md), [upstream inventory](docs/upstream/REPOSITORIES.md), [parity matrix](docs/revival/RELATED-PROJECT-REVIEW.md), and [fork status](docs/clamui-fork/STATUS.md) — what was ported, deferred, or superseded.
-- [Full requirement ledger](docs/revival/CHAT-AND-PROJECT-AUDIT.md) — every request and where it is satisfied.
-- [Final revival and release-readiness report](docs/revival/FINAL-REPORT.md).
-- [Security policy](SECURITY.md) and [rebrand audit](docs/revival/REBRAND-AUDIT.md) — private reporting and retained upstream notices.
+- [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
+- [Revival decisions](docs/revival/README.md) and the [request ledger](docs/revival/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
+- [Final revival and release-readiness report](docs/revival/RELEASE-READINESS.md).
+- [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 
 ## One product, one choice made for you
 

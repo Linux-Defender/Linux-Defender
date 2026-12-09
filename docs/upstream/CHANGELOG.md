@@ -20,7 +20,7 @@ Upstream ClamUI release, reviewed 2026-12-05 (tag `7cdcfb8e`, 16 assets). Not a 
 
 ### Documentation
 
-- Added a site blog with giscus comments, SEO/IndexNow, share buttons and cover images, a Weblate translator link, a README screenshot, Flathub badges and Arch Linux install guidance. These site features are dispositioned in `RELATED-PROJECT-REVIEW.md` and are not adopted here.
+- Added a site blog with giscus comments, SEO/IndexNow, share buttons and cover images, a Weblate translator link, a README screenshot, Flathub badges and Arch Linux install guidance. These site features are dispositioned in ``../clamui-fork/PARITY-MATRIX.md`` and are not adopted here.
 
 ## [0.6.1] - 2026-11-28
 

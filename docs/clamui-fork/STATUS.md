@@ -14,11 +14,11 @@ Written so a successor can continue without loss.
 | **Desktop wiring** | `main.rs`, `runtime.rs` (accent + clipboard + snap opener + guarded app_restart), `model.rs` (`StartupState.accent`), `Cargo.toml` deps. |
 | **Packaging/distro** | `snap/`, `icons/`, `scripts/install-nemo-actions.sh`, `data/` desktop, AppStream, Nautilus and PolicyKit files, screenshots, `.github/FUNDING.yml`, `build-snap.yml`, `flathub/cargo-sources.json` refreshed for cookie 0.18.3. |
 | **Translations** | POT regenerated; all 10 catalogs merged with all source messages and passing `check-translations.sh`, `msgcmp`, `msgfmt -c`, `update-pot.sh --check`. Human review of remaining identical-English candidates is open (`po/TRANSLATION-REVIEW.md`). |
-| **Docs** | `docs/clamui-fork/` (README, STATUS; the former REPOS inventory now lives in `docs/revival/REPOSITORIES.md`), `docs/documentation/`, `docs/README.md`, `docs/translations/`, `po/MISSING_TRANSLATIONS.txt`. |
+| **Docs** | This folder (README, STATUS, PARITY-MATRIX, REBRAND), `docs/upstream/` (REPOSITORIES inventory), `docs/revival/` (release readiness + `ledger/`), `docs/documentation/`, `docs/README.md`, `docs/translations/`, `po/MISSING_TRANSLATIONS.txt`. |
 | **Packaging matrix** | All six formats are checked together by `scripts/check-packaging-consistency.py` (version, rebranded app id, workflow, README badge, helper path, host-ClamAV boundary, release asset patterns): DEB (app + helper), RPM (helper), AppImage, Flatpak, Snap, and AUR (app + helper). Host-tool component guides are aligned between app and website and checked against the reviewed upstream snapshot by `scripts/check-host-tool-guidance.py`; `Build AUR` is a standalone peer of `Build Snap`/`Build Debian Package`; `Build All Packages` calls all six build workflows, `check-integration-parity.py` verifies format-correct launcher variants, and `Packaging Sync` runs weekly. AppImage builds natively for x86_64 and aarch64 (no cross-compilation), with pinned appimagetool/runtime and per-architecture signatures; `v0.7.6` published the x86_64 image and the aarch64 asset ships with the next release. None of the formats bundle an engine or signature database. |
 | **Arch/AUR + Sway support** | `aur/PKGBUILD` + `aur/linux-defender-privileged-helper/PKGBUILD` + generated `.SRCINFO` build the Rust/Tauri app, scheduled-scan CLI, and version-matched root-owned helper from one pinned source commit; rebranded assets and ten gettext catalogs installed; host ClamAV/database never bundled; Sway/wlroots tray and portal `optdepends` documented in the installation and tray guides; `scripts/check-packaging-consistency.py` enforces all six formats in `check-all.sh`; reference `Estemobs/aur-clamui` reviewed and independently reimplemented, not copied. Not published to the AUR, and Sway launch, SNI icon, and grim capture are validated; deeper tray interactions remain unverified. |
 | **Agent tooling** | `linux-defender-parity` + `linux-defender-integrations` skills; `scripts/check-all.sh` single source of truth for static checks and `scripts/audit-consistency.sh` full audit; pre-commit/pre-push hooks and `.github/workflows/consistency.yml` enforce them; `scripts/cross-layer-contracts.json` + `check-cross-layer.py` enforce feature parity across layers; `check-repo-consistency.py` enforces version/app-id/inventory agreement; `check-signatures.py` + `check-signature-feeds.py` and the `Signature Database` workflow verify host database, EICAR, and the product-default URLhaus feed (key redacted, nothing bundled); `ai/AI-ENFORCEMENT.md` injected via the Claude Code settings hooks, with git hooks and CI as the tool-neutral path shared by Claude Code and DeepAI Code; `Upstream Freshness` workflow auto-detects skill drift; imported skills locally adapted; PR-triggered workflows cancel superseded runs per PR (upstream ClamUI #363 behavior, enforced by `check-workflows.py`); `AGENTS.md` and `CLAUDE.md` stay at the root; all other AI content lives in the `ai/` hub with thin Claude Code and DeepAI Code links. |
-| **Validation** | `cargo fmt/clippy/test`, `bun check/build/test`, and `bash scripts/audit-consistency.sh` pass. Historical counts and environment-dependent helper/CLI failures are recorded in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`; they are not re-claimed as passing here. |
+| **Validation** | `cargo fmt/clippy/test`, `bun check/build/test`, and `bash scripts/audit-consistency.sh` pass. Historical counts and environment-dependent helper/CLI failures are recorded in `docs/revival/ledger/HISTORY.md`; they are not re-claimed as passing here. |
 
 ## Current deferral records
 
@@ -27,8 +27,8 @@ are recorded with reasons in the ledger and parity review, not forgotten:
 daemon thread pool, urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
 package `Replaces`/`Conflicts`, staging TOCTOU, CSP inline-style exceptions,
 ClamUI #375 (an unimplemented UX request), and several performance items. See
-`docs/revival/CHAT-AND-PROJECT-AUDIT.md` (rows 94, 95, 104, 114, 116) and
-`docs/revival/RELATED-PROJECT-REVIEW.md` for the current dispositions.
+`docs/revival/ledger/HISTORY.md` (rows 94, 95, 104, 114, 116) and
+`docs/clamui-fork/PARITY-MATRIX.md` for the current dispositions.
 
 ## Deliberate deferral (documented, not forgotten)
 
@@ -55,7 +55,7 @@ folder-background “Scan directory for threats...” item (it needs a
 ~50 translated desktop-file labels in each action file (new IDs require POT +
 10-catalog parity), and Thunar `TryExec`/`StartupNotify` metadata (native and
 Flatpak assets must remain launcher-aligned). These are recorded, not forgotten,
-in `docs/revival/RELATED-PROJECT-REVIEW.md`.
+in `docs/clamui-fork/PARITY-MATRIX.md`.
 
 Upstream's autosave/batched "Flush" flow is now ported additively: `PreferencesHandle.flush("direct" | "full")` writes non-privileged edits on section exit and batches pending privileged edits when Preferences closes or the app quits, while the explicit **Save & Apply** button and **Save** category remain. Shared helpers `savePlan.ts` (`pendingProposals`) and `configDraft.ts` supply proposal and dirty detection.
 

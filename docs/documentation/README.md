@@ -11,8 +11,9 @@ reviewing, or migrating around the project.
 | Document or folder | Contents |
 |---|---|
 | [DEEPWIKI.md](./DEEPWIKI.md) | How the project uses the third-party DeepWiki index: advisory only, never canonical, with the verification steps to run before repeating an answer |
-| [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the rebrand state, and the upstream parity matrix in `../revival/RELATED-PROJECT-REVIEW.md` |
-| [`../revival/`](../revival/README.md) | Revival/rework index: link-checked upstream repository inventory, ClamTk/Lenspect/ClamUI parity reviews, rebrand audits, upstream changelog |
+| [CACHYOS-TEST-SETUP.md](./CACHYOS-TEST-SETUP.md) | Arch-based host setup: distro packages, build, and the smoke test that proves a source build runs before you touch the UI |
+| [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the [rebrand audit](../clamui-fork/REBRAND.md), and the [parity matrix](../clamui-fork/PARITY-MATRIX.md) |
+| [`../revival/`](../revival/README.md) | Revival decisions and release evidence: [release readiness](../revival/RELEASE-READINESS.md) and the [ledger](../revival/ledger/REQUESTS.md) of request proof and losses |
 
 See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — every tracked script in `scripts/`, grouped by purpose.
 
@@ -28,6 +29,8 @@ See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — 
 
 - **User-facing docs** (app behavior, config, recovery): add/update files in
   `website/src/content/docs/docs/`. Use repository-page `/Linux-Defender/docs/.../` links.
-- **Internal docs** (rebrand, migration, parity, contributor guides): add files
-  here under `docs/clamui-fork/`, `docs/revival/`, or this `docs/documentation/` folder.
+- **Internal docs**: fork, parity, and rebrand records go in `docs/clamui-fork/`;
+  decisions and release evidence in `docs/revival/` (request proof in
+  `docs/revival/ledger/`); host setup, script and automation guides here. The
+  full ownership table is [`../README.md`](../README.md).
 - **Translator notes, po/PO extraction details:** [`website/src/content/docs/docs/contributing/translating.md`](../../website/src/content/docs/docs/contributing/translating.md).

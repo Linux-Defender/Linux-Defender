@@ -83,4 +83,4 @@ The public repository endpoint did not find `SAFETY-CHAT/lenspect-REBORN` at rev
 
 ## Required parity update rule
 
-For every related scanner release or feature change, record repository and commit/date, review all new/open issues and PR diffs, compare behavior against this matrix and `RELATED-PROJECT-REVIEW.md`, classify each item as ported/deferred/not applicable, check license/privacy/security/limits/platform/localization, add regression coverage, and update the matrix. Never treat a default-branch snapshot, a closed issue, or a passing upstream CI badge as proof of Linux Defender parity. Do not auto-merge upstream changes.
+For every related scanner release or feature change, record repository and commit/date, review all new/open issues and PR diffs, compare behavior against this matrix and ``../clamui-fork/PARITY-MATRIX.md``, classify each item as ported/deferred/not applicable, check license/privacy/security/limits/platform/localization, add regression coverage, and update the matrix. Never treat a default-branch snapshot, a closed issue, or a passing upstream CI badge as proof of Linux Defender parity. Do not auto-merge upstream changes.

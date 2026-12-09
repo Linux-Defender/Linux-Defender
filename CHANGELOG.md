@@ -17,8 +17,9 @@
 - Main Health sweeps every other workflow every two hours instead of reacting to each completion, so one push no longer fans out into dozens of duplicate runs, and every API call and issue write retries before the job can go red on a transient error.
 - The upstream URL egress probe now requires both independent hosts through urllib or curl before enforcing the half-inventory threshold. A partial or total egress outage defers explicitly; a proven dead link still fails.
 - `scripts/check-cloud-actions.py` proves the pushed state: every workflow that runs on every push to `main` must have a green run for the exact tip commit, and queued, cancelled, skipped, or requestable runs count as not green. It defers loudly when the GitHub API is unreachable and runs inside `deep-audit.sh`, so "all green" can no longer be inferred from a local pass.
-- Documentation is now owned by folder and checked: external research lives in `docs/upstream/`, our decisions and evidence in `docs/revival/`, and the ClamUI fork status in `docs/clamui-fork/`. `scripts/check-doc-ownership.py` (with its own tests) fails when a folder, its owner declaration, the `docs/README.md` table, or the new `linux-defender-docs` skill drifts, and `scripts/check-doc-indexes.py` covers every `docs/` sub-folder.
-- After an interrupted turn (provider error, cancelled run, truncated reply) the recovery protocol in `docs/revival/SESSION-LOSS-LOG.md` re-establishes state from git, the static gate, the cloud gate, and the request ledger instead of from memory.
+- Documentation is now owned by folder and checked: external research lives in `docs/upstream/`; the fork relationship, parity matrix and rebrand audit in `docs/clamui-fork/`; revival decisions and release evidence in `docs/revival/`, with per-request proof in `docs/revival/ledger/`; host setup and script indexes in `docs/documentation/`. `scripts/check-doc-ownership.py` (with its own tests) fails when a folder, its owner declaration, the `docs/README.md` table, or the new `linux-defender-docs` skill drifts, and `scripts/check-doc-indexes.py` covers every `docs/` sub-folder.
+- Documents now live in the folder that owns their fact, not the one they were written in: the parity matrix and rebrand audit moved to `docs/clamui-fork/`, the CachyOS host setup to `docs/documentation/`, and `docs/revival/` kept only revival decisions - a release-readiness report plus `ledger/` for request proof, dated history, session losses and the source of truth.
+- After an interrupted turn (provider error, cancelled run, truncated reply) the recovery protocol in `docs/revival/ledger/SESSION-LOSS-LOG.md` re-establishes state from git, the static gate, the cloud gate, and the request ledger instead of from memory.
 
 ## [0.7.6] - 2026-12-06
 
@@ -84,7 +85,7 @@
 
 ### Upstream parity
 
-- Reviewed the upstream ClamUI history from v0.6.1 through master (`a513852`) plus open PR #493 (`3a7571a`) and adopted the applicable VirusTotal consent/cancel/history/limits, proxy, database diagnostic, FreshClam verification and translation-source changes; urlscan shares the proxy behavior for provider consistency. Remaining upstream changes were either already present in this tree or are recorded with technical reasons in `docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
+- Reviewed the upstream ClamUI history from v0.6.1 through master (`a513852`) plus open PR #493 (`3a7571a`) and adopted the applicable VirusTotal consent/cancel/history/limits, proxy, database diagnostic, FreshClam verification and translation-source changes; urlscan shares the proxy behavior for provider consistency. Remaining upstream changes were either already present in this tree or are recorded with technical reasons in `docs/revival/ledger/HISTORY.md`.
 
 ## [0.7.3] - 2026-12-06
 
@@ -174,7 +175,7 @@
 
 ### AI handoff (2026-11-30)
 
-- Added a canonical handoff map in `docs/revival/FINAL-REPORT.md` and a guard so future assistants and contributors can find every feature record, parity decision, checker, reviewed asset and run command without guessing.
+- Added a canonical handoff map in `docs/revival/RELEASE-READINESS.md` and a guard so future assistants and contributors can find every feature record, parity decision, checker, reviewed asset and run command without guessing.
 
 ### Final reconciliation (2026-11-30)
 
@@ -193,7 +194,7 @@
 - Expanded the installation guide to every format and distribution family, with helper pairing, verification commands, Flatpak/Snap/AppImage paths and a privileged-helper table.
 - Adopted the remaining upstream MDX guidance: real-time FAQ, distro baseline, failed-save recovery, provenance and per-format verification, About dialog, numeric entry, diagnostics, restart recovery and CLI history filters.
 - Added the extra ClamAV GUI projects to the link-checked inventory as behavior-only references; no GPL or non-commercial code was copied.
-- Added `docs/revival/FINAL-REPORT.md` and `scripts/backup-workspace.sh` for a complete, repeatable release-readiness record.
+- Added `docs/revival/RELEASE-READINESS.md` and `scripts/backup-workspace.sh` for a complete, repeatable release-readiness record.
 - Explicit boundary preserved: no `pkexec` or real VirusTotal/urlscan submission in any automated verification.
 
 ### Post-port polish and visual refresh (2026-11-29)

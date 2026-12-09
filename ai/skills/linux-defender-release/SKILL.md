@@ -131,7 +131,7 @@ bash scripts/check-packaging-consistency.py
   must now return the new tag.
 - The website badge reads `DOCUMENTED_VERSION`, not the API, so confirm the
   deployed site shows the new version and its install commands.
-- Add a ledger row to `docs/revival/CHAT-AND-PROJECT-AUDIT.md` naming the tag,
+- Add a ledger row to `docs/revival/ledger/REQUESTS.md` naming the tag,
   commit, asset count, and every verification command that passed.
 - Submit the updated URLs to IndexNow with `website/scripts/indexnow.mjs` if it
   exists, and confirm the ping was accepted.

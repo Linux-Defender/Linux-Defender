@@ -11,30 +11,42 @@ one home. Read this before adding, moving, or deleting any document.
 | Folder | Owns | Never holds |
 | --- | --- | --- |
 | `docs/upstream/` | Everything *external*: ClamUI, ClamTk, Lenspect, their plugin repos, the upstream changelog snapshot, the link-checked repository inventory, and the live issue/PR tracker. Research about someone else's code. | Our decisions, our porting status, our plans |
-| `docs/revival/` | Our *decisions and evidence*: why we ported or declined something, the parity matrix against upstream, rebrand and consolidation audits, the final report, the requirement ledger, and the session-loss log. | Upstream-only research, published user docs |
-| `docs/clamui-fork/` | The *fork relationship to ClamUI only*: why the fork exists, the ported/superseded status of each ClamUI feature, and the rebrand state. Links to `docs/upstream/` for research and `docs/revival/RELATED-PROJECT-REVIEW.md` for the matrix. | ClamTk or Lenspect status, upstream research |
-| `docs/documentation/` | Contributor-facing operational reference: the script index, the watchers/automation index, DeepWiki notes, and the folder index. | Product or user docs |
+| `docs/revival/` | Revival *decisions and release evidence*: the release-readiness report, plus `ledger/` — the per-request answer sheet and its Open table, the dated history, the session-loss log, and the single-source-of-truth record. | Upstream research, fork parity status, rebrand audits, host setup, published user docs |
+| `docs/clamui-fork/` | The *fork relationship*: why the fork exists, the ported/superseded status per ClamUI feature (`STATUS.md`), the parity matrix against every related project (`PARITY-MATRIX.md`), and the rebrand audit (`REBRAND.md`). Research it cites stays in `docs/upstream/`. | Revival request proof, host setup, upstream research |
+| `docs/documentation/` | Contributor-facing operational reference: the script index, the watchers/automation index, DeepWiki notes, Arch/CachyOS host setup and smoke test, and the folder index. | Product or user docs |
 | `docs/translations/` | Gettext catalog status and the human-review workflow. | Translation source strings (those live in `po/`) |
 | `docs/ai-tooling/` | The assistant hub index: adapters, skills, plugins, MCP tooling, shared vocabulary. | Assistant rules (those live in `ai/AI-ENFORCEMENT.md`) |
+| `docs/revival/ledger/` | Proof, not policy: one row per request with its carrier and check, the dated history, the loss log, and the source of truth. | Decisions without evidence, research about other projects |
 | `website/src/content/docs/` | *Published* user and contributor documentation (the Starlight site). | Internal research, decisions, ledgers |
 | `ai/` | Machine-consumed assistant content: canonical rules, adapters, skills, commands, the plugin, the MCP server. | Human product docs |
 
 ## Moving or renaming a document
 
-1. Move the file and update every link with `grep -rn '<old path>' --include=*.md .`.
-2. Re-run `python3 scripts/generate-doc-map.py` (the map is generated, never hand-edited).
-3. Make sure the new location's folder index names it: `scripts/check-doc-indexes.py`
-   fails when a document is not reachable from its index.
-4. `python3 scripts/check-doc-links.py` and `python3 scripts/check-dead-files.py`
-   must both pass; they catch broken relative links and orphaned files.
-5. Add a line to `docs/documentation/WATCHERS.md` only if automation reads the
+1. Move with `git mv`, so history follows the file.
+2. Repoint every reference — check both the full path and the bare file name,
+   because relative links and prose mentions break differently:
+   `grep -rn '<old path>\|<OLD-NAME>.md' --include=*.md --include=*.mdx --include=*.py --include=*.sh .`
+3. Fix the new location's *relative* links by hand: a file that moved a folder
+   deeper turns `../upstream/x.md` into `../../upstream/x.md`.
+4. Name it in the destination folder index; `scripts/check-doc-indexes.py` fails
+   when a document is not reachable from its index, and
+   `scripts/check-doc-ownership.py` fails when a folder stops declaring what it owns.
+5. Re-run `python3 scripts/generate-doc-map.py` (the map is generated, never
+   hand-edited), then `scripts/check-doc-links.py` and `scripts/check-dead-files.py`.
+6. If the move changes what a folder owns, update the ownership table in
+   `docs/README.md` **and** the table above in the same commit, or the two
+   disagree.
+7. Add a line to `docs/documentation/WATCHERS.md` only if automation reads the
    document; otherwise the map is enough.
 
 ## Where a question is answered
 
 - *What does upstream do?* -> `docs/upstream/`
-- *What did we decide, and why?* -> `docs/revival/`
-- *What is still missing?* -> the Open table in `docs/revival/REQUEST-LEDGER.md`
+- *Where do we stand against ClamUI, or how far did the rebrand go?* -> `docs/clamui-fork/`
+- *What did the revival decide, and is it ready to ship?* -> `docs/revival/`
+- *What is still missing?* -> the Open table in `docs/revival/ledger/REQUESTS.md`
+- *Did an earlier turn already do this?* -> `docs/revival/ledger/HISTORY.md`
+- *How do I build and smoke-test on this host?* -> `docs/documentation/CACHYOS-TEST-SETUP.md`
 - *How do I use this?* -> the published guide under `website/src/content/docs/docs/`
 - *How does an assistant/first-time contributor work here?* -> `AGENTS.md`,
   then `docs/ai-tooling/`

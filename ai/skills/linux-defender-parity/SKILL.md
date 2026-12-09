@@ -11,9 +11,11 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
 
 ## Authoritative records
 
-- `docs/revival/README.md` — index of ALL revival research (ClamUI, ClamTk, Lenspect), including the canonical link-checked `docs/revival/REPOSITORIES.md` inventory.
-- `docs/revival/CHAT-AND-PROJECT-AUDIT.md` — consolidated revival-chat requirement ledger; every request in the conversation with its satisfaction evidence.
-- `docs/revival/RELATED-PROJECT-REVIEW.md` — the live upstream parity matrix
+- `docs/README.md` — the ownership table: which folder owns which record.
+- `docs/upstream/` — external research, including the canonical link-checked `REPOSITORIES.md` inventory.
+- `docs/revival/ledger/REQUESTS.md` — the per-request answer sheet: every ask, its carrier, its proof, and the Open table.
+- `docs/revival/ledger/HISTORY.md` — the dated history of revival passes behind those rows.
+- `docs/clamui-fork/PARITY-MATRIX.md` — the live upstream parity matrix
   (repository, reviewed commit/date, issue/PR ids, implemented/deferred/open).
 - `docs/clamui-fork/STATUS.md` — what was ported from ClamUI, what is
   deliberately deferred (scanner concurrency), and what was
@@ -35,7 +37,7 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
    signed-RPM bootstrap test (needs a built signed helper RPM) are ignored by
    design, so do not report them as failures.
 2. **Parity matrix.** For the behavior being added/changed, confirm the matrix
-   in `docs/revival/RELATED-PROJECT-REVIEW.md` records the upstream source,
+   in `docs/clamui-fork/PARITY-MATRIX.md` records the upstream source,
    reviewed commit, and status. A merged upstream PR is not proof the behavior
    exists here; verify our code and tests independently.
 3. **Port boundary.** Implement behavior in the owning Rust core module, expose
@@ -127,8 +129,9 @@ instead. To add one:
 4. Negative-test it: force the drift, confirm exit 1, restore the tree.
 5. If it protects a stale *claim*, add the old wording to
    `scripts/check-stale-phrases.py`.
-6. Record the finding and the guard in
-   `docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
+6. Record the finding and the guard as a row in
+   `docs/revival/ledger/REQUESTS.md` (the dated narrative, if any, goes in
+   `HISTORY.md`).
 
 | Guard | Drift it blocks |
 |---|---|

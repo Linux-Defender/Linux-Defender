@@ -1,10 +1,12 @@
-# Related project and UI merger review
+# Parity matrix against related projects
+
+Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
 Review snapshots: 2026-11-11 → 2026-12-05 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The latest review covers ClamUI's published v0.6.2 release and the `66176e7e` default-branch head; see the dated sections below for the complete disposition of that delta.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); Snap remains a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
-Lenspect's issues, all 25 PRs, remaining VirusTotal parity gaps, license boundary, and parity-maintenance rule are recorded in [LENSPECT.md](../upstream/LENSPECT.md). The dated, request-by-request coverage ledger for the revival chat is [CHAT-AND-PROJECT-AUDIT.md](CHAT-AND-PROJECT-AUDIT.md).
+Lenspect's issues, all 25 PRs, remaining VirusTotal parity gaps, license boundary, and parity-maintenance rule are recorded in [LENSPECT.md](../upstream/LENSPECT.md). The dated, request-by-request coverage ledger for the revival chat is [`../revival/ledger/HISTORY.md`](../revival/ledger/HISTORY.md).
 
 ## Direction
 

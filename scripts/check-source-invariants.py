@@ -336,12 +336,17 @@ def main() -> int:
             failures.append(f"installation.md does not document the release verification/Flatpak asset: {required}")
     if "gh attestation verify" in install_text:
         failures.append("installation.md documents an attestation the release workflow does not produce")
-    report = read(ROOT / "docs/revival/FINAL-REPORT.md")
+    report = read(ROOT / "docs/revival/RELEASE-READINESS.md")
     if "Universal install guidance" not in report or "2026-11-30" not in report:
-        failures.append("FINAL-REPORT.md does not record the universal install re-verification")
-    for required in ("AI and contributor handoff map", "docs/UI-INVENTORY.md", "CHAT-AND-PROJECT-AUDIT.md", "check-all.sh"):
+        failures.append("RELEASE-READINESS.md does not record the universal install re-verification")
+    for required in (
+        "AI and contributor handoff map",
+        "docs/UI-INVENTORY.md",
+        "docs/revival/ledger/REQUESTS.md",
+        "check-all.sh",
+    ):
         if required not in report:
-            failures.append(f"FINAL-REPORT.md handoff map lost {required}")
+            failures.append(f"RELEASE-READINESS.md handoff map lost {required}")
     if "ClamUI identity/data migration is complete" not in read(ROOT / "README.md"):
         failures.append("README.md migration claim is ambiguous about ClamTk import")
 

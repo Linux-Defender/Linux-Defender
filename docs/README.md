@@ -10,9 +10,9 @@ states the rule, and the gates below enforce it.
 | --- | --- | --- |
 | `docs/README.md` (this page) | The ownership table itself and the guards below | *Where does a record live?* |
 | [`upstream/`](upstream/README.md) | External research only: ClamUI, ClamTk, Lenspect, their plugin repos, the upstream changelog snapshot, the link-checked repository inventory | *What does upstream do?* |
-| [`revival/`](revival/README.md) | Our decisions and evidence: parity matrix, rebrand and consolidation audits, validation setup, final report, session-loss log, requirement ledger | *What did we decide, and why?* |
-| [`clamui-fork/`](clamui-fork/README.md) | The ClamUI fork relationship only: why it exists, ported/superseded status per ClamUI feature, rebrand state | *Where do we stand against ClamUI?* |
-| [`documentation/`](documentation/) | Contributor operations: [scripts index](documentation/SCRIPTS.md), [watchers index](documentation/WATCHERS.md), DeepWiki notes | *Which script or automation does X?* |
+| [`revival/`](revival/README.md) | Revival decisions and release evidence only: [release-readiness report](revival/RELEASE-READINESS.md), and the [ledger](revival/ledger/README.md) of request proof, losses, and source of truth | *What did we decide, is it ready to ship, and did you actually do it?* |
+| [`clamui-fork/`](clamui-fork/README.md) | The fork relationship: why it exists, [ported/superseded status](clamui-fork/STATUS.md), the [parity matrix](clamui-fork/PARITY-MATRIX.md) against related projects, and the [rebrand audit](clamui-fork/REBRAND.md) | *Where do we stand against ClamUI?* |
+| [`documentation/`](documentation/) | Contributor operations: [scripts index](documentation/SCRIPTS.md), [watchers index](documentation/WATCHERS.md), DeepWiki notes, [CachyOS host setup and smoke test](documentation/CACHYOS-TEST-SETUP.md) | *Which script or automation does X, and how do I build here?* |
 | [`translations/`](translations/) | Gettext catalog status and the human-review workflow | *How do I finish a translation?* |
 | [`ai-tooling/`](ai-tooling/) | Assistant adapters, skills, plugins, MCP tooling, shared vocabulary | *How do I use an assistant here?* |
 | [`../website/src/content/docs/`](../website/src/content/docs/) | Published user and contributor documentation (the Starlight site) | *How do I install or use Linux Defender?* |

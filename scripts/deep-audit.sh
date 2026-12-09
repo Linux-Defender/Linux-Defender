@@ -68,8 +68,9 @@ concrete fix; no agent edits, commits, or pushes.
 17 MCP server 18 Install guidance 19 License/provenance 20 Release readiness
 21 Cross-layer contracts 22 Universal entry/format parity 23 Final reconciliation.
 
-Reports: docs/revival/CHAT-AND-PROJECT-AUDIT.md (ledger),
-docs/revival/RELATED-PROJECT-REVIEW.md (parity + deferrals),
+Reports: docs/revival/ledger/REQUESTS.md (one row per ask + proof),
+docs/clamui-fork/PARITY-MATRIX.md (parity + deferrals),
+docs/revival/RELEASE-READINESS.md (release evidence),
 docs/DOC-MAP.md (all docs), docs/documentation/SCRIPTS.md (all tooling).
 EOF
 }

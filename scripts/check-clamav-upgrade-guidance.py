@@ -43,15 +43,15 @@ def check(root: Path = ROOT) -> list[str]:
 
     # The rebrand review names the reviewed upstream release too; keep it from
     # drifting back to an older version while the site guidance says 1.5.5.
-    rebrand = root / "docs/revival/REBRAND-AUDIT.md"
+    rebrand = root / "docs/clamui-fork/REBRAND.md"
     if not rebrand.exists():
-        failures.append("docs/revival/REBRAND-AUDIT.md is missing")
+        failures.append("docs/clamui-fork/REBRAND.md is missing")
     else:
         review = rebrand.read_text(encoding="utf-8")
         if "current ClamAV upstream release checked was [1.5.5]" not in review:
-            failures.append("REBRAND-AUDIT.md does not record ClamAV 1.5.5 as reviewed")
+            failures.append("docs/clamui-fork/REBRAND.md does not record ClamAV 1.5.5 as reviewed")
         if "current ClamAV upstream release checked was [1.5.4]" in review:
-            failures.append("REBRAND-AUDIT.md still claims ClamAV 1.5.4 is current")
+            failures.append("docs/clamui-fork/REBRAND.md still claims ClamAV 1.5.4 is current")
     return failures
 
 

@@ -1,10 +1,12 @@
-# Final revival and release-readiness report
+# Release readiness report
+
+Index: [revival](README.md).
 
 Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-06, for the next model)
 
-Also a **dated snapshot**. `docs/revival/REQUEST-LEDGER.md` is the per-request
+Also a **dated snapshot**. `docs/revival/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.
 
 - **Release:** **v0.7.6** is published at `ae87804a` (`isDraft=false`,
@@ -66,20 +68,20 @@ answer sheet with an Open table; run the checks before trusting any number here.
   CI builds and checksums exist; publishing each is a store submission or an AUR
   push that needs an account only the owner holds. DeepWiki's own summary of this
   repository agrees that none is live.
-- **Next-model checklist:** read this section, then `REQUEST-LEDGER.md`; run
+- **Next-model checklist:** read this section, then ``ledger/REQUESTS.md``; run
   `bash scripts/check-all.sh` and `bash scripts/deep-audit.sh --no-report`; confirm
   CI on the tip; only then touch a release tag, and only through
   `sign-release-tag.yml` (see `ai/skills/linux-defender-release/SKILL.md`).
 ## Handoff state, 2026-12-05 (superseded by the snapshot above)
 
-This section is a **dated snapshot**, not a live status page. When it disagrees with a command below, the command wins. The requirement ledger (`CHAT-AND-PROJECT-AUDIT.md`) and the parity matrix (`RELATED-PROJECT-REVIEW.md`) are the canonical historical records; re-run the checks before acting on any number here.
+This section is a **dated snapshot**, not a live status page. When it disagrees with a command below, the command wins. The requirement ledger (``ledger/HISTORY.md``) and the parity matrix (``../clamui-fork/PARITY-MATRIX.md``) are the canonical historical records; re-run the checks before acting on any number here.
 
 - **Tip at the 0.7.3 release:** `a080c225` (`aur: pin 0.7.3 recipes to the final reviewed tree`), the commit `v0.7.3` points at. This report is committed on top, so use `git rev-parse HEAD` for the current tip and `git ls-remote origin refs/heads/main` to confirm the push. Clean tree, only branch `main`.
 - **Recent commits:** `5400f3cb` fixed the file-manager integration manager so every packaged format lists all four managers; `914a64f6` prepared 0.7.3 (versions, notes, AppStream entry, catalogs, audit ledger row); `67df742a` made the asset comparison portable to the older Flatpak SDK compiler; `a080c225` re-pinned both AUR recipes to the final reviewed tree with the real archive checksum. Earlier: `2e30bded`/`0bf4dad0`/`d919c666` prepared and published 0.7.2. Behind them: `691093e0` pinned the `2026-12e` screenshots, `25140553` was the ClamUI v0.6.2 parity review, `e88bbd74` kept MDX non-built.
 - **Verified in this handoff pass:** `bash scripts/check-all.sh` rc=0; `bash scripts/deep-audit.sh --no-report` rc=0 (`DEEP AUDIT OK: 0 failure(s)`); 14/14 CI workflows `completed/success` on HEAD; `check-repo-consistency.py` version 0.7.2 / id `io.github.linuxdefender.linuxdefender`; `check-cross-layer.py` and `check-ipc-operations.py` (149 literal operations) OK; 10 translation catalogs at 1,645 messages; `check-screenshot-branding.py` 18 reviewed assets; all 13 pinned AppStream URLs HTTP 200; website build 31 pages with no broken local links; browser-loaded pages with 0 console errors; Lighthouse 3/3 and axe 26 runs / 0 violations; MDX reference sync test 3/3.
 - **Internal "matching":** one version across workspace/Tauri/desktop/AppStream/Flatpak/AUR/AI/harness/catalogs; one app id in all six formats; IPC allowlist and frontend operations agree; POT and all 10 catalogs agree; published Markdown and the 14 non-built MDX reference copies agree by test; screenshot hashes and AppStream pin agree byte-for-byte.
 - **Release state (as of 2026-12-06; re-check with `gh release list` and `git tag --list`):** **v0.7.3** is tagged at `a080c225` and published as **Linux Defender 0.7.3** (<https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.3>, marked Latest). The Release workflow's nine jobs — DEB amd64/arm64, RPM amd64/arm64, AppImage, Flatpak x86_64/aarch64, SBOM, and the publish job — all succeeded and produced the same 15 assets as `v0.7.1`. The AppImage's SHA-256 matches `SHA256SUMS` and its detached signature verifies against `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Earlier tags `v0.6.0`, `v0.7.0`, `v0.7.1` were untouched.
-- **Explicit deferrals (not failures):** upstream ClamUI tray busy state (#411), network per-program/admin views (#448), custom window decorations (#409/#397), jiff migration (#425), blog/giscus/IndexNow and Weblate are dispositioned with reasons in `RELATED-PROJECT-REVIEW.md`; the live site stays on Markdown with MDX as a non-built second representation.
+- **Explicit deferrals (not failures):** upstream ClamUI tray busy state (#411), network per-program/admin views (#448), custom window decorations (#409/#397), jiff migration (#425), blog/giscus/IndexNow and Weblate are dispositioned with reasons in ``../clamui-fork/PARITY-MATRIX.md``; the live site stays on Markdown with MDX as a non-built second representation.
 - **Next-model checklist for a release:** re-read this file and the requirement ledger; run `./scripts/update-all.sh --check`, `bash scripts/check-all.sh`, `bash scripts/audit-consistency.sh`, `bash scripts/deep-audit.sh --no-report`; confirm CI 14/14; then have the maintainer authorise the `v*` tag and Release; `scripts/check-push-ref.py` keeps that human-authorised because it refuses the tag unless `ALLOW_RELEASE_TAG` names it.
 
 ## Product shape
@@ -100,8 +102,8 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 | Question | Canonical source |
 | --- | --- |
 | What features exist and how do they behave? | `docs/UI-INVENTORY.md`, `docs/DESIGN.md`, `website/src/content/docs/docs/` |
-| What was requested, where is it satisfied, which check re-verifies it? | `docs/revival/CHAT-AND-PROJECT-AUDIT.md` (ledger rows 1–180) |
-| What was ported, deferred, superseded, and from which upstream commit? | `docs/revival/RELATED-PROJECT-REVIEW.md`, `docs/clamui-fork/STATUS.md`, `parity-lock.json` |
+| What was requested, where is it satisfied, which check re-verifies it? | `docs/revival/ledger/REQUESTS.md` (one row per ask, carrier + proof, Open table); the dated narrative is `docs/revival/ledger/HISTORY.md` |
+| What was ported, deferred, superseded, and from which upstream commit? | `docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/STATUS.md`, `parity-lock.json` |
 | Which checkers/gates/scripts exist and where are they wired? | `docs/documentation/SCRIPTS.md`, `scripts/check-all.sh`, `scripts/cross-layer-contracts.json` |
 | How do I run, test, audit and back up the tree? | `README.md`, `website/src/content/docs/docs/contributing/development.md`, this report |
 | Which assets/pins are reviewed? | `scripts/screenshot-manifest.json`, `data/io.github.linuxdefender.linuxdefender.metainfo.xml`, `scripts/check-screenshot-branding.py` |
@@ -129,4 +131,4 @@ Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/
 
 ## Open, explicitly dispositioned upstream work
 
-Restart-helper version recheck (#404, merged upstream 2026-11-30 but deferred here), client-side window decorations (#409/#397), tray busy animation (#411), third-party signed feeds, and an app-side real-time watcher are recorded in `RELATED-PROJECT-REVIEW.md` with reasons; none was silently skipped, and no Linux Defender feature was removed to adopt upstream work.
+Restart-helper version recheck (#404, merged upstream 2026-11-30 but deferred here), client-side window decorations (#409/#397), tray busy animation (#411), third-party signed feeds, and an app-side real-time watcher are recorded in ``../clamui-fork/PARITY-MATRIX.md`` with reasons; none was silently skipped, and no Linux Defender feature was removed to adopt upstream work.

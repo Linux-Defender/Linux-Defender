@@ -1,5 +1,7 @@
 # CachyOS developer setup and smoke test
 
+Index: [documentation](README.md). This is contributor setup for an Arch-based host, not a revival record.
+
 The source checkout does not bundle Rust/Cargo or Bun. Install the distro packages and Tauri's Arch Linux build dependencies first. These commands use CachyOS/Arch repositories; `pacman -Syu` performs a full system upgrade, as Arch-based systems do not support partial upgrades.
 
 ```fish

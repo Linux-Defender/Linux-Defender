@@ -20,7 +20,7 @@ The canonical records are, in order:
 1. the code and its tests;
 2. `bash scripts/check-all.sh` and the guards it runs;
 3. `docs/DOC-MAP.md` with the documents it indexes;
-4. this repository's own docs, including `docs/revival/REQUEST-LEDGER.md`.
+4. this repository's own docs, including `docs/revival/ledger/REQUESTS.md`.
 
 DeepWiki sits outside that list. An answer from it is a lead to verify, not a
 fact to quote. When it disagrees with the code, the code wins and the answer is

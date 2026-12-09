@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Fail when the docs layout stops stating who owns what.
 
-`docs/` is split by ownership: external research in `docs/upstream/`, our
-decisions and evidence in `docs/revival/`, the ClamUI fork status in
-`docs/clamui-fork/`, contributor operations in `docs/documentation/`, the
-translation workflow in `docs/translations/`, and assistant tooling in
-`docs/ai-tooling/`. This guard makes that contract executable:
+`docs/` is split by ownership: external research in `docs/upstream/`, revival
+decisions and release evidence in `docs/revival/` (request proof in
+`docs/revival/ledger/`), the fork relationship in `docs/clamui-fork/`,
+contributor operations in `docs/documentation/`, the translation workflow in
+`docs/translations/`, and assistant tooling in `docs/ai-tooling/`. This guard
+makes that contract executable:
 
 1. every owning folder still has a `README.md`;
 2. that index declares what it owns (its first lines name the owner);
@@ -28,8 +29,8 @@ SKILL = ROOT / "ai/skills/linux-defender-docs/SKILL.md"
 # folder -> phrase its index must carry, so the owner is stated, not implied.
 OWNERS = {
     "upstream": "external research",
-    "revival": "our decisions and evidence",
-    "clamui-fork": "fork",
+    "revival": "revival decisions and release",
+    "clamui-fork": "fork relationship",
     "documentation": "contributor",
     "translations": "translation",
     "ai-tooling": "assistant",

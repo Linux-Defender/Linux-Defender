@@ -15,5 +15,5 @@ workflows/guards, docs, upstream ClamUI/ClamTk/Lenspect, advisories, images,
 CLI/data compatibility, scheduler/privacy, tests, MCP, install guidance, licensing,
 release readiness, cross-layer contracts, and universal-entry parity. Agents must
 never edit, commit, push, create tags, or dispatch Release. Record fixes with
-fail-closed guards in `scripts/check-all.sh` and the ledger in
-`docs/revival/CHAT-AND-PROJECT-AUDIT.md`.
+fail-closed guards in `scripts/check-all.sh` and the proof rows in
+`docs/revival/ledger/REQUESTS.md`.

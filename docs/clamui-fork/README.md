@@ -8,14 +8,18 @@ features we ported or deliberately superseded, and how far the rebrand goes.
 - Upstream repository: <https://github.com/linx-systems/clamui>
 - This product: <https://github.com/Linux-Defender/Linux-Defender>
 - Fork-wide porting status: [STATUS.md](STATUS.md)
+- Parity with ClamUI, ClamTk, Lenspect and the other related projects, decision by decision: [PARITY-MATRIX.md](PARITY-MATRIX.md)
+- Is any upstream branding left? [REBRAND.md](REBRAND.md)
 
 ## Where the other records live
 
 | Question | Record |
 | --- | --- |
 | What does ClamUI (or ClamTk, Lenspect) *do*? | [../upstream/](../upstream/README.md) — external research only |
-| How do we compare on *every* related project? | [../revival/RELATED-PROJECT-REVIEW.md](../revival/RELATED-PROJECT-REVIEW.md) — the parity matrix |
-| What did we decide, and why? | [../revival/](../revival/README.md) |
+| How do we compare on *every* related project? | [PARITY-MATRIX.md](PARITY-MATRIX.md) — the parity matrix |
+| Is any upstream branding left in the product? | [REBRAND.md](REBRAND.md) |
+| What did the revival decide, and is it ready to ship? | [../revival/](../revival/README.md) |
+| Did you actually do it? | [../revival/ledger/REQUESTS.md](../revival/ledger/REQUESTS.md) |
 | How do I install or use Linux Defender? | [published docs](../../website/src/content/docs/) |
 
 Nothing in this folder is research about someone else's code: it is the fork's

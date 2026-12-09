@@ -52,7 +52,7 @@ def pointer_body(title, extra=""):
         "",
         "1. Run `bash scripts/check-all.sh` and fix every failure.",
         '2. For the exhaustive review ("yk the drill"), run `./scripts/deep-audit.sh`.',
-        "3. Add a ledger row to `docs/revival/CHAT-AND-PROJECT-AUDIT.md` for the change.",
+        "3. Add a proof row to `docs/revival/ledger/REQUESTS.md` for the change.",
         "4. Never create a `v*` tag or dispatch the Release workflow.",
         "",
         "Project skills live in `ai/skills/` (`linux-defender-parity`,",

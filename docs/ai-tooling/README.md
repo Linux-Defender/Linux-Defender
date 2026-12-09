@@ -95,7 +95,7 @@ the MCP server, and the documentation layout in play:
    helper's trust state is answered *with* the matching read-only tool
    (`ld_support_parity`, `ld_repo_status`, `ld_translation_candidates`,
    `ld_helper_probe`, `ld_deep_audit`) and the result is recorded as a row in
-   `docs/revival/CHAT-AND-PROJECT-AUDIT.md`. Re-running an angry-sounding
+   `docs/revival/ledger/REQUESTS.md`. Re-running an angry-sounding
    claim from memory is exactly the failure mode this ledger prevents.
 
 ## Where each record lives

@@ -1,5 +1,7 @@
 # Request ledger
 
+Index: [ledger](README.md). The dated history behind these rows is in [HISTORY.md](HISTORY.md).
+
 The same asks were resent many times because earlier runs lost them between
 provider failures. This page is the answer to "did you actually do it": one row
 per request, the file that carries it, and the check or measurement that proves
@@ -43,7 +45,7 @@ superseded row says so and points at the replacement.
 | Request | Landed in | Proof |
 | --- | --- | --- |
 | Guards instead of promises | `scripts/check-*.py`, `scripts/check-all.sh` | Every new guard was proven by reintroducing the defect and watching it fail |
-| Record everything | `docs/revival/CHAT-AND-PROJECT-AUDIT.md` | Rows 263-270 cover the release, the recovery, the caption, the skill, the RSS root and the caution colours |
+| Record everything | `docs/revival/ledger/HISTORY.md` | Rows 263-270 cover the release, the recovery, the caption, the skill, the RSS root and the caution colours |
 | Documentation for every script | `docs/documentation/SCRIPTS.md` | New entries for each guard |
 
 | 272 | Every shipped screenshot must show the current UI | `screenshots/*-2026-12e.png` | Regenerated all 13 at the AppStream 900x700 size with `scripts/capture-screenshots.mjs` (new, documented); every view renders its own page, OCR finds no ClamUI/Dashboard words, no duplicates, manifest refreshed, AppStream re-pinned to `9cb59f60` |
@@ -60,6 +62,7 @@ superseded row says so and points at the replacement.
 | 283 | An RSS button that can actually be subscribed to | `website/src/components/Nav.astro`, `website/src/components/LatestPosts.astro`, `website/public/_headers` | The button opened the raw feed, and a browser shows XML with a warning instead of offering a subscription. Both buttons now open the feed rendered as a page, the CSP admits exactly that one frame with a gate rule, and the page head keeps advertising the raw feed to real readers. Proven against the live feed: rss.bloople.net returns 200 and both post titles |
 | 284 | Draft translations never ship | `po/DRAFT_LINGUAS`, `crates/linux-defender-core/build.rs`, `debian/build-deb.sh`, `scripts/check-translations.sh` | Ported from ClamUI #515. Weblate tracks a started language in LINGUAS long before its catalog is complete, so a tested ledger keeps such codes out of the picker and the packages. The gate fails when a draft is missing from LINGUAS or names the source language, both proven by probe |
 
+| 290 | The revival folder held records that are not revival decisions (a ClamUI parity matrix, a rebrand audit, a host setup guide) and a flat pile of ledgers nobody could route | `docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/REBRAND.md`, `docs/documentation/CACHYOS-TEST-SETUP.md`, `docs/revival/RELEASE-READINESS.md`, `docs/revival/ledger/` | Moved with `git mv` into the folder that owns each fact; the remaining revival folder is one release-readiness report plus `ledger/` (request proof, dated history, loss log, source of truth). Every index, skill, adapter, deep-audit brief and checker message was repointed; relative links were fixed by hand after the folder-depth change. Proof: `check-doc-links.py` (207 files, 0 broken), `check-doc-indexes.py` (6 folders), `check-doc-ownership.py` (6 owners), `check-source-invariants.py`, `test_doc_ownership.py` 4/4, and `check-all.sh` green. Eight denylist phrases now fail the gate if an old path is written again |
 ## Open
 
 | Request | Why it is open | What closes it |

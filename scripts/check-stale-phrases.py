@@ -40,6 +40,14 @@ STALE = {
     "docs/revival/CLAMTK-ISSUE-PR-TRACKER.md": "external research moved to docs/upstream/CLAMTK-ISSUES.md",
     "docs/revival/LENSPECT-REVIEW.md": "external research moved to docs/upstream/LENSPECT.md",
     "external research lives in docs/revival": "external research lives in docs/upstream, decisions in docs/revival",
+    "docs/revival/RELATED-PROJECT-REVIEW.md": "the parity matrix is docs/clamui-fork/PARITY-MATRIX.md",
+    "docs/revival/REBRAND-AUDIT.md": "the rebrand audit is docs/clamui-fork/REBRAND.md",
+    "docs/revival/FINAL-REPORT.md": "the release-readiness report is docs/revival/RELEASE-READINESS.md",
+    "docs/revival/CHAT-AND-PROJECT-AUDIT.md": "the dated history is docs/revival/ledger/HISTORY.md",
+    "docs/revival/REQUEST-LEDGER.md": "the request answer sheet is docs/revival/ledger/REQUESTS.md",
+    "docs/revival/SESSION-LOSS-LOG.md": "the loss log is docs/revival/ledger/SESSION-LOSS-LOG.md",
+    "docs/revival/SOURCE-CONSOLIDATION.md": "the source record is docs/revival/ledger/SOURCE-CONSOLIDATION.md",
+    "docs/revival/CACHYOS-TEST-SETUP.md": "host setup is docs/documentation/CACHYOS-TEST-SETUP.md",
     "Six formats share this codebase": "five app packages plus one helper; never count them as six equal formats",
     "privileged-helper test failures": "the full Rust workspace suite now passes",
     "CLI integration hangs": "the full Rust workspace suite now passes",
@@ -127,7 +135,7 @@ def main() -> int:
                 hits.append(f"{path.relative_to(ROOT)}: {phrase!r} ({reason})")
     # The ledger records the history of these fixes, not the stale wording
     # itself; it is excluded explicitly so the record can describe the change.
-    hits = [h for h in hits if not h.startswith("docs/revival/CHAT-AND-PROJECT-AUDIT.md")]
+    hits = [h for h in hits if not h.startswith("docs/revival/ledger/HISTORY.md")]
     if hits:
         print("Stale documentation phrases:", file=sys.stderr)
         for hit in hits:
