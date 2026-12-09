@@ -53,8 +53,20 @@ jobs:
           done
           exit 1
 
+      # Ubuntu publishes a security update to the archive and the pool at
+      # different moments, and the CDN edges disagree for minutes: on
+      # 2026-12-09 dbus 1.12.20-2ubuntu4.3 answered 404 from security.ubuntu.com
+      # and 200 from archive.ubuntu.com in the same second, so an apt install in
+      # the build container died before compiling anything. One automatic retry
+      # rides out that window; a real packaging error fails again immediately.
       - name: Build snap
         id: snapcraft
+        continue-on-error: true
+        uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
+
+      - name: Retry the snap build once after a mirror fault
+        if: steps.snapcraft.outcome == 'failure'
+        id: snapcraft-retry
         uses: snapcore/action-build@3bdaa03e1ba6bf59a65f84a751d943d549a54e79 # v1
 
       - name: Check snap contents
@@ -63,7 +75,7 @@ jobs:
         # zizmor: ignore[template-injection] -- snap output from the pinned bake step
         run: |
           set -euo pipefail
-          snap="${{ steps.snapcraft.outputs.snap }}"
+          snap="${{ steps.snapcraft-retry.outputs.snap || steps.snapcraft.outputs.snap }}"
           unsquashfs -l "$snap" | grep -q 'squashfs-root/bin/linux-defender$'
           unsquashfs -l "$snap" | grep -q 'squashfs-root/bin/linux-defender-scheduled-scan$'
           unsquashfs -l "$snap" | grep -q 'squashfs-root/bin/linux-defender-apply-preferences$'
@@ -74,13 +86,13 @@ jobs:
         # zizmor: ignore[template-injection] -- snap output from the pinned bake step
         run: |
           set -euo pipefail
-          sudo snap install --dangerous --classic "${{ steps.snapcraft.outputs.snap }}"
+          sudo snap install --dangerous --classic "${{ steps.snapcraft-retry.outputs.snap || steps.snapcraft.outputs.snap }}"
           /snap/bin/linux-defender --help >/dev/null
 
       - name: Upload snap artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: snap-${{ matrix.architecture }}
-          path: ${{ steps.snapcraft.outputs.snap }}
+          path: ${{ steps.snapcraft-retry.outputs.snap || steps.snapcraft.outputs.snap }}
           if-no-files-found: error
           retention-days: 7
