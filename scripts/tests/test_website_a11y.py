@@ -85,6 +85,28 @@ def test_budget_drift_is_reported() -> None:
         assert "0.95" in result.stderr
 
 
+def test_duplicate_script_budget_is_rejected() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        config = tmp / "website/lighthouserc.cjs"
+        text = config.read_text()
+        # A second script key in one object literal is exactly the silent
+        # overwrite CodeQL reported; the matrix must keep one key per entry.
+        duplicate = (
+            '"resource-summary:script:size": ["error", { maxNumericValue: 200 * 1024 }],\n'
+            '            "resource-summary:script:size": ["error", { maxNumericValue: 100 * 1024 }],'
+        )
+        text = text.replace(
+            '"resource-summary:script:size": ["error", { maxNumericValue: 200 * 1024 }],',
+            duplicate,
+        )
+        config.write_text(text)
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "once per matrix entry" in result.stderr
+
+
 def test_exemption_without_a_reason_is_rejected() -> None:
     with tempfile.TemporaryDirectory() as raw:
         tmp = Path(raw)
@@ -112,6 +134,7 @@ def main() -> int:
         test_clean_tree_passes,
         test_missing_style_makes_the_wiring_incomplete,
         test_budget_drift_is_reported,
+        test_duplicate_script_budget_is_rejected,
         test_exemption_without_a_reason_is_rejected,
         test_workflow_step_drift_is_reported,
     ]

@@ -93,7 +93,7 @@ Linux Defender does not ship a universal in-app self-updater. The `v0.7.6` relea
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
-| Snap | Classic-confinement CI build target; no Snap Store publication yet. |
+| Snap | Classic-confinement amd64 and arm64 builds; releases from `v0.7.7` attach both snaps. No Snap Store publication yet. |
 | Flatpak | CI builds x86_64 and aarch64; the `v0.7.6` release publishes both bundles. No Flathub listing is published. |
 | AppImage | The `v0.7.6` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. The CI matrix also builds a native aarch64 image, which ships from the next release. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
@@ -232,9 +232,10 @@ locally with the `.local.yml` recipe in `flathub/`.
 ## Snap (classic confinement)
 
 `snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; no Snap Store
-publication exists. Classic confinement is required because the app runs host
-ClamAV, edits host configuration through Polkit, and manages user systemd
-timers. Install a locally built snap deliberately:
+publication exists. Releases from `v0.7.7` attach both snaps, so you can install
+the one from the release page instead of building locally. Classic confinement
+is required because the app runs host ClamAV, edits host configuration through
+Polkit, and manages user systemd timers. Either way the install is deliberate:
 
 ```bash
 snapcraft pack

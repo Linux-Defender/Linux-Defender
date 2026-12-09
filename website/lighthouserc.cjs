@@ -21,6 +21,13 @@
 // images 600 (267 on the landing page screenshots),
 // fonts 100 (0, system fonts), total 750 (394 on the landing page).
 // No upload: reports stay in .lighthouseci/ of the runner.
+//
+// The assertions are a matrix because `matchingUrlPattern` is an option of an
+// assert block, not of an individual assertion, and two
+// "resource-summary:script:size" keys in one object literal would silently
+// keep only the last one (CodeQL js/overwritten-property). The blog block
+// matches /blog/ pages, the general block matches everything else, and both
+// carry the shared category floors so neither URL set loses them.
 const pages = [
   "/index.html",
   "/docs/installation/index.html",
@@ -30,6 +37,17 @@ const pages = [
 
 const origin = process.env.LHCI_ORIGIN;
 const base = (process.env.AXE_BASE ?? "/Linux-Defender").replace(/\/+$/, "");
+
+const shared = {
+  "categories:performance": ["error", { minScore: 0.9 }],
+  "categories:accessibility": ["error", { minScore: 0.95 }],
+  "categories:best-practices": ["error", { minScore: 0.95 }],
+  "categories:seo": ["error", { minScore: 0.95 }],
+  "resource-summary:stylesheet:size": ["error", { maxNumericValue: 100 * 1024 }],
+  "resource-summary:image:size": ["error", { maxNumericValue: 600 * 1024 }],
+  "resource-summary:font:size": ["error", { maxNumericValue: 100 * 1024 }],
+  "resource-summary:total:size": ["error", { maxNumericValue: 750 * 1024 }],
+};
 
 module.exports = {
   ci: {
@@ -53,24 +71,22 @@ module.exports = {
           },
         },
     assert: {
-      assertions: {
-        "categories:performance": ["error", { minScore: 0.9 }],
-        "categories:accessibility": ["error", { minScore: 0.95 }],
-        "categories:best-practices": ["error", { minScore: 0.95 }],
-        "categories:seo": ["error", { minScore: 0.95 }],
-        "resource-summary:script:size": [
-          "error",
-          { maxNumericValue: 100 * 1024, matchingUrlPattern: ".*(?<!\/blog\/.+)$" },
-        ],
-        "resource-summary:script:size": [
-          "error",
-          { maxNumericValue: 200 * 1024, matchingUrlPattern: ".*\/blog\/.+$" },
-        ],
-        "resource-summary:stylesheet:size": ["error", { maxNumericValue: 100 * 1024 }],
-        "resource-summary:image:size": ["error", { maxNumericValue: 600 * 1024 }],
-        "resource-summary:font:size": ["error", { maxNumericValue: 100 * 1024 }],
-        "resource-summary:total:size": ["error", { maxNumericValue: 750 * 1024 }],
-      },
+      assertMatrix: [
+        {
+          matchingUrlPattern: ".*\/blog\/.+$",
+          assertions: {
+            ...shared,
+            "resource-summary:script:size": ["error", { maxNumericValue: 200 * 1024 }],
+          },
+        },
+        {
+          matchingUrlPattern: "^(?!.*\/blog\/).*$",
+          assertions: {
+            ...shared,
+            "resource-summary:script:size": ["error", { maxNumericValue: 100 * 1024 }],
+          },
+        },
+      ],
     },
   },
 };
