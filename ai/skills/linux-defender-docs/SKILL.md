@@ -33,6 +33,9 @@ one home. Read this before adding, moving, or deleting any document.
    `scripts/check-doc-ownership.py` fails when a folder stops declaring what it owns.
 5. Re-run `python3 scripts/generate-doc-map.py` (the map is generated, never
    hand-edited), then `scripts/check-doc-links.py` and `scripts/check-dead-files.py`.
+   The generator reads tracked **and** untracked-but-not-ignored files, so a new
+   document makes the check fail until the map is regenerated; do it after any
+   move or new file, never as a separate cleanup commit.
 6. If the move changes what a folder owns, update the ownership table in
    `docs/README.md` **and** the table above in the same commit, or the two
    disagree.

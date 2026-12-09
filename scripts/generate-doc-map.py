@@ -32,11 +32,21 @@ AREA_GROUPS = {
 
 
 def tracked_docs() -> list[str]:
-    out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True)
-    return sorted(p for p in out.stdout.splitlines()
-                  if p.endswith((".md", ".mdx"))
-                  and not any(part in SKIP_DIRS for part in Path(p).parts)
-                  and Path(p).name not in SKIP_FILES)
+    # Untracked-but-not-ignored files count too: the map must be current before a
+    # document is staged, or the map looks fresh locally and fails in CI once the
+    # commit makes the file visible to `git ls-files`.
+    out = subprocess.run(
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    paths = sorted(set(out.stdout.splitlines()))
+    return [p for p in paths
+            if p.endswith((".md", ".mdx"))
+            and not any(part in SKIP_DIRS for part in Path(p).parts)
+            and Path(p).name not in SKIP_FILES]
 
 
 def group(paths: list[str]) -> list[tuple[str, list[str]]]:
