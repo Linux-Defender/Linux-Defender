@@ -6,9 +6,10 @@ fail. A URL whose fetch ends in a transport error or a 429/5xx outage is
 retried across a small number of passes before it is skipped, so one flaky
 minute cannot fail the gate and true offline use still passes. The gate only
 fails when a link is dead or when fewer than half of the URLs could be
-verified after every pass. When the environment has no outbound HTTPS at all,
-the gate reports an explicit deferral and exits clean instead of failing every
-push on an isolated runner; a reachable network still enforces the threshold.
+verified after every pass. When outbound HTTPS egress is unproven — either
+independent probe host fails through both urllib and curl — the gate reports an
+explicit deferral and exits clean instead of failing every push on an isolated
+runner; a proven network still enforces the threshold and a dead link still fails.
 """
 from __future__ import annotations
 
@@ -34,33 +35,50 @@ PASS_PAUSE_SECONDS = 5
 # fail at once, but a wholesale outage must never be reported as "verified".
 MIN_VERIFIED_FRACTION = 0.5
 
-# Two independent probes: a single endpoint can be rate-limited or briefly
-# unreachable while the rest of the network is fine, which would wrongly defer
-# a real link failure. Either probe succeeding means egress exists.
+# Two independent probes, each tried through urllib and then curl: a single
+# endpoint (or a single transport) can be rate-limited or blocked while the
+# rest of the network is fine. Both probes must answer before the fail-closed
+# inventory threshold is enforced; a partial or total egress outage defers
+# explicitly instead of reporting every skipped link as dead.
 PROBE_URLS = ("https://api.github.com/zen", "https://www.clamav.net/")
 PROBE_ATTEMPTS = 2
+EGRESS_DEFERRAL = (
+    "SKIP: outbound HTTPS egress is unproven in this environment; "
+    "upstream URL check deferred"
+)
+
+
+def probe_reachable(probe_url: str) -> bool:
+    """Return True when one probe host answers through urllib or curl."""
+    req = urllib.request.Request(probe_url, headers={
+        "User-Agent": "linux-defender-doc-link-check",
+    })
+    for attempt in range(PROBE_ATTEMPTS):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as response:
+                if 200 <= response.status < 400:
+                    return True
+        except Exception:
+            pass
+        if attempt < PROBE_ATTEMPTS - 1:
+            time.sleep(1)
+    # Some runners allow curl but reject Python's urllib (or vice versa). The
+    # probe must share the per-link fallback, otherwise a urllib-only outage
+    # defers before curl can verify anything.
+    fallback = curl_status(probe_url)
+    return fallback is not None and 200 <= fallback < 400
+
 
 def network_egress_available() -> bool:
-    """Return True when a tiny HTTPS request to GitHub succeeds.
+    """Return True only when every independent HTTPS probe answers.
 
-    Distinguishes "this environment has no outbound HTTPS" (the check must
-    defer, never pretend a silent skip is a verified link) from "the host
-    answered and some link is dead" (which still fails).
+    One reachable host does not prove egress to the rest: a GitHub API probe
+    can succeed while github.com and every other inventory host are down or
+    rate limited. That half-connected window must defer, not fail the gate.
+    With both probes green through at least one transport, the fail-closed
+    half-of-inventory threshold holds.
     """
-    for probe_url in PROBE_URLS:
-        req = urllib.request.Request(probe_url, headers={
-            "User-Agent": "linux-defender-doc-link-check",
-        })
-        for attempt in range(PROBE_ATTEMPTS):
-            try:
-                with urllib.request.urlopen(req, timeout=15) as response:
-                    if 200 <= response.status < 400:
-                        return True
-                    break
-            except Exception:
-                if attempt < PROBE_ATTEMPTS - 1:
-                    time.sleep(1)
-    return False
+    return all(probe_reachable(probe_url) for probe_url in PROBE_URLS)
 
 
 def curl_status(url: str) -> int | None:
@@ -156,11 +174,7 @@ def main() -> int:
         return 1
     urls = sorted(set(URL_RE.findall(DOC.read_text(encoding="utf-8"))))
     if not network_egress_available():
-        print(
-            "SKIP: no outbound HTTPS egress in this environment; "
-            "upstream URL check deferred",
-            file=sys.stderr,
-        )
+        print(EGRESS_DEFERRAL, file=sys.stderr)
         return 0
     skipped, dead = verify(urls)
     for item in skipped:
@@ -175,11 +189,7 @@ def main() -> int:
     required = max(1, math.ceil(len(urls) * MIN_VERIFIED_FRACTION))
     if verified < required:
         if not network_egress_available():
-            print(
-                "SKIP: no outbound HTTPS egress in this environment; "
-                "upstream URL check deferred",
-                file=sys.stderr,
-            )
+            print(EGRESS_DEFERRAL, file=sys.stderr)
             return 0
         print(
             f"FAIL: only {verified}/{len(urls)} upstream URL(s) were verified after {PASSES} passes (need {required})",

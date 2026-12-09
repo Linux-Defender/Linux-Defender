@@ -85,7 +85,7 @@ application runtime dependencies.
 - `scripts/check-sway-integration.py` — Sway wiring (build-time).
 - `scripts/check-translations.sh` — gettext catalog validation gate.
 - `scripts/check-upstream-freshness.py` — imported skill drift.
-- `scripts/check-upstream-urls.py` — upstream inventory URLs; the egress probe tries two independent hosts and at least half of the inventory (rounded up) must verify after the retry passes. A `curl` fallback confirms URLs when urllib hits a transport-only failure, so a network dip cannot masquerade as dead links.
+- `scripts/check-upstream-urls.py` — upstream inventory URLs; the egress probe tries two independent hosts through urllib and curl, and at least half of the inventory (rounded up) must verify after the retry passes. A `curl` fallback confirms URLs when urllib hits a transport-only failure, so a network dip cannot masquerade as dead links; a partial or total egress outage defers loudly, while a proven dead link still fails.
 - `scripts/check-action-pins.py` — every pinned action resolves to the tag named in its trailing comment. Tags move (crazy-max/ghaction-import-gpg retagged `v7` on 2026-12-07, leaving four workflows on an older commit); `--comments-only` is the offline form used by `check-all.sh`, and `--update` rewrites a stale pin. Branch refs (`# v4` on codeql-action, `# stable` on rust-toolchain) move by design and are skipped.
 - `scripts/check-workflows.py` — workflow YAML parses, named, triggerable; the Pages deploy stays on `main` pushes plus the weekly cron and never re-adds a `release` trigger (regression tests in `scripts/tests/test_workflow_triggers.py`).
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
