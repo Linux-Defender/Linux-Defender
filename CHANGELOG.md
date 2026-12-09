@@ -6,9 +6,12 @@
 
 - The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
 - The AppImage build script selects the host architecture, rejects unsupported ones, and accepts a pinned `APPIMAGE_RUNTIME`; release downloads merge both per-architecture artifacts.
+- The Snap build ships x86_64 and aarch64 bundles as release assets from the next tag. It retries once after an Ubuntu mirror fault and resets snapcraft's provider between attempts, because a failed apt install left the base marked "not setup" and the second attempt died in seconds instead of reinstalling.
 
 ### Guards
 
+- Dependabot is pull-requests-only: updates are grouped per ecosystem (majors included), capped by `open-pull-requests-limit`, never rebased, and every branch waits for maintainer approval before a workflow runs. Nothing auto-merges, and merging triggers the full matrix exactly once.
+- Main Health sweeps every other workflow every two hours instead of reacting to each completion, so one push no longer fans out into dozens of duplicate runs, and every API call and issue write retries before the job can go red on a transient error.
 - The upstream URL egress probe now requires both independent hosts through urllib or curl before enforcing the half-inventory threshold. A partial or total egress outage defers explicitly; a proven dead link still fails.
 
 ## [0.7.6] - 2026-12-06
