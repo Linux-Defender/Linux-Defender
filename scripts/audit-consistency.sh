@@ -58,12 +58,17 @@ if [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${SKIP_GIT_SYNC:-}" ] || [ -n "${SKIP_S
     echo "skipping self-CI check (CI or pre-push; workflows cannot have run yet)"
 elif command -v gh >/dev/null 2>&1; then
     set +e
-    CI_JSON=$(gh run list --commit "$LOCAL" --limit 20 --json conclusion,status,name 2>&1)
+    CI_JSON=$(gh run list --commit "$LOCAL" --limit 60 --json conclusion,status,name,event 2>&1)
     CI_RC=$?
     set -e
     [ "$CI_RC" -eq 0 ] || fail "could not query GitHub Actions status: $CI_JSON"
     # Tab-delimited so workflow names containing spaces stay in one field.
-    CI_STATUS=$(printf '%s' "$CI_JSON" | python3 -c 'import json,sys; runs=json.load(sys.stdin); bad=[r for r in runs if r.get("status")!="completed" or r.get("conclusion")!="success"]; print(f"{len(runs)}\t{len(bad)}\t" + ", ".join(r.get("name","?") for r in bad))')
+    # A workflow_run run is queued by another run's completion, and a newer one
+    # replaces a pending one even with cancel-in-progress: false, so those
+    # cancellations say nothing about the commit. The limit is 60 because one
+    # watchdog on every completion can otherwise fill the whole window and push
+    # the push-triggered runs out of it.
+    CI_STATUS=$(printf '%s' "$CI_JSON" | python3 -c 'import json,sys; runs=json.load(sys.stdin); bad=[r for r in runs if not (r.get("event")=="workflow_run" and r.get("conclusion")=="cancelled") and (r.get("status")!="completed" or r.get("conclusion")!="success")]; print(f"{len(runs)}\t{len(bad)}\t" + ", ".join(r.get("name","?") for r in bad))')
     IFS=$'\t' read -r CI_TOTAL CI_BAD CI_NAMES <<< "$CI_STATUS"
     [ "$CI_TOTAL" -gt 0 ] || fail "no CI runs found for HEAD"
     [ "$CI_BAD" -eq 0 ] || fail "$CI_BAD workflow(s) failed/pending on HEAD: $CI_NAMES"

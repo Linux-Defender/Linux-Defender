@@ -26,11 +26,15 @@ verification, and every workflow is listed in the README badges index.
 
 One event workflow is a watchdog rather than a check of its own: `main-health.yml`
 listens for completed runs of every other workflow (`workflow_run`), opens a single
-"Failed runs on main" issue listing the red runs, refreshes it on each new failure,
-and closes it once `main` is green again. It is the redundant layer that makes a
-failed push visible without reading the Actions tab, and it is why a transient
-failure (the 2026-12-03 Ubuntu mirror 404 in the Snap build, the drifted `clamui`
-pin in Upstream Freshness) can no longer sit red unnoticed.
+"Failed runs on main" issue, refreshes it after each run, and closes it once the
+table is empty. A row means the workflow's most recent run on `main` failed;
+re-running it green drops the row, so the issue always mirrors the current state
+rather than the repo's history. It is the redundant layer that makes a failed push
+visible without reading the Actions tab, and it is why a transient failure (the
+2026-12-03 Ubuntu mirror 404 in the Snap build, the drifted `clamui` pin in
+Upstream Freshness) can no longer sit red unnoticed. Release is excluded: it runs
+for `v*` tags and manual dispatches only, and a main-branch run from before the
+current release flow is not a signal about `main`.
 
 ## Not automatable: third-party indexes
 
