@@ -39,7 +39,7 @@ Direct Rust dependencies - declared requirement -> Cargo.lock version
   serde 1 -> 1.0.229
   secret-service 5 -> 5.2.0
   serde_json 1 -> 1.0.157
-  sha2 0.11 -> 0.11.2
+  sha2 0.11 -> 0.11.3
   tempfile 3 -> 3.27.0
   url 2 -> 2.5.9
   uuid 1 -> 1.29.3
