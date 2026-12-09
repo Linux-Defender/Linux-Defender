@@ -160,6 +160,38 @@ def verify_flatpak_sources(failures: list[str]) -> None:
 
     aur_pkgbuild = read(ROOT / "aur/PKGBUILD")
     aur_srcinfo = read(ROOT / "aur/.SRCINFO")
+    # The Flatpak recipe builds desktop/ with Yarn 1 inside the sandbox from
+    # desktop/yarn.lock, which is a Bun export (`bun install --yarn`) fed to
+    # flatpak-node-generator. When that export falls behind package.json the
+    # sandbox fails with 'Couldn't find any versions for "x" that matches',
+    # exactly what pull request #39 hit for vite 8.4.1, so the export is
+    # checked here instead of at package time.
+    package_text = read(ROOT / "desktop/package.json")
+    yarn_text = read(ROOT / "desktop/yarn.lock")
+    declared_ranges: dict[str, str] = {}
+    for section in ("dependencies", "devDependencies"):
+        block = re.search(rf'"{section}"\s*:\s*\{{(.*?)\}}', package_text, re.S)
+        if block:
+            for dep, version in re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', block.group(1)):
+                declared_ranges[dep] = version
+    for dep, version in sorted(declared_ranges.items()):
+        descriptor = re.compile(rf"^\"?{re.escape(dep)}@{re.escape(version)}\"?$")
+        found = False
+        for line in yarn_text.splitlines():
+            if not line.startswith((dep + "@", f'"{dep}@')) or not line.endswith(":"):
+                continue
+            descriptors = [
+                part.strip().strip('"') for part in line[:-1].split(",")
+            ]
+            if any(descriptor.match(item) for item in descriptors):
+                found = True
+                break
+        if not found:
+            failures.append(
+                f"desktop/yarn.lock is stale for {dep}@{version}; run bun install --yarn and "
+                "scripts/generate-flatpak-sources.sh"
+            )
+
     if "linux-defender-privileged-helper=$pkgver:" not in aur_pkgbuild:
         failures.append("aur/PKGBUILD helper optdepends must use $pkgver")
     if "linux-defender-privileged-helper=$pkgver:" not in aur_srcinfo:
