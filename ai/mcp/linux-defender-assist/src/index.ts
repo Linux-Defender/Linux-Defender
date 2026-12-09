@@ -65,7 +65,8 @@ server.registerTool(
   "ld_repo_status",
   {
     title: "Linux Defender repository status",
-    description: "Read-only HEAD, sync, and working-tree state for the Linux Defender checkout.",
+    description:
+      "Read-only HEAD, sync, working-tree state, and cloud status for the Linux Defender checkout: whether every workflow that runs on every push to main is green on the exact tip.",
     inputSchema: z.object({}),
     outputSchema: z.object({}).passthrough(),
     annotations: READ,
@@ -74,12 +75,17 @@ server.registerTool(
     const head = await command("git", ["rev-parse", "HEAD"]);
     const origin = await command("git", ["rev-parse", "origin/main"]);
     const status = await command("git", ["status", "--short"]);
+    // The cloud gate is the only place that can prove the pushed tip is green;
+    // it defers (exit 0, "deferred" in its output) when the API is unreachable.
+    const cloud = await command("python3", ["scripts/check-cloud-actions.py"], 120_000);
     const result = {
       head: head.out.trim(),
       origin: origin.out.trim(),
       synced: head.out.trim() === origin.out.trim(),
       clean: status.out.trim().length === 0,
       changed: status.out.trim().split("\n").filter(Boolean).slice(0, 30),
+      cloudGreen: cloud.code === 0 && cloud.out.includes("Cloud actions OK"),
+      cloud: (cloud.out + cloud.err).trim().split("\n").slice(-6).join("\n"),
     };
     return { content: [{ type: "text" as const, text: text(result) }], structuredContent: result };
   },

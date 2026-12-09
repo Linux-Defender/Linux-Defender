@@ -17,7 +17,7 @@ bun run ai/mcp/linux-defender-assist/src/index.ts
 
 | Tool | What it does | Boundary |
 | --- | --- | --- |
-| `ld_repo_status` | Reports HEAD, sync, and working-tree state. | Read-only |
+| `ld_repo_status` | Reports HEAD, sync, working-tree state, and whether every workflow that runs on every push to `main` is green on the exact tip (`scripts/check-cloud-actions.py`). | Read-only |
 | `ld_translation_candidates` | Lists identical-English strings for a locale from `po/TRANSLATION-REVIEW.md`. | Read-only |
 | `ld_translation_suggest` | Asks a **local** LM Studio model for a translation proposal; never writes catalogs. | Proposal only; human applies |
 | `ld_desktop_capture` | Focuses the desktop app and saves a PNG screenshot. | Writes `/tmp/opencode/*.png` only |
