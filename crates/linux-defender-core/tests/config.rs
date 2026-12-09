@@ -524,3 +524,26 @@ fn invalid_proposal_does_not_switch_selected_config_path() {
         ""
     );
 }
+
+#[test]
+fn launch_at_login_rejects_a_non_boolean_patch() {
+    let fixture = TestContext::new();
+    // A string would otherwise be persisted and silently read back as false,
+    // leaving the checkbox and the autostart entry disagreeing.
+    for value in [json!("yes"), json!(1), json!(null)] {
+        let error = linux_defender_core::settings::dispatch(
+            &fixture.context,
+            "update",
+            json!({"launch_at_login": value}),
+        )
+        .expect_err("non-boolean launch_at_login must be rejected");
+        assert!(
+            error.contains("launch_at_login must be true or false"),
+            "{error}"
+        );
+    }
+    assert_eq!(
+        fixture.context.settings().expect("settings")["launch_at_login"],
+        json!(false)
+    );
+}
