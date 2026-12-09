@@ -7,9 +7,8 @@ import io
 import subprocess
 import sys
 import tempfile
-import unittest
 from pathlib import Path
-from unittest import mock
+from unittest import TestCase, main, mock
 
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER = ROOT / "scripts" / "check-upstream-urls.py"
@@ -20,7 +19,7 @@ checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
 
-class UpstreamUrlFallbackTests(unittest.TestCase):
+class UpstreamUrlFallbackTests(TestCase):
     def check_with(self, curl_code: int | None) -> tuple[str, str]:
         with (
             mock.patch.object(checker.urllib.request, "urlopen", side_effect=OSError("blocked")),
@@ -116,4 +115,4 @@ class UpstreamUrlFallbackTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    main()

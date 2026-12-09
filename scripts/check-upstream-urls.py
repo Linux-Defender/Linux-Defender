@@ -59,6 +59,7 @@ def probe_reachable(probe_url: str) -> bool:
                 if 200 <= response.status < 400:
                     return True
         except Exception:
+            # Transport failures are expected; curl below is the fallback.
             pass
         if attempt < PROBE_ATTEMPTS - 1:
             time.sleep(1)
