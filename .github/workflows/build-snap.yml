@@ -74,11 +74,18 @@ jobs:
         run: |
           set -uo pipefail
           sudo snapcraft clean || true
-          sudo lxc list --format csv -c n 2>/dev/null | while IFS= read -r instance; do
-            if [ -n "$instance" ]; then
-              sudo lxc delete --force "$instance" || true
-            fi
-          done
+          # craft-providers can create the instance in a project of its own, so
+          # a plain "lxc list" sees nothing and the retry meets the same dead
+          # instance. List every project and delete what is found, printing the
+          # names so a future failure shows what was actually removed.
+          instances="$(sudo lxc list --all-projects --format csv -c nP 2>/dev/null || true)"
+          printf '%s\n' "$instances"
+          while IFS=, read -r instance project; do
+            [ -n "${instance:-}" ] || continue
+            project="${project:-default}"
+            echo "removing LXD instance $instance from project $project"
+            sudo lxc --project "$project" delete --force "$instance" || true
+          done <<<"$instances"
 
       - name: Retry the snap build once after a mirror fault
         if: steps.snapcraft.outcome == 'failure'
