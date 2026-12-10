@@ -1,19 +1,5 @@
 ---
-description: Run the canonical Linux Defender deep audit across repo, app, site, all formats and upstream parity.
+description: Run the canonical Linux Defender deep audit across the repository, app, site, every package format, and upstream parity.
 ---
 
-The user said "yk the drill" (the universal activation phrase). Run the single deep-audit entry point and report every failure with file:line and a concrete fix:
-
-```bash
-${CLAUDE_PROJECT_DIR}/scripts/deep-audit.sh
-```
-
-For a static-only pass (safe from a chat turn), use `--quick`. For the exhaustive
-read-only agent fleet brief, use `--fleet` and spawn one agent per domain listed
-there: Rust core, Tauri/IPC, React/a11y, website/gettext, all six package formats,
-workflows/guards, docs, upstream ClamUI/ClamTk/Lenspect, advisories, images,
-CLI/data compatibility, scheduler/privacy, tests, MCP, install guidance, licensing,
-release readiness, cross-layer contracts, and universal-entry parity. Agents must
-never edit, commit, push, create tags, or dispatch Release. Record fixes with
-fail-closed guards in `scripts/check-all.sh` and the proof rows in
-`docs/revival/ledger/REQUESTS.md`.
+The user said "yk the drill". Run `${CLAUDE_PROJECT_DIR}/scripts/deep-audit.sh` and read the report. Fix every failure with a fail-closed guard in `scripts/check-all.sh`, add the proof row to `docs/revival/ledger/REQUESTS.md`, then re-run until zero failures. Use `--quick` for a static-only pass. Never create a tag, dispatch Release, invoke `pkexec`, or submit data externally.

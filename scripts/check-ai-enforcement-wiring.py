@@ -245,6 +245,29 @@ def main() -> int:
         if "capture-app-window.sh" not in plugin_command:
             failures.append("plugin capture command is not wired to the capture script")
         plugin_agent = (PLUGIN_ROOT / "agents/enforcement-reviewer.md").read_text(errors="replace") if (PLUGIN_ROOT / "agents/enforcement-reviewer.md").exists() else ""
+        # Claude Code serves a plugin its own components, so these stay real files.
+        # Pin them to the canonical files: an edited command that reaches only one
+        # assistant is the drift this repository keeps rediscovering.
+        def body(text: str) -> str:
+            """Drop an optional YAML frontmatter block (plugin commands need one)."""
+            if text.startswith("---\n"):
+                _, _, rest = text.partition("\n---\n")
+                return rest.strip()
+            return text.strip()
+
+        for rel in ("commands/deep-audit.md", "commands/capture-app.md"):
+            canonical = read(f"ai/{rel}")
+            copy = (PLUGIN_ROOT / rel).read_text(errors="replace") if (PLUGIN_ROOT / rel).exists() else ""
+            if canonical and body(copy) != body(canonical):
+                failures.append(f"plugin {rel} differs from ai/{rel}; edit one file, not two")
+        pointer = "ai/skills/linux-defender-enforcement/SKILL.md"
+        canonical_skill = read(pointer)
+        plugin_skill_text = (PLUGIN_ROOT / "skills/linux-defender-enforcement/SKILL.md").read_text(errors="replace") if (PLUGIN_ROOT / "skills/linux-defender-enforcement/SKILL.md").exists() else ""
+        for text, name in ((canonical_skill, pointer), (plugin_skill_text, "plugin enforcement skill")):
+            if text.count("ai/AI-ENFORCEMENT.md") == 0:
+                failures.append(f"{name} does not point at the canonical rules")
+        if "## Activation phrase" not in canonical_skill or "## Activation phrase" not in plugin_skill_text:
+            failures.append("the activation phrase must stay documented in both enforcement pointers")
         if RULES_REL not in plugin_agent:
             failures.append("plugin reviewer agent does not point to the canonical rules")
 

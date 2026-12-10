@@ -1,24 +1,25 @@
 ---
 name: linux-defender-enforcement
-description: Read and follow the canonical Linux Defender AI rules before saying "done", for multi-layer changes, audits, parity/dead/stale checks, visual bugs, or when starting work in this repository. The rules live in AI-ENFORCEMENT.md at the project root; this skill is a pointer, not a copy.
+description: Claude Code plugin entry point for the canonical Linux Defender rules. A pointer, not a copy: it reads the canonical skill in ai/skills, which names ai/AI-ENFORCEMENT.md as the only source of truth.
 ---
 
-# Linux Defender enforcement (plugin skill)
+# Linux Defender enforcement (plugin pointer)
 
-Read `${CLAUDE_PROJECT_DIR}/ai/AI-ENFORCEMENT.md` and follow
-every rule. Do **not** treat this file as the rules source — the canonical file
-is the only source of truth, and the always-on hooks in
-`${CLAUDE_PROJECT_DIR}/.claude/settings.json` already enforce it.
+The rules are **not** here. Read the pointer skill
+[`ai/skills/linux-defender-enforcement/SKILL.md`](../../../../skills/linux-defender-enforcement/SKILL.md),
+which sends you to [`ai/AI-ENFORCEMENT.md`](../../../../AI-ENFORCEMENT.md), the only
+source of truth. `scripts/check-ai-enforcement-wiring.py` keeps the two in sync
+apart from this description and heading, so an edit to one can never silently
+skip the other.
 
 Before saying done:
 
-1. Run `bash scripts/check-all.sh` from the project root and fix every failure.
-2. For full verification run `bash scripts/audit-consistency.sh`.
-3. For multi-layer, parity, or audit work, also load the `linux-defender-parity`
-   skill; for integrations use `linux-defender-integrations`; for gettext use
-   `linux-defender-gettext`.
+1. Read `ai/AI-ENFORCEMENT.md` and follow every rule.
+2. Run `bash scripts/check-all.sh` from the project root and fix every failure;
+   `bash scripts/audit-consistency.sh` adds builds, tests, and CI sync.
 
-`scripts/check-ai-enforcement-wiring.py` verifies that all adapters still read
-the canonical file and that no rules are duplicated.
+## Activation phrase
 
-Activation phrase: **"yk the drill"** runs `./scripts/deep-audit.sh`.
+Say **"yk the drill"** in any assistant to run the canonical exhaustive review
+(`./scripts/deep-audit.sh`, `/deep-audit`, or the read-only MCP `ld_deep_audit`).
+Never create a tag, dispatch Release, invoke `pkexec`, or submit data externally.
