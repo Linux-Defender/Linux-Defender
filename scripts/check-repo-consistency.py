@@ -139,6 +139,46 @@ def main() -> int:
     if claimed_scheduled and int(claimed_scheduled) != scheduled:
         failures.append(f"AGENTS.md claims {claimed_scheduled} scheduled workflows; found {scheduled}")
 
+    # A workflow must not reason about a trigger it no longer declares. This is
+    # how `dependabot-refresh.yml` kept a dead `EVENT_NAME == pull_request_target`
+    # branch and an always-empty `github.event.pull_request.head.sha` after its
+    # trigger was removed: a condition that can never be true, which reads as a
+    # live guard to anyone auditing it.
+    event_payloads = {
+        "pull_request": "pull_request",
+        "pull_request_target": "pull_request_target",
+        "issue": "issues",
+        "issues": "issues",
+        "release": "release",
+        "schedule": "schedule",
+        "workflow_run": "workflow_run",
+        "discussion": "discussion",
+        "comment": "issue_comment",
+    }
+    for path in workflow_files:
+        text = path.read_text(encoding="utf-8", errors="replace")
+        declared = set(re.findall(r"^ {2}([A-Za-z_]+):", text, re.M))
+        for literal in set(re.findall(
+                r"""(?:github\.event_name|EVENT_NAME|GITHUB_EVENT_NAME)[\s"']*(?:==|!=)[\s"']*([a-z_]+)""",
+                text)):
+            if literal not in declared:
+                failures.append(
+                    f"{path.name}: compares the event name to '{literal}', which it does not declare"
+                )
+        # `${{ github.event.pull_request.number || inputs.pr_number }}` is a
+        # deliberate fallback for a dispatch-only workflow, so a payload read
+        # inside an expression that has a `||` alternative is fine.
+        for expression in re.findall(r"\$\{\{([^}]*)\}\}", text):
+            if "||" in expression:
+                continue
+            for payload in set(re.findall(r"github\.event\.([a-z_]+)\.", expression)):
+                expected = event_payloads.get(payload)
+                if expected and expected not in declared:
+                    failures.append(
+                        f"{path.name}: reads github.event.{payload}.* but does not declare '{expected}'"
+                    )
+
+
     texts = tracked_texts()
     corpus = "\n".join(texts.values())
 

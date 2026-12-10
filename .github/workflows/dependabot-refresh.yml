@@ -17,12 +17,11 @@ on:
 permissions: {}
 
 concurrency:
-  group: dependabot-refresh-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: dependabot-refresh-${{ inputs.pr_number }}
   cancel-in-progress: false
 
 jobs:
   generate:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -42,7 +41,6 @@ jobs:
           REPO: ${{ github.repository }}
           EVENT_NAME: ${{ github.event_name }}
           EVENT_REF: ${{ github.ref }}
-          EVENT_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
         run: |
           set -euo pipefail
@@ -60,9 +58,6 @@ jobs:
           head="$(jq -r .head.sha <<<"$pr")"
           base="$(jq -r .base.sha <<<"$pr")"
           branch="$(jq -r .head.ref <<<"$pr")"
-          if [[ "$EVENT_NAME" == pull_request_target && "$head" != "$EVENT_HEAD" ]]; then
-            echo 'Stale pull request event; a newer head already exists.' >&2; exit 1
-          fi
           files="$(gh api --paginate --slurp "repos/$REPO/pulls/$PR_NUMBER/files?per_page=100")"
           changed_count="$(jq -r .changed_files <<<"$pr")"
           [[ "$changed_count" =~ ^[1-9][0-9]*$ ]] && \

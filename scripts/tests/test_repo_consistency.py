@@ -17,6 +17,18 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True,
         )
 
+    def workflow_without_pull_request(self) -> Path:
+        """A workflow that declares neither pull_request trigger.
+
+        Mutating a workflow that *does* declare `pull_request` would be
+        legitimate, so the negative tests need one that does not.
+        """
+        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if "pull_request" not in text.split("jobs:")[0] and "    steps:" in text:
+                return path
+        self.skipTest("no workflow without a pull_request trigger")
+
     def test_workflow_counts_match_the_tree(self) -> None:
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -55,6 +67,53 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
             self.assertIn(f"AGENTS.md claims {wrong} scheduled workflows", result.stderr)
         finally:
             target.write_text(original, encoding="utf-8")
+
+    def test_declared_triggers_are_the_only_ones_referenced(self) -> None:
+        """A workflow must not reason about a trigger it no longer declares.
+
+        `dependabot-refresh.yml` kept a dead `pull_request_target` branch and an
+        always-empty `github.event.pull_request.head.sha` for months after its
+        trigger was removed; both read as live guards.
+        """
+        target = self.workflow_without_pull_request()
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace(
+                    "    steps:",
+                    "    env:\n      HEAD: ${{ github.event.pull_request.head.sha }}\n    steps:",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("github.event.pull_request", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_dead_event_name_comparison_fails_closed(self) -> None:
+        target = self.workflow_without_pull_request()
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace(
+                    "    steps:",
+                    "    if: github.event_name == 'pull_request_target'\n    steps:",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("pull_request_target", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_payload_read_with_a_fallback_is_allowed(self) -> None:
+        """`|| inputs.x` is the documented dispatch fallback, not dead code."""
+        result = self.run_checker()
+        self.assertEqual(result.returncode, 0, result.stderr)
 
 if __name__ == "__main__":
     unittest.main()
