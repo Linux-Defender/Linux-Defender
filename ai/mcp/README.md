@@ -13,6 +13,18 @@ server at project scope. Any MCP client can run:
 bun run ai/mcp/linux-defender-assist/src/index.ts
 ```
 
+## Client timeouts
+
+`ld_repo_status` waits for the network-bound cloud gate (about 25 s), and
+`ld_deep_audit` runs the whole static audit (minutes). Several MCP clients
+default to a 30-second request timeout and will report `-32001: Request
+timed out` for those two even though the tool is working; raise the client's
+timeout (for example `requestTimeout` in a Claude Code MCP entry, or the
+SDK's `callTool` timeout) instead of treating the error as a failure.
+
+Tools never hang indefinitely: every subprocess carries its own timeout, so a
+client that waits returns a real answer.
+
 ## Tools
 
 | Tool | What it does | Boundary |
