@@ -1,7 +1,7 @@
 use rusqlite::{params, Connection};
 
 use std::{
-    os::unix::fs::PermissionsExt,
+    os::unix::{fs::PermissionsExt, process::ExitStatusExt},
     path::PathBuf,
     process::{Command, Output, Stdio},
     thread,
@@ -201,7 +201,14 @@ fn scan_consumes_profile_value_then_reaches_following_target() {
         .args(["scan", "--profile", "ignored-profile", target.as_str()])
         .output()
         .expect("run scan with profile and missing target");
-    assert_eq!(output.status.code(), Some(2));
+    assert_eq!(
+        output.status.code(),
+        Some(2),
+        "scan exited abnormally: status={:?}, signal={:?}, stderr={}",
+        output.status,
+        output.status.signal(),
+        stderr(&output)
+    );
     assert!(
         stderr(&output).contains(&format!("Path not found: {}", target)),
         "following target was not parsed: {}",
