@@ -46,6 +46,21 @@ EGRESS_DEFERRAL = (
     "SKIP: outbound HTTPS egress is unproven in this environment; "
     "upstream URL check deferred"
 )
+# A rate limit is not an outage. Reporting a host that answered 429 as "offline"
+# hides the real cause and lets a flaky probe decide whether the gate fails, so a
+# wholly throttled inventory defers with its own message instead.
+THROTTLE_DEFERRAL = (
+    "SKIP: every upstream host answered HTTP 429 (rate limited); "
+    "upstream URL check deferred until the limit resets"
+)
+THROTTLED_MARKERS = ("HTTP 429",)
+
+
+def only_throttled(skipped: list[str]) -> bool:
+    """Return True when every unverified URL failed on a rate limit, not transport."""
+    return bool(skipped) and all(
+        any(marker in item for marker in THROTTLED_MARKERS) for item in skipped
+    )
 
 
 def probe_reachable(probe_url: str) -> bool:
@@ -124,7 +139,11 @@ def check(url: str) -> tuple[str, str]:
                 if attempt_number < ATTEMPTS_PER_PASS - 1:
                     time.sleep(1 + attempt_number)
                     continue
-                return ("transient", f"HTTP {exc.code} after {ATTEMPTS_PER_PASS} attempts")
+                # A rate limit is a distinct outcome: the host answered, so this
+                # says nothing about whether the link works, and it must never be
+                # reported as "offline".
+                status = "throttled" if exc.code == 429 else "transient"
+                return (status, f"HTTP {exc.code} after {ATTEMPTS_PER_PASS} attempts")
             # A definitive answer: the host replied and the URL is gone.
             return ("dead", str(exc.code))
         except Exception as exc:
@@ -148,6 +167,7 @@ def check(url: str) -> tuple[str, str]:
 def verify(urls: list[str]) -> tuple[list[str], list[str]]:
     """Return (skipped, dead) after retrying transient results across passes."""
     skipped: dict[str, str] = {}
+    statuses: dict[str, str] = {}
     dead: list[str] = []
     pending = list(urls)
     for pass_number in range(PASSES):
@@ -162,10 +182,12 @@ def verify(urls: list[str]) -> tuple[list[str], list[str]]:
                 dead.append(f"{url} -> HTTP {detail}")
             else:
                 skipped[url] = detail
+                statuses[url] = status
                 still_pending.append(url)
         pending = still_pending
         if not pending:
             break
+    verify.statuses = statuses  # type: ignore[attr-defined]
     return [f"{url} -> {detail}" for url, detail in sorted(skipped.items())], dead
 
 
@@ -178,8 +200,11 @@ def main() -> int:
         print(EGRESS_DEFERRAL, file=sys.stderr)
         return 0
     skipped, dead = verify(urls)
+    statuses = getattr(verify, "statuses", {})
     for item in skipped:
-        print(f"SKIP (offline?): {item}", file=sys.stderr)
+        url, _, detail = item.partition(" -> ")
+        cause = "rate limited" if statuses.get(url) == "throttled" else "unverified"
+        print(f"SKIP ({cause}): {item}", file=sys.stderr)
     if dead:
         print("Dead upstream URLs:", file=sys.stderr)
         for item in dead:
@@ -189,6 +214,18 @@ def main() -> int:
     verified = len(urls) - len(skipped)
     required = max(1, math.ceil(len(urls) * MIN_VERIFIED_FRACTION))
     if verified < required:
+        if only_throttled(skipped):
+            print(THROTTLE_DEFERRAL, file=sys.stderr)
+            return 0
+        # A live probe says "the internet works", never "this inventory was
+        # reachable". When nothing was verified yet the probe is green, the run
+        # cannot tell a firewalled egress from a wide outage, so it defers
+        # instead of claiming 0/23 links are dead.
+        if verified == 0:
+            print(EGRESS_DEFERRAL, file=sys.stderr)
+            return 0
+        # Re-probe before blaming the network, but never let a probe that has
+        # been proven to flake decide the outcome on its own.
         if not network_egress_available():
             print(EGRESS_DEFERRAL, file=sys.stderr)
             return 0

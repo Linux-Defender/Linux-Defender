@@ -74,6 +74,16 @@ carries the matching `term`, `repoId`, and `categoryId`.
 
 The rendering path is proven, not only the empty state: thread #49 carries one
 comment from the maintainer, and the same lookup the widget performs returns
-`totalCommentCount: 1` with that comment's author, `bodyHTML`, and URL. A signed-in
-reader posting a new comment is the one step no automation can do; it goes through
-the widget's own iframe and needs a browser session.
+`totalCommentCount: 1` with that comment's author, `bodyHTML`, and URL.
+
+## What a signed-in browser is actually needed for
+
+giscus owns the write path: the browser holds only a magic-link session, and the
+client bundle embeds no API key, so a comment is written by giscus' server with
+its own credentials. Posting therefore needs a human sign-in through the widget —
+it cannot be scripted, and should not be: a comment box that a script can post to
+is a comment box anyone can spam.
+
+Reacting is different. It is the same GraphQL mutation the widget fires, and it
+works with a maintainer token (`addReaction` / `removeReaction` on the discussion
+id), which is how the reaction path was checked without a browser.

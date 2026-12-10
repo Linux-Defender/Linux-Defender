@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- The upstream link gate no longer calls a rate limit an outage. Measured on 2026-12-10: 24 back-to-back passes over the 23 inventory URLs made github.com answer HTTP 429 while the egress probe still answered 200, and the gate merged that with transport failures, printed every skip as "SKIP (offline?)", and failed. A 429 now carries its own status and its own deferral message, a run that verified nothing defers instead of claiming every upstream link is dead, and a dead link still fails on its own. The negative tests that asserted the old behaviour now mock the real `transient`/`throttled` statuses instead of an invented "skip" value that only reached the right branch by accident.
+
 ### Documentation
 
 - The README shows what the app looks like: a gallery of the reviewed screenshots, a plain-language list of what it does, and Discussions and blog links in the header and a support section. The site footer links Discussions and the blog. `docs/documentation/BLOG-COMMENTS.md` records how giscus binds a post to a GitHub Discussion, including the seeding mutation and the lookup that proves a binding.

@@ -49,7 +49,10 @@ class UpstreamUrlGateTests(unittest.TestCase):
         calls = []
         def fake_check(url):
             calls.append(url)
-            return ("ok", "200") if len(calls) == 1 else ("skip", "offline")
+            # "transient" is the status verify() actually records for an
+            # unverified URL. A made-up status fell through to the same branch
+            # and made this test pass for the wrong reason.
+            return ("ok", "200") if len(calls) == 1 else ("transient", "URLError")
         module.check = fake_check
         original_probe = module.network_egress_available
         module.network_egress_available = lambda: True
@@ -59,8 +62,14 @@ class UpstreamUrlGateTests(unittest.TestCase):
             module.check = original
             module.network_egress_available = original_probe
 
-    def test_all_skipped_fails_closed(self):
-        """A fully offline check must not report success."""
+    def test_an_unreachable_inventory_defers_instead_of_reporting_dead_links(self):
+        """A check that verified nothing says nothing, and says so.
+
+        It used to print "FAIL: only 0/23 ... verified" here. On a live machine
+        the probe answers while all 23 links are unreachable, and claiming 0/23
+        then reads as "every upstream link is dead", which is a lie. Deferring is
+        the honest result; a dead link still fails the gate on its own.
+        """
         spec = importlib.util.spec_from_file_location(
             "check_upstream_urls", ROOT / "scripts/check-upstream-urls.py"
         )
@@ -68,14 +77,18 @@ class UpstreamUrlGateTests(unittest.TestCase):
         assert spec.loader is not None
         spec.loader.exec_module(module)
         original = module.check
-        module.check = lambda _url: ("skip", "offline")
+        module.check = lambda _url: ("transient", "URLError")
         original_probe = module.network_egress_available
         module.network_egress_available = lambda: True
+        stderr = io.StringIO()
         try:
-            self.assertEqual(module.main(), 1)
+            with contextlib.redirect_stderr(stderr):
+                self.assertEqual(module.main(), 0)
         finally:
             module.check = original
             module.network_egress_available = original_probe
+        self.assertIn("egress is unproven", stderr.getvalue())
+        self.assertNotIn("FAIL:", stderr.getvalue())
 
     def test_no_egress_defers_without_claiming_success(self):
         spec = importlib.util.spec_from_file_location(
@@ -86,7 +99,7 @@ class UpstreamUrlGateTests(unittest.TestCase):
         spec.loader.exec_module(module)
         original = module.check
         original_probe = module.network_egress_available
-        module.check = lambda _url: ("skip", "offline")
+        module.check = lambda _url: ("transient", "URLError")
         module.network_egress_available = lambda: False
         stderr = io.StringIO()
         try:

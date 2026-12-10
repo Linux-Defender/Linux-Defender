@@ -19,6 +19,22 @@ checker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(checker)
 
 
+class _InventoryDocument:
+    """Stand-in for docs/upstream/REPOSITORIES.md."""
+
+    def __init__(self, urls: list[str]) -> None:
+        self._body = "\n".join(urls)
+
+    def exists(self) -> bool:
+        return True
+
+    def read_text(self, encoding: str = "utf-8") -> str:
+        return self._body
+
+    def relative_to(self, other: Path) -> Path:
+        return Path("inventory.md")
+
+
 class UpstreamUrlFallbackTests(TestCase):
     def check_with(self, curl_code: int | None) -> tuple[str, str]:
         with (
@@ -109,9 +125,42 @@ class UpstreamUrlFallbackTests(TestCase):
             self.assertEqual(checker.main(), 1)
         self.assertIn("only 1/3 upstream URL(s) were verified", stderr.getvalue())
 
+    def test_a_rate_limited_inventory_defers_instead_of_failing(self) -> None:
+        # Measured on 2026-12-10: 24 back-to-back passes over the 23 inventory
+        # URLs made github.com answer 429 for the next pass, and the live probe
+        # kept answering 200 at the same moment, so "egress is up" proved nothing
+        # about the inventory. A throttle must defer with its own message, never
+        # be reported as a dead or offline link.
+        urls = [f"https://github.com/example/repo{index}" for index in range(4)]
+        stale = [f"{url} -> HTTP 429 after 3 attempts" for url in urls]
+        with (
+            mock.patch.object(checker, "verify", return_value=(stale, [])),
+            mock.patch.object(checker, "network_egress_available", return_value=True),
+            mock.patch.object(checker, "URL_RE", __import__("re").compile(r"^")),
+            mock.patch.object(checker, "DOC", _InventoryDocument(urls)),
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            self.assertEqual(checker.main(), 0)
+        self.assertIn("rate limited", stderr.getvalue())
+        self.assertIn("deferred", stderr.getvalue())
+
+    def test_transport_outage_and_a_throttle_are_told_apart(self) -> None:
+        self.assertTrue(checker.only_throttled(["https://a -> HTTP 429 after 3 attempts"]))
+        self.assertFalse(checker.only_throttled(["https://a -> URLError"]))
+        self.assertFalse(checker.only_throttled(["https://a -> URLError",
+                                                "https://b -> HTTP 429 after 3 attempts"]))
+        self.assertFalse(checker.only_throttled([]))
+
     def test_real_inventory_gate(self) -> None:
+        """The real inventory must resolve, budget permitting.
+
+        This is the only test here that touches the network, and each run costs
+        one pass over 23 URLs. That is why it is a single pass: repeating it is
+        exactly what earns the 429 that used to be reported as an outage.
+        """
         result = subprocess.run([sys.executable, str(CHECKER)], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn("FAIL:", result.stderr)
 
 
 if __name__ == "__main__":
