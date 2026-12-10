@@ -26,6 +26,7 @@
   "name": "linux-defender-website",
   "overrides": {
     "@pagefind/default-ui": "1.4.0",
+    "css-what": "8.1.0",
     "chrome-launcher": "1.2.3",
     "katex": "0.19.1",
     "pagefind": "1.4.0",
