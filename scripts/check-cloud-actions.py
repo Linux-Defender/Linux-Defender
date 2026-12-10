@@ -107,14 +107,22 @@ def triggers(path: Path) -> dict:
 def runs_on_main_push(path: Path) -> bool:
     """True when a push to main can start this workflow at all.
 
-    A push filtered to tags (for example `tags: ["v*"]`) never runs on main, so
-    requiring a main run for it would ask for a run that cannot exist.
+    GitHub runs the workflow when *any* filter matches, so `branches: [main]`
+    plus `tags: ["v*"]` does run on main. Only a push filtered to tags alone
+    (no `branches`) cannot run on main, and asking for that run would be
+    asking for something that cannot exist.
     """
     push = triggers(path).get("push")
-    if push is None or push.get("tags"):
+    if push is None:
         return False
+    ignored = push.get("branches-ignore") or []
     branches = push.get("branches")
-    return branches is None or "main" in branches
+    if branches is not None:
+        return "main" in branches and "main" not in ignored
+    if ignored:
+        return "main" not in ignored
+    # No branch filter at all: a tags-only filter excludes branch pushes.
+    return not push.get("tags")
 
 
 def filtered_by(path: Path) -> bool:

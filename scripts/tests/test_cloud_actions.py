@@ -48,6 +48,21 @@ class CloudActionsTriggerTest(unittest.TestCase):
         path = self.workflow('  push:\n    tags:\n      - "v*"\n  workflow_dispatch:\n    inputs:\n      tag:\n        description: "t"\n')
         self.assertFalse(guard.runs_on_main_push(path))
 
+    def test_branches_and_tags_together_still_run_on_main(self) -> None:
+        # GitHub runs the workflow when any filter matches. A workflow that
+        # lists main and v* tags (Build Snap, Build AppImage) does run on main,
+        # so skipping it would hide a failing package build.
+        path = self.workflow('  push:\n    branches: [main]\n    tags: ["v*"]\n')
+        self.assertTrue(guard.runs_on_main_push(path))
+
+    def test_branch_ignore_list_excluding_main_never_runs_on_main(self) -> None:
+        path = self.workflow("  push:\n    branches-ignore: [main]\n")
+        self.assertFalse(guard.runs_on_main_push(path))
+
+    def test_branch_ignore_list_that_keeps_main_does_run_on_main(self) -> None:
+        path = self.workflow("  push:\n    branches-ignore: [release/**]\n")
+        self.assertTrue(guard.runs_on_main_push(path))
+
     def test_push_limited_to_another_branch_never_runs_on_main(self) -> None:
         path = self.workflow("  push:\n    branches: [release/**]\n")
         self.assertFalse(guard.runs_on_main_push(path))
