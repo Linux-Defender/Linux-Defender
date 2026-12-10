@@ -518,12 +518,63 @@ fn systemd_status() -> AppResult<Value> {
     Ok(json!({"backend":"systemd", "available":true, "active":true, "next_run":next}))
 }
 
-fn cron_status() -> AppResult<Value> {
+/// Reads the invoking user's crontab, distinguishing "there is no crontab yet"
+/// from "the crontab could not be read".
+///
+/// The distinction is the whole safety property here: treating an unreadable
+/// crontab as empty would replace every unrelated user entry with ours. Only
+/// the two well-known empty-crontab messages count as "none": the Vixie text
+/// `no crontab for <user>` and BusyBox's `crontab: can't open '<user>': No such
+/// file or directory`, which it prints after changing into the spool directory.
+fn read_crontab() -> AppResult<Option<String>> {
     let output = run_host("crontab", &["-l"])?;
-    let lines = String::from_utf8_lossy(&output.stdout);
-    let collected: Vec<&str> = lines.lines().collect();
-    let active = output.status.success()
-        && collected.iter().any(|line| is_our_cron_marker(line))
+    if output.status.success() {
+        return String::from_utf8(output.stdout)
+            .map(Some)
+            .map_err(|_| "Crontab contains invalid UTF-8".to_string());
+    }
+    if output.status.code() == Some(1) && output.stdout.is_empty() {
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        let message = stderr.trim_end();
+        if message
+            .strip_prefix("no crontab for ")
+            .is_some_and(|user| !user.is_empty() && !user.chars().any(char::is_whitespace))
+            || missing_busybox_crontab(message)
+        {
+            return Ok(None);
+        }
+    }
+    Err(format!(
+        "Failed to read crontab: {}",
+        output_message(&output)
+    ))
+}
+
+/// Extracts the user name from BusyBox's missing-crontab message, refusing
+/// anything that does not look like a bare account name.
+fn busybox_user(message: &str) -> Option<&str> {
+    message
+        .strip_prefix("crontab: can't open '")
+        .and_then(|rest| rest.strip_suffix("': No such file or directory"))
+        .filter(|user| !user.is_empty() && !user.contains('/') && !user.contains('\n'))
+}
+
+fn missing_busybox_crontab(message: &str) -> bool {
+    let Some(user) = busybox_user(message) else {
+        return false;
+    };
+    // Only trust the message for the invoking account, so a spool path from
+    // another user can never be mistaken for "no crontab".
+    run_host("id", &["-run"]).is_ok_and(|output| {
+        output.status.success() && output.stdout.strip_suffix(b"\n") == Some(user.as_bytes())
+    })
+}
+
+fn cron_status() -> AppResult<Value> {
+    let collected: Vec<String> = read_crontab()?
+        .map(|existing| existing.lines().map(str::to_owned).collect())
+        .unwrap_or_default();
+    let active = collected.iter().any(|line| is_our_cron_marker(line))
         && collected.iter().any(|line| is_scheduled_scan_command(line));
     Ok(json!({"backend":"cron", "available":true, "active":active, "next_run":Value::Null}))
 }
@@ -532,22 +583,10 @@ fn enable_cron(schedule: &ScheduleConfig) -> AppResult<()> {
     let command = launcher_command()
         .ok_or_else(|| "Could not find linux-defender-scheduled-scan command".to_string())?;
     validate_launcher_command(&command)?;
-    let output = run_host("crontab", &["-l"])?;
-    let existing = if output.status.success() {
-        String::from_utf8_lossy(&output.stdout).into_owned()
-    } else {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        if stderr.contains("no crontab for")
-            || (output.stdout.is_empty() && stderr.trim().is_empty())
-        {
-            String::new()
-        } else {
-            return Err(format!("Could not read crontab: {}", stderr.trim()));
-        }
-    };
+    let existing = read_crontab()?.unwrap_or_default();
     let mut lines = remove_our_cron_lines(&existing);
     lines.push(CRON_MARKER.to_owned());
-    lines.push(format!(
+    let entry = format!(
         "{} {}",
         cron_expression(
             schedule.frequency,
@@ -556,8 +595,9 @@ fn enable_cron(schedule: &ScheduleConfig) -> AppResult<()> {
             schedule.day_of_month
         ),
         cron_command(&command, schedule)
-    ));
-    install_crontab(&format!("{}\n", lines.join("\n")))
+    );
+    lines.push(entry.clone());
+    install_crontab(&format!("{}\n", lines.join("\n")), Some(&entry))
 }
 
 fn disable_cron_if_available() -> AppResult<()> {
@@ -568,24 +608,15 @@ fn disable_cron_if_available() -> AppResult<()> {
 }
 
 fn disable_cron() -> AppResult<()> {
-    let output = run_host("crontab", &["-l"])?;
-    let existing = if output.status.success() {
-        String::from_utf8_lossy(&output.stdout).into_owned()
-    } else {
-        let stderr = String::from_utf8_lossy(&output.stderr);
-        if stderr.contains("no crontab for")
-            || (output.stdout.is_empty() && stderr.trim().is_empty())
-        {
-            return Ok(());
-        }
-        return Err(format!("Could not read crontab: {}", stderr.trim()));
+    let Some(existing) = read_crontab()? else {
+        return Ok(());
     };
     let lines = remove_our_cron_lines(&existing);
     // Never invoke `crontab -r`: an unrelated/user-owned crontab must not be deleted.
-    install_crontab(&format!("{}\n", lines.join("\n")))
+    install_crontab(&format!("{}\n", lines.join("\n")), None)
 }
 
-fn install_crontab(content: &str) -> AppResult<()> {
+fn install_crontab(content: &str, expected_entry: Option<&str>) -> AppResult<()> {
     let owned: Vec<String> = vec!["-".to_owned()];
     let output = host_command("crontab", &owned)
         .stdin(Stdio::piped())
@@ -604,13 +635,30 @@ fn install_crontab(content: &str) -> AppResult<()> {
     let output = child
         .wait_with_output()
         .map_err(|error| format!("Could not update crontab: {error}"))?;
-    if output.status.success() {
-        Ok(())
-    } else {
-        Err(format!(
+    if !output.status.success() {
+        return Err(format!(
             "Failed to update crontab: {}",
             output_message(&output)
-        ))
+        ));
+    }
+
+    // Some crontab implementations report a write error but still exit
+    // successfully, so the only trustworthy answer is reading the result back.
+    let installed = read_crontab()?.unwrap_or_default();
+    let mut lines = installed.lines();
+    let marker = lines.find(|line| line.trim() == CRON_MARKER);
+    let matches = match expected_entry {
+        Some(entry) => marker.is_some() && lines.next() == Some(entry),
+        None => marker.is_none(),
+    };
+    if matches {
+        return Ok(());
+    }
+    let diagnostic = output_message(&output);
+    if diagnostic.is_empty() {
+        Err("Failed to verify the scheduled entry after updating crontab".to_string())
+    } else {
+        Err(format!("Failed to update crontab: {diagnostic}"))
     }
 }
 

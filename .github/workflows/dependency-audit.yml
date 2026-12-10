@@ -45,8 +45,13 @@ jobs:
       - name: Install cargo-audit
         run: cargo install cargo-audit --version 0.22.0 --locked
 
+      # Every Rust lockfile in the tree is audited, not just the root one: the
+      # fuzz workspace has its own dependency graph and would otherwise drift
+      # silently past an advisory.
       - name: Audit locked Rust dependencies
-        run: cargo audit
+        run: |
+          cargo audit
+          cargo audit --file fuzz/Cargo.lock
 
       # cargo-deny enforces the same reviewed advisory exceptions as
       # osv-scanner.toml and adds license, source and duplicate-version policy.

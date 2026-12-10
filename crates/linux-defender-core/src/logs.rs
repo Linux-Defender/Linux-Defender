@@ -9,7 +9,10 @@ use std::{
     collections::BTreeMap,
     fs,
     io::{Cursor, Read, Write},
-    os::unix::fs::{MetadataExt, OpenOptionsExt},
+    os::{
+        fd::AsRawFd,
+        unix::fs::{MetadataExt, OpenOptionsExt},
+    },
     path::{Component, Path, PathBuf},
     sync::LazyLock,
     time::UNIX_EPOCH,
@@ -25,6 +28,9 @@ const DEBUG_FILE: &str = "linux-defender.log";
 const MAX_HISTORY: usize = 10_000;
 const DEBUG_MAX_BYTES: u64 = 5 * 1024 * 1024;
 const DEBUG_BACKUPS: u64 = 3;
+const DEBUG_EXPORT_MAX_BYTES: u64 = 32 * 1024 * 1024;
+const DEBUG_EXPORT_MAX_FILES: usize = 1024;
+const DEBUG_EXPORT_SIZE_ERROR: &str = "debug log export exceeds size limit";
 
 const INDEX_VERSION: u64 = 2;
 
@@ -619,25 +625,89 @@ fn debug_clear(ctx: &Context) -> AppResult<Value> {
 }
 
 fn debug_export(ctx: &Context) -> AppResult<Value> {
-    let dir = debug_dir(ctx);
-    let files = debug_files(&dir)?;
-    if files.is_empty() {
+    let directory = debug_dir(ctx);
+    migrate_legacy_debug_files(&directory);
+    // Pin the directory by descriptor before listing it: the listing below is
+    // then relative to that inode, so a same-user process cannot swap the
+    // directory (or a log file) for a symlink between the check and the read.
+    let dir = match fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW)
+        .open(&directory)
+    {
+        Ok(dir) => dir,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return Err("no debug logs available to export".to_owned());
+        }
+        Err(error) => return Err(format!("opening debug log directory: {error}")),
+    };
+    let pinned = PathBuf::from(format!("/proc/self/fd/{}", dir.as_raw_fd()));
+    let mut names = Vec::new();
+    for entry in fs::read_dir(&pinned).map_err(|error| error.to_string())? {
+        let entry = entry.map_err(|error| error.to_string())?;
+        let Some(name) = entry.file_name().to_str().map(str::to_owned) else {
+            continue;
+        };
+        if !safe_debug_name(&name) {
+            continue;
+        }
+        if !entry
+            .file_type()
+            .map_err(|error| error.to_string())?
+            .is_file()
+        {
+            continue;
+        }
+        names.push(name);
+    }
+    names.sort();
+    if names.is_empty() {
         return Err("no debug logs available to export".to_owned());
     }
-    migrate_debug(&dir)?;
     let mut archive = zip::ZipWriter::new(Cursor::new(Vec::new()));
-    for path in files {
+    let mut input_remaining = DEBUG_EXPORT_MAX_BYTES;
+    let mut output_remaining = DEBUG_EXPORT_MAX_BYTES;
+    for (index, name) in names.iter().enumerate() {
+        if index >= DEBUG_EXPORT_MAX_FILES {
+            return Err(DEBUG_EXPORT_SIZE_ERROR.to_owned());
+        }
+        let file = match fs::OpenOptions::new()
+            .read(true)
+            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+            .open(pinned.join(name))
+        {
+            Ok(file) => file,
+            Err(error)
+                if error.kind() == std::io::ErrorKind::NotFound
+                    || error.raw_os_error() == Some(libc::ELOOP) =>
+            {
+                continue;
+            }
+            Err(error) => return Err(format!("opening debug log: {error}")),
+        };
+        let metadata = file.metadata().map_err(|error| error.to_string())?;
+        if !metadata.is_file() || metadata.len() > input_remaining {
+            return Err(DEBUG_EXPORT_SIZE_ERROR.to_owned());
+        }
+        let mut content = String::new();
+        file.take(input_remaining + 1)
+            .read_to_string(&mut content)
+            .map_err(|error| format!("reading debug log: {error}"))?;
+        input_remaining = input_remaining
+            .checked_sub(content.len() as u64)
+            .ok_or(DEBUG_EXPORT_SIZE_ERROR)?;
+        let redacted = private_text(&content);
+        output_remaining = output_remaining
+            .checked_sub(redacted.len() as u64)
+            .ok_or(DEBUG_EXPORT_SIZE_ERROR)?;
         archive
             .start_file(
-                safe_name(&path),
+                name,
                 SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated),
             )
             .map_err(|error| error.to_string())?;
         archive
-            .write_all(
-                private_text(&read_debug_text(&path).map_err(|error| error.to_string())?)
-                    .as_bytes(),
-            )
+            .write_all(redacted.as_bytes())
             .map_err(|error| error.to_string())?;
     }
     let bytes = archive

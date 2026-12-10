@@ -39,7 +39,7 @@ python3 scripts/release-readiness.py --create-tag X.Y.Z
 
 It never pushes. Pushing that tag is the moment you decide to start
 `Release`; review the notes and the resulting draft release first. Upstream
-release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, pinned at `66176e7e`); the
+release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, with `main` pinned at `e912fb49`); the
 weekly `Upstream Freshness` workflow watches pinned heads and skills, and never
 auto-merges upstream content.
 
