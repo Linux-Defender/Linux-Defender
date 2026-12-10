@@ -835,6 +835,23 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
             }
         }
         let proposed_values = values(config)?;
+        // Fail before touching the file: a CR, LF or NUL here would smuggle a
+        // whole extra directive into host configuration.
+        if let Some(key) = proposed_values
+            .iter()
+            .find(|(_, entries)| {
+                entries
+                    .iter()
+                    .any(|entry| entry.contains(['\r', '\n', '\0']))
+            })
+            .map(|(key, _)| key)
+        {
+            return Err(crate::i18n::translate(
+                ctx,
+                "Configuration directive {key} contains CR, LF or NUL characters",
+            )
+            .replace("{key}", key));
+        }
         let loaded = match read_config_bytes(ctx, &path) {
             Ok(bytes) => ConfigDocument::parse(&bytes),
             Err(error) => authorized_document(&path).ok_or(error).map_err(|error| {
@@ -1039,16 +1056,7 @@ fn values(arguments: &Map<String, Value>) -> AppResult<BTreeMap<String, Vec<Stri
             {
                 return Err(format!("Invalid configuration directive: {key}"));
             }
-            // A CR, LF or NUL inside a value would be written straight into
-            // clamd.conf and could smuggle in a whole extra directive.
-            if value
-                .as_array()
-                .is_some_and(|entries| entries.iter().any(invalid_value_character))
-            {
-                return Err(format!(
-                    "Configuration directive {key} contains CR, LF or NUL characters"
-                ));
-            }
+
             let entries = value
                 .as_array()
                 .ok_or_else(|| format!("Configuration directive {key} must be a string array"))?
@@ -1137,12 +1145,6 @@ fn validate_proposed_changes(
         }
     }
     errors
-}
-
-fn invalid_value_character(value: &Value) -> bool {
-    value
-        .as_str()
-        .is_some_and(|text| text.contains(['\r', '\n', '\0']))
 }
 
 fn validate_values(
