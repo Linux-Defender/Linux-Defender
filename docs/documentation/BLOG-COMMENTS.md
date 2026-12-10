@@ -70,5 +70,10 @@ time.
 `DIC_kwDOVqPT684DM2Z8`. The live checks that back this record are the giscus API
 lookup above (HTTP 200 with a discussion object for each published post) and the
 rendered page, where the `giscus-widget` shadow root holds an iframe whose URL
-carries the matching `term`, `repoId`, and `categoryId`. Posting a comment itself
-needs a signed-in browser session and is not automated.
+carries the matching `term`, `repoId`, and `categoryId`.
+
+The rendering path is proven, not only the empty state: thread #49 carries one
+comment from the maintainer, and the same lookup the widget performs returns
+`totalCommentCount: 1` with that comment's author, `bodyHTML`, and URL. A signed-in
+reader posting a new comment is the one step no automation can do; it goes through
+the widget's own iframe and needs a browser session.
