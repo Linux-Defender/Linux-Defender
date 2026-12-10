@@ -14,6 +14,14 @@ const LOCAL = { readOnlyHint: false, destructiveHint: false, idempotentHint: tru
 
 const MAX_TOOL_TEXT = 20_000;
 
+// The active catalogs are authoritative in po/LINGUAS; hard-coding the list
+// silently hid a newly shipped catalog from the review tools.
+const ACTIVE_LOCALES = (await runFile("cat", ["po/LINGUAS"], { cwd: ROOT }))
+  .stdout.split("\n")
+  .map((line) => line.trim())
+  .filter((line) => line.length > 0 && !line.startsWith("#"));
+const localeSchema = z.enum(ACTIVE_LOCALES as [string, ...string[]]);
+
 function sanitizeToolText(value: string): string {
   return value
     .replace(/\x1b\][^\x07]*\x07/g, "")
@@ -97,7 +105,7 @@ server.registerTool(
     title: "Translation review candidates",
     description: "List long English strings still identical in a non-English catalog, from the generated review report.",
     inputSchema: z.object({
-      locale: z.enum(["de", "es", "fr", "hu", "it", "nb", "pt_BR", "vi", "zh_CN"]),
+      locale: localeSchema,
     }),
     outputSchema: z.object({}).passthrough(),
     annotations: READ,
@@ -119,7 +127,7 @@ server.registerTool(
     title: "Suggest a translation (never writes catalogs)",
     description: "Ask a locally running LM Studio model for a translation suggestion. Returns a proposal only; a human must apply it.",
     inputSchema: z.object({
-      locale: z.enum(["de", "es", "fr", "hu", "it", "nb", "pt_BR", "vi", "zh_CN"]),
+      locale: localeSchema,
       msgid: z.string().min(1).max(2000),
     }),
     outputSchema: z.object({}).passthrough(),
@@ -182,7 +190,8 @@ server.registerTool(
   "ld_tray_probe",
   {
     title: "Probe Sway/waybar tray readiness",
-    description: "Read-only check for sway, waybar, grim, and a running Linux Defender process.",
+    description:
+      "Read-only check for sway, waybar, grim, a running Linux Defender process, and whether this session can be verified live with scripts/verify-tray-session.sh.",
     inputSchema: z.object({}),
     outputSchema: z.object({}).passthrough(),
     annotations: READ,
@@ -194,6 +203,10 @@ server.registerTool(
     }
     checks["linux-defender-running"] = (await command("pgrep", ["-x", "linux-defender"])).code === 0;
     checks["sni-implementation"] = (await readRepoFile("desktop/src-tauri/src/tray.rs")).includes("ksni");
+    // Unit tests cover the menu model; only a live session proves registration,
+    // the DBusMenu round trip, and that a click reaches Rust.
+    checks["session-bus"] = (process.env.DBUS_SESSION_BUS_ADDRESS ?? "").length > 0;
+    checks["tray-session-script"] = (await command("test", ["-x", "scripts/verify-tray-session.sh"])).code === 0;
     return {
       content: [{ type: "text" as const, text: text(checks) }],
       structuredContent: checks,

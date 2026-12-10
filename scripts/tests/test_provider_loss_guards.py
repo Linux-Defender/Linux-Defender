@@ -55,6 +55,55 @@ class SubscriptionRouteTests(unittest.TestCase):
             self.assertTrue(any("docs/index.html" in p for p in problems), problems)
 
 
+
+class LocaleEnumerationTests(unittest.TestCase):
+    """A newly shipped catalog must never hide behind "ten" in the docs.
+
+    Swedish shipped with only one long untranslated string, so nothing else
+    noticed that `po/LINGUAS`, the contributor guides, the parity skill and the
+    MCP locale schema all still spelled out the older list.
+    """
+
+    def setUp(self) -> None:
+        self.cross_layer = load("check_cross_layer", ROOT / "scripts/check-cross-layer.py")
+        self.linguas = [
+            line.strip()
+            for line in (ROOT / "po/LINGUAS").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        ]
+
+    def test_the_real_tree_lists_every_shipped_catalog(self) -> None:
+        catalogs = sorted(self.catalogs())
+        for rel in self.cross_layer.LOCALE_ENUMERATIONS:
+            text = " ".join((ROOT / rel).read_text(encoding="utf-8").split())
+            missing = [code for code in catalogs if not self.cross_layer.code_present(code, text)]
+            self.assertEqual(missing, [], f"{rel} is missing {missing}")
+
+    def catalogs(self) -> list[str]:
+        return [p.stem for p in (ROOT / "po").glob("*.po") if p.stem != "en"]
+
+    def test_a_single_backticked_run_counts_as_a_list(self) -> None:
+        present = self.cross_layer.code_present
+        self.assertTrue(present("sv", "catalogs `de es fr hu it nb pt_BR sv vi zh_CN`."))
+        self.assertTrue(present("zh_CN", "choose `de`, `en`, or `zh_CN`."))
+        # Words that merely contain a code must not satisfy the guard.
+        self.assertFalse(present("de", "Linux Defender is a desktop frontend."))
+        self.assertFalse(present("sv", "svenska is a language name, not a code"))
+        self.assertFalse(present("it", "Italian is the display name, not a code"))
+        self.assertFalse(present("de", "desktop/ is where the app lives"))
+
+    def test_the_mcp_schema_derives_from_linguas(self) -> None:
+        source = (ROOT / "ai/mcp/linux-defender-assist/src/index.ts").read_text(encoding="utf-8")
+        self.assertIn('runFile("cat", ["po/LINGUAS"]', source)
+        self.assertNotIn('z.enum(["de", "es"', source)
+        # AGENTS.md requires every new code to carry display name and date format;
+        # both tables must panic or fall back rather than silently miss a catalog.
+        build_rs = (ROOT / "crates/linux-defender-core/build.rs").read_text(encoding="utf-8")
+        i18n_rs = (ROOT / "crates/linux-defender-core/src/i18n.rs").read_text(encoding="utf-8")
+        for code in self.linguas:
+            self.assertIn(f'"{code}" =>', build_rs, f"build.rs has no display name for {code}")
+            self.assertIn(f'"{code}"', i18n_rs, f"i18n.rs has no date format for {code}")
+
 class AptSourceTests(unittest.TestCase):
     def test_installer_never_points_at_a_regional_mirror(self) -> None:
         text = (ROOT / ".github/workflows/install-ubuntu-build-deps.sh").read_text(encoding="utf-8")

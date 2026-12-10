@@ -33,7 +33,7 @@ Apply this only when changing `crates/linux-defender-core/src/cli.rs` root help 
 
 - Every changed source call has extractable literal IDs, correct post-lookup interpolation, and real plural handling where required.
 - Translator notes sit directly above only the literal they explain; protected literals and Unicode punctuation follow the specified treatment.
-- If the template or a catalog changed, `po/linux-defender.pot`, all ten active catalogs, and `po/LINGUAS` retain consistent msgids, contexts, plural forms, and placeholders; no generated `.mo` or build output is added.
+- If the template or a catalog changed, `po/linux-defender.pot`, every active catalog, and `po/LINGUAS` retain consistent msgids, contexts, plural forms, and placeholders; no generated `.mo` or build output is added.
 - The applicable repository scripts above succeed after the change.
 
 ## Source pointers

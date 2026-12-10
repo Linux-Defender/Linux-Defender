@@ -18,11 +18,11 @@ bun run ai/mcp/linux-defender-assist/src/index.ts
 | Tool | What it does | Boundary |
 | --- | --- | --- |
 | `ld_repo_status` | Reports HEAD, sync, working-tree state, and whether every workflow that runs on every push to `main` is green on the exact tip (`scripts/check-cloud-actions.py`). | Read-only |
-| `ld_translation_candidates` | Lists identical-English strings for a locale from `po/TRANSLATION-REVIEW.md`. | Read-only |
+| `ld_translation_candidates` | Lists identical-English strings for a locale from `po/TRANSLATION-REVIEW.md`. The accepted locales are read from `po/LINGUAS`, so a newly shipped catalog is reviewable at once. | Read-only |
 | `ld_translation_suggest` | Asks a **local** LM Studio model for a translation proposal; never writes catalogs. | Proposal only; human applies |
-| `ld_desktop_capture` | Focuses the desktop app and saves a PNG screenshot. | Writes `/tmp/opencode/*.png` only |
+| `ld_desktop_capture` | Saves a PNG of the running app with `scripts/capture-app-window.sh`. Needs a graphical session (`DISPLAY` or `WAYLAND_DISPLAY`); without one it reports that no screenshot tool is available instead of pretending it captured. | Writes one `.png` under `/tmp/opencode/` |
 | `ld_tray_probe` | Checks Sway/waybar/grim and app process readiness. | Read-only |
-| `ld_helper_probe` | Checks helper path, root ownership, executable bit, and policy presence. | Read-only; never invokes `pkexec` |
+| `ld_helper_probe` | Checks helper path, root ownership, executable bit, policy presence, and that the packaged policy declares the shipped action id with an `auth_admin` gate for every session class. | Read-only; never invokes `pkexec` |
 | `ld_online_preflight` | Checks whether a service key exists in the OS keyring without revealing it, and shows what a submission would disclose. | No network submission |
 | `ld_support_parity` | Runs `scripts/check-support-parity.py` and reports cross-layer invariant status. | Read-only |
 | `ld_deep_audit` | Runs `scripts/deep-audit.sh --quick --no-report` and reports all static/parity/image guards plus the agent-fleet brief. | Read-only |
@@ -33,3 +33,20 @@ actions stay with the user or the application, which has the explicit consent
 and Rust-side validation.
 
 Build check: `(cd ai/mcp/linux-defender-assist && bun run build)`.
+
+## Verifying the server itself
+
+`scripts/probe.ts` speaks MCP over stdio to this server with no extra
+dependency: it initializes, lists the tools, calls each one with `{}`, and
+prints a line per tool.
+
+```bash
+(cd ai/mcp/linux-defender-assist && bun run scripts/probe.ts)
+```
+
+`ld_translation_candidates`, `ld_translation_suggest`, and
+`ld_online_preflight` require arguments, so their `{}` call must be rejected
+with a validation error; every other tool must answer, and the probe exits
+non-zero if one does not. It takes about a minute because `ld_repo_status`
+waits for the network-bound cloud gate and `ld_deep_audit` runs the static
+audit.

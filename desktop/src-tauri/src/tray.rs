@@ -255,7 +255,7 @@ impl TrayController {
     }
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum TrayStatus {
     Protected,
     Warning,
@@ -520,7 +520,365 @@ impl Tray for NativeTray {
 
 #[cfg(test)]
 mod tests {
-    use super::sni_icon;
+    use super::{sni_icon, NativeTray, TrayController, TrayEvent, TrayLabels, TrayStatus};
+    use ksni::{menu::MenuItem, Status, Tray as TrayTrait};
+    use serde_json::{json, Value};
+    use std::sync::{atomic::AtomicBool, Arc, Mutex};
+
+    /// A tray with no StatusNotifier watcher attached. The menu model and the
+    /// event-to-status mapping are exactly what a live desktop drives, so they
+    /// are proven here rather than left to a manual click-through.
+    fn events() -> Arc<Mutex<Vec<(String, Value)>>> {
+        Arc::new(Mutex::new(Vec::new()))
+    }
+
+    fn tray(status: TrayStatus, profiles: Vec<Value>) -> NativeTray {
+        let emit: TrayEvent = Arc::new(|_: &str, _: Value| {});
+        NativeTray {
+            emit,
+            available: Arc::new(AtomicBool::new(true)),
+            labels: TrayLabels {
+                show: "Show".into(),
+                quick_scan: "Quick Scan".into(),
+                full_scan: "Full Scan".into(),
+                home_folder: "Home Folder".into(),
+                update_database: "Update Database".into(),
+                scan_profile: "Scan Profile".into(),
+                quit: "Quit".into(),
+                scanning: "Scanning".into(),
+                updating: "Updating".into(),
+            },
+            status,
+            profiles,
+            quick_scan_fallback: "linux-defender".into(),
+            protected_icon: sni_icon(&tauri::image::Image::new(&[0, 0, 0, 0], 1, 1)),
+            busy_frames: Vec::new(),
+            frame: 0,
+        }
+    }
+
+    /// Same tray, but every menu item reports what it emitted instead of firing
+    /// into the real app.
+    fn recording_tray(
+        sink: Arc<Mutex<Vec<(String, Value)>>>,
+        status: TrayStatus,
+        profiles: Vec<Value>,
+    ) -> NativeTray {
+        let mut base = tray(status, profiles);
+        let emit: TrayEvent = Arc::new(move |event: &str, data: Value| {
+            sink.lock().expect("events").push((event.to_owned(), data));
+        });
+        base.emit = emit;
+        base
+    }
+
+    fn controller(status: TrayStatus, profiles: Vec<Value>) -> TrayController {
+        TrayController {
+            available: Arc::new(AtomicBool::new(true)),
+            worker: Mutex::new(None),
+            profiles: Mutex::new(profiles),
+            status: Mutex::new(status),
+        }
+    }
+
+    fn labels(menu: &[MenuItem<NativeTray>]) -> Vec<String> {
+        menu.iter()
+            .map(|item| match item {
+                MenuItem::Standard(item) => item.label.clone(),
+                MenuItem::Separator => "---".to_owned(),
+                MenuItem::SubMenu(item) => format!("{} >", item.label),
+                _ => "?".to_owned(),
+            })
+            .collect()
+    }
+
+    /// Builds the menu, proves the label is in it, then activates that item and
+    /// returns what the tray emitted. The listing is asserted first, so a click
+    /// test cannot pass by activating something the real menu never renders.
+    fn click(
+        tray: &mut NativeTray,
+        sink: &Arc<Mutex<Vec<(String, Value)>>>,
+        label: &str,
+    ) -> (String, Value) {
+        let menu = tray.menu();
+        assert!(
+            labels(&menu).iter().any(|item| item == label),
+            "menu item {label:?} is missing from {:?}",
+            labels(&menu)
+        );
+        drop(menu);
+        let menu = tray.menu();
+        let mut activated = false;
+        for item in &menu {
+            if let MenuItem::Standard(standard) = item {
+                if standard.label == label {
+                    (standard.activate)(tray);
+                    activated = true;
+                    break;
+                }
+            }
+        }
+        assert!(activated, "menu item {label:?} could not be activated");
+        let mut emitted = sink.lock().expect("events");
+        emitted.pop().expect("menu item emitted no event")
+    }
+
+    #[test]
+    fn an_idle_tray_offers_the_documented_actions() {
+        let menu = tray(TrayStatus::Protected, Vec::new()).menu();
+        assert_eq!(
+            labels(&menu),
+            vec![
+                "Show",
+                "Quick Scan",
+                "Full Scan",
+                "Update Database",
+                "---",
+                "Quit"
+            ]
+        );
+    }
+
+    #[test]
+    fn a_busy_tray_leads_with_the_running_operation() {
+        let scanning = tray(TrayStatus::Scanning, Vec::new()).menu();
+        assert_eq!(
+            labels(&scanning),
+            vec![
+                "Scanning",
+                "Show",
+                "Quick Scan",
+                "Full Scan",
+                "Update Database",
+                "---",
+                "Quit"
+            ]
+        );
+        let updating = tray(TrayStatus::Updating, Vec::new()).menu();
+        assert_eq!(labels(&updating)[0], "Updating");
+    }
+
+    #[test]
+    fn clicking_show_asks_the_app_to_toggle_its_window() {
+        let sink = events();
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, Vec::new());
+        assert_eq!(
+            click(&mut tray, &sink, "Show"),
+            ("toggle-window".to_owned(), json!({}))
+        );
+    }
+
+    #[test]
+    fn clicking_quit_asks_the_app_to_exit() {
+        let sink = events();
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, Vec::new());
+        assert_eq!(
+            click(&mut tray, &sink, "Quit"),
+            ("quit".to_owned(), json!({}))
+        );
+    }
+
+    #[test]
+    fn clicking_full_scan_starts_at_the_root() {
+        let sink = events();
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, Vec::new());
+        let (event, data) = click(&mut tray, &sink, "Full Scan");
+        assert_eq!(event, "open-targets");
+        assert_eq!(data, json!({ "paths": ["/"], "start": true }));
+    }
+
+    #[test]
+    fn clicking_update_database_starts_an_update() {
+        let sink = events();
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, Vec::new());
+        assert_eq!(
+            click(&mut tray, &sink, "Update Database"),
+            ("start-update".to_owned(), json!({}))
+        );
+    }
+
+    #[test]
+    fn the_quick_scan_item_uses_the_profile_targets_when_there_is_one() {
+        let sink = events();
+        let profiles = vec![json!({
+            "id": "quick-1",
+            "name": "Quick Scan",
+            "is_default": true,
+            "targets": ["/home/alice/Downloads"]
+        })];
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, profiles);
+        let (event, data) = click(&mut tray, &sink, "Quick Scan");
+        assert_eq!(event, "open-targets");
+        assert_eq!(data["start"], json!(true));
+        assert_eq!(data["virustotal"], json!(false));
+        assert_eq!(data["profile_id"], json!("quick-1"));
+        assert_eq!(data["paths"], json!(["/home/alice/Downloads"]));
+    }
+
+    #[test]
+    fn the_quick_scan_item_falls_back_without_a_usable_profile() {
+        let sink = events();
+        let mut tray = recording_tray(sink.clone(), TrayStatus::Protected, Vec::new());
+        let (_, data) = click(&mut tray, &sink, "Quick Scan");
+        assert_eq!(data["paths"], json!(["linux-defender"]));
+        assert!(!data.as_object().expect("object").contains_key("profile_id"));
+    }
+
+    #[test]
+    fn custom_profiles_appear_in_their_own_submenu() {
+        let profiles = vec![
+            json!({ "id": "q", "name": "Quick Scan" }),
+            json!({ "id": "h", "name": "Home Folder" }),
+            json!({ "id": "x", "name": "Custom Profile" }),
+        ];
+        let menu = tray(TrayStatus::Protected, profiles).menu();
+        let found = menu.iter().find_map(|item| match item {
+            MenuItem::SubMenu(submenu) => Some(submenu),
+            _ => None,
+        });
+        let submenu = found.expect("custom profiles must render a submenu");
+        assert_eq!(submenu.label, "Scan Profile");
+        let items: Vec<String> = submenu
+            .submenu
+            .iter()
+            .filter_map(|item| match item {
+                MenuItem::Standard(standard) => Some(standard.label.clone()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(items, vec!["Quick Scan", "Home Folder", "Custom Profile"]);
+    }
+
+    #[test]
+    fn scanning_is_progress_not_a_warning() {
+        let controller = controller(TrayStatus::Protected, Vec::new());
+        controller.apply_event("scan-progress", &json!({}));
+        assert_eq!(
+            *controller.status.lock().expect("status"),
+            TrayStatus::Scanning
+        );
+        controller.apply_event("update-progress", &json!({}));
+        assert_eq!(
+            *controller.status.lock().expect("status"),
+            TrayStatus::Updating
+        );
+    }
+
+    #[test]
+    fn a_finished_scan_sets_the_matching_verdict() {
+        for (status, expected) in [
+            ("clean", TrayStatus::Protected),
+            ("infected", TrayStatus::Threat),
+            ("cancelled", TrayStatus::Warning),
+            ("error", TrayStatus::Warning),
+        ] {
+            let controller = controller(TrayStatus::Scanning, Vec::new());
+            controller.apply_event("scan-complete", &json!({ "result": { "status": status } }));
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                expected,
+                "scan status {status}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_finished_update_sets_the_matching_verdict() {
+        let cases = [
+            (
+                json!({"result": {"status": "success"}}),
+                TrayStatus::Protected,
+            ),
+            (
+                json!({"result": {"status": "up_to_date"}}),
+                TrayStatus::Protected,
+            ),
+            (json!({"result": {"status": "error"}}), TrayStatus::Warning),
+            (
+                json!({"result": {"status": "cancelled"}}),
+                TrayStatus::Warning,
+            ),
+            // A service signal means the daemon refreshed in the background; the
+            // app cannot certify the result, so it must not show "protected".
+            (
+                json!({"result": {"status": "success", "update_method": "service_signal"}}),
+                TrayStatus::Warning,
+            ),
+            (json!({}), TrayStatus::Warning),
+        ];
+        for (data, expected) in cases {
+            let controller = controller(TrayStatus::Updating, Vec::new());
+            controller.apply_event("update-complete", &data);
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                expected,
+                "{data}"
+            );
+        }
+    }
+
+    #[test]
+    fn unrelated_events_never_touch_the_status() {
+        let controller = controller(TrayStatus::Threat, Vec::new());
+        for event in ["something-else", "scan-start", ""] {
+            controller.apply_event(event, &json!({ "result": { "status": "clean" } }));
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                TrayStatus::Threat
+            );
+        }
+    }
+
+    #[test]
+    fn an_unchanged_status_is_not_rebroadcast() {
+        let controller = controller(TrayStatus::Protected, Vec::new());
+        controller.apply_event("scan-complete", &json!({ "result": { "status": "clean" } }));
+        // Re-applying the same verdict must leave the tray quiet, and a real
+        // transition must still land: neither may need a live watcher.
+        controller.apply_event("scan-complete", &json!({ "result": { "status": "clean" } }));
+        assert_eq!(
+            *controller.status.lock().expect("status"),
+            TrayStatus::Protected
+        );
+        controller.apply_event(
+            "scan-complete",
+            &json!({ "result": { "status": "infected" } }),
+        );
+        assert_eq!(
+            *controller.status.lock().expect("status"),
+            TrayStatus::Threat
+        );
+    }
+
+    #[test]
+    fn status_attention_and_icons_match_the_verdict() {
+        let icon = |status: TrayStatus| tray(status, Vec::new()).icon_name();
+        // Indeterminate states keep the branded spinner instead of a warning,
+        // so a running scan is never mistaken for a problem.
+        assert_eq!(
+            tray(TrayStatus::Scanning, Vec::new()).status(),
+            Status::Active
+        );
+        assert_eq!(
+            tray(TrayStatus::Updating, Vec::new()).status(),
+            Status::Active
+        );
+        assert_eq!(
+            tray(TrayStatus::Protected, Vec::new()).status(),
+            Status::Active
+        );
+        assert_eq!(
+            tray(TrayStatus::Warning, Vec::new()).status(),
+            Status::NeedsAttention
+        );
+        assert_eq!(
+            tray(TrayStatus::Threat, Vec::new()).status(),
+            Status::NeedsAttention
+        );
+        assert_eq!(icon(TrayStatus::Warning), "dialog-warning");
+        assert_eq!(icon(TrayStatus::Threat), "dialog-error");
+        assert_eq!(icon(TrayStatus::Protected), "");
+    }
 
     #[test]
     fn sni_icon_encodes_rgba_as_network_order_argb() {

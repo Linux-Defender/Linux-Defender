@@ -76,6 +76,7 @@ application runtime dependencies.
 - `scripts/check-signature-feeds.py` — URLhaus export health with key redacted.
 - `scripts/check-signatures.py` — host database age + EICAR.
 - `scripts/test-close-dialog.sh` — optional real-X11 test of the close dialog (Cancel, modal X, Minimize to tray, Quit); sends window-targeted events only and skips honestly on Wayland or without a window.
+- `scripts/verify-tray-session.sh` — proves the tray on a live session: builds a throwaway `ksni` item, waits for the real `org.kde.StatusNotifierWatcher`, opens its DBusMenu, clicks the entry and checks the click reached Rust. Skips (exit 77) without a session bus, watcher, `dbus-python` or `cargo`; exits 1 on any failure. Run by hand where a desktop exists.
 - `scripts/check-mcp-tool-parity.py` — verifies the registered MCP tool list matches AGENTS.md, CLAUDE.md and ai/mcp/README.md.
 - `scripts/check-semantic-colors.py` — parses `desktop/src/styles.css` rule blocks and fails when a caution state (`at_risk`, `unprotected`) is painted with `--danger`, `--error-bg` or `--error-line`. The overview hero glowed pink on a healthy machine with an old scan; caution is amber now and red is reserved for findings and failures.
 - `scripts/check-rss-feed.py` — validates the built `blog/rss.xml`: channel `<link>` must carry the site base (starlight-blog built it from `site` alone, so readers resolved against the wrong root), every item link must start with the base, and each item needs `pubDate` and `guid`. Skips when the site is not built.

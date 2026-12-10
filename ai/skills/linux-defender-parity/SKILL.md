@@ -46,8 +46,8 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
 4. **Cross-file consistency.** A new IPC field must appear in the Rust
    `StartupState`, the frontend `StartupState` in `desktop/src/api.ts`, and any
    event payloads. A new user-visible string must be a static `_()` literal in
-   source and present in `po/linux-defender.pot` + all 10 catalogs
-   (`de en es fr hu it nb pt_BR vi zh_CN`). A new IPC operation must exist on
+   source and present in `po/linux-defender.pot` + every shipped catalog
+   (`de en es fr hu it nb pt_BR sv vi zh_CN`). A new IPC operation must exist on
    both sides of the dispatcher; `scripts/check-ipc-operations.py` joins every
    literal `request("domain.action")` under `desktop/src` with the
    `domain -> module::dispatch` table and each module's handled actions, so a

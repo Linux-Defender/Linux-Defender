@@ -5,11 +5,11 @@
       "source": "addyosmani/web-quality-skills",
       "sourceType": "github",
       "skillPath": "skills/accessibility/SKILL.md",
-      "computedHash": "7e9838979bb155deb9c2e4edeed7334bc1d82c3ef0dd074601cface85e064b3e",
+      "computedHash": "90409b526161ce1fff16129f9a074477acdef994613eed3cd3aac0f0c95f99d7",
       "reviewedUpstreamAt": "2026-11-27",
       "upstreamHash": "267fb2a0707d6142f2871f22688203a42ba21291a2aa200fb740936e41362b5d",
       "locallyAdapted": true,
-      "adaptation": "Linux Defender project enforcement section appended; dead upstream companion-skill link removed; upstream guidance otherwise preserved."
+      "adaptation": "Linux Defender project enforcement section appended; dead upstream companion-skill link removed; local UI-string rule no longer states a catalog count, because every shipped catalog must receive a new gettext literal; upstream guidance otherwise preserved."
     },
     "rust-best-practices": {
       "source": "apollographql/skills",

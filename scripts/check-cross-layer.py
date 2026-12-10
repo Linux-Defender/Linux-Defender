@@ -18,6 +18,29 @@ REDACTED = "<redacted-auth-key>"
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACTS = Path(__file__).with_name("cross-layer-contracts.json")
 
+# Files that enumerate the shipped locales for humans or tooling. The MCP server
+# derives its schema from po/LINGUAS instead, so it is not listed.
+LOCALE_ENUMERATIONS = [
+    "AGENTS.md",
+    "docs/translations/README.md",
+    "docs/clamui-fork/README.md",
+    "ai/skills/linux-defender-parity/SKILL.md",
+    "website/src/content/docs/docs/contributing/architecture.md",
+    "website/src/content/docs/docs/contributing/development.md",
+    "website/src/content/docs/docs/reference/configuration.md",
+]
+
+
+def code_present(code: str, text: str) -> bool:
+    """Whether `code` appears as a locale list entry in one line of prose.
+
+    A code counts when it is spelled on its own (`de`, `sv`) or inside a
+    backticked run (`de es fr hu it nb pt_BR sv vi zh_CN`). Words that merely
+    contain a code, such as "Linux Defender", must not satisfy the guard.
+    """
+    pattern = r"(?<![A-Za-z0-9_])" + re.escape(code) + r"(?![A-Za-z0-9_])"
+    return re.search(pattern, text) is not None
+
 
 def read(rel: str) -> str:
     p = ROOT / rel
@@ -119,7 +142,22 @@ def main() -> int:
     if not (ROOT / "po" / f"{source_language}.po").exists():
         failures.append(f"source-language catalog po/{source_language}.po is missing")
 
-    # 4. Declarative cross-layer feature matrix.
+    # 4. Every shipped catalog must be reviewable and selectable, so the locale
+    # lists that docs and tooling spell out can never silently fall behind
+    # po/LINGUAS (Swedish once shipped while seven lists still said "ten").
+    # Prose hard-wraps, so match against one flattened line per file.
+    for rel in LOCALE_ENUMERATIONS:
+        text = " ".join(read(rel).split())
+        if not text:
+            failures.append(f"locale enumeration file {rel} is missing")
+            continue
+        present = sorted(code for code in catalogs if code_present(code, text))
+        if present != catalogs:
+            failures.append(f"{rel} lists locales {present} but po/LINGUAS ships {catalogs}")
+    if "sv" not in read("crates/linux-defender-core/src/i18n.rs"):
+        failures.append("crates/linux-defender-core/src/i18n.rs is missing a shipped locale date format")
+
+    # 5. Declarative cross-layer feature matrix.
     cfg = json.loads(CONTRACTS.read_text(encoding="utf-8"))
     layers = cfg["layers"]
     features = cfg["features"]

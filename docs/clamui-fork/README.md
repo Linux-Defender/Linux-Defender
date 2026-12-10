@@ -48,7 +48,7 @@ covers ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode com
 | Desktop: new modules (`accentColor`, `configAuthorize`, `configDraft`, `savePlan`, `ScanProgressPanel`, …) | ✅ Ported and wired |
 | Desktop: upstream `Dashboard.tsx` / `ScanOverview.tsx` / `scanHistory.ts` | Superseded by Linux Defender's richer `Overview` and removed; see [STATUS.md](STATUS.md) |
 | Packaging/distro: `snapcraft`, icons, `.gitar` policy, `install-nemo-actions.sh`, integrations | ✅ Ported |
-| Translations: POT and all 10 active catalogs (`de en es fr hu it nb pt_BR vi zh_CN`) kept in sync; human review of remaining untranslated entries is open | ✅ Synced, review open |
+| Translations: POT and all 11 active catalogs (`de en es fr hu it nb pt_BR sv vi zh_CN`) kept in sync; human review of remaining untranslated entries is open | ✅ Synced, review open |
 
 ## Rebrand state
 
