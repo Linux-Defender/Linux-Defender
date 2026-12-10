@@ -20,6 +20,7 @@ application runtime dependencies.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.
 - `scripts/tests/test_ai_enforcement_wiring.py` — negative tests proving the adapter generator fails closed on drift and missing adapters.
 - `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
+- `scripts/tests/test_continue_on_error.py` — negative tests proving the `continue-on-error` guard rejects an unjustified step, a moved step, and a recorded step that vanished.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 
@@ -94,6 +95,7 @@ application runtime dependencies.
 - `scripts/check-upstream-urls.py` — upstream inventory URLs; the egress probe tries two independent hosts through urllib and curl, and at least half of the inventory (rounded up) must verify after the retry passes. A `curl` fallback confirms URLs when urllib hits a transport-only failure, so a network dip cannot masquerade as dead links; a partial or total egress outage defers loudly, while a proven dead link still fails.
 - `scripts/check-action-pins.py` — every pinned action resolves to the tag named in its trailing comment. Tags move (crazy-max/ghaction-import-gpg retagged `v7` on 2026-12-07, leaving four workflows on an older commit); `--comments-only` is the offline form used by `check-all.sh`, and `--update` rewrites a stale pin. Branch refs (`# v4` on codeql-action, `# v1` on rust-toolchain) move by design and are skipped; rust-toolchain is pinned to the commit the `v1` tag and `master` share and passes `toolchain: stable` explicitly, because the `stable` branch is force-pushed and an older pin there stops existing.
 - `scripts/check-workflows.py` — workflow YAML parses, named, triggerable; the Pages deploy stays on `main` pushes plus the weekly cron and never re-adds a `release` trigger (regression tests in `scripts/tests/test_workflow_triggers.py`).
+- `scripts/check-continue-on-error.py` — every `continue-on-error` step in a workflow is recorded with the reason it cannot hide a failure, and fails when an unlisted one appears or a recorded one disappears.
 - `scripts/check-yara-boundary.py` — no bundled YARA rules, bounded user rules, accurate docs.
 - `scripts/check-watchers.py` — every scheduled workflow is indexed in `WATCHERS.md`.
 - `scripts/check-reuse-compliance.py` — `REUSE.toml` covers every tracked file, `LICENSES/` matches the declared ids, `.gitleaks.toml` allowlists stay live (paths and commit SHAs), and the REUSE/Secret Scan workflows keep hash-pinned tooling (regression tests in `scripts/tests/test_reuse_compliance.py`).
