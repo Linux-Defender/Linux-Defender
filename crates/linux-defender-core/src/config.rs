@@ -840,14 +840,17 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
         // validate wording so one message covers both paths.
         if let Some(key) = proposed_values
             .iter()
-            .find(|(_, entries)| entries.iter().any(|entry| entry.chars().any(char::is_control)))
+            .find(|(_, entries)| {
+                entries
+                    .iter()
+                    .any(|entry| entry.chars().any(char::is_control))
+            })
             .map(|(key, _)| key)
         {
-            return Err(crate::i18n::translate(
-                ctx,
-                "{key}: value contains a control character",
-            )
-            .replace("{key}", key));
+            return Err(
+                crate::i18n::translate(ctx, "{key}: value contains a control character")
+                    .replace("{key}", key),
+            );
         }
         let loaded = match read_config_bytes(ctx, &path) {
             Ok(bytes) => ConfigDocument::parse(&bytes),
