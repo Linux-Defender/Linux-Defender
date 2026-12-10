@@ -836,19 +836,16 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
         }
         let proposed_values = values(config)?;
         // Fail before touching the file: a CR, LF or NUL here would smuggle a
-        // whole extra directive into host configuration.
+        // whole extra directive into host configuration. This reuses the
+        // validate wording so one message covers both paths.
         if let Some(key) = proposed_values
             .iter()
-            .find(|(_, entries)| {
-                entries
-                    .iter()
-                    .any(|entry| entry.contains(['\r', '\n', '\0']))
-            })
+            .find(|(_, entries)| entries.iter().any(|entry| entry.chars().any(char::is_control)))
             .map(|(key, _)| key)
         {
             return Err(crate::i18n::translate(
                 ctx,
-                "Configuration directive {key} contains CR, LF or NUL characters",
+                "{key}: value contains a control character",
             )
             .replace("{key}", key));
         }

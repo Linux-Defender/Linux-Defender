@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-09 20:41-0500\n"
+"POT-Creation-Date: 2026-12-09 20:53-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1442,88 +1442,85 @@ msgstr ""
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:849
-msgid "Configuration directive {key} contains CR, LF or NUL characters"
+#: crates/linux-defender-core/src/config.rs:846
+#: crates/linux-defender-core/src/config.rs:1232
+msgid "{key}: value contains a control character"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:858
+#: crates/linux-defender-core/src/config.rs:855
 msgid "Cannot prepare {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:956
+#: crates/linux-defender-core/src/config.rs:953
 msgid "Cannot read {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:966
+#: crates/linux-defender-core/src/config.rs:963
 msgid "Configuration is not a regular file: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:972
+#: crates/linux-defender-core/src/config.rs:969
 msgid "Cannot create {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:981
+#: crates/linux-defender-core/src/config.rs:978
 msgid "Cannot write {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1129
-#: crates/linux-defender-core/src/config.rs:1139
+#: crates/linux-defender-core/src/config.rs:1126
+#: crates/linux-defender-core/src/config.rs:1136
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1159
+#: crates/linux-defender-core/src/config.rs:1156
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1171
+#: crates/linux-defender-core/src/config.rs:1168
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1188
+#: crates/linux-defender-core/src/config.rs:1185
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1235
-msgid "{key}: value contains a control character"
-msgstr ""
-
-#: crates/linux-defender-core/src/config.rs:1241
+#: crates/linux-defender-core/src/config.rs:1238
 msgid "{key}: invalid boolean value: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1271
+#: crates/linux-defender-core/src/config.rs:1268
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1282
+#: crates/linux-defender-core/src/config.rs:1279
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1294
+#: crates/linux-defender-core/src/config.rs:1291
 msgid "{key}: not a valid integer: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1303
+#: crates/linux-defender-core/src/config.rs:1300
 msgid "{key}: size must start with a number: {value}"
 msgstr ""
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1320
+#: crates/linux-defender-core/src/config.rs:1317
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr ""
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1340
+#: crates/linux-defender-core/src/config.rs:1337
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1360
+#: crates/linux-defender-core/src/config.rs:1357
 msgid "{key}: string value cannot be empty"
 msgstr ""
 
-#: crates/linux-defender-core/src/config.rs:1371
+#: crates/linux-defender-core/src/config.rs:1368
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr ""
 
