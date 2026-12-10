@@ -347,7 +347,11 @@ def main() -> int:
     ):
         if required not in report:
             failures.append(f"RELEASE-READINESS.md handoff map lost {required}")
-    if "ClamUI identity/data migration is complete" not in read(ROOT / "README.md"):
+    # Prose is hard-wrapped, so compare on collapsed whitespace: rewrapping a
+    # paragraph must not be able to fail an invariant about its wording.
+    if "ClamUI identity/data migration is complete" not in " ".join(
+        read(ROOT / "README.md").split()
+    ):
         failures.append("README.md migration claim is ambiguous about ClamTk import")
 
     docs_root = ROOT / "website/src/content/docs/docs"

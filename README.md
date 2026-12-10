@@ -78,7 +78,32 @@ fails if one changes without review.
 
 ## Development status
 
-Linux Defender 0.7.6 is the latest published release (Rust core, Tauri desktop runtime, React/TypeScript UI). The `v0.7.6` GitHub release attaches signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. Snap bundles build for x86_64 and aarch64 and attach to the next release, with no Snap Store listing; AUR source recipes and a Flathub listing remain separate or unpublished. Legacy application, executable, helper, and data identifiers are retained as tested upgrade compatibility aliases so existing settings and integrations keep working; the ClamUI identity/data migration is complete; importing ClamTk preferences, history, schedules, and quarantine remains incomplete (see the FAQ and installation guide). Do not treat unreviewed development builds as signed release artifacts. Automated checks never invoke `pkexec` or submit real data to VirusTotal/urlscan; authorization and external submissions stay human-only.
+**0.7.6 is the latest published release** (Rust core, Tauri desktop runtime,
+React/TypeScript UI). The [`v0.7.6` release](https://github.com/Linux-Defender/Linux-Defender/releases)
+attaches:
+
+- signed Debian app and helper packages, and signed RPM helper packages
+- a signed x86_64 AppImage with a detached signature and zsync metadata
+- x86_64 and aarch64 Flatpak bundles
+- a CycloneDX SBOM and `SHA256SUMS`
+
+What that does **not** mean yet:
+
+- The AppImage matrix builds native x86_64 and aarch64 images; the aarch64
+  asset ships with the next release.
+- Snap bundles build for x86_64 and aarch64 and attach to the next release,
+  with no Snap Store listing. AUR recipes and a Flathub listing are separate or
+  unpublished.
+- Importing ClamTk preferences, history, schedules, and quarantine is
+  **incomplete**; see the [FAQ](website/src/content/docs/docs/guides/faq.md) and
+  the [installation guide](website/src/content/docs/docs/installation.md).
+- Do not treat an unreviewed development build as a signed release artifact.
+
+Legacy application, executable, helper, and data identifiers are kept as tested
+upgrade aliases so existing settings and integrations keep working. The ClamUI identity/data migration is complete.
+Automated checks never invoke `pkexec`
+or send real data to VirusTotal or urlscan — authorization and external
+submissions stay human-only.
 
 ## Host ClamAV boundary
 
