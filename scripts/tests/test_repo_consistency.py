@@ -23,11 +23,15 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         Mutating a workflow that *does* declare `pull_request` would be
         legitimate, so the negative tests need one that does not.
         """
-        for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
-            text = path.read_text(encoding="utf-8", errors="replace")
-            if "pull_request" not in text.split("jobs:")[0] and "    steps:" in text:
-                return path
-        self.skipTest("no workflow without a pull_request trigger")
+        candidates = [
+            path
+            for path in sorted((ROOT / ".github/workflows").glob("*.yml"))
+            if "pull_request" not in path.read_text(encoding="utf-8", errors="replace").split("jobs:")[0]
+            and "    steps:" in path.read_text(encoding="utf-8", errors="replace")
+        ]
+        if not candidates:
+            self.skipTest("no workflow without a pull_request trigger")
+        return candidates[0]
 
     def test_workflow_counts_match_the_tree(self) -> None:
         result = self.run_checker()
@@ -115,5 +119,41 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_codeql_must_scan_every_language_the_tree_ships(self) -> None:
+        """A language dropped from the matrix stops producing alerts silently."""
+        target = ROOT / ".github/workflows/codeql.yml"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace(
+                    "languages: actions,javascript-typescript,python,rust",
+                    "languages: actions,javascript-typescript,rust",
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("does not scan 'python'", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_codeql_job_name_must_name_what_it_scans(self) -> None:
+        target = ROOT / ".github/workflows/codeql.yml"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace(
+                    "name: Analyze actions, JavaScript/TypeScript, Python, and Rust",
+                    "name: Analyze Rust and TypeScript",
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("job name does not mention", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 if __name__ == "__main__":
     unittest.main()
+

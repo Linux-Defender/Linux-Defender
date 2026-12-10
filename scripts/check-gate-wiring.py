@@ -44,6 +44,11 @@ INFORMATIONAL = {
     # CI: there is no run to prove yet, and an API hiccup must never block a
     # commit. It defers instead of failing when the API is unreachable.
     "scripts/check-cloud-actions.py": None,
+    # Same shape as the cloud gate: it asks GitHub about the commit that was
+    # pushed, so it runs after a push and inside deep-audit.sh, never in
+    # pre-commit/pre-push or CI. It defers instead of failing when the API is
+    # unreachable, and never turns a network hiccup into a blocked commit.
+    "scripts/check-code-scanning.py": None,
 }
 BLOCKING_GATES = {
     "scripts/check-all.sh",

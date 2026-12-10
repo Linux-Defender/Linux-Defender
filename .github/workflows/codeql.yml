@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   analyze:
-    name: Analyze Rust and TypeScript
+    name: Analyze actions, JavaScript/TypeScript, Python, and Rust
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     permissions:

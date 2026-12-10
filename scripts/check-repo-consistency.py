@@ -125,6 +125,40 @@ def main() -> int:
         if name not in build_all:
             failures.append(f"build-all.yml no longer calls {name}")
 
+    # CodeQL must scan every language the tree actually ships. Dropping one
+    # from the matrix does not fail anything: it just stops producing alerts for
+    # it, so the Security tab goes quiet while the gap widens. The job name is
+    # checked too, because a name that lists fewer languages than the matrix
+    # reads as proof of coverage that does not exist.
+    codeql = read(".github/workflows/codeql.yml")
+    matrix = re.search(r"^\s*languages:\s*(\S[^\n]*)$", codeql, re.M)
+    if not matrix:
+        failures.append("codeql.yml declares no languages matrix")
+    else:
+        scanned = {item.strip() for item in matrix.group(1).split(",") if item.strip()}
+        shipped = {"actions": True}
+        shipped["javascript-typescript"] = (ROOT / "desktop/src").is_dir()
+        shipped["python"] = any((ROOT / "scripts").glob("*.py"))
+        shipped["rust"] = (ROOT / "Cargo.toml").exists()
+        for language, present in shipped.items():
+            if present and language not in scanned:
+                failures.append(
+                    f"codeql.yml does not scan '{language}' although the tree ships it"
+                )
+        for language in sorted(scanned - {name for name, present in shipped.items() if present}):
+            failures.append(f"codeql.yml scans '{language}', which this tree does not ship")
+        title = re.search(r"^    name: Analyze (.+)$", codeql, re.M)
+        if title:
+            for language, present in shipped.items():
+                if not present:
+                    continue
+                label = {"javascript-typescript": "JavaScript/TypeScript", "python": "Python",
+                         "rust": "Rust", "actions": "actions"}[language]
+                if label.lower() not in title.group(1).lower():
+                    failures.append(
+                        f"codeql.yml job name does not mention '{label}' although it is scanned"
+                    )
+
     # The universal guide must state the real workflow counts: a stale number
     # here is exactly the kind of quiet drift the audit exists to catch.
     workflow_files = sorted((ROOT / ".github/workflows").glob("*.yml"))

@@ -106,6 +106,11 @@ if [ "$QUICK_ONLY" -ne 1 ]; then
     # exact tip for every workflow that runs on every push to main, and treats
     # queued, cancelled, skipped, and requestable runs as not green.
     run "check-cloud-actions.py" python3 scripts/check-cloud-actions.py
+
+    step "CodeQL alerts on HEAD"
+    # Workflows being green says nothing about the Security tab: an alert can
+    # stay open for months while every local check passes. This asks directly.
+    run "check-code-scanning.py" python3 scripts/check-code-scanning.py
     if command -v gh >/dev/null 2>&1 && [ -z "${GITHUB_ACTIONS:-}" ]; then
         SHA="$(git rev-parse HEAD)"
         CI_OUT=$(gh api "repos/Linux-Defender/Linux-Defender/actions/runs?head_sha=$SHA&per_page=100" \
