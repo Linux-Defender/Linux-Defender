@@ -23,6 +23,7 @@
 - Exporting debug logs now pins the log directory by descriptor, refuses symlinks, and caps the export at 32 MB and 1024 files, so a planted link or a runaway log cannot turn a diagnostics export into a read of arbitrary files.
 - Configuration values that contain a CR, LF or NUL are rejected before anything is written, closing off smuggling an extra directive into `clamd.conf`.
 - CI audits `fuzz/Cargo.lock` as well as the root lockfile, and the reviewed upstream pin is ClamUI `main` at `e912fb49`.
+- The Upstream Freshness report no longer calls a moved parity pin a drifted skill: skills and parity pins are counted, named and worded separately, and the issue title follows whichever kind actually moved.
 - The website lockfile no longer pulls `css-what` 7.0.0, which picked up three medium advisories fixed only in 8.1.0; the dependency is pinned through the existing override block and the built site, its link check and the JS checks all pass.
 - The cloud gate now counts every workflow that runs on a push to `main`, including the ones that list `main` and a `v*` tag together: Build Snap, Build AUR and Build Flatpak were silently skipped before, and a failing build on `main` would have read as green.
 - After an interrupted turn (provider error, cancelled run, truncated reply) the recovery protocol in `docs/revival/ledger/SESSION-LOSS-LOG.md` re-establishes state from git, the static gate, the cloud gate, and the request ledger instead of from memory.
