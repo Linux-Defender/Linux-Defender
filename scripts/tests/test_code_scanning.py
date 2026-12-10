@@ -50,11 +50,20 @@ class CodeScanningJudgementTests(unittest.TestCase):
         self.assertIn("#67 py/mixed-returns", on_tip[0])
         self.assertEqual(stale, [])
 
-    def test_alert_analysed_before_the_tip_is_pending_not_a_failure(self) -> None:
-        parent = subprocess.run(
-            ["git", "rev-parse", "HEAD~1"], cwd=ROOT, capture_output=True, text=True, check=True
-        ).stdout.strip()
-        on_tip, stale = self.checker.summarize([alert(7, parent)], self.head)
+    def test_alert_analysed_on_a_known_ancestor_is_pending_not_a_failure(self) -> None:
+        """A fix that landed but was not re-analysed yet must not read as a defect.
+
+        The commit has to be a real ancestor of HEAD to be judged "older"; CI
+        checks out a shallow clone, so the test skips there instead of shelling
+        out to a parent commit that does not exist.
+        """
+        commits = subprocess.run(
+            ["git", "rev-list", "--max-count", "2", "HEAD"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.split()
+        if len(commits) < 2:
+            self.skipTest("shallow clone: no ancestor commit to analyse")
+        on_tip, stale = self.checker.summarize([alert(7, commits[1])], self.head)
         self.assertEqual(on_tip, [])
         self.assertEqual(len(stale), 1)
         self.assertIn("before the tip", stale[0])
