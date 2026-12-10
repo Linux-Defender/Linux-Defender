@@ -51,7 +51,7 @@ answer sheet with an Open table; run the checks before trusting any number here.
   <https://deepwiki.com/Linux-Defender/Linux-Defender> and
   `docs/documentation/DEEPWIKI.md` fixes its role as advisory only (code, gates,
   DOC-MAP and the ledger stay canonical).
-- **AI hub:** nine skills, including the new
+- **AI hub:** ten skills, including the
   `ai/skills/linux-defender-website/SKILL.md`, which records the install-first
   hero, palette parity, base path, pinned screenshots, blog widgets, giscus and
   the CSP rule with the command that proves each one.

@@ -139,7 +139,7 @@ the repository root; every other tool path is a symlink or pointer into `ai/`,
 so there is exactly one copy and no assistant can miss a skill or command.
 
 Project-local coding-agent skills are optional development aids, not build or
-runtime dependencies. Nine skills live in `ai/skills/`: `accessibility`,
+runtime dependencies. Ten skills live in `ai/skills/`: `accessibility`,
 `linux-defender-docs`, `linux-defender-enforcement`,
 `linux-defender-gettext`, `linux-defender-integrations`,
 `linux-defender-parity`, `linux-defender-release`,

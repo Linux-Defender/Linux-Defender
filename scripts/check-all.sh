@@ -131,7 +131,7 @@ python3 scripts/tests/test_ai_enforcement_wiring.py >/dev/null || fail "AI adapt
 
 step "Skill provenance + skill documentation wiring"
 python3 - <<'PY' || fail "skill check"
-import hashlib, json
+import hashlib, json, re
 from pathlib import Path
 lock = json.load(open("skills-lock.json"))["skills"]
 for name, meta in lock.items():
@@ -143,6 +143,23 @@ for name, meta in lock.items():
         raise SystemExit(f"skill hash mismatch: {name} (lock {meta.get('computedHash')[:12]}, local {h[:12]})")
 # Every local skill must be discoverable from the AI entry-point documents,
 # otherwise it is effectively forgotten by future agents/models.
+# ...and a prose count of the skills may not drift from the tree. Adding a
+# skill once left "Nine skills" behind in AGENTS.md; only sentences that count
+# the whole set are checked, so a phrase about three imported skills is free.
+WORDS = {3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight",
+         9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+count = len(list(Path("ai/skills").glob("*/SKILL.md")))
+expected = WORDS.get(count, str(count))
+claims = (
+    r"(?P<count>[A-Za-z]+|\d+) skills live in",
+    r"AI hub:\*\* (?P<count>[A-Za-z]+|\d+) skills",
+)
+for doc in ("AGENTS.md", "docs/revival/RELEASE-READINESS.md"):
+    text = Path(doc).read_text()
+    for pattern in claims:
+        for found in set(re.findall(pattern, text, re.IGNORECASE)):
+            if found.lower() != expected:
+                raise SystemExit(f"{doc}: says '{found} skills' but ai/skills holds {expected}")
 guides = "\n".join(
     Path(p).read_text() for p in ("AGENTS.md", "CLAUDE.md",
     "website/src/content/docs/docs/contributing/development.md") if Path(p).exists()
