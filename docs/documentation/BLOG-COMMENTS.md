@@ -72,9 +72,42 @@ lookup above (HTTP 200 with a discussion object for each published post) and the
 rendered page, where the `giscus-widget` shadow root holds an iframe whose URL
 carries the matching `term`, `repoId`, and `categoryId`.
 
-The rendering path is proven, not only the empty state: thread #49 carries one
-comment from the maintainer, and the same lookup the widget performs returns
-`totalCommentCount: 1` with that comment's author, `bodyHTML`, and URL.
+Both published threads (#49, #50) carry an opening comment from the maintainer,
+and the giscus API lookup returns `totalCommentCount: 1` with that comment's
+author, `bodyHTML`, and URL.
+
+### The one thing that does not currently work, and why it is not ours
+
+The widget can still render "0 comments" for a thread whose comment the API
+returns, and for a page that has no thread at all. That is a GitHub-side defect,
+not a site defect, and the evidence is unambiguous:
+
+- No discussion in this repository is searchable through GraphQL
+  `search(type: DISCUSSION)`, not even the pre-existing "Welcome" thread.
+  Issues in the same repository search fine (13 results), so the token and query
+  are good.
+- Discussions in *other* repositories fail the same way. `giscus/giscus`'s own
+  "Welcome to giscus!" thread, with 1205 comments, also returns
+  `discussionCount: 0`.
+
+giscus resolves a page's thread by searching, so when the index is broken the
+widget finds nothing and falls back to its empty state. The giscus maintainers
+have this open as
+[giscus#1733](https://github.com/giscus/giscus/discussions/1733), which also
+records the workaround tried here (add and remove a label, to force a re-index);
+it did not restore the index. Nothing in `Comments.astro`, the CSP, or the page
+build is involved: the widget mounts fully, including its write box and sign-in
+button, and the lookup endpoint that giscus itself calls answers correctly.
+
+To re-check, run this and compare against the API lookup above:
+
+```bash
+gh api graphql -f query='
+query{search(query:"repo:Linux-Defender/Linux-Defender type:discussion",
+             type:DISCUSSION,first:5){discussionCount}}'
+```
+
+When GitHub repairs the index, this returns non-zero with no change on our side.
 
 ## What a signed-in browser is actually needed for
 
