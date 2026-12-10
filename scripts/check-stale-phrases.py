@@ -32,6 +32,7 @@ STALE = {
     "leaves both copies untouched": "legacy directories are merged and renamed .migrated",
     "refuses to merge": "legacy directories are merged and renamed .migrated",
     "all 10 workflows green": "all workflows are now checked, without a fixed count",
+    "11 workflows": "the gate checks every workflow a main push can start; never state a count",
     "no CachyOS/Arch package definition": "AUR recipes now exist in aur/",
     "(README, REPOS, STATUS)": "REPOS was moved to docs/upstream/REPOSITORIES.md",
     "docs/revival/UPSTREAM-REPOSITORIES.md": "external research moved to docs/upstream/",
