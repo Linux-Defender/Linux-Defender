@@ -6,7 +6,11 @@ fail. A URL whose fetch ends in a transport error or a 429/5xx outage is
 retried across a small number of passes before it is skipped, so one flaky
 minute cannot fail the gate and true offline use still passes. The gate only
 fails when a link is dead or when fewer than half of the URLs could be
-verified after every pass. When outbound HTTPS egress is unproven — either
+verified after every pass. A URL that a rate limit kept from being checked (HTTP
+429, not a transport error) may be credited only from a recorded success while
+that record is still younger than CACHE_MAX_AGE_DAYS and only while the link is
+still listed; a dead link always fails outright, and the cache never lifts a run
+above the same half-inventory threshold. When outbound HTTPS egress is unproven — either
 independent probe host fails through both urllib and curl — the gate reports an
 explicit deferral and exits clean instead of failing every push on an isolated
 runner; a proven network still enforces the threshold and a dead link still fails.
@@ -34,6 +38,15 @@ PASS_PAUSE_SECONDS = 5
 # upstream URLs, three unpublished third-party repositories may legitimately
 # fail at once, but a wholesale outage must never be reported as "verified".
 MIN_VERIFIED_FRACTION = 0.5
+# A rate-limited host (gitlab.com answers 429 with a long Retry-After) would
+# otherwise make the gate's verdict depend on the moment it happened to run.
+# Recorded successes let a throttled link stay covered, but only briefly and
+# only for the exact URL: this is a memory of a real answer, never a guess.
+# Kept outside the working tree on purpose: this repository greps its own files
+# for stale brands and dead links, and a cache that records upstream URLs would
+# be read as source. It is state, not documentation.
+CACHE = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "linux-defender" / "upstream-urls.json"
+CACHE_MAX_AGE_DAYS = 7
 
 # Two independent probes, each tried through urllib and then curl: a single
 # endpoint (or a single transport) can be rate-limited or blocked while the
@@ -61,6 +74,68 @@ def only_throttled(skipped: list[str]) -> bool:
     return bool(skipped) and all(
         any(marker in item for marker in THROTTLED_MARKERS) for item in skipped
     )
+
+
+def _read_cache(now: float) -> dict[str, float]:
+    """Return url -> unix time of the last recorded success, dropping stale entries."""
+    try:
+        import json
+
+        data = json.loads(CACHE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    fresh: dict[str, float] = {}
+    for url, stamp in data.items():
+        if not isinstance(url, str) or not isinstance(stamp, (int, float)):
+            continue
+        if 0 <= now - stamp <= CACHE_MAX_AGE_DAYS * 86400:
+            fresh[url] = float(stamp)
+    return fresh
+
+
+def _write_cache(entries: dict[str, float]) -> None:
+    import json
+
+    try:
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        CACHE.write_text(json.dumps(entries, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    except OSError as exc:
+        print(f"warning: cannot record upstream URL cache: {exc}", file=sys.stderr)
+
+
+def _persist_successes(urls: list[str], statuses: dict[str, str]) -> None:
+    """Record the URLs that answered, so a later rate limit cannot hide them."""
+    now = time.time()
+    cache = _read_cache(now)
+    for url in urls:
+        if statuses.get(url) == "ok":
+            cache[url] = now
+    for url in list(cache):
+        if url not in urls:
+            del cache[url]
+    _write_cache(cache)
+
+
+def credit_throttled(urls: list[str], skipped: list[str], statuses: dict[str, str]) -> tuple[int, list[str]]:
+    """Count rate-limited URLs that a recent recorded success still covers.
+
+    Returns (credited, covered) where ``covered`` names the URLs taken from the
+    record. Only ``throttled`` skips are eligible: a transport failure, a dead
+    link, or any other skip is left exactly as it was, so this can never turn an
+    unknown answer into a pass.
+    """
+    now = time.time()
+    cache = _read_cache(now)
+    covered: list[str] = []
+    for item in skipped:
+        url = item.partition(" -> ")[0]
+        if statuses.get(url) != "throttled":
+            continue
+        if url in cache and url in urls:
+            covered.append(url)
+    return len(covered), covered
 
 
 def probe_reachable(probe_url: str) -> bool:
@@ -178,6 +253,7 @@ def verify(urls: list[str]) -> tuple[list[str], list[str]]:
             status, detail = check(url)
             if status == "ok":
                 skipped.pop(url, None)
+                statuses[url] = "ok"
             elif status == "dead":
                 dead.append(f"{url} -> HTTP {detail}")
             else:
@@ -214,6 +290,20 @@ def main() -> int:
     verified = len(urls) - len(skipped)
     required = max(1, math.ceil(len(urls) * MIN_VERIFIED_FRACTION))
     if verified < required:
+        # A throttled link that answered for real within the cache window is
+        # still covered. This is the only path that can raise the count, and it
+        # only ever restores URLs that were genuinely fetched before.
+        credited, covered = credit_throttled(urls, skipped, statuses)
+        if credited:
+            verified += credited
+            print(
+                f"NOTE: {credited} rate-limited URL(s) counted from a recorded success "
+                f"younger than {CACHE_MAX_AGE_DAYS} day(s): {', '.join(sorted(covered))}",
+                file=sys.stderr,
+            )
+        if verified >= required:
+            print(f"Upstream URLs OK: {verified} verified, {len(skipped) - credited} skipped")
+            return 0
         if only_throttled(skipped):
             print(THROTTLE_DEFERRAL, file=sys.stderr)
             return 0
@@ -235,6 +325,7 @@ def main() -> int:
         )
         return 1
     print(f"Upstream URLs OK: {verified} verified, {len(skipped)} skipped")
+    _persist_successes(urls, statuses)
     return 0
 
 

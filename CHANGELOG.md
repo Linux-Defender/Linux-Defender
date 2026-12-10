@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- The upstream URL gate remembers what actually answered, so a rate limit cannot make its verdict depend on timing. `gitlab.com` answered HTTP 429 with `Retry-After: 604` and `github.com` throttled this IP; a link throttled that way is now credited only from a success recorded in the last 7 days, only while it is still in the inventory, and never above the same half-inventory threshold. A dead link still fails immediately, a transport failure is never credited, and every credit is printed. The record lives in `$XDG_CACHE_HOME/linux-defender/upstream-urls.json`, outside the tree, because a file naming upstream URLs would otherwise be read as source by the stale-brand and dead-link gates.
+
+### Fixed
+
 - `reuse.yml` and `consistency.yml` check out full history. `check-reuse-compliance.py` verifies commit-scoped gitleaks allowlist SHAs and skipped that verification on a depth-1 clone, so the job proved less on CI than it did locally while reporting success either way. Full history costs seconds here, and the one commit-scoped entry resolves.
 
 ### Added

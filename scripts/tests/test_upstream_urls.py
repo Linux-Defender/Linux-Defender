@@ -165,3 +165,99 @@ class UpstreamUrlFallbackTests(TestCase):
 
 if __name__ == "__main__":
     main()
+
+
+class ThrottleCacheTests(TestCase):
+    """A recorded success may cover a rate-limited link, and nothing else."""
+
+    URLS = ["https://a.example/x", "https://b.example/y", "https://c.example/z"]
+
+    def setUp(self) -> None:
+        self.module = checker
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.module.CACHE = Path(self.tmp.name) / "cache.json"
+
+    def _seed(self, entries: dict[str, float]) -> None:
+        import json
+
+        self.module.CACHE.write_text(json.dumps(entries), encoding="utf-8")
+
+    def test_a_throttled_url_with_a_fresh_record_is_credited(self) -> None:
+        import time
+
+        self._seed({self.URLS[0]: time.time()})
+        credited, covered = self.module.credit_throttled(
+            self.URLS, [f"{self.URLS[0]} -> HTTP 429 after 3 attempts"], {self.URLS[0]: "throttled"}
+        )
+        self.assertEqual((credited, covered), (1, [self.URLS[0]]))
+
+    def test_a_stale_record_is_not_credited(self) -> None:
+        import time
+
+        stale = time.time() - (self.module.CACHE_MAX_AGE_DAYS + 1) * 86400
+        self._seed({self.URLS[0]: stale})
+        credited, covered = self.module.credit_throttled(
+            self.URLS, [f"{self.URLS[0]} -> HTTP 429 after 3 attempts"], {self.URLS[0]: "throttled"}
+        )
+        self.assertEqual((credited, covered), (0, []))
+
+    def test_a_transport_failure_is_never_credited(self) -> None:
+        import time
+
+        self._seed({self.URLS[0]: time.time()})
+        credited, _ = self.module.credit_throttled(
+            self.URLS, [f"{self.URLS[0]} -> URLError"], {self.URLS[0]: "transient"}
+        )
+        self.assertEqual(credited, 0)
+
+    def test_a_url_dropped_from_the_inventory_is_not_credited(self) -> None:
+        import time
+
+        self._seed({"https://gone.example/": time.time()})
+        credited, _ = self.module.credit_throttled(
+            self.URLS, ["https://gone.example/ -> HTTP 429 after 3 attempts"], {"https://gone.example/": "throttled"}
+        )
+        self.assertEqual(credited, 0)
+
+    def test_persisting_records_only_urls_that_answered(self) -> None:
+        import json
+
+        statuses = {self.URLS[0]: "ok", self.URLS[1]: "throttled"}
+        self.module._persist_successes(self.URLS, statuses)
+        recorded = json.loads(self.module.CACHE.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(recorded), [self.URLS[0]])
+
+    def test_persisting_forgets_urls_no_longer_listed(self) -> None:
+        import json
+        import time
+
+        self._seed({"https://gone.example/": time.time()})
+        self.module._persist_successes(self.URLS, {self.URLS[0]: "ok"})
+        recorded = json.loads(self.module.CACHE.read_text(encoding="utf-8"))
+        self.assertNotIn("https://gone.example/", recorded)
+
+    def test_a_corrupt_cache_is_treated_as_empty(self) -> None:
+        self.module.CACHE.write_text("{not json", encoding="utf-8")
+        self.assertEqual(self.module._read_cache(__import__("time").time()), {})
+
+    def test_a_dead_link_still_fails_even_with_every_record_fresh(self) -> None:
+        """The cache only counts throttled links; a dead one ends the run."""
+        import time
+
+        self._seed({url: time.time() for url in self.URLS})
+        with (
+            mock.patch.object(self.module, "network_egress_available", return_value=True),
+            mock.patch.object(self.module, "DOC", _InventoryDocument(self.URLS)),
+            mock.patch.object(
+                self.module,
+                "verify",
+                side_effect=lambda urls: (
+                    __import__("builtins").setattr(
+                        self.module.verify, "statuses", {url: "throttled" for url in urls}
+                    ),
+                    ([f"{u} -> HTTP 429 after 3 attempts" for u in urls], [f"{self.URLS[2]} -> HTTP 404"]),
+                )[1],
+            ),
+        ):
+            self.assertEqual(self.module.main(), 1)
