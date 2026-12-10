@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- `reuse.yml` and `consistency.yml` check out full history. `check-reuse-compliance.py` verifies commit-scoped gitleaks allowlist SHAs and skipped that verification on a depth-1 clone, so the job proved less on CI than it did locally while reporting success either way. Full history costs seconds here, and the one commit-scoped entry resolves.
+
+### Added
+
+- `local-run.sh --verify` runs the parity guards that previously only ran inside `deep-audit.sh` (`check-gate-wiring`, `check-scripts-index`, `check-file-modes`, `check-signature-feeds`, plus the two cloud gates). Redundancy at the point a person decides to push, so no guard depends on a single entry point surviving a refactor.
+
+### Fixed
+
 - The upstream link gate no longer calls a rate limit an outage. Measured on 2026-12-10: 24 back-to-back passes over the 23 inventory URLs made github.com answer HTTP 429 while the egress probe still answered 200, and the gate merged that with transport failures, printed every skip as "SKIP (offline?)", and failed. A 429 now carries its own status and its own deferral message, a run that verified nothing defers instead of claiming every upstream link is dead, and a dead link still fails on its own. The negative tests that asserted the old behaviour now mock the real `transient`/`throttled` statuses instead of an invented "skip" value that only reached the right branch by accident.
 
 ### Documentation

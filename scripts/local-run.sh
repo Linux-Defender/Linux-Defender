@@ -112,12 +112,15 @@ if [ "$VERIFY" = true ]; then
     bash scripts/check-all.sh
     python3 scripts/check-upstream-freshness.py
     python3 scripts/check-support-parity.py
-    # Deliberately redundant with deep-audit.sh: a full local verify is where a
-    # person looks before pushing, so the two gates that ask GitHub about the
-    # pushed commit are asked here as well. Both defer loudly when the API is
-    # unreachable, so this never turns a network hiccup into a failed verify.
-    python3 scripts/check-cloud-actions.py
-    python3 scripts/check-code-scanning.py
+    # Deliberately redundant with deep-audit.sh, and with each other: a verify is
+    # where a person decides to push, so the guards deep-audit treats as its own
+    # parity step run here too. A checker that only ever runs inside one path is
+    # one refactor away from running nowhere. Each of these defers loudly when
+    # the network is unreachable, so a hiccup never fails the verify.
+    for checker in check-cloud-actions check-code-scanning check-gate-wiring \
+                   check-scripts-index check-file-modes check-signature-feeds; do
+        python3 "scripts/$checker.py" || exit 1
+    done
     echo "FULL LOCAL VERIFICATION OK"
     exit 0
 fi

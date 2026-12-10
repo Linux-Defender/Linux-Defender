@@ -41,6 +41,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # check-reuse-compliance.py only verifies commit-scoped allowlist SHAs
+          # when the clone has history. Skipping that is how a real gate quietly
+          # checks less on CI than it does locally, so this job fetches it all.
+          fetch-depth: 0
       - name: Install native build dependencies
         run: |
           sudo bash .github/workflows/install-ubuntu-build-deps.sh \

@@ -28,6 +28,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+          # check-reuse-compliance.py verifies that every commit-scoped allowlist
+          # SHA exists. A depth-1 clone cannot see those commits and skips that
+          # verification, so the gate would pass here while checking less than it
+          # claims. A full history costs seconds on this repository.
+          fetch-depth: 0
 
       # Installed from hash-pinned requirements instead of fsfe/reuse-action,
       # whose Docker image is referenced by a mutable tag.
