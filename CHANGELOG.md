@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Documentation
+
+- The README shows what the app looks like: a gallery of the reviewed screenshots, a plain-language list of what it does, and Discussions and blog links in the header and a support section. The site footer links Discussions and the blog. `docs/documentation/BLOG-COMMENTS.md` records how giscus binds a post to a GitHub Discussion, including the seeding mutation and the lookup that proves a binding.
+- `scripts/local-run.sh --verify` also runs `check-cloud-actions.py` and `check-code-scanning.py`, duplicating `deep-audit.sh` on purpose: a full local verify is the last place a person looks before pushing, and both checks defer loudly when the API is unreachable, so a network failure never fails the verify.
+
 ### Packaging
 
 - The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.

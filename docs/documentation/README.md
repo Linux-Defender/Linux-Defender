@@ -17,6 +17,8 @@ reviewing, or migrating around the project.
 
 See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — every tracked script in `scripts/`, grouped by purpose.
 
+Blog comments are documented separately: [blog comments](BLOG-COMMENTS.md) records how giscus binds a post to its GitHub Discussion thread, how to seed one for a new post, and what a renamed slug breaks.
+
 ## Documentation guides
 
 - **Troubleshooting:** [`website/src/content/docs/docs/troubleshooting.md`](../../website/src/content/docs/docs/troubleshooting.md)

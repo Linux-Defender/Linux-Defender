@@ -6,7 +6,7 @@
 
 A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React frontend.
 
-[Get Linux Defender](website/src/content/docs/docs/download.md) (published at `/Linux-Defender/docs/download/` on the site) · [Website](https://linux-defender.github.io/Linux-Defender/) · [Documentation](https://linux-defender.github.io/Linux-Defender/docs/) · [Issues](https://github.com/Linux-Defender/Linux-Defender/issues) · [Security](SECURITY.md)
+[Get Linux Defender](website/src/content/docs/docs/download.md) (published at `/Linux-Defender/docs/download/` on the site) · [Website](https://linux-defender.github.io/Linux-Defender/) · [Documentation](https://linux-defender.github.io/Linux-Defender/docs/) · [Releases](https://github.com/Linux-Defender/Linux-Defender/releases) · [Blog](https://linux-defender.github.io/Linux-Defender/blog/) · [Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions) · [Issues](https://github.com/Linux-Defender/Linux-Defender/issues) · [Security](SECURITY.md)
 
 [![Build AppImage](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml)
 [![Build AUR](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-aur.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-aur.yml)
@@ -42,6 +42,39 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Workflow Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/zizmor.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/zizmor.yml)
 
 </div>
+
+## What it looks like
+
+![The Linux Defender overview, showing protection status and the scan actions](screenshots/main_view-2026-12e.png)
+
+| Scan in progress | Results with detections | Quarantine |
+| --- | --- | --- |
+| ![Scan view](screenshots/scan_view-2026-12e.png) | ![Results view](screenshots/results_view-2026-12e.png) | ![Quarantine view](screenshots/quarantine_view-2026-12e.png) |
+
+| Security check | Signature database | History and scheduled scans |
+| --- | --- | --- |
+| ![Audit view](screenshots/audit_view-2026-12e.png) | ![Database view](screenshots/database_view-2026-12e.png) | ![History view](screenshots/history_view-2026-12e.png) |
+
+The remaining views — analysis trends, profiles, settings, and the component tab
+— live in [`screenshots/`](screenshots) and on the [website](https://linux-defender.github.io/Linux-Defender/).
+Every image is a rendering of the shipped UI; `scripts/check-screenshot-branding.py`
+fails if one changes without review.
+
+## What it does
+
+- **Scan** files and folders, or a website URL. Live per-target progress, an
+  explicit overall count, and a scan log you can filter.
+- **Quarantine** detections with restore and delete, so a false positive is not
+  data loss.
+- **Schedule** scans, keep a history, and read protection trends over time.
+- **Check the system** — the security audit covers firewall state, open services,
+  updates, and ClamAV configuration, each with a plain-language explanation.
+- **Manage the engine** — database status and freshness for `main`, `daily`, and
+  `bytecode`, with FreshClam staying the host service that owns updates.
+- **Optional online lookups** — VirusTotal file hashes and urlscan, always behind
+  explicit consent and always reported separately from the local verdict.
+- **Integrate** — native tray (StatusNotifierItem with a D-Bus menu), and
+  Nautilus, Nemo, Dolphin, and Thunar file-manager actions.
 
 ## Development status
 
@@ -135,6 +168,17 @@ The app controls host-installed `clamscan`, `clamdscan`, and `freshclam`. FreshC
 ## Upstream credits and relationship
 
 Linux Defender is led by project owner and maintainer [Kira (Linux-Defender)](https://github.com/Linux-Defender). This project is independent and not affiliated with Microsoft, Cisco Talos, ClamAV, ClamTk, or ClamUI. Portions of the Rust/Tauri/React source derive from an MIT-licensed upstream foundation; its license and notices are retained in `LICENSE`. ClamAV and ClamTk have their own licenses and copyrights. Review every imported or ported component's license before distribution.
+
+## Getting help and talking to people
+
+- **Questions and ideas** — [GitHub Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions).
+  The *Q&A* and *Ideas* categories are open; *Show and tell* is for setups and screenshots.
+- **Bugs and feature requests** — [issues](https://github.com/Linux-Defender/Linux-Defender/issues/new/choose).
+- **Reply to a blog post** — each post on the [blog](https://linux-defender.github.io/Linux-Defender/blog/)
+  has a comment box backed by giscus, so a reply is a GitHub Discussion thread
+  and needs a GitHub account. No account, no tracking: nothing is embedded until
+  the post page loads, and nothing leaves your browser otherwise.
+- **Security reports** — never a public issue; see [SECURITY.md](SECURITY.md).
 
 ## License
 

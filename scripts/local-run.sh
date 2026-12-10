@@ -112,6 +112,12 @@ if [ "$VERIFY" = true ]; then
     bash scripts/check-all.sh
     python3 scripts/check-upstream-freshness.py
     python3 scripts/check-support-parity.py
+    # Deliberately redundant with deep-audit.sh: a full local verify is where a
+    # person looks before pushing, so the two gates that ask GitHub about the
+    # pushed commit are asked here as well. Both defer loudly when the API is
+    # unreachable, so this never turns a network hiccup into a failed verify.
+    python3 scripts/check-cloud-actions.py
+    python3 scripts/check-code-scanning.py
     echo "FULL LOCAL VERIFICATION OK"
     exit 0
 fi

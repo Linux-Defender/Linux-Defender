@@ -212,6 +212,7 @@ forgotten or orphaned.
 
 ## Contributor operations: scripts and automation
 
+- [docs/documentation/BLOG-COMMENTS](documentation/BLOG-COMMENTS.md)
 - [docs/documentation/CACHYOS-TEST-SETUP](documentation/CACHYOS-TEST-SETUP.md)
 - [docs/documentation/DEEPWIKI](documentation/DEEPWIKI.md)
 - [docs/documentation/README](documentation/README.md)
