@@ -29,6 +29,8 @@ python3 scripts/tests/test_url_list_layout.py >/dev/null || fail "URL list layou
 python3 scripts/tests/test_upstream_urls.py >/dev/null || fail "Upstream URL fallback tests"
 python3 scripts/tests/test_metric_grid_layout.py >/dev/null || fail "metric grid layout checker tests"
 python3 scripts/check-ipc-operations.py || fail "frontend calls an IPC action the core cannot serve"
+python3 scripts/check-app-controls.py || fail "an app page, shortcut, or operation is unreachable"
+python3 scripts/tests/test_app_controls.py >/dev/null || fail "app control guard tests"
 
 step "Single-branch push guard"
 python3 scripts/tests/test_check_push_ref.py >/dev/null || fail "single-branch push guard tests"
