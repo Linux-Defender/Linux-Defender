@@ -32,7 +32,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN`; unsupported saved or system locales use English |
+| `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN` (Estonian `et` is tracked as a draft and does not ship yet); unsupported saved or system locales use English |
 | `notifications_enabled` | `true` | Global application notifications |
 | `minimize_to_tray` / `start_minimized` | `false` | `start_minimized` is authoritative; `minimize_to_tray` is a retained compatibility key |
 | `close_behavior` | `null` | `minimize`, `quit`, or `ask` (`null` uses the default) |

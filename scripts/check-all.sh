@@ -135,7 +135,14 @@ python3 scripts/generate-translation-review.py --check >/dev/null || fail "trans
 python3 scripts/tests/test_merge_catalogs.py >/dev/null || fail "catalog merge helper could overwrite translations"
 for po in po/*.po; do
     msgfmt -c --check-format -o /dev/null "$po" 2>/dev/null || fail "msgfmt $po"
-    msgcmp "$po" po/linux-defender.pot >/dev/null 2>&1 || fail "msgcmp $po"
+    # A draft catalog (po/DRAFT_LINGUAS) legitimately holds untranslated and
+    # fuzzy entries; check-translations.sh already treats them as present, and
+    # this loop must agree or a tracked draft can never be committed.
+    msgcmp_options=()
+    if grep -qxF "$(basename "$po" .po)" po/DRAFT_LINGUAS 2>/dev/null; then
+        msgcmp_options=(--use-untranslated --use-fuzzy)
+    fi
+    msgcmp "${msgcmp_options[@]}" "$po" po/linux-defender.pot >/dev/null 2>&1 || fail "msgcmp $po"
 done
 
 step "AI enforcement wiring (single source of truth, no duplicated rules)"

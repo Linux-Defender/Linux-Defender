@@ -12,6 +12,7 @@ translator decides. No machine translation is applied by this script. Where an m
 | --- | --- | ---: |
 | de | 1691 translated messages. | 106 |
 | es | 1691 translated messages. | 107 |
+| et | 87 translated messages, 18 fuzzy translations, 1586 untranslated messages. | 0 |
 | fr | 1691 translated messages. | 107 |
 | hu | 1691 translated messages. | 107 |
 | it | 1691 translated messages. | 107 |
@@ -108,6 +109,10 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - … 67 more
+
+## et
+
+No long identical strings found.
 
 ## fr
 
