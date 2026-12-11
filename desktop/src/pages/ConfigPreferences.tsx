@@ -500,6 +500,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   }, [loadConfig, refreshScanner]);
 
   const [pendingConfigSelection, setPendingConfigSelection] = useState<{ kind: ConfigKind; path: string; baselinePath: string } | null>(null);
+  const pendingSelectionRef = useRef(pendingConfigSelection);
+  useEffect(() => { pendingSelectionRef.current = pendingConfigSelection; }, [pendingConfigSelection]);
   const applyConfigSelection = useCallback(async (kind: ConfigKind, path: string, baselinePath: string): Promise<void> => {
     changeConfigContext();
     await loadConfig(kind, path, baselinePath);
@@ -526,11 +528,22 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   const detectConfig = useCallback(async (kind: ConfigKind) => {
     try {
       const detected = await request<DetectResult>("config.detect", { kind });
-      if (!detected.path || !detected.exists) {
+      if (!detected.path) {
+        notify(detected.error || _("No configuration file was found."), "warning");
+        return;
+      }
+      // A file that exists but cannot be read as this user (a root-owned
+      // 0600 freshclam.conf, for instance) is still the file the app should
+      // open: loading it reports the same reason and offers "Authorize read".
+      // Treating it as "not found" made Detect look like a dead button.
+      if (!detected.exists) {
         notify(detected.error || _("No configuration file was found."), "warning");
         return;
       }
       await selectConfig(kind, detected.path);
+      if (detected.error) {
+        notify(_("Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.", { path: detected.path }), "warning");
+      }
     } catch (error) {
       notify(String(error), "error");
     }
@@ -649,6 +662,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
 
   const saveAndApply = useCallback(async () => {
     if (configLoadCount > 0) {
+      // A click that silently does nothing reads as a broken button. Say why.
+      notify(_("Still loading configuration files. Try Save & Apply again in a moment."), "info");
       return;
     }
     const attempt = ++saveAttempt.current;
@@ -666,7 +681,19 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       baseline: cloneValues(clamd.baseline),
     };
     const scheduleSnapshot = { ...schedule, schedule_targets: [...schedule.schedule_targets] };
+    // Re-read the pending selection through a ref: it changes far more often
+    // than the save callback should be rebuilt.
     const changedConfigs = pendingProposals([freshclamSnapshot, clamdSnapshot]);
+    // A configuration file the user picked but has not confirmed yet is kept
+    // as a pending selection. Treating it as "nothing to save" would answer a
+    // deliberate Save & Apply with silence, so name it and offer the choice
+    // again instead of doing nothing.
+    if (pendingSelectionRef.current) {
+      const message = _("Choose a configuration file before applying its changes.");
+      setReport({ tone: "warning", message });
+      notify(message, "warning");
+      return;
+    }
     const unselected = changedConfigs.find((proposal) => !proposal.path);
     if (unselected) {
       const message = _("Choose a configuration file before applying its changes.");
@@ -862,7 +889,12 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       for (const proposal of direct) {
         const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: proposal.kind, values: proposal.values });
         if (!isCurrent()) return;
-        if (!validation.valid) return;
+        if (!validation.valid) {
+          // Leaving the section used to drop an invalid draft without a word,
+          // and the explicit Save & Apply then found nothing to apply.
+          notify(`${_("Configuration validation failed.")}: ${validation.errors.join("; ")}`, "error");
+          return;
+        }
       }
       const result = await request<ApplyResult>("config.apply", { configs: direct });
       if (!isCurrent()) return;
@@ -1078,6 +1110,11 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
           "Scanner and On-Access changes share one clamd.conf proposal; neither form can overwrite the other's detached changes.",
         )}</p>
         <button className="button primary" type="button" disabled={busy || configLoadCount > 0} onClick={() => void saveAndApply()}>{busy ? _("Saving…") : _("Save & Apply")}</button>
+        <p className="muted" aria-live="polite">{configLoadCount > 0
+          ? _("Loading configuration files…")
+          : configDirty
+            ? _("Unsaved edits in this session.")
+            : _("Everything is saved.")}</p>
       </section>
       {report && <section className={`notice ${report.tone} preferences-save-report`} aria-live="polite">
         <div className="preferences-save-report-content">
@@ -1097,17 +1134,17 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   </section>}
     </>}
   {pendingConfigSelection && <Modal
-    title={_("Discard unsaved changes?")}
+    title={_("Keep your unsaved edits?")}
     onClose={() => setPendingConfigSelection(null)}
   >
-    <p>{_("This configuration file has unsaved edits. Opening another file will discard them. Save & Apply first if you want to keep them.")}</p>
+    <p>{_("This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.")}</p>
     <div className="dialog-actions">
-      <button type="button" onClick={() => setPendingConfigSelection(null)}>{_("Cancel")}</button>
+      <button type="button" className="primary" onClick={() => setPendingConfigSelection(null)}>{_("Keep edits")}</button>
       <button type="button" className="destructive" onClick={() => {
         const pending = pendingConfigSelection;
         setPendingConfigSelection(null);
         void applyConfigSelection(pending.kind, pending.path, pending.baselinePath);
-      }}>{_("Discard and open")}</button>
+      }}>{_("Discard edits and open")}</button>
     </div>
   </Modal>}
   </div>;

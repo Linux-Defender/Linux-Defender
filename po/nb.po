@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-06 15:52-0500\n"
+"POT-Creation-Date: 2026-12-11 11:07-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -72,410 +72,428 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/linux-defender-core/src/audit.rs:385
+#: crates/linux-defender-core/src/audit.rs:450
 msgid "ClamAV is not installed"
 msgstr "ClamAV er ikke installert"
 
-#: crates/linux-defender-core/src/audit.rs:387
+#: crates/linux-defender-core/src/audit.rs:452
 msgid "Install ClamAV to enable virus scanning"
 msgstr "Installer ClamAV for å kunne skanne etter virus"
 
-#: crates/linux-defender-core/src/audit.rs:405
+#: crates/linux-defender-core/src/audit.rs:470
 msgid "Installed: {version}"
 msgstr "Installert: {version}"
 
-#: crates/linux-defender-core/src/audit.rs:421
+#: crates/linux-defender-core/src/audit.rs:486
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "Oppdatert ({days} dag gammel, bygget {date})"
 msgstr[1] "Oppdatert ({days} dager gammel, bygget {date})"
 
-#: crates/linux-defender-core/src/audit.rs:439
-#: crates/linux-defender-core/src/audit.rs:460
+#: crates/linux-defender-core/src/audit.rs:504
+#: crates/linux-defender-core/src/audit.rs:525
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "Databasen er {days} dag gammel (bygget {date})"
 msgstr[1] "Databasen er {days} dager gammel (bygget {date})"
 
-#: crates/linux-defender-core/src/audit.rs:448
+#: crates/linux-defender-core/src/audit.rs:513
 msgid "Update virus database to ensure protection"
 msgstr "Oppdater virusdatabasen for å sikre beskyttelsen"
 
-#: crates/linux-defender-core/src/audit.rs:468
+#: crates/linux-defender-core/src/audit.rs:533
 msgid "Database is critically outdated. Update immediately."
 msgstr "Databasen er kritisk utdatert. Oppdater den med en gang."
 
-#: crates/linux-defender-core/src/audit.rs:489
+#: crates/linux-defender-core/src/audit.rs:554
 msgid "Database files exist but age could not be determined"
 msgstr "Databasefilene finnes, men alderen kunne ikke fastslås"
 
-#: crates/linux-defender-core/src/audit.rs:494
+#: crates/linux-defender-core/src/audit.rs:559
 msgid "No virus database found"
 msgstr "Fant ingen virusdatabase"
 
-#: crates/linux-defender-core/src/audit.rs:498
+#: crates/linux-defender-core/src/audit.rs:563
 msgid "Download virus database"
 msgstr "Last ned virusdatabasen"
 
-#: crates/linux-defender-core/src/audit.rs:516
+#: crates/linux-defender-core/src/audit.rs:581
 msgid "Service {name} is running"
 msgstr "Tjenesten {name} kjører"
 
-#: crates/linux-defender-core/src/audit.rs:528
+#: crates/linux-defender-core/src/audit.rs:593
 msgid "Daemon is responding"
 msgstr "Tjenesten svarer"
 
-#: crates/linux-defender-core/src/audit.rs:536
+#: crates/linux-defender-core/src/audit.rs:601
 msgid "ClamAV daemon is not running"
 msgstr "ClamAV-tjenesten kjører ikke"
 
-#: crates/linux-defender-core/src/audit.rs:538
+#: crates/linux-defender-core/src/audit.rs:603
 msgid "Start the daemon for faster scanning"
 msgstr "Start tjenesten for raskere skanning"
 
-#: crates/linux-defender-core/src/audit.rs:559
+#: crates/linux-defender-core/src/audit.rs:624
 msgid "Freshclam service is active"
 msgstr "freshclam-tjenesten er aktiv"
 
-#: crates/linux-defender-core/src/audit.rs:567
+#: crates/linux-defender-core/src/audit.rs:632
 msgid "Freshclam automatic update service is not running"
 msgstr "freshclam-tjenesten for automatisk oppdatering kjører ikke"
 
-#: crates/linux-defender-core/src/audit.rs:572
+#: crates/linux-defender-core/src/audit.rs:637
 msgid "Enable automatic database updates"
 msgstr "Slå på automatisk oppdatering av databasen"
 
-#: crates/linux-defender-core/src/audit.rs:596
+#: crates/linux-defender-core/src/audit.rs:661
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:604
+#: crates/linux-defender-core/src/audit.rs:669
 msgid "Scheduled scans are not enabled"
 msgstr "Planlagte skanninger er ikke aktivert"
 
-#: crates/linux-defender-core/src/audit.rs:606
+#: crates/linux-defender-core/src/audit.rs:671
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Aktiver planlagte skanninger under Brukervalg → Rute"
 
-#: crates/linux-defender-core/src/audit.rs:617
+#: crates/linux-defender-core/src/audit.rs:682
 msgid "No scheduling backend is available on this system"
 msgstr "Ingen planleggingsbackend er tilgjengelig på dette systemet"
 
-#: crates/linux-defender-core/src/audit.rs:622
+#: crates/linux-defender-core/src/audit.rs:687
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "Planlagte skanninger krever systemd-brukersesjon eller cron"
 
-#: crates/linux-defender-core/src/audit.rs:812
+#: crates/linux-defender-core/src/audit.rs:877
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:818
+#: crates/linux-defender-core/src/audit.rs:883
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} port lytter, risikable porter: {ports}"
 msgstr[1] "{count} porter lytter, risikable porter: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:829
+#: crates/linux-defender-core/src/audit.rs:894
 msgid "Review if these services need to be exposed"
 msgstr "Vurder om disse tjenestene må være tilgjengelige utenfra"
 
-#: crates/linux-defender-core/src/audit.rs:836
+#: crates/linux-defender-core/src/audit.rs:901
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} port lytter"
 msgstr[1] "{count} porter lytter"
 
-#: crates/linux-defender-core/src/audit.rs:844
+#: crates/linux-defender-core/src/audit.rs:909
 msgid "Review open ports and close unnecessary services"
 msgstr "Se over åpne porter og steng unødvendige tjenester"
 
-#: crates/linux-defender-core/src/audit.rs:857
-#: crates/linux-defender-core/src/network.rs:242
+#: crates/linux-defender-core/src/audit.rs:922
+#: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "Noen nettverkssokkelrader kunne ikke leses."
 
-#: crates/linux-defender-core/src/audit.rs:864
+#: crates/linux-defender-core/src/audit.rs:929
 msgid "No open ports detected"
 msgstr "Fant ingen åpne porter"
 
-#: crates/linux-defender-core/src/audit.rs:916
+#: crates/linux-defender-core/src/audit.rs:981
 msgid "AppArmor is enabled"
 msgstr "AppArmor er slått på"
 
-#: crates/linux-defender-core/src/audit.rs:926
+#: crates/linux-defender-core/src/audit.rs:991
 msgid "AppArmor module is loaded but not enabled"
 msgstr "AppArmor-modulen er lastet, men ikke slått på"
 
-#: crates/linux-defender-core/src/audit.rs:928
+#: crates/linux-defender-core/src/audit.rs:993
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Slå på AppArmor for å isolere programmer"
 
-#: crates/linux-defender-core/src/audit.rs:951
+#: crates/linux-defender-core/src/audit.rs:1016
 msgid "SELinux is enforcing"
 msgstr "SELinux håndhever reglene (enforcing)"
 
-#: crates/linux-defender-core/src/audit.rs:959
+#: crates/linux-defender-core/src/audit.rs:1024
 msgid "SELinux is in permissive mode"
 msgstr "SELinux er i tillatende modus (permissive)"
 
-#: crates/linux-defender-core/src/audit.rs:961
+#: crates/linux-defender-core/src/audit.rs:1026
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr ""
 "Vurder å bytte til håndhevende modus (enforcing) for sterkere beskyttelse"
 
-#: crates/linux-defender-core/src/audit.rs:973
+#: crates/linux-defender-core/src/audit.rs:1038
 msgid "SELinux is disabled"
 msgstr "SELinux er slått av"
 
-#: crates/linux-defender-core/src/audit.rs:976
+#: crates/linux-defender-core/src/audit.rs:1041
 msgid "Enable SELinux for mandatory access control"
 msgstr "Slå på SELinux for obligatorisk tilgangskontroll"
 
-#: crates/linux-defender-core/src/audit.rs:984
-#: crates/linux-defender-core/src/audit.rs:995
+#: crates/linux-defender-core/src/audit.rs:1049
+#: crates/linux-defender-core/src/audit.rs:1060
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1022
+#: crates/linux-defender-core/src/audit.rs:1087
 msgid "Automatic security updates are enabled"
 msgstr "Automatiske sikkerhetsoppdateringer er slått på"
 
-#: crates/linux-defender-core/src/audit.rs:1033
+#: crates/linux-defender-core/src/audit.rs:1098
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended Upgrades er installert, men slått av"
 
-#: crates/linux-defender-core/src/audit.rs:1035
+#: crates/linux-defender-core/src/audit.rs:1100
 msgid "Enable automatic security updates"
 msgstr "Slå på automatiske sikkerhetsoppdateringer"
 
-#: crates/linux-defender-core/src/audit.rs:1049
+#: crates/linux-defender-core/src/audit.rs:1114
 msgid "DNF automatic updates are enabled"
 msgstr "Automatiske oppdateringer med DNF er slått på"
 
-#: crates/linux-defender-core/src/audit.rs:1060
+#: crates/linux-defender-core/src/audit.rs:1125
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF Automatic er installert, men tidsuret er ikke aktivt"
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1130
 msgid "Enable automatic updates"
 msgstr "Slå på automatiske oppdateringer"
 
-#: crates/linux-defender-core/src/audit.rs:1079
+#: crates/linux-defender-core/src/audit.rs:1144
 msgid "Could not determine automatic update status"
 msgstr "Kunne ikke fastslå status for automatiske oppdateringer"
 
-#: crates/linux-defender-core/src/audit.rs:1081
+#: crates/linux-defender-core/src/audit.rs:1146
 msgid "Configure automatic security updates"
 msgstr "Sett opp automatiske sikkerhetsoppdateringer"
 
-#: crates/linux-defender-core/src/audit.rs:1096
+#: crates/linux-defender-core/src/audit.rs:1161
 msgid "System reboot required to apply updates"
 msgstr "Systemet må startes på nytt for å ta i bruk oppdateringene"
 
-#: crates/linux-defender-core/src/audit.rs:1098
+#: crates/linux-defender-core/src/audit.rs:1163
 msgid "Reboot the system to apply pending security updates"
 msgstr ""
 "Start systemet på nytt for å ta i bruk ventende sikkerhetsoppdateringer"
 
-#: crates/linux-defender-core/src/audit.rs:1120
+#: crates/linux-defender-core/src/audit.rs:1185
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1186
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1128
+#: crates/linux-defender-core/src/audit.rs:1193
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1129
+#: crates/linux-defender-core/src/audit.rs:1194
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1144
+#: crates/linux-defender-core/src/audit.rs:1209
 msgid "{name} is installed but not running"
 msgstr "{name} er installert, men kjører ikke"
 
-#: crates/linux-defender-core/src/audit.rs:1163
+#: crates/linux-defender-core/src/audit.rs:1228
 msgid "No intrusion detection system found"
 msgstr "Fant ikke noe system for inntrengingsdeteksjon"
 
-#: crates/linux-defender-core/src/audit.rs:1165
+#: crates/linux-defender-core/src/audit.rs:1230
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Installer fail2ban eller CrowdSec for å beskytte mot angrep"
 
-#: crates/linux-defender-core/src/audit.rs:1192
+#: crates/linux-defender-core/src/audit.rs:1257
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "SSH-serveren kjører ikke (ingen angrepsflate utenfra)"
 
-#: crates/linux-defender-core/src/audit.rs:1206
+#: crates/linux-defender-core/src/audit.rs:1271
 msgid "SSH server is running"
 msgstr "SSH-serveren kjører"
 
-#: crates/linux-defender-core/src/audit.rs:1216
+#: crates/linux-defender-core/src/audit.rs:1281
 msgid "Could not read SSH configuration"
 msgstr "Kunne ikke lese SSH-konfigurasjonen"
 
-#: crates/linux-defender-core/src/audit.rs:1235
+#: crates/linux-defender-core/src/audit.rs:1300
 msgid "Root login: {value}"
 msgstr "Innlogging som root: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1247
+#: crates/linux-defender-core/src/audit.rs:1312
 msgid "Root login is allowed ({value})"
 msgstr "Innlogging som root er tillatt ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1253
+#: crates/linux-defender-core/src/audit.rs:1318
 msgid "Disable root SSH login for security"
 msgstr "Slå av innlogging som root over SSH av hensyn til sikkerheten"
 
-#: crates/linux-defender-core/src/audit.rs:1268
+#: crates/linux-defender-core/src/audit.rs:1333
 msgid "Password authentication is disabled (key-only)"
 msgstr "Passordautentisering er slått av (bare nøkler)"
 
-#: crates/linux-defender-core/src/audit.rs:1276
+#: crates/linux-defender-core/src/audit.rs:1341
 msgid "Password authentication is enabled"
 msgstr "Passordautentisering er slått på"
 
-#: crates/linux-defender-core/src/audit.rs:1278
+#: crates/linux-defender-core/src/audit.rs:1343
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Vurder å slå av passordautentisering og bruke SSH-nøkler i stedet"
 
-#: crates/linux-defender-core/src/audit.rs:1296
+#: crates/linux-defender-core/src/audit.rs:1361
 msgid "X11 forwarding is disabled"
 msgstr "X11-videresending er slått av"
 
-#: crates/linux-defender-core/src/audit.rs:1304
+#: crates/linux-defender-core/src/audit.rs:1369
 msgid "X11 forwarding is enabled"
 msgstr "X11-videresending er slått på"
 
-#: crates/linux-defender-core/src/audit.rs:1306
+#: crates/linux-defender-core/src/audit.rs:1371
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Slå av X11-videresending for å redusere angrepsflaten"
 
-#: crates/linux-defender-core/src/audit.rs:1369
+#: crates/linux-defender-core/src/audit.rs:1434
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1392
+#: crates/linux-defender-core/src/audit.rs:1457
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster kjører og beskytter tilkoblingene"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1415
+#: crates/linux-defender-core/src/audit.rs:1483
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr "Gi Linux Defender tilgang i Portmaster for å se status for hver modul"
 
-#: crates/linux-defender-core/src/audit.rs:1421
+#: crates/linux-defender-core/src/audit.rs:1489
 msgid "Authorize"
 msgstr "Gi tilgang"
 
-#: crates/linux-defender-core/src/audit.rs:1432
+#: crates/linux-defender-core/src/audit.rs:1500
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster er installert, men kjører ikke"
 
-#: crates/linux-defender-core/src/audit.rs:1434
+#: crates/linux-defender-core/src/audit.rs:1502
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Start Portmaster-tjenesten for å slå på nettverksbeskyttelsen"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1448
+#: crates/linux-defender-core/src/audit.rs:1516
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Ikke funnet – valgfri nettverksovervåking og programbrannmur"
 
-#: crates/linux-defender-core/src/audit.rs:1464
+#: crates/linux-defender-core/src/audit.rs:1532
 msgid "Could not probe Portmaster: {error}"
 msgstr "Kunne ikke undersøke Portmaster: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1523
+#: crates/linux-defender-core/src/audit.rs:1591
 msgid "{name} is not installed"
 msgstr "{name} er ikke installert"
 
-#: crates/linux-defender-core/src/audit.rs:1530
+#: crates/linux-defender-core/src/audit.rs:1598
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Installer {name} for omfattende sikkerhetsrevisjon"
 
-#: crates/linux-defender-core/src/audit.rs:1536
+#: crates/linux-defender-core/src/audit.rs:1604
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Installer chkrootkit for å oppdage rootkits"
 
-#: crates/linux-defender-core/src/audit.rs:1539
+#: crates/linux-defender-core/src/audit.rs:1607
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
-#: crates/linux-defender-core/src/audit.rs:1559
+#: crates/linux-defender-core/src/audit.rs:1627
 msgid "Authentication was cancelled"
 msgstr "Autentisering avbrutt"
 
-#: crates/linux-defender-core/src/audit.rs:1567
+#: crates/linux-defender-core/src/audit.rs:1635
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Lynis-revisjon avbrutt etter 5 minutter"
 
-#: crates/linux-defender-core/src/audit.rs:1569
+#: crates/linux-defender-core/src/audit.rs:1637
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "Skanningen etter rootkits ble avbrutt etter 5 minutter"
 
-#: crates/linux-defender-core/src/audit.rs:1588
-#: crates/linux-defender-core/src/audit.rs:1635
+#: crates/linux-defender-core/src/audit.rs:1657
+#: crates/linux-defender-core/src/audit.rs:1704
 msgid "Failed to run Lynis: {error}"
 msgstr "Kunne ikke kjøre Lynis: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1594
+#: crates/linux-defender-core/src/audit.rs:1663
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1664
+#: crates/linux-defender-core/src/audit.rs:1733
 msgid "Score: {score}/100"
 msgstr "Poengsum: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1671
+#: crates/linux-defender-core/src/audit.rs:1741
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "Kjør «sudo lynis audit system» for detaljerte anbefalinger"
 
-#: crates/linux-defender-core/src/audit.rs:1688
+#: crates/linux-defender-core/src/audit.rs:1758
 msgid "Audit completed (exit code {code})"
 msgstr "Revisjon fullført (statuskode {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1744
-#: crates/linux-defender-core/src/audit.rs:1758
+#: crates/linux-defender-core/src/audit.rs:1815
+#: crates/linux-defender-core/src/audit.rs:1829
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr ""
 "Skanningen etter rootkits kunne ikke fullføres (avslutningskode {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1772
+#: crates/linux-defender-core/src/audit.rs:1843
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1775
+#: crates/linux-defender-core/src/audit.rs:1846
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1801
+#: crates/linux-defender-core/src/audit.rs:1872
 msgid "No rootkits detected"
 msgstr "Ingen rootkits oppdaget"
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1884
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "{count} mulig rootkit oppdaget"
 msgstr[1] "{count} mulige rootkits oppdaget"
 
-#: crates/linux-defender-core/src/audit.rs:1821
+#: crates/linux-defender-core/src/audit.rs:1892
 msgid "Investigate the detected threats immediately"
 msgstr "Undersøk de oppdagede truslene med en gang"
 
-#: crates/linux-defender-core/src/audit.rs:1980
-#: crates/linux-defender-core/src/audit/firewall.rs:793
+#: crates/linux-defender-core/src/audit.rs:2053
+#: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Brannmur"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:90
+#: crates/linux-defender-core/src/audit/firewall.rs:92
+msgid "UFW Firewall (last administrator check)"
+msgstr "UFW-brannmur (siste kontroll med administratorrettigheter)"
+
+#. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
+#: crates/linux-defender-core/src/audit/firewall.rs:101
+msgid "Last check with administrator access on {date}: {result}"
+msgstr "Siste kontroll med administratorrettigheter {date}: {result}"
+
+#. Translators: UFW is the name of the firewall application.
+#: crates/linux-defender-core/src/audit/firewall.rs:110
+msgid ""
+"This saved result does not count toward the current status until UFW is "
+"checked again with administrator access."
+msgstr ""
+"Dette lagrede resultatet teller ikke med i gjeldende status før UFW "
+"kontrolleres på nytt med administratorrettigheter."
+
+#: crates/linux-defender-core/src/audit/firewall.rs:188
 msgid "Firewall manager overlap"
 msgstr "Overlapp mellom brannmurbehandlere"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:91
+#: crates/linux-defender-core/src/audit/firewall.rs:189
 msgid ""
 "UFW is active while Firewalld owns its D-Bus name; their rule interaction "
 "was not evaluated."
@@ -483,13 +501,13 @@ msgstr ""
 "UFW er aktiv mens Firewalld eier D-Bus-navnet; samspillet mellom reglene "
 "deres ble ikke vurdert."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:209
+#: crates/linux-defender-core/src/audit/firewall.rs:307
 msgid "UFW was not found at a trusted system path."
 msgstr "UFW ble ikke funnet på en pålitelig systemsti."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:212
-#: crates/linux-defender-core/src/audit/firewall.rs:246
+#: crates/linux-defender-core/src/audit/firewall.rs:310
+#: crates/linux-defender-core/src/audit/firewall.rs:344
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
@@ -497,21 +515,21 @@ msgstr ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:234
+#: crates/linux-defender-core/src/audit/firewall.rs:332
 msgid "The UFW status check timed out."
 msgstr "UFW statuskontroll ble tidsavbrutt."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:237
-#: crates/linux-defender-core/src/audit/firewall.rs:267
+#: crates/linux-defender-core/src/audit/firewall.rs:335
+#: crates/linux-defender-core/src/audit/firewall.rs:365
 msgid "The UFW status check returned incomplete or invalid output."
 msgstr "UFW statuskontroll returnerte ufullstendig eller ugyldig utgang."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:255
+#: crates/linux-defender-core/src/audit/firewall.rs:353
 msgid "The UFW status check failed."
 msgstr "The UFW status check failed."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:384
+#: crates/linux-defender-core/src/audit/firewall.rs:491
 msgid ""
 "UFW is active; the default incoming policy is deny. Listed rules may allow "
 "exceptions."
@@ -519,7 +537,7 @@ msgstr ""
 "UFW er aktiv; standardregelen for innkommende trafikk er avvisning. Oppførte "
 "regler kan tillate unntak."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:391
+#: crates/linux-defender-core/src/audit/firewall.rs:498
 msgid ""
 "UFW is active; the default incoming policy is reject. Listed rules may allow "
 "exceptions."
@@ -527,28 +545,28 @@ msgstr ""
 "UFW er aktiv; standardregelen for innkommende trafikk er avvisning med "
 "avslag. Oppførte regler kan tillate unntak."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:398
+#: crates/linux-defender-core/src/audit/firewall.rs:505
 msgid "UFW is active; the default incoming policy is deny."
 msgstr "UFW er aktiv; standardregelen for innkommende trafikk er avvisning."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:402
+#: crates/linux-defender-core/src/audit/firewall.rs:509
 msgid "UFW is active; the default incoming policy is reject."
 msgstr ""
 "UFW er aktiv; standardregelen for innkommende trafikk er avvisning med "
 "avslag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:406
+#: crates/linux-defender-core/src/audit/firewall.rs:513
 msgid "UFW is active, but the default incoming policy allows traffic."
 msgstr ""
 "UFW er aktiv, men standardregelen for innkommende trafikk tillater trafikk."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:413
+#: crates/linux-defender-core/src/audit/firewall.rs:520
 msgid "UFW is active, but its default incoming policy could not be verified."
 msgstr ""
 "UFW er aktiv, men standardregelen for innkommende trafikk kunne ikke "
 "bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:417
+#: crates/linux-defender-core/src/audit/firewall.rs:524
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
@@ -556,11 +574,11 @@ msgstr ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:421
+#: crates/linux-defender-core/src/audit/firewall.rs:528
 msgid "UFW reports inactive."
 msgstr "UFW rapporterer at den er inaktiv."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:422
+#: crates/linux-defender-core/src/audit/firewall.rs:529
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
@@ -568,35 +586,19 @@ msgstr ""
 "UFW er aktiv, men standardregelen for innkommende trafikk kunne ikke "
 "bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:426
+#: crates/linux-defender-core/src/audit/firewall.rs:533
 msgid "UFW status could not be inspected safely."
 msgstr "UFW-statusen kunne ikke undersøkes på en sikker måte."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:93
-msgid "UFW Firewall (last administrator check)"
-msgstr "UFW-brannmur (siste kontroll med administratorrettigheter)"
-
-#. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
-#: crates/linux-defender-core/src/audit/firewall.rs:102
-msgid "Last check with administrator access on {date}: {result}"
-msgstr "Siste kontroll med administratorrettigheter {date}: {result}"
-
-#. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:111
-msgid ""
-"This saved result does not count toward the current status until UFW is "
-"checked again with administrator access."
-msgstr "Dette lagrede resultatet teller ikke med i gjeldende status før UFW kontrolleres på nytt med administratorrettigheter."
-
-#: crates/linux-defender-core/src/audit/firewall.rs:438
+#: crates/linux-defender-core/src/audit/firewall.rs:545
 msgid "UFW Firewall"
 msgstr "UFW-brannmur"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:443
+#: crates/linux-defender-core/src/audit/firewall.rs:550
 msgid "Check UFW with administrator access"
 msgstr "Sjekk UFW med administrator tilgang"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:445
+#: crates/linux-defender-core/src/audit/firewall.rs:552
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
@@ -604,18 +606,18 @@ msgstr ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:483
+#: crates/linux-defender-core/src/audit/firewall.rs:590
 msgid "Firewalld"
 msgstr "firewalld"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:485
+#: crates/linux-defender-core/src/audit/firewall.rs:592
 msgid ""
 "Firewalld owns its D-Bus name; readiness and firewall policy were not "
 "queried."
 msgstr ""
 "Firewalld eier D-Bus-navnet; beredskap og brannmurregler ble ikke spurt om."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:489
+#: crates/linux-defender-core/src/audit/firewall.rs:596
 msgid ""
 "No Firewalld D-Bus owner was observed; this does not establish kernel "
 "firewall policy."
@@ -623,7 +625,7 @@ msgstr ""
 "Ingen eier av Firewallds D-Bus-navn ble observert; dette fastslår ikke "
 "kjernens brannmurregler."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:493
+#: crates/linux-defender-core/src/audit/firewall.rs:600
 msgid ""
 "Firewalld ownership could not be verified; readiness and firewall policy "
 "were not queried."
@@ -631,23 +633,23 @@ msgstr ""
 "Eierskapet til Firewalld kunne ikke bekreftes; beredskap og brannmurregler "
 "ble ikke spurt om."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:508
+#: crates/linux-defender-core/src/audit/firewall.rs:615
 msgid "firewall-cmd"
 msgstr "firewall-cmd"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:514
+#: crates/linux-defender-core/src/audit/firewall.rs:621
 msgid "firewall-cmd is installed; it was not executed."
 msgstr "firewall-cmd er installert; den ble ikke kjørt."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:521
+#: crates/linux-defender-core/src/audit/firewall.rs:628
 msgid "firewall-cmd could not be confirmed without executing it."
 msgstr "firewall-cmd kunne ikke bekreftes uten å kjøre den."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:659
+#: crates/linux-defender-core/src/audit/firewall.rs:766
 msgid "nftables (native rules)"
 msgstr "nftables (innebygde regler)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:661
+#: crates/linux-defender-core/src/audit/firewall.rs:768
 msgid ""
 "nftables has restrictive default input policies for IPv4 and IPv6; "
 "individual rules may allow exceptions."
@@ -655,7 +657,7 @@ msgstr ""
 "nftables har restriktive standardregler for innkommende IPv4- og IPv6-"
 "trafikk; enkeltregler kan tillate unntak."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:665
+#: crates/linux-defender-core/src/audit/firewall.rs:772
 msgid ""
 "nftables reports a permissive default input policy; remaining coverage may "
 "be incomplete"
@@ -663,18 +665,18 @@ msgstr ""
 "nftables rapporterer en tillatende standardregel for innkommende trafikk; "
 "den øvrige dekningen kan være ufullstendig."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:669
+#: crates/linux-defender-core/src/audit/firewall.rs:776
 msgid ""
 "nftables input policy coverage could not be verified for both IPv4 and IPv6"
 msgstr ""
 "Dekningen av nftables-regler for innkommende IPv4- og IPv6-trafikk kunne "
 "ikke bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:729
+#: crates/linux-defender-core/src/audit/firewall.rs:836
 msgid "iptables (IPv4)"
 msgstr "iptables (IPv4)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:731
+#: crates/linux-defender-core/src/audit/firewall.rs:838
 msgid ""
 "iptables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -682,19 +684,19 @@ msgstr ""
 "iptables har en restriktiv standardregel for INPUT; enkeltregler kan tillate "
 "unntak."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:735
+#: crates/linux-defender-core/src/audit/firewall.rs:842
 msgid "iptables has a permissive INPUT default policy"
 msgstr "iptables har en tillatende standardregel for INPUT."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:736
+#: crates/linux-defender-core/src/audit/firewall.rs:843
 msgid "iptables INPUT policy could not be verified"
 msgstr "iptables-regelen for INPUT kunne ikke bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:742
+#: crates/linux-defender-core/src/audit/firewall.rs:849
 msgid "iptables (IPv6)"
 msgstr "iptables (IPv6)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:744
+#: crates/linux-defender-core/src/audit/firewall.rs:851
 msgid ""
 "ip6tables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -702,15 +704,15 @@ msgstr ""
 "ip6tables har en restriktiv standardregel for INPUT; enkeltregler kan "
 "tillate unntak."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:748
+#: crates/linux-defender-core/src/audit/firewall.rs:855
 msgid "ip6tables has a permissive INPUT default policy"
 msgstr "ip6tables har en tillatende standardregel for INPUT."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:749
+#: crates/linux-defender-core/src/audit/firewall.rs:856
 msgid "ip6tables INPUT policy could not be verified"
 msgstr "ip6tables-regelen for INPUT kunne ikke bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:796
+#: crates/linux-defender-core/src/audit/firewall.rs:903
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
@@ -718,31 +720,31 @@ msgstr ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:801
+#: crates/linux-defender-core/src/audit/firewall.rs:908
 msgid "Firewalld is active and managing the firewall."
 msgstr "Firewalld er aktiv og forvalter brannmuren."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:806
+#: crates/linux-defender-core/src/audit/firewall.rs:913
 msgid "No active firewall manager was detected."
 msgstr "Ingen aktiv brannmurforvalter ble oppdaget."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:810
+#: crates/linux-defender-core/src/audit/firewall.rs:917
 msgid "Enable UFW or Firewalld to protect the system."
 msgstr "Aktiver UFW eller Firewalld for å beskytte systemet."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:813
+#: crates/linux-defender-core/src/audit/firewall.rs:920
 msgid "The active firewall manager could not be verified."
 msgstr "Den aktive brannmurbehandleren kunne ikke bekreftes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:829
+#: crates/linux-defender-core/src/audit/firewall.rs:936
 msgid "Gufw"
 msgstr "Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:835
+#: crates/linux-defender-core/src/audit/firewall.rs:942
 msgid "Gufw is available."
 msgstr "Gufw er tilgjengelig."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:838
+#: crates/linux-defender-core/src/audit/firewall.rs:945
 msgid ""
 "Gufw was not confirmed; this optional inventory does not affect firewall "
 "policy analysis."
@@ -750,19 +752,19 @@ msgstr ""
 "Gufw ble ikke bekreftet; denne valgfrie inventaroppføringen påvirker ikke "
 "analysen av brannmurregler."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:846
+#: crates/linux-defender-core/src/audit/firewall.rs:953
 msgid "Open Gufw"
 msgstr "Åpne Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:852
+#: crates/linux-defender-core/src/audit/firewall.rs:959
 msgid "Firewall Config"
 msgstr "Firewall Config"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:858
+#: crates/linux-defender-core/src/audit/firewall.rs:965
 msgid "Firewall Config is available."
 msgstr "Firewall Config er tilgjengelig."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:861
+#: crates/linux-defender-core/src/audit/firewall.rs:968
 msgid ""
 "Firewall Config was not confirmed; this optional inventory does not affect "
 "firewall policy analysis."
@@ -770,20 +772,20 @@ msgstr ""
 "Firewall Config ble ikke bekreftet; denne valgfrie inventaroppføringen "
 "påvirker ikke analysen av brannmurregler."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:869
+#: crates/linux-defender-core/src/audit/firewall.rs:976
 msgid "Open Firewall Config"
 msgstr "Åpne Firewall Config"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:907
+#: crates/linux-defender-core/src/audit/firewall.rs:1014
 msgid "Plasma Firewall"
 msgstr "Plasma Firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:913
+#: crates/linux-defender-core/src/audit/firewall.rs:1020
 msgid "Plasma Firewall is installed; it manages an existing firewall backend."
 msgstr ""
 "Plasma Firewall er installert; den styrer en eksisterende brannmurkomponent."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:923
+#: crates/linux-defender-core/src/audit/firewall.rs:1030
 msgid "Plasma Firewall was not confirmed; it is only a management module."
 msgstr ""
 "Plasma Firewall ble ikke bekreftet; den er bare en administrasjonsmodul."
@@ -1142,7 +1144,7 @@ msgstr ""
 "Kunne ikke settes i karantene:"
 
 #: crates/linux-defender-core/src/cli.rs:928
-#: crates/linux-defender-core/src/logs.rs:1531
+#: crates/linux-defender-core/src/logs.rs:1601
 msgid "Threats Detected"
 msgstr "Trusler oppdaget"
 
@@ -1189,7 +1191,7 @@ msgid "No quarantined files."
 msgstr "Ingen filer i karantene."
 
 #: crates/linux-defender-core/src/cli.rs:1021
-#: crates/linux-defender-core/src/logs.rs:1214
+#: crates/linux-defender-core/src/logs.rs:1284
 msgid "ID"
 msgstr "ID"
 
@@ -1508,17 +1510,17 @@ msgid "No scan history found."
 msgstr "Fant ingen skannehistorikk."
 
 #: crates/linux-defender-core/src/cli.rs:1935
-#: crates/linux-defender-core/src/logs.rs:1224
+#: crates/linux-defender-core/src/logs.rs:1294
 msgid "Type"
 msgstr "Type"
 
 #: crates/linux-defender-core/src/cli.rs:1936
-#: crates/linux-defender-core/src/logs.rs:1229
+#: crates/linux-defender-core/src/logs.rs:1299
 msgid "Status"
 msgstr "Status"
 
 #: crates/linux-defender-core/src/cli.rs:1937
-#: crates/linux-defender-core/src/logs.rs:1248
+#: crates/linux-defender-core/src/logs.rs:1318
 msgid "Summary"
 msgstr "Sammendrag"
 
@@ -1581,40 +1583,45 @@ msgstr "Konfigurasjonsbane vises mer enn én gang: {path}"
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "Konfigurasjonstyper som deler {setting} må bruke samme bane"
 
-#: crates/linux-defender-core/src/config.rs:841
+#: crates/linux-defender-core/src/config.rs:851
+#: crates/linux-defender-core/src/config.rs:1235
+msgid "{key}: value contains a control character"
+msgstr "{key}: value contains a control character"
+
+#: crates/linux-defender-core/src/config.rs:858
 msgid "Cannot prepare {path}: {error}"
 msgstr "Kan ikke forberede {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:939
+#: crates/linux-defender-core/src/config.rs:956
 msgid "Cannot read {path}: {error}"
 msgstr "Kan ikke lese {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:949
+#: crates/linux-defender-core/src/config.rs:966
 msgid "Configuration is not a regular file: {path}"
 msgstr "Konfigurasjonen er ikke en vanlig fil: {path}"
 
-#: crates/linux-defender-core/src/config.rs:955
+#: crates/linux-defender-core/src/config.rs:972
 msgid "Cannot create {path}: {error}"
 msgstr "Kan ikke opprette {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:964
+#: crates/linux-defender-core/src/config.rs:981
 msgid "Cannot write {path}: {error}"
 msgstr "Kan ikke skrive {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1111
-#: crates/linux-defender-core/src/config.rs:1121
+#: crates/linux-defender-core/src/config.rs:1129
+#: crates/linux-defender-core/src/config.rs:1139
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr "Configuration directive {key} cannot be changed through Linux Defender"
 
-#: crates/linux-defender-core/src/config.rs:1141
+#: crates/linux-defender-core/src/config.rs:1159
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
 
-#: crates/linux-defender-core/src/config.rs:1153
+#: crates/linux-defender-core/src/config.rs:1171
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr "{key}: running ClamAV as root is not allowed"
 
-#: crates/linux-defender-core/src/config.rs:1170
+#: crates/linux-defender-core/src/config.rs:1188
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1622,45 +1629,41 @@ msgstr ""
 "Sanntidsskanning krever minst én sløyfeforebyggende ekskludering: Ekskluder "
 "brukernavn, ekskluder bruker-ID eller ekskluder rotbruker"
 
-#: crates/linux-defender-core/src/config.rs:1217
-msgid "{key}: value contains a control character"
-msgstr "{key}: value contains a control character"
-
-#: crates/linux-defender-core/src/config.rs:1223
+#: crates/linux-defender-core/src/config.rs:1241
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: ugyldig boolsk verdi: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1253
+#: crates/linux-defender-core/src/config.rs:1271
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: verdien {value} er under minimum {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1264
+#: crates/linux-defender-core/src/config.rs:1282
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: verdien {value} overskrider maksimum {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1276
+#: crates/linux-defender-core/src/config.rs:1294
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: ikke et gyldig heltall: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1285
+#: crates/linux-defender-core/src/config.rs:1303
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: størrelsen må starte med et tall: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1302
+#: crates/linux-defender-core/src/config.rs:1320
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1322
+#: crates/linux-defender-core/src/config.rs:1340
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr "{key}: path must stay inside the standard ClamAV directories"
 
-#: crates/linux-defender-core/src/config.rs:1342
+#: crates/linux-defender-core/src/config.rs:1360
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: strengverdien kan ikke være tom"
 
-#: crates/linux-defender-core/src/config.rs:1353
+#: crates/linux-defender-core/src/config.rs:1371
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL-en må starte med http(s)://, ftp(s):// eller file://"
 
@@ -1723,92 +1726,92 @@ msgstr ""
 "{binary} er ikke installert. Installer den nødvendige ClamAV-pakken for "
 "distribusjonen din."
 
-#: crates/linux-defender-core/src/logs.rs:1207
+#: crates/linux-defender-core/src/logs.rs:1277
 msgid "SCAN LOG"
 msgstr "SKANNELOGG"
 
-#: crates/linux-defender-core/src/logs.rs:1209
+#: crates/linux-defender-core/src/logs.rs:1279
 msgid "UPDATE LOG"
 msgstr "OPPDATERINGSLOGG"
 
-#: crates/linux-defender-core/src/logs.rs:1219
+#: crates/linux-defender-core/src/logs.rs:1289
 msgid "Timestamp"
 msgstr "Tidsstempel"
 
-#: crates/linux-defender-core/src/logs.rs:1234
+#: crates/linux-defender-core/src/logs.rs:1304
 msgid "Duration"
 msgstr "Varighet"
 
-#: crates/linux-defender-core/src/logs.rs:1242
+#: crates/linux-defender-core/src/logs.rs:1312
 msgid "Full Output"
 msgstr "Fullstendig utdata"
 
-#: crates/linux-defender-core/src/logs.rs:1273
+#: crates/linux-defender-core/src/logs.rs:1343
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} sekund"
 msgstr[1] "{count} sekunder"
 
-#: crates/linux-defender-core/src/logs.rs:1282
+#: crates/linux-defender-core/src/logs.rs:1352
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1294
+#: crates/linux-defender-core/src/logs.rs:1364
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1518
+#: crates/linux-defender-core/src/logs.rs:1588
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Skanning fullført"
 
-#: crates/linux-defender-core/src/logs.rs:1521
+#: crates/linux-defender-core/src/logs.rs:1591
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Fant {count} trussel{suffix}"
 msgstr[1] "Fant {count} trusler{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1536
+#: crates/linux-defender-core/src/logs.rs:1606
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Skanning avbrutt"
 
-#: crates/linux-defender-core/src/logs.rs:1539
+#: crates/linux-defender-core/src/logs.rs:1609
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Skannefeil"
 
-#: crates/linux-defender-core/src/logs.rs:1550
+#: crates/linux-defender-core/src/logs.rs:1620
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Skannet: {count} fil"
 msgstr[1] "Skannet: {count} filer"
 
-#: crates/linux-defender-core/src/logs.rs:1557
+#: crates/linux-defender-core/src/logs.rs:1627
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} mappe"
 msgstr[1] "{count} mapper"
 
-#: crates/linux-defender-core/src/logs.rs:1568
+#: crates/linux-defender-core/src/logs.rs:1638
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Trussel funnet: {count}"
 msgstr[1] "Trusler funnet: {count}"
 
-#: crates/linux-defender-core/src/network.rs:118
+#: crates/linux-defender-core/src/network.rs:133
 msgid "Network action is not supported."
 msgstr "Nettverkshandling støttes ikke."
 
-#: crates/linux-defender-core/src/network.rs:122
+#: crates/linux-defender-core/src/network.rs:137
 msgid "Network snapshot accepts no arguments."
 msgstr "Nettverksøyeblikksbilde godtar ingen argumenter."
 
-#: crates/linux-defender-core/src/network.rs:238
+#: crates/linux-defender-core/src/network.rs:255
 msgid ""
 "Some network socket rows could not be read, and the list was limited to 4096 "
 "rows."
@@ -1816,25 +1819,25 @@ msgstr ""
 "Noen nettverkssokkelrader kunne ikke leses, og listen var begrenset til 4096 "
 "rader."
 
-#: crates/linux-defender-core/src/network.rs:243
+#: crates/linux-defender-core/src/network.rs:260
 msgid "Network socket list was limited to 4096 rows."
 msgstr "Nettverkssokkellisten var begrenset til 4096 rader."
 
-#: crates/linux-defender-core/src/network.rs:250
+#: crates/linux-defender-core/src/network.rs:267
 msgid "Network socket listing timed out. Try again."
 msgstr "Nettverkssokkellisten ble tidsavbrutt. Prøv igjen."
 
-#: crates/linux-defender-core/src/network.rs:254
+#: crates/linux-defender-core/src/network.rs:271
 msgid "Network socket listing could not be completed safely. Try again."
 msgstr "Nettverkssokkellisten kunne ikke fullføres trygt. Prøv igjen."
 
-#: crates/linux-defender-core/src/network.rs:261
+#: crates/linux-defender-core/src/network.rs:278
 msgid ""
 "Network socket listing returned invalid text and could not be read safely."
 msgstr ""
 "Nettverkssokkellisten returnerte ugyldig tekst og kunne ikke leses trygt."
 
-#: crates/linux-defender-core/src/network.rs:268
+#: crates/linux-defender-core/src/network.rs:285
 msgid ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -2164,12 +2167,12 @@ msgstr[1] ""
 "{count} ikke-dødelige advarsler under skanning; noen filer kan bare ha blitt "
 "skannet delvis"
 
-#: crates/linux-defender-core/src/scheduler.rs:1040
+#: crates/linux-defender-core/src/scheduler.rs:1088
 msgid "Scheduled scan cancelled"
 msgstr "Planlagt skanning avbrutt"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1059
+#: crates/linux-defender-core/src/scheduler.rs:1107
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2178,59 +2181,59 @@ msgstr ""
 "[--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1100
+#: crates/linux-defender-core/src/scheduler.rs:1148
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1109
+#: crates/linux-defender-core/src/scheduler.rs:1157
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "Planlagt skanning ble hoppet over (går på batteri)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1126
+#: crates/linux-defender-core/src/scheduler.rs:1174
 msgid "Warning: Target does not exist: {target}"
 msgstr "Advarsel: Målet finnes ikke: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1138
+#: crates/linux-defender-core/src/scheduler.rs:1186
 msgid "Error: No valid scan targets found"
 msgstr "Feil: Fant ingen gyldig mål for skanning"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1142
+#: crates/linux-defender-core/src/scheduler.rs:1190
 msgid "Dry run mode — scan not executed"
 msgstr "Tørrkjøringsmodus — skanning ikke utført"
 
-#: crates/linux-defender-core/src/scheduler.rs:1150
+#: crates/linux-defender-core/src/scheduler.rs:1198
 msgid "  Skip on battery: {value}"
 msgstr "  Hopp over på batteri: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1155
+#: crates/linux-defender-core/src/scheduler.rs:1203
 msgid "  Auto quarantine: {value}"
 msgstr "  Automatisk karantene: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1163
+#: crates/linux-defender-core/src/scheduler.rs:1211
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} mål: {targets:?}"
 msgstr[1] "  {count} mål: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1187
+#: crates/linux-defender-core/src/scheduler.rs:1235
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "Planlagt skanning mislyktes: ClamAV er utilgjengelig"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1197
+#: crates/linux-defender-core/src/scheduler.rs:1245
 msgid "Error: ClamAV not available — {error}"
 msgstr "Feil: ClamAV er ikke tilgjengelig — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1206
+#: crates/linux-defender-core/src/scheduler.rs:1254
 msgid "Scheduled Scan Failed"
 msgstr "Planlagt skanning mislyktes"
 
-#: crates/linux-defender-core/src/scheduler.rs:1207
+#: crates/linux-defender-core/src/scheduler.rs:1255
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV er utilgjengelig. Installer ClamAV."
 
-#: crates/linux-defender-core/src/scheduler.rs:1279
+#: crates/linux-defender-core/src/scheduler.rs:1327
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
@@ -2239,71 +2242,71 @@ msgstr[0] ""
 msgstr[1] ""
 "Planlagt skanning fant {infected} trusler, {quarantined} satt i karantene"
 
-#: crates/linux-defender-core/src/scheduler.rs:1290
+#: crates/linux-defender-core/src/scheduler.rs:1338
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "Planlagt skanning fant {count} trussel"
 msgstr[1] "Planlagt skanning fant {count} trusler"
 
-#: crates/linux-defender-core/src/scheduler.rs:1299
+#: crates/linux-defender-core/src/scheduler.rs:1347
 msgid "Scheduled scan completed with errors"
 msgstr "Planlagt skanning ble fullført med feil"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1302
+#: crates/linux-defender-core/src/scheduler.rs:1350
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] "Planlagt skanning fullført – {count} fil skannet, ingen trusler"
 msgstr[1] "Planlagt skanning fullført – {count} filer skannet, ingen trusler"
 
-#: crates/linux-defender-core/src/scheduler.rs:1317
+#: crates/linux-defender-core/src/scheduler.rs:1365
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "Skannetid: {duration:.1f} sekunder"
 
-#: crates/linux-defender-core/src/scheduler.rs:1319
+#: crates/linux-defender-core/src/scheduler.rs:1367
 msgid "Files Scanned: {count}"
 msgstr "Filer skannet: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1320
+#: crates/linux-defender-core/src/scheduler.rs:1368
 msgid "Threats Found: {count}"
 msgstr "Trusler funnet: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1321
+#: crates/linux-defender-core/src/scheduler.rs:1369
 msgid "Targets: {targets}"
 msgstr "Mål: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1325
+#: crates/linux-defender-core/src/scheduler.rs:1373
 msgid "Quarantined: {count}"
 msgstr "Satt i karantene: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1330
+#: crates/linux-defender-core/src/scheduler.rs:1378
 msgid "Quarantine Failed: {count}"
 msgstr "Mislykket karantene: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1358
+#: crates/linux-defender-core/src/scheduler.rs:1406
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "Planlagt skanning: trusler oppdaget!"
 
-#: crates/linux-defender-core/src/scheduler.rs:1364
+#: crates/linux-defender-core/src/scheduler.rs:1412
 msgid "Scheduled Scan Completed"
 msgstr "Planlagt skanning er fullført"
 
-#: crates/linux-defender-core/src/scheduler.rs:1365
+#: crates/linux-defender-core/src/scheduler.rs:1413
 msgid "Scan completed with some errors. Check logs for details."
 msgstr "Skanning fullført med noen feil. Se loggene for detaljer."
 
-#: crates/linux-defender-core/src/scheduler.rs:1373
+#: crates/linux-defender-core/src/scheduler.rs:1421
 msgid "Scheduled Scan Complete"
 msgstr "Planlagt skanning fullført"
 
-#: crates/linux-defender-core/src/scheduler.rs:1386
+#: crates/linux-defender-core/src/scheduler.rs:1434
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "Kunne ikke sette i karantene: {count} fil"
 msgstr[1] "Kunne ikke sette i karantene: {count} filer"
 
-#: crates/linux-defender-core/src/scheduler.rs:1412
+#: crates/linux-defender-core/src/scheduler.rs:1460
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2311,15 +2314,15 @@ msgstr ""
 "Batterinivå: {percent:.0f} %\n"
 "Skanningen ble hoppet over på grunn av batteriinnstillingene."
 
-#: crates/linux-defender-core/src/scheduler.rs:1417
+#: crates/linux-defender-core/src/scheduler.rs:1465
 msgid "Scan skipped due to battery-aware settings."
 msgstr "Skanning hoppet over på grunn av batteribevisste innstillinger."
 
-#: crates/linux-defender-core/src/scheduler.rs:1423
+#: crates/linux-defender-core/src/scheduler.rs:1471
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "Hopper over skanningen: maskinen går på batteri ({percent:.0f} %)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1428
+#: crates/linux-defender-core/src/scheduler.rs:1476
 msgid "Skipping scan: running on battery power"
 msgstr "Hopper over skanning: kjører på batteristrøm"
 
@@ -2752,51 +2755,51 @@ msgstr "Skanner enhet"
 msgid "Device Scan Complete"
 msgstr "Skanning av enhet fullført"
 
-#: desktop/src-tauri/src/runtime.rs:525
+#: desktop/src-tauri/src/runtime.rs:529
 msgid "Quick Scan"
 msgstr "Rask skanning"
 
-#: desktop/src-tauri/src/runtime.rs:526
+#: desktop/src-tauri/src/runtime.rs:530
 msgid "Full Scan"
 msgstr "Full skanning"
 
-#: desktop/src-tauri/src/runtime.rs:527
+#: desktop/src-tauri/src/runtime.rs:531
 msgid "Home Folder"
 msgstr "Hjemmappe"
 
-#: desktop/src-tauri/src/runtime.rs:528
+#: desktop/src-tauri/src/runtime.rs:532
 msgid "Update Database"
 msgstr "Oppdater database"
 
-#: desktop/src-tauri/src/runtime.rs:529
+#: desktop/src-tauri/src/runtime.rs:533
 msgid "Scan Profile"
 msgstr "Skanneprofil"
 
-#: desktop/src-tauri/src/runtime.rs:530
+#: desktop/src-tauri/src/runtime.rs:534
 msgid "Quit"
 msgstr "Avslutt"
 
-#: desktop/src-tauri/src/runtime.rs:531
+#: desktop/src-tauri/src/runtime.rs:535
 msgid "Scanning…"
 msgstr "Skanner …"
 
-#: desktop/src-tauri/src/runtime.rs:532
+#: desktop/src-tauri/src/runtime.rs:536
 msgid "Updating…"
 msgstr "Oppdaterer …"
 
-#: desktop/src-tauri/src/runtime.rs:938
+#: desktop/src-tauri/src/runtime.rs:973
 msgid "Add Folders"
 msgstr "Legg til mapper"
 
-#: desktop/src-tauri/src/runtime.rs:940
+#: desktop/src-tauri/src/runtime.rs:975
 msgid "Add Files"
 msgstr "Legg til filer"
 
-#: desktop/src-tauri/src/runtime.rs:1025
+#: desktop/src-tauri/src/runtime.rs:1060
 msgid "Export"
 msgstr "Eksporter"
 
-#: desktop/src-tauri/src/runtime.rs:1286
+#: desktop/src-tauri/src/runtime.rs:1322
 msgid "Open"
 msgstr "Åpne"
 
@@ -2804,7 +2807,7 @@ msgstr "Åpne"
 msgid "Overview"
 msgstr "Oversikt"
 
-#: desktop/src/App.tsx:122 desktop/src/App.tsx:1174
+#: desktop/src/App.tsx:122 desktop/src/App.tsx:1180
 #: desktop/src/pages/Scan.tsx:766 desktop/src/pages/Scan.tsx:768
 msgid "Scan"
 msgstr "Skanning"
@@ -2814,7 +2817,7 @@ msgstr "Skanning"
 msgid "Database"
 msgstr "Database"
 
-#: desktop/src/App.tsx:126 desktop/src/pages/Logs.tsx:365
+#: desktop/src/App.tsx:126 desktop/src/pages/Logs.tsx:385
 msgid "Logs"
 msgstr "Logger"
 
@@ -2835,8 +2838,8 @@ msgstr "Revisjon"
 msgid "Network"
 msgstr "Nettverk"
 
-#: desktop/src/App.tsx:138 desktop/src/App.tsx:989 desktop/src/App.tsx:1086
-#: desktop/src/App.tsx:1176 desktop/src/pages/Preferences.tsx:183
+#: desktop/src/App.tsx:138 desktop/src/App.tsx:993 desktop/src/App.tsx:1092
+#: desktop/src/App.tsx:1182 desktop/src/pages/Preferences.tsx:183
 msgid "Preferences"
 msgstr "Brukervalg"
 
@@ -2849,163 +2852,172 @@ msgstr "Profiler"
 msgid "Results"
 msgstr "Resultater"
 
-#: desktop/src/App.tsx:316 desktop/src/pages/ConfigPreferences.tsx:624
+#: desktop/src/App.tsx:320 desktop/src/pages/ConfigPreferences.tsx:637
 msgid "Could not open link"
 msgstr "Kunne ikke åpne linken"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:457 desktop/src/App.tsx:472 desktop/src/App.tsx:490
+#: desktop/src/App.tsx:461 desktop/src/App.tsx:476 desktop/src/App.tsx:494
 #: desktop/src/pages/Scan.tsx:545
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "Skanning pågår – vent til den er ferdig før du endrer mål"
 
-#: desktop/src/App.tsx:536
+#: desktop/src/App.tsx:540
 msgid "The privileged-helper installation returned an invalid status."
 msgstr ""
 "Installasjonen av den privilegerte hjelperen returnerte en ugyldig status."
 
-#: desktop/src/App.tsx:543
+#: desktop/src/App.tsx:547
 msgid "The privileged helper was installed successfully."
 msgstr "Den privilegerte hjelperen er installert."
 
-#: desktop/src/App.tsx:545
+#: desktop/src/App.tsx:549
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "Den privilegerte hjelperen er fortsatt utilgjengelig. Prøv på nytt eller "
 "installer den manuelt."
 
-#: desktop/src/App.tsx:861
+#: desktop/src/App.tsx:865
 msgid "The privileged-helper status returned an invalid response."
 msgstr "Statusen for den privilegerte hjelperen returnerte et ugyldig svar."
 
-#: desktop/src/App.tsx:980
+#: desktop/src/App.tsx:984
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:987
+#: desktop/src/App.tsx:991
 msgid "Back"
 msgstr "Tilbake"
 
-#: desktop/src/App.tsx:995 desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/App.tsx:998 desktop/src/App.tsx:999 desktop/src/App.tsx:1001
+#: desktop/src/pages/ConfigPreferences.tsx:1112
 #: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:285
 msgid "Saving…"
 msgstr "Lagrer …"
 
-#: desktop/src/App.tsx:995 desktop/src/pages/Preferences.tsx:32
+#: desktop/src/App.tsx:998 desktop/src/App.tsx:999
+msgid "Save every pending change"
+msgstr "Save every pending change"
+
+#: desktop/src/App.tsx:998 desktop/src/App.tsx:999
+msgid "Everything is saved"
+msgstr "Everything is saved"
+
+#: desktop/src/App.tsx:1001 desktop/src/pages/Preferences.tsx:32
 msgid "Save"
 msgstr "Lagre"
 
-#: desktop/src/App.tsx:1018
+#: desktop/src/App.tsx:1024
 msgid "Scan File or Folder"
 msgstr "Skann fil eller mappe"
 
-#: desktop/src/App.tsx:1025
+#: desktop/src/App.tsx:1031
 msgid "Choose scan targets"
 msgstr "Velg skannemål"
 
-#: desktop/src/App.tsx:1035
+#: desktop/src/App.tsx:1041
 msgid "Scan Files"
 msgstr "Skann filer"
 
-#: desktop/src/App.tsx:1039
+#: desktop/src/App.tsx:1045
 msgid "Scan Folders"
 msgstr "Skann mapper"
 
-#: desktop/src/App.tsx:1046
+#: desktop/src/App.tsx:1052
 msgid "Scan System (Quick Scan)"
 msgstr "Skann systemet (rask skanning)"
 
-#: desktop/src/App.tsx:1048
+#: desktop/src/App.tsx:1054
 msgid "About"
 msgstr "Om"
 
-#: desktop/src/App.tsx:1056 desktop/src/App.tsx:1057
+#: desktop/src/App.tsx:1062 desktop/src/App.tsx:1063
 msgid "Menu"
 msgstr "Meny"
 
-#: desktop/src/App.tsx:1076
+#: desktop/src/App.tsx:1082
 msgid "Application menu"
 msgstr "Applikasjonsmeny"
 
-#: desktop/src/App.tsx:1099
+#: desktop/src/App.tsx:1105
 msgid "Main navigation"
 msgstr "Hovednavigasjon"
 
-#: desktop/src/App.tsx:1100
+#: desktop/src/App.tsx:1106
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1104
+#: desktop/src/App.tsx:1110
 msgid "Views"
 msgstr "Visninger"
 
-#: desktop/src/App.tsx:1121
+#: desktop/src/App.tsx:1127
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1138 desktop/src/pages/Quarantine.tsx:367
+#: desktop/src/App.tsx:1144 desktop/src/pages/Quarantine.tsx:367
 msgid "Dismiss"
 msgstr "Lukk"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1169
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1164
+#: desktop/src/App.tsx:1170
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1166
+#: desktop/src/App.tsx:1172
 msgid "Version"
 msgstr "Versjon"
 
-#: desktop/src/App.tsx:1167 desktop/src/pages/SettingsPreferences.tsx:299
+#: desktop/src/App.tsx:1173 desktop/src/pages/SettingsPreferences.tsx:299
 #: desktop/src/pages/SettingsPreferences.tsx:300
 msgid "Language"
 msgstr "Språk"
 
-#: desktop/src/App.tsx:1168
+#: desktop/src/App.tsx:1174
 msgid "License"
 msgstr "Lisens"
 
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1177
 msgid "Keyboard shortcuts"
 msgstr "Hurtigtaster"
 
-#: desktop/src/App.tsx:1181
+#: desktop/src/App.tsx:1187
 msgid "Project website"
 msgstr "Prosjektets nettside"
 
-#: desktop/src/App.tsx:1182 desktop/src/pages/ConfigPreferences.tsx:993
+#: desktop/src/App.tsx:1188 desktop/src/pages/ConfigPreferences.tsx:1025
 msgid "Documentation"
 msgstr "Dokumentasjon"
 
-#: desktop/src/App.tsx:1183
+#: desktop/src/App.tsx:1189
 msgid "Issue tracker"
 msgstr "Problemsporing"
 
-#: desktop/src/App.tsx:1185
+#: desktop/src/App.tsx:1191
 msgid "Could not load contributor credits: {error}"
 msgstr "Kunne ikke laste inn bidragsyterkrediteringer: {error}"
 
-#: desktop/src/App.tsx:1190
+#: desktop/src/App.tsx:1196
 msgid "Contributors"
 msgstr "Bidragsytere"
 
-#: desktop/src/App.tsx:1199
+#: desktop/src/App.tsx:1205
 msgid "Translator credits"
 msgstr "Oversetterkrediteringer"
 
-#: desktop/src/App.tsx:1202
+#: desktop/src/App.tsx:1208
 msgid "Loading contributor credits…"
 msgstr "Laster inn bidragsyterkrediteringer…"
 
-#: desktop/src/App.tsx:1204
+#: desktop/src/App.tsx:1210
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1205
+#: desktop/src/App.tsx:1211
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -3013,58 +3025,56 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1206 desktop/src/pages/Scan.tsx:286
+#: desktop/src/App.tsx:1212 desktop/src/pages/Scan.tsx:286
 msgid "Remember my choice"
 msgstr "Husk valget mitt"
 
-#: desktop/src/App.tsx:1207 desktop/src/App.tsx:1211
-#: desktop/src/ScanProgressPanel.tsx:32
-#: desktop/src/pages/ConfigPreferences.tsx:1105
-#: desktop/src/pages/Database.tsx:359 desktop/src/pages/Database.tsx:385
-#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Network.tsx:553
-#: desktop/src/pages/Profiles.tsx:245 desktop/src/pages/Profiles.tsx:246
-#: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:250
-#: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:828
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/App.tsx:1213 desktop/src/App.tsx:1217
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Database.tsx:359
+#: desktop/src/pages/Database.tsx:385 desktop/src/pages/Logs.tsx:458
+#: desktop/src/pages/Network.tsx:556 desktop/src/pages/Profiles.tsx:245
+#: desktop/src/pages/Profiles.tsx:246 desktop/src/pages/Quarantine.tsx:408
+#: desktop/src/pages/Results.tsx:250 desktop/src/pages/Scan.tsx:278
+#: desktop/src/pages/Scan.tsx:828 desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
+#: desktop/src/pages/SettingsPreferences.tsx:594
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: desktop/src/App.tsx:1207 desktop/src/pages/SettingsPreferences.tsx:145
+#: desktop/src/App.tsx:1213 desktop/src/pages/SettingsPreferences.tsx:145
 msgid "Minimize to tray"
 msgstr "Minimer til varslingsområdet"
 
-#: desktop/src/App.tsx:1209
+#: desktop/src/App.tsx:1215
 msgid "Scan in Progress"
 msgstr "Skanning pågår"
 
-#: desktop/src/App.tsx:1210
+#: desktop/src/App.tsx:1216
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "En skanning kjører fortsatt. Avbryting kan gi delvise resultater."
 
-#: desktop/src/App.tsx:1211
+#: desktop/src/App.tsx:1217
 msgid "Keep Scanning"
 msgstr "Fortsett skanningen"
 
-#: desktop/src/App.tsx:1211
+#: desktop/src/App.tsx:1217
 msgid "Cancel Scan and Close"
 msgstr "Avbryt skanningen og lukk"
 
-#: desktop/src/App.tsx:1211 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1217 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:379
 #: desktop/src/pages/Scan.tsx:385 desktop/src/pages/Scan.tsx:397
-#: desktop/src/pages/SettingsPreferences.tsx:352
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Close"
 msgstr "Lukk"
 
-#: desktop/src/App.tsx:1213
+#: desktop/src/App.tsx:1219
 msgid "Install Privileged Helper"
 msgstr "Installer privilegert hjelper"
 
-#: desktop/src/App.tsx:1214
+#: desktop/src/App.tsx:1220
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3072,12 +3082,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1216 desktop/src/HelperTrustErrorDialog.tsx:52
+#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:52
 msgid "Installing the helper requires administrator authorization."
 msgstr "Installasjon av hjelperen krever administratorautorisasjon."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1217
+#: desktop/src/App.tsx:1223
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -3085,27 +3095,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1222 desktop/src/HelperTrustErrorDialog.tsx:78
+#: desktop/src/App.tsx:1228 desktop/src/HelperTrustErrorDialog.tsx:78
 msgid "Installing privileged helper…"
 msgstr "Installerer privilegert hjelper …"
 
-#: desktop/src/App.tsx:1224
+#: desktop/src/App.tsx:1230
 msgid "Not now"
 msgstr "Ikke nå"
 
-#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1230 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Installing…"
 msgstr "Installerer …"
 
-#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1230 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Try Again"
 msgstr "Prøv igjen"
 
-#: desktop/src/App.tsx:1224 desktop/src/HelperTrustErrorDialog.tsx:86
+#: desktop/src/App.tsx:1230 desktop/src/HelperTrustErrorDialog.tsx:86
 msgid "Install Helper"
 msgstr "Installer hjelper"
 
-#: desktop/src/App.tsx:1224
+#: desktop/src/App.tsx:1230
 msgid "Open Preferences"
 msgstr "Åpne Brukervalg"
 
@@ -3160,7 +3170,7 @@ msgstr "Kopier innhold"
 msgid "Configuration content"
 msgstr "Konfigurasjonsinnhold"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:521
+#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:546
 msgid "Could not open documentation: {error}"
 msgstr "Kunne ikke åpne dokumentasjonen: {error}"
 
@@ -3249,7 +3259,7 @@ msgstr ""
 "kontrollen."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1086
+#: desktop/src/pages/ConfigPreferences.tsx:1123
 msgid "Technical details"
 msgstr "Tekniske detaljer"
 
@@ -3259,7 +3269,7 @@ msgstr "Åpne reparasjonsinstruksjonene"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:1090
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 msgid "See Configuration"
 msgstr "Se konfigurasjon"
 
@@ -3324,8 +3334,8 @@ msgstr "Avbryt alle"
 msgid "Error"
 msgstr "Feil"
 
-#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:40
-#: desktop/src/pages/Network.tsx:487 desktop/src/pages/Network.tsx:488
+#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:46
+#: desktop/src/pages/Network.tsx:490 desktop/src/pages/Network.tsx:491
 msgid "Retry"
 msgstr "Prøv på nytt"
 
@@ -3378,19 +3388,19 @@ msgid "Cancelled"
 msgstr "Kansellert"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:55
-#: desktop/src/pages/Audit.tsx:475 desktop/src/pages/Components.tsx:150
+#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Components.tsx:150
 #: desktop/src/pages/Logs.tsx:113 desktop/src/pages/Logs.tsx:128
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:70 desktop/src/pages/Results.tsx:84
 #: desktop/src/pages/Results.tsx:91
-#: desktop/src/pages/SettingsPreferences.tsx:565
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:592
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
 msgstr "Ukjent"
 
-#: desktop/src/main.tsx:37
+#: desktop/src/main.tsx:43
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
 
@@ -3418,15 +3428,15 @@ msgstr "SSH-sikkerhet"
 msgid "Portmaster"
 msgstr "Portmaster"
 
-#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:404
+#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:429
 msgid "Checking"
 msgstr "Kontrollerer"
 
-#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:51 desktop/src/pages/Audit.tsx:427
 msgid "Pass"
 msgstr "Bestått"
 
-#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:52 desktop/src/pages/Audit.tsx:427
 msgid "Warning"
 msgstr "Advarsel"
 
@@ -3439,56 +3449,56 @@ msgid "Skipped"
 msgstr "Hoppet over"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:194
+#: desktop/src/pages/Audit.tsx:219
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Begrenset lokal skanning: {files} filer kontrollert, {threats} trusler funnet"
 
-#: desktop/src/pages/Audit.tsx:201
+#: desktop/src/pages/Audit.tsx:226
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} sikkerhetsproblem trenger oppmerksomhet"
 msgstr[1] "{count} sikkerhetsproblemer trenger oppmerksomhet"
 
-#: desktop/src/pages/Audit.tsx:202
+#: desktop/src/pages/Audit.tsx:227
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} revisjonssjekk må gjennomgås"
 msgstr[1] "{count} revisjonssjekker må gjennomgås"
 
-#: desktop/src/pages/Audit.tsx:203
+#: desktop/src/pages/Audit.tsx:228
 msgid "Security audit completed"
 msgstr "Sikkerhetsrevisjon fullført"
 
-#: desktop/src/pages/Audit.tsx:241
+#: desktop/src/pages/Audit.tsx:266
 msgid "Could not receive progressive audit results: {error}"
 msgstr "Kunne ikke motta progressive revisjonsresultater: {error}"
 
-#: desktop/src/pages/Audit.tsx:279
+#: desktop/src/pages/Audit.tsx:304
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "Revisjonen oppga en ustøttet handling for å starte GUI."
 
-#: desktop/src/pages/Audit.tsx:284
+#: desktop/src/pages/Audit.tsx:309
 msgid "The selected application did not start"
 msgstr "Det valgte programmet startet ikke"
 
-#: desktop/src/pages/Audit.tsx:297
+#: desktop/src/pages/Audit.tsx:322
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Portmaster-autorisasjon gitt; oppdaterer revisjonen."
 
-#: desktop/src/pages/Audit.tsx:300
+#: desktop/src/pages/Audit.tsx:325
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmaster-autorisasjonen ble kansellert."
 
-#: desktop/src/pages/Audit.tsx:302
+#: desktop/src/pages/Audit.tsx:327
 msgid "Portmaster authorization was not granted."
 msgstr "Portmaster-autorisasjon ble ikke gitt."
 
-#: desktop/src/pages/Audit.tsx:373
+#: desktop/src/pages/Audit.tsx:398
 msgid "System security audit"
 msgstr "Systemsikkerhetsrevisjon"
 
-#: desktop/src/pages/Audit.tsx:374
+#: desktop/src/pages/Audit.tsx:399
 msgid ""
 "Inspect your security posture and copy recommendations. Audit checks never "
 "change system configuration."
@@ -3496,54 +3506,54 @@ msgstr ""
 "Inspiser sikkerhetsstillingen din og kopier anbefalingene. Revisjonssjekker "
 "endrer aldri systemkonfigurasjonen."
 
-#: desktop/src/pages/Audit.tsx:378
+#: desktop/src/pages/Audit.tsx:403
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:379
+#: desktop/src/pages/Audit.tsx:404
 msgid "Include limited local malware scan"
 msgstr "Inkluder begrenset lokal malwareskanning"
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:405
 msgid "Auditing…"
 msgstr "Revisjon …"
 
-#: desktop/src/pages/Audit.tsx:380
+#: desktop/src/pages/Audit.tsx:405
 msgid "Refresh audit"
 msgstr "Oppdater revisjonen"
 
-#: desktop/src/pages/Audit.tsx:387 desktop/src/protection.ts:229
+#: desktop/src/pages/Audit.tsx:412 desktop/src/protection.ts:229
 msgid "Protected"
 msgstr "Beskyttet"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:412
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:412
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:388
+#: desktop/src/pages/Audit.tsx:413
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:392
+#: desktop/src/pages/Audit.tsx:417
 msgid "Deep scans"
 msgstr "Dype skanninger"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:392
+#: desktop/src/pages/Audit.tsx:417
 msgid ""
 "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
 "security scans to perform every check in sequence; each may request "
@@ -3553,29 +3563,29 @@ msgstr ""
 "security scans to perform every check in sequence; each may request "
 "administrator authorization."
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:422
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:422
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:427
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] "{count} problem"
 msgstr[1] "{count} problemer"
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:427
 msgid "unavailable or skipped"
 msgstr "utilgjengelig eller hoppet over"
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:431
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:431
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -3583,11 +3593,11 @@ msgstr ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 
-#: desktop/src/pages/Audit.tsx:412
+#: desktop/src/pages/Audit.tsx:437
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
-#: desktop/src/pages/Audit.tsx:413
+#: desktop/src/pages/Audit.tsx:438
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3595,15 +3605,15 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:443
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:443
 msgid "Revoke"
 msgstr "Revoke"
 
-#: desktop/src/pages/Audit.tsx:422
+#: desktop/src/pages/Audit.tsx:447
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
@@ -3612,108 +3622,108 @@ msgstr ""
 "Protected status above."
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:449
+#: desktop/src/pages/Audit.tsx:474
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster – ikke funnet (valgfritt)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:454
+#: desktop/src/pages/Audit.tsx:479
 msgid "Portmaster — could not probe"
 msgstr "Portmaster – kunne ikke undersøkes"
 
-#: desktop/src/pages/Audit.tsx:463
+#: desktop/src/pages/Audit.tsx:488
 msgid "No audit details were returned."
 msgstr "Ingen revisjonsdetaljer ble returnert."
 
-#: desktop/src/pages/Audit.tsx:485
+#: desktop/src/pages/Audit.tsx:510
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:486
+#: desktop/src/pages/Audit.tsx:511
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:486
+#: desktop/src/pages/Audit.tsx:511
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Database.tsx:310
+#: desktop/src/pages/Audit.tsx:512 desktop/src/pages/Database.tsx:310
 #: desktop/src/pages/Overview.tsx:52
 msgid "Unavailable"
 msgstr "Utilgjengelig"
 
-#: desktop/src/pages/Audit.tsx:491
+#: desktop/src/pages/Audit.tsx:516
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 msgstr[1] "{count} listener rows"
 
-#: desktop/src/pages/Audit.tsx:491
+#: desktop/src/pages/Audit.tsx:516
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:493
+#: desktop/src/pages/Audit.tsx:518
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:334
+#: desktop/src/pages/Audit.tsx:520 desktop/src/pages/Network.tsx:337
 msgid "Local address"
 msgstr "Lokal adresse"
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:495
+#: desktop/src/pages/Audit.tsx:520
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:495 desktop/src/pages/Network.tsx:339
+#: desktop/src/pages/Audit.tsx:520 desktop/src/pages/Network.tsx:342
 msgid "Process"
 msgstr "Prosess"
 
-#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:554 desktop/src/pages/Components.tsx:192
 msgid "Command copied to clipboard"
 msgstr "Kommandoen er kopiert til utklippstavlen"
 
-#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:195
+#: desktop/src/pages/Audit.tsx:556 desktop/src/pages/Components.tsx:195
 msgid "Could not copy command: {error}"
 msgstr "Kunne ikke kopiere kommandoen: {error}"
 
-#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:278
-#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:439
+#: desktop/src/pages/Audit.tsx:565 desktop/src/pages/Components.tsx:278
+#: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Scan.tsx:818 desktop/src/pages/Scan.tsx:831
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Copy"
 msgstr "Kopier"
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Authorizing…"
 msgstr "Godkjenner …"
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Audit.tsx:566 desktop/src/pages/Network.tsx:556
 msgid "Open in browser"
 msgstr "Åpne i nettleseren"
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Learn more"
 msgstr "Lær mer"
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:541
+#: desktop/src/pages/Audit.tsx:566
 msgid "Acknowledge"
 msgstr "Acknowledge"
 
@@ -3790,7 +3800,7 @@ msgid "Running"
 msgstr "Kjører"
 
 #: desktop/src/pages/Components.tsx:147
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:346
 msgid "Installed"
 msgstr "Installert"
 
@@ -3799,7 +3809,7 @@ msgid "Stopped"
 msgstr "Stoppet"
 
 #: desktop/src/pages/Components.tsx:149 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/pages/SettingsPreferences.tsx:348
 msgid "Not installed"
 msgstr "Ikke installert"
 
@@ -3957,7 +3967,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:309
 #: desktop/src/pages/ConfigPreferences.tsx:372
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Add"
 msgstr "Legg til"
 
@@ -3990,7 +4000,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:390
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:811
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Remove"
 msgstr "Fjern"
 
@@ -4004,19 +4014,26 @@ msgid "Add URLs"
 msgstr "Legg til URL-er"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:507
+#: desktop/src/pages/ConfigPreferences.tsx:509
 msgid "Configuration file selection is pending Save & Apply."
 msgstr "Valg av konfigurasjonsfil venter på Lagre og bruk."
 
-#: desktop/src/pages/ConfigPreferences.tsx:530
+#: desktop/src/pages/ConfigPreferences.tsx:532
+#: desktop/src/pages/ConfigPreferences.tsx:540
 msgid "No configuration file was found."
 msgstr "Ingen konfigurasjonsfil ble funnet."
 
-#: desktop/src/pages/ConfigPreferences.tsx:544
+#: desktop/src/pages/ConfigPreferences.tsx:545
+msgid ""
+"Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
+"this user."
+msgstr "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user."
+
+#: desktop/src/pages/ConfigPreferences.tsx:557
 msgid "Select a .conf configuration file."
 msgstr "Velg en .conf-konfigurasjonsfil."
 
-#: desktop/src/pages/ConfigPreferences.tsx:578
+#: desktop/src/pages/ConfigPreferences.tsx:591
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
@@ -4024,19 +4041,24 @@ msgstr ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:617
+#: desktop/src/pages/ConfigPreferences.tsx:630
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:641
+#: desktop/src/pages/ConfigPreferences.tsx:654
 msgid "Scan backend saved."
 msgstr "Skannemotor lagret."
 
-#: desktop/src/pages/ConfigPreferences.tsx:672
+#: desktop/src/pages/ConfigPreferences.tsx:666
+msgid "Still loading configuration files. Try Save & Apply again in a moment."
+msgstr "Still loading configuration files. Try Save & Apply again in a moment."
+
+#: desktop/src/pages/ConfigPreferences.tsx:692
+#: desktop/src/pages/ConfigPreferences.tsx:699
 msgid "Choose a configuration file before applying its changes."
 msgstr "Velg en konfigurasjonsfil før du bruker endringene."
 
-#: desktop/src/pages/ConfigPreferences.tsx:685
+#: desktop/src/pages/ConfigPreferences.tsx:712
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -4044,140 +4066,141 @@ msgstr ""
 "Sanntidsskanning krever et ekskludert brukernavn, UID eller root-bruker for "
 "å forhindre skanneløkker."
 
-#: desktop/src/pages/ConfigPreferences.tsx:692
-#: desktop/src/pages/ConfigPreferences.tsx:785
+#: desktop/src/pages/ConfigPreferences.tsx:719
+#: desktop/src/pages/ConfigPreferences.tsx:812
 msgid "No changes to apply."
 msgstr "Ingen endringer å bruke."
 
-#: desktop/src/pages/ConfigPreferences.tsx:707
+#: desktop/src/pages/ConfigPreferences.tsx:734
+#: desktop/src/pages/ConfigPreferences.tsx:895
 msgid "Configuration validation failed."
 msgstr "Konfigurasjonsvalidering mislyktes."
 
-#: desktop/src/pages/ConfigPreferences.tsx:785
+#: desktop/src/pages/ConfigPreferences.tsx:812
 msgid "Configuration saved and applied."
 msgstr "Konfigurasjonen er lagret og brukt."
 
-#: desktop/src/pages/ConfigPreferences.tsx:785
-#: desktop/src/pages/ConfigPreferences.tsx:805
+#: desktop/src/pages/ConfigPreferences.tsx:812
+#: desktop/src/pages/ConfigPreferences.tsx:832
 msgid "Some changes could not be applied."
 msgstr "Enkelte endringer kunne ikke brukes."
 
-#: desktop/src/pages/ConfigPreferences.tsx:786
+#: desktop/src/pages/ConfigPreferences.tsx:813
 msgid "Saved groups"
 msgstr "Lagrede grupper"
 
-#: desktop/src/pages/ConfigPreferences.tsx:814
+#: desktop/src/pages/ConfigPreferences.tsx:841
 msgid "Checking scanner status…"
 msgstr "Sjekker skannerstatus …"
 
-#: desktop/src/pages/ConfigPreferences.tsx:816
+#: desktop/src/pages/ConfigPreferences.tsx:843
 msgid "Daemon connected"
 msgstr "Tjenesten er tilkoblet"
 
-#: desktop/src/pages/ConfigPreferences.tsx:817
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Scanner available"
 msgstr "Skanner tilgjengelig"
 
-#: desktop/src/pages/ConfigPreferences.tsx:817
+#: desktop/src/pages/ConfigPreferences.tsx:844
 msgid "Scanner unavailable"
 msgstr "Skanner utilgjengelig"
 
-#: desktop/src/pages/ConfigPreferences.tsx:827
+#: desktop/src/pages/ConfigPreferences.tsx:854
 msgid "Scan PE Files"
 msgstr "Skann PE-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:828
+#: desktop/src/pages/ConfigPreferences.tsx:855
 msgid "Scan ELF Files"
 msgstr "Skann ELF-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:829
+#: desktop/src/pages/ConfigPreferences.tsx:856
 msgid "Scan OLE2 Files"
 msgstr "Skann OLE2-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:830
+#: desktop/src/pages/ConfigPreferences.tsx:857
 msgid "Scan PDF Files"
 msgstr "Skann PDF-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:831
+#: desktop/src/pages/ConfigPreferences.tsx:858
 msgid "Scan HTML Files"
 msgstr "Skann HTML-filer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:832
+#: desktop/src/pages/ConfigPreferences.tsx:859
 msgid "Scan Archive Files"
 msgstr "Skann arkivfiler"
 
-#: desktop/src/pages/ConfigPreferences.tsx:882
+#: desktop/src/pages/ConfigPreferences.tsx:914
 msgid "Changes saved."
 msgstr "Changes saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:934
-#: desktop/src/pages/SettingsPreferences.tsx:321
+#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Database Updates"
 msgstr "Databaseoppdateringer"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:935
+#: desktop/src/pages/ConfigPreferences.tsx:967
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:939
+#: desktop/src/pages/ConfigPreferences.tsx:971
 msgid "Paths"
 msgstr "Stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:940
+#: desktop/src/pages/ConfigPreferences.tsx:972
 msgid "Database Directory"
 msgstr "Databasemappe"
 
-#: desktop/src/pages/ConfigPreferences.tsx:941
+#: desktop/src/pages/ConfigPreferences.tsx:973
 msgid "Update Log File"
 msgstr "Logg for oppdateringer"
 
-#: desktop/src/pages/ConfigPreferences.tsx:942
+#: desktop/src/pages/ConfigPreferences.tsx:974
 msgid "PID File"
 msgstr "PID-fil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:943
+#: desktop/src/pages/ConfigPreferences.tsx:975
 msgid "Notify ClamD Config"
 msgstr "clamd-konfigurasjon som skal varsles"
 
-#: desktop/src/pages/ConfigPreferences.tsx:944
+#: desktop/src/pages/ConfigPreferences.tsx:976
 msgid "Log timestamps"
 msgstr "Logg tidsstempler"
 
-#: desktop/src/pages/ConfigPreferences.tsx:945
+#: desktop/src/pages/ConfigPreferences.tsx:977
 msgid "Verbose logging"
 msgstr "Utførlig logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:946
+#: desktop/src/pages/ConfigPreferences.tsx:978
 msgid "Syslog logging"
 msgstr "Syslog logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:948
+#: desktop/src/pages/ConfigPreferences.tsx:980
 msgid "Update Behavior"
 msgstr "Oppdateringsoppførsel"
 
-#: desktop/src/pages/ConfigPreferences.tsx:949
+#: desktop/src/pages/ConfigPreferences.tsx:981
 msgid "Checks per day"
 msgstr "Sjekker per dag"
 
-#: desktop/src/pages/ConfigPreferences.tsx:949
+#: desktop/src/pages/ConfigPreferences.tsx:981
 msgid "0 disables automatic checks."
 msgstr "0 deaktiverer automatiske kontroller."
 
-#: desktop/src/pages/ConfigPreferences.tsx:950
+#: desktop/src/pages/ConfigPreferences.tsx:982
 msgid "Database Mirror"
 msgstr "Nedlastingsserver for databasen"
 
-#: desktop/src/pages/ConfigPreferences.tsx:952
+#: desktop/src/pages/ConfigPreferences.tsx:984
 msgid "Custom Signature Databases"
 msgstr "Egendefinerte signaturdatabaser"
 
-#: desktop/src/pages/ConfigPreferences.tsx:954
+#: desktop/src/pages/ConfigPreferences.tsx:986
 msgid "Suggested"
 msgstr "Foreslåtte"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:955
+#: desktop/src/pages/ConfigPreferences.tsx:987
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -4186,7 +4209,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:959
+#: desktop/src/pages/ConfigPreferences.tsx:991
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -4194,25 +4217,25 @@ msgstr ""
 "Støttede URL-skjemaer: http, https, ftp, ftps og file. Lim inn hver "
 "leverandør-URL som en egen oppføring."
 
-#: desktop/src/pages/ConfigPreferences.tsx:964
+#: desktop/src/pages/ConfigPreferences.tsx:996
 msgid "Signature Providers"
 msgstr "Signaturleverandører"
 
-#: desktop/src/pages/ConfigPreferences.tsx:965
+#: desktop/src/pages/ConfigPreferences.tsx:997
 msgid "Registration is required; URLs include your personal API key."
 msgstr ""
 "Registrering er nødvendig; URL-er inkluderer din personlige API-nøkkel."
 
-#: desktop/src/pages/ConfigPreferences.tsx:965
-#: desktop/src/pages/ConfigPreferences.tsx:969
-#: desktop/src/pages/ConfigPreferences.tsx:970
-#: desktop/src/pages/ConfigPreferences.tsx:971
-#: desktop/src/pages/ConfigPreferences.tsx:972
+#: desktop/src/pages/ConfigPreferences.tsx:997
+#: desktop/src/pages/ConfigPreferences.tsx:1001
+#: desktop/src/pages/ConfigPreferences.tsx:1002
+#: desktop/src/pages/ConfigPreferences.tsx:1003
+#: desktop/src/pages/ConfigPreferences.tsx:1004
 msgid "Open provider"
 msgstr "Åpne leverandør"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:998
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -4220,7 +4243,7 @@ msgstr ""
 "Bruk fangfrisch eller clamav-unofficial-sigs; dette er ikke en direkte "
 "leverandør av egendefinerte URL-er."
 
-#: desktop/src/pages/ConfigPreferences.tsx:970
+#: desktop/src/pages/ConfigPreferences.tsx:1002
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -4228,13 +4251,13 @@ msgstr ""
 "Gratis hash- og heuristikksignaturer for Linux-skadevare og websheller fra "
 "Linux Malware Detect."
 
-#: desktop/src/pages/ConfigPreferences.tsx:971
+#: desktop/src/pages/ConfigPreferences.tsx:1003
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr ""
 "Fellesskaps-hash, web-shell og generelle signaturdatabaser for skadelig "
 "programvare."
 
-#: desktop/src/pages/ConfigPreferences.tsx:972
+#: desktop/src/pages/ConfigPreferences.tsx:1004
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -4242,140 +4265,140 @@ msgstr ""
 "Gratis blokkeringsliste for skadelige nettadresser, aktivert som standard. "
 "Legges automatisk til i egendefinerte signaturdatabaser."
 
-#: desktop/src/pages/ConfigPreferences.tsx:974
+#: desktop/src/pages/ConfigPreferences.tsx:1006
 msgid "Proxy Settings"
 msgstr "Proxyinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:975
+#: desktop/src/pages/ConfigPreferences.tsx:1007
 msgid "Proxy Server"
 msgstr "Proxyserver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:976
+#: desktop/src/pages/ConfigPreferences.tsx:1008
 msgid "Proxy Port"
 msgstr "Proxyport"
 
-#: desktop/src/pages/ConfigPreferences.tsx:976
+#: desktop/src/pages/ConfigPreferences.tsx:1008
 msgid "0 disables the proxy port."
 msgstr "0 deaktiverer proxy-porten."
 
-#: desktop/src/pages/ConfigPreferences.tsx:977
+#: desktop/src/pages/ConfigPreferences.tsx:1009
 msgid "Proxy Username"
 msgstr "Brukernavn for proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:978
+#: desktop/src/pages/ConfigPreferences.tsx:1010
 msgid "Proxy Password"
 msgstr "Passord for proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:983
+#: desktop/src/pages/ConfigPreferences.tsx:1015
 msgid "Scanner Settings"
 msgstr "Skannerinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/pages/ConfigPreferences.tsx:1017
 msgid "Scan Backend"
 msgstr "Skannemotor"
 
-#: desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/pages/ConfigPreferences.tsx:1017
 msgid "Auto (prefer daemon)"
 msgstr "Automatisk (foretrekk tjenesten)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:985
+#: desktop/src/pages/ConfigPreferences.tsx:1017
 msgid "ClamAV Daemon (clamd)"
 msgstr "ClamAV-tjeneste (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:988
+#: desktop/src/pages/ConfigPreferences.tsx:1020
 msgid "Standalone Scanner (clamscan)"
 msgstr "Frittstående skanner (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:992
+#: desktop/src/pages/ConfigPreferences.tsx:1024
 msgid "Daemon Status"
 msgstr "Tjenestestatus"
 
-#: desktop/src/pages/ConfigPreferences.tsx:992
+#: desktop/src/pages/ConfigPreferences.tsx:1024
 msgid "Refresh Status"
 msgstr "Oppdater status"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:995
-#: desktop/src/pages/ConfigPreferences.tsx:1016
+#: desktop/src/pages/ConfigPreferences.tsx:1027
+#: desktop/src/pages/ConfigPreferences.tsx:1048
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:999
+#: desktop/src/pages/ConfigPreferences.tsx:1031
 msgid "File Type Scanning"
 msgstr "Skanning etter filtype"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1002
+#: desktop/src/pages/ConfigPreferences.tsx:1034
 msgid "Performance and Limits"
 msgstr "Ytelse og grenser"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1003
-#: desktop/src/pages/ConfigPreferences.tsx:1042
+#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1074
 msgid "Max File Size (MB)"
 msgstr "Maks filstørrelse (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1003
-#: desktop/src/pages/ConfigPreferences.tsx:1004
-#: desktop/src/pages/ConfigPreferences.tsx:1006
-#: desktop/src/pages/ConfigPreferences.tsx:1042
+#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1036
+#: desktop/src/pages/ConfigPreferences.tsx:1038
+#: desktop/src/pages/ConfigPreferences.tsx:1074
 msgid "0 means unlimited."
 msgstr "0 betyr ubegrenset."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1004
+#: desktop/src/pages/ConfigPreferences.tsx:1036
 msgid "Max Scan Size (MB)"
 msgstr "Maks skannestørrelse (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1005
+#: desktop/src/pages/ConfigPreferences.tsx:1037
 msgid "Max Archive Recursion"
 msgstr "Maks rekursjonsdybde i arkiver"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1006
+#: desktop/src/pages/ConfigPreferences.tsx:1038
 msgid "Max Files in Archive"
 msgstr "Maks antall filer i arkiv"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1008
+#: desktop/src/pages/ConfigPreferences.tsx:1040
 msgid "Logging"
 msgstr "Logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1009
+#: desktop/src/pages/ConfigPreferences.tsx:1041
 msgid "Log File Path"
 msgstr "Sti til loggfil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1010
+#: desktop/src/pages/ConfigPreferences.tsx:1042
 msgid "Verbose Logging"
 msgstr "Detaljert logging"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1010
+#: desktop/src/pages/ConfigPreferences.tsx:1042
 msgid "Syslog Logging"
 msgstr "Logging til syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1015
+#: desktop/src/pages/ConfigPreferences.tsx:1047
 msgid "On-Access Scanning"
 msgstr "Sanntidsskanning"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1020
+#: desktop/src/pages/ConfigPreferences.tsx:1052
 msgid "Monitored Paths"
 msgstr "Overvåkede stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1021
+#: desktop/src/pages/ConfigPreferences.tsx:1053
 msgid "Include Paths"
 msgstr "Ta med stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1022
+#: desktop/src/pages/ConfigPreferences.tsx:1054
 msgid "Exclude Paths"
 msgstr "Unnta stier"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1025
+#: desktop/src/pages/ConfigPreferences.tsx:1057
 msgid "Behavior Settings"
 msgstr "Innstillinger for oppførsel"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1026
+#: desktop/src/pages/ConfigPreferences.tsx:1058
 msgid "Prevention Mode"
 msgstr "Blokkeringsmodus"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1026
+#: desktop/src/pages/ConfigPreferences.tsx:1058
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -4383,31 +4406,31 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1030
+#: desktop/src/pages/ConfigPreferences.tsx:1062
 msgid "Extra Scanning"
 msgstr "Ekstra skanning"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1030
+#: desktop/src/pages/ConfigPreferences.tsx:1062
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1066
 msgid "Deny on Error"
 msgstr "Nekt ved feil"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1066
 msgid "Block file access if scanning fails or encounters an error."
 msgstr "Blokker filtilgang hvis skanningen mislykkes eller støter på en feil."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1067
 msgid "Disable DDD"
 msgstr "Slå av DDD"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1067
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -4415,31 +4438,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1040
+#: desktop/src/pages/ConfigPreferences.tsx:1072
 msgid "Performance Settings"
 msgstr "Ytelsesinnstillinger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1041
+#: desktop/src/pages/ConfigPreferences.tsx:1073
 msgid "Max Threads"
 msgstr "Maks antall tråder"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1043
+#: desktop/src/pages/ConfigPreferences.tsx:1075
 msgid "Curl Timeout (seconds)"
 msgstr "Tidsavbrudd for curl (sekunder)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1043
+#: desktop/src/pages/ConfigPreferences.tsx:1075
 msgid "0 disables the timeout."
 msgstr "0 deaktiverer tidsavbruddet."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1044
+#: desktop/src/pages/ConfigPreferences.tsx:1076
 msgid "Retry Attempts"
 msgstr "Antall nye forsøk"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1046
+#: desktop/src/pages/ConfigPreferences.tsx:1078
 msgid "Scan Loop Prevention"
 msgstr "Hindring av skanneløkker"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1047
+#: desktop/src/pages/ConfigPreferences.tsx:1079
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -4447,60 +4470,60 @@ msgstr ""
 "Minst én sløyfeforebyggende ekskludering er nødvendig. Ekskluder clamav-"
 "tjenestekontoen, dens UID eller root for å forhindre rekursive skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1048
+#: desktop/src/pages/ConfigPreferences.tsx:1080
 msgid "Exclude Username"
 msgstr "Unnta brukernavn"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1049
+#: desktop/src/pages/ConfigPreferences.tsx:1081
 msgid "Exclude User ID"
 msgstr "Unnta bruker-ID"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1050
+#: desktop/src/pages/ConfigPreferences.tsx:1082
 msgid "Exclude Root User"
 msgstr "Unnta root-brukeren"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1055
+#: desktop/src/pages/ConfigPreferences.tsx:1087
 msgid "Scheduled Scans"
 msgstr "Planlagte skanninger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1056
+#: desktop/src/pages/ConfigPreferences.tsx:1088
 msgid "Schedule"
 msgstr "Rute"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1057
+#: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "Enable Scheduled Scans"
 msgstr "Slå på planlagte skanninger"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1058
+#: desktop/src/pages/ConfigPreferences.tsx:1090
 msgid "Scan Frequency"
 msgstr "Skannehyppighet"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1059
+#: desktop/src/pages/ConfigPreferences.tsx:1091
 msgid "Scan Time (24-hour)"
 msgstr "Skannetid (24 timer)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1060
+#: desktop/src/pages/ConfigPreferences.tsx:1092
 msgid "Day of Week"
 msgstr "Ukedag"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1060
+#: desktop/src/pages/ConfigPreferences.tsx:1092
 msgid "Used for weekly scans."
 msgstr "Brukes til ukentlige skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1061
+#: desktop/src/pages/ConfigPreferences.tsx:1093
 msgid "Day of Month"
 msgstr "Dag i måneden"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1061
+#: desktop/src/pages/ConfigPreferences.tsx:1093
 msgid "Used for monthly scans."
 msgstr "Brukes til månedlige skanninger."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1062
+#: desktop/src/pages/ConfigPreferences.tsx:1094
 #: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:810
 msgid "Scan Targets"
 msgstr "Skannemål"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1063
+#: desktop/src/pages/ConfigPreferences.tsx:1095
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -4508,34 +4531,34 @@ msgstr ""
 "Ingen mål er konfigurert. Den planlagte skanningen vil bruke hjemmemappen "
 "din uten å lagre den som et eksplisitt mål."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1064
-#: desktop/src/pages/SettingsPreferences.tsx:449
+#: desktop/src/pages/ConfigPreferences.tsx:1096
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Skip on Battery"
 msgstr "Hopp over på batteri"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1064
+#: desktop/src/pages/ConfigPreferences.tsx:1096
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Ikke start planlagte skanninger mens du er på batteri."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1065
+#: desktop/src/pages/ConfigPreferences.tsx:1097
 msgid "Auto-Quarantine"
 msgstr "Automatisk karantene"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1065
+#: desktop/src/pages/ConfigPreferences.tsx:1097
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Sett automatisk trusler som planlagte skanninger finner, i karantene."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1070
-#: desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/pages/ConfigPreferences.tsx:1102
+#: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"
 msgstr "Lagre og bruk"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1071
+#: desktop/src/pages/ConfigPreferences.tsx:1103
 msgid "Apply Configuration"
 msgstr "Bruk konfigurasjonen"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1072
+#: desktop/src/pages/ConfigPreferences.tsx:1104
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4545,7 +4568,7 @@ msgstr ""
 "autorisasjonsforespørsel."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1076
+#: desktop/src/pages/ConfigPreferences.tsx:1108
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4553,21 +4576,36 @@ msgstr ""
 "Endringer i skanneren og sanntidsskanningen deler ett clamd.conf-forslag; "
 "ingen av skjemaene kan overskrive den andres løsrevne endringer."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1100
-msgid "Discard unsaved changes?"
-msgstr "Discard unsaved changes?"
+#: desktop/src/pages/ConfigPreferences.tsx:1114
+msgid "Loading configuration files…"
+msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1103
+#: desktop/src/pages/ConfigPreferences.tsx:1116
+msgid "Unsaved edits in this session."
+msgstr "Unsaved edits in this session."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1117
+msgid "Everything is saved."
+msgstr "Everything is saved."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1137
+msgid "Keep your unsaved edits?"
+msgstr "Keep your unsaved edits?"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1140
 msgid ""
-"This configuration file has unsaved edits. Opening another file will discard "
-"them. Save & Apply first if you want to keep them."
-msgstr ""
-"This configuration file has unsaved edits. Opening another file will discard "
-"them. Save & Apply first if you want to keep them."
+"This configuration file has unsaved edits. Opening another file would "
+"discard them. Keep your edits and use Save & Apply first, or open the other "
+"file and lose them."
+msgstr "This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1110
-msgid "Discard and open"
-msgstr "Discard and open"
+#: desktop/src/pages/ConfigPreferences.tsx:1142
+msgid "Keep edits"
+msgstr "Keep edits"
+
+#: desktop/src/pages/ConfigPreferences.tsx:1147
+msgid "Discard edits and open"
+msgstr "Discard edits and open"
 
 #: desktop/src/pages/Database.tsx:75
 msgid "Active (PID {pid})"
@@ -4912,60 +4950,60 @@ msgstr "Suksess"
 msgid "Up to date"
 msgstr "Oppdatert"
 
-#: desktop/src/pages/Logs.tsx:170
+#: desktop/src/pages/Logs.tsx:179
 msgid "Failed to load historical logs: {error}"
 msgstr "Kunne ikke laste inn historiske logger: {error}"
 
-#: desktop/src/pages/Logs.tsx:185
+#: desktop/src/pages/Logs.tsx:194
 msgid "Log updates are unavailable: {error}"
 msgstr "Loggoppdateringer er utilgjengelige: {error}"
 
-#: desktop/src/pages/Logs.tsx:198 desktop/src/pages/Logs.tsx:214
+#: desktop/src/pages/Logs.tsx:207 desktop/src/pages/Logs.tsx:223
 msgid "Unable to determine ClamAV daemon status."
 msgstr "Kan ikke fastslå statusen for ClamAV-tjenesten."
 
-#: desktop/src/pages/Logs.tsx:207
+#: desktop/src/pages/Logs.tsx:216
 msgid "ClamAV daemon is not running."
 msgstr "ClamAV-tjenesten kjører ikke."
 
-#: desktop/src/pages/Logs.tsx:210
+#: desktop/src/pages/Logs.tsx:219
 msgid "ClamAV daemon is not installed."
 msgstr "ClamAV-tjenesten er ikke installert."
 
-#: desktop/src/pages/Logs.tsx:241
+#: desktop/src/pages/Logs.tsx:250
 msgid "Unable to load daemon logs."
 msgstr "Kan ikke laste tjenestelogger."
 
-#: desktop/src/pages/Logs.tsx:279
+#: desktop/src/pages/Logs.tsx:295
 msgid "Linux Defender received an incomplete log entry."
 msgstr "Linux Defender received an incomplete log entry."
 
-#: desktop/src/pages/Logs.tsx:282
+#: desktop/src/pages/Logs.tsx:302
 msgid "Failed to load log details: {error}"
 msgstr "Kunne ikke laste inn loggdetaljer: {error}"
 
-#: desktop/src/pages/Logs.tsx:290 desktop/src/pages/Logs.tsx:300
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:310 desktop/src/pages/Logs.tsx:320
+#: desktop/src/pages/Logs.tsx:447
 msgid "Text"
 msgstr "Tekst"
 
-#: desktop/src/pages/Logs.tsx:291 desktop/src/pages/Logs.tsx:301
+#: desktop/src/pages/Logs.tsx:311 desktop/src/pages/Logs.tsx:321
 msgid "Exported selected log."
 msgstr "Eksportert valgt logg."
 
-#: desktop/src/pages/Logs.tsx:291
+#: desktop/src/pages/Logs.tsx:311
 msgid "Exported all logs."
 msgstr "Eksporterte alle logger."
 
-#: desktop/src/pages/Logs.tsx:293
+#: desktop/src/pages/Logs.tsx:313
 msgid "Failed to export logs"
 msgstr "Kunne ikke eksportere logger"
 
-#: desktop/src/pages/Logs.tsx:303
+#: desktop/src/pages/Logs.tsx:323
 msgid "Failed to export log"
 msgstr "Kunne ikke eksportere loggen"
 
-#: desktop/src/pages/Logs.tsx:311
+#: desktop/src/pages/Logs.tsx:331
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
@@ -4973,89 +5011,89 @@ msgstr ""
 "Loggdetaljene er for store for utklippstavlen. Velg en eksportdestinasjon i "
 "stedet."
 
-#: desktop/src/pages/Logs.tsx:317
+#: desktop/src/pages/Logs.tsx:337
 msgid "Log details copied to clipboard"
 msgstr "Loggdetaljene er kopiert til utklippstavlen"
 
-#: desktop/src/pages/Logs.tsx:319
+#: desktop/src/pages/Logs.tsx:339
 msgid "Failed to copy log details"
 msgstr "Kunne ikke kopiere loggdetaljer"
 
-#: desktop/src/pages/Logs.tsx:331
+#: desktop/src/pages/Logs.tsx:351
 msgid "Daemon logs copied to clipboard"
 msgstr "Tjenesteloggene er kopiert til utklippstavlen"
 
-#: desktop/src/pages/Logs.tsx:333
+#: desktop/src/pages/Logs.tsx:353
 msgid "Failed to copy daemon logs"
 msgstr "Kunne ikke kopiere tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:344
+#: desktop/src/pages/Logs.tsx:364
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] "Historiske logger ble slettet med {count} oppryddingsfeil."
 msgstr[1] "Historiske logger ble slettet med {count} oppryddingsfeil."
 
-#: desktop/src/pages/Logs.tsx:350
+#: desktop/src/pages/Logs.tsx:370
 msgid "Historical logs cleared."
 msgstr "Historiske logger slettet."
 
-#: desktop/src/pages/Logs.tsx:353
+#: desktop/src/pages/Logs.tsx:373
 msgid "Failed to clear logs: {error}"
 msgstr "Kunne ikke tømme loggene: {error}"
 
-#: desktop/src/pages/Logs.tsx:358
+#: desktop/src/pages/Logs.tsx:378
 msgid "Select a log entry to view details."
 msgstr "Velg en loggoppføring for å se detaljene."
 
-#: desktop/src/pages/Logs.tsx:359
+#: desktop/src/pages/Logs.tsx:379
 msgid "Error loading daemon logs"
 msgstr "Feil ved innlasting av tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:365
+#: desktop/src/pages/Logs.tsx:385
 msgid "Review previous scan and update operations."
 msgstr "Gjennomgå tidligere skanne- og oppdateringsoperasjoner."
 
-#: desktop/src/pages/Logs.tsx:369
+#: desktop/src/pages/Logs.tsx:389
 msgid "Log source"
 msgstr "Loggkilde"
 
-#: desktop/src/pages/Logs.tsx:385 desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:405 desktop/src/pages/Logs.tsx:411
 msgid "Historical Logs"
 msgstr "Tidligere logger"
 
-#: desktop/src/pages/Logs.tsx:386 desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Logs.tsx:444
 msgid "ClamAV Daemon"
 msgstr "ClamAV-tjeneste"
 
-#: desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:411
 msgid "Previous scan and update operations"
 msgstr "Tidligere skanninger og oppdateringer"
 
-#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Logs.tsx:426
-#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:147
+#: desktop/src/pages/Logs.tsx:412 desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:382
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
+#: desktop/src/pages/SettingsPreferences.tsx:587
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Oppdater"
 
-#: desktop/src/pages/Logs.tsx:393 desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:436
 msgid "Export CSV"
 msgstr "Eksporter CSV"
 
-#: desktop/src/pages/Logs.tsx:394 desktop/src/pages/Logs.tsx:417
+#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:437
 #: desktop/src/pages/Results.tsx:269
 msgid "Export JSON"
 msgstr "Eksporter JSON"
 
-#: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:458
 #: desktop/src/pages/Scan.tsx:810
 msgid "Clear All"
 msgstr "Tøm alle"
 
-#: desktop/src/pages/Logs.tsx:397
+#: desktop/src/pages/Logs.tsx:417
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
@@ -5065,113 +5103,113 @@ msgstr ""
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 
-#: desktop/src/pages/Logs.tsx:399
+#: desktop/src/pages/Logs.tsx:419
 msgid "Loading logs…"
 msgstr "Laster inn logger …"
 
-#: desktop/src/pages/Logs.tsx:399
+#: desktop/src/pages/Logs.tsx:419
 msgid "No historical logs yet."
 msgstr "Ingen historiske logger ennå."
 
-#: desktop/src/pages/Logs.tsx:406
+#: desktop/src/pages/Logs.tsx:426
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} av {total} lastet logg vist"
 msgstr[1] "{shown} av {total} innlastede logger vist"
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Network.tsx:542
+#: desktop/src/pages/Logs.tsx:427 desktop/src/pages/Network.tsx:545
 msgid "Load More"
 msgstr "Last inn mer"
 
-#: desktop/src/pages/Logs.tsx:407
+#: desktop/src/pages/Logs.tsx:427
 msgid "Show All ({count})"
 msgstr "Vis alle ({count})"
 
-#: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:433 desktop/src/pages/Logs.tsx:438
 msgid "Log Details"
 msgstr "Loggdetaljer"
 
-#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:435 desktop/src/pages/Logs.tsx:447
 msgid "Export Text"
 msgstr "Eksporter tekst"
 
-#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Logs.tsx:428
+#: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Logs.tsx:448
 #: desktop/src/pages/Results.tsx:220 desktop/src/pages/Scan.tsx:818
 msgid "Fullscreen"
 msgstr "Fullskjerm"
 
-#: desktop/src/pages/Logs.tsx:424
+#: desktop/src/pages/Logs.tsx:444
 msgid "Live host daemon log output."
 msgstr "Direkte loggutdata fra vertens tjeneste."
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:445
 msgid "Stop Live Updates"
 msgstr "Stopp direkteoppdateringer"
 
-#: desktop/src/pages/Logs.tsx:425
+#: desktop/src/pages/Logs.tsx:445
 msgid "Start Live Updates"
 msgstr "Start direkteoppdateringer"
 
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:447
 msgid "Exported daemon logs."
 msgstr "Eksporterte tjenestelogger."
 
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:447
 msgid "Failed to export daemon logs"
 msgstr "Kunne ikke eksportere tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:428
+#: desktop/src/pages/Logs.tsx:448
 msgid "Daemon Logs"
 msgstr "Tjenestelogger"
 
-#: desktop/src/pages/Logs.tsx:431
+#: desktop/src/pages/Logs.tsx:451
 msgid "Checking daemon status…"
 msgstr "Kontrollerer tjenestestatus …"
 
-#: desktop/src/pages/Logs.tsx:432
+#: desktop/src/pages/Logs.tsx:452
 msgid "Live refresh is active every 3 seconds."
 msgstr "Direkteoppdatering er aktiv hvert tredje sekund."
 
-#: desktop/src/pages/Logs.tsx:433
+#: desktop/src/pages/Logs.tsx:453
 msgid "Daemon logs will appear here after a successful read."
 msgstr "Tjenestelogger vises her etter en vellykket lesing."
 
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:458
 msgid "Clear All Logs?"
 msgstr "Tømme alle loggene?"
 
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:458
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
 msgstr "Dette sletter alle tidligere logger permanent. Dette kan ikke angres."
 
-#: desktop/src/pages/Network.tsx:247 desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:250 desktop/src/pages/Network.tsx:503
 msgid "Listening and bound"
 msgstr "Lytter og bundet"
 
-#: desktop/src/pages/Network.tsx:247
+#: desktop/src/pages/Network.tsx:250
 msgid "Connection"
 msgstr "Forbindelse"
 
-#: desktop/src/pages/Network.tsx:253
+#: desktop/src/pages/Network.tsx:256
 msgid "Reachable from the network"
 msgstr "Tilgjengelig fra nettverket"
 
-#: desktop/src/pages/Network.tsx:255
+#: desktop/src/pages/Network.tsx:258
 msgid "This computer only"
 msgstr "Kun denne datamaskinen"
 
-#: desktop/src/pages/Network.tsx:257
+#: desktop/src/pages/Network.tsx:260
 msgid "Outgoing or connected"
 msgstr "Utgående eller tilkoblet"
 
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
-#: desktop/src/pages/Network.tsx:280
+#: desktop/src/pages/Network.tsx:283
 msgid "Copy {label}"
 msgstr "Kopier {label}"
 
-#: desktop/src/pages/Network.tsx:285
+#: desktop/src/pages/Network.tsx:288
 msgid ""
 "VirusTotal reports are unavailable for private, special, scoped, or wildcard "
 "addresses."
@@ -5179,83 +5217,83 @@ msgstr ""
 "VirusTotal-rapporter er utilgjengelige for private, spesielle, avgrensede "
 "eller jokertegnadresser."
 
-#: desktop/src/pages/Network.tsx:292
+#: desktop/src/pages/Network.tsx:295
 msgid "Address copied to clipboard"
 msgstr "Adressen er kopiert til utklippstavlen"
 
 #. Translators: Preserve the {error} placeholder. It is a technical clipboard error.
-#: desktop/src/pages/Network.tsx:294
+#: desktop/src/pages/Network.tsx:297
 msgid "Could not copy address: {error}"
 msgstr "Kunne ikke kopiere adressen: {error}"
 
-#: desktop/src/pages/Network.tsx:310 desktop/src/pages/Network.tsx:545
+#: desktop/src/pages/Network.tsx:313 desktop/src/pages/Network.tsx:548
 msgid "Open VirusTotal IP report"
 msgstr "Åpne VirusTotal IP-rapport"
 
-#: desktop/src/pages/Network.tsx:315
+#: desktop/src/pages/Network.tsx:318
 msgid "No remote address observed"
 msgstr "Ingen ekstern adresse observert"
 
-#: desktop/src/pages/Network.tsx:316
+#: desktop/src/pages/Network.tsx:319
 msgid "No remote address is available to copy."
 msgstr "Ingen ekstern adresse er tilgjengelig for kopiering."
 
-#: desktop/src/pages/Network.tsx:335
+#: desktop/src/pages/Network.tsx:338
 msgid "Remote address"
 msgstr "Ekstern adresse"
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:341 desktop/src/pages/Network.tsx:515
+#: desktop/src/pages/Network.tsx:344 desktop/src/pages/Network.tsx:518
 msgid "PID {pid}"
 msgstr "PID {pid}"
 
-#: desktop/src/pages/Network.tsx:346
+#: desktop/src/pages/Network.tsx:349
 msgid "Process information unavailable"
 msgstr "Prosessinformasjon er utilgjengelig"
 
-#: desktop/src/pages/Network.tsx:369
+#: desktop/src/pages/Network.tsx:372
 msgid "Unknown process"
 msgstr "Ukjent prosess"
 
-#: desktop/src/pages/Network.tsx:412
+#: desktop/src/pages/Network.tsx:415
 msgid "Could not load network connections. Try again."
 msgstr "Kunne ikke laste nettverkstilkoblinger. Prøv igjen."
 
-#: desktop/src/pages/Network.tsx:451
+#: desktop/src/pages/Network.tsx:454
 msgid "The VirusTotal report address was invalid."
 msgstr "VirusTotal-rapportadressen var ugyldig."
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:460
+#: desktop/src/pages/Network.tsx:463
 msgid "Could not open VirusTotal: {error}"
 msgstr "Kunne ikke åpne VirusTotal: {error}"
 
-#: desktop/src/pages/Network.tsx:478
+#: desktop/src/pages/Network.tsx:481
 msgid "Network Connections"
 msgstr "Nettverkstilkoblinger"
 
-#: desktop/src/pages/Network.tsx:479
+#: desktop/src/pages/Network.tsx:482
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 "Se gjeldende lytteporter og sokkelmotparter i ett lokalt øyeblikksbilde."
 
-#: desktop/src/pages/Network.tsx:482
+#: desktop/src/pages/Network.tsx:485
 msgid "Refreshing…"
 msgstr "Oppdaterer …"
 
-#: desktop/src/pages/Network.tsx:482 desktop/src/pages/Overview.tsx:135
+#: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:581
 #: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:587
 msgid "Loading…"
 msgstr "Laster inn …"
 
-#: desktop/src/pages/Network.tsx:486
+#: desktop/src/pages/Network.tsx:489
 msgid "Loading network connections…"
 msgstr "Laster inn nettverkstilkoblinger …"
 
-#: desktop/src/pages/Network.tsx:488
+#: desktop/src/pages/Network.tsx:491
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -5263,55 +5301,55 @@ msgstr ""
 "Nettverksinformasjon er utilgjengelig. Sjekk at systemets sokkelverktøy er "
 "installert, og prøv igjen."
 
-#: desktop/src/pages/Network.tsx:491
+#: desktop/src/pages/Network.tsx:494
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 "Sokkellisten var begrenset. Dette øyeblikksbildet kan være ufullstendig."
 
-#: desktop/src/pages/Network.tsx:491
+#: desktop/src/pages/Network.tsx:494
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 "Noen sokkeloppføringer kunne ikke leses. Dette øyeblikksbildet kan være "
 "ufullstendig."
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:492
+#: desktop/src/pages/Network.tsx:495
 msgid "Captured at {time}"
 msgstr "Fanget kl. {time}"
 
-#: desktop/src/pages/Network.tsx:498
+#: desktop/src/pages/Network.tsx:501
 msgid "Network socket filter"
 msgstr "Filter for nettverkssokler"
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:502
 msgid "All"
 msgstr "Alle"
 
-#: desktop/src/pages/Network.tsx:501
+#: desktop/src/pages/Network.tsx:504
 msgid "Connections"
 msgstr "Tilkoblinger"
 
-#: desktop/src/pages/Network.tsx:503
+#: desktop/src/pages/Network.tsx:506
 msgid "Network view"
 msgstr "Nettverksvisning"
 
-#: desktop/src/pages/Network.tsx:504
+#: desktop/src/pages/Network.tsx:507
 msgid "Sockets"
 msgstr "Sokler"
 
-#: desktop/src/pages/Network.tsx:505
+#: desktop/src/pages/Network.tsx:508
 msgid "By Program"
 msgstr "Etter program"
 
-#: desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:510
 msgid "Search sockets"
 msgstr "Søk i nettverkssokler"
 
-#: desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:510
 msgid "Search address, port, process, or PID"
 msgstr "Søk etter adresse, port, prosess eller PID"
 
-#: desktop/src/pages/Network.tsx:509
+#: desktop/src/pages/Network.tsx:512
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
@@ -5319,42 +5357,42 @@ msgstr ""
 "Prosesseierskap avhenger av systemtillatelser. Utilgjengelig "
 "prosessinformasjon betyr ikke at ingen prosess eier nettverkssokkelen."
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No socket records could be read from this snapshot."
 msgstr "Ingen sokkeloppføringer kunne leses fra dette øyeblikksbildet."
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No network sockets were found in this snapshot."
 msgstr "Ingen nettverkssokler ble funnet i dette øyeblikksbildet."
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "No sockets match the current filters."
 msgstr "Ingen nettverkssokler samsvarer med gjeldende filtre."
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:513
 msgid "Network sockets by program"
 msgstr "Nettverkssokler etter program"
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:521
+#: desktop/src/pages/Network.tsx:524
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] "{count} sokkel"
 msgstr[1] "{count} sokler"
 
-#: desktop/src/pages/Network.tsx:533
+#: desktop/src/pages/Network.tsx:536
 msgid "Network sockets"
 msgstr "Nettverkssokler"
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:536
+#: desktop/src/pages/Network.tsx:539
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] "Viser {shown} av {count} samsvarende nettverkssokkel"
 msgstr[1] "Viser {shown} av {count} samsvarende nettverkssokler"
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:546
+#: desktop/src/pages/Network.tsx:549
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
@@ -5362,11 +5400,11 @@ msgstr ""
 "Åpning av denne rapporten sender IP-adressen {address} til VirusTotal via "
 "nettleseren din. Ikke sjekk sensitive IP-adresser."
 
-#: desktop/src/pages/Network.tsx:551
+#: desktop/src/pages/Network.tsx:554
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr "No port, process information, or API key is sent by Linux Defender."
 
-#: desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Network.tsx:556
 msgid "Opening…"
 msgstr "Åpning…"
 
@@ -5475,7 +5513,7 @@ msgid "Scanner engine"
 msgstr "Skannemotor"
 
 #: desktop/src/pages/Overview.tsx:252
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:513
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fil"
@@ -5510,8 +5548,8 @@ msgid "See detailed scan history"
 msgstr "Se detaljert skannehistorikk"
 
 #: desktop/src/pages/Preferences.tsx:21
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Behavior"
 msgstr "Oppførsel"
 
@@ -5613,7 +5651,7 @@ msgid "Add Path"
 msgstr "Legg til bane"
 
 #: desktop/src/pages/Profiles.tsx:104 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/SettingsPreferences.tsx:428
+#: desktop/src/pages/SettingsPreferences.tsx:431
 msgid "Pattern"
 msgstr "Mønster"
 
@@ -5724,8 +5762,8 @@ msgstr "Kopiere"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:393 desktop/src/pages/Quarantine.tsx:408
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Delete"
 msgstr "Slett"
 
@@ -6389,8 +6427,8 @@ msgstr "API-nøkkel tilgjengelig"
 msgid "Scan with VirusTotal"
 msgstr "Skann med VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "API Key"
 msgstr "API-nøkkel"
 
@@ -6705,8 +6743,8 @@ msgid "Quit completely"
 msgstr "Quit completely"
 
 #: desktop/src/pages/SettingsPreferences.tsx:147
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Always ask"
 msgstr "Spør alltid"
 
@@ -6875,18 +6913,26 @@ msgstr ""
 "krever et aktivt varslingsområde."
 
 #: desktop/src/pages/SettingsPreferences.tsx:310
+msgid "Startup"
+msgstr "Startup"
+
+#: desktop/src/pages/SettingsPreferences.tsx:311
+msgid "Launch at login"
+msgstr "Launch at login"
+
+#: desktop/src/pages/SettingsPreferences.tsx:313
 msgid "Window Appearance"
 msgstr "Vinduets utseende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:310
+#: desktop/src/pages/SettingsPreferences.tsx:313
 msgid "Choose how the application window frame is drawn."
 msgstr "Velg hvordan programvinduets ramme tegnes."
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:314
 msgid "Use System Title Bar"
 msgstr "Bruk systemets tittellinje"
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:314
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -6894,35 +6940,35 @@ msgstr ""
 "Slå av dette for å tegne minimer-, maksimer- og lukkekontrollene i Linux "
 "Defender. Start på nytt for å bruke."
 
-#: desktop/src/pages/SettingsPreferences.tsx:313
+#: desktop/src/pages/SettingsPreferences.tsx:316
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Start Linux Defender på nytt for å bruke endringen i tittellinjen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:317
+#: desktop/src/pages/SettingsPreferences.tsx:320
 msgid "Scan Behavior"
 msgstr "Skanneoppførsel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:318
+#: desktop/src/pages/SettingsPreferences.tsx:321
 msgid "Show Live Scan Progress"
 msgstr "Vis skannefremdrift fortløpende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:318
+#: desktop/src/pages/SettingsPreferences.tsx:321
 msgid "Display files being scanned in real time."
 msgstr "Vis filer som skannes i sanntid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:319
+#: desktop/src/pages/SettingsPreferences.tsx:322
 msgid "Desktop Notifications"
 msgstr "Skrivebordsvarsler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:319
+#: desktop/src/pages/SettingsPreferences.tsx:322
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "Tillat skanning, oppdatering, enhet og VirusTotal-varsler."
 
-#: desktop/src/pages/SettingsPreferences.tsx:322
+#: desktop/src/pages/SettingsPreferences.tsx:325
 msgid "Update inactivity timeout (minutes)"
 msgstr "Tidsgrense for inaktiv oppdatering (minutter)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:322
+#: desktop/src/pages/SettingsPreferences.tsx:325
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -6930,12 +6976,12 @@ msgstr ""
 "Minutes without output before stopping a manual database update.Active "
 "updates have no total time limit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
-#: desktop/src/pages/SettingsPreferences.tsx:336
+#: desktop/src/pages/SettingsPreferences.tsx:338
+#: desktop/src/pages/SettingsPreferences.tsx:339
 msgid "File Manager Integration"
 msgstr "Integrasjon med filbehandleren"
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -6943,59 +6989,59 @@ msgstr ""
 "Legg til hurtigmenyvalg for støttede filbehandlere. Installerte pakker "
 "ordner disse automatisk; andre formater kan legge dem til her."
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Configure Integration"
 msgstr "Sett opp integrasjon"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:337
+#: desktop/src/pages/SettingsPreferences.tsx:340
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:346
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "Partially installed"
 msgstr "Delvis installert"
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "Not available"
 msgstr "Ikke tilgjengelig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "missing"
 msgstr "mangler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Repair"
 msgstr "Reparer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:380
+#: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "This exclusion already exists"
 msgstr "Denne ekskluderingen eksisterer allerede"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:399
 msgid "Unable to choose exclusions: {error}"
 msgstr "Kan ikke velge ekskluderinger: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:405
+#: desktop/src/pages/SettingsPreferences.tsx:408
 msgid "Preset Exclusions"
 msgstr "Forhåndsinnstilte ekskluderinger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:405
+#: desktop/src/pages/SettingsPreferences.tsx:408
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Vanlige mapper å ekskludere fra skanning. Endringer lagres umiddelbart."
 
-#: desktop/src/pages/SettingsPreferences.tsx:416
+#: desktop/src/pages/SettingsPreferences.tsx:419
 msgid "Custom Exclusions"
 msgstr "Egendefinerte ekskluderinger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:416
+#: desktop/src/pages/SettingsPreferences.tsx:419
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -7003,96 +7049,96 @@ msgstr ""
 "Velg filer eller mapper, eller skriv inn en absolutt filbane eller et "
 "mønster. Endringer lagres umiddelbart."
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:425
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:425
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude eller *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:428
+#: desktop/src/pages/SettingsPreferences.tsx:431
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:430
+#: desktop/src/pages/SettingsPreferences.tsx:433
 msgid "Remove {pattern}"
 msgstr "Fjern {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "General"
 msgstr "Generelt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Skann automatisk lagringsenheter når de er tilkoblet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Enable Device Auto-Scan"
 msgstr "Slå på automatisk skanning av enheter"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Device Types"
 msgstr "Enhetstyper"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Velg hvilke typer monterte enheter som kan skannes."
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Options"
 msgstr "Alternativer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Max Device Size (GB)"
 msgstr "Maks enhetsstørrelse (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 betyr ingen størrelsesgrense; enheter større enn 10 000 GB godtas ikke."
 
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Scan Delay (seconds)"
 msgstr "Forsinkelse før skanning (sekunder)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:446
+#: desktop/src/pages/SettingsPreferences.tsx:449
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Vent etter montering før skanning (0–60 sekunder)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:449
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Auto-Quarantine Threats"
 msgstr "Sett trusler i karantene automatisk"
 
-#: desktop/src/pages/SettingsPreferences.tsx:449
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Notifications"
 msgstr "Varsler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:449
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Show desktop notifications for device scan events."
 msgstr "Vis skrivebordsvarsler for enhetsskanningshendelser."
 
-#: desktop/src/pages/SettingsPreferences.tsx:449
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Skrivebordsvarsler er globalt deaktivert i Oppførsel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:462
+#: desktop/src/pages/SettingsPreferences.tsx:465
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr "VirusTotal-API-nøkler må inneholde nøyaktig 64 heksadesimale tegn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:465
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:468
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Unable to save the API key"
 msgstr "Kan ikke lagre API-nøkkelen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:471
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:474
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Unable to delete the API key"
 msgstr "Kan ikke slette API-nøkkelen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7100,71 +7146,71 @@ msgstr ""
 "Nøkler lagres i operativsystemets nøkkelring eller den eksplisitt aktiverte "
 "kompatibilitetsreserven; de blir aldri returnert til grensesnittet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Konfigurert ({masked}) med {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "maskert"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Keyring is locked"
 msgstr "Nøkkelringen er låst"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Keyring unavailable"
 msgstr "Nøkkelringen er utilgjengelig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Ikke satt opp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Nøyaktig 64 heksadesimale tegn."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Save Key"
 msgstr "Lagre nøkkel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Get a free API key"
 msgstr "Skaff en gratis API-nøkkel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Delete Key"
 msgstr "Slett nøkkel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "When API key is missing"
 msgstr "Når API-nøkkelen mangler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Open VirusTotal website"
 msgstr "Åpne nettstedet til VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Show notification only"
 msgstr "Bare vis et varsel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Automatic hash check"
 msgstr "Automatisk hash-kontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7172,11 +7218,11 @@ msgstr ""
 "Etter en skanning, kontroller filhasher med VirusTotal. Filer lastes ikke "
 "opp. Krever en konfigurert nøkkel; maks 20 filer per skanning."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Request Limits"
 msgstr "Forespørselsgrenser"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7185,24 +7231,24 @@ msgstr ""
 "tillater flere forespørsler; 0 slår av en grense og overlater begrensningen "
 "til VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Requests per Minute"
 msgstr "Forespørsler per minutt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Requests per Day"
 msgstr "Forespørsler per dag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Counted across restarts."
 msgstr "Telles på tvers av omstarter."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Information"
 msgstr "Informasjon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7210,16 +7256,16 @@ msgstr ""
 "Gratis nivå: 4 forespørsler per minutt, 500 per dag. Filer på opptil 650 MB "
 "kan skannes."
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:478
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid "Delete VirusTotal API key"
 msgstr "Slett VirusTotal API-nøkkel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:475
+#: desktop/src/pages/SettingsPreferences.tsx:478
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7227,29 +7273,29 @@ msgstr ""
 "Dette fjerner nøkkelen fra sikker lagring. Du må angi den på nytt for å "
 "bruke VirusTotal-skanning."
 
-#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:492
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Open urlscan.io website"
 msgstr "Åpne urlscan.io-nettstedet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7257,7 +7303,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7267,11 +7313,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:505
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7279,182 +7325,182 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:517
+#: desktop/src/pages/SettingsPreferences.tsx:520
 msgid "Unable to read debug logs: {error}"
 msgstr "Kan ikke lese feilsøkingslogger: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:525
+#: desktop/src/pages/SettingsPreferences.tsx:528
 msgid "Unable to read system information: {error}"
 msgstr "Kan ikke lese systeminformasjon: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:532
+#: desktop/src/pages/SettingsPreferences.tsx:535
 msgid "ZIP archives"
 msgstr "ZIP-arkiver"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "All files"
 msgstr "Alle filer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:535
+#: desktop/src/pages/SettingsPreferences.tsx:538
 msgid "Logs exported successfully"
 msgstr "Loggene er eksportert"
 
-#: desktop/src/pages/SettingsPreferences.tsx:537
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Unable to export logs: {error}"
 msgstr "Kan ikke eksportere logger: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} loggfil er slettet"
 msgstr[1] "{count} loggfiler er slettet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:555
 msgid "Unable to clear logs: {error}"
 msgstr "Kan ikke tømme logger: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Installation Type: {value}"
 msgstr "Installasjonstype: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Distribution: {value}"
 msgstr "Distribusjon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:563
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Desktop Environment: {value}"
 msgstr "Skrivebordsmiljø: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Rust Runtime: {value}"
 msgstr "Rust kjøretid: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:565
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri kjøretid: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Platform: {value}"
 msgstr "Plattform: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Architecture: {value}"
 msgstr "Arkitektur: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid "Version: {value}"
 msgstr "Versjon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:575
 msgid "System information copied to clipboard"
 msgstr "Systeminformasjonen er kopiert til utklippstavlen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:574
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Unable to copy system information: {error}"
 msgstr "Kan ikke kopiere systeminformasjon: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Logging Settings"
 msgstr "Logginnstillinger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "Høyere nivåer produserer mer detaljerte logger og gjelder umiddelbart."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Log Level"
 msgstr "Loggnivå"
 
-#: desktop/src/pages/SettingsPreferences.tsx:581
+#: desktop/src/pages/SettingsPreferences.tsx:584
 msgid "Log File Location"
 msgstr "Plassering av loggfiler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Log Management"
 msgstr "Loggadministrasjon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr "Eksporter et ZIP-arkiv for støtte eller tøm programloggene permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:587
 msgid "Current Log Size"
 msgstr "Nåværende loggstørrelse"
 
-#: desktop/src/pages/SettingsPreferences.tsx:585
+#: desktop/src/pages/SettingsPreferences.tsx:588
 msgid "Export Logs"
 msgstr "Eksporter logger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:585
+#: desktop/src/pages/SettingsPreferences.tsx:588
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Lagre alle rensede feilsøkingslogger i et ZIP-arkiv."
 
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Clear Logs"
 msgstr "Tøm logger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "This permanently deletes all debug log files."
 msgstr "Dette sletter alle feilsøkingsloggfiler permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Clear"
 msgstr "Tøm"
 
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:591
 msgid "System Information"
 msgstr "Systeminformasjon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:591
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Nyttig for feilsøking og feilrapporter."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Installation Type"
 msgstr "Installasjonstype"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Distribution"
 msgstr "Distribusjon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Desktop Environment"
 msgstr "Skrivebordsmiljø"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Rust Runtime"
 msgstr "Rust-kjøretid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Tauri Runtime"
 msgstr "Tauri-kjøretid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Platform"
 msgstr "Plattform"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Copy System Info"
 msgstr "Kopier systeminformasjon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Copy all system information to the clipboard."
 msgstr "Kopier all systeminformasjon til utklippstavlen."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:592
 msgid "Loading system information…"
 msgstr "Laster inn systeminformasjon …"
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:594
 msgid "Clear logs"
 msgstr "Tøm logger"
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:594
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7468,7 +7514,7 @@ msgstr[1] ""
 "Dette sletter permanent {count} loggfiler på totalt {size}. Denne handlingen "
 "kan ikke angres."
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:594
 msgid "Delete Logs"
 msgstr "Slett logger"
 
@@ -8070,13 +8116,18 @@ msgstr "Systemet er beskyttet"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
-#: desktop/src/pages/SettingsPreferences.tsx:310
-msgid "Startup"
-msgstr "Startup"
+#~ msgid "Discard unsaved changes?"
+#~ msgstr "Discard unsaved changes?"
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
-msgid "Launch at login"
-msgstr "Launch at login"
+#~ msgid ""
+#~ "This configuration file has unsaved edits. Opening another file will "
+#~ "discard them. Save & Apply first if you want to keep them."
+#~ msgstr ""
+#~ "This configuration file has unsaved edits. Opening another file will "
+#~ "discard them. Save & Apply first if you want to keep them."
+
+#~ msgid "Discard and open"
+#~ msgstr "Discard and open"
 
 #~ msgid "Network connection failed after retries"
 #~ msgstr "Network connection failed after retries"

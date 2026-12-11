@@ -995,6 +995,8 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
               className="button primary preferences-save-button"
               type="button"
               disabled={!preferencesSaveStatus.dirty || preferencesSaveStatus.busy}
+              title={preferencesSaveStatus.busy ? _("Saving…") : preferencesSaveStatus.dirty ? _("Save every pending change") : _("Everything is saved")}
+              aria-label={preferencesSaveStatus.busy ? _("Saving…") : preferencesSaveStatus.dirty ? _("Save every pending change") : _("Everything is saved")}
               onClick={() => void preferencesRef.current?.flush("full")}
             >{preferencesSaveStatus.busy ? _("Saving…") : _("Save")}</button>
           </div>

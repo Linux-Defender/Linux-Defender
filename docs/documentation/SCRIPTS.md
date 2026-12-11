@@ -10,7 +10,7 @@ application runtime dependencies.
 - `scripts/audit-consistency.sh` — full audit: builds, tests, clippy, static checks, git/CI sync (pre-push runs it).
 - `scripts/update-all.sh` — single regeneration entry point for POT, catalogs, translation review, doc map, and (with `--full`) locked packaging sources; verifies with `check-all.sh`.
 - `scripts/local-run.sh` — canonical local command: sync deps and start Tauri from any directory, free stale port 1420, `--pull` for the one merged command (fast-forward pull then dev run), `--verify` for all builds/tests/formats/gates, `--audit` for deep audit.
-- `scripts/merge-catalogs.py` — regenerate POT and merge all active gettext catalogs.
+- `scripts/merge-catalogs.py` — regenerate POT, merge it into every active gettext catalog, and give only *newly added* messages the documented English fallback; existing translations, deliberately empty pending entries, plural forms and obsolete `#~` history are never rewritten.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
 - `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the tool symlinks (`.claude/*`, `.deepseek/*`, `.mcp.json`) from the `ai/` hub (`--check` fails closed on drift).
@@ -24,6 +24,7 @@ application runtime dependencies.
 - `scripts/tests/test_upstream_freshness.py` — negative tests proving a throttled GitHub API falls back to the authenticated client and that a genuine double failure still raises instead of guessing a branch.
 - `scripts/check-preview-nav.py` — fails when the homepage's illustrative interface preview stops matching the app's real navigation in `desktop/src/App.tsx` (destination order, labels, and the "more views" group).
 - `scripts/tests/test_preview_nav.py` — negative tests for the preview guard: a missing destination, an invented one, a reordered list, and a misplaced or absent group divider each fail.
+- `scripts/check-app-control-feedback.py` — every `<button>` must be wired (handler, submit, or a stated reason it is disabled), a save/apply handler must never `return` silently while the page believes it has unsaved edits, and an awaited request must have failure handling in its own handler. Caps the class of bug where Save & Apply answers a click with nothing.
 - `scripts/check-app-controls.py` — fails when an app page has no navigation entry, a destination has no page, two destinations share a shortcut, the UI calls an operation the runtime does not allow, or a documented shortcut is not the one the app binds.
 - `scripts/check-format-payloads.py` — resolves each format's own app-id variable and fails when a GUI format stops installing the desktop entry, either icon, the AppStream metadata, the integration actions, or the license, or when the helper-only RPM starts shipping the app entry.
 - `scripts/check-blog-discussions.py` — proves every blog post renders a unique giscus term and that the thread body is the one documented in BLOG-COMMENTS.md; `--sync` checks the live giscus binding and `--apply` rewrites a thread whose body drifted.
@@ -33,6 +34,7 @@ application runtime dependencies.
 - `scripts/tests/test_blog_discussions.py` — offline tests for the term, the documented body, the dated slug, and the route-derived term.
 - `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
 - `scripts/tests/test_app_controls.py` — negative tests for the app control guard, covering each of those five failure modes plus generic `request<T>()` parsing.
+- `scripts/tests/test_merge_catalogs.py` — proves the catalog merge helper fills only new empty messages, never overwrites a translation, plural form, wrapped msgstr, or obsolete `#~` history, and is idempotent.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 

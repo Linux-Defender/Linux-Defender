@@ -33,6 +33,7 @@ python3 scripts/tests/test_upstream_urls.py >/dev/null || fail "Upstream URL fal
 python3 scripts/tests/test_metric_grid_layout.py >/dev/null || fail "metric grid layout checker tests"
 python3 scripts/check-ipc-operations.py || fail "frontend calls an IPC action the core cannot serve"
 python3 scripts/check-app-controls.py || fail "an app page, shortcut, or operation is unreachable"
+python3 scripts/check-app-control-feedback.py || fail "a button is inert, silently does nothing, or is dark without a reason"
 python3 scripts/tests/test_app_controls.py >/dev/null || fail "app control guard tests"
 
 step "Single-branch push guard"
@@ -130,6 +131,7 @@ python3 scripts/generate-translation-review.py --check >/dev/null || fail "trans
 ./scripts/update-pot.sh --check >/dev/null || fail "POT stale"
 ./scripts/check-potfiles.sh >/dev/null || fail "potfiles coverage"
 ./scripts/check-translations.sh >/dev/null || fail "translation catalogs"
+python3 scripts/tests/test_merge_catalogs.py >/dev/null || fail "catalog merge helper could overwrite translations"
 for po in po/*.po; do
     msgfmt -c --check-format -o /dev/null "$po" 2>/dev/null || fail "msgfmt $po"
     msgcmp "$po" po/linux-defender.pot >/dev/null 2>&1 || fail "msgcmp $po"

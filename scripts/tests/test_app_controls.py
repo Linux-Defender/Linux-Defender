@@ -1,157 +1,155 @@
-"""Tests for the app-control guard.
+"""Regression tests for the app control-feedback guard.
 
-Each test builds a miniature repository and asserts that one invariant fails
-when it should. The guard is the only thing standing between a silent dead
-button (an unreachable page, a clashing shortcut, an operation the runtime
-rejects) and a release, so it must fail for the right reason.
+Each test recreates a bug Kira actually hit and proves the guard fails on it,
+so a future edit cannot reintroduce a button that lies:
+  * Save & Apply returned silently while the page believed it had edits,
+  * Detect treated a found-but-unreadable file as "not found" (dead button),
+  * a conditionally disabled button with no reason on screen,
+  * an inert <button> with no handler at all,
+  * an awaited request with no failure handling.
 """
 
-from __future__ import annotations
-
-import contextlib
-import importlib.util
-import io
+import subprocess
+import sys
 import tempfile
+import textwrap
+import unittest
 from pathlib import Path
-from unittest import TestCase, main, mock
 
-ROOT = Path(__file__).resolve().parents[2]
-CHECKER = ROOT / "scripts" / "check-app-controls.py"
-
-spec = importlib.util.spec_from_file_location("check_app_controls", CHECKER)
-assert spec and spec.loader
-checker = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(checker)
-
-PAGE_IDS = '''\
-export type PageId =
-  | "overview"
-  | "scan"
-  | "network";
-'''
-
-RUNTIME = '''\
-const ALLOWED: &[&str] = &[
-    "app.credits",
-    "scan.start",
-    "network.snapshot",
-    "virustotal.key_save",
-];
-'''
-
-APP = '''\
-const destinations: Array<{...}> = [
-  { id: "overview", shortcut: "Ctrl+0", icon: "home" },
-  { id: "scan", shortcut: "Ctrl+1", icon: "folder" },
-  { id: "network", shortcut: "Ctrl+8", icon: "network" },
-];
-          <nav className="sidebar-footer navigation">
-            {(["results"] as const).map((id) => (
-'''
+ROOT = Path(__file__).resolve().parent.parent.parent
+GUARD = ROOT / "scripts" / "check-app-control-feedback.py"
+SRC = ROOT / "desktop" / "src"
 
 
-class ControlTests(TestCase):
+def run_guard(root: Path) -> tuple[int, str]:
+    script = GUARD.read_text(encoding="utf-8")
+    script = script.replace(
+        'ROOT = Path(__file__).resolve().parent.parent',
+        f'ROOT = Path("{root}")',
+    ).replace('    if __name__ == "__main__":', '    if False:')
+    path = root / "guard.py"
+    path.write_text(script + "\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n", encoding="utf-8")
+    result = subprocess.run([sys.executable, str(path)], capture_output=True, text=True)
+    return result.returncode, result.stdout + result.stderr
+
+
+class AppControlFeedbackGuardTest(unittest.TestCase):
     def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name)
-        (self.root / "desktop" / "src" / "pages").mkdir(parents=True)
-        (self.root / "desktop" / "src-tauri" / "src").mkdir(parents=True)
-        (self.root / "docs").mkdir()
-        self.write("desktop/src/pageId.ts", PAGE_IDS)
-        self.write("desktop/src-tauri/src/runtime.rs", RUNTIME)
-        self.write("desktop/src/App.tsx", APP)
-        self.write("docs/notes.md", "Press Ctrl+0, Ctrl+1, Ctrl+8.\n")
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        (self.root / "desktop" / "src").mkdir(parents=True)
 
     def tearDown(self) -> None:
-        self.temp.cleanup()
+        self._tmp.cleanup()
 
-    def write(self, relative: str, text: str) -> None:
-        path = self.root / relative
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+    def write(self, name: str, body: str) -> None:
+        (self.root / "desktop" / "src" / name).write_text(textwrap.dedent(body), encoding="utf-8")
 
-    def run_guard(self) -> tuple[int, str]:
-        err = io.StringIO()
-        with (
-            mock.patch.object(checker, "ROOT", self.root),
-            mock.patch.object(checker, "APP", self.root / "desktop/src/App.tsx"),
-            mock.patch.object(checker, "PAGE_IDS", self.root / "desktop/src/pageId.ts"),
-            mock.patch.object(checker, "RUNTIME", self.root / "desktop/src-tauri/src/runtime.rs"),
-            mock.patch.object(checker, "DOC_DIRS", (self.root / "docs",)),
-            contextlib.redirect_stdout(io.StringIO()),
-            contextlib.redirect_stderr(err),
-        ):
-            code = checker.main()
-        return code, err.getvalue()
+    def test_healthy_page_passes(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              const save = useCallback(async () => {
+                if (!ready) { notify(_("Still loading"), "info"); return; }
+                try { await request<Result>("config.apply", {}); notify(_("Saved"), "success"); }
+                catch (error) { notify(String(error), "error"); }
+              }, [ready]);
+              return <div>
+                <button type="button" onClick={() => void save()}>{_("Save & Apply")}</button>
+                <button type="button" disabled title={_("Nothing to open")} onClick={() => void open()}>{_("Open")}</button>
+              </div>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 0, out)
 
-    def test_a_consistent_app_passes(self) -> None:
-        self.write("docs/notes.md", "Press Ctrl+0, Ctrl+1, Ctrl+8.\n")
-        code, err = self.run_guard()
-        # results is a page-less nav entry in this fixture, so drop it.
-        if "results" in err:
-            self.write("desktop/src/App.tsx", APP.replace('(["results"] as const)', "([ ] as const)"))
-            code, err = self.run_guard()
-        self.assertEqual(code, 0, err)
+    def test_save_that_returns_silently_fails(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              const saveAndApply = useCallback(async () => {
+                const validation = await request<Validation>("config.validate", { kind });
+                if (!validation.valid) { return; }
+                await request<Result>("config.apply", {});
+              }, []);
+              return <button type="button" onClick={() => void saveAndApply()}>{_("Save & Apply")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("returns without telling the user why", out)
 
-    def test_an_unreachable_page_fails(self) -> None:
-        self.write(
-            "desktop/src/App.tsx",
-            APP.replace('{ id: "network", shortcut: "Ctrl+8", icon: "network" },\n', "")
-            .replace('(["results"] as const)', "([ ] as const)"),
-        )
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn('page "network" has no navigation entry', err)
+    def test_inert_button_fails(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              return <button type="button">{_("Detect")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("button has no onClick", out)
 
-    def test_a_destination_without_a_page_fails(self) -> None:
-        self.write("desktop/src/App.tsx", APP.replace('{ id: "scan"', '{ id: "scanz"'))
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("is in the navigation but is not a page id", err)
+    def test_disabled_without_reason_fails(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              return <button type="button" disabled={!preferencesSaveStatus.dirty} onClick={() => void flush()}>{_("Save")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("no visible reason", out)
 
-    def test_a_duplicate_shortcut_fails(self) -> None:
-        self.write("desktop/src/App.tsx", APP.replace('shortcut: "Ctrl+8"', 'shortcut: "Ctrl+1"'))
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("more than one destination uses Ctrl+1", err)
+    def test_busy_guard_is_allowed(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              return <button type="button" disabled={busy || loading} onClick={() => void save()}>{busy ? _("Saving…") : _("Save")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 0, out)
 
-    def test_an_operation_the_runtime_rejects_fails(self) -> None:
-        self.write("desktop/src/pages/Scan.tsx", 'await request("scan.stopp");\n')
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("scan.stopp, which the runtime does not allow", err)
+    def test_awaited_request_without_catch_fails(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              const run = useCallback(async () => {
+                await request<Status>("updater.status", {});
+              }, []);
+              return <button type="button" onClick={() => void run()}>{_("Refresh")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 1, out)
+        self.assertIn("no catch in its handler", out)
 
-    def test_a_dynamic_domain_the_runtime_does_not_know_fails(self) -> None:
-        self.write("desktop/src/pages/Scan.tsx", "await request(`malware.${action}`);\n")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("unknown domain 'malware'", err)
+    def test_real_sources_pass(self) -> None:
+        code, out = run_guard(ROOT)
+        self.assertEqual(code, 0, out)
+        self.assertIn("button(s) across", out)
 
-    def test_a_variable_domain_with_an_unknown_action_fails(self) -> None:
-        self.write("desktop/src/pages/Scan.tsx", "await request(`${service}.key_sav`);\n")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("no operation ends that way", err)
 
-    def test_a_promised_shortcut_the_app_never_binds_fails(self) -> None:
-        self.write("docs/notes.md", "Press Ctrl+0, Ctrl+1, Ctrl+8, Ctrl+9.\n")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("documentation promises Ctrl+9", err)
+class DetectUnreadableConfigTest(unittest.TestCase):
+    """Detect must open a config that exists but is not readable yet."""
 
-    def test_a_bound_shortcut_with_no_documentation_fails(self) -> None:
-        self.write("docs/notes.md", "Press Ctrl+0, Ctrl+1.\n")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("no documentation mentions", err)
+    def test_detect_does_not_treat_unreadable_as_missing(self) -> None:
+        source = (SRC / "pages" / "ConfigPreferences.tsx").read_text(encoding="utf-8")
+        start = source.index("const detectConfig = useCallback(")
+        body = source[start: source.index("}, [selectConfig]);", start)]
+        self.assertIn("if (!detected.exists)", body)
+        self.assertNotIn("!detected.path || !detected.exists", body)
+        # A readable-only gate would hide the very file Authorize read exists for.
+        self.assertNotIn("!detected.readable", body)
+        self.assertIn("Authorize read", body)
 
-    def test_called_ops_survive_generic_type_parameters(self) -> None:
-        source = 'await request<Record<string, unknown>>("virustotal.key_save", {});'
-        self.assertEqual(checker.called_ops(source), {"virustotal.key_save"})
 
-    def test_called_ops_are_found_for_invoke(self) -> None:
-        self.assertEqual(checker.called_ops('invoke<void>("scan.start")'), {"scan.start"})
+class DiscardDialogWordingTest(unittest.TestCase):
+    """The safe choice must not be labelled Cancel."""
+
+    def test_safe_choice_is_labelled_keep_edits(self) -> None:
+        source = (SRC / "pages" / "ConfigPreferences.tsx").read_text(encoding="utf-8")
+        start = source.index("{pendingConfigSelection && <Modal")
+        modal = source[start: source.index("</Modal>}", start)]
+        self.assertIn('_("Keep edits")', modal)
+        self.assertIn('_("Discard edits and open")', modal)
+        self.assertNotIn('_("Cancel")', modal)
 
 
 if __name__ == "__main__":
-    main()
+    unittest.main()

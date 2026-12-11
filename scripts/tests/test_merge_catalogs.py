@@ -1,0 +1,104 @@
+"""Regression tests for the catalog merge helper.
+
+The helper exists to give *newly added* source messages the documented English
+fallback. It must never touch anything else: reviewed translations, entries the
+project deliberately leaves empty, plural forms, obsolete `#~` history, or a
+msgstr that gettext wrapped onto an indented continuation line.
+"""
+
+import importlib.util
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+SPEC = importlib.util.spec_from_file_location("merge_catalogs", ROOT / "scripts" / "merge-catalogs.py")
+merge_catalogs = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(merge_catalogs)
+
+CATALOG = """# German translation for Linux Defender.
+msgid ""
+msgstr ""
+"Project-Id-Version: Linux Defender 0.7.6\\n"
+"Language: de\\n"
+
+#: desktop/src/App.tsx:1
+msgid "Save"
+msgstr "Speichern"
+
+#: desktop/src/App.tsx:2
+msgid "Old pending string"
+msgstr ""
+
+#: desktop/src/App.tsx:3
+msgid "Brand new string"
+msgstr ""
+"""
+
+
+class FillEmptyEntriesTest(unittest.TestCase):
+    def test_only_new_empty_entries_are_filled(self) -> None:
+        updated, filled = merge_catalogs.fill_empty_entries(CATALOG, {"Brand new string"})
+        self.assertEqual(filled, 1)
+        self.assertIn('msgid "Brand new string"\nmsgstr "Brand new string"', updated)
+        # A translation that already existed is untouched.
+        self.assertIn('msgid "Save"\nmsgstr "Speichern"', updated)
+        # An entry the project intentionally leaves empty stays empty.
+        self.assertIn('msgid "Old pending string"\nmsgstr ""', updated)
+
+    def test_existing_translation_is_never_overwritten(self) -> None:
+        updated, filled = merge_catalogs.fill_empty_entries(CATALOG, {"Save"})
+        self.assertEqual(filled, 0)
+        self.assertIn('msgstr "Speichern"', updated)
+        self.assertNotIn('msgid "Save"\nmsgstr "Save"', updated)
+
+    def test_wrapped_msgstr_is_left_intact(self) -> None:
+        wrapped = (
+            'msgid "Long new string that gettext wraps."\n'
+            'msgstr ""\n'
+            '  "continuation that is not a real block boundary"\n'
+        )
+        updated, filled = merge_catalogs.fill_empty_entries(wrapped, set())
+        self.assertEqual(filled, 0)
+        self.assertEqual(updated, wrapped)
+
+    def test_plural_entries_keep_every_form(self) -> None:
+        plural = (
+            'msgid "%d file"\n'
+            'msgid_plural "%d files"\n'
+            'msgstr[0] "%d Datei"\n'
+            'msgstr[1] "%d Dateien"\n'
+        )
+        updated, filled = merge_catalogs.fill_empty_entries(plural, {"%d file"})
+        self.assertEqual(filled, 0)
+        self.assertEqual(updated, plural)
+
+    def test_obsolete_history_is_preserved(self) -> None:
+        obsolete = (
+            'msgid "Current"\n'
+            'msgstr "Aktuell"\n\n'
+            '#~ msgid "Discard and open"\n'
+            '#~ msgstr "Verwerfen"\n'
+        )
+        updated, _ = merge_catalogs.fill_empty_entries(obsolete, set())
+        self.assertEqual(updated, obsolete)
+
+    def test_idempotent(self) -> None:
+        once, _ = merge_catalogs.fill_empty_entries(CATALOG, {"Brand new string"})
+        twice, filled = merge_catalogs.fill_empty_entries(once, {"Brand new string"})
+        self.assertEqual(once, twice)
+        self.assertEqual(filled, 0)
+
+
+class LinguasTest(unittest.TestCase):
+    def test_every_listed_locale_has_a_catalog(self) -> None:
+        po = ROOT / "po"
+        linguas = [line.strip() for line in (po / "LINGUAS").read_text(encoding="utf-8").splitlines()
+                   if line.strip() and not line.strip().startswith("#")]
+        self.assertEqual(len(linguas), len(set(linguas)))
+        for locale in linguas:
+            self.assertTrue((po / f"{locale}.po").exists(), locale)
+        self.assertTrue((po / "en.po").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

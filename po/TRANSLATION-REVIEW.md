@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1683 translated messages. | 102 |
-| es | 1683 translated messages. | 103 |
-| fr | 1683 translated messages. | 103 |
-| hu | 1683 translated messages. | 103 |
-| it | 1683 translated messages. | 103 |
-| nb | 1683 translated messages. | 103 |
-| pt_BR | 1683 translated messages. | 103 |
-| vi | 1683 translated messages. | 110 |
-| zh_CN | 1683 translated messages. | 103 |
-| sv | 1683 translated messages. | 1 |
+| de | 1691 translated messages. | 105 |
+| es | 1691 translated messages. | 106 |
+| fr | 1691 translated messages. | 106 |
+| hu | 1691 translated messages. | 106 |
+| it | 1691 translated messages. | 106 |
+| nb | 1691 translated messages. | 106 |
+| pt_BR | 1691 translated messages. | 106 |
+| vi | 1691 translated messages. | 113 |
+| zh_CN | 1691 translated messages. | 106 |
+| sv | 1691 translated messages. | 5 |
 
 ## de
 
@@ -44,6 +44,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -62,8 +63,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 62 more
+- … 65 more
 
 ## es
 
@@ -88,6 +88,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -106,8 +107,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## fr
 
@@ -132,6 +132,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -150,8 +151,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## hu
 
@@ -176,6 +176,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -194,8 +195,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## it
 
@@ -220,6 +220,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -238,8 +239,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## nb
 
@@ -264,6 +264,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -282,8 +283,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## pt_BR
 
@@ -308,6 +308,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -326,8 +327,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## vi
 
@@ -358,6 +358,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -370,8 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- … 70 more
+- … 73 more
 
 ## zh_CN
 
@@ -396,6 +396,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Could not copy example rules: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
@@ -414,11 +415,14 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- `Malformed response: missing analysis stats`
-- … 63 more
+- … 66 more
 
 ## sv
 
+- `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Still loading configuration files. Try Save & Apply again in a moment.`
+- `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
+- `Unsaved edits in this session.`
 - `linux-defender {name} — {summary}\n`
 
 ## Review procedure
