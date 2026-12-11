@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { isConfigDraftDirty } from "../src/configDraft";
 import { type ConfigDocument, isDocumentPending, partitionByElevation, pendingProposals } from "../src/savePlan";
 
 function document(overrides: Partial<ConfigDocument> = {}): ConfigDocument {
@@ -42,6 +43,17 @@ describe("pendingProposals", () => {
 
   test("returns an empty list when nothing is dirty", () => {
     expect(pendingProposals([document(), document()])).toEqual([]);
+  });
+
+  test("a file the user picked but has not confirmed is pending on the path alone", () => {
+    // Regression for the Save & Apply silence: the values still matched the
+    // baseline, so the picked file looked clean, the handler found nothing to
+    // apply, and answered the click with nothing.
+    const unconfirmed = document({ path: "/home/kiras/custom-freshclam.conf" });
+    expect(isConfigDraftDirty(unconfirmed)).toBe(true);
+    expect(pendingProposals([unconfirmed])).toEqual([
+      { kind: "freshclam", path: "/home/kiras/custom-freshclam.conf", values: { DatabaseMirror: ["database.clamav.net"] } },
+    ]);
   });
 });
 
