@@ -56,6 +56,7 @@ forgotten or orphaned.
 - [ai/skills/rust-best-practices/references/chapter_07](../ai/skills/rust-best-practices/references/chapter_07.md)
 - [ai/skills/rust-best-practices/references/chapter_08](../ai/skills/rust-best-practices/references/chapter_08.md)
 - [ai/skills/rust-best-practices/references/chapter_09](../ai/skills/rust-best-practices/references/chapter_09.md)
+- [ai/skills/vercel-react-best-practices/AGENTS](../ai/skills/vercel-react-best-practices/AGENTS.md)
 - [ai/skills/vercel-react-best-practices/README](../ai/skills/vercel-react-best-practices/README.md)
 - [ai/skills/vercel-react-best-practices/REFERENCE](../ai/skills/vercel-react-best-practices/REFERENCE.md)
 - [ai/skills/vercel-react-best-practices/SKILL](../ai/skills/vercel-react-best-practices/SKILL.md)

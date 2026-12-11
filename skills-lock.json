@@ -25,11 +25,16 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "15f20e8012adc264f9a4c3e9050a3b106537dd5f45e26ac0cabf3d22223cb5a0",
+      "computedHash": "1e5f7b6e90c6b989db3f13e086509e18122fe0a500fcea86b70d8473227ef707",
       "reviewedUpstreamAt": "2026-12-11",
       "upstreamHash": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
       "locallyAdapted": true,
-      "adaptation": "Linux Defender project enforcement section appended; upstream guidance otherwise preserved."
+      "adaptation": "Linux Defender project enforcement section appended; upstream guidance otherwise preserved.",
+      "canonicalCompiled": "AGENTS.md",
+      "aliases": {
+        "AGENTS.md": "upstream's generated compiled guide (`pnpm build`), kept as the canonical name",
+        "REFERENCE.md": "the name upstream renamed it to on 2026-12-11; kept as a byte-identical twin so either resolves"
+      }
     }
   }
 }

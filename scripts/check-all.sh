@@ -35,6 +35,7 @@ python3 scripts/check-ipc-operations.py || fail "frontend calls an IPC action th
 python3 scripts/check-app-controls.py || fail "an app page, shortcut, or operation is unreachable"
 python3 scripts/check-app-control-feedback.py || fail "a button is inert, silently does nothing, or is dark without a reason"
 python3 scripts/tests/test_app_controls.py >/dev/null || fail "app control guard tests"
+python3 scripts/tests/test_skill_twins.py >/dev/null || fail "imported skill twin tests"
 
 step "Single-branch push guard"
 python3 scripts/tests/test_check_push_ref.py >/dev/null || fail "single-branch push guard tests"
@@ -153,6 +154,23 @@ for name, meta in lock.items():
     h = hashlib.sha256(p.read_bytes()).hexdigest()
     if h != meta.get("computedHash"):
         raise SystemExit(f"skill hash mismatch: {name} (lock {meta.get('computedHash')[:12]}, local {h[:12]})")
+    # A skill's compiled guide may be reachable under two names (upstream's
+    # AGENTS.md and the REFERENCE.md that replaced it upstream). Twin copies
+    # must stay byte-identical, or one of them silently rots.
+    twins = [alias for alias in (meta.get("aliases") or {}) if (p.parent / alias).exists()]
+    canonical = meta.get("canonicalCompiled")
+    if canonical:
+        src = p.parent / canonical
+        if not src.exists():
+            raise SystemExit(f"{name}: canonical compiled guide {canonical} is missing")
+        for alias in twins:
+            if alias == canonical:
+                continue
+            if (p.parent / alias).read_bytes() != src.read_bytes():
+                raise SystemExit(
+                    f"{name}: {alias} drifted from {canonical}; regenerate it: "
+                    f"cp ai/skills/{name}/{canonical} ai/skills/{name}/{alias}"
+                )
 # Every local skill must be discoverable from the AI entry-point documents,
 # otherwise it is effectively forgotten by future agents/models.
 # ...and a prose count of the skills may not drift from the tree. Adding a

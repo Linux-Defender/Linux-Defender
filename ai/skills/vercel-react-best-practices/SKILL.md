@@ -150,7 +150,9 @@ Each rule file contains:
 
 ## Full Compiled Document
 
-For the complete guide with all rules expanded: `REFERENCE.md`
+For the complete guide with all rules expanded: `AGENTS.md`, generated with
+`pnpm build` from these rules exactly as upstream names it. A byte-identical
+copy is kept as `REFERENCE.md`, so either name resolves.
 
 ## Activation phrase
 

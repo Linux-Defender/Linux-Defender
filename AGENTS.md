@@ -158,7 +158,15 @@ refresh both hashes/date in the same change. The `linux-defender-*` skills are
 maintained locally in this repo and are not in the lock file.
 `scripts/check-all.sh` verifies imported skills still match their locked hashes
 AND that every skill is named in this file, `CLAUDE.md`, or the development
-guide (so no skill is forgotten).
+guide (so no skill is forgotten). A skill whose compiled guide upstream
+renamed ships both names: `vercel-react-best-practices` keeps the upstream
+`AGENTS.md` as `canonicalCompiled` and a byte-identical `REFERENCE.md` twin, so
+either pointer resolves; the gate fails when the twins drift
+(`scripts/tests/test_skill_twins.py`).
+
+Vocabulary: `ai/CONTEXT.md` fixes one word per concept (flush, save proposal,
+durable group, dirty, distribution ownership, parity pin, format). Read it
+before naming anything user-facing or writing a ledger row.
 
 **Supported adapters (two, no tool is privileged):**
 

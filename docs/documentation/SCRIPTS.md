@@ -20,6 +20,7 @@ application runtime dependencies.
 - `website/scripts/lighthouse.mjs` — Lighthouse CI against the built site served under the GitHub Pages base path.
 - `scripts/tests/test_ai_enforcement_wiring.py` — negative tests proving the adapter generator fails closed on drift and missing adapters.
 - `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
+- `scripts/tests/test_skill_twins.py` — an imported skill's compiled guide must resolve under both names; fails when `AGENTS.md` and its `REFERENCE.md` twin drift, or when the gate stops guarding them.
 - `scripts/tests/test_continue_on_error.py` — negative tests proving the `continue-on-error` guard rejects an unjustified step, a moved step, and a recorded step that vanished.
 - `scripts/tests/test_upstream_freshness.py` — negative tests proving a throttled GitHub API falls back to the authenticated client and that a genuine double failure still raises instead of guessing a branch.
 - `scripts/check-preview-nav.py` — fails when the homepage's illustrative interface preview stops matching the app's real navigation in `desktop/src/App.tsx` (destination order, labels, and the "more views" group).

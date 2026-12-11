@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- The React best-practices skill keeps both compiled names again. Upstream renamed its generated guide to `REFERENCE.md` and deleted `AGENTS.md`; the upstream file is back as the canonical `AGENTS.md`, `REFERENCE.md` stays as a byte-identical twin, `SKILL.md` and the README point at both, and the gate plus `scripts/tests/test_skill_twins.py` fail if they drift.
 - The launcher no longer lets an unwritable stderr change its exit code. Every diagnostic used `eprintln!`, which panics when stderr is full or closed, so a deliberate 2 for a non-Unicode argument or 1 for a failed startup became 101. Found while reviewing upstream clamui #558, which changes the same six call sites; `desktop/src-tauri/tests/launcher.rs` fails if an `eprintln!` returns.
 - The vendored React best-practices skill pointed at a file upstream renamed. claude-skills moved its compiled guide from `AGENTS.md` to `REFERENCE.md` and deleted the old path, so the pinned pointer was dead; the skill, its README, the documentation map and both locks now follow the rename, and the reviewed pin is `1b7bffcd` (2026-12-11).
 - Signature updates stay the distribution's job, and the docs now say so where a user looks for it. Debian, Ubuntu, Fedora, and openSUSE already enable FreshClam through a service or timer, so the app ships no automatic updater, never replaces the engine, and never schedules a competing one; it offers an update on request from the Database page. `scripts/check-clamav-upgrade-guidance.py` fails if that guarantee or its documentation drifts.

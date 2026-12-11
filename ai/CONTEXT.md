@@ -21,8 +21,28 @@ The edited configuration and scheduled-scan values captured for one Save & Apply
 **Durable group**:
 A set of preference changes confirmed saved during a Save & Apply attempt, such as ClamAV configuration files or scheduled-scan preferences.
 
+**Dirty**:
+A document whose values differ from its baseline, or whose `path` differs from `baselinePath` - a file the user picked but has not saved is dirty even though its text is unchanged. One predicate, `isConfigDraftDirty`, decides this for every consumer; a second definition is a defect.
+_Avoid_: modified, unsaved (both hide the picked-but-unconfirmed case)
+
+**Distribution ownership**:
+Signature updates belong to the distribution's `clamav-freshclam` service. This application reports update state and can start one manual `freshclam` run the user asks for; it never replaces the engine, never schedules a competing updater, and never bundles a database.
+_Avoid_: bundled ClamAV, auto-update
+
+**Evidence level**:
+How strongly a scan result or a claim was established - runtime evidence, static review, or reading code only. It travels with the claim in `docs/revival/ledger/` so a reader can tell a measured fact from a plausible one.
+_Avoid_: verified (say which level), assumed
+
 **Scan result**:
 A scan outcome containing its status, detected threats, counts, warnings, and errors. Standalone observed counts and daemon pre-counts are distinct evidence, not interchangeable measurements.
+
+**Format / payload / launcher variant**:
+A *format* is one delivered package kind - DEB, RPM, AppImage, Flatpak, Snap, AUR. Each ships the same *payload* kinds (files it installs) and *launcher variants* (ways a desktop entry starts it); `check-format-payloads.py` and `check-integration-parity.py` compare them rather than assume. "It ships" and "it starts" are different claims.
+_Avoid_: build, release (a release carries every format)
+
+**Parity pin**:
+The reviewed upstream commit recorded in `parity-lock.json`. A review moves it forward only after `docs/clamui-fork/PARITY-MATRIX.md` names what that commit changed and what we did about it (`check-parity-matrix.py`).
+_Avoid_: latest, upstream (say which commit)
 
 **Parity**:
 A ClamUI/ClamTk/Lenspect behavior is *ported* (implemented and tested in this Rust/Tauri/React runtime), *intentionally deferred* (recorded with reasons in `docs/clamui-fork/STATUS.md`, `docs/clamui-fork/PARITY-MATRIX.md`, and `docs/revival/ledger/HISTORY.md`), or *open*. A merged upstream PR is not proof a behavior exists here; verify code and tests.
