@@ -10,6 +10,7 @@
 
 ### Added
 
+- A cross-format payload gate now checks that all five GUI formats install the same desktop entry, scalable and raster icons, AppStream metadata, file-manager actions, and license, and that the helper-only RPM still ships only its helper, policy, and license. It resolves each manifest's own app-id variable, so `data/$_id.desktop` and `data/$APP_ID.desktop` are recognised rather than reported as missing.
 - A new gate audits the app's controls the way a person clicks them: every page id must be reachable from the navigation (and every navigation entry must have a page), no two destinations may share a shortcut, every operation the UI calls must be on the runtime allowlist, and the shortcuts the documentation promises must be the ones the app binds. All four hold today; the gate keeps them holding.
 - A regression test proves the saved-Fedora-`freshclam.conf` case: an unreadable distro config on disk must never become the answer, and the default database directories still decide. Upstream clamui fixed the equivalent bug in #550 today; this code already handled it through `directive()` returning `None` on a read error, and the pin is advanced to record the review. Screenshot-only upstream commits carry no code review obligation.
 

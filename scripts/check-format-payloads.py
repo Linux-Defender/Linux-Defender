@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Every format must ship the same user-visible payload.
+
+The six formats are not identical by design: the RPM is the privileged helper
+only and Flatpak uses its own sandboxed launcher actions. Everything else should
+be the same app. A format that quietly forgets the icon, the AppStream metadata,
+or the file-manager actions still builds, still passes its tests, and only looks
+wrong once someone installs it.
+
+This check reads each format's own manifest and resolves the shell variables it
+uses for the app id, so `data/$APP_ID.desktop` and `data/$_id.desktop` count as
+what they are: the canonical desktop entry. Then it requires the same payload
+kinds from every GUI format and the helper payload from the RPM.
+
+The variables are the trap: a naive literal search reports AUR and AppImage as
+missing every asset even though both install all of them.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+APP_ID = "io.github.linuxdefender.linuxdefender"
+
+GUI_FORMATS = {
+    "AUR": "aur/PKGBUILD",
+    "DEB": "debian/build-deb.sh",
+    "AppImage": "appimage/build-appimage.sh",
+    "Flatpak": "flathub/io.github.linuxdefender.linuxdefender.yml",
+    "Snap": "snap/snapcraft.yaml",
+}
+HELPER_FORMATS = {"RPM": "rpm/linux-defender-privileged-helper.spec"}
+
+# Declarations may be `_id=...`, `readonly APP_ID="..."`, or `export APP_ID=...`.
+DECLARATION_RE = re.compile(
+    r'^\s*(?:(?:readonly|export|local)\s+)*(\w+)=["\']?([^"\'\s]+)', re.MULTILINE
+)
+
+GUI_PAYLOAD = {
+    "desktop entry": f"data/{APP_ID}.desktop",
+    "scalable icon": f"icons/{APP_ID}.svg",
+    "raster icon": f"icons/{APP_ID}.png",
+    "AppStream metadata": f"data/{APP_ID}.metainfo.xml",
+    "license": "LICENSE",
+}
+HELPER_PAYLOAD = {
+    "helper binary": "linux-defender-apply-preferences",
+    "polkit policy": "io.github.linuxdefender.linuxdefender.policy",
+    "license": "LICENSE",
+}
+INTEGRATIONS = {
+    "AUR": "assets/integrations-native",
+    "DEB": "assets/integrations-native",
+    "AppImage": "assets/integrations-native",
+    "Snap": "assets/integrations-native",
+    "Flatpak": "crates/linux-defender-core/assets/integrations",
+}
+
+
+def resolve(text: str) -> str:
+    """Substitute the app-id variable each manifest declares for the real id."""
+    declared = dict(DECLARATION_RE.findall(text))
+    for name, value in declared.items():
+        if value == APP_ID:
+            text = text.replace(f"${{{name}}}", APP_ID).replace(f"${name}", APP_ID)
+    return text
+
+
+def main() -> int:
+    failures: list[str] = []
+
+    for label, relative in GUI_FORMATS.items():
+        path = ROOT / relative
+        if not path.is_file():
+            failures.append(f"{label}: {relative} is missing")
+            continue
+        text = resolve(path.read_text(encoding="utf-8", errors="replace"))
+        for kind, token in GUI_PAYLOAD.items():
+            if token not in text:
+                failures.append(f"{label} does not install the {kind} ({token})")
+        integration = INTEGRATIONS[label]
+        if integration not in text:
+            failures.append(f"{label} does not stage {integration}")
+
+    for label, relative in HELPER_FORMATS.items():
+        path = ROOT / relative
+        if not path.is_file():
+            failures.append(f"{label}: {relative} is missing")
+            continue
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for kind, token in HELPER_PAYLOAD.items():
+            if token not in text:
+                failures.append(f"{label} does not ship the {kind} ({token})")
+        # The RPM is the helper only; shipping the app desktop entry would make
+        # it look like a full package and contradict the installation guide.
+        if f"{APP_ID}.desktop" in text:
+            failures.append(f"{label} is helper-only but installs the application desktop entry")
+
+    if failures:
+        print("Format payload failures:", file=sys.stderr)
+        for failure in failures:
+            print(f"  {failure}", file=sys.stderr)
+        return 1
+
+    print(
+        f"Format payload OK: {len(GUI_FORMATS)} GUI formats ship the same "
+        f"{len(GUI_PAYLOAD)} payload kinds, {len(HELPER_FORMATS)} helper format ships its "
+        f"{len(HELPER_PAYLOAD)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

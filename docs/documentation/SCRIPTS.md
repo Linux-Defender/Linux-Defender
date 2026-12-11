@@ -25,6 +25,8 @@ application runtime dependencies.
 - `scripts/check-preview-nav.py` — fails when the homepage's illustrative interface preview stops matching the app's real navigation in `desktop/src/App.tsx` (destination order, labels, and the "more views" group).
 - `scripts/tests/test_preview_nav.py` — negative tests for the preview guard: a missing destination, an invented one, a reordered list, and a misplaced or absent group divider each fail.
 - `scripts/check-app-controls.py` — fails when an app page has no navigation entry, a destination has no page, two destinations share a shortcut, the UI calls an operation the runtime does not allow, or a documented shortcut is not the one the app binds.
+- `scripts/check-format-payloads.py` — resolves each format's own app-id variable and fails when a GUI format stops installing the desktop entry, either icon, the AppStream metadata, the integration actions, or the license, or when the helper-only RPM starts shipping the app entry.
+- `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
 - `scripts/tests/test_app_controls.py` — negative tests for the app control guard, covering each of those five failure modes plus generic `request<T>()` parsing.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
