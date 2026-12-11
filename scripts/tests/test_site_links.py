@@ -6,7 +6,9 @@ Only extraction is offline; the probe itself is exercised by injecting a known
 
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import tempfile
 from pathlib import Path
 from unittest import TestCase, main, mock
@@ -57,15 +59,22 @@ class LinkTests(TestCase):
         found = self.extract(f"[a]({url}) and [b]({url})\n")
         self.assertEqual(found, [url])
 
+    def run_with(self, status: str) -> int:
+        # The guard prints its expected failure to stderr; keep it out of the
+        # gate log so a passing run never looks like a broken link.
+        with (
+            mock.patch.object(checker, "probe", lambda url: (url, status)),
+            mock.patch.object(checker, "links", lambda: ["https://linux-defender.github.io/Linux-Defender/x/"]),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            return checker.main()
+
     def test_a_404_is_reported_as_dead(self) -> None:
-        with mock.patch.object(checker, "probe", lambda url: (url, "404")):
-            with mock.patch.object(checker, "links", lambda: ["https://linux-defender.github.io/Linux-Defender/x/"]):
-                self.assertEqual(checker.main(), 1)
+        self.assertEqual(self.run_with("404"), 1)
 
     def test_a_network_error_is_a_skip_not_a_failure(self) -> None:
-        with mock.patch.object(checker, "probe", lambda url: (url, "skip (URLError)")):
-            with mock.patch.object(checker, "links", lambda: ["https://linux-defender.github.io/Linux-Defender/x/"]):
-                self.assertEqual(checker.main(), 0)
+        self.assertEqual(self.run_with("skip (URLError)"), 0)
 
 
 if __name__ == "__main__":
