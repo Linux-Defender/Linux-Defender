@@ -1,18 +1,29 @@
 ---
-// Starlight component override: keep the configured social icons and add a
-// direct, clearly labelled issue-report link to our own repository.
+// Starlight component override: keep the configured social icons and add
+// clearly labelled links to our own repository. The blog is not the only
+// place a reader can talk to us: issues take a reproducible bug, discussions
+// take a question, an idea, or a "it works on my distro", and each thread of
+// a post is a discussion the comment box writes into.
 import DefaultSocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+
+const repository = "https://github.com/Linux-Defender/Linux-Defender";
+const entries = [
+  { href: `${repository}/issues/new/choose`, label: "Report issue", aria: "Report issue on GitHub" },
+  { href: `${repository}/discussions`, label: "Discussions", aria: "Linux Defender discussions on GitHub" },
+];
 ---
 
 <DefaultSocialIcons />
-<a
-  href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose"
-  rel="noopener"
-  class="report-issue"
-  aria-label="Report issue on GitHub"
->
-  Report issue
-</a>
+{entries.map((entry) => (
+  <a
+    href={entry.href}
+    rel="noopener"
+    class="report-issue"
+    aria-label={entry.aria}
+  >
+    {entry.label}
+  </a>
+))}
 
 <style>
   .report-issue {

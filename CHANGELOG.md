@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- The Pages deploy can no longer be aborted by a third-party apt repository. `packages.microsoft.com` answered 403 on the `ubuntu-latest` image, `apt-get` failed, and Playwright aborted before installing a single package; the Chromium install now retries, falls back to the browser alone, and proves the browser launches before the build depends on it, because Mermaid renders in a real browser. `scripts/check-workflows.py` fails if that hardening is removed.
 - The React best-practices skill keeps both compiled names again. Upstream renamed its generated guide to `REFERENCE.md` and deleted `AGENTS.md`; the upstream file is back as the canonical `AGENTS.md`, `REFERENCE.md` stays as a byte-identical twin, `SKILL.md` and the README point at both, and the gate plus `scripts/tests/test_skill_twins.py` fail if they drift.
 - The launcher no longer lets an unwritable stderr change its exit code. Every diagnostic used `eprintln!`, which panics when stderr is full or closed, so a deliberate 2 for a non-Unicode argument or 1 for a failed startup became 101. Found while reviewing upstream clamui #558, which changes the same six call sites; `desktop/src-tauri/tests/launcher.rs` fails if an `eprintln!` returns.
 - The vendored React best-practices skill pointed at a file upstream renamed. claude-skills moved its compiled guide from `AGENTS.md` to `REFERENCE.md` and deleted the old path, so the pinned pointer was dead; the skill, its README, the documentation map and both locks now follow the rename, and the reviewed pin is `1b7bffcd` (2026-12-11).

@@ -58,9 +58,44 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('website/bun.lock') }}
+      # Mermaid renders in a real browser, so Chromium is required. Its system
+      # libraries come from apt, and the runner image ships third-party
+      # repositories (packages.microsoft.com answered 403 on 2026-12-11) whose
+      # failure aborts `apt-get update` before a single package is installed,
+      # deploy included - nothing in this repository is involved. Retry the
+      # install, then skip the host libraries and prove the browser this build
+      # actually renders with still launches. Prebuilt GitHub runners already
+      # ship the libraries, and a real build failure still fails the job.
       - name: Install Chromium for Mermaid rendering
         working-directory: website
-        run: bunx playwright install --with-deps chromium
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            if bunx playwright install --with-deps chromium; then
+              exit 0
+            fi
+            echo "::warning::playwright install --with-deps failed (attempt ${attempt}/3); host apt repositories are outside this repository"
+            sleep $((attempt * 15))
+          done
+          echo "::notice::installing Chromium without host libraries; the rendering smoke test below decides whether the browser works"
+          bunx playwright install chromium
+
+      # A missing shared library breaks the Mermaid render, and that must be
+      # this step's failure rather than a confusing one during the site build.
+      - name: Prove Chromium launches before the build needs it
+        working-directory: website
+        run: |
+          bunx playwright install --list
+          bun --eval '
+            import { chromium } from "playwright";
+            const browser = await chromium.launch();
+            const page = await browser.newPage();
+            await page.setContent("<p>ok</p>");
+            const text = await page.textContent("p");
+            await browser.close();
+            if (text !== "ok") throw new Error(`Chromium rendered ${text}`);
+            console.log("Chromium launched and rendered", text);
+          '
 
       - name: Build site
         working-directory: website

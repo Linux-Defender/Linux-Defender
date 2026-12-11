@@ -114,6 +114,112 @@ class DiscussionTests(TestCase):
         self.assertEqual(code, 1)
         self.assertIn("must interpolate", err)
 
+    def test_a_thread_giscus_cannot_find_is_reported_not_raised(self) -> None:
+        """giscus answers 404 for an unseeded post; that is a reportable fact."""
+        import urllib.error
+
+        error = urllib.error.HTTPError(checker.API, 404, "Not Found", None, None)
+        with mock.patch("urllib.request.urlopen", side_effect=error):
+            self.assertEqual(checker.giscus("Linux Defender blog: blog/x"), {})
+        other = urllib.error.HTTPError(checker.API, 500, "Server Error", None, None)
+        with mock.patch("urllib.request.urlopen", side_effect=other):
+            self.assertRaises(urllib.error.HTTPError, checker.giscus, "term")
+
+    def test_sync_seeds_a_missing_thread_and_reports_it(self) -> None:
+        """--apply creates the thread; without it the gap is named, never a traceback."""
+        posts = [{
+            "slug": "2026-12-06-linux-defender-0-7-6",
+            "route": "blog/2026-12-06-linux-defender-0-7-6",
+            "title": "Linux Defender 0.7.6 released",
+            "term": checker.TERM_PREFIX + "blog/2026-12-06-linux-defender-0-7-6",
+            "url": checker.SITE + "/blog/2026-12-06-linux-defender-0-7-6/",
+        }]
+        body = "This thread is the comment box for {title} ({blog_url})."
+        comment = "Comments are live. {version}."
+        listing = {"repository": {"discussions": {"nodes": []}}}
+        created = {"createDiscussion": {"discussion": {"id": "D_x", "number": 51, "url": "u"}}}
+        err = io.StringIO()
+
+        # Without --apply: a named gap, no mutation.
+        with (
+            mock.patch.object(checker, "graphql", return_value=listing),
+            mock.patch.object(checker, "giscus", return_value={"id": "D_x"}),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(err),
+        ):
+            self.assertEqual(checker.sync(posts, body, comment, apply=False), 1)
+        self.assertIn("MISSING", err.getvalue())
+        self.assertIn("--apply", err.getvalue())
+
+        # With --apply: created exactly once, then bound and reported clean.
+        calls: list[tuple[str, dict]] = []
+
+        def fake_graphql(query: str, **variables: object) -> dict:
+            calls.append((query, variables))
+            return created if query is checker.CREATE else listing
+
+        with (
+            mock.patch.object(checker, "graphql", side_effect=fake_graphql),
+            mock.patch.object(checker, "giscus", return_value={"id": "D_x"}),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            self.assertEqual(checker.sync(posts, body, comment, apply=True), 0)
+        created_calls = [call for call in calls if call[0] is checker.CREATE]
+        self.assertEqual(len(created_calls), 1)
+        self.assertEqual(created_calls[0][1]["title"], posts[0]["term"])
+        self.assertIn("Linux Defender 0.7.6 released", created_calls[0][1]["body"])
+
+    def test_a_thread_that_exists_but_does_not_bind_fails(self) -> None:
+        """The page and the discussion disagree -> an empty box beside a real thread."""
+        posts = [{
+            "slug": "s", "route": "blog/s", "title": "T",
+            "term": checker.TERM_PREFIX + "blog/s", "url": checker.SITE + "/blog/s/",
+        }]
+        listing = {"repository": {"discussions": {"nodes": [
+            {"id": "D_x", "number": 7, "title": posts[0]["term"], "body": "b",
+             "comments": {"totalCount": 1}},
+        ]}}}
+        err = io.StringIO()
+        with (
+            mock.patch.object(checker, "graphql", return_value=listing),
+            mock.patch.object(checker, "giscus", return_value={}),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(err),
+        ):
+            self.assertEqual(checker.sync(posts, "b", "c", apply=False), 1)
+        self.assertIn("cannot bind", err.getvalue())
+
+    def test_the_documented_categories_exist_in_the_repository(self) -> None:
+        """A README that names a category nobody can post in is stale.
+
+        The offline check cannot see GitHub, so this reads the announcement
+        pipeline's own contract instead: BLOG-COMMENTS.md names the category a
+        seeded thread must live in, and the recording it carries must stay, or
+        `--apply` creates a thread the widget never binds to.
+        """
+        text = checker.DOC.read_text(encoding="utf-8")
+        self.assertIn("**Announcements** category", text)
+        self.assertIn(checker.REPOSITORY_ID, text)
+        self.assertIn(checker.ANNOUNCEMENTS_ID, text)
+        # The id, not just the name: a renamed category keeps its id and would
+        # otherwise look fine while every seeded thread lands in the wrong one.
+        self.assertRegex(checker.ANNOUNCEMENTS_ID, r"^DIC_")
+        # The seeded title must be the term, or the widget silently binds nothing.
+        self.assertIn("createDiscussion", text)
+        self.assertIn(checker.TERM_PREFIX.strip(), text)
+
+    def test_the_site_links_discussions_beside_issues(self) -> None:
+        """The blog is not the only way in; the header and the landing page agree."""
+        icons = checker.ROOT / "website/src/components/StarlightSocialIcons.astro"
+        source = icons.read_text(encoding="utf-8")
+        self.assertIn("/discussions", source)
+        self.assertIn("/issues/new/choose", source)
+        landing = checker.ROOT / "website/src/content/docs/docs/index.md"
+        text = landing.read_text(encoding="utf-8")
+        self.assertIn("github.com/Linux-Defender/Linux-Defender/discussions", text)
+        self.assertIn("github.com/Linux-Defender/Linux-Defender/issues", text)
+
     def test_two_posts_render_two_distinct_terms(self) -> None:
         self.write_post("2026-12-06-linux-defender-0-7-5", POST.replace("0.7.6", "0.7.5"))
         terms = [post["term"] for post in checker.posts()]

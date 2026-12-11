@@ -34,4 +34,10 @@ Every release publishes a short post with what changed and how to upgrade.
 - [Verify or sign release packages](/Linux-Defender/docs/contributing/signing/)
 - [Understand the tray architecture](/Linux-Defender/docs/contributing/architecture/)
 
-Report bugs and feature requests on [GitHub](https://github.com/Linux-Defender/Linux-Defender/issues). Report vulnerabilities privately through the [security policy](/Linux-Defender/docs/contributing/security/).
+## Ask, report, and discuss
+
+Three places, three kinds of message, so a bug report is not buried under a question:
+
+- **[Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions)**: questions, ideas, polls, and "it works on my distro" reports, where an answer stays searchable for the next person. Every blog post also has a thread there, and the comment box under the post writes into it.
+- **[Issues](https://github.com/Linux-Defender/Linux-Defender/issues)**: a reproducible bug or a concrete feature request, with the version, installation method, and distribution that the [troubleshooting guide](/Linux-Defender/docs/troubleshooting/) asks for.
+- **[Security policy](/Linux-Defender/docs/contributing/security/)**: a vulnerability, reported privately and never in a public thread.

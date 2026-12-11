@@ -187,6 +187,20 @@ def main() -> int:
                 "github.ref == 'refs/heads/main'"
             )
 
+    # A third-party apt repository answering 403 aborted the Chromium install
+    # and with it the Pages deploy (2026-12-11). Nothing in this repository was
+    # involved, so the step must retry, fall back to the browser alone, and
+    # then prove the browser actually launches before the build depends on it.
+    deploy_text = deploy_path.read_text(encoding="utf-8") if deploy_path.is_file() else ""
+    for needle, reason in (
+        ("playwright install --with-deps chromium", "the Chromium install step disappeared"),
+        ("import { chromium } from \"playwright\";", "no smoke test proves Chromium launches"),
+        ("for attempt in 1 2 3", "the Chromium install no longer retries a flaky host repository"),
+        ("bunx playwright install chromium", "no fallback installs Chromium without host libraries"),
+    ):
+        if needle not in deploy_text:
+            failures.append(f"deploy-website.yml: {reason}")
+
     if failures:
         print("Workflow failures:", file=sys.stderr)
         for f in failures:

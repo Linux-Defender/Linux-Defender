@@ -24,6 +24,12 @@ A post works without a seeded thread: the first person who signs in and comments
 creates it. Seeding one instead means the thread is visible, titled correctly, and
 carries an opening note, so a reader never meets an empty widget.
 
+`scripts/check-blog-discussions.py --sync --apply` does this for every post that
+lacks a thread, then seeds the first comment. The manual command below is what it
+performs, and the ids it uses are its `REPOSITORY_ID` and `ANNOUNCEMENTS_ID`;
+a `404 {"error":"Discussion not found"}` on the newest thread right after
+creation is the index lagging by seconds, so re-run rather than trust one pass.
+
 ```bash
 TERM='Linux Defender blog: blog/YYYY-MM-DD-slug'
 gh api graphql -f query='
@@ -109,9 +115,11 @@ lookup above (HTTP 200 with a discussion object for each published post) and the
 rendered page, where the `giscus-widget` shadow root holds an iframe whose URL
 carries the matching `term`, `repoId`, and `categoryId`.
 
-Both published threads (#49, #50) carry an opening comment from the maintainer,
-and the giscus API lookup returns `totalCommentCount: 1` with that comment's
-author, `bodyHTML`, and URL.
+Every published thread (#49, #50, #51, #52) carries an opening comment from the
+maintainer, and the giscus API lookup returns `totalCommentCount: 1` with that
+comment's author, `bodyHTML`, and URL. Threads #51 and #52 were seeded on
+2026-12-11 by `--apply`, which is the path that proved it writes what the widget
+reads.
 
 ### The one thing that does not currently work, and why it is not ours
 

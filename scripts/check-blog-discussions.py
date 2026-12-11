@@ -33,6 +33,11 @@ BODY_MARKERS = ("<!-- blog-discussion-body -->", "<!-- /blog-discussion-body -->
 COMMENT_MARKERS = ("<!-- blog-discussion-comment -->", "<!-- /blog-discussion-comment -->")
 API = "https://giscus.app/api/discussions"
 GQL = "https://api.github.com/graphql"
+# Verified 2026-12-06 against the repository and re-read 2026-12-11; the
+# seeding command in BLOG-COMMENTS.md carries the same pair.
+REPOSITORY_ID = "R_kgDOVqPT6w"
+ANNOUNCEMENTS_ID = "DIC_kwDOVqPT684DM2Z8"
+
 
 
 def template(markers: tuple[str, str]) -> str:
@@ -84,9 +89,19 @@ def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
 
 
 def giscus(term: str) -> dict:
+    """The discussion the browser widget would bind to, or {} when none exists.
+
+    giscus answers `404 {"error":"Discussion not found"}` for an unseeded post,
+    which is a fact to report, not a traceback to crash on.
+    """
     query = urllib.parse.urlencode({"repo": REPO, "term": term, "category": "Announcements"})
-    with urllib.request.urlopen(f"{API}?{query}", timeout=30) as response:
-        return json.load(response).get("discussion") or {}
+    try:
+        with urllib.request.urlopen(f"{API}?{query}", timeout=30) as response:
+            return json.load(response).get("discussion") or {}
+    except urllib.error.HTTPError as error:
+        if error.code == 404:
+            return {}
+        raise
 
 
 def graphql(query: str, **variables) -> dict:
@@ -120,6 +135,13 @@ mutation($id:ID!,$body:String!){
   updateDiscussion(input:{discussionId:$id,body:$body}){ discussion{ number url } }
 }"""
 
+CREATE = """
+mutation($repo:ID!,$cat:ID!,$title:String!,$body:String!){
+  createDiscussion(input:{repositoryId:$repo,categoryId:$cat,title:$title,body:$body}){
+    discussion{ id number url }
+  }
+}"""
+
 COMMENT = """
 mutation($id:ID!,$body:String!){
   addDiscussionComment(input:{discussionId:$id,body:$body}){ comment{ url } }
@@ -131,14 +153,31 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
     nodes = graphql(DISCUSSIONS)["repository"]["discussions"]["nodes"]
     threads = {node["title"]: node for node in nodes}
     for post in posts_list:
-        found = giscus(post["term"])
-        if not found:
-            print(f'FAIL {post["slug"]}: giscus has no thread titled "{post["term"]}"', file=sys.stderr)
+        data = threads.get(post["term"])
+        if not data and apply:
+            created = graphql(
+                CREATE,
+                repo=REPOSITORY_ID,
+                cat=ANNOUNCEMENTS_ID,
+                title=post["term"],
+                body=body.format(title=post["title"], blog_url=post["url"]),
+            )["createDiscussion"]["discussion"]
+            print(f'created #{created["number"]} for {post["slug"]}')
+            data = {"id": created["id"], "number": created["number"], "title": post["term"],
+                    "body": body.format(title=post["title"], blog_url=post["url"]),
+                    "comments": {"totalCount": 0}}
+            threads[post["term"]] = data
+        if not data:
+            print(f'MISSING {post["slug"]}: no discussion titled "{post["term"]}"; '
+                  f'run with --apply to seed one', file=sys.stderr)
             problems += 1
             continue
-        data = threads.get(post["term"])
-        if not data:
-            print(f'FAIL {post["slug"]}: giscus sees a thread but the repository listing does not', file=sys.stderr)
+        # Prove the binding the way the browser does: giscus must find the same
+        # thread, or the page shows an empty box beside a real discussion.
+        found = giscus(post["term"])
+        if not found:
+            print(f'FAIL {post["slug"]}: the discussion exists but giscus cannot bind to '
+                  f'"{post["term"]}" (titles must match exactly)', file=sys.stderr)
             problems += 1
             continue
         number = data["number"]
