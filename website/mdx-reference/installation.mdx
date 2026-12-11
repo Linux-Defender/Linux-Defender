@@ -26,6 +26,7 @@ You do not have to choose from a matrix. All six formats share one version, app 
 ## Host ClamAV
 
 Linux Defender calls the host-installed ClamAV tools. Install `clamscan` and `freshclam` using your distribution's package manager. Daemon scans also require `clamd` and `clamdscan`. FreshClam owns the shared signature database through the service or timer configured by your distribution; Linux Defender does not bundle a second database or automatically install arbitrary third-party feeds.
+The distribution owns signature updates, and Linux Defender keeps that default. Debian, Ubuntu, Fedora, and openSUSE ship FreshClam with a service or timer; enabling it, as shown below, is all the setup the app needs. The app can also start an update on request from the Database page, but it never runs one on its own, never replaces the engine, and never schedules a competing updater.
 
 On Debian or Ubuntu:
 

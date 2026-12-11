@@ -41,6 +41,28 @@ def check(root: Path = ROOT) -> list[str]:
         if bad in lowered:
             failures.append(f"unsupported claim {bad!r}")
 
+    # Signature updates stay the distribution's job: the app offers a manual
+    # update but must never claim or ship a competing automatic updater, and
+    # the documentation has to say so where a user looks for it.
+    install_doc = root / "website/src/content/docs/docs/installation.md"
+    if not install_doc.exists():
+        failures.append("installation doc is missing")
+    else:
+        install = install_doc.read_text(encoding="utf-8")
+        for marker in (
+            "The distribution owns signature updates",
+            "never runs one on its own",
+            "never schedules a competing updater",
+        ):
+            if marker not in install:
+                failures.append(f"installation doc no longer states {marker!r}")
+        anchored = install.split("## Host ClamAV", 1)
+        scope = "## Host ClamAV" + anchored[1].split("\n## ", 1)[0] if len(anchored) > 1 else ""
+        if "The distribution owns signature updates" not in scope:
+            failures.append("the default-update statement must sit in the Host ClamAV section")
+        if "freshclam" not in install:
+            failures.append("installation doc stopped naming freshclam")
+
     # The rebrand review names the reviewed upstream release too; keep it from
     # drifting back to an older version while the site guidance says 1.5.5.
     rebrand = root / "docs/clamui-fork/REBRAND.md"
@@ -62,7 +84,7 @@ def main() -> int:
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         return 1
-    print("ClamAV upgrade guidance OK: host-owned engine, patch-only claims, signatures separate")
+    print("ClamAV upgrade guidance OK: host-owned engine, patch-only claims, signatures separate, updates stay the distribution\'s")
     return 0
 
 
