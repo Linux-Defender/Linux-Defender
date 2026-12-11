@@ -21,11 +21,14 @@ classes that are decidable from source, so a guard fails instead of a user:
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# LD_GUARD_ROOT lets the negative tests point the guard at a fixture tree.
+# Nothing in this check writes to disk, so overriding it is side-effect free.
+ROOT = Path(os.environ.get("LD_GUARD_ROOT") or Path(__file__).resolve().parent.parent)
 SRC = ROOT / "desktop" / "src"
 
 BUTTON = re.compile(r"<button\b([^>]*)>", re.S)

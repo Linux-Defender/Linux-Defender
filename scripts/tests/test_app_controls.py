@@ -9,6 +9,7 @@ so a future edit cannot reintroduce a button that lies:
   * an awaited request with no failure handling.
 """
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -22,14 +23,15 @@ SRC = ROOT / "desktop" / "src"
 
 
 def run_guard(root: Path) -> tuple[int, str]:
-    script = GUARD.read_text(encoding="utf-8")
-    script = script.replace(
-        'ROOT = Path(__file__).resolve().parent.parent',
-        f'ROOT = Path("{root}")',
-    ).replace('    if __name__ == "__main__":', '    if False:')
-    path = root / "guard.py"
-    path.write_text(script + "\n\nif __name__ == '__main__':\n    raise SystemExit(main())\n", encoding="utf-8")
-    result = subprocess.run([sys.executable, str(path)], capture_output=True, text=True)
+    """Run the guard with its repository root pointed at a fixture tree.
+
+    LD_GUARD_ROOT is honoured only when it exists, which is exactly the
+    fixture case; a normal run derives the root from the script's own path.
+    """
+    # The guard never writes, so running its source directly with the
+    # fixture root in the environment cannot leave anything behind.
+    env = {**os.environ, "LD_GUARD_ROOT": str(root)}
+    result = subprocess.run([sys.executable, str(GUARD)], capture_output=True, text=True, env=env)
     return result.returncode, result.stdout + result.stderr
 
 
