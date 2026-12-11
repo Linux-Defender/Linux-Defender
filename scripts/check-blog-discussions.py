@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Keep every blog post bound to exactly one discussion, saying the same thing.
+
+The comment box is giscus with `mapping: specific` and `strict: 1`, so the
+discussion title must equal the term the page computes, character for character.
+A near miss shows an empty box and nobody notices.
+
+`--check` (the default) is offline: it proves every post renders a unique term
+and body, and that the body is the one documented in BLOG-COMMENTS.md rather
+than a hand-written copy. `--sync` asks the same giscus endpoint the browser
+uses, so the check and the widget cannot disagree, and `--apply` updates a
+thread whose body drifted.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BLOG = ROOT / "website" / "src" / "content" / "docs" / "blog"
+DOC = ROOT / "docs" / "documentation" / "BLOG-COMMENTS.md"
+ROUTE = ROOT / "website" / "src" / "components" / "StarlightMarkdownContent.astro"
+SITE = "https://linux-defender.github.io/Linux-Defender"
+REPO = "Linux-Defender/Linux-Defender"
+TERM_PREFIX = "Linux Defender blog: "
+BODY_MARKERS = ("<!-- blog-discussion-body -->", "<!-- /blog-discussion-body -->")
+COMMENT_MARKERS = ("<!-- blog-discussion-comment -->", "<!-- /blog-discussion-comment -->")
+API = "https://giscus.app/api/discussions"
+GQL = "https://api.github.com/graphql"
+
+
+def template(markers: tuple[str, str]) -> str:
+    text = DOC.read_text(encoding="utf-8")
+    start, end = markers
+    if text.count(start) != 1 or text.count(end) != 1:
+        where = DOC.relative_to(ROOT) if DOC.is_relative_to(ROOT) else DOC
+        raise SystemExit(f"{where} must contain exactly one {start} block")
+    block = text.split(start, 1)[1].split(end, 1)[0].strip()
+    fence = re.search(r"```[a-z]*\n(.*?)\n```", block, re.S)
+    return fence.group(1) if fence else block
+
+
+def posts() -> list[dict[str, str]]:
+    found: list[dict[str, str]] = []
+    for path in sorted(BLOG.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        title = re.search(r'^title:\s*"(.*)"\s*$', text, re.MULTILINE)
+        if not title:
+            raise SystemExit(f"{path.name} has no quoted title")
+        route = f"blog/{path.stem}"
+        found.append({
+            "slug": path.stem,
+            "route": route,
+            "title": title.group(1),
+            "term": TERM_PREFIX + route,
+            "url": f"{SITE}/{route}/",
+        })
+    return found
+
+
+def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
+    problems: list[str] = []
+    if not posts_list:
+        problems.append("no blog posts found")
+    seen_terms: dict[str, str] = {}
+    for post in posts_list:
+        if post["term"] in seen_terms:
+            problems.append(f'{post["slug"]} and {seen_terms[post["term"]]} share the term {post["term"]}')
+        seen_terms[post["term"]] = post["slug"]
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9-]+", post["slug"]):
+            problems.append(f'{post["slug"]} is not a dated slug, so its URL is unstable')
+    wiring = ROUTE.read_text(encoding="utf-8")
+    if "const commentsTerm = `Linux Defender blog: ${id}`;" not in wiring:
+        problems.append("StarlightMarkdownContent.astro no longer derives the term from the route id")
+    if "{title}" not in body or "{slug}" not in body:
+        problems.append("the discussion body must interpolate {title} and {slug}")
+    return problems
+
+
+def giscus(term: str) -> dict:
+    query = urllib.parse.urlencode({"repo": REPO, "term": term, "category": "Announcements"})
+    with urllib.request.urlopen(f"{API}?{query}", timeout=30) as response:
+        return json.load(response).get("discussion") or {}
+
+
+def graphql(query: str, **variables) -> dict:
+    payload = json.dumps({"query": query, "variables": variables}).encode()
+    request = urllib.request.Request(GQL, data=payload, headers={
+        "Authorization": f"bearer {token()}",
+        "Content-Type": "application/json",
+        "User-Agent": "linux-defender-blog-discussions",
+    })
+    with urllib.request.urlopen(request, timeout=30) as response:
+        result = json.load(response)
+    if result.get("errors"):
+        raise SystemExit(f"GitHub GraphQL: {result['errors']}")
+    return result["data"]
+
+
+def token() -> str:
+    import subprocess
+    return subprocess.run(["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
+
+
+DISCUSSIONS = """
+query{
+  repository(owner:"Linux-Defender",name:"Linux-Defender"){
+    discussions(first:50){ nodes{ id number title body comments{totalCount} } }
+  }
+}"""
+
+UPDATE = """
+mutation($id:ID!,$body:String!){
+  updateDiscussion(input:{discussionId:$id,body:$body}){ discussion{ number url } }
+}"""
+
+COMMENT = """
+mutation($id:ID!,$body:String!){
+  addDiscussionComment(input:{discussionId:$id,body:$body}){ comment{ url } }
+}"""
+
+
+def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool) -> int:
+    problems = 0
+    nodes = graphql(DISCUSSIONS)["repository"]["discussions"]["nodes"]
+    threads = {node["title"]: node for node in nodes}
+    for post in posts_list:
+        found = giscus(post["term"])
+        if not found:
+            print(f'FAIL {post["slug"]}: giscus has no thread titled "{post["term"]}"', file=sys.stderr)
+            problems += 1
+            continue
+        data = threads.get(post["term"])
+        if not data:
+            print(f'FAIL {post["slug"]}: giscus sees a thread but the repository listing does not', file=sys.stderr)
+            problems += 1
+            continue
+        number = data["number"]
+        expected = body.format(title=post["title"], slug=post["slug"])
+        if data["title"] != post["term"]:
+            print(f'FAIL {post["slug"]}: title is "{data["title"]}"', file=sys.stderr)
+            problems += 1
+        if data["body"].strip() != expected.strip():
+            if apply:
+                graphql(UPDATE, id=data["id"], body=expected)
+                print(f'updated #{number} to the documented body')
+            else:
+                print(f'DRIFT #{number} {post["slug"]}: body differs from BLOG-COMMENTS.md', file=sys.stderr)
+                problems += 1
+        if apply and data["comments"]["totalCount"] == 0:
+            version = post["title"].split(" released")[0].replace("Linux Defender ", "")
+            graphql(COMMENT, id=data["id"], body=comment.format(version=version))
+            print(f"seeded the first comment on #{number}")
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sync", action="store_true", help="query the live giscus endpoint")
+    parser.add_argument("--apply", action="store_true", help="rewrite a drifted body")
+    args = parser.parse_args()
+
+    body = template(BODY_MARKERS)
+    comment = template(COMMENT_MARKERS)
+    posts_list = posts()
+    problems = check(posts_list, body)
+    if problems:
+        print("Blog discussion problems:", file=sys.stderr)
+        for problem in problems:
+            print(f"  {problem}", file=sys.stderr)
+        return 1
+    if not args.sync:
+        print(f"Blog discussions OK: {len(posts_list)} post(s), one documented body and first comment")
+        return 0
+    drifted = sync(posts_list, body, comment, args.apply)
+    if drifted:
+        print(f"{drifted} thread(s) need attention", file=sys.stderr)
+        return 1
+    print(f"Blog discussions OK: {len(posts_list)} thread(s) bound and saying the documented thing")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

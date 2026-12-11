@@ -48,6 +48,18 @@ with urllib.request.urlopen("https://giscus.app/api/discussions?" + q, timeout=3
 PY
 ```
 
+After seeding or editing a thread, prove it against the live endpoint and
+rewrite any drift from the documented body:
+
+```bash
+python3 scripts/check-blog-discussions.py --sync        # report drift, change nothing
+python3 scripts/check-blog-discussions.py --sync --apply # rewrite a drifted body
+```
+
+`--apply` also seeds the first comment when a thread has none, so a new thread is
+never both empty and silent. The offline form runs in `check-all.sh` and never
+touches the network.
+
 ## Renaming a post
 
 The term contains the slug, so renaming the file orphans the old thread: the page
@@ -55,6 +67,31 @@ now looks for a title that does not exist and shows an empty box. Either keep th
 slug (the title in front matter is what readers see and can change freely), or
 rename the discussion title to match the new term and leave a redirect for the old
 URL.
+
+## One body for every thread
+
+Every release thread says the same thing. The wording lives here, between the
+markers, and `scripts/check-blog-discussions.py` renders it for each post and
+`--sync` applies it to the live discussion. Do not hand-write a thread body: the
+first two threads (#49, #50) drifted within hours, one saying "still belong" and
+the other "belong", which is exactly the kind of difference a reader notices.
+
+<!-- blog-discussion-body -->
+```text
+This thread is the comment box for [{title}](https://linux-defender.github.io/Linux-Defender/blog/{slug}/).
+
+Ask about the release, report what broke, or say what you want in the next one. If something went wrong, include your Linux Defender version, installation method, and distribution — the troubleshooting guide lists what helps. Bug reports and feature requests belong in [Issues](https://github.com/Linux-Defender/Linux-Defender/issues); security reports stay private per [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
+```
+<!-- /blog-discussion-body -->
+
+The first comment uses the same idea and is seeded only when a thread has no
+comments at all, so no thread is both empty and silent:
+
+<!-- blog-discussion-comment -->
+```text
+Comments are live. This is the first one, so the box is not empty any more: reply here for anything about {version}, and use Issues for a reproducible bug.
+```
+<!-- /blog-discussion-comment -->
 
 ## Theme and privacy
 
