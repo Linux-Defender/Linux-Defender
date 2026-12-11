@@ -1,0 +1,72 @@
+"""Tests for the absolute self-link guard.
+
+Only extraction is offline; the probe itself is exercised by injecting a known
+404 through the real gate, not here.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import tempfile
+from pathlib import Path
+from unittest import TestCase, main, mock
+
+ROOT = Path(__file__).resolve().parents[2]
+CHECKER = ROOT / "scripts" / "check-site-links.py"
+
+spec = importlib.util.spec_from_file_location("check_site_links", CHECKER)
+assert spec and spec.loader
+checker = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(checker)
+
+
+class LinkTests(TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def extract(self, text: str) -> list[str]:
+        path = self.root / "doc.md"
+        path.write_text(text, encoding="utf-8")
+        with mock.patch.object(checker, "SOURCES", [path]):
+            return checker.links()
+
+    def test_only_our_origin_is_collected(self) -> None:
+        found = self.extract(
+            "[a](https://linux-defender.github.io/Linux-Defender/docs/installation/)\n"
+            "[b](https://example.com/other/)\n"
+        )
+        self.assertEqual(found, ["https://linux-defender.github.io/Linux-Defender/docs/installation/"])
+
+    def test_template_placeholders_are_not_links(self) -> None:
+        found = self.extract(
+            "[a](https://linux-defender.github.io/Linux-Defender/blog/{slug}/)\n"
+            "[b](https://linux-defender.github.io/Linux-Defender/blog/<slug>/)\n"
+        )
+        self.assertEqual(found, [])
+
+    def test_trailing_punctuation_is_stripped(self) -> None:
+        found = self.extract("See https://linux-defender.github.io/Linux-Defender/docs/faq/.\n")
+        self.assertEqual(found, ["https://linux-defender.github.io/Linux-Defender/docs/faq/"])
+
+    def test_duplicates_collapse(self) -> None:
+        url = "https://linux-defender.github.io/Linux-Defender/docs/faq/"
+        found = self.extract(f"[a]({url}) and [b]({url})\n")
+        self.assertEqual(found, [url])
+
+    def test_a_404_is_reported_as_dead(self) -> None:
+        with mock.patch.object(checker, "probe", lambda url: (url, "404")):
+            with mock.patch.object(checker, "links", lambda: ["https://linux-defender.github.io/Linux-Defender/x/"]):
+                self.assertEqual(checker.main(), 1)
+
+    def test_a_network_error_is_a_skip_not_a_failure(self) -> None:
+        with mock.patch.object(checker, "probe", lambda url: (url, "skip (URLError)")):
+            with mock.patch.object(checker, "links", lambda: ["https://linux-defender.github.io/Linux-Defender/x/"]):
+                self.assertEqual(checker.main(), 0)
+
+
+if __name__ == "__main__":
+    main()

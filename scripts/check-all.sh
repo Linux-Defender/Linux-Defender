@@ -16,6 +16,8 @@ step() { printf '\n== %s ==\n' "$*"; }
 
 step "Broken doc links (dead links)"
 python3 scripts/check-doc-links.py || fail "doc links"
+python3 scripts/check-site-links.py || fail "a doc links to a page we no longer publish"
+python3 scripts/tests/test_site_links.py >/dev/null || fail "site link guard tests"
 
 step "Orphaned docs/modules/skills (dead files)"
 python3 scripts/check-dead-files.py || fail "dead files"

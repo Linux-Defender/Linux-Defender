@@ -78,7 +78,7 @@ the other "belong", which is exactly the kind of difference a reader notices.
 
 <!-- blog-discussion-body -->
 ```text
-This thread is the comment box for [{title}](https://linux-defender.github.io/Linux-Defender/blog/{slug}/).
+This thread is the comment box for "{title}" ({blog_url}).
 
 Ask about the release, report what broke, or say what you want in the next one. If something went wrong, include your Linux Defender version, installation method, and distribution — the troubleshooting guide lists what helps. Bug reports and feature requests belong in [Issues](https://github.com/Linux-Defender/Linux-Defender/issues); security reports stay private per [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 ```

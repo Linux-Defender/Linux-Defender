@@ -34,7 +34,7 @@ DOC = '''\
 
 <!-- blog-discussion-body -->
 ```text
-This thread is the comment box for [{title}](https://linux-defender.github.io/Linux-Defender/blog/{slug}/).
+This thread is the comment box for "{title}" ({blog_url}).
 ```
 <!-- /blog-discussion-body -->
 
@@ -109,7 +109,7 @@ class DiscussionTests(TestCase):
         self.assertIn("no longer derives the term", err)
 
     def test_a_body_without_placeholders_fails(self) -> None:
-        self.doc.write_text(DOC.replace("[{title}](https://linux-defender.github.io/Linux-Defender/blog/{slug}/)", "the post"), encoding="utf-8")
+        self.doc.write_text(DOC.replace('"{title}" ({blog_url})', "the post"), encoding="utf-8")
         code, err = self.run_guard()
         self.assertEqual(code, 1)
         self.assertIn("must interpolate", err)

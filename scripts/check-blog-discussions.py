@@ -78,8 +78,8 @@ def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
     wiring = ROUTE.read_text(encoding="utf-8")
     if "const commentsTerm = `Linux Defender blog: ${id}`;" not in wiring:
         problems.append("StarlightMarkdownContent.astro no longer derives the term from the route id")
-    if "{title}" not in body or "{slug}" not in body:
-        problems.append("the discussion body must interpolate {title} and {slug}")
+    if "{title}" not in body or "{blog_url}" not in body:
+        problems.append("the discussion body must interpolate {title} and {blog_url}")
     return problems
 
 
@@ -142,7 +142,7 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
             problems += 1
             continue
         number = data["number"]
-        expected = body.format(title=post["title"], slug=post["slug"])
+        expected = body.format(title=post["title"], blog_url=post["url"])
         if data["title"] != post["term"]:
             print(f'FAIL {post["slug"]}: title is "{data["title"]}"', file=sys.stderr)
             problems += 1
