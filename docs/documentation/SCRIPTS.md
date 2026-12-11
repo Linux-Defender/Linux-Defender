@@ -33,6 +33,7 @@ application runtime dependencies.
 - `scripts/check-site-links.py` — follows every absolute `linux-defender.github.io` link in the README and docs and fails on a 404 or 410, since the relative dead-link gate cannot see them; template placeholders and network errors are skipped.
 - `scripts/tests/test_site_links.py` — offline extraction tests for the self-link guard, including placeholder prefixes and trailing punctuation.
 - `scripts/tests/test_blog_discussions.py` — offline tests for the term, the documented body, the dated slug, and the route-derived term.
+- `scripts/tests/test_uninstall_documented.py` — the guide's removal commands, the script's flags, and the user-data promise both make.
 - `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
 - `scripts/tests/test_app_controls.py` — negative tests for the app control guard, covering each of those five failure modes plus generic `request<T>()` parsing.
 - `scripts/tests/test_merge_catalogs.py` — proves the catalog merge helper fills only new empty messages, never overwrites a translation, plural form, wrapped msgstr, or obsolete `#~` history, and is idempotent.

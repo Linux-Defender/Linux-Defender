@@ -190,6 +190,26 @@ class DiscussionTests(TestCase):
             self.assertEqual(checker.sync(posts, "b", "c", apply=False), 1)
         self.assertIn("cannot bind", err.getvalue())
 
+    def test_a_release_post_and_the_release_notes_link_each_other(self) -> None:
+        """Both ways or neither: a release post without the notes is a dead end.
+
+        RELEASE_NOTES.md is one canonical document rendered on the site and
+        attached to the GitHub release. A release post that only links the
+        binary download hides the written record, and a notes page that only
+        lists assets hides the blog.
+        """
+        blog = checker.ROOT / "website/src/content/docs/blog"
+        notes = checker.ROOT / "website/src/content/docs/docs/reference/release-notes.mdx"
+        notes_text = notes.read_text(encoding="utf-8")
+        posts = sorted(blog.glob("*.md"))
+        release_posts = [p for p in posts if " released" in p.read_text(encoding="utf-8").split("\n")[1]]
+        self.assertTrue(release_posts, "no release post found; the pairing check would pass vacuously")
+        for post in release_posts:
+            text = post.read_text(encoding="utf-8")
+            self.assertIn("/Linux-Defender/docs/reference/release-notes/", text, f"{post.name} never links the release notes")
+            self.assertIn(f"/Linux-Defender/blog/{post.stem}", notes_text, f"{post.name} is missing from the release notes page")
+        self.assertIn("/Linux-Defender/blog/", notes_text)
+
     def test_the_documented_categories_exist_in_the_repository(self) -> None:
         """A README that names a category nobody can post in is stale.
 

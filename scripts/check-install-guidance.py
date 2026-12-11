@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+UNINSTALL = ROOT / "uninstall.sh"
 
 
 def read(rel: str) -> str:
@@ -99,6 +100,28 @@ def main() -> int:
     for stale in ("uses the system", "through the snap boundary"):
         if stale in snap:
             failures.append(f"snap/README.md retains stale claim: {stale}")
+
+    # Installing without a documented way back is a one-way door. Removal is
+    # per format, and the local native path is the checked-in script that keeps
+    # user data - which the guide must say, because a reader will otherwise
+    # assume the worst and keep an app they no longer want.
+    install = read("website/src/content/docs/docs/installation.md")
+    for needle in (
+        "## Remove Linux Defender",
+        "flatpak uninstall io.github.linuxdefender.linuxdefender",
+        "snap remove linux-defender",
+        "sudo apt remove linux-defender",
+        "./uninstall.sh",
+        "uninstall.sh --system",
+    ):
+        if needle not in install:
+            failures.append(f"installation.md is missing removal guidance: {needle}")
+    if "never deletes your settings" not in install:
+        failures.append("installation.md does not say that removal keeps user data")
+    if UNINSTALL.is_file():
+        script = UNINSTALL.read_text(encoding="utf-8")
+        if "Your Linux Defender settings and data were retained" not in script:
+            failures.append("uninstall.sh no longer promises to retain user data")
 
     if failures:
         print("Install guidance failures:", file=sys.stderr)

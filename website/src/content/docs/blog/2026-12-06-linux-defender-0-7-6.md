@@ -13,6 +13,8 @@ tags:
 
 Linux Defender 0.7.6 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.7.6). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
 
+The full release notes, including every asset and the checksum, are on the [release notes page](/Linux-Defender/docs/reference/release-notes/). Download and verify from the [release page](/Linux-Defender/docs/download/).
+
 ## What changed
 
 ### A socket says whether it is exposed

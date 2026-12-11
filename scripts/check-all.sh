@@ -72,6 +72,7 @@ python3 scripts/check-format-payloads.py || fail "a package format ships a diffe
 python3 scripts/tests/test_format_payloads.py >/dev/null || fail "format payload guard tests"
 python3 scripts/check-host-tool-guidance.py || fail "host-tool guidance mismatch"
 python3 scripts/check-install-guidance.py || fail "install/download guidance drift"
+python3 scripts/tests/test_uninstall_documented.py >/dev/null || fail "uninstall guidance regression tests"
 python3 scripts/check-format-coverage.py || fail "six-format documentation coverage"
 python3 scripts/tests/test_format_coverage.py >/dev/null || fail "format coverage guard tests"
 

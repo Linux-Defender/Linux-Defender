@@ -32,6 +32,10 @@ def main() -> int:
         for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
             if not any(token in line for token in ("Linux Defender", "softwareVersion")):
                 continue
+            # A link to a dated post records that release; it is the same fact
+            # as the archive, addressed instead of embedded.
+            if "/blog/" in line:
+                continue
             for found in re.findall(r"(?<![\d.])\d+\.\d+\.\d+(?![\d.])", line):
                 if found != expected and found != "0.0.0":
                     stale.append(f"{path.relative_to(ROOT)}:{number}: {found}")

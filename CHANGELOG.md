@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- The website version gate no longer reads a blog link as a version claim. Linking a dated post is the same record as the archive the gate already exempts, addressed instead of embedded, so `/blog/` lines are skipped while every actual current-version claim is still checked - proven by planting a stale claim and watching it fail.
 - The Pages deploy can no longer be aborted by a third-party apt repository. `packages.microsoft.com` answered 403 on the `ubuntu-latest` image, `apt-get` failed, and Playwright aborted before installing a single package; the Chromium install now retries, falls back to the browser alone, and proves the browser launches before the build depends on it, because Mermaid renders in a real browser. `scripts/check-workflows.py` fails if that hardening is removed.
 - The React best-practices skill keeps both compiled names again. Upstream renamed its generated guide to `REFERENCE.md` and deleted `AGENTS.md`; the upstream file is back as the canonical `AGENTS.md`, `REFERENCE.md` stays as a byte-identical twin, `SKILL.md` and the README point at both, and the gate plus `scripts/tests/test_skill_twins.py` fail if they drift.
 - The launcher no longer lets an unwritable stderr change its exit code. Every diagnostic used `eprintln!`, which panics when stderr is full or closed, so a deliberate 2 for a non-Unicode argument or 1 for a failed startup became 101. Found while reviewing upstream clamui #558, which changes the same six call sites; `desktop/src-tauri/tests/launcher.rs` fails if an `eprintln!` returns.
@@ -17,6 +18,10 @@
 - The upstream freshness gate no longer reports a GitHub rate limit as a broken skill source. Its `default_branch` lookup was the one anonymous API call without the authenticated-client fallback that the parity pins already used, so a throttled address looked like a fetch error three times over. It now asks `gh` and only raises when both fail.
 
 ### Added
+
+- Removal is documented for every format, and the local uninstaller is named. `uninstall.sh` existed and worked - it keeps every byte of user data - but no published page mentioned it, so a reader who installed by hand had no documented way back. The guide now covers DEB, RPM, Flatpak, Snap, and the script, and `check-install-guidance.py` fails when that section disappears.
+
+- The release notes and the release posts link each other. The notes page lists every release post and the blog, and both release posts link back to the notes, so a reader arrives at the written record from whichever end they started. A test fails when a release post and the notes page stop naming each other.
 
 - The blog explains the subject the app sits on: *Do you actually need antivirus on Linux?* answers where a desktop scanner earns its place, and *How ClamAV actually works on your desktop* covers `freshclam`, `clamscan`, `clamd`, `clamdscan`, where the database lives, who owns its updates, and why access-based scanning needs a daemon. Every claim in them is checked against this code, and both pages build and pass the link gates.
 - `AGENTS.md` now carries the visual-design rules that keep a UI change consistent with `docs/DESIGN.md`: one look per control type, tokens instead of hard-coded values, no raw WebKitGTK chrome, one focus system, both themes plus the system accent as an accent *pair* held equal by the palette gate, and before/after screenshots.

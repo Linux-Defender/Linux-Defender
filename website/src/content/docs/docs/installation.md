@@ -269,6 +269,33 @@ signed packages with the project's checked-in public key: `dpkg-sig --verify
 checksum-verified and installed with Flatpak; they are not GPG-signed release
 assets. Use the release page's `SHA256SUMS` and signatures for the published set.
 
+## Remove Linux Defender
+
+Removal follows the way it was installed, and it never deletes your settings,
+profiles, logs, quarantine, or scan history:
+
+```bash
+sudo apt remove linux-defender            # native DEB (remove the matching helper package too)
+sudo dnf remove linux-defender-privileged-helper  # Fedora/RHEL helper RPM
+flatpak uninstall io.github.linuxdefender.linuxdefender  # Flatpak
+sudo snap remove linux-defender           # Snap
+cargo uninstall linux-defender            # only if you installed the CLI with cargo
+```
+
+A local native install (`cargo build --release` + copied binaries) is removed by
+the checked-in `uninstall.sh`, which takes the same prefix it was installed to:
+
+```bash
+./uninstall.sh            # ~/.local
+sudo ./uninstall.sh --system  # /usr/local
+```
+
+It prints every file it removes, keeps all user data, and deliberately leaves the
+system privileged helper to the package manager that installed it. Purge the
+configuration only when you mean it — `sudo apt purge linux-defender`,
+`rm -rf ~/.config/linux-defender`, or `~/.var/app/io.github.linuxdefender.linuxdefender`
+for Flatpak.
+
 ## Safe testing
 
 - Use the built-in EICAR test or another harmless test fixture; do not download real malware.
