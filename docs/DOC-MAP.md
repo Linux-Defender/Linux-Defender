@@ -163,6 +163,8 @@ forgotten or orphaned.
 - [website/src/content/docs/404](../website/src/content/docs/404.md)
 - [website/src/content/docs/blog/2026-12-06-linux-defender-0-7-5](../website/src/content/docs/blog/2026-12-06-linux-defender-0-7-5.md)
 - [website/src/content/docs/blog/2026-12-06-linux-defender-0-7-6](../website/src/content/docs/blog/2026-12-06-linux-defender-0-7-6.md)
+- [website/src/content/docs/blog/2026-12-11-do-you-need-antivirus-on-linux](../website/src/content/docs/blog/2026-12-11-do-you-need-antivirus-on-linux.md)
+- [website/src/content/docs/blog/2026-12-11-how-clamav-works-on-your-desktop](../website/src/content/docs/blog/2026-12-11-how-clamav-works-on-your-desktop.md)
 - [website/src/content/docs/docs/contributing/architecture](../website/src/content/docs/docs/contributing/architecture.md)
 - [website/src/content/docs/docs/contributing/code-of-conduct](../website/src/content/docs/docs/contributing/code-of-conduct.md)
 - [website/src/content/docs/docs/contributing/development](../website/src/content/docs/docs/contributing/development.md)

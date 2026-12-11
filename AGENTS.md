@@ -234,6 +234,33 @@ Published documentation lives in `website/src/content/docs/docs/`. Start with:
 
 The visual identity is documented in [`docs/DESIGN.md`](docs/DESIGN.md): Guardian color
 tokens, typography, component rules, and the brand-asset regeneration steps shared by
-the app and the website.
+the app and the website. `docs/DESIGN.md` owns the token values; these are the rules
+that keep a change consistent with it.
+
+- **One look per control type.** Every select, text input, number field, button, and
+  switch of the same kind shares height, radius, font weight, and spacing. Use the
+  tokens in `desktop/src/styles.css` (`--bg`, `--surface`, `--control-bg`,
+  `--control-border`, `--accent`, `--focus`, `--radius-control`, `--radius-group`,
+  and the rest) and define a new token there rather than hard-coding a color or a
+  size in a component.
+- **No raw WebKitGTK chrome.** Use `appearance: none` with app-drawn affordances
+  (the themed select chevron, `.number-stepper` instead of native spin buttons).
+- **Flat surfaces.** Header and content share one surface; separate areas with
+  spacing or a hairline that appears only when needed, not with stacked borders
+  and contrasting bands.
+- **One focus system.** Text inputs and selects show an accent edge on `:focus`;
+  buttons and other controls show a ring only on `:focus-visible`. Rings never
+  overlap a neighbor or get clipped by a scroll container, and a mouse-opened
+  dialog never paints a ring on its first button. Keyboard focus stays visible,
+  and `forced-colors` mode is not broken by a fixed color.
+- **Follow the system.** Both themes ship and follow `prefers-color-scheme`; the
+  system accent comes from `desktop/src/accentColor.ts` and is never assumed.
+  An accent is a *pair* of theme values, so it is verified in both schemes by
+  `scripts/check-palette-parity.py`, which also holds the app and the site equal.
+- **Keep it simple.** Prefer removing redundant chrome over adding more; reuse an
+  existing component or pattern before introducing a new one.
+- **Show it.** A change to the UI carries before/after screenshots in light and
+  dark themes in its pull request, and the reviewed site screenshots are
+  regenerated rather than hand-edited.
 
 Use repository-page `/Linux-Defender/docs/.../` links in website content (the site `base` is `/Linux-Defender`). Keep root discoverability files concise, release content sourced from `CHANGELOG.md` and `RELEASE_NOTES.md`, and generated `website/public/` assets untouched.
