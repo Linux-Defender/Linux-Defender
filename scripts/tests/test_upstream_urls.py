@@ -163,9 +163,6 @@ class UpstreamUrlFallbackTests(TestCase):
         self.assertNotIn("FAIL:", result.stderr)
 
 
-if __name__ == "__main__":
-    main()
-
 
 class ThrottleCacheTests(TestCase):
     """A recorded success may cover a rate-limited link, and nothing else."""
@@ -261,3 +258,47 @@ class ThrottleCacheTests(TestCase):
             ),
         ):
             self.assertEqual(self.module.main(), 1)
+
+class AuthenticatedProbeTests(TestCase):
+    """A rate-limited probe address must not look like broken egress."""
+
+    def setUp(self) -> None:
+        self.module = checker
+
+    def test_gh_fallback_only_answers_for_the_github_api(self) -> None:
+        with mock.patch.object(self.module.subprocess, "run") as run:
+            self.assertFalse(self.module.github_api_reachable("https://www.clamav.net/"))
+            run.assert_not_called()
+
+    def test_gh_fallback_reports_reachability_from_the_client(self) -> None:
+        ok = mock.Mock(returncode=0, stdout="Keep it logically awesome.\n", stderr="")
+        with mock.patch.object(self.module.shutil, "which", return_value="/usr/bin/gh"), \
+                mock.patch.object(self.module.subprocess, "run", return_value=ok):
+            self.assertTrue(self.module.github_api_reachable("https://api.github.com/zen"))
+
+    def test_gh_fallback_reports_failure_from_the_client(self) -> None:
+        bad = mock.Mock(returncode=1, stdout="", stderr="boom")
+        with mock.patch.object(self.module.shutil, "which", return_value="/usr/bin/gh"), \
+                mock.patch.object(self.module.subprocess, "run", return_value=bad):
+            self.assertFalse(self.module.github_api_reachable("https://api.github.com/zen"))
+
+    def test_no_gh_client_means_no_fallback(self) -> None:
+        with mock.patch.object(self.module.shutil, "which", return_value=None):
+            self.assertFalse(self.module.github_api_reachable("https://api.github.com/zen"))
+
+    def test_a_throttled_probe_is_rescued_by_the_authenticated_client(self) -> None:
+        # Both anonymous transports see the same 403.
+        with mock.patch.object(self.module.urllib.request, "urlopen", side_effect=OSError("403")), \
+                mock.patch.object(self.module, "curl_status", return_value=403), \
+                mock.patch.object(self.module, "github_api_reachable", return_value=True):
+            self.assertTrue(self.module.probe_reachable("https://api.github.com/zen"))
+
+    def test_a_genuine_outage_still_reports_no_egress(self) -> None:
+        with mock.patch.object(self.module.urllib.request, "urlopen", side_effect=OSError("down")), \
+                mock.patch.object(self.module, "curl_status", return_value=None), \
+                mock.patch.object(self.module, "github_api_reachable", return_value=False):
+            self.assertFalse(self.module.probe_reachable("https://www.clamav.net/"))
+
+
+if __name__ == "__main__":
+    main()

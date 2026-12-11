@@ -157,7 +157,28 @@ def probe_reachable(probe_url: str) -> bool:
     # probe must share the per-link fallback, otherwise a urllib-only outage
     # defers before curl can verify anything.
     fallback = curl_status(probe_url)
-    return fallback is not None and 200 <= fallback < 400
+    if fallback is not None and 200 <= fallback < 400:
+        return True
+    # A 403 from api.github.com is the anonymous rate limit, not broken egress.
+    # Both transports share this address, so neither can tell the difference;
+    # asking through the authenticated client can. Without this, a busy hour
+    # silently downgrades the whole inventory to a deferral.
+    return github_api_reachable(probe_url)
+
+
+def github_api_reachable(probe_url: str) -> bool:
+    """True when the authenticated client reaches GitHub's API for this probe."""
+    if not probe_url.startswith("https://api.github.com/"):
+        return False
+    if not shutil.which("gh"):
+        return False
+    result = subprocess.run(
+        ["gh", "api", "zen"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    return result.returncode == 0 and bool(result.stdout.strip())
 
 
 def network_egress_available() -> bool:
