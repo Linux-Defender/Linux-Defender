@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-11 11:07-0500\n"
+"POT-Creation-Date: 2026-12-11 12:33-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -2260,57 +2260,55 @@ msgid "Update failed with an unknown error. Check the logs for details."
 msgstr "更新失败，出现未知错误。详情请查看日志。"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:752
+#: crates/linux-defender-core/src/updater.rs:768
 msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "已向 freshclam 服务（PID {pid}）发送更新信号"
 
-#. Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:1083
+#. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
+#: crates/linux-defender-core/src/updater.rs:1099
+#: crates/linux-defender-core/src/updater.rs:1396
 msgid ""
-"Another freshclam instance is running (PID {pid}). Stop it first: sudo "
-"systemctl stop clamav-freshclam"
-msgstr ""
-"另一个 freshclam 实例正在运行（PID {pid}）。请先停止它：sudo systemctl stop "
-"clamav-freshclam"
+"Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
+msgstr "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1113
+#: crates/linux-defender-core/src/updater.rs:1130
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1252
+#: crates/linux-defender-core/src/updater.rs:1269
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "数据库更新已完成 — 已更新 {count} 个数据库"
 
-#: crates/linux-defender-core/src/updater.rs:1262
+#: crates/linux-defender-core/src/updater.rs:1279
 msgid "Database update was requested but could not be confirmed"
 msgstr "已请求数据库更新，但无法确认"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1266
+#: crates/linux-defender-core/src/updater.rs:1283
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1341
+#: crates/linux-defender-core/src/updater.rs:1358
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1379
+#: crates/linux-defender-core/src/updater.rs:1419
 msgid "Could not determine freshclam PID"
 msgstr "无法确定 freshclam 的 PID"
 
-#: crates/linux-defender-core/src/updater.rs:1410
+#: crates/linux-defender-core/src/updater.rs:1450
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
 msgstr "freshclam 服务已接受更新请求，但未出现更新的数据库。请查看服务日志。"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1419
+#: crates/linux-defender-core/src/updater.rs:1459
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -3842,7 +3840,9 @@ msgstr "未找到配置文件。"
 msgid ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
-msgstr "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user."
+msgstr ""
+"Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
+"this user."
 
 #: desktop/src/pages/ConfigPreferences.tsx:557
 msgid "Select a .conf configuration file."
@@ -4404,7 +4404,10 @@ msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
-msgstr "This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them."
+msgstr ""
+"This configuration file has unsaved edits. Opening another file would "
+"discard them. Keep your edits and use Save & Apply first, or open the other "
+"file and lose them."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1142
 msgid "Keep edits"
@@ -7842,6 +7845,13 @@ msgstr "系统已受到保护"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid ""
+#~ "Another freshclam instance is running (PID {pid}). Stop it first: sudo "
+#~ "systemctl stop clamav-freshclam"
+#~ msgstr ""
+#~ "另一个 freshclam 实例正在运行（PID {pid}）。请先停止它：sudo systemctl "
+#~ "stop clamav-freshclam"
 
 #~ msgid "Discard unsaved changes?"
 #~ msgstr "Discard unsaved changes?"

@@ -10,16 +10,16 @@ translator decides. No machine translation is applied by this script. Where an m
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1691 translated messages. | 105 |
-| es | 1691 translated messages. | 106 |
-| fr | 1691 translated messages. | 106 |
-| hu | 1691 translated messages. | 106 |
-| it | 1691 translated messages. | 106 |
-| nb | 1691 translated messages. | 106 |
-| pt_BR | 1691 translated messages. | 106 |
-| vi | 1691 translated messages. | 113 |
-| zh_CN | 1691 translated messages. | 106 |
-| sv | 1691 translated messages. | 5 |
+| de | 1691 translated messages. | 106 |
+| es | 1691 translated messages. | 107 |
+| fr | 1691 translated messages. | 107 |
+| hu | 1691 translated messages. | 107 |
+| it | 1691 translated messages. | 107 |
+| nb | 1691 translated messages. | 107 |
+| pt_BR | 1691 translated messages. | 107 |
+| vi | 1691 translated messages. | 114 |
+| zh_CN | 1691 translated messages. | 107 |
+| sv | 1691 translated messages. | 6 |
 
 ## de
 
@@ -37,6 +37,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -62,8 +63,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 65 more
+- … 66 more
 
 ## es
 
@@ -81,6 +81,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -106,8 +107,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## fr
 
@@ -125,6 +125,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -150,8 +151,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## hu
 
@@ -169,6 +169,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -194,8 +195,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## it
 
@@ -213,6 +213,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -238,8 +239,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## nb
 
@@ -257,6 +257,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -282,8 +283,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## pt_BR
 
@@ -301,6 +301,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -326,8 +327,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## vi
 
@@ -345,6 +345,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
@@ -370,8 +371,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `File {current} of {total}: {stage}`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 73 more
+- … 74 more
 
 ## zh_CN
 
@@ -389,6 +389,7 @@ translator decides. No machine translation is applied by this script. Where an m
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
@@ -414,11 +415,11 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- `Lynis, chkrootkit, and rkhunter are never run automatically. Run all security scans to perform every check in sequence; each may request administrator authorization.`
-- … 66 more
+- … 67 more
 
 ## sv
 
+- `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Still loading configuration files. Try Save & Apply again in a moment.`
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`

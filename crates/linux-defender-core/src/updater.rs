@@ -690,6 +690,22 @@ fn service_main_pid(unit: &str) -> Option<String> {
     })
 }
 
+/// How this user can stop a freshclam instance that is already running.
+///
+/// A single systemd instruction is wrong on a Snap, in a Flatpak (the app
+/// reaches the host through flatpak-spawn, and the stop command belongs to the
+/// host) and on a systemd-free distribution, where the user needs the signal
+/// itself. The hint must name something they can actually run.
+fn stop_hint() -> String {
+    let unit_known = SERVICE_NAMES.iter().any(|name| systemd_unit_exists(name));
+    // The hint is only ever interpolated into an already translated message,
+    // so it stays a command a translator must not rewrite.
+    if crate::common::is_snap() || !unit_known {
+        return "sudo kill -TERM <pid>".to_owned();
+    }
+    "sudo systemctl stop clamav-freshclam".to_owned()
+}
+
 fn pidof_freshclam() -> Option<String> {
     run_host("pidof", &["freshclam".to_owned()], Some(5))
         .ok()
@@ -1082,10 +1098,11 @@ fn run_manual(
         return UpdateResult::error(
             crate::i18n::translate(
                 ctx,
-                // Translators: Keep `freshclam`, `PID`, and `sudo systemctl stop clamav-freshclam` unchanged; preserve `{pid}` as the process identifier.
-                "Another freshclam instance is running (PID {pid}). Stop it first: sudo systemctl stop clamav-freshclam",
+                // Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
+                "Another freshclam instance is running (PID {pid}). Stop it first: {hint}",
             )
-            .replace("{pid}", &pid),
+            .replace("{pid}", &pid)
+            .replace("{hint}", &stop_hint()),
         );
     }
     let command = match update_command(force, config_path) {
@@ -1365,12 +1382,35 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             let service_default = detect_freshclam_conf_path();
             let (service_status, service_pid) = freshclam_service();
             let custom_config = config.as_deref() != service_default.as_deref();
-            let mut result = if use_service_for_update(
+            let use_service = use_service_for_update(
                 prefer_service,
                 force,
                 custom_config,
                 service_status == FreshclamServiceStatus::Running,
-            ) {
+            );
+            // Answer a doomed manual update immediately, with the reason that
+            // lets the user act, instead of starting a command that refuses.
+            if !use_service {
+                if let Some(pid) = pidof_freshclam() {
+                    let mut result = UpdateResult::error(
+                        crate::i18n::translate(
+                            ctx,
+                            // Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
+                            "Another freshclam instance is running (PID {pid}). Stop it first: {hint}",
+                        )
+                        .replace("{pid}", &pid)
+                        .replace("{hint}", &stop_hint()),
+                    );
+                    localize_result(ctx, &mut result);
+                    redact_result(&mut result);
+                    save_log(ctx, &result, started.elapsed());
+                    let value = serde_json::to_value(&result)
+                        .map_err(|error| format!("Cannot serialize update result: {error}"))?;
+                    ctx.emit("update-complete", json!({"id":id,"result":value.clone()}));
+                    return Ok(value);
+                }
+            }
+            let mut result = if use_service {
                 if service_status == FreshclamServiceStatus::Running {
                     match service_pid
                         .or_else(pidof_freshclam)
@@ -1511,6 +1551,22 @@ mod tests {
         assert!(!use_service_for_update(true, true, false, false));
         assert!(!use_service_for_update(true, false, true, true));
         assert!(!use_service_for_update(false, false, false, true));
+    }
+
+    #[test]
+    fn a_stop_hint_is_always_something_the_user_can_run() {
+        // On a systemd host with the unit present, the unit name is the answer;
+        // everywhere else the signal is, because a Snap, a Flatpak and a
+        // systemd-free distribution have no such unit to stop.
+        let hint = super::stop_hint();
+        assert!(
+            hint == "sudo systemctl stop clamav-freshclam" || hint == "sudo kill -TERM <pid>",
+            "unexpected stop hint: {hint}"
+        );
+        assert!(
+            !hint.contains("snap stop"),
+            "a Snap cannot stop a host daemon unit"
+        );
     }
 
     #[test]
