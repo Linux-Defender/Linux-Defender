@@ -1,5 +1,7 @@
 # AI tooling
 
+**Where this sits:** [docs](../README.md) › ai-tooling · [project README](../../README.md)
+
 Linux Defender is **tool-agnostic**, but it ships adapters for only two
 assistants: **Claude Code** and **DeepAI Code (DeepSeek Harness)**. All AI
 content lives in one hub, `ai/`; the root keeps only `AGENTS.md` and

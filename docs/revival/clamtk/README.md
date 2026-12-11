@@ -1,5 +1,7 @@
 # ClamTk: the abandoned line the revival came from
 
+**Where this sits:** [docs](../../README.md) › [revival](../README.md) › clamtk · [project README](../../../README.md)
+
 ClamTk is dead. Its project pages have not moved in years, its Perl reference
 tree was retired from this repository on 2026-11-16, and no code here descends
 from it — Linux Defender is a fork of **ClamUI** (see

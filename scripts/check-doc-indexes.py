@@ -56,6 +56,19 @@ def main() -> int:
         if folder.name not in INDEXED_FOLDERS:
             failures.append(f"docs/{folder.name}/ is not in INDEXED_FOLDERS (add an index or list it)")
 
+    # Every index must also point back up, so a reader who lands in a folder can
+    # always walk to the project root instead of dead-ending there.
+    for index in sorted([DOCS / "README.md"] + [ROOT / f"docs/{n}/README.md" for n in INDEXED_FOLDERS] + [ROOT / "ai/README.md"]):
+        if not index.is_file():
+            continue
+        text = index.read_text(encoding="utf-8", errors="replace")
+        if index == DOCS / "README.md" or index == ROOT / "ai/README.md":
+            upward = "../README.md"
+        else:
+            upward = "../../README.md"
+        if upward not in text:
+            failures.append(f"{index.relative_to(ROOT)} does not link back to the project README")
+
     if failures:
         print("Doc index failures:", file=sys.stderr)
         for failure in failures:

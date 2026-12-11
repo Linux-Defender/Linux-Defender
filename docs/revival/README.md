@@ -1,5 +1,7 @@
 # Revival decisions and release evidence
 
+**Where this sits:** [docs](../README.md) › revival · [project README](../../README.md)
+
 This folder answers one question: **what did the revival decide, and is the
 result ready to ship?** It also owns the dead line that started the work:
 **ClamTk**, which is abandoned and kept only as research and dispositions in

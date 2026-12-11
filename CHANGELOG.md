@@ -10,6 +10,7 @@
 
 ### Added
 
+- Documentation indexes now carry a breadcrumb back to the project root, and the parity matrix names the reviewed ClamUI pin. The matrix still ended at a 2026-12-08 row while `parity-lock.json` recorded a 2026-12-10 review, so the review is written up and `scripts/check-parity-matrix.py` fails when the lock outruns the document.
 - Absolute links back to the project site are now checked. The dead-link gate only follows relative paths, so a README or doc pointing at a page that has since been renamed stayed broken and green; `scripts/check-site-links.py` follows those links, skips template placeholders, and fails on a 404 or 410.
 - Blog discussions now share one documented body. The first two release threads had drifted (one said "still belong", the other "belong"), so both are rewritten from a single template in BLOG-COMMENTS.md, and `scripts/check-blog-discussions.py` verifies every post's giscus term offline and, with `--sync`, against the same endpoint the browser uses.
 - A cross-format payload gate now checks that all five GUI formats install the same desktop entry, scalable and raster icons, AppStream metadata, file-manager actions, and license, and that the helper-only RPM still ships only its helper, policy, and license. It resolves each manifest's own app-id variable, so `data/$_id.desktop` and `data/$APP_ID.desktop` are recognised rather than reported as missing.

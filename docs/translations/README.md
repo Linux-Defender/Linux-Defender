@@ -1,5 +1,7 @@
 # Translations
 
+**Where this sits:** [docs](../README.md) › translations · [project README](../../README.md)
+
 Status and instructions for the **Linux Defender** gettext catalogs.
 
 ## TL;DR

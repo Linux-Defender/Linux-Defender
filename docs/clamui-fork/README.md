@@ -1,5 +1,7 @@
 # Linux Defender — the ClamUI fork relationship
 
+**Where this sits:** [docs](../README.md) › clamui-fork · [project README](../../README.md)
+
 Linux Defender is a rebranded fork of [ClamUI](https://github.com/linx-systems/clamui),
 a ClamAV-based desktop frontend. This folder answers exactly one question:
 **where do we stand against ClamUI?** — why the fork exists, which ClamUI

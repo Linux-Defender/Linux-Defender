@@ -1,5 +1,7 @@
 # Ledger: request proof, losses, and source of truth
 
+**Where this sits:** [docs](../../README.md) › [revival](../README.md) › ledger · [project README](../../../README.md)
+
 The revival chat lost asks repeatedly across provider and thread failures, so
 the proof of every ask lives here rather than in a conversation. A row is
 evidence; if it says **open**, it is not done and must not be reported as done.

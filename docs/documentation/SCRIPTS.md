@@ -27,6 +27,7 @@ application runtime dependencies.
 - `scripts/check-app-controls.py` — fails when an app page has no navigation entry, a destination has no page, two destinations share a shortcut, the UI calls an operation the runtime does not allow, or a documented shortcut is not the one the app binds.
 - `scripts/check-format-payloads.py` — resolves each format's own app-id variable and fails when a GUI format stops installing the desktop entry, either icon, the AppStream metadata, the integration actions, or the license, or when the helper-only RPM starts shipping the app entry.
 - `scripts/check-blog-discussions.py` — proves every blog post renders a unique giscus term and that the thread body is the one documented in BLOG-COMMENTS.md; `--sync` checks the live giscus binding and `--apply` rewrites a thread whose body drifted.
+- `scripts/check-parity-matrix.py` — fails when `parity-lock.json` records a reviewed ClamUI commit or date the parity matrix never explains, so a review cannot quietly outrun the document that describes it.
 - `scripts/check-site-links.py` — follows every absolute `linux-defender.github.io` link in the README and docs and fails on a 404 or 410, since the relative dead-link gate cannot see them; template placeholders and network errors are skipped.
 - `scripts/tests/test_site_links.py` — offline extraction tests for the self-link guard, including placeholder prefixes and trailing punctuation.
 - `scripts/tests/test_blog_discussions.py` — offline tests for the term, the documented body, the dated slug, and the route-derived term.

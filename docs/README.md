@@ -1,5 +1,7 @@
 # docs
 
+**Where this sits:** [project README](../README.md) › docs
+
 Repo documentation and internal reference material. Every folder owns exactly
 one kind of record; [the documentation-layout skill](../ai/skills/linux-defender-docs/SKILL.md)
 states the rule, and the gates below enforce it.

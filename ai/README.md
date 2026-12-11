@@ -1,5 +1,7 @@
 # AI tooling hub
 
+**Where this sits:** [project README](../README.md) › ai
+
 `ai/` is the single home for everything the supported assistants read. The
 root keeps only `AGENTS.md` and `CLAUDE.md` because every assistant discovers
 them there; every other AI path is a link or pointer into this directory.

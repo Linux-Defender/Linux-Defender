@@ -1,5 +1,7 @@
 # Documentation
 
+**Where this sits:** [docs](../README.md) › documentation · [project README](../../README.md)
+
 Source material for Linux Defender's published documentation lives in
 [`../../website/src/content/docs/`](../../website/src/content/docs). This
 folder holds **hand-written, in-repo reference and contributor documentation**

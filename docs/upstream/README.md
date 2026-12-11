@@ -1,5 +1,7 @@
 # Upstream and related projects (external research)
 
+**Where this sits:** [docs](../README.md) › upstream · [project README](../../README.md)
+
 Everything in this folder is about code we do **not** own: ClamUI (the base we
 forked), Lenspect, the ClamTk plugin repositories, and the signature-format
 references the revival targeted. It is evidence, not a promise — nothing here
