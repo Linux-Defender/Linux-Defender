@@ -21,6 +21,7 @@ application runtime dependencies.
 - `scripts/tests/test_ai_enforcement_wiring.py` — negative tests proving the adapter generator fails closed on drift and missing adapters.
 - `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
 - `scripts/tests/test_continue_on_error.py` — negative tests proving the `continue-on-error` guard rejects an unjustified step, a moved step, and a recorded step that vanished.
+- `scripts/tests/test_upstream_freshness.py` — negative tests proving a throttled GitHub API falls back to the authenticated client and that a genuine double failure still raises instead of guessing a branch.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 

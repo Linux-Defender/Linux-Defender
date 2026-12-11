@@ -1287,7 +1287,7 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
 mod tests {
     use super::*;
     use std::fs;
-    use std::os::unix::fs::symlink;
+    use std::os::unix::fs::{symlink, PermissionsExt};
     use std::time::{Duration, UNIX_EPOCH};
 
     #[test]
@@ -1382,6 +1382,59 @@ mod tests {
         assert!(!empty.bytecode);
         assert_eq!(empty.custom, 0);
         assert_eq!(empty.missing(), vec!["main", "daily", "bytecode"]);
+    }
+
+    #[test]
+    fn an_unreadable_saved_freshclam_config_still_finds_the_default_database() {
+        // Fedora ships /etc/freshclam.conf root-only (0600). A user who saves
+        // that path must not lose the database status just because the file
+        // cannot be read: the configured directory is unknown, so the default
+        // database directories still decide, exactly as when the path was only
+        // auto-detected (upstream clamui#550, which we already handled through
+        // directive() returning None on a read error).
+        let root = tempfile::tempdir().expect("create root");
+        let config = root.path().join("freshclam.conf");
+        fs::write(&config, "DatabaseDirectory /nonexistent/clamav\n").expect("write config");
+        let mut permissions = fs::metadata(&config)
+            .expect("config metadata")
+            .permissions();
+        permissions.set_mode(0o000);
+        fs::set_permissions(&config, permissions).expect("make config unreadable");
+
+        let path = config.to_string_lossy().into_owned();
+        // Unreadable as this user: the directive is unavailable, so the probe
+        // falls through to the defaults instead of reporting an error.
+        assert_eq!(directive(&path, "DatabaseDirectory"), None);
+
+        let probe = database_available(Some(&path), true);
+        // The unreadable config must not become the answer: no hostile
+        // DatabaseDirectory may be adopted from a file we could not read.
+        assert_ne!(
+            probe.path.as_deref(),
+            Some("/nonexistent/clamav"),
+            "the unreadable config's directory must never be used"
+        );
+        // When the host has a real database, the probe must find it. CI images
+        // without ClamAV installed have none, so that case only asserts the
+        // probe reported a reason instead of panicking.
+        let has_default_database = DEFAULT_DATABASE_DIRS
+            .iter()
+            .any(|dir| database_in_dir(dir, true).unwrap_or(false));
+        if has_default_database {
+            assert!(
+                probe.available,
+                "a default database exists but was not found: {:?}",
+                probe.detail
+            );
+        } else {
+            assert!(probe.detail.is_some(), "an unavailable probe must say why");
+        }
+
+        let mut permissions = fs::metadata(&config)
+            .expect("config metadata")
+            .permissions();
+        permissions.set_mode(0o600);
+        fs::set_permissions(&config, permissions).expect("restore permissions");
     }
 
     #[test]

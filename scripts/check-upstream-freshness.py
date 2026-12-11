@@ -32,9 +32,34 @@ def fetch(url: str) -> str:
         return resp.read().decode("utf-8")
 
 
+def gh_default_branch(source: str) -> str | None:
+    """Default branch through the authenticated gh client, for a throttled API."""
+    result = subprocess.run(
+        ["gh", "api", f"repos/{source}", "--jq", ".default_branch"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if result.returncode != 0:
+        return None
+    branch = result.stdout.strip()
+    return branch or None
+
+
 def default_branch(source: str) -> str:
     url = f"https://api.github.com/repos/{source}"
-    data = json.loads(fetch(url))
+    try:
+        data = json.loads(fetch(url))
+    except Exception:
+        # The anonymous API allows 60 requests an hour per address; a shared
+        # runner (or a machine that just asked about the parity pins) exhausts
+        # that easily. Asking the same question through the authenticated client
+        # keeps a rate limit from being reported as a fetch failure, which
+        # would otherwise look like a broken skill source.
+        branch = gh_default_branch(source)
+        if not branch:
+            raise
+        return branch
     branch = data.get("default_branch")
     if not isinstance(branch, str) or not branch:
         raise RuntimeError(f"no default_branch for {source}")

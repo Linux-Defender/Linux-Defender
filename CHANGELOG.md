@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- The upstream freshness gate no longer reports a GitHub rate limit as a broken skill source. Its `default_branch` lookup was the one anonymous API call without the authenticated-client fallback that the parity pins already used, so a throttled address looked like a fetch error three times over. It now asks `gh` and only raises when both fail.
+
+### Added
+
+- A regression test proves the saved-Fedora-`freshclam.conf` case: an unreadable distro config on disk must never become the answer, and the default database directories still decide. Upstream clamui fixed the equivalent bug in #550 today; this code already handled it through `directive()` returning `None` on a read error, and the pin is advanced to record the review. Screenshot-only upstream commits carry no code review obligation.
+
+### Fixed
+
 - The upstream URL gate remembers what actually answered, so a rate limit cannot make its verdict depend on timing. `gitlab.com` answered HTTP 429 with `Retry-After: 604` and `github.com` throttled this IP; a link throttled that way is now credited only from a success recorded in the last 7 days, only while it is still in the inventory, and never above the same half-inventory threshold. A dead link still fails immediately, a transport failure is never credited, and every credit is printed. The record lives in `$XDG_CACHE_HOME/linux-defender/upstream-urls.json`, outside the tree, because a file naming upstream URLs would otherwise be read as source by the stale-brand and dead-link gates.
 
 ### Fixed
