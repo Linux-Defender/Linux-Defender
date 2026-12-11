@@ -22,6 +22,8 @@ application runtime dependencies.
 - `scripts/tests/test_check_push_ref.py` — negative tests for the single-branch pre-push guard.
 - `scripts/tests/test_continue_on_error.py` — negative tests proving the `continue-on-error` guard rejects an unjustified step, a moved step, and a recorded step that vanished.
 - `scripts/tests/test_upstream_freshness.py` — negative tests proving a throttled GitHub API falls back to the authenticated client and that a genuine double failure still raises instead of guessing a branch.
+- `scripts/check-preview-nav.py` — fails when the homepage's illustrative interface preview stops matching the app's real navigation in `desktop/src/App.tsx` (destination order, labels, and the "more views" group).
+- `scripts/tests/test_preview_nav.py` — negative tests for the preview guard: a missing destination, an invented one, a reordered list, and a misplaced or absent group divider each fail.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
 

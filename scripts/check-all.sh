@@ -187,6 +187,8 @@ python3 scripts/check-dependencies-inventory.py --check || fail "dependency inve
 python3 scripts/check-advisory-policy.py || fail "cargo-deny and osv-scanner policy"
 python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory policy guard tests"
 python3 scripts/check-website-version.py || fail "website version"
+python3 scripts/check-preview-nav.py || fail "the website preview no longer matches the app navigation"
+python3 scripts/tests/test_preview_nav.py >/dev/null || fail "preview navigation guard tests"
 python3 scripts/check-button-display.py || fail "button display utilities"
 python3 scripts/check-palette-parity.py || fail "app/site palette parity"
 python3 scripts/check-release-copy.py || fail "release copy"

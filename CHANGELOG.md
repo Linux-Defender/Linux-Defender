@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- The homepage's interface preview now matches the desktop app it depicts. It listed eight destinations, omitted Components and Statistics, and put Preferences in the primary list although the app keeps it in a separate "More views" group. The card now mirrors all nine primary destinations plus Results, Profiles, and Preferences, and a new gate compares the two so the illustration cannot drift again.
 - The upstream URL gate no longer downgrades to a deferral when GitHub's API rate-limits the egress probe. Both anonymous transports share one address and see the same 403, so a busy hour read as "egress unproven" and the whole 23-link inventory was skipped; it now confirms reachability through the authenticated client and verifies every link again (23/23). The rescue is scoped to `api.github.com`, so a genuinely unreachable host still defers.
 - The upstream freshness gate no longer reports a GitHub rate limit as a broken skill source. Its `default_branch` lookup was the one anonymous API call without the authenticated-client fallback that the parity pins already used, so a throttled address looked like a fetch error three times over. It now asks `gh` and only raises when both fail.
 

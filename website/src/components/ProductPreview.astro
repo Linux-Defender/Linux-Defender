@@ -10,14 +10,23 @@
     </div>
     <div class="grid min-h-[330px] grid-cols-[92px_minmax(0,1fr)] sm:grid-cols-[116px_minmax(0,1fr)]">
       <aside class="border-r border-white/10 p-3 text-xs text-white/55" aria-label="Illustrative navigation">
-        <div class="rounded-lg bg-guard-sage/10 px-3 py-2.5 font-medium text-guard-sage">Overview</div>
-        <div class="px-3 py-2.5">Scan</div>
-        <div class="px-3 py-2.5">Database</div>
-        <div class="px-3 py-2.5">Logs</div>
-        <div class="px-3 py-2.5">Quarantine</div>
-        <div class="px-3 py-2.5">Audit</div>
-        <div class="px-3 py-2.5">Network</div>
-        <div class="px-3 py-2.5">Preferences</div>
+        <!-- Mirrors the real shell in desktop/src/App.tsx: nine primary
+             destinations, then a divider and the "More views" group. Keeping
+             this list in sync matters because visitors treat the preview as a
+             map of the app. -->
+        <div class="rounded-lg bg-guard-sage/10 px-3 py-2 font-medium text-guard-sage">Overview</div>
+        <div class="px-3 py-2">Scan</div>
+        <div class="px-3 py-2">Database</div>
+        <div class="px-3 py-2">Logs</div>
+        <div class="px-3 py-2">Components</div>
+        <div class="px-3 py-2">Quarantine</div>
+        <div class="px-3 py-2">Statistics</div>
+        <div class="px-3 py-2">Audit</div>
+        <div class="px-3 py-2">Network</div>
+        <div class="mt-2 border-t border-white/10 pt-2" aria-hidden="true"></div>
+        <div class="px-3 py-2">Results</div>
+        <div class="px-3 py-2">Profiles</div>
+        <div class="px-3 py-2">Preferences</div>
       </aside>
       <div class="min-w-0 p-5 sm:p-6">
         <p class="text-[10px] font-mono uppercase tracking-[.18em] text-white/45">Protection status</p>
