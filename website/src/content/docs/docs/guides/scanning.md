@@ -39,6 +39,10 @@ The **Scan details** dialog keeps focus inside it: use `Tab` and `Shift+Tab` to 
 
 When notifications are enabled and permitted by the desktop, a completed scan sends a native notification. Use its **Open** action to return to the scan results.
 
+## Shut down when an unattended scan finishes
+
+Under **After the Scan**, tick **Shut down the computer if this scan finds nothing** before starting a long scan, or turn on `shutdown_after_scan` for scheduled scans. When the scan finishes normally with no threats, Linux Defender asks the desktop's logind service to power off after a one-minute countdown that you can cancel, and the result is saved first. A scan that is cancelled, errors, or finds anything keeps the machine on so you can review it; a desktop that would require a password reports that instead of waiting. `shutdown_dry_run` rehearses the whole countdown without powering off.
+
 ## Optional online reputation checks
 
 Choose **Website URL** in Scan to submit a URL to both VirusTotal and urlscan by default (**Both services**), or select one provider explicitly. Linux Defender asks you to confirm before sending it. VirusTotal URL submissions are added to its analysis dataset and may be shared with its security partners; urlscan offers **Private**, **Unlisted**, and **Public** visibility choices. Read the provider's terms and choose the visibility deliberately: [VirusTotal data use](https://docs.virustotal.com/docs/how-it-works), [urlscan visibility](https://docs.urlscan.io/pages/visibility).
