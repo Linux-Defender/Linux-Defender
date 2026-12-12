@@ -10,8 +10,8 @@ default-run = "linux-defender"
 default = ["custom-protocol"]
 custom-protocol = ["tauri/custom-protocol"]
 # Opt-in build: lets the core power the machine off after a scan when the user
-# asks for it (upstream ClamUI #216). Off by default so a standard build can
-# never log out or power off a machine.
+# asks for it (upstream ClamUI #216). Off by default so a plain development
+# build can never power off a machine; every package recipe enables it.
 host-power-off = ["linux-defender-core/host-power-off"]
 
 [[bin]]

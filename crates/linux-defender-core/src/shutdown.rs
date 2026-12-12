@@ -61,6 +61,11 @@ fn enabled(settings: &Value, key: &str) -> bool {
     settings.get(key).and_then(Value::as_bool).unwrap_or(false)
 }
 
+/// Reads the threat count a recorded result must carry before any shutdown.
+fn recorded_threats(aggregate: &Value) -> Option<u64> {
+    aggregate.get("infected_count").and_then(Value::as_u64)
+}
+
 /// Whether this build should rehearse a shutdown instead of performing one.
 pub fn dry_run(settings: &Value) -> bool {
     enabled(settings, DRY_RUN_KEY)
@@ -83,10 +88,12 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>
         .get("status")
         .and_then(Value::as_str)
         .unwrap_or("");
-    let threats = aggregate
-        .get("infected_count")
-        .and_then(Value::as_u64)
-        .unwrap_or(0);
+    // A settled result must carry its count. Treat a missing or malformed
+    // count as unsafe rather than as zero: a partial "infected" result must
+    // never power the machine off.
+    let Some(threats) = recorded_threats(aggregate) else {
+        return;
+    };
     if !requested(&settings, scheduled, verdict, threats, per_run) {
         return;
     }
@@ -107,9 +114,9 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>
 
 /// Power the machine off after the user let the countdown run out.
 ///
-/// Gated behind the `host-power-off` build feature: a standard build logs the
-/// request and stays up, so distributing the app can never power off a user's
-/// machine unless the build explicitly opts in.
+/// Gated behind the `host-power-off` build feature: a plain development build
+/// logs the request and stays up. Every shipped package recipe enables the
+/// feature explicitly, so the visible countdown does what it says.
 pub fn power_off(ctx: &crate::Context) -> crate::AppResult<Vec<&'static str>> {
     let command = host_power_off_command();
     if dry_run(&ctx.settings().unwrap_or(Value::Null)) {
@@ -362,6 +369,27 @@ mod tests {
             );
         }
         assert!(requested(&on, true, "clean", 0, None));
+    }
+
+    #[test]
+    fn a_result_without_a_threat_count_stays_awake() {
+        // `after_scan` requires an explicit count before it can consent, so a
+        // partial or older aggregate cannot be mistaken for "nothing found".
+        for aggregate in [
+            json!({"status": "clean"}),
+            json!({"status": "infected"}),
+            json!({"status": "clean", "infected_count": "0"}),
+            json!({"status": "clean", "infected_count": -1}),
+            json!({"status": "clean", "infected_count": null}),
+        ] {
+            assert_eq!(
+                recorded_threats(&aggregate),
+                None,
+                "{aggregate} must not produce a count"
+            );
+        }
+        assert_eq!(recorded_threats(&json!({"infected_count": 0})), Some(0));
+        assert_eq!(recorded_threats(&json!({"infected_count": 3})), Some(3));
     }
 
     #[test]

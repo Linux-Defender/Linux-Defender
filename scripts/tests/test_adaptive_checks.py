@@ -39,6 +39,27 @@ class AdaptiveChecksTest(unittest.TestCase):
         self.assertIn('#[cfg(not(feature = "host-power-off"))]', shutdown)
         self.assertIn('#[cfg(feature = "host-power-off")]', shutdown)
 
+    def test_packaged_builds_enable_host_power_off(self) -> None:
+        # The feature stays opt-in for a plain development build, but every
+        # shipped package must enable it or the countdown ends without doing
+        # anything. A new format must be added here and to its recipe.
+        recipes = (
+            "debian/build-deb.sh",
+            "aur/PKGBUILD",
+            "flathub/io.github.linuxdefender.linuxdefender.yml",
+            "flathub/io.github.linuxdefender.linuxdefender.local.yml",
+            "snap/snapcraft.yaml",
+            "appimage/build-appimage.sh",
+        )
+        for recipe in recipes:
+            text = (ROOT / recipe).read_text(encoding="utf-8")
+            self.assertIn(
+                "--features host-power-off",
+                text,
+                f"{recipe} must build the app with host-power-off enabled",
+            )
+            self.assertIn("linux-defender", text)
+
     def test_core_hash_lookup_never_uploads(self) -> None:
         vt = (ROOT / "crates/linux-defender-core/src/virustotal.rs").read_text(encoding="utf-8")
         self.assertIn('"auto_hash_check" => auto_hash_check(ctx, &args)', vt)

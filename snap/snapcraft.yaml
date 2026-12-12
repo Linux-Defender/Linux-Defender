@@ -134,7 +134,7 @@ parts:
       export PATH="$CARGO_HOME/bin:$BUN_INSTALL/bin:$PATH"
 
       ( cd desktop && bun install --frozen-lockfile && bun run build )
-      cargo build --release --locked -p linux-defender --bin linux-defender
+      cargo build --release --locked --features host-power-off -p linux-defender --bin linux-defender
       cargo build --release --locked -p linux-defender-core --bin linux-defender-scheduled-scan --bin linux-defender-apply-preferences
 
       install -Dm755 target/release/linux-defender "$CRAFT_PART_INSTALL/bin/linux-defender"

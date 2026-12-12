@@ -42,7 +42,7 @@ build() {
 
   ( cd desktop && bun install --frozen-lockfile && bun run build )
 
-  cargo build --release --locked --package linux-defender --bin linux-defender
+  cargo build --release --locked --features host-power-off --package linux-defender --bin linux-defender
   cargo build --release --locked --package linux-defender-core \
     --bin linux-defender-scheduled-scan
 }

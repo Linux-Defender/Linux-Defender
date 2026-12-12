@@ -157,7 +157,7 @@ build_artifacts() {
     (
         cd "$PROJECT_ROOT"
         cargo build --manifest-path "$PROJECT_ROOT/Cargo.toml" --release --locked \
-            --package linux-defender --bin linux-defender
+            --features host-power-off --package linux-defender --bin linux-defender
         cargo build --manifest-path "$PROJECT_ROOT/Cargo.toml" --release --locked \
             --package linux-defender-core --bin linux-defender-scheduled-scan --bin linux-defender-apply-preferences
     )

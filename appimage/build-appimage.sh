@@ -138,7 +138,7 @@ build_tauri_bundle() {
     # stderr at the default error log level, turning packaging failures into
     # an unactionable generic error.
     (cd "$PROJECT_ROOT/desktop" && \
-        bun run tauri build --verbose --config "$TAURI_CONFIG" --bundles appimage)
+        bun run tauri build --verbose --features host-power-off --config "$TAURI_CONFIG" --bundles appimage)
     [ -x "$RELEASE_DIR/linux-defender" ] || die "Tauri did not produce target/release/linux-defender"
     [ -x "$RELEASE_DIR/linux-defender-scheduled-scan" ] || die "scheduled scan helper was not built"
     [ -x "$RELEASE_DIR/linux-defender-apply-preferences" ] || die "privileged helper was not built"

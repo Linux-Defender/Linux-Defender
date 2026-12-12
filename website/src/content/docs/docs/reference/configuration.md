@@ -82,8 +82,9 @@ Custom stylesheets are read by the core, not the webview. The `appearance.read` 
 | `schedule_auto_quarantine` | `false` | Quarantine detections automatically |
 | `schedule_day_of_week` | `0` | Monday is 0 |
 | `schedule_day_of_month` | `1` | Valid range 1–28 |
-| `shutdown_after_scan` | `false` | Opt-in: after a settled scan that found nothing, ask to power off after a 60-second cancellable countdown. Cancelled, errored or incomplete scans and scans that found threats never shut down |
+| `shutdown_after_scan` | `false` | Opt-in: after a settled scan that found nothing, ask to power off after a 60-second cancellable countdown. Cancelled, errored or incomplete scans, scans that found threats, and results without an explicit zero threat count never shut down. Shipped packages enable the power-off feature; a plain development build only logs the request |
 | `shutdown_after_manual_scan` | `false` | Opt-in: also count scans you start yourself, not only scheduled ones |
+| `shutdown_dry_run` | `false` | Rehearse the countdown and the power-off request without shutting the machine down |
 
 `exclusion_patterns` starts with enabled directory records for `node_modules`, `.git`, `.venv`, `build`, `dist`, and `__pycache__`. Exclusions apply to manual and scheduled scans. Use narrow exclusions; do not exclude all targets or documents merely to speed a scan.
 

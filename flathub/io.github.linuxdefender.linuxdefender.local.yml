@@ -56,7 +56,7 @@ modules:
         EOF
       - cd desktop && yarn install --offline --frozen-lockfile --ignore-scripts
       - cd desktop && yarn run check && ./node_modules/.bin/vite build
-      - cargo build --offline --locked --release -p linux-defender --bin linux-defender
+      - cargo build --offline --locked --release --features host-power-off -p linux-defender --bin linux-defender
       - cargo build --offline --locked --release -p linux-defender-core --bin linux-defender-scheduled-scan
       - install -Dm755 target/release/linux-defender /app/bin/linux-defender
       - install -Dm755 target/release/linux-defender-scheduled-scan /app/bin/linux-defender-scheduled-scan

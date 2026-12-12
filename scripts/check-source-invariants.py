@@ -95,6 +95,13 @@ FORBIDDEN = (
         "the canonical local command is ./scripts/local-run.sh --pull",
     ),
     (
+        "functional syntax on a plain pseudo-class",
+        ("desktop/src", "website/src"),
+        (".css",),
+        re.compile(r":(?:active|hover|focus|focus-visible|focus-within|checked|disabled|enabled|visited|link|target|first-child|last-child|only-child|empty|root)\("),
+        "plain pseudo-classes take no arguments; one malformed selector makes the browser discard the whole rule",
+    ),
+    (
         "modal inerting its own container",
         ("desktop/src/Modal.tsx",),
         (".tsx",),
