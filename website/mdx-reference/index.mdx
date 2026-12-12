@@ -38,7 +38,7 @@ Every release publishes a short post with what changed and how to upgrade.
 
 Three places, three kinds of message, so a bug report is not buried under a question:
 
-- **[Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions)**: questions, ideas, polls, and "it works on my distro" reports, where an answer stays searchable for the next person. Every blog post also has a thread there, and the comment box under the post writes into it.
+- **The comment box under a post**: opens that post's discussion the first time someone writes, and shows it from then on. It is the only door to a post's thread that we advertise; the Discussions tab lists the welcome thread, not one thread per post.
 - **[Issues](https://github.com/Linux-Defender/Linux-Defender/issues)**: a reproducible bug or a concrete feature request, with the version, installation method, and distribution that the [troubleshooting guide](/Linux-Defender/docs/troubleshooting/) asks for.
 - **[Security policy](/Linux-Defender/docs/contributing/security/)**: a vulnerability, reported privately and never in a public thread.
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import contextlib
 import importlib.util
+import json
 import io
 import tempfile
 from pathlib import Path
@@ -140,16 +141,25 @@ class DiscussionTests(TestCase):
         created = {"createDiscussion": {"discussion": {"id": "D_x", "number": 51, "url": "u"}}}
         err = io.StringIO()
 
-        # Without --apply: a named gap, no mutation.
+        policy = dict(checker.Maintainer.load())
+        # Without --apply: a named gap, no mutation - unless the maintainer has
+        # cleared the tab, in which case a missing thread is the expected state.
+        out = io.StringIO()
         with (
             mock.patch.object(checker, "graphql", return_value=listing),
             mock.patch.object(checker, "giscus", return_value={"id": "D_x"}),
-            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stdout(out),
             contextlib.redirect_stderr(err),
         ):
+            if not policy["seed_blog_threads"]:
+                self.assertEqual(checker.sync(posts, body, comment, apply=False), 0)
+                # Expected state, so it is reported on stdout rather than as a fault.
+                self.assertIn("pending", out.getvalue())
+                self.assertNotIn("MISSING", err.getvalue())
+                return
             self.assertEqual(checker.sync(posts, body, comment, apply=False), 1)
-        self.assertIn("MISSING", err.getvalue())
-        self.assertIn("--apply", err.getvalue())
+            self.assertIn("MISSING", err.getvalue())
+            self.assertIn("--apply", err.getvalue())
 
         # With --apply: created exactly once, then bound and reported clean.
         calls: list[tuple[str, dict]] = []
@@ -209,6 +219,21 @@ class DiscussionTests(TestCase):
             self.assertIn("/Linux-Defender/docs/reference/release-notes/", text, f"{post.name} never links the release notes")
             self.assertIn(f"/Linux-Defender/blog/{post.stem}", notes_text, f"{post.name} is missing from the release notes page")
         self.assertIn("/Linux-Defender/blog/", notes_text)
+
+    def test_the_maintainer_policy_is_readable_and_honoured(self) -> None:
+        """The tab was cleared on purpose; a maintenance run must not refill it."""
+        policy = checker.Maintainer.load()
+        self.assertIn("seed_blog_threads", policy)
+        self.assertIsInstance(policy["seed_blog_threads"], bool)
+        policy_file = checker.ROOT / "discussions-policy.json"
+        self.assertTrue(policy_file.is_file(), "the seeding policy must live in the repository")
+        json.loads(policy_file.read_text(encoding="utf-8"))
+        source = Path(checker.__file__).read_text(encoding="utf-8")
+        # The refusal must come before the create call, not after it.
+        self.assertLess(source.index("MAINTAINER[\"seed_blog_threads\"]"),
+                        source.index("if not data and apply:"),
+                        "the policy must be consulted before a thread is created")
+        self.assertIn("or apply)", source, "--apply must be the explicit, documented override")
 
     def test_the_two_doors_cannot_ask_for_different_threads(self) -> None:
         """The box and the Discussions tab must resolve to one discussion.
@@ -299,7 +324,11 @@ class DiscussionTests(TestCase):
         self.assertIn("/issues/new/choose", source)
         landing = checker.ROOT / "website/src/content/docs/docs/index.md"
         text = landing.read_text(encoding="utf-8")
-        self.assertIn("github.com/Linux-Defender/Linux-Defender/discussions", text)
+        # The landing page must name the doors a reader actually has. The header
+        # links the Discussions tab; the page explains that a post's thread is
+        # opened by the comment box, and where bug reports belong.
+        self.assertIn("comment box under a post", text)
+        self.assertIn("github.com/Linux-Defender/Linux-Defender/issues", text)
         self.assertIn("github.com/Linux-Defender/Linux-Defender/issues", text)
 
     def test_two_posts_render_two_distinct_terms(self) -> None:

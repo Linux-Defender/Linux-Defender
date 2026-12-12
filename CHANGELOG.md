@@ -21,6 +21,8 @@
 
 ### Added
 
+- The Discussions tab belongs to the maintainer again. Every blog thread was deleted on 2026-12-12 except the welcome thread #36, and that decision now lives in `discussions-policy.json`, which `--sync` reads: it reports each post as `pending` with the reason instead of seeding, so a maintenance run cannot quietly refill the tab. `--apply` remains the explicit override.
+- A ClamAV desktop-app comparison, written for this project rather than copied. It lists Linux Defender honestly, including the rows where ClamUI or another app is the better choice, and its figures were read from the repositories (release assets, catalog counts, audit modules) rather than from upstream's page.
 - The thread body now reads for an article as well as a release, so a thread under an article no longer talks about "the release", and the site says plainly why there is no Discord or chat room to mirror: an unread, unsearchable room is worse than a documented channel.
 - Removal is documented for every format, and the local uninstaller is named. `uninstall.sh` existed and worked - it keeps every byte of user data - but no published page mentioned it, so a reader who installed by hand had no documented way back. The guide now covers DEB, RPM, Flatpak, Snap, and the script, and `check-install-guidance.py` fails when that section disappears.
 

@@ -14,8 +14,10 @@ stored on the site, and no third-party comment database is involved.
   appears on a listing page.
 - The term is `Linux Defender blog: <id>`, for example
   `Linux Defender blog: blog/2026-12-06-linux-defender-0-7-6`.
-- `mapping` is `specific` and `strict` is `1`, so giscus binds only to a thread
-  whose title equals that term exactly. A near-miss title silently shows "no
+- `mapping` is `specific` and `strict` is `1` in the attribute; the element
+  parses it as a boolean and the iframe it builds sends `strict=1`, which is the
+  form that resolves. Do not "fix" it to `true`: the API then answers 404 for a
+  thread that plainly exists. A near-miss title silently shows "no
   discussion", which is why the title convention is not negotiable.
 - **The post's `<title>` must therefore be that same term**, because `specific`
   searches Discussions by the page title, not by the term the page computes.
@@ -108,6 +110,20 @@ comments at all, so no thread is both empty and silent:
 Comments are live. This is the first one, so the box is not empty any more: reply here for anything about {version}, and use Issues for a reproducible bug.
 ```
 <!-- /blog-discussion-comment -->
+
+## Threads are created by readers, not by maintainers
+
+On 2026-12-12 the maintainer deleted every blog discussion and kept only the
+welcome thread #36, so the Discussions tab lists #36 and nothing per post.
+That is recorded in `discussions-policy.json`, which `--sync` reads: with
+`seed_blog_threads: false` it never seeds, and instead prints each post as
+`pending` with the reason. A maintenance run can therefore not re-create the
+tab by accident; set the flag to `true` to seed again.
+
+A post's thread appears the first time someone comments under that post, which
+is the only door left. Because giscus binds by the page title and the post's
+title is the term, that thread is created with the right title by giscus itself
+and is found from then on - there is no seed to drift from it.
 
 ## One thread, two doors
 

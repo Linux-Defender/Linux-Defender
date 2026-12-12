@@ -103,6 +103,12 @@ def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[a-z0-9-]+", post["slug"]):
             problems.append(f'{post["slug"]} is not a dated slug, so its URL is unstable')
     wiring = ROUTE.read_text(encoding="utf-8")
+    comments = (ROOT / "website/src/components/Comments.astro").read_text(encoding="utf-8")
+    if 'strict="1"' not in comments:
+        problems.append('Comments.astro must send strict="1"; giscus answers 404 for `strict=true`')
+    for m in re.finditer(r'^\s*strict="([^"]*)"', comments, re.M):
+        if m.group(1) != "1":
+            problems.append(f'Comments.astro must send strict="1"; it sends "{m.group(1)}"')
     if "const commentsTerm = `Linux Defender blog: ${id}`;" not in wiring:
         problems.append("StarlightMarkdownContent.astro no longer derives the term from the route id")
     if "{title}" not in body or "{blog_url}" not in body:
@@ -116,7 +122,19 @@ def giscus(term: str) -> dict:
     giscus answers `404 {"error":"Discussion not found"}` for an unseeded post,
     which is a fact to report, not a traceback to crash on.
     """
-    query = urllib.parse.urlencode({"repo": REPO, "term": term, "category": "Announcements"})
+    # Exactly what the browser asks for. The attributes in the built page are
+    # not the request: giscus parses `strict` as a boolean, and the iframe the
+    # element builds sends `strict=1`. Asked with `strict=true` instead, the API
+    # answers 404 for a thread that exists - which is how a box can read
+    # "0 comments" while the discussion is right there with comments.
+    query = urllib.parse.urlencode({
+        "repo": REPO,
+        "term": term,
+        "category": "Announcements",
+        "number": 0,
+        "strict": "1",
+        "first": 15,
+    })
     try:
         with urllib.request.urlopen(f"{API}?{query}", timeout=30) as response:
             return json.load(response).get("discussion") or {}
@@ -170,6 +188,24 @@ mutation($id:ID!,$body:String!){
 }"""
 
 
+class Maintainer:
+    """One explicit, reversible decision the sync reads instead of guessing.
+
+    The maintainer cleared the Discussions tab on 2026-12-12 and kept only #36:
+    blog threads are created by a reader's first comment, through the site, and
+    the tab must not list them. `--apply` therefore refuses to seed, so a
+    maintenance run cannot quietly re-create the tab the maintainer cleared.
+    """
+
+    FILE = ROOT / "discussions-policy.json"
+
+    @classmethod
+    def load(cls) -> dict:
+        if not cls.FILE.is_file():
+            return {"seed_blog_threads": True, "note": "no policy file; seeding allowed"}
+        return json.loads(cls.FILE.read_text(encoding="utf-8"))
+
+
 def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool) -> int:
     problems = 0
     nodes = graphql(DISCUSSIONS)["repository"]["discussions"]["nodes"]
@@ -192,6 +228,11 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
                               f'close all but one so the widget and the seeded thread are the same discussion')
     for post in posts_list:
         data = threads.get(post["term"])
+        if not data and not (MAINTAINER["seed_blog_threads"] or apply):
+            # Expected state, not a failure: the thread appears when a reader
+            # comments on the post, which is the only door the maintainer left.
+            print(f'pending {post["slug"]}: no thread yet; the first comment on the post creates it')
+            continue
         if not data and apply:
             created = graphql(
                 CREATE,
@@ -265,6 +306,8 @@ mutation($id:ID!){
 
 
 def main() -> int:
+    global MAINTAINER
+    MAINTAINER = Maintainer.load()
     parser = argparse.ArgumentParser()
     parser.add_argument("--sync", action="store_true", help="query the live giscus endpoint")
     parser.add_argument("--apply", action="store_true", help="rewrite a drifted body")

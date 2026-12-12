@@ -1,0 +1,5 @@
+{
+  "seed_blog_threads": false,
+  "created_discussions_tab": "2026-12-12",
+  "note": "The maintainer deleted every blog discussion on 2026-12-12 and kept only the welcome thread #36. Blog threads are created by a reader's first comment through the site, so the Discussions tab lists only #36. Set seed_blog_threads to true to seed threads again."
+}
