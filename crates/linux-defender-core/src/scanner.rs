@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Stdio};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver};
+use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
@@ -844,14 +845,16 @@ fn scan_target(
             };
         }
         return scan_daemon_target(
-            ctx,
+            Arc::new(ctx.clone()),
             job,
             raw_path,
             &count,
-            force_stream,
-            target_index,
-            target_count,
-            overall_files,
+            DaemonTargetContext {
+                force_stream,
+                target_index,
+                target_count,
+                overall_files,
+            },
         );
     }
 
@@ -917,18 +920,65 @@ fn split_daemon_stdin_paths(paths: &[PathBuf]) -> (Vec<&PathBuf>, Vec<&PathBuf>)
 // The daemon path needs context, job, target metadata and transport flags;
 // grouping them would obscure the call chain for a marginally shorter signature.
 #[allow(clippy::too_many_arguments)]
-fn scan_daemon_target(
-    ctx: &Context,
-    job: &Job,
-    raw_path: &str,
-    count: &TargetCount,
+// clamdscan opens a separate clamd session for every entry in its private file
+// list, so one clamdscan process keeps clamd on a single scanning thread
+// regardless of clamd's MaxThreads. Splitting our exclusion-filtered list across
+// a bounded set of concurrent clamdscan processes lets clamd use the thread pool
+// it was configured with, while each process keeps the same list and per-file
+// progress. Upstream ClamUI reached the same conclusion (#225).
+const DAEMON_MIN_FILES_PER_WORKER: usize = 16;
+const DAEMON_MAX_WORKERS: usize = 16;
+/// clamd's documented MaxThreads default.
+const CLAMD_DEFAULT_MAX_THREADS: usize = 10;
+
+fn daemon_worker_count(clamd_max_threads: Option<&str>, cpus: usize, files: usize) -> usize {
+    let clamd_threads = clamd_max_threads
+        .and_then(|value| value.trim().parse::<usize>().ok())
+        .filter(|threads| *threads > 0)
+        .unwrap_or(CLAMD_DEFAULT_MAX_THREADS);
+    clamd_threads
+        .min(cpus.max(1))
+        .min(DAEMON_MAX_WORKERS)
+        .min(files.div_ceil(DAEMON_MIN_FILES_PER_WORKER))
+        .max(1)
+}
+
+fn shard_paths<'a>(paths: &[&'a PathBuf], workers: usize) -> Vec<Vec<&'a PathBuf>> {
+    let workers = workers.max(1);
+    let mut shards = vec![Vec::new(); workers];
+    for (index, path) in paths.iter().enumerate() {
+        shards[index % workers].push(*path);
+    }
+    shards.retain(|shard| !shard.is_empty());
+    if shards.is_empty() {
+        shards.push(Vec::new());
+    }
+    shards
+}
+
+/// Where this daemon target sits in the overall scan, and how clamdscan is reached.
+struct DaemonTargetContext {
     force_stream: bool,
     target_index: usize,
     target_count: usize,
     overall_files: u64,
+}
+
+fn scan_daemon_target(
+    ctx: Arc<Context>,
+    job: &Job,
+    raw_path: &str,
+    count: &TargetCount,
+    target: DaemonTargetContext,
 ) -> ScanResult {
-    let config_path = clamd_config_path(ctx);
-    let base_arguments = match daemon_arguments(ctx, force_stream) {
+    let DaemonTargetContext {
+        force_stream,
+        target_index,
+        target_count,
+        overall_files,
+    } = target;
+    let config_path = clamd_config_path(&ctx);
+    let base_arguments = match daemon_arguments(&ctx, force_stream) {
         Ok(arguments) => arguments,
         Err(error) => return ScanResult::error(raw_path, error, "daemon"),
     };
@@ -947,46 +997,9 @@ fn scan_daemon_target(
         ..ProgressState::default()
     };
 
-    if fd_stdin.is_empty() && stream_stdin.is_empty() {
-        let mut accumulator = DaemonResultAccumulator::new(raw_path);
-        let mut directories_left = count.directories;
-        for (arguments, paths, files) in [
-            (&base_arguments, &fd_list, fd_list.len() as u64),
-            (&stream_arguments, &stream_list, stream_list.len() as u64),
-        ] {
-            if paths.is_empty() {
-                continue;
-            }
-            let list = match write_private_file_list(ctx, paths.iter().copied()) {
-                Ok(list) => list,
-                Err(error) => {
-                    accumulator.add(ScanResult::error(raw_path, error, "daemon"));
-                    continue;
-                }
-            };
-            let mut arguments = arguments.clone();
-            arguments.extend(["--file-list".into(), list.to_string_lossy().into_owned()]);
-            let phase = run_daemon_phase(
-                ctx,
-                job,
-                raw_path,
-                DaemonPhase {
-                    arguments: &arguments,
-                    stdin: None,
-                    files,
-                    directories: directories_left,
-                    stdin_path: None,
-                },
-                count.files,
-                &mut progress,
-            )
-            .0;
-            directories_left = 0;
-            let _ = fs::remove_file(list);
-            accumulator.add(phase);
-        }
-        return accumulator.finish();
-    }
+    // Large targets run through sharded pipelines below; only the pacing differs
+    // between a target with stdin fallbacks and one without.
+    let paced = !(fd_stdin.is_empty() && stream_stdin.is_empty());
 
     let mut accumulator = DaemonResultAccumulator::new(raw_path);
     let mut stopped_for_cancellation = false;
@@ -1003,37 +1016,35 @@ fn scan_daemon_target(
         if paths.is_empty() {
             continue;
         }
-        if job.cancelled.load(Ordering::Acquire) {
+        if paced && job.cancelled.load(Ordering::Acquire) {
             stopped_for_cancellation = true;
             break;
         }
-        let list = match write_private_file_list(ctx, paths.iter().copied()) {
-            Ok(list) => list,
-            Err(error) => {
-                accumulator.add(ScanResult::error(raw_path, error, "daemon"));
-                continue;
-            }
-        };
-        let mut arguments = arguments.clone();
-        arguments.extend(["--file-list".into(), list.to_string_lossy().into_owned()]);
-        let phase = run_daemon_phase(
-            ctx,
-            job,
-            raw_path,
-            DaemonPhase {
-                arguments: &arguments,
-                stdin: None,
+        // One shared progress state; shards update it under a lock.
+        let shared_progress = Arc::new(Mutex::new(core::mem::take(&mut progress)));
+        let phase_results = run_daemon_file_lists(
+            &ctx,
+            DaemonListPass {
+                job,
+                raw_path,
+                base_arguments: arguments,
+                paths,
                 files,
                 directories: directories_left,
-                stdin_path: None,
+                total: count.files,
             },
-            count.files,
-            &mut progress,
-        )
-        .0;
+            &shared_progress,
+        );
+        let finished = shared_progress
+            .lock()
+            .unwrap_or_else(|poison| poison.into_inner());
+        progress.files_scanned = finished.files_scanned;
+        progress.infected_count = finished.infected_count;
+        progress.infected_paths = finished.infected_paths.clone();
         directories_left = 0;
-        let _ = fs::remove_file(list);
-        accumulator.add(phase);
+        for phase in phase_results {
+            accumulator.add(phase);
+        }
     }
 
     let mut retry_config: Option<AppResult<StreamRetryConfig>> = None;
@@ -1054,7 +1065,7 @@ fn scan_daemon_target(
             &base_arguments
         };
         let (mut phase, mut reply) = run_daemon_stdin_file(
-            ctx,
+            &ctx,
             job,
             DaemonStdinTarget {
                 raw_path,
@@ -1072,11 +1083,11 @@ fn scan_daemon_target(
             && !job.cancelled.load(Ordering::Acquire)
         {
             let retry = retry_config.get_or_insert_with(|| {
-                stream_retry_config(ctx, config_path.as_deref(), &stream_arguments)
+                stream_retry_config(&ctx, config_path.as_deref(), &stream_arguments)
             });
             let (mut retried, retried_reply) = match retry {
                 Ok(retry) => run_daemon_stdin_file(
-                    ctx,
+                    &ctx,
                     job,
                     DaemonStdinTarget {
                         raw_path,
@@ -1405,6 +1416,176 @@ fn oversized_streams_message(count: u64) -> String {
     } else {
         format!("{count} files were too large to stream to clamd and were not scanned")
     }
+}
+
+/// What one worker produced, joined back in shard order.
+struct DaemonWorkerOutcome {
+    result: ScanResult,
+}
+
+/// Run every shard concurrently against clamd, folding their output into one.
+///
+/// Each worker reuses `run_daemon_phase`, so its output is parsed exactly as a
+/// single process would be: the same detection handling, the same truncation
+/// limits and the same cancelled-scan semantics. Progress is emitted under a
+/// lock because `ProgressState` is shared state, and each shard gets a private
+/// file list that is removed whether the shard succeeds or fails.
+/// Everything one daemon list pass needs, so the worker count and the progress
+/// state travel together instead of as a long positional argument list.
+struct DaemonListPass<'a> {
+    job: &'a Job,
+    raw_path: &'a str,
+    base_arguments: &'a [String],
+    paths: &'a [&'a PathBuf],
+    /// Files this pass is responsible for (`count.files` at the call site).
+    files: u64,
+    directories: u64,
+    total: u64,
+}
+
+fn run_daemon_file_lists(
+    ctx: &Arc<Context>,
+    pass: DaemonListPass<'_>,
+    progress: &Arc<Mutex<ProgressState>>,
+) -> Vec<ScanResult> {
+    let DaemonListPass {
+        job,
+        raw_path,
+        base_arguments,
+        paths,
+        files,
+        directories,
+        total,
+    } = pass;
+    let cpus = thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
+    let workers = daemon_worker_count(clamd_limit(ctx, "MaxThreads").as_deref(), cpus, paths.len());
+    if workers <= 1 || paths.len() < DAEMON_MIN_FILES_PER_WORKER {
+        // One shard is the sequential path: no threads, no added latency.
+        let mut state = progress.lock().unwrap_or_else(|poison| poison.into_inner());
+        let list = match write_private_file_list(ctx, paths.iter().copied()) {
+            Ok(list) => list,
+            Err(error) => {
+                return vec![ScanResult::error(raw_path, error, "daemon")];
+            }
+        };
+        let mut arguments = base_arguments.to_vec();
+        arguments.extend(["--file-list".into(), list.to_string_lossy().into_owned()]);
+        let (result, _) = run_daemon_phase(
+            ctx,
+            job,
+            raw_path,
+            DaemonPhase {
+                arguments: &arguments,
+                stdin: None,
+                files,
+                directories,
+                stdin_path: None,
+            },
+            total,
+            &mut state,
+        );
+        let _ = fs::remove_file(list);
+        return vec![result];
+    }
+
+    // Each worker owns its shard: the borrow ends here, before any thread.
+    let shards: Vec<Vec<PathBuf>> = shard_paths(paths, workers)
+        .into_iter()
+        .map(|shard| shard.into_iter().cloned().collect())
+        .collect();
+    let raw_path_shared: Arc<str> = Arc::from(raw_path);
+    let mut outcomes = Vec::with_capacity(shards.len());
+    thread::scope(|scope| {
+        let mut handles = Vec::with_capacity(shards.len());
+        for shard in shards {
+            let ctx = Arc::clone(ctx);
+            let raw_path = Arc::clone(&raw_path_shared);
+            let arguments = base_arguments.to_vec();
+            let progress = Arc::clone(progress);
+            handles.push(scope.spawn(move || {
+                if job.cancelled.load(Ordering::Acquire) {
+                    return DaemonWorkerOutcome {
+                        result: ScanResult::cancelled(raw_path.as_ref(), "daemon"),
+                    };
+                }
+                let list = match write_private_file_list(&ctx, shard.iter()) {
+                    Ok(list) => list,
+                    Err(error) => {
+                        return DaemonWorkerOutcome {
+                            result: ScanResult::error(raw_path.as_ref(), error, "daemon"),
+                        };
+                    }
+                };
+                let mut arguments = arguments;
+                arguments.extend(["--file-list".into(), list.to_string_lossy().into_owned()]);
+                // This shard's own view, seeded from the shared totals so a
+                // detection the other shards already reported is not counted twice.
+                let mut local = {
+                    let shared = progress.lock().unwrap_or_else(|poison| poison.into_inner());
+                    ProgressState {
+                        total_files: shared.total_files,
+                        target_index: shared.target_index,
+                        target_count: shared.target_count,
+                        ..ProgressState::default()
+                    }
+                };
+                let result = {
+                    let ctx = Arc::clone(&ctx);
+                    let job = job;
+                    let progress = Arc::clone(&progress);
+                    let mut seen_threats = 0u64;
+                    let line = |bytes: &[u8]| {
+                        let mut shared =
+                            progress.lock().unwrap_or_else(|poison| poison.into_inner());
+                        let before = local.files_scanned;
+                        update_progress(bytes, "daemon", None, &mut local, Some(total), |event| {
+                            emit_scan_progress(&ctx, job, &raw_path, "daemon", event);
+                        });
+                        // Fold only this shard's contribution into the shared state.
+                        let delta = local.files_scanned.saturating_sub(before);
+                        // `local` only ever holds this shard's own detections, so
+                        // any change to its count belongs to this shard.
+                        let threats_seen = local.infected_count.saturating_sub(seen_threats);
+                        seen_threats = local.infected_count;
+                        shared.files_scanned += delta;
+                        for path in &local.infected_paths {
+                            shared.infected_paths.insert(path.clone());
+                        }
+                        shared.infected_count = shared.infected_count.saturating_add(threats_seen);
+                    };
+                    let output = execute("clamdscan", &arguments, None, &job.cancelled, line);
+                    match output {
+                        Ok(output) => finalize_daemon_phase(
+                            &raw_path,
+                            DaemonPhaseEvidence {
+                                output,
+                                files: shard.len() as u64,
+                                directories,
+                                stdin_path: None,
+                                scanned_files: local.files_scanned,
+                            },
+                        ),
+                        Err(error) => ScanResult::error(raw_path.as_ref(), error, "daemon"),
+                    }
+                };
+                let _ = fs::remove_file(list);
+                DaemonWorkerOutcome { result }
+            }));
+        }
+        for handle in handles {
+            match handle.join() {
+                Ok(outcome) => outcomes.push(outcome),
+                Err(_) => outcomes.push(DaemonWorkerOutcome {
+                    result: ScanResult::error(
+                        raw_path,
+                        "a clamdscan worker stopped unexpectedly",
+                        "daemon",
+                    ),
+                }),
+            }
+        }
+    });
+    outcomes.into_iter().map(|outcome| outcome.result).collect()
 }
 
 fn run_daemon_phase(
@@ -3964,5 +4145,77 @@ mod tests {
         assert!(result
             .stdout
             .contains("/tmp/fuse-file: Not a regular file ERROR"));
+    }
+
+    #[test]
+    fn the_worker_count_follows_clamds_configured_threads() {
+        // clamd's documented default when MaxThreads is unset.
+        assert_eq!(
+            daemon_worker_count(None, 32, 10_000),
+            CLAMD_DEFAULT_MAX_THREADS
+        );
+        // A larger MaxThreads is capped by the CPUs we actually have.
+        assert_eq!(daemon_worker_count(Some("64"), 4, 10_000), 4);
+        // A smaller MaxThreads is honoured exactly: never over-subscribe clamd.
+        assert_eq!(daemon_worker_count(Some("2"), 32, 10_000), 2);
+        // Absurd values never panic and never collapse to zero workers.
+        assert_eq!(daemon_worker_count(Some("0"), 0, 10_000), 1);
+        assert_eq!(daemon_worker_count(Some(""), 0, 10_000), 1);
+        assert_eq!(daemon_worker_count(Some("nonsense"), 0, 10_000), 1);
+        // A negative MaxThreads is as unusable as a missing one: use the default,
+        // still bounded by the CPUs present.
+        assert_eq!(daemon_worker_count(Some("-4"), 8, 10_000), 8);
+        assert_eq!(daemon_worker_count(Some("-4"), 0, 10_000), 1);
+    }
+
+    #[test]
+    fn the_worker_count_never_exceeds_the_work_available() {
+        // Few files must not spawn threads that have nothing to scan.
+        assert_eq!(daemon_worker_count(None, 12, 0), 1);
+        assert_eq!(daemon_worker_count(None, 12, 15), 1);
+        assert_eq!(daemon_worker_count(None, 12, 16), 1);
+        assert_eq!(daemon_worker_count(None, 12, 40), 3);
+        // The ceiling is respected no matter how many files or CPUs there are.
+        assert_eq!(
+            daemon_worker_count(Some("999"), 999, 1_000_000),
+            DAEMON_MAX_WORKERS
+        );
+    }
+
+    #[test]
+    fn sharding_keeps_every_path_exactly_once() {
+        let paths: Vec<PathBuf> = (0..97)
+            .map(|index| PathBuf::from(format!("/p/{index}")))
+            .collect();
+        let borrowed: Vec<&PathBuf> = paths.iter().collect();
+        for workers in [1_usize, 2, 3, 10, 16, 200] {
+            let shards = shard_paths(&borrowed, workers);
+            let total: usize = shards.iter().map(Vec::len).sum();
+            assert_eq!(
+                total,
+                paths.len(),
+                "workers={workers} lost or duplicated a path"
+            );
+            let mut seen: Vec<&PathBuf> = shards.iter().flatten().copied().collect();
+            seen.sort();
+            let mut expected: Vec<&PathBuf> = borrowed.clone();
+            expected.sort();
+            assert_eq!(seen, expected, "workers={workers} changed the set of paths");
+            assert!(
+                shards.iter().all(|shard| !shard.is_empty()),
+                "an empty shard would spawn a useless process"
+            );
+            assert!(shards.len() <= workers.max(1));
+        }
+    }
+
+    #[test]
+    fn sharding_empty_input_still_yields_one_shard() {
+        // An empty pass must still produce exactly one (empty) shard so callers
+        // that index [0] cannot panic.
+        let empty: Vec<&PathBuf> = Vec::new();
+        let shards = shard_paths(&empty, 8);
+        assert_eq!(shards.len(), 1);
+        assert!(shards[0].is_empty());
     }
 }

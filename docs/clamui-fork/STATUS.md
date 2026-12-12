@@ -32,14 +32,20 @@ ClamUI #375 (an unimplemented UX request), and several performance items. See
 
 ## Deliberate deferral (documented, not forgotten)
 
-`crates/linux-defender-core/src/scanner.rs`: upstream added concurrent daemon
-scan sharding (`run_daemon_file_lists`, `daemon_worker_count`,
-`merge_daemon_worker_outputs`, `combined_clamdscan_exit_code`) and cumulative
-multi-target progress (`ProgressReporter` fields). This is a ~760-line behavioral
-change in a scanner that has **diverged** from upstream (LD adds YARA rules,
-engine options in profiles, Thunar integration). Porting it blindly risks scan
-correctness regressions in an antivirus engine, so it is intentionally deferred.
-The upstream-independent scan features in LD are preserved and tested.
+Porting status for previously deferred upstream work. Anything still open here
+carries the reason it is open.
+
+`crates/linux-defender-core/src/scanner.rs`: upstream's concurrent daemon scan
+sharding (`run_daemon_file_lists`, `daemon_worker_count`,
+`merge_daemon_worker_outputs`, cumulative `ProgressReporter` fields) is **now
+ported** (see `#225` in `PARITY-MATRIX.md`). `daemon_worker_count` and
+`shard_paths` are upstream's algorithm; the runner reuses LD's own
+`run_daemon_phase` so detection parsing, truncation limits and cancelled-scan
+semantics are unchanged, each shard keeps its own process group so cancel stops
+every worker, and per-shard progress folds into one counter under a lock instead
+of upstream's cumulative reporter. Unit tests cover the worker-count curve and
+that sharding never loses or duplicates a path. Measured on 400 fresh 200 KB
+files: 29.9 s single-process vs 4.3 s sharded, with EICAR still detected.
 
 Also intentionally not ported: cosmetic `desktop/src/assets/linux-defender-logo.svg`
 (LD uses the shield icon in `App.tsx`), and `docs/issue-325-screenshots/*` (upstream
