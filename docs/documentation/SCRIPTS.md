@@ -58,6 +58,8 @@ application runtime dependencies.
 - `scripts/check-url-list-layout.py` — full-width provider URL rows with wrapped URLs and unsqueezed Remove buttons.
 - `scripts/check-metric-grid-layout.py` — Overview and Statistics start on matching all-time totals, and the Overview four-card grid stays balanced until four columns fit.
 - `scripts/tests/test_metric_grid_layout.py` — negative tests proving the metric-grid guard fails closed when the balanced columns or the Overview class disappear.
+- `scripts/check-wrapping.py` — user-facing text may break between words (`break-word`, never `anywhere`) and page headers wrap, so long translations cannot split a word or run past the window (upstream PR #547).
+- `scripts/tests/test_wrapping.py` — negative tests proving the wrapping guard fails closed on a word-splitting badge and a header that cannot wrap.
 - `scripts/check-built-links.py` — built-site links, anchors, and HTML/CSS structure.
 - `scripts/check-compiled-catalogs.ts` — compiled catalog identity check; `draft:` entries allow untranslated entries but still validate every translated one.
 - `scripts/check-po-plurals.ts` — reads PO source for plural entries that fill only some forms (msgfmt silently drops a half-translated plural).

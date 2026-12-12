@@ -289,6 +289,15 @@ small,
   font-size: 12px;
 }
 
+/* Longer translations (German is the usual offender) move the header actions
+   below the title instead of squeezing it into one narrow column. */
+.page-header,
+.section-header { flex-wrap: wrap; }
+.page-header > div,
+.section-header > div { flex: 1 1 16rem; }
+.page-header > .actions,
+.section-header > .actions { margin-inline-start: auto; }
+
 .app-shell {
   display: grid;
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
@@ -614,7 +623,7 @@ p.helper-install-error {
   min-width: 0;
   max-width: 100%;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   user-select: text;
 }
 
@@ -920,7 +929,7 @@ p.success,
   max-width: 100%;
   margin: 0;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .database-update-terminal {
@@ -978,7 +987,10 @@ p.success,
 .result-threat-row > :first-child { flex: 1 1 auto; }
 
 .row-title { font-weight: 600; }
-.row-description { overflow-wrap: anywhere; }
+/* break-word, unlike anywhere, never splits a word that still fits on its own
+   line ("Niedrig" must not become "Nied-rig"). Paths keep their own rules,
+   which allow breaking inside a long segment. */
+.row-description { overflow-wrap: break-word; }
 
 .group-row > :last-child:not(:first-child),
 .preference-row > :last-child:not(:first-child),
@@ -1273,7 +1285,7 @@ details.audit-row > .audit-details {
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   text-align: center;
 }
 
@@ -1338,7 +1350,7 @@ details.audit-row > .audit-details {
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .table th {
@@ -1433,10 +1445,10 @@ summary::marker { color: var(--muted); }
 .profile-name {
   min-width: 0;
   margin: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-.profile-delete-confirmation { overflow-wrap: anywhere; }
+.profile-delete-confirmation { overflow-wrap: break-word; }
 
 .profile-description {
   margin: 0;
@@ -1687,7 +1699,7 @@ button.log-row:hover:not(:disabled),
 
 .metadata-item {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .statistics-grid,
@@ -1732,7 +1744,7 @@ button.log-row:hover:not(:disabled),
 .metric-card > * {
   min-width: 0;
   margin: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .metric-card > strong {
@@ -2119,7 +2131,7 @@ button.log-row:hover:not(:disabled),
   border: 1px solid var(--border);
   border-radius: var(--radius-group);
   padding: 9px 10px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   background: var(--surface);
   color: var(--fg);
   box-shadow: var(--shadow-pop);
@@ -2385,14 +2397,14 @@ button.log-row:hover:not(:disabled),
 .modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
 .about-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; }
 .about-details dt { color: var(--muted); }
-.about-details dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.about-details dd { min-width: 0; margin: 0; overflow-wrap: break-word; }
 .about-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .about-section { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
 .about-section > h3 { margin: 0 0 6px; }
 .about-credit-list { columns: 2 240px; margin: 0; padding-inline-start: 20px; }
-.about-credit-list > li { break-inside: avoid; overflow-wrap: anywhere; padding-block: 2px; }
+.about-credit-list > li { break-inside: avoid; overflow-wrap: break-word; padding-block: 2px; }
 .about-shortcut-list { columns: 2 220px; margin: 0; padding-inline-start: 0; list-style: none; }
-.about-shortcut-list > li { break-inside: avoid; padding-block: 2px; overflow-wrap: anywhere; }
+.about-shortcut-list > li { break-inside: avoid; padding-block: 2px; overflow-wrap: break-word; }
 .about-shortcut-list kbd { display: inline-block; min-width: 5ch; padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); font: inherit; font-size: 0.9em; }
 .about-link {
   border: 0;
@@ -2406,7 +2418,7 @@ button.log-row:hover:not(:disabled),
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.about-translator-credits { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.about-translator-credits { margin: 0; overflow-wrap: break-word; white-space: pre-line; }
 
 @media (max-width: 520px) {
   .modal-dialog.about-dialog { width: calc(100vw - 20px); max-height: calc(100vh - 20px); }
@@ -2640,7 +2652,7 @@ button.log-row:hover:not(:disabled),
 .network-capture-time {
   margin: 0 0 10px;
   font-size: 13px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .network-toolbar {
@@ -2756,7 +2768,7 @@ button.log-row:hover:not(:disabled),
 
 .network-address {
   min-width: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .network-endpoint-actions {
@@ -2790,7 +2802,7 @@ button.log-row:hover:not(:disabled),
 
 .network-process-name,
 .network-pid {
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .network-pid {
@@ -2835,7 +2847,7 @@ button.log-row:hover:not(:disabled),
 
 .network-program-header h2 {
   margin: 0;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   font-size: 15px;
 }
 
@@ -2904,10 +2916,10 @@ pre.notice {
   overflow-wrap: anywhere;
 }
 
-.notice > strong { min-width: 0; overflow-wrap: anywhere; }
+.notice > strong { min-width: 0; overflow-wrap: break-word; }
 
 .integration-row > :first-child { min-width: 0; }
-.integration-row > :first-child small { overflow-wrap: anywhere; }
+.integration-row > :first-child small { overflow-wrap: break-word; }
 .integration-row > :last-child:not(:first-child) .button { white-space: nowrap; }
 
 .configuration-recovery-file-header > .actions,
@@ -2916,7 +2928,7 @@ pre.notice {
   white-space: nowrap;
 }
 
-.compact-list > li { min-width: 0; overflow-wrap: anywhere; }
+.compact-list > li { min-width: 0; overflow-wrap: break-word; }
 
 /* Provider URL rows must span the form grid so long URLs wrap as whole
    lines and the Remove buttons cannot be squeezed. */
@@ -2934,12 +2946,12 @@ pre.notice {
 
 .system-check-callout .row-copy { flex: 1 1 auto; min-width: 0; }
 .system-check-callout .actions { flex: 0 0 auto; }
-.system-check-callout .muted { overflow-wrap: anywhere; }
+.system-check-callout .muted { overflow-wrap: break-word; }
 
 /* Pre-React boot diagnostics; React removes this on first commit. */
 .startup-error { padding: 24px; }
 .startup-error .card { max-width: 900px; }
-.startup-error-details { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; }
+.startup-error-details { white-space: pre-wrap; overflow-wrap: break-word; margin-top: 12px; }
 
 /* Combined URL inspection: both services at a glance. */
 .combined-results {
@@ -2948,11 +2960,11 @@ pre.notice {
   gap: 8px 16px;
   margin-top: 6px;
 }
-.combined-results > span { min-width: 0; overflow-wrap: anywhere; }
+.combined-results > span { min-width: 0; overflow-wrap: break-word; }
 
 .url-service-account { margin-bottom: 12px; }
 .url-service-account + .url-service-account { border-top: 1px solid var(--border); padding-top: 12px; }
 
 .url-accounts > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .combined-service { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 6px; }
-.combined-service > span { flex: 1 1 220px; overflow-wrap: anywhere; }
+.combined-service > span { flex: 1 1 220px; overflow-wrap: break-word; }

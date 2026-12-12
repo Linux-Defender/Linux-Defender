@@ -82,6 +82,8 @@ python3 scripts/check-release-profile.py || fail "release profile"
 python3 scripts/tests/test_release_profile.py >/dev/null || fail "release profile guard tests"
 python3 scripts/check-url-list-layout.py || fail "custom URL list layout"
 python3 scripts/check-metric-grid-layout.py || fail "overview metric grid layout"
+python3 scripts/check-wrapping.py || fail "text wrapping for long translations"
+python3 scripts/tests/test_wrapping.py >/dev/null || fail "text wrapping guard tests"
 ( cd desktop && bun test ) >/dev/null || fail "desktop unit tests"
 ( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build ) >/dev/null || fail "MCP assist server type-check"
 
