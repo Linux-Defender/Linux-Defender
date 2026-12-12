@@ -589,6 +589,21 @@
           "appearance_theme"
         ]
       }
+    },
+    {
+      "id": "polkit-guidance",
+      "why": "A host-configuration approval must be named the same way in the shipped policy, the site reference, and the guide that sends readers there.",
+      "layers": {
+        "packaging": [
+          "apply-preferences"
+        ],
+        "site": [
+          "polkit"
+        ],
+        "docs": [
+          "polkit"
+        ]
+      }
     }
   ]
 }

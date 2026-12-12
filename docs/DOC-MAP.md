@@ -192,6 +192,7 @@ forgotten or orphaned.
 - [website/src/content/docs/docs/reference/configuration](../website/src/content/docs/docs/reference/configuration.md)
 - [website/src/content/docs/docs/reference/desktop-integrations](../website/src/content/docs/docs/reference/desktop-integrations.md)
 - [website/src/content/docs/docs/reference/keyboard-shortcuts](../website/src/content/docs/docs/reference/keyboard-shortcuts.md)
+- [website/src/content/docs/docs/reference/polkit](../website/src/content/docs/docs/reference/polkit.md)
 - [website/src/content/docs/docs/reference/release-notes](../website/src/content/docs/docs/reference/release-notes.mdx)
 - [website/src/content/docs/docs/reference/scan-backends](../website/src/content/docs/docs/reference/scan-backends.md)
 - [website/src/content/docs/docs/troubleshooting](../website/src/content/docs/docs/troubleshooting.md)

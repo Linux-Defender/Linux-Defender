@@ -64,6 +64,44 @@ When a valid size is reached, the active debug log rotates and retains the confi
 
 ## Themes and custom stylesheets
 
+### Which theme wins
+
+The saved `appearance_theme` is authoritative. `system` (and any value the app
+no longer recognises) follows the desktop colour preference and re-applies it
+when the desktop flips between light and dark. `light`, `dark`, `contrast`, and
+`sepia` stay fixed whatever the desktop does. A `file:<name>.css` choice is
+inserted after the application stylesheet and is based on the desktop scheme,
+so a custom theme can be light while the desktop is dark.
+
+### Writing a custom theme
+
+The template lists every variable the application reads. The ones worth
+starting with:
+
+| Variable | Used for |
+| --- | --- |
+| `--accent`, `--accent-hover`, `--accent-soft`, `--accent-line`, `--accent-fg` | Focus rings, switches, progress bars, selected navigation, and text on the accent |
+| `--bg`, `--surface`, `--group-bg`, `--sidebar-bg` | Window, card, grouped-row, and sidebar surfaces |
+| `--fg`, `--muted`, `--border` | Body text, secondary text, and dividers |
+| `--control-bg`, `--control-border`, `--hover-bg`, `--selected-bg` | Inputs, buttons, switch tracks, and their hover and selected states |
+| `--danger`, `--warning`, `--success`, `--pill-color` | Threat, caution, and healthy states plus status pills |
+| `--ok-bg`, `--ok-line`, `--warn-bg`, `--warn-line`, `--error-bg`, `--error-line`, `--notice-bg` | Tinted banner backgrounds and their edges |
+| `--radius-control`, `--radius-group`, `--shadow-pop` | Corner radii and dialog elevation |
+
+Keep an explicit theme's accent contrast above 3:1 against its background:
+the app derives hover, focus-ring, and button-text colours from the accent, and
+High Contrast and Sepia exist because the desktop accent cannot be trusted to
+clear that bar.
+
+### Themes folder and limits
+
+The folder is `themes/` inside the application configuration directory shown in
+**Preferences → Debug → System Information**. **Reload** re-reads the selected
+file without a restart; a missing file falls back to the desktop scheme instead
+of leaving the window unstyled. A theme is a single plain `.css` file: no
+subfolders, symlinks, FIFOs, or devices, at most 256 KiB, UTF-8 only.
+
+
 **Preferences → Behavior → Appearance** offers System, Light, Dark, High Contrast, and Sepia. System follows the desktop colour preference; the explicit choices do not. High Contrast and Sepia define their own accent so the desktop accent cannot lower their contrast.
 
 To use your own theme, choose **Custom stylesheet…** once. Linux Defender creates `themes/custom.css` with a commented template, selects it, and reloads it on the next start. Edit the CSS variables declared in `desktop/src/styles.css`; the file is inserted after the application stylesheet, so it can override colours without rebuilding the app. **Open Themes Folder** opens the directory and **Reload** re-reads the selected file.
