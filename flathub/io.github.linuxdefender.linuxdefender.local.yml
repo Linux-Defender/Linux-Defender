@@ -23,6 +23,9 @@ finish-args:
   - --share=network
   - --talk-name=org.freedesktop.Notifications
   - --talk-name=org.freedesktop.secrets
+  # The optional shutdown after a finished scan asks logind on the system bus,
+  # which the sandbox cannot reach without this (#216).
+  - --system-talk-name=org.freedesktop.login1
   - --talk-name=org.kde.StatusNotifierWatcher
   - --talk-name=org.x.StatusNotifierWatcher
   - --talk-name=org.freedesktop.StatusNotifierWatcher

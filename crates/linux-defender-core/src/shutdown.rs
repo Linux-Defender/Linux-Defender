@@ -98,6 +98,31 @@ fn run_power_off(
     ctx: &crate::Context,
     command: Vec<&'static str>,
 ) -> crate::AppResult<Vec<&'static str>> {
+    // logind first: it is the session's own authority and the only route that
+    // reaches the host from inside the Flatpak sandbox.
+    match logind_power_off() {
+        Ok(()) => {
+            let _ = crate::logs::write_debug(
+                ctx,
+                "INFO",
+                "shutdown",
+                "logind accepted the power-off request",
+            );
+            return Ok(vec!["org.freedesktop.login1", "PowerOff"]);
+        }
+        Err(refusal) => {
+            let _ = crate::logs::write_debug(
+                ctx,
+                "WARNING",
+                "shutdown",
+                &format!("logind refused the power-off request: {refusal:?}"),
+            );
+            // A host without a system bus still has the plain command.
+            if !matches!(refusal, Refusal::Unavailable(_)) {
+                return Err(format!("logind refused the power-off request: {refusal:?}"));
+            }
+        }
+    }
     let (program, args) = (command[0], &command[1..]);
     let args: Vec<String> = args.iter().map(|arg| (*arg).to_owned()).collect();
     let status = crate::common::host_command(program, &args)
@@ -125,19 +150,18 @@ fn run_power_off(
         "INFO",
         "shutdown",
         &format!(
-            "shutdown requested; this build has no host-power-off feature, so {} was not run",
+            "shutdown requested; this build has no host-power-off feature, so {} / logind were not used",
             command.join(" ")
         ),
     );
     Ok(command)
 }
 
-/// The command that powers the machine off, resolved from a fixed allowlist.
+/// The command that powers the machine off when no system bus is reachable.
 ///
-/// `systemctl` is preferred on a systemd host because it performs an orderly
-/// shutdown (services, unmounting, logs). `loginctl` and then `poweroff` cover
-/// non-systemd systems. The program is returned as a flat argument vector and is
-/// always spawned directly, never through a shell.
+/// `systemctl` performs an orderly shutdown on a systemd host; `loginctl` and then
+/// `poweroff` cover systems without it. The program is always spawned directly
+/// from this allowlist and never through a shell.
 pub fn power_off_command(systemd: bool, logind: bool) -> Vec<&'static str> {
     if systemd {
         vec!["systemctl", "poweroff"]
@@ -154,6 +178,85 @@ pub fn host_power_off_command() -> Vec<&'static str> {
     // `loginctl` is only useful when nobody else owns the shutdown.
     let logind = !systemd && std::path::Path::new("/run/systemd/seats").is_dir();
     power_off_command(systemd, logind)
+}
+
+/// What logind told us about powering off, in terms the UI can translate.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Refusal {
+    /// logind wants a password, which nobody can give an unattended scan.
+    AuthenticationRequired,
+    /// logind says power-off is not possible or not permitted here.
+    NotAllowed,
+    /// logind could not be reached or answered with an error.
+    Unavailable(String),
+}
+
+/// logind may power off without asking anybody.
+pub const POWER_OFF_ALLOWED: &str = "yes";
+/// logind would ask for authentication before powering off.
+pub const POWER_OFF_AUTHENTICATION: &str = "challenge";
+
+/// Maps logind's `CanPowerOff` answer onto a refusal.
+///
+/// Asking up front matters: a machine that would want a password must say so
+/// before an overnight scan, not after it.
+pub fn check_power_off_answer(answer: &str) -> Result<(), Refusal> {
+    match answer {
+        POWER_OFF_ALLOWED => Ok(()),
+        POWER_OFF_AUTHENTICATION => Err(Refusal::AuthenticationRequired),
+        _ => Err(Refusal::NotAllowed),
+    }
+}
+
+fn refusal_from(error: &zbus5::Error) -> Refusal {
+    if let zbus5::Error::MethodError(name, _, _) = error {
+        // Both mean "this needs a password": access denied outright, or the
+        // interactive authorization prompt logind raises for a challenge.
+        if matches!(
+            name.as_str(),
+            "org.freedesktop.DBus.Error.AccessDenied"
+                | "org.freedesktop.DBus.Error.InteractiveAuthorizationRequired"
+        ) {
+            return Refusal::AuthenticationRequired;
+        }
+    }
+    Refusal::Unavailable(crate::common::sanitize_line(&error.to_string()))
+}
+
+/// A connection to logind on the system bus.
+///
+/// The system bus is the only way to power off from inside the Flatpak sandbox,
+/// where spawning `systemctl` cannot reach the host.
+fn login1() -> Result<zbus5::blocking::Proxy<'static>, Refusal> {
+    let connection = zbus5::blocking::Connection::system()
+        .map_err(|error| Refusal::Unavailable(crate::common::sanitize_line(&error.to_string())))?;
+    zbus5::blocking::Proxy::new(
+        &connection,
+        "org.freedesktop.login1",
+        "/org/freedesktop/login1",
+        "org.freedesktop.login1.Manager",
+    )
+    .map_err(|error| refusal_from(&error))
+}
+
+/// Asks logind whether this session may power off without a password prompt.
+pub fn can_power_off() -> Result<(), Refusal> {
+    let proxy = login1()?;
+    let answer: String = proxy
+        .call("CanPowerOff", &())
+        .map_err(|error| refusal_from(&error))?;
+    check_power_off_answer(&answer)
+}
+
+/// Asks logind to power off.
+///
+/// `interactive` is always false: an unattended run must never sit waiting on a
+/// password prompt, so a challenge is reported as a refusal instead.
+pub fn logind_power_off() -> Result<(), Refusal> {
+    let proxy = login1()?;
+    proxy
+        .call("PowerOff", &(false,))
+        .map_err(|error| refusal_from(&error))
 }
 
 #[cfg(test)]
@@ -242,6 +345,22 @@ mod tests {
         // A user who walked away from an overnight scan should still be able to
         // stop an unexpected shutdown, so the window is never a token second.
         assert!(COUNTDOWN.as_secs() >= 30);
+    }
+
+    #[test]
+    fn loginds_answer_decides_without_guessing() {
+        assert_eq!(check_power_off_answer("yes"), Ok(()));
+        // Anything other than a plain "yes" keeps the machine on.
+        assert_eq!(
+            check_power_off_answer("challenge"),
+            Err(Refusal::AuthenticationRequired)
+        );
+        for answer in ["no", "na", "", "YES", "yes "] {
+            assert!(
+                check_power_off_answer(answer).is_err(),
+                "logind answer {answer:?} must not be read as permission"
+            );
+        }
     }
 
     #[test]
