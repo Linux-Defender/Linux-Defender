@@ -53,7 +53,10 @@ fail.
    Lighthouse run for site changes. For visual bugs, use the browser harness
    (`desktop/visual-harness.html`) AND focus the real Tauri window and run
    `bash scripts/capture-app-window.sh`, then read the PNG — WebKitGTK is not
-   Chromium. `scripts/check-signatures.py` verifies the host database is current
+   Chromium. Where the assistant cannot take images (or taking one crashes it),
+   run `python3 scripts/describe-capture.py <png> --grid` and read the text
+   description instead; it reports the size, colour shares and whether the
+   window actually painted. `scripts/check-signatures.py` verifies the host database is current
    and detects EICAR; `scripts/check-signature-feeds.py` verifies the
    product-default URLhaus export (Auth-Key redacted). The host engine and
    signature database are NEVER bundled by any package format.

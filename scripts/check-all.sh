@@ -41,6 +41,7 @@ python3 scripts/check-app-controls.py || fail "an app page, shortcut, or operati
 python3 scripts/check-app-control-feedback.py || fail "a button is inert, silently does nothing, or is dark without a reason"
 python3 scripts/tests/test_app_controls.py >/dev/null || fail "app control guard tests"
 python3 scripts/tests/test_skill_twins.py >/dev/null || fail "imported skill twin tests"
+python3 scripts/tests/test_describe_capture.py >/dev/null || fail "capture describer tests"
 
 step "Single-branch push guard"
 python3 scripts/tests/test_check_push_ref.py >/dev/null || fail "single-branch push guard tests"

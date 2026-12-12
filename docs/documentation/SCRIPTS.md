@@ -36,6 +36,7 @@ application runtime dependencies.
 - `scripts/tests/test_uninstall_documented.py` — the guide's removal commands, the script's flags, and the user-data promise both make.
 - `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
 - `scripts/tests/test_app_controls.py` — negative tests for the app control guard, covering each of those five failure modes plus generic `request<T>()` parsing.
+- `scripts/tests/test_describe_capture.py` — the capture describer reports a rendered, flat, or unreadable capture correctly, and its terminal rendering stays inside the requested width.
 - `scripts/tests/test_merge_catalogs.py` — proves the catalog merge helper fills only new empty messages, never overwrites a translation, plural form, wrapped msgstr, or obsolete `#~` history, and is idempotent.
 - `scripts/tests/test_dependabot_config.py` — negative tests proving the Dependabot group guard rejects `update-types` on `github-actions` and a missing schedule while accepting supported groups.
 - `scripts/tests/test_website_a11y.py` — negative tests proving the accessibility/Lighthouse wiring guard fails closed on missing files, budget drift, and unreasoned exemptions.
@@ -141,6 +142,7 @@ application runtime dependencies.
 - `scripts/backup-workspace.sh` — creates a reproducible archive of tracked files at HEAD plus any uncommitted diff, without committing or tagging.
 - `scripts/capture-all.sh` — one entry point combining the native window, all browser/site captures, optional pre-capture gates (`--verify`) and an agent-desktop accessibility snapshot (`--agent`) (site preview: `bun run --cwd website preview`, default `http://127.0.0.1:4321/Linux-Defender/`).
 - `scripts/capture-app-window.sh` — real Tauri/WebKitGTK screenshot.
+- `scripts/describe-capture.py` — describe a captured PNG as text (size, colour shares, blank-window verdict, optional terminal rendering), so a layout can be checked without putting an image in a model's context.
 - `scripts/capture-browser.mjs` — Playwright capture of every harness view and the site in both color schemes.
 - `scripts/check-site-security-headers.py` - asserts the portable `website/public/_headers` block keeps its security headers and that `frame-src` matches the giscus switch, so the comment widget cannot be silently blocked on hosts that honour the file.
 - `scripts/check-blog-widgets.py` — asserts every built blog post carries one share control and exactly one giscus widget, and that no docs page renders either (the override and the widget are both easy to lose silently).
