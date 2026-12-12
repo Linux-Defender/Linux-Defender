@@ -52,6 +52,7 @@ Direct desktop frontend dependencies - declared in desktop/package.json
   react ^19.0.0 (dependencies)
   react-dom ^19.0.0 (dependencies)
   @babel/parser 8.1.5 (devDependencies)
+  @happy-dom/global-registrator ^21.0.4 (devDependencies)
   @tauri-apps/cli ^2.12.6 (devDependencies)
   @types/react ^19.3.3 (devDependencies)
   @types/react-dom ^19.0.0 (devDependencies)

@@ -46,6 +46,27 @@ export function overallOf(all: readonly AuditCheck[]): AuditStatus {
   return "unknown";
 }
 
+/**
+ * The banner that tells the user whether the machine is protected.
+ *
+ * Only essential checks count (upstream #539): a machine without ClamAV, or
+ * with a database too old to trust, must never read "Protected" just because
+ * the optional hardening advice happens to be acknowledged.
+ */
+export function bannerStatus(sections: readonly AuditSection[]): AuditStatus {
+  return overallOf(essentialChecks(sections));
+}
+
+/**
+ * The banner for a run that may have stopped before it finished.
+ *
+ * An interrupted run never proves the machine is protected, so it is reported
+ * as still checking rather than keeping an earlier "Protected" (upstream #528).
+ */
+export function bannerStatusOfRun(sections: readonly AuditSection[], complete: boolean): AuditStatus {
+  return complete ? bannerStatus(sections) : "checking";
+}
+
 export function essentialChecks(sections: readonly AuditSection[]): AuditCheck[] {
   return sections.flatMap((section) =>
     section.checks.filter((check) => check.essential === true && !check.acknowledged),

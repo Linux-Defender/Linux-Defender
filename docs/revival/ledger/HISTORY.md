@@ -588,3 +588,14 @@ This section exists so no request from the whole revival conversation is lost. I
 
 
 Open (partly narrowed on 2026-12-10, see row 296): human translation decisions on the generated candidate list; the interactive polkit prompt on a packaged install, which the project's rules leave to the user even though the helper, policy, action id, and `auth_admin` gate are now all asserted; real VirusTotal/urlscan requests; the desktop environment's own StatusNotifierItem rendering, since the tray menu's actions and every verdict are now covered by tests; and the Flathub listing, which needs an account only the maintainer holds. Deeper tray/menu/minimize behaviour was previously listed as unproven; the menu itself is no longer untested, and the close dialog remains X11-verified through `scripts/test-close-dialog.sh`. Upstream ClamUI #361 remains an unconfirmed blank-window root cause on Intel/X11 Flatpak; Linux Defender's NVIDIA workaround and React error boundary are not claimed to fix it.
+
+## 2026-12-12 open-PR pass
+
+Read every open upstream pull request and adopted what still applied rather than waiting for a merge:
+
+- **#539:** the ClamAV installation check is essential in both states, so a machine that cannot scan no longer reads "Protected". The banner is now a tested function.
+- **#547:** Results announces `quarantine-changed`, and Quarantine reloads on it, so a move from Results is visible without a manual refresh.
+- **#528:** one `errorMessage()` replaces three private copies, and an audit that stops early reports "checking" instead of a stale verdict.
+- **#525:** the core shutdown policy powers off through logind on the system bus, with the manifests carrying `--system-talk-name=org.freedesktop.login1`, because spawning `systemctl` cannot leave the Flatpak sandbox. `CanPowerOff` is mapped and was verified against this host's real logind. The countdown UI is still open.
+
+Each adopted change has a regression test: `bannerStatus`/`bannerStatusOfRun`, `quarantineEvents`, and `errorMessage`.

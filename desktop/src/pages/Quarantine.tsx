@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { notify, onEvent, request } from "../api";
+import { errorMessage } from "../errorMessage";
+import { isQuarantineChange } from "../quarantineEvents";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -112,10 +114,6 @@ function rescanLabel(status: string): string {
   }
 }
 
-function readableError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
-}
-
 function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 ** 2) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -175,7 +173,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       lastRefresh.current = Date.now();
     } catch (error) {
       if (generation !== responseGeneration.current) return;
-      const message = readableError(error);
+      const message = errorMessage(error);
       const failure = _("Failed to load quarantine: {error}", { error: message });
       setBanner({ message: failure, type: "error" });
       notify(failure, "error");
@@ -212,7 +210,7 @@ export default function Quarantine({ active }: { active: boolean }) {
         setCursorHistory(parsed.cursor === null ? [] : [...historyBeforePage, parsed.cursor]);
       } catch (error) {
         if (generation !== responseGeneration.current) return;
-        const message = readableError(error);
+        const message = errorMessage(error);
         const failure = _("Failed to load quarantine: {error}", { error: message });
         setBanner({ message: failure, type: "error" });
         notify(failure, "error");
@@ -238,11 +236,18 @@ export default function Quarantine({ active }: { active: boolean }) {
     let listening = true;
     let dispose: (() => void) | undefined;
     void onEvent((event) => {
-      if (event.event === "scan-complete") void refreshEntries(false, false);
+      // A scan may have quarantined files, and Results may have moved some
+      // while this page stayed mounted (upstream #547).
+      const changedByMove = isQuarantineChange(event);
+      if (event.event !== "scan-complete" && !changedByMove) return;
+      // A move changes the entries themselves, including the page count, so
+      // reload the first page instead of refreshing statistics for the old
+      // list. A finished scan only updates statistics.
+      void refreshEntries(false, !changedByMove);
     }).then((unlisten) => {
       if (listening) dispose = unlisten;
       else unlisten();
-    }).catch((listenError: unknown) => notify(_("Quarantine updates are unavailable: {error}", { error: readableError(listenError) }), "warning"));
+    }).catch((listenError: unknown) => notify(_("Quarantine updates are unavailable: {error}", { error: errorMessage(listenError) }), "warning"));
     return () => {
       listening = false;
       dispose?.();
@@ -280,7 +285,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       });
       if (removed > 0) await refreshEntries();
     } catch (error) {
-      const message = readableError(error);
+      const message = errorMessage(error);
       setBanner({ message: _("Failed to clear old items: {error}", { error: message }), type: "error" });
       notify(_("Failed to clear old quarantine items: {error}", { error: message }), "error");
     }
@@ -306,7 +311,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       if (report.errors > 0) parts.push(ngettext("{count} item could not be rescanned.", "{count} items could not be rescanned.", report.errors, { count: report.errors }));
       setBanner({ message: parts.join(" "), type: report.errors > 0 || report.detected > 0 ? "error" : report.clean > 0 ? "warning" : "success" });
     } catch (error) {
-      const message = readableError(error);
+      const message = errorMessage(error);
       setBanner({ message: _("Failed to rescan quarantined files: {error}", { error: message }), type: "error" });
       notify(_("Failed to rescan quarantined files: {error}", { error: message }), "error");
     } finally {
@@ -346,7 +351,7 @@ export default function Quarantine({ active }: { active: boolean }) {
       }
       setBanner({ message: result.errorMessage ?? (action === "restore" ? _("Failed to restore quarantined file ({status}).", { status: result.status }) : _("Failed to delete quarantined file ({status}).", { status: result.status })), type: "error" });
     } catch (error) {
-      const message = readableError(error);
+      const message = errorMessage(error);
       const failure = action === "restore"
         ? _("Failed to restore quarantined file: {error}", { error: message })
         : _("Failed to delete quarantined file: {error}", { error: message });

@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import {
   acknowledgedChecks,
+  bannerStatus,
+  bannerStatusOfRun,
   countOutstanding,
   essentialChecks,
   isFullyAcknowledged,
@@ -47,5 +49,53 @@ describe("audit view grouping", () => {
   });
   test("outstanding counts exclude acknowledged and checking", () => {
     expect(countOutstanding(sections)).toEqual({ pass: 1, warning: 1, fail: 0, unknown: 0 });
+  });
+});
+
+describe("audit banner", () => {
+  const check = (essential: boolean, status: AuditCheck["status"], acknowledged = false): AuditCheck => ({
+    name: essential ? "essential" : "optional",
+    status,
+    detail: "",
+    acknowledged,
+    essential,
+  });
+  const section = (...checks: AuditCheck[]): AuditSection => ({
+    category: "essentials",
+    title: "Essentials",
+    overall_status: "fail",
+    checks,
+  });
+
+  test("a missing ClamAV never reads as protected (#539)", () => {
+    // The installation row is essential in both states, so a machine that
+    // cannot scan at all fails the banner however the optional advice looks.
+    const sections = [section(check(true, "fail"), check(false, "warning", true))];
+    expect(bannerStatus(sections)).toBe("fail");
+  });
+
+  test("optional advice never drives the banner", () => {
+    const sections = [section(check(true, "pass"), check(false, "fail"))];
+    expect(bannerStatus(sections)).toBe("pass");
+  });
+
+  test("an acknowledged essential check stops counting", () => {
+    const sections = [section(check(true, "fail", true), check(true, "pass"))];
+    expect(bannerStatus(sections)).toBe("pass");
+  });
+
+  test("a machine with no essential checks is unknown, not protected", () => {
+    expect(bannerStatus([section(check(false, "pass"))])).toBe("unknown");
+    expect(bannerStatus([])).toBe("unknown");
+  });
+});
+
+describe("an audit that stopped early", () => {
+  test("never keeps an earlier Protected banner (#528)", () => {
+    const sections: AuditSection[] = [{ category: "essentials", title: "Essentials", overall_status: "pass", checks: [{ name: "c", status: "pass", detail: "", acknowledged: false, essential: true }] }];
+    expect(bannerStatus(sections)).toBe("pass");
+    // The run was interrupted: its checks cannot vouch for the machine.
+    expect(bannerStatusOfRun(sections, false)).toBe("checking");
+    expect(bannerStatusOfRun(sections, true)).toBe("pass");
   });
 });

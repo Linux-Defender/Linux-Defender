@@ -4,6 +4,7 @@ import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext, scanStatusLabel } from "../i18n";
 import { copyText, navigate, onEvent, openExternal, request, saveText } from "../api";
+import { announceQuarantineChange } from "../quarantineEvents";
 import { formatScanOutput } from "../scanOutput";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
@@ -195,6 +196,9 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
     setConfirmation(null);
     setBusy(false);
     if (failures.length) setError(failures.join("\n"));
+    // Tell the Quarantine page, which may already be mounted and would
+    // otherwise keep showing the list from before the move (upstream #547).
+    if (completed.length > 0) announceQuarantineChange(completed.length);
   };
 
   const stored = result as unknown as Record<string, unknown>;

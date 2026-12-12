@@ -725,3 +725,19 @@ Reviewed the default branch at `66176e7eb6a27e395c6d0434a4c3dc9301699ece` and th
 | Unrelated script differences | **Not ported:** upstream's GTK 4.0 fallback, different build-directory choice, and embedded-only signature. This build keeps `SOURCE_DATE_EPOCH`, strict WebKitGTK 4.1, cleanup, and the detached `.sig` contract. |
 
 The host ClamAV boundary, format count, and `v0.7.6` published asset set are unchanged; the aarch64 AppImage is a next-release asset.
+
+## Open PRs reviewed (#539, #547, #528, 2026-12-12 review)
+
+Reviewed the default branch at `1b7bffcde9d18c7db27df60b7960bf5192112509` together with the open pull requests below, so nothing they found is waiting on a merge. The host ClamAV boundary and the format count are unchanged.
+
+| Upstream change | Disposition |
+| --- | --- |
+| [#539](https://github.com/linx-systems/clamui/pull/539) a missing ClamAV must be an essential check | **Adopted:** `clamav_installation` is essential in both states, so a machine that cannot scan fails the essentials instead of landing under optional hardening. Ours had the same bug because everything essential is set after the check is built. The banner now goes through a tested `bannerStatus`/`bannerStatusOfRun` in `desktop/src/auditView.ts` instead of an inline expression, with five regression tests. |
+| [#547](https://github.com/linx-systems/clamui/pull/547) Quarantine stale after moves from Results | **Adopted, with a native route:** Results announces `quarantine-changed` on the same channel `onEvent` already listens to (`desktop/src/quarantineEvents.ts`), and Quarantine reloads its first page on it. Unlike upstream this needs no `listen` call, and it keeps our extra refresh on page activation. The German label overflow in that PR is a wrapping fix, not a new string. |
+| [#528](https://github.com/linx-systems/clamui/pull/528) clean error messages | **Adopted:** one `errorMessage()` (`desktop/src/errorMessage.ts`) replaces three private copies and the raw `String(error)` sites in Preferences, with a test that pins "no `Error:` prefix" and that an unserializable value never renders as `[object Object]`. Our backend already rejects with plain strings, so the prefix never came from that route here. |
+| [#528](https://github.com/linx-systems/clamui/pull/528) a scan finishing before its cancel returns | **Already covered:** `activeIdRef` is cleared in `finish()` and `cancel()` returns before requesting when no scan is active, so the late notice cannot stick. |
+| [#528](https://github.com/linx-systems/clamui/pull/528) no verdict from an unfinished audit | **Adopted:** a run that stops before producing its report reports "checking" instead of keeping an earlier "Protected" (`auditComplete` in `desktop/src/pages/Audit.tsx`). |
+| [#528](https://github.com/linx-systems/clamui/pull/528) `configAuthorize` reuses the dirty check | **Already covered:** `configAuthorize.ts` imports `isConfigDraftDirty` from `configDraft.ts`. |
+| [#528](https://github.com/linx-systems/clamui/pull/528) Playwright UI flow checks | **Already covered:** `desktop/a11y/flows.mjs` is our version of those flows and runs in the accessibility job. |
+| [#525](https://github.com/linx-systems/clamui/pull/525) shut down after a scan | **Core adopted:** see the #216 row. The dialog, the per-run checkbox, and the dry-run switch stay open in `docs/revival/ledger/REQUESTS.md`. |
+| [#560](https://github.com/linx-systems/clamui/pull/560) themes and custom CSS | **Deferred:** a theme picker plus user `.css` needs its own contrast review of every palette and a CSP story for user-supplied CSS. Our palette parity check already keeps the app and site tokens in step, so this is a deliberate separate change, not a merge conflict. |

@@ -24,7 +24,7 @@ ALLOWED_NAMES = {
     "CODE_OF_CONDUCT.md", "SECURITY.md", "index.md", "index.mdx", "404.md",
     "SKILL.md", "main.rs", "lib.rs", "main.tsx", "index.ts", "index.tsx",
     "App.tsx", "vite-env.d.ts", "middleware.ts", ".gitignore", ".tldrignore",
-    "content.config.ts", "astro.config.mjs",
+    "content.config.ts", "astro.config.mjs", "bunfig.toml",
 }
 
 # Directories whose contents are discovered by tooling rather than by an

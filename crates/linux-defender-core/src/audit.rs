@@ -449,6 +449,10 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             AuditStatus::Fail,
             tr(ctx, tr!("ClamAV is not installed")),
         );
+        // Essential in both states (upstream #539): judging only by the other
+        // essential checks let the summary read "Protected" on a machine that
+        // cannot scan at all.
+        missing.essential = true;
         missing.recommendation = Some(tr(ctx, tr!("Install ClamAV to enable virus scanning")));
         missing.install_command = install_command("clamav");
         missing.info_url = Some(URL_CLAMAV.to_owned());
@@ -473,6 +477,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             &[("{version}", version_text)],
         ),
     );
+    installed.essential = true;
     installed.info_url = Some(URL_CLAMAV.to_owned());
     section.push(installed);
 

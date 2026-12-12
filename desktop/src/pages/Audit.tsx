@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState, type JSX } from "react";
 
 import { copyText, notify, onEvent, openExternal, request } from "../api";
+import { errorMessage } from "../errorMessage";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import {
   acknowledgedChecks,
+  bannerStatusOfRun,
   countOutstanding,
   essentialChecks,
   isFullyAcknowledged,
@@ -39,10 +41,6 @@ function categoryTitle(category: (typeof CATEGORY_ORDER)[number]): string {
     case "ssh_hardening": return _("SSH Security");
     case "portmaster": return _("Portmaster");
   }
-}
-
-function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
 }
 
 
@@ -180,6 +178,9 @@ export default function Audit(): JSX.Element {
   const [hideMissingOptional, setHideMissingOptional] = useState(false);
   const [acknowledgingIds, setAcknowledgingIds] = useState<Set<string>>(new Set());
   const runSequence = useRef(0);
+  // Whether the current run produced a complete report. A run that stopped
+  // early has no verdict to show, so the banner must not keep the last one.
+  const [auditComplete, setAuditComplete] = useState(true);
 
   const applySection = (section: AuditSection): void => {
     setSections((current) => replaceSection(current, section));
@@ -202,6 +203,7 @@ export default function Audit(): JSX.Element {
     const sequence = ++runSequence.current;
     setRunning(true);
     setError(null);
+    setAuditComplete(false);
     setSections([]);
     try {
       const report = await request<AuditReport>("audit.run");
@@ -222,12 +224,13 @@ export default function Audit(): JSX.Element {
           { files: (limited.scanned_files ?? 0).toLocaleString(), threats: (limited.infected_count ?? 0).toLocaleString() },
         ), "info");
       }
+      setAuditComplete(true);
       const summary = countSummary(report.sections);
       if (summary.fail > 0) notify(ngettext("{count} security issue needs attention", "{count} security issues need attention", summary.fail, { count: summary.fail }), "warning");
       else if (summary.warning > 0) notify(ngettext("{count} audit check needs review", "{count} audit checks need review", summary.warning, { count: summary.warning }), "warning");
       else notify(_("Security audit completed"), "success");
     } catch (requestError) {
-      if (runSequence.current === sequence) setError(errorText(requestError));
+      if (runSequence.current === sequence) setError(errorMessage(requestError));
     } finally {
       if (runSequence.current === sequence) setRunning(false);
     }
@@ -263,7 +266,7 @@ export default function Audit(): JSX.Element {
       }
     }).catch((eventError) => {
       if (active) {
-        setError(_("Could not receive progressive audit results: {error}", { error: errorText(eventError) }));
+        setError(_("Could not receive progressive audit results: {error}", { error: errorMessage(eventError) }));
         void restoreLastReport().then(() => { if (active) void runAudit(); });
       }
     });
@@ -297,7 +300,7 @@ export default function Audit(): JSX.Element {
       try {
         const response = await request<{ cancelled: boolean; section?: unknown }>("audit.ufw_status");
         if (!response.cancelled && response.section) applySection(response.section as never);
-      } catch (ufwError) { setError(errorText(ufwError)); }
+      } catch (ufwError) { setError(errorMessage(ufwError)); }
       return;
     }
     if (command !== "gufw" && command !== "firewall-config" && command !== "opensnitch-ui") {
@@ -308,7 +311,7 @@ export default function Audit(): JSX.Element {
       const response = await request<{ launched: boolean; error?: string }>("audit.launch", { command });
       if (!response.launched) throw new Error(response.error || _("The selected application did not start"));
     } catch (launchError) {
-      setError(errorText(launchError));
+      setError(errorMessage(launchError));
     }
   };
 
@@ -327,7 +330,7 @@ export default function Audit(): JSX.Element {
         setError(response.message || _("Portmaster authorization was not granted."));
       }
     } catch (authorizationError) {
-      setError(errorText(authorizationError));
+      setError(errorMessage(authorizationError));
     } finally {
       setAuthorizationRunning(false);
     }
@@ -353,7 +356,7 @@ export default function Audit(): JSX.Element {
       });
       setCheckAcknowledged(id, response.acknowledged);
     } catch (reason) {
-      setError(errorText(reason));
+      setError(errorMessage(reason));
     } finally {
       setAcknowledgingIds((current) => {
         const next = new Set(current);
@@ -372,7 +375,7 @@ export default function Audit(): JSX.Element {
       const response = await request<{ acknowledged: boolean }>("audit.revoke", { id });
       setCheckAcknowledged(id, response.acknowledged);
     } catch (reason) {
-      setError(errorText(reason));
+      setError(errorMessage(reason));
     } finally {
       setAcknowledgingIds((current) => {
         const next = new Set(current);
@@ -385,9 +388,9 @@ export default function Audit(): JSX.Element {
   const summary = countSummary(sections);
   const essentials = essentialChecks(sections);
   const acknowledged = acknowledgedChecks(sections);
-  // essentialChecks already excludes acknowledged checks, matching the
-  // on-screen promise that acknowledged findings stop counting.
-  const heroStatus = overallOf(essentials);
+  // Only essential checks decide the banner, and acknowledged findings stop
+  // counting, matching what the page promises (upstream #539).
+  const heroStatus = bannerStatusOfRun(sections, auditComplete);
   const tierSections = CATEGORY_ORDER.map((category) => sections.find((section) => section.category === category)).filter((section): section is AuditSection => section !== undefined);
   const deepSections = sections.filter(isDeepSection);
 
@@ -543,7 +546,7 @@ function CheckView({ check, onLaunch, onAuthorize, authorizationRunning, acknowl
     try {
       await openExternal(check.info_url!);
     } catch (openError) {
-      notify(_("Could not open documentation: {error}", { error: errorText(openError) }), "error");
+      notify(_("Could not open documentation: {error}", { error: errorMessage(openError) }), "error");
     } finally {
       setActionRunning(false);
     }
@@ -553,7 +556,7 @@ function CheckView({ check, onLaunch, onAuthorize, authorizationRunning, acknowl
       await copyText(check.install_command!);
       notify(_("Command copied to clipboard"), "success");
     } catch (copyError) {
-      notify(_("Could not copy command: {error}", { error: errorText(copyError) }), "error");
+      notify(_("Could not copy command: {error}", { error: errorMessage(copyError) }), "error");
     }
   };
 
