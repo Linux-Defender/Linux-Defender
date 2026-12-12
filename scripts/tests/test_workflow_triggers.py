@@ -124,6 +124,23 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("deploy job must stay gated", result.stderr)
 
+    def test_shell_syntax_error_in_a_run_step_is_rejected(self) -> None:
+        """A stray `fi` parses as YAML but aborts the step at runtime.
+
+        Upstream Freshness shipped one and only failed once it was dispatched,
+        after opening its review issue; the checker has to see it first.
+        """
+        root = self.fixture()
+        path = root / ".github/workflows/upstream-freshness.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = '            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null\n          fi\n'
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, marker + "\n          fi\n", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("shell syntax error", result.stderr)
+        self.assertIn("upstream-freshness.yml", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

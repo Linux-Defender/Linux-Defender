@@ -8,6 +8,8 @@ every workflow and require a name plus a recognizable trigger.
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -58,6 +60,28 @@ class UniqueKeyLoader(yaml.SafeLoader):
                 )
             mapping[key] = self.construct_object(value_node, deep=deep)
         return mapping
+
+
+EXPRESSION = re.compile(r"\$\{\{.*?\}\}")
+
+
+def parse_script(script: str) -> list[str]:
+    bash = shutil.which("bash")
+    if bash is None:
+        return []
+    # `${{ ... }}` is GitHub's expression syntax, not shell; inert text keeps
+    # the surrounding quoting valid without hiding a real syntax error.
+    source = EXPRESSION.sub("EXPRESSION", script)
+    result = subprocess.run(
+        [bash, "--noprofile", "--norc", "-n"],
+        input=source,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        return []
+    return [line.strip() for line in result.stderr.strip().splitlines() if line.strip()][:3]
 
 
 def main() -> int:
@@ -134,6 +158,16 @@ def main() -> int:
                 continue
             if "runs-on" in job and "timeout-minutes" not in job:
                 failures.append(f"{path.name}: job '{job_name}' has no timeout-minutes")
+            for step in job.get("steps") or []:
+                if not isinstance(step, dict) or not isinstance(step.get("run"), str):
+                    continue
+                errors = parse_script(step["run"])
+                if errors:
+                    label = step.get("name") or step["run"].strip().splitlines()[0][:60]
+                    failures.append(
+                        f"{path.name}: job '{job_name}' step '{label}' has a shell syntax error: "
+                        + "; ".join(errors)
+                    )
         for line in path.read_text(encoding="utf-8").splitlines():
             if not EXTERNAL_USE.search(line) or not PINNED.match(EXTERNAL_USE.search(line).group(1)):
                 continue

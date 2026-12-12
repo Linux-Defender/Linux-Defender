@@ -113,8 +113,6 @@ jobs:
             gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
           fi
 
-          fi
-
       - name: Fail on unresolved upstream drift
         if: steps.drift.outputs.drift_count != '0' || steps.drift.outputs.error_count != '0'
         run: |
