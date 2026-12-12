@@ -44,7 +44,28 @@ class ReleaseProfileTests(unittest.TestCase):
         self.assertTrue(any("strip=false" in f for f in guard.check(root)))
 
 
+# Git exports GIT_INDEX_FILE (the real index lock) and GIT_DIR to pre-commit
+# hooks. A fixture repository that inherited them would commit into this
+# checkout instead of its own temporary directory, so every git call below
+# starts from an environment with no repository redirection.
+GIT_ENV = {
+    key: value
+    for key, value in os.environ.items()
+    if key not in {
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_PARAMETERS", "GIT_PREFIX",
+    }
+    and not key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+}
+
+
 class RepoStateGuardTests(unittest.TestCase):
+    def git(self, root: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            ["git", "-C", str(root), *args],
+            env=GIT_ENV, capture_output=True, text=True, check=check,
+        )
+
     def run_guard(self, root: Path, env: dict[str, str] | None = None) -> subprocess.CompletedProcess[str]:
         (root / "scripts").mkdir(parents=True, exist_ok=True)
         (root / "scripts/check-repo-state.py").write_text(
@@ -56,22 +77,18 @@ class RepoStateGuardTests(unittest.TestCase):
         )
 
     def make_repo(self, root: Path) -> None:
-        subprocess.run(["git", "init", "-b", "main", "-q", str(root)], check=True)
+        self.git(root, "init", "-b", "main", "-q")
         (root / "README.md").write_text("test\n")
-        subprocess.run(["git", "-C", str(root), "add", "."], check=True)
-        subprocess.run(
-            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
-             "commit", "-qm", "init"], check=True,
-        )
+        self.git(root, "add", ".")
+        self.git(root, "-c", "user.name=t", "-c", "user.email=t@e",
+                 "commit", "-qm", "init")
 
     def test_single_release_tag_at_head_is_allowed(self):
         with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
             root = Path(temp)
             self.make_repo(root)
-            subprocess.run(
-                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
-                 "tag", "-a", "v0.6.0", "-m", "release"], check=True,
-            )
+            self.git(root, "-c", "user.name=t", "-c", "user.email=t@e",
+                     "tag", "-a", "v0.6.0", "-m", "release")
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -79,16 +96,12 @@ class RepoStateGuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
             root = Path(temp)
             self.make_repo(root)
-            subprocess.run(
-                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
-                 "tag", "-a", "v0.6.0", "-m", "release"], check=True,
-            )
+            self.git(root, "-c", "user.name=t", "-c", "user.email=t@e",
+                     "tag", "-a", "v0.6.0", "-m", "release")
             (root / "README.md").write_text("follow-up fix\n")
-            subprocess.run(["git", "-C", str(root), "add", "README.md"], check=True)
-            subprocess.run(
-                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
-                 "commit", "-qm", "follow-up"], check=True,
-            )
+            self.git(root, "add", "README.md")
+            self.git(root, "-c", "user.name=t", "-c", "user.email=t@e",
+                     "commit", "-qm", "follow-up")
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 0, result.stderr)
 
@@ -96,7 +109,7 @@ class RepoStateGuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="ld-repo-state-") as temp:
             root = Path(temp)
             self.make_repo(root)
-            subprocess.run(["git", "-C", str(root), "tag", "v0.6.0"], check=True)
+            self.git(root, "tag", "v0.6.0")
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 1)
             self.assertIn("unexpected local tags", result.stderr)
@@ -106,10 +119,8 @@ class RepoStateGuardTests(unittest.TestCase):
             root = Path(temp)
             self.make_repo(root)
             for tag in ("v0.6.0", "v0.6.1"):
-                subprocess.run(
-                    ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
-                     "tag", "-a", tag, "-m", "release"], check=True,
-                )
+                self.git(root, "-c", "user.name=t", "-c", "user.email=t@e",
+                         "tag", "-a", tag, "-m", "release")
             result = self.run_guard(root)
             self.assertEqual(result.returncode, 1)
             self.assertIn("unexpected local tags", result.stderr)
@@ -118,10 +129,10 @@ class RepoStateGuardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="ld-pr-repo-state-") as temp:
             root = Path(temp)
             self.make_repo(root)
-            subprocess.run(["git", "-C", str(root), "checkout", "--detach", "HEAD"], check=True)
-            subprocess.run(["git", "-C", str(root), "branch", "-D", "main"], check=True)
+            self.git(root, "checkout", "--detach", "HEAD")
+            self.git(root, "branch", "-D", "main")
             result = self.run_guard(root, {
-                **os.environ,
+                **GIT_ENV,
                 "GITHUB_ACTIONS": "true",
                 "GITHUB_BASE_REF": "main",
                 "GITHUB_REF": "refs/pull/1/merge",
@@ -133,7 +144,7 @@ class RepoStateGuardTests(unittest.TestCase):
             root = Path(temp)
             self.make_repo(root)
             result = self.run_guard(root, {
-                **os.environ,
+                **GIT_ENV,
                 "GITHUB_ACTIONS": "true",
                 "GITHUB_BASE_REF": "release",
                 "GITHUB_REF": "refs/pull/1/merge",

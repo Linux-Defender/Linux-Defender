@@ -11,6 +11,11 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 cd "$PROJECT_ROOT"
 
+# Git exports GIT_INDEX_FILE (the commit's temporary index) to pre-commit hooks.
+# Checks and the temporary repositories their tests create must read the real
+# index instead, or a fixture can commit into this checkout.
+unset GIT_INDEX_FILE
+
 fail() { printf 'CHECK FAIL: %s\n' "$*" >&2; exit 1; }
 step() { printf '\n== %s ==\n' "$*"; }
 

@@ -6,6 +6,7 @@ compliance workflows regress.
 """
 from __future__ import annotations
 
+import os
 import subprocess
 import sys
 import tempfile
@@ -13,6 +14,21 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# Git exports GIT_INDEX_FILE (the real index lock) and GIT_DIR to pre-commit
+# hooks. A fixture repository that inherited them would commit into this
+# checkout instead of its own temporary directory, so every git call below
+# starts from an environment with no repository redirection.
+FIXTURE_ENV = {
+    key: value
+    for key, value in os.environ.items()
+    if key not in {
+        "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+        "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_CONFIG_PARAMETERS", "GIT_PREFIX",
+    }
+    and not key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_"))
+}
+
 CHECKER = ROOT / "scripts/check-reuse-compliance.py"
 MASK = "0000000000000000000000000000000000000000000000000000000000000000"
 # Assembled at runtime so this test file does not itself look like a license
@@ -69,6 +85,7 @@ def run(root: Path) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(CHECKER), "--root", str(root)],
         cwd=ROOT,
+        env=FIXTURE_ENV,
         capture_output=True,
         text=True,
         check=False,
@@ -91,14 +108,15 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / ".github/workflows/secret-scan.yml").write_text(scan_workflow_body(), encoding="utf-8")
         (root / ".github/reuse").mkdir(parents=True)
         (root / ".github/reuse/requirements.txt").write_text(REQUIREMENTS, encoding="utf-8")
-        subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+        subprocess.run(["git", "init", "-q"], cwd=root, env=FIXTURE_ENV, check=True)
         subprocess.run(
             ["git", "-c", "user.name=Fixture", "-c", "user.email=f@example.invalid",
              "commit", "-q", "-m", "fixture", "--allow-empty"],
             cwd=root,
+            env=FIXTURE_ENV,
             check=True,
         )
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, env=FIXTURE_ENV, check=True)
         return root
 
     def test_real_repository_passes(self) -> None:
@@ -123,7 +141,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
     def test_unused_license_text_fails_closed(self) -> None:
         root = self.fixture()
         (root / "LICENSES/BSD-3-Clause.txt").write_text("BSD\n", encoding="utf-8")
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, env=FIXTURE_ENV, check=True)
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("declared but never referenced", result.stderr)
@@ -136,7 +154,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / "REUSE.toml").write_text(
             text.replace('path = "**"', 'path = "src/**"'), encoding="utf-8"
         )
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, env=FIXTURE_ENV, check=True)
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("no REUSE annotation covers this file", result.stderr)
@@ -166,7 +184,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / "src/bad.rs").write_text(
             "// " + SPDX_TAG + ": MIT-2.0\nfn bad() {}\n", encoding="utf-8"
         )
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, env=FIXTURE_ENV, check=True)
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("SPDX header 'MIT-2.0' has no LICENSES/ text", result.stderr)
@@ -185,7 +203,7 @@ class ReuseComplianceGuardTests(unittest.TestCase):
         (root / "scripts/tests/test_reuse_compliance.py").write_text(
             "GITLEAKS_" + "SHA256 = 0\n", encoding="utf-8"
         )
-        subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+        subprocess.run(["git", "add", "-A"], cwd=root, env=FIXTURE_ENV, check=True)
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("embeds a workflow checksum literal", result.stderr)
