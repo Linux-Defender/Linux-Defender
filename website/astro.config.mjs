@@ -167,6 +167,9 @@ export default defineConfig({
         }),
       ],
       components: {
+        // Blog pages publish the comment thread's own term as <title>, so giscus
+        // binds to one discussion instead of creating a second beside the seed.
+        Head: "./src/components/Head.astro",
         SocialIcons: "./src/components/StarlightSocialIcons.astro",
         MarkdownContent: "./src/components/StarlightMarkdownContent.astro",
       },

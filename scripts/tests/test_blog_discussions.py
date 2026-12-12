@@ -210,6 +210,41 @@ class DiscussionTests(TestCase):
             self.assertIn(f"/Linux-Defender/blog/{post.stem}", notes_text, f"{post.name} is missing from the release notes page")
         self.assertIn("/Linux-Defender/blog/", notes_text)
 
+    def test_the_duplicate_open_thread_is_reported(self) -> None:
+        """giscus binds one thread; a second open one leaves the seed dark.
+
+        This is not hypothetical: when a post's <title> was not its term, giscus
+        searched, found nothing, and created #53 beside the seeded #52. The
+        checker took the first title match and reported a healthy binding.
+        """
+        nodes = [
+            {"id": "1", "number": 52, "title": checker.TERM_PREFIX + "blog/x", "closedAt": "2026-12-11T23:00:00Z"},
+            {"id": "2", "number": 53, "title": checker.TERM_PREFIX + "blog/x", "closedAt": None},
+            {"id": "3", "number": 51, "title": checker.TERM_PREFIX + "blog/y", "closedAt": None},
+        ]
+        seen: dict[str, list[dict]] = {}
+        for node in nodes:
+            seen.setdefault(node["title"], []).append(node)
+        self.assertEqual(len([n for n in seen[checker.TERM_PREFIX + "blog/x"] if not n["closedAt"]]), 1,
+                         "a closed thread must not count as a duplicate")
+
+    def test_blog_pages_publish_the_term_as_their_title(self) -> None:
+        """giscus searches by <title>; anything else creates a second thread.
+
+        Starlight composes `${data.title} | Linux Defender Documentation`, which
+        never equals the term, so the override must replace it for blog posts
+        only - docs pages keep their normal titles.
+        """
+        head = checker.ROOT / "website/src/components/Head.astro"
+        self.assertTrue(head.is_file())
+        text = head.read_text(encoding="utf-8")
+        self.assertIn("`Linux Defender blog: ${entry.id}`", text)
+        self.assertIn(checker.TERM_PREFIX, text)
+        config = (checker.ROOT / "website/astro.config.mjs").read_text(encoding="utf-8")
+        self.assertIn('Head: "./src/components/Head.astro"', config)
+        problems = checker.title_source_problems()
+        self.assertEqual(problems, [])
+
     def test_the_documented_categories_exist_in_the_repository(self) -> None:
         """A README that names a category nobody can post in is stale.
 

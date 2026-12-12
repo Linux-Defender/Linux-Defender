@@ -69,6 +69,28 @@ def posts() -> list[dict[str, str]]:
     return found
 
 
+# giscus "specific" mapping searches Discussions by the page's own <title>.
+# If that title is not exactly the term, giscus finds no thread and creates a
+# second one beside the seeded discussion (observed: #53 beside #52).
+TITLE_SOURCE = "website/src/components/Head.astro"
+
+
+def title_source_problems() -> list[str]:
+    problems: list[str] = []
+    path = ROOT / TITLE_SOURCE
+    if not path.is_file():
+        return [f"{TITLE_SOURCE} is missing: blog pages no longer publish the thread term as <title>"]
+    text = path.read_text(encoding="utf-8")
+    if "`Linux Defender blog: ${entry.id}`" not in text:
+        problems.append(f"{TITLE_SOURCE} no longer sets <title> to the term the comment box derives")
+    config = (ROOT / "website/astro.config.mjs").read_text(encoding="utf-8")
+    if 'Head: "./src/components/Head.astro"' not in config:
+        problems.append("astro.config.mjs does not register the Head override, so giscus would duplicate threads")
+    if TERM_PREFIX not in text:
+        problems.append(f"{TITLE_SOURCE} and the comment box disagree on the term prefix")
+    return problems
+
+
 def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
     problems: list[str] = []
     if not posts_list:
@@ -126,7 +148,7 @@ def token() -> str:
 DISCUSSIONS = """
 query{
   repository(owner:"Linux-Defender",name:"Linux-Defender"){
-    discussions(first:50){ nodes{ id number title body comments{totalCount} } }
+    discussions(first:50){ nodes{ id number title body closed closedAt comments{totalCount} } }
   }
 }"""
 
@@ -151,7 +173,23 @@ mutation($id:ID!,$body:String!){
 def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool) -> int:
     problems = 0
     nodes = graphql(DISCUSSIONS)["repository"]["discussions"]["nodes"]
-    threads = {node["title"]: node for node in nodes}
+    # Two open threads with one title is the failure this file exists to stop:
+    # giscus binds to whichever it indexes first and the seeded one goes dark,
+    # which happened when a post's <title> did not equal its term (#53 beside #52).
+    by_title: dict[str, list[dict]] = {}
+    for node in nodes:
+        by_title.setdefault(node["title"], []).append(node)
+    threads: dict[str, dict] = {}
+    duplicates: list[str] = []
+    for title, group in by_title.items():
+        # `closed` on this connection is not trustworthy for a thread closed
+        # moments ago (it still appears in the open list); `closedAt` is.
+        open_threads = [node for node in group if not node.get("closedAt")]
+        threads[title] = open_threads[0] if open_threads else group[0]
+        if len(open_threads) > 1:
+            numbers = ", ".join(f'#{node["number"]}' for node in sorted(open_threads, key=lambda n: n["number"]))
+            duplicates.append(f'DUPLICATE "{title}" is open {len(open_threads)} times ({numbers}); '
+                              f'close all but one so the widget and the seeded thread are the same discussion')
     for post in posts_list:
         data = threads.get(post["term"])
         if not data and apply:
@@ -172,14 +210,19 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
                   f'run with --apply to seed one', file=sys.stderr)
             problems += 1
             continue
-        # Prove the binding the way the browser does: giscus must find the same
-        # thread, or the page shows an empty box beside a real discussion.
+        # Prove the binding the way the browser does: giscus searches by the
+        # page's <title>, not by this term, and it must land on the seed we
+        # created rather than on a second thread someone's first comment made.
         found = giscus(post["term"])
         if not found:
             print(f'FAIL {post["slug"]}: the discussion exists but giscus cannot bind to '
                   f'"{post["term"]}" (titles must match exactly)', file=sys.stderr)
             problems += 1
             continue
+        if found.get("id") != data["id"]:
+            print(f'FAIL {post["slug"]}: the widget binds {found.get("url", "another thread")} '
+                  f'but the seed is discussion #{data["number"]}', file=sys.stderr)
+            problems += 1
         number = data["number"]
         expected = body.format(title=post["title"], blog_url=post["url"])
         if data["title"] != post["term"]:
@@ -196,6 +239,9 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
             version = post["title"].split(" released")[0].replace("Linux Defender ", "")
             graphql(COMMENT, id=data["id"], body=comment.format(version=version))
             print(f"seeded the first comment on #{number}")
+    for message in duplicates:
+        print(message, file=sys.stderr)
+        problems += 1
     return problems
 
 
@@ -209,6 +255,7 @@ def main() -> int:
     comment = template(COMMENT_MARKERS)
     posts_list = posts()
     problems = check(posts_list, body)
+    problems.extend(title_source_problems())
     if problems:
         print("Blog discussion problems:", file=sys.stderr)
         for problem in problems:

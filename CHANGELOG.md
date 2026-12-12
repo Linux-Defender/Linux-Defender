@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- The comment box no longer creates a second thread when the first reader comments. giscus binds by the page's `<title>`, which was `How ClamAV actually works on your desktop | Linux Defender Documentation`, never the term the widget computed - so giscus found nothing and made discussion #53 beside the seeded #52. Blog pages now publish the thread's own term as their title (`Head.astro`), every post was rebuilt and re-checked by the endpoint the browser calls, #52 is closed as superseded with a pointer to #53, and the reader's comment stays where they wrote it. `--sync` now fails on two open threads sharing a title, compares the binding by node id, and the four posts are rebuilt, bound, and verified.
 - The website version gate no longer reads a blog link as a version claim. Linking a dated post is the same record as the archive the gate already exempts, addressed instead of embedded, so `/blog/` lines are skipped while every actual current-version claim is still checked - proven by planting a stale claim and watching it fail.
 - The Pages deploy can no longer be aborted by a third-party apt repository. `packages.microsoft.com` answered 403 on the `ubuntu-latest` image, `apt-get` failed, and Playwright aborted before installing a single package; the Chromium install now retries, falls back to the browser alone, and proves the browser launches before the build depends on it, because Mermaid renders in a real browser. `scripts/check-workflows.py` fails if that hardening is removed.
 - The React best-practices skill keeps both compiled names again. Upstream renamed its generated guide to `REFERENCE.md` and deleted `AGENTS.md`; the upstream file is back as the canonical `AGENTS.md`, `REFERENCE.md` stays as a byte-identical twin, `SKILL.md` and the README point at both, and the gate plus `scripts/tests/test_skill_twins.py` fail if they drift.
@@ -19,6 +20,7 @@
 
 ### Added
 
+- The thread body now reads for an article as well as a release, so a thread under an article no longer talks about "the release", and the site says plainly why there is no Discord or chat room to mirror: an unread, unsearchable room is worse than a documented channel.
 - Removal is documented for every format, and the local uninstaller is named. `uninstall.sh` existed and worked - it keeps every byte of user data - but no published page mentioned it, so a reader who installed by hand had no documented way back. The guide now covers DEB, RPM, Flatpak, Snap, and the script, and `check-install-guidance.py` fails when that section disappears.
 
 - The release notes and the release posts link each other. The notes page lists every release post and the blog, and both release posts link back to the notes, so a reader arrives at the written record from whichever end they started. A test fails when a release post and the notes page stop naming each other.

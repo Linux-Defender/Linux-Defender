@@ -1,0 +1,22 @@
+---
+// Starlight Head override: one component, one rule. giscus "specific" mapping
+// searches Discussions by the page's own <title>, so a blog post must own a
+// title nobody else can produce. Starlight composes `${data.title} | Linux
+// Defender Documentation`, which never equals the term the comment box derives
+// from the route, so giscus found no thread and created a second one beside the
+// seeded duplicate (#52 beside #53). Publishing the same string here and in
+// StarlightMarkdownContent.astro is what keeps one thread per post.
+const { head, entry } = Astro.locals.starlightRoute;
+const isBlogPost = /^blog\/(?!(\d+\/?|tags\/.+|authors\/.+)$).+$/.test(entry.id);
+
+const output = head.map(({ tag: Tag, attrs, content }) => {
+  if (Tag === "title" && isBlogPost) {
+    return { tag: Tag, attrs, content: `Linux Defender blog: ${entry.id}` };
+  }
+  return { tag: Tag, attrs, content };
+});
+---
+
+{output.map(({ tag: Tag, attrs, content }) => (
+  <Tag {...attrs} set:html={content} />
+))}

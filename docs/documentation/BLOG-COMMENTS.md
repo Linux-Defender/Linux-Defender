@@ -17,6 +17,16 @@ stored on the site, and no third-party comment database is involved.
 - `mapping` is `specific` and `strict` is `1`, so giscus binds only to a thread
   whose title equals that term exactly. A near-miss title silently shows "no
   discussion", which is why the title convention is not negotiable.
+- **The post's `<title>` must therefore be that same term**, because `specific`
+  searches Discussions by the page title, not by the term the page computes.
+  `website/src/components/Head.astro` publishes it for blog pages and leaves
+  every other page's title alone. Without that override Starlight composes
+  `How ClamAV actually works on your desktop | Linux Defender Documentation`,
+  giscus finds nothing, and the first reader to comment creates a second thread
+  beside the seeded one. That is not hypothetical: it produced #53 beside #52 on
+  2026-12-11, and `--sync` now fails on two open threads sharing a title.
+- The current body is written for both a release post and an article, so a
+  thread for an article does not talk about "the release".
 
 ## Seeding a thread for a new post
 
@@ -86,7 +96,7 @@ the other "belong", which is exactly the kind of difference a reader notices.
 ```text
 This thread is the comment box for "{title}" ({blog_url}).
 
-Ask about the release, report what broke, or say what you want in the next one. If something went wrong, include your Linux Defender version, installation method, and distribution — the troubleshooting guide lists what helps. Bug reports and feature requests belong in [Issues](https://github.com/Linux-Defender/Linux-Defender/issues); security reports stay private per [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
+Ask about the post or the release it covers, report what broke, or say what you want in the next one. If something went wrong, include your Linux Defender version, installation method, and distribution — the troubleshooting guide lists what helps. Bug reports and feature requests belong in [Issues](https://github.com/Linux-Defender/Linux-Defender/issues); security reports stay private per [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 ```
 <!-- /blog-discussion-body -->
 

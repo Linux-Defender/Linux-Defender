@@ -41,3 +41,5 @@ Three places, three kinds of message, so a bug report is not buried under a ques
 - **[Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions)**: questions, ideas, polls, and "it works on my distro" reports, where an answer stays searchable for the next person. Every blog post also has a thread there, and the comment box under the post writes into it.
 - **[Issues](https://github.com/Linux-Defender/Linux-Defender/issues)**: a reproducible bug or a concrete feature request, with the version, installation method, and distribution that the [troubleshooting guide](/Linux-Defender/docs/troubleshooting/) asks for.
 - **[Security policy](/Linux-Defender/docs/contributing/security/)**: a vulnerability, reported privately and never in a public thread.
+
+There is no Discord or chat room: a maintainer cannot promise to read one, and an answer there would be unsearchable for the next person with the same problem. Upstream ClamUI's community Discord belongs to Linx Systems, not to this project, so nothing is mirrored from it.
