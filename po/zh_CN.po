@@ -2210,9 +2210,9 @@ msgid ""
 "polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
 "then try the update again."
 msgstr ""
-"No graphical polkit authentication agent is available. Install or start "
-"polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
-"then try the update again."
+"没有可用的图形化 polkit 认证代理。请安装或启动 "
+"polkit-gnome、polkit-kde-agent-1、mate-polkit、xfce-polkit 或 "
+"lxpolkit，然后重试更新。"
 
 #: crates/linux-defender-core/src/updater.rs:239
 msgid "Authorization failed. You are not authorized to update the database."
@@ -3114,49 +3114,49 @@ msgstr "查看配置"
 
 #: desktop/src/PowerOffDialog.tsx:27
 msgid "Shutting Down"
-msgstr "Shutting Down"
+msgstr "正在关机"
 
 #: desktop/src/PowerOffDialog.tsx:29
 msgid "The scan has finished. The computer shuts down in {count} second."
 msgid_plural ""
 "The scan has finished. The computer shuts down in {count} seconds."
-msgstr[0] "The scan has finished. The computer shuts down in {count} second."
+msgstr[0] "扫描已完成。计算机将在 {count} 秒后关闭。"
 
 #: desktop/src/PowerOffDialog.tsx:40
 msgid "Time until shutdown"
-msgstr "Time until shutdown"
+msgstr "距离关机的时间"
 
 #: desktop/src/PowerOffDialog.tsx:44
 msgid "Test mode: the computer will not actually shut down."
-msgstr "Test mode: the computer will not actually shut down."
+msgstr "测试模式：不会真正关闭计算机。"
 
 #: desktop/src/PowerOffDialog.tsx:47
 msgid "The scan result is saved before the computer shuts down."
-msgstr "The scan result is saved before the computer shuts down."
+msgstr "扫描结果会在计算机关闭前保存。"
 
 #: desktop/src/PowerOffDialog.tsx:50
 msgid "Cancel Shutdown"
-msgstr "Cancel Shutdown"
+msgstr "取消关机"
 
 #: desktop/src/PowerOffDialog.tsx:71
 msgid "The shutdown countdown could not be read, so the computer stays on."
-msgstr "The shutdown countdown could not be read, so the computer stays on."
+msgstr "无法读取关机倒计时，因此计算机保持开机状态。"
 
 #: desktop/src/PowerOffDialog.tsx:109
 msgid "Shutdown cancelled because a new scan started."
-msgstr "Shutdown cancelled because a new scan started."
+msgstr "已取消关机，因为开始了新的扫描。"
 
 #: desktop/src/PowerOffDialog.tsx:118
 msgid "Shutdown cancelled."
-msgstr "Shutdown cancelled."
+msgstr "已取消关机。"
 
 #: desktop/src/PowerOffDialog.tsx:129
 msgid "Test mode: the computer would shut down now."
-msgstr "Test mode: the computer would shut down now."
+msgstr "测试模式：此时会关闭计算机。"
 
 #: desktop/src/PowerOffDialog.tsx:130
 msgid "Shutting down…"
-msgstr "Shutting down…"
+msgstr "正在关机…"
 
 #: desktop/src/ScanProgressPanel.tsx:18
 msgid "Target {index}/{count}: {path}"
@@ -3373,7 +3373,7 @@ msgstr "未获得 Portmaster 授权。"
 
 #: desktop/src/pages/Audit.tsx:392
 msgid "Unable to open the audit guide: {error}"
-msgstr "Unable to open the audit guide: {error}"
+msgstr "无法打开审计指南：{error}"
 
 #: desktop/src/pages/Audit.tsx:409
 msgid "System security audit"
@@ -5383,7 +5383,7 @@ msgstr "扫描引擎"
 
 #: desktop/src/pages/Overview.tsx:229 desktop/src/pages/Overview.tsx:238
 msgid "Set up"
-msgstr "Set up"
+msgstr "设置"
 
 #: desktop/src/pages/Overview.tsx:254
 #: desktop/src/pages/SettingsPreferences.tsx:588
@@ -6473,19 +6473,17 @@ msgstr "将本地文件或文件夹拖放到此处，或在下方添加。"
 
 #: desktop/src/pages/Scan.tsx:821
 msgid "After the Scan"
-msgstr "After the Scan"
+msgstr "扫描后"
 
 #: desktop/src/pages/Scan.tsx:822
 msgid "Shut down the computer if this scan finds nothing"
-msgstr "Shut down the computer if this scan finds nothing"
+msgstr "如果本次扫描未发现任何内容，则关闭计算机"
 
 #: desktop/src/pages/Scan.tsx:823
 msgid ""
 "Only a scan that finishes normally and finds no threats starts the one-"
 "minute countdown, and you can cancel it."
-msgstr ""
-"Only a scan that finishes normally and finds no threats starts the one-"
-"minute countdown, and you can cancel it."
+msgstr "只有正常结束且未发现威胁的扫描才会启动一分钟倒计时，并且您可以取消它。"
 
 #: desktop/src/pages/Scan.tsx:827
 msgid "Run EICAR Test"
@@ -6694,40 +6692,40 @@ msgstr "打开文件夹"
 
 #: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Light"
-msgstr "Light"
+msgstr "浅色"
 
 #: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Dark"
-msgstr "Dark"
+msgstr "深色"
 
 #: desktop/src/pages/SettingsPreferences.tsx:247
 msgid "High Contrast"
-msgstr "High Contrast"
+msgstr "高对比度"
 
 #: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Sepia"
-msgstr "Sepia"
+msgstr "棕褐色"
 
 #: desktop/src/pages/SettingsPreferences.tsx:249
 msgid "System"
-msgstr "System"
+msgstr "跟随系统"
 
 #: desktop/src/pages/SettingsPreferences.tsx:281
 msgid "Unable to read theme stylesheets: {error}"
-msgstr "Unable to read theme stylesheets: {error}"
+msgstr "无法读取主题样式表：{error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:297
 msgid "Unable to create the custom stylesheet: {error}"
-msgstr "Unable to create the custom stylesheet: {error}"
+msgstr "无法创建自定义样式表：{error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:305
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Unable to load the theme stylesheet: {error}"
-msgstr "Unable to load the theme stylesheet: {error}"
+msgstr "无法加载主题样式表：{error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:315
 msgid "Unable to open the themes folder: {error}"
-msgstr "Unable to open the themes folder: {error}"
+msgstr "无法打开主题文件夹：{error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to read file manager integrations: {error}"
@@ -6819,42 +6817,39 @@ msgstr "Launch at login"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid "Appearance"
-msgstr "Appearance"
+msgstr "外观"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
-msgstr ""
-"Choose a colour theme or load your own stylesheet from the themes folder."
+msgstr "选择配色主题，或从主题文件夹加载您自己的样式表。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Theme"
-msgstr "Theme"
+msgstr "主题"
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
-msgstr ""
-"High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
-"CSS, limited to 256 KB, and cannot load remote resources."
+msgstr "高对比度和棕褐色保留各自的强调色。自定义样式表是纯 CSS，限制为 256 KB，且不会加载远程资源。"
 
 #: desktop/src/pages/SettingsPreferences.tsx:379
 #: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Custom: {name}"
-msgstr "Custom: {name}"
+msgstr "自定义：{name}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Custom stylesheet…"
-msgstr "Custom stylesheet…"
+msgstr "自定义样式表…"
 
 #: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "Open Themes Folder"
-msgstr "Open Themes Folder"
+msgstr "打开主题文件夹"
 
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Reload"
-msgstr "Reload"
+msgstr "重新加载"
 
 #: desktop/src/pages/SettingsPreferences.tsx:388
 msgid "Window Appearance"
@@ -7955,21 +7950,19 @@ msgstr "Submit URL"
 msgid ""
 "This system asks for a password before shutting down, so an unattended "
 "shutdown is not possible."
-msgstr ""
-"This system asks for a password before shutting down, so an unattended "
-"shutdown is not possible."
+msgstr "此系统在关机前需要密码，因此无法无人值守地关机。"
 
 #: desktop/src/powerOff.ts:58
 msgid "This system does not allow the app to shut it down."
-msgstr "This system does not allow the app to shut it down."
+msgstr "此系统不允许应用关闭它。"
 
 #: desktop/src/powerOff.ts:60
 msgid "The system service that shuts down the computer could not be reached."
-msgstr "The system service that shuts down the computer could not be reached."
+msgstr "无法连接到关闭计算机的系统服务。"
 
 #: desktop/src/powerOff.ts:62
 msgid "The computer could not be shut down."
-msgstr "The computer could not be shut down."
+msgstr "无法关闭计算机。"
 
 #: desktop/src/profilePresentation.ts:34
 msgid "Comprehensive system-wide scan of all accessible directories"

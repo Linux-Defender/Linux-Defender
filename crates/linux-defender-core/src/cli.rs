@@ -98,7 +98,7 @@ pub fn run(args: &[String]) -> i32 {
         // Help is a read-only path: it must not install a process-wide SIGINT
         // listener. Doing so in a test harness that runs many CLI processes
         // in parallel let one test's signal land on another test's process.
-        Some("scan") if has_help(&args[1..]) => with_context(|ctx| print_scan_help(ctx)),
+        Some("scan") if has_help(&args[1..]) => with_context(print_scan_help),
         Some("scan") => with_interrupt_context(|ctx| run_scan(ctx, &args[1..])),
         Some("quarantine") => with_context(|ctx| run_quarantine(ctx, &args[1..])),
         Some("profile") => with_context(|ctx| run_profile(ctx, &args[1..])),

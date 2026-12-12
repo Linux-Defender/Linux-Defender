@@ -2306,9 +2306,9 @@ msgid ""
 "polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
 "then try the update again."
 msgstr ""
-"No graphical polkit authentication agent is available. Install or start "
-"polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
-"then try the update again."
+"Graafilist polkit-autentimisagentti pole saadaval. Paigaldage või "
+"käivitage polkit-gnome, polkit-kde-agent-1, mate-polkit, "
+"xfce-polkit või lxpolkit ja proovige uuendust uuesti."
 
 #: crates/linux-defender-core/src/updater.rs:239
 msgid "Authorization failed. You are not authorized to update the database."
@@ -3237,50 +3237,54 @@ msgstr "Vaata seadistust"
 
 #: desktop/src/PowerOffDialog.tsx:27
 msgid "Shutting Down"
-msgstr "Shutting Down"
+msgstr "Arvuti lülitub välja"
 
 #: desktop/src/PowerOffDialog.tsx:29
 msgid "The scan has finished. The computer shuts down in {count} second."
 msgid_plural ""
 "The scan has finished. The computer shuts down in {count} seconds."
-msgstr[0] "The scan has finished. The computer shuts down in {count} second."
-msgstr[1] "The scan has finished. The computer shuts down in {count} second."
+msgstr[0] ""
+"Skaneerimine on lõppenud. Arvuti lülitub välja {count} sekundi "
+"pärast."
+msgstr[1] ""
+"Skaneerimine on lõppenud. Arvuti lülitub välja {count} sekundi "
+"pärast."
 
 #: desktop/src/PowerOffDialog.tsx:40
 msgid "Time until shutdown"
-msgstr "Time until shutdown"
+msgstr "Aeg väljalülitamiseni"
 
 #: desktop/src/PowerOffDialog.tsx:44
 msgid "Test mode: the computer will not actually shut down."
-msgstr "Test mode: the computer will not actually shut down."
+msgstr "Testrežiim: arvuti ei lülitu tegelikult välja."
 
 #: desktop/src/PowerOffDialog.tsx:47
 msgid "The scan result is saved before the computer shuts down."
-msgstr "The scan result is saved before the computer shuts down."
+msgstr "Skaneerimise tulemus salvestatakse enne arvuti väljalülitamist."
 
 #: desktop/src/PowerOffDialog.tsx:50
 msgid "Cancel Shutdown"
-msgstr "Cancel Shutdown"
+msgstr "Tühista väljalülitamine"
 
 #: desktop/src/PowerOffDialog.tsx:71
 msgid "The shutdown countdown could not be read, so the computer stays on."
-msgstr "The shutdown countdown could not be read, so the computer stays on."
+msgstr "Väljalülitamise loendust ei saanud lugeda, seega jääb arvuti sisse."
 
 #: desktop/src/PowerOffDialog.tsx:109
 msgid "Shutdown cancelled because a new scan started."
-msgstr "Shutdown cancelled because a new scan started."
+msgstr "Väljalülitamine tühistati, kuna algas uus skaneerimine."
 
 #: desktop/src/PowerOffDialog.tsx:118
 msgid "Shutdown cancelled."
-msgstr "Shutdown cancelled."
+msgstr "Väljalülitamine tühistatud."
 
 #: desktop/src/PowerOffDialog.tsx:129
 msgid "Test mode: the computer would shut down now."
-msgstr "Test mode: the computer would shut down now."
+msgstr "Testrežiim: arvuti lülituks nüüd välja."
 
 #: desktop/src/PowerOffDialog.tsx:130
 msgid "Shutting down…"
-msgstr "Shutting down…"
+msgstr "Arvuti lülitub välja…"
 
 #: desktop/src/ScanProgressPanel.tsx:18
 msgid "Target {index}/{count}: {path}"
@@ -3507,7 +3511,7 @@ msgstr "Portmasteri autoriseerimist ei antud."
 
 #: desktop/src/pages/Audit.tsx:392
 msgid "Unable to open the audit guide: {error}"
-msgstr "Unable to open the audit guide: {error}"
+msgstr "Auditi juhendit ei saanud avada: {error}"
 
 #: desktop/src/pages/Audit.tsx:409
 msgid "System security audit"
@@ -5570,7 +5574,7 @@ msgstr "Skanneri mootor"
 
 #: desktop/src/pages/Overview.tsx:229 desktop/src/pages/Overview.tsx:238
 msgid "Set up"
-msgstr "Set up"
+msgstr "Seadista"
 
 #: desktop/src/pages/Overview.tsx:254
 #: desktop/src/pages/SettingsPreferences.tsx:588
@@ -6686,19 +6690,19 @@ msgstr "Lohista kohalikud failid või kataloogid siia või lisa need allpool."
 
 #: desktop/src/pages/Scan.tsx:821
 msgid "After the Scan"
-msgstr "After the Scan"
+msgstr "Skaneerimise järel"
 
 #: desktop/src/pages/Scan.tsx:822
 msgid "Shut down the computer if this scan finds nothing"
-msgstr "Shut down the computer if this scan finds nothing"
+msgstr "Lülita arvuti välja, kui see skaneerimine ei leia midagi"
 
 #: desktop/src/pages/Scan.tsx:823
 msgid ""
 "Only a scan that finishes normally and finds no threats starts the one-"
 "minute countdown, and you can cancel it."
 msgstr ""
-"Only a scan that finishes normally and finds no threats starts the one-"
-"minute countdown, and you can cancel it."
+"Ainult tavaliselt lõppev ja ohte mitte leidev skaneerimine käivitab "
+"üheminutilise loenduse, mille saate tühistada."
 
 #: desktop/src/pages/Scan.tsx:827
 msgid "Run EICAR Test"
@@ -6913,40 +6917,40 @@ msgstr "Ava kataloog"
 
 #: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Light"
-msgstr "Light"
+msgstr "Hele"
 
 #: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Dark"
-msgstr "Dark"
+msgstr "Tume"
 
 #: desktop/src/pages/SettingsPreferences.tsx:247
 msgid "High Contrast"
-msgstr "High Contrast"
+msgstr "Suur kontrast"
 
 #: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Sepia"
-msgstr "Sepia"
+msgstr "Seepia"
 
 #: desktop/src/pages/SettingsPreferences.tsx:249
 msgid "System"
-msgstr "System"
+msgstr "Süsteem"
 
 #: desktop/src/pages/SettingsPreferences.tsx:281
 msgid "Unable to read theme stylesheets: {error}"
-msgstr "Unable to read theme stylesheets: {error}"
+msgstr "Teemade stiililehti ei saanud lugeda: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:297
 msgid "Unable to create the custom stylesheet: {error}"
-msgstr "Unable to create the custom stylesheet: {error}"
+msgstr "Kohandatud stiililehte ei saanud luua: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:305
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Unable to load the theme stylesheet: {error}"
-msgstr "Unable to load the theme stylesheet: {error}"
+msgstr "Teema stiililehte ei saanud laadida: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:315
 msgid "Unable to open the themes folder: {error}"
-msgstr "Unable to open the themes folder: {error}"
+msgstr "Teemade kausta ei saanud avada: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to read file manager integrations: {error}"
@@ -7040,42 +7044,42 @@ msgstr "Käivitu sisselogimisel"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid "Appearance"
-msgstr "Appearance"
+msgstr "Välimus"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
-msgstr ""
-"Choose a colour theme or load your own stylesheet from the themes folder."
+msgstr "Valige värviskeem või laadige oma stiilileht teemade kaustast."
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Theme"
-msgstr "Theme"
+msgstr "Skeem"
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""
-"High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
-"CSS, limited to 256 KB, and cannot load remote resources."
+"Suur kontrast ja Sepia säilitavad oma aktsendivärvi. Kohandatud "
+"stiililehed on tavaline CSS, piiratud 256 KB-ga ja ei laadi "
+"kaugressursse."
 
 #: desktop/src/pages/SettingsPreferences.tsx:379
 #: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Custom: {name}"
-msgstr "Custom: {name}"
+msgstr "Kohandatud: {name}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Custom stylesheet…"
-msgstr "Custom stylesheet…"
+msgstr "Kohandatud stiilileht…"
 
 #: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "Open Themes Folder"
-msgstr "Open Themes Folder"
+msgstr "Ava teemade kaust"
 
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Reload"
-msgstr "Reload"
+msgstr "Laadi uuesti"
 
 #: desktop/src/pages/SettingsPreferences.tsx:388
 msgid "Window Appearance"
@@ -8204,20 +8208,20 @@ msgid ""
 "This system asks for a password before shutting down, so an unattended "
 "shutdown is not possible."
 msgstr ""
-"This system asks for a password before shutting down, so an unattended "
-"shutdown is not possible."
+"See süsteem küsib enne väljalülitamist parooli, seega ei ole "
+"järelevalveta väljalülitamine võimalik."
 
 #: desktop/src/powerOff.ts:58
 msgid "This system does not allow the app to shut it down."
-msgstr "This system does not allow the app to shut it down."
+msgstr "See süsteem ei luba rakendusel seda välja lülitada."
 
 #: desktop/src/powerOff.ts:60
 msgid "The system service that shuts down the computer could not be reached."
-msgstr "The system service that shuts down the computer could not be reached."
+msgstr "Arvuti väljalülitamise süsteemiteenuseni ei jõutud."
 
 #: desktop/src/powerOff.ts:62
 msgid "The computer could not be shut down."
-msgstr "The computer could not be shut down."
+msgstr "Arvutit ei saanud välja lülitada."
 
 #: desktop/src/profilePresentation.ts:34
 msgid "Comprehensive system-wide scan of all accessible directories"

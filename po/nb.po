@@ -2360,9 +2360,9 @@ msgid ""
 "polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
 "then try the update again."
 msgstr ""
-"No graphical polkit authentication agent is available. Install or start "
-"polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
-"then try the update again."
+"Ingen grafisk polkit-autentiseringsagent er tilgjengelig. Installer "
+"eller start polkit-gnome, polkit-kde-agent-1, mate-polkit, "
+"xfce-polkit eller lxpolkit, og prøv oppdateringen igjen."
 
 #: crates/linux-defender-core/src/updater.rs:239
 msgid "Authorization failed. You are not authorized to update the database."
@@ -3284,50 +3284,54 @@ msgstr "Se konfigurasjon"
 
 #: desktop/src/PowerOffDialog.tsx:27
 msgid "Shutting Down"
-msgstr "Shutting Down"
+msgstr "Slår av"
 
 #: desktop/src/PowerOffDialog.tsx:29
 msgid "The scan has finished. The computer shuts down in {count} second."
 msgid_plural ""
 "The scan has finished. The computer shuts down in {count} seconds."
-msgstr[0] "The scan has finished. The computer shuts down in {count} second."
-msgstr[1] "The scan has finished. The computer shuts down in {count} second."
+msgstr[0] ""
+"Skanningen er ferdig. Datamaskinen slår seg av om {count} sekund."
+msgstr[1] ""
+"Skanningen er ferdig. Datamaskinen slår seg av om {count} "
+"sekunder."
 
 #: desktop/src/PowerOffDialog.tsx:40
 msgid "Time until shutdown"
-msgstr "Time until shutdown"
+msgstr "Tid til avslåing"
 
 #: desktop/src/PowerOffDialog.tsx:44
 msgid "Test mode: the computer will not actually shut down."
-msgstr "Test mode: the computer will not actually shut down."
+msgstr "Testmodus: datamaskinen slår seg ikke faktisk av."
 
 #: desktop/src/PowerOffDialog.tsx:47
 msgid "The scan result is saved before the computer shuts down."
-msgstr "The scan result is saved before the computer shuts down."
+msgstr "Skanneresultatet lagres før datamaskinen slår seg av."
 
 #: desktop/src/PowerOffDialog.tsx:50
 msgid "Cancel Shutdown"
-msgstr "Cancel Shutdown"
+msgstr "Avbryt avslåing"
 
 #: desktop/src/PowerOffDialog.tsx:71
 msgid "The shutdown countdown could not be read, so the computer stays on."
-msgstr "The shutdown countdown could not be read, so the computer stays on."
+msgstr ""
+"Nedtellingen for avslåing kunne ikke leses, så datamaskinen blir på."
 
 #: desktop/src/PowerOffDialog.tsx:109
 msgid "Shutdown cancelled because a new scan started."
-msgstr "Shutdown cancelled because a new scan started."
+msgstr "Avslåing avbrutt fordi en ny skanning startet."
 
 #: desktop/src/PowerOffDialog.tsx:118
 msgid "Shutdown cancelled."
-msgstr "Shutdown cancelled."
+msgstr "Avslåing avbrutt."
 
 #: desktop/src/PowerOffDialog.tsx:129
 msgid "Test mode: the computer would shut down now."
-msgstr "Test mode: the computer would shut down now."
+msgstr "Testmodus: datamaskinen ville slått seg av nå."
 
 #: desktop/src/PowerOffDialog.tsx:130
 msgid "Shutting down…"
-msgstr "Shutting down…"
+msgstr "Slår av…"
 
 #: desktop/src/ScanProgressPanel.tsx:18
 msgid "Target {index}/{count}: {path}"
@@ -3552,7 +3556,7 @@ msgstr "Portmaster-autorisasjon ble ikke gitt."
 
 #: desktop/src/pages/Audit.tsx:392
 msgid "Unable to open the audit guide: {error}"
-msgstr "Unable to open the audit guide: {error}"
+msgstr "Kunne ikke åpne revisjonsveiledningen: {error}"
 
 #: desktop/src/pages/Audit.tsx:409
 msgid "System security audit"
@@ -5610,7 +5614,7 @@ msgstr "Skannemotor"
 
 #: desktop/src/pages/Overview.tsx:229 desktop/src/pages/Overview.tsx:238
 msgid "Set up"
-msgstr "Set up"
+msgstr "Sett opp"
 
 #: desktop/src/pages/Overview.tsx:254
 #: desktop/src/pages/SettingsPreferences.tsx:588
@@ -6723,19 +6727,19 @@ msgstr "Slipp lokale filer eller mapper her, eller legg dem til nedenfor."
 
 #: desktop/src/pages/Scan.tsx:821
 msgid "After the Scan"
-msgstr "After the Scan"
+msgstr "Etter skanningen"
 
 #: desktop/src/pages/Scan.tsx:822
 msgid "Shut down the computer if this scan finds nothing"
-msgstr "Shut down the computer if this scan finds nothing"
+msgstr "Slå av datamaskinen hvis denne skanningen ikke finner noe"
 
 #: desktop/src/pages/Scan.tsx:823
 msgid ""
 "Only a scan that finishes normally and finds no threats starts the one-"
 "minute countdown, and you can cancel it."
 msgstr ""
-"Only a scan that finishes normally and finds no threats starts the one-"
-"minute countdown, and you can cancel it."
+"Bare en skanning som avsluttes normalt og ikke finner trusler, "
+"starter nedtellingen på ett minutt, og du kan avbryte den."
 
 #: desktop/src/pages/Scan.tsx:827
 msgid "Run EICAR Test"
@@ -6948,15 +6952,15 @@ msgstr "Åpne mappe"
 
 #: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Light"
-msgstr "Light"
+msgstr "Lys"
 
 #: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Dark"
-msgstr "Dark"
+msgstr "Mørk"
 
 #: desktop/src/pages/SettingsPreferences.tsx:247
 msgid "High Contrast"
-msgstr "High Contrast"
+msgstr "Høy kontrast"
 
 #: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Sepia"
@@ -6968,20 +6972,20 @@ msgstr "System"
 
 #: desktop/src/pages/SettingsPreferences.tsx:281
 msgid "Unable to read theme stylesheets: {error}"
-msgstr "Unable to read theme stylesheets: {error}"
+msgstr "Kunne ikke lese temaets stilark: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:297
 msgid "Unable to create the custom stylesheet: {error}"
-msgstr "Unable to create the custom stylesheet: {error}"
+msgstr "Kunne ikke opprette det egne stilarket: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:305
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Unable to load the theme stylesheet: {error}"
-msgstr "Unable to load the theme stylesheet: {error}"
+msgstr "Kunne ikke laste inn temaets stilark: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:315
 msgid "Unable to open the themes folder: {error}"
-msgstr "Unable to open the themes folder: {error}"
+msgstr "Kunne ikke åpne temamappen: {error}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to read file manager integrations: {error}"
@@ -7075,42 +7079,42 @@ msgstr "Launch at login"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid "Appearance"
-msgstr "Appearance"
+msgstr "Utseende"
 
 #: desktop/src/pages/SettingsPreferences.tsx:374
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
-msgstr ""
-"Choose a colour theme or load your own stylesheet from the themes folder."
+msgstr "Velg et fargetema eller last inn din egen stilark fra temamappen."
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Theme"
-msgstr "Theme"
+msgstr "Tema"
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""
-"High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
-"CSS, limited to 256 KB, and cannot load remote resources."
+"Høy kontrast og Sepia beholder sin egen aksentfarge. Egne stilark "
+"er ren CSS, begrenset til 256 KB, og laster ikke inn eksterne "
+"ressurser."
 
 #: desktop/src/pages/SettingsPreferences.tsx:379
 #: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Custom: {name}"
-msgstr "Custom: {name}"
+msgstr "Egendefinert: {name}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Custom stylesheet…"
-msgstr "Custom stylesheet…"
+msgstr "Eget stilark…"
 
 #: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "Open Themes Folder"
-msgstr "Open Themes Folder"
+msgstr "Åpne temamappen"
 
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Reload"
-msgstr "Reload"
+msgstr "Last inn på nytt"
 
 #: desktop/src/pages/SettingsPreferences.tsx:388
 msgid "Window Appearance"
@@ -8231,20 +8235,20 @@ msgid ""
 "This system asks for a password before shutting down, so an unattended "
 "shutdown is not possible."
 msgstr ""
-"This system asks for a password before shutting down, so an unattended "
-"shutdown is not possible."
+"Dette systemet ber om et passord før avslåing, så en uovervåket "
+"avslåing er ikke mulig."
 
 #: desktop/src/powerOff.ts:58
 msgid "This system does not allow the app to shut it down."
-msgstr "This system does not allow the app to shut it down."
+msgstr "Dette systemet lar ikke appen slå det av."
 
 #: desktop/src/powerOff.ts:60
 msgid "The system service that shuts down the computer could not be reached."
-msgstr "The system service that shuts down the computer could not be reached."
+msgstr "Systemtjenesten som slår av datamaskinen kunne ikke nås."
 
 #: desktop/src/powerOff.ts:62
 msgid "The computer could not be shut down."
-msgstr "The computer could not be shut down."
+msgstr "Datamaskinen kunne ikke slås av."
 
 #: desktop/src/profilePresentation.ts:34
 msgid "Comprehensive system-wide scan of all accessible directories"
