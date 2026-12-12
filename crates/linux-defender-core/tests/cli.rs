@@ -155,8 +155,9 @@ fn each_cli_topic_has_a_subprocess_help_path() {
         // recorded failure unreadable once the stream was empty.
         assert!(
             output.status.success(),
-            "{args:?} exited with {:?}: stderr {:?}",
+            "{args:?} exited with {:?} (signal {:?}): stderr {:?}",
             output.status.code(),
+            output.status.signal(),
             stderr(&output)
         );
         let rendered = stdout(&output);
