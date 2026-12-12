@@ -37,12 +37,35 @@ PINNED = re.compile(r"^[0-9a-f]{40}$")
 VERSION_COMMENT = re.compile(r"#[ ]*(v?[0-9][^\s]*|stable|beta|nightly|main|master)\s*$", re.M)
 
 
+class UniqueKeyLoader(yaml.SafeLoader):
+    """SafeLoader that rejects duplicate mapping keys.
+
+    PyYAML silently keeps the last duplicate, so a second `with:` under a step
+    parsed locally and GitHub rejected the whole workflow. That is exactly the
+    drift this checker exists to catch, and it must catch it before push.
+    """
+
+    def construct_mapping(self, node, deep=False):  # type: ignore[no-untyped-def]
+        mapping = {}
+        for key_node, value_node in node.value:
+            key = self.construct_object(key_node, deep=deep)
+            if key in mapping:
+                raise yaml.constructor.ConstructorError(
+                    "while constructing a mapping",
+                    node.start_mark,
+                    f"found duplicate key {key!r}",
+                    key_node.start_mark,
+                )
+            mapping[key] = self.construct_object(value_node, deep=deep)
+        return mapping
+
+
 def main() -> int:
     failures: list[str] = []
     workflows = sorted((ROOT / ".github/workflows").glob("*.yml"))
     for path in workflows:
         try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            data = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
         except yaml.YAMLError as exc:
             failures.append(f"{path.name}: invalid YAML: {exc}")
             continue

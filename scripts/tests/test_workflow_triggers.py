@@ -60,6 +60,22 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("release-triggered Pages deploy returns", result.stderr)
         self.assertIn("release", result.stderr)
 
+    def test_duplicate_mapping_key_is_rejected(self) -> None:
+        """GitHub rejects a second `with:`; PyYAML would silently keep one."""
+        root = self.fixture()
+        path = root / ".github/workflows/lint.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("name: Cache Rust build artifacts", text)
+        text = text.replace(
+            "      - name: Check formatting",
+            "        with:\n          duplicate: true\n\n      - name: Check formatting",
+            1,
+        )
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("duplicate key", result.stderr)
+
     def test_reusable_workflow_concurrency_cannot_use_caller_name(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/build-deb.yml"
