@@ -281,10 +281,10 @@ function BooleanField({ label, field, checked, onChange, note }: {
   note?: ReactNode;
 }) {
   const id = fieldId(field);
-  return <label className="preference-row setting-row switch-control" htmlFor={id}>
-    <span className="row-copy"><strong>{label}</strong>{note && <small className="muted">{note}</small>}</span>
+  return <div className="preference-row setting-row switch-control">
+    <label className="row-copy" htmlFor={id}><strong>{label}</strong>{note && <small className="muted">{note}</small>}</label>
     <input id={id} type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
-  </label>;
+  </div>;
 }
 
 
@@ -1105,8 +1105,11 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         <BooleanField label={_("Auto-Quarantine")} field="schedule_auto_quarantine" checked={schedule.schedule_auto_quarantine} note={_("Automatically quarantine threats found by scheduled scans.")} onChange={(next) => setSchedule((current) => ({ ...current, schedule_auto_quarantine: next }))} />
       </section>
       <section className="preference-section form-section"><h3 className="section-heading">{_("After a Scan")}</h3>
-        <BooleanField label={_("Shut Down After a Scheduled Scan")} field="shutdown_after_scan" checked={schedule.shutdown_after_scan} note={_("When a scheduled scan finishes with no threats, ask to power the machine off after a one-minute countdown you can cancel. Cancelled, failed, incomplete scans and scans that found threats never shut down.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_scan: next }))} />
-        <BooleanField label={_("Also After Manual Scans")} field="shutdown_after_manual_scan" checked={schedule.shutdown_after_manual_scan} note={_("Apply the same countdown to scans you start from the app, not only scheduled ones.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_manual_scan: next }))} />
+        <div className="shutdown-pair">
+          <BooleanField label={_("Shut Down After a Scheduled Scan")} field="shutdown_after_scan" checked={schedule.shutdown_after_scan} note={_("When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_scan: next, shutdown_after_manual_scan: next }))} />
+          <BooleanField label={_("Also After Manual Scans")} field="shutdown_after_manual_scan" checked={schedule.shutdown_after_manual_scan} note={_("Apply the same countdown to scans you start from the app, not only scheduled ones.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_manual_scan: next }))} />
+        </div>
+        <p className="muted">{_("These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately.")}</p>
       </section>
     </>}
 

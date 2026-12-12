@@ -67,7 +67,7 @@ application runtime dependencies.
 - `scripts/check-built-links.py` — built-site links, anchors, and HTML/CSS structure.
 - `scripts/check-compiled-catalogs.ts` — compiled catalog identity check; `draft:` entries allow untranslated entries but still validate every translated one.
 - `scripts/check-po-plurals.ts` — reads PO source for plural entries that fill only some forms (msgfmt silently drops a half-translated plural).
-- `scripts/check-cross-layer.py` — IPC/CLI/locale/feature contracts from source.
+- `scripts/check-cross-layer.py` — IPC/CLI/locale/feature contracts from source, plus every `desktop/src/settingsKeys.ts` key against the core settings defaults.
 - `scripts/check-support-parity.py` — declarative cross-service support invariants (VT/urlscan/urlhaus, frontend validators, scheduler, quarantine, capabilities, sanitization).
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
 - `scripts/check-dependabot-config.py` — Dependabot groups the updater can resolve (no `update-types` for `github-actions`, whose grouped PRs otherwise open ungrouped and stall `Refresh Dependabot sources`).

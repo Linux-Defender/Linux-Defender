@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 16:39-0500\n"
+"POT-Creation-Date: 2026-12-12 17:18-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -2841,7 +2841,7 @@ msgid "Back"
 msgstr "Quay lại"
 
 #: desktop/src/App.tsx:999 desktop/src/App.tsx:1000 desktop/src/App.tsx:1002
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 #: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:287
 msgid "Saving…"
 msgstr "Đang lưu…"
@@ -2922,8 +2922,8 @@ msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 msgid "Version"
 msgstr "Phiên bản"
 
-#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:360
-#: desktop/src/pages/SettingsPreferences.tsx:361
+#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:370
 msgid "Language"
 msgstr "Ngôn ngữ"
 
@@ -2985,14 +2985,14 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 #: desktop/src/pages/Network.tsx:556 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Profiles.tsx:246 desktop/src/pages/Quarantine.tsx:413
 #: desktop/src/pages/Results.tsx:254 desktop/src/pages/Scan.tsx:280
-#: desktop/src/pages/Scan.tsx:892 desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/Scan.tsx:892 desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:678
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Hủy"
 
-#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:148
+#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:157
 msgid "Minimize to tray"
 msgstr "Thu nhỏ xuống khay hệ thống"
 
@@ -3016,7 +3016,7 @@ msgstr "Hủy quét và đóng"
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:381
 #: desktop/src/pages/Scan.tsx:387 desktop/src/pages/Scan.tsx:399
-#: desktop/src/pages/SettingsPreferences.tsx:430
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Close"
 msgstr "Đóng"
 
@@ -3209,7 +3209,7 @@ msgstr ""
 "bước kiểm tra này."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1135
+#: desktop/src/pages/ConfigPreferences.tsx:1138
 msgid "Technical details"
 msgstr "Chi tiết kỹ thuật"
 
@@ -3219,7 +3219,7 @@ msgstr "Mở hướng dẫn khắc phục"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:1139
+#: desktop/src/pages/ConfigPreferences.tsx:1142
 msgid "See Configuration"
 msgstr "Xem cấu hình"
 
@@ -3386,8 +3386,8 @@ msgstr "Đã hủy"
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:71 desktop/src/pages/Results.tsx:85
 #: desktop/src/pages/Results.tsx:92
-#: desktop/src/pages/SettingsPreferences.tsx:643
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:652
+#: desktop/src/pages/SettingsPreferences.tsx:676
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
@@ -3698,7 +3698,7 @@ msgstr "Không thể sao chép lệnh: {error}"
 #: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
 #: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:895
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -3795,7 +3795,7 @@ msgid "Running"
 msgstr "Đang chạy"
 
 #: desktop/src/pages/Components.tsx:144
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:430
 msgid "Installed"
 msgstr "Đã cài đặt"
 
@@ -3804,7 +3804,7 @@ msgid "Stopped"
 msgstr "Đã dừng"
 
 #: desktop/src/pages/Components.tsx:146 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:432
 msgid "Not installed"
 msgstr "Chưa cài đặt"
 
@@ -3962,7 +3962,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:315
 #: desktop/src/pages/ConfigPreferences.tsx:378
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Add"
 msgstr "Thêm"
 
@@ -3995,7 +3995,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:396
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:843
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Remove"
 msgstr "Gỡ bỏ"
 
@@ -4131,7 +4131,7 @@ msgid "Changes saved."
 msgstr "Changes saved."
 
 #: desktop/src/pages/ConfigPreferences.tsx:974
-#: desktop/src/pages/SettingsPreferences.tsx:399
+#: desktop/src/pages/SettingsPreferences.tsx:408
 msgid "Database Updates"
 msgstr "Cập nhật cơ sở dữ liệu"
 
@@ -4528,7 +4528,7 @@ msgstr ""
 "bạn mà không lưu thư mục đó thành mục tiêu cụ thể."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1104
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Skip on Battery"
 msgstr "Bỏ qua khi dùng pin"
 
@@ -4548,26 +4548,22 @@ msgstr "Tự động cách ly các mối đe dọa được phát hiện khi qu�
 msgid "After a Scan"
 msgstr "Sau một lần quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/pages/ConfigPreferences.tsx:1109
 msgid "Shut Down After a Scheduled Scan"
 msgstr "Tắt máy sau khi quét theo lịch"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
-msgid ""
-"When a scheduled scan finishes with no threats, ask to power the machine off "
-"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
-"scans and scans that found threats never shut down."
-msgstr ""
-"Khi một lần quét theo lịch kết thúc mà không có mối đe dọa, hãy hỏi có tắt "
-"máy sau một phút đếm ngược mà bạn có thể hủy. Các lần quét bị hủy, thất bại "
-"hoặc chưa hoàn tất và các lần quét phát hiện mối đe dọa sẽ không bao giờ tắt "
-"máy."
-
 #: desktop/src/pages/ConfigPreferences.tsx:1109
+msgid ""
+"When a scheduled scan finishes and finds no threats, a one-minute countdown "
+"offers to power the machine off and can be cancelled. Cancelled, failed, and "
+"incomplete scans, and scans that found threats, never shut down."
+msgstr "When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1110
 msgid "Also After Manual Scans"
 msgstr "Cũng sau khi quét thủ công"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1109
+#: desktop/src/pages/ConfigPreferences.tsx:1110
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
@@ -4575,17 +4571,23 @@ msgstr ""
 "Áp dụng cùng một bộ đếm ngược cho các lần quét bạn khởi chạy từ ứng dụng, "
 "không chỉ những lần quét theo lịch."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1114
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1112
+msgid ""
+"These values are applied with the rest of the configuration. The Scan screen "
+"has the same switch and saves it immediately."
+msgstr "These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1117
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 msgid "Save & Apply"
 msgstr "Lưu và áp dụng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1115
+#: desktop/src/pages/ConfigPreferences.tsx:1118
 msgid "Apply Configuration"
 msgstr "Áp dụng cấu hình"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1116
+#: desktop/src/pages/ConfigPreferences.tsx:1119
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4595,7 +4597,7 @@ msgstr ""
 "cầu cấp quyền."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1120
+#: desktop/src/pages/ConfigPreferences.tsx:1123
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4604,23 +4606,23 @@ msgstr ""
 "đề xuất clamd.conf; biểu mẫu này không thể ghi đè các thay đổi riêng của "
 "biểu mẫu kia."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1126
+#: desktop/src/pages/ConfigPreferences.tsx:1129
 msgid "Loading configuration files…"
 msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "Unsaved edits in this session."
 msgstr "Unsaved edits in this session."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1129
+#: desktop/src/pages/ConfigPreferences.tsx:1132
 msgid "Everything is saved."
 msgstr "Everything is saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1152
 msgid "Keep your unsaved edits?"
 msgstr "Keep your unsaved edits?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1152
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
@@ -4630,11 +4632,11 @@ msgstr ""
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "Keep edits"
 msgstr "Keep edits"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1159
+#: desktop/src/pages/ConfigPreferences.tsx:1162
 msgid "Discard edits and open"
 msgstr "Discard edits and open"
 
@@ -5094,9 +5096,9 @@ msgstr "Các lượt quét và cập nhật trước đây"
 #: desktop/src/pages/Logs.tsx:412 desktop/src/pages/Logs.tsx:446
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:387
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:671
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Làm mới"
@@ -5307,8 +5309,8 @@ msgstr "Đang làm mới…"
 
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:659
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:668
+#: desktop/src/pages/SettingsPreferences.tsx:671
 msgid "Loading…"
 msgstr "Đang tải…"
 
@@ -5536,7 +5538,7 @@ msgid "Set up"
 msgstr "Thiết lập"
 
 #: desktop/src/pages/Overview.tsx:254
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:597
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} tệp"
@@ -5570,8 +5572,8 @@ msgid "See detailed scan history"
 msgstr "Xem lịch sử quét chi tiết"
 
 #: desktop/src/pages/Preferences.tsx:22
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Behavior"
 msgstr "Hành vi"
 
@@ -5596,7 +5598,7 @@ msgid "On-Access"
 msgstr "Quét thời gian thực"
 
 #: desktop/src/pages/Preferences.tsx:29
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "YARA Rules"
 msgstr "Quy tắc YARA"
 
@@ -5615,12 +5617,12 @@ msgid "Debug"
 msgstr "Gỡ lỗi"
 
 #: desktop/src/pages/Preferences.tsx:109
-#: desktop/src/pages/SettingsPreferences.tsx:171
+#: desktop/src/pages/SettingsPreferences.tsx:180
 msgid "Unable to load preferences: {error}"
 msgstr "Không tải được tùy chọn: {error}"
 
 #: desktop/src/pages/Preferences.tsx:158
-#: desktop/src/pages/SettingsPreferences.tsx:185
+#: desktop/src/pages/SettingsPreferences.tsx:194
 msgid "Could not save preference: {error}"
 msgstr "Không lưu được tùy chọn: {error}"
 
@@ -5673,7 +5675,7 @@ msgid "Add Path"
 msgstr "Thêm đường dẫn"
 
 #: desktop/src/pages/Profiles.tsx:104 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Pattern"
 msgstr "Mẫu"
 
@@ -5783,8 +5785,8 @@ msgstr "Nhân bản"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete"
 msgstr "Xóa"
 
@@ -6439,8 +6441,8 @@ msgstr "Đã có khóa API"
 msgid "Scan with VirusTotal"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
 msgstr "Khóa API"
 
@@ -6638,7 +6640,9 @@ msgstr "Shut Down When Done"
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
-msgstr "Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night."
+msgstr ""
+"Power the computer off after a scan that finds nothing, so an unattended "
+"scan does not leave it running all night."
 
 #: desktop/src/pages/Scan.tsx:859
 msgid "Shut down after a clean scan"
@@ -6652,7 +6656,9 @@ msgstr "Applies to this scan and is saved for the next one."
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
-msgstr "A one-minute countdown starts only after a scan that finishes normally and finds no threats."
+msgstr ""
+"A one-minute countdown starts only after a scan that finishes normally and "
+"finds no threats."
 
 #: desktop/src/pages/Scan.tsx:866
 msgid "Threats, errors, or a cancelled scan leave the computer on."
@@ -6677,7 +6683,8 @@ msgstr "Full System Check"
 #: desktop/src/pages/Scan.tsx:877
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
-msgstr "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+msgstr ""
+"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
 #: desktop/src/pages/Scan.tsx:881
 msgid "Runs the three checks in sequence with administrator authorization."
@@ -6791,25 +6798,25 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} byte"
 
-#: desktop/src/pages/SettingsPreferences.tsx:149
+#: desktop/src/pages/SettingsPreferences.tsx:158
 msgid "Quit completely"
 msgstr "Quit completely"
 
-#: desktop/src/pages/SettingsPreferences.tsx:150
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:159
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Always ask"
 msgstr "Luôn hỏi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:210
+#: desktop/src/pages/SettingsPreferences.tsx:219
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "Không thể chọn thư mục quy tắc YARA: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:218
+#: desktop/src/pages/SettingsPreferences.tsx:227
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "Không thể mở thư mục quy tắc YARA: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. Linux "
 "Defender does not download or update YARA rules; manage this folder yourself."
@@ -6818,15 +6825,15 @@ msgstr ""
 "Defender không tải xuống hoặc cập nhật quy tắc YARA; hãy tự quản lý thư mục "
 "này."
 
-#: desktop/src/pages/SettingsPreferences.tsx:224
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Rules Folder"
 msgstr "Thư mục quy tắc"
 
-#: desktop/src/pages/SettingsPreferences.tsx:224
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Chỉ tải các tệp thông thường .yar và .yara trong thư mục này."
 
-#: desktop/src/pages/SettingsPreferences.tsx:227
+#: desktop/src/pages/SettingsPreferences.tsx:236
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -6836,7 +6843,7 @@ msgstr ""
 "bộ quét này khi có quy tắc; daemon được chọn rõ ràng không thể tải các quy "
 "tắc đó."
 
-#: desktop/src/pages/SettingsPreferences.tsx:228
+#: desktop/src/pages/SettingsPreferences.tsx:237
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -6844,11 +6851,11 @@ msgstr ""
 "Chỉ dùng quy tắc từ nguồn đáng tin cậy. ClamAV chỉ hỗ trợ một phần các quy "
 "tắc YARA."
 
-#: desktop/src/pages/SettingsPreferences.tsx:230
+#: desktop/src/pages/SettingsPreferences.tsx:239
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:241
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -6856,19 +6863,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:234
+#: desktop/src/pages/SettingsPreferences.tsx:243
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -6876,84 +6883,84 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:237
+#: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Choose Folder"
 msgstr "Chọn thư mục"
 
-#: desktop/src/pages/SettingsPreferences.tsx:238
+#: desktop/src/pages/SettingsPreferences.tsx:247
 msgid "Open Folder"
 msgstr "Mở thư mục"
 
-#: desktop/src/pages/SettingsPreferences.tsx:245
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid "Light"
 msgstr "Sáng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:255
 msgid "Dark"
 msgstr "Tối"
 
-#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:256
 msgid "High Contrast"
 msgstr "Độ tương phản cao"
 
-#: desktop/src/pages/SettingsPreferences.tsx:248
+#: desktop/src/pages/SettingsPreferences.tsx:257
 msgid "Sepia"
 msgstr "Nâu đỏ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:249
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "System"
 msgstr "Hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:281
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "Không thể đọc biểu định kiểu của giao diện: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:306
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "Không thể tạo biểu định kiểu tùy chỉnh: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:314
+#: desktop/src/pages/SettingsPreferences.tsx:393
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "Không thể tải biểu định kiểu của giao diện: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to open the themes folder: {error}"
 msgstr "Không thể mở thư mục giao diện: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:324
+#: desktop/src/pages/SettingsPreferences.tsx:333
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Không thể đọc thông tin tích hợp trình quản lý tệp: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:350
 msgid "{name} integration removed"
 msgstr "Đã gỡ bỏ tích hợp {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "{name} integration repaired"
 msgstr "Đã sửa tích hợp {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid "{name} integration installed"
 msgstr "Đã cài đặt tích hợp {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "install"
 msgstr "install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "repair"
 msgstr "repair"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "remove"
 msgstr "remove"
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "Integration {action} failed: {error}"
 msgstr "Thao tác tích hợp {action} thất bại: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -6961,41 +6968,41 @@ msgstr ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 
-#: desktop/src/pages/SettingsPreferences.tsx:362
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:363
+#: desktop/src/pages/SettingsPreferences.tsx:372
 msgid "Automatic (System)"
 msgstr "Tự động (theo hệ thống)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Restart Now"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:379
 msgid "Window Behavior"
 msgstr "Hành vi cửa sổ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:376
 msgid "Configure what happens when closing the main window."
 msgstr "Thiết lập hành động khi đóng cửa sổ chính."
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:377
 msgid "When closing window"
 msgstr "Khi đóng cửa sổ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:378
 msgid "Start in System Tray"
 msgstr "Khởi động trong khay hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:378
 msgid "Launch in the background and show only the tray icon."
 msgstr "Chạy ở chế độ nền và chỉ hiện biểu tượng trên khay hệ thống."
 
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:379
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -7003,29 +7010,29 @@ msgstr ""
 "Không có khay hệ thống. Các thiết lập hành vi cửa sổ yêu cầu khay hệ thống "
 "đang hoạt động."
 
-#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
+#: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "Appearance"
 msgstr "Giao diện"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:383
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr ""
 "Chọn một bảng màu hoặc tải biểu định kiểu của riêng bạn từ thư mục giao diện."
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Giao diện"
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -7033,36 +7040,36 @@ msgstr ""
 "Độ tương phản cao và Nâu đỏ giữ màu nhấn riêng. Biểu định kiểu tùy chỉnh là "
 "CSS thuần, giới hạn 256 KB và không tải tài nguyên từ xa."
 
-#: desktop/src/pages/SettingsPreferences.tsx:379
-#: desktop/src/pages/SettingsPreferences.tsx:380
+#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid "Custom: {name}"
 msgstr "Tùy chỉnh: {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:390
 msgid "Custom stylesheet…"
 msgstr "Biểu định kiểu tùy chỉnh…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:383
+#: desktop/src/pages/SettingsPreferences.tsx:392
 msgid "Open Themes Folder"
 msgstr "Mở thư mục giao diện"
 
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:393
 msgid "Reload"
 msgstr "Tải lại"
 
-#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Window Appearance"
 msgstr "Giao diện cửa sổ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Choose how the application window frame is drawn."
 msgstr "Chọn cách vẽ khung cửa sổ ứng dụng."
 
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:398
 msgid "Use System Title Bar"
 msgstr "Dùng thanh tiêu đề của hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:398
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -7070,35 +7077,35 @@ msgstr ""
 "Tắt tùy chọn này để vẽ các nút thu nhỏ, phóng to và đóng bên trong Linux "
 "Defender. Khởi động lại để áp dụng."
 
-#: desktop/src/pages/SettingsPreferences.tsx:391
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Khởi động lại Linux Defender để áp dụng thay đổi thanh tiêu đề"
 
-#: desktop/src/pages/SettingsPreferences.tsx:395
+#: desktop/src/pages/SettingsPreferences.tsx:404
 msgid "Scan Behavior"
 msgstr "Hành vi quét"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Show Live Scan Progress"
 msgstr "Hiện tiến trình quét trực tiếp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Display files being scanned in real time."
 msgstr "Hiển thị các tệp đang được quét theo thời gian thực."
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:406
 msgid "Desktop Notifications"
 msgstr "Thông báo trên màn hình"
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:406
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "Cho phép thông báo về quét, cập nhật, thiết bị và VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:400
+#: desktop/src/pages/SettingsPreferences.tsx:409
 msgid "Update inactivity timeout (minutes)"
 msgstr "Thời gian chờ khi cập nhật không hoạt động (phút)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:400
+#: desktop/src/pages/SettingsPreferences.tsx:409
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -7106,12 +7113,12 @@ msgstr ""
 "Số phút không có đầu ra trước khi dừng cập nhật cơ sở dữ liệu thủcông. Các "
 "bản cập nhật đang hoạt động không bị giới hạn tổng thờigian."
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:414
+#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:423
 msgid "File Manager Integration"
 msgstr "Tích hợp trình quản lý tệp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -7119,60 +7126,60 @@ msgstr ""
 "Thêm các hành động vào menu ngữ cảnh cho các trình quản lý tệp được hỗ trợ. "
 "Gói đã cài đặt thiết lập tự động; các định dạng khác có thể thêm tại đây."
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid "Configure Integration"
 msgstr "Thiết lập tích hợp"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:415
+#: desktop/src/pages/SettingsPreferences.tsx:424
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:424
+#: desktop/src/pages/SettingsPreferences.tsx:433
 msgid "Partially installed"
 msgstr "Đã cài đặt một phần"
 
-#: desktop/src/pages/SettingsPreferences.tsx:426
+#: desktop/src/pages/SettingsPreferences.tsx:435
 msgid "Not available"
 msgstr "Không khả dụng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:426
+#: desktop/src/pages/SettingsPreferences.tsx:435
 msgid "missing"
 msgstr "thiếu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Repair"
 msgstr "Sửa chữa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:458
+#: desktop/src/pages/SettingsPreferences.tsx:467
 msgid "This exclusion already exists"
 msgstr "Ngoại lệ này đã tồn tại"
 
-#: desktop/src/pages/SettingsPreferences.tsx:474
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Unable to choose exclusions: {error}"
 msgstr "Không thể chọn ngoại lệ: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Preset Exclusions"
 msgstr "Ngoại lệ có sẵn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Các thư mục thường được loại trừ khỏi quá trình quét. Thay đổi được lưu ngay "
 "lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Custom Exclusions"
 msgstr "Ngoại lệ tùy chỉnh"
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -7180,97 +7187,97 @@ msgstr ""
 "Chọn tệp hoặc thư mục, hoặc nhập đường dẫn tuyệt đối hay mẫu tên tệp. Thay "
 "đổi được lưu ngay lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "/path/to/exclude or *.tmp"
 msgstr "/đường/dẫn/cần/loại/trừ hoặc *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:517
 msgid "Remove {pattern}"
 msgstr "Gỡ bỏ {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "General"
 msgstr "Chung"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Tự động quét thiết bị lưu trữ khi được kết nối."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Enable Device Auto-Scan"
 msgstr "Bật tự động quét thiết bị"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Device Types"
 msgstr "Loại thiết bị"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Chọn những loại thiết bị đã gắn kết được phép quét."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Options"
 msgstr "Tùy chọn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Max Device Size (GB)"
 msgstr "Dung lượng thiết bị tối đa (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 nghĩa là không giới hạn dung lượng; không chấp nhận thiết bị lớn hơn "
 "10.000 GB."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Scan Delay (seconds)"
 msgstr "Độ trễ quét (giây)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Thời gian chờ sau khi gắn kết trước khi quét (0–60 giây)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Auto-Quarantine Threats"
 msgstr "Tự động cách ly mối đe dọa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Notifications"
 msgstr "Thông báo"
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Show desktop notifications for device scan events."
 msgstr "Hiển thị thông báo trên màn hình cho các sự kiện quét thiết bị."
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Thông báo trên màn hình đang bị tắt toàn cục trong mục Hành vi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:549
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr "Khóa API VirusTotal phải gồm đúng 64 ký tự thập lục phân"
 
-#: desktop/src/pages/SettingsPreferences.tsx:543
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Unable to save the API key"
 msgstr "Không thể lưu khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Unable to delete the API key"
 msgstr "Không thể xóa khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7278,71 +7285,71 @@ msgstr ""
 "Khóa được lưu trong kho khóa của hệ điều hành hoặc phương án dự phòng tương "
 "thích đã được bật rõ ràng; khóa không bao giờ được trả về giao diện."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Đã cấu hình ({masked}) qua {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "đã ẩn"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Keyring is locked"
 msgstr "Kho khóa đang bị khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Keyring unavailable"
 msgstr "Kho khóa không khả dụng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Chưa cấu hình"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Đúng 64 ký tự thập lục phân."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Save Key"
 msgstr "Lưu khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Get a free API key"
 msgstr "Nhận khóa API miễn phí"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete Key"
 msgstr "Xóa khóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "When API key is missing"
 msgstr "Khi chưa có khóa API"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Open VirusTotal website"
 msgstr "Mở trang web VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Show notification only"
 msgstr "Chỉ hiển thị thông báo"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Automatic hash check"
 msgstr "Kiểm tra băm tự động"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7350,11 +7357,11 @@ msgstr ""
 "Sau khi quét, kiểm tra băm tệp với VirusTotal. Tệp không được tải lên. Cần "
 "khóa đã cấu hình; tối đa 20 tệp mỗi lần quét."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Request Limits"
 msgstr "Giới hạn yêu cầu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7362,24 +7369,24 @@ msgstr ""
 "Giá trị mặc định khớp với gói miễn phí. Tăng chúng nếu khóa API của bạn cho "
 "phép nhiều yêu cầu hơn; 0 sẽ tắt giới hạn và để VirusTotal điều tiết."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Requests per Minute"
 msgstr "Yêu cầu mỗi phút"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Requests per Day"
 msgstr "Yêu cầu mỗi ngày"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Counted across restarts."
 msgstr "Được tính qua các lần khởi động lại."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Information"
 msgstr "Thông tin"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7387,16 +7394,16 @@ msgstr ""
 "Gói miễn phí: 4 yêu cầu mỗi phút, 500 yêu cầu mỗi ngày. Có thể quét tệp có "
 "dung lượng tối đa 650 MB."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Delete VirusTotal API key"
 msgstr "Xóa khóa API VirusTotal"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7404,29 +7411,29 @@ msgstr ""
 "Thao tác này xóa khóa khỏi kho lưu trữ bảo mật. Bạn sẽ cần nhập lại khóa để "
 "dùng tính năng quét bằng VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:576
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Open urlscan.io website"
 msgstr "Mở trang web urlscan.io"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7434,7 +7441,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7444,11 +7451,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7456,184 +7463,184 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:595
+#: desktop/src/pages/SettingsPreferences.tsx:604
 msgid "Unable to read debug logs: {error}"
 msgstr "Không thể đọc nhật ký gỡ lỗi: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:603
+#: desktop/src/pages/SettingsPreferences.tsx:612
 msgid "Unable to read system information: {error}"
 msgstr "Không thể đọc thông tin hệ thống: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:610
+#: desktop/src/pages/SettingsPreferences.tsx:619
 msgid "ZIP archives"
 msgstr "Tệp nén ZIP"
 
-#: desktop/src/pages/SettingsPreferences.tsx:611
+#: desktop/src/pages/SettingsPreferences.tsx:620
 msgid "All files"
 msgstr "Tất cả tệp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:613
+#: desktop/src/pages/SettingsPreferences.tsx:622
 msgid "Logs exported successfully"
 msgstr "Đã xuất nhật ký thành công"
 
-#: desktop/src/pages/SettingsPreferences.tsx:615
+#: desktop/src/pages/SettingsPreferences.tsx:624
 msgid "Unable to export logs: {error}"
 msgstr "Không thể xuất nhật ký: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:627
+#: desktop/src/pages/SettingsPreferences.tsx:636
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "Đã xóa {count} tệp nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:630
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Unable to clear logs: {error}"
 msgstr "Không thể xóa nhật ký: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:637
+#: desktop/src/pages/SettingsPreferences.tsx:646
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:648
 msgid "Installation Type: {value}"
 msgstr "Kiểu cài đặt: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:640
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Distribution: {value}"
 msgstr "Bản phân phối: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:641
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid "Desktop Environment: {value}"
 msgstr "Môi trường desktop: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:642
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Rust Runtime: {value}"
 msgstr "Môi trường chạy Rust: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:643
+#: desktop/src/pages/SettingsPreferences.tsx:652
 msgid "Tauri Runtime: {value}"
 msgstr "Môi trường chạy Tauri: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:644
+#: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "Platform: {value}"
 msgstr "Nền tảng: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:654
 msgid "Architecture: {value}"
 msgstr "Kiến trúc: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:646
+#: desktop/src/pages/SettingsPreferences.tsx:655
 msgid "Version: {value}"
 msgstr "Phiên bản: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "System information copied to clipboard"
 msgstr "Đã sao chép thông tin hệ thống vào bộ nhớ tạm"
 
-#: desktop/src/pages/SettingsPreferences.tsx:652
+#: desktop/src/pages/SettingsPreferences.tsx:661
 msgid "Unable to copy system information: {error}"
 msgstr "Không thể sao chép thông tin hệ thống: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "Logging Settings"
 msgstr "Cài đặt ghi nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 "Mức càng cao thì nhật ký càng chi tiết; thay đổi được áp dụng ngay lập tức."
 
-#: desktop/src/pages/SettingsPreferences.tsx:658
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Log Level"
 msgstr "Mức nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:668
 msgid "Log File Location"
 msgstr "Vị trí tệp nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:661
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Log Management"
 msgstr "Quản lý nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:661
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Xuất tệp nén ZIP để gửi hỗ trợ hoặc xóa vĩnh viễn nhật ký của ứng dụng."
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:671
 msgid "Current Log Size"
 msgstr "Dung lượng nhật ký hiện tại"
 
-#: desktop/src/pages/SettingsPreferences.tsx:663
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Export Logs"
 msgstr "Xuất nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:663
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr ""
 "Lưu toàn bộ nhật ký gỡ lỗi đã lọc thông tin nhạy cảm vào một tệp nén ZIP."
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "Clear Logs"
 msgstr "Xóa nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "This permanently deletes all debug log files."
 msgstr "Thao tác này xóa vĩnh viễn toàn bộ tệp nhật ký gỡ lỗi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "Clear"
 msgstr "Xóa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:675
 msgid "System Information"
 msgstr "Thông tin hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:675
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Hữu ích khi khắc phục sự cố và báo cáo lỗi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Installation Type"
 msgstr "Kiểu cài đặt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Distribution"
 msgstr "Bản phân phối"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Desktop Environment"
 msgstr "Môi trường desktop"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Rust Runtime"
 msgstr "Môi trường chạy Rust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Tauri Runtime"
 msgstr "Môi trường chạy Tauri"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Platform"
 msgstr "Nền tảng"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy System Info"
 msgstr "Sao chép thông tin hệ thống"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy all system information to the clipboard."
 msgstr "Sao chép toàn bộ thông tin hệ thống vào bộ nhớ tạm."
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Loading system information…"
 msgstr "Đang tải thông tin hệ thống…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid "Clear logs"
 msgstr "Xóa nhật ký"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7644,7 +7651,7 @@ msgstr[0] ""
 "Thao tác này xóa vĩnh viễn {count} tệp nhật ký, tổng dung lượng {size}. "
 "Không thể hoàn tác thao tác này."
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid "Delete Logs"
 msgstr "Xóa nhật ký"
 
@@ -8259,6 +8266,16 @@ msgstr "Hệ thống đang được bảo vệ"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid ""
+#~ "When a scheduled scan finishes with no threats, ask to power the machine "
+#~ "off after a one-minute countdown you can cancel. Cancelled, failed, "
+#~ "incomplete scans and scans that found threats never shut down."
+#~ msgstr ""
+#~ "Khi một lần quét theo lịch kết thúc mà không có mối đe dọa, hãy hỏi có "
+#~ "tắt máy sau một phút đếm ngược mà bạn có thể hủy. Các lần quét bị hủy, "
+#~ "thất bại hoặc chưa hoàn tất và các lần quét phát hiện mối đe dọa sẽ không "
+#~ "bao giờ tắt máy."
 
 #~ msgid "After the Scan"
 #~ msgstr "Sau khi quét"

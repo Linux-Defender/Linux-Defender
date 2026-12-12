@@ -17,6 +17,7 @@ REDACTED = "<redacted-auth-key>"
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTRACTS = Path(__file__).with_name("cross-layer-contracts.json")
+CORE_SETTINGS = "crates/linux-defender-core/src/settings.rs"
 
 # Files that enumerate the shipped locales for humans or tooling. The MCP server
 # derives its schema from po/LINGUAS instead, so it is not listed.
@@ -116,6 +117,17 @@ def main() -> int:
             failures.append(f"StartupState field '{field}' is missing from desktop/src/api.ts")
         for field in sorted(ts_fields - rust_fields):
             failures.append(f"StartupState field '{field}' is missing from Rust model.rs")
+
+    # 1c. Every setting key exported from desktop/src/settingsKeys.ts has to be
+    # a real core setting: a shared constant that drifts leaves a switch that
+    # saves into nothing.
+    core_settings = set(re.findall(r'\(\s*"([a-z][a-z0-9_]*)",\s*Value::', read(f"{CORE_SETTINGS}")))
+    shared = re.findall(r'^export const [A-Z][A-Z0-9_]* = "([a-z][a-z0-9_]*)";', read("desktop/src/settingsKeys.ts"), re.M)
+    if not core_settings:
+        failures.append("cannot derive the core settings defaults from settings.rs")
+    for key in shared:
+        if core_settings and key not in core_settings:
+            failures.append(f"settingsKeys.ts exports '{key}', which is not a core setting")
 
     # 2b. The in-app documentation link must be allowlisted and use an existing
     # translated label, so it cannot open arbitrary URLs or add an untranslated ID.

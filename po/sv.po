@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 16:39-0500\n"
+"POT-Creation-Date: 2026-12-12 17:18-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -2880,7 +2880,7 @@ msgid "Back"
 msgstr "Tillbaka"
 
 #: desktop/src/App.tsx:999 desktop/src/App.tsx:1000 desktop/src/App.tsx:1002
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 #: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:287
 msgid "Saving…"
 msgstr "Sparar…"
@@ -2962,8 +2962,8 @@ msgstr ""
 msgid "Version"
 msgstr "Version"
 
-#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:360
-#: desktop/src/pages/SettingsPreferences.tsx:361
+#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:370
 msgid "Language"
 msgstr "Språk"
 
@@ -3024,14 +3024,14 @@ msgstr "Kom ihåg mitt val"
 #: desktop/src/pages/Network.tsx:556 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Profiles.tsx:246 desktop/src/pages/Quarantine.tsx:413
 #: desktop/src/pages/Results.tsx:254 desktop/src/pages/Scan.tsx:280
-#: desktop/src/pages/Scan.tsx:892 desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/Scan.tsx:892 desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:678
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:148
+#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:157
 msgid "Minimize to tray"
 msgstr "Minimera till systemfältet"
 
@@ -3057,7 +3057,7 @@ msgstr "Avbryt genomsökningen och stäng"
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:381
 #: desktop/src/pages/Scan.tsx:387 desktop/src/pages/Scan.tsx:399
-#: desktop/src/pages/SettingsPreferences.tsx:430
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Close"
 msgstr "Stäng"
 
@@ -3250,7 +3250,7 @@ msgstr ""
 "här kontrollen."
 
 #: desktop/src/HelperTrustErrorDialog.tsx:74 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1135
+#: desktop/src/pages/ConfigPreferences.tsx:1138
 msgid "Technical details"
 msgstr "Tekniska detaljer"
 
@@ -3260,7 +3260,7 @@ msgstr "Öppna reparationsanvisningarna"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:82
-#: desktop/src/pages/ConfigPreferences.tsx:1139
+#: desktop/src/pages/ConfigPreferences.tsx:1142
 msgid "See Configuration"
 msgstr "Se Konfiguration"
 
@@ -3431,8 +3431,8 @@ msgstr "Avbruten"
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:71 desktop/src/pages/Results.tsx:85
 #: desktop/src/pages/Results.tsx:92
-#: desktop/src/pages/SettingsPreferences.tsx:643
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:652
+#: desktop/src/pages/SettingsPreferences.tsx:676
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
@@ -3748,7 +3748,7 @@ msgstr "Det gick inte att kopiera kommandot: {error}"
 #: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
 #: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:895
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -3845,7 +3845,7 @@ msgid "Running"
 msgstr "Körs"
 
 #: desktop/src/pages/Components.tsx:144
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:430
 msgid "Installed"
 msgstr "Installerad"
 
@@ -3854,7 +3854,7 @@ msgid "Stopped"
 msgstr "Stoppad"
 
 #: desktop/src/pages/Components.tsx:146 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:432
 msgid "Not installed"
 msgstr "Inte installerad"
 
@@ -4012,7 +4012,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:315
 #: desktop/src/pages/ConfigPreferences.tsx:378
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Add"
 msgstr "Lägg till"
 
@@ -4045,7 +4045,7 @@ msgstr "Ta bort {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:396
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:843
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -4182,7 +4182,7 @@ msgid "Changes saved."
 msgstr "Ändringarna sparades."
 
 #: desktop/src/pages/ConfigPreferences.tsx:974
-#: desktop/src/pages/SettingsPreferences.tsx:399
+#: desktop/src/pages/SettingsPreferences.tsx:408
 msgid "Database Updates"
 msgstr "Databasuppdateringar"
 
@@ -4584,7 +4584,7 @@ msgstr ""
 "hemmapp utan att spara den som ett uttryckligt mål."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1104
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Skip on Battery"
 msgstr "Hoppa över vid batteridrift"
 
@@ -4605,26 +4605,22 @@ msgstr ""
 msgid "After a Scan"
 msgstr "Efter en genomsökning"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/pages/ConfigPreferences.tsx:1109
 msgid "Shut Down After a Scheduled Scan"
 msgstr "Stäng av efter en schemalagd genomsökning"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1108
-msgid ""
-"When a scheduled scan finishes with no threats, ask to power the machine off "
-"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
-"scans and scans that found threats never shut down."
-msgstr ""
-"När en schemalagd genomsökning avslutas utan hot, fråga om datorn ska "
-"stängas av efter en nedräkning på en minut som du kan avbryta. Avbrutna, "
-"misslyckade eller ofullständiga genomsökningar och genomsökningar som "
-"hittade hot stänger aldrig av datorn."
-
 #: desktop/src/pages/ConfigPreferences.tsx:1109
+msgid ""
+"When a scheduled scan finishes and finds no threats, a one-minute countdown "
+"offers to power the machine off and can be cancelled. Cancelled, failed, and "
+"incomplete scans, and scans that found threats, never shut down."
+msgstr "When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1110
 msgid "Also After Manual Scans"
 msgstr "Även efter manuella genomsökningar"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1109
+#: desktop/src/pages/ConfigPreferences.tsx:1110
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
@@ -4632,17 +4628,23 @@ msgstr ""
 "Använd samma nedräkning för genomsökningar du startar i appen, inte bara "
 "schemalagda."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1114
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1112
+msgid ""
+"These values are applied with the rest of the configuration. The Scan screen "
+"has the same switch and saves it immediately."
+msgstr "These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately."
+
+#: desktop/src/pages/ConfigPreferences.tsx:1117
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 msgid "Save & Apply"
 msgstr "Spara & tillämpa"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1115
+#: desktop/src/pages/ConfigPreferences.tsx:1118
 msgid "Apply Configuration"
 msgstr "Tillämpa konfiguration"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1116
+#: desktop/src/pages/ConfigPreferences.tsx:1119
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4652,7 +4654,7 @@ msgstr ""
 "auktoriseringsbegäran."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1120
+#: desktop/src/pages/ConfigPreferences.tsx:1123
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4660,23 +4662,23 @@ msgstr ""
 "Skanner- och On-Access-ändringar delar ett förslag på clamd.conf; ingen av "
 "formulären kan skriva över den annans separata ändringar."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1126
+#: desktop/src/pages/ConfigPreferences.tsx:1129
 msgid "Loading configuration files…"
 msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "Unsaved edits in this session."
 msgstr "Unsaved edits in this session."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1129
+#: desktop/src/pages/ConfigPreferences.tsx:1132
 msgid "Everything is saved."
 msgstr "Everything is saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1152
 msgid "Keep your unsaved edits?"
 msgstr "Keep your unsaved edits?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1152
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
@@ -4686,11 +4688,11 @@ msgstr ""
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "Keep edits"
 msgstr "Keep edits"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1159
+#: desktop/src/pages/ConfigPreferences.tsx:1162
 msgid "Discard edits and open"
 msgstr "Discard edits and open"
 
@@ -5158,9 +5160,9 @@ msgstr "Tidigare genomsökningar och uppdateringar"
 #: desktop/src/pages/Logs.tsx:412 desktop/src/pages/Logs.tsx:446
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:387
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:671
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Uppdatera"
@@ -5372,8 +5374,8 @@ msgstr "Uppdaterar…"
 
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:659
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:668
+#: desktop/src/pages/SettingsPreferences.tsx:671
 msgid "Loading…"
 msgstr "Läser in…"
 
@@ -5606,7 +5608,7 @@ msgid "Set up"
 msgstr "Ställ in"
 
 #: desktop/src/pages/Overview.tsx:254
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:597
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fil"
@@ -5641,8 +5643,8 @@ msgid "See detailed scan history"
 msgstr "Visa detaljerad genomsökningshistorik"
 
 #: desktop/src/pages/Preferences.tsx:22
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Behavior"
 msgstr "Beteende"
 
@@ -5667,7 +5669,7 @@ msgid "On-Access"
 msgstr "Vid åtkomst"
 
 #: desktop/src/pages/Preferences.tsx:29
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "YARA Rules"
 msgstr "YARA-regler"
 
@@ -5686,12 +5688,12 @@ msgid "Debug"
 msgstr "Felsökning"
 
 #: desktop/src/pages/Preferences.tsx:109
-#: desktop/src/pages/SettingsPreferences.tsx:171
+#: desktop/src/pages/SettingsPreferences.tsx:180
 msgid "Unable to load preferences: {error}"
 msgstr "Det gick inte att läsa in inställningarna: {error}"
 
 #: desktop/src/pages/Preferences.tsx:158
-#: desktop/src/pages/SettingsPreferences.tsx:185
+#: desktop/src/pages/SettingsPreferences.tsx:194
 msgid "Could not save preference: {error}"
 msgstr "Det gick inte att spara inställningen: {error}"
 
@@ -5744,7 +5746,7 @@ msgid "Add Path"
 msgstr "Lägg till sökväg"
 
 #: desktop/src/pages/Profiles.tsx:104 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Pattern"
 msgstr "Mönster"
 
@@ -5856,8 +5858,8 @@ msgstr "Duplicera"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -6522,8 +6524,8 @@ msgstr "API-nyckel tillgänglig"
 msgid "Scan with VirusTotal"
 msgstr "Sök igenom med VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
 msgstr "API-nyckel"
 
@@ -6728,7 +6730,9 @@ msgstr "Shut Down When Done"
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
-msgstr "Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night."
+msgstr ""
+"Power the computer off after a scan that finds nothing, so an unattended "
+"scan does not leave it running all night."
 
 #: desktop/src/pages/Scan.tsx:859
 msgid "Shut down after a clean scan"
@@ -6742,7 +6746,9 @@ msgstr "Applies to this scan and is saved for the next one."
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
-msgstr "A one-minute countdown starts only after a scan that finishes normally and finds no threats."
+msgstr ""
+"A one-minute countdown starts only after a scan that finishes normally and "
+"finds no threats."
 
 #: desktop/src/pages/Scan.tsx:866
 msgid "Threats, errors, or a cancelled scan leave the computer on."
@@ -6767,7 +6773,8 @@ msgstr "Full System Check"
 #: desktop/src/pages/Scan.tsx:877
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
-msgstr "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+msgstr ""
+"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
 #: desktop/src/pages/Scan.tsx:881
 msgid "Runs the three checks in sequence with administrator authorization."
@@ -6882,25 +6889,25 @@ msgid_plural "{count} bytes"
 msgstr[0] "{count} byte"
 msgstr[1] "{count} byte"
 
-#: desktop/src/pages/SettingsPreferences.tsx:149
+#: desktop/src/pages/SettingsPreferences.tsx:158
 msgid "Quit completely"
 msgstr "Avsluta helt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:150
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:159
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Always ask"
 msgstr "Fråga alltid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:210
+#: desktop/src/pages/SettingsPreferences.tsx:219
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "Kan inte välja mapp för YARA-regler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:218
+#: desktop/src/pages/SettingsPreferences.tsx:227
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "Kan inte öppna mapp för YARA-regler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. Linux "
 "Defender does not download or update YARA rules; manage this folder yourself."
@@ -6909,15 +6916,15 @@ msgstr ""
 "skanningar. Linux Defender laddar inte ner eller uppdaterar YARA-regler; "
 "hantera denna mapp själv."
 
-#: desktop/src/pages/SettingsPreferences.tsx:224
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Rules Folder"
 msgstr "Regelfläder"
 
-#: desktop/src/pages/SettingsPreferences.tsx:224
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Endast vanliga .yar- och .yara-filer i denna mapp laddas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:227
+#: desktop/src/pages/SettingsPreferences.tsx:236
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -6927,7 +6934,7 @@ msgstr ""
 "skanning väljer den när regler finns tillgängliga; en explicit vald daemon-"
 "backend kan inte ladda dessa regler."
 
-#: desktop/src/pages/SettingsPreferences.tsx:228
+#: desktop/src/pages/SettingsPreferences.tsx:237
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -6935,11 +6942,11 @@ msgstr ""
 "Använd endast regler från källor du litar på. ClamAV stöder en delmängd av "
 "YARA-regler."
 
-#: desktop/src/pages/SettingsPreferences.tsx:230
+#: desktop/src/pages/SettingsPreferences.tsx:239
 msgid "Suggested documentation"
 msgstr "Föreslagen dokumentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:241
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -6947,19 +6954,19 @@ msgstr ""
 "Dessa länkar förklarar regelformatet. Inget laddas ner eller aktiveras "
 "automatiskt; lägg endast till regler du har granskat."
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Example rules copied"
 msgstr "Exempelregler kopierade"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Could not copy example rules: {error}"
 msgstr "Kunde inte kopiera exempelregler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:242
 msgid "Copy example rules"
 msgstr "Kopiera exempelregler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:234
+#: desktop/src/pages/SettingsPreferences.tsx:243
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -6967,84 +6974,84 @@ msgstr ""
 "Exemplet är kompatibelt med ClamAV och inaktivt tills du kopierar det till "
 "din regelflader som en .yar-fil och granskar det."
 
-#: desktop/src/pages/SettingsPreferences.tsx:237
+#: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Choose Folder"
 msgstr "Välj mapp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:238
+#: desktop/src/pages/SettingsPreferences.tsx:247
 msgid "Open Folder"
 msgstr "Öppna mapp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:245
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid "Light"
 msgstr "Ljust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:255
 msgid "Dark"
 msgstr "Mörkt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:256
 msgid "High Contrast"
 msgstr "Hög kontrast"
 
-#: desktop/src/pages/SettingsPreferences.tsx:248
+#: desktop/src/pages/SettingsPreferences.tsx:257
 msgid "Sepia"
 msgstr "Sepia"
 
-#: desktop/src/pages/SettingsPreferences.tsx:249
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "System"
 msgstr "System"
 
-#: desktop/src/pages/SettingsPreferences.tsx:281
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "Det gick inte att läsa temats stilmallar: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:306
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "Det gick inte att skapa den egna stilmallen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:314
+#: desktop/src/pages/SettingsPreferences.tsx:393
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "Det gick inte att läsa in temats stilmall: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to open the themes folder: {error}"
 msgstr "Det gick inte att öppna temamappen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:324
+#: desktop/src/pages/SettingsPreferences.tsx:333
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Det gick inte att läsa integrationerna med filhanteraren: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:350
 msgid "{name} integration removed"
 msgstr "Integrationen {name} togs bort"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "{name} integration repaired"
 msgstr "Integrationen {name} reparerades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid "{name} integration installed"
 msgstr "Integrationen {name} installerades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "install"
 msgstr "installera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "repair"
 msgstr "reparera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "remove"
 msgstr "ta bort"
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "Integration {action} failed: {error}"
 msgstr "Åtgärden {action} för integrationen misslyckades: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -7052,41 +7059,41 @@ msgstr ""
 "Åsidosätt applikationsspråket. Starta om Linux Defender för att tillämpa "
 "språkändringen."
 
-#: desktop/src/pages/SettingsPreferences.tsx:362
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Starta om Linux Defender för att tillämpa det nya språket"
 
-#: desktop/src/pages/SettingsPreferences.tsx:363
+#: desktop/src/pages/SettingsPreferences.tsx:372
 msgid "Automatic (System)"
 msgstr "Automatiskt (systemet)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Starta om nu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:379
 msgid "Window Behavior"
 msgstr "Fönsterbeteende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:376
 msgid "Configure what happens when closing the main window."
 msgstr "Ställ in vad som händer när huvudfönstret stängs."
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:377
 msgid "When closing window"
 msgstr "När fönstret stängs"
 
-#: desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:378
 msgid "Start in System Tray"
 msgstr "Starta i systemfältet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:378
 msgid "Launch in the background and show only the tray icon."
 msgstr "Starta i bakgrunden och visa bara ikonen i systemfältet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:379
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -7094,28 +7101,28 @@ msgstr ""
 "Systemfältet är inte tillgängligt. Inställningar för fönsterbeteende kräver "
 "ett aktivt systemfält."
 
-#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:380
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
+#: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:383
 msgid "Appearance"
 msgstr "Utseende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:383
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "Välj ett färgtema eller läs in din egen stilmall från temamappen."
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Tema"
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -7123,36 +7130,36 @@ msgstr ""
 "Hög kontrast och Sepia behåller sin egen accentfärg. Egna stilmallar är ren "
 "CSS, begränsade till 256 kB, och läser inte in fjärrresurser."
 
-#: desktop/src/pages/SettingsPreferences.tsx:379
-#: desktop/src/pages/SettingsPreferences.tsx:380
+#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid "Custom: {name}"
 msgstr "Egen: {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:390
 msgid "Custom stylesheet…"
 msgstr "Egen stilmall…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:383
+#: desktop/src/pages/SettingsPreferences.tsx:392
 msgid "Open Themes Folder"
 msgstr "Öppna temamappen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:393
 msgid "Reload"
 msgstr "Läs in igen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Window Appearance"
 msgstr "Fönsterutseende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:388
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Choose how the application window frame is drawn."
 msgstr "Välj hur programfönstrets ram ritas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:398
 msgid "Use System Title Bar"
 msgstr "Använd systemets namnlist"
 
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:398
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -7160,36 +7167,36 @@ msgstr ""
 "Stäng av detta för att rita minimera-, maximera- och stängningskontroller i "
 "Linux Defender. Starta om för att tillämpa."
 
-#: desktop/src/pages/SettingsPreferences.tsx:391
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Starta om Linux Defender för att tillämpa ändringen av titelraden"
 
-#: desktop/src/pages/SettingsPreferences.tsx:395
+#: desktop/src/pages/SettingsPreferences.tsx:404
 msgid "Scan Behavior"
 msgstr "Genomsökningsbeteende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Show Live Scan Progress"
 msgstr "Visa genomsökningsförlopp i realtid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:396
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Display files being scanned in real time."
 msgstr "Visa filer som genomsöks i realtid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:406
 msgid "Desktop Notifications"
 msgstr "Skrivbordsaviseringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:406
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr ""
 "Tillåt aviseringar om genomsökningar, uppdateringar, enheter och VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:400
+#: desktop/src/pages/SettingsPreferences.tsx:409
 msgid "Update inactivity timeout (minutes)"
 msgstr "Tidsgräns för inaktiv uppdatering (minuter)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:400
+#: desktop/src/pages/SettingsPreferences.tsx:409
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -7197,12 +7204,12 @@ msgstr ""
 "Antal minuter utan utdata innan en manuell databasuppdatering stoppas. "
 "Aktiva uppdateringar har ingen total tidsgräns."
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:414
+#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:423
 msgid "File Manager Integration"
 msgstr "Filhanterarintegration"
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -7210,60 +7217,60 @@ msgstr ""
 "Lägg till åtgärder i snabbmenyn för de filhanterare som stöds. Installerade "
 "paket ställer in dessa automatiskt; andra format kan lägga till dem här."
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:422
 msgid "Configure Integration"
 msgstr "Konfigurera integration"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:415
+#: desktop/src/pages/SettingsPreferences.tsx:424
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Installera, reparera eller ta bort åtgärderna i snabbmenyn 'Skanna med Linux "
 "Defender'."
 
-#: desktop/src/pages/SettingsPreferences.tsx:424
+#: desktop/src/pages/SettingsPreferences.tsx:433
 msgid "Partially installed"
 msgstr "Delvis installerad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:426
+#: desktop/src/pages/SettingsPreferences.tsx:435
 msgid "Not available"
 msgstr "Inte tillgänglig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:426
+#: desktop/src/pages/SettingsPreferences.tsx:435
 msgid "missing"
 msgstr "saknas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Repair"
 msgstr "Reparera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:436
 msgid "Install"
 msgstr "Installera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:458
+#: desktop/src/pages/SettingsPreferences.tsx:467
 msgid "This exclusion already exists"
 msgstr "Det här undantaget finns redan"
 
-#: desktop/src/pages/SettingsPreferences.tsx:474
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Unable to choose exclusions: {error}"
 msgstr "Det gick inte att välja undantag: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Preset Exclusions"
 msgstr "Förinställda undantag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Vanliga kataloger som undantas från genomsökning. Ändringar sparas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Custom Exclusions"
 msgstr "Egna undantag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -7271,96 +7278,96 @@ msgstr ""
 "Välj filer eller mappar, eller ange en absolut sökväg eller ett mönster. "
 "Ändringar sparas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Exclusion pattern"
 msgstr "Undantagsmönster"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "/path/to/exclude or *.tmp"
 msgstr "/sökväg/att/undanta eller *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Directory"
 msgstr "Katalog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:517
 msgid "Remove {pattern}"
 msgstr "Ta bort {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "General"
 msgstr "Allmänt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Genomsök lagringsenheter automatiskt när de ansluts."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Enable Device Auto-Scan"
 msgstr "Aktivera automatisk enhetsgenomsökning"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Device Types"
 msgstr "Enhetstyper"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Välj vilka typer av monterade enheter som får genomsökas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Options"
 msgstr "Alternativ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Max Device Size (GB)"
 msgstr "Maximal enhetsstorlek (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 innebär ingen storleksgräns; enheter större än 10 000 GB godtas inte."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Scan Delay (seconds)"
 msgstr "Fördröjning före genomsökning (sekunder)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Vänta efter montering innan genomsökningen startar (0–60 sekunder)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Auto-Quarantine Threats"
 msgstr "Sätt hot automatiskt i karantän"
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Notifications"
 msgstr "Aviseringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Show desktop notifications for device scan events."
 msgstr "Visa skrivbordsaviseringar om enhetsgenomsökningar."
 
-#: desktop/src/pages/SettingsPreferences.tsx:527
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Skrivbordsaviseringar är inaktiverade globalt under Beteende."
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:549
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr "VirusTotal-API-nycklar måste bestå av exakt 64 hexadecimala tecken"
 
-#: desktop/src/pages/SettingsPreferences.tsx:543
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Unable to save the API key"
 msgstr "Det gick inte att spara API-nyckeln"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Unable to delete the API key"
 msgstr "Det gick inte att ta bort API-nyckeln"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7368,71 +7375,71 @@ msgstr ""
 "Nycklar lagras i operativsystemets nyckelring eller i det uttryckligen "
 "aktiverade kompatibilitetsalternativet. De visas aldrig i gränssnittet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Konfigurerad ({masked}) med {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "maskerad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Keyring is locked"
 msgstr "Nyckelringen är låst"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Keyring unavailable"
 msgstr "Nyckelringen är inte tillgänglig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Inte konfigurerad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Exakt 64 hexadecimala tecken."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Save Key"
 msgstr "Spara nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Get a free API key"
 msgstr "Skaffa en kostnadsfri API-nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete Key"
 msgstr "Ta bort nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "When API key is missing"
 msgstr "När API-nyckeln saknas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Open VirusTotal website"
 msgstr "Öppna VirusTotals webbplats"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Show notification only"
 msgstr "Visa endast en avisering"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Automatic hash check"
 msgstr "Automatisk hashkontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7440,11 +7447,11 @@ msgstr ""
 "Efter en skanning, kontrollera filhashar med VirusTotal. Filer laddas inte "
 "upp. Kräver en konfigurerad nyckel; begränsat till 20 filer per skanning."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Request Limits"
 msgstr "Begränsningar för förfrågningar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7453,24 +7460,24 @@ msgstr ""
 "tillåter fler förfrågningar. 0 stänger av en gräns och överlåter "
 "begränsningen till VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Requests per Minute"
 msgstr "Begäranden per minut"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Requests per Day"
 msgstr "Begäranden per dag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Counted across restarts."
 msgstr "Räkningen behålls vid omstart."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Information"
 msgstr "Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7478,16 +7485,16 @@ msgstr ""
 "Kostnadsfri nivå: 4 förfrågningar per minut, 500 per dag. Filer på upp till "
 "650 MB kan genomsökas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Open URL inspection"
 msgstr "Öppna URL-inspektion"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Delete VirusTotal API key"
 msgstr "Ta bort VirusTotal-API-nyckeln"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7495,29 +7502,29 @@ msgstr ""
 "Nyckeln tas bort från den säkra lagringen. Du måste ange den igen för att "
 "använda VirusTotal-genomsökning."
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:576
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Ange din urlscan API-nyckel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "The urlscan API key cannot contain spaces."
 msgstr "urlscan API-nyckeln får inte innehålla mellanslag."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Klistra in API-nyckeln från dina kontoinställningar på urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Skaffa en API-nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Open urlscan.io website"
 msgstr "Öppna urlscan.io-webbplatsen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7525,7 +7532,7 @@ msgstr ""
 "urlscan.io besöker webbplatser i en fjärrwebbläsare och registrerar "
 "sidaktivitet. Det är inte en lokal filskanning eller ett antivirusbeslut."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7535,11 +7542,11 @@ msgstr ""
 "kan exponera privata eller interna adresser. Skicka aldrig "
 "inloggningslänkar, sessionstokens eller konfidentiell information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Delete urlscan.io API key"
 msgstr "Ta bort urlscan.io API-nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:589
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7547,183 +7554,183 @@ msgstr ""
 "Detta tar bort nyckeln från säker lagring. Du måste ange den igen för att "
 "skicka in URL:er till urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:595
+#: desktop/src/pages/SettingsPreferences.tsx:604
 msgid "Unable to read debug logs: {error}"
 msgstr "Det gick inte att läsa felsökningsloggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:603
+#: desktop/src/pages/SettingsPreferences.tsx:612
 msgid "Unable to read system information: {error}"
 msgstr "Det gick inte att läsa systeminformationen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:610
+#: desktop/src/pages/SettingsPreferences.tsx:619
 msgid "ZIP archives"
 msgstr "ZIP-arkiv"
 
-#: desktop/src/pages/SettingsPreferences.tsx:611
+#: desktop/src/pages/SettingsPreferences.tsx:620
 msgid "All files"
 msgstr "Alla filer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:613
+#: desktop/src/pages/SettingsPreferences.tsx:622
 msgid "Logs exported successfully"
 msgstr "Loggarna exporterades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:615
+#: desktop/src/pages/SettingsPreferences.tsx:624
 msgid "Unable to export logs: {error}"
 msgstr "Det gick inte att exportera loggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:627
+#: desktop/src/pages/SettingsPreferences.tsx:636
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} loggfil rensades"
 msgstr[1] "{count} loggfiler rensades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:630
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Unable to clear logs: {error}"
 msgstr "Det gick inte att rensa loggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:637
+#: desktop/src/pages/SettingsPreferences.tsx:646
 msgid "Linux Defender System Information"
 msgstr "Linux Defender-systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:648
 msgid "Installation Type: {value}"
 msgstr "Installationstyp: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:640
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Distribution: {value}"
 msgstr "Distribution: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:641
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid "Desktop Environment: {value}"
 msgstr "Skrivbordsmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:642
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Rust Runtime: {value}"
 msgstr "Rust-körmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:643
+#: desktop/src/pages/SettingsPreferences.tsx:652
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri-körmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:644
+#: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "Platform: {value}"
 msgstr "Plattform: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:654
 msgid "Architecture: {value}"
 msgstr "Arkitektur: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:646
+#: desktop/src/pages/SettingsPreferences.tsx:655
 msgid "Version: {value}"
 msgstr "Version: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "System information copied to clipboard"
 msgstr "Systeminformationen kopierades till urklipp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:652
+#: desktop/src/pages/SettingsPreferences.tsx:661
 msgid "Unable to copy system information: {error}"
 msgstr "Det gick inte att kopiera systeminformationen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "Logging Settings"
 msgstr "Loggningsinställningar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "Högre nivåer ger mer detaljerade loggar och tillämpas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:658
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Log Level"
 msgstr "Loggnivå"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:668
 msgid "Log File Location"
 msgstr "Loggfilens plats"
 
-#: desktop/src/pages/SettingsPreferences.tsx:661
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Log Management"
 msgstr "Logghantering"
 
-#: desktop/src/pages/SettingsPreferences.tsx:661
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Exportera ett ZIP-arkiv för support eller rensa programloggarna permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:671
 msgid "Current Log Size"
 msgstr "Loggarnas aktuella storlek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:663
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Export Logs"
 msgstr "Exportera loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:663
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Spara alla sanerade felsökningsloggar i ett ZIP-arkiv."
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "Clear Logs"
 msgstr "Rensa loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "This permanently deletes all debug log files."
 msgstr "Det här tar bort alla felsökningsloggar permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:673
 msgid "Clear"
 msgstr "Rensa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:675
 msgid "System Information"
 msgstr "Systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:675
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Användbart vid felsökning och felrapporter."
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Installation Type"
 msgstr "Installationstyp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Distribution"
 msgstr "Distribution"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Desktop Environment"
 msgstr "Skrivbordsmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Rust Runtime"
 msgstr "Rust-körmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Tauri Runtime"
 msgstr "Tauri-körmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Platform"
 msgstr "Plattform"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy System Info"
 msgstr "Kopiera systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Copy all system information to the clipboard."
 msgstr "Kopiera all systeminformation till urklipp."
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:676
 msgid "Loading system information…"
 msgstr "Läser in systeminformation…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid "Clear logs"
 msgstr "Rensa loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7737,7 +7744,7 @@ msgstr[1] ""
 "Det här tar permanent bort {count} loggfiler på sammanlagt {size}. Åtgärden "
 "kan inte ångras."
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:678
 msgid "Delete Logs"
 msgstr "Ta bort loggar"
 
@@ -8361,6 +8368,16 @@ msgstr "Systemet är skyddat"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "En skanning pågår — avsluta den innan du startar om"
+
+#~ msgid ""
+#~ "When a scheduled scan finishes with no threats, ask to power the machine "
+#~ "off after a one-minute countdown you can cancel. Cancelled, failed, "
+#~ "incomplete scans and scans that found threats never shut down."
+#~ msgstr ""
+#~ "När en schemalagd genomsökning avslutas utan hot, fråga om datorn ska "
+#~ "stängas av efter en nedräkning på en minut som du kan avbryta. Avbrutna, "
+#~ "misslyckade eller ofullständiga genomsökningar och genomsökningar som "
+#~ "hittade hot stänger aldrig av datorn."
 
 #~ msgid "After the Scan"
 #~ msgstr "Efter genomsökningen"

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { cloneElement, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 
 import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
 import { _, activeCatalog, ngettext } from "../i18n";
@@ -136,7 +136,16 @@ function addPickedExclusions(current: Exclusion[], paths: string[], type: "direc
 }
 
 function Field({ label, children, detail }: { label: string; children: ReactNode; detail?: string }) {
-  return <label className="preference-row setting-row"><span className="row-copy"><strong>{label}</strong>{detail && <small>{detail}</small>}</span><span className="field-control">{children}</span></label>;
+  // A row whose only control is a checkbox is a switch: it renders as one, the
+  // same way the Scan screen and the configuration pages do, so an on/off
+  // preference never looks like a different kind of setting on another page.
+  const checkbox = isValidElement<{ type?: string; className?: string }>(children) && children.type === "input" && children.props.type === "checkbox";
+  // The existing classes are kept, so a checkbox that opts out of the switch
+  // idiom still looks the way its page asked for.
+  const control = checkbox
+    ? cloneElement(children as ReactElement<{ className?: string }>, { className: ["switch-control", (children as ReactElement<{ className?: string }>).props.className].filter(Boolean).join(" ") })
+    : children;
+  return <label className="preference-row setting-row"><span className="row-copy"><strong>{label}</strong>{detail && <small>{detail}</small>}</span><span className="field-control">{control}</span></label>;
 }
 
 function Section({ title, children, description }: { title: string; children?: ReactNode; description?: string }) {
