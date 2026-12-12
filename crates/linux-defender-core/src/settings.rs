@@ -183,58 +183,94 @@ pub fn frontend_settings(mut settings: Value) -> Value {
     settings
 }
 
+/// Every supported setting, so a fresh install starts with a complete and
+/// documented settings file.
+///
+/// Built as an explicit map rather than one long `json!` literal: the literal
+/// exceeded the macro's recursion limit once the list grew, and a crate-wide
+/// limit bump would also hide real recursion problems elsewhere.
 pub fn default_settings() -> Value {
-    let mut settings = json!({
-        "language": "auto",
-        "notifications_enabled": true,
-        "minimize_to_tray": false,
-        "start_minimized": false,
-        "close_behavior": null,
-        "quarantine_directory": "",
-        "scheduled_scans_enabled": false,
-        "schedule_frequency": "weekly",
-        "schedule_time": "02:00",
-        "schedule_targets": [],
-        "schedule_skip_on_battery": true,
-        "schedule_auto_quarantine": false,
-        "schedule_day_of_week": 0,
-        "schedule_day_of_month": 1,
-        "exclusion_patterns": default_exclusion_patterns(),
-        "scan_backend": "auto",
-        "yara_rules_directory": "",
-        "daemon_socket_path": "",
-        "clamd_conf_path": "",
-        "freshclam_conf_path": "",
-        "update_inactivity_timeout_minutes": DEFAULT_UPDATE_INACTIVITY_TIMEOUT_MINUTES,
-        "clamd_size_limit_unit_migration_done": false,
-        "privileged_helper_prompt_skipped_version": "",
-        "virustotal_api_key": null,
-        "urlscan_api_key": null,
-        "allow_plaintext_api_key_fallback": false,
-        "virustotal_remember_no_key_action": "none",
+    let entries: [(&str, Value); 43] = [
+        ("language", Value::String("auto".into())),
+        ("notifications_enabled", Value::Bool(true)),
+        ("minimize_to_tray", Value::Bool(false)),
+        ("start_minimized", Value::Bool(false)),
+        ("close_behavior", Value::Null),
+        ("quarantine_directory", Value::String("".into())),
+        ("scheduled_scans_enabled", Value::Bool(false)),
+        ("schedule_frequency", Value::String("weekly".into())),
+        ("schedule_time", Value::String("02:00".into())),
+        ("schedule_targets", json!([])),
+        ("schedule_skip_on_battery", Value::Bool(true)),
+        ("schedule_auto_quarantine", Value::Bool(false)),
+        // Opt-in, off by default: power the machine off once an unattended scan
+        // settles. Never fires while an infection is still unreviewed.
+        ("shutdown_after_scan", Value::Bool(false)),
+        ("shutdown_after_manual_scan", Value::Bool(false)),
+        ("schedule_day_of_week", Value::from(0)),
+        ("schedule_day_of_month", Value::from(1)),
+        ("exclusion_patterns", default_exclusion_patterns()),
+        ("scan_backend", Value::String("auto".into())),
+        ("yara_rules_directory", Value::String("".into())),
+        ("daemon_socket_path", Value::String("".into())),
+        ("clamd_conf_path", Value::String("".into())),
+        ("freshclam_conf_path", Value::String("".into())),
+        (
+            "update_inactivity_timeout_minutes",
+            Value::from(DEFAULT_UPDATE_INACTIVITY_TIMEOUT_MINUTES),
+        ),
+        ("clamd_size_limit_unit_migration_done", Value::Bool(false)),
+        (
+            "privileged_helper_prompt_skipped_version",
+            Value::String("".into()),
+        ),
+        ("virustotal_api_key", Value::Null),
+        ("urlscan_api_key", Value::Null),
+        ("allow_plaintext_api_key_fallback", Value::Bool(false)),
+        (
+            "virustotal_remember_no_key_action",
+            Value::String("none".into()),
+        ),
         // Opt-in: after a scan, check only file hashes at VirusTotal. Default
         // off because it discloses hashes to a third party.
-        "virustotal_auto_hash_check": false,
-        "audit_limited_scan": false,
-        "urlscan_remember_no_key_action": "none",
-        "debug_log_level": "WARNING",
-        "debug_log_max_size_mb": 5,
-        "debug_log_max_files": 3,
-        "show_live_progress": true,
-        "device_auto_scan_enabled": false,
-        "device_auto_scan_types": ["removable", "external"],
-        "device_auto_scan_notify": true,
-        "device_auto_scan_max_size_gb": 32,
-        "device_auto_scan_delay_seconds": 3,
-        "device_auto_scan_auto_quarantine": false,
-        "device_auto_scan_skip_on_battery": true
-    });
-    settings["use_system_titlebar"] = Value::Bool(true);
-    settings["launch_at_login"] = Value::Bool(false);
-    settings["virustotal_requests_per_minute"] =
-        Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_MINUTE);
-    settings["virustotal_requests_per_day"] = Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_DAY);
-    settings
+        ("virustotal_auto_hash_check", Value::Bool(false)),
+        ("audit_limited_scan", Value::Bool(false)),
+        (
+            "urlscan_remember_no_key_action",
+            Value::String("none".into()),
+        ),
+        ("debug_log_level", Value::String("WARNING".into())),
+        ("debug_log_max_size_mb", Value::from(5)),
+        ("debug_log_max_files", Value::from(3)),
+        ("show_live_progress", Value::Bool(true)),
+        ("device_auto_scan_enabled", Value::Bool(false)),
+        ("device_auto_scan_types", json!(["removable", "external"])),
+        ("device_auto_scan_notify", Value::Bool(true)),
+        ("device_auto_scan_max_size_gb", Value::from(32)),
+        ("device_auto_scan_delay_seconds", Value::from(3)),
+        ("device_auto_scan_auto_quarantine", Value::Bool(false)),
+        ("device_auto_scan_skip_on_battery", Value::Bool(true)),
+    ];
+    let mut settings: serde_json::Map<String, Value> = entries
+        .into_iter()
+        .map(|(key, value)| (key.to_owned(), value))
+        .collect();
+    // Derived values that depend on other defaults rather than a fixed literal.
+    for (key, value) in [
+        ("use_system_titlebar", Value::Bool(true)),
+        ("launch_at_login", Value::Bool(false)),
+        (
+            "virustotal_requests_per_minute",
+            Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_MINUTE),
+        ),
+        (
+            "virustotal_requests_per_day",
+            Value::from(DEFAULT_VIRUSTOTAL_REQUESTS_PER_DAY),
+        ),
+    ] {
+        settings.insert(key.to_owned(), value);
+    }
+    Value::Object(settings)
 }
 
 pub fn default_exclusion_patterns() -> Value {

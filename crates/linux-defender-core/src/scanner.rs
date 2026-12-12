@@ -667,6 +667,8 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
         );
     }
     let value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
+    // Only after the verdict is safely recorded, so a power-off can never lose it.
+    crate::shutdown::after_scan(ctx, &aggregate);
     ctx.emit("scan-complete", json!({"id": id, "result": value}));
     Ok(value)
 }

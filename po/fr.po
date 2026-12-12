@@ -4577,6 +4577,40 @@ msgstr ""
 "Mettre automatiquement en quarantaine les menaces détectées lors des "
 "analyses planifiées."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Après une analyse"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Éteindre après une analyse planifiée"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Lorsqu’une analyse planifiée se termine sans menace, proposer d’éteindre la "
+"machine après un compte à rebours d’une minute que vous pouvez annuler. Les "
+"analyses annulées, échouées ou incomplètes et celles qui ont trouvé des "
+"menaces n’éteignent jamais la machine."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Aussi après les analyses manuelles"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Appliquer le même compte à rebours aux analyses que vous lancez depuis "
+"l’application, pas seulement aux analyses planifiées."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

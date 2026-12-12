@@ -4255,6 +4255,31 @@ msgstr ""
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

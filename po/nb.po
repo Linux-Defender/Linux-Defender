@@ -4548,6 +4548,40 @@ msgstr "Automatisk karantene"
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Sett automatisk trusler som planlagte skanninger finner, i karantene."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Etter en skanning"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Slå av etter en planlagt skanning"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Når en planlagt skanning avsluttes uten trusler, spør om å slå av maskinen "
+"etter en nedtelling på ett minutt som du kan avbryte. Avbrutte, mislykkede "
+"eller ufullstendige skanninger og skanninger som fant trusler slår aldri av "
+"maskinen."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Også etter manuelle skanninger"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Bruk samme nedtelling for skanninger du starter fra appen, ikke bare "
+"planlagte."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

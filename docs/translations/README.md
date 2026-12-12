@@ -12,7 +12,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `et` appears in that list above, and it still does not ship.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,691 source messages. Four configuration directive
+  catalog contains all 1,696 source messages. Four configuration directive
   rejection strings, two latest-scan strings, and one history note currently
   use the documented English fallback.
 - **Human status: still open.** The generated

@@ -13,6 +13,9 @@ path = "src/lib.rs"
 [features]
 # Test-only harness functions for cargo-fuzz targets.
 fuzzing = ["dep:tempfile"]
+# Opt-in: allow the core to power the machine off after a scan when the user
+# asked for it. Without this feature the request is logged and nothing runs.
+host-power-off = []
 
 [dependencies]
 base64.workspace = true

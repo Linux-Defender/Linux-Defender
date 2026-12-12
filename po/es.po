@@ -4566,6 +4566,40 @@ msgstr ""
 "Poner automáticamente en cuarentena las amenazas detectadas por análisis "
 "programados."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Después de un análisis"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Apagar tras un análisis programado"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Cuando un análisis programado termina sin amenazas, solicita apagar el "
+"equipo después de una cuenta atrás de un minuto que puedes cancelar. Los "
+"análisis cancelados, fallidos o incompletos y los que encontraron amenazas "
+"nunca apagan el equipo."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"También tras análisis manuales"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Aplicar la misma cuenta atrás a los análisis que inicias desde la "
+"aplicación, no solo a los programados."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

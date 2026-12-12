@@ -4483,6 +4483,40 @@ msgstr "Tự động cách ly"
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Tự động cách ly các mối đe dọa được phát hiện khi quét theo lịch."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Sau một lần quét"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Tắt máy sau khi quét theo lịch"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Khi một lần quét theo lịch kết thúc mà không có mối đe dọa, hãy hỏi có tắt "
+"máy sau một phút đếm ngược mà bạn có thể hủy. Các lần quét bị hủy, thất bại "
+"hoặc chưa hoàn tất và các lần quét phát hiện mối đe dọa sẽ không bao giờ tắt "
+"máy."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Cũng sau khi quét thủ công"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Áp dụng cùng một bộ đếm ngược cho các lần quét bạn khởi chạy từ ứng dụng, "
+"không chỉ những lần quét theo lịch."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

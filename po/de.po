@@ -4581,6 +4581,40 @@ msgstr ""
 "Von geplanten Scans erkannte Bedrohungen automatisch in Quarantäne "
 "verschieben."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Nach einem Scan"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Nach einem geplanten Scan herunterfahren"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Wenn ein geplanter Scan ohne Bedrohungen endet, nach einem einminütigen, "
+"abbrechbaren Countdown das Herunterfahren des Rechners anfragen. "
+"Abgebrochene, fehlgeschlagene oder unvollständige Scans und Scans mit Funden "
+"fahren niemals herunter."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Auch nach manuellen Scans"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Denselben Countdown auch auf Scans anwenden, die du in der App startest, "
+"nicht nur auf geplante."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

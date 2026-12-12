@@ -4539,6 +4539,40 @@ msgid "Automatically quarantine threats found by scheduled scans."
 msgstr ""
 "Sätt automatiskt hot som hittas vid schemalagda genomsökningar i karantän."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Efter en genomsökning"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Stäng av efter en schemalagd genomsökning"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"När en schemalagd genomsökning avslutas utan hot, fråga om datorn ska "
+"stängas av efter en nedräkning på en minut som du kan avbryta. Avbrutna, "
+"misslyckade eller ofullständiga genomsökningar och genomsökningar som "
+"hittade hot stänger aldrig av datorn."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Även efter manuella genomsökningar"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Använd samma nedräkning för genomsökningar du startar i appen, inte bara "
+"schemalagda."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

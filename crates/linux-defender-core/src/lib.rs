@@ -24,6 +24,7 @@ pub mod scan_parser;
 pub mod scanner;
 pub mod scheduler;
 pub mod settings;
+pub mod shutdown;
 pub mod threat;
 pub mod updater;
 pub mod urlhaus;

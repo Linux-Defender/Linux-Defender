@@ -41,7 +41,11 @@ class YaraBoundaryTests(unittest.TestCase):
             self._add_default_rule(root)
             core = root / "crates/linux-defender-core/src"
             core.mkdir(parents=True)
-            (core / "settings.rs").write_text('"yara_rules_directory": ""\n')
+            # Mirrors the real defaults entry, so the guard is proven against
+            # the shape settings.rs actually uses.
+            (core / "settings.rs").write_text(
+                '("yara_rules_directory", Value::String("".into())),\n'
+            )
             (core / "scanner.rs").write_text("MAX_LOCAL_YARA_FILES MAX_LOCAL_YARA_FILE_BYTES MAX_LOCAL_YARA_TOTAL_BYTES provision_default_yara\n")
             for rel in (
                 "website/src/content/docs/docs/reference/scan-backends.md",

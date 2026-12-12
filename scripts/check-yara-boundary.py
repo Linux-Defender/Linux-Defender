@@ -46,7 +46,7 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append("built-in YARA rule must use ClamAV-supported plain string syntax")
 
     settings = root / "crates/linux-defender-core/src/settings.rs"
-    if not settings.exists() or '"yara_rules_directory": ""' not in settings.read_text(encoding="utf-8"):
+    if not settings.exists() or '("yara_rules_directory", Value::String("".into()))' not in settings.read_text(encoding="utf-8"):
         failures.append("no default YARA rules directory must be configured")
 
     scanner = root / "crates/linux-defender-core/src/scanner.rs"

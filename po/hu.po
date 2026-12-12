@@ -4542,6 +4542,40 @@ msgstr ""
 "Az ütemezett vizsgálatok által talált fenyegetések automatikus karanténba "
 "helyezése."
 
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "After a Scan"
+msgstr ""
+"Egy vizsgálat után"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Shut Down After a Scheduled Scan"
+msgstr ""
+"Leállítás ütemezett vizsgálat után"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"When a scheduled scan finishes with no threats, ask to power the machine off "
+"after a one-minute countdown you can cancel. Cancelled, failed, incomplete "
+"scans and scans that found threats never shut down."
+msgstr ""
+"Ha egy ütemezett vizsgálat fenyegetés nélkül fejeződik be, egy perces, "
+"megszakítható visszaszámlálás után kérje a gép kikapcsolását. Megszakított, "
+"sikertelen vagy hiányos vizsgálatok és fenyegetést talált vizsgálatok soha "
+"nem kapcsolják ki a gépet."
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid "Also After Manual Scans"
+msgstr ""
+"Kézi vizsgálatok után is"
+
+#: desktop/src/pages/ConfigPreferences.tsx
+msgid ""
+"Apply the same countdown to scans you start from the app, not only scheduled "
+"ones."
+msgstr ""
+"Ugyanezt a visszaszámlálást alkalmazza az alkalmazásból indított "
+"vizsgálatokra is, ne csak az ütemezettekre."
+
 #: desktop/src/pages/ConfigPreferences.tsx:1102
 #: desktop/src/pages/ConfigPreferences.tsx:1112
 msgid "Save & Apply"

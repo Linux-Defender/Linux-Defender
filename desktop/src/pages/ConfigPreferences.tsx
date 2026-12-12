@@ -62,6 +62,8 @@ type Schedule = {
   schedule_targets: string[];
   schedule_skip_on_battery: boolean;
   schedule_auto_quarantine: boolean;
+  shutdown_after_scan: boolean;
+  shutdown_after_manual_scan: boolean;
   schedule_day_of_week: number;
   schedule_day_of_month: number;
 };
@@ -123,6 +125,8 @@ const defaultSchedule = (): Schedule => ({
   schedule_targets: [],
   schedule_skip_on_battery: true,
   schedule_auto_quarantine: false,
+  shutdown_after_scan: false,
+  shutdown_after_manual_scan: false,
   schedule_day_of_week: 0,
   schedule_day_of_month: 1,
 });
@@ -133,6 +137,8 @@ function schedulesEqual(left: Schedule, right: Schedule): boolean {
     && left.schedule_time === right.schedule_time
     && left.schedule_skip_on_battery === right.schedule_skip_on_battery
     && left.schedule_auto_quarantine === right.schedule_auto_quarantine
+    && left.shutdown_after_scan === right.shutdown_after_scan
+    && left.shutdown_after_manual_scan === right.shutdown_after_manual_scan
     && left.schedule_day_of_week === right.schedule_day_of_week
     && left.schedule_day_of_month === right.schedule_day_of_month
     && left.schedule_targets.length === right.schedule_targets.length
@@ -488,6 +494,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
           schedule_targets: Array.isArray(settings.schedule_targets) ? settings.schedule_targets.filter((item): item is string => typeof item === "string") : [],
           schedule_skip_on_battery: settings.schedule_skip_on_battery !== false,
           schedule_auto_quarantine: settings.schedule_auto_quarantine === true,
+          shutdown_after_scan: settings.shutdown_after_scan === true,
+          shutdown_after_manual_scan: settings.shutdown_after_manual_scan === true,
           schedule_day_of_week: typeof settings.schedule_day_of_week === "number" ? settings.schedule_day_of_week : 0,
           schedule_day_of_month: typeof settings.schedule_day_of_month === "number" ? settings.schedule_day_of_month : 1,
         } satisfies Schedule;
@@ -1095,6 +1103,10 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         {schedule.schedule_targets.length === 0 && <p className="muted">{_("No targets are configured. The scheduled scan will use your home directory without saving it as an explicit target.")}</p>}
         <BooleanField label={_("Skip on Battery")} field="schedule_skip_on_battery" checked={schedule.schedule_skip_on_battery} note={_("Do not start scheduled scans while on battery power.")} onChange={(next) => setSchedule((current) => ({ ...current, schedule_skip_on_battery: next }))} />
         <BooleanField label={_("Auto-Quarantine")} field="schedule_auto_quarantine" checked={schedule.schedule_auto_quarantine} note={_("Automatically quarantine threats found by scheduled scans.")} onChange={(next) => setSchedule((current) => ({ ...current, schedule_auto_quarantine: next }))} />
+      </section>
+      <section className="preference-section form-section"><h3 className="section-heading">{_("After a Scan")}</h3>
+        <BooleanField label={_("Shut Down After a Scheduled Scan")} field="shutdown_after_scan" checked={schedule.shutdown_after_scan} note={_("When a scheduled scan finishes with no threats, ask to power the machine off after a one-minute countdown you can cancel. Cancelled, failed, incomplete scans and scans that found threats never shut down.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_scan: next }))} />
+        <BooleanField label={_("Also After Manual Scans")} field="shutdown_after_manual_scan" checked={schedule.shutdown_after_manual_scan} note={_("Apply the same countdown to scans you start from the app, not only scheduled ones.")} onChange={(next) => setSchedule((current) => ({ ...current, shutdown_after_manual_scan: next }))} />
       </section>
     </>}
 

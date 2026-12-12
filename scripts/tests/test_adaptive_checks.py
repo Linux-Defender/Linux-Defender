@@ -10,8 +10,34 @@ ROOT = Path(__file__).resolve().parents[2]
 class AdaptiveChecksTest(unittest.TestCase):
     def test_settings_default_off(self) -> None:
         settings = (ROOT / "crates/linux-defender-core/src/settings.rs").read_text(encoding="utf-8")
-        self.assertIn('"virustotal_auto_hash_check": false', settings)
-        self.assertIn('"audit_limited_scan": false', settings)
+        # Defaults are an explicit `(key, Value)` map, so a key must appear once
+        # and must be off. Anything that touches another machine or a third
+        # party stays off unless the user turns it on.
+        for key in (
+            "virustotal_auto_hash_check",
+            "audit_limited_scan",
+            # Powering a machine off is the most destructive default of all.
+            "shutdown_after_scan",
+            "shutdown_after_manual_scan",
+        ):
+            pattern = f'("{key}", Value::Bool(false))'
+            self.assertEqual(
+                settings.count(pattern),
+                1,
+                f'{key} must have exactly one default and it must be off',
+            )
+            self.assertNotIn(f'("{key}", Value::Bool(true))', settings)
+
+    def test_host_power_off_needs_both_opt_ins(self) -> None:
+        # The setting defaults off *and* a standard build cannot power off.
+        tauri = (ROOT / "desktop/src-tauri/Cargo.toml").read_text(encoding="utf-8")
+        core = (ROOT / "crates/linux-defender-core/Cargo.toml").read_text(encoding="utf-8")
+        self.assertIn('default = ["custom-protocol"]', tauri)
+        self.assertNotIn("host-power-off", tauri.split("default = ", 1)[1].split("\n", 1)[0])
+        self.assertIn("host-power-off", core)
+        shutdown = (ROOT / "crates/linux-defender-core/src/shutdown.rs").read_text(encoding="utf-8")
+        self.assertIn('#[cfg(not(feature = "host-power-off"))]', shutdown)
+        self.assertIn('#[cfg(feature = "host-power-off")]', shutdown)
 
     def test_core_hash_lookup_never_uploads(self) -> None:
         vt = (ROOT / "crates/linux-defender-core/src/virustotal.rs").read_text(encoding="utf-8")
