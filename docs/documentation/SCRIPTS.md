@@ -12,7 +12,7 @@ application runtime dependencies.
 - `scripts/local-run.sh` — canonical local command: sync deps and start Tauri from any directory, free stale port 1420, `--pull` for the one merged command (fast-forward pull then dev run), `--verify` for all builds/tests/formats/gates, `--audit` for deep audit.
 - `scripts/merge-catalogs.py` — regenerate POT, merge it into every active gettext catalog, and give only *newly added* messages the documented English fallback; existing translations, deliberately empty pending entries, plural forms and obsolete `#~` history are never rewritten.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
-- `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`.
+- `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`; draft locales (`po/DRAFT_LINGUAS`) are labelled and excluded from the candidate review.
 - `scripts/sync-ai-adapters.py` — regenerate `ai/deepseek/AGENTS.md`, `ai/deepseek/rules/linux-defender.md`, `ai/adapters.json`, and the tool symlinks (`.claude/*`, `.deepseek/*`, `.mcp.json`) from the `ai/` hub (`--check` fails closed on drift).
 - `scripts/link-user-agent-skills.sh` — link the shared skills into the user roots an assistant scans outside a repository (`~/.agents/skills`, `$DSH_HOME/skills`); `--check` verifies them.
 - `scripts/axe-support.mjs` — shared axe-core static server and exemption helpers for the website and desktop accessibility checks.
@@ -60,6 +60,9 @@ application runtime dependencies.
 - `scripts/tests/test_metric_grid_layout.py` — negative tests proving the metric-grid guard fails closed when the balanced columns or the Overview class disappear.
 - `scripts/check-wrapping.py` — user-facing text may break between words (`break-word`, never `anywhere`) and page headers wrap, so long translations cannot split a word or run past the window (upstream PR #547).
 - `scripts/tests/test_wrapping.py` — negative tests proving the wrapping guard fails closed on a word-splitting badge and a header that cannot wrap.
+- `scripts/check-nothing-lost.py` — every recorded setting, IPC operation, page, locale, CLI command, cargo feature, Tauri command, and public core module still exists; a disappearance fails by name and must be re-recorded with `--write` in the same commit.
+- `scripts/tests/test_nothing_lost.py` — negative tests proving the inventory guard names a deleted setting and operation, allows additions, and fails closed without a snapshot.
+- `scripts/tests/test_translation_review.py` — the review report stays current, labels every `po/DRAFT_LINGUAS` locale as a draft that is not reviewed as a gap, and never reports a shipped catalog as partially translated.
 - `scripts/check-built-links.py` — built-site links, anchors, and HTML/CSS structure.
 - `scripts/check-compiled-catalogs.ts` — compiled catalog identity check; `draft:` entries allow untranslated entries but still validate every translated one.
 - `scripts/check-po-plurals.ts` — reads PO source for plural entries that fill only some forms (msgfmt silently drops a half-translated plural).

@@ -8,11 +8,15 @@ catalogs. This report lists long English strings that are still identical
 in a non-English catalog. Some are legitimate protected literals; a human
 translator decides. No machine translation is applied by this script. Where an msgid matches an upstream MIT ClamUI catalog exactly, the human translation from that catalog is adopted and recorded in the audit ledger; the remaining candidates are new Linux Defender strings with no upstream source.
 
+Draft catalogs (`po/DRAFT_LINGUAS`) are listed separately: they are tracked
+so translators can work on them, and a low translated count there is the
+expected state, not a gap in a shipped language.
+
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
 | de | 1696 translated messages. | 106 |
 | es | 1696 translated messages. | 107 |
-| et | 87 translated messages, 18 fuzzy translations, 1591 untranslated messages. | 0 |
+| et (draft, not shipped) | 87 translated messages, 18 fuzzy translations, 1591 untranslated messages. | n/a |
 | fr | 1696 translated messages. | 107 |
 | hu | 1696 translated messages. | 107 |
 | it | 1696 translated messages. | 107 |
@@ -109,10 +113,6 @@ translator decides. No machine translation is applied by this script. Where an m
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
 - … 67 more
-
-## et
-
-No long identical strings found.
 
 ## fr
 
@@ -430,6 +430,10 @@ No long identical strings found.
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
 - `Unsaved edits in this session.`
 - `linux-defender {name} — {summary}\n`
+
+## Draft catalogs
+
+- `et` — 87 translated messages, 18 fuzzy translations, 1591 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

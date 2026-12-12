@@ -166,6 +166,25 @@ describe("check-translations.sh", () => {
     });
   }
 
+  // A dropped translation is the failure a merge or a bad edit causes, and it
+  // must never reach a release silently.
+  test("rejects a lost entry in a shipped catalog", () => {
+    const dir = copyProject();
+    edit(dir, "po/de.po", (text) =>
+      text.replace('msgid "ClamAV is not installed"\nmsgstr "ClamAV ist nicht installiert"', 'msgid "ClamAV is not installed"\nmsgstr ""'));
+    const result = run(dir);
+    expect(result.code).toBe(1);
+    expect(result.output).toContain("is incompatible with po/linux-defender.pot");
+  });
+
+  test("accepts the same lost entry in a draft catalog", () => {
+    const dir = copyProject();
+    makeDraft(dir);
+    edit(dir, "po/sv.po", (text) => text.replace(/^(msgstr "[^\n]+")$/m, 'msgstr ""'));
+    const result = run(dir);
+    expect(result.code).toBe(0);
+  });
+
   test("rejects whitespace inside a shipped language code", () => {
     const dir = copyProject();
     edit(dir, "po/LINGUAS", (text) => text.replace(/^sv$/m, "s v"));

@@ -21,6 +21,12 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   protected literals; a translator must decide each case.
 - `po/MISSING_TRANSLATIONS.txt` is a historical snapshot from the audit refactor,
   not a current gap list.
+- A draft's count is expected to be low: `et` is upstream ClamUI's own Estonian
+  catalog, imported as-is with 87 of 1,696 entries translated and 18 fuzzy. It
+  never ships, so its partial count is not a regression; the report labels it
+  `(draft, not shipped)` and keeps it out of the candidate review. A **shipped**
+  catalog that loses an entry fails `check-translations.sh` (proven by test), so
+  partial translation cannot reach a release by accident.
 
 ## How to validate a catalog change
 

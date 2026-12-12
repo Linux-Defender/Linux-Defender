@@ -17,8 +17,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PO = ROOT / "po"
 REPORT = PO / "TRANSLATION-REVIEW.md"
-LOCALES = [l.strip() for l in (PO / "LINGUAS").read_text(encoding="utf-8").splitlines()
-           if l.strip() and not l.strip().startswith("#")]
+def manifest(name: str) -> list[str]:
+    """Language codes from a LINGUAS-style manifest, comments ignored."""
+    lines = (PO / name).read_text(encoding="utf-8").splitlines()
+    return [line.split("#", 1)[0].strip() for line in lines if line.split("#", 1)[0].strip()]
+
+
+LOCALES = manifest("LINGUAS")
+# Weblate tracks a started language long before its catalog is complete. A
+# draft is expected to be partially translated and never ships, so its
+# statistics are shown but its candidates are not reviewed as gaps.
+DRAFTS = set(manifest("DRAFT_LINGUAS"))
 PROTECTED = re.compile(
     r"clamav|clamtk|virustotal|urlscan|urlhaus|linux defender|gtk|dbus|systemd|"
     r"polkit|yal?ra|eicar|appimage|flatpak|snap|deb|rpm|aur|wayland|sway",
@@ -92,10 +101,17 @@ def generate() -> str:
         + "translation from that catalog is adopted and recorded in the audit ledger; "
         + "the remaining candidates are new Linux Defender strings with no upstream source.",
         "",
+        "Draft catalogs (`po/DRAFT_LINGUAS`) are listed separately: they are tracked",
+        "so translators can work on them, and a low translated count there is the",
+        "expected state, not a gap in a shipped language.",
+        "",
         "| Locale | msgfmt statistics | Long identical strings |",
         "| --- | --- | ---: |",
     ]
     for locale in LOCALES:
+        if locale in DRAFTS:
+            lines.append(f"| {locale} (draft, not shipped) | {statistics(locale)} | n/a |")
+            continue
         if locale == "en":
             lines.append(f"| {locale} | {statistics(locale)} | baseline |")
             continue
@@ -103,7 +119,7 @@ def generate() -> str:
         lines.append(f"| {locale} | {statistics(locale)} | {len(candidates)} |")
     lines.append("")
     for locale in LOCALES:
-        if locale == "en":
+        if locale == "en" or locale in DRAFTS:
             continue
         candidates = identical_candidates(locale)
         lines.append(f"## {locale}")
@@ -115,6 +131,18 @@ def generate() -> str:
                 lines.append(f"- `{msgid}`")
             if len(candidates) > 40:
                 lines.append(f"- … {len(candidates) - 40} more")
+        lines.append("")
+    drafts = [locale for locale in LOCALES if locale in DRAFTS]
+    if drafts:
+        lines.append("## Draft catalogs")
+        lines.append("")
+        for locale in drafts:
+            lines.append(
+                f"- `{locale}` — {statistics(locale)} Tracked in `po/LINGUAS` and "
+                "`po/DRAFT_LINGUAS`; it stays out of the language picker, the "
+                "packages, and this candidate review until every entry, plural "
+                "forms included, is translated and the code leaves `DRAFT_LINGUAS`."
+            )
         lines.append("")
     lines.append("## Review procedure")
     lines.append("")
