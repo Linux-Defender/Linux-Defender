@@ -132,9 +132,12 @@ export function PowerOffDialog(): ReactNode {
         );
         setRequest(null);
       })
-      .catch((error: unknown) =>
-        notify(error instanceof Error ? error.message : String(error), "error"),
-      )
+      .catch((error: unknown) => {
+        // A refused power-off must not retry every render. Close the countdown,
+        // report the real reason, and leave the machine on until the user acts.
+        notify(error instanceof Error ? error.message : String(error), "error");
+        setRequest(null);
+      })
       .finally(() => {
         firingRef.current = false;
         setBusy(false);
