@@ -46,7 +46,7 @@ application runtime dependencies.
 - `scripts/check-ai-enforcement-wiring.py` — AI adapters read the canonical rules.
 - `scripts/check-push-ref.py` — pre-push guard: only `main` may be pushed; stray-branch deletion is allowed; tag updates, unexpected tags, and main deletion are refused. Creating the exact reviewed stable release tag is allowed only when `ALLOW_RELEASE_TAG=vX.Y.Z` names it.
 - `scripts/check-website-a11y.py` — fail-closed guard for the Starlight search label and light-header contrast, plus the axe-core suites, Lighthouse budgets, both themes, and the desktop harness.
-- `desktop/a11y/axe.mjs` — axe-core WCAG 2.2 A/AA over the real desktop frontend with a mocked native bridge, in light and dark themes.
+- `desktop/a11y/axe.mjs` — axe-core WCAG 2.2 A/AA over the real desktop frontend with a mocked native bridge, in light and dark themes; `desktop/a11y/mock-ipc.ts` answers `settings.get` with the core defaults, and `scripts/check-app-controls.py` keeps that table beside `settings.rs`.
 - `desktop/a11y/mock-ipc.ts` — fixed answers for every desktop native operation used by the UI harness.
 - `desktop/vite.a11y.config.ts` — builds the frontend into `.a11y-dist` for the desktop accessibility check.
 - `website/scripts/axe.mjs` — axe-core WCAG 2.2 A/AA over the built Starlight site in light and dark themes.

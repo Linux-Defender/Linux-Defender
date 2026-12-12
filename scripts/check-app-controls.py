@@ -100,6 +100,26 @@ def documented_shortcuts() -> set[str]:
     return found - IGNORED_DOC_SHORTCUTS
 
 
+CORE_SETTINGS = ROOT / "crates/linux-defender-core/src/settings.rs"
+A11Y_MOCK = ROOT / "desktop/a11y/mock-ipc.ts"
+
+
+def default_settings_keys() -> set[str]:
+    """Every default setting the core writes into a fresh settings file."""
+    text = CORE_SETTINGS.read_text(encoding="utf-8")
+    start = text.index("fn default_settings()")
+    body = text[start : text.index("Value::Object(settings)", start)]
+    return set(re.findall(r'\(\s*"([a-z_]+)",\s*(?:Value::|json!\()', body))
+
+
+def accessibility_mock_settings() -> dict[str, str]:
+    """The settings the accessibility harness answers `settings.get` with."""
+    text = A11Y_MOCK.read_text(encoding="utf-8")
+    start = text.index("const defaultSettings")
+    block = text[start : text.index("};", start)]
+    return dict(re.findall(r'^  ([a-z_]+): (.+?),$', block, re.M))
+
+
 def main() -> int:
     app = APP.read_text(encoding="utf-8")
     runtime = RUNTIME.read_text(encoding="utf-8")
@@ -136,6 +156,21 @@ def main() -> int:
         for action in sorted(set(REPORTED_ACTION_RE.findall(source))):
             if not any(op.endswith(f".{action}") for op in allowed):
                 problems.append(f"{path.relative_to(ROOT)} builds '{action}' for a variable domain, but no operation ends that way")
+
+    # The accessibility harness renders the real pages, so a setting it does not
+    # answer crashes a page it codes as fine. Keep it equal to the core.
+    core_keys = default_settings_keys()
+    mocked = accessibility_mock_settings()
+    for key in sorted(core_keys - set(mocked)):
+        problems.append(f"desktop/a11y/mock-ipc.ts does not answer settings.get with '{key}'")
+    for key in sorted(set(mocked) - core_keys):
+        problems.append(f"desktop/a11y/mock-ipc.ts answers '{key}', which is not a core setting")
+    # The mock must answer with the shape the app maps over, not `{}`: Settings /
+    # Behavior iterates the exclusion list, and an empty object crashed every
+    # page behind a startup error.
+    empty_mask = re.search(r'"settings\.get": \(\) => \((.*?)\),', A11Y_MOCK.read_text(encoding="utf-8"))
+    if empty_mask and empty_mask.group(1).strip() == "{}":
+        problems.append("desktop/a11y/mock-ipc.ts answers settings.get with {}, which crashes the pages")
 
     bound = bound_shortcuts(app)
     promised = documented_shortcuts()

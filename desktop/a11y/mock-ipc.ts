@@ -110,11 +110,81 @@ const networkSocket = {
   processes: [{ name: "firefox", pid: 4242 }],
 };
 
+// Mirrors the core's `default_settings()` entries that the harness pages read.
+// A page that receives `{}` still crashes (Settings / Behavior maps over the
+// exemption lists, for instance), so the mock answers with real defaults
+// instead of an empty object.
+// Mirrors the core's `default_settings()` one for one (device_auto_scan_types and
+// exclusion_patterns included, as the lists the core seeds them with). A page
+// that receives `{}` still crashes — Settings / Behavior maps over the
+// exemption list, for instance — so the mock answers with the real defaults,
+// and scripts/check-app-controls.py keeps this table in step with the core.
+const defaultSettings: Record<string, unknown> = {
+  language: "en",
+  appearance_theme: "system",
+  notifications_enabled: true,
+  minimize_to_tray: false,
+  start_minimized: false,
+  close_behavior: null,
+  quarantine_directory: "",
+  scheduled_scans_enabled: false,
+  schedule_frequency: "weekly",
+  schedule_time: "02:00",
+  schedule_targets: [],
+  schedule_skip_on_battery: true,
+  schedule_auto_quarantine: false,
+  shutdown_after_scan: false,
+  shutdown_after_manual_scan: false,
+  schedule_day_of_week: 0,
+  schedule_day_of_month: 1,
+  exclusion_patterns: [
+    { pattern: "node_modules", type: "directory", enabled: true },
+    { pattern: ".git", type: "directory", enabled: true },
+    { pattern: ".venv", type: "directory", enabled: true },
+    { pattern: "build", type: "directory", enabled: true },
+    { pattern: "dist", type: "directory", enabled: true },
+    { pattern: "__pycache__", type: "directory", enabled: true },
+  ],
+  scan_backend: "auto",
+  yara_rules_directory: "",
+  daemon_socket_path: "",
+  clamd_conf_path: "",
+  freshclam_conf_path: "",
+  update_inactivity_timeout_minutes: 30,
+  clamd_size_limit_unit_migration_done: false,
+  privileged_helper_prompt_skipped_version: "",
+  virustotal_api_key: null,
+  urlscan_api_key: null,
+  allow_plaintext_api_key_fallback: false,
+  virustotal_remember_no_key_action: "prompt",
+  virustotal_auto_hash_check: false,
+  audit_limited_scan: false,
+  urlscan_remember_no_key_action: "prompt",
+  debug_log_level: "info",
+  debug_log_max_size_mb: 5,
+  debug_log_max_files: 3,
+  show_live_progress: true,
+  device_auto_scan_enabled: false,
+  device_auto_scan_types: [],
+  device_auto_scan_notify: true,
+  device_auto_scan_max_size_gb: 32,
+  device_auto_scan_delay_seconds: 3,
+  device_auto_scan_auto_quarantine: false,
+  device_auto_scan_skip_on_battery: true,
+  use_system_titlebar: true,
+  launch_at_login: false,
+  virustotal_requests_per_minute: 4,
+  virustotal_requests_per_day: 500,
+};
+
 const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   "i18n.catalog": () => catalog,
   "app.credits": () => ({ contributors: ["Example Contributor https://github.com/example"], translator_credits: null }),
-  "settings.get": () => ({}),
-  "settings.update": (args) => args,
+  "appearance.list": () => ({ directory: "/home/user/.config/linux-defender/themes", themes: [], disabled: false, max_bytes: 65536 }),
+  "appearance.template": () => ({ file: "custom.css" }),
+  "urlhaus.feed_url": () => ({ url: "https://urlhaus.abuse.ch/downloads/text/" }),
+  "settings.get": () => ({ ...defaultSettings }),
+  "settings.update": (args) => ({ ...defaultSettings, ...(args as Record<string, unknown>) }),
   "privileged.status": () => helperStatus,
   "platform.system_info": () => ({
     installation_type: "Native",

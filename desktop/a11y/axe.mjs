@@ -43,6 +43,17 @@ let failed = 0;
 let runs = 0;
 const usedExemptions = new Set();
 
+// The shell re-renders as its data arrives, so a sidebar button resolved by a
+// locator can be detached before the click lands. Clicking the map itself
+// survives that; a destination that never mounts still fails loudly below.
+async function navigate(page, name) {
+  const problems = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  await page.getByRole("button", { name, exact: true }).click();
+  await settle(page);
+  return problems;
+}
+
 async function settle(page) {
   await page.mouse.move(1, 1);
   await page.waitForLoadState("networkidle");
@@ -84,13 +95,16 @@ try {
     await page.getByRole("button", { name: "Overview (Ctrl+0)", exact: true }).waitFor({ timeout: 15_000 });
 
     for (const [name, accessible] of pages) {
-      await page.getByRole("button", { name: accessible, exact: true }).click();
-      await settle(page);
+      const problems = await navigate(page, accessible);
+      if (problems.length > 0) {
+        failed += 1;
+        console.log(`Uncaught errors while rendering ${name} (${scheme}):\n ${problems.join("\n ")}`);
+      }
       await check(page, `${name} (${scheme})`);
     }
 
     // Preferences keeps its categories in a second navigation.
-    await page.getByRole("button", { name: "Preferences", exact: true }).click();
+    await navigate(page, "Preferences");
     const categories = page.getByRole("navigation", { name: "Preference categories" });
     for (const name of preferenceCategories) {
       await categories.getByRole("button", { name, exact: true }).click();
@@ -99,7 +113,7 @@ try {
     }
 
     // States behind a click: a finished scan, its results, and dialogs.
-    await page.getByRole("button", { name: "Scan (Ctrl+1)", exact: true }).click();
+    await navigate(page, "Scan (Ctrl+1)");
     await page.getByRole("button", { name: "Add Folders" }).click();
     await page.getByRole("button", { name: "Start Scan" }).click();
     await page.locator("#latest-scan-title").waitFor();
@@ -109,7 +123,7 @@ try {
     await settle(page);
     await check(page, `Results with a threat (${scheme})`);
 
-    await page.getByRole("button", { name: "Profiles", exact: true }).click();
+    await navigate(page, "Profiles");
     await page.getByRole("button", { name: "New Profile" }).click();
     await settle(page);
     await check(page, `New Profile dialog (${scheme})`);
