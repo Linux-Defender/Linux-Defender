@@ -14,17 +14,17 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1696 translated messages. | 106 |
-| es | 1696 translated messages. | 107 |
-| et | 1696 translated messages. | 1 |
-| fr | 1696 translated messages. | 107 |
-| hu | 1696 translated messages. | 107 |
-| it | 1696 translated messages. | 107 |
-| nb | 1696 translated messages. | 107 |
-| pt_BR | 1696 translated messages. | 107 |
-| vi | 1696 translated messages. | 114 |
-| zh_CN | 1696 translated messages. | 107 |
-| sv | 1696 translated messages. | 6 |
+| de | 1714 translated messages. | 118 |
+| es | 1714 translated messages. | 119 |
+| et | 1714 translated messages. | 13 |
+| fr | 1714 translated messages. | 119 |
+| hu | 1714 translated messages. | 119 |
+| it | 1714 translated messages. | 119 |
+| nb | 1714 translated messages. | 119 |
+| pt_BR | 1714 translated messages. | 119 |
+| vi | 1714 translated messages. | 126 |
+| zh_CN | 1714 translated messages. | 119 |
+| sv | 1714 translated messages. | 18 |
 
 ## de
 
@@ -68,7 +68,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 66 more
+- … 78 more
 
 ## es
 
@@ -112,10 +112,22 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## et
 
+- `Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.`
+- `Shut down the computer if this scan finds nothing`
+- `Shutdown cancelled because a new scan started.`
+- `Test mode: the computer will not actually shut down.`
+- `Test mode: the computer would shut down now.`
+- `The computer could not be shut down.`
+- `The scan has finished. The computer shuts down in {count} second.`
+- `The scan result is saved before the computer shuts down.`
+- `The shutdown countdown could not be read, so the computer stays on.`
+- `The system service that shuts down the computer could not be reached.`
+- `This system asks for a password before shutting down, so an unattended shutdown is not possible.`
+- `This system does not allow the app to shut it down.`
 - `linux-defender {name} — {summary}\n`
 
 ## fr
@@ -160,7 +172,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## hu
 
@@ -204,7 +216,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## it
 
@@ -248,7 +260,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## nb
 
@@ -292,7 +304,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## pt_BR
 
@@ -336,7 +348,7 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## vi
 
@@ -380,7 +392,7 @@ expected state, not a gap in a shipped language.
 - `File {current} of {total}: {stage}`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
-- … 74 more
+- … 86 more
 
 ## zh_CN
 
@@ -424,14 +436,26 @@ expected state, not a gap in a shipped language.
 - `Invalid integration destination: {path}`
 - `Keyring is unavailable; the stored key could not be checked`
 - `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 79 more
 
 ## sv
 
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.`
+- `Shut down the computer if this scan finds nothing`
+- `Shutdown cancelled because a new scan started.`
 - `Still loading configuration files. Try Save & Apply again in a moment.`
+- `Test mode: the computer will not actually shut down.`
+- `Test mode: the computer would shut down now.`
+- `The computer could not be shut down.`
+- `The scan has finished. The computer shuts down in {count} second.`
+- `The scan result is saved before the computer shuts down.`
+- `The shutdown countdown could not be read, so the computer stays on.`
+- `The system service that shuts down the computer could not be reached.`
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
+- `This system asks for a password before shutting down, so an unattended shutdown is not possible.`
+- `This system does not allow the app to shut it down.`
 - `Unsaved edits in this session.`
 - `linux-defender {name} — {summary}\n`
 

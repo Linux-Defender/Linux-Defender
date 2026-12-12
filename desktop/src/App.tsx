@@ -26,6 +26,7 @@ import { _, activeCatalog } from "./i18n";
 import { INITIAL_MOUNTED_PAGES } from "./initialMountedPages";
 import type { PageId } from "./pageId";
 import { Modal } from "./Modal";
+import { PowerOffDialog } from "./PowerOffDialog";
 import Audit from "./pages/Audit";
 import Components from "./pages/Components";
 import Database from "./pages/Database";
@@ -1166,6 +1167,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         } : undefined}
         onClose={() => setHelperTrustError(null)}
       /> : null}
+      <PowerOffDialog />
       {aboutOpen ? <Modal className="about-dialog" title={_("About Linux Defender")} onClose={() => setAboutOpen(false)}>
         <p>{_("An on-demand Linux security scanner using your system's ClamAV tools.")}</p>
         <dl className="about-details">

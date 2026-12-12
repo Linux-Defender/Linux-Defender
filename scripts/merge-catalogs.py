@@ -57,6 +57,17 @@ def msgids(path: Path) -> set[str]:
     return result
 
 
+def keyword_value(lines: list[str], index: int, keyword: str) -> str:
+    """Read a quoted keyword value, including its continuation lines."""
+    head = lines[index]
+    parts = [] if head in (keyword, f'{keyword} ""') else [head[len(keyword) + 1 :].strip('"')]
+    cursor = index + 1
+    while cursor < len(lines) and lines[cursor].startswith('"'):
+        parts.append(lines[cursor].strip('"'))
+        cursor += 1
+    return unquote("".join(parts))
+
+
 def fill_empty_entries(text: str, targets: set[str]) -> tuple[str, int]:
     """Give each still-empty `targets` entry the English source as fallback.
 
@@ -82,24 +93,35 @@ def fill_empty_entries(text: str, targets: set[str]) -> tuple[str, int]:
         end = cursor
         plural = None
         while end < len(lines) and not lines[end].startswith("msgstr"):
-            if lines[end].startswith("msgid_plural "):
-                plural = unquote(lines[end][len("msgid_plural "):].strip('"'))
+            if lines[end].startswith("msgid_plural"):
+                plural = keyword_value(lines, end, "msgid_plural")
             end += 1
         if msgid in targets and end < len(lines):
             if lines[end].startswith("msgstr["):
                 # Every plural form needs its own slot; collapsing them into a
-                # single msgstr would produce an invalid catalog.
-                forms: list[int] = []
-                stop = end
-                while stop < len(lines) and re.match(r'msgstr\[(\d+)\] ', lines[stop]):
-                    forms.append(int(re.match(r'msgstr\[(\d+)\] ', lines[stop]).group(1)))
-                    stop += 1
-                if forms and all(lines[n].endswith('""') for n in range(end, stop)):
-                    for n in range(end, stop):
+                # single msgstr would produce an invalid catalog. Measure the
+                # whole region first: a slot that wraps onto continuation lines
+                # already holds a translation (English ones often begin with a
+                # newline), and rewriting only its first line would duplicate
+                # text and break msgfmt.
+                region_end = end
+                while region_end < len(lines) and (
+                    lines[region_end].startswith("msgstr")
+                    or lines[region_end].startswith('"')
+                ):
+                    region_end += 1
+                slots = [n for n in range(end, region_end) if lines[n].startswith("msgstr[")]
+                unwrapped = region_end - end == len(slots)
+                if slots and unwrapped and all(lines[n].endswith('""') for n in slots):
+                    for n in slots:
+                        form = int(re.match(r"msgstr\[(\d+)\]", lines[n]).group(1))
+                        text = msgid if form == 0 else (plural or msgid)
                         slot = lines[n][: lines[n].index(" ")]
-                        lines[n] = f'{slot} "{quoted(plural or msgid)}"'
+                        lines[n] = f'{slot} "{quoted(text)}"'
                     filled += 1
-            elif lines[end] == 'msgstr ""':
+            elif lines[end] == 'msgstr ""' and (
+                end + 1 >= len(lines) or not lines[end + 1].startswith('"')
+            ):
                 lines[end] = f'msgstr "{quoted(msgid)}"'
                 filled += 1
         index = end + 1
@@ -124,17 +146,28 @@ def main() -> int:
     if missing := [locale for locale in linguas if not (PO / f"{locale}.po").exists()]:
         print(f"::error::po/LINGUAS lists catalogs that do not exist: {', '.join(missing)}")
         return 1
+    # The source-language catalog is compiled for English but is not in
+    # LINGUAS (Weblate's add-on drops it), so it needs the same merge to stay
+    # byte-for-byte complete rather than leaving new messages untranslated.
+    catalogs = [PO / f"{locale}.po" for locale in linguas]
+    source = PO / "en.po"
+    if source.exists():
+        catalogs.append(source)
     filled_total = 0
-    for locale in linguas:
-        catalog = PO / f"{locale}.po"
+    all_messages = msgids(PO / "linux-defender.pot")
+    for catalog in catalogs:
         subprocess.run(["msgmerge", "--update", "--no-fuzzy-matching", str(catalog), "po/linux-defender.pot"],
                        cwd=ROOT, check=True)
-        if not new:
+        # A translation only gets the entries this run introduced; the source
+        # catalog must never keep an empty message, because English is its own
+        # translation.
+        wanted = all_messages if catalog == source else new
+        if not wanted:
             continue
-        updated, filled = fill_empty_entries(catalog.read_text(encoding="utf-8"), new)
+        updated, filled = fill_empty_entries(catalog.read_text(encoding="utf-8"), wanted)
         catalog.write_text(updated, encoding="utf-8")
         filled_total += filled
-    print(f"Merged the template into {len(linguas)} catalogs; "
+    print(f"Merged the template into {len(linguas)} translations and the source catalog; "
           f"{len(new)} new message(s), {filled_total} empty slot(s) filled with the English fallback")
     return 0
 

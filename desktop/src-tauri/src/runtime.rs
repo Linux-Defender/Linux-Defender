@@ -96,6 +96,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "scanner.status",
     "settings.get",
     "settings.update",
+    "shutdown.power_off",
     "updater.cancel",
     "updater.status",
     "updater.update",
@@ -480,6 +481,11 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             .as_ref()
         {
             let state = app.state::<AppState>();
+            if event.event == "shutdown-requested" {
+                // The countdown must be visible and cancellable: an overnight
+                // scan may have left the window hidden in the tray.
+                let _ = show_window(app);
+            }
             state.tray.apply_event(&event.event, &event.data);
             state
                 .notifications

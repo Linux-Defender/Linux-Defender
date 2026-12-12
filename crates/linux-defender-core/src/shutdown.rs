@@ -17,6 +17,8 @@ use serde_json::Value;
 
 pub const SETTINGS_KEY: &str = "shutdown_after_scan";
 pub const MANUAL_KEY: &str = "shutdown_after_manual_scan";
+/// Rehearse the countdown and the power-off request without powering off.
+pub const DRY_RUN_KEY: &str = "shutdown_dry_run";
 
 /// How long the user gets to cancel a requested shutdown.
 pub const COUNTDOWN: std::time::Duration = std::time::Duration::from_secs(60);
@@ -24,12 +26,26 @@ pub const COUNTDOWN: std::time::Duration = std::time::Duration::from_secs(60);
 /// Whether the scan that just finished satisfies the user's shutdown policy.
 ///
 /// `verdict` is the scan status and `threats` its infected count; both come from
-/// the result that was just recorded, never from the user's settings.
-pub fn requested(settings: &Value, scheduled: bool, verdict: &str, threats: u64) -> bool {
-    if !enabled(settings, SETTINGS_KEY) {
-        return false;
-    }
-    if !scheduled && !enabled(settings, MANUAL_KEY) {
+/// the result that was just recorded, never from the user's settings. `per_run`
+/// is the scan screen's own checkbox: `Some(true)` is explicit consent for this
+/// one scan (even when the standing policy only covers scheduled scans),
+/// `Some(false)` is an explicit refusal, and `None` follows the settings.
+pub fn requested(
+    settings: &Value,
+    scheduled: bool,
+    verdict: &str,
+    threats: u64,
+    per_run: Option<bool>,
+) -> bool {
+    let consented = if scheduled {
+        enabled(settings, SETTINGS_KEY)
+    } else {
+        match per_run {
+            Some(choice) => choice,
+            None => enabled(settings, SETTINGS_KEY) && enabled(settings, MANUAL_KEY),
+        }
+    };
+    if !consented {
         return false;
     }
     // Only a scan that reached a verdict tells us the machine is free to leave.
@@ -45,6 +61,11 @@ fn enabled(settings: &Value, key: &str) -> bool {
     settings.get(key).and_then(Value::as_bool).unwrap_or(false)
 }
 
+/// Whether this build should rehearse a shutdown instead of performing one.
+pub fn dry_run(settings: &Value) -> bool {
+    enabled(settings, DRY_RUN_KEY)
+}
+
 /// Called once a scan result has been recorded; asks for the power-off the
 /// user's settings allow.
 ///
@@ -52,7 +73,7 @@ fn enabled(settings: &Value, key: &str) -> bool {
 /// announces the request: the graphical app shows a cancellable countdown and
 /// calls [`power_off`] when the user lets it run out. Nothing here decides to
 /// shut down on its own, which is what makes an unattended scan safe.
-pub fn after_scan(ctx: &crate::Context, aggregate: &Value) {
+pub fn after_scan(ctx: &crate::Context, aggregate: &Value, per_run: Option<bool>) {
     let settings = ctx.settings().unwrap_or(Value::Null);
     let scheduled = aggregate
         .get("scheduled")
@@ -66,7 +87,7 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value) {
         .get("infected_count")
         .and_then(Value::as_u64)
         .unwrap_or(0);
-    if !requested(&settings, scheduled, verdict, threats) {
+    if !requested(&settings, scheduled, verdict, threats, per_run) {
         return;
     }
     if ctx.interrupted() {
@@ -79,6 +100,7 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value) {
             "verdict": verdict,
             "scheduled": scheduled,
             "threshold_seconds": COUNTDOWN.as_secs(),
+            "dry_run": dry_run(&settings),
         }),
     );
 }
@@ -90,7 +112,34 @@ pub fn after_scan(ctx: &crate::Context, aggregate: &Value) {
 /// machine unless the build explicitly opts in.
 pub fn power_off(ctx: &crate::Context) -> crate::AppResult<Vec<&'static str>> {
     let command = host_power_off_command();
+    if dry_run(&ctx.settings().unwrap_or(Value::Null)) {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "INFO",
+            "shutdown",
+            &format!("dry run: {} / logind were not used", command.join(" ")),
+        );
+        return Ok(command);
+    }
     run_power_off(ctx, command)
+}
+
+/// Dispatch shutdown operations for the renderer.
+///
+/// Only `power_off` is routable: it runs after the user let the visible
+/// countdown finish, and the core re-checks the build feature and the dry-run
+/// preference so the countdown cannot bypass either.
+pub fn dispatch(ctx: &crate::Context, action: &str, _args: Value) -> crate::AppResult<Value> {
+    match action {
+        "power_off" => {
+            let command = power_off(ctx)?;
+            Ok(serde_json::json!({
+                "command": command,
+                "dry_run": dry_run(&ctx.settings().unwrap_or(Value::Null)),
+            }))
+        }
+        _ => Err(format!("Unknown shutdown action: {action}")),
+    }
 }
 
 #[cfg(feature = "host-power-off")]
@@ -267,36 +316,39 @@ mod tests {
     #[test]
     fn nothing_shuts_down_unless_the_user_asked_for_it() {
         let off = json!({});
-        assert!(!requested(&off, true, "clean", 0));
+        assert!(!requested(&off, true, "clean", 0, None));
         // A missing key is off, not on.
         assert!(!requested(
             &json!({"shutdown_after_scan": "true"}),
             true,
             "clean",
-            0
+            0,
+            None
         ));
         assert!(!requested(
             &json!({"shutdown_after_scan": false}),
             true,
             "clean",
-            0
+            0,
+            None
         ));
         assert!(requested(
             &json!({"shutdown_after_scan": true}),
             true,
             "clean",
-            0
+            0,
+            None
         ));
     }
 
     #[test]
     fn manual_scans_need_their_own_consent() {
         let scheduled_only = json!({"shutdown_after_scan": true});
-        assert!(requested(&scheduled_only, true, "clean", 0));
-        assert!(!requested(&scheduled_only, false, "clean", 0));
+        assert!(requested(&scheduled_only, true, "clean", 0, None));
+        assert!(!requested(&scheduled_only, false, "clean", 0, None));
         let both = json!({"shutdown_after_scan": true, "shutdown_after_manual_scan": true});
-        assert!(requested(&both, false, "clean", 0));
-        assert!(requested(&both, true, "clean", 0));
+        assert!(requested(&both, false, "clean", 0, None));
+        assert!(requested(&both, true, "clean", 0, None));
     }
 
     #[test]
@@ -305,39 +357,66 @@ mod tests {
         // Not a verdict: the scan did not really finish its work.
         for verdict in ["cancelled", "error", "skipped", "", "unknown"] {
             assert!(
-                !requested(&on, true, verdict, 0),
+                !requested(&on, true, verdict, 0, None),
                 "verdict {verdict:?} must not shut down"
             );
         }
-        assert!(requested(&on, true, "clean", 0));
+        assert!(requested(&on, true, "clean", 0, None));
     }
 
     #[test]
     fn an_unreviewed_infection_keeps_the_machine_awake() {
         let on = json!({"shutdown_after_scan": true});
-        assert!(!requested(&on, true, "infected", 1));
-        assert!(!requested(&on, true, "infected", 12));
+        assert!(!requested(&on, true, "infected", 1, None));
+        assert!(!requested(&on, true, "infected", 12, None));
         // The same settled verdict with nothing found is fine.
-        assert!(requested(&on, true, "clean", 0));
+        assert!(requested(&on, true, "clean", 0, None));
     }
 
     #[test]
     fn an_empty_or_corrupted_settings_file_stays_awake() {
         // `Value::Null` is what an unreadable settings file degrades to.
-        assert!(!requested(&Value::Null, true, "clean", 0));
-        assert!(!requested(&json!([1, 2, 3]), true, "clean", 0));
+        assert!(!requested(&Value::Null, true, "clean", 0, None));
+        assert!(!requested(&json!([1, 2, 3]), true, "clean", 0, None));
         assert!(!requested(
             &json!({"shutdown_after_scan": null}),
             true,
             "clean",
-            0
+            0,
+            None
         ));
         assert!(!requested(
             &json!({"shutdown_after_scan": 1}),
             true,
             "clean",
-            0
+            0,
+            None
         ));
+    }
+
+    #[test]
+    fn the_per_run_checkbox_is_its_own_consent() {
+        let off = json!({});
+        // Checked on this run: shut down even though the standing policy only
+        // covers scheduled scans (or is off).
+        assert!(requested(&off, false, "clean", 0, Some(true)));
+        // Unchecked on this run overrides an enabled manual policy.
+        let manual = json!({"shutdown_after_scan": true, "shutdown_after_manual_scan": true});
+        assert!(!requested(&manual, false, "clean", 0, Some(false)));
+        // A scheduled scan is governed by its setting, never by the screen.
+        assert!(!requested(&off, true, "clean", 0, Some(true)));
+        let scheduled = json!({"shutdown_after_scan": true});
+        assert!(requested(&scheduled, true, "clean", 0, Some(false)));
+        // Either way an unsettled or infected scan stays awake.
+        assert!(!requested(&off, false, "error", 0, Some(true)));
+        assert!(!requested(&off, false, "infected", 2, Some(true)));
+    }
+
+    #[test]
+    fn the_dry_run_switch_never_powers_off() {
+        assert!(!dry_run(&json!({})));
+        assert!(!dry_run(&json!({"shutdown_dry_run": "true"})));
+        assert!(dry_run(&json!({"shutdown_dry_run": true})));
     }
 
     #[test]

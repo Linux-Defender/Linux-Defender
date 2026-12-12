@@ -61,6 +61,42 @@ class FillEmptyEntriesTest(unittest.TestCase):
         self.assertEqual(filled, 0)
         self.assertEqual(updated, wrapped)
 
+    def test_wrapped_translation_with_matching_target_is_untouched(self) -> None:
+        # Regression: English entries wrap a leading newline onto its own
+        # quoted line. Rewriting only the `msgstr ""` head duplicated the text
+        # and made msgfmt reject the catalog.
+        wrapped = (
+            'msgid ""\n'
+            '"\\n"\n'
+            '"Common per-command options:"\n'
+            'msgstr ""\n'
+            '"\\n"\n'
+            '"Common per-command options:"\n'
+        )
+        updated, filled = merge_catalogs.fill_empty_entries(
+            wrapped, {"\\nCommon per-command options:"}
+        )
+        self.assertEqual(filled, 0)
+        self.assertEqual(updated, wrapped)
+
+    def test_wrapped_plural_forms_are_filled_from_their_own_source(self) -> None:
+        plural = (
+            'msgid ""\n'
+            '"\\n"\n'
+            '"Threat found: {count}"\n'
+            'msgid_plural ""\n'
+            '"\\n"\n'
+            '"Threats found: {count}"\n'
+            'msgstr[0] ""\n'
+            'msgstr[1] ""\n'
+        )
+        updated, filled = merge_catalogs.fill_empty_entries(
+            plural, {"\\nThreat found: {count}"}
+        )
+        self.assertEqual(filled, 1)
+        self.assertIn('msgstr[0] "\\\\nThreat found: {count}"', updated)
+        self.assertIn('msgstr[1] "\\\\nThreats found: {count}"', updated)
+
     def test_plural_entries_keep_every_form(self) -> None:
         plural = (
             'msgid "%d file"\n'

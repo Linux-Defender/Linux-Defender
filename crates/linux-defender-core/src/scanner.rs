@@ -165,6 +165,9 @@ struct ScanRequest {
     exclusions: Option<Value>,
     #[serde(default)]
     scheduled: bool,
+    /// Per-run shutdown consent from the scan screen; `None` follows settings.
+    #[serde(default)]
+    shutdown_after: Option<bool>,
 }
 
 fn default_recursive() -> bool {
@@ -668,7 +671,7 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
     }
     let value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
     // Only after the verdict is safely recorded, so a power-off can never lose it.
-    crate::shutdown::after_scan(ctx, &aggregate);
+    crate::shutdown::after_scan(ctx, &aggregate, request.shutdown_after);
     ctx.emit("scan-complete", json!({"id": id, "result": value}));
     Ok(value)
 }
@@ -721,6 +724,7 @@ fn eicar(ctx: &Context, args: Value) -> AppResult<Value> {
                     .unwrap_or(false),
                 exclusions: None,
                 scheduled: false,
+                shutdown_after: None,
             },
         )
     })();
@@ -3429,6 +3433,7 @@ mod tests {
             force_stream: false,
             exclusions: None,
             scheduled: false,
+            shutdown_after: None,
         };
 
         let (_, options) = merged_scan_plan(&ctx, &request).expect("load profile scan plan");

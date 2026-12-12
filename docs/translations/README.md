@@ -13,7 +13,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `po/DRAFT_LINGUAS` is empty: no started catalog is held back right now.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,696 source messages, including both plural forms where
+  catalog contains all 1,714 source messages, including both plural forms where
   the source has a plural.
 - **Human status: open by design.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English
@@ -22,7 +22,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
 - `po/MISSING_TRANSLATIONS.txt` is a historical snapshot from the audit refactor,
   not a current gap list.
 - `po/et.po` came from upstream ClamUI's own Estonian catalog. It used to be a
-  draft with 87 of 1,696 entries translated; it is now complete, leaves
+  draft with 87 of the then-1,696 entries translated; it is now complete, leaves
   `po/DRAFT_LINGUAS`, and ships in the picker and the packages.
 - A draft's count is expected to be low, and a draft never reaches a release.
   When `po/DRAFT_LINGUAS` lists a code, the report labels it

@@ -455,6 +455,7 @@ export default function Scan() {
     setActiveId(null);
     activeIdRef.current = null;
     setProgress({});
+    setShutdownAfterScan(false);
     resultStore.remember("scan", scanResult);
     // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
     // enabled it and configured a key, and caps the file count and size. Never
@@ -467,6 +468,7 @@ export default function Scan() {
   }, [paths]);
 
   const [showLiveProgress, setShowLiveProgress] = useState(true);
+  const [shutdownAfterScan, setShutdownAfterScan] = useState(false);
   const selectedProfile = useMemo(() => profiles.find((profile) => profile.id === profileId) ?? null, [profileId, profiles]);
   const refreshLiveProgress = useCallback(async (id: string) => {
     try {
@@ -504,12 +506,13 @@ export default function Scan() {
         profile_id: selectedProfile?.id,
         profile_name: selectedProfile?.name,
         exclusions: selectedProfile?.exclusions,
+        shutdown_after: shutdownAfterScan,
       });
       if (activeIdRef.current === id) finish(response);
     } catch (reason) {
       if (activeIdRef.current === id) finish({ status: "error", error_message: String(reason), threat_details: [] });
     }
-  }, [finish, paths, refreshLiveProgress, scanner?.database_available, selectedProfile]);
+  }, [finish, paths, refreshLiveProgress, scanner?.database_available, selectedProfile, shutdownAfterScan]);
 
   const startScanRef = useRef(startScan);
   const startupConsumedRef = useRef(false);
@@ -812,6 +815,14 @@ export default function Scan() {
     </section>
 
     {scanning && <ScanProgressPanel progress={progress} liveThreats={liveThreats} showLiveProgress={showLiveProgress} multipleTargets={paths.length > 1} onCancel={() => void cancel()} />}
+
+    <section className="preference-section" aria-labelledby="scan-after-title">
+      <div className="row-copy">
+        <strong id="scan-after-title">{_("After the Scan")}</strong>
+        <label className="checkbox-row"><input type="checkbox" checked={shutdownAfterScan} disabled={scanning} onChange={(event) => setShutdownAfterScan(event.target.checked)} />{_("Shut down the computer if this scan finds nothing")}</label>
+        <p className="muted">{_("Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.")}</p>
+      </div>
+    </section>
 
     <div className="actions scan-actions"><button className="button primary icon-button" title={scanning ? _("Scanning…") : _("Start Scan")} aria-label={scanning ? _("Scanning…") : _("Start Scan")} onClick={() => void startScan()} disabled={scanning || paths.length === 0}><Icon name="play" /></button><button className="button icon-button" title={_("Run EICAR Test")} aria-label={_("Run EICAR Test")} onClick={() => void runEicar()} disabled={scanning}><Icon name="shield" /></button><button className="button icon-button" title={_("Scan with VirusTotal")} aria-label={_("Scan with VirusTotal")} onClick={() => { if (paths.length === 1 && paths[0]) setVtPath(paths[0]); else setNotice({ kind: "warning", message: _("Select exactly one file before using VirusTotal") }); }} disabled={scanning || paths.length !== 1}><Icon name="upload" /></button><button className="button icon-button" title={_("Scan a folder with VirusTotal")} aria-label={_("Scan a folder with VirusTotal")} onClick={() => void chooseVirusTotalFolder()} disabled={scanning}><Icon name="folder" /></button></div>
 
