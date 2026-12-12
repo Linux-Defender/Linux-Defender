@@ -5,7 +5,7 @@ description: Maintain Linux Defender's gettext catalogs for the Rust core and Ta
 
 import { Aside } from '@astrojs/starlight/components';
 
-Linux Defender keeps GNU gettext catalogs in `po/`. `po/linux-defender.pot` is the source template, `po/LINGUAS` is the authoritative list of active catalogs, and each supported translation is `po/<LANG>.po`. The application ships **German (`de`)**, **English (`en`)**, **Spanish (`es`)**, **French (`fr`)**, **Hungarian (`hu`)**, **Italian (`it`)**, **Norwegian Bokmål (`nb`)**, **Brazilian Portuguese (`pt_BR`)**, **Swedish (`sv`)**, **Vietnamese (`vi`)**, and **Simplified Chinese (`zh_CN`)**. Rust build tooling and packaging export every catalog listed in `LINGUAS` for the headless core and React UI; generated runtime files are not committed.
+Linux Defender keeps GNU gettext catalogs in `po/`. `po/linux-defender.pot` is the source template, `po/LINGUAS` is the authoritative list of catalogs, `po/DRAFT_LINGUAS` names the ones that are tracked but not shipped yet, and each translation is `po/<LANG>.po`. The application ships **German (`de`)**, **English (`en`)**, **Spanish (`es`)**, **French (`fr`)**, **Hungarian (`hu`)**, **Italian (`it`)**, **Norwegian Bokmål (`nb`)**, **Brazilian Portuguese (`pt_BR`)**, **Swedish (`sv`)**, **Vietnamese (`vi`)**, and **Simplified Chinese (`zh_CN`)**. Rust build tooling and packaging export every catalog listed in `LINGUAS` for the headless core and React UI; generated runtime files are not committed.
 
 Localized historical scan-summary recognition is retained as bounded embedded Rust data, not as inactive full catalogs. It does not make a locale selectable, packaged, or synchronized to the current template. Catalog extraction, loading, and packaging have no Python runtime dependency.
 
@@ -30,7 +30,7 @@ sudo pacman -S gettext
 msginit --input=po/linux-defender.pot --output-file=po/<LANG>.po --locale=<LANG>
 ```
 
-Add `<LANG>` to `po/LINGUAS` only after explicitly deciding to ship and select the language, updating the runtime catalog policy, and translating every current entry including plural forms. Adding it to `LINGUAS` makes it a packaged application locale. Submit the complete `po/<LANG>.po` and `po/LINGUAS`; do **not** commit generated `.mo` files or build output.
+A partly translated language is tracked in `po/DRAFT_LINGUAS` and stays out of the picker, the packages, and the release checks. Move `<LANG>` out of `DRAFT_LINGUAS` and into `po/LINGUAS` only after explicitly deciding to ship and select the language, updating the runtime catalog policy, and translating every current entry including plural forms. A code listed in `LINGUAS` alone is a packaged application locale. Submit the complete `po/<LANG>.po` and both manifest changes; do **not** commit generated `.mo` files or build output.
 
 ## Update a supported translation
 After user-visible source strings change, install GNU gettext and the locked desktop extraction dependencies before regenerating the migration-aware template:
