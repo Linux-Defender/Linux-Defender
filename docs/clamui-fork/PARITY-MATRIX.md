@@ -2,7 +2,7 @@
 
 Index: [clamui-fork](README.md). External research lives in [`../upstream/`](../upstream/README.md); this page records what we adopted, deferred, or declined.
 
-Review snapshots: 2026-11-11 → 2026-12-11 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`1b7bffcd`, 2026-12-11) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
+Review snapshots: 2026-11-11 → 2026-12-12 (dated sections below). Sources: public GitHub REST API, default-branch checkouts, READMEs/changelogs/security workflows, and public issue/PR discussions. This is point-in-time research, not a review of private branches or every historical commit. The reviewed pin in `parity-lock.json` (`d2d91d94`, 2026-12-12) is authoritative for current state; the dated sections below explain how it was reached. Refresh it with `scripts/check-upstream-freshness.py` at the end of a pass rather than by reading a stale row here.
 
 The ClamUI default branch advanced after the earlier v0.5.1 snapshot documented below. This pass checked the official v0.6.0 release and website, then reviewed the newer default-branch commit `30a72f036870e80c487bf95b13aa80bfc906bd4a` (2026-11-11), which fixes update inactivity handling for #307. That runtime fix is ported locally with a configurable inactivity timeout and regression tests. Vietnamese (`vi`) from v0.6.0 is active in the desktop and CLI catalogs. At that earlier review the two open upstream PRs were website dependency changes; #298 is adopted and validated, while #299’s TypeScript 7.0.2 bump is deferred because Astro 7.4.5 `astro check` explicitly rejects TypeScript 7 and requires TypeScript 6. At the 2026-11-25 recheck #298 is closed and ClamUI has six open dependency-bump PRs (see the dated upstream snapshot table below). Linux Defender's 0.6.0 version is a development snapshot with local additions; it is not the upstream ClamUI release. The public v0.6.0 GitHub release publishes 14 signed local assets (Debian/RPM helper packages, a signed AppImage, Flatpak bundles, and SHA256SUMS); Snap remains a CI preview artifact. An installed upstream ClamUI remains identified as `io.github.linx_systems.ClamUI` and is not replaced; Linux Defender migrates its legacy settings/data into the Linux Defender XDG directories on first launch and keeps the pre-rename identifiers as compatibility contracts.
 
@@ -725,6 +725,16 @@ Reviewed the default branch at `66176e7eb6a27e395c6d0434a4c3dc9301699ece` and th
 | Unrelated script differences | **Not ported:** upstream's GTK 4.0 fallback, different build-directory choice, and embedded-only signature. This build keeps `SOURCE_DATE_EPOCH`, strict WebKitGTK 4.1, cleanup, and the detached `.sig` contract. |
 
 The host ClamAV boundary, format count, and `v0.7.6` published asset set are unchanged; the aarch64 AppImage is a next-release asset.
+
+## Upstream drift review (`d2d91d94`, 2026-12-12)
+
+The reviewed pin advanced one commit, `d2d91d94803f271980b0ed3fb1a4971ae4fc4a0c` (#555, "bump the website-minor-patch group").
+It changes only `website/package.json` and `website/bun.lock`: `astro` `^7.4.13` → `^7.4.14`,
+`playwright` `1.65.1` → `1.65.2`, and a new `css-what: ^8.1.0` override. **Already satisfied
+here, nothing ported:** our website pins `astro` exactly at `7.4.14`, `playwright` at `1.65.2`,
+and overrides `css-what` at `8.1.0`; `starlight-blog` is `0.31.1` against upstream's `0.31.0`,
+`katex` is `0.19.1` against `0.18.2`, and `dompurify` is `3.5.1`. The pin was refreshed so the
+freshness check reports no drift; no code, catalog, or manifest change was needed.
 
 ## Open PRs reviewed (#539, #547, #528, 2026-12-12 review)
 

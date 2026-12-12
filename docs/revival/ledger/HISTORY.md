@@ -600,7 +600,7 @@ Read every open upstream pull request and adopted what still applied rather than
 
 Each adopted change has a regression test: `bannerStatus`/`bannerStatusOfRun`, `quarantineEvents`, and `errorMessage`.
 
-## 2026-12-13 startup watchdog stops crying wolf
+## 2026-12-12 startup watchdog stops crying wolf
 
 `start_minimized` hides the main window before the page mounts, and WebKitGTK
 may not run scripts in an unmapped window, so the ten-second watchdog reported
@@ -610,3 +610,12 @@ be on screen (re-armed by `show_window`, one at a time), writes an INFO line wit
 the milestone timeline if it stays hidden, and warns only about a page that
 stayed blank while visible. `hidden_start_explains` is unit-tested for whether
 the window was hidden on purpose and whether it is visible now.
+
+## 2026-12-12 upstream pin moves to d2d91d94
+
+The freshness check reported one drifting source: ClamUI advanced from
+`1b7bffcd` to `d2d91d94` (#555), a website dependency group bump touching only
+`website/package.json` and `website/bun.lock` (astro 7.4.14, playwright 1.65.2,
+a new css-what 8.1.0 override). Every one of those is already equal or newer
+here, so nothing was ported; the pin and the matrix header moved together so
+the freshness check is clean again.
