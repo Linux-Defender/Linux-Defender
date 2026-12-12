@@ -190,8 +190,9 @@ pub fn frontend_settings(mut settings: Value) -> Value {
 /// exceeded the macro's recursion limit once the list grew, and a crate-wide
 /// limit bump would also hide real recursion problems elsewhere.
 pub fn default_settings() -> Value {
-    let entries: [(&str, Value); 43] = [
+    let entries: [(&str, Value); 44] = [
         ("language", Value::String("auto".into())),
+        ("appearance_theme", Value::String("system".into())),
         ("notifications_enabled", Value::Bool(true)),
         ("minimize_to_tray", Value::Bool(false)),
         ("start_minimized", Value::Bool(false)),

@@ -226,6 +226,7 @@ export default function Overview({ active }: { active: boolean }) {
               <span className="row-description">{scanner?.backend || scanner?.active_backend || _("Unknown")}</span>
             </div>
             {availabilityBadge(scanner?.available)}
+            {scanner?.available === false && <button className="button" type="button" onClick={() => navigate("components")}>{_("Set up")}</button>}
           </div>
           <div className="group-row overview-check">
             <span className="overview-check-mark" aria-hidden="true"><Icon name="database" /></span>
@@ -234,6 +235,7 @@ export default function Overview({ active }: { active: boolean }) {
               {scanner?.database_error && <span className="row-description">{scanner.database_error}</span>}
             </div>
             {availabilityBadge(scanner?.database_available)}
+            {scanner?.database_available === false && <button className="button" type="button" onClick={() => navigate("components")}>{_("Set up")}</button>}
           </div>
           <div className="group-row overview-check">
             <span className="overview-check-mark" aria-hidden="true"><Icon name="logs" /></span>

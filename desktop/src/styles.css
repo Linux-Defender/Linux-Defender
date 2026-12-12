@@ -2585,61 +2585,147 @@ button.log-row:hover:not(:disabled),
 
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Guardian — ink shell with a single safety-green accent. */
-    --bg: #0a0c0b;
-    --sidebar-bg: #0d1210;
-    --surface: #111614;
-    --group-bg: #141b17;
-    --control-bg: #151c19;
-    --fg: #e6ede9;
-    --muted: #93a39b;
-    --border: #1f2a25;
-    --control-border: #607566;
-    --hover-bg: #18211d;
-    --selected-bg: #1b2721;
-    --accent: #7ce38b;
-    --accent-hover: #9aefa6;
-    --accent-fg: #06110a;
-    --accent-soft: #14261b;
-    --accent-line: #2f6b45;
-    --focus: #7ce38b;
-    --danger: #f0707a;
-    --danger-fg: #180a0c;
-    --success: #7ce38b;
-    --warning: #f4b740;
-    --reach-network: #ffab63;
-    --reach-local: #7ce38b;
-    --reach-connection: #8db8ff;
-    --notice-bg: #101813;
-    --notice-line: #25412f;
-    --warn-bg: #211c0f;
-    --warn-line: #6a5520;
-    --error-bg: #231216;
-    --error-line: #6d3038;
-    --ok-bg: #0f2018;
-    --warning-bg: #2a2010;
-    --ok-line: #2f6b45;
-    --shadow-pop: 0 18px 44px -18px rgb(0 0 0 / 72%);
-  }
-
-  .database-update-log { --database-terminal-bg: #080b0a; }
-
-  .sidebar {
-    background: linear-gradient(180deg, #0e1412, #0a0d0c);
-  }
-
-  .tab-list button[aria-selected="true"],
-  .segmented-control button[aria-pressed="true"] { background: var(--selected-bg); color: var(--fg); }
-  .button:not(.primary):not(.danger):not(.destructive):active:not(:disabled) {
-    border-color: var(--control-border);
-    background: #0f1512;
-    box-shadow: inset 0 1px 2px rgb(0 0 0 / 45%);
-  }
-  .danger:hover:not(:disabled),
-  .destructive:hover:not(:disabled) { border-color: var(--danger); background: var(--danger); }
+/* Explicit themes. `system` is resolved by the frontend into light or dark, so
+   these palettes never depend on a media query and cannot disagree with the
+   theme picker. High Contrast and Sepia keep their own accent on purpose. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Guardian — ink shell with a single safety-green accent. */
+  --bg: #0a0c0b;
+  --sidebar-bg: #0d1210;
+  --surface: #111614;
+  --group-bg: #141b17;
+  --control-bg: #151c19;
+  --fg: #e6ede9;
+  --muted: #93a39b;
+  --border: #1f2a25;
+  --control-border: #607566;
+  --hover-bg: #18211d;
+  --selected-bg: #1b2721;
+  --accent: #7ce38b;
+  --accent-hover: #9aefa6;
+  --accent-fg: #06110a;
+  --accent-soft: #14261b;
+  --accent-line: #2f6b45;
+  --focus: #7ce38b;
+  --danger: #f0707a;
+  --danger-fg: #180a0c;
+  --success: #7ce38b;
+  --warning: #f4b740;
+  --reach-network: #ffab63;
+  --reach-local: #7ce38b;
+  --reach-connection: #8db8ff;
+  --notice-bg: #101813;
+  --notice-line: #25412f;
+  --warn-bg: #211c0f;
+  --warn-line: #6a5520;
+  --error-bg: #231216;
+  --error-line: #6d3038;
+  --ok-bg: #0f2018;
+  --warning-bg: #2a2010;
+  --ok-line: #2f6b45;
+  --shadow-pop: 0 18px 44px -18px rgb(0 0 0 / 72%);
 }
+
+:root[data-theme="dark"] .database-update-log { --database-terminal-bg: #080b0a; }
+
+:root[data-theme="dark"] .sidebar {
+  background: linear-gradient(180deg, #0e1412, #0a0d0c);
+}
+
+:root[data-theme="dark"] .tab-list button[aria-selected="true"],
+:root[data-theme="dark"] .segmented-control button[aria-pressed="true"] { background: var(--selected-bg); color: var(--fg); }
+:root[data-theme="dark"] .button:not(.primary):not(.danger):not(.destructive):active(:not(:disabled)) {
+  border-color: var(--control-border);
+  background: #0f1512;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 45%);
+}
+:root[data-theme="dark"] .danger:hover:not(:disabled),
+:root[data-theme="dark"] .destructive:hover:not(:disabled) { border-color: var(--danger); background: var(--danger); }
+
+/* High Contrast: pure black and white with a yellow accent, never a subtle tint. */
+:root[data-theme="contrast"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --sidebar-bg: #000000;
+  --surface: #0b0b0b;
+  --group-bg: #111111;
+  --control-bg: #000000;
+  --fg: #ffffff;
+  --muted: #d7d7d7;
+  --border: #ffffff;
+  --control-border: #ffffff;
+  --hover-bg: #1f1f1f;
+  --selected-bg: #2b2b2b;
+  --accent: #ffd400;
+  --accent-hover: #ffe45c;
+  --accent-fg: #000000;
+  --accent-soft: #332b00;
+  --accent-line: #ffd400;
+  --focus: #ffd400;
+  --danger: #ff7b7b;
+  --danger-fg: #000000;
+  --success: #7dff9a;
+  --warning: #ffd400;
+  --reach-network: #ffb066;
+  --reach-local: #7dff9a;
+  --reach-connection: #9dc4ff;
+  --notice-bg: #000000;
+  --notice-line: #ffffff;
+  --warn-bg: #1f1800;
+  --warn-line: #ffd400;
+  --error-bg: #2a0000;
+  --error-line: #ff7b7b;
+  --ok-bg: #001a08;
+  --warning-bg: #1f1800;
+  --ok-line: #7dff9a;
+  --shadow-pop: 0 0 0 2px #ffffff;
+}
+
+:root[data-theme="contrast"] .database-update-log { --database-terminal-bg: #000000; }
+
+:root[data-theme="contrast"] .sidebar { background: #000000; }
+
+/* Sepia: warm paper for long reading sessions, with a brown accent. */
+:root[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f4ecd8;
+  --sidebar-bg: #ede3cc;
+  --surface: #fbf5e6;
+  --group-bg: #f0e7d2;
+  --control-bg: #fffaf0;
+  --fg: #3a2f1b;
+  --muted: #6b5d43;
+  --border: #d8c9a8;
+  --control-border: #8a7657;
+  --hover-bg: #e8dcc2;
+  --selected-bg: #e2d3b0;
+  --accent: #7a4f16;
+  --accent-hover: #5f3c10;
+  --accent-fg: #ffffff;
+  --accent-soft: #efe1c4;
+  --accent-line: #a9814a;
+  --focus: #7a4f16;
+  --danger: #a02020;
+  --danger-fg: #ffffff;
+  --success: #2f6b2f;
+  --warning: #7a5200;
+  --reach-network: #8a4a00;
+  --reach-local: #2f6b2f;
+  --reach-connection: #1f4f8a;
+  --notice-bg: #f3ead4;
+  --notice-line: #c9b88f;
+  --warn-bg: #f6e9c5;
+  --warn-line: #c9a94f;
+  --error-bg: #f3dede;
+  --error-line: #c98f8f;
+  --ok-bg: #e7edd8;
+  --warning-bg: #f6e9c5;
+  --ok-line: #7a9a5a;
+  --shadow-pop: 0 10px 30px -12px rgb(58 47 27 / 30%);
+}
+
+:root[data-theme="sepia"] .database-update-log { --database-terminal-bg: #2c2416; }
 
 /* Network snapshot page */
 .network-page .page-header > .button { flex: 0 0 auto; }

@@ -43,6 +43,8 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
       <p class="comments-note">
         Comments use <a href="https://giscus.app" rel="noopener">giscus</a> and a GitHub account. They are stored as
         GitHub Discussions in <a href={`https://github.com/${REPO}/discussions`} rel="noopener">{REPO}</a>.
+        The embedded view shows the newest 15; <a href={`https://github.com/${REPO}/discussions`} rel="noopener">read or
+        search every comment in GitHub Discussions</a>.
       </p>
       <giscus-widget
         repo={REPO}
@@ -59,6 +61,9 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
         theme="light"
         lang="en"
         loading="lazy"></giscus-widget>
+      <p class="comments-more">
+        <a href={`https://github.com/${REPO}/discussions`} rel="noopener">View all comments in GitHub Discussions</a>
+      </p>
     </>
   ) : (
     <p class="comments-invite">
@@ -121,9 +126,11 @@ const CATEGORY_ID = "DIC_kwDOVqPT684DM2Z8";
     margin-block: 0 0.5rem;
   }
   .comments-note,
+  .comments-more,
   .comments-invite {
     color: var(--color-guard-sage);
     font-size: var(--sl-text-sm);
     margin-block-end: 1rem;
   }
+  .comments-more { margin-block: 0.75rem 0; }
 </style>

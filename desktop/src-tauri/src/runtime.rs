@@ -43,6 +43,9 @@ const MAX_EXPORT_BYTES: usize = 64 * 1024 * 1024;
 const FRONTEND_OPERATIONS: &[&str] = &[
     "app.credits",
     "app.startup_ready",
+    "appearance.list",
+    "appearance.read",
+    "appearance.template",
     "audit.acknowledge",
     "audit.deep",
     "audit.last",
@@ -549,11 +552,16 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             .expect("Tauri context must contain the bundled application icon"),
     );
     trace.mark("tray requested");
-    let system_titlebar = ctx
-        .settings()
-        .ok()
+    let settings = ctx.settings().ok();
+    let system_titlebar = settings
+        .as_ref()
         .and_then(|settings| settings.get("use_system_titlebar").and_then(Value::as_bool))
         .unwrap_or(true);
+    let appearance_theme = settings
+        .as_ref()
+        .and_then(|settings| settings.get("appearance_theme").and_then(Value::as_str))
+        .unwrap_or("system")
+        .to_owned();
     let (saved_window, window_state_invalid) =
         match window_state::load(&ctx.paths.config_dir, (360.0, 480.0)) {
             Ok(state) => (state, false),
@@ -575,6 +583,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             tray_available: false,
             version: env!("CARGO_PKG_VERSION").into(),
             system_titlebar,
+            appearance_theme,
             debug_log: linux_defender_core::logs::debug_log_path(&ctx)
                 .to_string_lossy()
                 .into_owned(),

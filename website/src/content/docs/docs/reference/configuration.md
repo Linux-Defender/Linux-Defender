@@ -18,6 +18,7 @@ Linux Defender uses its own XDG data directory and Flatpak app ID. On first laun
 | Quarantine database and payloads | `~/.local/share/linux-defender/quarantine.db`, `quarantine/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/` |
 | Debug logs | `~/.local/share/linux-defender/debug/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/debug/` |
 | VirusTotal daily count | `~/.local/share/linux-defender/virustotal-quota.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/virustotal-quota.json` |
+| Theme stylesheets | `~/.config/linux-defender/themes/` | `~/.var/app/io.github.linuxdefender.linuxdefender/config/linux-defender/themes/` |
 
 `XDG_CONFIG_HOME` and `XDG_DATA_HOME` change native base paths. In Flatpak they apply inside the sandbox. Back up both locations, not only `settings.json`:
 
@@ -32,6 +33,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 
 | Key | Default | Meaning |
 | --- | --- | --- |
+| `appearance_theme` | `"system"` | `system`, `light`, `dark`, `contrast`, `sepia`, or `file:<name>.css` for a stylesheet in the themes folder. Unknown values follow the desktop preference; see [Themes and custom stylesheets](#themes-and-custom-stylesheets) |
 | `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN` (Estonian `et` is tracked as a draft and does not ship yet); unsupported saved or system locales use English |
 | `notifications_enabled` | `true` | Global application notifications |
 | `minimize_to_tray` / `start_minimized` | `false` | `start_minimized` is authoritative; `minimize_to_tray` is a retained compatibility key |
@@ -59,6 +61,14 @@ VirusTotal and urlscan API keys are not returned to the frontend in settings dat
 The update timeout applies to subsequently started manual and forced `freshclam` updates, not updates requested by signaling an existing service. Output on either stream resets the inactivity period; there is no total elapsed-time cap while output continues. Change it in **Preferences → Behavior → Database Updates**, independently of protected host configuration.
 
 When a valid size is reached, the active debug log rotates and retains the configured number of numbered backups. Existing persisted retention settings are applied on every debug-log write.
+
+## Themes and custom stylesheets
+
+**Preferences → Behavior → Appearance** offers System, Light, Dark, High Contrast, and Sepia. System follows the desktop colour preference; the explicit choices do not. High Contrast and Sepia define their own accent so the desktop accent cannot lower their contrast.
+
+To use your own theme, choose **Custom stylesheet…** once. Linux Defender creates `themes/custom.css` with a commented template, selects it, and reloads it on the next start. Edit the CSS variables declared in `desktop/src/styles.css`; the file is inserted after the application stylesheet, so it can override colours without rebuilding the app. **Open Themes Folder** opens the directory and **Reload** re-reads the selected file.
+
+Custom stylesheets are read by the core, not the webview. The `appearance.read` operation accepts only a plain `.css` file directly inside the themes folder, rejects symlinks that resolve outside it, refuses FIFOs and devices, limits the file to 256 KiB, and requires UTF-8. Remote `@import`, remote `url()` images, and scripts are blocked by the desktop content-security policy. Set `LINUX_DEFENDER_NO_CUSTOM_CSS=1` to start with the built-in theme and ignore a stylesheet that prevents the window from loading.
 
 ## Scheduled scans and exclusions
 

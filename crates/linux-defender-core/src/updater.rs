@@ -232,6 +232,9 @@ fn localize_result(ctx: &Context, result: &mut UpdateResult) {
             "Authentication cancelled. Database update requires administrator privileges." => {
                 crate::i18n::translate(ctx, "Authentication cancelled. Database update requires administrator privileges.")
             }
+            "No graphical polkit authentication agent is available. Install or start polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, then try the update again." => {
+                crate::i18n::translate(ctx, "No graphical polkit authentication agent is available. Install or start polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, then try the update again.")
+            }
             "Authorization failed. You are not authorized to update the database." => {
                 crate::i18n::translate(ctx, "Authorization failed. You are not authorized to update the database.")
             }
@@ -475,6 +478,14 @@ fn error_message(
 ) -> String {
     let output = format!("{stdout}\n{stderr}");
     let lower = output.to_ascii_lowercase();
+    // pkexec falls back to a textual agent when no graphical polkit agent is
+    // registered. Inside a desktop sandbox there is no controlling terminal,
+    // so that fallback fails with a message nobody can act on (#245).
+    if lower.contains("authentication agent")
+        || (lower.contains("/dev/tty") && lower.contains("no such device"))
+    {
+        return "No graphical polkit authentication agent is available. Install or start polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, then try the update again.".to_owned();
+    }
     if exit_code == 126 {
         return "Authentication cancelled. Database update requires administrator privileges."
             .to_owned();
@@ -1493,6 +1504,24 @@ mod tests {
         assert!(!masked.contains("s3cret"), "{masked}");
         assert!(!masked.contains("alice"), "{masked}");
         assert!(masked.contains("proxy.example:8080"), "{masked}");
+    }
+
+    #[test]
+    fn a_missing_polkit_agent_names_the_installable_fix() {
+        // The exact pkexec fallback text seen in the Flatpak report (#245).
+        let result = super::interpret_result(
+            String::new(),
+            "Error creating textual authentication agent: Error opening current controlling terminal for the process (`/dev/tty'): No such device or address".into(),
+            126,
+        );
+        assert_eq!(result.status, UpdateStatus::Error);
+        let message = result.error_message.unwrap_or_default();
+        assert!(
+            message.contains("graphical polkit authentication agent"),
+            "{message}"
+        );
+        assert!(message.contains("polkit-gnome"), "{message}");
+        assert!(!message.contains("/dev/tty"), "{message}");
     }
 
     #[test]

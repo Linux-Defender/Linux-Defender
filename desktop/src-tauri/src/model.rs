@@ -7,6 +7,9 @@ pub struct StartupState {
     pub tray_available: bool,
     pub version: String,
     pub system_titlebar: bool,
+    /// Saved appearance choice. The renderer applies it before the first
+    /// paint, so a dark or high-contrast theme never flashes the light default.
+    pub appearance_theme: String,
     pub debug_log: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub active_jobs: Vec<String>,

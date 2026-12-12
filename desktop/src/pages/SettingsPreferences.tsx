@@ -6,6 +6,7 @@ import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
+import { applyTheme, BUILTIN_THEMES, type ThemesResponse } from "../theme";
 function backendLabel(backend: string): string {
   if (backend === "keyring") return _("keyring");
   if (backend === "plaintext_fallback") return _("plaintext fallback");
@@ -240,12 +241,28 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
   </div>;
 }
 
+function themeLabel(theme: string): string {
+  if (theme === "light") return _("Light");
+  if (theme === "dark") return _("Dark");
+  if (theme === "contrast") return _("High Contrast");
+  if (theme === "sepia") return _("Sepia");
+  return _("System");
+}
+
 function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }: { settings: Settings; saveSetting: SaveSetting; trayAvailable: boolean; isSourceCheckout: boolean }) {
   const [languages, setLanguages] = useState(LANGUAGE_FALLBACK);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [integrations, setIntegrations] = useState<Integration[]>([]);
   const [busyManager, setBusyManager] = useState<string | null>(null);
   const [timeoutDraft, setTimeoutDraft] = useState<string | null>(null);
+  const [themes, setThemes] = useState<ThemesResponse | null>(null);
+  const savedTheme = valueString(settings, "appearance_theme", "system") || "system";
+  const configuredTheme = BUILTIN_THEMES.includes(savedTheme as (typeof BUILTIN_THEMES)[number]) || savedTheme.startsWith("file:")
+    ? savedTheme
+    : "system";
+  const missingCustomTheme = configuredTheme.startsWith("file:") && !themes?.themes.includes(configuredTheme.slice(5))
+    ? configuredTheme.slice(5)
+    : null;
   const configuredTimeout = valueNumber(settings, "update_inactivity_timeout_minutes", 10);
   const timeoutMinutes = Number.isInteger(configuredTimeout) && configuredTimeout >= 1 && configuredTimeout <= 1440 ? configuredTimeout : 10;
 
@@ -256,6 +273,48 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
       })
       .catch(() => undefined);
   }, []);
+
+  const refreshThemes = useCallback(async () => {
+    try {
+      setThemes(await request<ThemesResponse>("appearance.list"));
+    } catch (error) {
+      notify(_("Unable to read theme stylesheets: {error}", { error: String(error) }), "error");
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshThemes();
+  }, [refreshThemes]);
+
+  const chooseTheme = async (next: string) => {
+    let choice = next;
+    if (choice === "__custom__") {
+      try {
+        const created = await request<{ file: string }>("appearance.template");
+        choice = `file:${created.file}`;
+        await refreshThemes();
+      } catch (error) {
+        notify(_("Unable to create the custom stylesheet: {error}", { error: String(error) }), "error");
+        return;
+      }
+    }
+    if (!(await saveSetting("appearance_theme", choice))) return;
+    try {
+      await applyTheme(choice);
+    } catch (error) {
+      notify(_("Unable to load the theme stylesheet: {error}", { error: String(error) }), "error");
+    }
+  };
+
+  const openThemesFolder = async () => {
+    try {
+      await request("appearance.template");
+      const info = await request<ThemesResponse>("appearance.list");
+      await openPath(info.directory);
+    } catch (error) {
+      notify(_("Unable to open the themes folder: {error}", { error: String(error) }), "error");
+    }
+  };
 
   const refreshIntegrations = useCallback(async () => {
     try {
@@ -311,6 +370,20 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
     </Section> : <Section title={_("Window Behavior")} description={_("System tray is not available. Window behavior settings require an active system tray.")} />}
     <Section title={_("Startup")}>
       <Field label={_("Launch at login")}><input type="checkbox" checked={valueBoolean(settings, "launch_at_login", false)} onChange={(event) => void saveSetting("launch_at_login", event.target.checked)} /></Field>
+    </Section>
+    <Section title={_("Appearance")} description={_("Choose a colour theme or load your own stylesheet from the themes folder.")}>
+      <Field label={_("Theme")} detail={_("High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.")}>
+        <div className="button-row">
+          <select value={configuredTheme} onChange={(event) => void chooseTheme(event.target.value)}>
+            {BUILTIN_THEMES.map((theme) => <option key={theme} value={theme}>{themeLabel(theme)}</option>)}
+            {themes?.themes.map((file) => <option key={file} value={`file:${file}`}>{_("Custom: {name}", { name: file })}</option>)}
+            {missingCustomTheme && <option value={configuredTheme}>{_("Custom: {name}", { name: missingCustomTheme })}</option>}
+            {themes && !themes.disabled && !themes.themes.includes("custom.css") && <option value="__custom__">{_("Custom stylesheet…")}</option>}
+          </select>
+          <button type="button" onClick={() => void openThemesFolder()}>{_("Open Themes Folder")}</button>
+          <button type="button" onClick={() => void applyTheme(configuredTheme).catch((error: unknown) => notify(_("Unable to load the theme stylesheet: {error}", { error: String(error) }), "error"))}>{_("Reload")}</button>
+        </div>
+      </Field>
     </Section>
     <Section title={_("Window Appearance")} description={_("Choose how the application window frame is drawn.")}>
       <Field label={_("Use System Title Bar")} detail={_("Turn this off to draw minimize, maximize, and close controls inside Linux Defender. Restart to apply.")}>

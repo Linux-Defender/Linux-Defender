@@ -5,6 +5,7 @@ Priority: optional
 Architecture: ARCHITECTURE
 Depends: clamav, clamav-freshclam, libwebkit2gtk-4.1-0, libgtk-3-0, policykit-1
 Recommends: linux-defender-privileged-helper (= VERSION)
+Suggests: polkit-gnome | polkit-kde-agent-1 | mate-polkit | xfce-polkit | lxpolkit
 Maintainer: Linux Defender contributors <noreply@github.com>
 Homepage: https://github.com/Linux-Defender/Linux-Defender
 Description: Native desktop interface for the ClamAV antivirus scanner

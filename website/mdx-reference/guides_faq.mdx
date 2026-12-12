@@ -13,6 +13,10 @@ Real-time protection is available only through ClamAV on-access scanning (`clamo
 
 See [configuration](/Linux-Defender/docs/reference/configuration/) for the on-access directives.
 
+## The database update asks for a password and then fails
+
+A manual update needs an administrator prompt. On Flatpak and some minimal desktops no graphical polkit authentication agent is running, so `pkexec` cannot show the prompt and reports a missing controlling terminal. Install and start one (for example `polkit-gnome`, `polkit-kde-agent-1`, `mate-polkit`, `xfce-polkit`, or `lxpolkit`), then retry. The DEB suggests the desktop-appropriate agent, and the app names this case instead of showing the raw terminal error. Scheduled updates and the distribution's `freshclam` service do not need this prompt.
+
 ## Which signatures does it use?
 
 ClamAV loads compatible signature files from its configured database directory. Linux Defender shows a recognized-file inventory and can pass selected local YARA files alongside that database for standalone scans. It does not yet install or automatically update every third-party feed. FreshClam and the system package/service own the shared ClamAV database.

@@ -2,7 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import App from "./App";
-import { applyAccentColor } from "./accentColor";
+import { applySystemAccent, applyTheme } from "./theme";
 import { UiErrorBoundary } from "./UiErrorBoundary";
 import { _, loadCatalog } from "./i18n";
 import { startupState } from "./api";
@@ -17,9 +17,12 @@ if (!rootElement) {
 // the title bar are in place before the window draws instead of changing
 // after it appears.
 const startup = startupState()
-  .then((state) => {
+  .then(async (state) => {
     (window as Window & { __linuxDefenderStartup?: unknown }).__linuxDefenderStartup = state;
-    if (state.accent) applyAccentColor(state.accent);
+    // Apply the saved theme before the first paint. A missing or unreadable
+    // custom stylesheet keeps the resolved base theme and never blocks startup.
+    await applyTheme(state.appearance_theme).catch(() => undefined);
+    applySystemAccent(state.accent ?? null);
     return state.system_titlebar !== false;
   })
   .catch(() => null);

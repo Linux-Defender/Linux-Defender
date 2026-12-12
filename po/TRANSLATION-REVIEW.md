@@ -14,17 +14,17 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1714 translated messages. | 118 |
-| es | 1714 translated messages. | 119 |
-| et | 1714 translated messages. | 13 |
-| fr | 1714 translated messages. | 119 |
-| hu | 1714 translated messages. | 119 |
-| it | 1714 translated messages. | 119 |
-| nb | 1714 translated messages. | 119 |
-| pt_BR | 1714 translated messages. | 119 |
-| vi | 1714 translated messages. | 126 |
-| zh_CN | 1714 translated messages. | 119 |
-| sv | 1714 translated messages. | 18 |
+| de | 1734 translated messages. | 125 |
+| es | 1734 translated messages. | 126 |
+| et | 1734 translated messages. | 20 |
+| fr | 1734 translated messages. | 126 |
+| hu | 1734 translated messages. | 126 |
+| it | 1734 translated messages. | 126 |
+| nb | 1734 translated messages. | 126 |
+| pt_BR | 1734 translated messages. | 126 |
+| vi | 1734 translated messages. | 133 |
+| zh_CN | 1734 translated messages. | 126 |
+| sv | 1734 translated messages. | 25 |
 
 ## de
 
@@ -45,6 +45,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -60,15 +61,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 78 more
+- … 85 more
 
 ## es
 
@@ -89,6 +89,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -104,18 +105,19 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## et
 
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.`
 - `Shut down the computer if this scan finds nothing`
 - `Shutdown cancelled because a new scan started.`
@@ -128,6 +130,11 @@ expected state, not a gap in a shipped language.
 - `The system service that shuts down the computer could not be reached.`
 - `This system asks for a password before shutting down, so an unattended shutdown is not possible.`
 - `This system does not allow the app to shut it down.`
+- `Unable to create the custom stylesheet: {error}`
+- `Unable to load the theme stylesheet: {error}`
+- `Unable to open the audit guide: {error}`
+- `Unable to open the themes folder: {error}`
+- `Unable to read theme stylesheets: {error}`
 - `linux-defender {name} — {summary}\n`
 
 ## fr
@@ -149,6 +156,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -164,15 +172,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## hu
 
@@ -193,6 +200,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -208,15 +216,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## it
 
@@ -237,6 +244,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -252,15 +260,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## nb
 
@@ -281,6 +288,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -296,15 +304,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## pt_BR
 
@@ -325,6 +332,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -340,15 +348,14 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## vi
 
@@ -371,6 +378,7 @@ expected state, not a gap in a shipped language.
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Connection error. Please check your network connection.`
@@ -390,9 +398,8 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- … 86 more
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
+- … 93 more
 
 ## zh_CN
 
@@ -413,6 +420,7 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
@@ -428,20 +436,21 @@ expected state, not a gap in a shipped language.
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
 - `File {current} of {total}: {stage}`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
 - `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 79 more
+- … 86 more
 
 ## sv
 
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Choose a colour theme or load your own stylesheet from the themes folder.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.`
 - `Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.`
 - `Shut down the computer if this scan finds nothing`
 - `Shutdown cancelled because a new scan started.`
@@ -456,6 +465,11 @@ expected state, not a gap in a shipped language.
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
 - `This system asks for a password before shutting down, so an unattended shutdown is not possible.`
 - `This system does not allow the app to shut it down.`
+- `Unable to create the custom stylesheet: {error}`
+- `Unable to load the theme stylesheet: {error}`
+- `Unable to open the audit guide: {error}`
+- `Unable to open the themes folder: {error}`
+- `Unable to read theme stylesheets: {error}`
 - `Unsaved edits in this session.`
 - `linux-defender {name} — {summary}\n`
 

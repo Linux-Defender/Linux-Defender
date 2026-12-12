@@ -22,11 +22,17 @@ SITE = ROOT / "website/src/styles/global.css"
 
 
 def app_palettes(text: str) -> tuple[dict[str, str], dict[str, str]]:
-    """Return (light, dark) custom properties for the app."""
-    dark_at = text.find("@media (prefers-color-scheme: dark)")
-    if dark_at < 0:
+    """Return (light, dark) custom properties for the app.
+
+    The app resolves `system` to an explicit `data-theme`, so the dark palette
+    is a selector, not a media query. Read only that block: later High
+    Contrast and Sepia blocks redefine the same names.
+    """
+    dark_selector = ':root[data-theme="dark"]'
+    if dark_selector not in text:
         raise SystemExit("app stylesheet has no dark palette block")
-    light, dark = text[:dark_at], text[dark_at:]
+    light = first_block(text, ":root")
+    dark = first_block(text, dark_selector)
 
     def collect(chunk: str) -> dict[str, str]:
         return {

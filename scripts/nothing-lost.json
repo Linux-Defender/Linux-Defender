@@ -2,6 +2,7 @@
   "_comment": "Inventory of everything that must not disappear silently. Regenerate with --write only when the removal is intended.",
   "settings": [
     "allow_plaintext_api_key_fallback",
+    "appearance_theme",
     "audit_limited_scan",
     "clamd_conf_path",
     "clamd_size_limit_unit_migration_done",
@@ -52,6 +53,9 @@
   "operations": [
     "app.credits",
     "app.startup_ready",
+    "appearance.list",
+    "appearance.read",
+    "appearance.template",
     "audit.acknowledge",
     "audit.deep",
     "audit.last",
@@ -105,6 +109,7 @@
     "scanner.status",
     "settings.get",
     "settings.update",
+    "shutdown.power_off",
     "updater.cancel",
     "updater.status",
     "updater.update",
@@ -181,6 +186,7 @@
     "window_control"
   ],
   "core_modules": [
+    "appearance",
     "audit",
     "cli",
     "common",

@@ -13,7 +13,7 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `po/DRAFT_LINGUAS` is empty: no started catalog is held back right now.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,714 source messages, including both plural forms where
+  catalog contains all 1,734 source messages, including both plural forms where
   the source has a plural.
 - **Human status: open by design.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English

@@ -215,6 +215,7 @@ export type StartupState = {
   virustotal: boolean;
   tray_available: boolean;
   system_titlebar: boolean;
+  appearance_theme?: string;
   version: string;
   debug_log?: string;
   active_jobs?: string[];

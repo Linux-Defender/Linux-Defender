@@ -13,7 +13,7 @@ import {
   type NativeEvent,
   type Credits,
 } from "./api";
-import { applyAccentColor } from "./accentColor";
+import { applySystemAccent } from "./theme";
 import {
   ConfigurationRecoveryDialog,
   ConfigurationRecoveryProvider,
@@ -815,7 +815,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         "accent" in event.data &&
         (typeof event.data.accent === "string" || event.data.accent === null)
       ) {
-        applyAccentColor(event.data.accent);
+        applySystemAccent(event.data.accent);
       }
     };
 
@@ -845,7 +845,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
 
       const state = startupResult.value;
       setStartupInfo({ version: state.version, trayAvailable: state.tray_available, systemTitlebar: state.system_titlebar !== false });
-      if (state.accent) applyAccentColor(state.accent);
+      if (state.accent) applySystemAccent(state.accent);
       let skippedHelperVersion = "";
       if (settingsResult.status === "fulfilled") {
         const settings = settingsResult.value;

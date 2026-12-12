@@ -1,6 +1,7 @@
 pub type AppResult<T> = Result<T, String>;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
+pub mod appearance;
 pub mod audit;
 mod autostart;
 pub mod cli;
@@ -45,6 +46,7 @@ pub fn dispatch(ctx: &Context, operation: &str, args: Value) -> AppResult<Value>
         // Settings and log operations are deliberately excluded: diagnostic
         // writes read settings and write logs, so instrumenting either would
         // recurse through this boundary.
+        "appearance" => appearance::dispatch(ctx, action, args),
         "settings" => settings::dispatch(ctx, action, args),
         "app" => instrument(ctx, "app", || credits::dispatch(ctx, action, args)),
         "logs" => logs::dispatch(ctx, action, args),

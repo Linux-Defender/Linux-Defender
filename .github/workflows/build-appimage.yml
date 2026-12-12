@@ -3,8 +3,36 @@ name: Build AppImage
 on:
   push:
     branches: [main]
+    paths:
+      - "crates/**"
+      - "desktop/**"
+      - "appimage/**"
+      - "data/**"
+      - "assets/**"
+      - "icons/**"
+      - "po/**"
+      - "vendor/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/install-ubuntu-build-deps.sh"
+      - ".github/workflows/build-appimage.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "crates/**"
+      - "desktop/**"
+      - "appimage/**"
+      - "data/**"
+      - "assets/**"
+      - "icons/**"
+      - "po/**"
+      - "vendor/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - ".github/workflows/install-ubuntu-build-deps.sh"
+      - ".github/workflows/build-appimage.yml"
   workflow_dispatch:
     inputs:
       sign:
@@ -81,6 +109,12 @@ jobs:
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          # Pull requests restore the main cache but never replace it.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
         with:
           toolchain: stable
 

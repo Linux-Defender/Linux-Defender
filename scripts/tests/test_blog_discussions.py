@@ -251,6 +251,8 @@ class DiscussionTests(TestCase):
         self.assertIn("categoryid={CATEGORY_ID}", comments)
         self.assertIn("mapping=\"specific\"", comments)
         self.assertIn("Announcements", comments)
+        # The widget caps at 15 comments, so the full thread needs a door.
+        self.assertIn("View all comments in GitHub Discussions", comments)
         self.assertEqual(checker.TERM_PREFIX, "Linux Defender blog: ")
 
     def test_a_page_of_comments_is_not_the_whole_thread(self) -> None:

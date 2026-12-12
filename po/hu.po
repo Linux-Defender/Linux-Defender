@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 11:55-0500\n"
+"POT-Creation-Date: 2026-12-12 13:26-0500\n"
 "PO-Revision-Date: 2026-09-13 09:59+0200\n"
 "Last-Translator: Kálmán „KAMI” Szalai <kami911@gmail.com>\n"
 "Language-Team: Hungarian\n"
@@ -2305,7 +2305,7 @@ msgid "Skipping scan: running on battery power"
 msgstr "Vizsgálat kihagyása: akkumulátoros üzemmódban fut"
 
 #: crates/linux-defender-core/src/updater.rs:216
-#: crates/linux-defender-core/src/updater.rs:271
+#: crates/linux-defender-core/src/updater.rs:274
 msgid "Update cancelled by user"
 msgstr "A felhasználó megszakította a frissítést"
 
@@ -2333,16 +2333,26 @@ msgstr ""
 "Authentication cancelled. Database update requires administrator privileges."
 
 #: crates/linux-defender-core/src/updater.rs:236
+msgid ""
+"No graphical polkit authentication agent is available. Install or start "
+"polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
+"then try the update again."
+msgstr ""
+"No graphical polkit authentication agent is available. Install or start "
+"polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
+"then try the update again."
+
+#: crates/linux-defender-core/src/updater.rs:239
 msgid "Authorization failed. You are not authorized to update the database."
 msgstr ""
 "A hitelesítés sikertelen. Nincs jogosultsága az adatbázis frissítéséhez."
 
-#: crates/linux-defender-core/src/updater.rs:239
+#: crates/linux-defender-core/src/updater.rs:242
 msgid "Update rate limited by mirror. Please wait a few minutes and try again."
 msgstr ""
 "Update rate limited by mirror. Please wait a few minutes and try again."
 
-#: crates/linux-defender-core/src/updater.rs:242
+#: crates/linux-defender-core/src/updater.rs:245
 msgid ""
 "Update blocked by CDN. This may be due to rate limiting. Please wait and try "
 "again later."
@@ -2350,63 +2360,63 @@ msgstr ""
 "Update blocked by CDN. This may be due to rate limiting. Please wait and try "
 "again later."
 
-#: crates/linux-defender-core/src/updater.rs:245
+#: crates/linux-defender-core/src/updater.rs:248
 msgid "ClamAV mirror is currently unavailable. Please try again later."
 msgstr "ClamAV mirror is currently unavailable. Please try again later."
 
-#: crates/linux-defender-core/src/updater.rs:248
+#: crates/linux-defender-core/src/updater.rs:251
 msgid "SSL/TLS certificate error. The mirror may have configuration issues."
 msgstr ""
 "SSL/TLS tanúsítványhiba. Előfordulhat, hogy a tükörkiszolgáló hibásan van "
 "beállítva."
 
-#: crates/linux-defender-core/src/updater.rs:251
+#: crates/linux-defender-core/src/updater.rs:254
 msgid "Connection timed out. Please check your network connection."
 msgstr "Időtúllépés a kapcsolódáskor. Ellenőrizze a hálózati kapcsolatot."
 
-#: crates/linux-defender-core/src/updater.rs:254
+#: crates/linux-defender-core/src/updater.rs:257
 msgid "Authorization failed. Please try again and enter your password."
 msgstr "A hitelesítés sikertelen. Próbálja újra, és adja meg a jelszavát."
 
-#: crates/linux-defender-core/src/updater.rs:257
+#: crates/linux-defender-core/src/updater.rs:260
 msgid "Database is locked. Another freshclam instance may be running."
 msgstr ""
 "Az adatbázis zárolva van. Előfordulhat, hogy egy másik freshclam példány fut."
 
-#: crates/linux-defender-core/src/updater.rs:260
+#: crates/linux-defender-core/src/updater.rs:263
 msgid ""
 "Permission denied. You may need elevated privileges to update the database."
 msgstr ""
 "Permission denied. You may need elevated privileges to update the database."
 
-#: crates/linux-defender-core/src/updater.rs:263
+#: crates/linux-defender-core/src/updater.rs:266
 msgid "Connection error. Please check your network connection."
 msgstr "Kapcsolódási hiba. Ellenőrizze a hálózati kapcsolatot."
 
-#: crates/linux-defender-core/src/updater.rs:266
+#: crates/linux-defender-core/src/updater.rs:269
 msgid "DNS resolution failed. Please check your network settings."
 msgstr "A DNS-feloldás sikertelen. Ellenőrizze a hálózati beállításokat."
 
-#: crates/linux-defender-core/src/updater.rs:269
+#: crates/linux-defender-core/src/updater.rs:272
 msgid "Update failed with an unknown error. Check the logs for details."
 msgstr ""
 "A frissítés ismeretlen hibával meghiúsult. A részletekért nézze meg a "
 "naplókat."
 
 #. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:768
+#: crates/linux-defender-core/src/updater.rs:779
 msgid "Update signal sent to freshclam service (PID {pid})"
 msgstr "Frissítési jelzés elküldve a freshclam szolgáltatásnak (PID {pid})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1099
-#: crates/linux-defender-core/src/updater.rs:1396
+#: crates/linux-defender-core/src/updater.rs:1110
+#: crates/linux-defender-core/src/updater.rs:1407
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1130
+#: crates/linux-defender-core/src/updater.rs:1141
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
@@ -2414,31 +2424,31 @@ msgstr[1] "Update timed out after {minutes} minutes without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1269
+#: crates/linux-defender-core/src/updater.rs:1280
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "Az adatbázis-frissítés befejeződött — {count} adatbázis frissítve"
 msgstr[1] "Az adatbázis-frissítés befejeződött — {count} adatbázis frissítve"
 
-#: crates/linux-defender-core/src/updater.rs:1279
+#: crates/linux-defender-core/src/updater.rs:1290
 msgid "Database update was requested but could not be confirmed"
 msgstr "Az adatbázis-frissítés kérve lett, de nem sikerült megerősíteni"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1283
+#: crates/linux-defender-core/src/updater.rs:1294
 msgid "Database update completed — Already up to date"
 msgstr "Az adatbázis-frissítés befejeződött — Már naprakész"
 
-#: crates/linux-defender-core/src/updater.rs:1358
+#: crates/linux-defender-core/src/updater.rs:1369
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "A kiválasztott freshclam-konfiguráció nem létezik: {path}"
 
 #. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1419
+#: crates/linux-defender-core/src/updater.rs:1430
 msgid "Could not determine freshclam PID"
 msgstr "Nem sikerült megállapítani a freshclam PID-jét"
 
-#: crates/linux-defender-core/src/updater.rs:1450
+#: crates/linux-defender-core/src/updater.rs:1461
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
@@ -2447,7 +2457,7 @@ msgstr ""
 "újabb adatbázis. Ellenőrizze a szolgáltatás naplóját."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1459
+#: crates/linux-defender-core/src/updater.rs:1470
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2737,51 +2747,51 @@ msgstr "Eszköz vizsgálata"
 msgid "Device Scan Complete"
 msgstr "Eszközvizsgálat befejezve"
 
-#: desktop/src-tauri/src/runtime.rs:537
+#: desktop/src-tauri/src/runtime.rs:540
 msgid "Quick Scan"
 msgstr "Gyors vizsgálat"
 
-#: desktop/src-tauri/src/runtime.rs:538
+#: desktop/src-tauri/src/runtime.rs:541
 msgid "Full Scan"
 msgstr "Teljes vizsgálat"
 
-#: desktop/src-tauri/src/runtime.rs:539
+#: desktop/src-tauri/src/runtime.rs:542
 msgid "Home Folder"
 msgstr "Saját mappa"
 
-#: desktop/src-tauri/src/runtime.rs:540
+#: desktop/src-tauri/src/runtime.rs:543
 msgid "Update Database"
 msgstr "Adatbázis frissítése"
 
-#: desktop/src-tauri/src/runtime.rs:541
+#: desktop/src-tauri/src/runtime.rs:544
 msgid "Scan Profile"
 msgstr "Vizsgálati profil"
 
-#: desktop/src-tauri/src/runtime.rs:542
+#: desktop/src-tauri/src/runtime.rs:545
 msgid "Quit"
 msgstr "Kilépés"
 
-#: desktop/src-tauri/src/runtime.rs:543
+#: desktop/src-tauri/src/runtime.rs:546
 msgid "Scanning…"
 msgstr "Vizsgálat folyamatban…"
 
-#: desktop/src-tauri/src/runtime.rs:544
+#: desktop/src-tauri/src/runtime.rs:547
 msgid "Updating…"
 msgstr "Frissítés…"
 
-#: desktop/src-tauri/src/runtime.rs:942
+#: desktop/src-tauri/src/runtime.rs:951
 msgid "Add Folders"
 msgstr "Mappák hozzáadása"
 
-#: desktop/src-tauri/src/runtime.rs:944
+#: desktop/src-tauri/src/runtime.rs:953
 msgid "Add Files"
 msgstr "Fájlok hozzáadása"
 
-#: desktop/src-tauri/src/runtime.rs:1029
+#: desktop/src-tauri/src/runtime.rs:1038
 msgid "Export"
 msgstr "Exportálás"
 
-#: desktop/src-tauri/src/runtime.rs:1291
+#: desktop/src-tauri/src/runtime.rs:1300
 msgid "Open"
 msgstr "Megnyitás"
 
@@ -2957,8 +2967,8 @@ msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 msgid "Version"
 msgstr "Verzió"
 
-#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:301
-#: desktop/src/pages/SettingsPreferences.tsx:302
+#: desktop/src/App.tsx:1175 desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:361
 msgid "Language"
 msgstr "Nyelv"
 
@@ -3020,14 +3030,14 @@ msgstr "Válaszom megjegyzése"
 #: desktop/src/pages/Network.tsx:556 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Profiles.tsx:246 desktop/src/pages/Quarantine.tsx:413
 #: desktop/src/pages/Results.tsx:254 desktop/src/pages/Scan.tsx:278
-#: desktop/src/pages/Scan.tsx:839 desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
-#: desktop/src/pages/SettingsPreferences.tsx:596
+#: desktop/src/pages/Scan.tsx:839 desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:669
 #: desktop/src/pages/Urlscan.tsx:380
 msgid "Cancel"
 msgstr "Mégse"
 
-#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:147
+#: desktop/src/App.tsx:1215 desktop/src/pages/SettingsPreferences.tsx:148
 msgid "Minimize to tray"
 msgstr "Kicsinyítés a tálcára"
 
@@ -3053,7 +3063,7 @@ msgstr "Vizsgálat megszakítása és bezárás"
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:379
 #: desktop/src/pages/Scan.tsx:385 desktop/src/pages/Scan.tsx:397
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:430
 msgid "Close"
 msgstr "Bezárás"
 
@@ -3157,7 +3167,7 @@ msgstr "Konfigurációs tartalom másolása"
 msgid "Configuration content"
 msgstr "Konfigurációs tartalom"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:549
+#: desktop/src/HelperTrustErrorDialog.tsx:36 desktop/src/pages/Audit.tsx:560
 msgid "Could not open documentation: {error}"
 msgstr "A dokumentáció nem nyitható meg: {error}"
 
@@ -3368,7 +3378,7 @@ msgstr "Összes megszakítása"
 msgid "Error"
 msgstr "Hiba"
 
-#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:46
+#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:49
 #: desktop/src/pages/Network.tsx:490 desktop/src/pages/Network.tsx:491
 msgid "Retry"
 msgstr "Újrapróbálás"
@@ -3422,19 +3432,19 @@ msgid "Cancelled"
 msgstr "Megszakítva"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:53
-#: desktop/src/pages/Audit.tsx:503 desktop/src/pages/Components.tsx:147
+#: desktop/src/pages/Audit.tsx:514 desktop/src/pages/Components.tsx:147
 #: desktop/src/pages/Logs.tsx:113 desktop/src/pages/Logs.tsx:128
 #: desktop/src/pages/Overview.tsx:50 desktop/src/pages/Overview.tsx:226
 #: desktop/src/pages/Results.tsx:71 desktop/src/pages/Results.tsx:85
 #: desktop/src/pages/Results.tsx:92
-#: desktop/src/pages/SettingsPreferences.tsx:570
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:643
+#: desktop/src/pages/SettingsPreferences.tsx:667
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/pages/Urlscan.tsx:316
 #: desktop/src/pages/Urlscan.tsx:378 desktop/src/protection.ts:234
 msgid "Unknown"
 msgstr "Ismeretlen"
 
-#: desktop/src/main.tsx:43
+#: desktop/src/main.tsx:46
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
 
@@ -3462,15 +3472,15 @@ msgstr "SSH-biztonság"
 msgid "Portmaster"
 msgstr "Portmaster"
 
-#: desktop/src/pages/Audit.tsx:48 desktop/src/pages/Audit.tsx:432
+#: desktop/src/pages/Audit.tsx:48 desktop/src/pages/Audit.tsx:443
 msgid "Checking"
 msgstr "Ellenőrzés"
 
-#: desktop/src/pages/Audit.tsx:49 desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:49 desktop/src/pages/Audit.tsx:441
 msgid "Pass"
 msgstr "Sikeres"
 
-#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:50 desktop/src/pages/Audit.tsx:441
 msgid "Warning"
 msgstr "Figyelmeztetés"
 
@@ -3530,11 +3540,15 @@ msgstr "A Portmaster engedélykérése megszakítva."
 msgid "Portmaster authorization was not granted."
 msgstr "A Portmaster nem kapott engedélyt."
 
-#: desktop/src/pages/Audit.tsx:401
+#: desktop/src/pages/Audit.tsx:392
+msgid "Unable to open the audit guide: {error}"
+msgstr "Unable to open the audit guide: {error}"
+
+#: desktop/src/pages/Audit.tsx:409
 msgid "System security audit"
 msgstr "Rendszerbiztonsági ellenőrzés"
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:410
 msgid ""
 "Inspect your security posture and copy recommendations. Audit checks never "
 "change system configuration."
@@ -3542,54 +3556,58 @@ msgstr ""
 "Vizsgálja meg a biztonsági helyzetét, és másolja ki a javaslatokat. Az "
 "ellenőrzések soha nem módosítják a rendszer konfigurációját."
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:413 desktop/src/pages/Audit.tsx:580
+msgid "Learn more"
+msgstr "További információk"
+
+#: desktop/src/pages/Audit.tsx:417
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:407
+#: desktop/src/pages/Audit.tsx:418
 msgid "Include limited local malware scan"
 msgstr "Korlátozott helyi kártékonyprogram-vizsgálat belefoglalása"
 
-#: desktop/src/pages/Audit.tsx:408
+#: desktop/src/pages/Audit.tsx:419
 msgid "Auditing…"
 msgstr "Ellenőrzés…"
 
-#: desktop/src/pages/Audit.tsx:408
+#: desktop/src/pages/Audit.tsx:419
 msgid "Refresh audit"
 msgstr "Ellenőrzés frissítése"
 
-#: desktop/src/pages/Audit.tsx:415 desktop/src/protection.ts:229
+#: desktop/src/pages/Audit.tsx:426 desktop/src/protection.ts:229
 msgid "Protected"
 msgstr "Védett"
 
-#: desktop/src/pages/Audit.tsx:415
+#: desktop/src/pages/Audit.tsx:426
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:415
+#: desktop/src/pages/Audit.tsx:426
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:416
+#: desktop/src/pages/Audit.tsx:427
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:416
+#: desktop/src/pages/Audit.tsx:427
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:416
+#: desktop/src/pages/Audit.tsx:427
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:420
+#: desktop/src/pages/Audit.tsx:431
 msgid "Deep scans"
 msgstr "Mély vizsgálatok"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:420
+#: desktop/src/pages/Audit.tsx:431
 msgid ""
 "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
 "security scans to perform every check in sequence; each may request "
@@ -3599,29 +3617,29 @@ msgstr ""
 "security scans to perform every check in sequence; each may request "
 "administrator authorization."
 
-#: desktop/src/pages/Audit.tsx:425
+#: desktop/src/pages/Audit.tsx:436
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
-#: desktop/src/pages/Audit.tsx:425
+#: desktop/src/pages/Audit.tsx:436
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:441
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] "{count} probléma"
 msgstr[1] "{count} probléma"
 
-#: desktop/src/pages/Audit.tsx:430
+#: desktop/src/pages/Audit.tsx:441
 msgid "unavailable or skipped"
 msgstr "nem érhető el vagy kihagyva"
 
-#: desktop/src/pages/Audit.tsx:434
+#: desktop/src/pages/Audit.tsx:445
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/pages/Audit.tsx:434
+#: desktop/src/pages/Audit.tsx:445
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -3629,11 +3647,11 @@ msgstr ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 
-#: desktop/src/pages/Audit.tsx:440
+#: desktop/src/pages/Audit.tsx:451
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
-#: desktop/src/pages/Audit.tsx:441
+#: desktop/src/pages/Audit.tsx:452
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3641,15 +3659,15 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:446
+#: desktop/src/pages/Audit.tsx:457
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:446
+#: desktop/src/pages/Audit.tsx:457
 msgid "Revoke"
 msgstr "Revoke"
 
-#: desktop/src/pages/Audit.tsx:450
+#: desktop/src/pages/Audit.tsx:461
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
@@ -3658,108 +3676,104 @@ msgstr ""
 "Protected status above."
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:477
+#: desktop/src/pages/Audit.tsx:488
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster — nem található (opcionális)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:482
+#: desktop/src/pages/Audit.tsx:493
 msgid "Portmaster — could not probe"
 msgstr "Portmaster — nem ellenőrizhető"
 
-#: desktop/src/pages/Audit.tsx:491
+#: desktop/src/pages/Audit.tsx:502
 msgid "No audit details were returned."
 msgstr "Nem érkeztek ellenőrzési részletek."
 
-#: desktop/src/pages/Audit.tsx:513
+#: desktop/src/pages/Audit.tsx:524
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:514
+#: desktop/src/pages/Audit.tsx:525
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:514
+#: desktop/src/pages/Audit.tsx:525
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:515 desktop/src/pages/Database.tsx:310
+#: desktop/src/pages/Audit.tsx:526 desktop/src/pages/Database.tsx:310
 #: desktop/src/pages/Overview.tsx:52
 msgid "Unavailable"
 msgstr "Nem érhető el"
 
-#: desktop/src/pages/Audit.tsx:519
+#: desktop/src/pages/Audit.tsx:530
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 msgstr[1] "{count} listener rows"
 
-#: desktop/src/pages/Audit.tsx:519
+#: desktop/src/pages/Audit.tsx:530
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:521
+#: desktop/src/pages/Audit.tsx:532
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:534
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:523 desktop/src/pages/Network.tsx:337
+#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Network.tsx:337
 msgid "Local address"
 msgstr "Helyi cím"
 
-#: desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:534
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:534
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:523 desktop/src/pages/Network.tsx:342
+#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Network.tsx:342
 msgid "Process"
 msgstr "Folyamat"
 
-#: desktop/src/pages/Audit.tsx:557 desktop/src/pages/Components.tsx:189
+#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:189
 msgid "Command copied to clipboard"
 msgstr "A parancs a vágólapra másolva"
 
-#: desktop/src/pages/Audit.tsx:559 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:570 desktop/src/pages/Components.tsx:192
 msgid "Could not copy command: {error}"
 msgstr "Nem másolható a parancs: {error}"
 
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
 #: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Scan.tsx:842
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Copy"
 msgstr "Másolás"
 
-#: desktop/src/pages/Audit.tsx:569
+#: desktop/src/pages/Audit.tsx:580
 msgid "Authorizing…"
 msgstr "Engedélyezés…"
 
-#: desktop/src/pages/Audit.tsx:569
+#: desktop/src/pages/Audit.tsx:580
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:569 desktop/src/pages/Network.tsx:556
+#: desktop/src/pages/Audit.tsx:580 desktop/src/pages/Network.tsx:556
 msgid "Open in browser"
 msgstr "Megnyitás böngészőben"
 
-#: desktop/src/pages/Audit.tsx:569
-msgid "Learn more"
-msgstr "További információk"
-
-#: desktop/src/pages/Audit.tsx:569
+#: desktop/src/pages/Audit.tsx:580
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:569
+#: desktop/src/pages/Audit.tsx:580
 msgid "Acknowledge"
 msgstr "Acknowledge"
 
@@ -3837,7 +3851,7 @@ msgid "Running"
 msgstr "Fut"
 
 #: desktop/src/pages/Components.tsx:144
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:421
 msgid "Installed"
 msgstr "Telepítve"
 
@@ -3846,7 +3860,7 @@ msgid "Stopped"
 msgstr "Leállítva"
 
 #: desktop/src/pages/Components.tsx:146 desktop/src/pages/Logs.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:423
 msgid "Not installed"
 msgstr "Nincs telepítve"
 
@@ -4005,7 +4019,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:315
 #: desktop/src/pages/ConfigPreferences.tsx:378
-#: desktop/src/pages/SettingsPreferences.tsx:428
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Add"
 msgstr "Hozzáadás"
 
@@ -4038,7 +4052,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:396
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
 #: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:814
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:427
 msgid "Remove"
 msgstr "Eltávolítás"
 
@@ -4175,7 +4189,7 @@ msgid "Changes saved."
 msgstr "Changes saved."
 
 #: desktop/src/pages/ConfigPreferences.tsx:974
-#: desktop/src/pages/SettingsPreferences.tsx:326
+#: desktop/src/pages/SettingsPreferences.tsx:399
 msgid "Database Updates"
 msgstr "Adatbázis-frissítések"
 
@@ -4572,7 +4586,7 @@ msgstr ""
 "használja anélkül, hogy azt külön célként mentené."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1104
-#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:527
 msgid "Skip on Battery"
 msgstr "Kihagyás akkumulátoros használatkor"
 
@@ -4851,7 +4865,7 @@ msgstr ""
 msgid "Could not read updater status: {error}"
 msgstr "Nem olvasható a frissítő állapota: {error}"
 
-#: desktop/src/pages/Database.tsx:300 desktop/src/pages/Overview.tsx:233
+#: desktop/src/pages/Database.tsx:300 desktop/src/pages/Overview.tsx:234
 msgid "Virus definitions"
 msgstr "Vírusdefiníciók"
 
@@ -5149,9 +5163,9 @@ msgstr "Korábbi vizsgálati és frissítési műveletek"
 #: desktop/src/pages/Logs.tsx:412 desktop/src/pages/Logs.tsx:446
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:147
 #: desktop/src/pages/Quarantine.tsx:387
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:662
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Refresh"
 msgstr "Frissítés"
@@ -5364,8 +5378,8 @@ msgstr "Frissítés…"
 
 #: desktop/src/pages/Network.tsx:485 desktop/src/pages/Overview.tsx:135
 #: desktop/src/pages/Overview.tsx:213
-#: desktop/src/pages/SettingsPreferences.tsx:586
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Loading…"
 msgstr "Betöltés…"
 
@@ -5544,7 +5558,7 @@ msgstr "Védelem egy pillantásra."
 msgid "Protection Status"
 msgstr "Védelmi állapot"
 
-#: desktop/src/pages/Overview.tsx:159 desktop/src/pages/Overview.tsx:241
+#: desktop/src/pages/Overview.tsx:159 desktop/src/pages/Overview.tsx:243
 #: desktop/src/pages/Statistics.tsx:159
 msgid "Last Scan"
 msgstr "Legutóbbi vizsgálat"
@@ -5591,45 +5605,49 @@ msgstr "Védelmi ellenőrzések"
 msgid "Scanner engine"
 msgstr "Vizsgálómotor"
 
-#: desktop/src/pages/Overview.tsx:252
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/Overview.tsx:229 desktop/src/pages/Overview.tsx:238
+msgid "Set up"
+msgstr "Set up"
+
+#: desktop/src/pages/Overview.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:588
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fájl"
 msgstr[1] "{count} fájl"
 
-#: desktop/src/pages/Overview.tsx:262
+#: desktop/src/pages/Overview.tsx:264
 msgid "Quick Actions"
 msgstr "Gyorsműveletek"
 
-#: desktop/src/pages/Overview.tsx:266 desktop/src/profilePresentation.ts:30
+#: desktop/src/pages/Overview.tsx:268 desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr ""
 "A Letöltések mappa gyors vizsgálata a fenyegetések gyors felismeréséhez"
 
-#: desktop/src/pages/Overview.tsx:269
+#: desktop/src/pages/Overview.tsx:271
 msgid "System Security Check"
 msgstr "System Security Check"
 
-#: desktop/src/pages/Overview.tsx:269
+#: desktop/src/pages/Overview.tsx:271
 msgid "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 msgstr "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
 
-#: desktop/src/pages/Overview.tsx:272
+#: desktop/src/pages/Overview.tsx:274
 msgid "Keep virus definitions current"
 msgstr "Tartsa naprakészen a vírusdefiníciókat"
 
-#: desktop/src/pages/Overview.tsx:275
+#: desktop/src/pages/Overview.tsx:277
 msgid "View Scan Logs"
 msgstr "Vizsgálati naplók megtekintése"
 
-#: desktop/src/pages/Overview.tsx:275
+#: desktop/src/pages/Overview.tsx:277
 msgid "See detailed scan history"
 msgstr "Részletes vizsgálati előzmények megtekintése"
 
 #: desktop/src/pages/Preferences.tsx:22
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Behavior"
 msgstr "Működés"
 
@@ -5654,7 +5672,7 @@ msgid "On-Access"
 msgstr "Valós idejű védelem"
 
 #: desktop/src/pages/Preferences.tsx:29
-#: desktop/src/pages/SettingsPreferences.tsx:222
+#: desktop/src/pages/SettingsPreferences.tsx:223
 msgid "YARA Rules"
 msgstr "YARA-szabályok"
 
@@ -5673,12 +5691,12 @@ msgid "Debug"
 msgstr "Hibakeresés"
 
 #: desktop/src/pages/Preferences.tsx:109
-#: desktop/src/pages/SettingsPreferences.tsx:170
+#: desktop/src/pages/SettingsPreferences.tsx:171
 msgid "Unable to load preferences: {error}"
 msgstr "Nem sikerült betölteni a beállításokat: {error}"
 
 #: desktop/src/pages/Preferences.tsx:158
-#: desktop/src/pages/SettingsPreferences.tsx:184
+#: desktop/src/pages/SettingsPreferences.tsx:185
 msgid "Could not save preference: {error}"
 msgstr "Nem sikerült menteni a beállítást: {error}"
 
@@ -5731,7 +5749,7 @@ msgid "Add Path"
 msgstr "Elérési út hozzáadása"
 
 #: desktop/src/pages/Profiles.tsx:104 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/SettingsPreferences.tsx:433
+#: desktop/src/pages/SettingsPreferences.tsx:506
 msgid "Pattern"
 msgstr "Minta"
 
@@ -5843,8 +5861,8 @@ msgstr "Megkettőzés"
 
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Delete"
 msgstr "Törlés"
 
@@ -6511,8 +6529,8 @@ msgstr "API-kulcs elérhető"
 msgid "Scan with VirusTotal"
 msgstr "Vizsgálat a VirusTotal használatával"
 
-#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "API Key"
 msgstr "API-kulcs"
 
@@ -6720,7 +6738,9 @@ msgstr "Shut down the computer if this scan finds nothing"
 msgid ""
 "Only a scan that finishes normally and finds no threats starts the one-"
 "minute countdown, and you can cancel it."
-msgstr "Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it."
+msgstr ""
+"Only a scan that finishes normally and finds no threats starts the one-"
+"minute countdown, and you can cancel it."
 
 #: desktop/src/pages/Scan.tsx:827
 msgid "Run EICAR Test"
@@ -6762,102 +6782,102 @@ msgstr "A vizsgálat indítása előtt frissítse az adatbázist."
 msgid "Open Database Updates"
 msgstr "Adatbázisfrissítések megnyitása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:10
+#: desktop/src/pages/SettingsPreferences.tsx:11
 #: desktop/src/pages/Urlscan.tsx:22
 msgid "keyring"
 msgstr "keyring"
 
-#: desktop/src/pages/SettingsPreferences.tsx:11
+#: desktop/src/pages/SettingsPreferences.tsx:12
 #: desktop/src/pages/Urlscan.tsx:23
 msgid "plaintext fallback"
 msgstr "plaintext fallback"
 
-#: desktop/src/pages/SettingsPreferences.tsx:12
+#: desktop/src/pages/SettingsPreferences.tsx:13
 #: desktop/src/pages/Urlscan.tsx:24
 msgid "none"
 msgstr "none"
 
-#: desktop/src/pages/SettingsPreferences.tsx:56
+#: desktop/src/pages/SettingsPreferences.tsx:57
 msgid "Node.js dependencies"
 msgstr "Node.js-függőségek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:57
+#: desktop/src/pages/SettingsPreferences.tsx:58
 msgid "Git repository data"
 msgstr "Git-tároló adatai"
 
-#: desktop/src/pages/SettingsPreferences.tsx:58
+#: desktop/src/pages/SettingsPreferences.tsx:59
 msgid "Python virtual environment"
 msgstr "Python virtuális környezet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:59
+#: desktop/src/pages/SettingsPreferences.tsx:60
 msgid "Build output directory"
 msgstr "Build kimeneti könyvtár"
 
-#: desktop/src/pages/SettingsPreferences.tsx:60
+#: desktop/src/pages/SettingsPreferences.tsx:61
 msgid "Distribution output directory"
 msgstr "Terjesztési kimeneti könyvtár"
 
-#: desktop/src/pages/SettingsPreferences.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:62
 msgid "Python bytecode cache"
 msgstr "Python bájtkódgyorsítótár"
 
-#: desktop/src/pages/SettingsPreferences.tsx:80
+#: desktop/src/pages/SettingsPreferences.tsx:81
 msgid "Removable Devices"
 msgstr "Cserélhető eszközök"
 
-#: desktop/src/pages/SettingsPreferences.tsx:80
+#: desktop/src/pages/SettingsPreferences.tsx:81
 msgid "USB flash drives, SD cards, and removable media"
 msgstr "USB-meghajtók, SD-kártyák és cserélhető adathordozók"
 
-#: desktop/src/pages/SettingsPreferences.tsx:81
+#: desktop/src/pages/SettingsPreferences.tsx:82
 msgid "External Drives"
 msgstr "Külső meghajtók"
 
-#: desktop/src/pages/SettingsPreferences.tsx:81
+#: desktop/src/pages/SettingsPreferences.tsx:82
 msgid "Ejectable external HDDs and SSDs"
 msgstr "Kiadatható külső HDD-k és SSD-k"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:83
 msgid "Network Mounts"
 msgstr "Hálózati csatolások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:83
 msgid "NFS, SMB/CIFS, and SSHFS mounts"
 msgstr "NFS-, SMB/CIFS- és SSHFS-csatolások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:84
 msgid "Internal Volumes"
 msgstr "Belső kötetek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:84
 msgid "Non-removable local storage"
 msgstr "Nem cserélhető helyi tárhely"
 
-#: desktop/src/pages/SettingsPreferences.tsx:99
+#: desktop/src/pages/SettingsPreferences.tsx:100
 msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} bájt"
 msgstr[1] "{count} bájt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:148
+#: desktop/src/pages/SettingsPreferences.tsx:149
 msgid "Quit completely"
 msgstr "Quit completely"
 
-#: desktop/src/pages/SettingsPreferences.tsx:149
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:150
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Always ask"
 msgstr "Mindig kérdezzen rá"
 
-#: desktop/src/pages/SettingsPreferences.tsx:209
+#: desktop/src/pages/SettingsPreferences.tsx:210
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "Nem választható ki a YARA-szabályok mappája: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:217
+#: desktop/src/pages/SettingsPreferences.tsx:218
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "Nem nyitható meg a YARA-szabályok mappája: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:222
+#: desktop/src/pages/SettingsPreferences.tsx:223
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. Linux "
 "Defender does not download or update YARA rules; manage this folder yourself."
@@ -6865,15 +6885,15 @@ msgstr ""
 "Add local YARA rules that ClamAV can load during standalone scans. Linux "
 "Defender does not download or update YARA rules; manage this folder yourself."
 
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:224
 msgid "Rules Folder"
 msgstr "Szabályok mappája"
 
-#: desktop/src/pages/SettingsPreferences.tsx:223
+#: desktop/src/pages/SettingsPreferences.tsx:224
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Csak a mappában található normál .yar és .yara fájlok töltődnek be."
 
-#: desktop/src/pages/SettingsPreferences.tsx:226
+#: desktop/src/pages/SettingsPreferences.tsx:227
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -6883,7 +6903,7 @@ msgstr ""
 "Automatikus módban ez választódik ki, ha vannak szabályok; a kifejezetten "
 "választott daemon háttérprogram nem tudja betölteni őket."
 
-#: desktop/src/pages/SettingsPreferences.tsx:227
+#: desktop/src/pages/SettingsPreferences.tsx:228
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -6891,11 +6911,11 @@ msgstr ""
 "Csak megbízható forrásból származó szabályokat használjon. A ClamAV a YARA-"
 "szabályoknak csak egy részét támogatja."
 
-#: desktop/src/pages/SettingsPreferences.tsx:229
+#: desktop/src/pages/SettingsPreferences.tsx:230
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:231
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -6903,19 +6923,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:233
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:234
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -6923,47 +6943,84 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:236
+#: desktop/src/pages/SettingsPreferences.tsx:237
 msgid "Choose Folder"
 msgstr "Mappa kiválasztása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:237
+#: desktop/src/pages/SettingsPreferences.tsx:238
 msgid "Open Folder"
 msgstr "Mappa megnyitása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:265
+#: desktop/src/pages/SettingsPreferences.tsx:245
+msgid "Light"
+msgstr "Light"
+
+#: desktop/src/pages/SettingsPreferences.tsx:246
+msgid "Dark"
+msgstr "Dark"
+
+#: desktop/src/pages/SettingsPreferences.tsx:247
+msgid "High Contrast"
+msgstr "High Contrast"
+
+#: desktop/src/pages/SettingsPreferences.tsx:248
+msgid "Sepia"
+msgstr "Sepia"
+
+#: desktop/src/pages/SettingsPreferences.tsx:249
+msgid "System"
+msgstr "System"
+
+#: desktop/src/pages/SettingsPreferences.tsx:281
+msgid "Unable to read theme stylesheets: {error}"
+msgstr "Unable to read theme stylesheets: {error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:297
+msgid "Unable to create the custom stylesheet: {error}"
+msgstr "Unable to create the custom stylesheet: {error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:384
+msgid "Unable to load the theme stylesheet: {error}"
+msgstr "Unable to load the theme stylesheet: {error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:315
+msgid "Unable to open the themes folder: {error}"
+msgstr "Unable to open the themes folder: {error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:324
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Nem olvashatók a fájlkezelő-integrációk: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:282
+#: desktop/src/pages/SettingsPreferences.tsx:341
 msgid "{name} integration removed"
 msgstr "A(z) {name} integráció eltávolítva"
 
-#: desktop/src/pages/SettingsPreferences.tsx:284
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "{name} integration repaired"
 msgstr "A(z) {name} integráció javítva"
 
-#: desktop/src/pages/SettingsPreferences.tsx:285
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "{name} integration installed"
 msgstr "A(z) {name} integráció telepítve"
 
-#: desktop/src/pages/SettingsPreferences.tsx:288
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "install"
 msgstr "install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:288
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "repair"
 msgstr "repair"
 
-#: desktop/src/pages/SettingsPreferences.tsx:288
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "remove"
 msgstr "remove"
 
-#: desktop/src/pages/SettingsPreferences.tsx:289
+#: desktop/src/pages/SettingsPreferences.tsx:348
 msgid "Integration {action} failed: {error}"
 msgstr "A(z) {action} integrációs művelet sikertelen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:301
+#: desktop/src/pages/SettingsPreferences.tsx:360
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -6971,41 +7028,41 @@ msgstr ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:362
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:363
 msgid "Automatic (System)"
 msgstr "Automatikus (rendszer)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Restart Now"
 msgstr "Restart Now"
 
-#: desktop/src/pages/SettingsPreferences.tsx:308
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:370
 msgid "Window Behavior"
 msgstr "Ablak viselkedése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:308
+#: desktop/src/pages/SettingsPreferences.tsx:367
 msgid "Configure what happens when closing the main window."
 msgstr "Állítsa be, mi történjen a főablak bezárásakor."
 
-#: desktop/src/pages/SettingsPreferences.tsx:309
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "When closing window"
 msgstr "Ablak bezárásakor"
 
-#: desktop/src/pages/SettingsPreferences.tsx:310
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid "Start in System Tray"
 msgstr "Indítás a rendszertálcán"
 
-#: desktop/src/pages/SettingsPreferences.tsx:310
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid "Launch in the background and show only the tray icon."
 msgstr "Indítás a háttérben, csak a tálcaikon megjelenítésével."
 
-#: desktop/src/pages/SettingsPreferences.tsx:311
+#: desktop/src/pages/SettingsPreferences.tsx:370
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -7013,27 +7070,66 @@ msgstr ""
 "A rendszertálca nem érhető el. Az ablakviselkedési beállításokhoz aktív "
 "rendszertálca szükséges."
 
-#: desktop/src/pages/SettingsPreferences.tsx:312
+#: desktop/src/pages/SettingsPreferences.tsx:371
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:313
+#: desktop/src/pages/SettingsPreferences.tsx:372
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:374
+msgid "Appearance"
+msgstr "Appearance"
+
+#: desktop/src/pages/SettingsPreferences.tsx:374
+msgid ""
+"Choose a colour theme or load your own stylesheet from the themes folder."
+msgstr ""
+"Choose a colour theme or load your own stylesheet from the themes folder."
+
+#: desktop/src/pages/SettingsPreferences.tsx:375
+msgid "Theme"
+msgstr "Theme"
+
+#: desktop/src/pages/SettingsPreferences.tsx:375
+msgid ""
+"High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
+"CSS, limited to 256 KB, and cannot load remote resources."
+msgstr ""
+"High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
+"CSS, limited to 256 KB, and cannot load remote resources."
+
+#: desktop/src/pages/SettingsPreferences.tsx:379
+#: desktop/src/pages/SettingsPreferences.tsx:380
+msgid "Custom: {name}"
+msgstr "Custom: {name}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:381
+msgid "Custom stylesheet…"
+msgstr "Custom stylesheet…"
+
+#: desktop/src/pages/SettingsPreferences.tsx:383
+msgid "Open Themes Folder"
+msgstr "Open Themes Folder"
+
+#: desktop/src/pages/SettingsPreferences.tsx:384
+msgid "Reload"
+msgstr "Reload"
+
+#: desktop/src/pages/SettingsPreferences.tsx:388
 msgid "Window Appearance"
 msgstr "Ablak megjelenése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:388
 msgid "Choose how the application window frame is drawn."
 msgstr "Válaszd ki, hogyan rajzolódjon az alkalmazásablak kerete."
 
-#: desktop/src/pages/SettingsPreferences.tsx:316
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid "Use System Title Bar"
 msgstr "Rendszer címsorának használata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:316
+#: desktop/src/pages/SettingsPreferences.tsx:389
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -7041,36 +7137,36 @@ msgstr ""
 "Kapcsold ki, hogy a kis méret, teljes méret és bezárás vezérlők a Linux "
 "Defenderen belül jelenjenek meg. Az alkalmazáshoz indítsd újra."
 
-#: desktop/src/pages/SettingsPreferences.tsx:318
+#: desktop/src/pages/SettingsPreferences.tsx:391
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "A címsor módosításának alkalmazásához indítsd újra a Linux Defendert"
 
-#: desktop/src/pages/SettingsPreferences.tsx:322
+#: desktop/src/pages/SettingsPreferences.tsx:395
 msgid "Scan Behavior"
 msgstr "Vizsgálat viselkedése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:396
 msgid "Show Live Scan Progress"
 msgstr "Élő vizsgálati előrehaladás megjelenítése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:396
 msgid "Display files being scanned in real time."
 msgstr "A vizsgált fájlok valós idejű megjelenítése."
 
-#: desktop/src/pages/SettingsPreferences.tsx:324
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Desktop Notifications"
 msgstr "Asztali értesítések"
 
-#: desktop/src/pages/SettingsPreferences.tsx:324
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr ""
 "Vizsgálati, frissítési, eszköz- és VirusTotal-értesítések engedélyezése."
 
-#: desktop/src/pages/SettingsPreferences.tsx:327
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid "Update inactivity timeout (minutes)"
 msgstr "Frissítés tétlenségi időkorlátja (perc)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:327
+#: desktop/src/pages/SettingsPreferences.tsx:400
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -7078,12 +7174,12 @@ msgstr ""
 "Minutes without output before stopping a manual database update.Active "
 "updates have no total time limit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:340
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:414
 msgid "File Manager Integration"
 msgstr "Fájlkezelő-integráció"
 
-#: desktop/src/pages/SettingsPreferences.tsx:340
+#: desktop/src/pages/SettingsPreferences.tsx:413
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -7091,59 +7187,59 @@ msgstr ""
 "Kontextmenőműveletek hozzáadása a támogatott fájlkezelőkhöz. A telepített "
 "csomagok automatikusan beállítják őket; más formátumok itt adhatók hozzá."
 
-#: desktop/src/pages/SettingsPreferences.tsx:340
+#: desktop/src/pages/SettingsPreferences.tsx:413
 msgid "Configure Integration"
 msgstr "Integráció beállítása"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:415
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:424
 msgid "Partially installed"
 msgstr "Részben telepítve"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "Not available"
 msgstr "Nem érhető el"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:426
 msgid "missing"
 msgstr "hiányzik"
 
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:427
 msgid "Repair"
 msgstr "Javítás"
 
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:427
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:385
+#: desktop/src/pages/SettingsPreferences.tsx:458
 msgid "This exclusion already exists"
 msgstr "Ez a kizárás már létezik"
 
-#: desktop/src/pages/SettingsPreferences.tsx:401
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "Unable to choose exclusions: {error}"
 msgstr "Nem választhatók ki kizárások: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:410
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Preset Exclusions"
 msgstr "Előre beállított kizárások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:410
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "A vizsgálatból kizárandó gyakori könyvtárak. A módosítások azonnal mentődnek."
 
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Custom Exclusions"
 msgstr "Egyéni kizárások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -7151,100 +7247,100 @@ msgstr ""
 "Válasszon fájlokat vagy mappákat, vagy adjon meg abszolút fájlútvonalat vagy "
 "mintát. A módosítások azonnal mentődnek."
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:427
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude vagy *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:433
+#: desktop/src/pages/SettingsPreferences.tsx:506
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "Remove {pattern}"
 msgstr "{pattern} eltávolítása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "General"
 msgstr "Általános"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Tárolóeszközök automatikus vizsgálata csatlakoztatáskor."
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Enable Device Auto-Scan"
 msgstr "Eszközök automatikus vizsgálatának engedélyezése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Device Types"
 msgstr "Eszköztípusok"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Válassza ki, mely csatlakoztatott eszköztípusok vizsgálhatók."
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Options"
 msgstr "Beállítások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Max Device Size (GB)"
 msgstr "Eszköz maximális mérete (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "A 0 nem jelent méretkorlátot; a 10 000 GB-nál nagyobb eszközök nem "
 "fogadhatók el."
 
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Scan Delay (seconds)"
 msgstr "Vizsgálati késleltetés (másodperc)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:451
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Csatlakoztatás után várakozás a vizsgálat előtt (0–60 másodperc)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:527
 msgid "Auto-Quarantine Threats"
 msgstr "Fenyegetések automatikus karanténba helyezése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:527
 msgid "Notifications"
 msgstr "Értesítések"
 
-#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:527
 msgid "Show desktop notifications for device scan events."
 msgstr "Asztali értesítések megjelenítése eszközvizsgálati eseményekhez."
 
-#: desktop/src/pages/SettingsPreferences.tsx:454
+#: desktop/src/pages/SettingsPreferences.tsx:527
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr ""
 "Az asztali értesítések globálisan le vannak tiltva a Viselkedés beállításban."
 
-#: desktop/src/pages/SettingsPreferences.tsx:467
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 "A VirusTotal API-kulcsoknak pontosan 64 hexadecimális karakterből kell "
 "állniuk"
 
-#: desktop/src/pages/SettingsPreferences.tsx:470
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:543
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid "Unable to save the API key"
 msgstr "Nem menthető az API-kulcs"
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Unable to delete the API key"
 msgstr "Nem törölhető az API-kulcs"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7253,71 +7349,71 @@ msgstr ""
 "engedélyezett kompatibilitási tartalék megoldásban vannak tárolva; soha nem "
 "kerülnek vissza az interfészre."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 #: desktop/src/pages/Urlscan.tsx:76
 msgid "Configured ({masked}) using {backend}"
 msgstr "Beállítva ({masked}), használatban: {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "masked"
 msgstr "elfedve"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Keyring is locked"
 msgstr "A kulcstartó zárolva van"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Keyring unavailable"
 msgstr "A kulcstartó nem érhető el"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 #: desktop/src/pages/Urlscan.tsx:83
 msgid "Not configured"
 msgstr "Nincs beállítva"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Pontosan 64 hexadecimális karakter."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Save Key"
 msgstr "Kulcs mentése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Get a free API key"
 msgstr "Ingyenes API-kulcs beszerzése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Delete Key"
 msgstr "Kulcs törlése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "When API key is missing"
 msgstr "Ha hiányzik az API-kulcs"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Open VirusTotal website"
 msgstr "VirusTotal webhely megnyitása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Show notification only"
 msgstr "Csak értesítés megjelenítése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Automatic hash check"
 msgstr "Automatikus hash-ellenőrzés"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7325,11 +7421,11 @@ msgstr ""
 "Vizsgálat után a fájlhasheket a VirusTotal ellenőrzi. A fájlok nem kerülnek "
 "feltöltésre. Konfigurált kulcs szükséges; vizsgálatonként legfeljebb 20 fájl."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Request Limits"
 msgstr "Kéréskorlátok"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7338,24 +7434,24 @@ msgstr ""
 "ha az API-kulcsa több kérést engedélyez; a 0 kikapcsolja a korlátot, és a "
 "szabályozást a VirusTotalra bízza."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Requests per Minute"
 msgstr "Kérések percenként"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Requests per Day"
 msgstr "Kérések naponta"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Counted across restarts."
 msgstr "Újraindítások között is számít."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Information"
 msgstr "Információk"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -7363,16 +7459,16 @@ msgstr ""
 "Ingyenes csomag: percenként 4 kérés, naponta 500. Legfeljebb 650 MB méretű "
 "fájlok vizsgálhatók."
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Delete VirusTotal API key"
 msgstr "VirusTotal API-kulcs törlése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -7380,29 +7476,29 @@ msgstr ""
 "Ez eltávolítja a kulcsot a biztonságos tárolóból. A VirusTotal-vizsgálat "
 "használatához újra meg kell adnia."
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:567
 #: desktop/src/pages/Urlscan.tsx:132
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:495
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 #: desktop/src/pages/Urlscan.tsx:367
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Open urlscan.io website"
 msgstr "A urlscan.io webhely megnyitása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7410,7 +7506,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7420,11 +7516,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7432,186 +7528,186 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:522
+#: desktop/src/pages/SettingsPreferences.tsx:595
 msgid "Unable to read debug logs: {error}"
 msgstr "Nem olvashatók a hibakeresési naplók: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:530
+#: desktop/src/pages/SettingsPreferences.tsx:603
 msgid "Unable to read system information: {error}"
 msgstr "Nem olvashatók a rendszerinformációk: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:537
+#: desktop/src/pages/SettingsPreferences.tsx:610
 msgid "ZIP archives"
 msgstr "ZIP-archívumok"
 
-#: desktop/src/pages/SettingsPreferences.tsx:538
+#: desktop/src/pages/SettingsPreferences.tsx:611
 msgid "All files"
 msgstr "Minden fájl"
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:613
 msgid "Logs exported successfully"
 msgstr "A naplók exportálása sikerült"
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:615
 msgid "Unable to export logs: {error}"
 msgstr "A naplók exportálása nem sikerült: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:554
+#: desktop/src/pages/SettingsPreferences.tsx:627
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} naplófájl törölve"
 msgstr[1] "{count} naplófájl törölve"
 
-#: desktop/src/pages/SettingsPreferences.tsx:557
+#: desktop/src/pages/SettingsPreferences.tsx:630
 msgid "Unable to clear logs: {error}"
 msgstr "A naplók törlése nem sikerült: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:564
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Installation Type: {value}"
 msgstr "Telepítés típusa: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:567
+#: desktop/src/pages/SettingsPreferences.tsx:640
 msgid "Distribution: {value}"
 msgstr "Disztribúció: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:641
 msgid "Desktop Environment: {value}"
 msgstr "Asztali környezet: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:642
 msgid "Rust Runtime: {value}"
 msgstr "Rust futtatókörnyezet: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:570
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri futtatókörnyezet: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Platform: {value}"
 msgstr "Platform: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:645
 msgid "Architecture: {value}"
 msgstr "Architektúra: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:573
+#: desktop/src/pages/SettingsPreferences.tsx:646
 msgid "Version: {value}"
 msgstr "Verzió: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid "System information copied to clipboard"
 msgstr "A rendszerinformációk a vágólapra másolva"
 
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:652
 msgid "Unable to copy system information: {error}"
 msgstr "A rendszerinformációk másolása nem sikerült: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:657
 msgid "Logging Settings"
 msgstr "Naplózási beállítások"
 
-#: desktop/src/pages/SettingsPreferences.tsx:584
+#: desktop/src/pages/SettingsPreferences.tsx:657
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 "A magasabb szintek részletesebb naplókat eredményeznek, és azonnal érvénybe "
 "lépnek."
 
-#: desktop/src/pages/SettingsPreferences.tsx:585
+#: desktop/src/pages/SettingsPreferences.tsx:658
 msgid "Log Level"
 msgstr "Naplózási szint"
 
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Log File Location"
 msgstr "Naplófájl helye"
 
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:661
 msgid "Log Management"
 msgstr "Naplókezelés"
 
-#: desktop/src/pages/SettingsPreferences.tsx:588
+#: desktop/src/pages/SettingsPreferences.tsx:661
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Exportáljon egy ZIP-archívumot támogatási célokra, vagy törölje véglegesen "
 "az alkalmazás naplóit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Current Log Size"
 msgstr "Jelenlegi naplóméret"
 
-#: desktop/src/pages/SettingsPreferences.tsx:590
+#: desktop/src/pages/SettingsPreferences.tsx:663
 msgid "Export Logs"
 msgstr "Naplók exportálása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:590
+#: desktop/src/pages/SettingsPreferences.tsx:663
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Az összes megtisztított hibakeresési napló mentése ZIP-archívumba."
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:664
 msgid "Clear Logs"
 msgstr "Naplók törlése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:664
 msgid "This permanently deletes all debug log files."
 msgstr "Ez véglegesen törli az összes hibakeresési naplófájlt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:591
+#: desktop/src/pages/SettingsPreferences.tsx:664
 msgid "Clear"
 msgstr "Törlés"
 
-#: desktop/src/pages/SettingsPreferences.tsx:593
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "System Information"
 msgstr "Rendszerinformációk"
 
-#: desktop/src/pages/SettingsPreferences.tsx:593
+#: desktop/src/pages/SettingsPreferences.tsx:666
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Hasznos hibaelhárításhoz és hibajelentésekhez."
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Installation Type"
 msgstr "Telepítés típusa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Distribution"
 msgstr "Disztribúció"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Desktop Environment"
 msgstr "Asztali környezet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Rust Runtime"
 msgstr "Rust futtatókörnyezet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Tauri Runtime"
 msgstr "Tauri futtatókörnyezet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Platform"
 msgstr "Platform"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Copy System Info"
 msgstr "Rendszerinformációk másolása"
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Copy all system information to the clipboard."
 msgstr "Az összes rendszerinformáció másolása a vágólapra."
 
-#: desktop/src/pages/SettingsPreferences.tsx:594
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Loading system information…"
 msgstr "Rendszerinformációk betöltése…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:596
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Clear logs"
 msgstr "Naplók törlése"
 
-#: desktop/src/pages/SettingsPreferences.tsx:596
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7625,7 +7721,7 @@ msgstr[1] ""
 "Véglegesen törli {count} naplófájlt, összesen {size} méretben. Ez a művelet "
 "nem vonható vissza."
 
-#: desktop/src/pages/SettingsPreferences.tsx:596
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Delete Logs"
 msgstr "Naplók törlése"
 
@@ -8149,7 +8245,9 @@ msgstr "Submit URL"
 msgid ""
 "This system asks for a password before shutting down, so an unattended "
 "shutdown is not possible."
-msgstr "This system asks for a password before shutting down, so an unattended shutdown is not possible."
+msgstr ""
+"This system asks for a password before shutting down, so an unattended "
+"shutdown is not possible."
 
 #: desktop/src/powerOff.ts:58
 msgid "This system does not allow the app to shut it down."

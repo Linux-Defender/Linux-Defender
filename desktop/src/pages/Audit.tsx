@@ -385,6 +385,14 @@ export default function Audit(): JSX.Element {
     }
   };
 
+  const openGuide = async (): Promise<void> => {
+    try {
+      await openExternal("https://linux-defender.github.io/Linux-Defender/docs/guides/security-audit/");
+    } catch (guideError) {
+      notify(_("Unable to open the audit guide: {error}", { error: errorMessage(guideError) }), "error");
+    }
+  };
+
   const summary = countSummary(sections);
   const essentials = essentialChecks(sections);
   const acknowledged = acknowledgedChecks(sections);
@@ -400,6 +408,9 @@ export default function Audit(): JSX.Element {
         <div>
           <h1 id="audit-title">{_("System security audit")}</h1>
           <p>{_("Inspect your security posture and copy recommendations. Audit checks never change system configuration.")}</p>
+        </div>
+        <div className="actions">
+          <button className="button" onClick={() => void openGuide()} type="button"><Icon name="external-link" />{_("Learn more")}</button>
         </div>
       </header>
       <div className="audit-controls">

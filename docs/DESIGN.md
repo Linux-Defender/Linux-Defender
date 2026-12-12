@@ -20,9 +20,11 @@ colors, spacing, and shapes from the tokens below instead of hard-coding values.
 ## Color tokens
 
 The app defines these in `desktop/src/styles.css` (`:root` for light,
-`@media (prefers-color-scheme: dark)` for the ink theme). The website mirrors them as
-Tailwind theme variables `--color-guard-*` in `website/src/styles/global.css`, and
-Starlight docs map them to `--sl-color-*` in `website/src/styles/starlight.css`.
+`:root[data-theme="dark"]` for the ink theme, plus explicit `contrast` and `sepia`
+palettes). `appearance_theme` stores the choice; the renderer resolves `system`
+before the first paint. The website mirrors them as Tailwind theme variables
+`--color-guard-*` in `website/src/styles/global.css`, and Starlight docs map them
+to `--sl-color-*` in `website/src/styles/starlight.css`.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |

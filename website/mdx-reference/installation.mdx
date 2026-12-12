@@ -110,6 +110,16 @@ The Rust/Tauri UI is shared, but GTK/WebKitGTK versions, helper packages, ClamAV
 
 File-manager integrations ship in two format-correct variants: native packages use `linux-defender ...` launchers, while Flatpak uses `flatpak run io.github.linuxdefender.linuxdefender ...`. Both sets contain the same eight Nautilus, Nemo, Dolphin, and Thunar actions, checked by `scripts/check-integration-parity.py` on every commit. Dolphin and Konqueror service menus cover all file types and directories, so text files, images, and archives also offer the scan actions. Every action passes all selected paths to the scanner; the exception is the Nautilus VirusTotal script, which submits only the first selected file. VirusTotal folder analysis submits up to 100 files individually.
 
+## First-run checklist
+
+1. Install the host engine from the commands above (`clamscan` and `freshclam`; add `clamd`/`clamdscan` only for daemon scans).
+2. Open **Components** in Linux Defender, expand the missing component, and copy the command for your distribution. The page never installs or starts anything.
+3. Update definitions with `freshclam` or the service your distribution provides, then check **Database** for the database date.
+4. Run **Quick Scan** on the home folder. EICAR is available from **Scan** when you want a harmless detection test.
+5. Set exclusions or a schedule only after the first clean scan. See [Scheduled scans](/Linux-Defender/docs/guides/scheduling/) and [Settings](/Linux-Defender/docs/guides/settings/).
+
+If the engine or database is unavailable, **Overview → Protection checks** shows a **Set up** shortcut that opens the same component guidance.
+
 ## Build and run from source (all distributions)
 
 One command works on every supported desktop after installing the host ClamAV engine and the GTK 3 / WebKitGTK 4.1 build prerequisites for your distribution:

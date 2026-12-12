@@ -568,6 +568,27 @@
           "launch_at_login"
         ]
       }
+    },
+    {
+      "id": "appearance-themes",
+      "why": "The theme choice must be saved by the core, applied before first paint by the runtime/frontend, and documented for users and packagers.",
+      "layers": {
+        "core": [
+          "appearance_theme"
+        ],
+        "runtime": [
+          "appearance_theme"
+        ],
+        "frontend": [
+          "appearance_theme"
+        ],
+        "site": [
+          "appearance_theme"
+        ],
+        "docs": [
+          "appearance_theme"
+        ]
+      }
     }
   ]
 }
