@@ -13,6 +13,12 @@ use std::{
 
 pub const WATCHDOG_DELAY: Duration = Duration::from_secs(10);
 pub const MAIN_THREAD_PROBE: Duration = Duration::from_secs(3);
+/// How long a deliberately hidden window may stay unmounted before the
+/// watchdog stops waiting for it instead of warning about it.
+pub const HIDDEN_GRACE: Duration = Duration::from_secs(120);
+/// How often the watchdog re-checks readiness while a window is hidden or
+/// newly shown.
+pub const WATCHDOG_POLL: Duration = Duration::from_secs(1);
 const MAX_MILESTONES: usize = 64;
 
 #[derive(Clone)]
@@ -26,6 +32,7 @@ struct Inner {
     setup_finished: AtomicBool,
     first_request: AtomicBool,
     first_response: AtomicBool,
+    hidden_start: AtomicBool,
 }
 
 impl Default for StartupTrace {
@@ -43,6 +50,7 @@ impl StartupTrace {
                 setup_finished: AtomicBool::new(false),
                 first_request: AtomicBool::new(false),
                 first_response: AtomicBool::new(false),
+                hidden_start: AtomicBool::new(false),
             }),
         };
         trace.mark("native runtime started");
@@ -66,6 +74,18 @@ impl StartupTrace {
 
     pub fn is_setup_finished(&self) -> bool {
         self.inner.setup_finished.load(Ordering::Acquire)
+    }
+
+    /// Records that start-minimized hid the window before the frontend could
+    /// mount. WebKitGTK may not run scripts in an unmapped window, so a missing
+    /// page is then expected rather than a fault.
+    pub fn mark_hidden_start(&self) {
+        self.inner.hidden_start.store(true, Ordering::Release);
+        self.mark("main window hidden at startup");
+    }
+
+    pub fn is_hidden_start(&self) -> bool {
+        self.inner.hidden_start.load(Ordering::Acquire)
     }
 
     /// Record only the first IPC request/response so a busy session cannot
@@ -130,6 +150,12 @@ pub fn pick_verdict(setup_finished: bool, probe: ProbeResult) -> Verdict {
         ProbeResult::TimedOut => Verdict::MainThreadBlocked,
         ProbeResult::Failed => Verdict::Unknown,
     }
+}
+
+/// A window that was hidden on purpose before the page mounted explains a
+/// missing frontend; reporting it would be a false alarm.
+pub fn hidden_start_explains(hidden_start: bool, window_visible: bool) -> bool {
+    hidden_start && !window_visible
 }
 
 pub fn describe(verdict: Verdict, summary: &str) -> String {
@@ -197,5 +223,24 @@ mod tests {
         assert_eq!(pick_verdict(true, ProbeResult::Failed), Verdict::Unknown);
         assert!(describe(Verdict::MainThreadBlocked, "t").contains("main thread"));
         assert!(describe(Verdict::FrontendMissing, "t").contains("page never mounted"));
+    }
+
+    #[test]
+    fn a_deliberately_hidden_window_explains_a_missing_frontend() {
+        assert!(hidden_start_explains(true, false));
+        // Showing the window makes the missing page a real fault again.
+        assert!(!hidden_start_explains(true, true));
+        // A window that was never hidden must still be reported.
+        assert!(!hidden_start_explains(false, false));
+        assert!(!hidden_start_explains(false, true));
+    }
+
+    #[test]
+    fn a_hidden_start_is_recorded_once_and_visible_in_the_timeline() {
+        let trace = StartupTrace::new();
+        assert!(!trace.is_hidden_start());
+        trace.mark_hidden_start();
+        assert!(trace.is_hidden_start());
+        assert!(trace.summary().contains("hidden at startup"));
     }
 }

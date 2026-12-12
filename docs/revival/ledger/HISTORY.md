@@ -599,3 +599,14 @@ Read every open upstream pull request and adopted what still applied rather than
 - **#525:** the core shutdown policy powers off through logind on the system bus, with the manifests carrying `--system-talk-name=org.freedesktop.login1`, because spawning `systemctl` cannot leave the Flatpak sandbox. `CanPowerOff` is mapped and was verified against this host's real logind. The countdown UI is still open.
 
 Each adopted change has a regression test: `bannerStatus`/`bannerStatusOfRun`, `quarantineEvents`, and `errorMessage`.
+
+## 2026-12-13 startup watchdog stops crying wolf
+
+`start_minimized` hides the main window before the page mounts, and WebKitGTK
+may not run scripts in an unmapped window, so the ten-second watchdog reported
+"page never mounted" on every tray start — a warning that is always wrong trains
+people to ignore the one that matters. The watchdog now waits for the window to
+be on screen (re-armed by `show_window`, one at a time), writes an INFO line with
+the milestone timeline if it stays hidden, and warns only about a page that
+stayed blank while visible. `hidden_start_explains` is unit-tested for whether
+the window was hidden on purpose and whether it is visible now.

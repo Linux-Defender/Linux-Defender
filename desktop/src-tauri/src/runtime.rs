@@ -282,6 +282,8 @@ pub struct AppState {
     path_grants: PathGrants,
     scan_progress: Mutex<ScanProgressCoalescer>,
     start_minimized_pending: AtomicBool,
+    /// Ensures only one startup watchdog waits at a time.
+    watchdog_running: AtomicBool,
     /// Set just before app.exit() so CloseRequested stops intercepting the
     /// exit path; otherwise prevent_close() blocks Tauri's own shutdown.
     exiting: AtomicBool,
@@ -584,6 +586,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         path_grants: PathGrants::default(),
         scan_progress: Mutex::new(ScanProgressCoalescer::new(Duration::from_millis(50))),
         start_minimized_pending: AtomicBool::new(false),
+        watchdog_running: AtomicBool::new(false),
         window_state: window_state::Tracker::new(saved_window, window_state_invalid),
         exiting: AtomicBool::new(false),
         restarting: AtomicBool::new(false),
@@ -713,47 +716,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             // Upstream ClamUI #361/#366: a blank window can hide several
             // unrelated failures. One debug warning names the stuck stage and
             // the milestone timeline; no new IPC, capability, or boot script.
-            let frontend_ready = Arc::clone(&state.frontend_ready);
-            let watchdog_ctx = state.ctx.clone();
-            let watchdog_trace = trace.clone();
-            let watchdog_app = app.handle().clone();
-            std::thread::Builder::new()
-                .name("startup-watchdog".into())
-                .spawn(move || {
-                    std::thread::sleep(startup_trace::WATCHDOG_DELAY);
-                    if frontend_ready.load(Ordering::Acquire) {
-                        return;
-                    }
-                    let (tx, rx) = std::sync::mpsc::channel();
-                    let probe = if watchdog_app.run_on_main_thread(move || {
-                        let _ = tx.send(());
-                    }).is_err() {
-                        startup_trace::ProbeResult::Failed
-                    } else {
-                        match rx.recv_timeout(startup_trace::MAIN_THREAD_PROBE) {
-                            Ok(()) => startup_trace::ProbeResult::Responded,
-                            Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {
-                                startup_trace::ProbeResult::TimedOut
-                            }
-                            Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
-                                startup_trace::ProbeResult::Failed
-                            }
-                        }
-                    };
-                    let verdict = startup_trace::pick_verdict(
-                        watchdog_trace.is_setup_finished(),
-                        probe,
-                    );
-                    let message = startup_trace::describe(verdict, &watchdog_trace.summary());
-                    eprintln!("{message}");
-                    let _ = linux_defender_core::logs::write_debug(
-                        &watchdog_ctx,
-                        "WARNING",
-                        "startup-watchdog",
-                        &message,
-                    );
-                })
-                .expect("spawn startup watchdog");
+            spawn_startup_watchdog(app.handle());
             install_notification_actions(app.handle(), &state.ctx);
             match linux_defender_core::platform::start_monitor(state.ctx.clone()) {
                 Ok(handle) => *state.monitor.lock().expect("monitor state poisoned") = Some(handle),
@@ -1427,11 +1390,130 @@ fn sync_profiles(ctx: &Context, tray: &TrayController) {
     tray.update_profiles(profiles);
 }
 
+/// Waits for the frontend to mount and writes one actionable line when it
+/// does not. A hidden window is not judged blank: an unmapped WebKitGTK window
+/// may not run scripts at all, so the watchdog waits until the window has been
+/// on screen for one full delay before reporting anything.
+fn spawn_startup_watchdog(app: &AppHandle) {
+    let state = app.state::<AppState>();
+    if state
+        .watchdog_running
+        .compare_exchange(false, true, Ordering::AcqRel, Ordering::Acquire)
+        .is_err()
+    {
+        return;
+    }
+    let frontend_ready = Arc::clone(&state.frontend_ready);
+    let ctx = state.ctx.clone();
+    // `State` is itself `Clone`, so deref first: the thread needs the value.
+    let trace: StartupTrace = (*app.state::<StartupTrace>()).clone();
+    // `app.clone()` would clone the reference, not the handle.
+    let watchdog_app = AppHandle::clone(app);
+    let spawned = std::thread::Builder::new()
+        .name("startup-watchdog".into())
+        .spawn(move || {
+            run_startup_watchdog(&watchdog_app, &frontend_ready, &trace, &ctx);
+            watchdog_app
+                .state::<AppState>()
+                .watchdog_running
+                .store(false, Ordering::Release);
+        });
+    if spawned.is_err() {
+        state.watchdog_running.store(false, Ordering::Release);
+    }
+}
+
+fn probe_main_thread(app: &AppHandle) -> startup_trace::ProbeResult {
+    let (tx, rx) = std::sync::mpsc::channel();
+    if app
+        .run_on_main_thread(move || {
+            let _ = tx.send(());
+        })
+        .is_err()
+    {
+        return startup_trace::ProbeResult::Failed;
+    }
+    match rx.recv_timeout(startup_trace::MAIN_THREAD_PROBE) {
+        Ok(()) => startup_trace::ProbeResult::Responded,
+        Err(std::sync::mpsc::RecvTimeoutError::Timeout) => startup_trace::ProbeResult::TimedOut,
+        Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => startup_trace::ProbeResult::Failed,
+    }
+}
+
+fn main_window_visible(app: &AppHandle) -> bool {
+    app.get_webview_window("main")
+        .and_then(|window| window.is_visible().ok())
+        .unwrap_or(false)
+}
+
+/// The verdict, or `None` when the frontend caught up or a hidden window
+/// explains the missing page.
+fn watchdog_verdict(
+    app: &AppHandle,
+    frontend_ready: &AtomicBool,
+    trace: &StartupTrace,
+) -> Option<startup_trace::Verdict> {
+    if frontend_ready.load(Ordering::Acquire) {
+        return None;
+    }
+    if startup_trace::hidden_start_explains(trace.is_hidden_start(), main_window_visible(app)) {
+        return None;
+    }
+    Some(startup_trace::pick_verdict(
+        trace.is_setup_finished(),
+        probe_main_thread(app),
+    ))
+}
+
+fn run_startup_watchdog(
+    app: &AppHandle,
+    frontend_ready: &AtomicBool,
+    trace: &StartupTrace,
+    ctx: &Context,
+) {
+    let started = Instant::now();
+    // When the window was first seen on screen; the page gets a full delay from
+    // that moment rather than from launch, so revealing the window late is fair.
+    let mut shown_at: Option<Instant> = None;
+    loop {
+        if frontend_ready.load(Ordering::Acquire) {
+            return;
+        }
+        if main_window_visible(app) {
+            let shown = *shown_at.get_or_insert_with(Instant::now);
+            if shown.elapsed() >= startup_trace::WATCHDOG_DELAY {
+                break;
+            }
+        } else if started.elapsed() >= startup_trace::HIDDEN_GRACE {
+            // Never call a page that was never on screen blank. The window is
+            // re-checked if it is shown later.
+            let _ = linux_defender_core::logs::write_debug(
+                ctx,
+                "INFO",
+                "startup-watchdog",
+                &format!(
+                    "window stayed hidden; no readiness verdict was recorded; timeline: {}",
+                    trace.summary()
+                ),
+            );
+            return;
+        }
+        std::thread::sleep(startup_trace::WATCHDOG_POLL);
+    }
+    if let Some(verdict) = watchdog_verdict(app, frontend_ready, trace) {
+        let message = startup_trace::describe(verdict, &trace.summary());
+        eprintln!("{message}");
+        let _ =
+            linux_defender_core::logs::write_debug(ctx, "WARNING", "startup-watchdog", &message);
+    }
+}
+
 fn apply_start_minimize(app: &AppHandle) {
     let state = app.state::<AppState>();
     if state.tray.available() && state.start_minimized_pending.swap(false, Ordering::AcqRel) {
         if let Some(window) = app.get_webview_window("main") {
             let _ = window.hide();
+            app.state::<StartupTrace>().mark_hidden_start();
         }
     }
 }
@@ -1458,14 +1540,21 @@ fn persist_window_state_later(app: &AppHandle) {
 }
 
 fn show_window(app: &AppHandle) -> Result<(), String> {
-    app.state::<AppState>()
+    let state = app.state::<AppState>();
+    state
         .start_minimized_pending
         .store(false, Ordering::Release);
     let window = app
         .get_webview_window("main")
         .ok_or_else(|| "main window is unavailable".to_owned())?;
     window.show().map_err(|error| error.to_string())?;
-    window.set_focus().map_err(|error| error.to_string())
+    window.set_focus().map_err(|error| error.to_string())?;
+    // A window shown after the watchdog gave up on a hidden start still gets a
+    // fair check: an unmounted page is a real fault once it is on screen.
+    if !state.frontend_ready.load(Ordering::Acquire) {
+        spawn_startup_watchdog(app);
+    }
+    Ok(())
 }
 
 fn toggle_window(app: &AppHandle) {
