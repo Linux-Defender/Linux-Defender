@@ -125,6 +125,40 @@ class FillEmptyEntriesTest(unittest.TestCase):
         self.assertEqual(filled, 0)
 
 
+class UntranslatedTest(unittest.TestCase):
+    """A merge that empties a message because its source changed must refill it.
+
+    `msgmerge --update` drops fuzzy marks, so a reworded string lands with an
+    empty msgstr instead of the English fallback. Shipping that leaves a shipped
+    catalog partially translated; the helper must treat those entries as
+    this run's additions.
+    """
+
+    def test_untranslated_entries_are_detected_with_their_source_text(self) -> None:
+        result = merge_catalogs.untranslated(ROOT / "po" / "en.po")
+        self.assertEqual(result, set())
+
+    def test_a_changed_source_message_is_filled_not_left_empty(self) -> None:
+        import tempfile
+
+        catalog = CATALOG.replace(
+            '#: desktop/src/App.tsx:2\nmsgid "Old pending string"\nmsgstr ""',
+            '#: desktop/src/App.tsx:2\nmsgid "Reworded string"\nmsgstr ""',
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "de.po"
+            path.write_text(catalog, encoding="utf-8")
+            missing = merge_catalogs.untranslated(path)
+            self.assertIn("Reworded string", missing)
+            # An entry the project deliberately leaves empty is not "this run".
+            self.assertNotIn("Old pending string", missing)
+            updated, filled = merge_catalogs.fill_empty_entries(catalog, missing)
+        # The reworded message and the catalog header are the only empty slots
+        # this run owns; the deliberately pending entry stays pending.
+        self.assertEqual(filled, 2)
+        self.assertIn('msgid "Reworded string"\nmsgstr "Reworded string"', updated)
+
+
 class LinguasTest(unittest.TestCase):
     def test_every_listed_locale_has_a_catalog(self) -> None:
         po = ROOT / "po"

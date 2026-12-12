@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
 """Regenerate the POT and merge it into all active catalogs safely.
 
-Runs `update-pot.sh`, `msgmerge` for every po/LINGUAS locale, and fills only
-newly added empty msgstr entries with the English source as fallback (the
-documented first-pass convention in docs/translations/README.md). Existing
-translations are never overwritten. Verify with check-translations.sh after.
+Runs `update-pot.sh`, `msgmerge` for every po/LINGUAS locale, and fills every
+empty msgstr entry with the English source as fallback (the documented
+first-pass convention in docs/translations/README.md): the messages the
+template did not have before, plus the ones this merge left without a
+translation because their source text changed. Existing translations are never
+overwritten. Verify with check-translations.sh after.
 """
 from __future__ import annotations
 
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,8 +44,13 @@ def blocks(text: str) -> list[str]:
 
 
 def msgids(path: Path) -> set[str]:
+    return msgids_of_text(path.read_text(encoding="utf-8"))
+
+
+def msgids_of_text(text: str) -> set[str]:
+    """Every message id in a catalog, as a msgattrib dump prints it."""
     result: set[str] = set()
-    for block in blocks(path.read_text(encoding="utf-8")):
+    for block in blocks(text):
         lines = block.splitlines()
         for index, line in enumerate(lines):
             if not line.startswith("msgid "):
@@ -128,13 +136,43 @@ def fill_empty_entries(text: str, targets: set[str]) -> tuple[str, int]:
     return "\n".join(lines), filled
 
 
-def main() -> int:
-    """Regenerate the template, merge it into every catalog, fill new failures.
+def msgmerge(catalog: Path) -> bool:
+    """Merge the template into one catalog, reporting diagnostics in CI form."""
+    result = subprocess.run(
+        ["msgmerge", "--update", "--no-fuzzy-matching", str(catalog), "po/linux-defender.pot"],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        sys.stderr.write(result.stderr)
+        print(f"::error::msgmerge failed for {catalog.relative_to(ROOT)}")
+        return False
+    return True
 
-    Only messages the template did not have before are filled with the English
-    fallback: an entry that already existed keeps whatever the catalog has for
-    it (translated, or empty because the project documents it as a pending
-    fallback), so reviewed translations can never be overwritten.
+
+def untranslated(catalog: Path) -> set[str]:
+    """Message ids the catalog still has no translation for."""
+    result = subprocess.run(
+        ["msgattrib", "--untranslated", str(catalog)],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        return set()
+    return msgids_of_text(result.stdout)
+
+
+def main() -> int:
+    """Regenerate the template, merge it into every catalog, fill the gaps.
+
+    Only entries that have no translation are filled with the English fallback:
+    the messages this template did not have before, and the ones the merge
+    emptied because their source text changed. A reviewed translation is never
+    overwritten.
     """
     previous = PO / "linux-defender.pot"
     known = msgids(previous) if previous.exists() else set()
@@ -156,12 +194,15 @@ def main() -> int:
     filled_total = 0
     all_messages = msgids(PO / "linux-defender.pot")
     for catalog in catalogs:
-        subprocess.run(["msgmerge", "--update", "--no-fuzzy-matching", str(catalog), "po/linux-defender.pot"],
-                       cwd=ROOT, check=True)
-        # A translation only gets the entries this run introduced; the source
-        # catalog must never keep an empty message, because English is its own
-        # translation.
-        wanted = all_messages if catalog == source else new
+        # `msgmerge --update` drops fuzzy marks, so a message whose source text
+        # changed would otherwise land empty and slip past the `new` set. The
+        # entries this merge leaves without a translation are this run's too.
+        if not msgmerge(catalog):
+            return 1
+        # A translation only gets the entries this run introduced or left
+        # untranslated; the source catalog must never keep an empty message,
+        # because English is its own translation.
+        wanted = all_messages if catalog == source else new | untranslated(catalog)
         if not wanted:
             continue
         updated, filled = fill_empty_entries(catalog.read_text(encoding="utf-8"), wanted)

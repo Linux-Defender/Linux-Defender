@@ -14,40 +14,43 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1734 translated messages. | 106 |
-| es | 1734 translated messages. | 107 |
-| et | 1734 translated messages. | 1 |
-| fr | 1734 translated messages. | 107 |
-| hu | 1734 translated messages. | 107 |
-| it | 1734 translated messages. | 107 |
-| nb | 1734 translated messages. | 107 |
-| pt_BR | 1734 translated messages. | 107 |
-| vi | 1734 translated messages. | 114 |
-| zh_CN | 1734 translated messages. | 107 |
-| sv | 1734 translated messages. | 6 |
+| de | 1743 translated messages. | 116 |
+| es | 1743 translated messages. | 117 |
+| et | 1743 translated messages. | 12 |
+| fr | 1743 translated messages. | 117 |
+| hu | 1743 translated messages. | 117 |
+| it | 1743 translated messages. | 117 |
+| nb | 1743 translated messages. | 117 |
+| pt_BR | 1743 translated messages. | 117 |
+| vi | 1743 translated messages. | 124 |
+| zh_CN | 1743 translated messages. | 117 |
+| sv | 1743 translated messages. | 17 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -65,33 +68,33 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 66 more
+- … 76 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -109,13 +112,21 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## et
 
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
+- `Applies to this scan and is saved for the next one.`
+- `Could not save the shut-down preference: {error}`
+- `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
+- `Runs the three checks in sequence with administrator authorization.`
+- `Takes several minutes; the results stay in Security Audit.`
+- `The last scan did not start the shut-down countdown.`
+- `The last scan found no threats: the countdown starts after this scan.`
+- `Threats, errors, or a cancelled scan leave the computer on.`
+- `You can cancel the one-minute countdown from the dialog.`
 - `linux-defender {name} — {summary}\n`
 
 ## fr
@@ -123,23 +134,26 @@ expected state, not a gap in a shipped language.
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -157,33 +171,33 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -201,33 +215,33 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -245,33 +259,33 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -289,33 +303,33 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -333,28 +347,27 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
@@ -364,6 +377,7 @@ expected state, not a gap in a shipped language.
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `DNS resolution failed. Please check your network settings.`
@@ -377,33 +391,33 @@ expected state, not a gap in a shipped language.
 - `Failed to remove {path}: {error}`
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- … 74 more
+- … 84 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
 - `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
-- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Also scan newly created or moved files in monitored directories via inotify.`
 - `An OpenSnitch system service is active and running. This does not verify filtering.`
 - `An existing file or directory in the current directory takes precedence over a subcommand of the same name only when no other arguments follow.`
 - `Analysis complete — no detections reported`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Could not copy example rules: {error}`
+- `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
 - `Custom database {file} from {host} failed to update. Later custom databases may not have been attempted.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
@@ -421,18 +435,26 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- `Invalid integration destination: {path}`
-- `Keyring is unavailable; the stored key could not be checked`
-- `Listening sockets do not prove that a port is reachable through a firewall.`
-- … 67 more
+- … 77 more
 
 ## sv
 
+- `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
+- `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
+- `Applies to this scan and is saved for the next one.`
+- `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
+- `Runs the three checks in sequence with administrator authorization.`
 - `Still loading configuration files. Try Save & Apply again in a moment.`
+- `Takes several minutes; the results stay in Security Audit.`
+- `The last scan did not start the shut-down countdown.`
+- `The last scan found no threats: the countdown starts after this scan.`
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
+- `Threats, errors, or a cancelled scan leave the computer on.`
 - `Unsaved edits in this session.`
+- `You can cancel the one-minute countdown from the dialog.`
 - `linux-defender {name} — {summary}\n`
 
 ## Review procedure

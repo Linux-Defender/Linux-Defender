@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 13:26-0500\n"
+"POT-Creation-Date: 2026-12-12 16:39-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -841,45 +841,45 @@ msgstr "Giao diện đồ họa OpenSnitch không có sẵn."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Không thể khởi chạy giao diện đồ họa OpenSnitch: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:109
-#: crates/linux-defender-core/src/cli.rs:357
-#: crates/linux-defender-core/src/cli.rs:376
-#: crates/linux-defender-core/src/cli.rs:548
-#: crates/linux-defender-core/src/cli.rs:557
-#: crates/linux-defender-core/src/cli.rs:589
-#: crates/linux-defender-core/src/cli.rs:629
-#: crates/linux-defender-core/src/cli.rs:1365
-#: crates/linux-defender-core/src/cli.rs:1407
-#: crates/linux-defender-core/src/cli.rs:2030
-#: crates/linux-defender-core/src/cli.rs:2035
+#: crates/linux-defender-core/src/cli.rs:113
+#: crates/linux-defender-core/src/cli.rs:361
+#: crates/linux-defender-core/src/cli.rs:380
+#: crates/linux-defender-core/src/cli.rs:552
+#: crates/linux-defender-core/src/cli.rs:561
+#: crates/linux-defender-core/src/cli.rs:593
+#: crates/linux-defender-core/src/cli.rs:633
+#: crates/linux-defender-core/src/cli.rs:1369
+#: crates/linux-defender-core/src/cli.rs:1411
+#: crates/linux-defender-core/src/cli.rs:2034
+#: crates/linux-defender-core/src/cli.rs:2039
 msgid "error"
 msgstr "lỗi"
 
-#: crates/linux-defender-core/src/cli.rs:110
+#: crates/linux-defender-core/src/cli.rs:114
 msgid "Unknown command: {command}"
 msgstr "Lệnh không xác định: {command}"
 
 #. Translators: The em dash separates the application name from its description.
-#: crates/linux-defender-core/src/cli.rs:193
+#: crates/linux-defender-core/src/cli.rs:197
 msgid "Linux Defender — ClamAV antivirus management\n"
 msgstr "Linux Defender — ClamAV antivirus management\n"
 
-#: crates/linux-defender-core/src/cli.rs:199
+#: crates/linux-defender-core/src/cli.rs:203
 msgid "Usage:"
 msgstr "Cách dùng:"
 
 #. Translators: Keep `linux-defender` unchanged; it is the command name.
-#: crates/linux-defender-core/src/cli.rs:202
+#: crates/linux-defender-core/src/cli.rs:206
 msgid "  linux-defender                   Launch the graphical interface"
 msgstr "  linux-defender                   Mở giao diện đồ họa"
 
 #. Translators: Keep `linux-defender`, `<command>`, and `[args]` unchanged; they are command syntax.
-#: crates/linux-defender-core/src/cli.rs:210
+#: crates/linux-defender-core/src/cli.rs:214
 msgid "  linux-defender <command> [args]   Run a CLI command\n"
 msgstr "  linux-defender <command> [args]   Chạy một lệnh CLI\n"
 
 #. Translators: Keep `linux-defender`, `--open`, `--`, and `<path>...` unchanged.
-#: crates/linux-defender-core/src/cli.rs:218
+#: crates/linux-defender-core/src/cli.rs:222
 msgid ""
 "  linux-defender --open <path>...  Open paths in the graphical interface\n"
 "  linux-defender -- <path>...      Same as --open\n"
@@ -887,7 +887,7 @@ msgstr ""
 "  linux-defender --open <path>...  Open paths in the graphical interface\n"
 "  linux-defender -- <path>...      Same as --open\n"
 
-#: crates/linux-defender-core/src/cli.rs:226
+#: crates/linux-defender-core/src/cli.rs:230
 msgid ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
@@ -895,11 +895,11 @@ msgstr ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
 
-#: crates/linux-defender-core/src/cli.rs:231
+#: crates/linux-defender-core/src/cli.rs:235
 msgid "Commands:"
 msgstr "Các lệnh:"
 
-#: crates/linux-defender-core/src/cli.rs:235
+#: crates/linux-defender-core/src/cli.rs:239
 msgid ""
 "\n"
 "Common per-command options:"
@@ -908,57 +908,57 @@ msgstr ""
 "Common per-command options:"
 
 #. Translators: Keep `--json` and `JSON` unchanged; they are a CLI flag and data format.
-#: crates/linux-defender-core/src/cli.rs:238
+#: crates/linux-defender-core/src/cli.rs:242
 msgid "  --json                   Machine-readable JSON output"
 msgstr "  --json                   Xuất kết quả dạng JSON cho máy đọc"
 
 #. Translators: Keep `-v` and `--verbose` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:246
+#: crates/linux-defender-core/src/cli.rs:250
 msgid "  -v, --verbose            Verbose output (scan only)"
 msgstr "  -v, --verbose            Verbose output (scan only)"
 
 #. Translators: Keep `-h` and `--help` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:254
+#: crates/linux-defender-core/src/cli.rs:258
 msgid "  -h, --help               Show help for any command\n"
 msgstr "  -h, --help               Hiển thị trợ giúp cho bất kỳ lệnh nào\n"
 
 #. Translators: Keep the quoted `linux-defender help <command>` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:262
+#: crates/linux-defender-core/src/cli.rs:266
 msgid "Run 'linux-defender help <command>' for usage examples."
 msgstr "Chạy “linux-defender help <command>” để xem ví dụ cách dùng."
 
 #. Translators: Keep the quoted `linux-defender` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:270
+#: crates/linux-defender-core/src/cli.rs:274
 msgid "Run 'linux-defender' without arguments to launch the GUI."
 msgstr "Chạy “linux-defender” không kèm đối số để mở giao diện đồ họa."
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:282
+#: crates/linux-defender-core/src/cli.rs:286
 msgid "Scan files or directories for threats"
 msgstr "Quét tệp hoặc thư mục để tìm mối đe dọa"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:289
+#: crates/linux-defender-core/src/cli.rs:293
 msgid "Manage quarantined files"
 msgstr "Quản lý các tệp đã cách ly"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:296
+#: crates/linux-defender-core/src/cli.rs:300
 msgid "Manage scan profiles"
 msgstr "Quản lý hồ sơ quét"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:303
+#: crates/linux-defender-core/src/cli.rs:307
 msgid "Show ClamAV and Linux Defender status"
 msgstr "Show ClamAV and Linux Defender status"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:310
+#: crates/linux-defender-core/src/cli.rs:314
 msgid "View scan history"
 msgstr "Xem lịch sử quét"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:317
+#: crates/linux-defender-core/src/cli.rs:321
 msgid ""
 "Install the polkit helper for saving system ClamAV configs (native host only)"
 msgstr ""
@@ -966,16 +966,16 @@ msgstr ""
 "bản cài đặt trực tiếp trên máy chủ)"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:324
+#: crates/linux-defender-core/src/cli.rs:328
 msgid "Show this help message"
 msgstr "Hiển thị thông tin trợ giúp này"
 
 #. Translators: Keep `linux-defender` and `[COMMAND]` command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/cli.rs:339
+#: crates/linux-defender-core/src/cli.rs:343
 msgid "Usage: linux-defender help [COMMAND]"
 msgstr "Cách dùng: linux-defender help [COMMAND]"
 
-#: crates/linux-defender-core/src/cli.rs:347
+#: crates/linux-defender-core/src/cli.rs:351
 msgid ""
 "Display an overview of all commands or detailed help for a specific one."
 msgstr ""
@@ -983,25 +983,25 @@ msgstr ""
 "thể."
 
 #. Translators: Keep `help` unchanged; it is the literal CLI subcommand.
-#: crates/linux-defender-core/src/cli.rs:358
+#: crates/linux-defender-core/src/cli.rs:362
 msgid "help accepts at most one command"
 msgstr "help chỉ nhận tối đa một lệnh"
 
-#: crates/linux-defender-core/src/cli.rs:377
+#: crates/linux-defender-core/src/cli.rs:381
 msgid "Unknown command: {name}"
 msgstr "Unknown command: {name}"
 
 #. Translators: Keep `{name}` as the command name and `{summary}` as its translated description; the em dash separates them.
-#: crates/linux-defender-core/src/cli.rs:389
+#: crates/linux-defender-core/src/cli.rs:393
 msgid "linux-defender {name} — {summary}\n"
 msgstr "linux-defender {name} — {summary}\n"
 
-#: crates/linux-defender-core/src/cli.rs:399
+#: crates/linux-defender-core/src/cli.rs:403
 msgid "Examples:"
 msgstr "Ví dụ:"
 
 #. Translators: Keep the quoted `linux-defender {name} --help` command unchanged; preserve `{name}` as the command name.
-#: crates/linux-defender-core/src/cli.rs:405
+#: crates/linux-defender-core/src/cli.rs:409
 msgid ""
 "\n"
 "Run 'linux-defender {name} --help' for full option reference."
@@ -1010,43 +1010,43 @@ msgstr ""
 "Chạy “linux-defender {name} --help” để xem đầy đủ các tùy chọn."
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:481
-#: crates/linux-defender-core/src/cli.rs:506
+#: crates/linux-defender-core/src/cli.rs:485
+#: crates/linux-defender-core/src/cli.rs:510
 msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
-#: crates/linux-defender-core/src/cli.rs:519
-#: crates/linux-defender-core/src/cli.rs:1878
+#: crates/linux-defender-core/src/cli.rs:523
+#: crates/linux-defender-core/src/cli.rs:1882
 msgid "unrecognized argument: {argument}"
 msgstr "không nhận dạng được đối số: {argument}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:537
+#: crates/linux-defender-core/src/cli.rs:541
 msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
-#: crates/linux-defender-core/src/cli.rs:549
+#: crates/linux-defender-core/src/cli.rs:553
 msgid "No valid paths to scan"
 msgstr "Không có đường dẫn hợp lệ nào để quét"
 
-#: crates/linux-defender-core/src/cli.rs:565
+#: crates/linux-defender-core/src/cli.rs:569
 msgid "ClamAV not available: {error}"
 msgstr "ClamAV không khả dụng: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:577
+#: crates/linux-defender-core/src/cli.rs:581
 msgid "ClamAV version: {version}"
 msgstr "Phiên bản ClamAV: {version}"
 
-#: crates/linux-defender-core/src/cli.rs:600
+#: crates/linux-defender-core/src/cli.rs:604
 msgid "Using profile: {name}"
 msgstr "Đang dùng hồ sơ quét: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:619
+#: crates/linux-defender-core/src/cli.rs:623
 msgid "Scanning: {path}"
 msgstr "Đang quét: {path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:702
+#: crates/linux-defender-core/src/cli.rs:706
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -1055,7 +1055,7 @@ msgstr ""
 "NAME] [--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:710
+#: crates/linux-defender-core/src/cli.rs:714
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -1063,20 +1063,20 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:727
+#: crates/linux-defender-core/src/cli.rs:731
 msgid "Path not found: {path}"
 msgstr "Không tìm thấy đường dẫn: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:769
+#: crates/linux-defender-core/src/cli.rs:773
 msgid "Profile not found: {name}"
 msgstr "Không tìm thấy hồ sơ quét: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:868
+#: crates/linux-defender-core/src/cli.rs:872
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "Đã quét {count} tệp trong {duration:.1f}s"
 
-#: crates/linux-defender-core/src/cli.rs:881
+#: crates/linux-defender-core/src/cli.rs:885
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1087,7 +1087,7 @@ msgstr[0] ""
 "\n"
 "Số mối đe dọa tìm thấy: {count}"
 
-#: crates/linux-defender-core/src/cli.rs:906
+#: crates/linux-defender-core/src/cli.rs:910
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1098,7 +1098,7 @@ msgstr[0] ""
 "\n"
 "Đã cách ly: {count} tệp"
 
-#: crates/linux-defender-core/src/cli.rs:916
+#: crates/linux-defender-core/src/cli.rs:920
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1106,12 +1106,12 @@ msgstr ""
 "\n"
 "Không thể cách ly:"
 
-#: crates/linux-defender-core/src/cli.rs:928
+#: crates/linux-defender-core/src/cli.rs:932
 #: crates/linux-defender-core/src/logs.rs:1601
 msgid "Threats Detected"
 msgstr "Phát hiện mối đe dọa"
 
-#: crates/linux-defender-core/src/cli.rs:934
+#: crates/linux-defender-core/src/cli.rs:938
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1119,318 +1119,318 @@ msgstr ""
 "\n"
 "Quá trình quét đã hoàn tất nhưng có lỗi:"
 
-#: crates/linux-defender-core/src/cli.rs:939
+#: crates/linux-defender-core/src/cli.rs:943
 msgid "No threats found."
 msgstr "Không tìm thấy mối đe dọa nào."
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:948
-#: crates/linux-defender-core/src/cli.rs:970
+#: crates/linux-defender-core/src/cli.rs:952
+#: crates/linux-defender-core/src/cli.rs:974
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "Cách dùng: linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:958
+#: crates/linux-defender-core/src/cli.rs:962
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "Cách dùng: linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:962
+#: crates/linux-defender-core/src/cli.rs:966
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "Cách dùng: linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:966
+#: crates/linux-defender-core/src/cli.rs:970
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "Cách dùng: linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:983
+#: crates/linux-defender-core/src/cli.rs:987
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1004
+#: crates/linux-defender-core/src/cli.rs:1008
 msgid "No quarantined files."
 msgstr "Không có tệp nào đã cách ly."
 
-#: crates/linux-defender-core/src/cli.rs:1021
+#: crates/linux-defender-core/src/cli.rs:1025
 #: crates/linux-defender-core/src/logs.rs:1284
 msgid "ID"
 msgstr "ID"
 
-#: crates/linux-defender-core/src/cli.rs:1022
+#: crates/linux-defender-core/src/cli.rs:1026
 msgid "File"
 msgstr "Tệp"
 
-#: crates/linux-defender-core/src/cli.rs:1023
+#: crates/linux-defender-core/src/cli.rs:1027
 msgid "Threat"
 msgstr "Mối đe dọa"
 
-#: crates/linux-defender-core/src/cli.rs:1024
-#: crates/linux-defender-core/src/cli.rs:1934
+#: crates/linux-defender-core/src/cli.rs:1028
+#: crates/linux-defender-core/src/cli.rs:1938
 msgid "Date"
 msgstr "Ngày"
 
-#: crates/linux-defender-core/src/cli.rs:1025
+#: crates/linux-defender-core/src/cli.rs:1029
 msgid "Size"
 msgstr "Kích thước"
 
-#: crates/linux-defender-core/src/cli.rs:1040
+#: crates/linux-defender-core/src/cli.rs:1044
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} mục (tổng cộng {size})"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1058
-#: crates/linux-defender-core/src/cli.rs:1072
+#: crates/linux-defender-core/src/cli.rs:1062
+#: crates/linux-defender-core/src/cli.rs:1076
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} cần có ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1088
+#: crates/linux-defender-core/src/cli.rs:1092
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1119
+#: crates/linux-defender-core/src/cli.rs:1123
 msgid "Restored"
 msgstr "Đã khôi phục"
 
-#: crates/linux-defender-core/src/cli.rs:1121
+#: crates/linux-defender-core/src/cli.rs:1125
 msgid "Deleted"
 msgstr "Đã xóa"
 
-#: crates/linux-defender-core/src/cli.rs:1128
+#: crates/linux-defender-core/src/cli.rs:1132
 msgid "{verb}: {path}"
 msgstr "{verb}: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1138
+#: crates/linux-defender-core/src/cli.rs:1142
 msgid "Restore failed"
 msgstr "Khôi phục thất bại"
 
-#: crates/linux-defender-core/src/cli.rs:1140
+#: crates/linux-defender-core/src/cli.rs:1144
 msgid "Delete failed"
 msgstr "Xóa thất bại"
 
-#: crates/linux-defender-core/src/cli.rs:1147
+#: crates/linux-defender-core/src/cli.rs:1151
 msgid "{prefix}: {error}"
 msgstr "{prefix}: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1161
+#: crates/linux-defender-core/src/cli.rs:1165
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1228
+#: crates/linux-defender-core/src/cli.rs:1232
 #: crates/linux-defender-core/src/quarantine.rs:508
 #: crates/linux-defender-core/src/quarantine.rs:545
 msgid "Quarantine entry not found: {id}"
 msgstr "Không tìm thấy mục trong khu cách ly: {id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1241
-#: crates/linux-defender-core/src/cli.rs:1267
+#: crates/linux-defender-core/src/cli.rs:1245
+#: crates/linux-defender-core/src/cli.rs:1271
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "Cách dùng: linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1251
+#: crates/linux-defender-core/src/cli.rs:1255
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "Cách dùng: linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1255
+#: crates/linux-defender-core/src/cli.rs:1259
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "Cách dùng: linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1259
+#: crates/linux-defender-core/src/cli.rs:1263
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "Cách dùng: linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1263
+#: crates/linux-defender-core/src/cli.rs:1267
 msgid "Usage: linux-defender profile import FILE"
 msgstr "Cách dùng: linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1280
+#: crates/linux-defender-core/src/cli.rs:1284
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1300
+#: crates/linux-defender-core/src/cli.rs:1304
 msgid "No scan profiles configured."
 msgstr "Chưa có hồ sơ quét nào được cấu hình."
 
-#: crates/linux-defender-core/src/cli.rs:1316
+#: crates/linux-defender-core/src/cli.rs:1320
 msgid " (+{n} more)"
 msgstr " (+{n} mục khác)"
 
-#: crates/linux-defender-core/src/cli.rs:1321
+#: crates/linux-defender-core/src/cli.rs:1325
 msgid "(none)"
 msgstr "(không có)"
 
-#: crates/linux-defender-core/src/cli.rs:1326
-#: crates/linux-defender-core/src/cli.rs:1532
+#: crates/linux-defender-core/src/cli.rs:1330
+#: crates/linux-defender-core/src/cli.rs:1536
 msgid "yes"
 msgstr "có"
 
-#: crates/linux-defender-core/src/cli.rs:1328
-#: crates/linux-defender-core/src/cli.rs:1534
+#: crates/linux-defender-core/src/cli.rs:1332
+#: crates/linux-defender-core/src/cli.rs:1538
 msgid "no"
 msgstr "không"
 
-#: crates/linux-defender-core/src/cli.rs:1336
+#: crates/linux-defender-core/src/cli.rs:1340
 msgid "Name"
 msgstr "Tên"
 
-#: crates/linux-defender-core/src/cli.rs:1337
+#: crates/linux-defender-core/src/cli.rs:1341
 msgid "Targets"
 msgstr "Mục tiêu"
 
-#: crates/linux-defender-core/src/cli.rs:1338
+#: crates/linux-defender-core/src/cli.rs:1342
 msgid "Default"
 msgstr "Mặc định"
 
-#: crates/linux-defender-core/src/cli.rs:1339
+#: crates/linux-defender-core/src/cli.rs:1343
 msgid "Updated"
 msgstr "Ngày cập nhật"
 
-#: crates/linux-defender-core/src/cli.rs:1347
+#: crates/linux-defender-core/src/cli.rs:1351
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} hồ sơ"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1384
-#: crates/linux-defender-core/src/cli.rs:1396
+#: crates/linux-defender-core/src/cli.rs:1388
+#: crates/linux-defender-core/src/cli.rs:1400
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1422
+#: crates/linux-defender-core/src/cli.rs:1426
 msgid "Exported '{name}' to {path}"
 msgstr "Đã xuất “{name}” ra {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1442
-#: crates/linux-defender-core/src/cli.rs:1454
+#: crates/linux-defender-core/src/cli.rs:1446
+#: crates/linux-defender-core/src/cli.rs:1458
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1467
+#: crates/linux-defender-core/src/cli.rs:1471
 msgid "Imported profile: {name}"
 msgstr "Đã nhập hồ sơ: {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1477
+#: crates/linux-defender-core/src/cli.rs:1481
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1491
-#: crates/linux-defender-core/src/cli.rs:1504
+#: crates/linux-defender-core/src/cli.rs:1495
+#: crates/linux-defender-core/src/cli.rs:1508
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} cần có NAME, có thể kèm --json"
 
-#: crates/linux-defender-core/src/cli.rs:1527
+#: crates/linux-defender-core/src/cli.rs:1531
 msgid "Name:        {name}"
 msgstr "Tên:           {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1530
+#: crates/linux-defender-core/src/cli.rs:1534
 msgid "ID:          {id}"
 msgstr "ID:            {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1538
+#: crates/linux-defender-core/src/cli.rs:1542
 msgid "Default:     {value}"
 msgstr "Mặc định:      {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1547
+#: crates/linux-defender-core/src/cli.rs:1551
 msgid "Description: {description}"
 msgstr "Mô tả:         {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1557
+#: crates/linux-defender-core/src/cli.rs:1561
 msgid "Created:     {created}"
 msgstr "Ngày tạo:      {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1566
+#: crates/linux-defender-core/src/cli.rs:1570
 msgid "Updated:     {updated}"
 msgstr "Ngày cập nhật: {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1572
+#: crates/linux-defender-core/src/cli.rs:1576
 msgid "Targets:"
 msgstr "Mục tiêu:"
 
-#: crates/linux-defender-core/src/cli.rs:1581
+#: crates/linux-defender-core/src/cli.rs:1585
 msgid "  (none)"
 msgstr "  (không có)"
 
-#: crates/linux-defender-core/src/cli.rs:1592
+#: crates/linux-defender-core/src/cli.rs:1596
 msgid "Exclusions:"
 msgstr "Ngoại lệ:"
 
-#: crates/linux-defender-core/src/cli.rs:1597
+#: crates/linux-defender-core/src/cli.rs:1601
 msgid "  path:    {path}"
 msgstr "  đường dẫn: {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1604
+#: crates/linux-defender-core/src/cli.rs:1608
 msgid "  pattern: {pattern}"
 msgstr "  mẫu:       {pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1616
+#: crates/linux-defender-core/src/cli.rs:1620
 msgid "Options:"
 msgstr "Tùy chọn:"
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1630
+#: crates/linux-defender-core/src/cli.rs:1634
 msgid "Usage: linux-defender status [--json]"
 msgstr "Cách dùng: linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1641
+#: crates/linux-defender-core/src/cli.rs:1645
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1691
+#: crates/linux-defender-core/src/cli.rs:1695
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1696
+#: crates/linux-defender-core/src/cli.rs:1700
 msgid "  Version:  {version}"
 msgstr "  Phiên bản:   {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1703
+#: crates/linux-defender-core/src/cli.rs:1707
 msgid "  Status:   not available"
 msgstr "  Trạng thái:  không khả dụng"
 
-#: crates/linux-defender-core/src/cli.rs:1707
+#: crates/linux-defender-core/src/cli.rs:1711
 msgid "  Error:    {error}"
 msgstr "  Lỗi:         {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1713
+#: crates/linux-defender-core/src/cli.rs:1717
 msgid "  Backend:  {backend}"
 msgstr "  Cơ chế quét: {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1722
+#: crates/linux-defender-core/src/cli.rs:1726
 msgid "  Daemon:   {daemon}"
 msgstr "  Dịch vụ:     {daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1724
+#: crates/linux-defender-core/src/cli.rs:1728
 msgid "Quarantine"
 msgstr "Khu cách ly"
 
-#: crates/linux-defender-core/src/cli.rs:1728
-#: crates/linux-defender-core/src/cli.rs:1747
+#: crates/linux-defender-core/src/cli.rs:1732
+#: crates/linux-defender-core/src/cli.rs:1751
 msgid "  Entries:  {count}"
 msgstr "  Số mục:      {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1737
+#: crates/linux-defender-core/src/cli.rs:1741
 msgid "  Size:     {size}"
 msgstr "  Dung lượng:  {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1739
+#: crates/linux-defender-core/src/cli.rs:1743
 msgid "Scan History"
 msgstr "Lịch sử quét"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1760
+#: crates/linux-defender-core/src/cli.rs:1764
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1439,67 +1439,67 @@ msgstr ""
 "virustotal] [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1780
+#: crates/linux-defender-core/src/cli.rs:1784
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1791
-#: crates/linux-defender-core/src/cli.rs:1805
-#: crates/linux-defender-core/src/cli.rs:1819
+#: crates/linux-defender-core/src/cli.rs:1795
+#: crates/linux-defender-core/src/cli.rs:1809
+#: crates/linux-defender-core/src/cli.rs:1823
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1832
+#: crates/linux-defender-core/src/cli.rs:1836
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1841
-#: crates/linux-defender-core/src/cli.rs:1854
-#: crates/linux-defender-core/src/cli.rs:1867
+#: crates/linux-defender-core/src/cli.rs:1845
+#: crates/linux-defender-core/src/cli.rs:1858
+#: crates/linux-defender-core/src/cli.rs:1871
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1897
+#: crates/linux-defender-core/src/cli.rs:1901
 msgid "Failed to load history: {error}"
 msgstr "Không thể tải lịch sử: {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1912
+#: crates/linux-defender-core/src/cli.rs:1916
 msgid "No scan history found."
 msgstr "Không tìm thấy lịch sử quét."
 
-#: crates/linux-defender-core/src/cli.rs:1935
+#: crates/linux-defender-core/src/cli.rs:1939
 #: crates/linux-defender-core/src/logs.rs:1294
 msgid "Type"
 msgstr "Loại"
 
-#: crates/linux-defender-core/src/cli.rs:1936
+#: crates/linux-defender-core/src/cli.rs:1940
 #: crates/linux-defender-core/src/logs.rs:1299
 msgid "Status"
 msgstr "Trạng thái"
 
-#: crates/linux-defender-core/src/cli.rs:1937
+#: crates/linux-defender-core/src/cli.rs:1941
 #: crates/linux-defender-core/src/logs.rs:1318
 msgid "Summary"
 msgstr "Tóm tắt"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1955
+#: crates/linux-defender-core/src/cli.rs:1959
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] ""
 "Đang hiển thị {shown} trên tổng số {total} mục. Dùng --limit để xem thêm."
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1990
+#: crates/linux-defender-core/src/cli.rs:1994
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2007
+#: crates/linux-defender-core/src/cli.rs:2011
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
@@ -2302,9 +2302,9 @@ msgid ""
 "polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
 "then try the update again."
 msgstr ""
-"Không có tác nhân xác thực polkit đồ họa nào khả dụng. Hãy cài đặt "
-"hoặc khởi động polkit-gnome, polkit-kde-agent-1, mate-polkit, "
-"xfce-polkit hoặc lxpolkit, rồi thử cập nhật lại."
+"Không có tác nhân xác thực polkit đồ họa nào khả dụng. Hãy cài đặt hoặc khởi "
+"động polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit hoặc "
+"lxpolkit, rồi thử cập nhật lại."
 
 #: crates/linux-defender-core/src/updater.rs:239
 msgid "Authorization failed. You are not authorized to update the database."
@@ -2755,7 +2755,7 @@ msgid "Overview"
 msgstr "Tổng quan"
 
 #: desktop/src/App.tsx:123 desktop/src/App.tsx:1182
-#: desktop/src/pages/Scan.tsx:769 desktop/src/pages/Scan.tsx:771
+#: desktop/src/pages/Scan.tsx:798 desktop/src/pages/Scan.tsx:800
 msgid "Scan"
 msgstr "Quét"
 
@@ -2805,7 +2805,7 @@ msgstr "Không thể mở liên kết"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:462 desktop/src/App.tsx:477 desktop/src/App.tsx:495
-#: desktop/src/pages/Scan.tsx:548
+#: desktop/src/pages/Scan.tsx:577
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Đang quét — hãy đợi quá trình quét hoàn tất trước khi thay đổi mục tiêu"
@@ -2842,7 +2842,7 @@ msgstr "Quay lại"
 
 #: desktop/src/App.tsx:999 desktop/src/App.tsx:1000 desktop/src/App.tsx:1002
 #: desktop/src/pages/ConfigPreferences.tsx:1124
-#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Profiles.tsx:112 desktop/src/pages/Scan.tsx:287
 msgid "Saving…"
 msgstr "Đang lưu…"
 
@@ -2975,7 +2975,7 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1214 desktop/src/pages/Scan.tsx:286
+#: desktop/src/App.tsx:1214 desktop/src/pages/Scan.tsx:288
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
@@ -2984,8 +2984,8 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 #: desktop/src/pages/Database.tsx:385 desktop/src/pages/Logs.tsx:458
 #: desktop/src/pages/Network.tsx:556 desktop/src/pages/Profiles.tsx:245
 #: desktop/src/pages/Profiles.tsx:246 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/Results.tsx:254 desktop/src/pages/Scan.tsx:278
-#: desktop/src/pages/Scan.tsx:839 desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/Results.tsx:254 desktop/src/pages/Scan.tsx:280
+#: desktop/src/pages/Scan.tsx:892 desktop/src/pages/SettingsPreferences.tsx:553
 #: desktop/src/pages/SettingsPreferences.tsx:580
 #: desktop/src/pages/SettingsPreferences.tsx:669
 #: desktop/src/pages/Urlscan.tsx:380
@@ -3014,8 +3014,8 @@ msgstr "Hủy quét và đóng"
 
 #: desktop/src/App.tsx:1219 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:87 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:379
-#: desktop/src/pages/Scan.tsx:385 desktop/src/pages/Scan.tsx:397
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:381
+#: desktop/src/pages/Scan.tsx:387 desktop/src/pages/Scan.tsx:399
 #: desktop/src/pages/SettingsPreferences.tsx:430
 msgid "Close"
 msgstr "Đóng"
@@ -3274,7 +3274,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Mục tiêu {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:187
-#: desktop/src/pages/Results.tsx:141 desktop/src/pages/Scan.tsx:760
+#: desktop/src/pages/Results.tsx:141 desktop/src/pages/Scan.tsx:789
 msgid "Scan target"
 msgstr "Mục tiêu quét"
 
@@ -3295,12 +3295,12 @@ msgstr "Đang chờ dữ liệu quét…"
 msgid "Scan progress"
 msgstr "Tiến trình quét"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:829
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:890
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "Đã quét {count} tệp"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:829
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:47
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3697,7 +3697,7 @@ msgstr "Không thể sao chép lệnh: {error}"
 
 #: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
 #: desktop/src/pages/Logs.tsx:434 desktop/src/pages/Logs.tsx:459
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Scan.tsx:842
+#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:895
 #: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Copy"
 msgstr "Sao chép"
@@ -3825,7 +3825,7 @@ msgid "Checking…"
 msgstr "Đang kiểm tra…"
 
 #: desktop/src/pages/Components.tsx:205 desktop/src/pages/Database.tsx:291
-#: desktop/src/pages/Scan.tsx:772
+#: desktop/src/pages/Scan.tsx:801
 msgid "Refresh status"
 msgstr "Làm mới trạng thái"
 
@@ -3994,7 +3994,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:334
 #: desktop/src/pages/ConfigPreferences.tsx:396
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Profiles.tsx:106
-#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:814
+#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Scan.tsx:843
 #: desktop/src/pages/SettingsPreferences.tsx:427
 msgid "Remove"
 msgstr "Gỡ bỏ"
@@ -4515,7 +4515,7 @@ msgid "Used for monthly scans."
 msgstr "Dùng cho quét hằng tháng."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1102
-#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:813
+#: desktop/src/pages/Profiles.tsx:98 desktop/src/pages/Scan.tsx:842
 msgid "Scan Targets"
 msgstr "Mục tiêu quét"
 
@@ -5111,7 +5111,7 @@ msgid "Export JSON"
 msgstr "Xuất JSON"
 
 #: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:458
-#: desktop/src/pages/Scan.tsx:813
+#: desktop/src/pages/Scan.tsx:842
 msgid "Clear All"
 msgstr "Xóa tất cả"
 
@@ -5155,7 +5155,7 @@ msgid "Export Text"
 msgstr "Xuất văn bản"
 
 #: desktop/src/pages/Logs.tsx:438 desktop/src/pages/Logs.tsx:448
-#: desktop/src/pages/Results.tsx:224 desktop/src/pages/Scan.tsx:829
+#: desktop/src/pages/Results.tsx:224 desktop/src/pages/Scan.tsx:890
 msgid "Fullscreen"
 msgstr "Toàn màn hình"
 
@@ -5489,11 +5489,11 @@ msgstr "Trạng thái bảo vệ"
 msgid "Last Scan"
 msgstr "Lượt quét gần nhất"
 
-#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Scan.tsx:827
+#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Scan.tsx:888
 msgid "Start Scan"
 msgstr "Bắt đầu quét"
 
-#: desktop/src/pages/Overview.tsx:181 desktop/src/pages/Scan.tsx:829
+#: desktop/src/pages/Overview.tsx:181 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:145
 msgid "Latest scan"
 msgstr "Lượt quét gần nhất"
@@ -5510,7 +5510,7 @@ msgstr "Tệp đã quét"
 msgid "Threats found"
 msgstr "Mối đe dọa tìm thấy"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Scan.tsx:829
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:148
 msgid "View Results"
 msgstr "Xem kết quả"
@@ -5664,7 +5664,7 @@ msgstr "Tên hồ sơ quét mặc định được bảo vệ"
 msgid "Description"
 msgstr "Mô tả"
 
-#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:814
+#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:843
 msgid "No targets added"
 msgstr "Chưa thêm mục tiêu nào"
 
@@ -6253,7 +6253,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr "Các tệp không truy cập được khác đã bị lược bỏ khỏi chế độ xem này."
 
 #: desktop/src/pages/Results.tsx:248 desktop/src/pages/Results.tsx:249
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Scan.tsx:842
+#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:895
 msgid "Scan details"
 msgstr "Chi tiết lượt quét"
 
@@ -6299,7 +6299,7 @@ msgstr "Sao chép JSON"
 msgid "Copy Hash"
 msgstr "Sao chép mã băm"
 
-#: desktop/src/pages/Results.tsx:273 desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Results.tsx:273 desktop/src/pages/Scan.tsx:398
 msgid "View on VirusTotal"
 msgstr "Xem trên VirusTotal"
 
@@ -6331,132 +6331,132 @@ msgstr "Chưa có kết quả"
 msgid "Start a scan to see its results here."
 msgstr "Hãy bắt đầu quét để xem kết quả tại đây."
 
-#: desktop/src/pages/Scan.tsx:97
+#: desktop/src/pages/Scan.tsx:99
 msgid "Scan complete with warnings"
 msgstr "Quét xong nhưng có cảnh báo"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:98
+#: desktop/src/pages/Scan.tsx:100
 msgid "Scan complete — no threats found"
 msgstr "Quét xong — không tìm thấy mối đe dọa nào"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:106
+#: desktop/src/pages/Scan.tsx:108
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "Quét xong — phát hiện {count} mối đe dọa"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:117
+#: desktop/src/pages/Scan.tsx:119
 msgid "Scan cancelled — partial results are available"
 msgstr "Đã hủy quét — có sẵn một phần kết quả"
 
-#: desktop/src/pages/Scan.tsx:122 desktop/src/pages/Scan.tsx:762
+#: desktop/src/pages/Scan.tsx:124 desktop/src/pages/Scan.tsx:791
 msgid "Scan error"
 msgstr "Lỗi quét"
 
-#: desktop/src/pages/Scan.tsx:122
+#: desktop/src/pages/Scan.tsx:124
 msgid "Unknown error"
 msgstr "Lỗi không xác định"
 
-#: desktop/src/pages/Scan.tsx:186 desktop/src/pages/Scan.tsx:384
+#: desktop/src/pages/Scan.tsx:188 desktop/src/pages/Scan.tsx:386
 #: desktop/src/pages/Urlscan.tsx:264
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:226
+#: desktop/src/pages/Scan.tsx:228
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr "Khóa API phải gồm đúng 64 ký tự thập lục phân"
 
-#: desktop/src/pages/Scan.tsx:258 desktop/src/pages/Scan.tsx:368
+#: desktop/src/pages/Scan.tsx:260 desktop/src/pages/Scan.tsx:370
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:259 desktop/src/pages/Scan.tsx:369
+#: desktop/src/pages/Scan.tsx:261 desktop/src/pages/Scan.tsx:371
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:262
+#: desktop/src/pages/Scan.tsx:264
 msgid "VirusTotal Scan"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:264
+#: desktop/src/pages/Scan.tsx:266
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender kiểm tra mã băm của tệp trên VirusTotal trước."
 
-#: desktop/src/pages/Scan.tsx:265
+#: desktop/src/pages/Scan.tsx:267
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal không biết tệp này. Tải lên?"
 
-#: desktop/src/pages/Scan.tsx:268
+#: desktop/src/pages/Scan.tsx:270
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:268
+#: desktop/src/pages/Scan.tsx:270
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:268
+#: desktop/src/pages/Scan.tsx:270
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:268
+#: desktop/src/pages/Scan.tsx:270
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:269
+#: desktop/src/pages/Scan.tsx:271
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:270 desktop/src/pages/Scan.tsx:391
+#: desktop/src/pages/Scan.tsx:272 desktop/src/pages/Scan.tsx:393
 #: desktop/src/pages/Urlscan.tsx:290 desktop/src/pages/Urlscan.tsx:320
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:271 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:273 desktop/src/pages/Scan.tsx:394
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:275
+#: desktop/src/pages/Scan.tsx:277
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal có thể chia sẻ tệp đã tải lên với khách hàng trả phí."
 
-#: desktop/src/pages/Scan.tsx:277
+#: desktop/src/pages/Scan.tsx:279
 msgid "Uploading…"
 msgstr "Đang tải lên…"
 
-#: desktop/src/pages/Scan.tsx:277
+#: desktop/src/pages/Scan.tsx:279
 msgid "Upload"
 msgstr "Tải lên"
 
-#: desktop/src/pages/Scan.tsx:281
+#: desktop/src/pages/Scan.tsx:283
 msgid "API key available"
 msgstr "Đã có khóa API"
 
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:827
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/Scan.tsx:888
 msgid "Scan with VirusTotal"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/SettingsPreferences.tsx:553
 #: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "API Key"
 msgstr "Khóa API"
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:287
 msgid "Save & Scan"
 msgstr "Lưu và quét"
 
-#: desktop/src/pages/Scan.tsx:287
+#: desktop/src/pages/Scan.tsx:289
 msgid "Upload file manually"
 msgstr "Tải tệp lên thủ công"
 
-#: desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:375
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:374
+#: desktop/src/pages/Scan.tsx:376
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -6466,7 +6466,7 @@ msgstr ""
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 
-#: desktop/src/pages/Scan.tsx:375
+#: desktop/src/pages/Scan.tsx:377
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
@@ -6474,211 +6474,244 @@ msgstr ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:378
+#: desktop/src/pages/Scan.tsx:380
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:381
+#: desktop/src/pages/Scan.tsx:383
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:382
+#: desktop/src/pages/Scan.tsx:384
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:383
+#: desktop/src/pages/Scan.tsx:385
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:385
+#: desktop/src/pages/Scan.tsx:387
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:390
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:390
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:390
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:390
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:389
+#: desktop/src/pages/Scan.tsx:391
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:395
+#: desktop/src/pages/Scan.tsx:397
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:395
+#: desktop/src/pages/Scan.tsx:397
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:395
+#: desktop/src/pages/Scan.tsx:397
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:439
+#: desktop/src/pages/Scan.tsx:444
 msgid "Unable to load scan profiles"
 msgstr "Không thể tải hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:446
+#: desktop/src/pages/Scan.tsx:451
 msgid "Unable to check scanner status"
 msgstr "Không thể kiểm tra trạng thái trình quét"
 
-#: desktop/src/pages/Scan.tsx:484 desktop/src/pages/Scan.tsx:566
+#: desktop/src/pages/Scan.tsx:499
+msgid "Could not save the shut-down preference: {error}"
+msgstr "Could not save the shut-down preference: {error}"
+
+#: desktop/src/pages/Scan.tsx:513 desktop/src/pages/Scan.tsx:595
 msgid "Please select a file or folder to scan"
 msgstr "Vui lòng chọn tệp hoặc thư mục để quét"
 
-#: desktop/src/pages/Scan.tsx:498
+#: desktop/src/pages/Scan.tsx:527
 msgid "Starting scan…"
 msgstr "Đang bắt đầu quét…"
 
-#: desktop/src/pages/Scan.tsx:566
+#: desktop/src/pages/Scan.tsx:595
 msgid "Quick Scan profile has no valid targets"
 msgstr "Hồ sơ quét nhanh không có mục tiêu hợp lệ"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:580 desktop/src/pages/Scan.tsx:684
-#: desktop/src/pages/Scan.tsx:746
+#: desktop/src/pages/Scan.tsx:609 desktop/src/pages/Scan.tsx:713
+#: desktop/src/pages/Scan.tsx:775
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "Đang quét — hãy chờ quét xong rồi mới thêm mục tiêu"
 
-#: desktop/src/pages/Scan.tsx:600
+#: desktop/src/pages/Scan.tsx:629
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal quét từng tệp một; đã bỏ qua {count} mục được chọn."
 
-#: desktop/src/pages/Scan.tsx:615 desktop/src/pages/Scan.tsx:755
+#: desktop/src/pages/Scan.tsx:644 desktop/src/pages/Scan.tsx:784
 msgid "Only local files and folders can be scanned"
 msgstr "Chỉ có thể quét tệp và thư mục cục bộ"
 
-#: desktop/src/pages/Scan.tsx:693
+#: desktop/src/pages/Scan.tsx:722
 msgid "Unable to choose scan targets"
 msgstr "Không thể chọn mục tiêu quét"
 
-#: desktop/src/pages/Scan.tsx:702
+#: desktop/src/pages/Scan.tsx:731
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:710
+#: desktop/src/pages/Scan.tsx:739
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:711
+#: desktop/src/pages/Scan.tsx:740
 msgid "Cancelling scan…"
 msgstr "Đang hủy quét…"
 
-#: desktop/src/pages/Scan.tsx:713
+#: desktop/src/pages/Scan.tsx:742
 msgid "Unable to cancel scan"
 msgstr "Không thể hủy quét"
 
-#: desktop/src/pages/Scan.tsx:729
+#: desktop/src/pages/Scan.tsx:758
 msgid "Running EICAR test…"
 msgstr "Đang chạy thử nghiệm EICAR…"
 
-#: desktop/src/pages/Scan.tsx:771
+#: desktop/src/pages/Scan.tsx:800
 msgid "Backend"
 msgstr "Cơ chế quét"
 
-#: desktop/src/pages/Scan.tsx:772
+#: desktop/src/pages/Scan.tsx:801
 msgid "Manage Profiles"
 msgstr "Quản lý hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:777
+#: desktop/src/pages/Scan.tsx:806
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:795
+#: desktop/src/pages/Scan.tsx:824
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:796 desktop/src/pages/Urlscan.tsx:305
+#: desktop/src/pages/Scan.tsx:825 desktop/src/pages/Urlscan.tsx:305
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:799 desktop/src/pages/Scan.tsx:829
+#: desktop/src/pages/Scan.tsx:828 desktop/src/pages/Scan.tsx:890
 msgid "Details"
 msgstr "Chi tiết"
 
-#: desktop/src/pages/Scan.tsx:803
+#: desktop/src/pages/Scan.tsx:832
 msgid "Profile"
 msgstr "Hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:838
 msgid "No Profile (Manual)"
 msgstr "Không dùng hồ sơ (thủ công)"
 
-#: desktop/src/pages/Scan.tsx:813
+#: desktop/src/pages/Scan.tsx:842
 msgid "Drop local files or folders here, or add them below."
 msgstr "Thả tệp hoặc thư mục cục bộ vào đây, hoặc thêm ở bên dưới."
 
-#: desktop/src/pages/Scan.tsx:821
-msgid "After the Scan"
-msgstr "Sau khi quét"
+#: desktop/src/pages/Scan.tsx:853
+msgid "Shut Down When Done"
+msgstr "Shut Down When Done"
 
-#: desktop/src/pages/Scan.tsx:822
-msgid "Shut down the computer if this scan finds nothing"
-msgstr "Tắt máy nếu lần quét này không tìm thấy gì"
-
-#: desktop/src/pages/Scan.tsx:823
+#: desktop/src/pages/Scan.tsx:854
 msgid ""
-"Only a scan that finishes normally and finds no threats starts the one-"
-"minute countdown, and you can cancel it."
-msgstr ""
-"Chỉ một lần quét kết thúc bình thường và không tìm thấy mối đe dọa "
-"mới bắt đầu đếm ngược một phút, và bạn có thể hủy bỏ."
+"Power the computer off after a scan that finds nothing, so an unattended "
+"scan does not leave it running all night."
+msgstr "Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:827
-msgid "Run EICAR Test"
-msgstr "Chạy thử nghiệm EICAR"
+#: desktop/src/pages/Scan.tsx:859
+msgid "Shut down after a clean scan"
+msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:827
-msgid "Select exactly one file before using VirusTotal"
-msgstr "Select exactly one file before using VirusTotal"
+#: desktop/src/pages/Scan.tsx:860
+msgid "Applies to this scan and is saved for the next one."
+msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:827
-msgid "Scan a folder with VirusTotal"
-msgstr "Scan a folder with VirusTotal"
-
-#: desktop/src/pages/Scan.tsx:833
-msgid "Full system security check"
-msgstr "Full system security check"
-
-#: desktop/src/pages/Scan.tsx:834
+#: desktop/src/pages/Scan.tsx:865
 msgid ""
-"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
-"Runs in sequence with administrator authorization and takes several minutes."
-msgstr ""
-"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
-"Runs in sequence with administrator authorization and takes several minutes."
+"A one-minute countdown starts only after a scan that finishes normally and "
+"finds no threats."
+msgstr "A one-minute countdown starts only after a scan that finishes normally and finds no threats."
 
-#: desktop/src/pages/Scan.tsx:836
+#: desktop/src/pages/Scan.tsx:866
+msgid "Threats, errors, or a cancelled scan leave the computer on."
+msgstr "Threats, errors, or a cancelled scan leave the computer on."
+
+#: desktop/src/pages/Scan.tsx:867
+msgid "You can cancel the one-minute countdown from the dialog."
+msgstr "You can cancel the one-minute countdown from the dialog."
+
+#: desktop/src/pages/Scan.tsx:869
+msgid "The last scan found no threats: the countdown starts after this scan."
+msgstr "The last scan found no threats: the countdown starts after this scan."
+
+#: desktop/src/pages/Scan.tsx:869
+msgid "The last scan did not start the shut-down countdown."
+msgstr "The last scan did not start the shut-down countdown."
+
+#: desktop/src/pages/Scan.tsx:876
+msgid "Full System Check"
+msgstr "Full System Check"
+
+#: desktop/src/pages/Scan.tsx:877
+msgid ""
+"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+msgstr "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+
+#: desktop/src/pages/Scan.tsx:881
+msgid "Runs the three checks in sequence with administrator authorization."
+msgstr "Runs the three checks in sequence with administrator authorization."
+
+#: desktop/src/pages/Scan.tsx:882
+msgid "Takes several minutes; the results stay in Security Audit."
+msgstr "Takes several minutes; the results stay in Security Audit."
+
+#: desktop/src/pages/Scan.tsx:884
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:839
+#: desktop/src/pages/Scan.tsx:888
+msgid "Run EICAR Test"
+msgstr "Chạy thử nghiệm EICAR"
+
+#: desktop/src/pages/Scan.tsx:888
+msgid "Select exactly one file before using VirusTotal"
+msgstr "Select exactly one file before using VirusTotal"
+
+#: desktop/src/pages/Scan.tsx:888
+msgid "Scan a folder with VirusTotal"
+msgstr "Scan a folder with VirusTotal"
+
+#: desktop/src/pages/Scan.tsx:892
 msgid "Virus database is not available"
 msgstr "Không có cơ sở dữ liệu virus"
 
-#: desktop/src/pages/Scan.tsx:839
+#: desktop/src/pages/Scan.tsx:892
 msgid "Update the database before starting a scan."
 msgstr "Hãy cập nhật cơ sở dữ liệu virus trước khi bắt đầu quét."
 
-#: desktop/src/pages/Scan.tsx:839
+#: desktop/src/pages/Scan.tsx:892
 msgid "Open Database Updates"
 msgstr "Mở trang cập nhật cơ sở dữ liệu"
 
@@ -6986,8 +7019,7 @@ msgstr "Giao diện"
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr ""
-"Chọn một bảng màu hoặc tải biểu định kiểu của riêng bạn từ thư mục "
-"giao diện."
+"Chọn một bảng màu hoặc tải biểu định kiểu của riêng bạn từ thư mục giao diện."
 
 #: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Theme"
@@ -6998,8 +7030,8 @@ msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""
-"Độ tương phản cao và Nâu đỏ giữ màu nhấn riêng. Biểu định kiểu tùy "
-"chỉnh là CSS thuần, giới hạn 256 KB và không tải tài nguyên từ xa."
+"Độ tương phản cao và Nâu đỏ giữ màu nhấn riêng. Biểu định kiểu tùy chỉnh là "
+"CSS thuần, giới hạn 256 KB và không tải tài nguyên từ xa."
 
 #: desktop/src/pages/SettingsPreferences.tsx:379
 #: desktop/src/pages/SettingsPreferences.tsx:380
@@ -8135,8 +8167,7 @@ msgid ""
 "This system asks for a password before shutting down, so an unattended "
 "shutdown is not possible."
 msgstr ""
-"Hệ thống này yêu cầu mật khẩu trước khi tắt, nên không thể tự động "
-"tắt máy."
+"Hệ thống này yêu cầu mật khẩu trước khi tắt, nên không thể tự động tắt máy."
 
 #: desktop/src/powerOff.ts:58
 msgid "This system does not allow the app to shut it down."
@@ -8228,6 +8259,31 @@ msgstr "Hệ thống đang được bảo vệ"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid "After the Scan"
+#~ msgstr "Sau khi quét"
+
+#~ msgid "Shut down the computer if this scan finds nothing"
+#~ msgstr "Tắt máy nếu lần quét này không tìm thấy gì"
+
+#~ msgid ""
+#~ "Only a scan that finishes normally and finds no threats starts the one-"
+#~ "minute countdown, and you can cancel it."
+#~ msgstr ""
+#~ "Chỉ một lần quét kết thúc bình thường và không tìm thấy mối đe dọa mới "
+#~ "bắt đầu đếm ngược một phút, và bạn có thể hủy bỏ."
+
+#~ msgid "Full system security check"
+#~ msgstr "Full system security check"
+
+#~ msgid ""
+#~ "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
+#~ "Runs in sequence with administrator authorization and takes several "
+#~ "minutes."
+#~ msgstr ""
+#~ "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. "
+#~ "Runs in sequence with administrator authorization and takes several "
+#~ "minutes."
 
 #~ msgid ""
 #~ "Another freshclam instance is running (PID {pid}). Stop it first: sudo "

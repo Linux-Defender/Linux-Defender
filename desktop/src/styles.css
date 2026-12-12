@@ -3023,16 +3023,86 @@ pre.notice {
 .url-list .row > code { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .url-list .row > .button { flex: 0 0 auto; white-space: nowrap; }
 
-/* Discoverability for the separate system-level security audit. */
-.system-check-callout {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+/* "After the Scan": the shut-down switch and the full system check sit side by
+   side on wide windows and stack on narrow ones, so both stay discoverable. */
+.scan-after-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+  min-width: 0;
+  margin: 0 0 12px;
 }
 
-.system-check-callout .row-copy { flex: 1 1 auto; min-width: 0; }
-.system-check-callout .actions { flex: 0 0 auto; }
-.system-check-callout .muted { overflow-wrap: break-word; }
+.scan-after-grid > .preference-section { margin: 0; }
+
+.scan-after-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.scan-after-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.scan-after-head > .ui-icon {
+  flex: 0 0 auto;
+  margin-block-start: 2px;
+  color: var(--accent);
+}
+
+.scan-after-head .row-copy { min-width: 0; }
+.scan-after-head p { margin: 2px 0 0; overflow-wrap: break-word; }
+
+.scan-after-toggle {
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-group);
+  background: var(--group-bg);
+  cursor: pointer;
+}
+
+.scan-after-toggle > .row-copy { flex: 1 1 auto; min-width: 0; }
+.scan-after-toggle .switch-control { flex: 0 0 auto; }
+.scan-after-toggle:has(input:disabled) { cursor: not-allowed; opacity: 0.7; }
+
+.scan-after-rules {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-inline-start: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.scan-after-rules > li { overflow-wrap: break-word; }
+
+.scan-after-outcome {
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: var(--radius-group);
+  font-size: 12px;
+}
+
+.scan-after-outcome.powered_off {
+  border: 1px solid var(--warning, var(--accent));
+  color: var(--text);
+  background: var(--selected-bg);
+}
+
+.scan-after-outcome.stayed_awake {
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.scan-after-card > .actions { margin-block-start: auto; justify-content: flex-end; }
 
 /* Pre-React boot diagnostics; React removes this on first commit. */
 .startup-error { padding: 24px; }

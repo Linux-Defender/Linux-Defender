@@ -5,6 +5,8 @@ import { _, ngettext, scanStatusLabel } from "../i18n";
 import { copyText, navigate, notify, onEvent, openExternal, openPaths, request, startupState } from "../api";
 import { resultStore } from "../resultStore";
 import { formatScanOutput } from "../scanOutput";
+// Shared with the Preferences page so one shut-down choice drives both places.
+import { SHUTDOWN_AFTER_SCAN_SETTING } from "../settingsKeys";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { profileDescription, profileLabel } from "../profilePresentation";
@@ -426,6 +428,9 @@ export default function Scan() {
   const [vtFolder, setVtFolder] = useState<string | null>(null);
   const [fullscreenDetails, setFullscreenDetails] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [shutdownAfterScan, setShutdownAfterScan] = useState(false);
+  // What "After the Scan" decided for the scan that just finished.
+  const [shutdownOutcome, setShutdownOutcome] = useState<"powered_off" | "stayed_awake" | null>(null);
   const scanning = activeId !== null;
 
   useEffect(() => {
@@ -455,7 +460,11 @@ export default function Scan() {
     setActiveId(null);
     activeIdRef.current = null;
     setProgress({});
-    setShutdownAfterScan(false);
+    // Keep the user's "After the Scan" choice for the next run; the card
+    // reports what this run did instead of silently resetting the switch.
+    const settled = scanResult.status === "clean" || scanResult.status === "infected";
+    const threats = scanResult.infected_count ?? scanResult.threat_details?.length ?? 0;
+    setShutdownOutcome(!shutdownAfterScan ? null : settled && threats === 0 ? "powered_off" : "stayed_awake");
     resultStore.remember("scan", scanResult);
     // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
     // enabled it and configured a key, and caps the file count and size. Never
@@ -468,7 +477,27 @@ export default function Scan() {
   }, [paths]);
 
   const [showLiveProgress, setShowLiveProgress] = useState(true);
-  const [shutdownAfterScan, setShutdownAfterScan] = useState(false);
+  useEffect(() => {
+    let active = true;
+    void request<Record<string, unknown>>("settings.get")
+      .then((settings) => {
+        if (active && typeof settings[SHUTDOWN_AFTER_SCAN_SETTING] === "boolean") setShutdownAfterScan(settings[SHUTDOWN_AFTER_SCAN_SETTING] as boolean);
+      })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
+  const chooseShutdownAfterScan = useCallback((next: boolean) => {
+    setShutdownAfterScan(next);
+    // The core requires "policy on" AND "manual scans allowed" unless a scan
+    // passes an explicit per-run choice (this screen always does), and the same
+    // flag is the overnight policy for scheduled scans, so both keys move together.
+    void request("settings.update", { [SHUTDOWN_AFTER_SCAN_SETTING]: next, shutdown_after_manual_scan: next })
+      .then((saved) => {
+        const stored = saved !== null && typeof saved === "object" ? (saved as Record<string, unknown>)[SHUTDOWN_AFTER_SCAN_SETTING] : undefined;
+        if (typeof stored === "boolean" && stored !== next) setShutdownAfterScan(stored);
+      })
+      .catch((reason: unknown) => notify(_("Could not save the shut-down preference: {error}", { error: String(reason) }), "error"));
+  }, []);
   const selectedProfile = useMemo(() => profiles.find((profile) => profile.id === profileId) ?? null, [profileId, profiles]);
   const refreshLiveProgress = useCallback(async (id: string) => {
     try {
@@ -816,25 +845,49 @@ export default function Scan() {
 
     {scanning && <ScanProgressPanel progress={progress} liveThreats={liveThreats} showLiveProgress={showLiveProgress} multipleTargets={paths.length > 1} onCancel={() => void cancel()} />}
 
-    <section className="preference-section" aria-labelledby="scan-after-title">
-      <div className="row-copy">
-        <strong id="scan-after-title">{_("After the Scan")}</strong>
-        <label className="checkbox-row"><input type="checkbox" checked={shutdownAfterScan} disabled={scanning} onChange={(event) => setShutdownAfterScan(event.target.checked)} />{_("Shut down the computer if this scan finds nothing")}</label>
-        <p className="muted">{_("Only a scan that finishes normally and finds no threats starts the one-minute countdown, and you can cancel it.")}</p>
-      </div>
-    </section>
+    <div className="scan-after-grid">
+      <section className="preference-section scan-after-card" aria-labelledby="scan-after-title">
+        <div className="scan-after-head">
+          <Icon name="power" />
+          <div className="row-copy">
+            <strong id="scan-after-title">{_("Shut Down When Done")}</strong>
+            <p className="muted">{_("Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.")}</p>
+          </div>
+        </div>
+        <label className="setting-row scan-after-toggle">
+          <span className="row-copy">
+            {_("Shut down after a clean scan")}
+            <small>{_("Applies to this scan and is saved for the next one.")}</small>
+          </span>
+          <span className="switch-control"><input type="checkbox" checked={shutdownAfterScan} disabled={scanning} onChange={(event) => chooseShutdownAfterScan(event.target.checked)} aria-describedby="scan-after-detail" /></span>
+        </label>
+        <ul className="scan-after-rules" id="scan-after-detail">
+          <li>{_("A one-minute countdown starts only after a scan that finishes normally and finds no threats.")}</li>
+          <li>{_("Threats, errors, or a cancelled scan leave the computer on.")}</li>
+          <li>{_("You can cancel the one-minute countdown from the dialog.")}</li>
+        </ul>
+        {shutdownOutcome && <p className={`scan-after-outcome ${shutdownOutcome}`} role="status">{shutdownOutcome === "powered_off" ? _("The last scan found no threats: the countdown starts after this scan.") : _("The last scan did not start the shut-down countdown.")}</p>}
+      </section>
+
+      <section className="preference-section scan-after-card" aria-labelledby="system-check-title">
+        <div className="scan-after-head">
+          <Icon name="shield" />
+          <div className="row-copy">
+            <strong id="system-check-title">{_("Full System Check")}</strong>
+            <p className="muted">{_("Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.")}</p>
+          </div>
+        </div>
+        <ul className="scan-after-rules">
+          <li>{_("Runs the three checks in sequence with administrator authorization.")}</li>
+          <li>{_("Takes several minutes; the results stay in Security Audit.")}</li>
+        </ul>
+        <div className="actions"><button className="button" type="button" onClick={() => navigate("audit")}>{_("Open Security Audit")}</button><button className="button" type="button" onClick={() => navigate("logs")}>{_("Scan History")}</button></div>
+      </section>
+    </div>
 
     <div className="actions scan-actions"><button className="button primary icon-button" title={scanning ? _("Scanning…") : _("Start Scan")} aria-label={scanning ? _("Scanning…") : _("Start Scan")} onClick={() => void startScan()} disabled={scanning || paths.length === 0}><Icon name="play" /></button><button className="button icon-button" title={_("Run EICAR Test")} aria-label={_("Run EICAR Test")} onClick={() => void runEicar()} disabled={scanning}><Icon name="shield" /></button><button className="button icon-button" title={_("Scan with VirusTotal")} aria-label={_("Scan with VirusTotal")} onClick={() => { if (paths.length === 1 && paths[0]) setVtPath(paths[0]); else setNotice({ kind: "warning", message: _("Select exactly one file before using VirusTotal") }); }} disabled={scanning || paths.length !== 1}><Icon name="upload" /></button><button className="button icon-button" title={_("Scan a folder with VirusTotal")} aria-label={_("Scan a folder with VirusTotal")} onClick={() => void chooseVirusTotalFolder()} disabled={scanning}><Icon name="folder" /></button></div>
 
     {result && <><section className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span></div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
-
-    <section className="preference-section system-check-callout" aria-labelledby="system-check-title">
-      <div className="row-copy">
-        <strong id="system-check-title">{_("Full system security check")}</strong>
-        <p className="muted">{_("Also check the system itself: Lynis hardening, chkrootkit, and rkhunter. Runs in sequence with administrator authorization and takes several minutes.")}</p>
-      </div>
-      <div className="actions"><button className="button" type="button" onClick={() => navigate("audit")}>{_("Open Security Audit")}</button></div>
-    </section>
 
     {missingDatabase && <Modal title={_("Virus database is not available")} onClose={() => setMissingDatabase(false)}><p>{scanner?.database_error || scanner?.error || _("Update the database before starting a scan.")}</p><div className="dialog-actions"><button className="button primary" onClick={() => { setMissingDatabase(false); navigate("database"); }}>{_("Open Database Updates")}</button><button className="button" onClick={() => setMissingDatabase(false)}>{_("Cancel")}</button></div></Modal>}
     {vtPath && <VirusTotalDialog path={vtPath} onClose={() => setVtPath(null)} />}

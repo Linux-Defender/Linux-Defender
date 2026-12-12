@@ -34,6 +34,7 @@ const paths = {
   expand: "M9 3H3v6 M15 3h6v6 M21 15v6h-6 M3 15v6h6",
   collapse: "M9 3v6H3 M15 3v6h6 M21 15h-6v6 M3 15h6v6",
   close: "m5 5 14 14 M19 5 5 19",
+  power: "M12 3v9 M6.3 6.3a8 8 0 1 0 11.4 0",
 } as const;
 
 export type IconName = keyof typeof paths;
