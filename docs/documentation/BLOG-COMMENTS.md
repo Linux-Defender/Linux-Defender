@@ -109,6 +109,25 @@ Comments are live. This is the first one, so the box is not empty any more: repl
 ```
 <!-- /blog-discussion-comment -->
 
+## One thread, two doors
+
+A post has exactly one discussion, reachable both ways, and the two doors write
+to the same thread:
+
+- The **comment box** under the post asks giscus for a discussion by the page's
+  `<title>`, which is the term, in the **Announcements** category.
+- The **Discussions tab** lists that same discussion. Anything posted there is
+  what the box renders, and anything posted in the box appears there.
+
+A comment is never mirrored into a second place, because there is no second
+place: the site sends every comment to GitHub and renders GitHub's answer. That
+answer is `totalCommentCount` (the whole thread) plus one page of `comments`, so
+the widget paginates. Reading only the page slice makes a busy thread look
+empty, and that defect was in this repository's own checker before it was fixed.
+
+Deletion is deliberate: `--delete-comment <id> --yes-delete`, and every comment
+the tool ever deleted had to be restored by hand. `--sync` never deletes.
+
 ## Theme and privacy
 
 giscus follows the Starlight theme (light, dark, or auto) through a

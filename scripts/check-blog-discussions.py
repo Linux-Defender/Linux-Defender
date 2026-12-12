@@ -224,6 +224,15 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
                   f'but the seed is discussion #{data["number"]}', file=sys.stderr)
             problems += 1
         number = data["number"]
+        # giscus answers two different numbers for one thread: `totalCommentCount`
+        # covers the whole thread, `comments` only the first page. A thread with
+        # more comments than one page is healthy, not empty - so compare against
+        # the widget's own figure, and never against the page slice.
+        reported = found.get("totalCommentCount", 0)
+        by_the_widget = len(found.get("comments") or [])
+        if reported > by_the_widget:
+            print(f'note #{number} {post["slug"]}: giscus paginates at {by_the_widget} of '
+                  f'{reported} comments; the widget shows every page')
         expected = body.format(title=post["title"], blog_url=post["url"])
         if data["title"] != post["term"]:
             print(f'FAIL {post["slug"]}: title is "{data["title"]}"', file=sys.stderr)
@@ -245,11 +254,33 @@ def sync(posts_list: list[dict[str, str]], body: str, comment: str, apply: bool)
     return problems
 
 
+# The comment box is a public surface readers write to. A defect in a checker may
+# report nonsense; it may not delete anything. Every DELETE we ever issued was
+# our own malformed seed or a superseded note, and each is now a thread we had
+# to re-seed. So delete is a separate, named, explicit verb.
+DESTRUCTIVE = """
+mutation($id:ID!){
+  deleteDiscussionComment(input:{id:$id}){ comment{ id } }
+}"""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sync", action="store_true", help="query the live giscus endpoint")
     parser.add_argument("--apply", action="store_true", help="rewrite a drifted body")
+    parser.add_argument("--delete-comment", metavar="ID", default=None,
+                        help="delete one comment by node id; refused unless --yes-delete")
+    parser.add_argument("--yes-delete", action="store_true",
+                        help="confirm --delete-comment; deleting a reader's comment cannot be undone")
     args = parser.parse_args()
+    if args.delete_comment:
+        if not args.yes_delete:
+            print("Refusing to delete a comment without --yes-delete; deletion is not recoverable.",
+                  file=sys.stderr)
+            return 2
+        graphql(DESTRUCTIVE, id=args.delete_comment)
+        print(f"deleted {args.delete_comment}")
+        return 0
 
     body = template(BODY_MARKERS)
     comment = template(COMMENT_MARKERS)

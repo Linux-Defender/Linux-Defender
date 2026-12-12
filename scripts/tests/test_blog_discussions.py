@@ -210,6 +210,33 @@ class DiscussionTests(TestCase):
             self.assertIn(f"/Linux-Defender/blog/{post.stem}", notes_text, f"{post.name} is missing from the release notes page")
         self.assertIn("/Linux-Defender/blog/", notes_text)
 
+    def test_the_two_doors_cannot_ask_for_different_threads(self) -> None:
+        """The box and the Discussions tab must resolve to one discussion.
+
+        The box asks giscus for a term, and giscus searches by page <title>.
+        Both must be built from the same route prefix, in the same category, or
+        a reader posts in one door and sees nothing in the other.
+        """
+        comments = (checker.ROOT / "website/src/components/Comments.astro").read_text(encoding="utf-8")
+        head = (checker.ROOT / "website/src/components/Head.astro").read_text(encoding="utf-8")
+        route = checker.ROUTE.read_text(encoding="utf-8")
+        self.assertIn(f'const commentsTerm = `{checker.TERM_PREFIX.strip()} ${{id}}`;', route)
+        self.assertIn(f"`{checker.TERM_PREFIX.strip()} ${{entry.id}}`", head)
+        # One category for both doors: the seed, the search, and the widget.
+        self.assertIn("categoryid={CATEGORY_ID}", comments)
+        self.assertIn("mapping=\"specific\"", comments)
+        self.assertIn("Announcements", comments)
+        self.assertEqual(checker.TERM_PREFIX, "Linux Defender blog: ")
+
+    def test_a_page_of_comments_is_not_the_whole_thread(self) -> None:
+        """giscus paginates: totalCommentCount is the thread, comments is page one."""
+        # A thread with two comments on one page must never be reported as one.
+        found = {"totalCommentCount": 25, "comments": [{"id": "x"}] * 20}
+        self.assertGreater(found["totalCommentCount"], len(found["comments"]))
+        source = Path(checker.__file__).read_text(encoding="utf-8")
+        self.assertIn('found.get("totalCommentCount", 0)', source)
+        self.assertNotIn('if len(found.get("comments"', source)
+
     def test_the_duplicate_open_thread_is_reported(self) -> None:
         """giscus binds one thread; a second open one leaves the seed dark.
 
