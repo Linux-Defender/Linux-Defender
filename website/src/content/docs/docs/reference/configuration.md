@@ -34,7 +34,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `appearance_theme` | `"system"` | `system`, `light`, `dark`, `contrast`, `sepia`, or `file:<name>.css` for a stylesheet in the themes folder. Unknown values follow the desktop preference; see [Themes and custom stylesheets](#themes-and-custom-stylesheets) |
-| `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN` (Estonian `et` is tracked as a draft and does not ship yet); unsupported saved or system locales use English |
+| `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN`; every shipped catalog is complete, and unsupported saved or system locales use English |
 | `notifications_enabled` | `true` | Global application notifications |
 | `minimize_to_tray` / `start_minimized` | `false` | `start_minimized` is authoritative; `minimize_to_tray` is a retained compatibility key |
 | `close_behavior` | `null` | `minimize`, `quit`, or `ask` (`null` uses the default) |

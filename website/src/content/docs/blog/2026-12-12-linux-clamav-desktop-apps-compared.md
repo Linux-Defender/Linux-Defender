@@ -63,7 +63,7 @@ Linux Defender's release assets are built and verified by CI, but it is not publ
 | Tray icon | Yes | Yes | No | Yes | Yes | Yes | Yes | Yes |
 | Command line | Yes | Yes | Basic | No | No | No | Yes | No |
 | File manager integration | Nautilus, Nemo, Dolphin, Thunar | Open files with the app | Nautilus, Nemo, Thunar, Dolphin | Dolphin, Konqueror | Konqueror, Dolphin | No | No | Dolphin |
-| Languages shipped | 10, one of them a draft | 10 | Many | Several | Several | Few | Few | Few |
+| Languages shipped | 11, all complete | 10 | Many | Several | Several | Few | Few | Few |
 
 "No" means we could not find the feature in the app's code or documentation, and a blank cell means we did not verify it for that app. If we got something wrong, [open an issue](https://github.com/Linux-Defender/Linux-Defender/issues) and we will correct it.
 

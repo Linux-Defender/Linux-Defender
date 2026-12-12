@@ -17,8 +17,7 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `linux-defender 0.7.6`. The tag is signed - do not move it.
 - **Main has moved past the tag with site, docs and assets only.** `git rev-parse
   HEAD` is the tip; none of those commits change the shipped binaries.
-- **Catalogs:** ten locales at **1,678** messages each, with a current POT
-  (`scripts/update-pot.sh` moves only the creation date).
+- **Catalogs:** all eleven shipped catalogs are complete at **1,734** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Screenshots:** all 13 shipped images were regenerated on 2026-12-06 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
   URLs re-pinned to the commit that holds them (`9cb59f60`). That is a two-commit
