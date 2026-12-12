@@ -7,26 +7,29 @@ Status and instructions for the **Linux Defender** gettext catalogs.
 ## TL;DR
 
 - Catalogs: `po/linux-defender.pot` (template), the source-language
-  `po/en.po`, and 10 shipped translated catalogs `de es fr hu it nb pt_BR sv vi zh_CN`.
-  `po/et.po` is tracked as a draft in `po/DRAFT_LINGUAS`: `po/LINGUAS` names it,
-  `et` appears in that list above, and it still does not ship.
+  `po/en.po`, and the shipped translated catalogs
+  `de es et fr hu it nb pt_BR sv vi zh_CN` — eleven translations beside the
+  English source. `po/LINGUAS` names every one of them, and
+  `po/DRAFT_LINGUAS` is empty: no started catalog is held back right now.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,696 source messages. Four configuration directive
-  rejection strings, two latest-scan strings, and one history note currently
-  use the documented English fallback.
-- **Human status: still open.** The generated
+  catalog contains all 1,696 source messages, including both plural forms where
+  the source has a plural.
+- **Human status: open by design.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English
   strings that remain identical in non-English catalogs. Some are legitimate
-  protected literals; a translator must decide each case.
+  protected literals; a translator must still decide each case.
 - `po/MISSING_TRANSLATIONS.txt` is a historical snapshot from the audit refactor,
   not a current gap list.
-- A draft's count is expected to be low: `et` is upstream ClamUI's own Estonian
-  catalog, imported as-is with 87 of 1,696 entries translated and 18 fuzzy. It
-  never ships, so its partial count is not a regression; the report labels it
-  `(draft, not shipped)` and keeps it out of the candidate review. A **shipped**
-  catalog that loses an entry fails `check-translations.sh` (proven by test), so
-  partial translation cannot reach a release by accident.
+- `po/et.po` came from upstream ClamUI's own Estonian catalog. It used to be a
+  draft with 87 of 1,696 entries translated; it is now complete, leaves
+  `po/DRAFT_LINGUAS`, and ships in the picker and the packages.
+- A draft's count is expected to be low, and a draft never reaches a release.
+  When `po/DRAFT_LINGUAS` lists a code, the report labels it
+  `(draft, not shipped)` and keeps it out of the candidate review, while the
+  code stays in `po/LINGUAS` so Weblate keeps tracking it. A **shipped** catalog
+  that loses an entry fails `check-translations.sh` (proven by test), so partial
+  translation cannot reach a release by accident.
 
 ## How to validate a catalog change
 

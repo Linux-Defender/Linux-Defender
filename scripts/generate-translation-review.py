@@ -86,7 +86,12 @@ def identical_candidates(locale: str) -> list[str]:
     return sorted(set(identical))
 
 
-def generate() -> str:
+def generate(locales: list[str] | None = None, drafts: set[str] | None = None) -> str:
+    """Render the report. Callers may pass a locale/draft set to preview a change."""
+    if locales is None:
+        locales = LOCALES
+    if drafts is None:
+        drafts = DRAFTS
     lines = [
         "# Translation review report",
         "",
@@ -108,8 +113,8 @@ def generate() -> str:
         "| Locale | msgfmt statistics | Long identical strings |",
         "| --- | --- | ---: |",
     ]
-    for locale in LOCALES:
-        if locale in DRAFTS:
+    for locale in locales:
+        if locale in drafts:
             lines.append(f"| {locale} (draft, not shipped) | {statistics(locale)} | n/a |")
             continue
         if locale == "en":
@@ -118,8 +123,8 @@ def generate() -> str:
         candidates = identical_candidates(locale)
         lines.append(f"| {locale} | {statistics(locale)} | {len(candidates)} |")
     lines.append("")
-    for locale in LOCALES:
-        if locale == "en" or locale in DRAFTS:
+    for locale in locales:
+        if locale == "en" or locale in drafts:
             continue
         candidates = identical_candidates(locale)
         lines.append(f"## {locale}")
@@ -132,7 +137,7 @@ def generate() -> str:
             if len(candidates) > 40:
                 lines.append(f"- … {len(candidates) - 40} more")
         lines.append("")
-    drafts = [locale for locale in LOCALES if locale in DRAFTS]
+    drafts = [locale for locale in locales if locale in drafts]
     if drafts:
         lines.append("## Draft catalogs")
         lines.append("")

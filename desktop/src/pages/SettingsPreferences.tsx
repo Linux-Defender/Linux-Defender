@@ -65,11 +65,13 @@ const LANGUAGE_FALLBACK = [
   { code: "de", name: "Deutsch" },
   { code: "en", name: "English" },
   { code: "es", name: "Español" },
+  { code: "et", name: "Eesti" },
   { code: "fr", name: "Français" },
   { code: "hu", name: "Magyar" },
   { code: "it", name: "Italiano" },
   { code: "nb", name: "Norsk bokmål" },
   { code: "pt_BR", name: "Português (Brasil)" },
+  { code: "sv", name: "Svenska" },
   { code: "vi", name: "Tiếng Việt" },
   { code: "zh_CN", name: "简体中文" },
 ];

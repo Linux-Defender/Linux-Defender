@@ -135,8 +135,9 @@ server.registerTool(
   },
   async ({ locale, msgid }) => {
     const names: Record<string, string> = {
-      de: "German", es: "Spanish", fr: "French", hu: "Hungarian", it: "Italian",
-      nb: "Norwegian Bokmål", pt_BR: "Brazilian Portuguese", vi: "Vietnamese", zh_CN: "Simplified Chinese",
+      de: "German", es: "Spanish", et: "Estonian", fr: "French", hu: "Hungarian", it: "Italian",
+      nb: "Norwegian Bokmål", pt_BR: "Brazilian Portuguese", sv: "Swedish", vi: "Vietnamese",
+      zh_CN: "Simplified Chinese",
     };
     try {
       // Fixed loopback endpoint: a caller must never be able to submit text to an arbitrary host.

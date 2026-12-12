@@ -47,7 +47,7 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
    `StartupState`, the frontend `StartupState` in `desktop/src/api.ts`, and any
    event payloads. A new user-visible string must be a static `_()` literal in
    source and present in `po/linux-defender.pot` + every shipped catalog
-   (`de en es et fr hu it nb pt_BR sv vi zh_CN`, where `et` is a draft in `po/DRAFT_LINGUAS` and does not ship). A new IPC operation must exist on
+   (`de en es et fr hu it nb pt_BR sv vi zh_CN`, all shipped; a code in `po/DRAFT_LINGUAS` is tracked but does not ship). A new IPC operation must exist on
    both sides of the dispatcher; `scripts/check-ipc-operations.py` joins every
    literal `request("domain.action")` under `desktop/src` with the
    `domain -> module::dispatch` table and each module's handled actions, so a

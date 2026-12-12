@@ -24,7 +24,7 @@ POT="po/linux-defender.pot"
 SOURCE_LANGUAGE="en"
 # Translations that must stay shipped. New languages may be added on top once
 # build.rs knows their display name.
-REQUIRED_TRANSLATIONS=(de es fr hu it nb pt_BR vi zh_CN)
+REQUIRED_TRANSLATIONS=(de es et fr hu it nb pt_BR vi zh_CN)
 mapfile -t SUPPORTED_CODES < <(
     sed -n '/^fn language_name/,/^}/p' crates/linux-defender-core/build.rs \
         | sed -n 's/^ *"\([A-Za-z_]*\)" => .*/\1/p'

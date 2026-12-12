@@ -25,7 +25,7 @@
       "source": "vercel-labs/agent-skills",
       "sourceType": "github",
       "skillPath": "skills/react-best-practices/SKILL.md",
-      "computedHash": "1e5f7b6e90c6b989db3f13e086509e18122fe0a500fcea86b70d8473227ef707",
+      "computedHash": "e9d4291f38b213623e4c6dd55d7629d647932e0612540162f7a65edefbb423e8",
       "reviewedUpstreamAt": "2026-12-11",
       "upstreamHash": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
       "locallyAdapted": true,
