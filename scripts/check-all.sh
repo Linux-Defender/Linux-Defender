@@ -62,6 +62,7 @@ python3 scripts/tests/test_dependabot_config.py >/dev/null || fail "Dependabot c
 python3 scripts/check-badges.py || fail "README workflow badge coverage"
 python3 scripts/check-cii-criteria.py || fail "OpenSSF Best Practices criteria still true"
 python3 scripts/check-credential-sealing.py || fail "stored credentials are sealed before they reach disk"
+python3 scripts/check-frontend-guards.py || fail "a guarded field stays guarded in every view"
 python3 scripts/check-scripts-index.py || fail "script index coverage"
 python3 scripts/check-reuse-compliance.py || fail "REUSE and secret-scan compliance"
 python3 scripts/tests/test_reuse_compliance.py >/dev/null || fail "REUSE compliance guard tests"
@@ -88,6 +89,7 @@ python3 scripts/tests/test_uninstall_documented.py >/dev/null || fail "uninstall
 python3 scripts/tests/test_surface_format_parity.py >/dev/null || fail "landing page/app/recommender format parity tests"
 python3 scripts/tests/test_cii_criteria.py >/dev/null || fail "OpenSSF criteria guard tests"
 python3 scripts/tests/test_credential_sealing.py >/dev/null || fail "credential sealing guard tests"
+python3 scripts/tests/test_frontend_guards.py >/dev/null || fail "frontend guard tests"
 python3 scripts/check-format-coverage.py || fail "seven-format documentation coverage"
 python3 scripts/tests/test_format_coverage.py >/dev/null || fail "format coverage guard tests"
 

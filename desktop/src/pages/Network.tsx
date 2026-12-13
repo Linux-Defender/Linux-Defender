@@ -430,7 +430,7 @@ export default function Network(): JSX.Element {
   }, [refresh]);
 
   const normalizedSearch = search.trim().toLocaleLowerCase();
-  const sockets = useMemo(() => snapshot?.sockets.filter((socket) => (
+  const sockets = useMemo(() => (snapshot?.sockets ?? []).filter((socket) => (
     (filter === "all" || socket.kind === filter) && socketMatches(socket, normalizedSearch)
   )) ?? [], [filter, normalizedSearch, snapshot]);
   const visibleSockets = sockets.slice(0, shown);

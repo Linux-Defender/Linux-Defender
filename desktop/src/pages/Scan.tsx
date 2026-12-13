@@ -844,7 +844,7 @@ export default function Scan() {
         const id = event.target.value;
         setProfileId(id);
         const profile = profiles.find((candidate) => candidate.id === id);
-        if (profile?.targets.length) replacePaths(profile.targets);
+        if (profile?.targets?.length) replacePaths(profile.targets);
       }} disabled={scanning}><option value="">{_("No Profile (Manual)")}</option>{profiles.map((profile) => <option key={profile.id} value={profile.id}>{profileLabel(profile)}</option>)}</select></label><div className="row-copy">{selectedProfile?.description && <p className="row-description">{profileDescription(selectedProfile)}</p>}</div></div></div>
     </section>
 
