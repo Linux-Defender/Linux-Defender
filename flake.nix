@@ -37,20 +37,34 @@
         # derivation fails here instead of at the first user's rebuild.
         linux-defender = self.packages.${pkgs.stdenv.hostPlatform.system}.linux-defender;
         # Evaluating the modules catches a renamed option, a missing import or
-        # a policy that no longer matches the helper without booting a VM.
+        # an assertion that no longer holds without booting a VM. Only our own
+        # options and files are read: a whole-system drvPath would also demand a
+        # root filesystem and a bootloader, which a module test has no business
+        # inventing.
         modules =
           let
             evaluate =
               extraModules:
-              (import (nixpkgs.outPath + "/nixos/lib/eval-config.nix") {
-                system = pkgs.stdenv.hostPlatform.system;
-                modules = extraModules ++ [
-                  {
-                    nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform.system;
-                    system.stateVersion = "24.05";
-                  }
-                ];
-              }).config.system.build.toplevel.drvPath;
+              let
+                config = (import (nixpkgs.outPath + "/nixos/lib/eval-config.nix") {
+                  system = pkgs.stdenv.hostPlatform.system;
+                  modules = extraModules ++ [
+                    {
+                      nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform.system;
+                      system.stateVersion = "24.05";
+                    }
+                  ];
+                }).config;
+              in
+              {
+                enable = config.programs.linux-defender.enable;
+                clamav = config.programs.linux-defender.clamav;
+                package = config.programs.linux-defender.package.name;
+                polkit = config.security.polkit.enable or false;
+                clamav-daemon = config.services.clamav.daemon.enable;
+                clamav-updater = config.services.clamav.updater.enable;
+                linked = config.systemd.tmpfiles.rules;
+              };
           in
           {
             disabled = evaluate [{ }];

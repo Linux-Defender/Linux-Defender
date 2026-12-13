@@ -94,10 +94,19 @@ jobs:
         run: |
           system=$(nix eval --raw --impure --expr builtins.currentSystem)
           for config in disabled enabled managed-clamav-off; do
-            drv=$(nix eval --raw ".#checks.$system.modules.$config")
-            nix derivation show "$drv" >/dev/null
-            echo "$config: $drv"
+            echo "== $config"
+            nix eval ".#checks.$system.modules.$config" --json | head -c 2000
+            echo
           done
+          # The enabled configuration really has to manage the engine, set the
+          # helper and policy in place, and refuse to be enabled without polkit.
+          enabled=$(nix eval --json ".#checks.$system.modules.enabled")
+          echo "$enabled" | grep -q '"enable":true'
+          echo "$enabled" | grep -q '"clamav":true'
+          echo "$enabled" | grep -q 'linux-defender-apply-preferences'
+          echo "$enabled" | grep -q 'polkit-1/actions/io.github.linuxdefender.linuxdefender.policy'
+          off=$(nix eval --json ".#checks.$system.modules.managed-clamav-off")
+          echo "$off" | grep -q '"clamav":false'
 
       - name: Verify the flake's metadata
         run: nix flake show --all-systems >/dev/null

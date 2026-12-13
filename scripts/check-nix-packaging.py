@@ -187,6 +187,12 @@ def main() -> int:
     if "fetchYarnDeps" in package and "yarnLock = ../desktop/yarn.lock" not in package:
         failures.append("nix/package.nix fetches yarn deps from somewhere other than desktop/yarn.lock")
 
+    # 2b. The flake's module check must expose the facts nix.yml asserts, so the
+    # workflow cannot outlive a renamed option.
+    for key in ("enable", "clamav", "polkit", "clamav-daemon", "clamav-updater", "linked"):
+        if f"{key} = config." not in flake:
+            failures.append(f"flake.nix no longer evaluates {key} for the module check")
+
     # 3. The module must link the fixed paths and manage ClamAV through nixpkgs.
     for needle in (helper_name, Path(helper_path).parent.as_posix()):
         if needle not in module:
