@@ -154,6 +154,28 @@ def main() -> int:
         failures.append("nix/package.nix carries no sha256 SRI hash")
     if not (ROOT / "desktop/yarn.lock").exists():
         failures.append("desktop/yarn.lock is missing, so the yarn cache cannot be rebuilt")
+    # Every file the crates compile in with include_bytes!/include_str! must be
+    # in the fileset too; a missing one fails only inside a long CI build.
+    crate_files = list(ROOT.glob("crates/*/src/**/*.rs"))
+    runtime_files = list(ROOT.glob("desktop/src-tauri/src/**/*.rs"))
+    for f in sorted(crate_files + runtime_files):
+        for literal in re.findall(
+            r'include_(?:bytes|str)!\((?:concat!\()?\s*(?:env!\("CARGO_MANIFEST_DIR"\)\s*,\s*)?"([^"]+)"',
+            f.read_text(encoding="utf-8"),
+        ):
+            target = (f.parent / literal).resolve()
+            try:
+                rel = target.relative_to(ROOT)
+            except ValueError:
+                continue
+            top = rel.parts[0]
+            if not rel.exists():
+                failures.append(f"{f.relative_to(ROOT)} includes {rel}, which does not exist")
+            elif f"../{top}" not in package:
+                message = f"the Nix fileset does not ship ../{top}, which the crates compile in"
+                if message not in failures:
+                    failures.append(message)
+
     # A patched crate that the fileset leaves out only fails deep inside a CI
     # build, so every [patch] path in Cargo.toml must be shipped as well.
     cargo_manifest = read("Cargo.toml")

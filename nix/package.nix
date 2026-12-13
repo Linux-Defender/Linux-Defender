@@ -43,6 +43,11 @@ let
       # Cargo.toml patches glib to this copy (RUSTSEC-2024-0429). Without it
       # the build stops at "patch location vendor/glib-0.18.5 does not exist".
       ../vendor
+      # Compiled in with include_bytes!/include_str!: the signing key the
+      # helper pins, the native file-manager integrations and the credits.
+      ../assets
+      ../AUTHORS
+      ../signing-key.asc
     ];
   };
   version = (lib.importTOML ../Cargo.toml).workspace.package.version;
