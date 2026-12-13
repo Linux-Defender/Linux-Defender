@@ -15,7 +15,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `scorecard.yml` | Weekly | OpenSSF Scorecard supply-chain analysis, published to the Scorecard API and uploaded to code scanning; runs without `SCORECARD_TOKEN` by falling back to the default token. |
 | `main-health.yml` | Every two hours | The most recent run on `main` of every other workflow; opens one "Failed runs on main" issue, refreshes it, and closes it once nothing is red. |
 | `proof-html.yml` | Weekly | Built-site HTML structure (DOCTYPE, duplicate IDs, alt text); installs Playwright for Mermaid and validates a throwaway copy with the `/Linux-Defender/` base path rewritten to root. |
-| `packaging-sync.yml` | Weekly | All six package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
+| `packaging-sync.yml` | Weekly | All seven package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
 | `signature-database.yml` | Weekly | Host ClamAV database age, EICAR detection, and the product-default URLhaus export. |
 | `zizmor.yml` | Weekly | Workflow/action security audit: unpinned actions, over-broad permissions, template injection, credential persistence; weekly schedule catches newly known-vulnerable actions. |
 | `nix.yml` | Weekly | The flake: builds the package and asserts the helper, policy and desktop entry it ships, then evaluates the three NixOS module configurations. The NixOS VM test needs KVM, so it runs where `nix flake check` does. |

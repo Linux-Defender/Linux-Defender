@@ -120,7 +120,7 @@ bash scripts/audit-consistency.sh
 bash scripts/backup-workspace.sh
 ```
 
-Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/website/MCP builds, gettext/catalog validation, packaging consistency, external links, screenshot pins, upstream freshness, and parity contracts. CI runs the same gates on every push/PR across all six package formats.
+Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/website/MCP builds, gettext/catalog validation, packaging consistency, external links, screenshot pins, upstream freshness, and parity contracts. CI runs the same gates on every push/PR across all seven package formats.
 
 ## Human-only boundaries
 
