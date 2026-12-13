@@ -83,7 +83,7 @@ application runtime dependencies.
 - `scripts/check-external-links.py` — dead external documentation links (no egress defers). A 403 is not taken at face value: crates.io/npm pages are verified through their registry APIs, and X/Twitter profiles with a browser user agent, so a bot-blocked but live link is skipped with its proof while a genuinely gone profile still fails.
 - `scripts/check-file-modes.py` — shebang and Debian maintainer scripts are executable.
 - `scripts/cross-layer-contracts.json`, `scripts/screenshot-manifest.json`, `scripts/support-parity-contracts.json` — declarative guard data.
-- `scripts/check-format-coverage.py` — all six formats stay documented in every master doc.
+- `scripts/check-format-coverage.py` — all seven formats stay documented in every master doc, and a sentence that counts them cannot disagree with the list.
 - `scripts/check-clamav-upgrade-guidance.py` — host-owned engine, patch-only 1.5.5 claims, independent signatures.
 - `scripts/check-clamav-host.sh` — read-only installed/repository engine version, daemon state and signature health.
 - `scripts/check-gate-wiring.py` — every checker is wired to a gate and every gate path exists.
@@ -92,7 +92,7 @@ application runtime dependencies.
 - `scripts/check-integration-parity.py` — Flatpak vs native launcher assets.
 - `scripts/check-ipc-operations.py` — every literal frontend IPC operation resolves to a core handler, and the runtime's closed `FRONTEND_OPERATIONS` allowlist stays in exact two-way sync with the frontend.
 - `scripts/check-packaging-license.py` — every format ships LICENSE and no build-only signing key.
-- `scripts/check-packaging-consistency.py` — all six formats.
+- `scripts/check-packaging-consistency.py` — all seven formats.
 - `scripts/check-nix-packaging.py` — the flake, the NixOS and Home Manager modules, `nix/package.nix` and the NixOS VM test against the core's helper path, the polkit policy id, every shipped binary, the workspace version and the `host-power-off` feature the other formats enable.
 - `scripts/check-packaging-freshness.py` — reviewed packaging reference drift.
 - `scripts/check-potfiles.sh` — Rust/TS gettext source coverage.

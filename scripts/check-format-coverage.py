@@ -28,10 +28,16 @@ MASTER_DOCS = (
     "RELEASE_NOTES.md",
     "website/src/content/docs/docs/installation.md",
     "website/src/content/docs/docs/getting-started.md",
+    "website/src/content/docs/docs/download.md",
     "website/src/content/docs/docs/contributing/development.md",
     "website/src/content/docs/docs/contributing/security.md",
     "docs/clamui-fork/STATUS.md",
 )
+
+# Documents that describe the formats without listing every one of them. They are
+# held to the count rule only: a sentence saying "all six formats" is wrong
+# wherever it appears, but an index line is not required to name each format.
+COUNT_ONLY_DOCS = ("docs/documentation/SCRIPTS.md",)
 
 PACKAGING = {
     "deb": "debian/",
@@ -46,7 +52,10 @@ PACKAGING = {
 
 def check(root: Path = ROOT) -> list[str]:
     failures: list[str] = []
-    for rel in MASTER_DOCS:
+    for rel, names_required in [
+        *((doc, True) for doc in MASTER_DOCS),
+        *((doc, False) for doc in COUNT_ONLY_DOCS),
+    ]:
         path = root / rel
         if not path.exists():
             failures.append(f"master document {rel} is missing")
@@ -61,8 +70,28 @@ def check(root: Path = ROOT) -> list[str]:
             if not any(re.search(rf"\b{re.escape(alias)}s?\b", text, re.IGNORECASE)
                        for alias in aliases[fmt])
         ]
-        if missing:
+        if missing and names_required:
             failures.append(f"{rel} does not mention: {', '.join(missing)}")
+        # Naming every format is not enough: a sentence that counts them can still
+        # say "all six" while listing seven, which is what download.md did. Any
+        # spelled-out count immediately before a format word must match the
+        # number of formats the list actually holds.
+        for match in re.finditer(
+            r"\b(?:all\s+|the\s+|across\s+|of\s+)?(six|seven|five|four|eight)\b"
+            r"[^.;\n]{0,40}?\b(?:formats|format|package formats)\b",
+            text,
+            re.IGNORECASE,
+        ):
+            word = match.group(1).lower()
+            count = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}[word]
+            # "six app formats" counts the GUI formats only (the seventh is the
+            # helper-only RPM), so it is a subset claim and is allowed.
+            if re.search(r"\bapp\b", match.group(0), re.IGNORECASE):
+                continue
+            if count != len(FORMATS):
+                failures.append(
+                    f"{rel} says \"{match.group(0).strip()}\" but {len(FORMATS)} formats ship"
+                )
 
     for fmt, directory in PACKAGING.items():
         if not (root / directory).is_dir():

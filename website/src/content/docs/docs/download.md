@@ -6,7 +6,7 @@ badge:
   variant: success
 ---
 
-Linux Defender is **one product**. DEB, AppImage, Flatpak, Snap, AUR, and Nix share one version, application id and host-ClamAV boundary, and all six ship the same file-manager actions; AUR and Nix build from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
+Linux Defender is **one product**. Seven formats ship — DEB, AppImage, Flatpak, Snap, AUR and Nix for the desktop app, plus a helper-only RPM for Fedora and RHEL — and they share one version, application id and host-ClamAV boundary. All six app formats ship the same file-manager actions; AUR and Nix build from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
 
 ## One path that works everywhere
 
