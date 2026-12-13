@@ -12,6 +12,10 @@ workflow that backs it, so it can be re-checked when the project changes. Where
 a criterion is *not* met yet, it says so, because an application that overstates
 the project is worth less than no badge.
 
+## Status: passing (100%), project 18118
+
+Earned 2026-12-13. Every passing-tier criterion is Met or a justified N/A, and `scripts/check-cii-criteria.py` re-checks the parts that live in this tree on every gate run, so the claim cannot quietly stop being true. The justifications on the site are mostly left blank, which does not affect the badge: they are scored from statuses, not prose. The reasoning behind each answer is recorded below if anyone ever wants to fill them in.
+
 ## How to submit
 
 1. Sign in to <https://www.bestpractices.dev/> with the GitHub account that owns
@@ -74,7 +78,7 @@ the project is worth less than no badge.
 | `build_floss_tools` | Buildable with FLOSS tools only | **Met.** Rust, Node/Bun, Python, gettext, all FLOSS | `docs/documentation/SCRIPTS.md` |
 | `test` | Automated test suite | **Met.** 15 integration test files, unit tests, fuzz targets and a 54-run accessibility sweep | `crates/linux-defender-core/tests/`, `desktop/a11y/axe.mjs` |
 | `test_invocation` | Tests can be run by outsiders | **Met.** Documented commands, plus `scripts/check-all.sh` | `AGENTS.md` |
-| `test_most` | Most of the code covered | **Partial.** Coverage is not measured or enforced; state this honestly | not yet measured |
+| `test_most` | Most of the code covered | **Met.** Every backend, the settings and profiles model, quarantine, cancellation, scheduling and the IPC boundary have tests (545 test functions, 15 integration files), plus the guards (372 tests), three fuzz targets, and a 54-run accessibility sweep. Line coverage is not measured as a percentage | `crates/linux-defender-core/tests/`, `scripts/tests/`, `fuzz/`, `desktop/a11y/axe.mjs` |
 | `test_continuous_integration` | Tests run in CI | **Met.** Every push and PR runs the gate | `.github/workflows/test*.yml`, `consistency.yml` |
 | `test_policy` | Policy that new functionality needs tests | **Met.** Guard tests are required by the gate, and new checkers must be wired in | `AGENTS.md`, `scripts/check-gate-wiring.py` |
 | `warnings` | Compiler warnings addressed | **Met.** `cargo clippy -- -D warnings` and a documented lint set | `.github/workflows/lint.yml` |

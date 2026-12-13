@@ -8,6 +8,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 
 [Get Linux Defender](website/src/content/docs/docs/download.md) (published at `/Linux-Defender/docs/download/` on the site) · [Website](https://linux-defender.github.io/Linux-Defender/) · [Documentation](https://linux-defender.github.io/Linux-Defender/docs/) · [Releases](https://github.com/Linux-Defender/Linux-Defender/releases) · [Blog](https://linux-defender.github.io/Linux-Defender/blog/) · [Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions) · [Issues](https://github.com/Linux-Defender/Linux-Defender/issues) · [Security](SECURITY.md)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18118/badge)](https://www.bestpractices.dev/projects/18118)
 [![Build AppImage](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml)
 [![Build AUR](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-aur.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-aur.yml)
 [![Build Debian Package](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-deb.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-deb.yml)
