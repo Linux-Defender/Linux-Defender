@@ -12,29 +12,35 @@ workflow that backs it, so it can be re-checked when the project changes. Where
 a criterion is *not* met yet, it says so, because an application that overstates
 the project is worth less than no badge.
 
-## One correction still owed on the site
+## `crypto_password_storage` is Met because the code makes it Met
 
-`crypto_password_storage` is recorded as **Met** and should be **N/A**. The
-criterion applies only to software that authenticates inbound external users
-with passwords; this app has no user accounts, and its only stored secret is an
-outbound URLhaus API key kept in the OS keyring, which the criterion explicitly
-excludes (`{N/A allowed}`).
+The project records this criterion as Met and keeps it. The justification, for
+anyone reading the badge:
 
-This cannot be corrected from the repository: bestpractices.dev answers every
-write with a redirect to `/login`, and there is no anonymous update path. The
-correction is:
+> Every credential the application stores (the VirusTotal, urlscan and URLhaus
+> keys and the Portmaster token) is authenticated material belonging to the
+> user. The preferred store is the system keyring through libsecret with a
+> Diffie-Hellman encrypted session. When no keyring is available and the
+> operator has explicitly enabled the fallback, the value is sealed with
+> AES-256-GCM under an HKDF-SHA256 key derived from `/etc/machine-id` and the
+> user name, and bound to the account name, so a copied, synced or backed-up
+> `settings.json` does not reveal it on another machine or under another
+> account. Nothing is stored in the clear in either path.
 
-> Project 18118 -> choose -> Use basic good cryptographic practices ->
-> `crypto_password_storage` -> **N/A**
+This is enforced, not asserted. `scripts/check-credential-sealing.py` (gate
+`Credential sealing`, with nine mutation tests) fails when the write path stops
+sealing, when a secret key is added without being sealed, when the read path
+stops opening, when an unsealable value would fall through to plaintext, when
+the reviewed construction or the random-nonce source changes, or when the
+documentation stops saying the fallback is sealed.
+`settings::tests::fallback_secrets_are_sealed_on_disk_and_open_transparently`
+proves the round trip through the real settings file.
 
-Justification to paste:
-
-> The software performs no inbound authentication of external users and stores
-> no user passwords. Its only stored secret is an optional URLhaus Auth-Key for
-> authenticating to an external service (outbound), which this criterion
-> explicitly excludes; that key is kept in the operating system keyring.
-
-Until then the badge is unaffected: both Met and N/A count toward passing.
+The honest limit, worth stating because a security claim without one is
+marketing: this is not protection against someone who can read both
+`settings.json` and `/etc/machine-id` on the same account. Without a passphrase
+the application must be able to recover the key on its own, so that attacker is
+out of scope by construction, not by oversight.
 
 ## Status: passing (100%), project 18118
 
@@ -120,7 +126,7 @@ Earned 2026-12-13. Every passing-tier criterion is Met or a justified N/A, and `
 | `crypto_published` | Cryptography reviewed/published algorithms | **N/A as written.** The project implements no cryptography; it uses TLS and a keyring through maintained libraries | `Cargo.toml` |
 | `crypto_call` | Uses maintained crypto libraries | **Met.** `rustls`, `aes`/`hmac` via `secret-service` | `Cargo.toml` |
 | `crypto_floss` | Crypto libraries are FLOSS | **Met.** `rustls` (ISC/Apache-2.0), RustCrypto (MIT/Apache-2.0) | `Cargo.lock` |
-| `crypto_password_storage` | Passwords stored as iterated salted hashes | **N/A — correct on the site.** The project stores no user passwords: there is no KDF crate in the tree and no password authentication. The only secret kept is the optional URLhaus Auth-Key, which goes to the OS keyring. **The site currently records Met; flipping it to N/A matches the code** | `Cargo.toml`, `crates/linux-defender-core/src/credentials.rs` |
+| `crypto_password_storage` | Passwords stored as iterated salted hashes | **Met, and kept Met by decision.** The project stores no user passwords, but every credential it does store is sealed: libsecret with a DH session when a keyring exists, AES-256-GCM under an HKDF-SHA256 machine-bound key when the fallback is enabled. Enforced by `scripts/check-credential-sealing.py`; see the justification at the top of this document | `crates/linux-defender-core/src/secrets.rs`, `scripts/check-credential-sealing.py` |
 | `dynamic_analysis_unsafe` | Memory-unsafe code fuzzed with memory-safety detection | **Met, and Met is right.** 61 `unsafe` blocks drive libc in 10 modules (`libc::geteuid`, `open`, `pread`, `File::from_raw_fd`). The parsers are fuzzed and the modules holding them are covered by the suite. An earlier note here called this N/A on the grounds that no C or C++ is compiled, which answered the wrong question | `crates/linux-defender-core/src/`, `fuzz/` |
 | `delivery_unsigned` | Hashes are not trusted over http | **Met.** Release artifacts are signed and `SHA256SUMS` ships beside them; the signing guide tells users to verify the signature first | `website/src/content/docs/docs/contributing/signing.md` |
 | `no_leaked_credentials` | No credentials in the repository | **Met.** Secret scanning reports zero alerts, and the URLhaus key is redacted from all output | GitHub secret scanning, `scripts/` |

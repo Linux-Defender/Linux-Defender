@@ -51,12 +51,12 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `debug_log_max_size_mb` | `5` | Positive whole MiB per active debug log; zero, missing, invalid, or overflowing values use 5 MiB |
 | `debug_log_max_files` | `3` | Positive whole numbered-backup count; zero, missing, or invalid values use 3 |
 | `virustotal_api_key` / `urlscan_api_key` | `null` | Compatibility fields; the system keyring is preferred |
-| `allow_plaintext_api_key_fallback` | `false` | Explicitly permits less-private fallback storage |
+| `allow_plaintext_api_key_fallback` | `false` | Explicitly permits the fallback used when no keyring is available. Sealed with AES-256-GCM under a key derived from `/etc/machine-id` plus the user name, and authenticated against the account name, so a copied or synced `settings.json` does not reveal the credential on another machine or account |
 | `virustotal_remember_no_key_action` / `urlscan_remember_no_key_action` | `"none"` | Missing-key behavior for an online inspection: `none` asks, `open_website` opens the provider website, and `prompt` shows a notification only |
 | `virustotal_requests_per_minute` | `4` | Requests sent per minute, 0–10000. `0` turns the local limit off and leaves throttling to VirusTotal; invalid values use 4 |
 | `virustotal_requests_per_day` | `500` | Requests per rolling 24 hours, 0–10000000. The count is stored on disk (see the paths above), so it survives restarts and is shared by every Linux Defender process. `0` turns the local limit off; invalid values use 500 |
 
-VirusTotal and urlscan API keys are not returned to the frontend in settings data. Do not submit private files, hashes, or URLs that you are not authorized to share.
+API keys and tokens are never returned to the frontend in settings data. While the keyring is available they are stored only there, using libsecret's encrypted session. When it is unavailable and the fallback has been enabled, values are sealed in `settings.json` as above; this protects a copied file, a backup, or another account, and is not protection against someone who can read both that file and `/etc/machine-id` on the same account. A value that cannot be opened (different machine, missing machine id) is dropped and asked for again rather than silently failing. Do not submit private files, hashes, or URLs that you are not authorized to share.
 
 The update timeout applies to subsequently started manual and forced `freshclam` updates, not updates requested by signaling an existing service. Output on either stream resets the inactivity period; there is no total elapsed-time cap while output continues. Change it in **Preferences → Behavior → Database Updates**, independently of protected host configuration.
 

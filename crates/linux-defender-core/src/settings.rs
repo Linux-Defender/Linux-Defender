@@ -1,6 +1,6 @@
 use crate::{
     common::{atomic_write, Paths},
-    AppResult,
+    secrets, AppResult,
 };
 use fs2::FileExt;
 use serde_json::{json, Value};
@@ -399,6 +399,7 @@ fn read_unlocked(paths: &Paths) -> AppResult<(Value, bool)> {
             Value::Object(map) => map,
             _ => serde_json::Map::new(),
         });
+    open_secrets(&mut merged);
     let before = merged.get("exclusion_patterns").cloned();
     let timeout_before = merged.get(UPDATE_INACTIVITY_TIMEOUT_KEY).cloned();
     let virustotal_limits_before = (
@@ -414,6 +415,36 @@ fn read_unlocked(paths: &Paths) -> AppResult<(Value, bool)> {
                 merged.get(VIRUSTOTAL_REQUESTS_PER_DAY_KEY).cloned(),
             );
     Ok((merged, normalized))
+}
+
+/// Replaces each sealed setting with its plaintext so the rest of the core
+/// keeps seeing ordinary strings.
+///
+/// A value that cannot be opened (no machine identity, or sealed for another
+/// machine) is dropped instead of being surfaced as ciphertext: the user is
+/// then asked for the credential again rather than silently failing to
+/// authenticate with something unreadable.
+fn open_secrets(settings: &mut Value) {
+    let Some(object) = settings.as_object_mut() else {
+        return;
+    };
+    for name in SECRET_SETTING_KEYS {
+        if object.get(*name).is_none_or(Value::is_null) {
+            continue;
+        }
+        let encoded = object.get(*name).cloned();
+        let plaintext = encoded
+            .as_ref()
+            .and_then(|value| secrets::open_value(name, value));
+        match plaintext {
+            Some(plaintext) => {
+                object.insert((*name).to_owned(), Value::String(plaintext));
+            }
+            None => {
+                object.insert((*name).to_owned(), Value::Null);
+            }
+        }
+    }
 }
 
 fn normalize_settings(settings: &mut Value) {
@@ -439,7 +470,11 @@ fn normalize_settings(settings: &mut Value) {
 }
 
 fn write_unlocked(paths: &Paths, settings: &Value) -> AppResult<()> {
-    let bytes = serde_json::to_vec_pretty(settings)
+    // Secrets must never reach the settings file unsealed. Cloning keeps the
+    // in-memory settings readable for the caller that is about to return them.
+    let mut sealed = settings.clone();
+    secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS);
+    let bytes = serde_json::to_vec_pretty(&sealed)
         .map_err(|error| format!("failed to encode settings: {error}"))?;
     atomic_write(&paths.config_dir.join(SETTINGS_FILE), &bytes, 0o600)
 }
@@ -534,6 +569,60 @@ mod tests {
             assert!(
                 stored.get(*key).is_none_or(Value::is_null),
                 "secret {key} was not purged"
+            );
+        }
+    }
+
+    #[test]
+    fn fallback_secrets_are_sealed_on_disk_and_open_transparently() {
+        let temp = TempDir::new().expect("temporary directory");
+        let paths = paths(&temp);
+        let context = Context::with_paths(paths.clone()).expect("context");
+        let fallback = crate::credentials::PLAINTEXT_FALLBACK_SETTING;
+        let mut seeded = serde_json::Map::new();
+        seeded.insert(fallback.to_owned(), Value::Bool(true));
+        context
+            .update_settings(Value::Object(seeded))
+            .expect("seed settings");
+        let accounts = [
+            crate::credentials::Account::VirusTotalApiKey,
+            crate::credentials::Account::UrlscanApiKey,
+            crate::credentials::Account::UrlhausAuthKey,
+            crate::credentials::Account::PortmasterApiToken,
+        ];
+        for account in accounts {
+            context
+                .update_settings(json!({account.fallback_setting(): "plaintext-secret"}))
+                .expect("seed secret");
+        }
+        // On disk every value must be sealed, never the plaintext.
+        let raw = fs::read_to_string(paths.config_dir.join(SETTINGS_FILE)).expect("read settings");
+        assert!(
+            !raw.contains("plaintext-secret"),
+            "a secret reached disk in the clear: {raw}"
+        );
+        for account in accounts {
+            let stored: Value = serde_json::from_str(&raw).expect("parse settings");
+            let value = stored
+                .get(account.fallback_setting())
+                .and_then(Value::as_str)
+                .expect("sealed value");
+            assert!(
+                secrets::is_sealed(value),
+                "{} was not sealed",
+                account.fallback_setting()
+            );
+        }
+        // The core still sees plaintext, so authentication keeps working.
+        let stored = context.settings().expect("read settings");
+        for account in accounts {
+            assert_eq!(
+                stored
+                    .get(account.fallback_setting())
+                    .and_then(Value::as_str),
+                Some("plaintext-secret"),
+                "{} did not open",
+                account.fallback_setting()
             );
         }
     }

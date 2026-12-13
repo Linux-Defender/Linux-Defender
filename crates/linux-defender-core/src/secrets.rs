@@ -1,0 +1,271 @@
+//! Sealing for the plaintext settings fallback.
+//!
+//! When the system keyring is unavailable and the operator has explicitly
+//! allowed the fallback, credentials are written to the settings file. Writing
+//! them verbatim would leave a live API key readable by anything that can open
+//! `~/.config/linux-defender/settings.json`, which is the one place this
+//! project's security claims would otherwise not hold.
+//!
+//! Sealed values are AES-256-GCM with a key derived by HKDF-SHA256 from the
+//! machine identifier (`/etc/machine-id`, the systemd contract) plus a per-user
+//! context. The purpose is to stop a copied settings file, a synced backup, or
+//! another account from reading the credential by accident. It is deliberately
+//! **not** described as protection against a local attacker who can read both
+//! the file and the machine identifier: without a passphrase the application
+//! must be able to recover the key on its own, and this module never pretends
+//! otherwise.
+//!
+//! Values are self-describing (`ldsec1:` prefix), so an unsealed value written
+//! by an older build still reads correctly and is rewrapped on the next write
+//! rather than being lost.
+
+use std::io::Read;
+use std::path::Path;
+
+use aes_gcm::aead::{Aead, KeyInit, Payload};
+use aes_gcm::{Aes256Gcm, Nonce};
+use hkdf::Hkdf;
+use sha2::Sha256;
+
+/// Marks a sealed value so unsealed legacy values stay readable.
+pub(crate) const SEALED_PREFIX: &str = "ldsec1:";
+const NONCE_LEN: usize = 12;
+const MACHINE_ID_PATHS: &[&str] = &["/etc/machine-id", "/var/lib/dbstate/machine-id"];
+const HKDF_SALT: &[u8] = b"linux-defender/settings-seal/v1";
+
+/// Why a value could not be sealed or opened.
+///
+/// Recovery never leaves the secret unusable: an unopenable value is treated as
+/// absent so the user is asked for the credential again, instead of the app
+/// silently authenticating with a value it cannot read.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum SealError {
+    /// The machine identifier could not be read.
+    NoMachineIdentity,
+    /// The sealed payload is malformed or was produced for another machine.
+    Unreadable,
+}
+
+/// Returns true when `value` was produced by [`seal`].
+pub(crate) fn is_sealed(value: &str) -> bool {
+    value.starts_with(SEALED_PREFIX)
+}
+
+/// Derives the per-machine key from the first readable machine identifier.
+///
+/// Returns `None` when no identifier is readable: a caller must then fall back
+/// to a usable state rather than inventing a key from nothing.
+pub(crate) fn machine_key() -> Option<[u8; 32]> {
+    let machine_id = MACHINE_ID_PATHS
+        .iter()
+        .find_map(|path| std::fs::read_to_string(Path::new(path)).ok())
+        .map(|text| text.trim().to_owned())
+        .filter(|text| !text.is_empty())?;
+    let user = std::env::var("USER").unwrap_or_else(|_| "unknown".into());
+    let hkdf = Hkdf::<Sha256>::new(Some(HKDF_SALT), machine_id.as_bytes());
+    let mut key = [0u8; 32];
+    hkdf.expand(user.as_bytes(), &mut key)
+        .expect("32-byte HKDF output");
+    Some(key)
+}
+
+fn random_nonce() -> std::io::Result<[u8; NONCE_LEN]> {
+    let mut nonce = [0u8; NONCE_LEN];
+    std::fs::File::open("/dev/urandom")?.read_exact(&mut nonce)?;
+    Ok(nonce)
+}
+
+/// Seals `plaintext` with a fresh random nonce.
+///
+/// The account name is authenticated but not encrypted, so a sealed value
+/// cannot be moved between accounts without failing to open.
+pub(crate) fn seal(key: &[u8; 32], account: &str, plaintext: &str) -> Result<String, SealError> {
+    let cipher = Aes256Gcm::new_from_slice(key).map_err(|_| SealError::Unreadable)?;
+    let nonce = random_nonce().map_err(|_| SealError::Unreadable)?;
+    let ciphertext = cipher
+        .encrypt(
+            Nonce::from_slice(&nonce),
+            Payload {
+                msg: plaintext.as_bytes(),
+                aad: account.as_bytes(),
+            },
+        )
+        .map_err(|_| SealError::Unreadable)?;
+    let mut out = Vec::with_capacity(NONCE_LEN + ciphertext.len());
+    out.extend_from_slice(&nonce);
+    out.extend_from_slice(&ciphertext);
+    Ok(format!("{}{}", SEALED_PREFIX, base64_encode(&out)))
+}
+
+/// Opens a value produced by [`seal`].
+pub(crate) fn open(key: &[u8; 32], account: &str, sealed: &str) -> Result<String, SealError> {
+    let body = sealed
+        .strip_prefix(SEALED_PREFIX)
+        .ok_or(SealError::Unreadable)?;
+    let raw = base64_decode(body).ok_or(SealError::Unreadable)?;
+    if raw.len() <= NONCE_LEN {
+        return Err(SealError::Unreadable);
+    }
+    let (nonce, ciphertext) = raw.split_at(NONCE_LEN);
+    let cipher = Aes256Gcm::new_from_slice(key).map_err(|_| SealError::Unreadable)?;
+    let plaintext = cipher
+        .decrypt(
+            Nonce::from_slice(nonce),
+            Payload {
+                msg: ciphertext,
+                aad: account.as_bytes(),
+            },
+        )
+        .map_err(|_| SealError::Unreadable)?;
+    String::from_utf8(plaintext).map_err(|_| SealError::Unreadable)
+}
+
+/// Seals every secret setting in place.
+///
+/// A value that cannot be sealed (no machine identity, or already sealed with
+/// another machine's key) is replaced with `null` rather than left in
+/// plaintext, so a failure can never silently keep the weak state.
+pub(crate) fn seal_settings(settings: &mut serde_json::Value, keys: &[&str]) -> bool {
+    let Some(object) = settings.as_object_mut() else {
+        return false;
+    };
+    let key = machine_key();
+    for name in keys {
+        let Some(serde_json::Value::String(value)) = object.get(*name) else {
+            continue;
+        };
+        let replacement = match key {
+            Some(key) if !is_sealed(value) => match seal(&key, name, value) {
+                Ok(sealed) => serde_json::Value::String(sealed),
+                Err(_) => serde_json::Value::Null,
+            },
+            _ => serde_json::Value::Null,
+        };
+        object.insert((*name).to_owned(), replacement);
+    }
+    true
+}
+
+/// Opens one stored value, which the caller has already looked up.
+///
+/// An unsealed legacy value is returned as-is so an update that predates this
+/// module does not lose the credential.
+pub(crate) fn open_value(name: &str, value: &serde_json::Value) -> Option<String> {
+    let value = value.as_str()?;
+    if !is_sealed(value) {
+        return Some(value.to_owned());
+    }
+    let key = machine_key().ok_or(SealError::NoMachineIdentity).ok()?;
+    open(&key, name, value).ok()
+}
+
+fn base64_encode(bytes: &[u8]) -> String {
+    const ALPHABET: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::with_capacity(bytes.len().div_ceil(3) * 4);
+    for chunk in bytes.chunks(3) {
+        let b = [
+            chunk[0],
+            chunk.get(1).copied().unwrap_or(0),
+            chunk.get(2).copied().unwrap_or(0),
+        ];
+        let n = ((b[0] as u32) << 16) | ((b[1] as u32) << 8) | b[2] as u32;
+        out.push(ALPHABET[(n >> 18) as usize & 63] as char);
+        out.push(ALPHABET[(n >> 12) as usize & 63] as char);
+        out.push(if chunk.len() > 1 {
+            ALPHABET[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            ALPHABET[n as usize & 63] as char
+        } else {
+            '='
+        });
+    }
+    out
+}
+
+fn base64_decode(text: &str) -> Option<Vec<u8>> {
+    let text = text.trim_end_matches('=');
+    if text.len() % 4 == 1 {
+        return None;
+    }
+    let mut out = Vec::with_capacity(text.len() * 3 / 4);
+    let mut acc = 0u32;
+    let mut bits = 0u32;
+    for byte in text.bytes() {
+        let value = match byte {
+            b'A'..=b'Z' => byte - b'A',
+            b'a'..=b'z' => byte - b'a' + 26,
+            b'0'..=b'9' => byte - b'0' + 52,
+            b'+' => 62,
+            b'/' => 63,
+            _ => return None,
+        };
+        acc = (acc << 6) | u32::from(value);
+        bits += 6;
+        if bits >= 8 {
+            bits -= 8;
+            out.push((acc >> bits) as u8);
+        }
+    }
+    Some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn round_trips_and_binds_the_account() {
+        let key = [7u8; 32];
+        let sealed = seal(&key, "urlhaus_auth_key", "secret-value").expect("seal");
+        assert!(is_sealed(&sealed));
+        assert_eq!(
+            open(&key, "urlhaus_auth_key", &sealed).ok(),
+            Some("secret-value".into())
+        );
+        // Moving a sealed value to another account must fail.
+        assert_eq!(
+            open(&key, "virustotal_api_key", &sealed),
+            Err(SealError::Unreadable)
+        );
+    }
+
+    #[test]
+    fn another_key_cannot_open_it() {
+        let sealed = seal(&[1u8; 32], "urlhaus_auth_key", "secret").expect("seal");
+        assert_eq!(
+            open(&[2u8; 32], "urlhaus_auth_key", &sealed),
+            Err(SealError::Unreadable)
+        );
+    }
+
+    #[test]
+    fn a_tampered_payload_is_rejected() {
+        let key = [3u8; 32];
+        let sealed = seal(&key, "account", "secret").expect("seal");
+        let mut mutated = sealed.into_bytes();
+        let last = mutated.len() - 2;
+        mutated[last] = if mutated[last] == b'A' { b'B' } else { b'A' };
+        let mutated = String::from_utf8(mutated).expect("utf8");
+        assert_eq!(open(&key, "account", &mutated), Err(SealError::Unreadable));
+    }
+
+    #[test]
+    fn unsealed_legacy_values_still_read() {
+        let value = serde_json::json!("plain-legacy");
+        assert_eq!(
+            open_value("urlhaus_auth_key", &value),
+            Some("plain-legacy".into())
+        );
+    }
+
+    #[test]
+    fn base64_round_trips_every_length_modulo() {
+        for length in 0..40usize {
+            let bytes: Vec<u8> = (0..length).map(|n| (n * 37 + 11) as u8).collect();
+            assert_eq!(base64_decode(&base64_encode(&bytes)), Some(bytes));
+        }
+    }
+}

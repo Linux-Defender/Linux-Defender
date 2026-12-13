@@ -34,7 +34,7 @@ impl Account {
         }
     }
 
-    const fn fallback_setting(self) -> &'static str {
+    pub(crate) const fn fallback_setting(self) -> &'static str {
         self.username()
     }
 

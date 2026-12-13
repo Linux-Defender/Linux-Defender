@@ -24,6 +24,7 @@ pub mod quarantine;
 pub mod scan_parser;
 pub mod scanner;
 pub mod scheduler;
+pub(crate) mod secrets;
 pub mod settings;
 pub mod shutdown;
 pub mod threat;
