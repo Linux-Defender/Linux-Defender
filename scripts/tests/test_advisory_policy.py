@@ -37,6 +37,26 @@ OSV_TOML = """
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0543"
 reason = "mirror of deny.toml"
+
+[[PackageOverrides]]
+name = "chrono"
+ignore = true
+"""
+
+# chrono is locked but not enabled in the build graph, which is exactly the
+# case the package-override guard has to accept.
+CARGO_LOCK = """
+version = 4
+
+[[package]]
+name = "chrono"
+version = "0.4.46"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+
+[[package]]
+name = "serde_with"
+version = "3.25.0"
+dependencies = ["chrono"]
 """
 
 
@@ -57,6 +77,9 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         root = Path(tmp.name)
         (root / "deny.toml").write_text(DENY_TOML, encoding="utf-8")
         (root / "osv-scanner.toml").write_text(OSV_TOML, encoding="utf-8")
+        (root / "Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
+        (root / "fuzz").mkdir()
+        (root / "fuzz/Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
         return root
 
     def test_real_repository_passes(self) -> None:
@@ -110,6 +133,30 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("RUSTSEC-2026-0543 needs a written reason", result.stderr)
+
+    def test_override_for_unlocked_crate_fails_closed(self) -> None:
+        # This mirrors the real mistake: dropping an ignored package's code and
+        # then assuming the advisory can go, while Cargo.lock still holds it.
+        root = self.fixture()
+        (root / "osv-scanner.toml").write_text(
+            OSV_TOML.replace('name = "chrono"', 'name = "gone-crate"'), encoding="utf-8"
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("no lockfile contains", result.stderr)
+
+    def test_missing_lockfile_fails_closed(self) -> None:
+        root = self.fixture()
+        (root / "Cargo.lock").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Cargo.lock: missing", result.stderr)
+
+    def test_override_survives_feature_gated_dependency(self) -> None:
+        root = self.fixture()
+        result = run(root)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("verified against 2 lockfiles", result.stdout)
 
     def test_missing_license_policy_fails_closed(self) -> None:
         root = self.fixture()
