@@ -46,6 +46,10 @@ jobs:
         with:
           results_file: results.sarif
           results_format: sarif
+          # osv.dev reports every database entry as a finding, including the
+          # unmaintained notices osv-scanner.toml already reviewed. Drop only
+          # those exact four; a real advisory keeps failing the run.
+          osv_scanner_ignore_file: osv-scanner.toml
           # The default token is enough for the checks that run here. A
           # fine-grained SCORECARD_TOKEN would let the Branch-Protection check
           # read classic protection rules; without it Scorecard still reports
