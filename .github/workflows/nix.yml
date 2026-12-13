@@ -89,10 +89,15 @@ jobs:
 
       # Evaluating all three configurations catches a renamed option, a broken
       # assertion, or a missing services.clamav module without booting a VM.
+      # They are drvPaths, so this evaluates without building a system.
       - name: Evaluate the NixOS module configurations
         run: |
           system=$(nix eval --raw --impure --expr builtins.currentSystem)
-          nix build --no-link --print-out-paths ".#checks.$system.modules"
+          for config in disabled enabled managed-clamav-off; do
+            drv=$(nix eval --raw ".#checks.$system.modules.$config")
+            nix derivation show "$drv" >/dev/null
+            echo "$config: $drv"
+          done
 
       - name: Verify the flake's metadata
         run: nix flake show --all-systems >/dev/null
