@@ -118,6 +118,12 @@ def main() -> int:
             print(f"  {failure}", file=sys.stderr)
         return 1
     print(f"CII criteria OK: {len(REQUIRED_FILES)} required files, licenses, version and badge intact")
+    # Not a failure: the badge is passing either way. Printed on every run so the
+    # one correction owed to the site cannot be forgotten.
+    print(
+        "CII note: project 18118 records crypto_password_storage=Met; it should be N/A "
+        "(no inbound password authentication). See docs/revival/ledger/CII-BEST-PRACTICES.md."
+    )
     return 0
 
 

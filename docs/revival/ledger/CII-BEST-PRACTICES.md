@@ -12,6 +12,30 @@ workflow that backs it, so it can be re-checked when the project changes. Where
 a criterion is *not* met yet, it says so, because an application that overstates
 the project is worth less than no badge.
 
+## One correction still owed on the site
+
+`crypto_password_storage` is recorded as **Met** and should be **N/A**. The
+criterion applies only to software that authenticates inbound external users
+with passwords; this app has no user accounts, and its only stored secret is an
+outbound URLhaus API key kept in the OS keyring, which the criterion explicitly
+excludes (`{N/A allowed}`).
+
+This cannot be corrected from the repository: bestpractices.dev answers every
+write with a redirect to `/login`, and there is no anonymous update path. The
+correction is:
+
+> Project 18118 -> choose -> Use basic good cryptographic practices ->
+> `crypto_password_storage` -> **N/A**
+
+Justification to paste:
+
+> The software performs no inbound authentication of external users and stores
+> no user passwords. Its only stored secret is an optional URLhaus Auth-Key for
+> authenticating to an external service (outbound), which this criterion
+> explicitly excludes; that key is kept in the operating system keyring.
+
+Until then the badge is unaffected: both Met and N/A count toward passing.
+
 ## Status: passing (100%), project 18118
 
 Earned 2026-12-13. Every passing-tier criterion is Met or a justified N/A, and `scripts/check-cii-criteria.py` re-checks the parts that live in this tree on every gate run, so the claim cannot quietly stop being true. The justifications on the site are mostly left blank, which does not affect the badge: they are scored from statuses, not prose. The reasoning behind each answer is recorded below if anyone ever wants to fill them in.
