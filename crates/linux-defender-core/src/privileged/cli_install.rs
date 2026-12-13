@@ -22,6 +22,15 @@ static TEMPORARY_COUNTER: AtomicU64 = AtomicU64::new(0);
 pub(super) fn install_cli_helper(ctx: &Context, prefix: &Path) -> AppResult<String> {
     let prefix_components = normalized_prefix_components(prefix)?;
     if prefix_components.is_empty() {
+        if matches!(crate::host::distro(), Some(crate::host::Distro::NixOS)) {
+            // Writing into the store-owned system paths from an installer
+            // would not survive the next system build, and the module already
+            // ships both files.
+            return Err(crate::i18n::translate(
+                ctx,
+                "On NixOS the privileged helper and its Polkit policy come from the configuration module, so there is nothing to install from here.",
+            ));
+        }
         if flatpak() {
             return Err(crate::i18n::translate(
                 ctx,

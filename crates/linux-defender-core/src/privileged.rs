@@ -523,16 +523,30 @@ pub fn validate_destination(destination: &Path) -> AppResult<PathBuf> {
             destination.display()
         ));
     }
-    if !ALLOWED_DEST_DIRS
+    if let Some(allowed) = ALLOWED_DEST_DIRS
         .iter()
-        .any(|allowed| candidate.parent() == Some(Path::new(allowed)))
+        .find(|allowed| candidate.parent() == Some(Path::new(allowed)))
     {
-        return Err(format!(
-            "destination is not an allowed ClamAV config path: {}",
-            destination.display()
-        ));
+        // On NixOS the directories above /etc/clamav are links into the store,
+        // so the immediate parent owns nothing there. What must still hold is
+        // that the allowlisted directory and everything above it are root-owned
+        // and not group- or world-writable, which keeps a user from repointing
+        // either link at a directory they own.
+        if let Some(untrusted) = Path::new(allowed)
+            .ancestors()
+            .find(|directory| !root_owned_directory(directory))
+        {
+            return Err(format!(
+                "destination directory is not root-owned and immutable: {}",
+                untrusted.display()
+            ));
+        }
+        return Ok(candidate);
     }
-    Ok(candidate)
+    Err(format!(
+        "destination is not an allowed ClamAV config path: {}",
+        destination.display()
+    ))
 }
 
 fn safe_metadata(path: &Path) -> AppResult<std::fs::Metadata> {
@@ -788,6 +802,33 @@ mod helper_trust_tests {
             Err(RootOwnedRegularError::Missing)
         );
         assert!(!root_owned_regular(&helper, true));
+    }
+
+    /// On NixOS the allowlisted directory is a link into the store, so the
+    /// trust decision has to come from the directory and the paths above it.
+    #[test]
+    fn allowlisted_directory_trust_is_decided_by_parents() {
+        for allowed in ALLOWED_DEST_DIRS {
+            // Every ancestor of a shipped allowlist entry is a real system
+            // directory: /, /etc, and the entry itself when it exists.
+            for ancestor in Path::new(allowed).ancestors() {
+                if ancestor.exists() {
+                    assert!(
+                        root_owned_directory(ancestor),
+                        "{} must be a root-owned directory",
+                        ancestor.display()
+                    );
+                }
+            }
+        }
+        let root = TempDir::new().expect("create destination trust root");
+        let writable = root.path().join("clamav");
+        std::fs::create_dir(&writable).expect("create writable directory");
+        std::fs::set_permissions(&writable, std::fs::Permissions::from_mode(0o777))
+            .expect("make the directory writable");
+        // A user-owned directory still fails the walk, which is what keeps a
+        // repointed link from being accepted.
+        assert!(!root_owned_directory(&writable));
     }
 
     #[test]
@@ -1887,8 +1928,9 @@ fn helper_backend() -> Option<HelperBackend> {
         Some(crate::host::Distro::Fedora) => Some(HelperBackend::FedoraDnf),
         Some(crate::host::Distro::FedoraAtomic) => Some(HelperBackend::FedoraAtomic),
         Some(crate::host::Distro::Arch) => None,
-        // No privileged helper package is shipped for openSUSE.
-        Some(crate::host::Distro::Suse) => None,
+        // No privileged helper package is shipped for openSUSE, and on NixOS
+        // the module installs the helper and its policy from the store.
+        Some(crate::host::Distro::Suse | crate::host::Distro::NixOS) => None,
         None => debian_host().then_some(HelperBackend::Debian),
     }
 }

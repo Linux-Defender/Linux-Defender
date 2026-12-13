@@ -1,5 +1,5 @@
 import { cloneElement, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
-
+import { errorMessage } from "../errorMessage";
 import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
 import { _, activeCatalog, ngettext } from "../i18n";
 import { Icon } from "../Icon";
@@ -7,7 +7,6 @@ import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
 import { applyTheme, BUILTIN_THEMES, type ThemesResponse } from "../theme";
-import { errorMessage } from "../errorMessage";
 function backendLabel(backend: string): string {
   if (backend === "keyring") return _("keyring");
   if (backend === "plaintext_fallback") return _("plaintext fallback");

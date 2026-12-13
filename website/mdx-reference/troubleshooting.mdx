@@ -93,6 +93,8 @@ Protected host settings require a trusted helper and graphical Polkit authorizat
 
 If authorization is cancelled or a helper check fails, the protected write remains blocked. Review the exact failure and retry only after a verified helper is available. If an apply fails after some host files were written, use **See Configuration** to inspect each target before manually changing it; the view is read-only. Settings saved before the failure stay saved; the failure only affects the remaining protected writes.
 
+On NixOS there is nothing to install from the app: the helper and its Polkit policy come from the Configuration module, `install-privileged-helper` reports that instead of writing into the store, and the ClamAV configuration pages show the files the store provides read-only, pointing at the matching option (`services.clamav`, `services.clamav.daemon`). Change the value in `configuration.nix` and rebuild; an edit made from the app would be undone by the next build.
+
 When running a source build, the helper binary is built next to the desktop executable. In that case Linux Defender detects it and offers **Install Helper** in the blocked-settings dialog even on distributions without a packaged helper (for example Arch/CachyOS). That action uses pkexec to install the same trusted binary that was built with the application; it does not download or substitute an engine or a helper from another release. On a packaged install, install only the version- and architecture-matched helper package.
 
 ## File-manager action or tray icon is absent

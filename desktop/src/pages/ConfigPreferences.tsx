@@ -670,6 +670,10 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   }, [backend, refreshScanner]);
 
   const saveAndApply = useCallback(async () => {
+    if (managedConfig) {
+      notify(_("This host builds its ClamAV configuration from configuration.nix; change the value there and rebuild."), "warning");
+      return;
+    }
     if (configLoadCount > 0) {
       // A click that silently does nothing reads as a broken button. Say why.
       notify(_("Still loading configuration files. Try Save & Apply again in a moment."), "info");
@@ -957,6 +961,16 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     window.addEventListener("linux-defender-save-config", onSave);
     return () => window.removeEventListener("linux-defender-save-config", onSave);
   }, [saveAndApply]);
+  // NixOS generates the ClamAV configuration in the store, where an edit from
+  // here would be undone by the next build; the page explains that instead of
+  // offering a write nobody can keep.
+  const [managedConfig, setManagedConfig] = useState(false);
+  useEffect(() => {
+    void request<{ distro?: string }>("components.install_commands")
+      .then((reply) => setManagedConfig(reply.distro === "nixos"))
+      .catch(() => undefined);
+  }, []);
+
   useImperativeHandle(ref, () => ({
     // ClamUI-compatible flushing: "direct" writes edits needing no
     // authorization; "full" batches every pending proposal into one save.
@@ -971,6 +985,14 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   }), [saveAndApply]);
 
   return <div className="settings-preferences">
+    {managedConfig && (
+      <section className="notice warning" aria-live="polite">
+        <strong>{_("This host builds the ClamAV configuration from configuration.nix")}</strong>
+        <p>{_("The files below come from the Nix store, so the next build would undo an edit made here. Change the matching option and rebuild instead.")}</p>
+        <p className="muted">{_("Mail scanning: services.clamav.clamscan. Scanner and daemon: services.clamav.daemon. Signature updates: services.clamav.updater.")}</p>
+        {section === "save" && <p className="muted">{_("Changes staged in this session are not written to the configuration files.")}</p>}
+      </section>
+    )}
     {section === "database" && <>
       <h2 className="section-heading">{_("Database Updates")}</h2>
       <ConfigLocation label={_(

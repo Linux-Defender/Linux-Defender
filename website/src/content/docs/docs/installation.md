@@ -65,6 +65,24 @@ sudo freshclam
 sudo systemctl enable --now clamd
 ```
 
+On NixOS, ClamAV and its services come from `configuration.nix`, and Linux Defender is installed the same way:
+
+```nix
+{
+  # Engine, scanner and the signature updater.
+  programs.clamav.enable = true;
+  # Optional daemon scanning.
+  services.clamav.daemon.enable = true;
+  services.clamav.updater.enable = true;
+}
+```
+
+```bash
+sudo nixos-rebuild switch
+```
+
+There is nothing to install from the app on NixOS: the privileged helper and its Polkit policy come from the same configuration, `install-privileged-helper` and the repair dialog both say so, and the ClamAV configuration pages show the files `/nix/store` provides read-only instead of editing them, since the next build would undo an edit. System tools are resolved from the current generation in `/run/current-system/sw/bin`, so the scanner and daemon are found even though they are not in `/usr/bin`.
+
 If you already enabled `clamav-freshclam-once.timer`, leave updates to that timer. You can check the ClamAV database version and update-service status from the Linux Defender Database page; to inspect that one-shot timer specifically, run `systemctl status clamav-freshclam-once.timer`.
 
 ### Verify host ClamAV

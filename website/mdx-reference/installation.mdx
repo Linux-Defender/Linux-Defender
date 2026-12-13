@@ -26,6 +26,7 @@ You do not have to choose from a matrix. All six formats share one version, app 
 ## Host ClamAV
 
 Linux Defender calls the host-installed ClamAV tools. Install `clamscan` and `freshclam` using your distribution's package manager. Daemon scans also require `clamd` and `clamdscan`. FreshClam owns the shared signature database through the service or timer configured by your distribution; Linux Defender does not bundle a second database or automatically install arbitrary third-party feeds.
+
 The distribution owns signature updates, and Linux Defender keeps that default. Debian, Ubuntu, Fedora, and openSUSE ship FreshClam with a service or timer; enabling it, as shown below, is all the setup the app needs. The app can also start an update on request from the Database page, but it never runs one on its own, never replaces the engine, and never schedules a competing updater.
 
 On Debian or Ubuntu:
@@ -70,6 +71,24 @@ sudo freshclam
 # Optional daemon scanning:
 sudo systemctl enable --now clamd
 ```
+
+On NixOS, ClamAV and its services come from `configuration.nix`, and Linux Defender is installed the same way:
+
+```nix
+{
+  # Engine, scanner and the signature updater.
+  programs.clamav.enable = true;
+  # Optional daemon scanning.
+  services.clamav.daemon.enable = true;
+  services.clamav.updater.enable = true;
+}
+```
+
+```bash
+sudo nixos-rebuild switch
+```
+
+There is nothing to install from the app on NixOS: the privileged helper and its Polkit policy come from the same configuration, `install-privileged-helper` and the repair dialog both say so, and the ClamAV configuration pages show the files `/nix/store` provides read-only instead of editing them, since the next build would undo an edit. System tools are resolved from the current generation in `/run/current-system/sw/bin`, so the scanner and daemon are found even though they are not in `/usr/bin`.
 
 If you already enabled `clamav-freshclam-once.timer`, leave updates to that timer. You can check the ClamAV database version and update-service status from the Linux Defender Database page; to inspect that one-shot timer specifically, run `systemctl status clamav-freshclam-once.timer`.
 
@@ -286,8 +305,10 @@ checksum-verified and installed with Flatpak; they are not GPG-signed release
 assets. Use the release page's `SHA256SUMS` and signatures for the published set.
 
 ## Remove Linux Defender
+
 Removal follows the way it was installed, and it never deletes your settings,
 profiles, logs, quarantine, or scan history:
+
 ```bash
 sudo apt remove linux-defender            # native DEB (remove the matching helper package too)
 sudo dnf remove linux-defender-privileged-helper  # Fedora/RHEL helper RPM
@@ -295,12 +316,15 @@ flatpak uninstall io.github.linuxdefender.linuxdefender  # Flatpak
 sudo snap remove linux-defender           # Snap
 cargo uninstall linux-defender            # only if you installed the CLI with cargo
 ```
+
 A local native install (`cargo build --release` + copied binaries) is removed by
 the checked-in `uninstall.sh`, which takes the same prefix it was installed to:
+
 ```bash
 ./uninstall.sh            # ~/.local
 sudo ./uninstall.sh --system  # /usr/local
 ```
+
 It prints every file it removes, keeps all user data, and deliberately leaves the
 system privileged helper to the package manager that installed it. Purge the
 configuration only when you mean it — `sudo apt purge linux-defender`,

@@ -949,6 +949,7 @@ pub(crate) enum Distro {
     FedoraAtomic,
     Arch,
     Suse,
+    NixOS,
 }
 
 pub(crate) fn distro() -> Option<Distro> {
@@ -991,6 +992,9 @@ pub(crate) fn parse_distro(source: &str) -> Option<Distro> {
         Some("fedora") => Some(Distro::Fedora),
         Some("arch" | "manjaro") => Some(Distro::Arch),
         Some("opensuse-tumbleweed" | "opensuse-leap") => Some(Distro::Suse),
+        // The NixOS module owns the configuration and the privileged helper, so
+        // this is an exact ID and never an `ID_LIKE` derivative.
+        Some("nixos") => Some(Distro::NixOS),
         _ => None,
     }
 }
@@ -1071,6 +1075,11 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::Suse, "chkrootkit") => "sudo zypper install chkrootkit",
         (Distro::Suse, "rkhunter") => "sudo zypper install rkhunter",
         (Distro::Suse, "net-tools") => "sudo zypper install net-tools",
+        // ClamAV and the security tools come from configuration.nix, which
+        // installs them and keeps their services running; there is nothing on
+        // the command line to suggest, and a `nix-env -i` would not be tracked
+        // by the system generation.
+        (Distro::NixOS, _) => return None,
         _ => return None,
     };
     Some(command.to_owned())
@@ -1275,6 +1284,7 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 Some(Distro::FedoraAtomic) => "fedora_atomic",
                 Some(Distro::Arch) => "arch",
                 Some(Distro::Suse) => "suse",
+                Some(Distro::NixOS) => "nixos",
                 None => "unknown",
             };
             Ok(json!({"distro":distro,"commands":commands}))
@@ -1332,6 +1342,20 @@ mod tests {
             install_command_for(Distro::Suse, "chkrootkit").as_deref(),
             Some("sudo zypper install chkrootkit")
         );
+    }
+
+    #[test]
+    fn nixos_resolves_by_exact_id_and_offers_no_command_line_install() {
+        let nixos = "NAME=NixOS\nID=nixos\nVERSION_ID=\"26.05\"\n";
+        // A derivative keeps its own package set, so only the exact ID counts.
+        let derivative = "ID=my-nixos-fork\nID_LIKE=nixos\n";
+        assert_eq!(parse_distro(nixos), Some(Distro::NixOS));
+        assert_eq!(parse_distro(derivative), None);
+        // The module installs ClamAV and keeps its services running; a package
+        // installed beside the generation would be invisible to it.
+        for target in ["clamav", "freshclam", "clamd", "lynis", "rkhunter"] {
+            assert_eq!(install_command_for(Distro::NixOS, target), None);
+        }
     }
 
     #[test]
