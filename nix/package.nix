@@ -17,8 +17,6 @@
   nodejs,
   pkg-config,
   wrapGAppsHook3,
-  cargo,
-  rustc,
   gettext,
   dbus,
   glib,
@@ -28,7 +26,6 @@
   webkitgtk_4_1,
   librsvg,
   sqlite,
-  patchelf,
 }:
 
 let
@@ -64,13 +61,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # The hook expects yarn.lock in the source root; it runs in desktop/ below.
   dontYarnInstallDeps = true;
 
+  # buildRustPackage supplies cargo, rustc and patchelf itself. Listing them
+  # again puts their binaries on the hook path, and wrapGAppsHook3 then tries to
+  # "fix up" vendored crate sources (it failed inside vendor/glib-0.18.5).
   nativeBuildInputs = [
-    cargo
     gettext
     nodejs
-    patchelf
     pkg-config
-    rustc
     wrapGAppsHook3
     yarnConfigHook
   ];
@@ -137,6 +134,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # Only the GUI gets the GTK environment. The helper runs as root through
   # pkexec and must stay the ELF binary the policy names.
   dontWrapGApps = true;
+
+  # Cargo's registry is vendored dependency source, not our files; keep every
+  # fixup hook away from it.
+  dontPatchVendor = true;
   postFixup = ''
     wrapGApp $out/bin/linux-defender
   '';
