@@ -144,6 +144,9 @@ jobs:
     needs: generate
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # This job is one of the few that needs write scopes: it commits the
+    # refreshed pins to the PR branch and dispatches the workflows that must
+    # re-run there. pull-requests stays read, since it only comments.
     permissions:
       contents: write
       actions: write
