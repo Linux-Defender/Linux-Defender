@@ -1,5 +1,4 @@
 use crate::{settings, AppResult};
-use chrono::Utc;
 use serde::Serialize;
 use serde_json::Value;
 use std::{
@@ -803,12 +802,127 @@ pub fn sanitize_text(input: &str) -> String {
 }
 
 pub fn now_iso() -> String {
-    Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true)
+    // Same shape chrono produced: fixed millisecond precision with a Z suffix.
+    jiff::Timestamp::now()
+        .round(jiff::Unit::Millisecond)
+        .expect("rounding a current timestamp to milliseconds cannot fail")
+        .to_string()
+}
+
+/// Parse an RFC 3339 timestamp while keeping the offset it was written with.
+///
+/// Diagnostic timestamps describe the instant their source reported, so they
+/// are never converted to the local zone; the offset is carried through to the
+/// formatted output.
+pub fn parse_rfc3339_with_offset(value: &str) -> Option<jiff::ZonedDateTime> {
+    let timestamp: jiff::Timestamp = value.parse().ok()?;
+    let offset = rfc3339_offset_seconds(value)?;
+    let offset = jiff::tz::Offset::from_seconds(offset).ok()?;
+    Some(timestamp.to_zoned_datetime(jiff::tz::TimeZone::fixed(offset)))
+}
+
+/// The offset a bare `+HHMM`/`+HH:MM`/`Z` suffix was written with.
+pub fn parse_offset_suffix(value: &str) -> Option<jiff::tz::Offset> {
+    let value = value.trim();
+    let seconds = if value.eq_ignore_ascii_case("Z") {
+        0
+    } else {
+        let sign = match value.as_bytes().first()? {
+            b'+' => 1,
+            b'-' => -1,
+            _ => return None,
+        };
+        let digits: String = value[1..].chars().filter(|c| *c != ':').collect();
+        if digits.len() != 4 || !digits.chars().all(|c| c.is_ascii_digit()) {
+            return None;
+        }
+        let hours: i32 = digits[..2].parse().ok()?;
+        let minutes: i32 = digits[2..].parse().ok()?;
+        if hours > 23 || minutes > 59 {
+            return None;
+        }
+        sign * (hours * 3600 + minutes * 60)
+    };
+    jiff::tz::Offset::from_seconds(seconds).ok()
+}
+
+/// The offset an RFC 3339 string was written with, in seconds east of UTC.
+///
+/// `Z` and `+00:00` both mean UTC. A string without an offset is rejected
+/// rather than assumed, so a malformed timestamp is never silently rezoned.
+fn rfc3339_offset_seconds(value: &str) -> Option<i32> {
+    let rest = value.get(10..)?;
+    let rest = rest.strip_prefix(['T', 't', ' '])?;
+    // Skip the time, which is HH:MM:SS[.fraction].
+    let after_time = rest.find(['Z', 'z', '+', '-'])?;
+    let offset = &rest[after_time..];
+    if offset.starts_with(['Z', 'z']) {
+        return Some(0);
+    }
+    let sign = if offset.starts_with('-') { -1 } else { 1 };
+    let (hours, minutes) = offset.get(1..)?.split_once(':')?;
+    let hours: i32 = hours.parse().ok()?;
+    let minutes: i32 = minutes.parse().ok()?;
+    if !(0..=23).contains(&hours) || !(0..=59).contains(&minutes) {
+        return None;
+    }
+    Some(sign * (hours * 3600 + minutes * 60))
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rfc3339_offsets_survive_parsing() {
+        // The offset a source reported must reach the formatted output
+        // unchanged; converting to UTC would misreport the instant's zone.
+        for (input, expected) in [
+            ("2026-10-20T13:04:00+02:00", "2026-10-20 13:04 +02:00"),
+            ("2026-10-20T13:04:00Z", "2026-10-20 13:04 +00:00"),
+            ("2026-10-20T13:04:00.123-05:30", "2026-10-20 13:04 -05:30"),
+        ] {
+            let parsed = parse_rfc3339_with_offset(input).expect(input);
+            assert_eq!(
+                parsed.strftime("%Y-%m-%d %H:%M %:z").to_string(),
+                expected,
+                "{input}"
+            );
+        }
+        assert!(parse_rfc3339_with_offset("not a timestamp").is_none());
+        assert!(
+            parse_rfc3339_with_offset("2026-10-20T13:04:00").is_none(),
+            "a missing offset is rejected"
+        );
+    }
+
+    #[test]
+    fn offset_suffixes_parse_only_when_complete() {
+        for (input, seconds) in [
+            ("+0200", 7200),
+            ("+02:00", 7200),
+            ("-0530", -19800),
+            ("Z", 0),
+            ("z", 0),
+        ] {
+            let offset = parse_offset_suffix(input).expect(input);
+            let rendered = jiff::civil::DateTime::default()
+                .to_zoned_datetime(jiff::tz::TimeZone::fixed(offset))
+                .expect("offset applies to the civil epoch")
+                .strftime("%:z")
+                .to_string();
+            assert_eq!(rendered, expected_offset_text(seconds), "{input}");
+        }
+        for input in ["", "+2", "+020", "+a0b0", "+2400", "+0060", "0200"] {
+            assert!(parse_offset_suffix(input).is_none(), "{input} accepted");
+        }
+    }
+
+    fn expected_offset_text(seconds: i32) -> String {
+        let sign = if seconds < 0 { '-' } else { '+' };
+        let seconds = seconds.abs();
+        format!("{sign}{:02}:{:02}", seconds / 3600, (seconds % 3600) / 60)
+    }
     use std::sync::atomic::Ordering;
 
     #[test]

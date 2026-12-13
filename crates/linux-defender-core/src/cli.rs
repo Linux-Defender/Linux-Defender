@@ -2063,13 +2063,15 @@ fn format_timestamp(timestamp: Option<&str>) -> String {
     let Some(timestamp) = timestamp else {
         return "N/A".to_owned();
     };
-    chrono::DateTime::parse_from_rfc3339(timestamp)
-        .map(|parsed| parsed.format("%Y-%m-%d %H:%M").to_string())
-        .or_else(|_| {
-            chrono::NaiveDateTime::parse_from_str(timestamp, "%Y-%m-%dT%H:%M:%S%.f")
-                .map(|parsed| parsed.format("%Y-%m-%d %H:%M").to_string())
+    crate::common::parse_rfc3339_with_offset(timestamp)
+        .map(|parsed| parsed.strftime("%Y-%m-%d %H:%M").to_string())
+        .or_else(|| {
+            jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", timestamp)
+                .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S", timestamp))
+                .ok()
+                .map(|parsed| parsed.strftime("%Y-%m-%d %H:%M").to_string())
         })
-        .unwrap_or_else(|_| crate::common::sanitize_line(timestamp).to_owned())
+        .unwrap_or_else(|| crate::common::sanitize_line(timestamp).to_owned())
 }
 
 fn print_table(headers: &[String], rows: &[Vec<String>]) {

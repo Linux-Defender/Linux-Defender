@@ -51,7 +51,7 @@ fn store_verified_ufw(ctx: &Context, state: UfwState, other_manager_active: bool
     let record = VerifiedUfw {
         state,
         other_manager_active,
-        checked_at: chrono::Utc::now().to_rfc3339(),
+        checked_at: crate::common::now_iso(),
     };
     let result = serde_json::to_vec(&record)
         .map_err(|error| error.to_string())
@@ -79,7 +79,7 @@ fn load_verified_ufw(ctx: &Context, service_active: bool) -> Option<VerifiedUfw>
         UfwState::Inactive => !service_active,
         _ => false,
     };
-    let checked_at = chrono::DateTime::parse_from_rfc3339(&verified.checked_at).ok()?;
+    let checked_at = crate::common::parse_rfc3339_with_offset(&verified.checked_at)?;
     verified.checked_at = crate::i18n::format_local_date_time(ctx, checked_at);
     consistent.then_some(verified)
 }

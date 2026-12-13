@@ -1,6 +1,5 @@
 use crate::common::{atomic_write, is_flatpak, Context};
 use crate::{host, AppResult};
-use chrono::Local;
 use serde_json::{json, Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::ffi::CString;
@@ -992,7 +991,9 @@ fn backup_config(path: &Path) {
     {
         return;
     }
-    let suffix = Local::now().format("%Y%m%d_%H%M%S");
+    let suffix = jiff::ZonedDateTime::now()
+        .strftime("%Y%m%d_%H%M%S")
+        .to_string();
     let backup = path.with_extension(format!("bak.{suffix}"));
     let _ = fs::copy(path, backup);
 }

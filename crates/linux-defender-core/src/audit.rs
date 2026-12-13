@@ -1,4 +1,3 @@
-use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -724,15 +723,26 @@ fn parse_cvd_header(bytes: &[u8]) -> Option<(SystemTime, String)> {
 }
 
 fn format_database_build_date(ctx: &Context, timestamp: SystemTime, header_date: &str) -> String {
-    DateTime::parse_from_str(header_date, "%d %b %Y %H-%M %z")
+    // Timestamp::strptime honours %z, unlike civil::DateTime::strptime, which
+    // drops the offset. The offset is then reused verbatim, so the header date
+    // is displayed exactly as ClamAV wrote it.
+    jiff::Timestamp::strptime("%d %b %Y %H-%M %z", header_date)
         .ok()
+        .map(|parsed| {
+            let offset = crate::common::parse_offset_suffix(
+                header_date.rsplit(' ').next().unwrap_or_default(),
+            )
+            .map(jiff::tz::TimeZone::fixed)
+            .unwrap_or(jiff::tz::TimeZone::UTC);
+            parsed.to_zoned_datetime(offset)
+        })
         .or_else(|| {
             timestamp
                 .duration_since(UNIX_EPOCH)
                 .ok()
                 .and_then(|duration| i64::try_from(duration.as_secs()).ok())
-                .and_then(|seconds| DateTime::<Utc>::from_timestamp(seconds, 0))
-                .map(|date| date.fixed_offset())
+                .and_then(|seconds| jiff::Timestamp::from_second(seconds).ok())
+                .map(|date| date.to_zoned_datetime(jiff::tz::TimeZone::UTC))
         })
         .map(|date| crate::i18n::format_local_date_time(ctx, date))
         .unwrap_or_else(|| header_date.to_owned())
@@ -842,12 +852,13 @@ fn database_age(ctx: &Context) -> Option<(i64, String)> {
     }
     let output = run_command("clamdscan", &["--version"], COMMAND_TIMEOUT);
     let date = output.stdout.split('/').nth(2)?.trim();
-    let parsed = chrono::NaiveDateTime::parse_from_str(date, "%a %b %e %H:%M:%S %Y").ok()?;
-    let timestamp = DateTime::<Utc>::from_naive_utc_and_offset(parsed, Utc);
-    let seconds = Utc::now().signed_duration_since(timestamp).num_seconds();
+    let parsed: jiff::civil::DateTime =
+        jiff::civil::DateTime::strptime("%a %b %e %H:%M:%S %Y", date).ok()?;
+    let timestamp = parsed.to_zoned_datetime(jiff::tz::TimeZone::UTC).ok()?;
+    let seconds = jiff::Timestamp::now().as_second() - timestamp.timestamp().as_second();
     Some((
         seconds / 86_400,
-        crate::i18n::format_local_date_time(ctx, timestamp.fixed_offset()),
+        crate::i18n::format_local_date_time(ctx, timestamp),
     ))
 }
 fn check_firewall(ctx: &Context) -> AuditSection {

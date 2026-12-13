@@ -3,7 +3,6 @@
 
 [advisories]
 ignore = [
-    { id = "RUSTSEC-2026-0543", reason = "Informational unmaintained notice for chrono; no known vulnerability or patched release. Used by linux-defender-core for timestamps. Migration to jiff/time is tracked separately." },
     { id = "RUSTSEC-2024-0370", reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary." },
     { id = "RUSTSEC-2026-0370", reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability. Pulled in by zbus 5.19 through ksni and two Tauri plugins; remove once those crates move to zbus 6." },
     { id = "RUSTSEC-2026-0371", reason = "Informational unmaintained notice for zbus_names (merged into zbus 6). No vulnerability. Same dependency path as RUSTSEC-2026-0370." },

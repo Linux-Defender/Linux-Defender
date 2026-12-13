@@ -3,7 +3,6 @@
 //! Catalogs are generated from the repository's existing PO files by `build.rs`.
 //! This keeps the Rust application independent of Python and gettext at runtime.
 
-use chrono::{DateTime, FixedOffset};
 use std::collections::BTreeMap;
 
 use serde_json::{json, Value};
@@ -60,9 +59,9 @@ pub fn translate_plural(ctx: &Context, singular: &str, plural: &str, count: u64)
 /// Core messages retain the original offset instead of converting it to local
 /// time, so diagnostic timestamps describe the instant reported by their
 /// source while avoiding raw English date strings in localized UI and CLI text.
-pub(crate) fn format_local_date_time(ctx: &Context, timestamp: DateTime<FixedOffset>) -> String {
+pub(crate) fn format_local_date_time(ctx: &Context, timestamp: jiff::ZonedDateTime) -> String {
     timestamp
-        .format(date_time_format(active_catalog(ctx).code))
+        .strftime(date_time_format(active_catalog(ctx).code))
         .to_string()
 }
 
@@ -341,7 +340,6 @@ mod tests {
         translate_plural_from_catalog, CatalogDefinition, CatalogEntry, CATALOGS,
     };
     use crate::{common::Paths, Context};
-    use chrono::DateTime;
     use serde_json::json;
     use tempfile::TempDir;
 
@@ -398,7 +396,7 @@ mod tests {
 
     #[test]
     fn shipped_locales_use_numeric_date_formats_without_english_month_names() {
-        let timestamp = DateTime::parse_from_rfc3339("2026-10-20T13:04:00+02:00")
+        let timestamp = crate::common::parse_rfc3339_with_offset("2026-10-20T13:04:00+02:00")
             .expect("fixed test timestamp");
         for (locale, expected) in [
             ("de", "20.10.2026, 13:04 +02:00"),
@@ -413,7 +411,7 @@ mod tests {
             ("zh_CN", "2026/10/20 13:04 +02:00"),
         ] {
             assert_eq!(
-                timestamp.format(date_time_format(locale)).to_string(),
+                timestamp.strftime(date_time_format(locale)).to_string(),
                 expected
             );
         }

@@ -1,6 +1,5 @@
 use crate::common::{host_command, is_flatpak, Context};
 use crate::{host, i18n, logs, quarantine, scanner, AppResult};
-use chrono::Local;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use std::env;
@@ -1534,7 +1533,10 @@ impl ScheduledOptions {
     }
 }
 fn scheduled_log(message: &str, _verbose_only: bool) {
-    eprintln!("[{}] {message}", Local::now().format("%Y-%m-%d %H:%M:%S"));
+    eprintln!(
+        "[{}] {message}",
+        jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S")
+    );
 }
 
 fn notify(title: &str, body: &str, urgency: &str) -> AppResult<()> {

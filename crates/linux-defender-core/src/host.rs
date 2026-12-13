@@ -874,8 +874,9 @@ pub fn database_status(config_path: Option<&str>) -> Value {
                 .map(|duration| duration.as_secs() as i64)
                 .unwrap_or(timestamp);
             let age_days = ((now - timestamp).max(0) as f64 / 86_400.0).floor() as u64;
-            let updated_at = chrono::DateTime::<chrono::Utc>::from_timestamp(timestamp, 0)
-                .map(|time| time.to_rfc3339());
+            let updated_at = jiff::Timestamp::from_second(timestamp)
+                .ok()
+                .map(|time| time.to_string());
             status["path"] = json!(path);
             status["age_days"] = json!(age_days);
             status["updated_at"] = json!(updated_at);

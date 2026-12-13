@@ -532,7 +532,7 @@ fn statistics_preserves_historical_localized_counts() {
     let (_temp, context) = context();
     let logs_dir = context.paths.data_dir.join("logs");
     fs::create_dir_all(&logs_dir).expect("logs directory");
-    let timestamp = chrono::Local::now().to_rfc3339();
+    let timestamp = jiff::ZonedDateTime::now().timestamp().to_string();
     for (index, details) in [
         "Scanned: 1 file, 0 directories",
         "Gescannt: 2 Dateien, 0 Verzeichnisse",
@@ -621,16 +621,19 @@ fn statistics_preserves_historical_localized_counts() {
 #[test]
 fn statistics_respects_timeframe_boundaries_and_reports_real_trends() {
     let (_temp, context) = context();
-    let now = chrono::Local::now();
-    let manual_time = now - chrono::Duration::hours(11);
-    let scheduled_time = now - chrono::Duration::hours(5);
-    let old_time = now - chrono::Duration::days(8);
-    let future_time = now + chrono::Duration::days(2);
+    let now = jiff::ZonedDateTime::now();
+    let shift_at = |hours: i64| -> jiff::ZonedDateTime {
+        now.checked_add(jiff::SignedDuration::from_hours(hours))
+            .expect("shift within range")
+    };
+    let shift = |hours: i64| -> String { shift_at(hours).timestamp().to_string() };
+    let manual_time = shift_at(-11);
+    let scheduled_time = shift_at(-5);
     for (timestamp, status, scheduled, threats) in [
-        (manual_time.to_rfc3339(), "clean", false, 0),
-        (scheduled_time.to_rfc3339(), "infected", true, 2),
-        (old_time.to_rfc3339(), "error", false, 0),
-        (future_time.to_rfc3339(), "clean", false, 0),
+        (shift(-11), "clean", false, 0),
+        (shift(-5), "infected", true, 2),
+        (shift(-24 * 8), "error", false, 0),
+        (shift(24 * 2), "clean", false, 0),
     ] {
         logs::save(&context, json!({
             "type":"scan", "timestamp":timestamp, "status":status, "scheduled":scheduled,
@@ -647,12 +650,13 @@ fn statistics_respects_timeframe_boundaries_and_reports_real_trends() {
     assert_eq!(stats["scheduled_scans"], 1);
     assert_eq!(stats["manual_scans"], 1);
     let trends = stats["trends"].as_array().expect("trends");
-    let today = now.date_naive();
+    let today = now.date();
+    let yesterday = today
+        .checked_sub(jiff::Span::new().days(1))
+        .expect("yesterday exists");
     let dates = [
-        (today - chrono::Duration::days(1))
-            .format("%Y-%m-%d")
-            .to_string(),
-        today.format("%Y-%m-%d").to_string(),
+        yesterday.strftime("%Y-%m-%d").to_string(),
+        today.strftime("%Y-%m-%d").to_string(),
     ];
     assert_eq!(
         trends
@@ -667,11 +671,11 @@ fn statistics_respects_timeframe_boundaries_and_reports_real_trends() {
             .find(|trend| trend["date"].as_str() == Some(date.as_str()))
             .expect("calendar trend bucket");
         let bucket_date =
-            chrono::NaiveDate::parse_from_str(bucket["date"].as_str().expect("date"), "%Y-%m-%d")
+            jiff::civil::Date::strptime("%Y-%m-%d", bucket["date"].as_str().expect("date"))
                 .expect("calendar date");
-        let expected_scans = (manual_time.date_naive() == bucket_date) as u64
-            + (scheduled_time.date_naive() == bucket_date) as u64;
-        let expected_threats = if scheduled_time.date_naive() == bucket_date {
+        let expected_scans = (manual_time.date() == bucket_date) as u64
+            + (scheduled_time.date() == bucket_date) as u64;
+        let expected_threats = if scheduled_time.date() == bucket_date {
             2
         } else {
             0

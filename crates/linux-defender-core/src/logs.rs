@@ -1,6 +1,7 @@
 use crate::{AppResult, Context};
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
-use chrono::{DateTime, Duration, Local, NaiveDate, NaiveDateTime, TimeZone, Utc};
+use jiff::civil::Date;
+use jiff::ZonedDateTime;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
@@ -259,7 +260,7 @@ pub fn write_debug(ctx: &Context, level: &str, target: &str, message: &str) -> A
     migrate_debug(&dir)?;
     let line = format!(
         "{} - {} - {} - {}\n",
-        Local::now().format("%Y-%m-%d %H:%M:%S"),
+        jiff::ZonedDateTime::now().strftime("%Y-%m-%d %H:%M:%S"),
         level,
         private_line(target),
         private_text(message).replace(['\n', '\r'], " ")
@@ -397,10 +398,10 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
         .filter(|entry| entry["type"] == "scan")
         .take(MAX_HISTORY)
         .collect::<Vec<_>>();
-    let now = Local::now();
-    let today = now.date_naive();
-    let mut trends = BTreeMap::<NaiveDate, (u64, u64)>::new();
-    let mut earliest_trend_date: Option<NaiveDate> = None;
+    let now = jiff::ZonedDateTime::now();
+    let today = now.date();
+    let mut trends = BTreeMap::<Date, (u64, u64)>::new();
+    let mut earliest_trend_date: Option<Date> = None;
     let mut total = 0_u64;
     let mut files_scanned = 0_u64;
     let mut threats_detected = 0_u64;
@@ -416,12 +417,12 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
             continue;
         };
         if first_scan_time.is_none() {
-            first_scan_time = Some(time);
+            first_scan_time = Some(time.clone());
         }
         let _ = position;
 
         let threat_count = threats(entry);
-        let date = time.date_naive();
+        let date = time.date();
         if date <= today {
             let bucket = trends.entry(date).or_default();
             bucket.0 += 1;
@@ -429,7 +430,10 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
             earliest_trend_date =
                 Some(earliest_trend_date.map_or(date, |earliest| earliest.min(date)));
         }
-        if !period.is_none_or(|start| time >= start && time <= now) {
+        if !period
+            .as_ref()
+            .is_none_or(|start| time >= *start && time <= now)
+        {
             continue;
         }
         total += 1;
@@ -449,7 +453,7 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
 
     let definition = args.get("last_definition_update").and_then(Value::as_str);
     let last_scan = all_scans.first().cloned().unwrap_or(Value::Null);
-    let protection = protection_status(all_scans.first(), first_scan_time, definition, now);
+    let protection = protection_status(all_scans.first(), first_scan_time, definition, &now);
     Ok(json!({
         "timeframe": timeframe,
         "total_scans": total,
@@ -462,8 +466,8 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
         "total_duration": round2(total_duration),
         "scheduled_scans": scheduled_scans,
         "manual_scans": total - scheduled_scans,
-        "start_date": period.map(|start| start.to_rfc3339()),
-        "end_date": now.to_rfc3339(),
+        "start_date": period.as_ref().map(|start| start.timestamp().to_string()),
+        "end_date": now.timestamp().to_string(),
         "trends": trend_data(&trends, earliest_trend_date, timeframe, now),
         "protection_status": protection,
         "last_scan": last_scan,
@@ -715,7 +719,7 @@ fn debug_export(ctx: &Context) -> AppResult<Value> {
         .map_err(|error| error.to_string())?
         .into_inner();
     Ok(
-        json!({"content_base64": BASE64.encode(bytes), "filename": format!("linux-defender-logs-{}.zip", Local::now().format("%Y-%m-%d-%H%M%S"))}),
+        json!({"content_base64": BASE64.encode(bytes), "filename": format!("linux-defender-logs-{}.zip", jiff::ZonedDateTime::now().strftime("%Y-%m-%d-%H%M%S"))}),
     )
 }
 
@@ -1389,38 +1393,72 @@ fn csv_field(field: &str) -> String {
     }
 }
 
-fn timeframe(value: &str) -> AppResult<(&'static str, Option<DateTime<Local>>)> {
-    let now = Local::now();
+fn timeframe(value: &str) -> AppResult<(&'static str, Option<ZonedDateTime>)> {
+    let now = jiff::ZonedDateTime::now();
     match value {
-        "day" | "daily" => Ok(("day", Some(now - Duration::days(1)))),
-        "week" | "weekly" => Ok(("week", Some(now - Duration::weeks(1)))),
-        "month" | "monthly" => Ok(("month", Some(now - Duration::days(30)))),
+        "day" | "daily" => Ok((
+            "day",
+            Some(
+                now.checked_sub(jiff::SignedDuration::from_hours(24))
+                    .map_err(|e| e.to_string())?,
+            ),
+        )),
+        "week" | "weekly" => Ok((
+            "week",
+            Some(
+                now.checked_sub(jiff::SignedDuration::from_hours(24 * 7))
+                    .map_err(|e| e.to_string())?,
+            ),
+        )),
+        "month" | "monthly" => Ok((
+            "month",
+            Some(
+                now.checked_sub(jiff::SignedDuration::from_hours(24 * 30))
+                    .map_err(|e| e.to_string())?,
+            ),
+        )),
         "all" => Ok(("all", None)),
         _ => Err("timeframe must be day, week, month, or all".to_owned()),
     }
 }
 
 fn trend_data(
-    scans: &BTreeMap<NaiveDate, (u64, u64)>,
-    earliest: Option<NaiveDate>,
+    scans: &BTreeMap<Date, (u64, u64)>,
+    earliest: Option<Date>,
     timeframe: &str,
-    now: DateTime<Local>,
+    now: ZonedDateTime,
 ) -> Vec<Value> {
-    let today = now.date_naive();
+    let today = now.date();
+    // Date arithmetic cannot fail for the spans used here; a saturated value
+    // keeps an absurd stored date from failing the whole summary.
+    let days_ago = |days: i64| -> Date {
+        today
+            .checked_sub(jiff::Span::new().days(days))
+            .unwrap_or(Date::new(-9999, 1, 1).expect("valid minimum date"))
+    };
     let (start, days_per_bucket) = match timeframe {
-        "day" => (today - Duration::days(1), 1),
-        "week" => (today - Duration::days(6), 1),
-        "month" => (today - Duration::days(29), 3),
+        "day" => (days_ago(1), 1),
+        "week" => (days_ago(6), 1),
+        "month" => (days_ago(29), 3),
         _ => {
             let earliest = earliest.unwrap_or(today);
-            let inclusive_days = (today - earliest).num_days() + 1;
+            let inclusive_days = earliest
+                .until(today)
+                .map(|span| span.get_days() as i64 + 1)
+                .unwrap_or(1);
             (earliest, (inclusive_days + 11) / 12)
         }
     };
     let mut bucket = start;
     let mut trends = Vec::new();
     while bucket <= today {
-        let end = (bucket + Duration::days(days_per_bucket)).min(today + Duration::days(1));
+        let tomorrow = today
+            .checked_add(jiff::Span::new().days(1))
+            .unwrap_or(today);
+        let end = bucket
+            .checked_add(jiff::Span::new().days(days_per_bucket))
+            .unwrap_or(tomorrow)
+            .min(tomorrow);
         let mut scan_count = 0_u64;
         let mut threat_count = 0_u64;
         for (_, (count, threats)) in scans.range(bucket..end) {
@@ -1428,7 +1466,7 @@ fn trend_data(
             threat_count += *threats;
         }
         trends.push(json!({
-            "date": bucket.format("%Y-%m-%d").to_string(),
+            "date": bucket.strftime("%Y-%m-%d").to_string(),
             "scans": scan_count,
             "threats": threat_count,
         }));
@@ -1438,15 +1476,16 @@ fn trend_data(
 }
 fn protection_status(
     last: Option<&Value>,
-    last_scan_time: Option<DateTime<Local>>,
+    last_scan_time: Option<ZonedDateTime>,
     definition: Option<&str>,
-    now: DateTime<Local>,
+    now: &ZonedDateTime,
 ) -> Value {
     let last_scan_timestamp = last.and_then(|entry| entry["timestamp"].as_str());
-    let last_scan_age_hours = last_scan_time.map(|time| (now - time).num_seconds() as f64 / 3600.0);
+    let last_scan_age_hours =
+        last_scan_time.map(|time| now.duration_since(&time).as_secs_f64() / 3600.0);
     let definition_age_hours = definition
-        .and_then(parse_time)
-        .map(|time| (now - time).num_seconds() as f64 / 3600.0);
+        .and_then(parse_local_time)
+        .map(|time| now.duration_since(&time).as_secs_f64() / 3600.0);
     let (level, message, is_protected) = match last_scan_age_hours {
         None => ("unprotected", "No scans performed yet", false),
         Some(hours) if hours > 24.0 * 30.0 => {
@@ -2068,27 +2107,27 @@ fn required_debug_name(args: &Value) -> AppResult<&str> {
         Err("invalid debug log name".to_owned())
     }
 }
-fn parse_time(value: &str) -> Option<DateTime<Local>> {
-    DateTime::parse_from_rfc3339(value)
-        .ok()
-        .map(|value| value.with_timezone(&Local))
-        .or_else(|| {
-            NaiveDateTime::parse_from_str(value, "%Y-%m-%dT%H:%M:%S%.f")
-                .ok()
-                .and_then(|value| Local.from_local_datetime(&value).single())
-        })
-        .or_else(|| {
-            NaiveDate::parse_from_str(value, "%Y-%m-%d")
-                .ok()
-                .and_then(|date| {
-                    Local
-                        .from_local_datetime(&date.and_hms_opt(0, 0, 0)?)
-                        .single()
-                })
-        })
+/// Parse a stored timestamp in local time.
+///
+/// Three shapes are accepted, in this order: RFC 3339 with an offset, a naive
+/// `YYYY-MM-DDTHH:MM:SS[.fff]`, and a bare `YYYY-MM-DD` midnight.
+fn parse_time(value: &str) -> Option<ZonedDateTime> {
+    let timestamp: jiff::Timestamp = value.parse().ok()?;
+    Some(timestamp.to_zoned_datetime(jiff::tz::TimeZone::system()))
+}
+fn parse_local_time(value: &str) -> Option<ZonedDateTime> {
+    parse_time(value).or_else(|| {
+        let civil = jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", value)
+            .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S", value))
+            .ok()?;
+        civil.to_zoned_datetime(jiff::tz::TimeZone::system()).ok()
+    })
 }
 fn now_iso() -> String {
-    Utc::now().to_rfc3339()
+    jiff::Timestamp::now()
+        .round(jiff::Unit::Millisecond)
+        .map(|rounded| rounded.to_string())
+        .unwrap_or_else(|_| jiff::Timestamp::now().to_string())
 }
 fn round2(value: f64) -> f64 {
     (value * 100.0).round() / 100.0

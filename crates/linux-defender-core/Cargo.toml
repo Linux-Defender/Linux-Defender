@@ -19,7 +19,6 @@ host-power-off = []
 
 [dependencies]
 base64.workspace = true
-chrono.workspace = true
 signal-hook.workspace = true
 fs2.workspace = true
 gio.workspace = true
@@ -42,6 +41,7 @@ uuid.workspace = true
 walkdir.workspace = true
 zip.workspace = true
 zbus5.workspace = true
+jiff = { version = "1.1.1", features = ["serde", "tz-system"] }
 
 
 [dev-dependencies]
