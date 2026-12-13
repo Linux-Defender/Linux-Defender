@@ -18,20 +18,47 @@ type PreferencesProps = {
   onSaveStatusChange?: (status: { dirty: boolean; busy: boolean }) => void;
 };
 
-const NAVIGATION: Array<{ id: PreferencePage; label: () => string; config?: ConfigSection }> = [
-  { id: "behavior", label: () => _("Behavior") },
-  { id: "exclusions", label: () => _("Exclusions") },
-  { id: "database", label: () => _("Database"), config: "database" },
-  { id: "scanner", label: () => _("Scanner"), config: "scanner" },
-  { id: "scheduled", label: () => _("Scheduled"), config: "scheduled" },
-  { id: "device_scan", label: () => _("Device Scan") },
-  { id: "onaccess", label: () => _("On-Access"), config: "onaccess" },
-  { id: "yara", label: () => _("YARA Rules") },
-  { id: "virustotal", label: () => _("VirusTotal") },
-  { id: "urlscan", label: () => _("urlscan.io") },
-  { id: "debug", label: () => _("Debug") },
-  { id: "save", label: () => _("Save"), config: "save" },
+type NavigationItem = { id: PreferencePage; label: () => string; config?: ConfigSection };
+/** Categories in reading order, grouped so a dozen tabs stay easy to scan. */
+const NAVIGATION_GROUPS: Array<{ id: string; label: () => string; items: NavigationItem[] }> = [
+  {
+    id: "app",
+    label: () => _("App"),
+    items: [
+      { id: "behavior", label: () => _("Behavior") },
+      { id: "exclusions", label: () => _("Exclusions") },
+      { id: "device_scan", label: () => _("Device Scan") },
+    ],
+  },
+  {
+    id: "clamav",
+    label: () => _("ClamAV"),
+    items: [
+      { id: "database", label: () => _("Database"), config: "database" },
+      { id: "scanner", label: () => _("Scanner"), config: "scanner" },
+      { id: "scheduled", label: () => _("Scheduled"), config: "scheduled" },
+      { id: "onaccess", label: () => _("On-Access"), config: "onaccess" },
+    ],
+  },
+  {
+    id: "checks",
+    label: () => _("Online Checks"),
+    items: [
+      { id: "yara", label: () => _("YARA Rules") },
+      { id: "virustotal", label: () => _("VirusTotal") },
+      { id: "urlscan", label: () => _("urlscan.io") },
+    ],
+  },
+  {
+    id: "support",
+    label: () => _("Support"),
+    items: [
+      { id: "debug", label: () => _("Debug") },
+      { id: "save", label: () => _("Save"), config: "save" },
+    ],
+  },
 ];
+const NAVIGATION: NavigationItem[] = NAVIGATION_GROUPS.flatMap((group) => group.items);
 
 
 /** The twelve-page preferences host. Config pages stay mounted to retain unsaved drafts. */
@@ -184,14 +211,19 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     <main className="preferences-page" aria-label={_("Preferences")}>
       <div className="preferences-layout">
         <nav className="preferences-navigation" aria-label={_("Preference categories")}>
-          {NAVIGATION.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              className={selected === item.id ? "active" : ""}
-              aria-current={selected === item.id ? "page" : undefined}
-              onClick={() => selectPage(item)}
-            >{item.label()}</button>
+          {NAVIGATION_GROUPS.map((group) => (
+            <div className="preferences-group" key={group.id} role="group" aria-label={group.label()}>
+              <span className="preferences-group-label">{group.label()}</span>
+              {group.items.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={selected === item.id ? "active" : ""}
+                  aria-current={selected === item.id ? "page" : undefined}
+                  onClick={() => selectPage(item)}
+                >{item.label()}</button>
+              ))}
+            </div>
           ))}
         </nav>
         <section className="preferences-content">

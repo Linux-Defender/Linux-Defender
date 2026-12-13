@@ -14,17 +14,17 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1750 translated messages. | 118 |
-| es | 1750 translated messages. | 119 |
-| et | 1750 translated messages. | 14 |
-| fr | 1750 translated messages. | 119 |
-| hu | 1750 translated messages. | 119 |
-| it | 1750 translated messages. | 119 |
-| nb | 1750 translated messages. | 119 |
-| pt_BR | 1750 translated messages. | 119 |
-| vi | 1750 translated messages. | 126 |
-| zh_CN | 1750 translated messages. | 119 |
-| sv | 1750 translated messages. | 19 |
+| de | 1753 translated messages. | 116 |
+| es | 1753 translated messages. | 117 |
+| et | 1753 translated messages. | 12 |
+| fr | 1753 translated messages. | 117 |
+| hu | 1753 translated messages. | 117 |
+| it | 1753 translated messages. | 117 |
+| nb | 1753 translated messages. | 117 |
+| pt_BR | 1753 translated messages. | 117 |
+| vi | 1753 translated messages. | 124 |
+| zh_CN | 1753 translated messages. | 117 |
+| sv | 1753 translated messages. | 17 |
 
 ## de
 
@@ -68,7 +68,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 78 more
+- … 76 more
 
 ## es
 
@@ -112,7 +112,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## et
 
@@ -125,9 +125,7 @@ expected state, not a gap in a shipped language.
 - `Takes several minutes; the results stay in Security Audit.`
 - `The last scan did not start the shut-down countdown.`
 - `The last scan found no threats: the countdown starts after this scan.`
-- `These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately.`
 - `Threats, errors, or a cancelled scan leave the computer on.`
-- `When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down.`
 - `You can cancel the one-minute countdown from the dialog.`
 - `linux-defender {name} — {summary}\n`
 
@@ -173,7 +171,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## hu
 
@@ -217,7 +215,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## it
 
@@ -261,7 +259,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## nb
 
@@ -305,7 +303,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## pt_BR
 
@@ -349,7 +347,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## vi
 
@@ -393,7 +391,7 @@ expected state, not a gap in a shipped language.
 - `Failed to remove {path}: {error}`
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
-- … 86 more
+- … 84 more
 
 ## zh_CN
 
@@ -437,7 +435,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 79 more
+- … 77 more
 
 ## sv
 
@@ -453,11 +451,9 @@ expected state, not a gap in a shipped language.
 - `Takes several minutes; the results stay in Security Audit.`
 - `The last scan did not start the shut-down countdown.`
 - `The last scan found no threats: the countdown starts after this scan.`
-- `These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately.`
 - `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
 - `Threats, errors, or a cancelled scan leave the computer on.`
 - `Unsaved edits in this session.`
-- `When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down.`
 - `You can cancel the one-minute countdown from the dialog.`
 - `linux-defender {name} — {summary}\n`
 

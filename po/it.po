@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 19:50-0500\n"
+"POT-Creation-Date: 2026-12-12 20:19-0500\n"
 "PO-Revision-Date: 2026-04-03 19:20+0200\n"
 "Last-Translator: Albano Battistella\n"
 "Language-Team: Italian\n"
@@ -1970,14 +1970,14 @@ msgstr ""
 "L'installazione dell'helper con privilegi non è riuscita. Riprova o "
 "installalo manualmente."
 
-#: crates/linux-defender-core/src/privileged/cli_install.rs:32
+#: crates/linux-defender-core/src/privileged/cli_install.rs:29
 msgid ""
 "On NixOS the privileged helper and its Polkit policy come from the "
 "configuration module, so there is nothing to install from here."
 msgstr "Su NixOS l’helper privilegiato e la sua regola Polkit provengono dal modulo di configurazione, quindi qui non c’è nulla da installare."
 
 #. Translators: keep "Flatpak" and "linux-defender-privileged-helper" unchanged.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:38
+#: crates/linux-defender-core/src/privileged/cli_install.rs:35
 msgid ""
 "Linux Defender is running inside a Flatpak sandbox, which cannot install "
 "files on the host. Install the matching linux-defender-privileged-helper "
@@ -1988,7 +1988,7 @@ msgstr ""
 "package on the host system instead."
 
 #. Translators: keep the paths and the install-privileged-helper command unchanged.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:49
+#: crates/linux-defender-core/src/privileged/cli_install.rs:46
 msgid ""
 "This command installs files under /usr and /usr/share and must be run as "
 "root. Try: sudo {command} install-privileged-helper"
@@ -1997,12 +1997,12 @@ msgstr ""
 "come root. Provare: sudo {command} install-privileged-helper"
 
 #. Translators: keep the {error} placeholder; it is a sanitized installation error.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:137
+#: crates/linux-defender-core/src/privileged/cli_install.rs:134
 msgid "Failed to install privileged helper: {error}"
 msgstr "Impossibile installare l'helper con privilegi: {error}"
 
 #. Translators: keep the {bin} and {policy} placeholders; they are installed file paths.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:147
+#: crates/linux-defender-core/src/privileged/cli_install.rs:144
 msgid ""
 "Installed privileged helper at {bin} and polkit policy at {policy}. Saving "
 "system ClamAV configuration from Linux Defender should now work."
@@ -2903,7 +2903,7 @@ msgid "Scan"
 msgstr "Scansione"
 
 #: desktop/src/App.tsx:126 desktop/src/pages/Database.tsx:288
-#: desktop/src/pages/Preferences.tsx:24
+#: desktop/src/pages/Preferences.tsx:37
 msgid "Database"
 msgstr "Database"
 
@@ -2929,7 +2929,7 @@ msgid "Network"
 msgstr "Rete"
 
 #: desktop/src/App.tsx:140 desktop/src/App.tsx:995 desktop/src/App.tsx:1094
-#: desktop/src/App.tsx:1185 desktop/src/pages/Preferences.tsx:184
+#: desktop/src/App.tsx:1185 desktop/src/pages/Preferences.tsx:211
 msgid "Preferences"
 msgstr "Preferenze"
 
@@ -3002,7 +3002,7 @@ msgstr "Save every pending change"
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1003 desktop/src/pages/Preferences.tsx:33
+#: desktop/src/App.tsx:1003 desktop/src/pages/Preferences.tsx:57
 msgid "Save"
 msgstr "Salva"
 
@@ -4768,7 +4768,7 @@ msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
 "incomplete scans, and scans that found threats, never shut down."
-msgstr "When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down."
+msgstr "Quando una scansione pianificata termina senza minacce, un conto alla rovescia di un minuto propone di spegnere il computer e può essere annullato. Le scansioni annullate, non riuscite e incomplete, e quelle che hanno trovato minacce, non spengono mai il computer."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Also After Manual Scans"
@@ -4786,7 +4786,7 @@ msgstr ""
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
-msgstr "These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately."
+msgstr "Questi valori si applicano con il resto della configurazione. La schermata Scansione ha lo stesso interruttore e lo salva subito."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1140
 #: desktop/src/pages/ConfigPreferences.tsx:1150
@@ -5821,68 +5821,80 @@ msgstr "Visualizza i registri di scansione"
 msgid "See detailed scan history"
 msgstr "Visualizza la cronologia dettagliata delle scansioni"
 
-#: desktop/src/pages/Preferences.tsx:22
+#: desktop/src/pages/Preferences.tsx:26
+msgid "App"
+msgstr "Applicazione"
+
+#: desktop/src/pages/Preferences.tsx:28
 #: desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Behavior"
 msgstr "Comportamento"
 
-#: desktop/src/pages/Preferences.tsx:23 desktop/src/pages/Profiles.tsx:104
+#: desktop/src/pages/Preferences.tsx:29 desktop/src/pages/Profiles.tsx:104
 msgid "Exclusions"
 msgstr "Esclusioni"
 
-#: desktop/src/pages/Preferences.tsx:25
-msgid "Scanner"
-msgstr "Scanner"
-
-#: desktop/src/pages/Preferences.tsx:26
-msgid "Scheduled"
-msgstr "Pianificate"
-
-#: desktop/src/pages/Preferences.tsx:27
+#: desktop/src/pages/Preferences.tsx:30
 msgid "Device Scan"
 msgstr "Scansione dispositivo"
 
-#: desktop/src/pages/Preferences.tsx:28
+#: desktop/src/pages/Preferences.tsx:38
+msgid "Scanner"
+msgstr "Scanner"
+
+#: desktop/src/pages/Preferences.tsx:39
+msgid "Scheduled"
+msgstr "Pianificate"
+
+#: desktop/src/pages/Preferences.tsx:40
 msgid "On-Access"
 msgstr "Accesso in tempo reale"
 
-#: desktop/src/pages/Preferences.tsx:29
+#: desktop/src/pages/Preferences.tsx:45
+msgid "Online Checks"
+msgstr "Controlli online"
+
+#: desktop/src/pages/Preferences.tsx:47
 #: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "YARA Rules"
 msgstr "Regole YARA"
 
-#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Preferences.tsx:48 desktop/src/pages/Urlscan.tsx:289
 #: desktop/src/pages/Urlscan.tsx:300 desktop/src/pages/Urlscan.tsx:333
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:31 desktop/src/pages/Urlscan.tsx:281
+#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:281
 #: desktop/src/pages/Urlscan.tsx:299 desktop/src/pages/Urlscan.tsx:333
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:32
+#: desktop/src/pages/Preferences.tsx:54
+msgid "Support"
+msgstr "Assistenza"
+
+#: desktop/src/pages/Preferences.tsx:56
 msgid "Debug"
 msgstr "Debug"
 
 #
-#: desktop/src/pages/Preferences.tsx:109
+#: desktop/src/pages/Preferences.tsx:136
 #: desktop/src/pages/SettingsPreferences.tsx:180
 msgid "Unable to load preferences: {error}"
 msgstr "Impossibile caricare le preferenze: {error}"
 
 #
-#: desktop/src/pages/Preferences.tsx:158
+#: desktop/src/pages/Preferences.tsx:185
 #: desktop/src/pages/SettingsPreferences.tsx:194
 msgid "Could not save preference: {error}"
 msgstr "Impossibile salvare la preferenza: {error}"
 
-#: desktop/src/pages/Preferences.tsx:179
+#: desktop/src/pages/Preferences.tsx:206
 msgid "Loading preferences…"
 msgstr "Caricamento delle preferenze…"
 
-#: desktop/src/pages/Preferences.tsx:186
+#: desktop/src/pages/Preferences.tsx:213
 msgid "Preference categories"
 msgstr "Categorie di preferenze"
 

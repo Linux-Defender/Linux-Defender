@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 19:50-0500\n"
+"POT-Creation-Date: 2026-12-12 20:19-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1807,14 +1807,14 @@ msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr "特权助手安装失败。请重试或手动安装。"
 
-#: crates/linux-defender-core/src/privileged/cli_install.rs:32
+#: crates/linux-defender-core/src/privileged/cli_install.rs:29
 msgid ""
 "On NixOS the privileged helper and its Polkit policy come from the "
 "configuration module, so there is nothing to install from here."
 msgstr "在 NixOS 上，特权助手及其 Polkit 规则来自配置模块，因此这里无需安装任何内容。"
 
 #. Translators: keep "Flatpak" and "linux-defender-privileged-helper" unchanged.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:38
+#: crates/linux-defender-core/src/privileged/cli_install.rs:35
 msgid ""
 "Linux Defender is running inside a Flatpak sandbox, which cannot install "
 "files on the host. Install the matching linux-defender-privileged-helper "
@@ -1825,7 +1825,7 @@ msgstr ""
 "package on the host system instead."
 
 #. Translators: keep the paths and the install-privileged-helper command unchanged.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:49
+#: crates/linux-defender-core/src/privileged/cli_install.rs:46
 msgid ""
 "This command installs files under /usr and /usr/share and must be run as "
 "root. Try: sudo {command} install-privileged-helper"
@@ -1834,12 +1834,12 @@ msgstr ""
 "{command} install-privileged-helper"
 
 #. Translators: keep the {error} placeholder; it is a sanitized installation error.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:137
+#: crates/linux-defender-core/src/privileged/cli_install.rs:134
 msgid "Failed to install privileged helper: {error}"
 msgstr "安装特权辅助程序失败：{error}"
 
 #. Translators: keep the {bin} and {policy} placeholders; they are installed file paths.
-#: crates/linux-defender-core/src/privileged/cli_install.rs:147
+#: crates/linux-defender-core/src/privileged/cli_install.rs:144
 msgid ""
 "Installed privileged helper at {bin} and polkit policy at {policy}. Saving "
 "system ClamAV configuration from Linux Defender should now work."
@@ -2667,7 +2667,7 @@ msgid "Scan"
 msgstr "扫描"
 
 #: desktop/src/App.tsx:126 desktop/src/pages/Database.tsx:288
-#: desktop/src/pages/Preferences.tsx:24
+#: desktop/src/pages/Preferences.tsx:37
 msgid "Database"
 msgstr "数据库"
 
@@ -2693,7 +2693,7 @@ msgid "Network"
 msgstr "网络"
 
 #: desktop/src/App.tsx:140 desktop/src/App.tsx:995 desktop/src/App.tsx:1094
-#: desktop/src/App.tsx:1185 desktop/src/pages/Preferences.tsx:184
+#: desktop/src/App.tsx:1185 desktop/src/pages/Preferences.tsx:211
 msgid "Preferences"
 msgstr "首选项"
 
@@ -2755,7 +2755,7 @@ msgstr "Save every pending change"
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1003 desktop/src/pages/Preferences.tsx:33
+#: desktop/src/App.tsx:1003 desktop/src/pages/Preferences.tsx:57
 msgid "Save"
 msgstr "保存"
 
@@ -4462,7 +4462,7 @@ msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
 "incomplete scans, and scans that found threats, never shut down."
-msgstr "When a scheduled scan finishes and finds no threats, a one-minute countdown offers to power the machine off and can be cancelled. Cancelled, failed, and incomplete scans, and scans that found threats, never shut down."
+msgstr "当计划扫描完成且未发现威胁时，一分钟倒计时会提示关机，并可以取消。已取消、失败和未完成的扫描，以及发现威胁的扫描，绝不会关机。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Also After Manual Scans"
@@ -4478,7 +4478,7 @@ msgstr "同样应用于你在应用中启动的扫描，而不只是计划扫描
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
-msgstr "These values are applied with the rest of the configuration. The Scan screen has the same switch and saves it immediately."
+msgstr "这些值随其余配置一起应用。扫描界面有相同的开关，并会立即保存。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1140
 #: desktop/src/pages/ConfigPreferences.tsx:1150
@@ -5455,66 +5455,78 @@ msgstr "查看扫描日志"
 msgid "See detailed scan history"
 msgstr "查看详细的扫描历史记录"
 
-#: desktop/src/pages/Preferences.tsx:22
+#: desktop/src/pages/Preferences.tsx:26
+msgid "App"
+msgstr "应用"
+
+#: desktop/src/pages/Preferences.tsx:28
 #: desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "Behavior"
 msgstr "行为"
 
-#: desktop/src/pages/Preferences.tsx:23 desktop/src/pages/Profiles.tsx:104
+#: desktop/src/pages/Preferences.tsx:29 desktop/src/pages/Profiles.tsx:104
 msgid "Exclusions"
 msgstr "排除项"
 
-#: desktop/src/pages/Preferences.tsx:25
-msgid "Scanner"
-msgstr "扫描器"
-
-#: desktop/src/pages/Preferences.tsx:26
-msgid "Scheduled"
-msgstr "定时扫描"
-
-#: desktop/src/pages/Preferences.tsx:27
+#: desktop/src/pages/Preferences.tsx:30
 msgid "Device Scan"
 msgstr "设备扫描"
 
-#: desktop/src/pages/Preferences.tsx:28
+#: desktop/src/pages/Preferences.tsx:38
+msgid "Scanner"
+msgstr "扫描器"
+
+#: desktop/src/pages/Preferences.tsx:39
+msgid "Scheduled"
+msgstr "定时扫描"
+
+#: desktop/src/pages/Preferences.tsx:40
 msgid "On-Access"
 msgstr "访问时扫描"
 
-#: desktop/src/pages/Preferences.tsx:29
+#: desktop/src/pages/Preferences.tsx:45
+msgid "Online Checks"
+msgstr "在线检查"
+
+#: desktop/src/pages/Preferences.tsx:47
 #: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "YARA Rules"
 msgstr "YARA 规则"
 
-#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Preferences.tsx:48 desktop/src/pages/Urlscan.tsx:289
 #: desktop/src/pages/Urlscan.tsx:300 desktop/src/pages/Urlscan.tsx:333
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:31 desktop/src/pages/Urlscan.tsx:281
+#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:281
 #: desktop/src/pages/Urlscan.tsx:299 desktop/src/pages/Urlscan.tsx:333
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:32
+#: desktop/src/pages/Preferences.tsx:54
+msgid "Support"
+msgstr "支持"
+
+#: desktop/src/pages/Preferences.tsx:56
 msgid "Debug"
 msgstr "调试"
 
-#: desktop/src/pages/Preferences.tsx:109
+#: desktop/src/pages/Preferences.tsx:136
 #: desktop/src/pages/SettingsPreferences.tsx:180
 msgid "Unable to load preferences: {error}"
 msgstr "无法加载首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:158
+#: desktop/src/pages/Preferences.tsx:185
 #: desktop/src/pages/SettingsPreferences.tsx:194
 msgid "Could not save preference: {error}"
 msgstr "无法保存首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:179
+#: desktop/src/pages/Preferences.tsx:206
 msgid "Loading preferences…"
 msgstr "正在加载首选项…"
 
-#: desktop/src/pages/Preferences.tsx:186
+#: desktop/src/pages/Preferences.tsx:213
 msgid "Preference categories"
 msgstr "首选项类别"
 

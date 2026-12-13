@@ -2046,6 +2046,28 @@ button.log-row:hover:not(:disabled),
   background: var(--group-bg);
 }
 
+/* Categories read as labelled rows so a dozen tabs stay scannable. */
+.preferences-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.preferences-group + .preferences-group {
+  padding-left: 8px;
+  border-left: 1px solid var(--border);
+}
+
+.preferences-group-label {
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .preferences-navigation button.active,
 .preferences-navigation button[aria-current="page"] {
   background: var(--surface);
@@ -2521,6 +2543,7 @@ button.log-row:hover:not(:disabled),
     padding: 4px;
   }
   .preferences-navigation button { flex: 0 0 auto; }
+  .preferences-group { flex: 0 0 auto; flex-wrap: nowrap; }
 
   .group-row,
   .preference-row,
