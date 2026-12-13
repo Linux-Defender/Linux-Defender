@@ -201,6 +201,7 @@ export default defineConfig({
             "docs/reference/keyboard-shortcuts",
             "docs/reference/desktop-integrations",
             "docs/reference/configuration",
+            "docs/reference/polkit",
             "docs/reference/scan-backends",
             "docs/reference/release-notes",
             "docs/reference/changelog",

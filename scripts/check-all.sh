@@ -22,6 +22,8 @@ step() { printf '\n== %s ==\n' "$*"; }
 step "Broken doc links (dead links)"
 python3 scripts/check-doc-links.py || fail "doc links"
 python3 scripts/check-site-links.py || fail "a doc links to a page we no longer publish"
+python3 scripts/check-site-navigation.py || fail "a site page is unreachable from the sidebar, or the sidebar points at a page that no longer exists"
+python3 scripts/tests/test_site_navigation.py >/dev/null || fail "site navigation guard tests"
 python3 scripts/check-parity-matrix.py || fail "the parity matrix is behind the reviewed pin"
 python3 scripts/tests/test_site_links.py >/dev/null || fail "site link guard tests"
 

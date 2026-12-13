@@ -32,6 +32,8 @@ application runtime dependencies.
 - `scripts/check-parity-matrix.py` — fails when `parity-lock.json` records a reviewed ClamUI commit or date the parity matrix never explains, so a review cannot quietly outrun the document that describes it.
 - `scripts/check-site-links.py` — follows every absolute `linux-defender.github.io` link in the README and docs and fails on a 404 or 410, since the relative dead-link gate cannot see them; template placeholders and network errors are skipped.
 - `scripts/tests/test_site_links.py` — offline extraction tests for the self-link guard, including placeholder prefixes and trailing punctuation.
+- `scripts/check-site-navigation.py` — compares the published pages under `website/src/content/docs` with the Starlight sidebar in `website/astro.config.mjs` and fails on either kind of drift: a page nobody can navigate to, or an entry pointing at a page that no longer exists. The two known root pages are recorded with the reason they are unlisted, and a stale exception is reported too.
+- `scripts/tests/test_site_navigation.py` — negative tests for the navigation guard: an orphan page, a dangling entry, a recorded exception the sidebar now lists, one whose page vanished, and a parser that stops matching.
 - `scripts/tests/test_blog_discussions.py` — offline tests for the term, the documented body, the dated slug, and the route-derived term.
 - `scripts/tests/test_uninstall_documented.py` — the guide's removal commands, the script's flags, and the user-data promise both make.
 - `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
