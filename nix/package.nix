@@ -57,7 +57,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
   # consumes, so the frontend resolves to the same versions everywhere.
   yarnOfflineCache = fetchYarnDeps {
     yarnLock = ../desktop/yarn.lock;
-    hash = "sha256-I8xuceg9RNSKi0pHRlJt/QnJJAjkXtRIp95QHwppw/g=";
+    # Produced by the Nix fetcher itself; Nix prints the real value with
+    # "got:" when desktop/yarn.lock changes, so paste that back.
+    hash = "sha256-FgHP6QKJW0LLy4pw46zydIc2y1iI4GJax/Gcg1xRZ0w=";
   };
   # The hook expects yarn.lock in the source root; it runs in desktop/ below.
   dontYarnInstallDeps = true;

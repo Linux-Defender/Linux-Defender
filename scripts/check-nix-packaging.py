@@ -146,6 +146,17 @@ def main() -> int:
     if version and "lib.importTOML ../Cargo.toml" not in package:
         failures.append("nix/package.nix does not take the version from the workspace")
 
+    # A wrong dependency hash only fails after a long CI build, and Nix only
+    # reports the right value once it has unpacked the lockfile, so insist on a
+    # real SRI sha256 and a lockfile that exists to hash in the first place.
+    yarn_hashes = re.findall(r'hash = "(sha256-[A-Za-z0-9+/]{43}=)"', package)
+    if not yarn_hashes:
+        failures.append("nix/package.nix carries no sha256 SRI hash")
+    if not (ROOT / "desktop/yarn.lock").exists():
+        failures.append("desktop/yarn.lock is missing, so the yarn cache cannot be rebuilt")
+    if "fetchYarnDeps" in package and "yarnLock = ../desktop/yarn.lock" not in package:
+        failures.append("nix/package.nix fetches yarn deps from somewhere other than desktop/yarn.lock")
+
     # 3. The module must link the fixed paths and manage ClamAV through nixpkgs.
     for needle in (helper_name, Path(helper_path).parent.as_posix()):
         if needle not in module:
