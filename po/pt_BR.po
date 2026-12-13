@@ -5,6 +5,10 @@
 #
 msgid ""
 msgstr ""
+"Esta janela é o mesmo aplicativo, venha ele de um pacote da "
+"distribuição, do Flatpak, do Snap, das receitas AUR ou do flake do "
+"Nix; só o empacotador muda. Apenas as configurações protegidas do "
+"ClamAV do sistema precisam do auxiliar privilegiado."
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
@@ -8447,6 +8451,40 @@ msgstr "O sistema está protegido"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#. Translators: the antivirus engine this app drives; it is ClamAV on the host and is never bundled.
+msgid "Engine"
+msgstr "Motor"
+
+#. Translators: the desktop toolkit the window is drawn with. AppImage and Flatpak bundle it; other formats use the host's.
+msgid "Runtime"
+msgstr "Ambiente de execução"
+
+#. Translators: keep `GTK 3` and `WebKitGTK 4.1` unchanged; they are library names.
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1 ou o conjunto de ferramentas do sistema"
+
+#. Translators: the package formats this release ships in. The format names on the value line are product names and stay unchanged.
+msgid "Formats"
+msgstr "Formatos"
+
+#. Translators: keep `ClamAV` unchanged; it is the name of the antivirus engine.
+msgid "Host ClamAV, never bundled"
+msgstr "ClamAV do sistema, nunca incluído"
+
+#. Translators: names the Preferences page that installs the privileged helper.
+msgid "Install the helper from Preferences"
+msgstr "Instalar o auxiliar em Preferências"
+
+#. Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix`, `ClamAV` unchanged; they are product and format names.
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"Esta janela é o mesmo aplicativo, venha ele de um pacote da "
+"distribuição, do Flatpak, do Snap, das receitas AUR ou do flake do "
+"Nix; só o empacotador muda. Apenas as configurações protegidas do "
+"ClamAV do sistema precisam do auxiliar privilegiado."
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "

@@ -1175,7 +1175,28 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
           <dt>{_("Version")}</dt><dd>{startupInfo.version || "—"}</dd>
           <dt>{_("Language")}</dt><dd>{catalog?.language ?? "—"}</dd>
           <dt>{_("License")}</dt><dd>MIT License</dd>
+          <dt>
+            {/* Math-style wrap keeps the note a CommentLine right above the call. */}
+            {
+              // Translators: the antivirus engine this app drives.
+              _("Engine")}
+          </dt>
+          <dd>
+            {_("Host ClamAV, never bundled")}
+          </dd>
+          <dt>
+            {_("Runtime")}
+          </dt>
+          <dd>
+            {_("GTK 3 + WebKitGTK 4.1, or the host toolkit")}
+          </dd>
+          <dt>
+            {_("Formats")}
+          </dt>
+          <dd>DEB · RPM helper · AppImage · Flatpak · Snap · AUR · Nix</dd>
         </dl>
+        {/* Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix` and `ClamAV` unchanged. */}
+        <p className="about-note">{_("This window is the same app whether it came from a distribution package, Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. Only protected host ClamAV settings need the privileged helper.")}{helperStatus && !helperStatus.version ? <>{" "}<button className="button" type="button" onClick={() => { setAboutOpen(false); selectPage("preferences"); }}>{_("Install the helper from Preferences")}</button></> : null}</p>
         <section className="about-section" aria-labelledby="about-shortcuts">
           <h3 id="about-shortcuts">{_("Keyboard shortcuts")}</h3>
           <ul className="about-shortcut-list">

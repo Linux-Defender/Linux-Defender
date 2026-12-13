@@ -8310,6 +8310,33 @@ msgstr "System is protected"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+msgid "Engine"
+msgstr "Engine"
+
+msgid "Host ClamAV, never bundled"
+msgstr "Host ClamAV, never bundled"
+
+msgid "Runtime"
+msgstr "Runtime"
+
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+
+msgid "Formats"
+msgstr "Formats"
+
+msgid "Install the helper from Preferences"
+msgstr "Install the helper from Preferences"
+
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "

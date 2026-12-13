@@ -2423,9 +2423,14 @@ button.log-row:hover:not(:disabled),
   margin: 0;
 }
 .modal-dialog.about-dialog { width: min(720px, calc(100vw - 32px)); }
+/* Each fact is wrapped so engine/runtime/formats get their own pair of rows in
+   one column; a 12.6rem single-column dl keeps the label and value aligned at
+   every dialog width instead of squeezing formats into a narrow second column. */
 .about-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; }
 .about-details dt { color: var(--muted); }
 .about-details dd { min-width: 0; margin: 0; overflow-wrap: break-word; }
+.about-note { margin: 0 0 12px; color: var(--muted); overflow-wrap: break-word; }
+.about-note .button { margin-inline-start: 8px; }
 .about-links { display: flex; flex-wrap: wrap; gap: 6px; }
 .about-section { margin-top: 16px; border-top: 1px solid var(--border); padding-top: 12px; }
 .about-section > h3 { margin: 0 0 6px; }

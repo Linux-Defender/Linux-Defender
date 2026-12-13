@@ -72,8 +72,36 @@ makepkg -si                # matching helper`,
     id: "install-snap",
     name: "Snap",
     badge: "Preview",
-    summary: "A classic-confinement build target produced by CI. It is not published to the Snap Store yet, so treat it as a preview path rather than an update channel.",
-    links: [{ label: "Format compatibility matrix", href: `${base}/docs/installation/` }],
+    summary: "A classic-confinement build target produced by CI. It is not published to the Snap Store yet, so treat it as a preview path rather than an update channel, and install it as a local file.",
+    command: `snap install --dangerous --classic ./linux-defender_${version}_amd64.snap
+linux-defender.scheduled-scan   # the timer entry point lives in /snap/bin`,
+    links: [{ label: "Snap guide", href: `${base}/docs/installation/` }],
+  },
+  {
+    id: "install-nix",
+    name: "Nix / NixOS",
+    badge: "Flake + modules",
+    summary: "The flake installs the app, its privileged helper and the polkit policy, and a NixOS or Home Manager module wires them to host ClamAV so ClamAV comes from `configuration.nix` too.",
+    command: `# try it without installing anything
+nix run github:Linux-Defender/Linux-Defender
+
+# or declaratively, in configuration.nix
+{
+  imports = [ inputs.linux-defender.nixosModules.linux-defender ];
+  programs.linux-defender.enable = true;
+}`,
+    note: "Set `programs.linux-defender.clamav = false` when another module or an imperative install already provides ClamAV. The module enables the daemon and updater services; the on-access scanner is left to you.",
+    links: [{ label: "Nix guide", href: `${base}/docs/installation/#nix-and-nixos` }],
+  },
+  {
+    id: "install-rpm",
+    name: "Fedora/RHEL helper",
+    badge: "Helper only",
+    summary: "The RPM ships only the version-matched privileged helper, because Fedora's Tauri/WebKitGTK packaging rules do not allow a GUI RPM. Pair it with the AppImage for the desktop app.",
+    command: `sudo dnf install ./linux-defender-privileged-helper-${version}.x86_64.rpm
+# then install the AppImage from the same release`,
+    note: "On Fedora Atomic use `sudo rpm-ostree install` and reboot instead of `dnf`. Never mix versions: the app and helper must come from the same release.",
+    links: [{ label: "RPM guide", href: `${base}/docs/installation/` }],
   },
   {
     id: "install-source",
@@ -107,7 +135,7 @@ makepkg -si                # matching helper`,
       <span class="eyebrow">Step 2 · Choose a format</span>
       <h3 class="mt-2 font-semibold text-white">Install the desktop app</h3>
       <p class="mt-2 text-sm leading-relaxed text-white/65">
-        Five app packages plus one helper package share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, and the AUR recipes provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host.
+        Six app packages plus one helper package share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, the AUR recipes and the Nix flake provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host.
       </p>
       <a class="mt-3 inline-block text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Which format fits?</a>
     </div>
@@ -163,7 +191,7 @@ makepkg -si                # matching helper`,
     <div class="flex flex-wrap items-center justify-between gap-3 border-b hairline px-5 py-4 sm:px-7">
       <div>
         <p class="font-semibold text-white">All distributions — one command</p>
-        <p class="mt-1 text-xs text-white/50">Source build; six package formats documented (DEB, RPM helper, AppImage, Flatpak, Snap, AUR)</p>
+        <p class="mt-1 text-xs text-white/50">Source build; seven package formats documented (DEB, RPM helper, AppImage, Flatpak, Snap, AUR, Nix)</p>
       </div>
       <a class="text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Per-distro prerequisites</a>
     </div>

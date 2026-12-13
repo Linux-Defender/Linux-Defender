@@ -33,6 +33,10 @@
 #
 msgid ""
 msgstr ""
+"Cửa sổ này là cùng một ứng dụng dù đến từ gói của bản phân phối, "
+"Flatpak, Snap, các công thức AUR hay flake Nix; chỉ khác trình "
+"đóng gói. Chỉ các cài đặt ClamAV được bảo vệ của máy mới cần trình "
+"trợ giúp đặc quyền."
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
@@ -8312,6 +8316,40 @@ msgstr "Hệ thống đang được bảo vệ"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#. Translators: the antivirus engine this app drives; it is ClamAV on the host and is never bundled.
+msgid "Engine"
+msgstr "Bộ máy quét"
+
+#. Translators: the desktop toolkit the window is drawn with. AppImage and Flatpak bundle it; other formats use the host's.
+msgid "Runtime"
+msgstr "Môi trường chạy"
+
+#. Translators: keep `GTK 3` and `WebKitGTK 4.1` unchanged; they are library names.
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1 hoặc bộ công cụ của máy"
+
+#. Translators: the package formats this release ships in. The format names on the value line are product names and stay unchanged.
+msgid "Formats"
+msgstr "Định dạng"
+
+#. Translators: keep `ClamAV` unchanged; it is the name of the antivirus engine.
+msgid "Host ClamAV, never bundled"
+msgstr "ClamAV của máy, không bao giờ đóng gói kèm"
+
+#. Translators: names the Preferences page that installs the privileged helper.
+msgid "Install the helper from Preferences"
+msgstr "Cài đặt trình trợ giúp trong Tùy chọn"
+
+#. Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix`, `ClamAV` unchanged; they are product and format names.
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"Cửa sổ này là cùng một ứng dụng dù đến từ gói của bản phân phối, "
+"Flatpak, Snap, các công thức AUR hay flake Nix; chỉ khác trình "
+"đóng gói. Chỉ các cài đặt ClamAV được bảo vệ của máy mới cần trình "
+"trợ giúp đặc quyền."
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "

@@ -289,6 +289,35 @@ sudo snap install --dangerous --classic ./linux-defender_*_amd64.snap
 Scheduled scans use `/snap/bin/linux-defender.scheduled-scan`, which survives
 refreshes. Protected settings still need the version-matched helper.
 
+## Nix and NixOS
+
+The repository is a flake. `nix/package.nix` installs the desktop app, the
+version-matched privileged helper, the polkit policy, the desktop entry and the
+AppStream metainfo; `nix/nixos-module.nix` and `nix/home-manager-module.nix`
+wire all of it up declaratively. ClamAV itself stays under `services.clamav`:
+the module enables the daemon and updater, and the app never bundles the engine.
+
+```bash
+nix run github:Linux-Defender/Linux-Defender        # try it, nothing installed
+nix build .#linux-defender                           # build the package
+sudo nixos-rebuild switch                            # after enabling the module
+```
+
+```nix
+{
+  imports = [ inputs.linux-defender.nixosModules.linux-defender ];
+  programs.linux-defender.enable = true;
+}
+```
+
+`programs.linux-defender.clamav` (default `true`) turns on
+`services.clamav.daemon` and `services.clamav.updater`; set it to `false` when
+ClamAV already comes from another module or an imperative install. The
+on-access scanner (`services.clamav.clamonacc`) is deliberately left to you.
+Home Manager users enable `programs.linux-defender.enable` from the Home
+Manager module instead. `nix flake check` runs the package build and the NixOS
+VM test; `nix/README.md` has the module option reference and the test host.
+
 ## Privileged helper by format
 
 | Format | Helper |
@@ -297,6 +326,7 @@ refreshes. Protected settings still need the version-matched helper.
 | Fedora/RHEL RPM | Signed helper-only RPM; GUI comes from Flatpak/AppImage |
 | Flatpak, AppImage, AUR, source | No packaged helper; source builds may offer the in-app installer |
 | Snap | Version-matched helper; classic confinement |
+| Nix and NixOS | Version-matched helper installed by `nix/package.nix`; polkit policy from the same derivation |
 
 Everything except protected host ClamAV settings works without it. Atomic and
 Flatpak hosts must not use the source installer against `/usr`. After
@@ -322,6 +352,15 @@ sudo dnf remove linux-defender-privileged-helper  # Fedora/RHEL helper RPM
 flatpak uninstall io.github.linuxdefender.linuxdefender  # Flatpak
 sudo snap remove linux-defender           # Snap
 cargo uninstall linux-defender            # only if you installed the CLI with cargo
+```
+
+Nix installs are removed by removing the module line and rebuilding, which is
+the only way back for a declarative install:
+
+```nix
+# delete programs.linux-defender.enable (and the import) from configuration.nix
+sudo nixos-rebuild switch
+nix profile remove linux-defender          # only if you used `nix profile install`
 ```
 
 A local native install (`cargo build --release` + copied binaries) is removed by

@@ -37,6 +37,7 @@ application runtime dependencies.
 - `scripts/tests/test_site_navigation.py` — negative tests for the navigation guard: an orphan page, a dangling entry, a recorded exception the sidebar now lists, one whose page vanished, and a parser that stops matching.
 - `scripts/tests/test_blog_discussions.py` — offline tests for the term, the documented body, the dated slug, and the route-derived term.
 - `scripts/tests/test_uninstall_documented.py` — the guide's removal commands, the script's flags, and the user-data promise both make.
+- `scripts/tests/test_surface_format_parity.py` — the landing-page hero, the install cards, the app's About dialog and `recommend-format.sh` name every shipped format; one test deletes a hero chip in a copy of the tree to prove the guard fails.
 - `scripts/tests/test_format_payloads.py` — negative tests for the format payload guard, including an unresolvable app-id variable and a helper that starts shipping the application.
 - `scripts/tests/test_app_controls.py` — negative tests for the app control guard, covering each of those five failure modes plus generic `request<T>()` parsing.
 - `scripts/tests/test_describe_capture.py` — the capture describer reports a rendered, flat, or unreadable capture correctly, and its terminal rendering stays inside the requested width.

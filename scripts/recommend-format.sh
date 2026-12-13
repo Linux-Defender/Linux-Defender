@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # One answer to "which Linux Defender package?" — read-only, no install, no
 # download. Detects the host and prints the format with the deepest integration
-# that works here, plus the universal fallback. All six formats share the same
+# that works here, plus the universal fallback. All seven formats share the same
 # core, version, app id, host-ClamAV boundary and integration assets, so this
 # is a presentation choice, not a product split.
 set -uo pipefail
@@ -23,6 +23,9 @@ case "$ID" in
     arch|cachyos|manjaro|endeavouros)
         recommend="AUR (app + version-matched helper)"
         reason="source recipes pinned to one commit with a version-matched helper" ;;
+    nixos)
+        recommend="Nix flake (NixOS module)"
+        reason="the module declares the app, its privileged helper, the polkit policy and host ClamAV in configuration.nix" ;;
     opensuse*|sles)
         recommend="AppImage app + host ClamAV from zypper"
         reason="universal portable app; host tools installed with the distribution package manager" ;;
@@ -38,7 +41,11 @@ case "$ID" in
 esac
 
 alt=""
-if command -v flatpak >/dev/null 2>&1; then
+# A NixOS host always has Nix, so the flake is offered as the alternative even
+# when the primary recommendation came from ID=nixos.
+if [ -x /nix/var/nix/profiles/default/bin/nix ] || command -v nix >/dev/null 2>&1; then
+    alt="Nix flake (\`nix run github:Linux-Defender/Linux-Defender\`) — best when you manage the host declaratively"
+elif command -v flatpak >/dev/null 2>&1; then
     alt="Flatpak (sandboxed, via Flathub once published) — best when you prefer isolation and store updates"
 elif command -v snap >/dev/null 2>&1; then
     alt="Snap (classic confinement) — best when snapd is your package layer"
@@ -49,5 +56,5 @@ fi
 printf 'Recommended for this host (%s): %s\n' "${ID:-unknown}" "$recommend"
 printf 'Why: %s\n' "$reason"
 printf 'Universal alternative: %s\n' "$alt"
-printf 'All formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, and the AppImage builds natively for x86_64 and aarch64.\n'
+printf 'All seven formats share one version, app id and host-ClamAV boundary; the RPM is helper-only, AUR builds from source, Nix installs the app and helper from one derivation, and the AppImage builds natively for x86_64 and aarch64.\n'
 printf 'Details: website/src/content/docs/docs/installation.md and the repository README.\n'

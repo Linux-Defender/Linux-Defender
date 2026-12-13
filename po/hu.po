@@ -4,6 +4,10 @@
 #
 msgid ""
 msgstr ""
+"Ez az ablak ugyanaz az alkalmazás, akár disztribúciós csomagból, "
+"Flatpakból, Snapből, az AUR receptjeiből vagy a Nix flake-ből "
+"érkezett; csak a csomagoló más. Csak a védett rendszerbeli "
+"ClamAV-beállításokhoz kell a jogosultságokkal futó segédprogram."
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
@@ -8434,6 +8438,40 @@ msgstr "A rendszer védett"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#. Translators: the antivirus engine this app drives; it is ClamAV on the host and is never bundled.
+msgid "Engine"
+msgstr "Motor"
+
+#. Translators: the desktop toolkit the window is drawn with. AppImage and Flatpak bundle it; other formats use the host's.
+msgid "Runtime"
+msgstr "Futtatókörnyezet"
+
+#. Translators: keep `GTK 3` and `WebKitGTK 4.1` unchanged; they are library names.
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1 vagy a rendszer eszközkészlete"
+
+#. Translators: the package formats this release ships in. The format names on the value line are product names and stay unchanged.
+msgid "Formats"
+msgstr "Formátumok"
+
+#. Translators: keep `ClamAV` unchanged; it is the name of the antivirus engine.
+msgid "Host ClamAV, never bundled"
+msgstr "A rendszer ClamAV-ja, soha nem csomagolva"
+
+#. Translators: names the Preferences page that installs the privileged helper.
+msgid "Install the helper from Preferences"
+msgstr "A segédprogram telepítése a beállításokból"
+
+#. Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix`, `ClamAV` unchanged; they are product and format names.
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"Ez az ablak ugyanaz az alkalmazás, akár disztribúciós csomagból, "
+"Flatpakból, Snapből, az AUR receptjeiből vagy a Nix flake-ből "
+"érkezett; csak a csomagoló más. Csak a védett rendszerbeli "
+"ClamAV-beállításokhoz kell a jogosultságokkal futó segédprogram."
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "

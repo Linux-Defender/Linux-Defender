@@ -1,16 +1,28 @@
 #!/usr/bin/env python3
 """Fail when install/download/build guidance drifts across distributions/formats.
 
-Covers the README, installation guide, development guide, daemon guide, and all
-six packaging READMEs. Every supported family/format must be described, and no
-format may claim to bundle the host ClamAV engine or database.
+Covers the README, installation guide, development guide, daemon guide, all seven
+packaging READMEs, and the surfaces that restate the same facts: the landing-page
+hero, the install cards, the app's About dialog and the format recommender. Every
+supported family/format must be described, and no format may claim to bundle the
+host ClamAV engine or database.
+
+Set LD_AUDIT_ROOT to audit a copy of the tree instead.
 """
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# The repository root is normally the script's parent, but tests and audits point
+# the guard at a copy (LD_AUDIT_ROOT) so they can prove a rule fails without
+# editing the tracked tree.
+import os
+
+ROOT = Path(os.environ.get("LD_AUDIT_ROOT") or Path(__file__).resolve().parent.parent).resolve()
 UNINSTALL = ROOT / "uninstall.sh"
 
 
@@ -122,6 +134,96 @@ def main() -> int:
         script = UNINSTALL.read_text(encoding="utf-8")
         if "Your Linux Defender settings and data were retained" not in script:
             failures.append("uninstall.sh no longer promises to retain user data")
+
+    # The landing page and the app's About dialog state the same product facts as
+    # the guides. Nothing read them before, so the hero advertised six formats
+    # and no Nix while all seven shipped, and the About dialog listed only the
+    # licence. Every shipped format must appear in each surface that names them.
+    shipped = ("DEB", "RPM", "AppImage", "Flatpak", "Snap", "AUR", "Nix")
+    hero = read("website/src/components/Hero.astro")
+    tabs = read("website/src/components/InstallTabs.astro")
+    about = read("desktop/src/App.tsx")
+    if not hero:
+        failures.append("website/src/components/Hero.astro is missing")
+    else:
+        for token in shipped:
+            if token not in hero:
+                failures.append(f"Hero.astro does not name the shipped format {token}")
+        for fact in ("Host ClamAV, never bundled", "License", "Runtime", "Formats"):
+            if fact not in hero:
+                failures.append(f"Hero.astro lost the product fact {fact}")
+    for token in shipped:
+        if token not in tabs:
+            failures.append(f"InstallTabs.astro does not name the shipped format {token}")
+    # A format can be mentioned in prose while its install card is gone. The card
+    # id is the structural anchor, so require one per shipped format.
+    for card in ("install-deb", "install-rpm", "install-appimage", "install-flatpak",
+                 "install-snap", "install-arch", "install-nix"):
+        if f'id: "{card}"' not in tabs:
+            failures.append(f"InstallTabs.astro has no install card for {card}")
+    # Every install card needs an in-page anchor, and every hero chip must land on
+    # a real card: a chip pointing at a deleted id scrolled nowhere.
+    card_ids = set(re.findall(r'id: "(install-[\w-]+)"', tabs))
+    for card_id in sorted(card_ids):
+        if f'id="{card_id}"' not in tabs and f'id={{{"format.id"}}}' not in tabs:
+            failures.append(f"InstallTabs.astro has no element with id {card_id}")
+    # Parse the chips array itself. A bare substring test passed while the chip
+    # was deleted, because the format name survives in comments and prose.
+    chips_block = hero.split("const formats = [", 1)[1].split("];", 1)[0] if "const formats = [" in hero else ""
+    chips = dict(re.findall(r'\{ label: "([^"]+)", href: "#([\w-]+)" \}', chips_block))
+    if not chips:
+        failures.append("Hero.astro has no parseable format chips")
+    # Every shipped format needs its own chip, not just a mention somewhere in the
+    # file: prose and comments keep the name alive after the chip is deleted.
+    chip_labels = set(chips)
+    for token in shipped:
+        if token == "AUR" and "Arch Linux" in chip_labels:
+            continue          # the Arch chip is the AUR card
+        if token == "DEB" and ".deb" in chip_labels:
+            continue          # the .deb chip is the DEB card
+        if not any(token.lower() in label.lower() for label in chip_labels):
+            failures.append(f"Hero.astro has no format chip for {token}")
+    # "Source" points at the build-and-test section, not an install card, so only
+    # install-* targets are checked against card ids.
+    for label, href in chips.items():
+        if href.startswith("install-") and href not in card_ids:
+            failures.append(f"Hero.astro chip {label} links #{href} but no install card has that id")
+    # The About dialog is the in-app copy of the hero facts.
+    for token in shipped:
+        if token not in about:
+            failures.append(f"App.tsx About dialog does not name the shipped format {token}")
+    for fact in ("Host ClamAV, never bundled", "Formats", "Runtime"):
+        if fact not in about:
+            failures.append(f"App.tsx About dialog lost the product fact {fact}")
+    # The recommender must actually answer for every host family the guides
+    # document, so it is run against stubbed os-release files instead of being
+    # grepped: a branch that exists but never fires is still broken.
+    recommend_path = ROOT / "scripts/recommend-format.sh"
+    if not recommend_path.is_file():
+        failures.append("scripts/recommend-format.sh is missing")
+    else:
+        script = recommend_path.read_text(encoding="utf-8")
+        for family, expected in (
+            ("nixos", "Nix flake"),
+            ("arch", "AUR"),
+            ("fedora", "RPM"),
+            ("debian", "DEB"),
+            ("opensuse-tumbleweed", "AppImage"),
+        ):
+            with tempfile.TemporaryDirectory(prefix="ld-recommend-") as tmp:
+                stub = Path(tmp) / "os-release"
+                stub.write_text(f"ID={family}\n", encoding="utf-8")
+                # Point the script's os-release read at the stub; behaviour is
+                # otherwise unchanged, so this exercises the real case arms.
+                probe = Path(tmp) / "probe.sh"
+                probe.write_text(script.replace("/etc/os-release", str(stub)), encoding="utf-8")
+                result = subprocess.run(["bash", str(probe)], capture_output=True, text=True, timeout=60)
+            if result.returncode != 0:
+                failures.append(f"recommend-format.sh failed for {family}: {result.stderr.strip()[:120]}")
+            elif expected not in result.stdout:
+                failures.append(f"recommend-format.sh recommends nothing matching {expected} for {family}")
+        if "All seven formats" not in script:
+            failures.append("recommend-format.sh no longer states that all seven formats exist")
 
     if failures:
         print("Install guidance failures:", file=sys.stderr)

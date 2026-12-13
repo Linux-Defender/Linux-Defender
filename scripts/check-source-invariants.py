@@ -319,7 +319,7 @@ def main() -> int:
     for stale in ("Build Linux Defender on CachyOS", "transitional Linux Defender", "signed release packages are still being completed"):
         if stale in landing:
             failures.append(f"landing page retains stale claim: {stale}")
-    for required in ("any desktop", "All distributions", "Per-distro prerequisites", "six package formats"):
+    for required in ("any desktop", "All distributions", "Per-distro prerequisites", "seven package formats"):
         if required not in landing:
             failures.append(f"landing page lost universal install guidance: {required}")
     for stale in ("transitional Linux Defender", "while migration is designed", "transitional launch, helper, and data identifiers"):

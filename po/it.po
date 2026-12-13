@@ -5,6 +5,10 @@
 #
 msgid ""
 msgstr ""
+"Questa finestra è la stessa app sia che provenga da un pacchetto "
+"della distribuzione, da Flatpak, da Snap, dalle ricette AUR o dal "
+"flake Nix; cambia solo il confezionatore. Solo le impostazioni "
+"protette di ClamAV di sistema richiedono l'helper privilegiato."
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
@@ -8607,6 +8611,40 @@ msgstr "Il sistema è protetto"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
+#. Translators: the antivirus engine this app drives; it is ClamAV on the host and is never bundled.
+msgid "Engine"
+msgstr "Motore"
+
+#. Translators: the desktop toolkit the window is drawn with. AppImage and Flatpak bundle it; other formats use the host's.
+msgid "Runtime"
+msgstr "Ambiente di esecuzione"
+
+#. Translators: keep `GTK 3` and `WebKitGTK 4.1` unchanged; they are library names.
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1 o il toolkit di sistema"
+
+#. Translators: the package formats this release ships in. The format names on the value line are product names and stay unchanged.
+msgid "Formats"
+msgstr "Formati"
+
+#. Translators: keep `ClamAV` unchanged; it is the name of the antivirus engine.
+msgid "Host ClamAV, never bundled"
+msgstr "ClamAV di sistema, mai incluso"
+
+#. Translators: names the Preferences page that installs the privileged helper.
+msgid "Install the helper from Preferences"
+msgstr "Installa l'helper dalle preferenze"
+
+#. Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix`, `ClamAV` unchanged; they are product and format names.
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"Questa finestra è la stessa app sia che provenga da un pacchetto "
+"della distribuzione, da Flatpak, da Snap, dalle ricette AUR o dal "
+"flake Nix; cambia solo il confezionatore. Solo le impostazioni "
+"protette di ClamAV di sistema richiedono l'helper privilegiato."
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "
