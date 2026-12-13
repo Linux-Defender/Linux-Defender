@@ -40,6 +40,9 @@ let
       ../icons
       ../po
       ../LICENSE
+      # Cargo.toml patches glib to this copy (RUSTSEC-2024-0429). Without it
+      # the build stops at "patch location vendor/glib-0.18.5 does not exist".
+      ../vendor
     ];
   };
   version = (lib.importTOML ../Cargo.toml).workspace.package.version;

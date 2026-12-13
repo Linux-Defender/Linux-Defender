@@ -154,6 +154,14 @@ def main() -> int:
         failures.append("nix/package.nix carries no sha256 SRI hash")
     if not (ROOT / "desktop/yarn.lock").exists():
         failures.append("desktop/yarn.lock is missing, so the yarn cache cannot be rebuilt")
+    # A patched crate that the fileset leaves out only fails deep inside a CI
+    # build, so every [patch] path in Cargo.toml must be shipped as well.
+    cargo_manifest = read("Cargo.toml")
+    for patch_path in re.findall(r'path = "(vendor/[^"]+)"', cargo_manifest):
+        if f"../{Path(patch_path).parent.as_posix()}" not in package:
+            failures.append(
+                f"Cargo.toml patches {patch_path} but the Nix fileset does not ship {Path(patch_path).parent}"
+            )
     if "fetchYarnDeps" in package and "yarnLock = ../desktop/yarn.lock" not in package:
         failures.append("nix/package.nix fetches yarn deps from somewhere other than desktop/yarn.lock")
 
