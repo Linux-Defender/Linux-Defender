@@ -63,9 +63,11 @@ class DescribeCaptureTest(unittest.TestCase):
 
     def test_the_decoder_matches_the_png_module_when_available(self) -> None:
         try:
-            from PIL import Image  # type: ignore[import-not-found]
+            import PIL.Image  # type: ignore[import-not-found]  # noqa: F401
         except ImportError:
             self.skipTest("Pillow is not installed")
+        from PIL import Image  # type: ignore[import-not-found]
+
         with Image.open(FIXTURES / "capture-rendered.png") as image:
             self.assertEqual((image.width, image.height), (64, 40))
             self.assertEqual(image.convert("RGB").getpixel((0, 0)), (200, 180, 60))

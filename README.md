@@ -14,7 +14,9 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Build Flatpak](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-flatpak.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-flatpak.yml)
 [![Build RPM Helper Package](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-rpm.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-rpm.yml)
 [![Build Snap](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-snap.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-snap.yml)
+[![Nix](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/nix.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/nix.yml)
 [![Test](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/test.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/test.yml)
+[![Fuzzing](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/fuzz.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/fuzz.yml)
 [![Lint](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/lint.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/lint.yml)
 [![CodeQL](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/codeql.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/codeql.yml)
 [![Translations](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/i18n.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/i18n.yml)
@@ -22,6 +24,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Signature Database](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/signature-database.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/signature-database.yml)
 [![Doc Links](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/doc-links.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/doc-links.yml)
 [![Main Health](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/main-health.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/main-health.yml)
+[![OpenSSF Scorecard](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/scorecard.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/scorecard.yml)
 [![Upstream Freshness](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/upstream-freshness.yml)
 [![Consistency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/consistency.yml)
 [![Dependency Audit](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-audit.yml)
@@ -184,7 +187,7 @@ Dependabot only opens pull requests. Its updates are grouped per ecosystem, capp
 
 ## One product, one choice made for you
 
-Every package shares the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation. Five of them install the app (DEB, AppImage, Flatpak, Snap, AUR); the RPM carries only the privileged helper for Fedora/RHEL, whose desktop actions come from the AppImage or the source build. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage and Snap are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
+Every package shares the same core, version, app id and host-ClamAV boundary — there is no scanner feature fragmentation. Six of them install the app (DEB, AppImage, Flatpak, Snap, AUR, Nix); the RPM carries only the privileged helper for Fedora/RHEL, whose desktop actions come from the AppImage or the source build. Nix builds from source and its NixOS module installs the helper, policy and `services.clamav` declaratively. Run `./scripts/recommend-format.sh` for a read-only recommendation based on this host; it never installs or downloads anything. Native DEB gives the deepest desktop integration; the RPM ships the privileged helper and policy only, with desktop actions supplied by the AppImage. Flatpak, AppImage, Snap and Nix are the cross-distro paths. See [the installation guide](website/src/content/docs/docs/installation.md) for details.
 
 ## Scanner boundary
 

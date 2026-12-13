@@ -1,0 +1,213 @@
+#!/usr/bin/env python3
+"""Fail when the Nix packaging drifts from the rest of the repository.
+
+The flake, the two modules and the NixOS test are the only format that no
+Ubuntu build job exercises here, so a renamed binary, a policy id, an option
+name or a store path can silently break every NixOS user's rebuild. This
+checker parses the files and compares them against the real sources of truth:
+
+* `crates/linux-defender-core/src/privileged.rs` (HELPER_PATH),
+* `data/*.policy` (the action id and the helper the policy names),
+* `desktop/src-tauri/Cargo.toml` and `crates/*/Cargo.toml` (the binaries),
+* `Cargo.toml` (the workspace version),
+* the other package recipes (every one enables `host-power-off`).
+
+It also rejects the upstream brand and a nixpkgs input that is not
+`nixos-unstable`, and requires the flake's lockfile to pin the revision the
+input resolves to.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CORE = ROOT / "crates/linux-defender-core/src/privileged.rs"
+POLICY = ROOT / "data/io.github.linuxdefender.linuxdefender.policy"
+FILES = [
+    "flake.nix",
+    "flake.lock",
+    "nix/package.nix",
+    "nix/nixos-module.nix",
+    "nix/home-manager-module.nix",
+    "nix/tests/nixos.nix",
+]
+# Brackets must balance; a truncated file is the failure mode of a bad edit.
+PAIRS = {"(": ")", "[": "]", "{": "}"}
+
+
+def read(rel: str) -> str:
+    return (ROOT / rel).read_text(encoding="utf-8")
+
+
+def strip_comments(text: str) -> str:
+    out = []
+    for line in text.splitlines():
+        # Nix strings can hold '#', but a '#' outside a string starts a
+        # comment. None of these files embed '#' inside a string literal.
+        index = line.find("#")
+        if index != -1:
+            in_string = line[:index].count('"') % 2
+            if not in_string:
+                line = line[:index]
+        out.append(line)
+    return "\n".join(out)
+
+
+def balanced(text: str) -> str | None:
+    stack: list[str] = []
+    in_string = False
+    escaped = False
+    for char in text:
+        if in_string:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        elif char in PAIRS:
+            stack.append(PAIRS[char])
+        elif char in PAIRS.values():
+            if not stack or stack.pop() != char:
+                return f"unbalanced '{char}'"
+        elif char in "'":
+            # Indented strings use '' - treat a lone quote as an error only
+            # when it cannot be part of one.
+            pass
+    if in_string:
+        return "unterminated string"
+    if stack:
+        return f"unclosed {''.join(stack)}"
+    return None
+
+
+def main() -> int:
+    failures: list[str] = []
+    texts: dict[str, str] = {}
+    for rel in FILES:
+        path = ROOT / rel
+        if not path.is_file():
+            failures.append(f"missing Nix file: {rel}")
+            continue
+        text = path.read_text(encoding="utf-8")
+        texts[rel] = text
+        problem = balanced(strip_comments(text))
+        if problem:
+            failures.append(f"{rel}: {problem}")
+        if re.search(r"linx[._-]systems|clamui|Estemobs", text, re.I):
+            failures.append(f"{rel}: contains the upstream brand")
+        if "\t" in text:
+            failures.append(f"{rel}: contains a tab (nixfmt uses spaces)")
+
+    if failures:
+        for failure in failures:
+            print(failure, file=sys.stderr)
+        return 1
+
+    package = texts["nix/package.nix"]
+    module = texts["nix/nixos-module.nix"]
+    home = texts["nix/home-manager-module.nix"]
+    flake = texts["flake.nix"]
+    flake_lock = texts["flake.lock"]
+    test = texts["nix/tests/nixos.nix"]
+
+    # 1. The helper path the core actually runs must be the one shipped.
+    core = CORE.read_text(encoding="utf-8")
+    helper_match = re.search(r'pub const HELPER_PATH: &str = "([^"]+)"', core)
+    if not helper_match:
+        failures.append("the core no longer declares HELPER_PATH")
+        helper_path = ""
+    else:
+        helper_path = helper_match.group(1)
+    helper_name = Path(helper_path).name
+    if helper_path != f"/usr/bin/{helper_name}":
+        failures.append(f"HELPER_PATH {helper_path} is not the /usr/bin layout the module links")
+
+    policy = POLICY.read_text(encoding="utf-8")
+    policy_id = re.search(r'<action id="([^"]+)"', policy)
+    if not policy_id:
+        failures.append("the polkit policy declares no action id")
+    if helper_path not in policy:
+        failures.append(f"the polkit policy does not name {helper_path}")
+
+    # 2. package.nix must build every shipped binary and the release feature.
+    for binary in ("linux-defender", "linux-defender-scheduled-scan", helper_name):
+        if f'"{binary}"' not in package:
+            failures.append(f"nix/package.nix does not build {binary}")
+    if '"host-power-off"' not in package:
+        failures.append("nix/package.nix does not enable host-power-off like the other formats")
+    version = re.search(r'^version = "([0-9.]+)"', read("Cargo.toml"), re.M)
+    if version and "lib.importTOML ../Cargo.toml" not in package:
+        failures.append("nix/package.nix does not take the version from the workspace")
+
+    # 3. The module must link the fixed paths and manage ClamAV through nixpkgs.
+    for needle in (helper_name, Path(helper_path).parent.as_posix()):
+        if needle not in module:
+            failures.append(f"nix/nixos-module.nix does not mention {needle}")
+    for option in ("services.clamav.daemon.enable", "services.clamav.updater.enable"):
+        if option not in module:
+            failures.append(f"nix/nixos-module.nix does not set {option}")
+    if "programs.linux-defender" not in module or "programs.linux-defender" not in home:
+        failures.append("the modules do not share the programs.linux-defender option namespace")
+    if "enablePkexecWrapper" not in module:
+        failures.append("nix/nixos-module.nix no longer warns about the opt-in pkexec wrapper")
+
+    # 4. The flake must expose packages, both modules, checks and an overlay.
+    outputs = {
+        "packages": r"^\s*packages = ",
+        "overlays": r"^\s*overlays\.default = ",
+        "nixosModules": r"^\s*nixosModules = ",
+        "homeManagerModules": r"^\s*homeManagerModules = ",
+        "checks": r"^\s*checks = ",
+        "formatter": r"^\s*formatter = ",
+    }
+    for output, pattern in outputs.items():
+        if not re.search(pattern, flake, re.M):
+            failures.append(f"flake.nix does not expose {output}")
+    if "nixos-unstable" not in flake:
+        failures.append("flake.nix does not follow nixos-unstable")
+    lock = json.loads(flake_lock)
+    node = lock.get("nodes", {}).get("nixpkgs", {})
+    original = node.get("original", {})
+    if original.get("ref") != "nixos-unstable" or original.get("owner") != "NixOS":
+        failures.append("flake.lock does not pin NixOS/nixpkgs nixos-unstable")
+    locked = node.get("locked", {})
+    for field in ("rev", "narHash", "lastModified"):
+        if not locked.get(field):
+            failures.append(f"flake.lock is missing nixpkgs {field}")
+    if not re.fullmatch(r"[0-9a-f]{40}", locked.get("rev", "")):
+        failures.append("flake.lock nixpkgs rev is not a full commit id")
+    if not locked.get("narHash", "").startswith("sha256-"):
+        failures.append("flake.lock nixpkgs narHash is not a sha256 NAR hash")
+
+    # 4b. The polkit action id must agree between the shipped policy and the
+    # authorization rule the VM test installs.
+    action = policy_id.group(1) if policy_id else ""
+    if action and action not in test:
+        failures.append(f"nix/tests/nixos.nix does not authorize the shipped polkit action {action}")
+
+    # 5. The VM test must exercise the real names, not a stale copy.
+    for needle in (helper_name, policy_id.group(1) if policy_id else ""):
+        if needle and needle not in test:
+            failures.append(f"nix/tests/nixos.nix does not use {needle}")
+    for expectation in ("--protocol=", "PKEXEC_UID", "install-privileged-helper"):
+        if expectation not in test:
+            failures.append(f"nix/tests/nixos.nix does not check {expectation}")
+
+    if failures:
+        print("Nix packaging failures:", file=sys.stderr)
+        for failure in failures:
+            print(f"  {failure}", file=sys.stderr)
+        return 1
+    print(f"Nix packaging OK: flake, two modules, package and VM test agree with {helper_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

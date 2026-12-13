@@ -1,0 +1,98 @@
+name: Nix
+
+# Proves the flake really evaluates and builds: the package derivation, and the
+# NixOS module configurations (disabled, enabled, and with the managed ClamAV
+# off). `scripts/check-nix-packaging.py` in the Consistency Audit keeps those
+# files in agreement with the core's helper path; this workflow is what catches
+# a derivation that only looks right.
+#
+# The NixOS VM test in `nix/tests/nixos.nix` needs KVM, which GitHub's hosted
+# runners do not expose, so it runs where `nix flake check` runs (a NixOS host
+# or a runner with KVM) instead of silently skipping: the static guard proves
+# the test still names the real helper, policy id and CLI contract.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "nix/**"
+      - "flake.nix"
+      - "flake.lock"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "crates/**"
+      - "desktop/**"
+      - "data/**"
+      - "icons/**"
+      - "po/**"
+      - "scripts/check-nix-packaging.py"
+      - ".github/workflows/nix.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "nix/**"
+      - "flake.nix"
+      - "flake.lock"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "crates/**"
+      - "desktop/**"
+      - "data/**"
+      - "icons/**"
+      - "po/**"
+      - "scripts/check-nix-packaging.py"
+      - ".github/workflows/nix.yml"
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nix-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  flake:
+    name: Flake build and evaluation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+
+      # The frontend dependency hash and the fileset are the parts most likely
+      # to rot, so the package is built rather than only evaluated.
+      - name: Build the package
+        run: nix build --no-link --print-out-paths .#linux-defender
+
+      - name: Assert the package ships the helper, policy and desktop entry
+        run: |
+          out=$(nix build --no-link --print-out-paths .#linux-defender)
+          for path in \
+            "$out/bin/linux-defender" \
+            "$out/bin/linux-defender-apply-preferences" \
+            "$out/bin/linux-defender-scheduled-scan" \
+            "$out/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy" \
+            "$out/share/applications/io.github.linuxdefender.linuxdefender.desktop" \
+            "$out/share/metainfo/io.github.linuxdefender.linuxdefender.metainfo.xml"; do
+            test -e "$path" || { echo "missing from the Nix package: $path"; exit 1; }
+          done
+          # Privileges come from the package's own helper, never a copy.
+          grep -q /usr/bin/linux-defender-apply-preferences \
+            "$out/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy"
+
+      # Evaluating all three configurations catches a renamed option, a broken
+      # assertion, or a missing services.clamav module without booting a VM.
+      - name: Evaluate the NixOS module configurations
+        run: |
+          system=$(nix eval --raw --impure --expr builtins.currentSystem)
+          nix build --no-link --print-out-paths ".#checks.$system.modules"
+
+      - name: Verify the flake's metadata
+        run: nix flake show --all-systems >/dev/null

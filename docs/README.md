@@ -27,7 +27,7 @@ states the rule, and the gates below enforce it.
 
 ## Package formats
 
-[DEB](../debian/README.md), [RPM helper](../rpm/README.md), [AppImage](../appimage/README.md), [Flatpak](../flathub/README.md), [Snap](../snap/README.md), [AUR](../aur/README.md) — each README covers build prerequisites, the host-ClamAV boundary, and release status.
+[DEB](../debian/README.md), [RPM helper](../rpm/README.md), [AppImage](../appimage/README.md), [Flatpak](../flathub/README.md), [Snap](../snap/README.md), [AUR](../aur/README.md), [Nix](../nix/README.md) — each README covers build prerequisites, the host-ClamAV boundary, and release status.
 
 ## Guards that keep this honest
 

@@ -65,21 +65,28 @@ sudo freshclam
 sudo systemctl enable --now clamd
 ```
 
-On NixOS, ClamAV and its services come from `configuration.nix`, and Linux Defender is installed the same way:
+On NixOS, ClamAV and Linux Defender both come from `configuration.nix`. The flake ships a NixOS module that installs the app, its privileged helper and its polkit policy, and turns on `services.clamav`:
 
 ```nix
 {
-  # Engine, scanner and the signature updater.
-  programs.clamav.enable = true;
-  # Optional daemon scanning.
-  services.clamav.daemon.enable = true;
-  services.clamav.updater.enable = true;
+  inputs.linux-defender.url = "github:Linux-Defender/Linux-Defender";
+
+  imports = [ inputs.linux-defender.nixosModules.linux-defender ];
+
+  programs.linux-defender.enable = true;
+  # Required for the privileged helper; the module warns when it is off.
+  security.polkit.enable = true;
+  security.polkit.enablePkexecWrapper = true;
 }
 ```
+
+To use the app without installing it, run `nix run github:Linux-Defender/Linux-Defender`.
 
 ```bash
 sudo nixos-rebuild switch
 ```
+
+The module enables `services.clamav.daemon` and `services.clamav.updater`. If ClamAV is already provided by another module or an imperative install, set `programs.linux-defender.clamav = false` and keep that configuration. The on-access scanner (`services.clamav.clamonacc`) is left to your system, because it changes how every file read on the host behaves.
 
 There is nothing to install from the app on NixOS: the privileged helper and its Polkit policy come from the same configuration, `install-privileged-helper` and the repair dialog both say so, and the ClamAV configuration pages show the files `/nix/store` provides read-only instead of editing them, since the next build would undo an edit. System tools are resolved from the current generation in `/run/current-system/sw/bin`, so the scanner and daemon are found even though they are not in `/usr/bin`.
 

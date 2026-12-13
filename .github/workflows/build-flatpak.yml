@@ -4,8 +4,43 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+    # Flatpak was the only package format without a path filter, so a
+    # documentation-only push rebuilt the whole bundle on both architectures.
+    # Releases (tags) and manual/reusable runs stay unfiltered.
+    paths:
+      - "crates/**"
+      - "desktop/**"
+      - "flathub/**"
+      - "data/**"
+      - "assets/**"
+      - "icons/**"
+      - "po/**"
+      - "vendor/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "scripts/flatpak-release-source.awk"
+      - "scripts/generate-flatpak-sources.sh"
+      - "scripts/fix-yarn-lock-specs.py"
+      - ".github/workflows/build-flatpak.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "crates/**"
+      - "desktop/**"
+      - "flathub/**"
+      - "data/**"
+      - "assets/**"
+      - "icons/**"
+      - "po/**"
+      - "vendor/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "rust-toolchain.toml"
+      - "scripts/flatpak-release-source.awk"
+      - "scripts/generate-flatpak-sources.sh"
+      - "scripts/fix-yarn-lock-specs.py"
+      - ".github/workflows/build-flatpak.yml"
   workflow_dispatch:
   workflow_call:
 

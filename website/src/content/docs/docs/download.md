@@ -1,12 +1,12 @@
 ---
 title: Get Linux Defender
-description: One starting point for every Linux desktop — one product, five app packages and a Fedora/RHEL helper, no feature fragmentation.
+description: One starting point for every Linux desktop — one product, six app packages and a Fedora/RHEL helper, no feature fragmentation.
 badge:
   text: Latest release
   variant: success
 ---
 
-Linux Defender is **one product**. DEB, AppImage, Flatpak, Snap, and AUR share one version, application id and host-ClamAV boundary, and all five ship the same file-manager actions; AUR builds from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
+Linux Defender is **one product**. DEB, AppImage, Flatpak, Snap, AUR, and Nix share one version, application id and host-ClamAV boundary, and all six ship the same file-manager actions; AUR and Nix build from source. Fedora/RHEL additionally get a matching privileged-helper RPM because no app RPM exists. There is no reduced "universal" build and no format with extra app features.
 
 ## One path that works everywhere
 
@@ -29,6 +29,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
 - **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
 - **Snap**: classic confinement for hosts managed by snapd.
+- **Nix**: `nix run github:Linux-Defender/Linux-Defender` for the app alone, or the flake's NixOS module to install it, its privileged helper and policy, and `services.clamav` declaratively.
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.
 

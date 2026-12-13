@@ -72,6 +72,8 @@ python3 scripts/tests/test_external_links.py >/dev/null 2>&1 || fail "external l
 
 step "All package formats (DEB/RPM/AppImage/Flatpak/Snap/AUR) and Sway wiring"
 python3 scripts/check-packaging-consistency.py || fail "packaging consistency"
+python3 scripts/check-nix-packaging.py || fail "nix packaging"
+python3 scripts/tests/test_nix_packaging.py >/dev/null || fail "nix packaging guard tests"
 python3 scripts/check-packaging-license.py || fail "package license staging"
 python3 scripts/check-aur-consistency.py || fail "AUR consistency"
 python3 scripts/check-sway-integration.py || fail "Sway integration wiring"

@@ -57,6 +57,15 @@ FORMATS = {
         "workflow": "build-aur.yml",
         "marker": "linux-defender",
     },
+    # Nix ships the same binaries, desktop entry, policy and icons as the other
+    # formats through a flake plus a NixOS and a Home Manager module.
+    "Nix": {
+        "files": ["flake.nix", "flake.lock", "nix/README.md", "nix/package.nix",
+                  "nix/nixos-module.nix", "nix/home-manager-module.nix",
+                  "nix/tests/nixos.nix"],
+        "workflow": "build-all.yml",
+        "marker": "linux-defender",
+    },
 }
 BADGES = [
     "build-appimage.yml", "build-aur.yml", "build-deb.yml", "build-flatpak.yml", "build-rpm.yml",
@@ -290,10 +299,11 @@ def main() -> int:
     # Parity/status documentation must mention every packaging format.
     status = read(ROOT / "docs/clamui-fork/STATUS.md")
     docs_index = read(ROOT / "docs/README.md")
-    for token in ("DEB", "RPM", "AppImage", "Flatpak", "Snap", "AUR"):
+    for token in ("DEB", "RPM", "AppImage", "Flatpak", "Snap", "AUR", "Nix"):
         if token not in status:
             failures.append(f"fork STATUS does not record {token} packaging")
-    for folder in ("debian", "rpm", "appimage", "flathub", "snap", "aur"):
+    # Nix ships through the flake at the repository root, whose guide is nix/.
+    for folder in ("debian", "rpm", "appimage", "flathub", "snap", "aur", "nix"):
         if f"../{folder}/README.md" not in docs_index:
             failures.append(f"docs/README.md does not link {folder}/README.md")
 

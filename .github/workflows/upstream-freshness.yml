@@ -58,8 +58,8 @@ jobs:
         run: |
           {
             echo "## Upstream freshness"
-            echo "- Drifted imported skills: $SKILLS (\${SKILL_NAMES:-none})"
-            echo "- Moved parity pins: $PARITY (\${PARITY_NAMES:-none})"
+            echo "- Drifted imported skills: $SKILLS (${SKILL_NAMES:-none})"
+            echo "- Moved parity pins: $PARITY (${PARITY_NAMES:-none})"
             echo "- Fetch errors: $ERRORS"
           } >> "$GITHUB_STEP_SUMMARY"
 
@@ -87,8 +87,8 @@ jobs:
           The weekly Upstream Freshness check found work that needs a review. The two
           sections are different tasks; each one has its own response.
 
-          - Drifted imported skills: $SKILLS (\${SKILL_NAMES:-none})
-          - Moved parity pins: $PARITY (\${PARITY_NAMES:-none})
+          - Drifted imported skills: $SKILLS (${SKILL_NAMES:-none})
+          - Moved parity pins: $PARITY (${PARITY_NAMES:-none})
           - Fetch errors: $ERRORS
           - Run: $RUN_URL
 

@@ -11,11 +11,14 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. Runs on `ubuntu-latest`, whose image ships third-party apt repositories; the Chromium install for Mermaid therefore retries, falls back to a browser-only install, and proves the browser launches before the build depends on it. |
 | `doc-links.yml` | Weekly | Every external documentation link. |
+| `fuzz.yml` | Weekly | `cargo-fuzz` targets over the ClamAV transcript parsers and configuration validation; pull requests that touch the core fuzz for 90 seconds per target, the weekly and manual runs use ten minutes, and a crash uploads its input as an artifact. |
+| `scorecard.yml` | Weekly | OpenSSF Scorecard supply-chain analysis, published to the Scorecard API and uploaded to code scanning; runs without `SCORECARD_TOKEN` by falling back to the default token. |
 | `main-health.yml` | Every two hours | The most recent run on `main` of every other workflow; opens one "Failed runs on main" issue, refreshes it, and closes it once nothing is red. |
 | `proof-html.yml` | Weekly | Built-site HTML structure (DOCTYPE, duplicate IDs, alt text); installs Playwright for Mermaid and validates a throwaway copy with the `/Linux-Defender/` base path rewritten to root. |
 | `packaging-sync.yml` | Weekly | All six package formats, version/app-id agreement, and the AUR reference in `packaging-lock.json`. |
 | `signature-database.yml` | Weekly | Host ClamAV database age, EICAR detection, and the product-default URLhaus export. |
 | `zizmor.yml` | Weekly | Workflow/action security audit: unpinned actions, over-broad permissions, template injection, credential persistence; weekly schedule catches newly known-vulnerable actions. |
+| `nix.yml` | Weekly | The flake: builds the package and asserts the helper, policy and desktop entry it ships, then evaluates the three NixOS module configurations. The NixOS VM test needs KVM, so it runs where `nix flake check` does. |
 | `osv-scan.yml` | Weekly | Every lockfile (Rust application and fuzz, all three Bun workspaces) through OSV-Scanner, the engine behind the GitHub advisory page. |
 | `upstream-freshness.yml` | Weekly | Imported skill hashes in `skills-lock.json` and every reviewed upstream head in `parity-lock.json` (ClamUI, Lenspect, ClamTk, ClamAV Bytecode Compiler, four ClamTk desktop plugins, ClamTk build files, Thunar Shredder). |
 

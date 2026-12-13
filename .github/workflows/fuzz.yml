@@ -1,0 +1,97 @@
+name: Fuzzing
+
+# Runs the cargo-fuzz targets in fuzz/ against the ClamAV transcript parsers
+# and configuration validation. Pull requests that touch the core or the
+# harness fuzz for 90 seconds per target; the weekly run and manual runs use
+# ten minutes. A crash fails the job and its input is uploaded as an artifact,
+# so a regression cannot land silently the way an unrun harness would allow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "fuzz/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/fuzz.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "crates/**"
+      - "fuzz/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/fuzz.yml"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fuzz-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  fuzz:
+    name: Fuzz (${{ matrix.target }})
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        # One job per target so a crash in one does not hide the others.
+        target: [scan_output, clamav_config, freshclam_output]
+    env:
+      RUST_NIGHTLY: nightly-2026-11-25
+      FUZZ_SECONDS: ${{ github.event_name == 'schedule' && 600 || 90 }}
+      FUZZ_TARGET: ${{ matrix.target }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # libfuzzer needs a C++ toolchain; the core crate links glib.
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install -y build-essential libglib2.0-dev pkg-config
+
+      # cargo-fuzz links libfuzzer, which ships with nightly only. Pinning the
+      # date keeps the sanitizer behaviour reproducible run to run.
+      - name: Install Rust nightly and cargo-fuzz
+        run: |
+          rustup toolchain install "$RUST_NIGHTLY" --profile minimal
+          # Also selects the toolchain that the cache key is derived from.
+          echo "RUSTUP_TOOLCHAIN=$RUST_NIGHTLY" >> "$GITHUB_ENV"
+          cargo "+$RUST_NIGHTLY" install cargo-fuzz --version 0.13.2 --locked
+
+      # fuzz/Cargo.lock is tracked and scanned by OSV, so the harness builds
+      # from its own pinned graph instead of borrowing the shipped lockfile.
+      - name: Cache fuzz build
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: fuzz -> target
+          # The targets share their dependencies, so one cache serves all.
+          shared-key: fuzz
+          save-if: ${{ github.ref == 'refs/heads/main' && matrix.target == 'scan_output' }}
+
+      # Corpus inputs found here are not committed; the seeds in fuzz/seeds
+      # are the tracked starting points.
+      - name: Run target with AddressSanitizer
+        run: |
+          cargo "+$RUST_NIGHTLY" fetch --manifest-path fuzz/Cargo.toml
+          mkdir -p "fuzz/corpus/$FUZZ_TARGET"
+          cargo "+$RUST_NIGHTLY" fuzz run --codegen-units 8 "$FUZZ_TARGET" \
+            "fuzz/corpus/$FUZZ_TARGET" "fuzz/seeds/$FUZZ_TARGET" -- \
+            -max_total_time="$FUZZ_SECONDS" -max_len=16384
+
+      # Keeps the crashing input for a deterministic reproducer.
+      - name: Upload crash inputs
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fuzz-crash-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}/
+          if-no-files-found: ignore
+          retention-days: 7

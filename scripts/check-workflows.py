@@ -195,6 +195,16 @@ def main() -> int:
         for ref in _re.findall(r"steps\.([A-Za-z0-9_-]+)\.outputs\.", text):
             if ref not in declared:
                 failures.append(f"{path.name}: references undeclared step id {ref}")
+        # A backslash-escaped expansion (`\${NAME:-none}`) is printed
+        # verbatim rather than expanded. That shipped once and left a review
+        # issue reading "${PARITY_NAMES:-none}" instead of the pin names.
+        for match in _re.finditer(r"\\\$\{([A-Za-z_][A-Za-z0-9_]*)(:?-[^}]*)?\}", text):
+            name = match.group(1)
+            if name.startswith("steps.") or name == "GITHUB_":
+                continue
+            failures.append(
+                f"{path.name}: escaped shell expansion ${{{name}}} is emitted literally"
+            )
 
     # Drift reporters must fail the run after opening the issue, and container
     # images must be digest-pinned like the `uses:` actions.

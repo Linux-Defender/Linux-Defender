@@ -138,6 +138,7 @@ forgotten or orphaned.
 - [flathub/README](../flathub/README.md)
 - [flathub/RELEASE_NOTES](../flathub/RELEASE_NOTES.md)
 - [fuzz/README](../fuzz/README.md)
+- [nix/README](../nix/README.md)
 - [po/TRANSLATION-REVIEW](../po/TRANSLATION-REVIEW.md)
 - [rpm/README](../rpm/README.md)
 - [snap/README](../snap/README.md)

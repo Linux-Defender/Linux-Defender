@@ -44,7 +44,10 @@
         "snap/",
         "aur/",
         "rpm/",
-        "data/"
+        "data/",
+        "nix/",
+        "flake.nix",
+        "flake.lock"
       ],
       "extensions": [
         "",
@@ -54,7 +57,8 @@
         ".toml",
         ".xml",
         ".yaml",
-        ".yml"
+        ".yml",
+        ".nix"
       ]
     },
     "docs": {
@@ -602,6 +606,21 @@
         ],
         "docs": [
           "polkit"
+        ]
+      }
+    },
+    {
+      "id": "privileged-helper-identity",
+      "why": "The privileged helper runs as root from a fixed path named by the polkit policy. The core, every package recipe, the Nix modules and the docs must agree on that path and the action id, or authorization silently fails.",
+      "layers": {
+        "core": [
+          "linux-defender-apply-preferences"
+        ],
+        "packaging": [
+          "linux-defender-apply-preferences"
+        ],
+        "docs": [
+          "linux-defender-apply-preferences"
         ]
       }
     }
