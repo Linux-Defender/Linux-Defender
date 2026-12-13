@@ -5,6 +5,7 @@ import { helperTrustFailure } from "./helperTrustError";
 import { Icon } from "./Icon";
 import { _ } from "./i18n";
 import { Modal } from "./Modal";
+import { errorMessage } from "./errorMessage";
 
 const HELPER_PATH = "/usr/bin/linux-defender-apply-preferences";
 const REPAIR_GUIDE_URL = "https://linux-defender.github.io/Linux-Defender/docs/troubleshooting/#a-privileged-settings-change-is-blocked";
@@ -33,7 +34,7 @@ export function HelperTrustErrorDialog({
   const canOfferInstall = missing && canInstall;
   const openRepairGuide = (): void => {
     void openExternal(REPAIR_GUIDE_URL).catch((error: unknown) => {
-      notify(_("Could not open documentation: {error}", { error: String(error) }), "error");
+      notify(_("Could not open documentation: {error}", { error: errorMessage(error) }), "error");
     });
   };
 

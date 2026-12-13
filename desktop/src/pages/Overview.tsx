@@ -16,6 +16,7 @@ import {
 } from "../protection";
 import { useActivityRefresh } from "./useActivityRefresh";
 import { resultStore } from "../resultStore";
+import { errorMessage } from "../errorMessage";
 
 type ScannerStatus = {
   available?: boolean;
@@ -36,7 +37,7 @@ function scanStatusLabel(status: string): string {
 }
 
 function readableError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return errorMessage(error);
 }
 
 function parseQuarantineCount(value: unknown): number | null {

@@ -5,6 +5,7 @@ import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { Modal } from "../Modal";
 import { activeProviders, combinedVerdict, type InspectionMode, type UrlProvider, type UrlscanSubmission, type VirusTotalSubmission } from "../urlInspection";
+import { errorMessage } from "../errorMessage";
 
 type Visibility = "private" | "unlisted" | "public";
 type Provider = InspectionMode;
@@ -46,7 +47,7 @@ function openPreferencesSection(section: "virustotal" | "urlscan"): void {
 
 function useSafeOpen(setError: (message: string | null) => void): (url: string) => void {
   return (url: string): void => {
-    void openExternal(url).catch((reason: unknown) => setError(String(reason)));
+    void openExternal(url).catch((reason: unknown) => setError(errorMessage(reason)));
   };
 }
 
@@ -150,7 +151,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       const savedTone = saved.status === "locked" || saved.status === "unavailable" || saved.backend === "plaintext_fallback" ? "warning" : "success";
       notify(saved.message ?? _("API key saved"), savedTone);
     } catch (reason) {
-      notify(_("Unable to save the API key: {error}", { error: String(reason) }), "error");
+      notify(_("Unable to save the API key: {error}", { error: errorMessage(reason) }), "error");
     } finally {
       setBusy(false);
     }
@@ -170,7 +171,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       const deletedTone = deleted.status === "locked" || deleted.status === "unavailable" ? "warning" : "success";
       notify(deleted.message ?? _("API key deleted"), deletedTone);
     } catch (reason) {
-      notify(_("Unable to delete the API key: {error}", { error: String(reason) }), "error");
+      notify(_("Unable to delete the API key: {error}", { error: errorMessage(reason) }), "error");
     } finally {
       setBusy(false);
     }
@@ -218,7 +219,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         notify(targets.length > 1 ? _("URL submitted to both services") : _("URL submitted successfully"), "success");
       }
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
@@ -255,7 +256,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         .then(() => notify(missingProvider === "urlscan"
           ? _("Opened the urlscan.io website in your browser")
           : _("Opened the VirusTotal upload page in your browser"), "info"))
-        .catch((reason: unknown) => setError(String(reason)));
+        .catch((reason: unknown) => setError(errorMessage(reason)));
       return;
     }
     if (action === "prompt") {

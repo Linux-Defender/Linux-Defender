@@ -4,6 +4,7 @@ import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, 
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
+import { errorMessage } from "../errorMessage";
 
 type SocketFilter = "all" | "listener" | "connection";
 type VirusTotalConfirmation = { address: string; url: string };
@@ -70,7 +71,7 @@ function isVirusTotalIpAddress(address: string): boolean {
 
 
 function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return errorMessage(error);
 }
 
 function endpointFrom(value: unknown): NetworkEndpoint | null {

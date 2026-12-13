@@ -20,11 +20,12 @@ import {
 } from "../protection";
 import { useActivityRefresh } from "./useActivityRefresh";
 import { resultStore } from "../resultStore";
+import { errorMessage } from "../errorMessage";
 
 type Timeframe = "day" | "week" | "month" | "all";
 
 function readableError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return errorMessage(error);
 }
 
 function scanStatusLabel(status: string): string {

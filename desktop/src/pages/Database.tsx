@@ -4,6 +4,7 @@ import { _, ngettext } from "../i18n";
 import { notify, onEvent, request } from "../api";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
+import { errorMessage } from "../errorMessage";
 
 type FreshclamStatus = {
   installed: boolean;
@@ -66,7 +67,7 @@ type DatabaseProps = {
 
 
 function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return errorMessage(error);
 }
 
 function serviceDescription(service: ServiceStatus): string {

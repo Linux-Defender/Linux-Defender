@@ -12,6 +12,7 @@ import { isHelperTrustError } from "../helperTrustError";
 import { _ } from "../i18n";
 import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
 import { partitionByElevation, pendingProposals } from "../savePlan";
+import { errorMessage } from "../errorMessage";
 
 type ConfigKind = "freshclam" | "clamd";
 type ConfigValues = Record<string, string[]>;
@@ -477,7 +478,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       setScanner(status);
       if (confirmedBackend.current === backendRef.current) setBackend(status.configured_backend);
     } catch (error) {
-      notify(String(error), "error");
+      notify(errorMessage(error), "error");
     }
   }, []);
 
@@ -502,7 +503,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         setSchedule(next);
         setScheduleBaseline(next);
       } catch (error) {
-        notify(String(error), "error");
+        notify(errorMessage(error), "error");
       }
     })();
   }, [loadConfig, refreshScanner]);
@@ -553,7 +554,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         notify(_("Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.", { path: detected.path }), "warning");
       }
     } catch (error) {
-      notify(String(error), "error");
+      notify(errorMessage(error), "error");
     }
   }, [selectConfig]);
 
@@ -567,7 +568,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       }
       await selectConfig(kind, path);
     } catch (error) {
-      notify(String(error), "error");
+      notify(errorMessage(error), "error");
     }
   }, [selectConfig]);
 
@@ -599,7 +600,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       notify(_("Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them."), "success");
     } catch (error) {
       if (requestId === loadRequests.current[kind]) {
-        notify(String(error), "error");
+        notify(errorMessage(error), "error");
       }
     } finally {
       setConfigLoadCount((count) => count - 1);
@@ -642,7 +643,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     try {
       await openExternal(url);
     } catch (error) {
-      notify(`${_("Could not open link")}: ${String(error)}`, "error");
+      notify(`${_("Could not open link")}: ${errorMessage(error)}`, "error");
     }
   };
 
@@ -664,7 +665,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       // A newer save may have committed while this one failed; never roll it back.
       if (sequence !== backendSequence.current) return;
       setBackend(previous);
-      notify(String(error), "error");
+      notify(errorMessage(error), "error");
     }
   }, [backend, refreshScanner]);
 
@@ -836,7 +837,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       if (!isCurrentAttempt()) {
         return;
       }
-      const technicalDetails = String(error);
+      const technicalDetails = errorMessage(error);
       const message = _("Some changes could not be applied.");
       setReport({ tone: "error", message, technicalDetails });
       notify(isHelperTrustError(technicalDetails) ? technicalDetails : `${message}: ${technicalDetails.split("\n", 1)[0]}`, "error");

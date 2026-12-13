@@ -289,7 +289,7 @@ export default function Audit(): JSX.Element {
         applySection(section);
       }
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
     } finally {
       setDeepRunning(null);
     }

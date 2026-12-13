@@ -4,6 +4,7 @@ import { Icon } from "../Icon";
 import { _, ngettext, scanStatusLabel } from "../i18n";
 import { Modal } from "../Modal";
 import { useActivityRefresh } from "./useActivityRefresh";
+import { errorMessage } from "../errorMessage";
 
 type LogEntry = {
   id: string;
@@ -70,7 +71,7 @@ function asEntries(value: unknown): LogEntry[] {
 }
 
 function readableError(error: unknown): string {
-  return error instanceof Error ? error.message : String(error);
+  return errorMessage(error);
 }
 
 function formatDate(value: string): string {

@@ -40,6 +40,7 @@ import Results from "./pages/Results";
 import Scan from "./pages/Scan";
 import Statistics from "./pages/Statistics";
 import { WindowControls } from "./WindowControls";
+import { errorMessage } from "./errorMessage";
 
 type NavigationDetail = { page: PageId; args: Record<string, unknown> };
 type Toast = { id: number; message: string; type: "success" | "error" | "info" | "warning" };
@@ -381,7 +382,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         try {
           await restartApplication();
         } catch (error) {
-          notify(error instanceof Error ? error.message : String(error), "error");
+          notify(errorMessage(error), "error");
         }
       })();
     };
@@ -401,7 +402,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       await flushPreferencesBeforeClose();
       await closeApplication("quit");
     } catch (error) {
-      notify(error instanceof Error ? error.message : String(error), "error");
+      notify(errorMessage(error), "error");
     } finally {
       closeInFlight.current = false;
     }
@@ -415,7 +416,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       await flushPreferencesBeforeClose();
       await closeApplication(choice, remember);
     } catch (error) {
-      notify(error instanceof Error ? error.message : String(error), "error");
+      notify(errorMessage(error), "error");
     } finally {
       closeInFlight.current = false;
     }
@@ -432,7 +433,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       await flushPreferencesBeforeClose();
       await closeApplication(closeIntent === "quit" ? "quit" : undefined);
     } catch (error) {
-      notify(error instanceof Error ? error.message : String(error), "error");
+      notify(errorMessage(error), "error");
     } finally {
       closeInFlight.current = false;
     }
@@ -485,7 +486,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       selectPage("scan");
       localEvent("open-targets", { paths });
     } catch (error) {
-      notify(error instanceof Error ? error.message : String(error), "error");
+      notify(errorMessage(error), "error");
     }
   }, [selectPage]);
 
@@ -550,7 +551,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         setHelperError(result.detail ?? _("The privileged helper is still unavailable. Try again or install it manually."));
       }
     } catch (error) {
-      setHelperError(error instanceof Error ? error.message : String(error));
+      setHelperError(errorMessage(error));
     } finally {
       helperInstallInFlightRef.current = false;
       setHelperInstalling(false);
@@ -562,7 +563,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       try {
         await request("settings.update", { privileged_helper_prompt_skipped_version: helperStatus.version });
       } catch (error) {
-        notify(error instanceof Error ? error.message : String(error), "error");
+        notify(errorMessage(error), "error");
         return;
       }
     }
@@ -603,7 +604,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       })
       .catch((error: unknown) => {
         if (!disposed) {
-          setAboutCreditsError(error instanceof Error ? error.message : String(error));
+          setAboutCreditsError(errorMessage(error));
         }
       });
     return () => {
@@ -759,7 +760,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
           void (async () => {
             await flushPreferencesBeforeClose();
             await closeApplication("quit");
-          })().catch((error: unknown) => notify(error instanceof Error ? error.message : String(error), "error"));
+          })().catch((error: unknown) => notify(errorMessage(error), "error"));
         }
         return;
       }
@@ -827,7 +828,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         }
         stopEvents = unlisten;
       })
-      .catch((error: unknown) => notify(error instanceof Error ? error.message : String(error), "error"));
+      .catch((error: unknown) => notify(errorMessage(error), "error"));
 
     void (async () => {
       const [startupResult, settingsResult, helperResult] = await Promise.allSettled([
@@ -1101,7 +1102,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
             </div>
           </div>
         ) : null}
-        {!startupInfo.systemTitlebar ? <WindowControls onError={(error) => notify(error instanceof Error ? error.message : String(error), "error")} /> : null}
+        {!startupInfo.systemTitlebar ? <WindowControls onError={(error) => notify(errorMessage(error), "error")} /> : null}
       </header>
       <aside className="sidebar" aria-label={_("Main navigation")}>
         <div className="brand" aria-label={_("Linux Defender")}>

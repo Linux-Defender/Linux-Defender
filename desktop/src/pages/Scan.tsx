@@ -3,6 +3,7 @@ import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext, scanStatusLabel } from "../i18n";
 import { copyText, navigate, notify, onEvent, openExternal, openPaths, request, startupState } from "../api";
+import { cancelReplyStillApplies } from "../cancelReply";
 import { resultStore } from "../resultStore";
 import { formatScanOutput } from "../scanOutput";
 // Shared with the Preferences page so one shut-down choice drives both places.
@@ -12,6 +13,7 @@ import { ScanLogViewport } from "../ScanLogViewport";
 import { profileDescription, profileLabel } from "../profilePresentation";
 import Urlscan from "./Urlscan";
 import { ScanProgressPanel, type ScanProgress, type Threat } from "../ScanProgressPanel";
+import { errorMessage } from "../errorMessage";
 
 type Profile = { id: string; name: string; targets: string[]; exclusions: { paths?: string[]; patterns?: string[] }; is_default: boolean; description: string; options: Record<string, unknown> };
 type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; per_target_results?: ScanResult[] };
@@ -217,7 +219,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       window.dispatchEvent(new CustomEvent("linux-defender-vt-result", { detail: { id, result } }));
       onClose();
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
@@ -234,7 +236,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       await request("virustotal.key_save", { key });
       await start();
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
       setBusy(false);
     }
   };
@@ -247,7 +249,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       await openExternal(VT_UPLOAD_URL);
       onClose();
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
@@ -269,7 +271,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
     {busy && progress && <div className="progress-block" role="status" aria-live="polite">
       <p>{progress.stage === "hashing" ? _("Calculating file hash…") : progress.stage === "checking" ? _("Checking the VirusTotal file report…") : progress.stage === "uploading" ? _("Uploading file to VirusTotal…") : _("VirusTotal is analyzing the file…")}</p>
       {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress className="progress" aria-label={_("Upload progress")} max={Math.max(progress.bytes_total, 1)} value={Math.min(progress.bytes_sent, progress.bytes_total)} /><small>{(progress.bytes_sent / 1048576).toFixed(1)} / {(progress.bytes_total / 1048576).toFixed(1)} MiB</small></> : null}
-      {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(String(reason)))}>{_("Open VirusTotal analysis")}</button>}
+      {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(errorMessage(reason)))}>{_("Open VirusTotal analysis")}</button>}
       <button className="button" type="button" onClick={() => void cancel()}>{_("Cancel scan")}</button>
     </div>}
     {error && <p className="error" role="alert">{error}</p>}
@@ -313,7 +315,7 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
       setPreview(folder);
       setKeyPresent(key.present === true);
     }).catch((reason: unknown) => {
-      if (active) setError(String(reason));
+      if (active) setError(errorMessage(reason));
     });
     return () => { active = false; };
   }, [path]);
@@ -357,7 +359,7 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
       const scan = await request<VTFolderResult>("virustotal.folder_scan", { id, path, files: preview.files });
       setResult(scan);
     } catch (reason) {
-      setError(String(reason));
+      setError(errorMessage(reason));
     } finally {
       setBusy(false);
     }
@@ -390,12 +392,12 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
       <p>{_("File {current} of {total}: {stage}", { current: progress.index, total: progress.total, stage: progress.stage === "hashing" ? _("hashing") : progress.stage === "uploading" ? _("uploading") : _("analyzing") })}</p>
       {progress.stage === "hashing" || progress.stage === "uploading" ? <><progress className="progress" aria-label={_("Folder scan progress")} max={Math.max(progress.bytes, 1)} value={Math.min(progress.sent, progress.bytes)} /><small>{(progress.sent / 1048576).toFixed(1)} / {(progress.bytes / 1048576).toFixed(1)} MiB</small></> : null}
       <code className="path-value">{progress.path}</code>
-      {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(String(reason)))}>{_("Open VirusTotal analysis")}</button>}
+      {progress.analysis_url && <button className="button" type="button" onClick={() => void openExternal(progress.analysis_url!).catch((reason: unknown) => setError(errorMessage(reason)))}>{_("Open VirusTotal analysis")}</button>}
       <button className="button" type="button" onClick={() => void cancel()}>{_("Cancel scan")}</button>
     </div>}
     {result && <>
       <div className="notice" role="status"><strong>{ngettext("{count} of {total} file scanned", "{count} of {total} files scanned", result.scanned_files, { count: result.scanned_files, total: result.total_files })}</strong><p>{ngettext("{count} detection reported", "{count} detections reported", totalDetections, { count: totalDetections })}{result.cancelled ? ` — ${_("cancelled")}` : ""}</p></div>
-      <ul className="compact-list">{result.results.map((item) => <li key={item.file_path}><span className="row"><code className="path-value">{item.file_path}</code><strong>{item.detections}/{item.total_engines}</strong></span>{item.error_message && <small>{item.error_message}</small>}{item.permalink && <button className="button" type="button" onClick={() => void openExternal(item.permalink!).catch((reason: unknown) => setError(String(reason)))}>{_("View on VirusTotal")}</button>}</li>)}</ul>
+      <ul className="compact-list">{result.results.map((item) => <li key={item.file_path}><span className="row"><code className="path-value">{item.file_path}</code><strong>{item.detections}/{item.total_engines}</strong></span>{item.error_message && <small>{item.error_message}</small>}{item.permalink && <button className="button" type="button" onClick={() => void openExternal(item.permalink!).catch((reason: unknown) => setError(errorMessage(reason)))}>{_("View on VirusTotal")}</button>}</li>)}</ul>
       <div className="dialog-actions"><button className="button primary" type="button" onClick={onClose}>{_("Close")}</button></div>
     </>}
   </Modal>;
@@ -441,14 +443,14 @@ export default function Scan() {
     try {
       setProfiles((await request<{ profiles: Profile[] }>("profiles.list")).profiles);
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Unable to load scan profiles"), detail: String(reason) });
+      setNotice({ kind: "error", message: _("Unable to load scan profiles"), detail: errorMessage(reason) });
     }
   }, []);
   const refreshStatus = useCallback(async () => {
     try {
       setScanner(await request<ScannerStatus>("scanner.status"));
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Unable to check scanner status"), detail: String(reason) });
+      setNotice({ kind: "error", message: _("Unable to check scanner status"), detail: errorMessage(reason) });
     }
   }, []);
   const replacePaths = useCallback((incoming: string[]) => setPaths(uniquePaths(incoming)), []);
@@ -496,7 +498,7 @@ export default function Scan() {
         const stored = saved !== null && typeof saved === "object" ? (saved as Record<string, unknown>)[SHUTDOWN_AFTER_SCAN_SETTING] : undefined;
         if (typeof stored === "boolean" && stored !== next) setShutdownAfterScan(stored);
       })
-      .catch((reason: unknown) => notify(_("Could not save the shut-down preference: {error}", { error: String(reason) }), "error"));
+      .catch((reason: unknown) => notify(_("Could not save the shut-down preference: {error}", { error: errorMessage(reason) }), "error"));
   }, []);
   const selectedProfile = useMemo(() => profiles.find((profile) => profile.id === profileId) ?? null, [profileId, profiles]);
   const refreshLiveProgress = useCallback(async (id: string) => {
@@ -539,7 +541,7 @@ export default function Scan() {
       });
       if (activeIdRef.current === id) finish(response);
     } catch (reason) {
-      if (activeIdRef.current === id) finish({ status: "error", error_message: String(reason), threat_details: [] });
+      if (activeIdRef.current === id) finish({ status: "error", error_message: errorMessage(reason), threat_details: [] });
     }
   }, [finish, paths, refreshLiveProgress, scanner?.database_available, selectedProfile, shutdownAfterScan]);
 
@@ -719,7 +721,7 @@ export default function Scan() {
       }
       addPaths(selected);
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Unable to choose scan targets"), detail: String(reason) });
+      setNotice({ kind: "error", message: _("Unable to choose scan targets"), detail: errorMessage(reason) });
     }
   };
 
@@ -728,18 +730,26 @@ export default function Scan() {
       const selected = await openPaths({ directory: true, multiple: false });
       if (selected[0]) setVtFolder(selected[0]);
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Unable to open the folder picker"), detail: String(reason) });
+      setNotice({ kind: "error", message: _("Unable to open the folder picker"), detail: errorMessage(reason) });
     }
   };
   const cancel = async () => {
-    if (!activeIdRef.current) return;
+    const id = activeIdRef.current;
+    if (!id) return;
+    // The answer can arrive after the scan finished, which clears the id and
+    // shows the real outcome. Only answer while the same scan is still
+    // running, or a late reply replaces the result with a cancel notice
+    // (upstream #528).
+    const stillRunning = () => cancelReplyStillApplies(id, activeIdRef.current);
     try {
-      const response = await request<{ cancelled?: boolean }>("scanner.cancel", { id: activeIdRef.current });
+      const response = await request<{ cancelled?: boolean }>("scanner.cancel", { id });
+      if (!stillRunning()) return;
       setNotice(response.cancelled === false
         ? { kind: "warning", message: _("The scan had already finished; no cancellation was needed.") }
         : { kind: "warning", message: _("Cancelling scan…") });
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Unable to cancel scan"), detail: String(reason) });
+      if (!stillRunning()) return;
+      setNotice({ kind: "error", message: _("Unable to cancel scan"), detail: errorMessage(reason) });
     }
   };
   const runEicar = async () => {
@@ -764,7 +774,7 @@ export default function Scan() {
         : { id });
       if (activeIdRef.current === id) finish(response);
     } catch (reason) {
-      if (activeIdRef.current === id) finish({ status: "error", error_message: String(reason), threat_details: [] });
+      if (activeIdRef.current === id) finish({ status: "error", error_message: errorMessage(reason), threat_details: [] });
     }
   };
   const drop = (event: DragEvent<HTMLElement>) => {
@@ -788,7 +798,7 @@ export default function Scan() {
     try {
       await copyText(formatScanOutput(scanResult, _("Scan target")));
     } catch (reason) {
-      setNotice({ kind: "error", message: _("Scan error"), detail: String(reason) });
+      setNotice({ kind: "error", message: _("Scan error"), detail: errorMessage(reason) });
     }
   };
 

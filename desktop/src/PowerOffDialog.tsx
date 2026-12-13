@@ -3,6 +3,7 @@ import { notify, onEvent } from "./api";
 import { _, ngettext } from "./i18n";
 import { Modal } from "./Modal";
 import { powerOff, powerOffRequest, type PowerOffRequest } from "./powerOff";
+import { errorMessage } from "./errorMessage";
 
 /**
  * The cancellable countdown the core asks for after an unattended scan.
@@ -82,7 +83,7 @@ export function PowerOffDialog(): ReactNode {
         else stop = unlisten;
       })
       .catch((error: unknown) =>
-        notify(error instanceof Error ? error.message : String(error), "error"),
+        notify(errorMessage(error), "error"),
       );
     return () => {
       disposed = true;
@@ -135,7 +136,7 @@ export function PowerOffDialog(): ReactNode {
       .catch((error: unknown) => {
         // A refused power-off must not retry every render. Close the countdown,
         // report the real reason, and leave the machine on until the user acts.
-        notify(error instanceof Error ? error.message : String(error), "error");
+        notify(errorMessage(error), "error");
         setRequest(null);
       })
       .finally(() => {
