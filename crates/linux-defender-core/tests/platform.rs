@@ -281,6 +281,49 @@ fn removal_rejects_symlinked_managed_parent_without_touching_target() {
     fs::remove_dir_all(outside).expect("remove temporary external root");
 }
 
+/// Fedora Atomic (Silverblue, Kinoite, Bazzite) links /home to var/home, so the
+/// integration root reached through $HOME has a symlinked ancestor (clamui#566).
+/// Walking it from / with O_NOFOLLOW failed with ENOTDIR, so no file manager
+/// integration could be installed or removed on those systems.
+#[cfg(unix)]
+#[test]
+fn installation_follows_symlinks_above_the_integration_root() {
+    use std::os::unix::fs::symlink;
+
+    let base = temporary_share("atomic-home");
+    let var_home = base.join("var/home");
+    fs::create_dir_all(var_home.join("user")).expect("create real home");
+    symlink("var/home", base.join("home")).expect("link home to var/home");
+    let local_share = base.join("home/user/.local/share");
+
+    for (manager, installed) in [
+        (
+            "dolphin",
+            "kio/servicemenus/io.github.linuxdefender.linuxdefender.service.desktop",
+        ),
+        (
+            "nemo",
+            "nemo/actions/io.github.linuxdefender.linuxdefender.nemo_action",
+        ),
+        ("nautilus", "nautilus/scripts/Scan with Linux Defender"),
+    ] {
+        let paths = paths(local_share.clone(), Some("6"));
+        install_integration_at(&paths, manager, false)
+            .unwrap_or_else(|error| panic!("install {manager} through /home symlink: {error}"));
+        assert_eq!(status(&paths, manager), "installed", "{manager}");
+        assert!(
+            paths.local_share.join(installed).exists(),
+            "{manager} integration was not written below the real data directory"
+        );
+        // Removal walks the same root, so it has to follow the symlink too.
+        remove_integration_at(&paths, manager)
+            .unwrap_or_else(|error| panic!("remove {manager} through /home symlink: {error}"));
+        assert_eq!(status(&paths, manager), "not_installed", "{manager}");
+    }
+
+    fs::remove_dir_all(&base).expect("remove temporary integration root");
+}
+
 fn native_paths(root: PathBuf) -> IntegrationPaths {
     IntegrationPaths {
         local_share: root,

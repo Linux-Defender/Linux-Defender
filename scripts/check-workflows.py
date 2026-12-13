@@ -22,6 +22,9 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) == 3 and sys.argv[1] == "--root":
     ROOT = Path(sys.argv[2]).resolve()
+# Build workflows that do not follow the build-<format>.yml prefix. Nix is the
+# seventh format and owns nix.yml, so a prefix-only rule never saw it.
+FORMAT_BUILD_WORKFLOWS = {"nix"}
 TRIGGERS = {
     "push", "pull_request", "schedule", "workflow_dispatch", "workflow_call",
     "release", "issue_comment", "pull_request_target", "repository_dispatch",
@@ -153,6 +156,31 @@ def main() -> int:
                 continue
             if not target.is_file():
                 failures.append(f"{path.name}: reusable workflow does not exist: {use}")
+        # Every format has a build workflow, and a dispatched "Build All
+        # Packages" must prove all of them. Nix was the seventh format and was
+        # neither callable nor called, so a full package build silently skipped
+        # the flake.
+        if path.name == "build-all.yml":
+            called = {
+                use.rsplit("/", 1)[-1]
+                for use in re.findall(r"^\s*uses:\s*\$/\.github/workflows/(\S+)\s*$", path.read_text(encoding="utf-8"), re.M)
+            }
+            # Nix's workflow is nix.yml, not build-nix.yml, so enumerate the
+            # workflows that build a package rather than trusting the prefix;
+            # a `build-*` glob alone silently skipped the seventh format.
+            formats = [p.name for p in sorted((ROOT / ".github/workflows").glob("*.yml"))]
+            for build in sorted(formats):
+                stem = build.removesuffix(".yml")
+                is_format_build = (
+                    stem.startswith("build-")
+                    or stem in FORMAT_BUILD_WORKFLOWS
+                )
+                if not is_format_build or build in ("build-all.yml", "build-sbom.yml"):
+                    continue
+                if build not in called:
+                    failures.append(
+                        f"{path.name}: does not call {build}; a full package build must cover every format"
+                    )
         for job_name, job in (data.get("jobs") or {}).items():
             if not isinstance(job, dict):
                 continue

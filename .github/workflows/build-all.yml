@@ -64,3 +64,10 @@ jobs:
   build-aur:
     needs: verify-ref
     uses: $/.github/workflows/build-aur.yml
+
+  # Nix builds from the flake rather than emitting a release asset, but a
+  # dispatched "build everything" that skipped it would leave the newest format
+  # unproven, so it is called like the rest.
+  build-nix:
+    needs: verify-ref
+    uses: $/.github/workflows/nix.yml

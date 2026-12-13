@@ -46,7 +46,7 @@ class FormatCoverageTests(unittest.TestCase):
             for rel in guard.MASTER_DOCS:
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("deb rpm appimage flatpak snap aur; signed; built and verified by CI; source recipes; Configure Integration staging includes AppImage\n")
+                path.write_text("deb rpm appimage flatpak snap aur nix; signed; built and verified by CI; source recipes; Configure Integration staging includes AppImage\n")
             for directory in guard.PACKAGING.values():
                 (root / directory).mkdir(parents=True, exist_ok=True)
             (root / "README.md").write_text("Configure Integration manager is Flatpak-only; native packages install actions.\n")
@@ -59,11 +59,11 @@ class FormatCoverageTests(unittest.TestCase):
             for rel in guard.MASTER_DOCS:
                 path = root / rel
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("all six: deb rpm appimage flatpak snap aur; Configure Integration staging includes AppImage\n")
+                path.write_text("all seven: deb rpm appimage flatpak snap aur nix; Configure Integration staging includes AppImage\n")
             for directory in guard.PACKAGING.values():
                 (root / directory).mkdir(parents=True, exist_ok=True)
             (root / "RELEASE_NOTES.md").write_text(
-                "deb rpm appimage flatpak snap aur; signed; built and verified by CI; source recipes\n"
+                "deb rpm appimage flatpak snap aur nix; signed; built and verified by CI; source recipes\n"
             )
             (root / "website/src/content/docs/docs/troubleshooting.md").write_text(
                 "Configure Integration staging includes AppImage and Snap\n"
@@ -73,6 +73,34 @@ class FormatCoverageTests(unittest.TestCase):
             security.write_text(security.read_text().replace("snap", ""))
             failures = guard.check(root)
             self.assertTrue(any("SECURITY.md does not mention: snap" in f for f in failures))
+
+    def test_nix_is_a_required_format(self) -> None:
+        """Nix was absent from this guard while every packaging check knew it.
+
+        That is how AGENTS.md and the site kept saying six formats after the
+        flake shipped.
+        """
+        with tempfile.TemporaryDirectory(prefix="ld-format-") as tmp:
+            root = Path(tmp)
+            for rel in guard.MASTER_DOCS:
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("all seven: deb rpm appimage flatpak snap aur nix; Configure Integration staging includes AppImage\n")
+            for directory in guard.PACKAGING.values():
+                (root / directory).mkdir(parents=True, exist_ok=True)
+            (root / "RELEASE_NOTES.md").write_text(
+                "deb rpm appimage flatpak snap aur nix; signed; built and verified by CI; source recipes\n"
+            )
+            (root / "website/src/content/docs/docs/troubleshooting.md").write_text(
+                "Configure Integration staging includes AppImage and Snap\n"
+            )
+            self.assertEqual(guard.check(root), [])
+            self.assertIn("nix", guard.FORMATS)
+            self.assertEqual(guard.PACKAGING["nix"], "nix/")
+            notes = root / "RELEASE_NOTES.md"
+            notes.write_text(notes.read_text().replace("nix", ""))
+            failures = guard.check(root)
+            self.assertTrue(any("RELEASE_NOTES.md does not mention: nix" in f for f in failures))
 
 
 if __name__ == "__main__":

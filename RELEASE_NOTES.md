@@ -2,7 +2,7 @@
 
 Linux Defender 0.7.6 is a reachability and discoverability release on top of the signed 0.7.6 release. It keeps the same asset set: signed DEB app/helper, RPM helper, and AppImage artifacts, checksummed x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`.
 
-The DEB app/helper, RPM helper, AppImage, and both Flatpak bundles are built and verified by CI. Snap and the AUR remain preview/source recipes rather than published store packages.
+The DEB app/helper, RPM helper, AppImage, and both Flatpak bundles are built and verified by CI. Snap and the AUR remain preview/source recipes rather than published store packages, and Nix installs from the flake at the repository root (`nix build .#linux-defender`, or the NixOS/Home Manager module) rather than from a release asset.
 
 Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.6-x86_64.AppImage` and `linux-defender-x86_64.flatpak`. `linux-defender-aarch64.flatpak` is only for ARM64 machines and will not run on x86_64. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`. The AppImage needs host FUSE 2 (`libfuse2`); where FUSE is unavailable, run it as `APPIMAGE_EXTRACT_AND_RUN=1 ./Linux-Defender-0.7.6-x86_64.AppImage`.
 

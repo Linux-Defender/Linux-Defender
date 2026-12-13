@@ -95,6 +95,27 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("workflow_call concurrency group uses github.workflow", result.stderr)
 
+    def test_aggregate_build_must_call_every_format(self) -> None:
+        """Nix is the seventh format and is not named build-nix.yml.
+
+        A `build-*.yml` glob alone never saw it, so a dispatched "Build All
+        Packages" could skip the flake while every other format was proven.
+        """
+        root = self.fixture()
+        path = root / ".github/workflows/build-all.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("uses: $/.github/workflows/nix.yml", text)
+        path.write_text(
+            text.replace(
+                "uses: $/.github/workflows/nix.yml",
+                "uses: $/.github/workflows/build-deb.yml",
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("does not call nix.yml", result.stderr)
+
     def test_self_repository_syntax_is_required(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/build-all.yml"

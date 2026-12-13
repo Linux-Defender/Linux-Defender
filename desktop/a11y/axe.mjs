@@ -44,12 +44,19 @@ let runs = 0;
 const usedExemptions = new Set();
 
 // The shell re-renders as its data arrives, so a sidebar button resolved by a
-// locator can be detached before the click lands. Clicking the map itself
-// survives that; a destination that never mounts still fails loudly below.
+// locator can be detached before the click lands. Playwright would then retry
+// the locator, re-resolve it, and in practice give up with "element was
+// detached from the DOM, retrying" once the shell replaced the whole
+// navigation twice in a row, which is how the Overview click timed out in CI.
+// Waiting for the shell to settle and then clicking inside the page, against
+// the node we just measured, keeps one element reference for the click; a
+// destination that never mounts still fails loudly in check().
 async function navigate(page, name) {
   const problems = [];
   page.on("pageerror", (error) => problems.push(error.message));
-  await page.getByRole("button", { name, exact: true }).click();
+  const handle = await page.getByRole("button", { name, exact: true }).elementHandle({ timeout: 15_000 });
+  await settle(page);
+  await handle.evaluate((element) => element.click(), undefined, { timeout: 15_000 });
   await settle(page);
   return problems;
 }
