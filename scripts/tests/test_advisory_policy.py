@@ -80,6 +80,9 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         (root / "Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
         (root / "fuzz").mkdir()
         (root / "fuzz/Cargo.lock").write_text(CARGO_LOCK, encoding="utf-8")
+        # OSV-Scanner reads the config beside the scanned file and does not
+        # descend, so every lockfile directory carries the reviewed policy.
+        (root / "fuzz/osv-scanner.toml").write_text(OSV_TOML, encoding="utf-8")
         return root
 
     def test_real_repository_passes(self) -> None:
@@ -167,6 +170,27 @@ class AdvisoryPolicyGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("[licenses] section is missing", result.stderr)
+
+    def test_lockfile_without_sidecar_config_fails(self) -> None:
+        """Scorecard scans each lockfile with only its own directory's config.
+
+        OSV-Scanner does not descend into child directories when looking for a
+        policy, so fuzz/Cargo.lock was scanned with no policy while CI passed
+        --config explicitly. Three unmaintained notices stayed reported for
+        weeks because of that gap.
+        """
+        root = self.fixture()
+        (root / "fuzz/osv-scanner.toml").unlink()
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("has no osv-scanner.toml beside it", result.stderr)
+
+    def test_sidecar_config_that_drifts_fails(self) -> None:
+        root = self.fixture()
+        (root / "fuzz/osv-scanner.toml").write_text(OSV_TOML + "\n# drift\n", encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("differs from osv-scanner.toml", result.stderr)
 
 
 if __name__ == "__main__":

@@ -71,6 +71,42 @@ def osv_ids(root: Path) -> tuple[set[str], list[str]]:
     return ids, failures
 
 
+def osv_sidecars(root: Path) -> list[str]:
+    """Every directory with a lockfile needs its own osv-scanner.toml.
+
+    OSV-Scanner reads the config beside the scanned file and does not descend
+    into child directories. The workflow passes --config=osv-scanner.toml
+    explicitly, so CI was covered, but the OpenSSF Scorecard runs its own scan
+    without that flag: fuzz/Cargo.lock was scanned with no policy at all, which
+    is why three "unmaintained" notices stayed reported against the project long
+    after the root file recorded them. Scorecard and CI must see one policy.
+    """
+    failures: list[str] = []
+    root_config = root / "osv-scanner.toml"
+    if not root_config.is_file():
+        return failures
+    for lock in sorted(root.rglob("*Cargo.lock")):
+        if any(part in {"target", "node_modules", ".git"} for part in lock.parts):
+            continue
+        directory = lock.parent
+        if directory == root:
+            continue
+        sidecar = directory / "osv-scanner.toml"
+        rel = lock.relative_to(root).as_posix()
+        if not sidecar.is_file():
+            failures.append(
+                f"{rel} has no osv-scanner.toml beside it, so OSV-Scanner and Scorecard "
+                f"scan it with no policy; copy the reviewed root file to "
+                f"{sidecar.relative_to(root).as_posix()}"
+            )
+        elif sidecar.read_text(encoding="utf-8") != root_config.read_text(encoding="utf-8"):
+            failures.append(
+                f"{sidecar.relative_to(root).as_posix()} differs from osv-scanner.toml; "
+                "one reviewed policy must cover every lockfile"
+            )
+    return failures
+
+
 LOCKFILES = ("Cargo.lock", "fuzz/Cargo.lock")
 
 
@@ -134,6 +170,7 @@ def main() -> int:
         failures.append(f"{advisory}: ignored in osv-scanner.toml but not in deny.toml")
     locked, lock_failures = locked_packages(ROOT)
     failures.extend(lock_failures)
+    failures.extend(osv_sidecars(ROOT))
     overrides, override_failures = override_names(ROOT)
     failures.extend(override_failures)
     for name in sorted(overrides - set(locked)):

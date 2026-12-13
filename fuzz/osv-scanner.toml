@@ -1,0 +1,74 @@
+# OSV-Scanner configuration, also read by the OpenSSF Scorecard
+# "Vulnerabilities" check. It sits next to Cargo.lock.
+#
+# Every entry below was reviewed against Cargo.lock on 2026-12-03. None is an
+# exploitable vulnerability with a patched release available for the locked
+# dependency graph. `cargo audit` in CI keeps reporting all of them as
+# warnings, so they stay visible. Remove an entry as soon as its dependency
+# chain moves on. This is adapted from the upstream ClamUI configuration.
+
+# chrono: flagged "unmaintained"; no patched release exists. linux-defender-core
+# no longer uses it (it moved to jiff), but serde_with 3.25 declares it as an
+# optional dependency, so Cargo.lock and the vendored Flatpak sources still
+# carry it. It cannot be removed without patching serde_with; the notice is
+# informational with no known vulnerability.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+reason = "Informational unmaintained notice for chrono; no known vulnerability or patched release. Pulled in only as a feature-gated optional dependency of serde_with 3.25, not by our own code, which uses jiff."
+
+# proc-macro-error: compile-time only dependency of glib-macros 0.18, part of
+# the GTK 3 / WebKitGTK 4.1 bindings Tauri 2 requires on Linux.
+[[IgnoredVulns]]
+id = "RUSTSEC-2024-0370"
+reason = "Informational unmaintained notice. Compile-time transitive dependency of glib-macros 0.18 via Tauri's GTK bindings; not shipped in the binary."
+
+# The zbus 5 chain is pulled in by ksni and two Tauri plugins. Our direct zbus,
+# secret-service and notify-rust are on zbus 6.5.0; no compatible patched
+# release exists inside the remaining consumers' semver ranges yet.
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0370"
+reason = "Informational unmaintained notice for zvariant (merged into zbus 6). No vulnerability; waits on ksni/secret-service/Tauri plugins."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0371"
+reason = "Informational unmaintained notice for zbus_names (merged into zbus 6). Same dependency path as zvariant."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0372"
+reason = "Informational unmaintained notice for zvariant_derive (merged into zbus 6). Same dependency path as zvariant."
+
+# RUSTSEC-2024-0429 / GHSA-wrw7-89jp-8q8g are intentionally NOT ignored:
+# Linux Defender patches vendored glib 0.18.5 with the upstream soundness fix.
+
+# RUSTSEC-2026-0370 / -0371 / -0372 are informational unmaintained notices for
+# the zbus 5 chain, which the fuzz lockfile shares with the application; they are
+# reviewed in osv-scanner.toml and stay visible to the scanners that read that
+# file. scripts/check-advisory-policy.py keeps this block aligned with it.
+# RUSTSEC-2026-0543 is covered above: chrono is no longer used by our code but
+# still resolves through serde_with's optional feature.
+# Version-level ignores are the only form v2.7.1 accepts: the `package = {}` form
+# fails with "unknown keys in config file" on v2.7.1.
+[[PackageOverrides]]
+name = "chrono"
+ignore = true
+[[PackageOverrides]]
+name = "zbus_names"
+ignore = true
+[[PackageOverrides]]
+name = "zvariant"
+ignore = true
+[[PackageOverrides]]
+name = "zvariant_derive"
+ignore = true
+
+# No patched glib 0.18 exists. The vendored 0.18.5 in vendor/ carries the
+# upstream soundness fix for RUSTSEC-2024-0429 (GHSA-wrw7-89jp-8q8g) and is
+# pinned in .cargo/config.toml, so the advisory does not apply to this tree.
+[[PackageOverrides]]
+name = "glib"
+ignore = true
+
+# proc-macro-error is compile time only, through glib-macros (see above).
+[[PackageOverrides]]
+name = "proc-macro-error"
+ignore = true
