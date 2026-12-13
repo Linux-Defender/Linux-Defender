@@ -11,6 +11,7 @@ evidence; if it says **open**, it is not done and must not be reported as done.
 | [REQUESTS.md](REQUESTS.md) | What was asked, where it landed, which check proves it, and what is still Open? Start here. |
 | [HISTORY.md](HISTORY.md) | What did earlier passes of the revival change, in order? The dated log behind the Open table. |
 | [SESSION-LOSS-LOG.md](SESSION-LOSS-LOG.md) | What did a lost turn or a provider error look like, what was lost, and how is state re-established now? |
+| [CII-BEST-PRACTICES.md](CII-BEST-PRACTICES.md) | Prepared answers for the OpenSSF Best Practices badge application, keyed by criterion, with the file that backs each one. |
 | [SOURCE-CONSOLIDATION.md](SOURCE-CONSOLIDATION.md) | Which checkout and tree is the single source of truth, and where did the other repositories go? |
 
 ## Rules
