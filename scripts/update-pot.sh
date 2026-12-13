@@ -460,10 +460,14 @@ if [ "$MODE" = "--check" ]; then
     # translator-visible source strings, so exclude it from freshness comparison.
     # Also normalize `#: file.rs:123` source references: moving a string in a
     # source file does not change any translator-visible message.
-    grep -v '^"POT-Creation-Date:' "$TMPDIR/linux-defender.pot" \
-        | sed -E 's/([^[:space:]:]+):[0-9]+/\1/g' > "$TMPDIR/generated-normalized.pot"
-    grep -v '^"POT-Creation-Date:' "$OUTPUT" \
-        | sed -E 's/([^[:space:]:]+):[0-9]+/\1/g' > "$TMPDIR/current-normalized.pot"
+    # Also normalize line wrapping: gettext 0.21 and 1.0 wrap the same long
+    # message at different columns, which changes no translatable text.
+    normalize_pot() {
+        msgcat --no-location --sort-output "$1" \
+            | grep -v '^"POT-Creation-Date:'
+    }
+    normalize_pot "$TMPDIR/linux-defender.pot" > "$TMPDIR/generated-normalized.pot"
+    normalize_pot "$OUTPUT" > "$TMPDIR/current-normalized.pot"
     if ! cmp -s "$TMPDIR/generated-normalized.pot" "$TMPDIR/current-normalized.pot"; then
         echo "::error file=$OUTPUT::Translation template is stale; run ./scripts/update-pot.sh" >&2
         exit 1
