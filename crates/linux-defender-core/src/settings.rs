@@ -607,10 +607,11 @@ mod tests {
                 .get(account.fallback_setting())
                 .and_then(Value::as_str)
                 .expect("sealed value");
+            // The message deliberately names no account and no value: a failed
+            // assertion must not be the thing that puts a secret in a log.
             assert!(
                 secrets::is_sealed(value),
-                "{} was not sealed",
-                account.fallback_setting()
+                "a stored credential was not sealed"
             );
         }
         // The core still sees plaintext, so authentication keeps working.
@@ -621,8 +622,7 @@ mod tests {
                     .get(account.fallback_setting())
                     .and_then(Value::as_str),
                 Some("plaintext-secret"),
-                "{} did not open",
-                account.fallback_setting()
+                "a sealed credential did not open"
             );
         }
     }
