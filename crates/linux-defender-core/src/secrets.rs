@@ -65,10 +65,10 @@ pub(crate) fn machine_key() -> Option<[u8; 32]> {
         .filter(|text| !text.is_empty())?;
     let user = std::env::var("USER").unwrap_or_else(|_| "unknown".into());
     let hkdf = Hkdf::<Sha256>::new(Some(HKDF_SALT), machine_id.as_bytes());
-    let mut key = [0u8; 32];
-    hkdf.expand(user.as_bytes(), &mut key)
+    let mut okm = [0u8; 32];
+    hkdf.expand(user.as_bytes(), &mut okm)
         .expect("32-byte HKDF output");
-    Some(key)
+    Some(okm)
 }
 
 fn random_nonce() -> std::io::Result<[u8; NONCE_LEN]> {
@@ -225,11 +225,10 @@ mod tests {
     /// analysis, and the point of these tests is the sealing behaviour, not the
     /// bytes.
     fn test_key(label: &str) -> [u8; 32] {
-        let mut key = [0u8; 32];
-        for (slot, byte) in key.iter_mut().zip(label.bytes().cycle()) {
-            *slot = byte;
-        }
-        key
+        let hkdf = Hkdf::<Sha256>::new(Some(b"linux-defender/test-key"), label.as_bytes());
+        let mut okm = [0u8; 32];
+        hkdf.expand(b"seal", &mut okm).expect("32-byte HKDF output");
+        okm
     }
 
     #[test]
