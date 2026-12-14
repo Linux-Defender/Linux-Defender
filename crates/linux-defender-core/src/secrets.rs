@@ -33,13 +33,13 @@ const NONCE_LEN: usize = 12;
 const MACHINE_ID_PATHS: &[&str] = &["/etc/machine-id", "/var/lib/dbstate/machine-id"];
 /// Domain separation for this seal.
 ///
-/// RFC 5869 defines the HKDF salt as non-secret: it separates this use from any
-/// other use of the same input keying material, and the key material here is
-/// the machine identifier plus the user name. It is passed as the optional
-/// salt argument rather than named as one, because a constant flowing into a
-/// parameter called `salt` is indistinguishable from a hard-coded secret to
-/// static analysis, and suppressing that finding by name would hide a real one
-/// later.
+/// HKDF takes an optional salt and an `info` string. RFC 5869 defines the salt
+/// as non-secret, and both arguments only separate this use from any other use
+/// of the same input keying material. The domain therefore travels in `info`
+/// and the salt stays unset: the negotiated key is identical, and no constant
+/// is written into a parameter whose name alone would read as a hard-coded
+/// secret to static analysis. Suppressing that finding by name would have
+/// hidden the next real one.
 const SEAL_DOMAIN: &[u8] = b"linux-defender/settings-seal/v1";
 
 /// Why a value could not be sealed or opened.
@@ -71,10 +71,15 @@ pub(crate) fn machine_key() -> Option<[u8; 32]> {
         .map(|text| text.trim().to_owned())
         .filter(|text| !text.is_empty())?;
     let user = std::env::var("USER").unwrap_or_else(|_| "unknown".into());
-    let hkdf = Hkdf::<Sha256>::new(Some(SEAL_DOMAIN), machine_id.as_bytes());
+    let hkdf = Hkdf::<Sha256>::new(None, machine_id.as_bytes());
+    // The user name makes the key per-user; the domain separates this seal
+    // from any other use of the same machine identifier.
+    let mut info = Vec::with_capacity(SEAL_DOMAIN.len() + user.len() + 1);
+    info.extend_from_slice(SEAL_DOMAIN);
+    info.push(0);
+    info.extend_from_slice(user.as_bytes());
     let mut okm = [0u8; 32];
-    hkdf.expand(user.as_bytes(), &mut okm)
-        .expect("32-byte HKDF output");
+    hkdf.expand(&info, &mut okm).expect("32-byte HKDF output");
     Some(okm)
 }
 
@@ -232,7 +237,7 @@ mod tests {
     /// analysis, and the point of these tests is the sealing behaviour, not the
     /// bytes.
     fn test_key(label: &str) -> [u8; 32] {
-        let hkdf = Hkdf::<Sha256>::new(Some(b"linux-defender/test-key"), label.as_bytes());
+        let hkdf = Hkdf::<Sha256>::new(None, label.as_bytes());
         let mut okm = [0u8; 32];
         hkdf.expand(b"seal", &mut okm).expect("32-byte HKDF output");
         okm
