@@ -4,6 +4,46 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 the three things I had said were unverified, verified or closed
+
+I closed this round by naming three claims I could not back. All three are now
+either measured or honestly bounded.
+
+- **The freshclam restart, end to end.** The one part reachable without an
+  interactive authorization is choosing the unit, and that is where a restart
+  aimed at the wrong unit would fail silently. `service_is_active` now holds
+  the `systemctl is-active` check that `active_service_unit` had inline, so the
+  test asks the host which unit is running instead of re-deriving the same
+  answer. Against this machine, with `clamav-freshclam.service` active and
+  `freshclam.service` not even loaded, it passes. The `pkexec` retry still
+  cannot be exercised here: there is no polkit agent on this session bus, and
+  the rules forbid invoking `pkexec`. That part stays proven by construction,
+  and this entry says so rather than letting "verified" imply otherwise.
+- **The visual changes, measured.** The app was rendered through the running
+  Vite dev server and `desktop/visual-harness.html` at a 390 px viewport. With
+  the pre-fix rule re-injected, the stacked header gave the title block a
+  `flex-basis` of 224 px and a height of 224 px, making the header 264 px tall;
+  with the shipped rule it is `auto`, 44 px, in an 84 px header. That is the
+  blank space, measured, not argued. The focus ring reads `none` at rest and
+  `inset 0 0 0 2px` in the button's own foreground colour when focused, and
+  back to `none` after blur, so it never shows at rest. Its contrast is 5.08:1
+  on accent and 6.47:1 on danger, against 1.79:1 for the blue outline it
+  replaced and a 3:1 target.
+- **The clippy warnings.** All 34 belong to the vendored `glib` library;
+  `cargo clippy -p linux-defender-core -D warnings` is clean, so nothing of
+  ours is hiding behind them.
+
+**A false pass I caught.** The negative test for the unit resolution passed
+the first time it was mutated. The edit had been applied to a file that was
+already reverted, so nothing changed and the "proof" was motion. Redone with
+an assertion that the edit landed, it fails as it should. A mutation test that
+did not actually mutate is worse than none, so the edit is now checked, not
+assumed.
+
+**Not mine: `deep-audit.sh` failed once on the upstream URL check** (1 of 23
+verified, 12 required) while every URL answered, 23 of 23, on the next run.
+That is the throttle path the guard already records, not a broken link.
+
 ## 2026-12-14 a cancelled scan reported "No threats found."
 
 - **Upstream `38dac2d2`.** `scan` in text output printed the counts and then `No threats found.` for a cancelled scan: only part of the targets had been covered, so the last line a person reads was an all-clear.
