@@ -72,17 +72,20 @@ pub(crate) fn machine_key() -> Option<[u8; 32]> {
         .filter(|text| !text.is_empty())?;
     let user = std::env::var("USER").unwrap_or_else(|_| "unknown".into());
     let hkdf = Hkdf::<Sha256>::new(None, machine_id.as_bytes());
-    // The 32-byte width is the algorithm's, not a secret: HKDF-SHA256 output
-    // width is what Aes256Gcm::new_from_slice requires, and expand() below
-    // fills every byte from the KDF. The query reports this zeroed array
-    // because it has a fixed size; there is no constant key material here.
-    // codeql[rust/hard-coded-cryptographic-value]
     // The user name makes the key per-user; the domain separates this seal
     // from any other use of the same machine identifier.
     let mut info = Vec::with_capacity(SEAL_DOMAIN.len() + user.len() + 1);
     info.extend_from_slice(SEAL_DOMAIN);
     info.push(0);
     info.extend_from_slice(user.as_bytes());
+    // The 32 bytes below are the algorithm's width, not a secret: HKDF-SHA256
+    // output is what Aes256Gcm::new_from_slice requires, and `expand` fills
+    // every byte from the machine identifier and user name above. No key
+    // material is written here, and nothing memorable is derived from a
+    // constant. CodeQL still reports the zeroed array because it has a fixed
+    // size; Rust is the one CodeQL language without comment-based alert
+    // suppression (it has no AlertSuppression.ql), so the finding is dismissed
+    // on the alert with this reasoning instead.
     let mut okm = [0u8; 32];
     hkdf.expand(&info, &mut okm).expect("32-byte HKDF output");
     Some(okm)
@@ -243,9 +246,8 @@ mod tests {
     /// bytes.
     fn test_key(label: &str) -> [u8; 32] {
         let hkdf = Hkdf::<Sha256>::new(None, label.as_bytes());
-        // Test-only buffer: filled by expand() from the label, never used as a
-        // credential, and it does not leave this module.
-        // codeql[rust/hard-coded-cryptographic-value]
+        // Test-only buffer, filled by `expand` from the label and never leaving
+        // this module: it proves seals differ per key, and is not a credential.
         let mut okm = [0u8; 32];
         hkdf.expand(b"seal", &mut okm).expect("32-byte HKDF output");
         okm
