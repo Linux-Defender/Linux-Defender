@@ -25,6 +25,8 @@ python3 scripts/check-site-links.py || fail "a doc links to a page we no longer 
 python3 scripts/check-site-navigation.py || fail "a site page is unreachable from the sidebar, or the sidebar points at a page that no longer exists"
 python3 scripts/tests/test_site_navigation.py >/dev/null || fail "site navigation guard tests"
 python3 scripts/check-parity-matrix.py || fail "the parity matrix is behind the reviewed pin"
+python3 scripts/check-changelog-coverage.py || fail "a ledger round never reached the changelog"
+python3 scripts/tests/test_changelog_coverage.py >/dev/null || fail "changelog coverage guard tests"
 python3 scripts/tests/test_site_links.py >/dev/null || fail "site link guard tests"
 
 step "Orphaned docs/modules/skills (dead files)"

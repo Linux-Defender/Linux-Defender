@@ -4,6 +4,32 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 a fix that shipped silently, and the gate that now catches it
+
+- **Upstream had not moved.** The freshness check reported no drift, and the
+  live heads agree: `clamui` `38dac2d2`, `clamtk` `694833d2`, `lenspect`
+  `a5507a6c`, all equal to their pins, with zero commits after ours. Nothing
+  to port, so this round is about the gap under it.
+- **The gap.** This round's ten fixes and the accessibility change were in
+  this ledger but not in `CHANGELOG.md`, and so was the 2026-12-12 watchdog
+  fix before them. A release cut from `[Unreleased]` would have shipped both
+  silently, and no gate compared the two files, which is exactly why it took
+  a person reading them side by side to notice.
+- **The gate.** `scripts/check-changelog-coverage.py` reads every round in
+  this file and fails unless `CHANGELOG.md` names one of the files, functions
+  or commands the round is about. A round is exempt only by saying so in its
+  own heading ("no user-facing change"), never by prose in its body, and the
+  ledger's standing sections are named in the gate instead of being guessed
+  at. A round it cannot read is a failure, not a pass: silence is not proof.
+- **The proof.** `scripts/tests/test_changelog_coverage.py` covers a fix that
+  never reached the changelog, a round that names nothing, a structural
+  heading, an exemption wrongly read from prose, a missing changelog, and the
+  real tree passing. Disabling the gate's comparison inside the checker makes
+  three of them fail, so they test the checker rather than the fixture.
+- **The debt it found.** Two fixes from 2026-12-12 had never been in the
+  changelog at all. The watchdog one is now written up as a shipped fix; the
+  other ported nothing user-facing and says so in its heading.
+
 ## 2026-12-14 the three things I had said were unverified, verified or closed
 
 I closed this round by naming three claims I could not back. All three are now
@@ -726,7 +752,7 @@ Read every open upstream pull request and adopted what still applied rather than
 
 Each adopted change has a regression test: `bannerStatus`/`bannerStatusOfRun`, `quarantineEvents`, and `errorMessage`.
 
-## 2026-12-12 startup watchdog stops crying wolf
+## 2026-12-12 startup watchdog stops crying wolf, a fix that stayed in the ledger alone
 
 `start_minimized` hides the main window before the page mounts, and WebKitGTK
 may not run scripts in an unmapped window, so the ten-second watchdog reported
@@ -737,7 +763,7 @@ the milestone timeline if it stays hidden, and warns only about a page that
 stayed blank while visible. `hidden_start_explains` is unit-tested for whether
 the window was hidden on purpose and whether it is visible now.
 
-## 2026-12-12 upstream pin moves to d2d91d94
+## 2026-12-12 upstream pin moves to d2d91d94, no user-facing change
 
 The freshness check reported one drifting source: ClamUI advanced from
 `1b7bffcd` to `d2d91d94` (#555), a website dependency group bump touching only
