@@ -1868,7 +1868,7 @@ fn clamscan_arguments(
         args.extend(["--exclude-dir".into(), directory_regex(directory).into()]);
     }
     for pattern in &exclusions.patterns {
-        args.extend(["--exclude".into(), glob_regex(pattern).into()]);
+        args.extend(["--exclude".into(), file_exclusion_regex(pattern)]);
     }
     for rule in &exclusions.yara_rules {
         args.push(format!("--database={}", rule.display()).into());
@@ -3231,6 +3231,40 @@ fn class_match(pattern: &[char], open: usize, value: Option<char>) -> Option<(us
     Some((end + 1, if negated { !matched } else { matched }))
 }
 
+/// Builds the `--exclude` regex for one exclusion entry.
+///
+/// ClamAV's `--exclude` is a regular expression matched against the full path,
+/// so an exclusion the user wrote as a plain path must match that path
+/// literally: running it through the glob compiler let `*` and `?` inside a
+/// real file name match other files. Only glob entries stay globs.
+fn file_exclusion_regex(pattern: &str) -> OsString {
+    let path = if pattern.starts_with('/') {
+        PathBuf::from(pattern)
+    } else if let Some(path) = pattern
+        .starts_with("file://")
+        .then(|| crate::common::path_from_wire(pattern).ok())
+        .flatten()
+    {
+        path
+    } else {
+        return glob_regex(pattern).into();
+    };
+
+    let mut regex = vec![b'^'];
+    for byte in path.as_os_str().as_bytes().iter().copied() {
+        if br"\.^$*+?()[]{}|".contains(&byte) {
+            regex.push(b'\\');
+        }
+        regex.push(byte);
+    }
+    if regex.ends_with(b"/") {
+        regex.extend_from_slice(b".*");
+    } else {
+        regex.extend_from_slice(b"(/|$)");
+    }
+    OsString::from_vec(regex)
+}
+
 fn glob_regex(pattern: &str) -> String {
     let characters = pattern.chars().collect::<Vec<_>>();
     let mut output = String::from("^");
@@ -3283,6 +3317,21 @@ fn directory_regex(pattern: &str) -> String {
 mod tests {
     use super::*;
     use crate::scan_parser::interpret_clamscan;
+
+    #[test]
+    fn an_exact_file_exclusion_matches_only_that_path() {
+        // A path containing glob metacharacters is still a path: `/tmp/a*b`
+        // must not exclude `/tmp/axxb`, which would hide threats from the user.
+        let exact = file_exclusion_regex("/tmp/reports/a*b?.log");
+        assert_eq!(exact.to_string_lossy(), r"^/tmp/reports/a\*b\?\.log(/|$)");
+        let directory = file_exclusion_regex("/tmp/reports/");
+        assert_eq!(directory.to_string_lossy(), r"^/tmp/reports/.*");
+        // A pattern the user wrote as a glob stays a glob.
+        assert_eq!(
+            file_exclusion_regex("*.tmp").to_string_lossy(),
+            glob_regex("*.tmp")
+        );
+    }
 
     #[test]
     fn concurrent_private_scan_files_never_share_a_name() {

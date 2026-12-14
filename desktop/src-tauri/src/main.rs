@@ -28,6 +28,10 @@ const HELPER_NAMES: [&str; 2] = [
 const SCHEDULER_NAMES: [&str; 2] = ["linux-defender-scheduled-scan", "clamui-scheduled-scan"];
 
 fn main() {
+    // The AppImage launcher changes into the AppDir before starting us, so
+    // restore the caller's directory first: a relative scan path must resolve
+    // where the user ran the command, not inside the mounted image.
+    linux_defender_core::common::restore_launch_cwd();
     let mut raw = env::args_os();
     let executable = PathBuf::from(
         raw.next()

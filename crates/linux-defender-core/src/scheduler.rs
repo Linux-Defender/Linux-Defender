@@ -776,31 +776,53 @@ fn validate_schedule(schedule: &ScheduleConfig) -> AppResult<()> {
 }
 
 pub fn service_file(command: &[String], schedule: &ScheduleConfig) -> String {
-    let command = command
+    // A shell-quoted word is wrong here: systemd splits the command line
+    // itself, so `'` is literal and a backslash or `"` inside a path would be
+    // read as an escape. Quote for systemd instead.
+    let mut command = command
         .iter()
-        .map(|part| shell_quote(part))
+        .enumerate()
+        .map(|(index, part)| systemd_quote(part, index != 0))
         .collect::<Vec<_>>()
         .join(" ");
-    let mut arguments = String::new();
     if schedule.skip_on_battery {
-        arguments.push_str(" --skip-on-battery");
+        command.push_str(" --skip-on-battery");
     }
     if schedule.auto_quarantine {
-        arguments.push_str(" --auto-quarantine");
+        command.push_str(" --auto-quarantine");
     }
     for target in &schedule.targets {
-        arguments.push_str(" --target ");
-        arguments.push_str(&shell_quote(target));
+        command.push_str(" --target ");
+        command.push_str(&systemd_quote(target, true));
     }
-    // Systemd specifier expansion applies to the whole ExecStart line, while
-    // environment expansion only changes arguments. Do not corrupt a launcher
-    // path containing a literal dollar sign.
-    let command = format!(
-        "{}{}",
-        command.replace('%', "%%").replace('$', "$$"),
-        arguments.replace('$', "$$").replace('%', "%%")
-    );
+    // `TimeoutStartSec=infinity` is ours, not upstream's: a full-disk scan on a
+    // slow machine legitimately runs for hours, and systemd's default start
+    // timeout would kill it half way through.
     format!("[Unit]\nDescription=Linux Defender Scheduled Antivirus Scan\nAfter=network.target\n\n[Service]\nType=oneshot\nExecStart={command}\nNice=19\nIOSchedulingClass=idle\nTimeoutStartSec=infinity\n\n[Install]\nWantedBy=default.target\n")
+}
+
+/// Quotes one word for a systemd `ExecStart` line.
+///
+/// systemd parses C escapes inside double quotes, then expands specifiers
+/// everywhere and environment variables in arguments after the executable.
+fn systemd_quote(word: &str, expand_environment: bool) -> String {
+    use std::fmt::Write as _;
+
+    let mut quoted = String::from("\"");
+    for character in word.chars() {
+        match character {
+            '\\' => quoted.push_str("\\\\"),
+            '"' => quoted.push_str("\\\""),
+            '%' => quoted.push_str("%%"),
+            '$' if expand_environment => quoted.push_str("$$"),
+            control if control.is_ascii_control() => {
+                let _ = write!(quoted, "\\x{:02x}", control as u32);
+            }
+            other => quoted.push(other),
+        }
+    }
+    quoted.push('"');
+    quoted
 }
 
 pub fn timer_file(calendar: &str) -> String {

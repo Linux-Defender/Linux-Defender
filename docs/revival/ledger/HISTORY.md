@@ -4,6 +4,18 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 the rest of the upstream batch, and one regression I caught in my own port
+
+Finished auditing the commits after `74c620b1`. Three were ours too.
+
+- **`2f7064cd` relative paths inside an AppImage (`appimage`, `common`).** The bundled GTK launcher changes into the AppDir before it starts the application, so `scan report.pdf` resolved inside the mounted image instead of where the user ran it. `AppRun` now exports `LINUX_DEFENDER_LAUNCH_CWD`, and `restore_launch_cwd` restores it before any argument is read. It refuses a relative value, a directory that no longer exists, and an executable outside the AppDir, so an unrelated program that inherited the variable is never moved. A `union` parity contract keeps the launcher and the restore from drifting, and it was checked by removing the export.
+- **`db01516c` systemd `ExecStart` quoting (`scheduler`).** We were shell-quoting a systemd command line. systemd splits the line itself, so `'` stayed literal and a backslash or `"` in a path was read as an escape, silently changing which directory the scheduled scan covered. `service_file` now quotes for systemd: C escapes inside double quotes, `%%` for specifiers and `$$` for environment variables in arguments only. The test parses the generated line the way systemd does and asserts a target survives unchanged.
+- **`28d16533` exact clamscan exclusions (`scanner`).** An exclusion the user wrote as an absolute path was handed to the glob compiler, so `*` or `?` inside a real file name excluded other files. Path exclusions are now literal; only glob entries stay globs.
+
+**The regression.** Copying upstream's unit template dropped our own `TimeoutStartSec=infinity`, which `scripts/tests/test_fleet3_fixes.py` caught. A long scan would have been killed at systemd's default start timeout. It is restored, and the Rust test now asserts the unit ends with that directive so the next edit to the quoting code cannot quietly lose it.
+
+Already covered, checked and left alone: `62d9e510` (we keep native arguments and reject non-Unicode ones explicitly rather than mangling them), `9993af30` (the missing-helper dialog already explains the condition and offers the install route), `b4738b85`, `d96b0a22`, `1b885c74`, `4a2eab8a`.
+
 ## 2026-12-14 a killed or orphaned headless scan kept running
 
 - **Upstream `a48d67fe`.** `HeadlessContext` registered only `SIGINT`, so `kill` (`SIGTERM`) and a closed terminal (`SIGHUP`) left a scan running with nothing left to read its output, and the command reported whatever exit code its job happened to return.

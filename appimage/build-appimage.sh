@@ -229,6 +229,11 @@ write_clean_apprun() {
 #!/bin/sh
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+# AppRun.wrapped changes into the AppDir; the application restores this
+# directory at startup so relative CLI paths resolve against where the user
+# ran it.
+LINUX_DEFENDER_LAUNCH_CWD=$PWD
+export LINUX_DEFENDER_LAUNCH_CWD
 unset PYTHONHOME PYTHONPATH PYTHONSTARTUP PYTHONUSERBASE
 unset VIRTUAL_ENV CONDA_PREFIX CONDA_DEFAULT_ENV
 unset GTK_PATH GTK_DATA_PREFIX GTK_EXE_PREFIX GTK_THEME GI_TYPELIB_PATH

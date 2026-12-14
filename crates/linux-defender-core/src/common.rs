@@ -481,6 +481,47 @@ pub fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> AppResult<()> {
     write_result
 }
 
+/// Environment variable the AppImage launcher sets to the caller's working
+/// directory. The bundled GTK launcher changes into the AppDir before it starts
+/// the application, so a relative CLI path would otherwise resolve there.
+pub const LAUNCH_CWD_ENV: &str = "LINUX_DEFENDER_LAUNCH_CWD";
+
+/// Restores the working directory saved by the AppImage launcher and removes
+/// the variable so child processes do not inherit it. Does nothing outside an
+/// AppImage. Returns whether the working directory was changed.
+///
+/// Call this once at startup, before arguments are interpreted.
+pub fn restore_launch_cwd() -> bool {
+    let value = env::var_os(LAUNCH_CWD_ENV);
+    // Remove it even when it is unusable, so no child process sees a stale entry.
+    env::remove_var(LAUNCH_CWD_ENV);
+    let Ok(executable) = env::current_exe() else {
+        return false;
+    };
+    let appdir = env::var_os("APPDIR");
+    launch_cwd_from(value.as_deref(), appdir.as_deref(), &executable)
+        .is_some_and(|dir| env::set_current_dir(dir).is_ok())
+}
+
+/// The directory to restore, or `None` when this process did not start from a
+/// launcher inside the AppDir.
+///
+/// The directory must be absolute, must still exist, and the running executable
+/// must live in the AppDir: an unrelated program that inherited the variable
+/// must not have its working directory moved.
+pub fn launch_cwd_from(
+    value: Option<&OsStr>,
+    appdir: Option<&OsStr>,
+    executable: &Path,
+) -> Option<PathBuf> {
+    let appdir = fs::canonicalize(appdir?).ok()?;
+    if !fs::canonicalize(executable).ok()?.starts_with(&appdir) {
+        return None;
+    }
+    let dir = PathBuf::from(value?);
+    (dir.is_absolute() && dir.is_dir()).then_some(dir)
+}
+
 pub fn is_flatpak() -> bool {
     Path::new("/.flatpak-info").is_file()
 }
@@ -872,6 +913,75 @@ fn rfc3339_offset_seconds(value: &str) -> Option<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_relative_launch_directory_is_never_restored() {
+        // A stale or hostile value must not move the process somewhere the
+        // caller did not actually run from.
+        let root = tempfile::tempdir().unwrap();
+        let appdir = root.path().join("AppDir");
+        let bin = appdir.join("usr/bin");
+        fs::create_dir_all(&bin).unwrap();
+        let executable = bin.join("linux-defender");
+        fs::write(&executable, "").unwrap();
+        let caller = root.path().join("caller");
+        fs::create_dir(&caller).unwrap();
+
+        assert_eq!(
+            launch_cwd_from(
+                Some(OsStr::new("relative/dir")),
+                Some(appdir.as_os_str()),
+                &executable
+            ),
+            None
+        );
+        assert_eq!(
+            launch_cwd_from(Some(caller.as_os_str()), None, &executable),
+            None
+        );
+        assert_eq!(
+            launch_cwd_from(
+                Some(OsStr::new("/nonexistent-launch-cwd")),
+                Some(appdir.as_os_str()),
+                &executable
+            ),
+            None,
+            "a directory that no longer exists must not be restored"
+        );
+        assert_eq!(
+            launch_cwd_from(
+                Some(caller.as_os_str()),
+                Some(appdir.as_os_str()),
+                &executable
+            ),
+            Some(caller),
+            "an absolute directory inside a real AppImage run is restored"
+        );
+    }
+
+    #[test]
+    fn an_unrelated_program_is_not_moved_into_the_appdir() {
+        // Anything started from the AppImage inherits the variable; only the
+        // executable that actually lives in the AppDir may use it.
+        let root = tempfile::tempdir().unwrap();
+        let appdir = root.path().join("AppDir");
+        let bin = appdir.join("usr/bin");
+        fs::create_dir_all(&bin).unwrap();
+        let caller = root.path().join("caller");
+        fs::create_dir(&caller).unwrap();
+        let outsider = root.path().join("bin/other");
+        fs::create_dir_all(outsider.parent().unwrap()).unwrap();
+        fs::write(&outsider, "").unwrap();
+
+        assert_eq!(
+            launch_cwd_from(
+                Some(caller.as_os_str()),
+                Some(appdir.as_os_str()),
+                &outsider
+            ),
+            None
+        );
+    }
 
     #[test]
     fn rfc3339_offsets_survive_parsing() {

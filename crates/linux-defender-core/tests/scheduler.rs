@@ -73,11 +73,86 @@ fn service_escapes_systemd_specifiers_and_only_argument_dollars() {
         &["/opt/$launcher/linux-defender-scheduled-scan".to_owned()],
         &schedule,
     );
-    assert!(unit.contains("/opt/$$launcher/linux-defender-scheduled-scan"));
+    // The executable is not environment-expanded, so `$` stays literal there.
+    assert!(unit.contains("\"/opt/$launcher/linux-defender-scheduled-scan\""));
     assert!(unit.contains("/scan/$$HOME/%%h/"));
     assert!(unit.contains("--skip-on-battery --auto-quarantine"));
     assert!(unit.contains("Nice=19\nIOSchedulingClass=idle"));
+    // A scheduled scan can legitimately outlast systemd's default start
+    // timeout; these directives must survive any change to the quoting code.
+    assert!(
+        unit.ends_with("TimeoutStartSec=infinity\n\n[Install]\nWantedBy=default.target\n"),
+        "the service unit lost a directive: {unit}"
+    );
     assert!(timer_file("Mon *-*-* 02:00:00").contains("Persistent=true\nRandomizedDelaySec=300"));
+}
+
+/// Parses one `ExecStart` word the way systemd does: C escapes inside double
+/// quotes, then `%%` for a specifier and `$$` for an environment variable.
+fn systemd_words(exec_start: &str) -> Vec<String> {
+    let mut words = Vec::new();
+    let mut current = String::new();
+    let mut quoted = false;
+    let mut characters = exec_start.chars().peekable();
+    while let Some(character) = characters.next() {
+        match character {
+            '"' => quoted = !quoted,
+            '\\' if quoted => {
+                let escaped = characters.next().expect("escape character");
+                match escaped {
+                    'x' => {
+                        let hex: String = (0..2).filter_map(|_| characters.next()).collect();
+                        current.push(u8::from_str_radix(&hex, 16).expect("hex escape") as char);
+                    }
+                    other => current.push(other),
+                }
+            }
+            ' ' if !quoted => {
+                if !current.is_empty() {
+                    words.push(std::mem::take(&mut current));
+                }
+            }
+            other => current.push(other),
+        }
+    }
+    if !current.is_empty() {
+        words.push(current);
+    }
+    words
+}
+
+#[test]
+fn a_target_with_quotes_or_backslashes_survives_systemd_parsing() {
+    // systemd does not use shell quoting: `'` is literal and a backslash inside
+    // a word is an escape, so a shell-quoted target was silently mangled.
+    for hostile in [
+        "/scan/quote'dir",
+        "/scan/back\\slash",
+        "/scan/dou\\\"ble",
+        "/scan/per%cent/do$llar",
+    ] {
+        let mut schedule = schedule();
+        schedule.targets = vec![hostile.to_owned()];
+        let unit = service_file(
+            &["/usr/bin/linux-defender-scheduled-scan".to_owned()],
+            &schedule,
+        );
+        let exec_start = unit
+            .lines()
+            .find_map(|line| line.strip_prefix("ExecStart="))
+            .expect("ExecStart line");
+        let words = systemd_words(exec_start);
+        let target = words
+            .iter()
+            .position(|word| word == "--target")
+            .map(|index| words[index + 1].clone());
+        // `%%` and `$$` are escapes the unit itself undoes; compare the rest.
+        assert_eq!(
+            target.map(|target| target.replace("%%", "%").replace("$$", "$")),
+            Some(hostile.to_owned()),
+            "systemd would not receive the target unchanged: {exec_start}"
+        );
+    }
 }
 
 fn cron_command_for_shell(command: &str) -> String {

@@ -179,6 +179,21 @@
         "Visibility"
       ],
       "reason": "Remote urlscan identifiers and visibility must be validated, never trusted verbatim."
+    },
+    {
+      "name": "appimage-launch-directory",
+      "files": [
+        "crates/linux-defender-core/src/common.rs",
+        "appimage/build-appimage.sh"
+      ],
+      "patterns": [
+        "LINUX_DEFENDER_LAUNCH_CWD=$PWD",
+        "export LINUX_DEFENDER_LAUNCH_CWD",
+        "restore_launch_cwd(",
+        "launch_cwd_from("
+      ],
+      "reason": "The AppImage launcher changes into the AppDir before it starts the application, so it must export the caller's directory and the application must restore it at startup; otherwise a relative CLI scan path resolves inside the mounted image.",
+      "mode": "union"
     }
   ]
 }
