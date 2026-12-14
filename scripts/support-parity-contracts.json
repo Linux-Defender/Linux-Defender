@@ -96,11 +96,12 @@
         "crates/linux-defender-core/src/scheduler.rs"
       ],
       "patterns": [
-        "clear_all_backends(ctx",
+        "clear_other_backends(",
         "let (cleanup_systemd, cleanup_cron)",
-        "let (systemd, cron)"
+        "let (systemd, cron)",
+        "SchedulerBackend::None"
       ],
-      "reason": "Enable and disable must both clear systemd and cron unconditionally so a backend switch cannot double-schedule."
+      "reason": "Enabling must provision the chosen backend first and then clear only the other one; an unconditional cleanup deleted the schedule it had just written. Disabling passes SchedulerBackend::None so it clears both."
     },
     {
       "name": "quarantine-confinement",

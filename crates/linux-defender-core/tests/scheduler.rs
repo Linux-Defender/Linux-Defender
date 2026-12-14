@@ -280,3 +280,137 @@ fn launcher_command_rejects_control_characters() {
     let carriage = vec!["/usr/bin/linux-defender\rOther=value".to_string()];
     assert!(linux_defender_core::scheduler::validate_launcher_command(&carriage).is_err());
 }
+
+/// Runs the scheduler against fake `systemctl`/`crontab` binaries on PATH so the
+/// real provisioning paths execute without touching the host.
+///
+/// The fixture lives in its own module because these tests replace process-wide
+/// environment: each test body re-runs only itself in a child process, so a
+/// `PATH` override can never reach a sibling test that shells out.
+mod backend_switch {
+    use super::*;
+    use linux_defender_core::common::{Context, Paths};
+    use std::env;
+    use std::os::unix::fs::PermissionsExt;
+    use std::path::{Path as StdPath, PathBuf};
+
+    pub const FIXTURE: &str = "LINUX_DEFENDER_BACKEND_SWITCH_FIXTURE";
+
+    /// Fake `systemctl`: `--user status` succeeds once `online` exists, and
+    /// `enable` succeeds unless `fail-enable` exists.
+    const SYSTEMCTL: &str = r#"case "$2" in
+status) test -e "$F/online" || exit 1;;
+enable) test ! -e "$F/fail-enable";;
+*) exit 0;;
+esac"#;
+
+    /// Fake `crontab`: `-l` prints the file, `-` replaces it from stdin.
+    const CRONTAB: &str = r#"case "$1" in
+-l) /bin/cat "$F/installed";;
+-)  /bin/cat > "$F/installed";;
+*) exit 1;;
+esac"#;
+
+    fn write_program(dir: &StdPath, name: &str, body: &str) {
+        let path = dir.join(name);
+        // `$F` is read from the environment at run time (the child sets it), so a
+        // fixture directory can move without invalidating the script.
+        fs::write(&path, format!("#!/bin/sh\n{body}\n")).unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o700)).unwrap();
+    }
+
+    fn fixture() -> PathBuf {
+        let dir = tempdir().unwrap();
+        let path = dir.path().to_path_buf();
+        write_program(&path, "systemctl", SYSTEMCTL);
+        write_program(&path, "crontab", CRONTAB);
+        write_program(&path, "linux-defender-scheduled-scan", "exit 0");
+        // The directory must outlive this process's use of it.
+        let kept = path.with_file_name(format!(
+            "linux-defender-scheduler-fixture-{}",
+            std::process::id()
+        ));
+        if kept.exists() {
+            fs::remove_dir_all(&kept).unwrap();
+        }
+        fs::rename(&path, &kept).unwrap();
+        kept
+    }
+
+    /// Re-runs `test` in a child whose PATH is the fixture, so the environment
+    /// override can never reach a sibling test that shells out.
+    fn run_isolated(path: &StdPath, test: &str) -> std::process::Output {
+        Command::new(env::current_exe().unwrap())
+            .args(["--exact", &format!("backend_switch::{test}"), "--nocapture"])
+            .env("PATH", path)
+            .env("HOME", path)
+            .env(FIXTURE, path)
+            .env("F", path)
+            .env_remove("APPIMAGE")
+            .env_remove("SNAP")
+            .env_remove("FLATPAK_ID")
+            .output()
+            .unwrap()
+    }
+
+    fn context(dir: &StdPath) -> Context {
+        Context::with_paths(Paths {
+            home: dir.join("home"),
+            config_dir: dir.join("config"),
+            data_dir: dir.join("data"),
+        })
+        .expect("context")
+    }
+
+    #[test]
+    fn a_failed_enable_does_not_destroy_the_working_schedule() {
+        let installed_entry = "0 1 * * * /usr/bin/backup\n";
+        let Some(path) = env::var_os(FIXTURE).map(PathBuf::from) else {
+            // Parent: prepare a host where only cron works, then delegate.
+            let path = fixture();
+            fs::write(path.join("installed"), installed_entry).unwrap();
+            let output = run_isolated(
+                &path,
+                "a_failed_enable_does_not_destroy_the_working_schedule",
+            );
+            let _ = fs::remove_dir_all(&path);
+            assert!(
+                output.status.success(),
+                "{}{}",
+                String::from_utf8_lossy(&output.stdout),
+                String::from_utf8_lossy(&output.stderr)
+            );
+            return;
+        };
+
+        let ctx = context(&path);
+        let installed = path.join("installed");
+        let apply = |schedule: &ScheduleConfig| {
+            linux_defender_core::scheduler::apply(&ctx, schedule).unwrap()
+        };
+
+        // systemd is not reachable yet, so this provisions the cron schedule.
+        let first = apply(&schedule());
+        assert_eq!(
+            first["backend"],
+            "cron",
+            "{first} installed={:?}",
+            fs::read_to_string(&installed)
+        );
+        let with_ours = fs::read_to_string(&installed).unwrap();
+        assert!(with_ours.contains(CRON_MARKER), "{with_ours}");
+
+        // systemd comes up, but its timer fails to activate.
+        fs::write(path.join("online"), "").unwrap();
+        fs::write(path.join("fail-enable"), "").unwrap();
+        assert_eq!(apply(&schedule())["success"], false);
+
+        // Losing the cron schedule would mean the user's scans silently stop
+        // because an unrelated backend tried and failed to take over.
+        assert_eq!(
+            fs::read_to_string(&installed).unwrap(),
+            with_ours,
+            "a failed systemd enable removed the working cron schedule"
+        );
+    }
+}

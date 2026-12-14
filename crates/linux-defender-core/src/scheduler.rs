@@ -196,32 +196,36 @@ pub fn apply(ctx: &Context, schedule: &ScheduleConfig) -> AppResult<Value> {
             Some("No scheduler backend available"),
         ));
     }
-    // A previous backend may still be active; clean both before provisioning
-    // so a backend switch cannot leave two scans scheduled.
-    let (cleanup_systemd, cleanup_cron) = clear_all_backends(ctx, backend);
-    let cleanup_error = match (cleanup_systemd, cleanup_cron) {
-        (Err(a), Err(b)) => Some(format!("{a}; {b}")),
-        (Err(error), Ok(())) | (Ok(()), Err(error)) => Some(error),
-        (Ok(()), Ok(())) => None,
-    };
-    if let Some(error) = cleanup_error {
-        return Ok(provision_result(false, false, true, backend, Some(&error)));
-    }
+    // Provision the chosen backend first, then remove the other one. Cleaning
+    // up first used to mean a failed enable had already deleted the schedule
+    // the user still had, so their scans stopped with nothing replacing them.
     let result = match backend {
         SchedulerBackend::Systemd => enable_systemd(ctx, schedule),
         SchedulerBackend::Cron => enable_cron(schedule),
         SchedulerBackend::None => unreachable!(),
     };
-    match result {
-        Ok(()) => Ok(provision_result(true, true, true, backend, None)),
-        Err(error) => Ok(provision_result(false, false, true, backend, Some(&error))),
+    if let Err(error) = result {
+        return Ok(provision_result(false, false, true, backend, Some(&error)));
+    }
+    // Now that the new schedule exists, a previous backend may still be active;
+    // clean both so a switch cannot leave two scans scheduled. A cleanup
+    // failure is reported, but the requested schedule is already live.
+    let (cleanup_systemd, cleanup_cron) = clear_other_backends(ctx, backend);
+    let cleanup_error = match (cleanup_systemd, cleanup_cron) {
+        (Err(a), Err(b)) => Some(format!("{a}; {b}")),
+        (Err(error), Ok(())) | (Ok(()), Err(error)) => Some(error),
+        (Ok(()), Ok(())) => None,
+    };
+    match cleanup_error {
+        None => Ok(provision_result(true, true, true, backend, None)),
+        Some(error) => Ok(provision_result(false, false, true, backend, Some(&error))),
     }
 }
 
 fn disable(ctx: &Context, backend: SchedulerBackend) -> AppResult<Value> {
     // A backend switch or a stale timer can leave a schedule active in the
     // other backend. Always remove both so "disable" really disables.
-    let (systemd, cron) = clear_all_backends(ctx, backend);
+    let (systemd, cron) = clear_other_backends(ctx, SchedulerBackend::None);
     let error = match (systemd, cron) {
         (Err(a), Err(b)) => Some(format!("{a}; {b}")),
         (Err(a), Ok(())) | (Ok(()), Err(a)) => Some(a),
@@ -391,11 +395,24 @@ fn benign_systemd_error(message: &str) -> bool {
     .any(|marker| lower.contains(marker))
 }
 
-fn clear_all_backends(ctx: &Context, selected: SchedulerBackend) -> (AppResult<()>, AppResult<()>) {
-    (
-        best_effort_cleanup(disable_systemd(ctx), selected, SchedulerBackend::Systemd),
-        disable_cron_if_available(),
-    )
+/// Removes every backend *except* `keep`.
+///
+/// `keep` is stated explicitly because an earlier version ignored it for cron
+/// and removed the schedule that had just been provisioned, so enabling under
+/// cron returned success while nothing was scheduled. `disable` passes
+/// `SchedulerBackend::None`, which keeps nothing and therefore clears both.
+fn clear_other_backends(ctx: &Context, keep: SchedulerBackend) -> (AppResult<()>, AppResult<()>) {
+    let systemd = if keep == SchedulerBackend::Systemd {
+        Ok(())
+    } else {
+        best_effort_cleanup(disable_systemd(ctx), keep, SchedulerBackend::Systemd)
+    };
+    let cron = if keep == SchedulerBackend::Cron {
+        Ok(())
+    } else {
+        disable_cron_if_available()
+    };
+    (systemd, cron)
 }
 
 fn best_effort_cleanup(

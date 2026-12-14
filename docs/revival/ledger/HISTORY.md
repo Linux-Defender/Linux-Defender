@@ -4,6 +4,13 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 enabling a schedule under cron deleted the schedule it had just written
+
+- **Found by auditing upstream `74c620b1` (issue #571, "switching scheduler backend leaves the old cron entry running").** We already had that fix, but writing the behavioural test it ships with exposed a worse one: `clear_all_backends` took a `selected` backend and ignored it for cron, so `apply` provisioned the cron entry and then immediately removed it. Enabling under cron returned `success: true` while nothing was scheduled.
+- **The fix.** `apply` now provisions first and then calls `clear_other_backends`, which skips the chosen backend by name; `disable` passes `SchedulerBackend::None`, so it still clears everything. Provisioning before cleanup also means a failed enable no longer destroys the schedule the user already had.
+- **The test.** A fake `systemctl`/`crontab` fixture on `PATH`, re-executed in a child process so the environment override cannot reach a sibling test that shells out. It fails when the selected backend is removed and passes otherwise, which was checked by mutating the real source both ways.
+- **Harness lessons, written down so they are not re-learned.** Fixture scripts must expand `$F` at run time, not bake it in; use absolute `/bin/cat` because `PATH` is the fixture; and `cargo` reuses a test binary whose source line numbers no longer match, so a confusing panic means rebuild rather than re-read.
+
 ## 2026-12-14 a credential that could not be sealed was reported as saved
 
 - **The bug.** With no readable `/etc/machine-id` (containers, minimal chroots, some immutable images) and the plaintext fallback enabled, `seal_settings` replaced the secret with `null`, returned `true`, and `set()` answered with `backend: PlaintextFallback` and a "less secure" warning. The user was told the key was stored; nothing was. A silent loss is as wrong as a plaintext write.
