@@ -4,6 +4,12 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 a killed or orphaned headless scan kept running
+
+- **Upstream `a48d67fe`.** `HeadlessContext` registered only `SIGINT`, so `kill` (`SIGTERM`) and a closed terminal (`SIGHUP`) left a scan running with nothing left to read its output, and the command reported whatever exit code its job happened to return.
+- **The fix.** The listener now covers `SIGINT`, `SIGTERM` and `SIGHUP`, records which signal asked the process to stop, and `with_interrupt_context` reports the documented cancellation code (130) instead of the job's own code.
+- **The test cannot live in the library.** The handler is process-wide, so raising a signal inside a unit test stops the whole test binary - which is exactly what the first attempt did. `tests/headless_signals.rs` therefore re-executes its own binary per signal, identifies the child by the case it was started for, and waits on a deadline so a regression fails instead of hanging. Reverting the registration to `SIGINT` fails both cases.
+
 ## 2026-12-14 four upstream fixes that had no counterpart here
 
 Audited upstream `clamui` commits after `74c620b1`. Three defects were ours too and are now fixed and guarded; the rest were already covered.
