@@ -862,6 +862,30 @@ pub fn parse_rfc3339_with_offset(value: &str) -> Option<jiff::ZonedDateTime> {
     Some(timestamp.to_zoned_datetime(jiff::tz::TimeZone::fixed(offset)))
 }
 
+/// The time zone this machine is configured for.
+///
+/// Falls back to UTC only when the system zone cannot be read, so a listing is
+/// never shown in an arbitrary zone.
+pub fn local_time_zone() -> jiff::tz::TimeZone {
+    jiff::tz::TimeZone::system()
+}
+
+/// Renders a stored timestamp in this machine's zone.
+///
+/// A record keeps the offset it was written with, but a list of records is read
+/// by a person in one place: showing each entry in its own offset made a
+/// history look out of order whenever the zone changed or a record came from a
+/// different machine.
+pub fn local_timestamp(timestamp: &str, format: &str) -> Option<String> {
+    let parsed: jiff::Timestamp = timestamp.parse().ok()?;
+    Some(
+        parsed
+            .to_zoned_datetime(local_time_zone())
+            .strftime(format)
+            .to_string(),
+    )
+}
+
 /// The offset a bare `+HHMM`/`+HH:MM`/`Z` suffix was written with.
 pub fn parse_offset_suffix(value: &str) -> Option<jiff::tz::Offset> {
     let value = value.trim();
@@ -913,6 +937,23 @@ fn rfc3339_offset_seconds(value: &str) -> Option<i32> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_listed_timestamp_is_shown_in_this_machine_s_zone() {
+        // A record keeps the offset it was written with, but a history is read
+        // in one place: two records an hour apart must not appear out of order
+        // because they were written in different zones.
+        let utc = "2026-12-14T10:00:00Z";
+        // The same instant, written with a different offset.
+        let plus_two = "2026-12-14T12:00:00+02:00";
+        let rendered_utc = local_timestamp(utc, "%Y-%m-%d %H:%M").expect("utc record");
+        let rendered_offset = local_timestamp(plus_two, "%Y-%m-%d %H:%M").expect("offset record");
+        // Both describe the same instant, so both must render identically.
+        assert_eq!(rendered_utc, rendered_offset);
+        // And the same instant rendered in any zone is one string, not two.
+        assert_eq!(local_timestamp(utc, "%Y"), Some("2026".to_owned()));
+        assert_eq!(local_timestamp("not a timestamp", "%Y"), None);
+    }
 
     #[test]
     fn a_relative_launch_directory_is_never_restored() {

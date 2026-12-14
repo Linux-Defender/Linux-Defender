@@ -235,6 +235,55 @@ def main() -> int:
         if p.name not in corpus:
             failures.append(f"maintenance script not referenced anywhere: {rel}")
 
+    # A manual update must restart the freshclam service, not signal its PID.
+    # freshclam can exit when SIGUSR1 arrives during a download, which leaves
+    # the machine with no update service at all, and a bare PID can also be
+    # stale by the time it is signalled.
+    updater = read("crates/linux-defender-core/src/updater.rs")
+    if not updater:
+        failures.append("cannot read crates/linux-defender-core/src/updater.rs")
+    else:
+        # `terminate_group` legitimately sends signals to a scan's process
+        # group, so only the freshclam wake-up signal is banned here. Prose may
+        # still explain why it is gone.
+        if re.search(r'"SIGUSR1"(?!\s+(?:in|arrives))', updater):
+            failures.append(
+                "updater.rs still sends SIGUSR1; manual updates must restart the "
+                "resolved freshclam unit instead of signalling a PID"
+            )
+        if "fn restart_service(" not in updater:
+            failures.append("updater.rs lost restart_service, the freshclam restart path")
+        elif '"--no-block"' not in updater:
+            failures.append("the freshclam restart must use --no-block so it does not wait on the unit")
+        if "service_confirmed" not in updater:
+            failures.append("a freshclam service update must still confirm the database changed")
+
+    # Quitting must never silently cancel a running scan. The window close and
+    # the in-app Quit ask first; tray Quit used to call force_exit directly and
+    # killed scans without a word. Every quit entry point has to reach the same
+    # confirmation, so the tray path is pinned to it here.
+    runtime = read("desktop/src-tauri/src/runtime.rs")
+    tray_quit = re.search(r'if event == "quit" \{(?P<body>.*?)\n                \} else if', runtime, re.S)
+    if not tray_quit:
+        failures.append("cannot find the tray quit handler in runtime.rs")
+    else:
+        body = tray_quit.group("body")
+        if "scan_active()" not in body:
+            failures.append("tray quit no longer checks whether a scan is running")
+        if "close-requested" not in body:
+            failures.append(
+                "tray quit must ask for confirmation through 'close-requested' "
+                "instead of quitting a running scan"
+            )
+        if "force_exit(app)" in body and "else" not in body:
+            failures.append("tray quit must only exit directly when no scan is running")
+    app = read("desktop/src/App.tsx")
+    if re.search(r'event\.event === "close-requested"', app) and 'intent === "quit"' not in app:
+        failures.append(
+            "the close-requested handler must honour the intent so a confirmed "
+            "tray quit actually quits instead of minimising"
+        )
+
     if failures:
         print("Repository consistency failures:", file=sys.stderr)
         for f in failures:

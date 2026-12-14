@@ -252,6 +252,8 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   const [scanCloseOpen, setScanCloseOpen] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
   const [activity, setActivity] = useState<string | null>(null);
+  const [helperNoticeDismissed, setHelperNoticeDismissed] = useState(false);
+  const [helperPromptSkipped, setHelperPromptSkipped] = useState<string | null>(null);
   const [scanJobId, setScanJobId] = useState<string | null>(null);
   const scanJobIdRef = useRef<string | null>(null);
   // Cancelling a scan answers before the scan has ended, so a close that
@@ -268,8 +270,19 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   const [closeIntent, setCloseIntent] = useState<"window" | "quit">("window");
   const [updateStartRequest, setUpdateStartRequest] = useState(0);
   const [helperStatus, setHelperStatus] = useState<HelperStatus | null>(null);
+
   const [helperInstalling, setHelperInstalling] = useState(false);
   const [helperError, setHelperError] = useState<string | null>(null);
+
+  // A helper that the system cannot install leaves the app fully usable except
+  // for the settings that need it, so say so once instead of prompting.
+  const helperNoticeOpen =
+    !helperNoticeDismissed &&
+    !helperTrustError &&
+    helperStatus !== null &&
+    helperStatus.needsOnboarding &&
+    !helperStatus.installable &&
+    helperPromptSkipped !== helperStatus.version;
   const clearConfigurationRecovery = useCallback((): void => {
     setRecoveryOpen(false);
     setRecoveryConfigurations(null);
@@ -566,6 +579,18 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
     }
   }, []);
 
+  const dismissHelperNotice = useCallback(async (): Promise<void> => {
+    if (helperStatus?.version) {
+      try {
+        await request("settings.update", { privileged_helper_prompt_skipped_version: helperStatus.version });
+      } catch (error) {
+        notify(errorMessage(error), "error");
+        return;
+      }
+    }
+    setHelperNoticeDismissed(true);
+  }, [helperStatus]);
+
   const dismissOnboarding = useCallback(async (): Promise<void> => {
     if (helperStatus?.version) {
       try {
@@ -744,7 +769,16 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         return;
       }
       if (event.event === "close-requested") {
-        setCloseIntent("window");
+        // Tray Quit asks the same question as the window close, so the answer
+        // must remember which one was asked.
+        setCloseIntent(
+          typeof event.data === "object" &&
+            event.data !== null &&
+            "intent" in event.data &&
+            event.data.intent === "quit"
+            ? "quit"
+            : "window",
+        );
         const data = event.data;
         const trayAvailable = (
           typeof data === "object" &&
@@ -876,7 +910,10 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
           notify(_("The privileged-helper status returned an invalid response."), "error");
         } else {
           setHelperStatus(result);
-          if (result.needsOnboarding && skippedHelperVersion !== result.version) {
+          setHelperPromptSkipped(skippedHelperVersion);
+          // Only a host that can actually install gets the dialog; see
+          // `helperNoticeOpen` for the rest.
+          if (result.needsOnboarding && result.installable && skippedHelperVersion !== result.version) {
             setOnboardingOpen(true);
           }
         }
@@ -1153,6 +1190,14 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       <ConfigurationRecoveryProvider actions={configurationRecoveryActions}>
         <main id="main-content" className="main-content" tabIndex={-1}>
           {activity ? <div className="activity-banner notice" role="status"><span>{activity}</span><button className="button" type="button" onClick={() => setActivity(null)}>{_("Dismiss")}</button></div> : null}
+          {/* A host with no helper installer gets a notice instead of the
+              install dialog: every button in that dialog led nowhere. */}
+          {helperNoticeOpen ? <div className="activity-banner notice helper-notice" role="status">
+            <span>{_("The privileged helper cannot be installed automatically on this system. Database, Scanner and On-Access settings need it; everything else works without it.")}{" "}
+              <a href="https://github.com/Linux-Defender/Linux-Defender#installation" target="_blank" rel="noreferrer">{_("See per-distribution instructions")}</a>
+            </span>
+            <button className="button" type="button" onClick={() => void dismissHelperNotice()}>{_("Dismiss")}</button>
+          </div> : null}
           <div className="page-scroll">{renderedPages}</div>
         </main>
       </ConfigurationRecoveryProvider>
@@ -1249,7 +1294,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         {scanJobId || nativeScanActive ? <p>{_("A scan is still running. Cancelling it may leave partial results.")}</p> : null}
         <div className="dialog-actions"><button className="button" type="button" onClick={() => setScanCloseOpen(false)}>{scanJobId || nativeScanActive ? _("Keep Scanning") : _("Cancel")}</button><button className={scanJobId || nativeScanActive ? "button danger" : "button"} type="button" onClick={() => void cancelScanAndClose()}>{scanJobId || nativeScanActive ? _("Cancel Scan and Close") : _("Close")}</button></div>
       </Modal> : null}
-      {onboardingOpen && !helperTrustError ? <Modal title={_("Install Privileged Helper")} busy={helperInstalling} onClose={() => void dismissOnboarding()}>
+      {onboardingOpen && !helperTrustError && helperStatus?.installable !== false ? <Modal title={_("Install Privileged Helper")} busy={helperInstalling} onClose={() => void dismissOnboarding()}>
         <p>{helperStatus?.detail ?? _("Linux Defender needs its matching privileged helper to save system configuration.")}</p>
         {helperStatus?.installable ? <>
           <p>{_("Installing the helper requires administrator authorization.")}</p>

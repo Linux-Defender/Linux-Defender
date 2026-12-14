@@ -477,6 +477,12 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
     tauri_context.config_mut().identifier = CANONICAL_LINUX_APPLICATION_ID.into();
     let app_slot: Arc<Mutex<Option<AppHandle>>> = Arc::new(Mutex::new(None));
     let slot_for_events = app_slot.clone();
+    // An AppImage update installs a new launcher and removes the old one, so a
+    // schedule written by the previous install would fail at its next run.
+    // Rebinding needs no window, so do it before any UI work.
+    if let Ok(ctx) = Context::new() {
+        let _ = linux_defender_core::scheduler::rebind_appimage_schedule(&ctx);
+    }
     let ctx = Context::new()?.with_emitter(move |event: Event| {
         if let Some(app) = slot_for_events
             .lock()
@@ -509,7 +515,23 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         move |event, data| {
             if let Some(app) = slot.lock().expect("app handle poisoned").as_ref() {
                 if event == "quit" {
-                    force_exit(app);
+                    // Quit from the tray must ask first when a scan is running,
+                    // exactly like the window close and the in-app quit. Only
+                    // an idle app exits straight away.
+                    let scanning = app.state::<AppState>().scan_active();
+                    if scanning {
+                        let _ = show_window(app);
+                        let _ = app.emit(
+                            "linux-defender-event",
+                            json!({"event": "close-requested", "data": {
+                                "scan_active": true,
+                                "tray_available": app.state::<AppState>().tray.available(),
+                                "intent": "quit",
+                            }}),
+                        );
+                    } else {
+                        force_exit(app);
+                    }
                 } else if event == "toggle-window" {
                     toggle_window(app);
                 } else {

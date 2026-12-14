@@ -260,8 +260,11 @@ impl QuarantineManager {
             db_path: ctx.paths.data_dir.join("quarantine.db"),
             quarantine_dir,
         };
+        // Only quarantining creates the folder. Creating it here would make a
+        // renamed or unmounted folder look present and empty, and then a later
+        // delete would look like "the payload is gone".
         manager
-            .ensure_quarantine_dir()
+            .harden_existing_quarantine_dir()
             .map_err(|error| error.to_string())?;
         let database_state = ctx.shared_state(QuarantineDatabaseState::default)?;
         manager.initialize_database(&database_state)?;
@@ -270,6 +273,18 @@ impl QuarantineManager {
 
     fn ensure_quarantine_dir(&self) -> io::Result<()> {
         fs::create_dir_all(&self.quarantine_dir)?;
+        self.harden_quarantine_dir()
+    }
+
+    /// Applies the folder hardening only when the folder is there.
+    fn harden_existing_quarantine_dir(&self) -> io::Result<()> {
+        match self.harden_quarantine_dir() {
+            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+            result => result,
+        }
+    }
+
+    fn harden_quarantine_dir(&self) -> io::Result<()> {
         // The lexical check in from_context cannot see symlinked ancestors.
         // Canonicalize before using the directory so a configured path cannot
         // escape the data directory through an intermediate symlink.
@@ -553,7 +568,13 @@ impl QuarantineManager {
             // A crash between restore and DB removal leaves metadata behind
             // with no payload. Treat that as a successful delete so the user
             // can clear the stale entry instead of being stuck forever.
-            if error.kind() != io::ErrorKind::NotFound {
+            // Only a payload that is really gone may be dropped. `NotFound` from
+            // a missing quarantine folder is not proof: the folder may be an
+            // unmounted volume that still holds the quarantined file, so the
+            // entry must survive until the folder is back.
+            if error.kind() != io::ErrorKind::NotFound
+                || !self.payload_gone_from_present_root(&entry.quarantine_path.as_path())
+            {
                 return OperationResult::with_entry(file_status(&error), entry, error.to_string());
             }
         }
@@ -1043,6 +1064,14 @@ impl QuarantineManager {
         ensure_name_identity(&parent, &metadata)?;
         unlink_name(parent.directory.as_raw_fd(), &parent.name)?;
         parent.directory.sync_all()
+    }
+
+    /// True when the quarantine folder exists and the payload inside it does not.
+    ///
+    /// Deleting an entry is only safe under those conditions; a missing folder
+    /// is indistinguishable from an unmounted one.
+    fn payload_gone_from_present_root(&self, payload: &Path) -> bool {
+        self.quarantine_dir.is_dir() && !payload.exists()
     }
 
     fn validate_quarantine_path(&self, payload: &Path) -> Result<(), io::Error> {

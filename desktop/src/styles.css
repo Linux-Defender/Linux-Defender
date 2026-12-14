@@ -215,6 +215,15 @@ textarea:focus {
   outline-offset: 0;
 }
 
+/* Filled buttons draw the focus outline over their own fill, where a blue
+   outline on red or green is nearly invisible. An inner ring in the button's
+   foreground colour keeps focus obvious. */
+.primary:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent-fg);
+}
+button.danger:focus-visible,
+button.destructive:focus-visible { box-shadow: inset 0 0 0 2px var(--danger-fg); }
+
 button:focus-visible,
 summary:focus-visible,
 a:focus-visible,
@@ -637,6 +646,11 @@ p.helper-install-error {
   background: var(--notice-bg);
   color: var(--fg);
 }
+
+/* The helper notice sits above the page like an activity banner and must not
+   push the page content off a narrow window. */
+.helper-notice { align-items: flex-start; }
+.helper-notice a { color: var(--accent); }
 
 .label-inline {
   display: inline-flex;
@@ -2534,6 +2548,9 @@ button.log-row:hover:not(:disabled),
   .preferences-page { padding: 14px 12px 20px; }
   .page-header,
   .section-header { flex-direction: column; gap: 8px; }
+  /* Stacked, the 16rem basis above would become the title block's height,
+     leaving a page worth of empty space under every title. */
+  .page-header > div:first-child { flex: 0 0 auto; }
   .page-header > .actions,
   .section-header > .actions { width: 100%; }
 

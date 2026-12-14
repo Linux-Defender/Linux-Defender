@@ -24,9 +24,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
+msgid ""
+"The privileged helper cannot be installed automatically on this system. "
+"Database, Scanner and On-Access settings need it; everything else works "
+"without it."
+msgstr "Den privilegierade hjälparen kan inte installeras automatiskt på det här systemet. Inställningarna Databas, Skanner och Realtidsskydd behöver den; allt annat fungerar utan."
+
 #: crates/linux-defender-core/src/audit.rs:450
 msgid "ClamAV is not installed"
 msgstr "ClamAV är inte installerat"
+
+msgid "Could not find the running freshclam service"
+msgstr "Kunde inte hitta den körande freshclam-tjänsten"
 
 #: crates/linux-defender-core/src/audit.rs:456
 msgid "Install ClamAV to enable virus scanning"
@@ -35,6 +44,18 @@ msgstr "Installera ClamAV för att kunna söka efter virus"
 #: crates/linux-defender-core/src/audit.rs:474
 msgid "Installed: {version}"
 msgstr "Installerad: {version}"
+
+msgid "No further entries to show."
+msgstr "Inga fler poster att visa."
+
+msgid "Restart requested for the freshclam service ({unit})"
+msgstr "Omstart begärd för freshclam-tjänsten ({unit})"
+
+msgid "See per-distribution instructions"
+msgstr "Se instruktioner per distribution"
+
+msgid "The AppImage for scheduled scans is missing or cannot be executed."
+msgstr "AppImage-filen för schemalagda genomsökningar saknas eller kan inte köras."
 
 #: crates/linux-defender-core/src/audit.rs:491
 msgid "Up to date ({days} day old, built {date})"
@@ -121,6 +142,9 @@ msgstr ""
 #: crates/linux-defender-core/src/audit.rs:882
 msgid "Open Ports"
 msgstr "Öppna portar"
+
+msgid "You are on the first page."
+msgstr "Du är på första sidan."
 
 #: crates/linux-defender-core/src/audit.rs:888
 msgid "{count} port listening, risky ports: {ports}"
@@ -2404,11 +2428,6 @@ msgstr ""
 "Uppdateringen misslyckades med ett okänt fel. Kontrollera loggarna för "
 "detaljer."
 
-#. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:779
-msgid "Update signal sent to freshclam service (PID {pid})"
-msgstr "Uppdateringssignal skickad till freshclam-tjänsten (PID {pid})"
-
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1110
 #: crates/linux-defender-core/src/updater.rs:1407
@@ -2445,11 +2464,6 @@ msgstr "Databasuppdateringen slutfördes — databasen är redan aktuell"
 #: crates/linux-defender-core/src/updater.rs:1369
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Den valda freshclam-konfigurationen finns inte: {path}"
-
-#. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1430
-msgid "Could not determine freshclam PID"
-msgstr "Kunde inte fastställa freshclam-PID"
 
 #: crates/linux-defender-core/src/updater.rs:1461
 msgid ""
@@ -8768,8 +8782,6 @@ msgstr ""
 #~ "kan fortfarande pågå eller så har tjänsten problem. Kontrollera loggen, "
 #~ "till exempel med: sudo journalctl -u clamav-freshclam -n 50"
 
-#~ msgid "Could not find the running freshclam service"
-#~ msgstr "Den körande freshclam-tjänsten hittades inte"
 
 #~ msgid "Update signal sent to the freshclam service ({unit})"
 #~ msgstr "Uppdateringssignal skickad till freshclam-tjänsten ({unit})"

@@ -79,8 +79,8 @@ pub struct UpdateResult {
     pub updated_databases: Vec<String>,
     pub up_to_date_databases: Vec<String>,
     pub rate_limited_databases: BTreeMap<String, Option<String>>,
-    /// The freshclam service visibly replaced a database file after the wake-up
-    /// signal. Without it, a service update is only requested.
+    /// The freshclam service visibly replaced a database file after the restart
+    /// request. Without it, a service update is only requested.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub service_confirmed: bool,
 }
@@ -730,7 +730,7 @@ fn pidof_freshclam() -> Option<String> {
 }
 
 /// Identity of the newest ClamAV database file, used to verify that the
-/// freshclam service actually replaced a database after the wake-up signal.
+/// freshclam service actually replaced a database after the restart request.
 fn database_marker() -> Option<String> {
     let dir = freshclam_database_dir(None);
     let script = "for name in daily.cld daily.cvd main.cvd main.cld bytecode.cvd bytecode.cld; do f=\"$1/$name\"; [ -f \"$f\" ] && stat -c '%n %s %Y' \"$f\"; done";
@@ -768,45 +768,82 @@ fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool 
     false
 }
 
-fn signal_service(ctx: &Context, pid: &str) -> AppResult<String> {
-    let signal = run_host(
-        "kill",
-        &["-s".to_owned(), "SIGUSR1".to_owned(), pid.to_owned()],
-        Some(5),
-    )
-    .map_err(|error| format!("Error sending signal: {error}"))?;
-    let message = || {
+/// The active freshclam unit, resolved right before the restart is requested.
+fn active_service_unit() -> Option<&'static str> {
+    SERVICE_NAMES.into_iter().find(|name| {
+        run_host(
+            "systemctl",
+            &["is-active".to_owned(), (*name).to_owned()],
+            Some(5),
+        )
+        .map(|output| {
+            output.status.success() && String::from_utf8_lossy(&output.stdout).trim() == "active"
+        })
+        .unwrap_or(false)
+    })
+}
+
+/// Asks systemd to restart the freshclam service.
+///
+/// freshclam may exit when it receives SIGUSR1 in the middle of a download, so
+/// a bare signal could leave the user with no update service at all. A restart
+/// asks for the same work and guarantees the unit comes back. `--no-block`
+/// keeps this from waiting on the service; the caller confirms the database
+/// separately, because accepting a restart proves nothing about the download.
+fn restart_service(ctx: &Context) -> AppResult<String> {
+    let unit = active_service_unit().ok_or_else(|| {
         crate::i18n::translate(
             ctx,
-            // Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-            "Update signal sent to freshclam service (PID {pid})",
+            // Translators: Keep `freshclam` unchanged.
+            "Could not find the running freshclam service",
         )
-        .replace("{pid}", pid)
-    };
-    if signal.status.success() {
-        return Ok(message());
+    })?;
+    let output = run_host(
+        "systemctl",
+        &[
+            "--no-block".to_owned(),
+            "restart".to_owned(),
+            unit.to_owned(),
+        ],
+        Some(120),
+    )
+    .map_err(|error| format!("Error restarting freshclam service: {error}"))?;
+    if output.status.success() {
+        return Ok(crate::i18n::translate(
+            ctx,
+            // Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
+            "Restart requested for the freshclam service ({unit})",
+        )
+        .replace("{unit}", unit));
     }
-    let stderr = String::from_utf8_lossy(&signal.stderr).trim().to_owned();
+    let stderr = String::from_utf8_lossy(&output.stderr).trim().to_owned();
+    // The restart needs the same authorization a signal needed, so retry it
+    // elevated rather than reporting a permission error as a failed update.
     let Some(pkexec) = trusted_host_binary("pkexec") else {
-        return Err(format!("Failed to send signal: {stderr}"));
+        return Err(format!("Failed to restart freshclam service: {stderr}"));
     };
-    let signal = run_host(
+    let output = run_host(
         &pkexec,
         &[
-            "kill".to_owned(),
-            "-s".to_owned(),
-            "SIGUSR1".to_owned(),
-            pid.to_owned(),
+            "systemctl".to_owned(),
+            "--no-block".to_owned(),
+            "restart".to_owned(),
+            unit.to_owned(),
         ],
-        Some(30),
+        Some(120),
     )
-    .map_err(|error| format!("Error sending elevated signal: {error}"))?;
-    if signal.status.success() {
-        Ok(message())
+    .map_err(|error| format!("Error restarting freshclam service: {error}"))?;
+    if output.status.success() {
+        Ok(crate::i18n::translate(
+            ctx,
+            // Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
+            "Restart requested for the freshclam service ({unit})",
+        )
+        .replace("{unit}", unit))
     } else {
         Err(format!(
-            "Failed to send signal: {}",
-            String::from_utf8_lossy(&signal.stderr).trim()
+            "Failed to restart freshclam service: {}",
+            String::from_utf8_lossy(&output.stderr).trim()
         ))
     }
 }
@@ -1086,7 +1123,7 @@ fn use_service_for_update(
     custom_config: bool,
     service_running: bool,
 ) -> bool {
-    // A running freshclam daemon can be asked to update via SIGUSR1 even for a
+    // A running freshclam service can be restarted for an update even for a
     // forced request. Refusing every manual update just because the idle
     // service process exists left users with no way to force an update.
     prefer_service && !custom_config && (!force || service_running)
@@ -1423,18 +1460,9 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             }
             let mut result = if use_service {
                 if service_status == FreshclamServiceStatus::Running {
-                    match service_pid
-                        .or_else(pidof_freshclam)
-                        .as_deref()
-                        .ok_or_else(|| {
-                            crate::i18n::translate(
-                                ctx,
-                                // Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-                                "Could not determine freshclam PID",
-                            )
-                        })
-                        .and_then(|service_pid| signal_service(ctx, service_pid))
-                    {
+                    // Restart rather than signal: see `restart_service`.
+                    let _ = &service_pid;
+                    match restart_service(ctx) {
                         Ok(message) => {
                             let before = database_marker();
                             let mut result = UpdateResult {

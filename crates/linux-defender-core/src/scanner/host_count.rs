@@ -55,7 +55,7 @@ pub(super) fn count(
 ) -> AppResult<u64> {
     let path = host_path(path)?;
     let mut command = find_command(&path)?;
-    command.args(find_expression(recursive, exclusions, "1"));
+    command.args(find_expression(&path, recursive, exclusions, "1"));
     run_count(&mut command, cancelled, TARGET_TIMEOUT)
 }
 
@@ -77,7 +77,7 @@ pub(super) fn collect(
 ) -> AppResult<CollectedPaths> {
     let path = host_path(path)?;
     let mut command = find_command(&path)?;
-    command.args(find_expression(recursive, exclusions, "%F\\0%p\\0"));
+    command.args(find_expression(&path, recursive, exclusions, "%F\\0%p\\0"));
     let mut pending = Vec::new();
     let mut collected = CollectedPaths::default();
     let mut records = Vec::with_capacity(2);
@@ -128,7 +128,12 @@ fn find_command(path: &Path) -> AppResult<Command> {
     Ok(command)
 }
 
-fn find_expression(recursive: bool, exclusions: &Exclusions, format: &str) -> Vec<String> {
+fn find_expression(
+    path: &Path,
+    recursive: bool,
+    exclusions: &Exclusions,
+    format: &str,
+) -> Vec<String> {
     let mut args = vec![
         "-regextype".into(),
         "posix-extended".into(),
@@ -143,7 +148,10 @@ fn find_expression(recursive: bool, exclusions: &Exclusions, format: &str) -> Ve
             }
             args.extend([
                 "-regex".into(),
-                format!(".*({}).*", directory_regex(directory)),
+                format!(
+                    ".*({}).*",
+                    directory_regex(directory, path).to_string_lossy()
+                ),
             ]);
         }
         args.extend([")".into(), "-prune".into(), ")".into(), "-o".into()]);
@@ -368,10 +376,12 @@ mod tests {
         fs::set_permissions(&restricted, fs::Permissions::from_mode(0o000)).unwrap();
 
         let mut command = Command::new("find");
-        command
-            .arg("-H")
-            .arg(&root)
-            .args(find_expression(true, &Exclusions::default(), "1"));
+        command.arg("-H").arg(&root).args(find_expression(
+            &root,
+            true,
+            &Exclusions::default(),
+            "1",
+        ));
         if root_user {
             command.gid(65534).uid(65534);
         }

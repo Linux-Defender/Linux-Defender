@@ -1133,11 +1133,16 @@ pub fn components_status(config_path: Option<&str>) -> Value {
 }
 
 pub fn battery_observation() -> BatteryObservation {
-    // Old psutil semantics are fail-open: no battery or unknown AC state means
-    // "plugged in". A known online AC adapter always wins over a concurrently
-    // stale Discharging battery status. Charge remains independently observed
-    // so callers can accurately explain an actual battery skip.
-    let root = Path::new("/sys/class/power_supply");
+    battery_observation_in(Path::new("/sys/class/power_supply"))
+}
+
+/// Reads the power supplies under `root`.
+///
+/// Old psutil semantics are fail-open: no battery or unknown AC state means
+/// "plugged in". A known online AC adapter always wins over a concurrently
+/// stale Discharging battery status. Charge remains independently observed
+/// so callers can accurately explain an actual battery skip.
+fn battery_observation_in(root: &Path) -> BatteryObservation {
     let Ok(entries) = fs::read_dir(root) else {
         return BatteryObservation {
             on_battery: false,
@@ -1160,6 +1165,16 @@ pub fn battery_observation() -> BatteryObservation {
                     .is_some_and(|value| value.trim() == "1");
             }
             Some("Battery") => {
+                // A wireless mouse or keyboard exports `type=Battery` with
+                // `scope=Device` and starts out discharging. Counting those
+                // marked a desktop as on battery and skipped scheduled scans,
+                // so peripheral supplies are ignored, as UPower does.
+                if fs::read_to_string(path.join("scope"))
+                    .ok()
+                    .is_some_and(|value| value.trim().eq_ignore_ascii_case("device"))
+                {
+                    continue;
+                }
                 battery_discharging |= fs::read_to_string(path.join("status"))
                     .ok()
                     .is_some_and(|value| value.trim().eq_ignore_ascii_case("discharging"));
@@ -1296,6 +1311,74 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
 
 #[cfg(test)]
 mod tests {
+    fn supply(root: &std::path::Path, name: &str, files: &[(&str, &str)]) {
+        let dir = root.join(name);
+        std::fs::create_dir_all(&dir).expect("supply");
+        for (file, value) in files {
+            std::fs::write(dir.join(file), value).expect("supply field");
+        }
+    }
+
+    #[test]
+    fn a_peripheral_battery_never_makes_a_desktop_look_unplugged() {
+        // A wireless mouse exports type=Battery with scope=Device and starts
+        // out discharging. Counting it skipped every scheduled scan on a
+        // desktop that has no battery of its own.
+        let root = tempfile::tempdir().expect("root");
+        supply(
+            root.path(),
+            "hidpp_battery_0",
+            &[
+                ("type", "Battery"),
+                ("scope", "Device"),
+                ("status", "Discharging"),
+                ("capacity", "55"),
+            ],
+        );
+        let observation = super::battery_observation_in(root.path());
+        assert!(
+            !observation.on_battery,
+            "a peripheral must not count as the system battery"
+        );
+        assert_eq!(
+            observation.charge_percent, None,
+            "a peripheral's charge is not the system's"
+        );
+
+        // The machine's own battery still counts.
+        supply(
+            root.path(),
+            "BAT0",
+            &[
+                ("type", "Battery"),
+                ("scope", "System"),
+                ("status", "Discharging"),
+                ("capacity", "40"),
+            ],
+        );
+        let observation = super::battery_observation_in(root.path());
+        assert!(observation.on_battery);
+        assert_eq!(observation.charge_percent, Some(40.0));
+    }
+
+    #[test]
+    fn an_online_adapter_wins_over_a_stale_discharging_battery() {
+        let root = tempfile::tempdir().expect("root");
+        supply(
+            root.path(),
+            "BAT0",
+            &[
+                ("type", "Battery"),
+                ("status", "Discharging"),
+                ("capacity", "90"),
+            ],
+        );
+        supply(root.path(), "AC", &[("type", "Mains"), ("online", "1")]);
+        let observation = super::battery_observation_in(root.path());
+        assert!(!observation.on_battery);
+        assert_eq!(observation.charge_percent, Some(90.0));
+    }
+
     use super::*;
     use std::fs;
     use std::os::unix::fs::{symlink, PermissionsExt};

@@ -5,6 +5,7 @@ use serde_json::{json, Map, Value};
 use std::env;
 use std::ffi::OsStr;
 use std::fs;
+use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::time::{Duration, Instant};
@@ -161,10 +162,10 @@ fn schedule_argument(args: &Value) -> AppResult<ScheduleConfig> {
     normalize_schedule(schedule)
 }
 
-pub fn status(_ctx: &Context) -> AppResult<Value> {
+pub fn status(ctx: &Context) -> AppResult<Value> {
     let backend = detect_backend();
     let status = match backend {
-        SchedulerBackend::Systemd => systemd_status(),
+        SchedulerBackend::Systemd => systemd_status(ctx),
         SchedulerBackend::Cron => cron_status(),
         SchedulerBackend::None => {
             return Ok(json!({
@@ -505,7 +506,19 @@ fn active_systemd_timer() -> Option<&'static str> {
     })
 }
 
-fn systemd_status() -> AppResult<Value> {
+fn systemd_status(ctx: &Context) -> AppResult<Value> {
+    // An active timer whose launcher was removed by an update would fail at
+    // the next run without saying so. Report it instead of claiming health.
+    if let Some((_, unit, _)) = read_scheduled_service(ctx)? {
+        if let Some((_, launcher)) = appimage_exec_start(&unit) {
+            if !is_executable(Path::new(&launcher)) {
+                return Err(i18n::translate(
+                    ctx,
+                    "The AppImage for scheduled scans is missing or cannot be executed.",
+                ));
+            }
+        }
+    }
     let Some(timer) = active_systemd_timer() else {
         return Ok(
             json!({"backend":"systemd", "available":true, "active":false, "next_run":Value::Null}),
@@ -799,6 +812,137 @@ pub fn service_file(command: &[String], schedule: &ScheduleConfig) -> String {
     // slow machine legitimately runs for hours, and systemd's default start
     // timeout would kill it half way through.
     format!("[Unit]\nDescription=Linux Defender Scheduled Antivirus Scan\nAfter=network.target\n\n[Service]\nType=oneshot\nExecStart={command}\nNice=19\nIOSchedulingClass=idle\nTimeoutStartSec=infinity\n\n[Install]\nWantedBy=default.target\n")
+}
+
+/// The generated unit, split around the `ExecStart` executable so it can be
+/// re-read and rewritten. Kept next to `service_file` so the two cannot drift.
+const SERVICE_PREFIX: &str = "[Unit]\nDescription=Linux Defender Scheduled Antivirus Scan\nAfter=network.target\n\n[Service]\nType=oneshot\nExecStart=";
+const SERVICE_SUFFIX: &str =
+    "\nNice=19\nIOSchedulingClass=idle\nTimeoutStartSec=infinity\n\n[Install]\nWantedBy=default.target\n";
+
+fn read_scheduled_service(ctx: &Context) -> AppResult<Option<(PathBuf, String, u32)>> {
+    let path = systemd_dir(ctx).join(format!("{SERVICE_NAME}.service"));
+    let metadata = match fs::symlink_metadata(&path) {
+        Ok(metadata) if metadata.is_file() => metadata,
+        Ok(_) => return Ok(None),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(error) => return Err(format!("Could not inspect scheduled scan service: {error}")),
+    };
+    let unit = fs::read_to_string(&path)
+        .map_err(|error| format!("Could not read scheduled scan service: {error}"))?;
+    Ok(Some((path, unit, metadata.permissions().mode() & 0o777)))
+}
+
+/// The generated launcher word and the path it decodes to, if this unit is one
+/// we wrote and its executable is a `--scheduled-scan` AppImage call.
+fn appimage_exec_start(unit: &str) -> Option<(&str, String)> {
+    let command = unit
+        .strip_prefix(SERVICE_PREFIX)?
+        .strip_suffix(SERVICE_SUFFIX)?;
+    if command.contains(['\n', '\r']) {
+        return None;
+    }
+    let (encoded, arguments) = command.strip_prefix('"')?.split_once('"')?;
+    let rest = arguments.strip_prefix(" \"--scheduled-scan\"")?;
+    if !rest.is_empty() && !rest.starts_with(' ') {
+        return None;
+    }
+    if encoded.is_empty() {
+        return None;
+    }
+    let mut launcher = String::new();
+    let mut characters = encoded.chars();
+    while let Some(character) = characters.next() {
+        launcher.push(match character {
+            '%' if characters.next()? == '%' => '%',
+            '\\' if characters.next()? == 'x' => {
+                let value =
+                    characters.next()?.to_digit(16)? * 16 + characters.next()?.to_digit(16)?;
+                char::from_u32(value)?
+            }
+            '%' | '\\' => return None,
+            _ => character,
+        });
+    }
+    let word = &command[..encoded.len() + 2];
+    (Path::new(&launcher).is_absolute() && systemd_quote(&launcher, false) == word)
+        .then_some((word, launcher))
+}
+
+fn is_executable(path: &Path) -> bool {
+    fs::metadata(path)
+        .is_ok_and(|metadata| metadata.is_file() && metadata.permissions().mode() & 0o111 != 0)
+}
+
+/// True when the running AppImage lives somewhere that survives a reboot.
+///
+/// A launcher still inside the runtime directory (or `/tmp`) is a mount that
+/// vanishes, so binding a schedule to it would break on the next boot.
+fn is_persistent_appimage(path: &Path) -> bool {
+    if !path.is_absolute() || !is_executable(path) {
+        return false;
+    }
+    let Ok(resolved) = path.canonicalize() else {
+        return false;
+    };
+    let runtime_dir = env::var_os("XDG_RUNTIME_DIR")
+        .map(PathBuf::from)
+        .filter(|dir| dir.is_absolute());
+    let resolved_runtime_dir = runtime_dir.as_ref().and_then(|dir| dir.canonicalize().ok());
+    let transient = [Some(Path::new("/tmp")), Some(Path::new("/var/tmp"))]
+        .into_iter()
+        .chain([runtime_dir.as_deref(), resolved_runtime_dir.as_deref()])
+        .flatten()
+        .collect::<Vec<_>>();
+    transient
+        .into_iter()
+        .all(|dir| !path.starts_with(dir) && !resolved.starts_with(dir))
+}
+
+/// Rebind a systemd schedule whose installed AppImage launcher no longer works.
+///
+/// An AppImage update installs a new file and removes the old one, so the
+/// path recorded in the unit stops existing and the timer would fail silently
+/// at the next run. Called at startup: if the stored launcher is gone, point
+/// the unit at the running AppImage without touching the timer or the scan
+/// arguments, and reload the user manager.
+pub fn rebind_appimage_schedule(ctx: &Context) -> AppResult<()> {
+    let Some(appimage) = env::var("APPIMAGE")
+        .ok()
+        .filter(|path| is_persistent_appimage(Path::new(path)))
+    else {
+        return Ok(());
+    };
+    if is_flatpak() || crate::common::snap_root().is_some() || appimage.contains(['\\', '"']) {
+        return Ok(());
+    }
+    let Some((path, unit, mode)) = read_scheduled_service(ctx)? else {
+        return Ok(());
+    };
+    let Some((word, old_path)) = appimage_exec_start(&unit) else {
+        return Ok(());
+    };
+    if old_path == appimage || is_executable(Path::new(&old_path)) {
+        return Ok(());
+    }
+    let mut updated = unit.clone();
+    updated.replace_range(
+        SERVICE_PREFIX.len()..SERVICE_PREFIX.len() + word.len(),
+        &systemd_quote(&appimage, false),
+    );
+    crate::common::atomic_write(&path, updated.as_bytes(), mode)?;
+    let reload = crate::host_probe::run_limited_command(
+        "systemctl",
+        &["--user", "daemon-reload"],
+        Duration::from_secs(10),
+        4096,
+    );
+    if reload.code != Some(0) {
+        // Never leave a unit on disk that the running manager did not accept.
+        crate::common::atomic_write(&path, unit.as_bytes(), mode)?;
+        return Err("Could not reload the updated scheduled scan service".to_owned());
+    }
+    Ok(())
 }
 
 /// Quotes one word for a systemd `ExecStart` line.
@@ -1672,9 +1816,12 @@ fn value_strings(
 #[cfg(test)]
 mod tests {
     use super::battery_skip_details;
-    use super::{is_our_cron_marker, is_snap_scheduled_scan_command, CRON_MARKER};
+    use super::{
+        is_our_cron_marker, is_snap_scheduled_scan_command, service_file, CRON_MARKER, SERVICE_NAME,
+    };
     use crate::common::{Context, Paths};
     use std::fs;
+    use std::os::unix::fs::PermissionsExt;
     use std::time::{SystemTime, UNIX_EPOCH};
 
     #[test]
@@ -1728,5 +1875,146 @@ mod tests {
 
         drop(context);
         fs::remove_dir_all(root).expect("temporary root cleanup");
+    }
+
+    fn scratch_context() -> (Context, std::path::PathBuf) {
+        let root = std::env::temp_dir().join(format!(
+            "linux-defender-rebind-{}-{}",
+            std::process::id(),
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .expect("current time")
+                .as_nanos()
+        ));
+        let context = Context::with_paths(Paths {
+            home: root.join("home"),
+            config_dir: root.join("config/linux-defender"),
+            data_dir: root.join("data/linux-defender"),
+        })
+        .expect("context");
+        fs::create_dir_all(context.paths.home.join(".local/bin")).expect("home");
+        (context, root)
+    }
+
+    #[test]
+    fn a_working_launcher_is_left_alone() {
+        let (context, root) = scratch_context();
+        let installed = context
+            .paths
+            .home
+            .join(".local/bin/linux-defender.AppImage");
+        fs::write(&installed, b"launcher").expect("launcher");
+        fs::set_permissions(&installed, fs::Permissions::from_mode(0o755)).expect("mode");
+        let service = super::systemd_dir(&context).join(format!("{SERVICE_NAME}.service"));
+        fs::create_dir_all(service.parent().expect("service parent")).expect("units");
+        let unit = service_file(
+            &[
+                installed.to_string_lossy().into_owned(),
+                "--scheduled-scan".to_owned(),
+            ],
+            &super::ScheduleConfig::default(),
+        );
+        fs::write(&service, unit.as_bytes()).expect("service");
+
+        std::env::set_var("APPIMAGE", &installed);
+        super::rebind_appimage_schedule(&context).expect("rebind");
+        std::env::remove_var("APPIMAGE");
+        assert_eq!(
+            fs::read_to_string(&service).expect("service"),
+            unit,
+            "a launcher that still exists must not be rewritten"
+        );
+
+        drop(context);
+        fs::remove_dir_all(root).expect("cleanup");
+    }
+
+    #[test]
+    fn the_generated_unit_names_the_running_launcher() {
+        // The rebind rewrite is only safe if reading the unit back gives the
+        // same launcher the writer put there, including an awkward filename.
+        for launcher in [
+            "/home/u/.local/bin/linux-defender.AppImage",
+            "/home/u/Apps/Linux Defender_1.0%x86.AppImage",
+            "/home/u/a$b/linux-defender.AppImage",
+        ] {
+            let unit = service_file(
+                &[launcher.to_owned(), "--scheduled-scan".to_owned()],
+                &super::ScheduleConfig::default(),
+            );
+            let (_, decoded) = super::appimage_exec_start(&unit).expect("generated unit parses");
+            assert_eq!(decoded, launcher);
+        }
+    }
+
+    #[test]
+    fn a_hand_edited_or_foreign_unit_is_never_rewritten() {
+        // Anything we cannot prove we wrote must be left untouched, otherwise a
+        // rebind could point someone else's unit at this AppImage.
+        let command = "/opt/linux-defender.AppImage";
+        assert!(super::appimage_exec_start(&service_file(
+            &[command.to_owned(), "--scheduled-scan".to_owned()],
+            &super::ScheduleConfig::default(),
+        ))
+        .is_some());
+        let foreign = [
+            format!(
+                "[Unit]\nDescription=Something else\n\n[Service]\nExecStart=\"{command}\" --scheduled-scan\n"
+            ),
+            service_file(&[command.to_owned(), "--scan".to_owned()], &Default::default()),
+            service_file(&[command.to_owned()], &Default::default()),
+            String::new(),
+        ];
+        for unit in foreign {
+            assert!(
+                super::appimage_exec_start(&unit).is_none(),
+                "a unit we did not write was parsed: {unit}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_launcher_inside_a_transient_mount_is_never_bound() {
+        let (context, root) = scratch_context();
+        let mount = root.join("appimage_extracted");
+        fs::create_dir_all(&mount).expect("mount");
+        let temporary = mount.join("linux-defender.AppImage");
+        fs::write(&temporary, b"launcher").expect("launcher");
+        fs::set_permissions(&temporary, fs::Permissions::from_mode(0o755)).expect("mode");
+
+        // A runtime directory means the launcher is a mount that disappears.
+        let previous = std::env::var_os("XDG_RUNTIME_DIR");
+        std::env::set_var("XDG_RUNTIME_DIR", &mount);
+        assert!(!super::is_persistent_appimage(&temporary));
+        match previous {
+            Some(dir) => std::env::set_var("XDG_RUNTIME_DIR", dir),
+            None => std::env::remove_var("XDG_RUNTIME_DIR"),
+        }
+        let service = super::systemd_dir(&context).join(format!("{SERVICE_NAME}.service"));
+        fs::create_dir_all(service.parent().expect("service parent")).expect("units");
+        let unit = service_file(
+            &[
+                temporary.to_string_lossy().into_owned(),
+                "--scheduled-scan".to_owned(),
+            ],
+            &super::ScheduleConfig::default(),
+        );
+        fs::write(&service, unit.as_bytes()).expect("service");
+        std::env::set_var("APPIMAGE", &temporary);
+        super::rebind_appimage_schedule(&context).expect("rebind");
+        std::env::remove_var("APPIMAGE");
+        assert_eq!(
+            fs::read_to_string(&service).expect("service"),
+            unit,
+            "a mount-backed launcher must never be written into a timer"
+        );
+
+        // A launcher under /tmp is equally transient.
+        assert!(!super::is_persistent_appimage(std::path::Path::new(
+            "/tmp/.mount_x/linux-defender.AppImage"
+        )));
+
+        drop(context);
+        fs::remove_dir_all(root).expect("cleanup");
     }
 }

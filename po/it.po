@@ -27,6 +27,9 @@ msgstr ""
 msgid "ClamAV is not installed"
 msgstr "ClamAV non è installato"
 
+msgid "Could not find the running freshclam service"
+msgstr "Impossibile trovare il servizio freshclam in esecuzione"
+
 #: crates/linux-defender-core/src/audit.rs:456
 msgid "Install ClamAV to enable virus scanning"
 msgstr "Installa ClamAV per abilitare la scansione antivirus"
@@ -35,6 +38,19 @@ msgstr "Installa ClamAV per abilitare la scansione antivirus"
 #: crates/linux-defender-core/src/audit.rs:474
 msgid "Installed: {version}"
 msgstr "Installato: {version}"
+
+msgid "No further entries to show."
+msgstr "Nessun'altra voce da mostrare."
+
+msgid "Restart requested for the freshclam service ({unit})"
+msgstr "Riavvio richiesto per il servizio freshclam ({unit})"
+
+msgid "See per-distribution instructions"
+msgstr "Vedi le istruzioni per distribuzione"
+
+#: crates/linux-defender-core/src/scheduler.rs:515
+msgid "The AppImage for scheduled scans is missing or cannot be executed."
+msgstr "L'AppImage per le scansioni pianificate manca o non può essere eseguita."
 
 #
 #: crates/linux-defender-core/src/audit.rs:491
@@ -134,6 +150,9 @@ msgstr "Le scansioni programmate richiedono una sessione utente systemd o cron"
 #: crates/linux-defender-core/src/audit.rs:882
 msgid "Open Ports"
 msgstr "Open Ports"
+
+msgid "You are on the first page."
+msgstr "Sei sulla prima pagina."
 
 #
 #: crates/linux-defender-core/src/audit.rs:888
@@ -2495,11 +2514,6 @@ msgid "Update failed with an unknown error. Check the logs for details."
 msgstr ""
 "Aggiornamento fallito con errore sconosciuto. Controlla i log per i dettagli."
 
-#. Translators: Keep `freshclam` and `PID` unchanged; preserve `{pid}` as the process identifier.
-#: crates/linux-defender-core/src/updater.rs:779
-msgid "Update signal sent to freshclam service (PID {pid})"
-msgstr "Segnale di aggiornamento inviato al servizio freshclam (PID {pid})"
-
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1110
 #: crates/linux-defender-core/src/updater.rs:1407
@@ -2534,11 +2548,6 @@ msgstr "Aggiornamento del database completato — Già aggiornato"
 #: crates/linux-defender-core/src/updater.rs:1369
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "La configurazione freshclam selezionata non esiste: {path}"
-
-#. Translators: Keep `freshclam` and `PID` unchanged; they name the service and its process identifier.
-#: crates/linux-defender-core/src/updater.rs:1430
-msgid "Could not determine freshclam PID"
-msgstr "Impossibile determinare il PID di freshclam"
 
 #: crates/linux-defender-core/src/updater.rs:1461
 msgid ""
@@ -8913,3 +8922,9 @@ msgstr ""
 #
 #~ msgid "Security Audit Complete"
 #~ msgstr "Verifica della sicurezza completata"
+msgid ""
+"The privileged helper cannot be installed automatically on this system. "
+"Database, Scanner and On-Access settings need it; everything else works "
+"without it."
+msgstr "L'helper privilegiato non può essere installato automaticamente su questo sistema. Le impostazioni Database, Scanner e Protezione in tempo reale lo richiedono; tutto il resto funziona senza."
+

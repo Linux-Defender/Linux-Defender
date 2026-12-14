@@ -14,17 +14,17 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1760 translated messages. | 116 |
-| es | 1760 translated messages. | 117 |
-| et | 1760 translated messages. | 12 |
-| fr | 1760 translated messages. | 117 |
-| hu | 1760 translated messages. | 117 |
-| it | 1760 translated messages. | 117 |
-| nb | 1760 translated messages. | 117 |
-| pt_BR | 1760 translated messages. | 117 |
-| vi | 1760 translated messages. | 124 |
-| zh_CN | 1760 translated messages. | 117 |
-| sv | 1760 translated messages. | 17 |
+| de | 1765 translated messages. | 116 |
+| es | 1765 translated messages. | 117 |
+| et | 1765 translated messages. | 12 |
+| fr | 1765 translated messages. | 117 |
+| hu | 1765 translated messages. | 117 |
+| it | 1765 translated messages. | 117 |
+| nb | 1765 translated messages. | 117 |
+| pt_BR | 1765 translated messages. | 117 |
+| vi | 1765 translated messages. | 124 |
+| zh_CN | 1765 translated messages. | 117 |
+| sv | 1765 translated messages. | 17 |
 
 ## de
 

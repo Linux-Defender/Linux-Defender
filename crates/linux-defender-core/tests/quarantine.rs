@@ -99,6 +99,47 @@ fn sha256(bytes: &[u8]) -> String {
 }
 
 #[test]
+fn a_delete_never_drops_an_entry_while_the_quarantine_folder_is_missing() {
+    // A missing folder may be an unmounted volume that still holds the file.
+    // Dropping the entry then would lose the only record of a quarantined
+    // threat, so the entry must survive until the folder is back.
+    let test = TestContext::new();
+    let source = test.root.path().join("unsafe.bin");
+    fs::write(&source, b"malicious bytes").unwrap();
+    let quarantined = quarantine(&test.context, &source);
+    assert_eq!(quarantined["status"], "success");
+    let id = quarantined["entry"]["id"].as_i64().unwrap();
+
+    // Take the folder away without deleting anything the database knows about.
+    let moved = test.root.path().join("quarantine-unmounted");
+    fs::rename(test.quarantine_dir(), &moved).unwrap();
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_ne!(
+        deleted["status"], "success",
+        "a delete must not succeed while the folder is missing: {deleted}"
+    );
+    fs::rename(&moved, test.quarantine_dir()).unwrap();
+    let listed = dispatch(&test.context, "list", json!({})).unwrap();
+    let ids: Vec<i64> = listed["entries"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|entry| entry["id"].as_i64())
+        .collect();
+    assert!(
+        ids.contains(&id),
+        "the entry was lost while the folder was away"
+    );
+
+    // With the folder back but the payload genuinely gone, the delete works so
+    // a stale entry can still be cleared.
+    let payload = PathBuf::from(quarantined["entry"]["quarantine_path"].as_str().unwrap());
+    fs::remove_file(&payload).unwrap();
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_eq!(deleted["status"], "success", "{deleted}");
+}
+
+#[test]
 fn quarantines_and_restores_with_hash_permissions_and_secure_payload_modes() {
     let test = TestContext::new();
     let source = test.root.path().join("infected.bin");

@@ -1865,7 +1865,7 @@ fn clamscan_arguments(
         args.push(format!("--database={directory}").into());
     }
     for directory in &exclusions.directories {
-        args.extend(["--exclude-dir".into(), directory_regex(directory).into()]);
+        args.extend(["--exclude-dir".into(), directory_regex(directory, path)]);
     }
     for pattern in &exclusions.patterns {
         args.extend(["--exclude".into(), file_exclusion_regex(pattern)]);
@@ -3266,13 +3266,22 @@ fn file_exclusion_regex(pattern: &str) -> OsString {
 }
 
 fn glob_regex(pattern: &str) -> String {
+    glob_regex_with(pattern, ".*", ".")
+}
+
+/// A glob whose wildcards never cross a `/`, for matching one path segment.
+fn segment_glob_regex(pattern: &str) -> String {
+    glob_regex_with(pattern, "[^/]*", "[^/]")
+}
+
+fn glob_regex_with(pattern: &str, any: &str, one: &str) -> String {
     let characters = pattern.chars().collect::<Vec<_>>();
     let mut output = String::from("^");
     let mut index = 0;
     while index < characters.len() {
         match characters[index] {
-            '*' => output.push_str(".*"),
-            '?' => output.push('.'),
+            '*' => output.push_str(any),
+            '?' => output.push_str(one),
             '[' if class_end(&characters, index).is_some() => {
                 let end = class_end(&characters, index).expect("checked class end");
                 output.push('[');
@@ -3300,16 +3309,47 @@ fn glob_regex(pattern: &str) -> String {
     output.push('$');
     output
 }
-fn directory_regex(pattern: &str) -> String {
-    if pattern.contains('/') || pattern.contains('\\') {
-        glob_regex(pattern)
+/// A folder name rule such as `build` only skips folders below the scan
+/// target, never the target itself or its parents, which is what a `clamscan
+/// -r` user expects. A rule containing a path keeps matching the full path.
+fn directory_regex(pattern: &str, target: &Path) -> OsString {
+    if !is_name_rule(pattern) {
+        return glob_regex(pattern).into();
+    }
+    let mut regex = vec![b'^'];
+    let target_bytes = target.as_os_str().as_bytes();
+    let end = target_bytes
+        .iter()
+        .rposition(|byte| *byte != b'/')
+        .map_or(0, |index| index + 1);
+    push_escaped(&mut regex, &target_bytes[..end]);
+    regex.extend_from_slice(b"/(.*/)?");
+    // A whole, non-empty folder name must match, so a rule such as `*` never
+    // matches the target itself.
+    if pattern.chars().all(|character| character == '*') {
+        regex.extend_from_slice(b"[^/]+");
     } else {
-        format!(
-            "(^|.*/){}(/|$)",
-            glob_regex(pattern)
+        regex.extend_from_slice(
+            segment_glob_regex(pattern)
                 .trim_start_matches('^')
                 .trim_end_matches('$')
-        )
+                .as_bytes(),
+        );
+    }
+    regex.extend_from_slice(b"(/|$)");
+    OsString::from_vec(regex)
+}
+
+fn is_name_rule(pattern: &str) -> bool {
+    !pattern.contains('/') && !pattern.contains('\\')
+}
+
+fn push_escaped(regex: &mut Vec<u8>, bytes: &[u8]) {
+    for byte in bytes.iter().copied() {
+        if br"\.^$*+?()[]{}|".contains(&byte) {
+            regex.push(b'\\');
+        }
+        regex.push(byte);
     }
 }
 
@@ -3356,6 +3396,79 @@ mod tests {
             let mode = fs::metadata(path).unwrap().permissions().mode() & 0o777;
             assert_eq!(mode, 0o600, "private scan file must stay private: {path:?}");
         }
+    }
+
+    #[test]
+    fn folder_name_rules_skip_only_folders_below_the_scan_target() {
+        // A scan target that lives under a folder called `build` must still be
+        // scanned; only `build` folders inside it are skipped.
+        let matches = |pattern: &str, target: &str, path: &str| {
+            let regex = directory_regex(pattern, Path::new(target));
+            regex::Regex::new(regex.to_str().expect("utf-8 regex"))
+                .expect("regex")
+                .is_match(path)
+        };
+        assert!(matches(
+            "build",
+            "/home/me/build/proj",
+            "/home/me/build/proj/src/build"
+        ));
+        assert!(!matches(
+            "build",
+            "/home/me/build/proj",
+            "/home/me/build/proj"
+        ));
+        assert!(!matches("build", "/home/me/build/proj", "/home/me/build"));
+        assert!(matches(
+            "build",
+            "/home/me/build/proj",
+            "/home/me/build/proj/build"
+        ));
+        // A rule that names a path still matches the full path, anchored, and
+        // keeps the old meaning (so it is never silently narrowed to a name).
+        assert!(matches(
+            "*/build",
+            "/home/me/proj",
+            "/home/me/proj/anything/build"
+        ));
+        assert!(!matches(
+            "*/build/cache",
+            "/home/me/proj",
+            "/home/me/proj/build"
+        ));
+    }
+
+    #[test]
+    fn a_wildcard_folder_rule_never_matches_the_scan_target_itself() {
+        let matches = |pattern: &str, target: &str, path: &str| {
+            let regex = directory_regex(pattern, Path::new(target));
+            regex::Regex::new(regex.to_str().expect("utf-8 regex"))
+                .expect("regex")
+                .is_match(path)
+        };
+
+        assert!(!matches("*", "/", "/"));
+        assert!(matches("*", "/", "/etc"));
+        assert!(!matches("*", "/tmp/proj/", "/tmp/proj/"));
+        assert!(!matches("*", "/tmp/proj/", "/tmp/proj"));
+        assert!(matches("*", "/tmp/proj/", "/tmp/proj/sub"));
+        assert!(!matches("b?ild*", "/tmp/proj", "/tmp/proj/b/ild"));
+        assert!(matches("b?ild*", "/tmp/proj", "/tmp/proj/src/build-x/out"));
+    }
+
+    #[test]
+    fn a_folder_rule_with_regex_characters_matches_them_literally() {
+        let matches = |pattern: &str, target: &str, path: &str| {
+            let regex = directory_regex(pattern, Path::new(target));
+            regex::Regex::new(regex.to_str().expect("utf-8 regex"))
+                .expect("regex")
+                .is_match(path)
+        };
+        // A folder literally named `a+b` must match, and `aab` must not.
+        assert!(matches("a+b", "/t", "/t/x/a+b"));
+        assert!(!matches("a+b", "/t", "/t/x/aab"));
+        // A "+" in the target path is a literal, not a quantifier.
+        assert!(matches("build", "/t/c++/p", "/t/c++/p/build"));
     }
 
     #[test]

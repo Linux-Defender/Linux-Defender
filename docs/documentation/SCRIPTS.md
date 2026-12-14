@@ -66,6 +66,10 @@ application runtime dependencies.
 - `scripts/check-url-list-layout.py` — full-width provider URL rows with wrapped URLs and unsqueezed Remove buttons.
 - `scripts/check-metric-grid-layout.py` — Overview and Statistics start on matching all-time totals, and the Overview four-card grid stays balanced until four columns fit.
 - `scripts/tests/test_metric_grid_layout.py` — negative tests proving the metric-grid guard fails closed when the balanced columns or the Overview class disappear.
+- `scripts/check-narrow-header.py` — below 720 px the stacked page header gives the title block its natural height, so titles do not leave a page of empty space above the content.
+- `scripts/tests/test_narrow_header.py` — negative tests proving the narrow header guard fails closed when the title block keeps its row basis while stacked.
+- `scripts/check-button-focus-ring.py` — filled buttons (primary, danger, destructive) keep an inner focus ring in their own foreground colour, only on `:focus-visible`, and soft tints never get one.
+- `scripts/tests/test_button_focus_ring.py` — negative tests proving the focus-ring guard fails closed on a missing, mis-coloured, permanent, or soft-tint ring, and is not satisfied by a comment.
 - `scripts/check-wrapping.py` — user-facing text may break between words (`break-word`, never `anywhere`) and page headers wrap, so long translations cannot split a word or run past the window (upstream PR #547).
 - `scripts/tests/test_wrapping.py` — negative tests proving the wrapping guard fails closed on a word-splitting badge and a header that cannot wrap.
 - `scripts/check-nothing-lost.py` — every recorded setting, IPC operation, page, locale, CLI command, cargo feature, Tauri command, and public core module still exists; a disappearance fails by name and must be re-recorded with `--write` in the same commit.

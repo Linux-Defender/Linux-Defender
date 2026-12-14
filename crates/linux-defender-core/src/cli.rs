@@ -2085,14 +2085,16 @@ fn format_timestamp(timestamp: Option<&str>) -> String {
     let Some(timestamp) = timestamp else {
         return "N/A".to_owned();
     };
-    crate::common::parse_rfc3339_with_offset(timestamp)
+    // History and quarantine are read in one place, so show every row in this
+    // machine's zone; the stored offset is an implementation detail.
+    if let Some(local) = crate::common::local_timestamp(timestamp, "%Y-%m-%d %H:%M") {
+        return local;
+    }
+    // A timestamp with no zone cannot be converted honestly; show it as written.
+    jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", timestamp)
+        .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S", timestamp))
+        .ok()
         .map(|parsed| parsed.strftime("%Y-%m-%d %H:%M").to_string())
-        .or_else(|| {
-            jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", timestamp)
-                .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S", timestamp))
-                .ok()
-                .map(|parsed| parsed.strftime("%Y-%m-%d %H:%M").to_string())
-        })
         .unwrap_or_else(|| crate::common::sanitize_line(timestamp).to_owned())
 }
 
@@ -2138,6 +2140,24 @@ fn round_hundredths(value: f64) -> f64 {
 
 #[cfg(test)]
 mod tests {
+    use super::format_timestamp;
+
+    #[test]
+    fn listed_timestamps_use_one_zone_whatever_offset_was_stored() {
+        // A history is read in one place. Printing each row with the offset it
+        // was written with made two rows an hour apart appear out of order.
+        let utc = format_timestamp(Some("2026-01-01T10:00:00+00:00"));
+        let plus_two = format_timestamp(Some("2026-01-01T12:00:00+02:00"));
+        assert_eq!(utc, plus_two, "the same instant must render the same way");
+        assert_eq!(format_timestamp(None), "N/A");
+        // A timestamp without a zone cannot be converted honestly, so it is
+        // shown as written rather than shifted by a guess.
+        assert_eq!(
+            format_timestamp(Some("2026-01-01T10:00:00")),
+            "2026-01-01 10:00"
+        );
+    }
+
     use super::{is_cli_in, resolve_scan_path};
     use crate::common::path_to_wire;
     use std::os::unix::ffi::OsStringExt;
