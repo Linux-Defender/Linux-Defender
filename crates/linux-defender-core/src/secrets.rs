@@ -71,6 +71,8 @@ pub(crate) fn machine_key() -> Option<[u8; 32]> {
         .map(|text| text.trim().to_owned())
         .filter(|text| !text.is_empty())?;
     let user = std::env::var("USER").unwrap_or_else(|_| "unknown".into());
+    // 32-byte output: HKDF-SHA256, which is the width Aes256Gcm takes.
+    const KEY_LEN: usize = 32;
     let hkdf = Hkdf::<Sha256>::new(None, machine_id.as_bytes());
     // The user name makes the key per-user; the domain separates this seal
     // from any other use of the same machine identifier.
@@ -78,7 +80,7 @@ pub(crate) fn machine_key() -> Option<[u8; 32]> {
     info.extend_from_slice(SEAL_DOMAIN);
     info.push(0);
     info.extend_from_slice(user.as_bytes());
-    let mut okm = [0u8; 32];
+    let mut okm = [0u8; KEY_LEN];
     hkdf.expand(&info, &mut okm).expect("32-byte HKDF output");
     Some(okm)
 }
@@ -239,6 +241,8 @@ mod tests {
     fn test_key(label: &str) -> [u8; 32] {
         let hkdf = Hkdf::<Sha256>::new(None, label.as_bytes());
         let mut okm = [0u8; 32];
+        // A test key never leaves this module; the zeroed buffer is filled by
+        // expand() below and only distinctness between labels matters.
         hkdf.expand(b"seal", &mut okm).expect("32-byte HKDF output");
         okm
     }
