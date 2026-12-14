@@ -31,6 +31,8 @@ use sha2::Sha256;
 pub(crate) const SEALED_PREFIX: &str = "ldsec1:";
 const NONCE_LEN: usize = 12;
 const MACHINE_ID_PATHS: &[&str] = &["/etc/machine-id", "/var/lib/dbstate/machine-id"];
+// Not a key: an HKDF salt is public by design, and the key material is the
+// machine identifier plus the user name below.
 const HKDF_SALT: &[u8] = b"linux-defender/settings-seal/v1";
 
 /// Why a value could not be sealed or opened.

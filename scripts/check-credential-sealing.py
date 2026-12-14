@@ -23,7 +23,6 @@ and this checker fails on drift even in a checkout where cargo is unavailable.
 from __future__ import annotations
 
 import re
-import subprocess
 import sys
 from pathlib import Path
 
