@@ -113,6 +113,22 @@
 - The cloud gate now counts every workflow that runs on a push to `main`, including the ones that list `main` and a `v*` tag together: Build Snap, Build AUR and Build Flatpak were silently skipped before, and a failing build on `main` would have read as green.
 - After an interrupted turn (provider error, cancelled run, truncated reply) the recovery protocol in `docs/revival/ledger/SESSION-LOSS-LOG.md` re-establishes state from git, the static gate, the cloud gate, and the request ledger instead of from memory.
 
+### Upstream parity
+
+- A cancelled scan no longer reports "No threats found." in text output. Only part of the targets had been covered, so the last line a person reads was an all-clear; `scan` now prints "Scan cancelled by user" and suppresses it, matching the `cancelled` status `--json` already carried (upstream #631). The test cancels a live scan through a blocking fake `clamscan` and fails with the old output when the condition is restored.
+- A wireless mouse no longer makes a laptop look unplugged. Peripherals export `type=Battery` with `scope=Device` and start out discharging, so a desktop with no battery of its own was read as running on battery and skipped every scheduled scan; device-scoped supplies are ignored, as UPower does.
+- Deleting a quarantine entry whose folder is missing no longer succeeds. Opening the page recreated the folder, so a renamed or unmounted volume looked present and empty and the delete concluded the payload was gone, dropping the only record of a quarantined threat. Only quarantining creates the folder now, and a delete may discard an entry only when the folder is there and the payload really is not.
+- A folder name exclusion no longer skips the whole scan. The default `build` rule also matched the parents of the scan target, so scanning `~/build/project` excluded everything; name rules anchor to the target, wildcards never cross a `/`, and a rule of only `*` never matches the target itself.
+- A schedule survives an AppImage update. The new install left the timer pointing at a launcher the update deleted, so it failed silently at its next run; a unit we can prove we wrote is rebound to the running launcher at startup, never to a launcher inside `/tmp`, `/var/tmp` or `XDG_RUNTIME_DIR`, and the old unit is restored if the reload fails. A missing launcher is reported instead of reading healthy.
+- A manual database update restarts freshclam instead of signalling its PID. freshclam can exit when `SIGUSR1` arrives during a download, leaving the machine with no update service, and the PID could be stale by then; the update requests `systemctl --no-block restart` on the resolved unit, retries elevated through `pkexec` when authorization is needed, and still confirms a database file changed.
+- Quitting from the tray while a scan runs asks first. It exited immediately and killed the scan, while the window close and the in-app quit both confirm; tray Quit now asks through the same confirmation and really quits on a confirmed answer instead of minimising.
+- A host that cannot install the privileged helper is told so. Its every install button led nowhere; the app now shows a dismissible notice naming the settings that need the helper and links to the installation guide, and keeps the dialog only where it can succeed.
+- The quarantine page says "Quarantined" once instead of on every row, and below 720 px the page header no longer leaves a page of blank space under each title: the stacked title block keeps its natural height, measured at 390 px as 224 px of header space reduced to 44 px.
+
+### Accessibility
+
+- Red buttons show a focus ring you can see. The outline was drawn over the button's own fill, where blue-on-red is about 1.1:1; primary, danger and destructive buttons now add an inner ring in their own foreground colour, only on `:focus-visible` and never on the soft-tinted navigation, taking the accent ring to 5.08:1 and the danger ring to 6.47:1 against a 3:1 target.
+
 ## [0.7.6] - 2026-12-06
 
 ### Network
