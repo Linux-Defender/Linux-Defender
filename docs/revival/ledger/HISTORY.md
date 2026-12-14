@@ -4,6 +4,12 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 a cancelled scan reported "No threats found."
+
+- **Upstream `38dac2d2`.** `scan` in text output printed the counts and then `No threats found.` for a cancelled scan: only part of the targets had been covered, so the last line a person reads was an all-clear.
+- **The fix.** The text output now prints `Scan cancelled by user` and suppresses the all-clear, matching the `cancelled` status `--json` already reported.
+- **The test** cancels a live scan through a blocking fake `clamscan` and asserts the text says `cancelled` and never `No threats found.`; restoring the old condition fails it with that exact output.
+
 ## 2026-12-14 the last ten upstream commits: folders, AppImage updates, and quitting mid-scan
 
 Finished the batch. Seven were defects here too.

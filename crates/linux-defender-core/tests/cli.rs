@@ -896,6 +896,57 @@ exec /bin/sleep 30
 }
 
 #[test]
+fn a_cancelled_scan_never_claims_no_threats_in_text_output() {
+    // Only part of the targets were scanned, so "No threats found." would be
+    // a false all-clear on the result a person actually reads.
+    let mut command = cli();
+    let root = isolated_xdg(&mut command);
+    let bin = root.join("bin");
+    let target = root.join("large-target");
+    std::fs::create_dir_all(&bin).expect("create fake scanner directory");
+    std::fs::write(&target, b"clean").expect("create scan target");
+    let scanner = bin.join("clamscan");
+    std::fs::write(
+        &scanner,
+        r#"#!/bin/sh
+if [ "$1" = "--version" ]; then
+  printf 'ClamAV 1.0\n'
+  exit 0
+fi
+exec /bin/sleep 30
+"#,
+    )
+    .expect("write blocking fake scanner");
+    std::fs::set_permissions(&scanner, std::fs::Permissions::from_mode(0o755))
+        .expect("make blocking fake scanner executable");
+
+    let child = cli_with_xdg(&root)
+        .env("PATH", &bin)
+        .args(["scan"])
+        .arg(&target)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .expect("start text CLI scan");
+    thread::sleep(Duration::from_millis(250));
+    let signal_status = Command::new("/bin/kill")
+        .args(["-INT", &child.id().to_string()])
+        .status()
+        .expect("send SIGINT to CLI scan");
+    assert!(signal_status.success(), "send SIGINT");
+    let output = child.wait_with_output().expect("reap text CLI scan");
+
+    assert_eq!(output.status.code(), Some(130), "{}", stderr(&output));
+    let text = stdout(&output);
+    assert!(
+        text.contains("cancelled"),
+        "the text output must say so: {text}"
+    );
+    assert!(!text.contains("No threats found."), "{text}");
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[test]
 fn leading_global_flags_are_normalized_without_recursion() {
     // Flags may precede a subcommand, but must be moved after it exactly once.
     // A recursion here used to overflow the stack (both CLI and GUI binaries).
