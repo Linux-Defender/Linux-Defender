@@ -769,18 +769,22 @@ fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool 
 }
 
 /// The active freshclam unit, resolved right before the restart is requested.
-fn active_service_unit() -> Option<&'static str> {
-    SERVICE_NAMES.into_iter().find(|name| {
-        run_host(
-            "systemctl",
-            &["is-active".to_owned(), (*name).to_owned()],
-            Some(5),
-        )
-        .map(|output| {
-            output.status.success() && String::from_utf8_lossy(&output.stdout).trim() == "active"
-        })
-        .unwrap_or(false)
+fn service_is_active(name: &str) -> bool {
+    run_host(
+        "systemctl",
+        &["is-active".to_owned(), name.to_owned()],
+        Some(5),
+    )
+    .map(|output| {
+        output.status.success() && String::from_utf8_lossy(&output.stdout).trim() == "active"
     })
+    .unwrap_or(false)
+}
+
+fn active_service_unit() -> Option<&'static str> {
+    SERVICE_NAMES
+        .into_iter()
+        .find(|name| service_is_active(name))
 }
 
 /// Asks systemd to restart the freshclam service.
@@ -1526,6 +1530,36 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_running_freshclam_unit_resolves_and_a_missing_one_honestly_does_not() {
+        // The restart, the status, and the PID path all act on whatever this
+        // returns, so it must name the unit that is actually running and must
+        // answer None rather than guess when none is.
+        let observed = super::SERVICE_NAMES
+            .iter()
+            .find(|name| super::systemd_unit_exists(name) && super::service_is_active(name))
+            .copied();
+        match super::active_service_unit() {
+            Some(unit) => {
+                assert!(
+                    super::SERVICE_NAMES.contains(&unit),
+                    "{unit} is not one of the pets"
+                );
+                assert!(super::systemd_unit_exists(unit), "{unit} does not exist");
+                assert!(super::service_is_active(unit), "{unit} is not active");
+                assert_eq!(
+                    Some(unit),
+                    observed,
+                    "the resolved unit must be the running one"
+                );
+            }
+            None => assert_eq!(
+                observed, None,
+                "an active host unit must never resolve to None"
+            ),
+        }
+    }
+
     #[test]
     fn proxy_credentials_are_masked_without_hiding_the_host() {
         let masked = super::redact_proxy_lines("Using proxy: alice:s3cret@proxy.example:8080");
