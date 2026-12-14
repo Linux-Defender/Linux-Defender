@@ -55,6 +55,22 @@ pub enum SealError {
     Unreadable,
 }
 
+impl std::fmt::Display for SealError {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        // Shown to the user, so it says what to do and names no secret.
+        match self {
+            Self::NoMachineIdentity => write!(
+                formatter,
+                "this system has no readable machine identifier (/etc/machine-id), which is needed to encrypt stored credentials"
+            ),
+            Self::Unreadable => write!(
+                formatter,
+                "the stored credential could not be encrypted or decrypted"
+            ),
+        }
+    }
+}
+
 /// Returns true when `value` was produced by [`seal`].
 pub(crate) fn is_sealed(value: &str) -> bool {
     value.starts_with(SEALED_PREFIX)
@@ -65,7 +81,17 @@ pub(crate) fn is_sealed(value: &str) -> bool {
 /// Returns `None` when no identifier is readable: a caller must then fall back
 /// to a usable state rather than inventing a key from nothing.
 pub(crate) fn machine_key() -> Option<[u8; 32]> {
-    let machine_id = MACHINE_ID_PATHS
+    key_from_paths(MACHINE_ID_PATHS)
+}
+
+/// Derives the key from the first readable path in `paths`.
+///
+/// Split out so the "host has no machine identifier" branch can be tested
+/// without depending on whether this particular machine has an
+/// `/etc/machine-id`: a container or a minimal chroot may not, and the
+/// fail-closed behaviour is exactly what needs proving there.
+fn key_from_paths(paths: &[&str]) -> Option<[u8; 32]> {
+    let machine_id = paths
         .iter()
         .find_map(|path| std::fs::read_to_string(Path::new(path)).ok())
         .map(|text| text.trim().to_owned())
@@ -147,9 +173,12 @@ pub(crate) fn open(key: &[u8; 32], account: &str, sealed: &str) -> Result<String
 /// A value that cannot be sealed (no machine identity, or already sealed with
 /// another machine's key) is replaced with `null` rather than left in
 /// plaintext, so a failure can never silently keep the weak state.
-pub(crate) fn seal_settings(settings: &mut serde_json::Value, keys: &[&str]) -> bool {
+pub(crate) fn seal_settings(
+    settings: &mut serde_json::Value,
+    keys: &[&str],
+) -> Result<(), SealError> {
     let Some(object) = settings.as_object_mut() else {
-        return false;
+        return Ok(());
     };
     let key = machine_key();
     for name in keys {
@@ -157,15 +186,17 @@ pub(crate) fn seal_settings(settings: &mut serde_json::Value, keys: &[&str]) -> 
             continue;
         };
         let replacement = match key {
-            Some(key) if !is_sealed(value) => match seal(&key, name, value) {
-                Ok(sealed) => serde_json::Value::String(sealed),
-                Err(_) => serde_json::Value::Null,
-            },
-            _ => serde_json::Value::Null,
+            Some(key) if !is_sealed(value) => seal(&key, name, value)?,
+            // Already sealed: it stays as it is, and is opened by its own
+            // machine and account or not at all.
+            Some(_) => continue,
+            // No machine identity means no key, and a credential we cannot
+            // seal must stop the write rather than be dropped.
+            None => return Err(SealError::NoMachineIdentity),
         };
-        object.insert((*name).to_owned(), replacement);
+        object.insert((*name).to_owned(), serde_json::Value::String(replacement));
     }
-    true
+    Ok(())
 }
 
 /// Opens one stored value, which the caller has already looked up.
@@ -287,6 +318,32 @@ mod tests {
         mutated[last] = if mutated[last] == b'A' { b'B' } else { b'A' };
         let mutated = String::from_utf8(mutated).expect("utf8");
         assert_eq!(open(&key, "account", &mutated), Err(SealError::Unreadable));
+    }
+
+    #[test]
+    fn a_host_with_no_machine_identifier_derives_no_key() {
+        assert_eq!(key_from_paths(&[]), None);
+        assert_eq!(key_from_paths(&["/nonexistent/machine-id"]), None);
+    }
+
+    #[test]
+    fn a_blank_or_whitespace_identifier_derives_no_key() {
+        let dir = tempfile::TempDir::new().expect("temporary directory");
+        let blank = dir.path().join("blank");
+        std::fs::write(&blank, "  \n\t ").expect("write");
+        assert_eq!(key_from_paths(&[blank.to_str().expect("utf8")]), None);
+    }
+
+    #[test]
+    fn an_identifier_on_disk_derives_a_key() {
+        let dir = tempfile::TempDir::new().expect("temporary directory");
+        let id = dir.path().join("machine-id");
+        std::fs::write(&id, "0123456789abcdef\n").expect("write");
+        let key = key_from_paths(&[id.to_str().expect("utf8")]);
+        assert!(key.is_some(), "a readable identifier must derive a key");
+        // An earlier unreadable path must not stop a later readable one.
+        let later = key_from_paths(&["/nonexistent/machine-id", id.to_str().expect("utf8")]);
+        assert_eq!(later, key);
     }
 
     #[test]

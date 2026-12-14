@@ -473,7 +473,12 @@ fn write_unlocked(paths: &Paths, settings: &Value) -> AppResult<()> {
     // Secrets must never reach the settings file unsealed. Cloning keeps the
     // in-memory settings readable for the caller that is about to return them.
     let mut sealed = settings.clone();
-    secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS);
+    // Refuse to write a credential we cannot seal. Nulling it instead would
+    // make the save look successful while the secret was quietly discarded,
+    // and the caller would report "stored" for something that never was.
+    secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS).map_err(|error| {
+        format!("cannot store this credential securely on this system: {error}")
+    })?;
     let bytes = serde_json::to_vec_pretty(&sealed)
         .map_err(|error| format!("failed to encode settings: {error}"))?;
     atomic_write(&paths.config_dir.join(SETTINGS_FILE), &bytes, 0o600)

@@ -4,6 +4,13 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 a credential that could not be sealed was reported as saved
+
+- **The bug.** With no readable `/etc/machine-id` (containers, minimal chroots, some immutable images) and the plaintext fallback enabled, `seal_settings` replaced the secret with `null`, returned `true`, and `set()` answered with `backend: PlaintextFallback` and a "less secure" warning. The user was told the key was stored; nothing was. A silent loss is as wrong as a plaintext write.
+- **The fix.** `seal_settings` now returns `Result<(), SealError>`, `write_unlocked` propagates it, and the save fails with a message naming the missing machine identifier. `SealError` implements `Display` for that message and never includes a secret.
+- **The gap that made it possible.** The guard checked that sealing was *called*, not that its result was *used*. Rule 4 now also fails when `seal_settings` is called without `?`/`map_err`, when the no-identity branch stops returning an error, when `null` reappears in place of a credential, and when `write_unlocked` ignores the result. Both new rules were proven against the real tree, not only in a copy.
+- **The untested branch.** `machine_key()` read a fixed path list, so no test could exercise the no-identifier case on a host that has one. `key_from_paths` is now the testable seam, with tests for an empty path list, a missing file, a blank identifier, and a readable identifier (including that an earlier unreadable path does not stop a later readable one).
+
 ## 2026-12-14 credential sealing answers its own CodeQL findings
 
 - **Eight alerts, all raised by my own hardening code.** Six closed by changing code: an unused `subprocess` import, four test fixtures that wrote keys as byte literals (now derived through the KDF from a label), and two assertion messages that interpolated an account name into a sink CodeQL treats as a log.

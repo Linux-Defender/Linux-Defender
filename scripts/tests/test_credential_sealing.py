@@ -60,7 +60,14 @@ class CredentialSealingGuardTests(unittest.TestCase):
 
     def test_write_path_without_sealing_fails(self) -> None:
         root = self.tree()
-        self.mutate(root, "settings", "    secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS);\n", "")
+        self.mutate(
+            root,
+            "settings",
+            "    secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS).map_err(|error| {\n"
+            '        format!("cannot store this credential securely on this system: {error}")\n'
+            "    })?;\n",
+            "",
+        )
         result = self.invoke(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("seal_settings", result.stderr)
@@ -101,12 +108,38 @@ class CredentialSealingGuardTests(unittest.TestCase):
         self.mutate(
             root,
             "secrets",
-            "            _ => serde_json::Value::Null,",
-            "            _ => serde_json::Value::String(value.clone()),",
+            "            Some(key) if !is_sealed(value) => seal(&key, name, value)?,",
+            "            Some(key) if !is_sealed(value) => value.clone(),",
         )
         result = self.invoke(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("in the clear", result.stderr)
+        self.assertIn("left untouched", result.stderr)
+
+    def test_silent_credential_loss_fails(self) -> None:
+        """Nulling an unsealable value must not come back as a success."""
+        root = self.tree()
+        self.mutate(
+            root,
+            "secrets",
+            "            None => return Err(SealError::NoMachineIdentity),",
+            "            None => serde_json::Value::Null,",
+        )
+        result = self.invoke(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("reports success", result.stderr)
+
+    def test_ignored_seal_result_fails(self) -> None:
+        """The write path must react to a sealing failure, not just call it."""
+        root = self.tree()
+        self.mutate(
+            root,
+            "settings",
+            "secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS).map_err(|error| {",
+            "let _ = secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS);",
+        )
+        result = self.invoke(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("saved as if it had been", result.stderr)
 
     def test_weakened_cipher_fails(self) -> None:
         root = self.tree()

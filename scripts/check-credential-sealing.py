@@ -100,21 +100,31 @@ def check(settings: str, secrets: str, credentials: str) -> list[str]:
             "direct settings write would bypass sealing"
         )
 
-    # 4. Refuse rather than fall through to plaintext.
-    if "Ok(sealed) => serde_json::Value::String(sealed)" not in secrets:
+    # 4. Refuse rather than fall through to plaintext, and fail loudly rather
+    #    than quietly dropping the credential. Nulling an unsealable value used
+    #    to return success, so the caller reported "stored" for a secret that
+    #    had been discarded: a silent loss is as wrong as a plaintext write.
+    if "Some(key) if !is_sealed(value) => seal(&key, name, value)?" not in secrets:
         failures.append(
-            "secrets.rs no longer replaces a value with its sealed form; a failure path "
-            "could leave the plaintext in place"
+            "secrets.rs no longer seals an unsealed value on write with `?`; a plaintext "
+            "value would be left untouched instead of being wrapped"
         )
-    if "            _ => serde_json::Value::Null," not in secrets:
+    if "None => return Err(SealError::NoMachineIdentity)" not in secrets:
         failures.append(
-            "secrets.rs no longer nulls a value it could not seal, so an unsealable "
-            "credential would be written in the clear"
+            "seal_settings() no longer fails when there is no machine identity; the "
+            "credential would be dropped while the caller reports success"
         )
-    if "if !is_sealed(value) => match seal(&key, name, value)" not in secrets:
+    if "serde_json::Value::Null" in secrets.split("pub(crate) fn seal_settings")[1].split(
+        "pub(crate) fn open_value"
+    )[0]:
         failures.append(
-            "secrets.rs no longer seals an unsealed value on write; a plaintext value "
-            "would be left untouched instead of being wrapped"
+            "seal_settings() still writes null in place of a credential it could not "
+            "seal; the save must fail instead of discarding the secret"
+        )
+    if "secrets::seal_settings(&mut sealed, SECRET_SETTING_KEYS).map_err(" not in settings:
+        failures.append(
+            "write_unlocked() ignores whether sealing succeeded, so a credential that "
+            "could not be sealed is saved as if it had been"
         )
 
     # 5. The encryption types must stay the reviewed ones.
