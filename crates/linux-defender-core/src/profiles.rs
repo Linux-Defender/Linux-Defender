@@ -10,6 +10,7 @@ use uuid::Uuid;
 const STORAGE_VERSION: u64 = 1;
 const EXPORT_VERSION: u64 = 1;
 const XDG_MIGRATION_VERSION: u64 = 1;
+const DEFAULT_DOWNLOADS: &str = "~/Downloads";
 const MAX_PROFILE_NAME_LENGTH: usize = 50;
 
 static PROFILES_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
@@ -185,8 +186,8 @@ impl<'a> ProfileManager<'a> {
         for profile in &mut self.profiles {
             if profile.is_default
                 && profile.name == "Quick Scan"
-                && profile.targets == ["~/Downloads"]
-                && downloads != "~/Downloads"
+                && profile.targets == [DEFAULT_DOWNLOADS]
+                && downloads != DEFAULT_DOWNLOADS
             {
                 profile.targets = vec![downloads.clone()];
                 profile.updated_at = now_iso();
@@ -859,14 +860,64 @@ fn xdg_downloads_dir() -> String {
     let args = vec!["DOWNLOAD".to_string()];
     let output = host_command("xdg-user-dir", &args).output();
     match output {
-        Ok(output) if output.status.success() => {
-            let value = String::from_utf8_lossy(&output.stdout).trim().to_string();
-            if value.is_empty() || value.contains('\0') {
-                "~/Downloads".to_string()
-            } else {
-                value
-            }
-        }
-        _ => "~/Downloads".to_string(),
+        Ok(output) if output.status.success() => downloads_from_xdg_output(
+            &String::from_utf8_lossy(&output.stdout),
+            std::env::var_os("HOME").as_deref(),
+        ),
+        _ => DEFAULT_DOWNLOADS.to_string(),
+    }
+}
+
+/// `xdg-user-dir` prints the home directory when no download directory is
+/// configured, so that answer falls back to `~/Downloads` rather than letting
+/// Quick Scan cover the whole home directory.
+fn downloads_from_xdg_output(output: &str, home: Option<&std::ffi::OsStr>) -> String {
+    let value = output.trim();
+    if value.is_empty() || value.contains('\0') || is_home_dir(value, home) {
+        DEFAULT_DOWNLOADS.to_string()
+    } else {
+        value.to_string()
+    }
+}
+
+fn is_home_dir(value: &str, home: Option<&std::ffi::OsStr>) -> bool {
+    let Some(home) = home.filter(|home| !home.is_empty()) else {
+        return false;
+    };
+    let (value, home) = (Path::new(value), Path::new(home));
+    value == home
+        || matches!(
+            (fs::canonicalize(value), fs::canonicalize(home)),
+            (Ok(value), Ok(home)) if value == home
+        )
+}
+
+#[cfg(test)]
+mod downloads_tests {
+    use super::{downloads_from_xdg_output, is_home_dir, DEFAULT_DOWNLOADS};
+
+    #[test]
+    fn a_home_directory_answer_falls_back_to_downloads() {
+        // An unconfigured ~/.config/user-dirs.dirs makes xdg-user-dir print the
+        // home directory; scanning all of $HOME is not what Quick Scan means.
+        assert_eq!(
+            downloads_from_xdg_output("/home/alice\n", Some("/home/alice".as_ref())),
+            DEFAULT_DOWNLOADS
+        );
+        assert_eq!(
+            downloads_from_xdg_output("\n", Some("/home/alice".as_ref())),
+            DEFAULT_DOWNLOADS
+        );
+        assert_eq!(
+            downloads_from_xdg_output("/home/alice/Downloads\n", Some("/home/alice".as_ref())),
+            "/home/alice/Downloads"
+        );
+        assert_eq!(downloads_from_xdg_output("/data/dl\n", None), "/data/dl");
+    }
+
+    #[test]
+    fn an_empty_home_never_matches_every_path() {
+        assert!(!is_home_dir("", Some("".as_ref())));
+        assert!(!is_home_dir("/data/dl", Some("".as_ref())));
     }
 }

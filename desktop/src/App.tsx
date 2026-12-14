@@ -41,6 +41,7 @@ import Scan from "./pages/Scan";
 import Statistics from "./pages/Statistics";
 import { WindowControls } from "./WindowControls";
 import { errorMessage } from "./errorMessage";
+import { ScanEndWaiters, waitForScanEnd } from "./scanEnd";
 
 type NavigationDetail = { page: PageId; args: Record<string, unknown> };
 type Toast = { id: number; message: string; type: "success" | "error" | "info" | "warning" };
@@ -253,6 +254,9 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   const [activity, setActivity] = useState<string | null>(null);
   const [scanJobId, setScanJobId] = useState<string | null>(null);
   const scanJobIdRef = useRef<string | null>(null);
+  // Cancelling a scan answers before the scan has ended, so a close that
+  // cancels waits for this instead of for the cancel reply.
+  const scanEndWaiters = useRef(new ScanEndWaiters());
   const helperInstallInFlightRef = useRef(false);
   const [openMenu, setOpenMenu] = useState<"application" | "targets" | null>(null);
   const targetMenuRef = useRef<HTMLDivElement>(null);
@@ -426,8 +430,12 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
     if (closeInFlight.current) return;
     closeInFlight.current = true;
     try {
-      if (scanJobIdRef.current) {
-        await request("scanner.cancel", { id: scanJobIdRef.current });
+      const cancelledId = scanJobIdRef.current;
+      if (cancelledId) {
+        await request("scanner.cancel", { id: cancelledId });
+        // The cancel reply can arrive while the scan is still unwinding. Close
+        // only after it has really ended, bounded so a stuck scan still closes.
+        await waitForScanEnd(scanEndWaiters.current, cancelledId, 5000);
       }
       setScanCloseOpen(false);
       await flushPreferencesBeforeClose();
@@ -783,6 +791,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         typeof event.data.id === "string"
       ) {
         const completedId = event.data.id;
+        scanEndWaiters.current.settle(completedId);
         const nextScanJobId = scanJobIdRef.current === completedId ? null : scanJobIdRef.current;
         scanJobIdRef.current = nextScanJobId;
         setScanJobId(nextScanJobId);

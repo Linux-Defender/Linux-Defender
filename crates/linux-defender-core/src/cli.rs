@@ -545,13 +545,26 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         );
     }
 
-    let valid_paths = validate_scan_paths(ctx, &paths);
+    let (valid_paths, missing_targets) = validate_scan_paths(ctx, &paths);
     if valid_paths.is_empty() {
         eprintln!(
             "{}: {}",
             tr(Some(ctx), "error"),
             tr(Some(ctx), "No valid paths to scan")
         );
+        if json_output {
+            // A caller parsing the JSON must learn which targets were missing,
+            // not just that the scan failed.
+            print_json(&json!({
+                "status": "error",
+                "scanned_files": 0,
+                "infected_count": 0,
+                "duration_seconds": 0.0,
+                "targets": paths,
+                "threats": [],
+                "errors": missing_targets,
+            }));
+        }
         return 2;
     }
 
@@ -639,7 +652,10 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
     let infected_count = result["infected_count"]
         .as_u64()
         .unwrap_or(threats.len() as u64);
-    let has_errors = scan_has_errors(&result);
+    // A target the user named that does not exist is an error in its own right:
+    // reporting "clean" for a scan that silently skipped half its inputs is how
+    // a missing file looks like a clean bill of health.
+    let has_errors = !missing_targets.is_empty() || scan_has_errors(&result);
     let cancelled = scan_is_cancelled(&result);
     let infected = infected_count > 0 || scan_is_infected(&result);
 
@@ -672,7 +688,8 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
                 output["quarantine_failures"] = Value::Array(failures.clone());
             }
         }
-        let errors = scan_errors(&result);
+        let mut errors = missing_targets.clone();
+        errors.extend(scan_errors(&result));
         if !errors.is_empty() {
             output["errors"] = json!(errors);
         }
@@ -720,20 +737,22 @@ fn print_scan_help(ctx: &Context) -> i32 {
     0
 }
 
-fn validate_scan_paths(ctx: &Context, paths: &[String]) -> Vec<String> {
-    paths
-        .iter()
-        .filter_map(|path| match resolve_scan_path(path) {
-            Some(resolved) => Some(resolved),
+/// Splits the requested targets into the ones that can be scanned and the
+/// diagnostics for the rest, so a caller can report exactly what was skipped.
+fn validate_scan_paths(ctx: &Context, paths: &[String]) -> (Vec<String>, Vec<String>) {
+    let mut valid = Vec::new();
+    let mut missing = Vec::new();
+    for path in paths {
+        match resolve_scan_path(path) {
+            Some(resolved) => valid.push(resolved),
             None => {
-                eprintln!(
-                    "error: {}",
-                    trf(Some(ctx), "Path not found: {path}", &[("{path}", path)])
-                );
-                None
+                let error = trf(Some(ctx), "Path not found: {path}", &[("{path}", path)]);
+                eprintln!("error: {error}");
+                missing.push(error);
             }
-        })
-        .collect()
+        }
+    }
+    (valid, missing)
 }
 
 /// Canonicalize one CLI target and keep it byte-preserving. A UTF-8 argument

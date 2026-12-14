@@ -193,6 +193,30 @@ fn scan_rejects_only_missing_targets_before_clamav_invocation() {
 }
 
 #[test]
+fn scan_json_reports_a_missing_target_instead_of_claiming_clean() {
+    let mut command = cli();
+    let root = isolated_xdg(&mut command);
+    let nonexistent = root.join("missing-json-target");
+    let target = nonexistent.display().to_string();
+    let output = command
+        .args(["scan", "--json", target.as_str()])
+        .output()
+        .expect("run json scan with missing target");
+    assert_eq!(output.status.code(), Some(2));
+    let payload: serde_json::Value =
+        serde_json::from_str(&stdout(&output)).expect("a json scan must always print json");
+    assert_eq!(payload["status"], "error");
+    let errors = payload["errors"].as_array().expect("errors array");
+    assert!(
+        errors
+            .iter()
+            .any(|error| { error.as_str().is_some_and(|error| error.contains(&target)) }),
+        "the missing target was not reported: {payload}"
+    );
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[test]
 fn scan_consumes_profile_value_then_reaches_following_target() {
     let mut command = cli();
     let root = isolated_xdg(&mut command);

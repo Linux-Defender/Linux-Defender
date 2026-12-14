@@ -1309,27 +1309,45 @@ fn write_private_scan_file(
 ) -> AppResult<PathBuf> {
     fs::create_dir_all(&ctx.paths.data_dir)
         .map_err(|error| format!("Unable to create private scan directory: {error}"))?;
-    let sequence = REQUEST_SEQUENCE.fetch_add(1, Ordering::Relaxed);
-    let path = ctx.paths.data_dir.join(format!(
-        ".linux-defender-clamdscan-{}-{sequence}.{extension}",
-        std::process::id()
-    ));
-    let result = (|| -> AppResult<()> {
-        let mut file = OpenOptions::new()
+    let (path, mut file) = create_private_scan_file(ctx, extension)?;
+    if write(&mut file)
+        .and_then(|_| file.sync_all())
+        .map_err(|error| format!("Unable to write private clamd file: {error}"))
+        .is_err()
+    {
+        let _ = fs::remove_file(&path);
+        return Err("Unable to write private clamd file".to_string());
+    }
+    Ok(path)
+}
+
+/// Creates a new 0600 file for clamdscan. Every process in a sandbox reports
+/// the same PID, so the name also carries the time, and a name another scan
+/// already holds is skipped rather than reused or removed: two concurrent scans
+/// must never share one file.
+fn create_private_scan_file(ctx: &Context, extension: &str) -> AppResult<(PathBuf, File)> {
+    for _ in 0..16 {
+        let sequence = REQUEST_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        let nanos = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let path = ctx.paths.data_dir.join(format!(
+            ".linux-defender-clamdscan-{}-{nanos:x}-{sequence}.{extension}",
+            std::process::id()
+        ));
+        match OpenOptions::new()
             .create_new(true)
             .write(true)
             .mode(0o600)
             .open(&path)
-            .map_err(|error| format!("Unable to create private clamd file: {error}"))?;
-        write(&mut file)
-            .and_then(|_| file.sync_all())
-            .map_err(|error| format!("Unable to write private clamd file: {error}"))
-    })();
-    if let Err(error) = result {
-        let _ = fs::remove_file(&path);
-        return Err(error);
+        {
+            Ok(file) => return Ok((path, file)),
+            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(format!("Unable to create private clamd file: {error}")),
+        }
     }
-    Ok(path)
+    Err("Unable to create private clamd file: every candidate name is taken".to_string())
 }
 
 fn rejected_descriptor_reply(stdout: &[u8]) -> bool {
@@ -3265,6 +3283,31 @@ fn directory_regex(pattern: &str) -> String {
 mod tests {
     use super::*;
     use crate::scan_parser::interpret_clamscan;
+
+    #[test]
+    fn concurrent_private_scan_files_never_share_a_name() {
+        // Sandboxed processes report the same PID, so a pid-only name let one
+        // scan's clamd read or delete another scan's file.
+        let root = tempfile::tempdir().expect("data dir");
+        let ctx = Context::with_paths(crate::common::Paths {
+            home: root.path().join("home"),
+            config_dir: root.path().join("config"),
+            data_dir: root.path().join("data"),
+        })
+        .expect("context");
+        let first = write_private_scan_file(&ctx, "list", |file| file.write_all(b"one"))
+            .expect("first file");
+        let second = write_private_scan_file(&ctx, "list", |file| file.write_all(b"two"))
+            .expect("second file");
+        assert_ne!(first, second);
+        assert_eq!(fs::read(&first).unwrap(), b"one");
+        assert_eq!(fs::read(&second).unwrap(), b"two");
+        for path in [&first, &second] {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = fs::metadata(path).unwrap().permissions().mode() & 0o777;
+            assert_eq!(mode, 0o600, "private scan file must stay private: {path:?}");
+        }
+    }
 
     #[test]
     fn local_yara_loading_uses_only_sorted_regular_rule_files() {

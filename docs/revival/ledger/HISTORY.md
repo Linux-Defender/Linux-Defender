@@ -4,6 +4,17 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 four upstream fixes that had no counterpart here
+
+Audited upstream `clamui` commits after `74c620b1`. Three defects were ours too and are now fixed and guarded; the rest were already covered.
+
+- **`4b3722d8` unavailable scan targets (`scan`).** A target the user named that does not exist was printed to stderr and then dropped. `scan --json` therefore reported `status: "clean"` for a scan that silently skipped half its inputs, and the JSON said nothing about which target was missing. `validate_scan_paths` now returns both the usable targets and the diagnostics, a missing target sets the status to `error`, and an all-missing request prints a JSON error document instead of only stderr.
+- **`60f12cce` Quick Scan without a Downloads entry (`profiles`).** `xdg-user-dir DOWNLOAD` prints the home directory when no download directory is configured, so the Quick Scan profile pointed at all of `$HOME`. That answer now falls back to `~/Downloads`, compared both literally and after canonicalization, and an empty `HOME` never matches.
+- **`69844a04` close after the cancelled scan has ended (`desktop`).** `Cancel and close` sent `scanner.cancel` and closed on its reply, but that reply arrives while the scan is still unwinding, so the close policy still saw an active scan. `scanEnd` waits for the scan's real end, bounded by a timeout so a stuck scan cannot block closing, and `scan-complete` settles the waiters.
+- **`804498c4` clamd scan file names (`scanner`).** Every process in a sandbox reports the same PID, so a pid-and-sequence name could be held by two scans at once. The name now carries a timestamp and a taken name is skipped rather than reused or removed. The test asserts the timestamp is present, not merely that two names differ: with only the per-process counter the original test passed against the bug.
+
+Already covered, checked and left alone: `b4738b85` (global options before a subcommand) and `28d16533` (exact clamscan exclusions).
+
 ## 2026-12-14 enabling a schedule under cron deleted the schedule it had just written
 
 - **Found by auditing upstream `74c620b1` (issue #571, "switching scheduler backend leaves the old cron entry running").** We already had that fix, but writing the behavioural test it ships with exposed a worse one: `clear_all_backends` took a `selected` backend and ignored it for cron, so `apply` provisioned the cron entry and then immediately removed it. Enabling under cron returned `success: true` while nothing was scheduled.
