@@ -4,6 +4,32 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 multi-select written down, and the prompt that cannot be clicked
+
+- **Multi-select was real but undocumented.** `desktop-integrations.md` said
+  every selected path reaches the scanner and never explained how to select,
+  what happens to a folder, or why VirusTotal takes one file. It now has a
+  *Selecting more than one file* section with the per-action table, and the
+  reason VirusTotal keeps the first file. `scripts/check-multiselect-docs.py`
+  keeps it true from both sides: the Nemo Scan action must keep `Selection=any`
+  and pass `%F`, VirusTotal must stay `Selection=s`, the Nautilus script must
+  loop over `"$@"`, and the docs must name `parse_startup_targets`. Seven
+  negative tests run in a throwaway copy of the tree.
+- **The `pkexec` retry.** There *is* a polkit agent on this host
+  (`polkit-kde-authentication-agent-1`) and `pkexec` exists, but approving a
+  prompt is not something a test may do, and the rules forbid invoking pkexec
+  at all. So what can be proven is pinned exactly instead of implied: a test
+  reads `restart_service` and requires the retry to go through a
+  `trusted_host_binary("pkexec")`, to pass `--no-block` *in the elevated
+  argument list* (the second one, not the unprivileged attempt), to name the
+  unit after `restart`, and never to claim `UpdateStatus::Success` - the caller
+  confirms the database. Removing `--no-block` from the elevated list fails it.
+- **A test that passed for the wrong reason, twice.** The first version read
+  `"--no-block"` anywhere in the function, where the unprivileged call also has
+  it, so its own mutation survived; the earlier attempt at the same file had
+  silently not applied at all. Both were caught by checking that the mutation
+  landed and that the test read the block it claimed to read.
+
 ## 2026-12-14 the latest state, as a rule rather than a request
 
 - **The ask.** "I wanna always have the latest thing no matter what": a

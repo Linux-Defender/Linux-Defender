@@ -1530,6 +1530,45 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
 
 #[cfg(test)]
 mod tests {
+    /// The retry runs through a privileged launcher, so a change to the
+    /// binary or to the argument order is a change to what the user is asked
+    /// to authorize. It is pinned here because no test can approve a prompt.
+    #[test]
+    fn the_elevated_restart_names_systemctl_and_the_same_unit() {
+        let source =
+            std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/updater.rs"))
+                .expect("read updater source");
+        let body = source
+            .split("fn restart_service(ctx: &Context)")
+            .nth(1)
+            .expect("restart_service is still there");
+        let body = body.split("\n}\n").next().expect("a function body");
+        assert!(
+            body.contains("trusted_host_binary(\"pkexec\")"),
+            "the retry must use a pkexec that was resolved from a trusted root-owned path"
+        );
+        // The second argument list is the elevated one: the first belongs to
+        // the unprivileged attempt, and only this one reaches pkexec.
+        let elevated = body.split("&[").nth(2).expect("the elevated argument list");
+        assert!(
+            elevated.contains("\"--no-block\""),
+            "the elevated systemctl must not wait for the restart to finish"
+        );
+        let (restart, unit) = (
+            elevated.find("\"restart\""),
+            elevated.find("unit.to_owned()"),
+        );
+        assert!(
+            matches!((restart, unit), (Some(r), Some(u)) if r < u),
+            "the unit must follow `restart` in the elevated argument list"
+        );
+        // A failure to restart must never read as a completed update.
+        assert!(
+            !body.contains("UpdateStatus::Success"),
+            "restart_service must not claim the update succeeded; the caller confirms the database"
+        );
+    }
+
     #[test]
     fn the_running_freshclam_unit_resolves_and_a_missing_one_honestly_does_not() {
         // The restart, the status, and the PID path all act on whatever this

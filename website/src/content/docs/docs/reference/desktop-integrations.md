@@ -5,6 +5,17 @@ description: File-manager actions, tray behavior and the host-ClamAV boundary in
 
 Linux Defender ships **eight** file-manager actions in two format-correct variants. All actions pass every selected path to the scanner; the VirusTotal Nautilus action submits only the first selected file because public services accept one URL at a time.
 
+### Selecting more than one file
+
+Hold `Ctrl` (or `Shift` for a range) in the file manager and the **Scan** action receives every selected path, files and folders alike, in one scan. A folder is scanned recursively, so one selection can cover a whole tree. VirusTotal checks stay one file at a time, because public services accept one URL per request: the VirusTotal action keeps the first selected file and the selection count is shown before anything is submitted.
+
+| Action | Selection | What happens |
+| --- | --- | --- |
+| Scan (Nautilus, Nemo, Dolphin, Thunar) | any, including folders | every selected path is scanned in one run |
+| VirusTotal (Nautilus, Nemo, Dolphin, Thunar) | one file | only the first selected file is submitted |
+
+The behaviour is the launcher's, not the file manager's: `Exec=linux-defender %F` expands to every selected path, each one is passed through unchanged, and a name that starts with `-` stays a path rather than becoming a flag. Paths are taken relative to the folder you launched from when the file manager sends one, and the same rule applies to an AppImage that was started from a different directory. `parse_startup_targets` carries these rules and `startup_arguments_keep_every_clamav_target` proves a multi-file selection reaches the scanner intact.
+
 | Desktop | Actions | Native formats | Flatpak |
 | --- | --- | --- | --- |
 | Nautilus / Files | Scan files, VirusTotal check | `linux-defender` scripts with a `clamui` compatibility fallback | `flatpak run io.github.linuxdefender.linuxdefender` scripts |
