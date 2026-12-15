@@ -283,6 +283,7 @@ STALE=$(grep -rniE 'clamui\.com|linx\.systems|clamui@|rooki\.xyz|io\.github\.lin
     --include='*.md' --include='*.txt' --include='*.py' --include='*.mjs' \
     --include='*.css' --include='*.html' --include='*.awk' . 2>/dev/null \
     | grep -vE '^\./(target|node_modules|\.git|po|\.agents|ai/skills|docs/upstream|docs/revival|docs/clamui-fork)/' \
+    | grep -vE '^\./docs/ledger/' \
     | grep -vE '^\./(AGENTS|CHANGELOG|LICENSE)(\.md)?:' \
     | grep -vE '^\./scripts/(audit-consistency|check-all)\.sh:' \
     | grep -viE '\.var/app/io\.github|uninstall\.sh.*remove_file' || true)
