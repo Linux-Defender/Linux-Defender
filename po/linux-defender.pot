@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-14 13:42-0500\n"
+"POT-Creation-Date: 2026-12-14 21:20-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2231,24 +2231,24 @@ msgid "Update failed with an unknown error. Check the logs for details."
 msgstr ""
 
 #. Translators: Keep `freshclam` unchanged.
-#: crates/linux-defender-core/src/updater.rs:795
+#: crates/linux-defender-core/src/updater.rs:799
 msgid "Could not find the running freshclam service"
 msgstr ""
 
 #. Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
-#: crates/linux-defender-core/src/updater.rs:812
-#: crates/linux-defender-core/src/updater.rs:837
+#: crates/linux-defender-core/src/updater.rs:816
+#: crates/linux-defender-core/src/updater.rs:841
 msgid "Restart requested for the freshclam service ({unit})"
 msgstr ""
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1147
-#: crates/linux-defender-core/src/updater.rs:1444
+#: crates/linux-defender-core/src/updater.rs:1151
+#: crates/linux-defender-core/src/updater.rs:1448
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:1178
+#: crates/linux-defender-core/src/updater.rs:1182
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] ""
@@ -2256,33 +2256,33 @@ msgstr[1] ""
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1317
+#: crates/linux-defender-core/src/updater.rs:1321
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/updater.rs:1327
+#: crates/linux-defender-core/src/updater.rs:1331
 msgid "Database update was requested but could not be confirmed"
 msgstr ""
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1331
+#: crates/linux-defender-core/src/updater.rs:1335
 msgid "Database update completed — Already up to date"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:1406
+#: crates/linux-defender-core/src/updater.rs:1410
 msgid "Selected freshclam config does not exist: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/updater.rs:1489
+#: crates/linux-defender-core/src/updater.rs:1493
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
 msgstr ""
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1498
+#: crates/linux-defender-core/src/updater.rs:1502
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2876,7 +2876,7 @@ msgstr ""
 #: desktop/src/pages/Network.tsx:557 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Profiles.tsx:247 desktop/src/pages/Quarantine.tsx:413
 #: desktop/src/pages/Results.tsx:255 desktop/src/pages/Scan.tsx:282
-#: desktop/src/pages/Scan.tsx:902 desktop/src/pages/SettingsPreferences.tsx:581
+#: desktop/src/pages/Scan.tsx:907 desktop/src/pages/SettingsPreferences.tsx:581
 #: desktop/src/pages/SettingsPreferences.tsx:608
 #: desktop/src/pages/SettingsPreferences.tsx:697
 #: desktop/src/pages/Urlscan.tsx:381
@@ -3163,13 +3163,13 @@ msgstr ""
 msgid "Scan progress"
 msgstr ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:900
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:865
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:900
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:865
 #: desktop/src/pages/Statistics.tsx:48
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3553,7 +3553,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
 #: desktop/src/pages/Logs.tsx:435 desktop/src/pages/Logs.tsx:460
-#: desktop/src/pages/Scan.tsx:900 desktop/src/pages/Scan.tsx:905
+#: desktop/src/pages/Scan.tsx:865 desktop/src/pages/Scan.tsx:910
 #: desktop/src/pages/SettingsPreferences.tsx:695
 msgid "Copy"
 msgstr ""
@@ -4973,7 +4973,7 @@ msgid "Export Text"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:439 desktop/src/pages/Logs.tsx:449
-#: desktop/src/pages/Results.tsx:225 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Results.tsx:225 desktop/src/pages/Scan.tsx:865
 msgid "Fullscreen"
 msgstr ""
 
@@ -5297,11 +5297,11 @@ msgstr ""
 msgid "Last Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:170 desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Overview.tsx:170 desktop/src/pages/Scan.tsx:859
 msgid "Start Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:182 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Overview.tsx:182 desktop/src/pages/Scan.tsx:865
 #: desktop/src/pages/Statistics.tsx:146
 msgid "Latest scan"
 msgstr ""
@@ -5318,7 +5318,7 @@ msgstr ""
 msgid "Threats found"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:197 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Overview.tsx:197 desktop/src/pages/Scan.tsx:865
 #: desktop/src/pages/Statistics.tsx:149
 msgid "View Results"
 msgstr ""
@@ -6071,7 +6071,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr ""
 
 #: desktop/src/pages/Results.tsx:249 desktop/src/pages/Results.tsx:250
-#: desktop/src/pages/Scan.tsx:900 desktop/src/pages/Scan.tsx:905
+#: desktop/src/pages/Scan.tsx:865 desktop/src/pages/Scan.tsx:910
 msgid "Scan details"
 msgstr ""
 
@@ -6254,7 +6254,7 @@ msgstr ""
 msgid "API key available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/Scan.tsx:861
 msgid "Scan with VirusTotal"
 msgstr ""
 
@@ -6433,7 +6433,7 @@ msgstr ""
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:838 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Scan.tsx:838 desktop/src/pages/Scan.tsx:865
 msgid "Details"
 msgstr ""
 
@@ -6449,88 +6449,88 @@ msgstr ""
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:863
+#: desktop/src/pages/Scan.tsx:860
+msgid "Run EICAR Test"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:861
+msgid "Select exactly one file before using VirusTotal"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:862
+msgid "Scan a folder with VirusTotal"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:872
 msgid "Shut Down When Done"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:864
+#: desktop/src/pages/Scan.tsx:873
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:869
+#: desktop/src/pages/Scan.tsx:878
 msgid "Shut down after a clean scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:870
+#: desktop/src/pages/Scan.tsx:879
 msgid "Applies to this scan and is saved for the next one."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:875
+#: desktop/src/pages/Scan.tsx:884
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:876
+#: desktop/src/pages/Scan.tsx:885
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/Scan.tsx:886
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:879
+#: desktop/src/pages/Scan.tsx:888
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:879
+#: desktop/src/pages/Scan.tsx:888
 msgid "The last scan did not start the shut-down countdown."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:886
+#: desktop/src/pages/Scan.tsx:895
 msgid "Full System Check"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:887
+#: desktop/src/pages/Scan.tsx:896
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:891
+#: desktop/src/pages/Scan.tsx:900
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:892
+#: desktop/src/pages/Scan.tsx:901
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:894
+#: desktop/src/pages/Scan.tsx:903
 msgid "Open Security Audit"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:898
-msgid "Run EICAR Test"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Select exactly one file before using VirusTotal"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Scan a folder with VirusTotal"
-msgstr ""
-
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:907
 msgid "Virus database is not available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:907
 msgid "Update the database before starting a scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:907
 msgid "Open Database Updates"
 msgstr ""
 

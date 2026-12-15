@@ -3085,6 +3085,35 @@ pre.notice {
 }
 
 .scan-after-grid > .preference-section { margin: 0; }
+/* Scan tab: actions first, then the result, then reference cards. The row is
+   labelled because four 32px glyphs never told anyone what they did. */
+.scan-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+.scan-action > .ui-icon { flex: 0 0 auto; }
+
+/* The two reference cards are shorter than the controls they sit under, so a
+   narrow window keeps them side by side instead of stacking 242px blocks. */
+.scan-after-grid {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: start;
+}
+
+.scan-after-card { gap: 8px; padding: 10px 12px; }
+
+.scan-after-card > .actions { flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 560px) {
+  .scan-actions { justify-content: stretch; }
+  .scan-action { flex: 1 1 auto; justify-content: center; }
+}
+
 
 .scan-after-card {
   display: flex;

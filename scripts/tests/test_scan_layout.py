@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Negative tests for scripts/check-scan-layout.py.
+
+Each case copies the page into a throwaway tree, restores the layout the gate
+exists to prevent, and expects a failure. Every case first asserts that its own
+edit landed, because a mutation that silently does nothing reads as a pass.
+"""
+from __future__ import annotations
+
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+GATE = ROOT / "scripts/check-scan-layout.py"
+PAGE = ROOT / "desktop/src/pages/Scan.tsx"
+STYLES = ROOT / "desktop/src/styles.css"
+
+
+class ScanLayout(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = tempfile.TemporaryDirectory()
+        self.tree = Path(self.tmp.name)
+        (self.tree / "desktop/src/pages").mkdir(parents=True)
+        shutil.copy(PAGE, self.tree / PAGE.relative_to(ROOT))
+        shutil.copy(STYLES, self.tree / STYLES.relative_to(ROOT))
+        staged = self.tree / "scripts/check-scan-layout.py"
+        staged.parent.mkdir(parents=True)
+        staged.write_text(GATE.read_text(encoding="utf-8"), encoding="utf-8")
+        self.page_path = self.tree / PAGE.relative_to(ROOT)
+
+    def tearDown(self) -> None:
+        self.tmp.cleanup()
+
+    def rewrite(self, change) -> None:
+        before = self.page_path.read_text(encoding="utf-8")
+        after = change(before)
+        self.assertNotEqual(before, after, "the test's own edit did not apply")
+        self.page_path.write_text(after, encoding="utf-8")
+
+    def run_gate(self) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [sys.executable, str(self.tree / "scripts/check-scan-layout.py")],
+            capture_output=True,
+            text=True,
+        )
+
+    def assert_rejected(self, needle: str) -> None:
+        result = self.run_gate()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn(needle, result.stderr)
+
+    def test_the_real_page_passes(self) -> None:
+        result = self.run_gate()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_the_result_below_the_cards_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            # Put the reference cards before the result, as the page used to.
+            cards = re.search(r'    <div className="scan-after-grid">.*?\n    </div>\n', text, re.S)
+            assert cards, "the cards block is gone"
+            block = cards.group(0)
+            text = text.replace(block, "", 1)
+            return text.replace(
+                '    {result && <><section className="scan-result-summary',
+                block + '    {result && <><section className="scan-result-summary',
+                1,
+            )
+
+        self.rewrite(change)
+        self.assert_rejected("must read actions, then the latest result")
+
+    def test_the_actions_below_everything_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            row = re.search(r'    <div className="actions scan-actions">.*?\n    </div>\n', text, re.S)
+            assert row, "the action row is gone"
+            block = row.group(0)
+            text = text.replace(block, "", 1)
+            anchor = '    {missingDatabase &&'
+            return text.replace(anchor, block + anchor, 1)
+
+        self.rewrite(change)
+        self.assert_rejected("must read actions, then the latest result")
+
+    def test_an_icon_only_button_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            return text.replace(
+                '<Icon name="shield" /><span>{_("Run EICAR Test")}</span>',
+                '<Icon name="shield" />',
+                1,
+            )
+
+        self.rewrite(change)
+        self.assert_rejected("renders no visible text")
+
+    def test_aria_label_alone_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            return text.replace(
+                '<button className="button scan-action" type="button" onClick={() => void runEicar()}',
+                '<button className="button scan-action" type="button" aria-label="EICAR" onClick={() => void runEicar()}',
+                1,
+            )
+
+        self.rewrite(change)
+        self.assert_rejected("relies on aria-label alone")
+
+    def test_a_missing_action_span_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            return text.replace(
+                '<Icon name="folder" /><span>{_("Scan a folder with VirusTotal")}</span>',
+                '<Icon name="folder" /><span>{}</span>',
+                1,
+            )
+
+        self.rewrite(change)
+        self.assert_rejected("renders no visible text")
+
+    def test_unstyled_actions_are_rejected(self) -> None:
+        styles = self.tree / STYLES.relative_to(ROOT)
+        before = styles.read_text(encoding="utf-8")
+        after = before.replace(".scan-action {", ".scan-action-unused {", 1)
+        self.assertNotEqual(before, after, "the style rule is gone already")
+        styles.write_text(after, encoding="utf-8")
+        self.assert_rejected(".scan-action has no")
+
+    def test_a_row_that_cannot_grow_is_rejected(self) -> None:
+        styles = self.tree / STYLES.relative_to(ROOT)
+        before = styles.read_text(encoding="utf-8")
+        rule = re.search(r"(\.scan-action\s*\{)(.*?)(\})", before, re.S)
+        assert rule, "the .scan-action rule is gone"
+        stripped = rule.group(2).replace("min-height: 36px;", "")
+        self.assertNotEqual(rule.group(2), stripped, "the min-height is gone already")
+        styles.write_text(before.replace(rule.group(0), rule.group(1) + stripped + rule.group(3), 1), encoding="utf-8")
+        self.assert_rejected("no min-height")
+
+
+if __name__ == "__main__":
+    unittest.main()
