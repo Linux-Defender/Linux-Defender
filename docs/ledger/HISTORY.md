@@ -37,6 +37,17 @@ app views and read them.
 Everything else read correctly: Audit, Components, Preferences, Database, Logs,
 Quarantine, Statistics, Profiles, and the Overview with and without a result.
 
+**Later the same day - the capture paths are now kept in step.** Three ways to
+see the app exist (harness review, the shipped set, the real window, plus the
+text describer for when images cannot be read), and each kept its own page
+list with nothing tying any of them to `desktop/src/pageId.ts`. The old test
+asserted the twelve views it already knew, so a new page would ship uncaptured
+and every gate would stay green. `check-capture-coverage.py` reads the enum and
+fails in all three directions: a page missing from either browser path, a list
+naming a page that does not exist, and a declared shot with no file. Both the
+old named list and the new enum check stay - one is an independent opinion, the
+other cannot go stale.
+
 ## 2026-12-14 every index can reach every other
 
 - **What "mentions each other" turned out to mean.** Measured as a matrix of the

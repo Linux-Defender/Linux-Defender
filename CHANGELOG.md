@@ -4,6 +4,7 @@
 
 ### Fixed
 
+- A newly added page can no longer ship uncaptured. Three capture paths each kept their own page list and nothing related them to `desktop/src/pageId.ts`: the existing test named the twelve known views, so it could only confirm what it already knew. `check-capture-coverage.py` reads the enum and fails when a page is missing from either browser path, when a list names a page that does not exist, or when a declared shot has no file - closing the direction that let a page nobody looked at ship.
 - The Scan buttons no longer clip their own labels. The action row stepped to four columns at a 900px *window*, but the sidebar leaves only ~640px of content there, so each button got 172px and the longest label was cut to "Scan with Vir...". The steps are keyed to the content column now - two columns until four genuinely fit at 1280px - measured at four widths.
 - The shipped screenshots show the app that ships. Eight of thirteen AppStream captures still showed the old icon-only Scan row and the old audit banner while every gate stayed green, because the reviewed-hash manifest can only prove that a pixel did not change, never that the UI moved and nobody re-captured. The set is regenerated from the current UI and the AppStream pins are re-pointed at it.
 - A finished scan keeps its outcome when a cancel answer arrives late, and every failed request reads the way the core wrote it: the pages, dialogs and app shell no longer wrap a request failure in `String(error)`, so an untranslated "Error: " prefix is gone from what the user reads.
