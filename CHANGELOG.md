@@ -130,6 +130,7 @@
 - The quarantine page says "Quarantined" once instead of on every row, and below 720 px the page header no longer leaves a page of blank space under each title: the stacked title block keeps its natural height, measured at 390 px as 224 px of header space reduced to 44 px.
 
 ### Accessibility
+- The layout now fits the window it is given. A Preferences category was wider than its own strip and clipped, the scan actions left one long button alone under three short ones, the two reference cards did not share a height, and Audit's checkbox labels were 19px tall to click. On the site, markdown, pagination and packaging links are 24px targets instead of 17px. `scripts/check-layout-fit.py` fails when any of it comes back.
 - The Scan tab now reads top to bottom: the actions that start a scan, then the result they produce, then the reference cards that used to sit above it. Before this, the outcome of a scan rendered below two settings cards and four buttons that showed only a glyph, so the buttons were 32px wide and unnamed. Every action now carries its name. `scripts/check-scan-layout.py` fails when that order, or those labels, regress.
 
 - Red buttons show a focus ring you can see. The outline was drawn over the button's own fill, where blue-on-red is about 1.1:1; primary, danger and destructive buttons now add an inner ring in their own foreground colour, only on `:focus-visible` and never on the soft-tinted navigation, taking the accent ring to 5.08:1 and the danger ring to 6.47:1 against a 3:1 target.

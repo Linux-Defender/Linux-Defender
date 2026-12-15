@@ -4,6 +4,37 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 what measuring the running app found
+
+- **The rule for this round.** "Looks odd" is not a bug report, so the app and
+  the site were measured instead of described: a browser drove every page at
+  1280, 768 and 390px and reported horizontal overflow, stretched children,
+  overlapping text and tap targets under 24px. Four defects came out of it, none
+  of which reading the stylesheet had revealed.
+- **The Preferences strip.** `ClamAV` measured 393px inside a 364px container
+  at phone width, so one category was reachable only by scrolling sideways and
+  was clipped at its edge. Categories now wrap inside themselves.
+- **Ragged action rows.** At 760px three scan buttons sat on one line and the
+  fourth hung alone at 234px. At 560px the straggler was 536px wide. The row is
+  a grid: four equal columns when they fit, two otherwise.
+- **Lopsided card pairs.** The two reference cards measured 238px against
+  154px side by side, and 238 against 189 when stacked. They share a height in
+  both arrangements now.
+- **19px targets.** Audit's two checkbox labels were text-height to click; they
+  are 24px. The 16px glyphs elsewhere sit inside 54-60px rows, which is fine.
+- **A stray margin.** Section headings carried `margin-top: 16px`, so the first
+  heading sat 6px from its content while every other gap was 12px.
+- **On the site**, markdown and pagination links measured 17px tall and the
+  packaging chips under the download buttons were 17px links; both are 24px
+  targets now, with no visual movement. Inline links inside a sentence were
+  deliberately left alone: WCAG 2.5.8 exempts them, and padding them would
+  break the text flow.
+- **A gate that read the wrong rule, twice.** The first version took the first
+  declaration of a selector; the repaired one took the last. Both are wrong
+  here, because these selectors are declared in the base rule, as a refinement,
+  and again inside a media query, and the browser merges all of them. It now
+  reads every declaration.
+
 ## 2026-12-14 the Scan tab, read top to bottom
 
 - **What it was.** Measured in a browser at 1280px: Scan Profile at 170px,
