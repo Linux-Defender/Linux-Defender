@@ -125,6 +125,43 @@ class UpstreamUrlFallbackTests(TestCase):
             self.assertEqual(checker.main(), 1)
         self.assertIn("only 1/3 upstream URL(s) were verified", stderr.getvalue())
 
+    def test_a_transport_burst_defers_instead_of_reporting_dead_links(self) -> None:
+        # Measured 2026-12-14: two deep-audit runs saw 66 URLErrors and 1/23
+        # verified, while the same command run alone verified 23/23 a minute
+        # later and the egress probes answered 200 throughout. A burst against
+        # this client is network weather, not an inventory of dead links.
+        doc, urls = self.temp_project(count=4)
+        statuses = {url: "transient" for url in urls[1:]}
+        skipped = [f"{url} -> URLError" for url in urls[1:]]
+
+        def fake_verify(_urls: list[str]) -> tuple[list[str], list[str]]:
+            # main() reads the statuses off the function, so the stand-in has to
+            # carry them or the burst cannot be recognised as transport-only.
+            fake_verify.statuses = statuses  # type: ignore[attr-defined]
+            return skipped, []
+
+        with (
+            mock.patch.object(checker, "DOC", doc),
+            mock.patch.object(checker, "network_egress_available", return_value=True),
+            mock.patch.object(checker, "verify", fake_verify),
+            mock.patch.object(checker, "credit_throttled", return_value=(0, [])),
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            self.assertEqual(checker.main(), 0, stderr.getvalue())
+        self.assertIn("upstream URL check deferred", stderr.getvalue())
+        self.assertNotIn("Upstream URLs OK", stderr.getvalue())
+
+    def test_a_dead_link_in_a_burst_still_fails(self) -> None:
+        doc, urls = self.temp_project(count=4)
+        with (
+            mock.patch.object(checker, "DOC", doc),
+            mock.patch.object(checker, "network_egress_available", return_value=True),
+            mock.patch.object(checker, "verify", return_value=([urls[0]], [f"{urls[1]} -> HTTP 410"])),
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            self.assertEqual(checker.main(), 1, stderr.getvalue())
+        self.assertIn("Dead upstream URLs", stderr.getvalue())
+
     def test_a_rate_limited_inventory_defers_instead_of_failing(self) -> None:
         # Measured on 2026-12-10: 24 back-to-back passes over the 23 inventory
         # URLs made github.com answer 429 for the next pass, and the live probe

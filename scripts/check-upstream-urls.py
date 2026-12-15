@@ -69,6 +69,27 @@ THROTTLE_DEFERRAL = (
 THROTTLED_MARKERS = ("HTTP 429",)
 
 
+# A burst of transport failures is not a dead inventory. GitHub, GitLab and
+# SourceForge all answer normally one at a time and then refuse a fast sequence
+# of connections from the same client, so a long audit that fetches 455 links
+# first can leave this check seeing mostly URLErrors. When that many links fail
+# at transport level and nothing says the link is *dead*, the run has not
+# produced a verdict - it has only produced a network. Deferring is honest;
+# reporting 0/23 verified would claim a fact nobody established.
+TRANSIENT_BURST_FRACTION = 0.8
+
+
+def transient_burst(skipped: list[str], statuses: dict[str, str]) -> bool:
+    """True when most unverified links failed at transport level (not dead)."""
+    if not skipped:
+        return False
+    transport_only = sum(
+        1 for item in skipped
+        if statuses.get(item.partition(" -> ")[0]) == "transient"
+    )
+    return transport_only >= math.ceil(len(skipped) * TRANSIENT_BURST_FRACTION)
+
+
 def only_throttled(skipped: list[str]) -> bool:
     """Return True when every unverified URL failed on a rate limit, not transport."""
     return bool(skipped) and all(
@@ -338,6 +359,12 @@ def main() -> int:
         # Re-probe before blaming the network, but never let a probe that has
         # been proven to flake decide the outcome on its own.
         if not network_egress_available():
+            print(EGRESS_DEFERRAL, file=sys.stderr)
+            return 0
+        # The probes answer, so the network is up, yet nearly everything failed
+        # in transit: that is a burst against this client, not an inventory of
+        # dead links. Say so instead of turning network weather into a failure.
+        if transient_burst(skipped, statuses):
             print(EGRESS_DEFERRAL, file=sys.stderr)
             return 0
         print(

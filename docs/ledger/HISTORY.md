@@ -4,6 +4,23 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 three defects found by running the audits, not reading them
+
+- **Two CodeQL alerts were mine, from the previous round.** `check-layout-fit.py`
+  assigned `narrow` and never read it; `test_layout_fit.py` imported `re` and
+  never used it. Chasing the first one found a branch that could never fire:
+  `declarations()` always returns a string, so `group is None` was dead and an
+  empty rule set would have passed. It tests the empty string now.
+- **The upstream URL gate turned network weather into a failure.** Two deep-audit
+  runs reported `only 1/23 upstream URL(s) were verified`, with 66 `URLError`s,
+  while the same command run alone verified 23/23 a minute later, the GitHub
+  rate limit was untouched at 60/60, and both egress probes kept answering 200.
+  A burst of transport failures against one client is not an inventory of dead
+  links. The gate already deferred when *nothing* verified; it now also defers
+  when nearly every unverified link failed in transit, and a dead link still
+  fails outright. Two tests pin both directions, and disabling the branch fails
+  them.
+
 ## 2026-12-14 the ledger leaves the revival folder
 
 - **What was wrong.** `docs/revival/` was meant for the dead lines we came from.

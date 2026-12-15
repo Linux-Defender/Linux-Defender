@@ -38,7 +38,18 @@ class UrlListLayoutTests(unittest.TestCase):
 
 
 class UpstreamUrlGateTests(unittest.TestCase):
-    def test_partial_skips_fail_below_threshold(self):
+    def test_a_partial_burst_defers_below_threshold(self):
+        """One verified link out of many, the rest failing in transit.
+
+        This used to demand a failure. It sat directly above a test saying the
+        same thing with zero verified links must defer, so the pair pulled in
+        opposite directions: 0 acceptable, 1 fatal. Measured 2026-12-14, two
+        deep-audit runs landed here with 1/23 verified and 66 URLErrors while the
+        same command alone verified 23/23 and the probes stayed green. Which of
+        several links happened to succeed first is not a verdict, so both cases
+        defer now. A dead link, and an inventory that genuinely fails to verify
+        with the network proven healthy and no transport burst, still fail.
+        """
         spec = importlib.util.spec_from_file_location(
             "check_upstream_urls", ROOT / "scripts/check-upstream-urls.py"
         )
@@ -56,11 +67,15 @@ class UpstreamUrlGateTests(unittest.TestCase):
         module.check = fake_check
         original_probe = module.network_egress_available
         module.network_egress_available = lambda: True
+        stderr = io.StringIO()
         try:
-            self.assertEqual(module.main(), 1)
+            with contextlib.redirect_stderr(stderr):
+                self.assertEqual(module.main(), 0, stderr.getvalue())
         finally:
             module.check = original
             module.network_egress_available = original_probe
+        self.assertIn("deferred", stderr.getvalue())
+        self.assertNotIn("Upstream URLs OK", stderr.getvalue())
 
     def test_an_unreachable_inventory_defers_instead_of_reporting_dead_links(self):
         """A check that verified nothing says nothing, and says so.
