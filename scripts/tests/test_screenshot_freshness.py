@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import os
 import struct
 import subprocess
 import tempfile
@@ -149,7 +150,12 @@ class ProvenanceTests(unittest.TestCase):
         return root
 
     def git(self, root: Path, *args: str) -> None:
-        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+        # A pre-push hook exports GIT_DIR/GIT_WORK_TREE; inheriting them would
+        # point the fixture's commits at the real repository.
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        subprocess.run(
+            ["git", "-C", str(root), *args], check=True, capture_output=True, env=env
+        )
 
     def commit(self, root: Path, message: str, *paths: str) -> None:
         self.git(root, "add", "-A")

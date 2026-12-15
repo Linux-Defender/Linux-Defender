@@ -180,12 +180,23 @@ def capture(root: Path, out: Path) -> None:
         )
 
 
+def git_env() -> dict[str, str]:
+    """A git environment without the caller's repository.
+
+    Git exports GIT_DIR, GIT_WORK_TREE and GIT_INDEX_FILE to hooks, so a checker
+    run from pre-push would otherwise read (and, with a careless fixture, write)
+    the repository it is checking instead of the tree it was pointed at.
+    """
+    return {key: value for key, value in os.environ.items() if not key.startswith("GIT_")}
+
+
 def newest_commit(root: Path, *paths: str) -> str | None:
     result = subprocess.run(
         ["git", "-C", str(root), "log", "-1", "--format=%h %cs", "--", *paths],
         capture_output=True,
         text=True,
         check=False,
+        env=git_env(),
     )
     return result.stdout.strip() or None
 
