@@ -157,9 +157,18 @@ class ProvenanceTests(unittest.TestCase):
             ["git", "-C", str(root), *args], check=True, capture_output=True, env=env
         )
 
-    def commit(self, root: Path, message: str, *paths: str) -> None:
+    def commit(self, root: Path, message: str, when: str | None = None) -> None:
         self.git(root, "add", "-A")
-        self.git(root, "commit", "-q", "-m", message)
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        if when:
+            env["GIT_COMMITTER_DATE"] = when
+            env["GIT_AUTHOR_DATE"] = when
+        subprocess.run(
+            ["git", "-C", str(root), "commit", "-q", "-m", message],
+            check=True,
+            capture_output=True,
+            env=env,
+        )
 
     def run_provenance(self, root: Path) -> tuple[int, str]:
         err = io.StringIO()
@@ -187,6 +196,32 @@ class ProvenanceTests(unittest.TestCase):
         code, err = self.run_provenance(root)
         self.assertEqual(code, 1)
         self.assertIn("screenshots were last refreshed", err)
+
+    def test_a_rewritten_history_is_caught_by_the_timestamp(self) -> None:
+        """Ancestry passes, the clock does not: both signals must be live.
+
+        A refresh commit that is a descendant but carries an older committer date
+        is what a rewrite looks like. Ancestry alone would call this current.
+        """
+        root = self.repo()
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui", when="2026-12-15T12:00:00+00:00")
+        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
+        self.commit(root, "screenshots", when="2026-12-15T11:00:00+00:00")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 1, err)
+        self.assertIn("timestamp say stale", err)
+
+    def test_same_second_commits_are_decided_by_ancestry(self) -> None:
+        """The case the old hash-order comparison decided by accident."""
+        root = self.repo()
+        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
+        self.commit(root, "screenshots", when="2026-12-15T12:00:00+00:00")
+        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        self.commit(root, "ui", when="2026-12-15T12:00:00+00:00")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 1, err)
+        self.assertIn("ancestry", err)
 
     def test_a_non_visual_change_does_not_demand_a_capture(self) -> None:
         root = self.repo()

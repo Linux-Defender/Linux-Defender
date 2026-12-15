@@ -202,6 +202,33 @@ def newest_commit(root: Path, *paths: str) -> str | None:
     return result.stdout.strip() or None
 
 
+def newest_commit_line(root: Path, *paths: str) -> str | None:
+    """The same commit as "abc1234 2026-12-15", for the message a reader sees."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "log", "-1", "--format=%h %cs", "--", *paths],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=git_env(),
+    )
+    return result.stdout.strip() or None
+
+
+def newest_commit_epoch(root: Path, *paths: str) -> int | None:
+    """The same commit as a unix timestamp, so dates compare as numbers."""
+    result = subprocess.run(
+        ["git", "-C", str(root), "log", "-1", "--format=%ct", "--", *paths],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=git_env(),
+    )
+    try:
+        return int(result.stdout.strip())
+    except ValueError:
+        return None
+
+
 def is_ancestor(root: Path, older: str, newer: str) -> bool:
     result = subprocess.run(
         ["git", "-C", str(root), "merge-base", "--is-ancestor", older, newer],
@@ -219,22 +246,45 @@ def provenance(root: Path) -> list[str]:
     set: CI's Chromium lays text out differently from a desktop and every image
     differed by 3-37%, which is a fact about fonts, not about the app. History is
     portable, and it catches the failure that actually happened: the UI moved and
-    nobody re-captured.
+    nobody re-captured. Stated as "the screenshots must be refreshed at least as
+    recently as the visual surface they show".
 
-    The test is ancestry, not "which looks newer": the newest commit touching the
-    visual surface must be contained in the newest commit that refreshed the
-    screenshots. Comparing formatted dates would order by the hash prefix, and two
-    commits in the same second would tie - both of which decide the verdict by
-    accident.
+    Two signals are checked on purpose, and either one can fail it:
+
+    - **ancestry** - the newest visual-surface commit must be contained in the
+      newest refresh, proven with `merge-base --is-ancestor`. This is the exact
+      question and it cannot be fooled by clock skew.
+    - **timestamps** - the refresh must not be older than the UI change in
+      seconds. It is redundant for the ordinary case and catches the one ancestry
+      cannot describe: a history rewrite, where the refresh is newer but no
+      longer a descendant, or two commits that share a second.
+
+    Neither compares the "abc1234 2026-12-15" strings as the verdict - that
+    orders by the hash prefix first and ties on the same day. The pretty form is
+    for the message only.
     """
     ui = newest_commit(root, *VISUAL_SOURCES)
     shots = newest_commit(root, "screenshots", "scripts/screenshot-manifest.json")
-    if ui and shots and not is_ancestor(root, ui, shots):
-        return [
-            f"the visual UI changed in {ui[:8]}, but the screenshots were last refreshed in "
-            f"{shots[:8]}: re-capture, review, and refresh the manifest and the AppStream pin"
-        ]
-    return []
+    if not ui or not shots:
+        return []
+
+    stale: list[str] = []
+    if not is_ancestor(root, ui, shots):
+        stale.append("ancestry")
+    ui_epoch = newest_commit_epoch(root, *VISUAL_SOURCES)
+    shots_epoch = newest_commit_epoch(root, "screenshots", "scripts/screenshot-manifest.json")
+    if ui_epoch is not None and shots_epoch is not None and ui_epoch > shots_epoch:
+        stale.append("timestamp")
+
+    if not stale:
+        return []
+    ui_line = newest_commit_line(root, *VISUAL_SOURCES) or ui[:8]
+    shots_line = newest_commit_line(root, "screenshots", "scripts/screenshot-manifest.json") or shots[:8]
+    return [
+        f"the visual UI changed in {ui_line}, but the screenshots were last refreshed in "
+        f"{shots_line} ({' and '.join(stale)} say stale): "
+        "re-capture, review, and refresh the manifest and the AppStream pin"
+    ]
 
 
 def main(argv: list[str] | None = None) -> int:

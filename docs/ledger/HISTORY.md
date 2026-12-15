@@ -29,7 +29,10 @@ app views and read them.
   differently, so a pixel diff there is a fact about fonts. CI runs a history mode
   instead (in CI and in `audit-consistency.sh`) - the screenshots must be at least as
   new as the visual surface - which is
-  the failure that actually happened, and is portable.
+  the failure that actually happened, and is portable. It tests both ancestry
+  and timestamp: the first is the exact question, the second catches a rewritten
+  history that ancestry can no longer describe. Reworking it cost three red runs -
+  hash-order, then fonts in CI - and each is recorded above rather than erased.
 
 Everything else read correctly: Audit, Components, Preferences, Database, Logs,
 Quarantine, Statistics, Profiles, and the Overview with and without a result.
