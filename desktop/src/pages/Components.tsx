@@ -34,6 +34,21 @@ type ComponentDefinition = {
   guides: Guide[];
 };
 
+// The line above the guides and the guide rows must name a family the same
+// way, or a reader cannot tell which row the app means. Keys are the ids the
+// core reports from /etc/os-release.
+const DISTRO_LABELS: Record<string, string> = {
+  debian: "Ubuntu/Debian",
+  fedora: "Fedora Workstation",
+  fedora_atomic: "Fedora Atomic",
+  arch: "Arch Linux",
+  suse: "openSUSE Tumbleweed/Leap",
+  nixos: "NixOS / Nix",
+  alpine: "Alpine Linux",
+  gentoo: "Gentoo",
+  void: "Void Linux",
+};
+
 const DEFINITIONS: ComponentDefinition[] = [
   {
     id: "clamscan",
@@ -43,6 +58,11 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "Fedora Atomic", command: "sudo rpm-ostree install clamav\nsudo systemctl reboot" },
       { distro: "Arch Linux", command: "sudo pacman -S clamav" },
       { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav" },
+      { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
+      { distro: "Any distribution (Snap)", command: "sudo snap install clamav" },
+      { distro: "Alpine Linux", command: "sudo apk add clamav" },
+      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
+      { distro: "Void Linux", command: "sudo xbps-install clamav" },
     ],
   },
   {
@@ -53,6 +73,11 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "Fedora Atomic", command: "sudo rpm-ostree install clamav-freshclam\nsudo systemctl reboot" },
       { distro: "Arch Linux", command: "sudo pacman -S clamav" },
       { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav" },
+      { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
+      { distro: "Any distribution (Snap)", command: "sudo snap install clamav" },
+      { distro: "Alpine Linux", command: "sudo apk add clamav" },
+      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
+      { distro: "Void Linux", command: "sudo xbps-install clamav" },
     ],
   },
   {
@@ -63,6 +88,11 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "Fedora Atomic", command: "sudo rpm-ostree install clamd clamav-freshclam\nsudo systemctl reboot" },
       { distro: "Arch Linux", command: "sudo pacman -S clamav" },
       { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav" },
+      { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
+      { distro: "Any distribution (Snap)", command: "sudo snap install clamav" },
+      { distro: "Alpine Linux", command: "sudo apk add clamav" },
+      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
+      { distro: "Void Linux", command: "sudo xbps-install clamav" },
     ],
   },
   {
@@ -73,6 +103,11 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "Fedora Atomic", command: "sudo rpm-ostree install clamd clamav-freshclam\nsudo systemctl reboot" },
       { distro: "Arch Linux", command: "sudo pacman -S clamav\nsudo systemctl enable --now clamav-daemon" },
       { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav\nsudo systemctl enable --now clamd" },
+      { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
+      { distro: "Any distribution (Snap)", command: "sudo snap install clamav" },
+      { distro: "Alpine Linux", command: "sudo apk add clamav" },
+      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
+      { distro: "Void Linux", command: "sudo xbps-install clamav" },
     ],
   },
 ];
@@ -208,7 +243,7 @@ export default function Components(): JSX.Element {
 
       <p className="notice warning">{_("Setup instructions are copy-only. Linux Defender never installs packages or starts services for you.")}</p>
       {error && <p className="notice error" role="alert">{_("Could not check component status: {error}", { error })}</p>}
-      {detectedDistro && detectedDistro !== "unknown" && <p className="muted">{_("Detected host family: {distro}.", { distro: detectedDistro.replace("_", " ") })}</p>}
+      {detectedDistro && detectedDistro !== "unknown" && <p className="muted">{_("Detected host family: {distro}.", { distro: DISTRO_LABELS[detectedDistro] ?? detectedDistro.replace("_", " ") })}</p>}
 
       <section aria-labelledby="components-status-heading">
         <header className="section-header">

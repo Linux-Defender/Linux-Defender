@@ -19,7 +19,21 @@ def read(p: Path) -> str:
 def main() -> int:
     failures: list[str] = []
     app, site = read(APP), read(SITE)
-    for label in ("Ubuntu/Debian", "Fedora Workstation", "Fedora Atomic", "Arch Linux", "openSUSE Tumbleweed/Leap"):
+    for label in (
+        "Ubuntu/Debian",
+        "Fedora Workstation",
+        "Fedora Atomic",
+        "Arch Linux",
+        "openSUSE Tumbleweed/Leap",
+        # Added 2026-12-15: the list stopped at the five the gate already
+        # knew, so NixOS, Snap, Alpine, Gentoo and Void shipped with no
+        # guidance in either place and nobody could see it.
+        "NixOS / Nix",
+        "Any distribution (Snap)",
+        "Alpine Linux",
+        "Gentoo",
+        "Void Linux",
+    ):
         if label not in app:
             failures.append(f"app component guides miss {label}")
         if label not in site:
@@ -35,6 +49,11 @@ def main() -> int:
         "sudo systemctl enable --now clamd@scan",
         "sudo rpm-ostree install clamd clamav-freshclam",
         "clamdscan --config-file=/etc/clamd.d/scan.conf --ping 3",
+        "nix profile install nixpkgs#clamav",
+        "sudo snap install clamav",
+        "sudo apk add clamav",
+        "sudo emerge app-antivirus/clamav",
+        "sudo xbps-install clamav",
     ):
         if command not in app:
             failures.append(f"app component guidance lost: {command}")

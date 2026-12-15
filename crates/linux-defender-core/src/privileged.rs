@@ -1928,9 +1928,17 @@ fn helper_backend() -> Option<HelperBackend> {
         Some(crate::host::Distro::Fedora) => Some(HelperBackend::FedoraDnf),
         Some(crate::host::Distro::FedoraAtomic) => Some(HelperBackend::FedoraAtomic),
         Some(crate::host::Distro::Arch) => None,
-        // No privileged helper package is shipped for openSUSE, and on NixOS
-        // the module installs the helper and its policy from the store.
-        Some(crate::host::Distro::Suse | crate::host::Distro::NixOS) => None,
+        // No privileged helper package is shipped for openSUSE, Alpine, Gentoo
+        // or Void, and on NixOS the module installs the helper and its policy
+        // from the store. The audit still names their commands; it just cannot
+        // offer the helper's own install path.
+        Some(
+            crate::host::Distro::Suse
+            | crate::host::Distro::NixOS
+            | crate::host::Distro::Alpine
+            | crate::host::Distro::Gentoo
+            | crate::host::Distro::Void,
+        ) => None,
         None => debian_host().then_some(HelperBackend::Debian),
     }
 }

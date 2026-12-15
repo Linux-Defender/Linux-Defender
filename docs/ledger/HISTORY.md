@@ -4,6 +4,21 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the host-tool guides stopped at five families
+
+- **The gate and the content shared one blind spot.** `check-host-tool-guidance.py`
+  required exactly the five families the app already listed, so NixOS, Snap,
+  Alpine, Gentoo and Void shipped with no guidance anywhere and every gate was
+  green. Both lists are now ten, and the gate requires ten - a required list that
+  only restates the content proves nothing.
+- **Detection now matches the guidance.** Alpine, Gentoo and Void resolve from
+  `/etc/os-release` and name their own manager, so the audit shows a command
+  instead of an empty row; a derivative with a known `ID_LIKE` resolves to its
+  base family. MicroOS still resolves to nothing on purpose.
+- **The two places say the same family name.** "Detected host family" printed the
+  raw id (`arch`, `fedora_atomic`), which never matched the guide rows; it now
+  prints the same label the guide uses.
+
 ## 2026-12-15 the first pass that could actually see the app
 
 Images had been unusable in this session - attaching one broke the request - so

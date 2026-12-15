@@ -951,6 +951,9 @@ pub(crate) enum Distro {
     Arch,
     Suse,
     NixOS,
+    Alpine,
+    Gentoo,
+    Void,
 }
 
 pub(crate) fn distro() -> Option<Distro> {
@@ -996,7 +999,19 @@ pub(crate) fn parse_distro(source: &str) -> Option<Distro> {
         // The NixOS module owns the configuration and the privileged helper, so
         // this is an exact ID and never an `ID_LIKE` derivative.
         Some("nixos") => Some(Distro::NixOS),
-        _ => None,
+        Some("alpine") => Some(Distro::Alpine),
+        Some("gentoo") => Some(Distro::Gentoo),
+        Some("void") => Some(Distro::Void),
+        // Derivatives keep their own package set, so only a known ID_LIKE is
+        // trusted, and only for the three families whose managers are the same
+        // under a different name. A rolling derivative such as openSUSE MicroOS
+        // is deliberately not covered: its updates are not a package install.
+        _ => match values.get("ID_LIKE").map(String::as_str) {
+            Some(like) if like.split_whitespace().any(|id| id == "arch") => Some(Distro::Arch),
+            Some(like) if like.split_whitespace().any(|id| id == "debian") => Some(Distro::Debian),
+            Some(like) if like.split_whitespace().any(|id| id == "fedora") => Some(Distro::Fedora),
+            _ => None,
+        },
     }
 }
 
@@ -1080,6 +1095,42 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         // installs them and keeps their services running; there is nothing on
         // the command line to suggest, and a `nix-env -i` would not be tracked
         // by the system generation.
+        // Alpine, Gentoo and Void are detected so the audit can name a command
+        // instead of showing nothing; each one uses its own manager.
+        (Distro::Alpine, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
+            "sudo apk add clamav"
+        }
+        (Distro::Alpine, "clamd") => "sudo apk add clamav\nsudo rc-update add clamd default",
+        (Distro::Alpine, "firewall") => "sudo apk add ufw && sudo ufw enable",
+        (Distro::Alpine, "intrusion_prevention") => "sudo apk add fail2ban",
+        (Distro::Alpine, "lynis") => "sudo apk add lynis",
+        (Distro::Alpine, "chkrootkit") => "sudo apk add chkrootkit",
+        (Distro::Alpine, "rkhunter") => "sudo apk add rkhunter",
+        (Distro::Alpine, "net-tools") => "sudo apk add net-tools",
+        (Distro::Gentoo, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
+            "sudo emerge app-antivirus/clamav"
+        }
+        (Distro::Gentoo, "clamd") => {
+            "sudo emerge app-antivirus/clamav\nsudo rc-update add clamd default"
+        }
+        (Distro::Gentoo, "firewall") => "sudo emerge net-firewall/ufw && sudo ufw enable",
+        (Distro::Gentoo, "intrusion_prevention") => "sudo emerge net-analyzer/fail2ban",
+        (Distro::Gentoo, "lynis") => "sudo emerge app-admin/lynis",
+        (Distro::Gentoo, "chkrootkit") => "sudo emerge app-forensics/chkrootkit",
+        (Distro::Gentoo, "rkhunter") => "sudo emerge app-forensics/rkhunter",
+        (Distro::Gentoo, "net-tools") => "sudo emerge sys-apps/net-tools",
+        (Distro::Void, "clamav" | "clamscan" | "freshclam" | "clamdscan") => {
+            "sudo xbps-install clamav"
+        }
+        (Distro::Void, "clamd") => {
+            "sudo xbps-install clamav\nsudo ln -s /etc/sv/clamd /var/service/"
+        }
+        (Distro::Void, "firewall") => "sudo xbps-install ufw && sudo ufw enable",
+        (Distro::Void, "intrusion_prevention") => "sudo xbps-install fail2ban",
+        (Distro::Void, "lynis") => "sudo xbps-install lynis",
+        (Distro::Void, "chkrootkit") => "sudo xbps-install chkrootkit",
+        (Distro::Void, "rkhunter") => "sudo xbps-install rkhunter",
+        (Distro::Void, "net-tools") => "sudo xbps-install net-tools",
         (Distro::NixOS, _) => return None,
         _ => return None,
     };
@@ -1301,6 +1352,9 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
                 Some(Distro::Arch) => "arch",
                 Some(Distro::Suse) => "suse",
                 Some(Distro::NixOS) => "nixos",
+                Some(Distro::Alpine) => "alpine",
+                Some(Distro::Gentoo) => "gentoo",
+                Some(Distro::Void) => "void",
                 None => "unknown",
             };
             Ok(json!({"distro":distro,"commands":commands}))
@@ -1425,6 +1479,48 @@ mod tests {
         assert_eq!(
             install_command_for(Distro::Suse, "chkrootkit").as_deref(),
             Some("sudo zypper install chkrootkit")
+        );
+    }
+
+    #[test]
+    fn alpine_gentoo_and_void_resolve_and_name_their_own_managers() {
+        assert_eq!(parse_distro("ID=alpine\n"), Some(Distro::Alpine));
+        assert_eq!(parse_distro("ID=gentoo\n"), Some(Distro::Gentoo));
+        assert_eq!(parse_distro("ID=void\n"), Some(Distro::Void));
+        assert_eq!(
+            install_command_for(Distro::Alpine, "clamav").as_deref(),
+            Some("sudo apk add clamav")
+        );
+        assert_eq!(
+            install_command_for(Distro::Gentoo, "lynis").as_deref(),
+            Some("sudo emerge app-admin/lynis")
+        );
+        assert_eq!(
+            install_command_for(Distro::Void, "rkhunter").as_deref(),
+            Some("sudo xbps-install rkhunter")
+        );
+        // The daemon command has to start the service the way that host does.
+        assert!(install_command_for(Distro::Alpine, "clamd")
+            .is_some_and(|command| command.contains("rc-update add clamd")));
+        assert!(install_command_for(Distro::Void, "clamd")
+            .is_some_and(|command| command.contains("/etc/sv/clamd")));
+    }
+
+    #[test]
+    fn a_known_id_like_resolves_a_derivative_but_an_unknown_one_does_not() {
+        assert_eq!(
+            parse_distro("ID=endeavouros\nID_LIKE=arch\n"),
+            Some(Distro::Arch)
+        );
+        assert_eq!(
+            parse_distro("ID=pop\nID_LIKE=\"ubuntu debian\"\n"),
+            Some(Distro::Debian)
+        );
+        assert_eq!(parse_distro("ID=weird\nID_LIKE=slackware\n"), None);
+        // A rolling derivative is not a package install even though it says suse.
+        assert_eq!(
+            parse_distro("ID=opensuse-microos\nID_LIKE=\"suse opensuse\"\n"),
+            None
         );
     }
 
