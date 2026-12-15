@@ -4,6 +4,43 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 the Scan tab, read top to bottom
+
+- **What it was.** Measured in a browser at 1280px: Scan Profile at 170px,
+  Scan Targets at 264px, the action row at 439px as four 32x32 glyphs with no
+  text at all, two reference cards at 495px and 242px tall each, and the result
+  of the scan below every one of them. A card explaining shut-down rules that
+  the user sets once sat above the outcome they came to read.
+- **What it is.** Actions, then the latest result, then the reference cards,
+  proven by driving a real scan at 1280px and 390px: ACTIONS at 433/1058,
+  LATEST RESULT at 489/1194, REFERENCE CARDS at 598/1303, nothing clipped and
+  no horizontal overflow at either width. Every action now says what it does.
+- **The labels cost nothing and cost a lot.** Renaming them to new strings
+  broke `check-translations.sh` three times before the cause was clear:
+  `msgcmp` is run without `--use-untranslated` for active catalogs, so a new
+  untranslated string fails a shipped language, which is the gate working as
+  designed. The fix was to reuse the four msgids that already existed - the
+  three action names plus the folder-dialog title - so `po/*.po` is untouched
+  and the msgid set is byte-identical. Twelve stub translations existed only
+  for two strings this change first dropped; one of them, "Scan a folder with
+  VirusTotal", still had real `et` and `sv` translations and now labels the
+  folder action instead of being orphaned.
+- **Two traps, both gettext matching by substring.** "EICAR Test" matched the
+  existing "Run EICAR Test"; the next candidate "Test Detection" matched
+  "Detections". Both surfaced as a phantom plural in `zh_CN` and as
+  "unexpected 2" keys, not as anything resembling the real cause. A label is
+  now chosen only after diffing it against every msgid in the template.
+- **`msgmerge --update` remains poison here.** It rewrote ~10,000 lines,
+  moved a stray `msgstr` into the header and silently dropped translations in
+  `de` and `zh_CN`. Reverted exactly as before. The correct repair is to let
+  `update-pot.sh` regenerate the template and add only the genuinely new
+  entry to each catalog.
+- **Guard.** `scripts/check-scan-layout.py` fails when the order regresses,
+  when a scan action loses its visible text or leans on `aria-label` alone, or
+  when `.scan-action` loses its height. `scripts/tests/test_scan_layout.py`
+  proves it with eight negative cases, and each case asserts its own edit
+  landed before expecting a failure.
+
 ## 2026-12-14 multi-select written down, and the prompt that cannot be clicked
 
 - **Multi-select was real but undocumented.** `desktop-integrations.md` said
