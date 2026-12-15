@@ -22,6 +22,7 @@ this, so the folder cannot quietly become a third place for everything.
 | Contributor operations, script index, host setup | [`../documentation/`](../documentation/README.md) |
 | How an assistant works here (rules, adapters, skills) | [`../ai-tooling/`](../ai-tooling/README.md) |
 | What users read | [`../../website/src/content/docs/`](../../website/src/content/docs) |
+| The live catalog workflow (ClamTk's catalogs are dead) | [`../translations/`](../translations/README.md) |
 
 ## Records
 

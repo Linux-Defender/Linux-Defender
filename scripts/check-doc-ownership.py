@@ -65,18 +65,17 @@ def main() -> int:
 
     # A folder index that never names the others is a dead end: someone who
     # lands there cannot find the record that owns the thing they actually want.
-    # These pairs are deliberately NOT required, because a link would be noise:
-    # upstream<->translations, upstream<-translations, revival->translations
-    # (ClamTk's catalogs are dead), documentation<->umbrella rows. What must
-    # hold is that every index can reach the decision, the proof, the fork
-    # (only for indices describing a project), the build guide and the hub.
+    # Every index names every other one - the full mesh - and where work would
+    # never go (external research, dead catalogs) it says so in a "not here" row
+    # with the reason. Silence was the gap: a reader could not tell "not
+    # relevant" from "forgotten", and a missing route could not fail a gate.
     MUST_REACH = {
-        "upstream": ("revival", "ledger", "clamui-fork", "documentation", "ai-tooling"),
-        "revival": ("ledger", "clamui-fork", "documentation", "ai-tooling"),
+        "upstream": ("revival", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling"),
+        "revival": ("upstream", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling"),
         "ledger": ("revival", "clamui-fork", "upstream", "documentation", "translations", "ai-tooling"),
         "clamui-fork": ("revival", "ledger", "upstream", "documentation", "translations", "ai-tooling"),
         "documentation": ("revival", "ledger", "clamui-fork", "upstream", "translations", "ai-tooling"),
-        "translations": ("ledger", "clamui-fork", "documentation", "ai-tooling"),
+        "translations": ("upstream", "revival", "ledger", "clamui-fork", "documentation", "ai-tooling"),
         "ai-tooling": ("upstream", "revival", "ledger", "clamui-fork", "documentation", "translations"),
     }
     for folder, targets in MUST_REACH.items():

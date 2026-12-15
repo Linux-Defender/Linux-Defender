@@ -4,6 +4,20 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the folder indexes now name each other completely
+
+- **Four pairs were silent, which is not the same as deliberate.** `upstream` and
+  `translations` never pointed at each other, and `revival` never pointed at
+  `translations`. A reader could not tell "nothing for you there" from "someone
+  forgot", and deleting a link could not fail anything. Each pair now carries a
+  row with the reason: the external projects are not ours to translate, and
+  ClamTk's catalogs are dead - which is why the live catalog workflow lives in
+  `translations/`.
+- **The gate holds the full mesh.** `check-doc-ownership.py` now requires every
+  index to name every other one - 42 routes - and its fixture mirrors the same
+  mesh, so silently dropping a row fails `test_doc_ownership.py` instead of
+  quietly reducing guidance.
+
 ## 2026-12-15 the host-tool guides stopped at five families
 
 - **The gate and the content shared one blind spot.** `check-host-tool-guidance.py`

@@ -24,6 +24,7 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 - How to build, test and ship: [`../documentation/`](../documentation/README.md)
 - How an assistant works in this repository: [`../ai-tooling/`](../ai-tooling/README.md)
 - Published user and contributor docs: [`../../website/src/content/docs/`](../../website/src/content/docs)
+- Our own catalog workflow (nothing here is ours to translate): [`../translations/`](../translations/README.md)
 
 ## Rules
 
