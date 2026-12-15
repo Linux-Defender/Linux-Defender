@@ -31,11 +31,11 @@ bun run --cwd website build >/dev/null || fail "website build"
 python3 scripts/check-built-links.py website/dist >/dev/null || fail "built-site links"
 
 step "Shipped screenshots still show the app"
-# The reviewed-hash manifest cannot notice that the UI moved and nobody
-# re-captured; that is how eight AppStream screenshots went stale. The checker
-# starts the harness itself (--serve), reuses one already on 1420, and stops
-# only what it started.
-python3 scripts/check-screenshot-freshness.py --capture --serve || fail "shipped screenshots no longer match the app"
+# Pixels are only comparable on the machine that captured the set: CI's Chromium
+# laid text out differently and every image differed by 3-37%. So the gates run
+# the portable half - the screenshots must be at least as new as the visual
+# surface - and `--capture --serve` is the local tool for refreshing them.
+python3 scripts/check-screenshot-freshness.py --provenance || fail "shipped screenshots are older than the UI they show"
 
 step "All static consistency checks (scripts/check-all.sh)"
 bash scripts/check-all.sh || fail "static consistency checks"

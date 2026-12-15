@@ -27,7 +27,8 @@ app views and read them.
 - **CI cannot compare pixels, and that is not a bug in the gate.** The first run
   failed with every image differing by 3-37%: CI's Chromium lays text out
   differently, so a pixel diff there is a fact about fonts. CI runs a history mode
-  instead - the screenshots must be at least as new as the visual surface - which is
+  instead (in CI and in `audit-consistency.sh`) - the screenshots must be at least as
+  new as the visual surface - which is
   the failure that actually happened, and is portable.
 
 Everything else read correctly: Audit, Components, Preferences, Database, Logs,
