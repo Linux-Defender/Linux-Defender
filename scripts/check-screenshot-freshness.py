@@ -191,14 +191,25 @@ def git_env() -> dict[str, str]:
 
 
 def newest_commit(root: Path, *paths: str) -> str | None:
+    """The most recent commit that touched any of `paths`, as a full SHA."""
     result = subprocess.run(
-        ["git", "-C", str(root), "log", "-1", "--format=%h %cs", "--", *paths],
+        ["git", "-C", str(root), "log", "-1", "--format=%H", "--", *paths],
         capture_output=True,
         text=True,
         check=False,
         env=git_env(),
     )
     return result.stdout.strip() or None
+
+
+def is_ancestor(root: Path, older: str, newer: str) -> bool:
+    result = subprocess.run(
+        ["git", "-C", str(root), "merge-base", "--is-ancestor", older, newer],
+        capture_output=True,
+        check=False,
+        env=git_env(),
+    )
+    return result.returncode == 0
 
 
 def provenance(root: Path) -> list[str]:
@@ -208,15 +219,20 @@ def provenance(root: Path) -> list[str]:
     set: CI's Chromium lays text out differently from a desktop and every image
     differed by 3-37%, which is a fact about fonts, not about the app. History is
     portable, and it catches the failure that actually happened: the UI moved and
-    nobody re-captured. Stated as "the screenshots must be refreshed at least as
-    recently as the visual surface they show".
+    nobody re-captured.
+
+    The test is ancestry, not "which looks newer": the newest commit touching the
+    visual surface must be contained in the newest commit that refreshed the
+    screenshots. Comparing formatted dates would order by the hash prefix, and two
+    commits in the same second would tie - both of which decide the verdict by
+    accident.
     """
     ui = newest_commit(root, *VISUAL_SOURCES)
     shots = newest_commit(root, "screenshots", "scripts/screenshot-manifest.json")
-    if ui and shots and ui > shots:
+    if ui and shots and not is_ancestor(root, ui, shots):
         return [
-            f"the visual UI changed in {ui}, but the screenshots were last refreshed in {shots}: "
-            "re-capture, review, and refresh the manifest and the AppStream pin"
+            f"the visual UI changed in {ui[:8]}, but the screenshots were last refreshed in "
+            f"{shots[:8]}: re-capture, review, and refresh the manifest and the AppStream pin"
         ]
     return []
 
