@@ -114,7 +114,9 @@ jobs:
         # The manifest gate can only prove that a reviewed pixel has not changed;
         # it cannot notice that the UI moved and nobody re-captured. That is how
         # eight AppStream screenshots went stale while every gate stayed green.
-        run: python3 scripts/check-screenshot-freshness.py --capture --serve
+        # History, not pixels: CI's Chromium lays text out differently from the
+        # machine that captured the set, so a pixel diff there is about fonts.
+        run: python3 scripts/check-screenshot-freshness.py --provenance
 
       - name: Install static-check Python dependencies
         # check-all.sh parses every workflow with PyYAML; the hosted runner

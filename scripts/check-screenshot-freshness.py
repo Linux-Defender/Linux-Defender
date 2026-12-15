@@ -43,6 +43,10 @@ SERVER_LOG = Path("/tmp/vite-screens.log")
 # an unchanged UI was <= 84 pixels; the stale scan page differed by far more.
 MAX_DIFF_FRACTION = 0.002
 
+# Files whose change can move a pixel the screenshots show. Scoped to the visual
+# surface on purpose: a Rust fix or a translation does not need a re-capture.
+VISUAL_SOURCES = ("desktop/src/pages", "desktop/src/components", "desktop/src/styles.css")
+
 
 def read_png(data: bytes) -> tuple[int, int, list[bytearray]]:
     """Decode an 8-bit RGB/RGBA PNG into rows. Stdlib only, so the gate runs anywhere."""
@@ -176,15 +180,60 @@ def capture(root: Path, out: Path) -> None:
         )
 
 
+def newest_commit(root: Path, *paths: str) -> str | None:
+    result = subprocess.run(
+        ["git", "-C", str(root), "log", "-1", "--format=%h %cs", "--", *paths],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return result.stdout.strip() or None
+
+
+def provenance(root: Path) -> list[str]:
+    """The environment-independent half of this gate.
+
+    A pixel comparison only means something on the machine that captured the
+    set: CI's Chromium lays text out differently from a desktop and every image
+    differed by 3-37%, which is a fact about fonts, not about the app. History is
+    portable, and it catches the failure that actually happened: the UI moved and
+    nobody re-captured. Stated as "the screenshots must be refreshed at least as
+    recently as the visual surface they show".
+    """
+    ui = newest_commit(root, *VISUAL_SOURCES)
+    shots = newest_commit(root, "screenshots", "scripts/screenshot-manifest.json")
+    if ui and shots and ui > shots:
+        return [
+            f"the visual UI changed in {ui}, but the screenshots were last refreshed in {shots}: "
+            "re-capture, review, and refresh the manifest and the AppStream pin"
+        ]
+    return []
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--capture", action="store_true", help="re-capture before comparing")
     parser.add_argument("--fresh", type=Path, default=FRESH, help="where --capture writes")
     parser.add_argument("--serve", action="store_true", help="start the dev server if it is not up")
+    parser.add_argument(
+        "--provenance",
+        action="store_true",
+        help="check history instead of pixels (portable; used in CI where fonts differ)",
+    )
     parser.add_argument("--tolerance", type=float, default=MAX_DIFF_FRACTION)
     args = parser.parse_args(argv)
     root: Path = args.root
+    if args.provenance:
+        failures = provenance(root)
+        if failures:
+            print("Screenshot freshness failures:", file=sys.stderr)
+            for failure in failures:
+                print(f"  {failure}", file=sys.stderr)
+            return 1
+        print("Screenshot freshness OK: the screenshots are at least as new as the UI they show")
+        return 0
+
     fresh_dir: Path = args.fresh
     if args.capture:
         if args.serve:

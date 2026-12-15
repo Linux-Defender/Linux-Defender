@@ -22,9 +22,13 @@ app views and read them.
   `--check` is byte-stable only after waiting for `document.fonts.ready`: the
   webfont swap moved 41 antialiased pixels and made the comparison flaky.
 - **The gate is new, not just the fix.** `check-screenshot-freshness.py` re-captures and
-  fails on a material pixel difference, in CI and in `audit-consistency.sh`. It
-  owns the dev-server lifecycle, reuses one already on 1420, and stops only the
-  one it started.
+  fails on a material pixel difference. It owns the dev-server lifecycle, reuses
+  one already on 1420, and stops only the one it started.
+- **CI cannot compare pixels, and that is not a bug in the gate.** The first run
+  failed with every image differing by 3-37%: CI's Chromium lays text out
+  differently, so a pixel diff there is a fact about fonts. CI runs a history mode
+  instead - the screenshots must be at least as new as the visual surface - which is
+  the failure that actually happened, and is portable.
 
 Everything else read correctly: Audit, Components, Preferences, Database, Logs,
 Quarantine, Statistics, Profiles, and the Overview with and without a result.

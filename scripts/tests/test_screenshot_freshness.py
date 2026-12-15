@@ -10,6 +10,7 @@ import contextlib
 import importlib.util
 import io
 import struct
+import subprocess
 import tempfile
 import unittest
 import zlib
@@ -129,6 +130,67 @@ class ScreenshotFreshnessTests(unittest.TestCase):
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
             code = freshness.main(["--root", str(root), "--fresh", str(root / "absent")])
         self.assertEqual(code, 1, "a missing capture must fail closed")
+
+
+class ProvenanceTests(unittest.TestCase):
+    """History is the portable half: CI's fonts make pixels machine-specific."""
+
+    def repo(self) -> Path:
+        tmp = tempfile.TemporaryDirectory(prefix="ld-provenance-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "desktop/src/pages").mkdir(parents=True)
+        (root / "desktop/src/styles.css").write_text("/* base */\n", encoding="utf-8")
+        (root / "screenshots").mkdir()
+        (root / "scripts").mkdir()
+        self.git(root, "init", "-q")
+        self.git(root, "config", "user.email", "t@example.com")
+        self.git(root, "config", "user.name", "test")
+        return root
+
+    def git(self, root: Path, *args: str) -> None:
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True)
+
+    def commit(self, root: Path, message: str, *paths: str) -> None:
+        self.git(root, "add", "-A")
+        self.git(root, "commit", "-q", "-m", message)
+
+    def run_provenance(self, root: Path) -> tuple[int, str]:
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            code = freshness.main(["--root", str(root), "--provenance"])
+        return code, err.getvalue()
+
+    def test_a_captured_set_after_the_ui_change_passes(self) -> None:
+        root = self.repo()
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui")
+        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
+        (root / "scripts/screenshot-manifest.json").write_text("{}", encoding="utf-8")
+        self.commit(root, "screenshots")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 0, err)
+
+    def test_a_ui_change_without_a_re_capture_fails(self) -> None:
+        """The exact stale state: gates green, screenshots older than the UI."""
+        root = self.repo()
+        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
+        self.commit(root, "screenshots")
+        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        self.commit(root, "ui")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 1)
+        self.assertIn("screenshots were last refreshed", err)
+
+    def test_a_non_visual_change_does_not_demand_a_capture(self) -> None:
+        root = self.repo()
+        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
+        self.commit(root, "screenshots")
+        (root / "crates/linux-defender-core").mkdir(parents=True)
+        (root / "crates/linux-defender-core/scan.rs").write_text("fn main() {}\n", encoding="utf-8")
+        self.commit(root, "core")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 0, err)
 
 
 if __name__ == "__main__":
