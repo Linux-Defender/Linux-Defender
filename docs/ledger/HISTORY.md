@@ -46,7 +46,10 @@ app views and read them.
   new as the visual surface - which is
   the failure that actually happened, and is portable. It tests both ancestry
   and timestamp: the first is the exact question, the second catches a rewritten
-  history that ancestry can no longer describe. Reworking it cost three red runs -
+  history that ancestry can no longer describe. Both read `screenshots/verified.json`
+  instead of the PNG commit, because the Components guide work left every pixel
+  identical and still needed re-verification - a commit-based rule cannot describe
+  that, and the guard said so on the next push. Reworking it cost three red runs -
   hash-order, then fonts in CI - and each is recorded above rather than erased.
 
 Everything else read correctly: Audit, Components, Preferences, Database, Logs,

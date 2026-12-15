@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import json
 import os
 import signal
 import struct
@@ -46,6 +47,7 @@ MAX_DIFF_FRACTION = 0.002
 # Files whose change can move a pixel the screenshots show. Scoped to the visual
 # surface on purpose: a Rust fix or a translation does not need a re-capture.
 VISUAL_SOURCES = ("desktop/src/pages", "desktop/src/components", "desktop/src/styles.css")
+VERIFIED = "screenshots/verified.json"
 
 
 def read_png(data: bytes) -> tuple[int, int, list[bytearray]]:
@@ -229,6 +231,35 @@ def newest_commit_epoch(root: Path, *paths: str) -> int | None:
         return None
 
 
+def record_verification(root: Path, when: float | None = None) -> None:
+    """Write down which UI commit the captures were checked against.
+
+    The screenshots' own commit cannot be the evidence: a change that leaves every
+    pixel identical is still a change, and re-recording identical PNGs produces no
+    commit at all. This records the visual-surface commit that was live when the
+    capture ran, so "verified against the current UI" is a fact rather than an
+    inference from file dates.
+    """
+    ui = newest_commit(root, *VISUAL_SOURCES)
+    line = newest_commit_line(root, *VISUAL_SOURCES)
+    payload = {
+        "ui_commit": ui,
+        "ui_commit_line": line,
+        "verified_epoch": int(when if when is not None else time.time()),
+    }
+    (root / VERIFIED).write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
+def read_verification(root: Path) -> dict | None:
+    path = root / VERIFIED
+    if not path.is_file():
+        return None
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
 def is_ancestor(root: Path, older: str, newer: str) -> bool:
     result = subprocess.run(
         ["git", "-C", str(root), "merge-base", "--is-ancestor", older, newer],
@@ -249,40 +280,50 @@ def provenance(root: Path) -> list[str]:
     nobody re-captured. Stated as "the screenshots must be refreshed at least as
     recently as the visual surface they show".
 
+    The evidence is `screenshots/verified.json`, written by `--capture`: the
+    visual-surface commit that was live when the capture ran, and when it ran. The
+    screenshots' own commit cannot carry this, because a change that leaves every
+    pixel identical produces no commit at all - and that is a real case, not a
+    corner one.
+
     Two signals are checked on purpose, and either one can fail it:
 
-    - **ancestry** - the newest visual-surface commit must be contained in the
-      newest refresh, proven with `merge-base --is-ancestor`. This is the exact
-      question and it cannot be fooled by clock skew.
-    - **timestamps** - the refresh must not be older than the UI change in
-      seconds. It is redundant for the ordinary case and catches the one ancestry
-      cannot describe: a history rewrite, where the refresh is newer but no
-      longer a descendant, or two commits that share a second.
-
-    Neither compares the "abc1234 2026-12-15" strings as the verdict - that
-    orders by the hash prefix first and ties on the same day. The pretty form is
-    for the message only.
+    - **ancestry** - the recorded UI commit must contain the newest visual-surface
+      commit, proven with `merge-base --is-ancestor`. This is the exact question
+      and it cannot be fooled by clock skew.
+    - **timestamps** - the capture must not predate the change in seconds. It is
+      redundant for the ordinary case and catches the one ancestry cannot
+      describe: a history rewrite, where the recorded commit is newer but no
+      longer a descendant.
     """
     ui = newest_commit(root, *VISUAL_SOURCES)
-    shots = newest_commit(root, "screenshots", "scripts/screenshot-manifest.json")
-    if not ui or not shots:
+    if not ui:
         return []
+    record = read_verification(root)
+    if record is None:
+        return [
+            f"there is no {VERIFIED}: nothing records which UI commit the screenshots were "
+            "checked against. Run scripts/check-screenshot-freshness.py --capture --serve"
+        ]
+    recorded = record.get("ui_commit")
+    if not isinstance(recorded, str) or not recorded:
+        return [f"{VERIFIED} does not name a ui_commit"]
 
     stale: list[str] = []
-    if not is_ancestor(root, ui, shots):
+    if recorded != ui and not is_ancestor(root, ui, recorded):
         stale.append("ancestry")
+    verified_epoch = int(record.get("verified_epoch") or 0)
     ui_epoch = newest_commit_epoch(root, *VISUAL_SOURCES)
-    shots_epoch = newest_commit_epoch(root, "screenshots", "scripts/screenshot-manifest.json")
-    if ui_epoch is not None and shots_epoch is not None and ui_epoch > shots_epoch:
+    if ui_epoch is not None and ui_epoch > verified_epoch:
         stale.append("timestamp")
 
     if not stale:
         return []
     ui_line = newest_commit_line(root, *VISUAL_SOURCES) or ui[:8]
-    shots_line = newest_commit_line(root, "screenshots", "scripts/screenshot-manifest.json") or shots[:8]
+    recorded_line = record.get("ui_commit_line") or recorded[:8]
     return [
-        f"the visual UI changed in {ui_line}, but the screenshots were last refreshed in "
-        f"{shots_line} ({' and '.join(stale)} say stale): "
+        f"the visual UI changed in {ui_line}, but the screenshots were last verified in "
+        f"{recorded_line} ({' and '.join(stale)} say stale): "
         "re-capture, review, and refresh the manifest and the AppStream pin"
     ]
 
@@ -318,6 +359,7 @@ def main(argv: list[str] | None = None) -> int:
                 capture(root, fresh_dir)
         else:
             capture(root, fresh_dir)
+        record_verification(root)
 
     shipped = root / "screenshots"
     refreshed = fresh_dir if args.capture or fresh_dir.exists() else None

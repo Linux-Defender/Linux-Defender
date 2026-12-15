@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
+import json
 import os
 import struct
 import subprocess
@@ -134,7 +135,12 @@ class ScreenshotFreshnessTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
-    """History is the portable half: CI's fonts make pixels machine-specific."""
+    """History is the portable half: CI's fonts make pixels machine-specific.
+
+    The evidence is screenshots/verified.json, not the PNG commit: a UI change that
+    leaves every pixel identical produces no PNG commit, and the gate still has to
+    know the set was checked against it.
+    """
 
     def repo(self) -> Path:
         tmp = tempfile.TemporaryDirectory(prefix="ld-provenance-")
@@ -150,12 +156,8 @@ class ProvenanceTests(unittest.TestCase):
         return root
 
     def git(self, root: Path, *args: str) -> None:
-        # A pre-push hook exports GIT_DIR/GIT_WORK_TREE; inheriting them would
-        # point the fixture's commits at the real repository.
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        subprocess.run(
-            ["git", "-C", str(root), *args], check=True, capture_output=True, env=env
-        )
+        subprocess.run(["git", "-C", str(root), *args], check=True, capture_output=True, env=env)
 
     def commit(self, root: Path, message: str, when: str | None = None) -> None:
         self.git(root, "add", "-A")
@@ -170,63 +172,71 @@ class ProvenanceTests(unittest.TestCase):
             env=env,
         )
 
+    def record(self, root: Path, ui_commit: str | None = None, epoch: int = 0) -> None:
+        shas = subprocess.run(
+            ["git", "-C", str(root), "log", "-1", "--format=%h %H %cs", "--", "desktop/src"],
+            capture_output=True,
+            text=True,
+            check=True,
+            env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+        ).stdout.split()
+        short, full = shas[0], shas[1]
+        payload = {
+            "ui_commit": ui_commit if ui_commit is not None else full,
+            "ui_commit_line": f"{short} 2026-12-15",
+            "verified_epoch": epoch,
+        }
+        (root / "screenshots/verified.json").write_text(json.dumps(payload), encoding="utf-8")
+
     def run_provenance(self, root: Path) -> tuple[int, str]:
         err = io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
             code = freshness.main(["--root", str(root), "--provenance"])
         return code, err.getvalue()
 
-    def test_a_captured_set_after_the_ui_change_passes(self) -> None:
+    def test_a_set_verified_against_the_current_ui_passes(self) -> None:
         root = self.repo()
         (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
-        self.commit(root, "ui")
-        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
-        (root / "scripts/screenshot-manifest.json").write_text("{}", encoding="utf-8")
-        self.commit(root, "screenshots")
+        self.commit(root, "ui", when="2026-12-15T11:00:00+00:00")
+        self.record(root, epoch=4102444800)  # far in the future: verified after the change
         code, err = self.run_provenance(root)
         self.assertEqual(code, 0, err)
 
-    def test_a_ui_change_without_a_re_capture_fails(self) -> None:
-        """The exact stale state: gates green, screenshots older than the UI."""
+    def test_a_ui_change_after_the_capture_fails(self) -> None:
         root = self.repo()
-        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
-        self.commit(root, "screenshots")
-        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
         self.commit(root, "ui")
+        self.record(root, epoch=1)  # verified in the past, so both signals object
+        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        self.commit(root, "ui again")
         code, err = self.run_provenance(root)
         self.assertEqual(code, 1)
-        self.assertIn("screenshots were last refreshed", err)
+        self.assertIn("ancestry and timestamp say stale", err)
 
     def test_a_rewritten_history_is_caught_by_the_timestamp(self) -> None:
-        """Ancestry passes, the clock does not: both signals must be live.
-
-        A refresh commit that is a descendant but carries an older committer date
-        is what a rewrite looks like. Ancestry alone would call this current.
-        """
+        """Ancestry passes, the clock does not: both signals must be live."""
         root = self.repo()
         (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
         self.commit(root, "ui", when="2026-12-15T12:00:00+00:00")
-        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
-        self.commit(root, "screenshots", when="2026-12-15T11:00:00+00:00")
+        self.record(root, epoch=1)  # recorded before the commit it names
         code, err = self.run_provenance(root)
         self.assertEqual(code, 1, err)
         self.assertIn("timestamp say stale", err)
+        self.assertNotIn("ancestry and timestamp", err)
 
-    def test_same_second_commits_are_decided_by_ancestry(self) -> None:
-        """The case the old hash-order comparison decided by accident."""
+    def test_a_missing_record_fails_closed(self) -> None:
         root = self.repo()
-        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
-        self.commit(root, "screenshots", when="2026-12-15T12:00:00+00:00")
-        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
-        self.commit(root, "ui", when="2026-12-15T12:00:00+00:00")
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui")
         code, err = self.run_provenance(root)
-        self.assertEqual(code, 1, err)
-        self.assertIn("ancestry", err)
+        self.assertEqual(code, 1)
+        self.assertIn("nothing records which UI commit", err)
 
     def test_a_non_visual_change_does_not_demand_a_capture(self) -> None:
         root = self.repo()
-        (root / "screenshots/scan_view-2026-12e.png").write_bytes(b"shot")
-        self.commit(root, "screenshots")
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui")
+        self.record(root, epoch=4102444800)
         (root / "crates/linux-defender-core").mkdir(parents=True)
         (root / "crates/linux-defender-core/scan.rs").write_text("fn main() {}\n", encoding="utf-8")
         self.commit(root, "core")
