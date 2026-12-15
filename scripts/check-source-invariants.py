@@ -349,7 +349,7 @@ def main() -> int:
     for required in (
         "AI and contributor handoff map",
         "docs/UI-INVENTORY.md",
-        "docs/revival/ledger/REQUESTS.md",
+        "docs/ledger/REQUESTS.md",
         "check-all.sh",
     ):
         if required not in report:

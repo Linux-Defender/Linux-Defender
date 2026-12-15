@@ -4,6 +4,32 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 the ledger leaves the revival folder
+
+- **What was wrong.** `docs/revival/` was meant for the dead lines we came from.
+  It also held `ledger/` - 352K of request proof, dated history, session losses
+  and the source-of-truth record - which is evidence about *how the work went*,
+  not a decision the revival took. One folder owning two kinds of record is why
+  "revival" kept reading as "everything about the work".
+- **Why it happened twice.** Row 290 already cleaned this folder and then left
+  `ledger/` where it was, so the cleanup looked done while the cause remained.
+  That is the failure this round fixes, not just the symptom.
+- **What moved.** `git mv docs/revival/ledger docs/ledger`, so history follows
+  the files. Relative links were rebased by resolving each one against where the
+  file used to live, then expressing it from where it lives now - arithmetic on
+  `../` counts is how a link quietly breaks.
+- **What now stops it.** `scripts/check-revival-scope.py` allows exactly five
+  files and one subfolder, rejects any new record or folder by name, requires the
+  index to keep calling the line abandoned, and requires it to link all three
+  folders that own everything else. Seven negative tests restore the real
+  drifts, and disabling any one guard branch fails exactly one of them.
+- **What was repaired around it.** The ownership contract said `revival/` and
+  `revival/ledger/` owned overlapping records, so `docs/README.md` and the docs
+  skill now give each folder one kind; the `test_doc_ownership.py` fixture still
+  built the old nested layout and was corrected; `AGENTS.md` called
+  `docs/revival/` "the entry point for all related-project work", which is the
+  drift in prose form, and now routes by kind of record.
+
 ## 2026-12-14 what measuring the running app found
 
 - **The rule for this round.** "Looks odd" is not a bug report, so the app and
@@ -285,7 +311,7 @@ Already covered, checked and left alone: `b4738b85` (global options before a sub
 - The previously failing **Build Debian Package** workflow is green on both `build-deb (amd64, ubuntu-22.04)` and `build-deb (arm64, ubuntu-22.04-arm)` for `e91c862`/`42cc70a`, and Test, AppImage, RPM, Lint, Dependency Audit, and Deploy website passed for those commits. Flatpak and CodeQL were still running at this writing.
 - A normal-host (CachyOS, Wayland/KDE, Rust 1.100.0) unfiltered `cargo test --workspace --locked` passes with exit 0: 121 core library tests (1 ignored) plus the desktop, CLI, and integration suites; no CLI subprocess stalls occurred. `cargo fmt --check --all` and `cargo clippy --workspace --all-targets --locked -- -D warnings` are clean, including the manifest warning cleanup.
 - New regression coverage: audit host commands receive closed stdin; a UTF-8 CLI symlink target resolving to a non-UTF-8 path round-trips through the byte-preserving wire form.
-- ClamUI report dispositions rechecked in [`../../clamui-fork/PARITY-MATRIX.md`](../../clamui-fork/PARITY-MATRIX.md). Covered items include #317, #264, #263, #246, #221/#197, #217, #205, #201/#200, #199, #196, #194, #184, #153, #150, #142, and #95; #195 arm64 AppImage, and several environment/desktop items remain open.
+- ClamUI report dispositions rechecked in [`../../clamui-fork/PARITY-MATRIX.md`](../clamui-fork/PARITY-MATRIX.md). Covered items include #317, #264, #263, #246, #221/#197, #217, #205, #201/#200, #199, #196, #194, #184, #153, #150, #142, and #95; #195 arm64 AppImage, and several environment/desktop items remain open.
 - Follow-up commits `077c25e`, `444ce68`, and `1cf71a1` added: audit process-group termination on timeout (so `pkexec`/scanner wrappers cannot keep pipes open), a top-level UI error boundary that replaces a blank window with a visible error and Retry action, and summary-based infection counts when ClamAV output is truncated. The scan UI now reports at least one threat for an infected result and shows the “details unavailable” warning.
 - `5028562` completed every workflow green, including Flatpak and CodeQL. `444ce68` added the corrected translation template; `1cf71a1` is the current code head after rebasing onto the remote `AUTHORS` update.
 - `b76dda7` (code-scanning follow-up) and `39d81ce` (code-scanning fix plus internal naming) complete this pass. `39d81ce` fixed the remaining code-scanning alert by changing vendored `glib 0.18.5` `PtrSlice::truncate` to move each value out, clear the slot, then drop it; it also renamed internal names with no installed contract (`crates/linux-defender-core`, `po/linux-defender.pot`, Flatpak module `linux-defender`, RPM `%{linux_defender_version}`, skill `linux-defender-gettext`), corrected the release asset globs to the real package names, and added `bun test` to the Lint workflow. Full workspace tests (280 passed), fmt, clippy, desktop check/build, `bun test` (19 passed), and all three gettext checks passed locally before the push.
@@ -325,7 +351,7 @@ This pass does not complete ClamTk feature/data parity, create a Linux Defender 
 | Keep ClamAV and automatic definition updates manageable | Host ClamAV/FreshClam own engine and shared definitions. Signature updates use the distro service/timer. Native software updates require a configured package repository; Flatpak requires a remote; AppImage provides a signed image plus zsync metadata for an external updater. | No package repository, Flathub, Snap Store, or AUR release channel is published, and no universal in-app self-updater exists. CachyOS package support and service interaction need validation. |
 | Merge other scanner engines, feeds, and safety tools | Local YARA rules are ported for standalone `clamscan`; arbitrary feeds are not auto-downloaded. `clamd` remains an optional host backend. Audit/firewall tools are separate from malware verdicts. | No multi-engine merger. No claim of complete protection. |
 | Preserve VirusTotal and add URL scanning | Scan now has Files & Folders and Website URL modes. Website URL supports VirusTotal API v3 URL submission/analysis and urlscan.io. Both require review/confirmation; urlscan defaults to Private and offers visibility levels, while VirusTotal warns that submitted/queried URLs enter its dataset. API keys stay keyring-backed. | Both clients use fake-transport tests; no live external submissions were made. UI behavior and keyring integration need CachyOS validation. |
-| Add Lenspect file, folder, and URL behavior | VirusTotal file flow emits hashing, checking, upload-byte, and analysis-link events. A new distinct remote folder action previews file list/sizes, requires a separate confirmation, skips symlinks, rechecks identity, caps entries/files/bytes, and supports cancellation and per-file results. Website URL mode has VirusTotal/urlscan; local ClamAV folders remain distinct. | Implemented locally with mocked tests; real Tauri/Reqwest behavior and CachyOS UI still need testing. Lenspect issue/PR states are recorded in [LENSPECT.md](../../upstream/LENSPECT.md). |
+| Add Lenspect file, folder, and URL behavior | VirusTotal file flow emits hashing, checking, upload-byte, and analysis-link events. A new distinct remote folder action previews file list/sizes, requires a separate confirmation, skips symlinks, rechecks identity, caps entries/files/bytes, and supports cancellation and per-file results. Website URL mode has VirusTotal/urlscan; local ClamAV folders remain distinct. | Implemented locally with mocked tests; real Tauri/Reqwest behavior and CachyOS UI still need testing. Lenspect issue/PR states are recorded in [LENSPECT.md](../upstream/LENSPECT.md). |
 | Apply ClamTk scan options to profiles | Profile JSON options now validate and apply supported ClamAV limits, PUA/broken/macro/heuristic flags, hidden-file and recursion choices, and symlink behavior. Options that ClamAV daemon mode cannot honor trigger standalone mode when automatic is selected, or an explicit error in daemon-only mode. | Fixed this audit-discovered gap; parser, argument generation, and stored-profile tests pass. The full ClamTk preference/data migration is still open. |
 | Keep local YARA additive with system signatures | Local YARA rules require standalone `clamscan`. The scanner now passes the discovered ClamAV database directory as well as each selected YARA file. | A local harmless EICAR check showed that a YARA-only `--database` invocation did not detect EICAR, while `--database=/var/lib/clamav` plus the YARA file did. The app code now supplies both; a test asserts those arguments. |
 | Confirm signature/database coverage | The app points at the host ClamAV database managed by FreshClam; it does not bundle a separate ClamTk signature set. It loads the system database and supports user-managed YARA rules in standalone `clamscan`. | Official `main`, `daily`, and `bytecode` files are the system's normal set. The Database page lists recognized files under the configured directory, but cannot claim that a running daemon loaded each one. Compatible third-party ClamAV formats can be loaded by ClamAV, but Linux Defender adds only the reviewed product-default URLhaus feed and does not auto-update arbitrary third-party feeds. Do not describe this as every available signature. |
@@ -353,9 +379,9 @@ This pass does not complete ClamTk feature/data parity, create a Linux Defender 
 4. Validate both URL provider flows, key storage, and confirmation on CachyOS without submitting sensitive URLs; translate the new/renamed UI strings fully and review the remaining ClamTk Analysis features for parity.
 5. Finish package/app/CLI identity migration, complete license and secret-history review, build the CachyOS/Arch package, then add distro CI before any public release.
 
-Supporting evidence: [issue/PR tracker](../clamtk/ISSUES.md), [related project review](../../clamui-fork/PARITY-MATRIX.md), [Lenspect review](../../upstream/LENSPECT.md), [source consolidation](SOURCE-CONSOLIDATION.md), and [CachyOS setup](../../documentation/CACHYOS-TEST-SETUP.md).
+Supporting evidence: [issue/PR tracker](../revival/clamtk/ISSUES.md), [related project review](../clamui-fork/PARITY-MATRIX.md), [Lenspect review](../upstream/LENSPECT.md), [source consolidation](SOURCE-CONSOLIDATION.md), and [CachyOS setup](../documentation/CACHYOS-TEST-SETUP.md).
 
-ClamTk's concrete page-by-page migration status is in the “ClamTk screen-by-screen parity check” section of [`../../clamui-fork/PARITY-MATRIX.md`](../../clamui-fork/PARITY-MATRIX.md). Treat any row marked partial/open as unfinished parity, even when Linux Defender has a similarly named page.
+ClamTk's concrete page-by-page migration status is in the “ClamTk screen-by-screen parity check” section of [`../../clamui-fork/PARITY-MATRIX.md`](../clamui-fork/PARITY-MATRIX.md). Treat any row marked partial/open as unfinished parity, even when Linux Defender has a similarly named page.
 
 ## Consolidated revival-chat requirement ledger
 

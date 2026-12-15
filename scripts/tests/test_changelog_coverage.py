@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 GATE = ROOT / "scripts/check-changelog-coverage.py"
-HISTORY = ROOT / "docs/revival/ledger/HISTORY.md"
+HISTORY = ROOT / "docs/ledger/HISTORY.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 
@@ -40,8 +40,8 @@ class ChangelogCoverage(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_gate(self, history: str, changelog: str) -> subprocess.CompletedProcess:
-        (self.dir / "docs/revival/ledger").mkdir(parents=True, exist_ok=True)
-        (self.dir / "docs/revival/ledger/HISTORY.md").write_text(history, encoding="utf-8")
+        (self.dir / "docs/ledger").mkdir(parents=True, exist_ok=True)
+        (self.dir / "docs/ledger/HISTORY.md").write_text(history, encoding="utf-8")
         (self.dir / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
         source = GATE.read_text(encoding="utf-8").replace(
             'ROOT = Path(__file__).resolve().parent.parent',

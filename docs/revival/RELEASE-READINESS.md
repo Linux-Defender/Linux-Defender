@@ -6,7 +6,7 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-06, for the next model)
 
-Also a **dated snapshot**. `docs/revival/ledger/REQUESTS.md` is the per-request
+Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.
 
 - **Release:** **v0.7.6** is published at `ae87804a` (`isDraft=false`,
@@ -101,7 +101,7 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 | Question | Canonical source |
 | --- | --- |
 | What features exist and how do they behave? | `docs/UI-INVENTORY.md`, `docs/DESIGN.md`, `website/src/content/docs/docs/` |
-| What was requested, where is it satisfied, which check re-verifies it? | `docs/revival/ledger/REQUESTS.md` (one row per ask, carrier + proof, Open table); the dated narrative is `docs/revival/ledger/HISTORY.md` |
+| What was requested, where is it satisfied, which check re-verifies it? | `docs/ledger/REQUESTS.md` (one row per ask, carrier + proof, Open table); the dated narrative is `docs/ledger/HISTORY.md` |
 | What was ported, deferred, superseded, and from which upstream commit? | `docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/STATUS.md`, `parity-lock.json` |
 | Which checkers/gates/scripts exist and where are they wired? | `docs/documentation/SCRIPTS.md`, `scripts/check-all.sh`, `scripts/cross-layer-contracts.json` |
 | How do I run, test, audit and back up the tree? | `README.md`, `website/src/content/docs/docs/contributing/development.md`, this report |

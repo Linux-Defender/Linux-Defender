@@ -30,7 +30,7 @@ Signature updates belong to the distribution's `clamav-freshclam` service. This 
 _Avoid_: bundled ClamAV, auto-update
 
 **Evidence level**:
-How strongly a scan result or a claim was established - runtime evidence, static review, or reading code only. It travels with the claim in `docs/revival/ledger/` so a reader can tell a measured fact from a plausible one.
+How strongly a scan result or a claim was established - runtime evidence, static review, or reading code only. It travels with the claim in `docs/ledger/` so a reader can tell a measured fact from a plausible one.
 _Avoid_: verified (say which level), assumed
 
 **Scan result**:
@@ -45,7 +45,7 @@ The reviewed upstream commit recorded in `parity-lock.json`. A review moves it f
 _Avoid_: latest, upstream (say which commit)
 
 **Parity**:
-A ClamUI/ClamTk/Lenspect behavior is *ported* (implemented and tested in this Rust/Tauri/React runtime), *intentionally deferred* (recorded with reasons in `docs/clamui-fork/STATUS.md`, `docs/clamui-fork/PARITY-MATRIX.md`, and `docs/revival/ledger/HISTORY.md`), or *open*. A merged upstream PR is not proof a behavior exists here; verify code and tests.
+A ClamUI/ClamTk/Lenspect behavior is *ported* (implemented and tested in this Rust/Tauri/React runtime), *intentionally deferred* (recorded with reasons in `docs/clamui-fork/STATUS.md`, `docs/clamui-fork/PARITY-MATRIX.md`, and `docs/ledger/HISTORY.md`), or *open*. A merged upstream PR is not proof a behavior exists here; verify code and tests.
 
 **Integration**:
 A narrow, tested seam between Linux Defender and the host desktop or ClamAV — file-manager actions, tray/D-Bus, host `clamscan`/`clamdscan`/`freshclam`, the privileged helper, safe open/export/clipboard, VirusTotal/urlscan, or scheduled scans. Integrations never bundle an engine or add a second app runtime.

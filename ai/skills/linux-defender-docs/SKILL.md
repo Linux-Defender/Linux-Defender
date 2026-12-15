@@ -11,12 +11,12 @@ one home. Read this before adding, moving, or deleting any document.
 | Folder | Owns | Never holds |
 | --- | --- | --- |
 | `docs/upstream/` | External research on live projects: ClamUI's upstream changelog snapshot, Lenspect, the plugin repos, and the link-checked repository inventory. Research about someone else's code. | ClamTk (dead ancestry), our decisions, our porting status |
-| `docs/revival/` | Revival *decisions and release evidence*, plus the dead line it came from: the release-readiness report, `clamtk/` (abandoned ClamTk research and dispositions), and `ledger/` — the per-request answer sheet and its Open table, the dated history, the session-loss log, and the single-source-of-truth record. | Live upstream research, fork parity status, rebrand audits, host setup, published user docs |
+| `docs/revival/` | The dead line the revival came from and the *decision it produced*: `clamtk/` (abandoned ClamTk research and dispositions) and the release-readiness report. Nothing here is a live project. | Live upstream research, fork parity status, per-request proof, host setup, published user docs |
+| `docs/ledger/` | *Evidence of the work, not decisions about it*: one row per request with its carrier and check (`REQUESTS.md`) plus its Open table, the dated history, the session-loss log, the OpenSSF answers, and the single-source-of-truth record. | Decisions without evidence, research about other projects |
 | `docs/clamui-fork/` | The *fork relationship*: why the fork exists, the ported/superseded status per ClamUI feature (`STATUS.md`), the parity matrix against every related project (`PARITY-MATRIX.md`), and the rebrand audit (`REBRAND.md`). Research it cites stays in `docs/upstream/`. | Revival request proof, host setup, upstream research |
 | `docs/documentation/` | Contributor-facing operational reference: the script index, the watchers/automation index, DeepWiki notes, Arch/CachyOS host setup and smoke test, and the folder index. | Product or user docs |
 | `docs/translations/` | Gettext catalog status and the human-review workflow. | Translation source strings (those live in `po/`) |
 | `docs/ai-tooling/` | The assistant hub index: adapters, skills, plugins, MCP tooling, shared vocabulary. | Assistant rules (those live in `ai/AI-ENFORCEMENT.md`) |
-| `docs/revival/ledger/` | Proof, not policy: one row per request with its carrier and check, the dated history, the loss log, and the source of truth. | Decisions without evidence, research about other projects |
 | `website/src/content/docs/` | *Published* user and contributor documentation (the Starlight site). | Internal research, decisions, ledgers |
 | `ai/` | Machine-consumed assistant content: canonical rules, adapters, skills, commands, the plugin, the MCP server. | Human product docs |
 
@@ -48,8 +48,8 @@ one home. Read this before adding, moving, or deleting any document.
 - *Where do we stand against ClamUI, or how far did the rebrand go?* -> `docs/clamui-fork/`
 - *What did the abandoned ClamTk line do?* -> `docs/revival/clamtk/` (dead ancestry, not upstream)
 - *What did the revival decide, and is it ready to ship?* -> `docs/revival/`
-- *What is still missing?* -> the Open table in `docs/revival/ledger/REQUESTS.md`
-- *Did an earlier turn already do this?* -> `docs/revival/ledger/HISTORY.md`
+- *What is still missing?* -> the Open table in `docs/ledger/REQUESTS.md`
+- *Did an earlier turn already do this?* -> `docs/ledger/HISTORY.md`
 - *How do I build and smoke-test on this host?* -> `docs/documentation/CACHYOS-TEST-SETUP.md`
 - *How do I use this?* -> the published guide under `website/src/content/docs/docs/`
 - *How does an assistant/first-time contributor work here?* -> `AGENTS.md`,

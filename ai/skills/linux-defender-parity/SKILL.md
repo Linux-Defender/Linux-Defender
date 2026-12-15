@@ -13,8 +13,8 @@ ClamUI/ClamTk/Lenspect behavior, or before saying a task is done.
 
 - `docs/README.md` — the ownership table: which folder owns which record.
 - `docs/upstream/` — external research, including the canonical link-checked `REPOSITORIES.md` inventory.
-- `docs/revival/ledger/REQUESTS.md` — the per-request answer sheet: every ask, its carrier, its proof, and the Open table.
-- `docs/revival/ledger/HISTORY.md` — the dated history of revival passes behind those rows.
+- `docs/ledger/REQUESTS.md` — the per-request answer sheet: every ask, its carrier, its proof, and the Open table.
+- `docs/ledger/HISTORY.md` — the dated history of revival passes behind those rows.
 - `docs/clamui-fork/PARITY-MATRIX.md` — the live upstream parity matrix
   (repository, reviewed commit/date, issue/PR ids, implemented/deferred/open).
 - `docs/clamui-fork/STATUS.md` — what was ported from ClamUI, what is
@@ -130,7 +130,7 @@ instead. To add one:
 5. If it protects a stale *claim*, add the old wording to
    `scripts/check-stale-phrases.py`.
 6. Record the finding and the guard as a row in
-   `docs/revival/ledger/REQUESTS.md` (the dated narrative, if any, goes in
+   `docs/ledger/REQUESTS.md` (the dated narrative, if any, goes in
    `HISTORY.md`).
 
 | Guard | Drift it blocks |

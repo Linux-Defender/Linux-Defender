@@ -25,7 +25,9 @@ SKIP_PARTS = (
     "/dist/",
     "/.lighthouseci/",
     "/.astro/",
-    # The revival ledger must be free to quote a sentence it recorded as wrong.
+    # The ledger must be free to quote a sentence it recorded as wrong; the
+    # revival records likewise quote the old claims they superseded.
+    "/docs/ledger/",
     "/docs/revival/",
 )
 

@@ -14,7 +14,7 @@ the ones that live in the tree and can be read without the network:
 
 The network side of the badge (that bestpractices.dev still answers Met) cannot
 be asserted from a git checkout and is verified by hand in
-docs/revival/ledger/CII-BEST-PRACTICES.md. What this guards is the alias: we
+docs/ledger/CII-BEST-PRACTICES.md. What this guards is the alias: we
 promise the criteria and then quietly drop a file or a tag.
 
 Every rule here is proven to fail: scripts/tests/test_cii_criteria.py mutates a
@@ -122,7 +122,7 @@ def main() -> int:
     # scripts/check-credential-sealing.py is what keeps that answer true.
     print(
         "CII note: crypto_password_storage=Met is backed by the credential sealing gate "
-        "and documented in docs/revival/ledger/CII-BEST-PRACTICES.md."
+        "and documented in docs/ledger/CII-BEST-PRACTICES.md."
     )
     return 0
 

@@ -1,6 +1,11 @@
 # Ledger: request proof, losses, and source of truth
 
-**Where this sits:** [docs](../../README.md) › [revival](../README.md) › ledger · [project README](../../../README.md)
+**Where this sits:** [docs](../README.md) › ledger · [project README](../../README.md)
+
+This folder owns **evidence, not decisions**: what was asked and whether it was
+done, what an interruption cost, and which checkout is canonical. It used to
+sit inside [`../revival/`](../revival/README.md), which made revival look like
+it owned the process record; a record here is about the work, not about ClamTk.
 
 The revival chat lost asks repeatedly across provider and thread failures, so
 the proof of every ask lives here rather than in a conversation. A row is

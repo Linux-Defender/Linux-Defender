@@ -23,7 +23,7 @@ features we ported or deliberately superseded, and how far the rebrand goes.
 | How do we compare on *every* related project? | [PARITY-MATRIX.md](PARITY-MATRIX.md) — the parity matrix |
 | Is any upstream branding left in the product? | [REBRAND.md](REBRAND.md) |
 | What did the revival decide, and is it ready to ship? | [../revival/](../revival/README.md) |
-| Did you actually do it? | [../revival/ledger/REQUESTS.md](../revival/ledger/REQUESTS.md) |
+| Did you actually do it? | [../ledger/REQUESTS.md](../ledger/REQUESTS.md) |
 | How do I install or use Linux Defender? | [published docs](../../website/src/content/docs/) |
 
 Nothing in this folder is research about someone else's code: it is the fork's

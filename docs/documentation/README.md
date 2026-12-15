@@ -15,7 +15,8 @@ reviewing, or migrating around the project.
 | [DEEPWIKI.md](./DEEPWIKI.md) | How the project uses the third-party DeepWiki index: advisory only, never canonical, with the verification steps to run before repeating an answer |
 | [CACHYOS-TEST-SETUP.md](./CACHYOS-TEST-SETUP.md) | Arch-based host setup: distro packages, build, and the smoke test that proves a source build runs before you touch the UI |
 | [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the [rebrand audit](../clamui-fork/REBRAND.md), and the [parity matrix](../clamui-fork/PARITY-MATRIX.md) |
-| [`../revival/`](../revival/README.md) | Revival decisions and release evidence: [release readiness](../revival/RELEASE-READINESS.md) and the [ledger](../revival/ledger/REQUESTS.md) of request proof and losses |
+| [`../revival/`](../revival/README.md) | The dead line we came from and the decision it produced: [release readiness](../revival/RELEASE-READINESS.md) and [ClamTk](../revival/clamtk/README.md) |
+| [`../ledger/`](../ledger/README.md) | Proof the work happened: [one row per request](../ledger/REQUESTS.md) and its Open table, plus losses and the source of truth |
 
 See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — every tracked script in `scripts/`, grouped by purpose.
 
@@ -35,6 +36,6 @@ Blog comments are documented separately: [blog comments](BLOG-COMMENTS.md) recor
   `website/src/content/docs/docs/`. Use repository-page `/Linux-Defender/docs/.../` links.
 - **Internal docs**: fork, parity, and rebrand records go in `docs/clamui-fork/`;
   decisions and release evidence in `docs/revival/` (request proof in
-  `docs/revival/ledger/`); host setup, script and automation guides here. The
+  `docs/ledger/`); host setup, script and automation guides here. The
   full ownership table is [`../README.md`](../README.md).
 - **Translator notes, po/PO extraction details:** [`website/src/content/docs/docs/contributing/translating.md`](../../website/src/content/docs/docs/contributing/translating.md).

@@ -225,6 +225,15 @@ forgotten or orphaned.
 - [docs/documentation/SCRIPTS](documentation/SCRIPTS.md)
 - [docs/documentation/WATCHERS](documentation/WATCHERS.md)
 
+## Not-yet-classified docs
+
+- [docs/ledger/CII-BEST-PRACTICES](ledger/CII-BEST-PRACTICES.md)
+- [docs/ledger/HISTORY](ledger/HISTORY.md)
+- [docs/ledger/README](ledger/README.md)
+- [docs/ledger/REQUESTS](ledger/REQUESTS.md)
+- [docs/ledger/SESSION-LOSS-LOG](ledger/SESSION-LOSS-LOG.md)
+- [docs/ledger/SOURCE-CONSOLIDATION](ledger/SOURCE-CONSOLIDATION.md)
+
 ## Our decisions and evidence: revival records
 
 - [docs/revival/README](revival/README.md)
@@ -232,12 +241,6 @@ forgotten or orphaned.
 - [docs/revival/clamtk/ISSUES](revival/clamtk/ISSUES.md)
 - [docs/revival/clamtk/README](revival/clamtk/README.md)
 - [docs/revival/clamtk/RESEARCH](revival/clamtk/RESEARCH.md)
-- [docs/revival/ledger/CII-BEST-PRACTICES](revival/ledger/CII-BEST-PRACTICES.md)
-- [docs/revival/ledger/HISTORY](revival/ledger/HISTORY.md)
-- [docs/revival/ledger/README](revival/ledger/README.md)
-- [docs/revival/ledger/REQUESTS](revival/ledger/REQUESTS.md)
-- [docs/revival/ledger/SESSION-LOSS-LOG](revival/ledger/SESSION-LOSS-LOG.md)
-- [docs/revival/ledger/SOURCE-CONSOLIDATION](revival/ledger/SOURCE-CONSOLIDATION.md)
 
 ## Translation review workflow
 

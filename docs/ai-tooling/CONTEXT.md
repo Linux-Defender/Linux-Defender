@@ -29,16 +29,16 @@ Use these terms exactly so every assistant and human means the same thing.
 | --- | --- | --- |
 | **Skill** | `ai/skills/<name>/SKILL.md` | Loaded on demand by an assistant; named in `AGENTS.md` so it is never forgotten. |
 | **MCP tool** | `ai/mcp/linux-defender-assist/` | Read-only/proposal tool an AI client can call; `scripts/check-mcp-tool-parity.py` keeps the documented list exact. |
-| **MCP use ledger** | `docs/revival/ledger/REQUESTS.md` | Records which MCP tool was consulted for a claim, so "I used the tooling" is checkable, not asserted. |
+| **MCP use ledger** | `docs/ledger/REQUESTS.md` | Records which MCP tool was consulted for a claim, so "I used the tooling" is checkable, not asserted. |
 
 ## Activation phrase
 
 **"yk the drill"** — run the deep audit (default full mode), read its report, fix
 every failure with a fail-closed guard in `check-all.sh`, add its proof row to
-`docs/revival/ledger/REQUESTS.md`, then re-run until zero failures and
+`docs/ledger/REQUESTS.md`, then re-run until zero failures and
 report the final state. The same phrase also activates the post-interruption
-protocol in `docs/revival/ledger/SESSION-LOSS-LOG.md` (git state, `scripts/check-all.sh`,
-`scripts/check-cloud-actions.py`, then the Open table in `../revival/ledger/REQUESTS.md`).
+protocol in `docs/ledger/SESSION-LOSS-LOG.md` (git state, `scripts/check-all.sh`,
+`scripts/check-cloud-actions.py`, then the Open table in `../ledger/REQUESTS.md`).
 
 The same phrase activates the workflow in Claude Code (`/deep-audit`), DeepAI Code (through `.deepseek/AGENTS.md` and `ai/AI-ENFORCEMENT.md`), and the read-only MCP tool `ld_deep_audit`; any other AGENTS.md reader is covered by the universal baseline. It never creates a tag, dispatches Release, invokes `pkexec`, or submits data externally.
 

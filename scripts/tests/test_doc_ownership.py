@@ -54,11 +54,12 @@ class DocOwnershipGuardTest(unittest.TestCase):
 
     def healthy_layout(self) -> dict[str, str]:
         return {
-            "docs/README.md": "# docs\n\n[upstream](upstream/) [revival](revival/) [clamui-fork](clamui-fork/) [documentation](documentation/) [translations](translations/) [ai-tooling](ai-tooling/)\n",
+            "docs/README.md": "# docs\n\n[upstream](upstream/) [revival](revival/) [ledger](ledger/) [clamui-fork](clamui-fork/) [documentation](documentation/) [translations](translations/) [ai-tooling](ai-tooling/)\n",
             "docs/upstream/README.md": "# Upstream\n\nExternal research only.\n\n- [REPOSITORIES.md](REPOSITORIES.md)\n",
             "docs/upstream/REPOSITORIES.md": "# Repositories\n",
-            "docs/revival/README.md": "# Revival\n\nRevival decisions and release evidence.\n\n- [ledger/README.md](ledger/README.md)\n",
-            "docs/revival/ledger/README.md": "# Ledger\n\nRequest proof.\n",
+            "docs/revival/README.md": "# Revival\n\nRevival decisions and release evidence.\n\n- [RELEASE-READINESS.md](RELEASE-READINESS.md)\n",
+            "docs/revival/RELEASE-READINESS.md": "# Release readiness\n",
+            "docs/ledger/README.md": "# Ledger\n\nRequest proof, the dated history and the source of truth.\n",
             "docs/clamui-fork/README.md": "# Fork\n\nThe fork relationship and porting status.\n\n- [STATUS.md](STATUS.md)\n",
             "docs/clamui-fork/STATUS.md": "# Status\n",
             "docs/documentation/README.md": "# Documentation\n\nContributor operations.\n\n- [SCRIPTS.md](SCRIPTS.md)\n",

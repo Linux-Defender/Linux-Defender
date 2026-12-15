@@ -46,10 +46,12 @@ STALE = {
     "docs/revival/RELATED-PROJECT-REVIEW.md": "the parity matrix is docs/clamui-fork/PARITY-MATRIX.md",
     "docs/revival/REBRAND-AUDIT.md": "the rebrand audit is docs/clamui-fork/REBRAND.md",
     "docs/revival/FINAL-REPORT.md": "the release-readiness report is docs/revival/RELEASE-READINESS.md",
-    "docs/revival/CHAT-AND-PROJECT-AUDIT.md": "the dated history is docs/revival/ledger/HISTORY.md",
-    "docs/revival/REQUEST-LEDGER.md": "the request answer sheet is docs/revival/ledger/REQUESTS.md",
-    "docs/revival/SESSION-LOSS-LOG.md": "the loss log is docs/revival/ledger/SESSION-LOSS-LOG.md",
-    "docs/revival/SOURCE-CONSOLIDATION.md": "the source record is docs/revival/ledger/SOURCE-CONSOLIDATION.md",
+    "docs/revival/CHAT-AND-PROJECT-AUDIT.md": "the dated history is docs/ledger/HISTORY.md",
+    "docs/revival/REQUEST-LEDGER.md": "the request answer sheet is docs/ledger/REQUESTS.md",
+    "docs/revival/ledger/": "evidence of the work lives in docs/ledger/, never inside docs/revival/",
+    "revival/ledger": "the ledger is a top-level folder: docs/ledger/",
+    "docs/revival/SESSION-LOSS-LOG.md": "the loss log is docs/ledger/SESSION-LOSS-LOG.md",
+    "docs/revival/SOURCE-CONSOLIDATION.md": "the source record is docs/ledger/SOURCE-CONSOLIDATION.md",
     "docs/revival/CACHYOS-TEST-SETUP.md": "host setup is docs/documentation/CACHYOS-TEST-SETUP.md",
     "Six formats share this codebase": "five app packages plus one helper; never count them as six equal formats",
     "privileged-helper test failures": "the full Rust workspace suite now passes",
@@ -145,7 +147,10 @@ def main() -> int:
                 hits.append(f"{path.relative_to(ROOT)}: {phrase!r} ({reason})")
     # The ledger records the history of these fixes, not the stale wording
     # itself; it is excluded explicitly so the record can describe the change.
-    hits = [h for h in hits if not h.startswith("docs/revival/ledger/HISTORY.md")]
+    # REQUESTS.md is the same kind of record: a row names the path it replaced
+    # ("this used to live in docs/revival/ledger/"), which is proof, not drift.
+    RECORDS = ("docs/ledger/HISTORY.md", "docs/ledger/REQUESTS.md")
+    hits = [h for h in hits if not h.startswith(RECORDS)]
     if hits:
         print("Stale documentation phrases:", file=sys.stderr)
         for hit in hits:

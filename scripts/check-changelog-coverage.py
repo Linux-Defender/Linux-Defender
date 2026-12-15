@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HISTORY = ROOT / "docs/revival/ledger/HISTORY.md"
+HISTORY = ROOT / "docs/ledger/HISTORY.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
 
 # A round heading that says it changed nothing a user can see, or names a

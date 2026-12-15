@@ -133,7 +133,7 @@ Earned 2026-12-13. Every passing-tier criterion is Met or a justified N/A, and `
 | `delivery` | Delivery process | **Met.** CI builds, signs DEB/RPM/AppImage, publishes checksums, verifies signatures | `.github/workflows/release.yml`, `sign-release-tag.yml` |
 | `delivery_mitm` | Delivery resists MITM | **Met.** HTTPS plus detached signatures and `SHA256SUMS` | `website/src/content/docs/docs/contributing/signing.md` |
 | `vulnerabilities_critical_fixed` / `_fixed` | Critical vulnerabilities fixed | **Met.** No known unfixed exploitable vulnerability; the open advisories are *unmaintained* crate notices | `osv-scanner.toml`, `SECURITY.md` |
-| `security_review` | Security review of the design | **Partial.** Adversarial review is ongoing and recorded per change, but there has been no external third-party audit; answer honestly | `docs/revival/ledger/` |
+| `security_review` | Security review of the design | **Partial.** Adversarial review is ongoing and recorded per change, but there has been no external third-party audit; answer honestly | `docs/ledger/` |
 
 ## Silver and gold: what is genuinely missing
 

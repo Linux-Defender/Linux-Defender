@@ -3,7 +3,7 @@
 
 `docs/` is split by ownership: external research in `docs/upstream/`, revival
 decisions and release evidence in `docs/revival/` (request proof in
-`docs/revival/ledger/`), the fork relationship in `docs/clamui-fork/`,
+`docs/ledger/`), the fork relationship in `docs/clamui-fork/`,
 contributor operations in `docs/documentation/`, the translation workflow in
 `docs/translations/`, and assistant tooling in `docs/ai-tooling/`. This guard
 makes that contract executable:
@@ -30,6 +30,7 @@ SKILL = ROOT / "ai/skills/linux-defender-docs/SKILL.md"
 OWNERS = {
     "upstream": "external research",
     "revival": "revival decisions and release",
+    "ledger": "request proof",
     "clamui-fork": "fork relationship",
     "documentation": "contributor",
     "translations": "translation",

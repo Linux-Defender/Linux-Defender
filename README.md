@@ -182,7 +182,7 @@ Dependabot only opens pull requests. Its updates are grouped per ecosystem, capp
 - [Documentation index](docs/README.md) — which folder owns which record — and the [generated documentation map](docs/DOC-MAP.md) — every tracked project document.
 - [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.
 - [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
-- [Revival decisions](docs/revival/README.md) and the [request ledger](docs/revival/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
+- [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
 - [Final revival and release-readiness report](docs/revival/RELEASE-READINESS.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 
