@@ -65,8 +65,8 @@ class LayoutFit(unittest.TestCase):
 
     def test_a_flowing_action_row_is_rejected(self) -> None:
         self.rewrite(
-            "  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));",
-            "  display: flex;\n  flex-wrap: wrap;",
+            ".scan-actions {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr);",
+            ".scan-actions {\n  display: flex;\n  flex-wrap: wrap;",
         )
         self.assert_rejected("distributing grid")
 
@@ -76,6 +76,11 @@ class LayoutFit(unittest.TestCase):
             "  .scan-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }\n",
         )
         self.assert_rejected("four equal columns")
+
+    def test_a_four_column_step_too_early_is_rejected(self) -> None:
+        """Four columns at 900px clip the labels: the sidebar leaves ~640px."""
+        self.rewrite("@media (min-width: 1280px) {", "@media (min-width: 900px) {")
+        self.assert_rejected("clip")
 
     def test_cards_that_stop_matching_are_rejected(self) -> None:
         self.rewrite(

@@ -1,0 +1,239 @@
+#!/usr/bin/env python3
+"""Prove the shipped screenshots still show the current UI.
+
+`check-screenshot-branding.py` can only prove that a *reviewed* pixel has not
+changed since it was hashed. It cannot notice that the UI moved and nobody
+re-captured, which is how eight AppStream screenshots went stale while every
+gate stayed green.
+
+This re-captures the set from the visual harness and compares it to what is
+committed. It needs the harness to be up (see the consistency workflow, which
+starts `bunx vite` on 1420 first), so it is a CI/deep-audit check rather than
+part of `check-all.sh`.
+
+Comparison is by pixel, not by byte, because two captures of the same UI can
+differ by a few dozen antialiased pixels when a glyph lands on a different
+subpixel boundary. A changed label, button row, or card moves thousands. The
+tolerance below is well under the smallest real change and well over the noise.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import os
+import signal
+import struct
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SHIPPED = ROOT / "screenshots"
+CAPTURE = ROOT / "scripts" / "capture-screenshots.mjs"
+FRESH = Path("/tmp/screenshot-check")
+HARNESS_URL = os.environ.get("HARNESS_URL", "http://127.0.0.1:1420/visual-harness.html")
+SERVER_LOG = Path("/tmp/vite-screens.log")
+
+# 0.2% of a 900x700 image is 1260 pixels. Measured noise between two captures of
+# an unchanged UI was <= 84 pixels; the stale scan page differed by far more.
+MAX_DIFF_FRACTION = 0.002
+
+
+def read_png(data: bytes) -> tuple[int, int, list[bytearray]]:
+    """Decode an 8-bit RGB/RGBA PNG into rows. Stdlib only, so the gate runs anywhere."""
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a PNG")
+    pos = 8
+    width = height = depth = color = None
+    idat = b""
+    while pos < len(data):
+        (length,) = struct.unpack(">I", data[pos : pos + 4])
+        kind = data[pos + 4 : pos + 8]
+        chunk = data[pos + 8 : pos + 8 + length]
+        if kind == b"IHDR":
+            width, height, depth, color = struct.unpack(">IIBB", chunk[:10])
+        elif kind == b"IDAT":
+            idat += chunk
+        pos += 12 + length
+    if depth != 8 or color not in (2, 6):
+        raise ValueError(f"unsupported PNG (depth {depth}, color type {color})")
+    channels = 3 if color == 2 else 4
+    raw = zlib.decompress(idat)
+    stride = width * channels + 1
+    rows: list[bytearray] = []
+    prior = bytearray(width * channels)
+    for y in range(height):
+        offset = y * stride
+        filter_type = raw[offset]
+        line = bytearray(raw[offset + 1 : offset + stride])
+        if filter_type == 1:
+            for x in range(channels, len(line)):
+                line[x] = (line[x] + line[x - channels]) & 0xFF
+        elif filter_type == 2:
+            for x in range(len(line)):
+                line[x] = (line[x] + prior[x]) & 0xFF
+        elif filter_type == 3:
+            for x in range(len(line)):
+                left = line[x - channels] if x >= channels else 0
+                line[x] = (line[x] + ((left + prior[x]) >> 1)) & 0xFF
+        elif filter_type == 4:
+            for x in range(len(line)):
+                left = line[x - channels] if x >= channels else 0
+                up = prior[x]
+                up_left = prior[x - channels] if x >= channels else 0
+                pa, pb, pc = abs(up - up_left), abs(left - up_left), abs(left + up - 2 * up_left)
+                predictor = left if (pa <= pb and pa <= pc) else (up if pb <= pc else up_left)
+                line[x] = (line[x] + predictor) & 0xFF
+        rows.append(line)
+        prior = line
+    return width, height, rows
+
+
+def diff_fraction(old: bytes, new: bytes) -> tuple[float, str]:
+    old_w, old_h, old_rows = read_png(old)
+    new_w, new_h, new_rows = read_png(new)
+    if (old_w, old_h) != (new_w, new_h):
+        return 1.0, f"size {old_w}x{old_h} is now {new_w}x{new_h}"
+    differing = 0
+    first: tuple[int, int] | None = None
+    last: tuple[int, int] | None = None
+    for y in range(old_h):
+        a, b = old_rows[y], new_rows[y]
+        for x in range(old_w):
+            if a[x * 3 : x * 3 + 3] != b[x * 3 : x * 3 + 3]:
+                differing += 1
+                if first is None:
+                    first = (x, y)
+                last = (x, y)
+    total = old_w * old_h
+    if not differing:
+        return 0.0, "identical"
+    where = f"x{first[0]}-{last[0]} y{first[1]}-{last[1]}" if first and last else "?"
+    return differing / total, f"{differing} px differ ({where})"
+
+
+def harness_up(url: str = HARNESS_URL, timeout: float = 1.0) -> bool:
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as response:
+            return response.status == 200
+    except (urllib.error.URLError, OSError, ValueError):
+        return False
+
+
+@contextlib.contextmanager
+def served(root: Path):
+    """Bring the visual harness up if it is not already, and stop it again.
+
+    The server is started in its own session so the whole process group can be
+    stopped on the way out; a server the owner already runs on 1420 is reused and
+    left alone.
+    """
+    if harness_up():
+        yield
+        return
+    log = SERVER_LOG.open("wb")
+    server = subprocess.Popen(  # noqa: S603 - fixed argv, repository-known command
+        ["bash", "-lc", "cd desktop && exec bunx vite --port 1420 --strictPort"],
+        cwd=str(root),
+        stdout=log,
+        stderr=subprocess.STDOUT,
+        start_new_session=True,
+    )
+    try:
+        deadline = time.monotonic() + 90
+        while time.monotonic() < deadline:
+            if harness_up():
+                break
+            if server.poll() is not None:
+                raise SystemExit(f"the dev server exited; see {SERVER_LOG}")
+            time.sleep(1)
+        else:
+            raise SystemExit(f"the visual harness did not answer within 90s; see {SERVER_LOG}")
+        yield
+    finally:
+        if server.poll() is None:
+            with contextlib.suppress(OSError):
+                os.killpg(os.getpgid(server.pid), signal.SIGTERM)
+        with contextlib.suppress(subprocess.TimeoutExpired):
+            server.wait(timeout=10)
+        log.close()
+
+
+def capture(root: Path, out: Path) -> None:
+    result = subprocess.run(
+        ["bun", str(CAPTURE), "--check"], cwd=str(root), capture_output=True, text=True, check=False
+    )
+    if result.returncode != 0:
+        print(result.stdout, file=sys.stderr)
+        print(result.stderr, file=sys.stderr)
+        raise SystemExit(
+            "the visual harness could not be captured; is `bunx vite --port 1420` running?"
+        )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--capture", action="store_true", help="re-capture before comparing")
+    parser.add_argument("--fresh", type=Path, default=FRESH, help="where --capture writes")
+    parser.add_argument("--serve", action="store_true", help="start the dev server if it is not up")
+    parser.add_argument("--tolerance", type=float, default=MAX_DIFF_FRACTION)
+    args = parser.parse_args(argv)
+    root: Path = args.root
+    fresh_dir: Path = args.fresh
+    if args.capture:
+        if args.serve:
+            with served(root):
+                capture(root, fresh_dir)
+        else:
+            capture(root, fresh_dir)
+
+    shipped = root / "screenshots"
+    refreshed = fresh_dir if args.capture or fresh_dir.exists() else None
+    if refreshed is None:
+        print("No capture to compare; pass --capture or run scripts/capture-screenshots.mjs --check.")
+        return 1
+
+    failures: list[str] = []
+    checked = 0
+    # The harness names what it writes `<view>-2026-12e.png`. Social preview art
+    # also lives in this folder but is not a UI capture; the branding gate owns
+    # those, and reporting them as "not captured" would be noise.
+    for image in sorted(shipped.glob("*-2026-12e.png")):
+        fresh = refreshed / image.name
+        if not fresh.is_file():
+            failures.append(f"screenshots/{image.name} was not captured at all")
+            continue
+        checked += 1
+        try:
+            fraction, note = diff_fraction(image.read_bytes(), fresh.read_bytes())
+        except ValueError as error:
+            failures.append(f"screenshots/{image.name} cannot be compared: {error}")
+            continue
+        if fraction > args.tolerance:
+            failures.append(
+                f"screenshots/{image.name} no longer matches the live UI: {note} "
+                f"({fraction:.2%} of pixels, tolerance {args.tolerance:.2%})"
+            )
+
+    if failures:
+        print("Screenshot freshness failures:", file=sys.stderr)
+        for failure in failures:
+            print(f"  {failure}", file=sys.stderr)
+        print(
+            "Re-capture with `bun scripts/capture-screenshots.mjs`, review the images, then refresh\n"
+            "scripts/screenshot-manifest.json and the AppStream pin before committing.",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"Screenshot freshness OK: {checked} shipped image(s) match the live UI")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

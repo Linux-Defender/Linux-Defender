@@ -1,0 +1,135 @@
+"""Fail-closed tests for the screenshot freshness guard.
+
+The guard exists because the reviewed-hash manifest cannot tell that the UI moved.
+So the cases that matter are: an unchanged UI passes, antialiasing noise passes,
+and any real layout change fails.
+"""
+from __future__ import annotations
+
+import contextlib
+import importlib.util
+import io
+import struct
+import tempfile
+import unittest
+import zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location(
+    "check_screenshot_freshness", ROOT / "scripts/check-screenshot-freshness.py"
+)
+freshness = importlib.util.module_from_spec(spec)
+assert spec.loader is not None
+spec.loader.exec_module(freshness)
+
+
+def write_png(path: Path, width: int, height: int, pixel) -> None:
+    """Write an 8-bit RGB PNG. `pixel(x, y)` returns an (r, g, b) triple."""
+    raw = bytearray()
+    for y in range(height):
+        raw.append(0)  # filter: none
+        for x in range(width):
+            raw.extend(pixel(x, y))
+
+    def chunk(kind: bytes, payload: bytes) -> bytes:
+        body = kind + payload
+        return struct.pack(">I", len(payload)) + body + struct.pack(">I", zlib.crc32(body) & 0xFFFFFFFF)
+
+    path.write_bytes(
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+        + chunk(b"IDAT", zlib.compress(bytes(raw), 6))
+        + chunk(b"IEND", b"")
+    )
+
+
+class ScreenshotFreshnessTests(unittest.TestCase):
+    def fixture(self, shipped_pixel=None, fresh_pixel=None, size=(40, 30), fresh_size=None):
+        tmp = tempfile.TemporaryDirectory(prefix="ld-freshness-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        (root / "screenshots").mkdir()
+        (root / "scripts").mkdir()
+        name = "scan_view-2026-12e.png"
+        solid = lambda colour: (lambda x, y: colour)
+        write_png(root / "screenshots" / name, size[0], size[1], shipped_pixel or solid((10, 20, 30)))
+        fresh = root / "fresh"
+        fresh.mkdir()
+        write_png(fresh / name, *(fresh_size or size), pixel=fresh_pixel or solid((10, 20, 30)))
+        return root, fresh
+
+    def run_guard(self, root: Path, fresh: Path) -> tuple[int, str]:
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            code = freshness.main(["--root", str(root), "--fresh", str(fresh)])
+        return code, err.getvalue()
+
+    def test_an_unchanged_ui_passes(self) -> None:
+        root, fresh = self.fixture()
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 0, err)
+
+    def test_antialiasing_noise_passes(self) -> None:
+        """A glyph landing on another subpixel must not read as a redesign.
+
+        Real noise measured between two captures of an unchanged UI was <= 84 px
+        of a 900x700 image (0.013%); the default tolerance is 0.2%.
+        """
+        def one_pixel(x, y):
+            return (11, 20, 30) if (x, y) == (0, 0) else (10, 20, 30)
+
+        root, fresh = self.fixture(fresh_pixel=one_pixel)
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 0, err)
+
+    def test_a_change_just_over_tolerance_fails(self) -> None:
+        """Prove the tolerance is not doing all the work."""
+        def too_much(x, y):
+            # 40x30 = 1200 px, so 12 changed pixels is 1%, five times the tolerance.
+            return (11, 20, 30) if x < 12 and y == 0 else (10, 20, 30)
+
+        root, fresh = self.fixture(fresh_pixel=too_much)
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 1, err)
+        self.assertIn("1.00% of pixels", err)
+
+    def test_a_moved_button_fails(self) -> None:
+        def redesign(x, y):
+            return (10, 20, 30) if y < 15 else (200, 120, 40)
+
+        root, fresh = self.fixture(fresh_pixel=redesign)
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 1)
+        self.assertIn("no longer matches the live UI", err)
+        self.assertIn("% of pixels", err)
+
+    def test_a_resized_window_fails(self) -> None:
+        root, fresh = self.fixture(fresh_size=(40, 31))
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 1)
+        self.assertIn("is now 40x31", err)
+
+    def test_a_missing_capture_fails(self) -> None:
+        root, fresh = self.fixture()
+        (fresh / "scan_view-2026-12e.png").unlink()
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 1)
+        self.assertIn("was not captured at all", err)
+
+    def test_social_art_is_not_a_ui_capture(self) -> None:
+        root, fresh = self.fixture()
+        write_png(root / "screenshots" / "social-preview.png", 8, 8, lambda x, y: (0, 0, 0))
+        code, err = self.run_guard(root, fresh)
+        self.assertEqual(code, 0, err)
+
+    def test_no_capture_folder_is_not_a_pass(self) -> None:
+        root, _ = self.fixture()
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+            code = freshness.main(["--root", str(root), "--fresh", str(root / "absent")])
+        self.assertEqual(code, 1, "a missing capture must fail closed")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

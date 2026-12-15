@@ -3118,20 +3118,29 @@ pre.notice {
 
 .scan-after-card > .actions { flex-wrap: wrap; gap: 8px; }
 
-/* The four actions share the row evenly at every width: two columns on a
-   phone, four when there is room, never one long straggler on its own line. */
+/* The four actions share the row evenly: one column when there is no room at
+   all, two on a phone, four only when the longest label genuinely fits, never
+   one long straggler on its own line.
+
+   The steps are keyed to the *content* column, not the window. The sidebar takes
+   ~172px, so at a 900px window four columns give each label ~154px and "Scan a
+   folder with VirusTotal" is clipped to "Scan a folder ...". That label needs
+   ~184px of text, which is a ~1280px window; below it the buttons step to two
+   columns instead of clipping. Measured with the 900x700 AppStream capture,
+   which is where the clipping showed, and re-measured at 2800/1200px. */
 .scan-actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
 }
 
 .scan-action { justify-content: center; min-width: 0; }
 
-/* Two columns until four short buttons genuinely fit side by side. */
-.scan-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 600px) {
+  .scan-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
-@media (min-width: 900px) {
+@media (min-width: 1280px) {
   .scan-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 

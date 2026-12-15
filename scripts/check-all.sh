@@ -133,6 +133,7 @@ python3 scripts/tests/test_update_all.py >/dev/null || fail "unified regeneratio
 python3 scripts/tests/test_provider_loss_guards.py >/dev/null || fail "provider loss guard regression tests"
 python3 scripts/check-screenshot-branding.py || fail "screenshot branding"
 python3 scripts/tests/test_screenshot_branding.py >/dev/null || fail "screenshot guard tests"
+python3 scripts/tests/test_screenshot_freshness.py >/dev/null || fail "screenshot freshness guard tests"
 python3 scripts/tests/test_capture_wiring.py >/dev/null || fail "capture wiring tests"
 python3 scripts/tests/test_fleet_fixes.py >/dev/null || fail "fine-comb fleet fixes"
 python3 scripts/tests/test_deep_audit.py >/dev/null || fail "deep audit wiring"

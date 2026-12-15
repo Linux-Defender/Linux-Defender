@@ -4,6 +4,31 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the first pass that could actually see the app
+
+Images had been unusable in this session - attaching one broke the request - so
+every UI check so far measured the DOM instead of looking. They work again at
+8x8, 1280x800 and a real 900x700 capture, so this pass rendered all thirteen
+app views and read them.
+
+- **Eight of thirteen shipped screenshots were stale.** They still showed the
+  old icon-only Scan row and the old audit banner. Both gates were green,
+  because `check-screenshot-branding.py` proves a *reviewed* pixel did not
+  change - it cannot notice that the UI moved and nobody re-captured. The set is
+  regenerated and the AppStream pins re-pointed.
+- **The Scan buttons clipped their own labels** - "Scan with Vir...". The row
+  stepped to four columns at a 900px *window* while the sidebar leaves ~640px of
+  content, so each button got 172px. Keyed to the content column now, and
+  `--check` is byte-stable only after waiting for `document.fonts.ready`: the
+  webfont swap moved 41 antialiased pixels and made the comparison flaky.
+- **The gate is new, not just the fix.** `check-screenshot-freshness.py` re-captures and
+  fails on a material pixel difference, in CI and in `audit-consistency.sh`. It
+  owns the dev-server lifecycle, reuses one already on 1420, and stops only the
+  one it started.
+
+Everything else read correctly: Audit, Components, Preferences, Database, Logs,
+Quarantine, Statistics, Profiles, and the Overview with and without a result.
+
 ## 2026-12-14 every index can reach every other
 
 - **What "mentions each other" turned out to mean.** Measured as a matrix of the

@@ -69,6 +69,10 @@ try {
       }, mockScanResult);
     }
     await page.waitForTimeout(450);
+    // Text laid out in the fallback face and re-rendered once the webfont lands
+    // differs by a few dozen antialiased pixels, which made --check flaky: the
+    // same UI compared unequal to itself. Wait for the swap to finish.
+    await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: outDir + "/" + name + "-2026-12e.png" });
     await context.close();
     console.log("captured", name);

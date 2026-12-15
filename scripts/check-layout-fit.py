@@ -61,6 +61,14 @@ def main() -> int:
         failures.append(".scan-actions no longer steps to four equal columns on a wide window")
     if not any("repeat(2, minmax(0, 1fr))" in block for block in actions):
         failures.append(".scan-actions no longer steps to two equal columns on a narrow window")
+    if not re.search(
+        r"@media \(min-width: 1280px\) \{\s*\.scan-actions \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)",
+        styles,
+    ):
+        failures.append(
+            ".scan-actions no longer steps to four columns at 1280px; below that the sidebar "
+            "leaves ~640px of content, so four columns clip the button labels"
+        )
 
     # 3. The reference cards are a pair and share a height.
     grid = rules(styles, ".scan-after-grid")

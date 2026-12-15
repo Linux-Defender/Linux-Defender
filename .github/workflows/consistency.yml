@@ -110,6 +110,12 @@ jobs:
         working-directory: website
         run: bunx playwright install --with-deps chromium
 
+      - name: Shipped screenshots match the live UI
+        # The manifest gate can only prove that a reviewed pixel has not changed;
+        # it cannot notice that the UI moved and nobody re-captured. That is how
+        # eight AppStream screenshots went stale while every gate stayed green.
+        run: python3 scripts/check-screenshot-freshness.py --capture --serve
+
       - name: Install static-check Python dependencies
         # check-all.sh parses every workflow with PyYAML; the hosted runner
         # image does not ship it, so the gate failed closed with a tool error
