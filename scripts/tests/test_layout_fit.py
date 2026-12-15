@@ -7,7 +7,6 @@ reads as a pass, which has already cost this repository a wrong green.
 """
 from __future__ import annotations
 
-import re
 import shutil
 import subprocess
 import sys

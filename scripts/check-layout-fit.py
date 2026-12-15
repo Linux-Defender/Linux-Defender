@@ -41,11 +41,10 @@ def main() -> int:
 
     # 1. A preferences category must be able to wrap, or a long category is
     #    only reachable by scrolling a strip sideways.
-    narrow = re.search(r"@media \(max-width: 760px\)\s*\{(.*)", styles, re.S)
     group = declarations(styles, ".preferences-group")
-    if group is None:
+    if not group:
         failures.append(".preferences-group has no rule, so a category can outgrow its strip")
-    elif "flex-wrap: nowrap" in group.replace(" ", " ") and "max-width: 100%" not in group:
+    elif "flex-wrap: nowrap" in group and "max-width: 100%" not in group:
         failures.append(
             ".preferences-group is nowrap again; a category wider than the strip is clipped"
         )
