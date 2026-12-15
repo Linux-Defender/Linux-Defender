@@ -6,6 +6,26 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-06, for the next model)
 
+### Update 2026-12-15
+
+- **Screenshots:** all 13 were regenerated from the current UI and the AppStream
+  URLs re-pinned at `afefa01f`; the `9cb59f60` pin described below is history.
+  `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
+  without a re-verification, and `screenshots/verified.json` records the UI commit
+  each capture was checked against - a pixel-identical change still needs the
+  record, because it produces no PNG commit at all.
+- **Host-tool guidance:** the app and the website reference page cover ten
+  families now (adding NixOS, Snap, Alpine, Gentoo and Void), and Alpine, Gentoo
+  and Void are detected from `/etc/os-release`, so the audit names `apk`, `emerge`
+  or `xbps-install` instead of showing nothing.
+- **Screenshot coverage:** `check-capture-coverage.py` fails when a `PageId` is
+  missing from either capture path, so a new page cannot ship uncaptured.
+- **Verified 2026-12-15:** `CHECK OK`, `DEEP AUDIT OK: 0 failure(s)`, and every
+  workflow on `92587de5` green. v0.7.6 is still the published release; main has
+  moved past it with docs, site, guidance and screenshots only - the shipped
+  binaries and the tag are untouched.
+
+
 Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.
 
