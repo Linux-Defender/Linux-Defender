@@ -4,6 +4,28 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 the latest state, as a rule rather than a request
+
+- **The ask.** "I wanna always have the latest thing no matter what": a
+  standing rule, not a per-task one.
+- **The rule.** `ai/AI-ENFORCEMENT.md` gains an *Always be current* section:
+  resolve a pinned source's default branch before porting (upstream `clamui`
+  and `clamtk` answer `master`, so asking for `main` returns a 422 that reads
+  like an outage), re-pin and prove `"drift": []`, report freshness as the
+  commit that was checked rather than an assumption, never leave a dev server
+  or lock behind, and do not wait to be told.
+- **The gate.** `scripts/check-repo-freshness.py` fails when `HEAD` is not
+  `origin/main`, when the worktree holds uncommitted work, when a previous dev
+  run left a lock, or when something still listens on :1420 - the condition
+  that stopped `bun run tauri dev` with a "command lock" error that looks like
+  a broken project. It names the holding PID and command. `--root` examines
+  another checkout, so the tests run in throwaway clones instead of touching
+  the owner's running app, and `--allow-dev-server` is for a deliberate one.
+- **The proof.** Six negative tests, and disabling either the tip comparison
+  or the clean-tree comparison inside the gate makes two fail.
+- **What the gate caught while it was being written**: my own uncommitted work,
+  and the owner's `bun run tauri dev` running at 19:15 - reported, not killed.
+
 ## 2026-12-14 a fix that shipped silently, and the gate that now catches it
 
 - **Upstream had not moved.** The freshness check reported no drift, and the

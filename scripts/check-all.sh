@@ -53,6 +53,10 @@ python3 scripts/tests/test_check_push_ref.py >/dev/null || fail "single-branch p
 step "Repo-wide consistency (versions, app id, workflow/script inventory)"
 python3 scripts/check-repo-consistency.py || fail "repo-wide consistency"
 python3 scripts/check-repo-state.py || fail "release-safe repo state"
+LINUX_DEFENDER_ALLOW_DEV_SERVER="${LINUX_DEFENDER_ALLOW_DEV_SERVER:-}" \
+  python3 scripts/check-repo-freshness.py
+[ $? -eq 0 ] || fail "this checkout is not at origin/main, a dev server holds the lock, or work is uncommitted (set LINUX_DEFENDER_ALLOW_DEV_SERVER=1 for a deliberate \`bun run tauri dev\`)"
+python3 scripts/tests/test_repo_freshness.py >/dev/null || fail "repository freshness guard tests"
 python3 scripts/check-workflows.py || fail "workflow parse/name drift"
 python3 scripts/check-continue-on-error.py || fail "a workflow step hides its own failure"
 python3 scripts/tests/test_continue_on_error.py >/dev/null || fail "continue-on-error guard tests"

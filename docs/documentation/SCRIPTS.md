@@ -109,6 +109,8 @@ application runtime dependencies.
 - `scripts/check-unused-code-guard.py` — TypeScript configs reject unused locals/parameters before CodeQL.
 - `scripts/check-release-profile.py` — size-conscious release profile used by every package format.
 - `scripts/check-repo-consistency.py` — versions, identity, workflow/scheduled counts in `AGENTS.md`, and workflow/script inventory.
+- `scripts/check-repo-freshness.py` — fails when `HEAD` is not `origin/main` (behind or ahead), when the worktree holds uncommitted work, when a dev server still listens on :1420 and holds Vite's command lock, or when a previous dev run left a lock behind. `--fetch` updates the remote first, `--root` examines another checkout, and `--allow-dev-server` (or `LINUX_DEFENDER_ALLOW_DEV_SERVER=1`, which `check-all.sh` passes through) accepts a deliberately running app, since every such run ends with the tree ahead of origin.
+- `scripts/tests/test_repo_freshness.py` — negative tests for the freshness guard in throwaway clones: an unpushed commit, a commit origin has and we lack, uncommitted and untracked work, and a leftover lock file, plus the clean case passing.
 - `scripts/check-scripts-index.py` — every tracked script is listed in this index.
 - `scripts/check-screenshot-branding.py` — reviewed SHA-256 manifest plus OCR for stale ClamUI/Dashboard screenshots.
 - `scripts/check-signature-feeds.py` — URLhaus export health with key redacted.

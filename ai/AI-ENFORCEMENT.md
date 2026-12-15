@@ -100,6 +100,31 @@ result. There is no "trust me" path.
 adapters still read this file (no duplicated rules, all hooks/commands/skill
 wired). Editing the rules here is enough; do not edit copies elsewhere.
 
+## Always be current
+
+The owner wants the latest state at all times, in every session and for every
+request, without having to ask. This is a standing rule, not a per-task one:
+
+1. **Re-read upstream before porting anything.** Never port from a pin you
+   remember. Resolve each pinned source's *default* branch with
+   `gh api repos/<owner>/<repo> --jq .default_branch` first — `linx-systems/clamui`
+   and `dave-theunsub/clamtk` answer `master`, so asking for `commits/main`
+   fails with a 422 that looks like an outage. Then compare its head with
+   `parity-lock.json` and port every commit after the pin, newest last.
+2. **Re-pin and prove it.** After reviewing, advance the pin, the parity matrix
+   header and the notes in the same change, and finish only when
+   `python3 scripts/check-upstream-freshness.py` reports `"drift": []`.
+3. **Report freshness as a fact, never an assumption.** `git fetch` and compare
+   `HEAD` with `origin/main` before claiming the tree is current; name the
+   commit you checked. A local tree can be clean and still be behind.
+4. **Never leave a stale process or artifact.** A dev server, watcher or lock
+   file started for a measurement is shut down in the same step that took it;
+   anything left listening holds a lock the next `bun run tauri dev` collides
+   with. `ss -lptn 'sport = :1420'` names the holder.
+5. **Do not wait to be told.** If upstream moved, port it. If the changelog,
+   ledger, matrix or docs lag the code, bring them forward. Drift found and
+   left is a failure the same way a red gate is.
+
 ## Universal activation phrase
 
 Say **"yk the drill"** to run the canonical exhaustive review: `./scripts/deep-audit.sh` (or `/deep-audit` / MCP `ld_deep_audit`). Fix each failure with a fail-closed guard in `scripts/check-all.sh`, update the ledger, and re-run until zero failures.
