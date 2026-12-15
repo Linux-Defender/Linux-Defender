@@ -63,13 +63,45 @@ def main() -> int:
         if f"docs/{folder}/" not in skill_text:
             failures.append(f"the docs skill does not mention docs/{folder}/")
 
+    # A folder index that never names the others is a dead end: someone who
+    # lands there cannot find the record that owns the thing they actually want.
+    # These pairs are deliberately NOT required, because a link would be noise:
+    # upstream<->translations, upstream<-translations, revival->translations
+    # (ClamTk's catalogs are dead), documentation<->umbrella rows. What must
+    # hold is that every index can reach the decision, the proof, the fork
+    # (only for indices describing a project), the build guide and the hub.
+    MUST_REACH = {
+        "upstream": ("revival", "ledger", "clamui-fork", "documentation", "ai-tooling"),
+        "revival": ("ledger", "clamui-fork", "documentation", "ai-tooling"),
+        "ledger": ("revival", "clamui-fork", "upstream", "documentation", "translations", "ai-tooling"),
+        "clamui-fork": ("revival", "ledger", "upstream", "documentation", "translations", "ai-tooling"),
+        "documentation": ("revival", "ledger", "clamui-fork", "upstream", "translations", "ai-tooling"),
+        "translations": ("ledger", "clamui-fork", "documentation", "ai-tooling"),
+        "ai-tooling": ("upstream", "revival", "ledger", "clamui-fork", "documentation", "translations"),
+    }
+    for folder, targets in MUST_REACH.items():
+        index = DOCS / folder / "README.md"
+        if not index.is_file():
+            continue
+        text = index.read_text(encoding="utf-8", errors="replace")
+        for target in targets:
+            if f"{target}/" not in text:
+                failures.append(
+                    f"docs/{folder}/README.md never names docs/{target}/; "
+                    "an index that cannot reach the owning folder is a dead end"
+                )
+
     if failures:
         print("Doc ownership failures:", file=sys.stderr)
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         print(f"{len(failures)} doc ownership failure(s)", file=sys.stderr)
         return 1
-    print(f"Doc ownership OK: {len(OWNERS)} folders declare what they own, in the docs index and in the skill")
+    links = sum(len(t) for t in MUST_REACH.values())
+    print(
+        f"Doc ownership OK: {len(OWNERS)} folders declare what they own, in the docs index "
+        f"and in the skill, and reach each other ({links} routes)"
+    )
     return 0
 
 

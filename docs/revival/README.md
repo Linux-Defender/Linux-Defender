@@ -20,6 +20,7 @@ this, so the folder cannot quietly become a third place for everything.
 | Lenspect and every other live external project | [`../upstream/`](../upstream/README.md) |
 | Per-request proof, dated history, session losses, source of truth | [`../ledger/`](../ledger/README.md) |
 | Contributor operations, script index, host setup | [`../documentation/`](../documentation/README.md) |
+| How an assistant works here (rules, adapters, skills) | [`../ai-tooling/`](../ai-tooling/README.md) |
 | What users read | [`../../website/src/content/docs/`](../../website/src/content/docs) |
 
 ## Records

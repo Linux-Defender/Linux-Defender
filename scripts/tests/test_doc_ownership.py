@@ -53,20 +53,22 @@ class DocOwnershipGuardTest(unittest.TestCase):
         return root
 
     def healthy_layout(self) -> dict[str, str]:
+        """The real contract in miniature: each index states its owner and
+        routes to the folders it must reach. Mirrors docs/*/README.md."""
         return {
-            "docs/README.md": "# docs\n\n[upstream](upstream/) [revival](revival/) [ledger](ledger/) [clamui-fork](clamui-fork/) [documentation](documentation/) [translations](translations/) [ai-tooling](ai-tooling/)\n",
-            "docs/upstream/README.md": "# Upstream\n\nExternal research only.\n\n- [REPOSITORIES.md](REPOSITORIES.md)\n",
+            "docs/README.md": "# docs\n\n" + " ".join(f"[{f}]({f}/)" for f in ("upstream", "revival", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling")) + "\n",
+            "docs/upstream/README.md": "# upstream\n\nexternal research on live projects we did not write lives here.\n\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/revival/README.md": "# revival\n\nrevival decisions and release evidence plus the dead line lives here.\n\n- [upstream](../upstream/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/ledger/README.md": "# ledger\n\nrequest proof, losses and the source of truth lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/clamui-fork/README.md": "# clamui-fork\n\nthe fork relationship and porting status lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/documentation/README.md": "# documentation\n\ncontributor operations and host setup lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/translations/README.md": "# translations\n\ntranslation and catalog review workflow lives here.\n\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
+            "docs/ai-tooling/README.md": "# ai-tooling\n\nassistant adapters, skills and tooling lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n",
             "docs/upstream/REPOSITORIES.md": "# Repositories\n",
-            "docs/revival/README.md": "# Revival\n\nRevival decisions and release evidence.\n\n- [RELEASE-READINESS.md](RELEASE-READINESS.md)\n",
             "docs/revival/RELEASE-READINESS.md": "# Release readiness\n",
-            "docs/ledger/README.md": "# Ledger\n\nRequest proof, the dated history and the source of truth.\n",
-            "docs/clamui-fork/README.md": "# Fork\n\nThe fork relationship and porting status.\n\n- [STATUS.md](STATUS.md)\n",
             "docs/clamui-fork/STATUS.md": "# Status\n",
-            "docs/documentation/README.md": "# Documentation\n\nContributor operations.\n\n- [SCRIPTS.md](SCRIPTS.md)\n",
             "docs/documentation/SCRIPTS.md": "# Scripts\n",
-            "docs/translations/README.md": "# Translations\n\nTranslation review workflow.\n\n- [REVIEW.md](REVIEW.md)\n",
             "docs/translations/REVIEW.md": "# Review\n",
-            "docs/ai-tooling/README.md": "# AI tooling\n\nAssistant adapters and skills.\n\n- [NOTES.md](NOTES.md)\n",
             "docs/ai-tooling/NOTES.md": "# Notes\n",
         }
 
@@ -92,6 +94,28 @@ class DocOwnershipGuardTest(unittest.TestCase):
         result = run("check-doc-ownership.py", root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("does not declare", result.stderr)
+
+    def test_an_index_that_cannot_reach_another_is_rejected(self) -> None:
+        layout = self.healthy_layout()
+        before = layout["docs/ledger/README.md"]
+        layout["docs/ledger/README.md"] = "# Ledger\n\nRequest proof, the dated history and the source of truth.\n"
+        self.assertNotIn("revival/", layout["docs/ledger/README.md"], "the test's own edit did not apply")
+        self.assertIn("revival/", before)
+        root = self.build(layout)
+        result = run("check-doc-ownership.py", root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("never names docs/revival/", result.stderr)
+
+    def test_a_dead_end_index_is_rejected(self) -> None:
+        layout = self.healthy_layout()
+        # Every folder but the hub links to it; dropping one must fail.
+        before = layout["docs/upstream/README.md"]
+        layout["docs/upstream/README.md"] = before.replace("ai-tooling/", "the assistant rules")
+        self.assertNotEqual(layout["docs/upstream/README.md"], before, "the test's own edit did not apply")
+        root = self.build(layout)
+        result = run("check-doc-ownership.py", root)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("never names docs/ai-tooling/", result.stderr)
 
     def test_unindexed_document_is_rejected(self) -> None:
         layout = self.healthy_layout()

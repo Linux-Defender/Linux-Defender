@@ -18,8 +18,11 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 
 ## Where our side lives
 
-- Decisions, parity matrix, and evidence: [`../revival/`](../revival/README.md)
-- ClamUI fork relationship and porting status: [`../clamui-fork/STATUS.md`](../clamui-fork/STATUS.md)
+- The dead line we came from and the release decision: [`../revival/`](../revival/README.md)
+- Evidence that the work happened, and what is still open: [`../ledger/REQUESTS.md`](../ledger/REQUESTS.md)
+- ClamUI fork relationship, porting status and parity matrix: [`../clamui-fork/`](../clamui-fork/README.md)
+- How to build, test and ship: [`../documentation/`](../documentation/README.md)
+- How an assistant works in this repository: [`../ai-tooling/`](../ai-tooling/README.md)
 - Published user and contributor docs: [`../../website/src/content/docs/`](../../website/src/content/docs)
 
 ## Rules

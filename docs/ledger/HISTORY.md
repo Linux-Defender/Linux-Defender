@@ -4,6 +4,27 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-14 every index can reach every other
+
+- **What "mentions each other" turned out to mean.** Measured as a matrix of the
+  seven doc indexes against each other: 30 of 42 pairs linked. The gaps were not
+  one problem. `docs/ledger/` could reach *only* revival, so a reader who landed
+  there could not find the build guide or the assistant rules. Nobody linked
+  `ai-tooling/` at all, which is the folder an assistant most needs to find from
+  a cold start. Those are bugs. Four other gaps are honest - external research
+  has no reason to name the catalog workflow - and forcing them would be noise,
+  which is the same mistake as the copying this folder structure exists to stop.
+- **A label pointing at nothing.** `docs/translations/README.md` linked
+  `../revival/RELATED-PROJECT-REVIEW.md`, a path that no longer exists; only the
+  target had been repointed, so the link worked while its name lied. Named after
+  the file it actually opens now.
+- **The rule is executable.** `check-doc-ownership.py` carries the list of
+  folders each index must reach and fails when one stops, and it is proven by
+  removing a real route (`../translations/` from the ledger) and watching it
+  fail. `test_doc_ownership.py` builds its fixture from the real contract now
+  rather than a miniature, because a miniature drifts the moment the real one
+  moves - which is exactly what had happened.
+
 ## 2026-12-14 three defects found by running the audits, not reading them
 
 - **Two CodeQL alerts were mine, from the previous round.** `check-layout-fit.py`

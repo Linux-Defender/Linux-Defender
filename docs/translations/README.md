@@ -62,4 +62,7 @@ duplicate msgids, plurals, and multiline strings.
 
 - [Translator guide](../../website/src/content/docs/docs/contributing/translating.md) — published conventions and language-specific notes.
 - [`../clamui-fork/`](../clamui-fork/) — fork status and porting record.
-- [`../revival/RELATED-PROJECT-REVIEW.md`](../clamui-fork/PARITY-MATRIX.md) — upstream parity matrix.
+- [`../documentation/`](../documentation/README.md) — how to build, test and ship a catalog change.
+- [`../ledger/REQUESTS.md`](../ledger/REQUESTS.md) — what was asked and which check proves it.
+- [`../ai-tooling/`](../ai-tooling/README.md) — assistant rules, adapters and skills.
+- [`../clamui-fork/PARITY-MATRIX.md`](../clamui-fork/PARITY-MATRIX.md) — upstream parity matrix.

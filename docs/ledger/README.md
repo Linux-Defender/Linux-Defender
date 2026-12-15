@@ -19,6 +19,18 @@ evidence; if it says **open**, it is not done and must not be reported as done.
 | [CII-BEST-PRACTICES.md](CII-BEST-PRACTICES.md) | Prepared answers for the OpenSSF Best Practices badge application, keyed by criterion, with the file that backs each one. |
 | [SOURCE-CONSOLIDATION.md](SOURCE-CONSOLIDATION.md) | Which checkout and tree is the single source of truth, and where did the other repositories go? |
 
+## Where the other records live
+
+This folder proves the work; it does not decide it. The decision is in
+[`../revival/`](../revival/README.md), the fork relationship in
+[`../clamui-fork/`](../clamui-fork/README.md), live external research in
+[`../upstream/`](../upstream/README.md), how to build and ship in
+[`../documentation/`](../documentation/README.md), and the catalog workflow in
+[`../translations/`](../translations/README.md).
+
+How an assistant works in this repository is owned by
+[`../ai-tooling/`](../ai-tooling/README.md).
+
 ## Rules
 
 - Rows are additive. A superseded row says so and points at its replacement;

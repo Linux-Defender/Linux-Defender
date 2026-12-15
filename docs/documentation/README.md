@@ -15,10 +15,13 @@ reviewing, or migrating around the project.
 | [DEEPWIKI.md](./DEEPWIKI.md) | How the project uses the third-party DeepWiki index: advisory only, never canonical, with the verification steps to run before repeating an answer |
 | [CACHYOS-TEST-SETUP.md](./CACHYOS-TEST-SETUP.md) | Arch-based host setup: distro packages, build, and the smoke test that proves a source build runs before you touch the UI |
 | [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the [rebrand audit](../clamui-fork/REBRAND.md), and the [parity matrix](../clamui-fork/PARITY-MATRIX.md) |
+| [`../upstream/`](../upstream/README.md) | External research on the live projects we did not write: the link-checked repository inventory, ClamUI's upstream changelog and Lenspect |
+| [`../translations/`](../translations/README.md) | The catalog workflow those checkers enforce: filling a catalog, proving it, and what a translator may not change |
 | [`../revival/`](../revival/README.md) | The dead line we came from and the decision it produced: [release readiness](../revival/RELEASE-READINESS.md) and [ClamTk](../revival/clamtk/README.md) |
 | [`../ledger/`](../ledger/README.md) | Proof the work happened: [one row per request](../ledger/REQUESTS.md) and its Open table, plus losses and the source of truth |
 
 See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — every tracked script in `scripts/`, grouped by purpose.
+An assistant works here under [`../ai-tooling/`](../ai-tooling/README.md), with the canonical rules in [`../../ai/AI-ENFORCEMENT.md`](../../ai/AI-ENFORCEMENT.md).
 
 Blog comments are documented separately: [blog comments](BLOG-COMMENTS.md) records how giscus binds a post to its GitHub Discussion thread, how to seed one for a new post, and what a renamed slug breaks.
 

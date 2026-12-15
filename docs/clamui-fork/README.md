@@ -29,6 +29,11 @@ features we ported or deliberately superseded, and how far the rebrand goes.
 Nothing in this folder is research about someone else's code: it is the fork's
 own status, dated and checkable against the code in this repository.
 
+- How to build, test and ship: [`../documentation/`](../documentation/README.md)
+- Catalogue workflow: [`../translations/`](../translations/README.md)
+- What was asked and which check proves it: [`../ledger/REQUESTS.md`](../ledger/REQUESTS.md)
+- How an assistant works in this repository: [`../ai-tooling/`](../ai-tooling/README.md)
+
 ## Why a fork?
 
 Linux Defender continues the ClamUI feature set — and improves on it — while
