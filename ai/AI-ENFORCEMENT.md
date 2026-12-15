@@ -120,7 +120,11 @@ request, without having to ask. This is a standing rule, not a per-task one:
 4. **Never leave a stale process or artifact.** A dev server, watcher or lock
    file started for a measurement is shut down in the same step that took it;
    anything left listening holds a lock the next `bun run tauri dev` collides
-   with. `ss -lptn 'sport = :1420'` names the holder.
+   with. `ss -lptn 'sport = :1420'` names the holder. **Never kill a server the
+   owner started** - identify its parent first (`ps -o ppid= -p <pid>`), and if
+   it is their `bun run tauri dev`, leave it running and declare it instead:
+   `LINUX_DEFENDER_ALLOW_DEV_SERVER=1 git push` and
+   `LINUX_DEFENDER_ALLOW_DEV_SERVER=1 bash scripts/check-all.sh`.
 5. **Do not wait to be told.** If upstream moved, port it. If the changelog,
    ledger, matrix or docs lag the code, bring them forward. Drift found and
    left is a failure the same way a red gate is.
