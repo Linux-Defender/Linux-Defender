@@ -64,6 +64,14 @@ html.dark [class~="text-guard-sage/70"] {
   color: #9be8a7;
 }
 
+/* The packaging chips under the download buttons ("Flatpak", "AppImage", …)
+   are text-size links, so they measured 17px tall to click - below the 24px
+   target WCAG 2.2 asks for (2.5.8). Vertical padding grows the hit area
+   without moving the row: the chips stay visually identical. */
+.hero-format-row a {
+  padding-block: 4px;
+}
+
 /* Tailwind 4 requires @utility for custom classes that other rules @apply.
    The .btn-primary / .btn-ghost rules below @apply btn, so btn must be a
    real utility, not a @layer components class. */

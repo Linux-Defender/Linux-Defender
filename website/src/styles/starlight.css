@@ -97,6 +97,15 @@ footer a {
   background-color: transparent;
 }
 
+/* Pagination and inline format links measured 17px tall - the line, not the
+   target. A padded, unbroken inline element gives a 24px hit area without
+   moving anything on the page: the padding is vertical and relative offsets
+   are untouched, so the text still sits on the same baseline. */
+.sl-markdown-content a,
+.pagination-links a {
+  padding-block: 4px;
+}
+
 /* The blog header links ("Blog", "All posts") draw the accent on the nav
    surface: forest on the light paper nav measured 4.48:1 and the mobile search
    "Cancel" button 4.38:1, both under WCAG AA for body text, which is why every

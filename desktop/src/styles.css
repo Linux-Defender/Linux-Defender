@@ -656,9 +656,12 @@ p.helper-install-error {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  min-height: 24px;
+  padding-inline: 2px;
   color: var(--muted);
   font-size: 0.92rem;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .audit-controls {
@@ -803,7 +806,11 @@ p.success,
 .section-header > div { min-width: 0; }
 .page-header p,
 .section-header p { margin: 2px 0 0; }
-.section-heading { margin: 16px 0 6px; }
+.section-heading { margin: 0 0 8px; }
+/* A page's sections are spaced by one rhythm, not by a stray top margin on
+   the first heading plus the previous card's bottom margin. */
+.page section + section,
+.page section + .section-header { margin-top: 4px; }
 
 .card,
 .grouped-list,
@@ -2565,7 +2572,9 @@ button.log-row:hover:not(:disabled),
     padding: 4px;
   }
   .preferences-navigation button { flex: 0 0 auto; }
-  .preferences-group { flex: 0 0 auto; flex-wrap: nowrap; }
+  /* A labelled group may outgrow the strip on a phone; let it wrap inside
+     itself so no category is only reachable by scrolling sideways. */
+  .preferences-group { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; }
 
   .group-row,
   .preference-row,
@@ -3098,20 +3107,40 @@ pre.notice {
 
 .scan-action > .ui-icon { flex: 0 0 auto; }
 
-/* The two reference cards are shorter than the controls they sit under, so a
-   narrow window keeps them side by side instead of stacking 242px blocks. */
+/* The two reference cards are a pair, so they share a height and a baseline
+   instead of one running 84px past the other. */
 .scan-after-grid {
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  align-items: stretch;
 }
 
 .scan-after-card { gap: 8px; padding: 10px 12px; }
 
 .scan-after-card > .actions { flex-wrap: wrap; gap: 8px; }
 
-@media (max-width: 560px) {
-  .scan-actions { justify-content: stretch; }
-  .scan-action { flex: 1 1 auto; justify-content: center; }
+/* The four actions share the row evenly at every width: two columns on a
+   phone, four when there is room, never one long straggler on its own line. */
+.scan-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  justify-content: stretch;
+}
+
+.scan-action { justify-content: center; min-width: 0; }
+
+/* Two columns until four short buttons genuinely fit side by side. */
+.scan-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (min-width: 900px) {
+  .scan-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.scan-action > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Stacked on a phone, the pair still reads as one block. */
+@media (max-width: 559px) {
+  .scan-after-grid { grid-auto-rows: 1fr; }
+  .scan-after-card { block-size: 100%; }
 }
 
 
