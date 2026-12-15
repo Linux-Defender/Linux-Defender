@@ -65,6 +65,31 @@ def browser_views(root: Path) -> list[str]:
     return re.findall(r'["\']([a-z][a-z0-9_-]*)["\']', body.group(1))
 
 
+NETWORK_FIELDS = ("status", "captured_at", "scope", "sockets")
+
+
+def harness_mock_failures(root: Path) -> list[str]:
+    """The review harness must return a snapshot the page accepts.
+
+    A mock missing `scope` is not a smaller snapshot: `snapshotFrom` in
+    `Network.tsx` rejects it, the page shows "Could not load network
+    connections", and the review capture ships an error card for a page that
+    works. That is how this guard was found, so the fields the page tests are
+    named here instead of being left to whoever edits the mock next.
+    """
+    source = read(root / "desktop/visual-harness.html")
+    block = re.search(r'if \(a === "network\.snapshot"\) return \{(.*?)\n\s*\};', source, re.S)
+    if not block:
+        return ["desktop/visual-harness.html no longer mocks network.snapshot"]
+    body = block.group(1)
+    missing = [field for field in NETWORK_FIELDS if not re.search(rf"\b{field}\s*:", body)]
+    return [
+        f"the visual-harness network.snapshot mock omits '{field}'; the page rejects "
+        "the snapshot and renders its retry error instead"
+        for field in missing
+    ]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -82,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         failures.append("scripts/capture-screenshots.mjs no longer declares its shots list")
     if not review:
         failures.append("scripts/capture-browser.mjs no longer declares its views list")
+    failures.extend(harness_mock_failures(root))
     if failures:
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
@@ -115,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"Capture coverage OK: {len(pages)} page(s) captured by both browser paths, "
-        f"{len(shots)} shipped shot(s), every file present"
+        f"{len(shots)} shipped shot(s), every file present, network mock complete"
     )
     return 0
 

@@ -35,6 +35,13 @@ SHOTS = """const shots = [
 BROWSER = """const views = ["overview", "scan"];
 """
 
+HARNESS = """if (a === "network.snapshot") return {
+  status: "available",
+  captured_at: "2026-11-27T00:00:00Z",
+  scope: "user",
+  sockets: [],
+};"""
+
 
 class CaptureCoverageTests(unittest.TestCase):
     def fixture(self) -> Path:
@@ -47,6 +54,7 @@ class CaptureCoverageTests(unittest.TestCase):
         (root / "desktop/src/pageId.ts").write_text(PAGE_ID, encoding="utf-8")
         (root / "scripts/capture-screenshots.mjs").write_text(SHOTS, encoding="utf-8")
         (root / "scripts/capture-browser.mjs").write_text(BROWSER, encoding="utf-8")
+        (root / "desktop/visual-harness.html").write_text(HARNESS, encoding="utf-8")
         for name in ("main_view", "scan_view"):
             (root / "screenshots" / f"{name}-2026-12e.png").write_bytes(b"png")
         return root
@@ -70,6 +78,15 @@ class CaptureCoverageTests(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("'network' page has no capture in capture-screenshots.mjs", err)
         self.assertIn("'network' page has no capture in capture-browser.mjs", err)
+
+    def test_a_mock_the_page_rejects_is_named(self) -> None:
+        root = self.fixture()
+        (root / "desktop/visual-harness.html").write_text(
+            HARNESS.replace('  scope: "user",\n', ""), encoding="utf-8"
+        )
+        code, err = self.run_guard(root)
+        self.assertEqual(code, 1)
+        self.assertIn("omits 'scope'", err)
 
     def test_a_dropped_review_view_is_rejected(self) -> None:
         root = self.fixture()

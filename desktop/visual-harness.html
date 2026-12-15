@@ -66,7 +66,30 @@
               database: { available: true, detail: "daily 28194", path: "/var/lib/clamav" }
             };
             if (a === "components.install_commands") return { distro: "arch", commands: {} };
-            if (a === "network.snapshot") return { status: "available", captured_at: "2026-11-27T00:00:00Z", sockets: [], unparsed_lines: 0, limited: false, message: null };
+            // The page rejects a snapshot without `scope` and shows its retry
+            // error instead, which is how the review capture once shipped an
+            // error card for a working page.
+            if (a === "network.snapshot") return {
+              status: "available",
+              captured_at: "2026-11-27T00:00:00Z",
+              scope: "user",
+              sockets: [
+                { protocol: "tcp", kind: "listener", state: "LISTEN", reachability: "local", service: "ssh", port: 22,
+                  local: { address: "0.0.0.0", ip: "0.0.0.0", scope: null, port: 22, virustotal_url: null }, remote: null,
+                  processes: [{ name: "sshd", pid: 812 }] },
+                { protocol: "tcp", kind: "listener", state: "LISTEN", reachability: "local", service: "https", port: 443,
+                  local: { address: "127.0.0.1", ip: "127.0.0.1", scope: null, port: 443, virustotal_url: null }, remote: null,
+                  processes: [{ name: "caddy", pid: 1043 }] },
+                { protocol: "tcp", kind: "connection", state: "ESTABLISHED", reachability: "network", service: "https", port: 443,
+                  local: { address: "192.168.1.20", ip: "192.168.1.20", scope: null, port: 51234, virustotal_url: null },
+                  remote: { address: "140.82.121.3", ip: "140.82.121.3", scope: null, port: 443,
+                    virustotal_url: "https://www.virustotal.com/gui/ip-address/140.82.121.3/detection" },
+                  processes: [{ name: "firefox", pid: 4021 }] },
+                { protocol: "udp", kind: "listener", state: "UNCONN", reachability: "local", service: "domain", port: 53,
+                  local: { address: "127.0.0.53", ip: "127.0.0.53", scope: null, port: 53, virustotal_url: null }, remote: null,
+                  processes: [] }
+              ],
+              unparsed_lines: 0, limited: false, message: null };
             if (a === "logs.list" || a === "logs.get" || a === "logs.daemon") return [];
             if (a === "logs.debug_info") return {};
             if (a === "quarantine.list") return { entries: [], total_size: 0, entry_count: 0, matched_count: 0, cursor: null, next_cursor: null };

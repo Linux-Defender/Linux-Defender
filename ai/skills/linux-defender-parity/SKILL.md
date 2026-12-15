@@ -147,7 +147,7 @@ instead. To add one:
 | `check-support-parity.py` | behavioral support asymmetry between services/layers (e.g. VT hardened but urlscan not) |
 | `check-doc-links.py` / `check-dead-files.py` / `check-doc-indexes.py` | dead links, orphan files, unreachable docs |
 | `check-screenshot-freshness.py` | shipped screenshots older than the UI they show, or a capture with no record of the UI commit it verified |
-| `check-capture-coverage.py` | a `PageId` no capture path covers, a capture naming a page that does not exist, or a declared shot missing from disk |
+| `check-capture-coverage.py` | a `PageId` no capture path covers, a capture naming a page that does not exist, a declared shot missing from disk, or a harness mock missing a field its page validates |
 
 ## What is deliberately NOT ported (do not "fix" by copying)
 

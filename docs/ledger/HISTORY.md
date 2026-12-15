@@ -4,6 +4,20 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the Network review capture stopped photographing an error
+
+- **The page was right; the fixture was stale.** `snapshotFrom` in `Network.tsx`
+  requires `scope`, and the visual harness returned a snapshot without it, so the
+  page took its catch branch and every review capture showed "Could not load
+  network connections". Nothing failed: a fixture the page rejects is still a
+  fixture that renders. The mock now carries `scope` and four realistic sockets
+  (two listeners, one connection, one udp), so the captured page shows its
+  filters, notice and socket cards.
+- **The gate now names the fields.** `check-capture-coverage.py` required the
+  three page lists to agree but never asked whether a mock satisfied its page. It
+  now does for `network.snapshot` - the fields the page validates - with a
+  negative test that drops `scope` and expects the failure.
+
 ## 2026-12-15 the folder indexes now name each other completely
 
 - **Four pairs were silent, which is not the same as deliberate.** `upstream` and
