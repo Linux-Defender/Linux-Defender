@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- The distro CI job is fully digest-pinned, which also clears the CodeQL
+  Pinned-Dependencies alert it raised. `debian:12`, `fedora:41` and the Rust
+  toolchain image are named by sha256, and the toolchain is copied from the Rust
+  image instead of installing rustup through an unpinned `curl | sh`; both distros
+  compile with the same pinned compiler, so the comparison is about the libc.
 - The cancellation tests no longer need procps either. They sent SIGINT by spawning
   `/bin/kill`, which a minimal image lacks; they now call `kill(2)` directly, so the
   Debian 12 job tests cancellation instead of failing with ENOENT.

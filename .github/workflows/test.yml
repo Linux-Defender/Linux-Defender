@@ -175,11 +175,15 @@ jobs:
       matrix:
         include:
           - name: Debian 12
-            image: debian:12
-            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates curl git libglib2.0-dev passwd pkg-config
+            image: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates git libglib2.0-dev passwd pkg-config
           - name: Fedora 41
-            image: fedora:41
-            deps: dnf install -y ca-certificates curl gcc gcc-c++ git glib2-devel make pkgconf-pkg-config shadow-utils
+            image: fedora:41@sha256:893f7eeffce8e3e2bb2bc62786ba5603fb1e0bd6ba07091acb892266b95bafdf
+            deps: dnf install -y ca-certificates gcc gcc-c++ git glib2-devel make pkgconf-pkg-config shadow-utils
+    env:
+      # Pinned by digest, like the distro images: a mutable `rust:latest` would
+      # make "it passed yesterday" mean nothing, and CodeQL flags it.
+      TOOLCHAIN: rust:1.83.0-slim-bookworm@sha256:540c902e99c384163b688bbd8b5b8520e94e7731b27f7bd0eaa56ae1960627ab
     steps:
       - name: Verify dispatched commit
         if: inputs.expected_sha != ''
@@ -193,17 +197,24 @@ jobs:
         with:
           persist-credentials: false
 
-      # The core crate is where distro differences bite: glibc, OpenSSL, and the
-      # toolchain. Docker keeps the runner's Ubuntu from deciding that, and
-      # avoids container jobs whose JavaScript actions would need Node inside the
-      # image. The desktop WebKit build stays on ubuntu-22.04 next door.
-      #
+      # The core crate is where distro differences bite: glibc and the system
+      # libraries. The compiler is the same pinned Rust release for both distros
+      # so the two results are comparable; the distro still decides the libc.
+      - name: Fetch the pinned Rust toolchain
+        run: |
+          docker create --name ld-toolchain "$TOOLCHAIN"
+          docker cp ld-toolchain:/usr/local/rustup "$RUNNER_TEMP/rustup"
+          docker cp ld-toolchain:/usr/local/cargo "$RUNNER_TEMP/cargo"
+          docker rm ld-toolchain
+
       # The tests run as a desktop user, not root: an unreadable file is readable
       # to root, and stored credentials need a readable /etc/machine-id, which a
       # bare image does not have. Both were found by the first run of this job.
       - name: Build and test the core crate on ${{ matrix.name }}
         run: |
           docker run --rm -v "$PWD:/src" -w /src \
+            -v "$RUNNER_TEMP/rustup:/usr/local/rustup" \
+            -v "$RUNNER_TEMP/cargo:/usr/local/cargo" \
             -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
             "${{ matrix.image }}" \
             bash -euxo pipefail -c '
@@ -211,6 +222,6 @@ jobs:
               printf "0123456789abcdef0123456789abcdef\n" > /etc/machine-id
               groupadd -o -g "$HOST_GID" tester 2>/dev/null || true
               useradd -o -u "$HOST_UID" -g "$HOST_GID" -m tester
-              chown -R "$HOST_UID:$HOST_GID" /src
-              su - tester -c "curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \$HOME/.cargo/env && cd /src && cargo test -p linux-defender-core --locked"
+              chown -R "$HOST_UID:$HOST_GID" /src /usr/local/rustup /usr/local/cargo
+              su - tester -c "export RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:\$PATH; cd /src && cargo test -p linux-defender-core --locked"
             '

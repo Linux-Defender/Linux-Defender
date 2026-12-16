@@ -15,6 +15,11 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   `fail-fast: false` means one distro cannot hide the other. The desktop
   WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
   packages are known.
+- **CodeQL was right about the new job.** Its first analysis flagged
+  `test.yml` for an unpinned dependency: the rustup `curl | sh`, and the images
+  by tag. Both distro images and the `rust:1.83.0-slim-bookworm` toolchain are
+  named by sha256 now, and the toolchain is copied out of the image (pinned
+  compiler for both distros, distro libc still decides the result).
 - **And in the tests themselves.** The two cancellation tests spawned
   `/bin/kill` to send SIGINT, so on Debian they failed with ENOENT - a test
   problem, but the same missing-procps assumption. They call `kill(2)` now,
