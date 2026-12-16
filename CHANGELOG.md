@@ -51,7 +51,10 @@
   test workflow builds each in its own container (`distro` job, matrix, `fail-fast:
   false`), so a glibc, OpenSSL or compiler difference between the distros the
   formats target is caught before a tag rather than after it. The desktop WebKit
-  build keeps its pinned `ubuntu-22.04` job.
+  build keeps its pinned `ubuntu-22.04` job. The first run caught its own
+  environment assumptions: the suite runs as a desktop user and the image gets
+  a `/etc/machine-id`, because root reads "unreadable" fixtures and sealed
+  credentials need that id.
 - The shipped screenshots are checked against the live UI, so they cannot go stale again. `scripts/check-screenshot-freshness.py` re-captures every view through the harness and fails when a committed image differs by more than antialiasing noise (0.2% of pixels); it starts the dev server itself, reuses one already on 1420, and stops only the one it started. The automated gates run its history mode, which fails when the visual surface moved without a re-capture, proving both ancestry and timestamp against `screenshots/verified.json`, a small record of the UI commit each capture was checked against, so a rewritten history cannot slip through and a pixel-identical UI change still needs an explicit re-verification - pixels are machine-specific, because CI's Chromium laid text out differently and made every image differ by 3-37%. Eleven negative tests cover a swapped image, a resized window, a missing capture, and a stale history.
 - The Discussions tab belongs to the maintainer again. Every blog thread was deleted on 2026-12-12 except the welcome thread #36, and that decision now lives in `discussions-policy.json`, which `--sync` reads: it reports each post as `pending` with the reason instead of seeding, so a maintenance run cannot quietly refill the tab. `--apply` remains the explicit override.
 - A ClamAV desktop-app comparison, written for this project rather than copied. It lists Linux Defender honestly, including the rows where ClamUI or another app is the better choice, and its figures were read from the repositories (release assets, catalog counts, audit modules) rather than from upstream's page.

@@ -168,7 +168,7 @@ jobs:
   distro:
     name: Distro toolchain (${{ matrix.name }})
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     strategy:
       # One distro failing must not hide the other.
       fail-fast: false
@@ -176,10 +176,10 @@ jobs:
         include:
           - name: Debian 12
             image: debian:12
-            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates curl git libglib2.0-dev pkg-config
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates curl git libglib2.0-dev passwd pkg-config
           - name: Fedora 41
             image: fedora:41
-            deps: dnf install -y ca-certificates curl gcc gcc-c++ git glib2-devel make pkgconf-pkg-config
+            deps: dnf install -y ca-certificates curl gcc gcc-c++ git glib2-devel make pkgconf-pkg-config shadow-utils
     steps:
       - name: Verify dispatched commit
         if: inputs.expected_sha != ''
@@ -193,11 +193,24 @@ jobs:
         with:
           persist-credentials: false
 
-      # The core crate is where distro differences bite: glibc, OpenSSL, and
-      # the toolchain. Docker keeps the runner's Ubuntu from deciding that, and
-      # avoids container jobs whose JavaScript actions would need Node inside
-      # the image. The desktop WebKit build stays on ubuntu-22.04 next door.
+      # The core crate is where distro differences bite: glibc, OpenSSL, and the
+      # toolchain. Docker keeps the runner's Ubuntu from deciding that, and
+      # avoids container jobs whose JavaScript actions would need Node inside the
+      # image. The desktop WebKit build stays on ubuntu-22.04 next door.
+      #
+      # The tests run as a desktop user, not root: an unreadable file is readable
+      # to root, and stored credentials need a readable /etc/machine-id, which a
+      # bare image does not have. Both were found by the first run of this job.
       - name: Build and test the core crate on ${{ matrix.name }}
         run: |
-          docker run --rm -v "$PWD:/src" -w /src "${{ matrix.image }}" \
-            bash -euxo pipefail -c '${{ matrix.deps }} && curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . $HOME/.cargo/env && cargo test -p linux-defender-core --locked'
+          docker run --rm -v "$PWD:/src" -w /src \
+            -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
+            "${{ matrix.image }}" \
+            bash -euxo pipefail -c '
+              ${{ matrix.deps }}
+              printf "0123456789abcdef0123456789abcdef\n" > /etc/machine-id
+              groupadd -o -g "$HOST_GID" tester 2>/dev/null || true
+              useradd -o -u "$HOST_UID" -g "$HOST_GID" -m tester
+              chown -R "$HOST_UID:$HOST_GID" /src
+              su - tester -c "curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . \$HOME/.cargo/env && cd /src && cargo test -p linux-defender-core --locked"
+            '

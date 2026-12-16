@@ -15,6 +15,11 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   `fail-fast: false` means one distro cannot hide the other. The desktop
   WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
   packages are known.
+- **The first run paid for itself.** Both jobs failed on four tests, none of
+  them a Linux Defender bug: as root the "unreadable" fixture is readable,
+  and a bare image has no `/etc/machine-id`, so sealed credentials could not
+  be stored. The job now creates a machine-id and runs the suite as a
+  desktop user created with the runner's uid, which is what users have.
 - **Decision recorded.** The maintainer set the next release to **0.8.0**; the
   version files and the tag stay at 0.7.6 until that release is cut.
 
