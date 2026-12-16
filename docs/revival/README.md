@@ -30,6 +30,7 @@ this, so the folder cannot quietly become a third place for everything.
 | --- | --- |
 | [RELEASE-READINESS.md](RELEASE-READINESS.md) | What is ready to ship, which commands prove it, and what still needs a human? |
 | [clamtk/README.md](clamtk/README.md) | What did the abandoned ClamTk line do, and what did we take from it? |
+| [RELEASE-NOTES-0.8.0.md](RELEASE-NOTES-0.8.0.md) | What will the 0.8.0 release say, and what is still unpublished? (draft) |
 
 ## Adding a record
 
