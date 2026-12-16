@@ -21,16 +21,30 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Screenshot coverage:** `check-capture-coverage.py` fails when a `PageId` is
   missing from either capture path, so a new page cannot ship uncaptured.
 - **Next release: 0.8.0** (maintainer decision, 2026-12-15). The version files
-  At cut time: bump the workspace version to 0.8.0, rewrite `RELEASE_NOTES.md`
-  from the Unreleased section of `CHANGELOG.md`, run `scripts/release-readiness.py`
-  until it prints READY, then follow the release skill (tag, sign, draft, verify
+  stay at 0.7.6 and the tag stays put until the release is actually cut. At cut
+  time: bump the workspace version to 0.8.0, rewrite `RELEASE_NOTES.md` from the
+  Unreleased section of `CHANGELOG.md`, run `scripts/release-readiness.py` until
+  it prints READY, then follow the release skill (tag, sign, draft, verify
   assets, re-pin the AUR). Nothing in this paragraph is done yet.
-  stay at 0.7.6 and the tag stays put until the release is actually cut.
 - **Verified 2026-12-15:** `CHECK OK`, `DEEP AUDIT OK: 0 failure(s)`, and every
   workflow on `92587de5` green. v0.7.6 is still the published release; main has
   moved past it with docs, site, guidance and screenshots only - the shipped
   binaries and the tag are untouched.
 
+
+### Update 2026-12-16
+
+- **Credential seal:** `aes-gcm` 0.11 and `walkdir` 3 landed. The wire format is
+  unchanged and a value sealed by the 0.10 crate is a compatibility test, so
+  stored credentials survive the upgrade; every package format built green.
+- **Native capture:** `scripts/capture-app-window.sh --xvfb` re-execs inside
+  `xvfb-run` with software GL, so the real Tauri/WebKitGTK window is capturable
+  without a desktop; a missing runner fails before any file is written.
+- **Stores:** `docs/release/STORES.md` records the exact AUR, Flathub and Snap
+  submission steps and the human blockers; each stays a CI artifact until those
+  steps are done.
+- **Final head 2026-12-16:** `6eba118f`, 18/18 workflows green, 0 open CodeQL
+  alerts, `DEEP AUDIT OK: 0 failure(s)`, 486 guard tests, `CHECK OK`.
 
 Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.
