@@ -28,6 +28,7 @@ on every page, and a second copy is dead code that drifts independently.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -95,6 +96,24 @@ def check(root: Path = ROOT) -> list[str]:
         ):
             if marker not in text:
                 failures.append(f"Starlight light header contrast rule lost ({marker})")
+
+        # A phone header must wrap the docs title instead of clipping it.
+        # Starlight gives .title-wrapper `overflow: clip`, so a nowrap title
+        # silently loses its last letters ("Linux Defender Documentatio") and
+        # the search button still takes its space. Measured at 390x844.
+        small = re.search(r"@media \(max-width: 30rem\) \{(.*?)\n\}", text, re.S)
+        if not small:
+            failures.append("the phone-width docs header rule is gone")
+        else:
+            body = small.group(1)
+            for marker in (
+                ".title-wrapper",
+                "overflow: visible",
+                ".site-title",
+                "white-space: normal",
+            ):
+                if marker not in body:
+                    failures.append(f"phone-width docs header lost {marker}")
 
     comments = root / "website/src/components/Comments.astro"
     if comments.exists():

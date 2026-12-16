@@ -78,6 +78,25 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
 
+## How this stays true
+
+The tokens and the pairing are not maintained by reading them carefully:
+
+- `scripts/check-palette-parity.py` compares the app's `--accent`, foreground,
+  warning, danger and protection-state tokens with the site's `--color-guard-*`
+  mapping, and fails on a difference.
+- `scripts/check-semantic-colors.py` keeps caution states amber rather than
+  error red, so a degraded check never reads as a failure.
+- `scripts/check-website-a11y.py` holds the phone-width docs header: Starlight
+  clips `.title-wrapper`, so the title must wrap at 30rem instead of losing its
+  last letters (measured at 390x844: it read "Linux Defender Documentatio").
+- Screenshots are pinned by SHA-256 in `scripts/screenshot-manifest.json` and
+  cannot change without a review, and `scripts/check-screenshot-freshness.py`
+  fails when the UI moves past the set that was recorded as verified.
+- For the native window, `scripts/capture-app-window.sh --launch` opens the
+  debug build, captures only that window and stops it; the title lookup needs no
+  focus, and screen-wide tools require an explicit `--allow-screen`.
+
 ## Brand assets
 
 - `icons/io.github.linuxdefender.linuxdefender.svg` — canonical app icon (ink tile,

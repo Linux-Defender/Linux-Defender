@@ -47,9 +47,18 @@
   display: block;
 }
 
-@media (max-width: 25rem) {
+/* The docs header must show its whole title on a phone. Starlight clips
+   .title-wrapper with `overflow: clip`, so a nowrap title silently loses its
+   last letters ("Linux Defender Documentatio"); a smaller font alone does not
+   fix the clip. Wrapping keeps every word and leaves the search button room. */
+@media (max-width: 30rem) {
+  .title-wrapper {
+    overflow: visible;
+  }
   .site-title {
-    font-size: var(--sl-text-base);
+    font-size: 0.95rem;
+    line-height: 1.15;
+    white-space: normal;
   }
 }
 

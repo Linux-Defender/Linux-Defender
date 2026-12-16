@@ -4,6 +4,26 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the docs header stopped cutting its own name
+
+- **Found by measuring, not by reading.** At 390x844 the Starlight header showed
+  "Linux Defender Documentatio": `.title-wrapper` is `overflow: clip`, so the
+  last letters were simply gone, and the earlier small-width rule only shrank
+  the font, which cannot fix a clip. The title now wraps to two lines below
+  30rem and the wrapper stops clipping. Re-measured at 390 and 1280: the whole
+  name is visible at both.
+- **Guarded where the other header contracts live.** `check-website-a11y.py`
+  already held the search label and light-header contrast by reading the
+  stylesheet, so it now also requires the phone-width block to keep
+  `.title-wrapper { overflow: visible }` and `.site-title { white-space:
+  normal }`; `test_website_a11y.py` removes the declaration and expects the
+  failure (7 tests).
+- **The native capture gained its old paths back.** The original usage lines,
+  the backend list (Spectacle, gnome-screenshot, grim, import, scrot, ffmpeg)
+  and the focus note are restored alongside `--launch`, and `scrot -u` plus
+  `xdotool windowactivate` are back as the focused-window path - additive, with
+  the geometry check and `--allow-screen` opt-in kept.
+
 ## 2026-12-15 the native-window capture stopped reading the desktop
 
 - **The failure mode was privacy, not layout.** `capture-app-window.sh` looked up

@@ -11,6 +11,21 @@
 #   bash scripts/capture-app-window.sh [out.png] --launch     # open it, capture it, close it
 #   bash scripts/capture-app-window.sh [out.png] --wait=20    # wait longer for the window
 #
+# The original two-step way still works, and is the shortest:
+#   bun run --cwd desktop tauri dev          # in another terminal
+#   bash scripts/capture-app-window.sh [out.png]
+#   # Then: read <out.png> with your image-capable tool.
+#
+# Works with any Linux Defender build (native, AppImage, Flatpak, Snap, RPM):
+# it captures a window, not a package. Supports KDE/Wayland (Spectacle),
+# GNOME (gnome-screenshot), wlroots/Sway/Hyprland (grim), and X11
+# (ImageMagick import / scrot / ffmpeg), with graceful failure if none exists.
+#
+# Focus the Linux Defender window first when you use --active-window or
+# --allow-screen, which read the focused window or the whole screen. The
+# default title lookup needs no focus (Wayland clients cannot be focused with
+# xdotool), so an open window is enough.
+#
 # The window is found by title (xdotool), which covers X11 and Wayland sessions
 # through XWayland: no focus needed, and only that window is read. A stale id
 # from a dead process is rejected, and the captured file is checked against the
@@ -39,7 +54,8 @@ for arg in "$@"; do
         --allow-screen) allow_screen=1 ;;
         --wait=*) wait_for="${arg#--wait=}" ;;
         --help)
-            sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'
+            # Every leading comment line, however long the header grows.
+            awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"
             exit 0
             ;;
         -*) echo "ERROR: unknown option $arg" >&2; exit 2 ;;
@@ -108,9 +124,20 @@ fi
 
 if [ "$captured" -eq 0 ] && [ "$active" -eq 1 ]; then
     echo "Reading the focused window (--active-window)..."
+    # Every tool below reads "whatever is focused", so make the app focused
+    # first when the session allows it. No app window, no windowactivate.
+    if [ -n "${DISPLAY:-}" ] && command -v xdotool >/dev/null 2>&1; then
+        fid="$(window_id)"
+        if [ -n "$fid" ]; then xdotool windowactivate "$fid" >/dev/null 2>&1 || true; sleep 1; fi
+    fi
     if command -v spectacle >/dev/null 2>&1; then
         if spectacle -b -n -a -d 1200 -o "$OUT" >/dev/null 2>&1; then captured=1; fi
-    elif command -v gnome-screenshot >/dev/null 2>&1; then
+    fi
+    if [ "$captured" -eq 0 ] && command -v scrot >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then
+        echo "Capturing focused window with scrot (X11)..."
+        if scrot -u "$OUT" >/dev/null 2>&1; then captured=1; fi
+    fi
+    if [ "$captured" -eq 0 ] && command -v gnome-screenshot >/dev/null 2>&1; then
         if gnome-screenshot -w -f "$OUT" >/dev/null 2>&1; then captured=1; fi
     fi
 fi

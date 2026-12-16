@@ -64,6 +64,20 @@ def test_clean_tree_passes() -> None:
         assert result.returncode == 0, result.stderr
 
 
+
+def test_phone_header_clipping_returns() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        css = tmp / "website/src/styles/starlight.css"
+        css.write_text(
+            css.read_text(encoding="utf-8").replace("    white-space: normal;\n", ""),
+            encoding="utf-8",
+        )
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "white-space: normal" in result.stderr
+
 def test_missing_style_makes_the_wiring_incomplete() -> None:
     with tempfile.TemporaryDirectory() as raw:
         tmp = Path(raw)
@@ -136,6 +150,7 @@ def main() -> int:
         test_budget_drift_is_reported,
         test_duplicate_script_budget_is_rejected,
         test_exemption_without_a_reason_is_rejected,
+        test_phone_header_clipping_returns,
         test_workflow_step_drift_is_reported,
     ]
     for test in tests:
