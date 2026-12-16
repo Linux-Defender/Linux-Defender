@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- Store publication is written down instead of implied. `docs/release/STORES.md`
+  gives the exact AUR, Flathub and Snap steps and what is waiting on a maintainer
+  account, so a green CI build is never mistaken for a store listing.
 - The native window can be captured without a display: `capture-app-window.sh --xvfb`
   re-execs inside `xvfb-run` with software GL, and fails before writing a file if the
   runner is missing. The real Tauri/WebKitGTK window is now reachable on headless CI.

@@ -24,6 +24,7 @@ and it does not own the changelog or the tag.
 | --- | --- |
 | [READINESS.md](READINESS.md) | What is ready to ship, which commands prove it, and what still needs a human? |
 | [NOTES-0.8.0.md](NOTES-0.8.0.md) | What will the 0.8.0 release say, and what is still unpublished? |
+| [STORES.md](STORES.md) | How do the AUR, Flathub and Snap channels get published, and what is waiting on a human? |
 
 ## Adding a record
 

@@ -236,6 +236,7 @@ forgotten or orphaned.
 - [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
 - [docs/release/READINESS](release/READINESS.md)
 - [docs/release/README](release/README.md)
+- [docs/release/STORES](release/STORES.md)
 
 ## Our decisions and evidence: revival records
 
