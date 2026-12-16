@@ -4,6 +4,15 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 AppImage bundling retries a dropped download
+
+An aarch64 AppImage build failed on a push that changed no build code: Tauri's
+bundler fetched linuxdeploy and got a 504, which aborted the architecture. The
+downloader is not ours to fix, so `run_tauri_bundle` now retries only when the
+output matches a transient network failure (5xx, timeout, reset, DNS), up to
+three attempts, and keeps a real compile or packaging failure on the first one.
+The failed job was re-run as well.
+
 ## 2026-12-16 quarantine keeps its record through an unmount
 
 Upstream #641 closed a gap this tree still had: a delete asked only whether the

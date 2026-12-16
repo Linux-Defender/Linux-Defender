@@ -123,6 +123,32 @@ clean_build_environment() {
     fi
 }
 
+# Tauri downloads linuxdeploy and the AppImage runtime while bundling. A
+# transient 5xx or a dropped connection once failed an aarch64 build with no
+# code change, so retry only those, and let a real compile or packaging error
+# fail on the first attempt.
+run_tauri_bundle() {
+    local attempt=1 status output
+    output="$(mktemp)"
+    while :; do
+        if (cd "$PROJECT_ROOT/desktop" && \
+            bun run tauri build --verbose --features host-power-off --config "$TAURI_CONFIG" --bundles appimage) >"$output" 2>&1; then
+            rm -f "$output"
+            return 0
+        fi
+        status=$?
+        cat "$output" >&2
+        if [ "$attempt" -ge 3 ] || ! grep -Eqi 'http status: 5[0-9][0-9]|timed out|connection reset|temporary failure|Could not resolve|network is unreachable' "$output"; then
+            rm -f "$output"
+            return "$status"
+        fi
+        rm -f "$output"
+        log "Bundler tool download failed (attempt $attempt); retrying in 15s"
+        attempt=$((attempt + 1))
+        sleep 15
+    done
+}
+
 build_tauri_bundle() {
     clean_build_environment
     rm -rf "$BUILD_DIR"
@@ -137,8 +163,7 @@ build_tauri_bundle() {
     # Keep linuxdeploy diagnostics visible: Tauri otherwise suppresses its
     # stderr at the default error log level, turning packaging failures into
     # an unactionable generic error.
-    (cd "$PROJECT_ROOT/desktop" && \
-        bun run tauri build --verbose --features host-power-off --config "$TAURI_CONFIG" --bundles appimage)
+    run_tauri_bundle
     [ -x "$RELEASE_DIR/linux-defender" ] || die "Tauri did not produce target/release/linux-defender"
     [ -x "$RELEASE_DIR/linux-defender-scheduled-scan" ] || die "scheduled scan helper was not built"
     [ -x "$RELEASE_DIR/linux-defender-apply-preferences" ] || die "privileged helper was not built"

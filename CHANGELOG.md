@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- The AppImage build retries a transient tool download. `run_tauri_bundle`
+  retries only 5xx/timeout/connection failures up to three times, so a dropped
+  linuxdeploy download no longer fails an architecture while a real compile or
+  packaging error still fails on the first attempt.
 - Quarantine records survive an unmounted volume: each payload records the
   identity of the folder that holds it, and a delete only drops the database entry
   when that same folder is present; an empty directory left at the mount point - or
