@@ -81,6 +81,43 @@ pub fn run_host(
 }
 
 /// Runs a host command whose arguments may contain non-UTF-8 paths.
+/// Pids whose command name is exactly `name`, read from `/proc`.
+///
+/// `pgrep` and `pidof` belong to procps, which a minimal image does not ship, so
+/// spawning them failed and a running clamd was reported as stopped - found by
+/// the Debian 12 CI job. `/proc` needs nothing installed. Non-Linux returns
+/// empty and the callers keep their command-based fallback.
+pub fn pids_named(name: &str) -> Vec<u32> {
+    #[cfg(target_os = "linux")]
+    {
+        let mut pids = Vec::new();
+        if let Ok(entries) = std::fs::read_dir("/proc") {
+            for entry in entries.flatten() {
+                let file = entry.file_name();
+                let pid = file.to_string_lossy();
+                if pid.is_empty() || !pid.bytes().all(|byte| byte.is_ascii_digit()) {
+                    continue;
+                }
+                // comm holds the executable name, newline-terminated and
+                // truncated to 15 bytes; every name asked for is shorter.
+                if let Ok(comm) = std::fs::read_to_string(entry.path().join("comm")) {
+                    if comm.trim_end() == name {
+                        if let Ok(pid) = pid.parse() {
+                            pids.push(pid);
+                        }
+                    }
+                }
+            }
+        }
+        pids
+    }
+    #[cfg(not(target_os = "linux"))]
+    {
+        let _ = name;
+        Vec::new()
+    }
+}
+
 pub fn run_host_os(
     program: &str,
     args: &[OsString],
@@ -544,9 +581,10 @@ fn clamd_daemon_status() -> (String, Option<String>) {
             saw_service = true;
         }
     }
-    if run_host("pgrep", &["-x".to_owned(), "clamd".to_owned()], Some(5))
-        .map(|output| output.status.success())
-        .unwrap_or(false)
+    if !pids_named("clamd").is_empty()
+        || run_host("pgrep", &["-x".to_owned(), "clamd".to_owned()], Some(5))
+            .map(|output| output.status.success())
+            .unwrap_or(false)
     {
         return (
             "running".to_owned(),
@@ -1365,6 +1403,17 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
 
 #[cfg(test)]
 mod tests {
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn process_lookup_reads_the_name_from_proc() {
+        // This very test process is the fixture: no command is spawned, which
+        // is the point - the helper exists because procps may not be installed.
+        let comm = std::fs::read_to_string(format!("/proc/{}/comm", std::process::id()))
+            .expect("own comm");
+        assert!(super::pids_named(comm.trim_end()).contains(&std::process::id()));
+        assert!(super::pids_named("linux-defender-no-such-process").is_empty());
+    }
+
     fn supply(root: &std::path::Path, name: &str, files: &[(&str, &str)]) {
         let dir = root.join(name);
         std::fs::create_dir_all(&dir).expect("supply");

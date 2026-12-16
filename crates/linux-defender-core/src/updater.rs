@@ -718,6 +718,10 @@ fn stop_hint() -> String {
 }
 
 fn pidof_freshclam() -> Option<String> {
+    if let Some(pid) = crate::host::pids_named("freshclam").first() {
+        return Some(pid.to_string());
+    }
+    // Non-Linux, and a Linux whose /proc is not readable.
     run_host("pidof", &["freshclam".to_owned()], Some(5))
         .ok()
         .filter(|output| output.status.success())

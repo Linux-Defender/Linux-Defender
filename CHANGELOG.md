@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- ClamAV daemon detection no longer depends on `procps`. A running `clamd` and the
+  `freshclam` pid are now read from `/proc`, with the old `pgrep`/`pidof` call kept
+  as the fallback for a system whose `/proc` is not readable; on a minimal image
+  those programs are absent, and the app reported a running daemon as stopped.
 - Cancelling an update kills its process group on a system without `procps`. The
   termination helper spawned `kill`, which exists as a shell builtin but not as a
   program in a minimal image, so the spawn failed silently and a stubborn child

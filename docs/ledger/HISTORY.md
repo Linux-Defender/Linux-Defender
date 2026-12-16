@@ -15,6 +15,12 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   `fail-fast: false` means one distro cannot hide the other. The desktop
   WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
   packages are known.
+- **The same gap in two more places.** `pgrep` (is clamd running?) and `pidof`
+  (freshclam pid) are procps too, so the Debian job's finding applied to them
+  as well: on a minimal image both spawns fail and a running daemon reads as
+  stopped. Both now read `/proc/*/comm` through `host::pids_named`, keep the
+  command as a non-Linux/unreadable-/proc fallback, and a test proves the
+  lookup finds its own test process without spawning anything.
 - **A real portability bug, not just a test problem.** After the root and
   machine-id fixes, Debian still failed one test: `terminate_group` spawned
   `kill`, and `debian:12` ships it only as a shell builtin, so spawning it
