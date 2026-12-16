@@ -39,6 +39,39 @@ class CaptureAppWindowTests(unittest.TestCase):
         self.assertIn("--xvfb", result.stdout)
         self.assertIn("xvfb-run", result.stdout)
 
+    def test_xvfb_reexec_strips_the_flag_and_disables_compositing(self) -> None:
+        with tempfile.TemporaryDirectory() as stub_bin:
+            stub = Path(stub_bin) / "xvfb-run"
+            stub.write_text(
+                "#!/bin/sh\n"
+                'echo "STUB $*" >&2\n'
+                'echo "SOFTWARE $LIBGL_ALWAYS_SOFTWARE" >&2\n'
+                'echo "COMPOSITING $WEBKIT_DISABLE_COMPOSITING_MODE" >&2\n',
+                encoding="utf-8",
+            )
+            stub.chmod(0o755)
+            env = {
+                key: value
+                for key, value in os.environ.items()
+                if key not in {"DISPLAY", "WAYLAND_DISPLAY", "XDG_SESSION_TYPE"}
+            }
+            env["PATH"] = f"{stub_bin}:/usr/bin:/bin"
+            result = subprocess.run(
+                ["/bin/bash", str(SCRIPT), "/tmp/xvfb-proof.png", "--xvfb", "--wait=7"],
+                cwd=ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("STUB -a -s -screen 0 1680x1050x24", result.stderr)
+        self.assertIn("/tmp/xvfb-proof.png", result.stderr)
+        self.assertNotIn("--xvfb", result.stderr)
+        self.assertIn("SOFTWARE 1", result.stderr)
+        self.assertIn("COMPOSITING 1", result.stderr)
+
     def test_xvfb_without_the_runner_fails_clearly(self) -> None:
         # A tiny PATH proves the message comes from this check, not from a
         # broken host install; the script must exit before touching anything.
