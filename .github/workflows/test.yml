@@ -178,7 +178,7 @@ jobs:
             image: debian:12@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
             deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates git libglib2.0-dev passwd pkg-config
           - name: Fedora 41
-            image: fedora:41@sha256:893f7eeffce8e3e2bb2bc62786ba5603fb1e0bd6ba07091acb892266b95bafdf
+            image: fedora:41@sha256:f1a3fab47bcb3c3ddf3135d5ee7ba8b7b25f2e809a47440936212a3a50957f3d
             deps: dnf install -y ca-certificates gcc gcc-c++ git glib2-devel make pkgconf-pkg-config shadow-utils
     env:
       # Pinned by digest, like the distro images: a mutable `rust:latest` would
