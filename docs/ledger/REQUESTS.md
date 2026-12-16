@@ -23,6 +23,7 @@ superseded row says so and points at the replacement.
 | Upstream ClamUI advanced to `68ead176` | `parity-lock.json`, `crates/linux-defender-core/src/quarantine.rs`, `crates/linux-defender-core/tests/quarantine.rs`, `docs/clamui-fork/PARITY-MATRIX.md` | #641 ported: UUID folder marker, `directory_id` stored on the row and its pending record, migration for both tables, delete refuses when the marker is absent (empty stand-in after unmount) or NULL (legacy). Two regression tests; quarantine suite 22/22. #654 already carried (`release.yml` uploads assets, release skill has the checklist). |
 | Build AppImage aarch64 failed on a transient 504 | `appimage/build-appimage.sh`, `.github/workflows/build-appimage.yml` | `run_tauri_bundle` retries only 5xx/timeout/reset/DNS failures, three attempts, and fails fast otherwise; `bash -n` clean, `check-source-invariants.py` OK, failed job re-run |
 | The deferred aes-gcm 0.11 major bump | `Cargo.toml`, `Cargo.lock`, `crates/linux-defender-core/src/secrets.rs`, `flathub/cargo-sources.json` | Only the nonce API changed; a 0.10-sealed fixture still opens and rejects the wrong account. Core 23 suites green, clippy `-D warnings` clean, packaging consistency OK |
+| Native capture needed a live display; distro jobs hit Docker 429 | `scripts/capture-app-window.sh`, `scripts/tests/test_capture_app_window.py`, `.github/workflows/test.yml` | `--xvfb` re-execs under `xvfb-run` with software GL and fails before writing without it (2 tests, 6/6 in the file); distro pulls retry 4x with backoff; workflows parse 35/35 |
 
 ## Site
 

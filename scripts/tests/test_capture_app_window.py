@@ -33,6 +33,35 @@ class CaptureAppWindowTests(unittest.TestCase):
             check=False,
         )
 
+    def test_xvfb_mode_is_documented(self) -> None:
+        result = self.run_script("--help")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("--xvfb", result.stdout)
+        self.assertIn("xvfb-run", result.stdout)
+
+    def test_xvfb_without_the_runner_fails_clearly(self) -> None:
+        # A tiny PATH proves the message comes from this check, not from a
+        # broken host install; the script must exit before touching anything.
+        with tempfile.TemporaryDirectory() as empty:
+            env = {
+                key: value
+                for key, value in os.environ.items()
+                if key not in {"DISPLAY", "WAYLAND_DISPLAY", "XDG_SESSION_TYPE"}
+            }
+            env["PATH"] = empty
+            result = subprocess.run(
+                ["/bin/bash", str(SCRIPT), "--xvfb", str(Path(empty) / "out.png")],
+                cwd=ROOT,
+                env=env,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("xvfb-run", result.stderr)
+        self.assertFalse((Path(empty) / "out.png").exists())
+
     def test_help_exits_cleanly(self) -> None:
         result = self.run_script("--help")
         self.assertEqual(result.returncode, 0, result.stderr)

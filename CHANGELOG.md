@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- The native window can be captured without a display: `capture-app-window.sh --xvfb`
+  re-execs inside `xvfb-run` with software GL, and fails before writing a file if the
+  runner is missing. The real Tauri/WebKitGTK window is now reachable on headless CI.
+- The distro CI jobs retry their Docker pulls with backoff, so a Docker Hub 429
+  throttles a retry instead of failing Debian/Fedora.
 - The credential seal moved to `aes-gcm` 0.11 and `walkdir` 3. The wire format
   is unchanged: a value sealed by the 0.10 crate still opens, proven by a
   fixture in `secrets.rs`, so no stored credential is lost by the upgrade.

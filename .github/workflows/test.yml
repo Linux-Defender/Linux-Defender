@@ -203,6 +203,18 @@ jobs:
       # so the two results are comparable; the distro still decides the libc.
       - name: Fetch the pinned Rust toolchain
         run: |
+          # Docker Hub answers 429 under load; a transient throttle must not fail
+          # a distro build, so pull explicitly with backoff before creating.
+          pull_with_retry() {
+            for attempt in 1 2 3 4; do
+              if docker pull "$1"; then return 0; fi
+              echo "docker pull $1 failed (attempt $attempt); retrying in $((attempt * 15))s"
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          pull_with_retry "$TOOLCHAIN"
+          pull_with_retry "${{ matrix.image }}"
           docker create --name ld-toolchain "$TOOLCHAIN"
           docker cp ld-toolchain:/usr/local/rustup "$RUNNER_TEMP/rustup"
           # Only the proxies, not the image's registry cache: a stale manifest in

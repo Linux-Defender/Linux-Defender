@@ -9,6 +9,8 @@
 # Usage:
 #   bash scripts/capture-app-window.sh [out.png]              # window already open
 #   bash scripts/capture-app-window.sh [out.png] --launch     # open it, capture it, close it
+#   bash scripts/capture-app-window.sh [out.png] --xvfb       # no display: run under Xvfb
+#   bash scripts/capture-app-window.sh [out.png] --launch --xvfb --wait=30
 #   bash scripts/capture-app-window.sh [out.png] --wait=20    # wait longer for the window
 #
 # The original two-step way still works, and is the shortest:
@@ -36,6 +38,10 @@
 #                    (Spectacle/gnome-screenshot). Check the PNG is the app.
 #   --allow-screen   last resort: screenshot the whole screen (grim/root
 #                    window/ffmpeg). Never used implicitly.
+#   --xvfb           when DISPLAY is empty, re-exec inside `xvfb-run` with
+#                    software GL and compositing disabled, so the native window
+#                    can be captured on a headless CI runner or over SSH. Combine
+#                    it with --launch, which starts the built app on that display.
 #
 # --launch needs a built app at target/debug/linux-defender (or
 # $LINUX_DEFENDER_BIN):
@@ -46,12 +52,14 @@ OUT=""
 launch=0
 active=0
 allow_screen=0
+xvfb=0
 wait_for=10
 for arg in "$@"; do
     case "$arg" in
         --launch) launch=1 ;;
         --active-window) active=1 ;;
         --allow-screen) allow_screen=1 ;;
+        --xvfb) xvfb=1 ;;
         --wait=*) wait_for="${arg#--wait=}" ;;
         --help)
             # Every leading comment line, however long the header grows.
@@ -62,6 +70,23 @@ for arg in "$@"; do
         *) if [ -z "$OUT" ]; then OUT="$arg"; fi ;;
     esac
 done
+# A headless host has no DISPLAY, so the native window cannot exist yet. Re-run
+# the whole script inside Xvfb; --launch then starts the app on that display.
+if [ "$xvfb" -eq 1 ] && [ -z "${DISPLAY:-}" ]; then
+    if ! command -v xvfb-run >/dev/null 2>&1; then
+        echo "ERROR: --xvfb needs xvfb-run; install xvfb (Debian: apt install xvfb)." >&2
+        exit 1
+    fi
+    forwarded=()
+    for arg in "$@"; do
+        [ "$arg" = "--xvfb" ] || forwarded+=("$arg")
+    done
+    export LIBGL_ALWAYS_SOFTWARE=1
+    export WEBKIT_DISABLE_COMPOSITING_MODE=1
+    export WEBKIT_DISABLE_DMABUF_RENDERER=1
+    exec xvfb-run -a -s "-screen 0 1680x1050x24" "$0" ${forwarded[@]+"${forwarded[@]}"}
+fi
+
 OUT="${OUT:-/tmp/opencode/linux-defender-window.png}"
 mkdir -p "$(dirname -- "$OUT")"
 captured=0

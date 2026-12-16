@@ -4,6 +4,17 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 the native window is capturable without a display
+
+`capture-app-window.sh` needed a live X11/Wayland session, so the last mile was
+only ever verified by hand. `--xvfb` now re-execs the script inside `xvfb-run`
+with `LIBGL_ALWAYS_SOFTWARE` and compositing disabled, which lets a headless CI
+runner open the real Tauri/WebKitGTK window with `--launch` and capture it; a
+missing `xvfb-run` exits before any file is written, and two tests pin both the
+documented flag and that failure. In the same pass, the Debian/Fedora matrix
+jobs started failing on a Docker Hub 429, so their image pulls now back off and
+retry four times instead of failing the build on a throttle.
+
 ## 2026-12-16 the credential seal moves to aes-gcm 0.11
 
 The aes-gcm major bump had been deferred because the sealed settings format must
