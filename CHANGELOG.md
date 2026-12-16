@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Cancelling an update kills its process group on a system without `procps`. The
+  termination helper spawned `kill`, which exists as a shell builtin but not as a
+  program in a minimal image, so the spawn failed silently and a stubborn child
+  kept running (and wrote its marker). It now calls `kill(2)` through libc, which
+  needs nothing installed. Found by the new Debian 12 CI job, not by reading.
 - The docs header no longer clips its title on a phone. Starlight gives `.title-wrapper` `overflow: clip`, so at 390px the header read "Linux Defender Documentatio" with no ellipsis to show anything was missing. Below 30rem the title now wraps to two lines (0.95rem, `line-height: 1.15`) and the wrapper stops clipping; `check-website-a11y.py` fails if that rule loses any of its declarations, with a negative test.
 - Native-window capture can no longer photograph the desktop, or the wrong window. A stale window id left by a dead process made `import` fail, and the script then fell through to a whole-screen tool - on this session it captured an unrelated application. It now finds the window by title among *live* windows, refuses a file whose size is not that window's geometry, and keeps grim/root-window/ffmpeg behind `--allow-screen` (`--active-window` for a native-Wayland client). `--launch` opens an existing debug build, waits for the window, captures it and stops only that process group; `capture-all.sh --launch` uses it, and `test_capture_app_window.py` fails if a failed run leaves a file or if a screen tool runs before the opt-in.
 - The Network page's review capture shows connections instead of an error. The visual harness returned a `network.snapshot` without `scope`, which the page's validator rejects, so every review pass photographed "Could not load network connections" for a page that works; the mock now carries `scope` and four realistic sockets, and `check-capture-coverage.py` fails when the mock loses a field the page tests.

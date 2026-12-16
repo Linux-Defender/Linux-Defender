@@ -961,17 +961,30 @@ fn isolate_process_group(command: &mut Command) {
 #[cfg(not(unix))]
 fn isolate_process_group(_command: &mut Command) {}
 
+/// Signals the whole process group, so a shell's children die with it.
+///
+/// `kill` is not part of POSIX and a minimal image ships no `procps`, where the
+/// spawn simply failed and the group survived - found by the Debian container
+/// job, not by reading. The syscall needs nothing installed, and TERM/KILL are
+/// fixed by the ABI, so a number is passed instead of parsing its name.
+#[cfg(unix)]
 fn terminate_group(pid: u32, signal: &str) {
-    let _ = run_host(
-        "kill",
-        &[
-            "-s".to_owned(),
-            signal.to_owned(),
-            "--".to_owned(),
-            format!("-{pid}"),
-        ],
-        Some(5),
-    );
+    let signal = match signal {
+        "TERM" => libc::SIGTERM,
+        "KILL" => libc::SIGKILL,
+        _ => return,
+    };
+    // SAFETY: kill(2) with a negative pid only delivers a signal; it reads and
+    // writes no memory of ours. A dead or reused group makes it return an
+    // error, which is ignored on purpose: the child is already gone.
+    unsafe {
+        libc::kill(-(pid as libc::pid_t), signal);
+    }
+}
+
+#[cfg(not(unix))]
+fn terminate_group(pid: u32, signal: &str) {
+    let _ = (pid, signal);
 }
 
 enum UpdateOutput {

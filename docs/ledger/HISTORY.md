@@ -15,6 +15,12 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   `fail-fast: false` means one distro cannot hide the other. The desktop
   WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
   packages are known.
+- **A real portability bug, not just a test problem.** After the root and
+  machine-id fixes, Debian still failed one test: `terminate_group` spawned
+  `kill`, and `debian:12` ships it only as a shell builtin, so spawning it
+  failed and the stubborn child group survived long enough to write its
+  marker. Cancellation now calls `kill(2)` directly through libc - nothing
+  to install, same behaviour on every Unix. Fedora passed throughout.
 - **The first run paid for itself.** Both jobs failed on four tests, none of
   them a Linux Defender bug: as root the "unreadable" fixture is readable,
   and a bare image has no `/etc/machine-id`, so sealed credentials could not
