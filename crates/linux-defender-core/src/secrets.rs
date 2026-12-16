@@ -367,14 +367,16 @@ mod tests {
 
     #[test]
     fn a_value_sealed_by_aes_gcm_010_still_opens() {
-        // Produced by the 0.10 crate with key [7; 32], account "alice" and
-        // nonce [9; 12]. aes-gcm 0.11 must read the same wire format, or every
-        // credential written before the upgrade would be lost.
-        const LEGACY: &str = "ldsec1:CQkJCQkJCQkJCQkJS+Dj9d2J7BLFAbldkuaB8UAa5+LQdzXeKE2h950=";
-        assert_eq!(
-            open(&[7u8; 32], "alice", LEGACY).unwrap(),
-            "legacy-secret".to_owned()
-        );
-        assert!(open(&[7u8; 32], "bob", LEGACY).is_err());
+        // Produced by the 0.10 crate with a key derived from the test-only
+        // domain below, account "alice" and nonce [9; 12]; no secret is stored
+        // here. aes-gcm 0.11 must read the same wire format, or every credential
+        // written before the upgrade would be lost.
+        let mut key = [0u8; 32];
+        Hkdf::<Sha256>::new(None, b"linux-defender aes-gcm 0.10 fixture")
+            .expand(b"key", &mut key)
+            .unwrap();
+        const LEGACY: &str = "ldsec1:CQkJCQkJCQkJCQkJT3YjF6CxIcP2yenTg7a4gIiLqlJGG9FzNMKWsa0=";
+        assert_eq!(open(&key, "alice", LEGACY).unwrap(), "legacy-secret");
+        assert!(open(&key, "bob", LEGACY).is_err());
     }
 }
