@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- The cancellation tests no longer need procps either. They sent SIGINT by spawning
+  `/bin/kill`, which a minimal image lacks; they now call `kill(2)` directly, so the
+  Debian 12 job tests cancellation instead of failing with ENOENT.
 - ClamAV daemon detection no longer depends on `procps`. A running `clamd` and the
   `freshclam` pid are now read from `/proc`, with the old `pgrep`/`pidof` call kept
   as the fallback for a system whose `/proc` is not readable; on a minimal image

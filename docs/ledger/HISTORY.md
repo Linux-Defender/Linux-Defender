@@ -15,6 +15,10 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   `fail-fast: false` means one distro cannot hide the other. The desktop
   WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
   packages are known.
+- **And in the tests themselves.** The two cancellation tests spawned
+  `/bin/kill` to send SIGINT, so on Debian they failed with ENOENT - a test
+  problem, but the same missing-procps assumption. They call `kill(2)` now,
+  which is what the product does too.
 - **The same gap in two more places.** `pgrep` (is clamd running?) and `pidof`
   (freshclam pid) are procps too, so the Debian job's finding applied to them
   as well: on a minimal image both spawns fail and a running daemon reads as

@@ -8,6 +8,22 @@ use std::{
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
+/// Sends SIGINT to a child without spawning `kill`.
+///
+/// `/bin/kill` comes from procps, which a minimal image does not ship, so these
+/// cancellation tests failed with ENOENT on Debian 12 instead of reporting a
+/// wrong result. The syscall needs nothing installed.
+fn send_sigint(child: &std::process::Child) -> std::io::Result<()> {
+    // SAFETY: kill(2) only delivers a signal to a pid we own; it touches no
+    // memory of ours.
+    let rc = unsafe { libc::kill(child.id() as libc::pid_t, libc::SIGINT) };
+    if rc == 0 {
+        Ok(())
+    } else {
+        Err(std::io::Error::last_os_error())
+    }
+}
+
 fn cli() -> Command {
     Command::new(env!("CARGO_BIN_EXE_linux-defender-cli"))
 }
@@ -877,11 +893,7 @@ exec /bin/sleep 30
         .spawn()
         .expect("start cancellable CLI scan");
     thread::sleep(Duration::from_millis(250));
-    let signal_status = Command::new("/bin/kill")
-        .args(["-INT", &child.id().to_string()])
-        .status()
-        .expect("send SIGINT to CLI scan");
-    assert!(signal_status.success(), "send SIGINT");
+    send_sigint(&child).expect("send SIGINT to CLI scan");
     let output = child.wait_with_output().expect("reap CLI scan");
 
     assert_eq!(output.status.code(), Some(130), "{}", stderr(&output));
@@ -929,11 +941,7 @@ exec /bin/sleep 30
         .spawn()
         .expect("start text CLI scan");
     thread::sleep(Duration::from_millis(250));
-    let signal_status = Command::new("/bin/kill")
-        .args(["-INT", &child.id().to_string()])
-        .status()
-        .expect("send SIGINT to CLI scan");
-    assert!(signal_status.success(), "send SIGINT");
+    send_sigint(&child).expect("send SIGINT to CLI scan");
     let output = child.wait_with_output().expect("reap text CLI scan");
 
     assert_eq!(output.status.code(), Some(130), "{}", stderr(&output));
