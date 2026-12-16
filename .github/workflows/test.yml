@@ -164,3 +164,40 @@ jobs:
 
       - name: Validate built-site links
         run: python3 scripts/check-built-links.py website/dist
+
+  distro:
+    name: Distro toolchain (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # One distro failing must not hide the other.
+      fail-fast: false
+      matrix:
+        include:
+          - name: Debian 12
+            image: debian:12
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends build-essential ca-certificates curl git libglib2.0-dev pkg-config
+          - name: Fedora 41
+            image: fedora:41
+            deps: dnf install -y ca-certificates curl gcc gcc-c++ git glib2-devel make pkgconf-pkg-config
+    steps:
+      - name: Verify dispatched commit
+        if: inputs.expected_sha != ''
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          ACTUAL_SHA: ${{ github.sha }}
+        run: test "$EXPECTED_SHA" = "$ACTUAL_SHA"
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # The core crate is where distro differences bite: glibc, OpenSSL, and
+      # the toolchain. Docker keeps the runner's Ubuntu from deciding that, and
+      # avoids container jobs whose JavaScript actions would need Node inside
+      # the image. The desktop WebKit build stays on ubuntu-22.04 next door.
+      - name: Build and test the core crate on ${{ matrix.name }}
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src "${{ matrix.image }}" \
+            bash -euxo pipefail -c '${{ matrix.deps }} && curl --proto =https --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal && . $HOME/.cargo/env && cargo test -p linux-defender-core --locked'

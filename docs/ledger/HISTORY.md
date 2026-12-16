@@ -4,6 +4,20 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the toolchain is tested on more than Ubuntu
+
+- **The sweep's one real gap.** Every CI job ran on `ubuntu-22.04`/`ubuntu-latest`
+  while the app ships for ten families and seven formats, so a Debian or Fedora
+  glibc/OpenSSL/compiler difference could only appear after a tag. `test.yml`
+  gains a `distro` matrix job that builds and tests the core crate inside
+  `debian:12` and `fedora:41` containers. Docker is used from a normal job so
+  the JavaScript actions (`checkout`) keep running on the runner, and
+  `fail-fast: false` means one distro cannot hide the other. The desktop
+  WebKitGTK build stays on its pinned `ubuntu-22.04` job, where the GTK
+  packages are known.
+- **Decision recorded.** The maintainer set the next release to **0.8.0**; the
+  version files and the tag stay at 0.7.6 until that release is cut.
+
 ## 2026-12-15 the docs header stopped cutting its own name
 
 - **Found by measuring, not by reading.** At 390x844 the Starlight header showed

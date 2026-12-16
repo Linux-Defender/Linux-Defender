@@ -22,7 +22,9 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `osv-scan.yml` | Weekly | Every lockfile (Rust application and fuzz, all three Bun workspaces) through OSV-Scanner, the engine behind the GitHub advisory page. |
 | `upstream-freshness.yml` | Weekly | Imported skill hashes in `skills-lock.json` and every reviewed upstream head in `parity-lock.json` (ClamUI, Lenspect, ClamTk, ClamAV Bytecode Compiler, four ClamTk desktop plugins, ClamTk build files, Thunar Shredder). |
 
-Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
+`test.yml` runs the headless core tests, the Tauri desktop build, the website build and link
+validation, and a Debian 12/Fedora 41 container matrix (`distro`) so a distro toolchain
+difference fails before a tag instead of after it. Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
 `i18n.yml`, `website.yml`, `dependency-review.yml`,
 `dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events. Every
 workflow also declares `workflow_dispatch` so it can be triggered manually for
