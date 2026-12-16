@@ -237,7 +237,6 @@ forgotten or orphaned.
 ## Our decisions and evidence: revival records
 
 - [docs/revival/README](revival/README.md)
-- [docs/revival/RELEASE-NOTES-0.8.0](revival/RELEASE-NOTES-0.8.0.md)
 - [docs/revival/RELEASE-READINESS](revival/RELEASE-READINESS.md)
 - [docs/revival/clamtk/ISSUES](revival/clamtk/ISSUES.md)
 - [docs/revival/clamtk/README](revival/clamtk/README.md)

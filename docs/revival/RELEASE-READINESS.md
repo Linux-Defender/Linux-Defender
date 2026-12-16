@@ -21,6 +21,10 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Screenshot coverage:** `check-capture-coverage.py` fails when a `PageId` is
   missing from either capture path, so a new page cannot ship uncaptured.
 - **Next release: 0.8.0** (maintainer decision, 2026-12-15). The version files
+  At cut time: bump the workspace version to 0.8.0, rewrite `RELEASE_NOTES.md`
+  from the Unreleased section of `CHANGELOG.md`, run `scripts/release-readiness.py`
+  until it prints READY, then follow the release skill (tag, sign, draft, verify
+  assets, re-pin the AUR). Nothing in this paragraph is done yet.
   stay at 0.7.6 and the tag stays put until the release is actually cut.
 - **Verified 2026-12-15:** `CHECK OK`, `DEEP AUDIT OK: 0 failure(s)`, and every
   workflow on `92587de5` green. v0.7.6 is still the published release; main has
