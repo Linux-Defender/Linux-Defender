@@ -4,6 +4,23 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 upstream advanced to ff36bbff
+
+Upstream ClamUI moved eight commits past the reviewed `38dac2d2`. Two were
+defects here and are ported: a target that is both infected and errored now
+keeps its error message in the text report (#632), and quarantine cleanup reads
+stored detection dates in Rust instead of comparing strings in SQL, so legacy
+local-clock rows age in local time and a fold/gap reading is never deleted
+(#639). Four are not applicable: the private scan-file test refactor (#643), the
+systemd rollback on a failed cron switch (#642, this tree provisions the new
+backend before clearing the old one), the a11y navigation selector (#645) and
+the duplicate Quick Scan fix (#646), because our header button is named
+"Scan System (Quick Scan)" and the duplicate-name situation does not exist. The
+remaining two are an upstream screenshot deletion (#653) and a blog post (#650).
+`parity-lock.json` and the matrix now pin `b4f8ad30` (one further commit, #658,
+requires semver 7.8.6, which this repository's lock already resolves), and the
+freshness check reports zero drift.
+
 ## 2026-12-16 release records leave the revival folder
 
 The revival folder had drifted again: release readiness and the 0.8.0 notes had

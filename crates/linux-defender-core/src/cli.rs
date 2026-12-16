@@ -657,8 +657,11 @@ fn run_scan(ctx: &Context, args: &[String]) -> i32 {
         .unwrap_or(threats.len() as u64);
     // A target the user named that does not exist is an error in its own right:
     // reporting "clean" for a scan that silently skipped half its inputs is how
-    // a missing file looks like a clean bill of health.
-    let has_errors = !missing_targets.is_empty() || scan_has_errors(&result);
+    // a missing file looks like a clean bill of health. Infected targets can
+    // also carry an error message (a file found and then unreadable), so they
+    // are collected before the error decision, not after it.
+    let errors = scan_errors(&result);
+    let has_errors = !missing_targets.is_empty() || !errors.is_empty() || scan_has_errors(&result);
     let cancelled = scan_is_cancelled(&result);
     let infected = infected_count > 0 || scan_is_infected(&result);
 
@@ -854,7 +857,7 @@ fn scan_errors(result: &Value) -> Vec<String> {
         .as_array()
         .into_iter()
         .flatten()
-        .filter(|target| target["status"].as_str() == Some("error"))
+        .filter(|target| matches!(target["status"].as_str(), Some("error" | "infected")))
         .filter_map(|target| target["error_message"].as_str().map(ToOwned::to_owned))
         .collect()
 }
@@ -967,7 +970,7 @@ fn print_scan_text(
             for error in scan_errors(result) {
                 println!("  {}", sanitize_line(&error));
             }
-        } else if !infected && !cancelled {
+        } else if !infected && !cancelled && threats.is_empty() {
             println!("{}", tr(Some(ctx), "No threats found."));
         }
     }

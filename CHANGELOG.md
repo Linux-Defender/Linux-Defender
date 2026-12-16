@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Scan and quarantine fixes from upstream. An infected target that also carries an
+  error message is now reported instead of vanishing from the text output, and
+  quarantine cleanup compares detection dates in local time: legacy rows written
+  without an offset age correctly, and a timestamp a DST gap or fold makes
+  unplaceable is never deleted. Upstream pin advanced to `b4f8ad30`.
 - Release records have their own folder. The readiness report and the 0.8.0 notes
   draft moved from `docs/revival/` to `docs/release/`, so the revival folder is
   only the dead ClamTk line again. The ownership mesh now covers eight folders

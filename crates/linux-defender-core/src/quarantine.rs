@@ -1093,11 +1093,14 @@ impl QuarantineManager {
         let seconds = (days.max(0) as u64).saturating_mul(86_400);
         let cutoff = unix_timestamp().saturating_sub(seconds);
         let connection = self.connection()?;
+        // Compare in Rust, not in SQL: a legacy row holds the local clock with
+        // no offset, and string comparison against a UTC cutoff is wrong by
+        // the zone offset (and refuses to account for DST at all).
         let mut statement = connection.prepare(
-            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions FROM quarantine WHERE replace(detection_date, 'T', ' ') < datetime(?1, 'unixepoch') ORDER BY detection_date ASC",
+            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions FROM quarantine ORDER BY detection_date ASC",
         ).map_err(|error| error.to_string())?;
         let rows = statement
-            .query_map([cutoff as i64], entry_from_row)
+            .query_map([], entry_from_row)
             .map_err(|error| error.to_string())?;
         let entries = rows
             .collect::<Result<Vec<_>, _>>()
@@ -1106,6 +1109,14 @@ impl QuarantineManager {
         drop(connection);
         let mut removed = 0;
         for entry in entries {
+            // An unplaceable reading (a local time the zone skipped or repeated)
+            // is never treated as old, so cleanup cannot delete a fresh entry.
+            let Some(detected) = detection_epoch(&entry.detection_date) else {
+                continue;
+            };
+            if detected < 0 || detected as u64 >= cutoff {
+                continue;
+            }
             if self
                 .delete_payload(&entry.quarantine_path.as_path())
                 .is_ok()
@@ -1600,6 +1611,38 @@ fn sidecar_path(db_path: &Path, suffix: &[u8]) -> PathBuf {
     PathBuf::from(OsString::from_vec(raw))
 }
 
+/// Seconds since the epoch for a stored detection date.
+///
+/// The Rust backend writes RFC 3339 with an offset; the Python era wrote the
+/// local clock without one. A local reading that the zone maps to a fold or a
+/// gap cannot be placed with certainty, so it returns `None` and cleanup leaves
+/// the entry alone rather than ageing it wrongly.
+fn detection_epoch(value: &str) -> Option<i64> {
+    let value = value.trim();
+    if let Ok(timestamp) = value.parse::<jiff::Timestamp>() {
+        return Some(timestamp.as_second());
+    }
+    let candidate = if value.len() == 10 {
+        format!("{value}T00:00:00")
+    } else {
+        value.to_owned()
+    };
+    let civil = jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S%.f", &candidate)
+        .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%dT%H:%M:%S", &candidate))
+        .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%d %H:%M:%S%.f", &candidate))
+        .or_else(|_| jiff::civil::DateTime::strptime("%Y-%m-%d %H:%M:%S", &candidate))
+        .ok()?;
+    let zone = jiff::tz::TimeZone::system();
+    let ambiguous = zone.to_ambiguous_timestamp(civil);
+    if ambiguous.is_ambiguous() {
+        return None;
+    }
+    ambiguous
+        .compatible()
+        .ok()
+        .map(|timestamp| timestamp.as_second())
+}
+
 fn unix_timestamp() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -1754,5 +1797,21 @@ mod tests {
         unlink_name(parent.directory.as_raw_fd(), &parent.name).unwrap();
         assert!(!moved_ancestor.join("quarantine/payload").exists());
         assert_eq!(fs::read(victim).unwrap(), b"must not be deleted");
+    }
+
+    #[test]
+    fn detection_epoch_reads_both_stored_shapes_and_rejects_junk() {
+        let rfc3339 = "2026-12-15T10:00:00Z";
+        assert_eq!(
+            detection_epoch(rfc3339),
+            Some(rfc3339.parse::<jiff::Timestamp>().unwrap().as_second())
+        );
+        assert!(detection_epoch("2026-12-15 10:00:00").is_some());
+        assert!(detection_epoch("2026-12-15T10:00:00").is_some());
+        assert_eq!(
+            detection_epoch("2026-12-15"),
+            detection_epoch("2026-12-15T00:00:00")
+        );
+        assert_eq!(detection_epoch("not a date"), None);
     }
 }
