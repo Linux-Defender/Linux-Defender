@@ -17,7 +17,7 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
   packages are known.
 - **CodeQL was right about the new job.** Its first analysis flagged
   `test.yml` for an unpinned dependency: the rustup `curl | sh`, and the images
-  by tag. Both distro images and the `rust:1.83.0-slim-bookworm` toolchain are
+  by tag. Both distro images and the `rust:1.100.1-slim-bookworm` toolchain (the release this repo is developed with; 1.83 could not even parse the lockfile's edition-2024 crates) are
   named by sha256 now, and the toolchain is copied out of the image (pinned
   compiler for both distros, distro libc still decides the result).
 - **And in the tests themselves.** The two cancellation tests spawned

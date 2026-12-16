@@ -182,8 +182,9 @@ jobs:
             deps: dnf install -y ca-certificates gcc gcc-c++ git glib2-devel make pkgconf-pkg-config shadow-utils
     env:
       # Pinned by digest, like the distro images: a mutable `rust:latest` would
-      # make "it passed yesterday" mean nothing, and CodeQL flags it.
-      TOOLCHAIN: rust:1.83.0-slim-bookworm@sha256:540c902e99c384163b688bbd8b5b8520e94e7731b27f7bd0eaa56ae1960627ab
+      # make "it passed yesterday" mean nothing, and CodeQL flags it. This is the
+      # same release the repository is developed and released with.
+      TOOLCHAIN: rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
     steps:
       - name: Verify dispatched commit
         if: inputs.expected_sha != ''
@@ -204,7 +205,9 @@ jobs:
         run: |
           docker create --name ld-toolchain "$TOOLCHAIN"
           docker cp ld-toolchain:/usr/local/rustup "$RUNNER_TEMP/rustup"
-          docker cp ld-toolchain:/usr/local/cargo "$RUNNER_TEMP/cargo"
+          # Only the proxies, not the image's registry cache: a stale manifest in
+          # there made cargo 1.83-era parsing fail on an edition-2024 crate.
+          docker cp ld-toolchain:/usr/local/cargo/bin "$RUNNER_TEMP/cargo-bin"
           docker rm ld-toolchain
 
       # The tests run as a desktop user, not root: an unreadable file is readable
@@ -214,7 +217,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" -w /src \
             -v "$RUNNER_TEMP/rustup:/usr/local/rustup" \
-            -v "$RUNNER_TEMP/cargo:/usr/local/cargo" \
+            -v "$RUNNER_TEMP/cargo-bin:/usr/local/cargo/bin:ro" \
             -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
             "${{ matrix.image }}" \
             bash -euxo pipefail -c '
@@ -222,6 +225,6 @@ jobs:
               printf "0123456789abcdef0123456789abcdef\n" > /etc/machine-id
               groupadd -o -g "$HOST_GID" tester 2>/dev/null || true
               useradd -o -u "$HOST_UID" -g "$HOST_GID" -m tester
-              chown -R "$HOST_UID:$HOST_GID" /src /usr/local/rustup /usr/local/cargo
-              su - tester -c "export RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:\$PATH; cd /src && cargo test -p linux-defender-core --locked"
+              chown -R "$HOST_UID:$HOST_GID" /src /usr/local/rustup
+              su - tester -c "export RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/tmp/cargo PATH=/usr/local/cargo/bin:\$PATH; mkdir -p /tmp/cargo; cd /src && cargo test -p linux-defender-core --locked"
             '
