@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- The credential seal moved to `aes-gcm` 0.11 and `walkdir` 3. The wire format
+  is unchanged: a value sealed by the 0.10 crate still opens, proven by a
+  fixture in `secrets.rs`, so no stored credential is lost by the upgrade.
 - The AppImage build retries a transient tool download. `run_tauri_bundle`
   retries only 5xx/timeout/connection failures up to three times, so a dropped
   linuxdeploy download no longer fails an architecture while a real compile or

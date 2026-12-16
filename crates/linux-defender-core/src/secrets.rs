@@ -130,9 +130,10 @@ fn random_nonce() -> std::io::Result<[u8; NONCE_LEN]> {
 pub(crate) fn seal(key: &[u8; 32], account: &str, plaintext: &str) -> Result<String, SealError> {
     let cipher = Aes256Gcm::new_from_slice(key).map_err(|_| SealError::Unreadable)?;
     let nonce = random_nonce().map_err(|_| SealError::Unreadable)?;
+    let nonce = Nonce::try_from(&nonce[..]).map_err(|_| SealError::Unreadable)?;
     let ciphertext = cipher
         .encrypt(
-            Nonce::from_slice(&nonce),
+            &nonce,
             Payload {
                 msg: plaintext.as_bytes(),
                 aad: account.as_bytes(),
@@ -156,9 +157,10 @@ pub(crate) fn open(key: &[u8; 32], account: &str, sealed: &str) -> Result<String
     }
     let (nonce, ciphertext) = raw.split_at(NONCE_LEN);
     let cipher = Aes256Gcm::new_from_slice(key).map_err(|_| SealError::Unreadable)?;
+    let nonce = Nonce::try_from(nonce).map_err(|_| SealError::Unreadable)?;
     let plaintext = cipher
         .decrypt(
-            Nonce::from_slice(nonce),
+            &nonce,
             Payload {
                 msg: ciphertext,
                 aad: account.as_bytes(),
@@ -361,5 +363,18 @@ mod tests {
             let bytes: Vec<u8> = (0..length).map(|n| (n * 37 + 11) as u8).collect();
             assert_eq!(base64_decode(&base64_encode(&bytes)), Some(bytes));
         }
+    }
+
+    #[test]
+    fn a_value_sealed_by_aes_gcm_010_still_opens() {
+        // Produced by the 0.10 crate with key [7; 32], account "alice" and
+        // nonce [9; 12]. aes-gcm 0.11 must read the same wire format, or every
+        // credential written before the upgrade would be lost.
+        const LEGACY: &str = "ldsec1:CQkJCQkJCQkJCQkJS+Dj9d2J7BLFAbldkuaB8UAa5+LQdzXeKE2h950=";
+        assert_eq!(
+            open(&[7u8; 32], "alice", LEGACY).unwrap(),
+            "legacy-secret".to_owned()
+        );
+        assert!(open(&[7u8; 32], "bob", LEGACY).is_err());
     }
 }

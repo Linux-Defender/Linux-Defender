@@ -4,6 +4,16 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 the credential seal moves to aes-gcm 0.11
+
+The aes-gcm major bump had been deferred because the sealed settings format must
+survive it. Testing it in a throwaway worktree showed the code only needed the
+nonce conversion (`TryFrom` instead of the deprecated `from_slice`), not a
+format change: AES-256-GCM output is identical. A fixture produced by the 0.10
+crate is now a test, `a_value_sealed_by_aes_gcm_010_still_opens`, which also
+proves the account name is still authenticated. `walkdir` moves to 3 in the same
+change, and the Flatpak Cargo sources are regenerated.
+
 ## 2026-12-16 AppImage bundling retries a dropped download
 
 An aarch64 AppImage build failed on a push that changed no build code: Tauri's
