@@ -4,15 +4,17 @@
 # the production site in both color schemes. Outputs PNGs to one directory for
 # review with an image-capable tool.
 #
-#   ./scripts/capture-all.sh [out-dir] [--verify] [--agent]
+#   ./scripts/capture-all.sh [out-dir] [--verify] [--agent] [--launch]
 #
 #   --verify  run the same static/type checks the gates use before capturing.
 #   --agent   also record an agent-desktop accessibility snapshot of the real
 #             app (when the CLI is installed). WebKitGTK content may be hidden
 #             on Wayland; the JSON then records that honestly instead of
 #             pretending the tree was read.
+#   --launch  open the built app for the native shot instead of requiring one
+#             already running (needs target/debug/linux-defender).
 #
-# Prerequisites: `bun run --cwd desktop tauri dev` running for the native shot,
+# Prerequisites: `bun run --cwd desktop tauri dev` (or --launch) for the native shot,
 # `bun run --cwd desktop dev` for the harness, a local site preview for the site
 # shots, and frozen website dependencies installed for Playwright. Missing
 # sources are skipped with a message rather than failing the whole review.
@@ -22,10 +24,12 @@ SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)"
 VERIFY=0
 AGENT=0
+LAUNCH=0
 for arg in "$@"; do
     case "$arg" in
         --verify) VERIFY=1 ;;
         --agent) AGENT=1 ;;
+        --launch) LAUNCH=1 ;;
         -*) ;;
         *) if [ -z "${OUT:-}" ]; then OUT="$arg"; fi ;;
     esac
@@ -42,12 +46,19 @@ if [ "$VERIFY" -eq 1 ]; then
 fi
 
 echo "== Real Tauri/WebKitGTK window =="
-if pgrep -f 'target/debug/linux-defender' >/dev/null 2>&1; then
+# -x, not -f: a -f pattern also matches the shell running this script, which
+# once sent the review down the wrong branch.
+if pgrep -x linux-defender >/dev/null 2>&1; then
     if ! bash "$SCRIPT_DIR/capture-app-window.sh" "$OUT/real-app.png"; then
         CAPTURE_FAILED=1
     fi
+elif [ "$LAUNCH" -eq 1 ]; then
+    if ! bash "$SCRIPT_DIR/capture-app-window.sh" "$OUT/real-app.png" --launch; then
+        echo "WARN: no native window captured; build it with 'bun run --cwd desktop tauri build --debug --no-bundle'"
+        CAPTURE_FAILED=1
+    fi
 else
-    echo "SKIP: start 'bun run --cwd desktop tauri dev' to capture the native window"
+    echo "SKIP: no window open. Run 'bun run --cwd desktop tauri dev', or pass --launch (needs a debug build)."
 fi
 
 # The shipped screenshot set has its own entry point: capture-screenshots.mjs

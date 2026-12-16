@@ -4,6 +4,27 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-15 the native-window capture stopped reading the desktop
+
+- **The failure mode was privacy, not layout.** `capture-app-window.sh` looked up
+  the window with `xdotool search`, and a dead process's id stayed listed long
+  enough for `import` to fail; the script then fell through to a whole-screen
+  tool and saved whatever was on the desktop. On this session the first attempt
+  captured an unrelated application. The lookup now keeps only live windows
+  (`getwindowname` and `getwindowgeometry` both answer), the PNG must match the
+  window's reported geometry or it is deleted and the run fails, and grim,
+  root-window and ffmpeg captures require `--allow-screen`. A native-Wayland
+  client can use `--active-window` instead, which says what it does.
+- **It now runs unattended.** `--launch` starts the existing debug build with the
+  X11 backend, waits for the window, captures it and stops that process group;
+  `capture-all.sh --launch` passes it through. Verified here against the real
+  app: 900x700, real data (209 scans, 7,731 files), process gone afterwards.
+  The shipped AppStream set still comes from the browser harness, so nothing
+  published changed.
+- **Held by tests.** `test_capture_app_window.py` fails if an unknown option is
+  accepted, if a failed run leaves a file behind, or if a screen tool appears
+  before the opt-in flag is read.
+
 ## 2026-12-15 the Network review capture stopped photographing an error
 
 - **The page was right; the fixture was stale.** `snapshotFrom` in `Network.tsx`

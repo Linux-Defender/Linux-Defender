@@ -7,61 +7,134 @@
 # can read the PNG and see what users really see.
 #
 # Usage:
-#   bun run --cwd desktop tauri dev          # in another terminal
-#   bash scripts/capture-app-window.sh [out.png]
-#   # Then: read <out.png> with your image-capable tool.
+#   bash scripts/capture-app-window.sh [out.png]              # window already open
+#   bash scripts/capture-app-window.sh [out.png] --launch     # open it, capture it, close it
+#   bash scripts/capture-app-window.sh [out.png] --wait=20    # wait longer for the window
 #
-# Works with any Linux Defender build (native, AppImage, Flatpak, Snap, RPM):
-# it captures a window, not a package. Supports KDE/Wayland (Spectacle),
-# GNOME (gnome-screenshot), wlroots/Sway/Hyprland (grim), and X11
-# (ImageMagick import / scrot / ffmpeg), with graceful failure if none exists.
+# The window is found by title (xdotool), which covers X11 and Wayland sessions
+# through XWayland: no focus needed, and only that window is read. A stale id
+# from a dead process is rejected, and the captured file is checked against the
+# window's real geometry - a whole-screen fallback would photograph the rest of
+# the desktop, so it is opt-in:
 #
-# Focus the Linux Defender window before running (the Wayland path captures the
-# active window, since Wayland clients cannot be focused with xdotool).
+#   --active-window  native-Wayland client: read the focused window instead
+#                    (Spectacle/gnome-screenshot). Check the PNG is the app.
+#   --allow-screen   last resort: screenshot the whole screen (grim/root
+#                    window/ffmpeg). Never used implicitly.
+#
+# --launch needs a built app at target/debug/linux-defender (or
+# $LINUX_DEFENDER_BIN):
+#   bun run --cwd desktop tauri build --debug --no-bundle
 set -uo pipefail
 
-OUT="${1:-/tmp/opencode/linux-defender-window.png}"
+OUT=""
+launch=0
+active=0
+allow_screen=0
+wait_for=10
+for arg in "$@"; do
+    case "$arg" in
+        --launch) launch=1 ;;
+        --active-window) active=1 ;;
+        --allow-screen) allow_screen=1 ;;
+        --wait=*) wait_for="${arg#--wait=}" ;;
+        --help)
+            sed -n '2,29p' "$0" | sed 's/^# \{0,1\}//'
+            exit 0
+            ;;
+        -*) echo "ERROR: unknown option $arg" >&2; exit 2 ;;
+        *) if [ -z "$OUT" ]; then OUT="$arg"; fi ;;
+    esac
+done
+OUT="${OUT:-/tmp/opencode/linux-defender-window.png}"
 mkdir -p "$(dirname -- "$OUT")"
 captured=0
+app_pgid=""
 
-if [ "${XDG_SESSION_TYPE:-}" = "wayland" ] || [ -n "${WAYLAND_DISPLAY:-}" ]; then
+# First *live* window titled Linux Defender. A dead process can keep its id
+# around long enough for `xdotool search` to return it; `import` then fails or
+# returns black, which is how an earlier version fell through to a screen grab.
+window_id() {
+    command -v xdotool >/dev/null 2>&1 || return 0
+    local id
+    for id in $(xdotool search --name "Linux Defender" 2>/dev/null); do
+        if [ -n "$(xdotool getwindowname "$id" 2>/dev/null)" ] &&
+           xdotool getwindowgeometry "$id" >/dev/null 2>&1; then
+            printf '%s\n' "$id"
+            return 0
+        fi
+    done
+    return 0
+}
+
+if [ "$launch" -eq 1 ]; then
+    root="$(cd "$(dirname "$0")/.." && pwd)"
+    bin="${LINUX_DEFENDER_BIN:-$root/target/debug/linux-defender}"
+    if [ ! -x "$bin" ]; then
+        echo "ERROR: no built app at $bin." >&2
+        echo "Build it first: bun run --cwd desktop tauri build --debug --no-bundle" >&2
+        exit 1
+    fi
+    echo "Launching $bin with the X11 backend..."
+    # Own session so the whole app (and its WebKit children) can be stopped
+    # without touching any instance someone else started.
+    GDK_BACKEND="${GDK_BACKEND:-x11}" setsid nohup "$bin" >/tmp/linux-defender-capture.log 2>&1 &
+    app_pgid=$!
+    trap '[ -n "$app_pgid" ] && kill -TERM -- -"$app_pgid" 2>/dev/null' EXIT
+    for _ in $(seq 1 $((wait_for * 2))); do
+        if [ -n "$(window_id)" ]; then break; fi
+        sleep 0.5
+    done
+    # Let WebKit paint the first frame before the window is read.
+    sleep 2
+fi
+
+wid="$(window_id)"
+if [ -n "$wid" ]; then
+    echo "Capturing window $wid by title with ImageMagick import..."
+    if import -window "$wid" "$OUT" >/dev/null 2>&1 && [ -s "$OUT" ]; then
+        # The file must be the window, not the screen: compare its size with
+        # the geometry X11 reports for that id.
+        want="$(xdotool getwindowgeometry --shell "$wid" 2>/dev/null | awk -F= '/^WIDTH=/{w=$2} /^HEIGHT=/{h=$2} END{if (w && h) print w"x"h}')"
+        got="$(identify -format '%wx%h' "$OUT" 2>/dev/null || true)"
+        if [ -n "$want" ] && [ -n "$got" ] && [ "$want" != "$got" ]; then
+            echo "ERROR: captured $got but window $wid is $want; refusing a mismatched image" >&2
+            rm -f "$OUT"
+        else
+            captured=1
+        fi
+    fi
+fi
+
+if [ "$captured" -eq 0 ] && [ "$active" -eq 1 ]; then
+    echo "Reading the focused window (--active-window)..."
     if command -v spectacle >/dev/null 2>&1; then
-        echo "Capturing active window with Spectacle (Wayland)..."
         if spectacle -b -n -a -d 1200 -o "$OUT" >/dev/null 2>&1; then captured=1; fi
     elif command -v gnome-screenshot >/dev/null 2>&1; then
-        echo "Capturing active window with gnome-screenshot (Wayland)..."
         if gnome-screenshot -w -f "$OUT" >/dev/null 2>&1; then captured=1; fi
-    elif command -v grim >/dev/null 2>&1; then
-        echo "Capturing screen with grim (Wayland/wlroots)..."
+    fi
+fi
+
+if [ "$captured" -eq 0 ] && [ "$allow_screen" -eq 1 ]; then
+    echo "Screenshotting the whole screen (--allow-screen)..."
+    if command -v grim >/dev/null 2>&1 && [ -n "${WAYLAND_DISPLAY:-}" ]; then
         if grim "$OUT" >/dev/null 2>&1; then captured=1; fi
     fi
-fi
-
-if [ "$captured" -eq 0 ] && [ -n "${DISPLAY:-}" ]; then
-    wid=""
-    if command -v xdotool >/dev/null 2>&1; then
-        wid=$(xdotool search --name "Linux Defender" 2>/dev/null | head -n 1 || true)
-        if [ -n "$wid" ]; then xdotool windowactivate "$wid" >/dev/null 2>&1 || true; fi
-    fi
-    if command -v import >/dev/null 2>&1; then
-        echo "Capturing window with ImageMagick import (X11)..."
-        if [ -n "$wid" ]; then
-            if import -window "$wid" "$OUT" >/dev/null 2>&1; then captured=1; fi
-        elif import -window root "$OUT" >/dev/null 2>&1; then captured=1; fi
-    elif command -v scrot >/dev/null 2>&1; then
-        echo "Capturing focused window with scrot (X11)..."
-        if scrot -u "$OUT" >/dev/null 2>&1; then captured=1; fi
+    if [ "$captured" -eq 0 ] && [ -n "${DISPLAY:-}" ]; then
+        if command -v import >/dev/null 2>&1; then
+            if import -window root "$OUT" >/dev/null 2>&1; then captured=1; fi
+        elif command -v ffmpeg >/dev/null 2>&1; then
+            if ffmpeg -y -loglevel quiet -f x11grab -video_size "$(xrandr 2>/dev/null | grep -m1 '\*' | awk '{print $1}' || echo '1920x1080')" -i "$DISPLAY" -frames:v 1 "$OUT" >/dev/null 2>&1; then captured=1; fi
+        fi
     fi
 fi
 
-if [ "$captured" -eq 0 ] && command -v ffmpeg >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ]; then
-    echo "Capturing root window with ffmpeg (x11grab)..."
-    if ffmpeg -y -loglevel quiet -f x11grab -video_size "$(xrandr 2>/dev/null | grep -m1 '\*' | awk '{print $1}' || echo '1920x1080')" -i "$DISPLAY" -frames:v 1 "$OUT" >/dev/null 2>&1; then captured=1; fi
-fi
+if [ -n "$app_pgid" ]; then kill -TERM -- -"$app_pgid" 2>/dev/null; app_pgid=""; fi
 
 if [ "$captured" -eq 0 ]; then
-    echo "ERROR: no supported screenshot tool found for this session (XDG_SESSION_TYPE=${XDG_SESSION_TYPE:-unset})." >&2
-    echo "Install spectacle (KDE), gnome-screenshot (GNOME), or imagemagick + scrot (X11)." >&2
+    echo "ERROR: no Linux Defender window found (searched by title)." >&2
+    echo "Open the app ('bun run --cwd desktop tauri dev', or --launch with a debug build)," >&2
+    echo "or accept another target explicitly: --active-window / --allow-screen." >&2
     exit 1
 fi
 
