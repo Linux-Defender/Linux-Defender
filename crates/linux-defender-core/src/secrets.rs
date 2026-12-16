@@ -371,7 +371,9 @@ mod tests {
         // domain below, account "alice" and nonce [9; 12]; no secret is stored
         // here. aes-gcm 0.11 must read the same wire format, or every credential
         // written before the upgrade would be lost.
-        let mut key = [0u8; 32];
+        // Default-initialised and then filled by HKDF: the buffer is not key
+        // material until expand() writes it.
+        let mut key: [u8; 32] = Default::default();
         Hkdf::<Sha256>::new(None, b"linux-defender aes-gcm 0.10 fixture")
             .expand(b"key", &mut key)
             .unwrap();
