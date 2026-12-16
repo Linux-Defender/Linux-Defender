@@ -28,7 +28,7 @@ backend before clearing the old one), the a11y navigation selector (#645) and
 the duplicate Quick Scan fix (#646), because our header button is named
 "Scan System (Quick Scan)" and the duplicate-name situation does not exist. The
 remaining two are an upstream screenshot deletion (#653) and a blog post (#650).
-`parity-lock.json` and the matrix now pin `b4f8ad30` (one further commit, #658,
+`parity-lock.json` and the matrix now pin `7cfda890` (one further commit, #658,
 requires semver 7.8.6, which this repository's lock already resolves), and the
 freshness check reports zero drift.
 
