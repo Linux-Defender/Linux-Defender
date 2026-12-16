@@ -234,7 +234,7 @@ claims = (
     r"(?P<count>[A-Za-z]+|\d+) skills live in",
     r"AI hub:\*\* (?P<count>[A-Za-z]+|\d+) skills",
 )
-for doc in ("AGENTS.md", "docs/revival/RELEASE-READINESS.md"):
+for doc in ("AGENTS.md", "docs/release/READINESS.md"):
     text = Path(doc).read_text()
     for pattern in claims:
         for found in set(re.findall(pattern, text, re.IGNORECASE)):

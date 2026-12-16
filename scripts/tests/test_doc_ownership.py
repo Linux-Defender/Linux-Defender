@@ -52,25 +52,44 @@ class DocOwnershipGuardTest(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
         return root
 
+    FOLDERS = {
+        "upstream": "external research on live projects",
+        "revival": "revival decisions about the dead line",
+        "release": "release records and readiness",
+        "ledger": "request proof and dated history",
+        "clamui-fork": "fork relationship and porting status",
+        "documentation": "contributor operations and host setup",
+        "translations": "translation and catalog review",
+        "ai-tooling": "assistant adapters and skills",
+    }
+
     def healthy_layout(self) -> dict[str, str]:
         """The real contract in miniature: each index states its owner and
-        routes to the folders it must reach. Mirrors docs/*/README.md."""
-        return {
-            "docs/README.md": "# docs\n\n" + " ".join(f"[{f}]({f}/)" for f in ("upstream", "revival", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling")) + "\n",
-            "docs/upstream/README.md": "# upstream\n\nexternal research on live projects we did not write lives here.\n\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/revival/README.md": "# revival\n\nrevival decisions and release evidence plus the dead line lives here.\n\n- [upstream](../upstream/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/ledger/README.md": "# ledger\n\nrequest proof, losses and the source of truth lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/clamui-fork/README.md": "# clamui-fork\n\nthe fork relationship and porting status lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/documentation/README.md": "# documentation\n\ncontributor operations and host setup lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [translations](../translations/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/translations/README.md": "# translations\n\ntranslation and catalog review workflow lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [ai-tooling](../ai-tooling/README.md)\n",
-            "docs/ai-tooling/README.md": "# ai-tooling\n\nassistant adapters, skills and tooling lives here.\n\n- [upstream](../upstream/README.md)\n- [revival](../revival/README.md)\n- [ledger](../ledger/README.md)\n- [clamui-fork](../clamui-fork/README.md)\n- [documentation](../documentation/README.md)\n- [translations](../translations/README.md)\n",
-            "docs/upstream/REPOSITORIES.md": "# Repositories\n",
-            "docs/revival/RELEASE-READINESS.md": "# Release readiness\n",
-            "docs/clamui-fork/STATUS.md": "# Status\n",
-            "docs/documentation/SCRIPTS.md": "# Scripts\n",
-            "docs/translations/REVIEW.md": "# Review\n",
-            "docs/ai-tooling/NOTES.md": "# Notes\n",
+        routes to every other folder. Derived from one table, like the guard."""
+        layout = {
+            "docs/README.md": "# docs\n\n"
+            + " ".join(f"[{f}]({f}/)" for f in self.FOLDERS)
+            + "\n",
         }
+        for folder, phrase in self.FOLDERS.items():
+            links = "".join(
+                f"- [{other}](../{other}/README.md)\n"
+                for other in self.FOLDERS
+                if other != folder
+            )
+            layout[f"docs/{folder}/README.md"] = f"# {folder}\n\n{phrase} lives here.\n\n{links}"
+        layout.update(
+            {
+                "docs/upstream/REPOSITORIES.md": "# Repositories\n",
+                "docs/release/READINESS.md": "# Readiness\n",
+                "docs/release/NOTES-0.8.0.md": "# Notes\n",
+                "docs/clamui-fork/STATUS.md": "# Status\n",
+                "docs/documentation/SCRIPTS.md": "# Scripts\n",
+                "docs/translations/REVIEW.md": "# Review\n",
+                "docs/ai-tooling/NOTES.md": "# Notes\n",
+            }
+        )
+        return layout
 
     def test_healthy_layout_passes(self) -> None:
         root = self.build(self.healthy_layout())

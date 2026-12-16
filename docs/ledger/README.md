@@ -42,3 +42,5 @@ How an assistant works in this repository is owned by
 - After an interruption, re-establish state from git, the two gates and
   `REQUESTS.md` — never from memory. The protocol is in
   [SESSION-LOSS-LOG.md](SESSION-LOSS-LOG.md).
+
+Release records live in [`../release/`](../release/README.md).

@@ -17,7 +17,7 @@ DOCS = ROOT / "docs"
 # Direct children of docs/ that hold their own documents and therefore need
 # their own index. A new folder must be listed here or its documents are
 # invisible to the guard, so keep this as the single coverage list.
-INDEXED_FOLDERS = ("ai-tooling", "clamui-fork", "documentation", "ledger", "revival", "translations", "upstream")
+INDEXED_FOLDERS = ("ai-tooling", "clamui-fork", "documentation", "ledger", "release", "revival", "translations", "upstream")
 ROOT_INDEXED_FILES = ("DESIGN.md",)
 
 

@@ -117,3 +117,5 @@ never by hand.
 
 Run `python3 scripts/sync-ai-adapters.py --check` after editing
 `ai/AI-ENFORCEMENT.md`, and `bash scripts/check-all.sh` before saying "done".
+
+Release records live in [`../release/`](../release/README.md).

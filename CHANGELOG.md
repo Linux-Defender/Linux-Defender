@@ -4,6 +4,10 @@
 
 ### Fixed
 
+- Release records have their own folder. The readiness report and the 0.8.0 notes
+  draft moved from `docs/revival/` to `docs/release/`, so the revival folder is
+  only the dead ClamTk line again. The ownership mesh now covers eight folders
+  (56 routes) and both gates, their fixtures and the docs skill were updated.
 - The distro CI job is fully digest-pinned, which also clears the CodeQL
   Pinned-Dependencies alert it raised. `debian:12`, `fedora:41` and the Rust
   toolchain image are named by sha256, and the toolchain is copied from the Rust

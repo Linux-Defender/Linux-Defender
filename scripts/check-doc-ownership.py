@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Fail when the docs layout stops stating who owns what.
 
-`docs/` is split by ownership: external research in `docs/upstream/`, revival
-decisions and release evidence in `docs/revival/` (request proof in
-`docs/ledger/`), the fork relationship in `docs/clamui-fork/`,
-contributor operations in `docs/documentation/`, the translation workflow in
+`docs/` is split by ownership: external research in `docs/upstream/`, the dead
+line in `docs/revival/`, release records in `docs/release/`, request proof in
+`docs/ledger/`, the fork relationship in `docs/clamui-fork/`, contributor
+operations in `docs/documentation/`, the translation workflow in
 `docs/translations/`, and assistant tooling in `docs/ai-tooling/`. This guard
 makes that contract executable:
 
@@ -29,7 +29,8 @@ SKILL = ROOT / "ai/skills/linux-defender-docs/SKILL.md"
 # folder -> phrase its index must carry, so the owner is stated, not implied.
 OWNERS = {
     "upstream": "external research",
-    "revival": "revival decisions and release",
+    "revival": "revival decisions",
+    "release": "release",
     "ledger": "request proof",
     "clamui-fork": "fork relationship",
     "documentation": "contributor",
@@ -69,14 +70,11 @@ def main() -> int:
     # never go (external research, dead catalogs) it says so in a "not here" row
     # with the reason. Silence was the gap: a reader could not tell "not
     # relevant" from "forgotten", and a missing route could not fail a gate.
+    # Derived, not hand-written: adding a folder to OWNERS adds its routes
+    # everywhere, so the mesh cannot be half-updated.
     MUST_REACH = {
-        "upstream": ("revival", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling"),
-        "revival": ("upstream", "ledger", "clamui-fork", "documentation", "translations", "ai-tooling"),
-        "ledger": ("revival", "clamui-fork", "upstream", "documentation", "translations", "ai-tooling"),
-        "clamui-fork": ("revival", "ledger", "upstream", "documentation", "translations", "ai-tooling"),
-        "documentation": ("revival", "ledger", "clamui-fork", "upstream", "translations", "ai-tooling"),
-        "translations": ("upstream", "revival", "ledger", "clamui-fork", "documentation", "ai-tooling"),
-        "ai-tooling": ("upstream", "revival", "ledger", "clamui-fork", "documentation", "translations"),
+        folder: tuple(other for other in OWNERS if other != folder)
+        for folder in OWNERS
     }
     for folder, targets in MUST_REACH.items():
         index = DOCS / folder / "README.md"

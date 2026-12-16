@@ -18,6 +18,7 @@ superseded row says so and points at the replacement.
 | Flatpak must actually ship | `linux-defender-x86_64.flatpak`, `-aarch64` | Bundle imported into a throwaway ostree repo, checked out (30 MB), `files/bin/linux-defender --version` prints `linux-defender 0.7.6` |
 | AUR recipes re-pinned after the release | `aur/*/PKGBUILD`, `.SRCINFO` | `scripts/pin-aur-release.py v0.7.6`, `pkgver=0.7.6`, `_commit=ae87804a...` |
 | Do not repeat the unsigned-tag mistake | `ai/skills/linux-defender-release/SKILL.md` | Skill dispatches the signer and verifies `git tag -v` before Release; recovery path documented |
+| Release records had drifted into the revival folder | `docs/release/` (moved out of `docs/revival/`), `docs/release/NOTES-0.8.0.md`, `scripts/check-doc-ownership.py`, `scripts/check-revival-scope.py` | Eight owning folders and 56 routes, both fixtures derived from the gate's table; `check-doc-indexes.py` (8 folders), `check-doc-links.py` (218 files, 0 broken), `test_revival_scope.py` (8/8, including a release record rejected by name), `test_doc_ownership.py` (6/6), `check-all.sh` green |
 
 ## Site
 

@@ -1,11 +1,12 @@
-# Revival decisions and release evidence
+# Revival decisions
 
 **Where this sits:** [docs](../README.md) › revival · [project README](../../README.md)
 
-This folder is the **dead line we came from and the decision it produced**: it
-owns [ClamTk](clamtk/README.md) — the abandoned project the revival replaced —
-and the [release-readiness report](RELEASE-READINESS.md) that says whether the
-result of reviving it is fit to ship.
+This folder is the **dead line we came from**: it owns [ClamTk](clamtk/README.md),
+the abandoned project the revival replaced, and nothing else. The decision that
+came out of reviving it - whether the result is ready to ship, and what the next
+release says - is a release record and lives in
+[`../release/`](../release/README.md).
 
 Nothing here is a live project. ClamUI, the base we forked and still follow,
 lives in [`../clamui-fork/`](../clamui-fork/README.md); any other live project
@@ -16,6 +17,7 @@ this, so the folder cannot quietly become a third place for everything.
 
 | Not here | Home |
 | --- | --- |
+| Release readiness and the next release notes | [`../release/`](../release/README.md) |
 | ClamUI, the live base we forked (status, parity, rebrand) | [`../clamui-fork/`](../clamui-fork/README.md) |
 | Lenspect and every other live external project | [`../upstream/`](../upstream/README.md) |
 | Per-request proof, dated history, session losses, source of truth | [`../ledger/`](../ledger/README.md) |
@@ -28,13 +30,12 @@ this, so the folder cannot quietly become a third place for everything.
 
 | Record | Question it answers |
 | --- | --- |
-| [RELEASE-READINESS.md](RELEASE-READINESS.md) | What is ready to ship, which commands prove it, and what still needs a human? |
 | [clamtk/README.md](clamtk/README.md) | What did the abandoned ClamTk line do, and what did we take from it? |
 
 ## Adding a record
 
-A new record here answers a question about ClamTk or about whether the revival
-is ready to ship. Anything else belongs to the folder above that owns it, and
-linking to it is always better than copying it. Every new document must be named
-by this index: `scripts/check-doc-indexes.py` fails otherwise, and
-`scripts/check-doc-ownership.py` fails if this folder stops declaring what it owns.
+A new record here answers a question about ClamTk. Release readiness, release
+notes and anything else about shipping belong to `../release/`. Every new
+document must be named by this index: `scripts/check-doc-indexes.py` fails
+otherwise, and `scripts/check-revival-scope.py` fails if this folder stops being
+only the dead line.

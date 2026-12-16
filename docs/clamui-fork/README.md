@@ -69,3 +69,4 @@ covers ClamUI, ClamTk, Lenspect, their plugin repos, and the ClamAV bytecode com
   (`clamscan`, `clamdscan`, `freshclam`) — correct, since Linux Defender runs
   host-installed ClamAV.
 
+Release records live in [`../release/`](../release/README.md).

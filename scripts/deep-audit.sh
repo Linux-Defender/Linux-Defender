@@ -70,7 +70,7 @@ concrete fix; no agent edits, commits, or pushes.
 
 Reports: docs/ledger/REQUESTS.md (one row per ask + proof),
 docs/clamui-fork/PARITY-MATRIX.md (parity + deferrals),
-docs/revival/RELEASE-READINESS.md (release evidence),
+docs/release/READINESS.md (release evidence),
 docs/DOC-MAP.md (all docs), docs/documentation/SCRIPTS.md (all tooling).
 EOF
 }

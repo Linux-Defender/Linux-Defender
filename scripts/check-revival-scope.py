@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Fail when `docs/revival/` stops being only the ClamTk line and its decision.
+"""Fail when `docs/revival/` stops being only the ClamTk line.
 
 The owner asked, twice, that the revival folder hold the *dead* projects we came
 from - ClamTk - and nothing else. Twice it drifted anyway: a parity matrix, a
 rebrand audit, a host setup guide and a 352K ledger of request proof all
 accumulated there, because "revival" reads like "everything about the work".
+Release records were the last thing to leave: they answer "is it ready to ship",
+which is about shipping, not about the dead line.
 
 A paragraph saying so was evidently not enough, so this is the paragraph as a
 check. `docs/revival/` may hold exactly:
 
   README.md            the folder index
-  RELEASE-READINESS.md the decision the revival produced
   clamtk/**            the abandoned line it came from
 
 Anything about a *live* project belongs in `docs/clamui-fork/` or
@@ -30,7 +31,6 @@ REVIVAL = ROOT / "docs/revival"
 # a deliberate decision, which is the whole point of the guard.
 ALLOWED_FILES = {
     "README.md",
-    "RELEASE-READINESS.md",
     "clamtk/README.md",
     "clamtk/ISSUES.md",
     "clamtk/RESEARCH.md",
@@ -40,7 +40,7 @@ ALLOWED_DIRS = {"clamtk"}
 # The folders that own everything this one does not. A reader who lands here by
 # mistake must be able to leave, so the index has to link every one of them.
 # "Revival" reads like "all the work"; these are what stop that reading.
-EXITS = ("../clamui-fork/README.md", "../upstream/README.md", "../ledger/README.md")
+EXITS = ("../clamui-fork/README.md", "../upstream/README.md", "../ledger/README.md", "../release/README.md")
 
 
 def main() -> int:
@@ -61,7 +61,7 @@ def main() -> int:
             continue
         if rel not in ALLOWED_FILES:
             failures.append(
-                f"docs/revival/{rel} is not the ClamTk line or the release decision; "
+                f"docs/revival/{rel} is not the ClamTk line; "
                 "give it the folder that owns its kind of record"
             )
 
@@ -91,7 +91,7 @@ def main() -> int:
         return 1
 
     print(
-        f"Revival scope OK: {len(ALLOWED_FILES)} records - ClamTk and the release decision, "
+        f"Revival scope OK: {len(ALLOWED_FILES)} records - the ClamTk line, "
         f"with exits to {len(EXITS)} owning folders"
     )
     return 0

@@ -36,3 +36,4 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 3. Never copy GPL or non-free code from these projects; the review notes record
    only behavior.
 
+Release records live in [`../release/`](../release/README.md).

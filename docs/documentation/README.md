@@ -17,7 +17,7 @@ reviewing, or migrating around the project.
 | [`../clamui-fork/`](../clamui-fork/) | ClamUI fork history: what was ported from upstream, the [rebrand audit](../clamui-fork/REBRAND.md), and the [parity matrix](../clamui-fork/PARITY-MATRIX.md) |
 | [`../upstream/`](../upstream/README.md) | External research on the live projects we did not write: the link-checked repository inventory, ClamUI's upstream changelog and Lenspect |
 | [`../translations/`](../translations/README.md) | The catalog workflow those checkers enforce: filling a catalog, proving it, and what a translator may not change |
-| [`../revival/`](../revival/README.md) | The dead line we came from and the decision it produced: [release readiness](../revival/RELEASE-READINESS.md) and [ClamTk](../revival/clamtk/README.md) |
+| [`../revival/`](../revival/README.md) | The dead line we came from and the decision it produced: [release readiness](../release/READINESS.md) and [ClamTk](../revival/clamtk/README.md) |
 | [`../ledger/`](../ledger/README.md) | Proof the work happened: [one row per request](../ledger/REQUESTS.md) and its Open table, plus losses and the source of truth |
 
 See also: [scripts index](SCRIPTS.md) and the [watchers index](WATCHERS.md) — every tracked script in `scripts/`, grouped by purpose.
@@ -38,7 +38,9 @@ Blog comments are documented separately: [blog comments](BLOG-COMMENTS.md) recor
 - **User-facing docs** (app behavior, config, recovery): add/update files in
   `website/src/content/docs/docs/`. Use repository-page `/Linux-Defender/docs/.../` links.
 - **Internal docs**: fork, parity, and rebrand records go in `docs/clamui-fork/`;
-  decisions and release evidence in `docs/revival/` (request proof in
+  release records in `docs/release/` (request proof in
   `docs/ledger/`); host setup, script and automation guides here. The
   full ownership table is [`../README.md`](../README.md).
 - **Translator notes, po/PO extraction details:** [`website/src/content/docs/docs/contributing/translating.md`](../../website/src/content/docs/docs/contributing/translating.md).
+
+Release records live in [`../release/`](../release/README.md).

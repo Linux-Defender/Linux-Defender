@@ -233,11 +233,13 @@ forgotten or orphaned.
 - [docs/ledger/REQUESTS](ledger/REQUESTS.md)
 - [docs/ledger/SESSION-LOSS-LOG](ledger/SESSION-LOSS-LOG.md)
 - [docs/ledger/SOURCE-CONSOLIDATION](ledger/SOURCE-CONSOLIDATION.md)
+- [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
+- [docs/release/READINESS](release/READINESS.md)
+- [docs/release/README](release/README.md)
 
 ## Our decisions and evidence: revival records
 
 - [docs/revival/README](revival/README.md)
-- [docs/revival/RELEASE-READINESS](revival/RELEASE-READINESS.md)
 - [docs/revival/clamtk/ISSUES](revival/clamtk/ISSUES.md)
 - [docs/revival/clamtk/README](revival/clamtk/README.md)
 - [docs/revival/clamtk/RESEARCH](revival/clamtk/RESEARCH.md)

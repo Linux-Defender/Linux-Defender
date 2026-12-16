@@ -4,6 +4,20 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 release records leave the revival folder
+
+The revival folder had drifted again: release readiness and the 0.8.0 notes had
+been filed with the dead line, because "the decision the revival produced"
+sounded like shipping. Shipping is not the dead line. `docs/release/` now owns
+readiness and the notes draft; `docs/revival/` owns ClamTk and nothing else.
+
+The ownership mesh grew to eight folders (56 routes). `check-doc-ownership.py`
+derives the mesh from its `OWNERS` table, so adding a folder adds its routes
+everywhere, and both negative-test fixtures were rebuilt from that table instead
+of a copied list. The revival guard now rejects a release record by name, and a
+test proves it. `docs/release/` is in `INDEXED_FOLDERS`, so its records cannot be
+orphaned.
+
 ## 2026-12-15 the toolchain is tested on more than Ubuntu
 
 - **The sweep's one real gap.** Every CI job ran on `ubuntu-22.04`/`ubuntu-latest`

@@ -45,7 +45,7 @@ STALE = {
     "external research lives in docs/revival": "external research lives in docs/upstream, decisions in docs/revival",
     "docs/revival/RELATED-PROJECT-REVIEW.md": "the parity matrix is docs/clamui-fork/PARITY-MATRIX.md",
     "docs/revival/REBRAND-AUDIT.md": "the rebrand audit is docs/clamui-fork/REBRAND.md",
-    "docs/revival/FINAL-REPORT.md": "the release-readiness report is docs/revival/RELEASE-READINESS.md",
+    "docs/revival/FINAL-REPORT.md": "the release-readiness report is docs/release/READINESS.md",
     "docs/revival/CHAT-AND-PROJECT-AUDIT.md": "the dated history is docs/ledger/HISTORY.md",
     "docs/revival/REQUEST-LEDGER.md": "the request answer sheet is docs/ledger/REQUESTS.md",
     "docs/revival/ledger/": "evidence of the work lives in docs/ledger/, never inside docs/revival/",

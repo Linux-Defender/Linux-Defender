@@ -1,6 +1,6 @@
 ---
 name: linux-defender-docs
-description: Maintain Linux Defender's documentation and knowledge layout - which folder owns which record (upstream reference, revival/decision record, fork porting status, published docs, AI tooling, generated map), how indexes and links stay wired, and how to move or rename a document without orphaning it. Use when adding, moving, or editing docs, when a doc-index/DOC-MAP/dead-link gate fails, when an assistant cannot tell where a record lives, or when asked to "re-organize docs", "update the README", "sync the docs", or "find where we document X".
+description: Maintain Linux Defender's documentation and knowledge layout - which folder owns which record (upstream reference, revival record, release readiness/notes, fork porting status, published docs, AI tooling, generated map), how indexes and links stay wired, and how to move or rename a document without orphaning it. Use when adding, moving, or editing docs, when a doc-index/DOC-MAP/dead-link gate fails, when an assistant cannot tell where a record lives, or when asked to "re-organize docs", "update the README", "sync the docs", or "find where we document X".
 ---
 
 # Linux Defender documentation layout
@@ -11,7 +11,8 @@ one home. Read this before adding, moving, or deleting any document.
 | Folder | Owns | Never holds |
 | --- | --- | --- |
 | `docs/upstream/` | External research on live projects: ClamUI's upstream changelog snapshot, Lenspect, the plugin repos, and the link-checked repository inventory. Research about someone else's code. | ClamTk (dead ancestry), our decisions, our porting status |
-| `docs/revival/` | The dead line the revival came from and the *decision it produced*: `clamtk/` (abandoned ClamTk research and dispositions) and the release-readiness report. Nothing here is a live project. | Live upstream research, fork parity status, per-request proof, host setup, published user docs |
+| `docs/revival/` | The dead line the revival came from: `clamtk/` (abandoned ClamTk research and dispositions). Nothing here is a live project, and nothing here is about shipping. | Live upstream research, release records, fork parity status, per-request proof, host setup, published user docs |
+| `docs/release/` | Release records: the readiness report (what is ready to ship, which commands prove it, what needs a human) and the next version's notes draft. | Changelogs, tags, the dead line, published user docs |
 | `docs/ledger/` | *Evidence of the work, not decisions about it*: one row per request with its carrier and check (`REQUESTS.md`) plus its Open table, the dated history, the session-loss log, the OpenSSF answers, and the single-source-of-truth record. | Decisions without evidence, research about other projects |
 | `docs/clamui-fork/` | The *fork relationship*: why the fork exists, the ported/superseded status per ClamUI feature (`STATUS.md`), the parity matrix against every related project (`PARITY-MATRIX.md`), and the rebrand audit (`REBRAND.md`). Research it cites stays in `docs/upstream/`. | Revival request proof, host setup, upstream research |
 | `docs/documentation/` | Contributor-facing operational reference: the script index, the watchers/automation index, DeepWiki notes, Arch/CachyOS host setup and smoke test, and the folder index. | Product or user docs |
@@ -47,7 +48,8 @@ one home. Read this before adding, moving, or deleting any document.
 - *What does a live upstream project do?* -> `docs/upstream/`
 - *Where do we stand against ClamUI, or how far did the rebrand go?* -> `docs/clamui-fork/`
 - *What did the abandoned ClamTk line do?* -> `docs/revival/clamtk/` (dead ancestry, not upstream)
-- *What did the revival decide, and is it ready to ship?* -> `docs/revival/`
+- *What did the revival decide?* -> `docs/revival/` (the dead line it came from)
+- *Is it ready to ship, and what will the next release say?* -> `docs/release/`
 - *What is still missing?* -> the Open table in `docs/ledger/REQUESTS.md`
 - *Did an earlier turn already do this?* -> `docs/ledger/HISTORY.md`
 - *How do I build and smoke-test on this host?* -> `docs/documentation/CACHYOS-TEST-SETUP.md`

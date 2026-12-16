@@ -343,9 +343,9 @@ def main() -> int:
             failures.append(f"installation.md does not document the release verification/Flatpak asset: {required}")
     if "gh attestation verify" in install_text:
         failures.append("installation.md documents an attestation the release workflow does not produce")
-    report = read(ROOT / "docs/revival/RELEASE-READINESS.md")
+    report = read(ROOT / "docs/release/READINESS.md")
     if "Universal install guidance" not in report or "2026-11-30" not in report:
-        failures.append("RELEASE-READINESS.md does not record the universal install re-verification")
+        failures.append("READINESS.md does not record the universal install re-verification")
     for required in (
         "AI and contributor handoff map",
         "docs/UI-INVENTORY.md",
@@ -353,7 +353,7 @@ def main() -> int:
         "check-all.sh",
     ):
         if required not in report:
-            failures.append(f"RELEASE-READINESS.md handoff map lost {required}")
+            failures.append(f"READINESS.md handoff map lost {required}")
     # Prose is hard-wrapped, so compare on collapsed whitespace: rewrapping a
     # paragraph must not be able to fail an invariant about its wording.
     if "ClamUI identity/data migration is complete" not in " ".join(

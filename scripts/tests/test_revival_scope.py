@@ -52,7 +52,7 @@ class RevivalScope(unittest.TestCase):
         stray = self.revival / "PARITY-MATRIX.md"
         stray.write_text("# Parity matrix\n", encoding="utf-8")
         self.assertTrue(stray.is_file(), "the test's own file was not created")
-        self.assert_rejected("is not the ClamTk line or the release decision")
+        self.assert_rejected("is not the ClamTk line")
 
     def test_a_stray_folder_is_rejected(self) -> None:
         stray = self.revival / "ledger"
@@ -65,13 +65,19 @@ class RevivalScope(unittest.TestCase):
         ledger = self.revival / "ledger"
         shutil.copytree(ROOT / "docs/ledger", ledger)
         self.assertEqual(len(list(ledger.glob("*.md"))), 6, "the test's own copy is incomplete")
-        self.assert_rejected("is not the ClamTk line or the release decision")
+        self.assert_rejected("is not the ClamTk line")
 
     def test_a_missing_record_is_rejected(self) -> None:
-        target = self.revival / "RELEASE-READINESS.md"
+        target = self.revival / "clamtk/RESEARCH.md"
         target.unlink()
         self.assertFalse(target.exists(), "the test's own delete did not apply")
         self.assert_rejected("is missing but this guard expects it")
+
+    def test_a_release_record_is_rejected(self) -> None:
+        record = self.revival / "NOTES.md"
+        record.write_text("# 0.8.0 notes\n", encoding="utf-8")
+        self.assertTrue(record.is_file(), "the test's own file was not created")
+        self.assert_rejected("is not the ClamTk line")
 
     def test_an_index_that_forgets_the_line_is_rejected(self) -> None:
         index = self.revival / "README.md"

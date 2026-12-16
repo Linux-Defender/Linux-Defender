@@ -68,3 +68,5 @@ duplicate msgids, plurals, and multiline strings.
 - [`../clamui-fork/PARITY-MATRIX.md`](../clamui-fork/PARITY-MATRIX.md) — upstream parity matrix.
 - [`../upstream/`](../upstream/README.md) — external projects we did not write; none of their catalogs are ours to translate.
 - [`../revival/`](../revival/README.md) — the ClamTk line we replaced; its catalogs are dead, which is why this folder owns the live one.
+
+Release records live in [`../release/`](../release/README.md).
