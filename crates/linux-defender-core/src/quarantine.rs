@@ -23,6 +23,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const DB_MODE: u32 = 0o600;
 const QUARANTINE_DIR_MODE: u32 = 0o700;
+const DIRECTORY_ID_MARKER: &str = ".linux-defender-directory-id";
 const QUARANTINE_FILE_MODE: u32 = 0o400;
 const BUFFER_SIZE: usize = 64 * 1024;
 const SPACE_RESERVE: u64 = 10 * 1024 * 1024;
@@ -190,6 +191,7 @@ impl OperationResult {
 
 #[derive(Debug)]
 struct FileMove {
+    directory_id: Option<String>,
     destination: RawPath,
     file_size: u64,
     file_hash: String,
@@ -334,6 +336,7 @@ impl QuarantineManager {
                  file_size INTEGER NOT NULL,
                  file_hash TEXT NOT NULL,
                  original_permissions INTEGER NOT NULL DEFAULT 420 CHECK (original_permissions BETWEEN 0 AND 511),
+                 directory_id TEXT,
                  state TEXT NOT NULL DEFAULT 'active' CHECK (state IN ('active', 'restored', 'deleted'))
              );
              CREATE INDEX IF NOT EXISTS idx_quarantine_detection_date ON quarantine(detection_date);
@@ -344,9 +347,28 @@ impl QuarantineManager {
                  threat_name TEXT NOT NULL,
                  file_size INTEGER NOT NULL,
                  file_hash TEXT NOT NULL,
-                 original_permissions INTEGER NOT NULL
+                 original_permissions INTEGER NOT NULL,
+                 directory_id TEXT
              );",
         ).map_err(|error| format!("Unable to initialize quarantine database: {error}"))?;
+        let migration = connection
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(|error| error.to_string())?;
+        for table in ["quarantine", "quarantine_pending"] {
+            let exists: bool = migration
+                .query_row(
+                    "SELECT EXISTS(SELECT 1 FROM pragma_table_info(?1) WHERE name = 'directory_id')",
+                    [table],
+                    |row| row.get(0),
+                )
+                .map_err(|error| error.to_string())?;
+            if !exists {
+                migration
+                    .execute_batch(&format!("ALTER TABLE {table} ADD COLUMN directory_id TEXT"))
+                    .map_err(|error| error.to_string())?;
+            }
+        }
+        migration.commit().map_err(|error| error.to_string())?;
 
         let mut has_permissions = false;
         let mut has_state = false;
@@ -446,7 +468,7 @@ impl QuarantineManager {
                 .transaction()
                 .map_err(|error| error.to_string())?;
             transaction.execute(
-                "INSERT INTO quarantine (original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+                "INSERT INTO quarantine (original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
                 params![
                     source_path.as_os_str().as_bytes(),
                     &moved.destination.0,
@@ -455,6 +477,7 @@ impl QuarantineManager {
                     moved.file_size as i64,
                     &moved.file_hash,
                     (moved.original_permissions & 0o777) as i64,
+                    &moved.directory_id,
                 ],
             ).map_err(|error| error.to_string())?;
             let id = transaction.last_insert_rowid();
@@ -573,7 +596,7 @@ impl QuarantineManager {
             // unmounted volume that still holds the quarantined file, so the
             // entry must survive until the folder is back.
             if error.kind() != io::ErrorKind::NotFound
-                || !self.payload_gone_from_present_root(&entry.quarantine_path.as_path())
+                || !self.payload_gone_from_verified_root(id, &entry.quarantine_path.as_path())
             {
                 return OperationResult::with_entry(file_status(&error), entry, error.to_string());
             }
@@ -929,8 +952,8 @@ impl QuarantineManager {
     fn add_pending(&self, source: &Path, moved: &FileMove, threat_name: &str) -> AppResult<()> {
         let connection = self.connection()?;
         connection.execute(
-            "INSERT INTO quarantine_pending (quarantine_path, original_path, threat_name, file_size, file_hash, original_permissions) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
-            params![&moved.destination.0, source.as_os_str().as_bytes(), crate::common::sanitize_line(threat_name), moved.file_size as i64, &moved.file_hash, moved.original_permissions as i64],
+            "INSERT INTO quarantine_pending (quarantine_path, original_path, threat_name, file_size, file_hash, original_permissions, directory_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
+            params![&moved.destination.0, source.as_os_str().as_bytes(), crate::common::sanitize_line(threat_name), moved.file_size as i64, &moved.file_hash, moved.original_permissions as i64, &moved.directory_id],
         ).map_err(|error| error.to_string())?;
         Ok(())
     }
@@ -979,6 +1002,10 @@ impl QuarantineManager {
         drop(destination_file);
         destination_parent.directory.sync_all()?;
         let moved = FileMove {
+            // The identity of the folder that actually holds this payload. A
+            // recreated empty directory at the same path has a different one,
+            // so it cannot justify dropping the database record later.
+            directory_id: self.ensure_directory_id().ok(),
             destination: RawPath::from_path(&destination),
             file_size,
             file_hash: hash,
@@ -1070,8 +1097,53 @@ impl QuarantineManager {
     ///
     /// Deleting an entry is only safe under those conditions; a missing folder
     /// is indistinguishable from an unmounted one.
-    fn payload_gone_from_present_root(&self, payload: &Path) -> bool {
-        self.quarantine_dir.is_dir() && !payload.exists()
+    /// The folder's own identity, written when a payload is quarantined.
+    ///
+    /// Inode and device numbers change when a volume is mounted or unmounted,
+    /// but the marker travels with the folder's contents: an empty directory
+    /// put back at the same path has no marker, or a different one.
+    fn ensure_directory_id(&self) -> io::Result<String> {
+        let path = self.quarantine_dir.join(DIRECTORY_ID_MARKER);
+        match fs::read_to_string(&path) {
+            Ok(value) if uuid::Uuid::try_parse(value.trim()).is_ok() => {
+                return Ok(value.trim().to_owned())
+            }
+            Ok(_) => {}
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error),
+        }
+        let id = uuid::Uuid::new_v4().to_string();
+        fs::write(&path, &id)?;
+        self.harden_quarantine_dir()?;
+        Ok(id)
+    }
+
+    fn current_directory_id(&self) -> Option<String> {
+        let value = fs::read_to_string(self.quarantine_dir.join(DIRECTORY_ID_MARKER)).ok()?;
+        let id = value.trim();
+        uuid::Uuid::try_parse(id).ok().map(|_| id.to_owned())
+    }
+
+    /// Whether a missing payload may drop the record: only when the folder that
+    /// holds it is the same one the payload was quarantined into. A missing
+    /// folder, or an empty stand-in after an unmount, keeps the entry.
+    fn payload_gone_from_verified_root(&self, id: i64, payload: &Path) -> bool {
+        let stored = self.connection().ok().and_then(|connection| {
+            connection
+                .query_row(
+                    "SELECT directory_id FROM quarantine WHERE id = ?1",
+                    [id],
+                    |row| row.get::<_, Option<String>>(0),
+                )
+                .ok()
+                .flatten()
+        });
+        let Some(stored) = stored else {
+            return false;
+        };
+        self.quarantine_dir.is_dir()
+            && self.current_directory_id().as_deref() == Some(stored.as_str())
+            && !payload.exists()
     }
 
     fn validate_quarantine_path(&self, payload: &Path) -> Result<(), io::Error> {

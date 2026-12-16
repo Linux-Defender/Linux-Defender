@@ -4,6 +4,11 @@
 
 ### Fixed
 
+- Quarantine records survive an unmounted volume: each payload records the
+  identity of the folder that holds it, and a delete only drops the database entry
+  when that same folder is present; an empty directory left at the mount point - or
+  a row from before the marker existed - keeps the entry and its only record of the
+  threat (`directory_id`).
 - Scan and quarantine fixes from upstream. An infected target that also carries an
   error message is now reported instead of vanishing from the text output, and
   quarantine cleanup compares detection dates in local time: legacy rows written

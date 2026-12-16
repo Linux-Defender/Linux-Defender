@@ -107,7 +107,7 @@ fn a_delete_never_drops_an_entry_while_the_quarantine_folder_is_missing() {
     let source = test.root.path().join("unsafe.bin");
     fs::write(&source, b"malicious bytes").unwrap();
     let quarantined = quarantine(&test.context, &source);
-    assert_eq!(quarantined["status"], "success");
+    assert_eq!(quarantined["status"], "success", "{quarantined}");
     let id = quarantined["entry"]["id"].as_i64().unwrap();
 
     // Take the folder away without deleting anything the database knows about.
@@ -137,6 +137,62 @@ fn a_delete_never_drops_an_entry_while_the_quarantine_folder_is_missing() {
     fs::remove_file(&payload).unwrap();
     let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
     assert_eq!(deleted["status"], "success", "{deleted}");
+}
+
+#[test]
+fn a_delete_keeps_the_entry_when_an_unmounted_root_leaves_an_empty_directory() {
+    let test = TestContext::new();
+    let source = test.root.path().join("still-on-volume.bin");
+    fs::write(&source, b"payload").unwrap();
+    let quarantined = quarantine(&test.context, &source);
+    assert_eq!(quarantined["status"], "success", "{quarantined}");
+    let id = quarantined["entry"]["id"].as_i64().unwrap();
+    let payload = PathBuf::from(quarantined["entry"]["quarantine_path"].as_str().unwrap());
+
+    // An unmounted volume leaves a plain directory at the mount point. It is
+    // empty, so the payload looks gone while the file is still on the volume.
+    let detached = test.root.path().join("detached-volume");
+    fs::rename(test.quarantine_dir(), &detached).unwrap();
+    fs::create_dir(test.quarantine_dir()).unwrap();
+
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_ne!(deleted["status"], "success", "{deleted}");
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
+    assert_eq!(
+        fs::read(detached.join(payload.file_name().unwrap())).unwrap(),
+        b"payload"
+    );
+}
+
+#[test]
+fn a_delete_keeps_a_legacy_entry_without_a_directory_identity() {
+    let test = TestContext::new();
+    let source = test.root.path().join("legacy-missing.bin");
+    fs::write(&source, b"payload").unwrap();
+    let quarantined = quarantine(&test.context, &source);
+    let id = quarantined["entry"]["id"].as_i64().unwrap();
+    let payload = PathBuf::from(quarantined["entry"]["quarantine_path"].as_str().unwrap());
+    fs::remove_file(payload).unwrap();
+    // Rows written before the marker existed have no identity to verify, so a
+    // missing payload is not proof that the payload is gone for good.
+    let connection = Connection::open(test.data_dir().join("quarantine.db")).unwrap();
+    connection
+        .execute(
+            "UPDATE quarantine SET directory_id = NULL WHERE id = ?1",
+            [id],
+        )
+        .unwrap();
+    drop(connection);
+
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_ne!(deleted["status"], "success", "{deleted}");
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
 }
 
 #[test]

@@ -4,6 +4,17 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 quarantine keeps its record through an unmount
+
+Upstream #641 closed a gap this tree still had: a delete asked only whether the
+quarantine folder existed, so an unmounted volume that left an empty directory
+at the mount point looked like proof that the payload was gone, and the entry
+was dropped while the file still sat on the volume. Each quarantine folder now
+carries a UUID marker, the id is stored as `directory_id` with the row, and a missing payload may
+only drop the record while the same marker is present. Rows written before the
+marker (NULL) are never auto-dropped - the user sees the error and keeps the
+record. Two tests restore the empty-stand-in and legacy cases.
+
 ## 2026-12-16 upstream advanced to ff36bbff
 
 Upstream ClamUI moved eight commits past the reviewed `38dac2d2`. Two were
