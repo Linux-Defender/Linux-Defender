@@ -24,7 +24,9 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 
 `test.yml` runs the headless core tests, the Tauri desktop build, the website build and link
 validation, and a Debian 12/Fedora 41 container matrix (`distro`) so a distro toolchain
-difference fails before a tag instead of after it. Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
+difference fails before a tag instead of after it.
+
+Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
 `i18n.yml`, `website.yml`, `dependency-review.yml`,
 `dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events. Every
 workflow also declares `workflow_dispatch` so it can be triggered manually for
