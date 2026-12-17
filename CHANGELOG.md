@@ -21,10 +21,11 @@
 ### Changed
 
 - Refreshed the remaining compatible dependencies: 18 Cargo crates, the site's
-  `@astrojs/sitemap` 3.7.8 and the assist server's
-  `@modelcontextprotocol/server` 2.6.0, with both Bun locks, the Flatpak Cargo
-  sources and the dependency inventory regenerated. Tauri API 2.13 (GTK/GLib)
-  and site TypeScript 7 remain explicitly held.
+  `@astrojs/sitemap` 3.7.8, the assist server's
+  `@modelcontextprotocol/server` 2.6.0, and TypeScript 7.1.2 in the desktop and
+  assist workspaces, with both Bun locks, the Flatpak Cargo sources and the
+  dependency inventory regenerated. Tauri API 2.13 (GTK/GLib) and site
+  TypeScript 7 remain explicitly held.
 - Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
   and builds everywhere) and the duplicate dynamic CodeQL workflow, so the
   updater and the Actions list no longer contradict the tree.

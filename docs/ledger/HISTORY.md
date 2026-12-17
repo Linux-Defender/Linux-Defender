@@ -1371,8 +1371,9 @@ Both updates then passed the full matrix and merged: `taiki-e/install-action`
 2.90.17 → 2.90.19 (#67) and `@types/node` 26.6.11 → 26.6.12 in the MCP assist
 server (#66). The remaining compatible bumps were completed in the same pass:
 18 Cargo crates (including `zbus` 6.7 and `tracing` 0.1.45), the site's
-`@astrojs/sitemap` 3.7.8 and the assist server's
-`@modelcontextprotocol/server` 2.6.0. The held majors are explicit: the Tauri
+`@astrojs/sitemap` 3.7.8, the assist server's
+`@modelcontextprotocol/server` 2.6.0, and TypeScript 7.1.2 in the desktop and
+assist workspaces. The held majors are explicit: the Tauri
 API 2.13 GTK/GLib conflict and TypeScript 7 for the site. Cargo lock, both Bun
 locks, the Flatpak Cargo sources and the dependency inventory were regenerated;
 workspace tests, the desktop suite and the site build passed.
