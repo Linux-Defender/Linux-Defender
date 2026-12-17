@@ -1,17 +1,15 @@
 version: 2
-# Dependabot opens pull requests and nothing else: it never pushes to main and
-# no workflow runs on its branches until a maintainer approves the run in the
-# Actions tab (the repository requires approval for every external contributor,
-# which includes dependabot[bot]). Grouping keeps the branch list short, the
-# open-pull-requests-limit caps it, and rebase-strategy: disabled stops the
-# updater from force-pushing a branch every time main moves.
+# Dependabot opens pull requests and nothing else: it never pushes to main.
+# Grouping keeps the branch list short and open-pull-requests-limit caps it.
+# rebase-strategy: auto keeps a PR current when main moves, so its synthetic
+# merge commit is never stale and the repo-freshness gate can pass on it.
 updates:
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
-    rebase-strategy: "disabled"
+    rebase-strategy: "auto"
     ignore:
       # secret-service 6 uses zbus 6, which breaks the keyring inside Flatpak
       # with xdg-dbus-proxy < 0.1.6 (#494). Revisit once those proxies are gone.
@@ -41,7 +39,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
-    rebase-strategy: "disabled"
+    rebase-strategy: "auto"
     cooldown:
       default-days: 7
     groups:
@@ -71,7 +69,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
-    rebase-strategy: "disabled"
+    rebase-strategy: "auto"
     cooldown:
       default-days: 7
     groups:
@@ -101,7 +99,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 1
-    rebase-strategy: "disabled"
+    rebase-strategy: "auto"
     cooldown:
       default-days: 7
     groups:
@@ -123,7 +121,7 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 1
-    rebase-strategy: "disabled"
+    rebase-strategy: "auto"
     cooldown:
       default-days: 7
     groups:

@@ -113,6 +113,16 @@ def main(argv: list[str]) -> int:
     # is only a failure when nothing said a commit was in flight. Being behind
     # is always a failure: that work exists on the remote already.
     commit_in_flight = os.environ.get("SKIP_GIT_SYNC", "").strip() not in ("", "0")
+    # A pull-request workflow checks the synthetic merge commit, which is
+    # always one or more commits ahead of main. That is the normal shape of a
+    # PR, not an unpushed local commit, so the in-flight allowance must apply
+    # without SKIP_GIT_SYNC or every Dependabot PR fails this gate.
+    ci_pull_request = (
+        os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+        and os.environ.get("GITHUB_EVENT_NAME", "").strip()
+        in ("pull_request", "pull_request_target")
+    )
+    commit_in_flight = commit_in_flight or ci_pull_request
     if head != upstream and not (commit_in_flight and ahead.isdigit() and int(ahead) > 0 and behind == "0"):
         failures.append(
             f"HEAD {head[:8]} is not origin/main {upstream[:8]} "

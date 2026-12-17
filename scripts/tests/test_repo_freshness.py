@@ -84,6 +84,19 @@ class RepoFreshness(unittest.TestCase):
         refused = self.run_gate("--allow-dev-server")
         self.assertEqual(refused.returncode, 1, refused.stdout + refused.stderr)
 
+    def test_a_pull_request_merge_commit_is_in_flight(self) -> None:
+        # GitHub checks out a synthetic merge commit for a PR; it is ahead of
+        # main by construction and must not be reported as an unpushed commit.
+        (self.repo / "b.txt").write_text("two\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "two")
+        result = self.run_gate(
+            "--allow-dev-server",
+            env={"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "pull_request"},
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("OK", result.stdout)
+
     def test_being_behind_fails_even_with_a_commit_in_flight(self) -> None:
         (self.repo / "c.txt").write_text("three\n", encoding="utf-8")
         self.git("add", ".")
