@@ -14,7 +14,7 @@ deleting it; adding the new thing beside the old one is preferred to replacing.
 | Removed path | Disposition | Reason |
 | --- | --- | --- |
 | `docs/revival/FINAL-REPORT.md` | moved | The release record became [`docs/release/READINESS.md`](../release/READINESS.md); the dated history lives in [`HISTORY.md`](HISTORY.md). |
-| `sys` | retired | A 5.4 MB personal screenshot accidentally committed at the repo root during the 0.7.6 preparation. It is not upstream (`linx-systems/clamui` has no `sys`) and nothing references it. Recover deliberately with `git show 93bad2e4:sys > sys` if it is ever wanted; it is kept out for privacy. |
+| `sys` | restored | A 5.4 MB screenshot artifact committed during the 0.7.6 preparation. It was removed for privacy, then restored on 2026-12-16 at the maintainer's explicit request; it is not upstream, and it stays in the tree (and in the Keep list) from here on. |
 
 `.github/workflows/.gitkeep` was removed in the same cleanup and has been
 **restored** (it exists upstream); it is not a deletion at HEAD.
@@ -37,3 +37,4 @@ when a replacement is in place.
 - `scripts/check-nothing-lost.py`
 - `scripts/check-removals.py`
 - `scripts/nothing-lost.json`
+- `sys`

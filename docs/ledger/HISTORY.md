@@ -17,10 +17,10 @@ the local path with the portable variant next to it. The original
 `needles = {rel, ...}` matching is back for ordinary files; only extensionless
 module-like names (`sys`, `os`, `main`) need a path-shaped or quoted reference.
 
-`sys` itself is not restored. It is a 5.4 MB personal Steam screenshot, upstream
-has no such file, and nothing references it; re-adding it would republish
-personal data for no parity gain. It is recorded in the new registry with the
-exact recovery command (`git show 93bad2e4:sys > sys`) if that is ever wanted.
+`sys` was first left out (it is a 5.4 MB screenshot, upstream has no such file).
+The maintainer then asked for it back explicitly, so it was restored byte-for-byte
+from `93bad2e4` and added to the Keep list; the registry row now says *restored*.
+That is the rule: the owner's call decides, and the decision is recorded.
 
 The registry is the durable answer to "stop deleting things":
 `docs/ledger/REMOVALS.md` names the baseline (`v0.7.6`), every deletion since it
@@ -37,14 +37,12 @@ ImageMagick/PostScript dump tracked at the repository root as `sys`: a personal
 Steam Library screenshot, added by the 0.7.6 preparation commit and present in
 the `v0.7.6` tag. Nothing referenced it; it survived because
 `check-dead-files.py` treated any `sys` substring (including `import sys`) as a
-reference. It is removed from HEAD and ignored, and the checker now requires a
-path-shaped or quoted reference for extensionless names that collide with
-language modules, with a regression test.
+reference. It was removed, then restored at the maintainer's request and kept;
+the checker now requires a path-shaped or quoted reference for extensionless
+names that collide with language modules, with a regression test.
 
-The published `v0.7.6` source tarball still contains the file, and the 0.7.6 AUR
-recipe downloads that tarball. The tag is not rewritten; 0.8.0 is cut from a
-clean tree and re-pins the AUR to it, which retires the exposure without a
-force-push or a moved tag.
+The file remains in the tree by the owner's decision and is listed in the Keep
+registry, so no later cleanup can drop it silently.
 
 The docs pass found the site claiming a `v0.7.7` release that has never existed
 (Snap is a CI/local build), a readiness paragraph saying main had changed only

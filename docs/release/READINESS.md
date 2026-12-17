@@ -45,10 +45,8 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   steps are done.
 - **Final head 2026-12-16:** the tip of main, every workflow green, 0 open CodeQL
   alerts, `DEEP AUDIT OK: 0 failure(s)`, 486+ guard tests, `CHECK OK`.
-- **Known residue:** the published `v0.7.6` source tarball (and the 0.7.6 AUR
-  recipe that downloads it) still contains the `sys` screenshot removed from
-  HEAD. The tag is not rewritten; 0.8.0 is cut from a clean tree and re-pins the
-  AUR, which retires the exposure.
+- **`sys`:** tracked deliberately at the maintainer's request and listed under
+  Keep in `docs/ledger/REMOVALS.md`; no cleanup may remove it.
 
 Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.

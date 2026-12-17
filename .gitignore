@@ -153,7 +153,5 @@ ai/mcp/**/node_modules/
 # Local research notes
 .knowledge/
 
-# Accidental ImageMagick/PostScript dumps (a personal screenshot was
-# committed once; never track these)
-/sys
+# ImageMagick/PostScript dumps; `sys` is tracked deliberately and kept
 *.ps
