@@ -15,7 +15,7 @@ Confirm the tools and run tests:
 ```fish
 cargo --version
 bun --version
-cd ~/Linux-Defender
+cd /home/kiras/Linux-Defender   # this machine; any checkout: cd ~/Linux-Defender
 git fetch origin
 git switch main
 git pull --ff-only

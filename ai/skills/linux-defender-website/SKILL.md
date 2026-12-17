@@ -33,7 +33,8 @@ re-read this skill at every resume and verify each step instead of recalling it.
 ## 0. Orient
 
 ```bash
-cd "$(git rev-parse --show-toplevel)" && git status --porcelain
+cd /home/kiras/Linux-Defender && git status --porcelain   # this machine
+# any checkout: cd "$(git rev-parse --show-toplevel)" && git status --porcelain
 python3 scripts/generate-doc-map.py >/dev/null && bash scripts/check-all.sh
 ```
 

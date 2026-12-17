@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- Restored `.github/workflows/.gitkeep` (upstream has it) beside the audit fixes,
+  and put the local `/home/kiras/Linux-Defender` commands back next to the
+  portable forms in the skills, capture script, host guide and tests.
+- Added the safekeep registry: `docs/ledger/REMOVALS.md` records every deletion
+  since `v0.7.6` with a disposition, and `scripts/check-removals.py` fails an
+  unrecorded one or a missing must-keep path. The original needle matching is
+  back for ordinary files, with the strict rule kept only for module-like names.
 - `desktop/package.json` has a `test` script, so `bun run test` runs the 152
   frontend tests instead of silently exiting 0 and looking green.
 - Removed a stray 5.4 MB personal screenshot committed at the repository root as

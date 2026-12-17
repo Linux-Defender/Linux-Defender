@@ -89,7 +89,9 @@ application runtime dependencies.
 - `scripts/check-cross-layer.py` — IPC/CLI/locale/feature contracts from source, plus every `desktop/src/settingsKeys.ts` key against the core settings defaults.
 - `scripts/check-support-parity.py` — declarative cross-service support invariants (VT/urlscan/urlhaus, frontend validators, scheduler, quarantine, capabilities, sanitization).
 - `scripts/check-dead-files.py` — orphaned docs/modules/skills.
+- `scripts/check-removals.py` — every deletion since the baseline in `docs/ledger/REMOVALS.md` must be recorded, and every must-keep path must exist; a shallow clone defers the diff instead of faking a pass.
 - `scripts/tests/test_dead_files.py` — regression for the orphan checker: a bare `import sys` must not make a file named `sys` look alive, while a quoted or path-shaped reference still counts.
+- `scripts/tests/test_removals.py` — parser tests for the removal registry: unrecorded deletions are reported, and the Keep list stops at the next heading.
 - `scripts/check-dependabot-config.py` — Dependabot groups the updater can resolve (no `update-types` for `github-actions`, whose grouped PRs otherwise open ungrouped and stall `Refresh Dependabot sources`).
 - `scripts/check-doc-indexes.py` — every internal doc linked from its folder index, and every docs sub-folder listed in `docs/README.md`.
 - `scripts/check-doc-ownership.py` — every owning folder (`upstream`, `revival`, `release`, `ledger`, `clamui-fork`, `documentation`, `translations`, `ai-tooling`) still has an index that declares what it owns, in the same words as `docs/README.md` and `ai/skills/linux-defender-docs/SKILL.md`; `scripts/tests/test_doc_ownership.py` proves it fails closed, and the gate also holds the *routing* contract: every index names every other one (56 routes), saying why a pair holds no work for it rather than staying silent.

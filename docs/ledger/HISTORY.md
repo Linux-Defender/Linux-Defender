@@ -4,6 +4,32 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 the safekeep registry and the local paths come back
+
+The previous pass removed a personal screenshot (`sys`), an empty
+`.github/workflows/.gitkeep`, and repointed local commands at portable ones.
+That was too eager. Upstream `linx-systems/clamui` does have
+`.github/workflows/.gitkeep`, so it is restored. The local
+`/home/kiras/Linux-Defender` form is restored beside the portable
+`$(git rev-parse --show-toplevel)` form in both skills, the capture script lists
+the local `agent-desktop` path again, and the host guide and save-plan test keep
+the local path with the portable variant next to it. The original
+`needles = {rel, ...}` matching is back for ordinary files; only extensionless
+module-like names (`sys`, `os`, `main`) need a path-shaped or quoted reference.
+
+`sys` itself is not restored. It is a 5.4 MB personal Steam screenshot, upstream
+has no such file, and nothing references it; re-adding it would republish
+personal data for no parity gain. It is recorded in the new registry with the
+exact recovery command (`git show 93bad2e4:sys > sys`) if that is ever wanted.
+
+The registry is the durable answer to "stop deleting things":
+`docs/ledger/REMOVALS.md` names the baseline (`v0.7.6`), every deletion since it
+with a reason, and twelve paths that must exist forever.
+`scripts/check-removals.py` compares the registry with `git diff
+--diff-filter=D` and the tree, is wired into `check-all.sh`, and has parser
+tests. A shallow CI clone reports that it deferred the diff instead of claiming
+a pass.
+
 ## 2026-12-16 an independent audit removed a personal screenshot and repaired stale docs
 
 Two read-only audits ran against `5473bcfb`. The hygiene pass found a 5.4 MB

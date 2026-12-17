@@ -230,6 +230,7 @@ forgotten or orphaned.
 - [docs/ledger/CII-BEST-PRACTICES](ledger/CII-BEST-PRACTICES.md)
 - [docs/ledger/HISTORY](ledger/HISTORY.md)
 - [docs/ledger/README](ledger/README.md)
+- [docs/ledger/REMOVALS](ledger/REMOVALS.md)
 - [docs/ledger/REQUESTS](ledger/REQUESTS.md)
 - [docs/ledger/SESSION-LOSS-LOG](ledger/SESSION-LOSS-LOG.md)
 - [docs/ledger/SOURCE-CONSOLIDATION](ledger/SOURCE-CONSOLIDATION.md)

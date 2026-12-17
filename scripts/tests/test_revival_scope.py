@@ -64,7 +64,8 @@ class RevivalScope(unittest.TestCase):
     def test_the_old_ledger_coming_back_is_rejected(self) -> None:
         ledger = self.revival / "ledger"
         shutil.copytree(ROOT / "docs/ledger", ledger)
-        self.assertEqual(len(list(ledger.glob("*.md"))), 6, "the test's own copy is incomplete")
+        expected = len(list((ROOT / "docs/ledger").glob("*.md")))
+        self.assertEqual(len(list(ledger.glob("*.md"))), expected, "the test's own copy is incomplete")
         self.assert_rejected("is not the ClamTk line")
 
     def test_a_missing_record_is_rejected(self) -> None:

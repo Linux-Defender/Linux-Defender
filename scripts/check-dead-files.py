@@ -63,7 +63,9 @@ def has_reference(path: Path, rel: str, others: str) -> bool:
             for marker in (f"./{rel}", f"/{rel}", f"`{rel}`", f'"{rel}"', f"'{rel}'")
         )
     needles = {rel, rel.rsplit(".", 1)[0], path.name, path.stem}
-    return any(n and n in others for n in needles)
+    if any(n and n in others for n in needles):
+        return True
+    return False
 
 
 def main() -> int:

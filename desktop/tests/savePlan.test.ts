@@ -49,10 +49,10 @@ describe("pendingProposals", () => {
     // Regression for the Save & Apply silence: the values still matched the
     // baseline, so the picked file looked clean, the handler found nothing to
     // apply, and answered the click with nothing.
-    const unconfirmed = document({ path: "/home/tester/custom-freshclam.conf" });
+    const unconfirmed = document({ path: "/home/kiras/custom-freshclam.conf" });
     expect(isConfigDraftDirty(unconfirmed)).toBe(true);
     expect(pendingProposals([unconfirmed])).toEqual([
-      { kind: "freshclam", path: "/home/tester/custom-freshclam.conf", values: { DatabaseMirror: ["database.clamav.net"] } },
+      { kind: "freshclam", path: "/home/kiras/custom-freshclam.conf", values: { DatabaseMirror: ["database.clamav.net"] } },
     ]);
   });
 });

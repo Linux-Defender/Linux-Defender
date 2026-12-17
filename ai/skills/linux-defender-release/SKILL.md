@@ -27,7 +27,8 @@ and never declare a release done on an unverified assumption.
 ## 0. State the version and the plan
 
 ```bash
-cd "$(git rev-parse --show-toplevel)" && git fetch --tags --quiet
+cd /home/kiras/Linux-Defender && git fetch --tags --quiet   # this machine
+# any checkout: cd "$(git rev-parse --show-toplevel)" && git fetch --tags --quiet
 grep -m1 '^version = ' Cargo.toml            # workspace version
 git tag --list 'v*' --sort=-v:refname | head -3
 curl -s https://api.github.com/repos/Linux-Defender/Linux-Defender/releases/latest \

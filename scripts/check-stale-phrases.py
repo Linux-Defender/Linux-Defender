@@ -156,7 +156,13 @@ def main() -> int:
     # itself; it is excluded explicitly so the record can describe the change.
     # REQUESTS.md is the same kind of record: a row names the path it replaced
     # ("this used to live in docs/revival/ledger/"), which is proof, not drift.
-    RECORDS = ("docs/ledger/HISTORY.md", "docs/ledger/REQUESTS.md")
+    # REMOVALS.md is the same kind of record: it must name the path it retired,
+    # otherwise the removal cannot be checked.
+    RECORDS = (
+        "docs/ledger/HISTORY.md",
+        "docs/ledger/REQUESTS.md",
+        "docs/ledger/REMOVALS.md",
+    )
     hits = [h for h in hits if not h.startswith(RECORDS)]
     if hits:
         print("Stale documentation phrases:", file=sys.stderr)
