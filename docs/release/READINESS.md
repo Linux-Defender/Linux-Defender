@@ -41,6 +41,15 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Japanese is a draft, not shipped:** 1,310 of 1,765 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs.
+- **Dependabot audit:** both open PRs (#67, #66) were blocked by the
+  repository-freshness gate reading a pull request's synthetic merge commit as
+  unpushed work. The gate now recognizes a pull-request event, its tests clear
+  the CI environment, and `rebase-strategy: auto` keeps future PRs current. Both
+  PRs passed the full matrix and merged with their branches deleted. The
+  remaining compatible bumps landed too: 18 Cargo crates, `@astrojs/sitemap`
+  3.7.8, `@modelcontextprotocol/server` 2.6.0, and TypeScript 7.1.2 in the
+  desktop and assist workspaces. Tauri API 2.13 (GTK/GLib) and site TypeScript 7
+  are explicitly held; 0 open Dependabot PRs or branches.
 - **Final head 2026-12-17:** every workflow that ran is green (Nix on the final
   hash commit; the path-filtered Flatpak/Snap/Translations/Deploy/Fuzzing jobs
   on its parent), 0 open issues, 0 open CodeQL alerts, `DEEP AUDIT OK`.
