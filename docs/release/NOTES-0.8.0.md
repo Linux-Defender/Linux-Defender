@@ -56,6 +56,9 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Documentation
 
+- Upstream Freshness covers app releases (tag plus a digest of notes and assets),
+  the ClamUI docs pages and sitemap, the ClamAV site and the ClamAV engine
+  release, not only repository heads. A clean run closes the review issue.
 - Eight folders own their records and every index names every other one (56
   routes), so a reader can reach the decision, the proof, the fork, the build
   guide, the release record and the tooling from anywhere; the ledger is its own

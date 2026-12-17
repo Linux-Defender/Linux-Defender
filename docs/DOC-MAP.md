@@ -256,6 +256,7 @@ forgotten or orphaned.
 ## External research: upstream and related projects
 
 - [docs/upstream/CHANGELOG](upstream/CHANGELOG.md)
+- [docs/upstream/FRESHNESS](upstream/FRESHNESS.md)
 - [docs/upstream/LENSPECT](upstream/LENSPECT.md)
 - [docs/upstream/README](upstream/README.md)
 - [docs/upstream/REPOSITORIES](upstream/REPOSITORIES.md)

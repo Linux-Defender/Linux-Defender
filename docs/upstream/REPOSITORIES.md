@@ -50,3 +50,8 @@ upstream README, the published reviews, and GitHub's repository API.
 wired into `scripts/check-all.sh`. Network failures are reported but do not
 fail offline checks; an HTTP 404 does. When an upstream repository moves,
 update this file and the linked review documents in the same change.
+
+The weekly [freshness check](FRESHNESS.md) goes further than reachability: it
+pins the reviewed head, release and asset digest for the repositories above,
+plus the ClamUI and ClamAV sites and the docs pages that inform parity. A moved
+surface opens one review issue; nothing is auto-merged.

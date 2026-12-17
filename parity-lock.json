@@ -4,52 +4,180 @@
     "clamui": {
       "source": "linx-systems/clamui",
       "commit": "4be06d1c50624b1a8b105b0b761473b1edc102fc",
-      "reviewedAt": "2026-12-17"
+      "reviewedAt": "2026-12-17",
+      "release": {
+        "tag": "v0.6.2",
+        "digest": "9550d97f0cee2a6f992d6f54936a4738eb404f58bc3cba803344689d90dadee4",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "lenspect": {
       "source": "vmkspv/lenspect",
       "commit": "a5507a6c8ec1bdf1f2222e7397d053ff365b3d70",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v1.0.7",
+        "digest": "f7105066f48c63998dc77f1f2d2db34b958822f5fe20de533fc3c69029c4b7a2",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk": {
       "source": "dave-theunsub/clamtk",
       "commit": "694833d27c800e7c3ac4ff6dd44f0b2e65025260",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v6.18",
+        "digest": "2c3520b0ed10378d05af6a3efd2dea9c30eeb85071f1cd9bb684cbe1a3357c63",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamav-bytecode-compiler": {
       "source": "Cisco-Talos/clamav-bytecode-compiler",
       "commit": "a1830a442110325d04708145437a5312fc6ab6f9",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "clambc-1.4.0",
+        "digest": "7efa25b8f91bc48f0462750592e72bc7b46cba9033d044904c3dc70e0c15dc34",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-thunar-sendto": {
       "source": "dave-theunsub/thunar-sendto-clamtk",
       "commit": "583e270f114074b639c5b8282cc9d50d9dd1d576",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v0.08-2",
+        "digest": "8c1ccdfd7f5e7b118b22d05e6e61bac1f3b0cc130f2800b64f7c3df7ae524f28",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-kde": {
       "source": "dave-theunsub/clamtk-kde",
       "commit": "8102f93a0800e627715c5e14e8e61e5ee9ad5ac0",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v0.20",
+        "digest": "5142e8676275bb3c2de620d999708819eb30462fa4a1b7296e4e25af482eca2b",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-gnome": {
       "source": "dave-theunsub/clamtk-gnome",
       "commit": "d006384dd4a2c311c1d437e8fea9a627218b5d63",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v6.16",
+        "digest": "752afa28842a65144952a35f9fc91c3cdf8319bd909c3cb171362e5f82343424",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-nemo-sendto": {
       "source": "dave-theunsub/nemo-sendto-clamtk",
       "commit": "e47f2c486e43c9e65e3aa4e906465a9601ec66b8",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": "v0.07",
+        "digest": "b9db11d43f7c7004acdcb3bdcddeda2695fe0de5e679ef6980e6b2b6c5dfaa51",
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-build-files": {
       "source": "dave-theunsub/build_files",
       "commit": "3adf6b6e18d6af3b824aa0e9ecc4ebce011734b6",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": null,
+        "digest": null,
+        "reviewedAt": "2026-12-17"
+      }
     },
     "clamtk-thunar-shredder": {
       "source": "dave-theunsub/thunar-sendto-shredder",
       "commit": "78cf7592d6a543f376ab1fcb49d42125ee73c752",
-      "reviewedAt": "2026-11-25"
+      "reviewedAt": "2026-11-25",
+      "release": {
+        "tag": null,
+        "digest": null,
+        "reviewedAt": "2026-12-17"
+      }
     }
-  }
+  },
+  "surfaces": [
+    {
+      "id": "clamui-home",
+      "kind": "page",
+      "url": "https://clamui.com/",
+      "sha256": "ea9f32d14d3fc3131e70f26d9a05ce3617f2c59393ccf434cc6af60d0444cfcd",
+      "reviewedAt": "2026-12-17",
+      "note": "Upstream product home."
+    },
+    {
+      "id": "clamui-docs",
+      "kind": "page",
+      "url": "https://clamui.com/docs/",
+      "sha256": "c37f669f4c3682661fd1236ec5cb746859194726ad3ff6f48640e76ac0f3e8b2",
+      "reviewedAt": "2026-12-17",
+      "note": "Upstream documentation landing and navigation."
+    },
+    {
+      "id": "clamui-release-notes",
+      "kind": "page",
+      "url": "https://clamui.com/docs/reference/release-notes/",
+      "sha256": "0e7796baec2cd090235138f31b756d592ab518e4814b423ee2c3a6b91be9e7e5",
+      "reviewedAt": "2026-12-17",
+      "note": "Upstream app release notes."
+    },
+    {
+      "id": "clamui-changelog",
+      "kind": "page",
+      "url": "https://clamui.com/docs/reference/changelog/",
+      "sha256": "e9a38e8d33f9116104a12090084256aafb44ba31ef54157d485eba9c1c7b735b",
+      "reviewedAt": "2026-12-17",
+      "note": "Upstream changelog."
+    },
+    {
+      "id": "clamui-quarantine",
+      "kind": "page",
+      "url": "https://clamui.com/docs/guides/quarantine/",
+      "sha256": "d137ee3139763d34d650c803b8780a75efb9def51f0f66bd48b1b300e5df786a",
+      "reviewedAt": "2026-12-17",
+      "note": "Quarantine confirmation behavior we ported."
+    },
+    {
+      "id": "clamui-tray",
+      "kind": "page",
+      "url": "https://clamui.com/docs/guides/tray/",
+      "sha256": "597b88be08fc4fca76bba60b224b171f35f1985436a352ac146c0f7bab363d70",
+      "reviewedAt": "2026-12-17",
+      "note": "Tray and Quit confirmation behavior we ported."
+    },
+    {
+      "id": "clamui-docs-sitemap",
+      "kind": "sitemap",
+      "url": "https://clamui.com/sitemap-0.xml",
+      "sha256": "d270875d9beb40faa6d9cbeaa4fd4723d31b0f679f992b57305f0c08434920c8",
+      "reviewedAt": "2026-12-17",
+      "note": "New or removed upstream docs pages."
+    },
+    {
+      "id": "clamav-site",
+      "kind": "page",
+      "url": "https://www.clamav.net/",
+      "sha256": "3323ae3f105baac0c5a26d9036ee807440258b6e7142b041b00bf1e874b17496",
+      "reviewedAt": "2026-12-17",
+      "note": "Host engine project site and current stable version."
+    }
+  ],
+  "releases": [
+    {
+      "id": "clamav",
+      "source": "Cisco-Talos/clamav",
+      "release": {
+        "tag": "clamav-1.5.5",
+        "digest": "883493f4517f259b37a98fa02263281820dd28112d7efab72afefa48002ce0da",
+        "reviewedAt": "2026-12-17"
+      },
+      "note": "Host ClamAV engine release; not vendored, but the supported engine version and assets matter."
+    }
+  ]
 }

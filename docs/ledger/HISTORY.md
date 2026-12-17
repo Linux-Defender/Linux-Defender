@@ -1316,3 +1316,36 @@ Verification: `scripts/check-translations.sh` (draft 1,310/1,765, all active
 catalogs complete), `scripts/check-cross-layer.py`, `check-parity-matrix.py`,
 the desktop build and 153 tests, and 336 core library tests. The rustls/rusqlite
 change is covered by the workspace check and the next full gate run.
+
+
+## 2026-12-17 upstream freshness now covers releases, sites and runtime
+
+The weekly check only compared repository heads, so a published ClamUI release
+with new notes or binaries, a rewritten documentation page, or a new ClamAV
+engine release could all change without an issue. The app and site were the
+blind spots. `parity-lock.json` now pins three more things per reviewed source
+and two project sites:
+
+- **Releases.** Every source has a `release` pin with its tag and a digest over
+  the release name, notes, publication date and every asset's name, size and
+  digest. Download counters are excluded; a re-uploaded asset with the same tag
+  still changes the digest. The host ClamAV engine release is pinned the same
+  way under `releases[]`.
+- **Sites and docs.** `surfaces[]` pins the readable text of the ClamUI home,
+  docs landing, release notes, changelog, quarantine and tray pages, plus the
+  ClamAV project site, and the ClamUI sitemap URL list. Script/style/markup churn
+  is ignored; changed guidance is not.
+- **Workflow lifecycle.** One issue is opened or refreshed with a section per
+  surface, the report is uploaded as an artifact, and a later clean run closes
+  the issue automatically. The run still fails while drift or a fetch error is
+  unresolved. Concurrency prevents overlapping weekly/manual runs.
+
+The causes of the operational noise were fixed too: the Dependabot entry still
+ignored `@tauri-apps/cli >= 2.13.0` after 2.13.1 was shipped and built in every
+package, and a stale dynamic CodeQL workflow duplicated the checked-in one. The
+CLI ignore is gone (the API remains held for the GTK/GLib migration), and only
+the repository CodeQL workflow remains.
+
+Coverage is documented in `docs/upstream/FRESHNESS.md`, and 18 unit tests cover
+release digests, release-less repositories, site drift, private-address
+rejection and issue rendering.

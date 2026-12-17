@@ -1,8 +1,10 @@
 name: Upstream Freshness
 
-# Auto-update detector for imported skills. Runs weekly and on demand; opens a
-# review issue when upstream content drifts from the recorded hashes. It never
-# auto-merges upstream code: review provenance and license before refreshing.
+# Watches every reviewed upstream surface, not just one repository: imported
+# skills, repository heads, releases (tag, notes and assets) and the project
+# sites/docs. Runs weekly and on demand; opens one review issue when anything
+# drifts and closes it again once the pins are refreshed and the run is clean.
+# It never auto-merges upstream code: review provenance and license first.
 on:
   schedule:
     - cron: "17 5 * * 1"
@@ -10,11 +12,15 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: upstream-freshness
+  cancel-in-progress: false
+
 jobs:
   check:
-    name: Check imported skill freshness
+    name: Check every upstream surface
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
       contents: read
       issues: write
@@ -24,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Check upstream drift
+      - name: Check upstream skills, repository pins, releases and sites
         id: drift
         env:
           GH_TOKEN: ${{ github.token }}
@@ -33,85 +39,99 @@ jobs:
           python3 scripts/check-upstream-freshness.py | tee "$RUNNER_TEMP/freshness.json"
           python3 - "$RUNNER_TEMP/freshness.json" >> "$GITHUB_OUTPUT" <<'PY'
           import json, sys
-          data = json.load(open(sys.argv[1]))
-          # A moved parity pin is a review of upstream code, not a drifted
-          # imported skill; reporting both as "skills" sent reviewers to
-          # ai/skills for a change that lives in parity-lock.json.
-          skills = [d for d in data["drift"] if "skill" in d]
-          parity = [d for d in data["drift"] if "skill" not in d]
-          print(f"drift_count={len(data['drift'])}")
-          print(f"skill_drift_count={len(skills)}")
-          print(f"parity_drift_count={len(parity)}")
-          print(f"error_count={len(data['errors'])}")
-          print(f"skill_names={', '.join(sorted({d['skill'] for d in skills}))}")
-          print(f"parity_names={', '.join(sorted({d.get('source', 'unknown') for d in parity}))}")
+          data = json.load(open(sys.argv[1], encoding="utf-8"))
+          counts = data.get("counts", {})
+          names = {}
+          for entry in data.get("drift", []):
+              kind = entry.get("kind", "unknown")
+              names.setdefault(kind, set()).add(
+                  entry.get("skill") or entry.get("source") or entry.get("id") or "unknown"
+              )
+          print(f"drift_count={len(data.get('drift', []))}")
+          print(f"error_count={len(data.get('errors', []))}")
+          for kind in ("skill", "repository", "release", "site"):
+              print(f"{kind}_count={counts.get(kind, 0)}")
+              print(f"{kind}_names={', '.join(sorted(names.get(kind, set())))}")
           PY
-
 
       - name: Write workflow summary
         env:
-          SKILLS: ${{ steps.drift.outputs.skill_drift_count }}
-          PARITY: ${{ steps.drift.outputs.parity_drift_count }}
+          SKILLS: ${{ steps.drift.outputs.skill_count }}
+          REPOS: ${{ steps.drift.outputs.repository_count }}
+          RELEASES: ${{ steps.drift.outputs.release_count }}
+          SITES: ${{ steps.drift.outputs.site_count }}
           ERRORS: ${{ steps.drift.outputs.error_count }}
           SKILL_NAMES: ${{ steps.drift.outputs.skill_names }}
-          PARITY_NAMES: ${{ steps.drift.outputs.parity_names }}
+          REPO_NAMES: ${{ steps.drift.outputs.repository_names }}
+          RELEASE_NAMES: ${{ steps.drift.outputs.release_names }}
+          SITE_NAMES: ${{ steps.drift.outputs.site_names }}
         run: |
           {
             echo "## Upstream freshness"
-            echo "- Drifted imported skills: $SKILLS (${SKILL_NAMES:-none})"
-            echo "- Moved parity pins: $PARITY (${PARITY_NAMES:-none})"
+            echo ""
+            echo "| Surface | Drifted | Names |"
+            echo "|---|---:|---|"
+            echo "| Imported skills | $SKILLS | ${SKILL_NAMES:-none} |"
+            echo "| Repository heads | $REPOS | ${REPO_NAMES:-none} |"
+            echo "| Releases (app assets and notes) | $RELEASES | ${RELEASE_NAMES:-none} |"
+            echo "| Sites and docs | $SITES | ${SITE_NAMES:-none} |"
+            echo ""
             echo "- Fetch errors: $ERRORS"
+            echo "- A clean run closes the open review issue automatically."
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Open or refresh review issue on drift
+      - name: Upload the machine-readable report
+        if: steps.drift.outputs.drift_count != '0' || steps.drift.outputs.error_count != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: upstream-freshness-report
+          path: ${{ runner.temp }}/freshness.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Open or refresh the review issue
         if: steps.drift.outputs.drift_count != '0' || steps.drift.outputs.error_count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          SKILLS: ${{ steps.drift.outputs.skill_drift_count }}
-          PARITY: ${{ steps.drift.outputs.parity_drift_count }}
-          SKILL_NAMES: ${{ steps.drift.outputs.skill_names }}
-          PARITY_NAMES: ${{ steps.drift.outputs.parity_names }}
-          ERRORS: ${{ steps.drift.outputs.error_count }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          case "$SKILLS:$PARITY" in
-            0:0) title="Upstream freshness review needed" ;;
-            0:*) title="Upstream parity review needed" ;;
-            *:0) title="Upstream skill freshness review needed" ;;
-            *) title="Upstream freshness review needed" ;;
-          esac
-          body=$(
-            cat <<EOF
-          The weekly Upstream Freshness check found work that needs a review. The two
-          sections are different tasks; each one has its own response.
-
-          - Drifted imported skills: $SKILLS (${SKILL_NAMES:-none})
-          - Moved parity pins: $PARITY (${PARITY_NAMES:-none})
-          - Fetch errors: $ERRORS
-          - Run: $RUN_URL
-
-          For a drifted imported skill: review the upstream diff and license, update the
-          imported payload in \`ai/skills\`, keep the Linux Defender enforcement section,
-          then refresh \`upstreamHash\`, \`computedHash\`, and \`reviewedUpstreamAt\` in
-          \`skills-lock.json\` in the same change.
-
-          For a moved parity pin in \`parity-lock.json\`: review the new upstream commits one
-          at a time, port whatever applies, and re-pin \`commit\` and \`reviewedAt\` together
-          with the parity notes.
-
-          Never auto-merge unreviewed upstream content.
-          EOF
-          )
-          existing="$(gh api "repos/$REPO/issues?state=open&per_page=100" \
-            --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
+          python3 scripts/check-upstream-freshness.py \
+            --render-issue "$RUNNER_TEMP/freshness.json" \
+            --run-url "$RUN_URL" > "$RUNNER_TEMP/issue.json"
+          python3 - "$RUNNER_TEMP/issue.json" "$RUNNER_TEMP/issue-title" "$RUNNER_TEMP/issue-body" <<'PY'
+          import json, pathlib, sys
+          issue = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          pathlib.Path(sys.argv[2]).write_text(issue["title"], encoding="utf-8")
+          pathlib.Path(sys.argv[3]).write_text(issue["body"], encoding="utf-8")
+          PY
+          title="$(cat "$RUNNER_TEMP/issue-title")"
+          existing="$(gh issue list --repo "$REPO" --state open --limit 100 \
+            --json number,title \
+            --jq '.[] | select(.title | test("^Upstream (skill freshness|parity|freshness) review needed$")) | .number' \
             | head -n 1 || true)"
           if [ -n "$existing" ]; then
-            gh api -X PATCH "repos/$REPO/issues/$existing" -f body="$body" >/dev/null
+            gh issue edit "$existing" --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/issue-body"
           else
-            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
+            gh issue create --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/issue-body"
           fi
+
+      - name: Close the review issue once everything is clean
+        if: steps.drift.outputs.drift_count == '0' && steps.drift.outputs.error_count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh issue list --repo "$REPO" --state open --limit 100 \
+            --json number,title \
+            --jq '.[] | select(.title | test("^Upstream (skill freshness|parity|freshness) review needed$")) | .number' \
+          | while read -r number; do
+              [ -n "$number" ] || continue
+              gh issue close "$number" --repo "$REPO" \
+                --comment "All reviewed upstream surfaces are current again; the freshness run is clean."
+            done
 
       - name: Fail on unresolved upstream drift
         if: steps.drift.outputs.drift_count != '0' || steps.drift.outputs.error_count != '0'

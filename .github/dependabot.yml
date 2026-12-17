@@ -59,12 +59,11 @@ updates:
         update-types:
           - "major"
     ignore:
-      # Tauri 2.13's Rust GTK dependency conflicts with Linux Defender's GTK 0.18 / patched GLib stack.
-      # Re-enable after that native dependency migration is built and tested across all package targets.
+      # The API crate 2.13 still pulls a Rust GTK stack that conflicts with
+      # Linux Defender's GTK 0.18 / patched GLib build. The CLI is already on
+      # 2.13.1 and builds in every package target, so it must stay updatable;
+      # only the API is held until the native dependency migration lands.
       - dependency-name: "@tauri-apps/api"
-        versions:
-          - ">= 2.13.0"
-      - dependency-name: "@tauri-apps/cli"
         versions:
           - ">= 2.13.0"
   - package-ecosystem: "bun"

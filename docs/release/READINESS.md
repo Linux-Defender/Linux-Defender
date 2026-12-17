@@ -32,6 +32,19 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   binaries and the tag are untouched.
 
 
+### Update 2026-12-17
+
+- **Upstream freshness is broad:** repository heads, releases (tag, notes and
+  asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
+  drift opens one issue and a clean run closes it. The ClamUI pin is
+  `4be06d1c` (reviewed 2026-12-17) with issue #65 closed after a green re-run.
+- **Japanese is a draft, not shipped:** 1,310 of 1,765 messages, with its name
+  and date format wired and the cross-layer guard excluding drafts from the
+  eleven shipped catalogs.
+- **Final head 2026-12-17:** every workflow that ran is green (Nix on the final
+  hash commit; the path-filtered Flatpak/Snap/Translations/Deploy/Fuzzing jobs
+  on its parent), 0 open issues, 0 open CodeQL alerts, `DEEP AUDIT OK`.
+
 ### Update 2026-12-16
 
 - **Credential seal:** `aes-gcm` 0.11 and `walkdir` 3 landed. The wire format is

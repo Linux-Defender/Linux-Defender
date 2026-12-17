@@ -4,6 +4,12 @@
 
 ### Added
 
+- Upstream Freshness now watches more than repository heads: every reviewed
+  source pins its latest release tag plus a digest of the release notes and
+  assets, the ClamUI site/docs pages and sitemap and the ClamAV project site are
+  pinned as readable-text fingerprints, and the host ClamAV engine release has
+  its own pin. One issue is opened on drift, the report is uploaded, and a clean
+  run closes the issue automatically.
 - Japanese is tracked as a gettext draft: `po/ja.po` carries 1,310 of 1,765
   messages imported from ClamUI and adapted to this product's names. It stays
   out of the language picker and every package until complete, but its display
@@ -14,6 +20,9 @@
 
 ### Changed
 
+- Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
+  and builds everywhere) and the duplicate dynamic CodeQL workflow, so the
+  updater and the Actions list no longer contradict the tree.
 - Refreshed the reviewed dependencies: `icu_casemap` 2.4, `rusqlite` 0.44
   (bundled), Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
   Starlight 0.43.3, markdown-satteri 0.5 and LHCI 0.17, with both JavaScript

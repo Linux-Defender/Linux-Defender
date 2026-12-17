@@ -14,6 +14,7 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 | --- | --- |
 | [REPOSITORIES.md](REPOSITORIES.md) | Canonical, link-checked inventory of every external repository and site (ClamUI, ClamTk, Lenspect, their plugin repos, the ClamAV bytecode compiler, and the extra ClamAV GUI references). |
 | [CHANGELOG.md](CHANGELOG.md) | Upstream ClamUI release history, preserved for code provenance. Not a Linux Defender release log. |
+| [FRESHNESS.md](FRESHNESS.md) | What the weekly freshness check watches (skills, repository heads, releases, sites and the ClamAV engine), how a drift becomes one issue, and how to refresh a pin after review. |
 | [LENSPECT.md](LENSPECT.md) | Lenspect (GPL-3.0) behavior review, license boundary, and what we implemented independently. |
 
 ## Where our side lives

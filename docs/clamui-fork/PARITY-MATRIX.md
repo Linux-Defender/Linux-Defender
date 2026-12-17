@@ -174,10 +174,17 @@ Snapshot GitHub API counts from that date; the 2026-11-27 sweeps and the reviewe
 | `Linux-Defender/Linux-Defender` | 0 | 0 | local `main` (checked at recheck time) |
 
 All reviewed heads in `parity-lock.json` (ten upstream repositories) and the
-AUR reference in `packaging-lock.json` were re-checked on 2026-11-30; ClamUI was
-advanced to the merged `9792a045` head so `check-upstream-freshness.py` reports
-zero drift and zero errors. Older
-counts above are historical snapshots, not claims about the current state.
+AUR reference in `packaging-lock.json` were re-checked on 2026-12-17; ClamUI is
+pinned at `4be06d1c` so `check-upstream-freshness.py` reports zero drift and
+zero errors. Older counts above are historical snapshots, not claims about the
+current state.
+
+Freshness now covers more than repository heads. Every source also pins its
+latest reviewed release tag and a digest over the release notes and assets; the
+ClamUI product site, its release-notes/changelog/quarantine/tray docs, the
+ClamUI sitemap and the ClamAV project site are pinned as readable-text
+fingerprints; and the ClamAV engine release has its own pin. See
+[upstream freshness](../upstream/FRESHNESS.md).
 
 New report reviewed this round: ClamUI issue
 [#361](https://github.com/linx-systems/clamui/issues/361) describes a blank

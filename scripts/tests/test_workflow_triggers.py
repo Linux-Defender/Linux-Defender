@@ -154,7 +154,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         root = self.fixture()
         path = root / ".github/workflows/upstream-freshness.yml"
         text = path.read_text(encoding="utf-8")
-        marker = '            gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null\n          fi\n'
+        marker = '            gh issue create --repo "$REPO" --title "$title" --body-file "$RUNNER_TEMP/issue-body"\n'
         self.assertIn(marker, text)
         path.write_text(text.replace(marker, marker + "\n          fi\n", 1), encoding="utf-8")
         result = run(root)

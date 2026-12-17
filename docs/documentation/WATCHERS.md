@@ -20,7 +20,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | `zizmor.yml` | Weekly | Workflow/action security audit: unpinned actions, over-broad permissions, template injection, credential persistence; weekly schedule catches newly known-vulnerable actions. |
 | `nix.yml` | Weekly | The flake: builds the package and asserts the helper, policy and desktop entry it ships, then evaluates the three NixOS module configurations. The NixOS VM test needs KVM, so it runs where `nix flake check` does. |
 | `osv-scan.yml` | Weekly | Every lockfile (Rust application and fuzz, all three Bun workspaces) through OSV-Scanner, the engine behind the GitHub advisory page. |
-| `upstream-freshness.yml` | Weekly | Imported skill hashes in `skills-lock.json` and every reviewed upstream head in `parity-lock.json` (ClamUI, Lenspect, ClamTk, ClamAV Bytecode Compiler, four ClamTk desktop plugins, ClamTk build files, Thunar Shredder). |
+| `upstream-freshness.yml` | Weekly | Imported skill hashes; every reviewed repository head, release tag/notes/assets and pinned site/docs fingerprint in `parity-lock.json`; and the ClamAV engine release. One issue is opened on drift and closed automatically once a run is clean. See [upstream freshness](../upstream/FRESHNESS.md). |
 
 `test.yml` runs the headless core tests, the Tauri desktop build, the website build and link
 validation, and a Debian 12/Fedora 41 container matrix (`distro`) so a distro toolchain
