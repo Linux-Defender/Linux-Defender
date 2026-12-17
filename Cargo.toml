@@ -24,13 +24,13 @@ fs2 = "0.4"
 gio = "0.22"
 glib = "0.22"
 hex = "0.4"
-icu_casemap = "=2.3.0"
+icu_casemap = "=2.4.0"
 icu_locale_core = "=2.4.0"
 libc = "0.2"
 log = "0.4"
 regex = "1"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "multipart", "rustls-tls"] }
-rusqlite = { version = "0.43", features = ["bundled"] }
+rusqlite = { version = "0.44", features = ["bundled"] }
 serde = { version = "1", features = ["derive"] }
 # Stay on secret-service 5 (zbus 5): zbus 6 dropped its workaround for
 # xdg-dbus-proxy < 0.1.6, so inside Flatpak on Debian 12 and other distros with

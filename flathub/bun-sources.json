@@ -1,30 +1,30 @@
 [
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.5.tgz",
-        "sha512": "06e9b7db8b14b5e517c4ad1de6c004c9eb97c5ebdf05a9a7f929992fa3c20fd767eeaabb92322d30120f978121da5ae0fc67aece7733fd549be20021e4498354",
-        "dest-filename": "@babel-helper-string-parser-8.1.5.tgz",
+        "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.1.8.tgz",
+        "sha512": "c8284b892618a628d8ca5e4d6892e12cc84eea09259a02811b507089b73394d3d9d54d8f1cc6efff2df6c5a1d169b1ce6159e270c90976346e5f3d18ac45eb8c",
+        "dest-filename": "@babel-helper-string-parser-8.1.8.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.1.5.tgz",
-        "sha512": "35194f5b571612e8770518c3b2ba34bc51632b2a9128fe1791a9f5083718bb98a0af8997827437c635914c197b817c845f7514bd99753016cf3ddaac4ef3df96",
-        "dest-filename": "@babel-helper-validator-identifier-8.1.5.tgz",
+        "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.1.8.tgz",
+        "sha512": "02c313c83f88b6f24e5ceb867005b3b68a562e0709d659bc109cee68f2d117bde3b10a106afd3d89d1bccad2d72958b10d9b9a694ff1d14769f3e73d8b1963f7",
+        "dest-filename": "@babel-helper-validator-identifier-8.1.8.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.6.tgz",
-        "sha512": "7b0681c2d30c9fcc84f5058bd4716a78bb94627fb1f7d73321878afb3cb405ee91bd5b122db5dff13f7f30ee2ef5650706d9807e32db20135b414bcfb83444fd",
-        "dest-filename": "@babel-parser-8.1.6.tgz",
+        "url": "https://registry.npmjs.org/@babel/parser/-/parser-8.1.8.tgz",
+        "sha512": "be4159c2774de5fd4cfa900f01856a668f06d3449ce140376271df3dbbf9c8a020c8faba3f09839d7fd6d7affb716dffa79d841754ba6a887e131f284841a8df",
+        "dest-filename": "@babel-parser-8.1.8.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@babel/types/-/types-8.1.6.tgz",
-        "sha512": "94401bdf4bae656b375acdf6a8a7a1ea7581173e63f73f8493c53ae1b34690ad550df776eb6b633c415de9cd7537d9c716f1461270040d381870ce5557e01074",
-        "dest-filename": "@babel-types-8.1.6.tgz",
+        "url": "https://registry.npmjs.org/@babel/types/-/types-8.1.8.tgz",
+        "sha512": "c379935696a537152425879f180765459bfee7c731cbf0dbc91d7fefc6bdf21668b164641b1586cb82a3e24b8cc41d0ddb9bceacaa36e86d5353837ee372e8ab",
+        "dest-filename": "@babel-types-8.1.8.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
@@ -169,86 +169,86 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-darwin-arm64/-/cli-darwin-arm64-2.12.6.tgz",
-        "sha512": "5289309358457c9a06e78fa40fc894d12b77de300890dbe88e78c47c167a51b2f9ae7335d00885c144bfd831d327d478fca6dae14e38bfb7637ccb961534207a",
-        "dest-filename": "@tauri-apps-cli-darwin-arm64-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-darwin-arm64/-/cli-darwin-arm64-2.13.1.tgz",
+        "sha512": "b4ed5c72c9168ca2fdde0da8e10c3a371590f3357d12754cce18e6190e67796fc7efefac67160869cdd9847115c8cb714eb99665587ea07fa6d716050eb63bb2",
+        "dest-filename": "@tauri-apps-cli-darwin-arm64-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-darwin-x64/-/cli-darwin-x64-2.12.6.tgz",
-        "sha512": "5a16a1ab37321c2a42ce1e1369fd196c19ba9c692fb8e4a1e5f7eb80e3bb11d61a61ef910502bc2ce945bbe6db8ee979bfd71d2c38b791ca3ed3eec8959b5354",
-        "dest-filename": "@tauri-apps-cli-darwin-x64-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-darwin-x64/-/cli-darwin-x64-2.13.1.tgz",
+        "sha512": "87d73e559b656ca49b44eb1f6df6f1eca3fc73dbb280bcf81765f248edc193b87e5b7dc6e4b4cc179a4c1af722558dc9967810a487b75b8af27480e0ec13e2b9",
+        "dest-filename": "@tauri-apps-cli-darwin-x64-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm-gnueabihf/-/cli-linux-arm-gnueabihf-2.12.6.tgz",
-        "sha512": "181eb078dfa2147c62159f5238a5ba7c8362b3b827c688683a5751eecaf205eeee69abe414668c09ad3242ce678de5cf5afce513d593435df3f280e39aa2be5b",
-        "dest-filename": "@tauri-apps-cli-linux-arm-gnueabihf-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm-gnueabihf/-/cli-linux-arm-gnueabihf-2.13.1.tgz",
+        "sha512": "5a8b20c64814168333d178d9491cd1d6f651680d26a6cb1543399fd95b256039ce07f5ccecd7e414d477773df9161239a85ab6ff379106b268b173242bb81d46",
+        "dest-filename": "@tauri-apps-cli-linux-arm-gnueabihf-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-gnu/-/cli-linux-arm64-gnu-2.12.6.tgz",
-        "sha512": "99d1e850560a7f3b54b4f284d02da1846904a3b8fab305e383ee724512920fb03680b9113d01485d60ff0c062188975e024c80f0c08fea7bef2af83fe18af259",
-        "dest-filename": "@tauri-apps-cli-linux-arm64-gnu-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-gnu/-/cli-linux-arm64-gnu-2.13.1.tgz",
+        "sha512": "911ed6ee510b3b1e8511877f71166e20ed6a2b56b05e8167e34af8f24a137d02d26f6d6f2eef4fa1997f5fe4796000c2074014f846f52837c0a48079fac0876f",
+        "dest-filename": "@tauri-apps-cli-linux-arm64-gnu-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.12.6.tgz",
-        "sha512": "d81c41fbd6b7251374789d2dd2a19ef082897e004b3990c4f1ae3df4e5c7fb283827d6cca522b5a075c1c671ee48715685bcb842743fb7eb017fbb510b451978",
-        "dest-filename": "@tauri-apps-cli-linux-arm64-musl-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-arm64-musl/-/cli-linux-arm64-musl-2.13.1.tgz",
+        "sha512": "373471f8bac6318feee615be87fb006c1a9ed2bdfab121a6e068d469aad3dbc3e7a6cb6e97b29349d08c522089413a259fa35de3ad90a5483523cd747a36e7cc",
+        "dest-filename": "@tauri-apps-cli-linux-arm64-musl-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.12.6.tgz",
-        "sha512": "b1be7c46c3477b1f5056a1dd37571ff4c3256a651602d935373bb14d96a55270541df6e521b7bbd617e6748eb084367ce0cb9f80e75e83f6f3be1adb652d6bd3",
-        "dest-filename": "@tauri-apps-cli-linux-riscv64-gnu-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-riscv64-gnu/-/cli-linux-riscv64-gnu-2.13.1.tgz",
+        "sha512": "6b5bfbdb08ed8b520c7c6ef1a4cb2a3e633267e736f3ce84c50236f754810df0d98136d629877a35d5eb2b48eb446524d3d82e1c9f8074c3cb761b6a84a9b333",
+        "dest-filename": "@tauri-apps-cli-linux-riscv64-gnu-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-x64-gnu/-/cli-linux-x64-gnu-2.12.6.tgz",
-        "sha512": "6406f8fc21d199adc4ae32f64467c78c84d350122ce33c927f4848962f4175d3ad11d4b1d337b484483197e1df0557393845bf4266e2676136f829241dcf0f72",
-        "dest-filename": "@tauri-apps-cli-linux-x64-gnu-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-x64-gnu/-/cli-linux-x64-gnu-2.13.1.tgz",
+        "sha512": "cf08c58ce8a9773d97e96f47efbc824063d53eb1f2eea4217982b35575d7a10477f485ac4aaca582380867e6adabf1cea1a10cca7e4ec6786080782307b36052",
+        "dest-filename": "@tauri-apps-cli-linux-x64-gnu-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-x64-musl/-/cli-linux-x64-musl-2.12.6.tgz",
-        "sha512": "b9e4b33360eeeabe22d5dfe56f2f6412fae13e75f0e7333f558bdc5b595d1164a9914c95a21b015e4983f94eef32c9045b9b5778251e9e48bb9d8571c86046a5",
-        "dest-filename": "@tauri-apps-cli-linux-x64-musl-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-linux-x64-musl/-/cli-linux-x64-musl-2.13.1.tgz",
+        "sha512": "1161cbd736f4773c2884f4759996f5d35a8ccf1fb15ba68a1c0c2f1a08278d37cc8ab92caa5f728f9e7ecbb94274343c8040b549b856ea981cefedac1e642888",
+        "dest-filename": "@tauri-apps-cli-linux-x64-musl-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-arm64-msvc/-/cli-win32-arm64-msvc-2.12.6.tgz",
-        "sha512": "e9b98eb7605049ed016dafb908971329230bed53980f1ca200ac81ae3a3ce95c4c742d6eb08426925bb75dcf37b374282b5ace330c1b00d94f17a8b94769af22",
-        "dest-filename": "@tauri-apps-cli-win32-arm64-msvc-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-arm64-msvc/-/cli-win32-arm64-msvc-2.13.1.tgz",
+        "sha512": "353f0b0001fa5ab4867e72e017e2ca0a83655d6cf3b11c3f7703b6cc5b77739f3725984c2ab1eef82943c2090e7b72ff7abce54d3352cec6087b73a73513945e",
+        "dest-filename": "@tauri-apps-cli-win32-arm64-msvc-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-ia32-msvc/-/cli-win32-ia32-msvc-2.12.6.tgz",
-        "sha512": "f6af5914db85ade05ccf0c89ba1865ac4381cc60a5c165188ab43618197ae98e8468d975ec874b1fc4d1aa863dc180752e772d3418be15afd6306b4503806d15",
-        "dest-filename": "@tauri-apps-cli-win32-ia32-msvc-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-ia32-msvc/-/cli-win32-ia32-msvc-2.13.1.tgz",
+        "sha512": "6b7030121e1be177797277e5b53654f8804b6090698b1026cda74695936bd81ce3276651113a5e844e7ceda6f43580ade0b4a709a1c41ed14fb88e529519eeef",
+        "dest-filename": "@tauri-apps-cli-win32-ia32-msvc-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-x64-msvc/-/cli-win32-x64-msvc-2.12.6.tgz",
-        "sha512": "8a89fb0a16e3db544ec4c4698d0ec6f2bcf9b0839a23b228050ba6d68ab9b25d55e73196c9cfe86270ab42156a3b64f12bf9410d6c6deb8f01ccb8b4d926375e",
-        "dest-filename": "@tauri-apps-cli-win32-x64-msvc-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli-win32-x64-msvc/-/cli-win32-x64-msvc-2.13.1.tgz",
+        "sha512": "151e5eead8b934a431a2af1f67708860783ebd7213a1e2eaa19ad69b116f2f845ec5f292cdd5ef9bfd5906d8d260be84119a17a981a7fe22f3c544fa0ab1c915",
+        "dest-filename": "@tauri-apps-cli-win32-x64-msvc-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.12.6.tgz",
-        "sha512": "fdc39e420aaaf0f0433ce0ce8e34f4607b38ab12821dc40c58c8819b8acb33724dafd99913e3c734a38ae3302484852d60c34bff47f0796e3c54dbf30f501ba8",
-        "dest-filename": "@tauri-apps-cli-2.12.6.tgz",
+        "url": "https://registry.npmjs.org/@tauri-apps/cli/-/cli-2.13.1.tgz",
+        "sha512": "bd667058a4289d8563f36296c4b5d77d8e2feb06a8e77b7ec85683bf07bec2276ca31ed4276c8997333f44a3c54728cd001920f514c6ea6ed0a6b999bb21e4ee",
+        "dest-filename": "@tauri-apps-cli-2.13.1.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {
@@ -267,9 +267,9 @@
     },
     {
         "type": "file",
-        "url": "https://registry.npmjs.org/@types/react/-/react-19.3.3.tgz",
-        "sha512": "2bcb96a49738b5e8ae38f7623f5ba68de03dac632054f897ba82fae9f712d50970053d5632a63c3ce466b9bf4569da2922cf91096eac89812cecba6afaf0e5a2",
-        "dest-filename": "@types-react-19.3.3.tgz",
+        "url": "https://registry.npmjs.org/@types/react/-/react-19.3.4.tgz",
+        "sha512": "4fec994e180d4d9ddf6dd8fcdaf51964c3bc26d1dde988875c785deb92e42328bcc2b5a6737acc5e042c14cd0cec0a8daa4afe03462fbe0f7e0e8e8c94ae466c",
+        "dest-filename": "@types-react-19.3.4.tgz",
         "dest": "flatpak-node/yarn-mirror"
     },
     {

@@ -143,12 +143,31 @@ def main() -> int:
     # 3. Active locales must match shipped catalogs. English is the gettext
     # source language: po/en.po is compiled but intentionally not in LINGUAS.
     source_language = "en"
-    linguas = [l.strip() for l in read("po/LINGUAS").splitlines()
-               if l.strip() and not l.strip().startswith("#")]
-    catalogs = sorted(p.stem for p in (ROOT / "po").glob("*.po")
-                      if p.stem != source_language)
-    if sorted(linguas) != catalogs:
-        failures.append(f"po/LINGUAS {sorted(linguas)} != catalogs {catalogs}")
+    def catalog_codes(rel: str) -> set[str]:
+        return {l.strip() for l in read(rel).splitlines()
+                if l.strip() and not l.strip().startswith("#")}
+
+    linguas = catalog_codes("po/LINGUAS")
+    drafts = catalog_codes("po/DRAFT_LINGUAS")
+    # Drafts are tracked and translatable but never ship: build.rs filters them
+    # out of the picker and packages. They must still be declared in LINGUAS so
+    # the draft list can never point at an untracked language.
+    if not drafts <= linguas:
+        failures.append(f"po/DRAFT_LINGUAS {sorted(drafts - linguas)} is not listed in po/LINGUAS")
+    shipped = sorted(linguas - drafts)
+    present = sorted(p.stem for p in (ROOT / "po").glob("*.po")
+                     if p.stem != source_language and p.stem not in drafts)
+    if shipped != present:
+        failures.append(f"po/LINGUAS ships {shipped} != catalogs {present}")
+    for draft in sorted(drafts):
+        if not (ROOT / "po" / f"{draft}.po").exists():
+            failures.append(f"draft catalog po/{draft}.po is missing")
+        # A draft without a display name or date format would ship broken the
+        # moment it is promoted, so both must be wired before it is tracked.
+        if f'"{draft}"' not in read("crates/linux-defender-core/build.rs"):
+            failures.append(f"draft locale '{draft}' has no display name in build.rs")
+        if f'"{draft}"' not in read("crates/linux-defender-core/src/i18n.rs"):
+            failures.append(f"draft locale '{draft}' has no date format in i18n.rs")
     if source_language in linguas:
         failures.append(f"po/LINGUAS must not list the source language {source_language}")
     if not (ROOT / "po" / f"{source_language}.po").exists():
@@ -163,11 +182,12 @@ def main() -> int:
         if not text:
             failures.append(f"locale enumeration file {rel} is missing")
             continue
-        present = sorted(code for code in catalogs if code_present(code, text))
-        if present != catalogs:
-            failures.append(f"{rel} lists locales {present} but po/LINGUAS ships {catalogs}")
-    if "sv" not in read("crates/linux-defender-core/src/i18n.rs"):
-        failures.append("crates/linux-defender-core/src/i18n.rs is missing a shipped locale date format")
+        present = sorted(code for code in shipped if code_present(code, text))
+        if present != shipped:
+            failures.append(f"{rel} lists locales {present} but po/LINGUAS ships {shipped}")
+    for code in shipped:
+        if f'"{code}"' not in read("crates/linux-defender-core/src/i18n.rs"):
+            failures.append(f"crates/linux-defender-core/src/i18n.rs is missing the '{code}' date format")
 
     # 5. Declarative cross-layer feature matrix.
     cfg = json.loads(CONTRACTS.read_text(encoding="utf-8"))

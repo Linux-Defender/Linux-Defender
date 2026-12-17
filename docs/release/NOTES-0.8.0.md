@@ -45,6 +45,15 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   has no capture in either browser path or the review harness loses a field the
   page validates.
 
+- Statistics dates and counts follow the selected language, and the language
+  picker still offers the eleven complete catalogs. Japanese is tracked as a
+  draft (1,310 of 1,765 messages) and stays out of the picker and packages until
+  it is complete.
+- Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
+  `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
+  Starlight 0.43.3, markdown-satteri 0.5 and LHCI 0.17, with the Flatpak
+  sources and dependency inventory regenerated.
+
 ## Documentation
 
 - Eight folders own their records and every index names every other one (56

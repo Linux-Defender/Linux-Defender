@@ -127,10 +127,10 @@ export default function Statistics({ active }: { active: boolean }) {
 
   const protection = statistics?.protection ?? { level: "unknown", message: _("Checking protection status") };
   const cards = statistics ? [
-    [_("Total Scans"), statistics.totalScans.toLocaleString(), _("Number of scans performed")],
-    [_("Files Scanned"), statistics.filesScanned.toLocaleString(), _("Total files checked")],
-    [_("Threats Detected"), statistics.threatsDetected.toLocaleString(), _("Malware and suspicious files found")],
-    [_("Clean Scans"), statistics.cleanScans.toLocaleString(), _("Scans with no threats found")],
+    [_("Total Scans"), statistics.totalScans.toLocaleString(document.documentElement.lang), _("Number of scans performed")],
+    [_("Files Scanned"), statistics.filesScanned.toLocaleString(document.documentElement.lang), _("Total files checked")],
+    [_("Threats Detected"), statistics.threatsDetected.toLocaleString(document.documentElement.lang), _("Malware and suspicious files found")],
+    [_("Clean Scans"), statistics.cleanScans.toLocaleString(document.documentElement.lang), _("Scans with no threats found")],
     [_("Average Scan Duration"), formatDuration(statistics.averageDuration), _("Mean time per scan")],
   ] : [];
 

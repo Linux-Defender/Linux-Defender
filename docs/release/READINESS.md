@@ -62,7 +62,7 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,734** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,765** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,310 of 1,765, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Screenshots:** all 13 shipped images were regenerated on 2026-12-06 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
   URLs re-pinned to the commit that holds them (`9cb59f60`). That is a two-commit

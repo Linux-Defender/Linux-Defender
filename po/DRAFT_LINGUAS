@@ -2,4 +2,6 @@
 # Weblate keeps every started language in LINGUAS; a code listed here stays out
 # of the language picker and the packages until its catalog is complete.
 # Remove the code here once every entry, including plural forms, is translated.
-# No drafts right now: every catalog in po/LINGUAS is complete and ships.
+# Japanese is imported from upstream and 74% translated; it stays a draft
+# until every entry, including plural forms, is complete.
+ja

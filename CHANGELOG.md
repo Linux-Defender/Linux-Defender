@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+### Added
+
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,310 of 1,765
+  messages imported from ClamUI and adapted to this product's names. It stays
+  out of the language picker and every package until complete, but its display
+  name and date format are already wired; the cross-layer guard now keeps draft
+  catalogs out of the shipped-locale lists.
+- Statistics dates and counts follow the selected language, so Japanese and
+  Chinese read `2026/02/03` instead of a locale-guessed order.
+
+### Changed
+
+- Refreshed the reviewed dependencies: `icu_casemap` 2.4, `rusqlite` 0.44
+  (bundled), Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
+  Starlight 0.43.3, markdown-satteri 0.5 and LHCI 0.17, with both JavaScript
+  lockfiles, the Flatpak vendored sources and the dependency inventory
+  regenerated.
+- The Quit confirmation now matches its documentation: if a cancelled scan does
+  not stop within five seconds the window stays open, rather than closing with
+  the scan's fate unknown.
+
 ### Fixed
 
 - Restored `.github/workflows/.gitkeep` (upstream has it) beside the audit fixes,

@@ -3,8 +3,8 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "7cfda8901b5a5fec12e90dab087e549334f240c9",
-      "reviewedAt": "2026-12-16"
+      "commit": "4be06d1c50624b1a8b105b0b761473b1edc102fc",
+      "reviewedAt": "2026-12-17"
     },
     "lenspect": {
       "source": "vmkspv/lenspect",

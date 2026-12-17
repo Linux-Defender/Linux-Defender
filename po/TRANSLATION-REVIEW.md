@@ -20,6 +20,7 @@ expected state, not a gap in a shipped language.
 | fr | 1765 translated messages. | 117 |
 | hu | 1765 translated messages. | 117 |
 | it | 1765 translated messages. | 117 |
+| ja (draft, not shipped) | 1310 translated messages, 455 untranslated messages. | n/a |
 | nb | 1765 translated messages. | 117 |
 | pt_BR | 1765 translated messages. | 117 |
 | vi | 1765 translated messages. | 124 |
@@ -456,6 +457,10 @@ expected state, not a gap in a shipped language.
 - `Unsaved edits in this session.`
 - `You can cancel the one-minute countdown from the dialog.`
 - `linux-defender {name} — {summary}\n`
+
+## Draft catalogs
+
+- `ja` — 1310 translated messages, 455 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

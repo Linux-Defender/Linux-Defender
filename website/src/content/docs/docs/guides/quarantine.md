@@ -15,7 +15,9 @@ Use **Rescan** on a quarantined item to check it in place. Linux Defender first 
 - **Known false positive:** restore only after checking its source and identity. Restoration verifies the stored SHA-256 and refuses to overwrite an existing destination file.
 - **Confirmed malware:** delete it permanently.
 
-Deletion and **Clear Old Items** are irreversible. Clear Old Items deletes items older than 30 days; review and export anything you need first.
+**Delete** and **Clear Old Items** cannot be undone. Clear Old Items deletes items
+older than 30 days; the app asks for confirmation first, while
+`linux-defender quarantine delete` does not. Quarantine is isolation, not a backup.
 
 ## Work in the GUI
 

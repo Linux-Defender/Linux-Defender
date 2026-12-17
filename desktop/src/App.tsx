@@ -447,8 +447,10 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       if (cancelledId) {
         await request("scanner.cancel", { id: cancelledId });
         // The cancel reply can arrive while the scan is still unwinding. Close
-        // only after it has really ended, bounded so a stuck scan still closes.
-        await waitForScanEnd(scanEndWaiters.current, cancelledId, 5000);
+        // only after it has really ended; if it does not stop in time, stay
+        // open so the scan is never abandoned in an unknown state.
+        const ended = await waitForScanEnd(scanEndWaiters.current, cancelledId, 5000);
+        if (!ended) return;
       }
       setScanCloseOpen(false);
       await flushPreferencesBeforeClose();

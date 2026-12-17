@@ -1282,3 +1282,37 @@ Closed the deferred parity items instead of leaving them in the ledger as future
 - **Install/setup QoL:** Overview links directly to **Components** when ClamAV or the database is unavailable, the audit page has the same **Learn more** guide button as the other surfaces, and the installation page carries a first-run checklist.
 
 Verification: `bash scripts/check-all.sh`, the full `bash scripts/audit-consistency.sh`, `cargo clippy --workspace --all-targets --locked -- -D warnings`, 299 core unit tests, 22 CLI tests, 142 desktop tests, the desktop and website builds, and all 15 workflows on the pushed commit.
+
+
+## 2026-12-17 upstream port: dependencies, confirmations, Japanese draft
+
+Upstream ClamUI advanced three commits from the pinned `7cfda890`. They were
+read in full rather than waved through with a pin refresh:
+
+- **`cb21471d` dependency updates.** Applied instead of ignored: `icu_casemap`
+  `2.4.0`, `rusqlite` `0.44` (bundled SQLite), Vite `8.4.4`, Tauri CLI `2.13.1`,
+  Astro `7.5.2`, Playwright `1.66.0`, Starlight `0.43.3`,
+  `@astrojs/markdown-satteri` `0.5.0`, LHCI `0.17.0`, and the type/parser
+  refreshes. `Cargo.lock`, `desktop/bun.lock`, `desktop/yarn.lock`,
+  `website/bun.lock`, the Flatpak vendored sources and `dependencies.txt` were
+  regenerated together.
+- **`fdbdf921` confirmation docs.** Adopted with this product's labels: Delete
+  and Clear Old Items cannot be undone, the app confirms first, and the CLI
+  `linux-defender quarantine delete` does not. The tray guide now names
+  **Cancel Scan and Close** and **Keep Scanning**. The reviewed document also
+  promised the app stays open when a scan will not stop; the close path now
+  matches that promise instead of closing after its five-second bound, so a
+  scan is never abandoned in an unknown state.
+- **`4be06d1c` Japanese and locale-aware statistics.** `po/ja.po` is imported
+  as a draft with 1,310 of 1,765 messages translated (74%), listed in both
+  `po/LINGUAS` and `po/DRAFT_LINGUAS`, with a display name and a
+  `%Y/%m/%d %H:%M %:z` date format so it is ready if it is completed. It is
+  filtered out of the picker and packages, and the cross-layer guard now
+  subtracts drafts before comparing shipped locales. Statistics dates use the
+  selected language with fixed year/month/day fields, and the four totals use
+  the same locale; `desktop/tests/statistics.test.ts` pins both.
+
+Verification: `scripts/check-translations.sh` (draft 1,310/1,765, all active
+catalogs complete), `scripts/check-cross-layer.py`, `check-parity-matrix.py`,
+the desktop build and 153 tests, and 336 core library tests. The rustls/rusqlite
+change is covered by the workspace check and the next full gate run.
