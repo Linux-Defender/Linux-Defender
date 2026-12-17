@@ -1,6 +1,6 @@
 # Release readiness report
 
-Index: [revival](README.md).
+Index: [release](README.md).
 
 Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
@@ -43,8 +43,12 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Stores:** `docs/release/STORES.md` records the exact AUR, Flathub and Snap
   submission steps and the human blockers; each stays a CI artifact until those
   steps are done.
-- **Final head 2026-12-16:** `6eba118f`, 18/18 workflows green, 0 open CodeQL
-  alerts, `DEEP AUDIT OK: 0 failure(s)`, 486 guard tests, `CHECK OK`.
+- **Final head 2026-12-16:** the tip of main, every workflow green, 0 open CodeQL
+  alerts, `DEEP AUDIT OK: 0 failure(s)`, 486+ guard tests, `CHECK OK`.
+- **Known residue:** the published `v0.7.6` source tarball (and the 0.7.6 AUR
+  recipe that downloads it) still contains the `sys` screenshot removed from
+  HEAD. The tag is not rewritten; 0.8.0 is cut from a clean tree and re-pins the
+  AUR, which retires the exposure.
 
 Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.
@@ -55,8 +59,10 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `F0325E26C3FD0BD872B623D7507AED3D98148CD6`; the Flatpak bundle was imported into
   a throwaway ostree repo, checked out, and `linux-defender --version` printed
   `linux-defender 0.7.6`. The tag is signed - do not move it.
-- **Main has moved past the tag with site, docs and assets only.** `git rev-parse
-  HEAD` is the tip; none of those commits change the shipped binaries.
+- **Main has moved past the tag with docs/site work plus post-release hardening.**
+  `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
+  landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
+  unchanged, and 0.8.0 will be cut from this clean tree.
 - **Catalogs:** all eleven shipped catalogs are complete at **1,734** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Screenshots:** all 13 shipped images were regenerated on 2026-12-06 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream

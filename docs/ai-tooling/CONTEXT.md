@@ -17,7 +17,7 @@ Use these terms exactly so every assistant and human means the same thing.
 | --- | --- | --- |
 | **Upstream record** | `docs/upstream/` | What another live project (ClamUI's releases, Lenspect) does, dated and linked. Never a statement about Linux Defender. |
 | **Dead ancestry** | `docs/revival/clamtk/` | What the abandoned ClamTk line did and what we took from it; part of the revival record. |
-| **Decision record** | `docs/revival/` | Revival decisions and release evidence: the release-readiness report, plus `ledger/` for request proof, losses, and the source of truth. |
+| **Decision record** | `docs/release/` and `docs/ledger/` | Release evidence lives in `docs/release/`; request proof, losses and the source of truth live in `docs/ledger/`. |
 | **Fork status** | `docs/clamui-fork/` | Where Linux Defender stands against ClamUI and the related projects: porting status, parity matrix, rebrand audit. |
 | **Published docs** | `website/src/content/docs/` | What a user or contributor reads on the site. |
 | **Doc index** | each folder's `README.md`, plus `docs/README.md` and the generated `docs/DOC-MAP.md` | Navigation; a document no index names is dead and the gates reject it. |

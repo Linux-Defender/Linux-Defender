@@ -225,7 +225,7 @@ forgotten or orphaned.
 - [docs/documentation/SCRIPTS](documentation/SCRIPTS.md)
 - [docs/documentation/WATCHERS](documentation/WATCHERS.md)
 
-## Not-yet-classified docs
+## Work evidence: requests, dated history and losses
 
 - [docs/ledger/CII-BEST-PRACTICES](ledger/CII-BEST-PRACTICES.md)
 - [docs/ledger/HISTORY](ledger/HISTORY.md)
@@ -233,6 +233,9 @@ forgotten or orphaned.
 - [docs/ledger/REQUESTS](ledger/REQUESTS.md)
 - [docs/ledger/SESSION-LOSS-LOG](ledger/SESSION-LOSS-LOG.md)
 - [docs/ledger/SOURCE-CONSOLIDATION](ledger/SOURCE-CONSOLIDATION.md)
+
+## Release records: readiness, 0.8.0 notes and store submission
+
 - [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
 - [docs/release/READINESS](release/READINESS.md)
 - [docs/release/README](release/README.md)

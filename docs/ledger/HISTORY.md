@@ -4,6 +4,31 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 an independent audit removed a personal screenshot and repaired stale docs
+
+Two read-only audits ran against `5473bcfb`. The hygiene pass found a 5.4 MB
+ImageMagick/PostScript dump tracked at the repository root as `sys`: a personal
+Steam Library screenshot, added by the 0.7.6 preparation commit and present in
+the `v0.7.6` tag. Nothing referenced it; it survived because
+`check-dead-files.py` treated any `sys` substring (including `import sys`) as a
+reference. It is removed from HEAD and ignored, and the checker now requires a
+path-shaped or quoted reference for extensionless names that collide with
+language modules, with a regression test.
+
+The published `v0.7.6` source tarball still contains the file, and the 0.7.6 AUR
+recipe downloads that tarball. The tag is not rewritten; 0.8.0 is cut from a
+clean tree and re-pins the AUR to it, which retires the exposure without a
+force-push or a moved tag.
+
+The docs pass found the site claiming a `v0.7.7` release that has never existed
+(Snap is a CI/local build), a readiness paragraph saying main had changed only
+docs/site since the tag when the 0.11 crypto migration had landed, five
+ownership sentences still sending release evidence to `docs/revival/`, giscus
+described as off while it is enabled, release/ledger records landing under
+"Not-yet-classified" in `DOC-MAP.md`, and an unlinked generated author page. All
+are fixed; the site rebuilds 46 pages with 0 errors and 0 warnings, and the new
+stale phrases are in the denylist.
+
 ## 2026-12-16 the last two CodeQL findings are fixed, not dismissed
 
 Two `hard-coded-cryptographic-value` alerts had been dismissed: the HKDF output

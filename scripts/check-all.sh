@@ -136,6 +136,7 @@ python3 scripts/tests/test_screenshot_branding.py >/dev/null || fail "screenshot
 python3 scripts/tests/test_screenshot_freshness.py >/dev/null || fail "screenshot freshness guard tests"
 python3 scripts/tests/test_capture_wiring.py >/dev/null || fail "capture wiring tests"
 python3 scripts/tests/test_capture_app_window.py >/dev/null || fail "native capture tests"
+python3 scripts/tests/test_dead_files.py >/dev/null || fail "dead-file guard tests"
 python3 scripts/check-capture-coverage.py || fail "capture coverage"
 python3 scripts/tests/test_capture_coverage.py >/dev/null || fail "capture coverage guard tests"
 python3 scripts/tests/test_fleet_fixes.py >/dev/null || fail "fine-comb fleet fixes"

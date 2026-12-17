@@ -4,6 +4,14 @@
 
 ### Fixed
 
+- Removed a stray 5.4 MB personal screenshot committed at the repository root as
+  `sys` since the 0.7.6 preparation. Nothing referenced it; `/sys` and `*.ps` are
+  ignored, and `check-dead-files.py` no longer accepts a bare `import sys` as proof
+  that a file named `sys` is alive.
+- Snap is described honestly: the site says CI builds it and it must be packed
+  locally, not that a `v0.7.7` release attaches it. The generated blog author page
+  is linked, `DOC-MAP.md` groups release and ledger records by owner, stale
+  revival/giscus claims are corrected, and `check-stale-phrases.py` guards them.
 - The two remaining CodeQL `hard-coded-cryptographic-value` findings are fixed
   at source: the HKDF output buffers are default-initialised instead of written
   as zero-array literals, so no alert is left dismissed. Behaviour is unchanged.

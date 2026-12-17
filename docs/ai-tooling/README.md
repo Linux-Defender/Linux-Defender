@@ -104,7 +104,8 @@ the MCP server, and the documentation layout in play:
 
 Assistant tooling is documented in this folder, but the facts it talks about
 have one owner each: upstream research in [`../upstream/`](../upstream/README.md),
-our decisions in [`../revival/`](../revival/README.md), fork status in
+release records in [`../release/`](../release/README.md), the dead line in
+[`../revival/`](../revival/README.md), fork status in
 [`../clamui-fork/`](../clamui-fork/README.md), proof and what is still open in
 [`../ledger/`](../ledger/README.md), how to build here in
 [`../documentation/`](../documentation/README.md), the catalog workflow in

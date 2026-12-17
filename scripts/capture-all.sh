@@ -89,7 +89,7 @@ fi
 if [ "$AGENT" -eq 1 ]; then
     echo "== agent-desktop accessibility snapshot =="
     AD_BIN=""
-    for candidate in "${AGENT_DESKTOP_BIN:-}" agent-desktop /home/kiras/.bun/bin/agent-desktop; do
+    for candidate in "${AGENT_DESKTOP_BIN:-}" agent-desktop ${HOME}/.bun/bin/agent-desktop; do
         if [ -n "$candidate" ] && command -v "$candidate" >/dev/null 2>&1; then AD_BIN="$candidate"; break; fi
         if [ -n "$candidate" ] && [ -x "$candidate" ]; then AD_BIN="$candidate"; break; fi
     done

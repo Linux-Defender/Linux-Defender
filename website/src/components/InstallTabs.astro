@@ -73,7 +73,8 @@ makepkg -si                # matching helper`,
     name: "Snap",
     badge: "Preview",
     summary: "A classic-confinement build target produced by CI. It is not published to the Snap Store yet, so treat it as a preview path rather than an update channel, and install it as a local file.",
-    command: `snap install --dangerous --classic ./linux-defender_${version}_amd64.snap
+    command: `snapcraft pack
+sudo snap install --dangerous --classic ./linux-defender_<version>_amd64.snap
 linux-defender.scheduled-scan   # the timer entry point lives in /snap/bin`,
     links: [{ label: "Snap guide", href: `${base}/docs/installation/` }],
   },

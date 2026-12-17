@@ -12,7 +12,7 @@ Updated: 2026-11-10
 
 - Installed executable: `/usr/bin/clamtk`, owned by Arch package `clamtk 6.18-1`.
 - User configuration is in `~/.config/clamtk`.
-- This checkout is the original upstream repository at `/home/kiras/ClamTk`; its Git history and `origin` remote are intact.
+- The research was done in a checkout of the original upstream repository (then at `/home/kiras/ClamTk`, since removed); its Git history and `origin` remote were intact at the time.
 - The working tree is clean. No files from the installed package or its user configuration were changed.
 - Installed ClamAV reports `1.5.4`; ClamTk is a graphical frontend and is separate from the ClamAV scanning engine.
 

@@ -27,6 +27,17 @@ ALLOWED_NAMES = {
     "content.config.ts", "astro.config.mjs", "bunfig.toml",
 }
 
+# An extensionless file whose stem is also a language keyword or module name
+# (`sys`, `os`, `main`) is mentioned by unrelated imports all over the tree. A
+# bare substring is not evidence that the file is used, so such files need a
+# path-shaped or quoted reference.
+GENERIC_STEMS = {
+    "sys", "os", "io", "re", "json", "time", "pathlib", "subprocess", "main",
+    "lib", "util", "utils", "index", "test", "tests", "config", "data", "app",
+    "run", "build", "setup", "init", "core", "types", "model", "schema",
+    "client", "server", "api", "db",
+}
+
 # Directories whose contents are discovered by tooling rather than by an
 # explicit reference to each file name.
 CONVENTION_DIRS = {
@@ -41,6 +52,18 @@ def tracked_files() -> list[Path]:
         ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
     ).stdout.splitlines()
     return [ROOT / p for p in out]
+
+
+
+def has_reference(path: Path, rel: str, others: str) -> bool:
+    """Whether another tracked file names this one, not merely its stem."""
+    if path.suffix == "" and path.stem.lower() in GENERIC_STEMS:
+        return any(
+            marker in others
+            for marker in (f"./{rel}", f"/{rel}", f"`{rel}`", f'"{rel}"', f"'{rel}'")
+        )
+    needles = {rel, rel.rsplit(".", 1)[0], path.name, path.stem}
+    return any(n and n in others for n in needles)
 
 
 def main() -> int:
@@ -66,8 +89,7 @@ def main() -> int:
         if parent_names & CONVENTION_DIRS:
             continue
         others = corpus.replace(texts[path], "", 1)
-        needles = {rel, rel.rsplit(".", 1)[0], name, path.stem}
-        if any(n and n in others for n in needles):
+        if has_reference(path, rel, others):
             continue
         checked += 1
         orphans.append(path)

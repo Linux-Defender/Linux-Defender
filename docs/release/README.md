@@ -3,7 +3,7 @@
 **Where this sits:** [docs](../README.md) › release · [project README](../../README.md)
 
 This folder owns what is ready to ship and what the next release says:
-the [readiness report](READINESS.md) and the [0.8.0 notes draft](NOTES-0.8.0.md).
+the [readiness report](READINESS.md), the [0.8.0 notes draft](NOTES-0.8.0.md) and the [store submission record](STORES.md).
 It is not the revival decision - that lives with the dead line it came from -
 and it does not own the changelog or the tag.
 

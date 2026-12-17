@@ -26,6 +26,7 @@ superseded row says so and points at the replacement.
 | Native capture needed a live display; distro jobs hit Docker 429 | `scripts/capture-app-window.sh`, `scripts/tests/test_capture_app_window.py`, `.github/workflows/test.yml` | `--xvfb` re-execs under `xvfb-run` with software GL and fails before writing without it (2 tests, 6/6 in the file); distro pulls retry 4x with backoff; workflows parse 35/35 |
 | AUR/Flathub/Snap were caveats, not a plan | `docs/release/STORES.md`, `docs/release/README.md` | Exact per-store commands, the CI proof for each artifact, and the human blockers in one indexed record; doc indexes 8 folders, links 219 files 0 broken |
 | 2 CodeQL results + a red Test run on 95dce778 | `crates/linux-defender-core/src/secrets.rs` | Both dismissed `hard-coded-cryptographic-value` findings fixed at source with `Default::default()` buffers; 337 lib tests, clippy clean; the Docker-429 Test run is re-run |
+| Full audit: personal screenshot, stale docs, site claims | `sys`, `.gitignore`, `scripts/check-dead-files.py`, `scripts/tests/test_dead_files.py`, `docs/release/*`, `website/*` | `sys` removed and guarded (checker + regression test); Snap `v0.7.7` claim corrected in page, MDX mirror and installer; readiness contradiction, revival ownership, giscus state, DOC-MAP grouping and author-page reachability fixed; site 46 pages 0/0 |
 
 ## Site
 

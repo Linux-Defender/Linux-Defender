@@ -161,7 +161,7 @@ export default defineConfig({
           authors: {
             linuxdefender: {
               name: "Linux Defender",
-              url: "https://github.com/Linux-Defender",
+              url: "https://linux-defender.github.io/Linux-Defender/blog/authors/linux-defender/",
             },
           },
         }),
