@@ -32,6 +32,8 @@ CONFIG = ROOT / ".github" / "dependabot.yml"
 
 # Ecosystems whose updater does not accept `update-types` inside a group.
 NO_UPDATE_TYPES = {"github-actions"}
+VALID_INTERVALS = {"daily", "weekly", "monthly"}
+MIN_COOLDOWN_DAYS = 14
 
 
 def check(config: Path = CONFIG) -> list[str]:
@@ -55,8 +57,32 @@ def check(config: Path = CONFIG) -> list[str]:
         if not ecosystem or not directory:
             failures.append(f"updates entry without package-ecosystem/directory: {entry}")
             continue
-        if "schedule" not in entry:
+        schedule = entry.get("schedule")
+        if not isinstance(schedule, dict):
             failures.append(f"{ecosystem} {directory}: missing schedule")
+        else:
+            interval = schedule.get("interval")
+            if interval not in VALID_INTERVALS:
+                failures.append(
+                    f"{ecosystem} {directory}: schedule.interval must be one of "
+                    f"{sorted(VALID_INTERVALS)}; the updater has no biweekly interval"
+                )
+            if "day" in schedule and interval != "weekly":
+                failures.append(f"{ecosystem} {directory}: schedule.day requires interval: weekly")
+        cooldown = entry.get("cooldown")
+        if cooldown is not None:
+            days = cooldown.get("default-days") if isinstance(cooldown, dict) else None
+            if not isinstance(days, int) or days < MIN_COOLDOWN_DAYS:
+                failures.append(
+                    f"{ecosystem} {directory}: cooldown.default-days must be an integer >= "
+                    f"{MIN_COOLDOWN_DAYS} so a release can mature before a PR opens"
+                )
+        strategy = entry.get("rebase-strategy")
+        if strategy is not None and strategy != "auto":
+            failures.append(
+                f"{ecosystem} {directory}: rebase-strategy must be auto; a stale base "
+                "fails the repository-freshness gate"
+            )
         groups = entry.get("groups") or {}
         for name, group in groups.items():
             patterns = group.get("patterns") or []

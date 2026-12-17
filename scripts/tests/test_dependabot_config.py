@@ -68,6 +68,59 @@ class DependabotConfigTests(unittest.TestCase):
         )
         self.assertEqual(CHECKER.check(path), [])
 
+
+    def test_biweekly_interval_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"biweekly\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("no biweekly interval" in p for p in problems), problems)
+
+    def test_short_cooldown_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+            "    cooldown:\n"
+            "      default-days: 7\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("must be an integer >= 14" in p for p in problems), problems)
+
+    def test_disabled_rebase_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+            "    rebase-strategy: \"disabled\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("rebase-strategy must be auto" in p for p in problems), problems)
+
+    def test_day_requires_weekly_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"monthly\"\n"
+            "      day: \"monday\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("schedule.day requires interval: weekly" in p for p in problems), problems)
+
     def test_missing_schedule_fails(self) -> None:
         path = write(
             "version: 2\n"

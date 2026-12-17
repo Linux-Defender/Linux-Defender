@@ -1343,8 +1343,12 @@ and two project sites:
 The causes of the operational noise were fixed too: the Dependabot entry still
 ignored `@tauri-apps/cli >= 2.13.0` after 2.13.1 was shipped and built in every
 package, and a stale dynamic CodeQL workflow duplicated the checked-in one. The
-CLI ignore is gone (the API remains held for the GTK/GLib migration), and only
-the repository CodeQL workflow remains.
+CLI ignore is gone (the API remains held for the GTK/GLib migration). The
+dynamic CodeQL entry is GitHub-managed: `DELETE` returns 404 and both `PUT
+.../disable` and a default-setup change return 422, while the default setup is
+`not-configured`. It therefore stays dormant; the checked-in
+`.github/workflows/codeql.yml` is the only analysis that runs. The duplicate is
+recorded here instead of being described as removed.
 
 Coverage is documented in `docs/upstream/FRESHNESS.md`, and 18 unit tests cover
 release digests, release-less repositories, site drift, private-address
@@ -1377,3 +1381,28 @@ assist workspaces. The held majors are explicit: the Tauri
 API 2.13 GTK/GLib conflict and TypeScript 7 for the site. Cargo lock, both Bun
 locks, the Flatpak Cargo sources and the dependency inventory were regenerated;
 workspace tests, the desktop suite and the site build passed.
+
+The follow-up pass restored the earlier header rationale beside the new one
+instead of replacing it, and made the schedule quieter rather than faster.
+Dependabot has no `biweekly` interval, so every ecosystem keeps weekly
+discovery with a **14-day cooldown** (two weeks for a release to mature) and
+gets its own weekday: Cargo Monday, desktop Tuesday, site Wednesday, assist
+Thursday, Actions Friday. One sweep can no longer open five PRs and queue the
+whole matrix at once. `.github/dependabot.yml` keeps `rebase-strategy: auto`,
+the grouped minor/patch policy, and the explicit holds. The checker now rejects
+an invalid interval, a cooldown below 14 days, a non-`auto` rebase strategy,
+and a `day` without a weekly schedule; four negative tests prove those
+failures.
+
+There was nothing left to rebase: the remote has exactly `main`, with no open
+PRs or Dependabot branches. The local tree was fast-forwarded to the final
+head and rechecked. The old header's claim that no workflow runs until a
+maintainer approves was corrected: the checks do run for a Dependabot PR, and
+the merge remains the human gate.
+
+The pass also corrected a stale claim from the previous entry: the duplicate
+dynamic CodeQL workflow could not be removed. GitHub answers 404 to `DELETE`
+and 422 to disabling it or changing the default setup (`not-configured`), so it
+stays dormant; the checked-in `codeql.yml` is the only analysis that runs. The
+changelog, request ledger and this history now say that instead of claiming a
+removal that never happened.

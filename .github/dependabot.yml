@@ -1,13 +1,26 @@
 version: 2
 # Dependabot opens pull requests and nothing else: it never pushes to main.
-# Grouping keeps the branch list short and open-pull-requests-limit caps it.
+# The repository requires approval for every external contributor, which
+# includes dependabot[bot]; Dependabot's own PR checks still run to verify the
+# update, and the merge remains the human gate. Grouping keeps the branch list
+# short and open-pull-requests-limit caps it.
+#
 # rebase-strategy: auto keeps a PR current when main moves, so its synthetic
-# merge commit is never stale and the repo-freshness gate can pass on it.
+# merge commit is never stale and the repo-freshness gate can pass on it. The
+# earlier rebase-strategy: disabled stopped force-pushes but left PRs stale,
+# which is the trade-off this deliberately reverses.
+#
+# Dependabot has no biweekly interval. Weekly discovery plus a 14-day cooldown
+# gives each release two weeks to mature before a PR opens, which is the
+# biweekly cadence without an invalid schedule. Each ecosystem runs on its own
+# weekday so one sweep cannot open five PRs and trigger the whole matrix at
+# once.
 updates:
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     ignore:
@@ -19,7 +32,7 @@ updates:
       - dependency-name: "zbus"
         update-types: ["version-update:semver-major"]
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       cargo-minor-patch:
         applies-to: version-updates
@@ -38,10 +51,11 @@ updates:
     directory: "/desktop"
     schedule:
       interval: "weekly"
+      day: "tuesday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       desktop-minor-patch:
         applies-to: version-updates
@@ -68,10 +82,11 @@ updates:
     directory: "/website"
     schedule:
       interval: "weekly"
+      day: "wednesday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       website-minor-patch:
         applies-to: version-updates
@@ -98,10 +113,11 @@ updates:
     directory: "/ai/mcp/linux-defender-assist"
     schedule:
       interval: "weekly"
+      day: "thursday"
     open-pull-requests-limit: 1
     rebase-strategy: "auto"
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       assist-minor-patch:
         applies-to: version-updates
@@ -120,10 +136,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "friday"
     open-pull-requests-limit: 1
     rebase-strategy: "auto"
     cooldown:
-      default-days: 7
+      default-days: 14
     groups:
       # No update-types here: the updater supports update-types for the package
       # managers listed in GitHub's docs, not for github-actions, and a group it

@@ -26,9 +26,18 @@
   assist workspaces, with both Bun locks, the Flatpak Cargo sources and the
   dependency inventory regenerated. Tauri API 2.13 (GTK/GLib) and site
   TypeScript 7 remain explicitly held.
+- Dependabot discovery is staggered across the week (Cargo Monday, desktop
+  Tuesday, site Wednesday, assist Thursday, Actions Friday) with a 14-day
+  cooldown, so one sweep cannot queue five PRs and the whole matrix at once and
+  each release matures before a PR opens. Dependabot has no `biweekly`
+  interval; the checker rejects that value, a shorter cooldown and a non-`auto`
+  rebase strategy, with four negative tests.
 - Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
-  and builds everywhere) and the duplicate dynamic CodeQL workflow, so the
-  updater and the Actions list no longer contradict the tree.
+  and builds everywhere). The duplicate dynamic CodeQL entry cannot be deleted
+  or disabled through the API (`422 Unable to disable this workflow`) and its
+  default setup is not configured; it stays dormant, the checked-in
+  `.github/workflows/codeql.yml` is the only analysis that runs, and the
+  limitation is recorded in the history rather than claimed fixed.
 - Refreshed the reviewed dependencies: `icu_casemap` 2.4, `rusqlite` 0.44
   (bundled), Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
   Starlight 0.43.3, markdown-satteri 0.5 and LHCI 0.17, with both JavaScript

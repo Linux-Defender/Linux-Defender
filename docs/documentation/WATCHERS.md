@@ -56,11 +56,25 @@ step below. The updater is configured for noise control rather than speed:
   weekly sweep opens one PR per group instead of one per dependency; the assist
   server also has a separate major group, while GitHub Actions groups every
   update because the updater does not support `update-types` there.
+- The earlier grouping policy is kept here for context: every ecosystem had a
+  minor/patch group and a major group, so one weekly sweep opened at most two
+  PRs per ecosystem. The minor/patch grouping is unchanged; the assist server
+  retains its major group, and Actions still groups every update as one.
 - `open-pull-requests-limit` caps the queue (two for Cargo, desktop and site;
   one for the assist server and Actions). `rebase-strategy: auto` keeps a PR
   current when `main` moves, so its synthetic merge commit is never stale; the
   freshness gate treats a pull-request merge commit as a commit in flight
   instead of an unpushed local change.
+- `rebase-strategy: disabled` was the earlier choice: it stopped Dependabot
+  force-pushing a branch every time `main` moved, at the cost of leaving the PR
+  on a stale base. `auto` deliberately reverses that trade-off because a stale
+  base is what made the full matrix fail; the updater now refreshes the branch
+  instead of the maintainer rebasing it by hand.
+- Each ecosystem runs on its own weekday (Cargo Monday, desktop Tuesday, site
+  Wednesday, assist Thursday, Actions Friday) and has a 14-day cooldown, so a
+  release matures for two weeks and one sweep cannot open five PRs at once.
+  Dependabot has no `biweekly` interval; weekly discovery plus the cooldown is
+  the supported approximation, not an invalid schedule.
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
   the PR, and the branch is deleted so a merged update cannot leave a duplicate
   branch behind.
