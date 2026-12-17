@@ -135,13 +135,13 @@ class SurfaceFreshnessTests(TestCase):
     """Sites and docs are pinned by readable text, so markup churn is ignored."""
 
     def test_a_matching_surface_hash_is_not_drift(self) -> None:
-        surface = {"id": "clamui-docs", "kind": "page", "url": "https://clamui.com/docs/", "sha256": "abc"}
+        surface = {"id": "clamui-docs", "kind": "page", "url": "https://example.com/docs/", "sha256": "abc"}
         with mock.patch.object(checker, "surface_fingerprint", return_value="abc"):
             entry, error = checker.check_surface(surface)
         self.assertEqual((entry, error), (None, None))
 
     def test_changed_page_text_is_drift_with_the_new_hash(self) -> None:
-        surface = {"id": "clamui-docs", "kind": "page", "url": "https://clamui.com/docs/", "sha256": "abc"}
+        surface = {"id": "clamui-docs", "kind": "page", "url": "https://example.com/docs/", "sha256": "abc"}
         with mock.patch.object(checker, "surface_fingerprint", return_value="def"):
             entry, error = checker.check_surface(surface)
         self.assertIsNone(error)
