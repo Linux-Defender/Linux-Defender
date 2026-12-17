@@ -29,6 +29,10 @@ described as off while it is enabled, release/ledger records landing under
 are fixed; the site rebuilds 46 pages with 0 errors and 0 warnings, and the new
 stale phrases are in the denylist.
 
+A third gap surfaced while re-running the app suite: `desktop/package.json` had
+no `test` script, so `bun run test` exited 0 without running anything. It now
+runs `bun test` (152 tests, 32 files) and cannot report a false green.
+
 ## 2026-12-16 the last two CodeQL findings are fixed, not dismissed
 
 Two `hard-coded-cryptographic-value` alerts had been dismissed: the HKDF output

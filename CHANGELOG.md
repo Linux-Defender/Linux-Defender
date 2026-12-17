@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- `desktop/package.json` has a `test` script, so `bun run test` runs the 152
+  frontend tests instead of silently exiting 0 and looking green.
 - Removed a stray 5.4 MB personal screenshot committed at the repository root as
   `sys` since the 0.7.6 preparation. Nothing referenced it; `/sys` and `*.ps` are
   ignored, and `check-dead-files.py` no longer accepts a bare `import sys` as proof
