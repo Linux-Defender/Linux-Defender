@@ -80,7 +80,14 @@ class LocaleEnumerationTests(unittest.TestCase):
             self.assertEqual(missing, [], f"{rel} is missing {missing}")
 
     def catalogs(self) -> list[str]:
-        return [p.stem for p in (ROOT / "po").glob("*.po") if p.stem != "en"]
+        """Shipped catalogs only: a tracked draft is not a locale to document."""
+        drafts = {
+            line.strip()
+            for line in (ROOT / "po/DRAFT_LINGUAS").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        }
+        return [p.stem for p in (ROOT / "po").glob("*.po")
+                if p.stem != "en" and p.stem not in drafts]
 
     def test_a_single_backticked_run_counts_as_a_list(self) -> None:
         present = self.cross_layer.code_present
