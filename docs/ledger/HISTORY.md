@@ -19,8 +19,10 @@ module-like names (`sys`, `os`, `main`) need a path-shaped or quoted reference.
 
 `sys` was first left out (it is a 5.4 MB screenshot, upstream has no such file).
 The maintainer then asked for it back explicitly, so it was restored byte-for-byte
-from `93bad2e4` and added to the Keep list; the registry row now says *restored*.
-That is the rule: the owner's call decides, and the decision is recorded.
+from `93bad2e4` and added to the Keep list. It was then sanitized: the screenshot
+was replaced with a 562-byte PostScript notice, removing the personal data while
+keeping the path, and the registry row now says *sanitized*. That is the rule: the
+owner's call decides, and the decision is recorded.
 
 The registry is the durable answer to "stop deleting things":
 `docs/ledger/REMOVALS.md` names the baseline (`v0.7.6`), every deletion since it

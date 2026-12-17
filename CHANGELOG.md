@@ -13,10 +13,11 @@
   back for ordinary files, with the strict rule kept only for module-like names.
 - `desktop/package.json` has a `test` script, so `bun run test` runs the 152
   frontend tests instead of silently exiting 0 and looking green.
-- `sys` (a 5.4 MB screenshot artifact committed during the 0.7.6 preparation) was
-  briefly removed during the audit and is restored at the maintainer's request; it
-  is in the Keep registry, and `check-dead-files.py` no longer accepts a bare
-  `import sys` as proof that a file named `sys` is alive.
+- `sys` (a 5.4 MB personal screenshot from the 0.7.6 preparation) was restored at
+  the maintainer's request and then reduced to a 562-byte sanitized PostScript
+  notice, so the path survives with no personal data; it is in the Keep registry,
+  and `check-dead-files.py` no longer accepts a bare `import sys` as proof that a
+  file named `sys` is alive.
 - Snap is described honestly: the site says CI builds it and it must be packed
   locally, not that a `v0.7.7` release attaches it. The generated blog author page
   is linked, `DOC-MAP.md` groups release and ledger records by owner, stale

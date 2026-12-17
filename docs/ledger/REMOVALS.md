@@ -14,10 +14,12 @@ deleting it; adding the new thing beside the old one is preferred to replacing.
 | Removed path | Disposition | Reason |
 | --- | --- | --- |
 | `docs/revival/FINAL-REPORT.md` | moved | The release record became [`docs/release/READINESS.md`](../release/READINESS.md); the dated history lives in [`HISTORY.md`](HISTORY.md). |
-| `sys` | restored | A 5.4 MB screenshot artifact committed during the 0.7.6 preparation. It was removed for privacy, then restored on 2026-12-16 at the maintainer's explicit request; it is not upstream, and it stays in the tree (and in the Keep list) from here on. |
+| `sys` | sanitized | The original 5.4 MB personal screenshot (0.7.6 preparation) was restored at the maintainer's request, then replaced with a 562-byte PostScript notice so the path survives without personal data. It is Keep-protected; the original exists only in old history (`93bad2e4`). |
 
 `.github/workflows/.gitkeep` was removed in the same cleanup and has been
-**restored** (it exists upstream); it is not a deletion at HEAD.
+**restored byte-for-byte** to the empty blob upstream has
+(`e69de29bb2d1d6434b8b29ae775ad8c2e48c5391`); it is intentionally empty and
+Keep-protected, because its only job is to hold the directory in git.
 
 ## Keep
 

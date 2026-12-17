@@ -45,8 +45,9 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   steps are done.
 - **Final head 2026-12-16:** the tip of main, every workflow green, 0 open CodeQL
   alerts, `DEEP AUDIT OK: 0 failure(s)`, 486+ guard tests, `CHECK OK`.
-- **`sys`:** tracked deliberately at the maintainer's request and listed under
-  Keep in `docs/ledger/REMOVALS.md`; no cleanup may remove it.
+- **`sys`:** tracked deliberately as a 562-byte sanitized PostScript notice (the
+  personal screenshot data is gone) and listed under Keep in
+  `docs/ledger/REMOVALS.md`; no cleanup may remove it.
 
 Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
 answer sheet with an Open table; run the checks before trusting any number here.

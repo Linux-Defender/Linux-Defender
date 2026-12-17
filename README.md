@@ -170,6 +170,14 @@ Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audi
 
 Dependabot only opens pull requests. Its updates are grouped per ecosystem, capped by `open-pull-requests-limit`, and never rebased onto a moving `main`; nothing auto-merges, and a maintainer merges each one. GitHub's approval setting covers fork pull requests only, so a Dependabot branch still runs its checks on open (measured on #46); the enforceable parts are the caps, the single merge click, and the refresh workflow, which regenerates the Flatpak sources (`gh workflow run dependabot-refresh.yml -f pr_number=<n>`) before merging. `main-health.yml` sweeps every other workflow every two hours and keeps a single "Failed runs on main" issue that mirrors the current state; the schedule watches the repo instead of reacting to each completion, so one push cannot fan out into dozens of duplicate runs.
 
+## What never disappears
+
+Files are not tidied away silently. Every deletion since `v0.7.6` is recorded in
+[`docs/ledger/REMOVALS.md`](docs/ledger/REMOVALS.md) with a reason, and
+`scripts/check-removals.py` fails an unrecorded removal or a missing Keep path.
+`sys` and `.github/workflows/.gitkeep` are Keep-protected: `sys` is a sanitized
+notice with no personal data, and `.gitkeep` is intentionally empty.
+
 ## Documentation
 
 - [Installation](website/src/content/docs/docs/installation.md) — runtime and package requirements.
