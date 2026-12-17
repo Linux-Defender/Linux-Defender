@@ -1349,3 +1349,30 @@ the repository CodeQL workflow remains.
 Coverage is documented in `docs/upstream/FRESHNESS.md`, and 18 unit tests cover
 release digests, release-less repositories, site drift, private-address
 rejection and issue rendering.
+
+## 2026-12-17 Dependabot audit: PR checks, rebase policy and the last bumps
+
+The two open Dependabot PRs were red on every run, and the cause was the gate,
+not the updates. `check-repo-freshness.py` compared the checked-out commit with
+`origin/main` and treated any commit ahead of it as unpushed work. A pull
+request is checked out as a synthetic merge commit that is ahead by
+construction, so every Dependabot PR failed the consistency audit. The gate now
+accepts `GITHUB_EVENT_NAME=pull_request` as a commit in flight (while still
+rejecting a PR branch that is behind main), and its tests clear the CI
+environment so the baseline cases cannot silently pass on a runner.
+
+The stale-workflow failure was separate: `actions/upload-pages-artifact`'s `v5`
+tag had moved six commits. The pin was advanced after reviewing those commits,
+and Workflow Audit went green. Dependabot's `rebase-strategy: disabled` made the
+next stale-PR failure inevitable, so it is now `auto`; a PR is rebased rather
+than left behind, and the merged branch is deleted.
+
+Both updates then passed the full matrix and merged: `taiki-e/install-action`
+2.90.17 → 2.90.19 (#67) and `@types/node` 26.6.11 → 26.6.12 in the MCP assist
+server (#66). The remaining compatible bumps were completed in the same pass:
+18 Cargo crates (including `zbus` 6.7 and `tracing` 0.1.45), the site's
+`@astrojs/sitemap` 3.7.8 and the assist server's
+`@modelcontextprotocol/server` 2.6.0. The held majors are explicit: the Tauri
+API 2.13 GTK/GLib conflict and TypeScript 7 for the site. Cargo lock, both Bun
+locks, the Flatpak Cargo sources and the dependency inventory were regenerated;
+workspace tests, the desktop suite and the site build passed.

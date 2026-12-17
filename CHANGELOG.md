@@ -20,6 +20,11 @@
 
 ### Changed
 
+- Refreshed the remaining compatible dependencies: 18 Cargo crates, the site's
+  `@astrojs/sitemap` 3.7.8 and the assist server's
+  `@modelcontextprotocol/server` 2.6.0, with both Bun locks, the Flatpak Cargo
+  sources and the dependency inventory regenerated. Tauri API 2.13 (GTK/GLib)
+  and site TypeScript 7 remain explicitly held.
 - Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
   and builds everywhere) and the duplicate dynamic CodeQL workflow, so the
   updater and the Actions list no longer contradict the tree.
@@ -34,6 +39,14 @@
 
 ### Fixed
 
+- Pull-request merge commits no longer fail the repository-freshness gate as
+  "unpushed" work. The gate accepts a `pull_request` event as a commit in
+  flight, so Dependabot PRs can be green; being behind `main` still fails, and
+  the test baseline clears the CI environment.
+- Dependabot keeps PRs rebased (`rebase-strategy: auto`) and merged branches are
+  deleted, so an update cannot leave a duplicate branch or a stale synthetic
+  merge commit behind. The workflow pin for `actions/upload-pages-artifact` was
+  advanced to the moved `v5` tag after reviewing its six commits.
 - Restored `.github/workflows/.gitkeep` (upstream has it) beside the audit fixes,
   and put the local `/home/kiras/Linux-Defender` commands back next to the
   portable forms in the skills, capture script, host guide and tests.

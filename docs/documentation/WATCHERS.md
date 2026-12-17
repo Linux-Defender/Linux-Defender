@@ -52,14 +52,18 @@ checks of a Dependabot pull request do run when it opens (`all_external_contribu
 was verified not to hold them); the human gate is the merge, and the refresh
 step below. The updater is configured for noise control rather than speed:
 
-- `.github/dependabot.yml` groups every ecosystem into a minor/patch group and a
-  major group, so one weekly sweep opens at most two PRs per ecosystem instead
-  of one per dependency.
+- `.github/dependabot.yml` groups minor and patch updates per ecosystem, so one
+  weekly sweep opens one PR per group instead of one per dependency; the assist
+  server also has a separate major group, while GitHub Actions groups every
+  update because the updater does not support `update-types` there.
 - `open-pull-requests-limit` caps the queue (two for Cargo, desktop and site;
-  one for the assist server and Actions), and `rebase-strategy: disabled` stops
-  Dependabot from force-pushing a branch every time `main` moves.
+  one for the assist server and Actions). `rebase-strategy: auto` keeps a PR
+  current when `main` moves, so its synthetic merge commit is never stale; the
+  freshness gate treats a pull-request merge commit as a commit in flight
+  instead of an unpushed local change.
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
-  the PR, which triggers the full matrix exactly once.
+  the PR, and the branch is deleted so a merged update cannot leave a duplicate
+  branch behind.
 - `dependabot-refresh.yml` republishes the generated Flatpak/Dependabot sources and
   re-dispatches verification. Its automatic trigger is off because GitHub ended
   every bot-branch `pull_request_target` run in `startup_failure` with zero jobs
