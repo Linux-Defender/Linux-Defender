@@ -56,6 +56,10 @@ class RepoFreshness(unittest.TestCase):
                 **os.environ,
                 "SKIP_GIT_SYNC": "",
                 "LINUX_DEFENDER_ALLOW_DEV_SERVER": "",
+                # A PR inherits these from the runner; the baseline cases must
+                # not silently turn into "commit in flight" and pass.
+                "GITHUB_ACTIONS": "",
+                "GITHUB_EVENT_NAME": "",
                 **(env or {}),
             },
         )
