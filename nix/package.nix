@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     yarnLock = ../desktop/yarn.lock;
     # Produced by the Nix fetcher itself; Nix prints the real value with
     # "got:" when desktop/yarn.lock changes, so paste that back.
-    hash = "sha256-DGPYUz913ZVgCqocBwlIjs9VxbsjgFVupjyyCsoqcoQ=";
+    hash = "sha256-Hlbjl8+ZjO+DzR8UmJYtf/uE7ZKVNobf4IGH9kkRnqk=";
   };
   # The hook expects yarn.lock in the source root; it runs in desktop/ below.
   dontYarnInstallDeps = true;
