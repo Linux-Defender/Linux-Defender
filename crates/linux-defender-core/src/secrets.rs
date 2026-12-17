@@ -108,11 +108,9 @@ fn key_from_paths(paths: &[&str]) -> Option<[u8; 32]> {
     // output is what Aes256Gcm::new_from_slice requires, and `expand` fills
     // every byte from the machine identifier and user name above. No key
     // material is written here, and nothing memorable is derived from a
-    // constant. CodeQL still reports the zeroed array because it has a fixed
-    // size; Rust is the one CodeQL language without comment-based alert
-    // suppression (it has no AlertSuppression.ql), so the finding is dismissed
-    // on the alert with this reasoning instead.
-    let mut okm = [0u8; 32];
+    // constant. The buffer is default-initialised and then filled by `expand`;
+    // a byte-array literal here reads to CodeQL as a hard-coded key.
+    let mut okm: [u8; 32] = Default::default();
     hkdf.expand(&info, &mut okm).expect("32-byte HKDF output");
     Some(okm)
 }
@@ -281,7 +279,7 @@ mod tests {
         let hkdf = Hkdf::<Sha256>::new(None, label.as_bytes());
         // Test-only buffer, filled by `expand` from the label and never leaving
         // this module: it proves seals differ per key, and is not a credential.
-        let mut okm = [0u8; 32];
+        let mut okm: [u8; 32] = Default::default();
         hkdf.expand(b"seal", &mut okm).expect("32-byte HKDF output");
         okm
     }

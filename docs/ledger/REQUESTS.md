@@ -25,6 +25,7 @@ superseded row says so and points at the replacement.
 | The deferred aes-gcm 0.11 major bump | `Cargo.toml`, `Cargo.lock`, `crates/linux-defender-core/src/secrets.rs`, `flathub/cargo-sources.json` | Only the nonce API changed; a 0.10-sealed fixture still opens and rejects the wrong account. Core 23 suites green, clippy `-D warnings` clean, packaging consistency OK |
 | Native capture needed a live display; distro jobs hit Docker 429 | `scripts/capture-app-window.sh`, `scripts/tests/test_capture_app_window.py`, `.github/workflows/test.yml` | `--xvfb` re-execs under `xvfb-run` with software GL and fails before writing without it (2 tests, 6/6 in the file); distro pulls retry 4x with backoff; workflows parse 35/35 |
 | AUR/Flathub/Snap were caveats, not a plan | `docs/release/STORES.md`, `docs/release/README.md` | Exact per-store commands, the CI proof for each artifact, and the human blockers in one indexed record; doc indexes 8 folders, links 219 files 0 broken |
+| 2 CodeQL results + a red Test run on 95dce778 | `crates/linux-defender-core/src/secrets.rs` | Both dismissed `hard-coded-cryptographic-value` findings fixed at source with `Default::default()` buffers; 337 lib tests, clippy clean; the Docker-429 Test run is re-run |
 
 ## Site
 

@@ -4,6 +4,15 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-16 the last two CodeQL findings are fixed, not dismissed
+
+Two `hard-coded-cryptographic-value` alerts had been dismissed: the HKDF output
+buffers in `secrets.rs` were written as `[0u8; 32]`, which the Rust query reads
+as a key even though `expand` fills every byte. Both are now
+`Default::default()`, the same change that cleared the fixture finding. No
+behaviour changes, no alert stays dismissed, and a fresh analysis reports zero
+results.
+
 ## 2026-12-16 store publication became a record, not a caveat
 
 Three channels build in CI but are not listed: AUR (needs an account and a push

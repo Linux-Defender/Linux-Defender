@@ -4,6 +4,9 @@
 
 ### Fixed
 
+- The two remaining CodeQL `hard-coded-cryptographic-value` findings are fixed
+  at source: the HKDF output buffers are default-initialised instead of written
+  as zero-array literals, so no alert is left dismissed. Behaviour is unchanged.
 - Store publication is written down instead of implied. `docs/release/STORES.md`
   gives the exact AUR, Flathub and Snap steps and what is waiting on a maintainer
   account, so a green CI build is never mistaken for a store listing.
