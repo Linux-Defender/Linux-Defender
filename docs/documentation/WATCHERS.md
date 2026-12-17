@@ -70,11 +70,22 @@ step below. The updater is configured for noise control rather than speed:
   on a stale base. `auto` deliberately reverses that trade-off because a stale
   base is what made the full matrix fail; the updater now refreshes the branch
   instead of the maintainer rebasing it by hand.
-- Each ecosystem runs on its own weekday (Cargo Monday, desktop Tuesday, site
-  Wednesday, assist Thursday, Actions Friday) and has a 14-day cooldown, so a
-  release matures for two weeks and one sweep cannot open five PRs at once.
-  Dependabot has no `biweekly` interval; weekly discovery plus the cooldown is
-  the supported approximation, not an invalid schedule.
+- Each ecosystem runs a twice-monthly cron and has a 14-day cooldown: Cargo on
+  the 1st/15th, desktop 2nd/16th, site 3rd/17th, assist 4th/18th, Actions
+  5th/19th. A release matures for two weeks, and the days are staggered so one
+  sweep cannot open five PRs at once.
+- Dependabot has no `biweekly` interval (GitHub.com supports `daily`, `weekly`,
+  `monthly` and `cron`; GitHub Enterprise Server 3.19 also adds `quarterly`,
+  `semiannually` and `yearly`), so `interval: cron` with
+  `cronjob: "0 9 <day>,<day> * *"` is the closest stable equivalent: two
+  update windows a month. The checker rejects `biweekly` because GitHub would
+  reject the whole configuration; it also rejects a cron interval without a
+  five-field `cronjob`, a `cronjob` on a non-cron interval, and a `day` on a
+  non-weekly interval.
+- The earlier policy is kept here for context: one weekday per ecosystem
+  (Cargo Monday, desktop Tuesday, site Wednesday, assist Thursday, Actions
+  Friday) plus the 14-day cooldown. It was safe, but it still checked every
+  week; the cron schedule now chooses the two run days directly.
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
   the PR, and the branch is deleted so a merged update cannot leave a duplicate
   branch behind.

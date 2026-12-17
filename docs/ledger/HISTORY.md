@@ -1400,6 +1400,18 @@ head and rechecked. The old header's claim that no workflow runs until a
 maintainer approves was corrected: the checks do run for a Dependabot PR, and
 the merge remains the human gate.
 
+The first hardening pass used weekly discovery with a 14-day cooldown and a
+weekday per ecosystem. The follow-up replaced discovery itself with
+`interval: cron`: Cargo runs the 1st/15th, desktop 2nd/16th, site 3rd/17th,
+assist 4th/18th and Actions 5th/19th, all at 09:00 UTC. This is twice monthly,
+the closest stable equivalent to biweekly, because Dependabot has no
+`biweekly` interval. The 14-day cooldown remains, so a release still matures
+before a PR opens. The checker now understands `cron`, requires a five-field
+`cronjob` for it, rejects a `cronjob` on any other interval, and rejects
+`day` outside `weekly`; the previous weekly schedule and its rationale stay in
+`WATCHERS.md` for context. Six negative tests and 11 total checker tests cover
+the policy.
+
 The pass also corrected a stale claim from the previous entry: the duplicate
 dynamic CodeQL workflow could not be removed. GitHub answers 404 to `DELETE`
 and 422 to disabling it or changing the default setup (`not-configured`), so it

@@ -26,12 +26,15 @@
   assist workspaces, with both Bun locks, the Flatpak Cargo sources and the
   dependency inventory regenerated. Tauri API 2.13 (GTK/GLib) and site
   TypeScript 7 remain explicitly held.
-- Dependabot discovery is staggered across the week (Cargo Monday, desktop
-  Tuesday, site Wednesday, assist Thursday, Actions Friday) with a 14-day
+- Dependabot uses twice-monthly cron schedules (Cargo 1st/15th, desktop
+  2nd/16th, site 3rd/17th, assist 4th/18th, Actions 5th/19th) with a 14-day
   cooldown, so one sweep cannot queue five PRs and the whole matrix at once and
-  each release matures before a PR opens. Dependabot has no `biweekly`
-  interval; the checker rejects that value, a shorter cooldown and a non-`auto`
-  rebase strategy, with four negative tests.
+  each release matures before a PR opens. The earlier weekly weekday schedule
+  is kept in `docs/documentation/WATCHERS.md` for context. Dependabot has no
+  `biweekly` interval; `interval: cron` is the supported equivalent. The
+  checker rejects `biweekly`, a cron interval without a five-field `cronjob`, a
+  `cronjob` on a non-cron interval, a `day` on a non-weekly interval, a shorter
+  cooldown and a non-`auto` rebase strategy, with six negative tests.
 - Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
   and builds everywhere). The duplicate dynamic CodeQL entry cannot be deleted
   or disabled through the API (`422 Unable to disable this workflow`) and its
