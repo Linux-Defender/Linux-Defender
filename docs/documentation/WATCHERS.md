@@ -7,7 +7,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | --- | --- | --- |
 | `consistency.yml` | Weekly | Full repo/app/site audit: static checks, builds, clippy, tests, git/CI sync. |
 | `a11y-desktop.yml` | Weekly | axe-core WCAG 2.2 A/AA over the desktop UI in light and dark themes, with a mocked native bridge. |
-| `codeql.yml` | Weekly | Code scanning for Actions workflows, TypeScript, Python, and Rust with security and quality queries. |
+| `codeql.yml` | Weekly | Code scanning for Actions workflows, TypeScript, Python, and Rust with security and quality queries; `.github/codeql/codeql-config.yml` excludes untracked build output such as `target/`. |
 | `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. Runs on `ubuntu-latest`, whose image ships third-party apt repositories; the Chromium install for Mermaid therefore retries, falls back to a browser-only install, and proves the browser launches before the build depends on it. |
 | `doc-links.yml` | Weekly | Every external documentation link. |

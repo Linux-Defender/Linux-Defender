@@ -59,7 +59,9 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - Every container image and the pinned Rust toolchain are named by sha256;
   CodeQL's Pinned-Dependencies alert on the new job is fixed, CodeQL note #102 in
   the screenshot-freshness test is closed with one import, and no code-scanning
-  alert is open.
+  alert is open. CodeQL now loads `.github/codeql/codeql-config.yml` to exclude
+  `target/` and other generated build trees, so build script output from new
+  dependencies cannot be reported as source findings.
 - Screenshots are decided by ancestry **and** timestamp against
   `screenshots/verified.json`, and `check-capture-coverage.py` fails when a page
   has no capture in either browser path or the review harness loses a field the

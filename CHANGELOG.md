@@ -119,6 +119,14 @@
 
 ### Fixed
 
+- CodeQL no longer scans generated dependency output. The Rust extractor in
+  `build-mode: none` walked the workspace after the workflow built YARA-X, so
+  774 `rust/unused-variable` alerts were recorded against generated
+  `target/debug/build/cranelift-codegen/.../out/isle_*.rs` files. Both CodeQL
+  init steps now load `.github/codeql/codeql-config.yml`, which ignores
+  `target/` and the other untracked build trees, and
+  `scripts/check-repo-consistency.py` fails if the config-file reference or the
+  `target/**` exclusion disappears.
 - The `--fresh` screenshot check now honors its output directory: `scripts/check-screenshot-freshness.py` passes `SCREENSHOT_OUT` to `scripts/capture-screenshots.mjs`, so a non-default comparison directory is actually populated instead of the harness always writing `/tmp/screenshot-check` and reporting every image missing. `test_screenshot_freshness.py` pins the handoff.
 - Every package and site workflow now rebuilds when a file it actually reads changes. The packaging path filters list `AUTHORS`, `LICENSE`, `signing-key.asc` (all embedded by the core crate) and the restored `rust-toolchain.toml`, now a real toolchain file pinned to 1.100.1 with `clippy`/`rustfmt`, matching every workflow's Rust toolchain setup and the distro test container. The Nix filter covers `vendor/**` and `assets/**`, the website filter covers `screenshots/**`, `icons/**`, `CHANGELOG.md` and `RELEASE_NOTES.md`, the SBOM filter covers `Cargo.toml` and `desktop/package.json`, and Workflow Audit filters on `.github/actions/**` and `.github/zizmor.yml`, both backed by real files (`.github/actions/README.md` and `.github/zizmor.yml`). `scripts/check-workflows.py` fails when a filter names a missing path or missing glob prefix, when a required build input is omitted, when zizmor loses either restored path entry, when a packaging filter loses `rust-toolchain.toml`, when Flatpak or Snap loses its standalone `tags: ['v*']` trigger, or when the blocking online action-pin step is absent; `scripts/tests/test_workflow_triggers.py` covers every one of those regressions.
 - VirusTotal's file action now checks its target first through `virustotal.can_scan`: only one regular file enables it, while an empty selection, a folder, a symlink, a missing path or several targets keep it off with an adjacent `aria-describedby` hint explaining why. `desktop/src/virusTotalTarget.ts`, `desktop/src/pages/Scan.tsx`, `desktop/tests/virusTotalTarget.test.ts`, the `desktop/src-tauri/src/runtime.rs` allowlist and a core test cover the states; the three hints are translated in every catalog and the obsolete disabled notice is gone. The separate folder-upload action is unchanged, its hint now spans the action grid below the four buttons, and the reviewed Scan screenshot, manifest digest, verification record and AppStream pin are refreshed to match.

@@ -1,0 +1,23 @@
+name: Linux Defender CodeQL configuration
+
+# Rust extraction in build-mode none walks the workspace, including untracked
+# Cargo output. Build scripts (cranelift-codegen in the YARA-X dependency tree,
+# for example) write generated ISLE sources under target/, and those generated
+# files must never become code-scanning alerts. Keep every generated tree out
+# of analysis; only tracked source is the subject of a CodeQL finding.
+paths-ignore:
+  - "target/**"
+  - "desktop/src-tauri/target/**"
+  - "desktop/dist/**"
+  - "desktop/.a11y-dist/**"
+  - "desktop/node_modules/**"
+  - "website/dist/**"
+  - "website/.astro/**"
+  - "website/node_modules/**"
+  - "ai/mcp/**/node_modules/**"
+  - "build/**"
+  - "build-*/**"
+  - "dist/**"
+  - "squashfs-root/**"
+  - ".flatpak-builder/**"
+  - "build-dir/**"

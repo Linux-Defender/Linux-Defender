@@ -170,6 +170,38 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_codeql_must_use_the_config_that_excludes_build_output(self) -> None:
+        target = ROOT / ".github/workflows/codeql.yml"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace(
+                    "          config-file: .github/codeql/codeql-config.yml\n",
+                    "",
+                    1,
+                ),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("config-file", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
+    def test_codeql_config_must_ignore_cargo_target_output(self) -> None:
+        target = ROOT / ".github/codeql/codeql-config.yml"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(
+                original.replace('  - "target/**"\n', ""),
+                encoding="utf-8",
+            )
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("ignore target/**", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
 if __name__ == "__main__":
     unittest.main()
 

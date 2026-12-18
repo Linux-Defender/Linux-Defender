@@ -1,3 +1,28 @@
+## 2026-12-18 CodeQL ignores generated build output
+
+The first CodeQL analysis on the YARA-X port opened 774 `rust/unused-variable`
+alerts, all in `target/debug/build/cranelift-codegen/.../out/isle_*.rs` on
+`f498f78b`. None was repository source: `build-mode: none` extracts untracked
+Rust files, and the workflow built the workspace before analysis, so Cargo
+build scripts for YARA-X's wasmtime stack generated ISLE code into `target/`
+and CodeQL analyzed it. A clean checkout has no such files, which is why the
+problem only appeared once the new dependency was compiled before analysis.
+
+`.github/codeql/codeql-config.yml` now excludes `target/**`,
+`desktop/src-tauri/target/**`, desktop and website `dist/`/`node_modules`/
+`.astro`/`.a11y-dist` output, the assist server's `node_modules`, `build/**`,
+`build-*/**`, `dist/**`, `squashfs-root/**`, `.flatpak-builder/**` and
+`build-dir/**`. Both `Initialize CodeQL` steps in `.github/workflows/codeql.yml`
+pass it through `config-file`. `scripts/check-repo-consistency.py` fails when
+either init step drops the config or the config stops ignoring `target/**`, and
+two new tests in `scripts/tests/test_repo_consistency.py` prove both
+regressions. The 774 generated-output alerts were dismissed as false positives
+with that explanation; the fresh analysis on the fix must report zero open
+alerts, `check-code-scanning.py` must stay clean, and the CodeQL workflow must
+be green on the fix commit. Proof: `check-repo-consistency.py`,
+`test_repo_consistency.py` (11 tests), `check-code-scanning.py`, and a green
+CodeQL run on the fix.
+
 ## 2026-12-18 YARA-X second engine port
 
 ClamUI's `2825b071` optional YARA-X engine is ported in full instead of deferred.

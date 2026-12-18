@@ -16,6 +16,13 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   without a re-verification, and `screenshots/verified.json` records the UI commit
   each capture was checked against - a pixel-identical change still needs the
   record, because it produces no PNG commit at all.
+- **CodeQL generated-output guard:** the YARA-X push surfaced 774
+  `rust/unused-variable` alerts in generated `target/debug/build/cranelift-codegen/`
+  files because `build-mode: none` scans untracked Rust output. Both CodeQL init
+  steps now load `.github/codeql/codeql-config.yml`, excluding `target/` and the
+  other build trees, with a fail-closed guard and tests in
+  `scripts/check-repo-consistency.py`; the 774 false positives were dismissed and
+  the fix was verified with a green CodeQL run and zero open alerts.
 - **Appearance:** the desktop accent is a visible **Match desktop accent color**
   checkbox in Preferences -> Behavior -> Appearance, off by default. The three
   appearance messages (theme label, language label and accent checkbox) ship in

@@ -132,6 +132,20 @@ def main() -> int:
     # checked too, because a name that lists fewer languages than the matrix
     # reads as proof of coverage that does not exist.
     codeql = read(".github/workflows/codeql.yml")
+    codeql_config_path = ".github/codeql/codeql-config.yml"
+    if codeql.count(f"config-file: {codeql_config_path}") < 2:
+        failures.append(
+            f"codeql.yml must pass config-file: {codeql_config_path} to both init steps "
+            "(generated build output under target/ otherwise becomes code-scanning alerts)"
+        )
+    codeql_config = read(codeql_config_path)
+    if not codeql_config:
+        failures.append(f"missing CodeQL config: {codeql_config_path}")
+    else:
+        if "paths-ignore:" not in codeql_config or '"target/**"' not in codeql_config:
+            failures.append(
+                f"{codeql_config_path} must ignore target/** so CodeQL does not scan generated Cargo output"
+            )
     matrix = re.search(r"^\s*languages:\s*(\S[^\n]*)$", codeql, re.M)
     if not matrix:
         failures.append("codeql.yml declares no languages matrix")

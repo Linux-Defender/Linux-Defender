@@ -82,6 +82,7 @@ jobs:
         with:
           languages: actions,javascript-typescript,python,rust
           build-mode: none
+          config-file: .github/codeql/codeql-config.yml
           # Equivalent of upstream's dynamic "CodeQL - Code Quality" run for
           # the languages we actually ship: workflows, frontend, scripts, core.
           queries: +security-and-quality
@@ -122,6 +123,7 @@ jobs:
         with:
           languages: actions,javascript-typescript,python,rust
           build-mode: none
+          config-file: .github/codeql/codeql-config.yml
           queries: +security-and-quality
 
       - name: Review without uploading
