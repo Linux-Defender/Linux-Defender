@@ -16,8 +16,10 @@ Checking the box applies the desktop accent immediately through the same
 `setSystemAccentEnabled` path used at startup; the saved
 `appearance_system_accent` key makes it survive a restart. High Contrast, Sepia
 and custom stylesheets still define their own accent and are never overridden.
-The harness and the accessibility mock now provide a real desktop accent, so the
-live path is testable rather than assumed.
+The checkbox disables itself while one of those themes is selected; the saved
+choice stays and applies again on System, Light or Dark. The harness and the
+accessibility mock now provide a real desktop accent, so the live path is
+testable rather than assumed.
 
 The Preferences screenshot was re-captured after scrolling to Appearance, so the
 shipped image shows the control instead of only the language header. All thirteen

@@ -6,7 +6,7 @@ import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
-import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, type ThemesResponse } from "../theme";
+import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, themeKeepsOwnAccent, type ThemesResponse } from "../theme";
 function backendLabel(backend: string): string {
   if (backend === "keyring") return _("keyring");
   if (backend === "plaintext_fallback") return _("plaintext fallback");
@@ -292,6 +292,10 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
   const missingCustomTheme = configuredTheme.startsWith("file:") && !(themes?.themes ?? []).includes(configuredTheme.slice(5))
     ? configuredTheme.slice(5)
     : null;
+  // High Contrast, Sepia and custom stylesheets define their own accent. The
+  // stored opt-in stays intact, but a disabled control cannot promise a live
+  // change that the selected theme would deliberately ignore.
+  const accentLocked = themeKeepsOwnAccent(configuredTheme);
   const configuredTimeout = valueNumber(settings, "update_inactivity_timeout_minutes", 10);
   const timeoutMinutes = Number.isInteger(configuredTimeout) && configuredTimeout >= 1 && configuredTimeout <= 1440 ? configuredTimeout : 10;
 
@@ -418,11 +422,12 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
       </Field>
       <Field
         label={_("Use system accent color")}
-        detail={_("Follow the desktop accent instead of Guardian green.")}
+        detail={accentLocked ? undefined : _("Follow the desktop accent instead of Guardian green.")}
       >
         <input
           type="checkbox"
           checked={valueBoolean(settings, "appearance_system_accent", false)}
+          disabled={accentLocked}
           onChange={async (event) => {
             const checked = event.target.checked;
             if (await saveSetting("appearance_system_accent", checked)) {

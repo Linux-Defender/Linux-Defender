@@ -13,7 +13,8 @@ colors, spacing, and shapes from the tokens below instead of hard-coding values.
   The built-in themes use it by default. The **Use system accent color** checkbox
   in **Preferences → Behavior → Appearance** is an opt-in escape hatch for people
   who want their desktop accent; `appearance_system_accent` stores the same choice.
-  It never overrides High Contrast, Sepia or a custom stylesheet.
+  It never overrides High Contrast, Sepia or a custom stylesheet, and the checkbox
+  disables itself while one of those themes is selected.
 - **Ink and paper.** The dark shell reads as a control surface; the light theme reads
   as paper. Both share the same green and the same geometry.
 - **Quiet destructive actions.** Destructive controls are tonal (outlined, danger

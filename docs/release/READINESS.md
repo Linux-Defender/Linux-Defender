@@ -18,7 +18,8 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Appearance:** the desktop accent is a visible **Use system accent color**
   checkbox in Preferences -> Behavior -> Appearance, off by default. The two
   new messages ship in all eleven active catalogs and the Japanese draft; the
-  Preferences capture now shows the control.
+  Preferences capture now shows the control. The checkbox is disabled while
+  High Contrast, Sepia or a custom stylesheet is selected.
 - **Host-tool guidance:** the app and the website reference page cover ten
   families now (adding NixOS, Snap, Alpine, Gentoo and Void), and Alpine, Gentoo
   and Void are detected from `/etc/os-release`, so the audit names `apk`, `emerge`

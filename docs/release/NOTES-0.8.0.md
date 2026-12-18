@@ -26,7 +26,8 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - Appearance has a visible **Use system accent color** checkbox instead of a
   settings-file-only key. It is off by default, so the app and site share the
   Guardian green; checking it follows the desktop accent immediately and after
-  restart, while High Contrast, Sepia and custom stylesheets keep their own.
+  restart, while High Contrast, Sepia and custom stylesheets keep their own and
+  disable the checkbox, so it never promises a change the theme ignores.
 - Audit runs on open and keeps its per-check commands and Learn more links; the
   Components tab gained guides for NixOS, Snap, Alpine, Gentoo and Void.
 - Scan actions lay out in four columns on wide windows, so labels no longer clip

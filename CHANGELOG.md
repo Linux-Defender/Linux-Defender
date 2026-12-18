@@ -60,7 +60,9 @@
   color** checkbox under **Preferences → Behavior → Appearance**; checking it
   applies the remembered desktop accent immediately and restores the previous
   behaviour, while High Contrast, Sepia and custom stylesheets keep their own
-  accent. The checkbox adds two translated strings to every catalog.
+  accent. The checkbox adds two translated strings to every catalog. It is
+  disabled while High Contrast, Sepia or a custom stylesheet is selected, so it
+  never promises a change that the theme deliberately ignores.
 - The theme picker's System option now reads **Automatic (System)**, matching
   the language picker, and the restart hint wraps instead of running into its
   button. The wording reuses the existing translated string, so the picker itself

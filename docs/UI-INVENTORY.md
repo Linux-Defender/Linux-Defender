@@ -108,7 +108,8 @@ accessibility work while adopting safe upstream ideas additively.
   be reordered by drag or up/down buttons, and provider rows show external-link icons.
   Appearance carries the theme picker and a separate **Use system accent color**
   checkbox, off by default; checked, it follows the desktop accent live and after
-  restart, while High Contrast, Sepia and custom stylesheets keep their own accent.
+  restart, while High Contrast, Sepia and custom stylesheets keep their own accent
+  and disable the checkbox until a theme that follows the desktop is selected.
 
 ## Shared UI components and visual language
 
