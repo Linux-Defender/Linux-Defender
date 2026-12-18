@@ -1,3 +1,26 @@
+## 2026-12-18 ClamUI upstream review: three CI-only commits
+
+`check-upstream-freshness.py` reported ClamUI main moving from `4be06d1c` to
+`c30cff73` (three commits, 2026-12-18). All three were read in full:
+`b9ccb567` adds Conventional-Commit PR title and DCO sign-off workflows plus
+`CONTRIBUTING.md` policy; `0e2bbb41` adds informational cargo-mutants testing
+of changed core code; `c30cff73` adds `.github/CODEOWNERS`, harden-runner
+egress audit in required workflows, and drops path filters from the required
+`dependency-review.yml`/`zizmor.yml` pull-request triggers. No runtime,
+catalog, packaging, docs or website surface changed upstream.
+
+The applicable trigger fix is adopted: `.github/workflows/zizmor.yml` no longer
+path-filters `pull_request`, so the required Workflow Audit check reports on
+every PR instead of being absent on non-workflow changes. `check-workflows.py`
+rejects a restored pull-request path filter and a negative test in
+`test_workflow_triggers.py` proves it. CODEOWNERS, harden-runner telemetry,
+cargo-mutants and PR title/DCO gates are upstream contributor/CI policy with no
+app-behavior effect; they are recorded as not ported in
+`docs/clamui-fork/PARITY-MATRIX.md` and `docs/clamui-fork/STATUS.md` rather than
+copied. `parity-lock.json` advances to `c30cff73` with review date 2026-12-18,
+and the signing docs, readiness report, release notes, changelog and request
+ledger carry the same pin.
+
 ## 2026-12-18 workflow path filters and blocking online checks
 
 A workflow audit found gaps that local gates could not see. Package builds

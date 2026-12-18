@@ -9,12 +9,10 @@ on:
       - '.github/workflows/**'
       - '.github/actions/**'
       - '.github/dependabot.yml'
+  # Every pull request, without a path filter, so a required check always
+  # reports (a filtered workflow stays absent on the pull requests it skips).
   pull_request:
     branches: [main]
-    paths:
-      - '.github/workflows/**'
-      - '.github/actions/**'
-      - '.github/dependabot.yml'
   # Weekly run picks up new audits and online findings (for example newly
   # known-vulnerable actions) without a workflow change.
   schedule:

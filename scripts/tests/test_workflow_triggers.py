@@ -247,5 +247,19 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("website.yml: pull_request path filter omits required input screenshots/**", result.stderr)
 
+    def test_zizmor_pull_request_cannot_be_path_filtered(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/zizmor.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "  pull_request:\n    branches: [main]\n"
+        self.assertIn(marker, text)
+        path.write_text(
+            text.replace(marker, marker + "    paths:\n      - '.github/workflows/**'\n", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("pull_request must not be path-filtered", result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

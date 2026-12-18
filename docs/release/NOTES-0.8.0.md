@@ -97,6 +97,10 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Documentation
 
+- ClamUI's pin advanced to `c30cff73` after reviewing three CI-only commits
+  (PR title/DCO checks, informational mutation testing, CODEOWNERS and
+  harden-runner egress audit); no app code changed. `zizmor.yml` now runs on
+  every pull request without a path filter so its required check always reports.
 - Upstream Freshness covers app releases (tag plus a digest of notes and assets),
   the ClamUI docs pages and sitemap, the ClamAV site and the ClamAV engine
   release, not only repository heads. A clean run closes the review issue.

@@ -420,8 +420,21 @@ def main() -> int:
                     "the release would build it twice"
                 )
 
-    # The online action-pin check must be a blocking Workflow Audit step.
+    # zizmor is a required pull-request check: a pull_request path filter
+    # leaves it absent (not skipped-green) on PRs that touch other files.
     zizmor_path = WORKFLOWS / "zizmor.yml"
+    zizmor_pr = None
+    if zizmor_path.is_file():
+        zizmor_data = yaml.load(zizmor_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        triggers = zizmor_data.get(True, zizmor_data.get("on")) if isinstance(zizmor_data, dict) else {}
+        if isinstance(triggers, dict):
+            zizmor_pr = triggers.get("pull_request")
+    if isinstance(zizmor_pr, dict) and "paths" in zizmor_pr:
+        failures.append(
+            "zizmor.yml: pull_request must not be path-filtered so required PR checks always report"
+        )
+
+    # The online action-pin check must be a blocking Workflow Audit step.
     if not zizmor_path.is_file():
         failures.append("zizmor.yml: missing Workflow Audit workflow")
     else:

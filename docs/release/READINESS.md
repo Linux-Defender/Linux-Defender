@@ -40,13 +40,19 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   auto-rebase policy; and new guards block duplicate changelog headings, the
   stale phrases corrected here, release-copy drift in `SECURITY.md`/`CHANGELOG.md`/
   the 0.8.0 notes draft, and the seven-app-path overcount in format docs.
+- **Upstream drift review:** ClamUI advanced three CI-only commits
+  (`b9ccb567`, `0e2bbb41`, `c30cff73`) with PR title/DCO checks, informational
+  mutation testing, CODEOWNERS and harden-runner egress reporting; no app code
+  changed. The one applicable trigger change was adopted (`zizmor.yml` runs on
+  every pull request without a path filter, guarded by `check-workflows.py`),
+  and the pin moved to `c30cff73` (reviewed 2026-12-18).
 
 ### Update 2026-12-17
 
 - **Upstream freshness is broad:** repository heads, releases (tag, notes and
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
-  `4be06d1c` (reviewed 2026-12-17) with issue #65 closed after a green re-run.
+  `c30cff73` (reviewed 2026-12-18; only CI-policy commits since the last app change) with issue #65 closed after a green re-run.
 - **Japanese is a draft, not shipped:** 1,313 of 1,768 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
