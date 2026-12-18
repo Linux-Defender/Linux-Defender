@@ -40,14 +40,19 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   auto-rebase policy; and new guards block duplicate changelog headings, the
   stale phrases corrected here, release-copy drift in `SECURITY.md`/`CHANGELOG.md`/
   the 0.8.0 notes draft, and the seven-app-path overcount in format docs.
-- **Upstream drift review:** ClamUI advanced three CI-only commits
-  (`b9ccb567`, `0e2bbb41`, `c30cff73`) with PR title/DCO checks, informational
-  mutation testing, CODEOWNERS and harden-runner egress reporting; no app code
-  changed. Upstream's unfiltered `zizmor.yml` pull_request trigger was reviewed
-  but not adopted: this repository keeps its explicit workflow/actions/
-  dependabot/zizmor path filter, with `.github/actions/README.md`,
-  `.github/zizmor.yml` and `rust-toolchain.toml` making every filter entry
-  real, and the pin moved to `c30cff73` (reviewed 2026-12-18).
+- **Upstream drift review:** ClamUI advanced from `c30cff73` through
+  `2825b071` with Dependabot action bumps, language-list docs, the VirusTotal
+  single-file guard, and the optional YARA-X second engine. The VirusTotal
+  guard (`614330a9`) is ported through `virustotal.can_scan` with Scan hints,
+  helper/tests and translated strings. Japanese remains a 1,316/1,770 draft and
+  Estonian ships, so the language docs are not adopted; YARA-X is deferred
+  pending a dedicated security/release review of its rule-download pipeline.
+  Upstream's unfiltered `zizmor.yml` pull_request trigger remains not adopted:
+  this repository keeps its explicit workflow/actions/dependabot/zizmor path
+  filter, with `.github/actions/README.md`, `.github/zizmor.yml` and
+  `rust-toolchain.toml` making every filter entry real and guarding it against
+  removal. Pin moved to `2825b071` (reviewed 2026-12-18); six site fingerprints
+  refreshed; `check-upstream-freshness.py` zero drift.
 
 ### Update 2026-12-17
 
@@ -55,10 +60,10 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `c30cff73` (reviewed 2026-12-18; only CI-policy commits since the last app change) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,313 of 1,768 messages, with its name
+- **Japanese is a draft, not shipped:** 1,316 of 1,770 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
-  checkbox) bring every active catalog to 1,768 entries.
+  checkbox) bring every active catalog to 1,770 entries.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -111,7 +116,7 @@ This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQ
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,768** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,313 of 1,768, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,770** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,316 of 1,770, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";

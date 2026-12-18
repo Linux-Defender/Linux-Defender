@@ -6484,6 +6484,19 @@ msgstr "API key available"
 msgid "Scan with VirusTotal"
 msgstr "Scan with VirusTotal"
 
+#: desktop/src/pages/Scan.tsx:823
+msgid "Add one file to scan it with VirusTotal."
+msgstr "Add one file to scan it with VirusTotal."
+
+#: desktop/src/pages/Scan.tsx:825
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "VirusTotal scans files, not folders. Choose one file to use it."
+
+#: desktop/src/pages/Scan.tsx:827
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "VirusTotal scans one file at a time. Remove the other targets to use it."
+
 #: desktop/src/pages/Scan.tsx:288 desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
@@ -6750,10 +6763,6 @@ msgstr "Open Security Audit"
 #: desktop/src/pages/Scan.tsx:898
 msgid "Run EICAR Test"
 msgstr "Run EICAR Test"
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Select exactly one file before using VirusTotal"
-msgstr "Select exactly one file before using VirusTotal"
 
 #: desktop/src/pages/Scan.tsx:898
 msgid "Scan a folder with VirusTotal"

@@ -6550,6 +6550,19 @@ msgstr "API võti on saadaval"
 msgid "Scan with VirusTotal"
 msgstr "Skaneeri VirusTotaliga"
 
+#: desktop/src/pages/Scan.tsx:823
+msgid "Add one file to scan it with VirusTotal."
+msgstr "Lisa üks fail, et seda VirusTotaliga skannida."
+
+#: desktop/src/pages/Scan.tsx:825
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "VirusTotal skannib faile, mitte kaustu. Selle kasutamiseks vali üks fail."
+
+#: desktop/src/pages/Scan.tsx:827
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "VirusTotal skannib korraga ühte faili. Selle kasutamiseks eemalda teised sihtmärgid."
+
 #: desktop/src/pages/Scan.tsx:288 desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
@@ -6819,10 +6832,6 @@ msgstr "Ava turvaaudit"
 #: desktop/src/pages/Scan.tsx:898
 msgid "Run EICAR Test"
 msgstr "Käivita EICAR test"
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Select exactly one file before using VirusTotal"
-msgstr "Enne VirusTotali kasutamist vali täpselt üks fail"
 
 #: desktop/src/pages/Scan.tsx:898
 msgid "Scan a folder with VirusTotal"

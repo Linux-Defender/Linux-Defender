@@ -3108,6 +3108,13 @@ pre.notice {
 .scan-after-grid > .preference-section { margin: 0; }
 /* Scan tab: actions first, then the result, then reference cards. The row is
    labelled because four 32px glyphs never told anyone what they did. */
+.scan-actions-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .scan-action {
   display: inline-flex;
   align-items: center;

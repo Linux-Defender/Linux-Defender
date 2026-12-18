@@ -72,11 +72,18 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   `signing-key.asc` plus the real `rust-toolchain.toml` (channel 1.100.1), Nix
   also on `vendor/**` and `assets/**`, the website on
   screenshots/icons/changelog/release notes, and the SBOM on `Cargo.toml` and
-  `desktop/package.json`; every path and glob prefix must exist. Flatpak and
+  `desktop/package.json`; every path and glob prefix must exist, and the guard
+  now pins the restored `.github/actions/**`/`.github/zizmor.yml` entries and
+  `rust-toolchain.toml` so they cannot be silently removed again. Flatpak and
   Snap keep their standalone `tags: ['v*']` triggers alongside the Release
   workflow, the AUR recipe skips the Japanese draft catalog in
   `po/DRAFT_LINGUAS`, and the online action-pin and upstream-URL checks block
   their CI jobs rather than only advising.
+- VirusTotal's file action checks the chosen target first through
+  `virustotal.can_scan`: only one regular file enables it, with the reason
+  shown beside the button (`aria-describedby`) for empty, folder, symlink,
+  unreadable or multi-target selections. The separate folder-upload action is
+  unchanged, and the three hints are translated in every catalog.
 - The release copy and packaging audit is enforced: `check-release-copy.py`
   scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
   this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
@@ -86,7 +93,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,313 of 1,768 messages) and stays out of the picker and packages until
+  draft (1,316 of 1,770 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
@@ -99,10 +106,12 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Documentation
 
-- ClamUI's pin advanced to `c30cff73` after reviewing three CI-only commits
-  (PR title/DCO checks, informational mutation testing, CODEOWNERS and
-  harden-runner egress audit); no app code changed. Upstream's unfiltered
-  `zizmor.yml` pull_request trigger was reviewed but not adopted; this
+- ClamUI's pin advanced to `2825b071` after reviewing `6d2b8200` action bumps
+  (CI-only), `f7a2c7d7` language-list docs (not adopted: Japanese remains a
+  draft and Estonian ships), `614330a9` VirusTotal single-file gating (ported)
+  and `2825b071` YARA-X optional engine (deferred pending a separate
+  security/release decision because of its rule-download pipeline). Upstream's
+  unfiltered `zizmor.yml` pull_request trigger remains not adopted; this
   repository keeps its explicit path filter with `.github/actions/**` and
   `.github/zizmor.yml` backed by real files.
 - Upstream Freshness covers app releases (tag plus a digest of notes and assets),

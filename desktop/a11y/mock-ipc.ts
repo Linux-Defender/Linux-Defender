@@ -275,6 +275,7 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     scope: "user",
   }),
   "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "virustotal.can_scan": (args) => ({ file: /\/[^/]+\.[^/]+$/.test(String(args.path)) }),
   "config.detect": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, exists: true, readable: true }),
   "config.load": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, readable: true, values: {} }),
   "config.needs_elevation": () => ({ needs_elevation: false }),

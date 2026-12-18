@@ -10,6 +10,7 @@ import { formatScanOutput } from "../scanOutput";
 import { SHUTDOWN_AFTER_SCAN_SETTING } from "../settingsKeys";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
+import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
 import { profileDescription, profileLabel } from "../profilePresentation";
 import Urlscan from "./Urlscan";
 import { ScanProgressPanel, type ScanProgress, type Threat } from "../ScanProgressPanel";
@@ -427,6 +428,7 @@ export default function Scan() {
   const [notice, setNotice] = useState<StatusNotice | null>(null);
   const [missingDatabase, setMissingDatabase] = useState(false);
   const [vtPath, setVtPath] = useState<string | null>(null);
+  const [vtTarget, setVtTarget] = useState<VirusTotalTargetCheck | null>(null);
   const [vtFolder, setVtFolder] = useState<string | null>(null);
   const [fullscreenDetails, setFullscreenDetails] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -544,6 +546,17 @@ export default function Scan() {
       if (activeIdRef.current === id) finish({ status: "error", error_message: errorMessage(reason), threat_details: [] });
     }
   }, [finish, paths, refreshLiveProgress, scanner?.database_available, selectedProfile, shutdownAfterScan]);
+
+  const onlyVtTarget = paths.length === 1 ? paths[0] : null;
+  useEffect(() => {
+    if (onlyVtTarget === null) return;
+    let current = true;
+    const selection = paths;
+    request<{ file?: boolean | null }>("virustotal.can_scan", { path: onlyVtTarget })
+      .then((answer) => typeof answer?.file === "boolean" ? answer.file : null, () => null)
+      .then((file) => { if (current) setVtTarget({ selection, file }); });
+    return () => { current = false; };
+  }, [onlyVtTarget, paths]);
 
   const startScanRef = useRef(startScan);
   const startupConsumedRef = useRef(false);
@@ -805,6 +818,15 @@ export default function Scan() {
   const detailChunks = useMemo<readonly string[]>(() => result ? scanLogChunks(result) : [], [result]);
   const resultStatus = result?.status === "infected" ? "warning" : result?.status === "error" ? "error" : result?.status === "clean" ? "success" : "";
 
+  const virusTotal = virusTotalActionState(paths, vtTarget, scanning);
+  const virusTotalHint = virusTotal.hint === "empty"
+    ? _("Add one file to scan it with VirusTotal.")
+    : virusTotal.hint === "folder"
+      ? _("VirusTotal scans files, not folders. Choose one file to use it.")
+      : virusTotal.hint === "multiple"
+        ? _("VirusTotal scans one file at a time. Remove the other targets to use it.")
+        : null;
+
   return <section className="page scan-page" onDragOver={scanMode === "files" ? (event) => event.preventDefault() : undefined} onDrop={scanMode === "files" ? drop : undefined} aria-label={_("Scan")}>
     <header className="page-header">
       <div><h1>{_("Scan")}</h1><p className="muted">{scanner?.active_backend || scanner?.backend ? `${_("Backend")}: ${scanner.active_backend ?? scanner.backend}` : ""}</p></div>
@@ -858,8 +880,9 @@ export default function Scan() {
     <div className="actions scan-actions">
       <button className="button primary scan-action" type="button" onClick={() => void startScan()} disabled={scanning || paths.length === 0}><Icon name="play" /><span>{scanning ? _("Scanning…") : _("Start Scan")}</span></button>
       <button className="button scan-action" type="button" onClick={() => void runEicar()} disabled={scanning}><Icon name="shield" /><span>{_("Run EICAR Test")}</span></button>
-      <button className="button scan-action" type="button" onClick={() => { if (paths.length === 1 && paths[0]) setVtPath(paths[0]); else setNotice({ kind: "warning", message: _("Select exactly one file before using VirusTotal") }); }} disabled={scanning || paths.length !== 1}><Icon name="upload" /><span>{_("Scan with VirusTotal")}</span></button>
+      <button className="button scan-action" type="button" title={_("Scan with VirusTotal")} aria-describedby={virusTotalHint ? "virustotal-hint" : undefined} aria-disabled={!virusTotal.ready} onClick={() => { if (virusTotal.ready && virusTotal.singleTarget) setVtPath(virusTotal.singleTarget); }} disabled={scanning}><Icon name="upload" /><span>{_("Scan with VirusTotal")}</span></button>
       <button className="button scan-action" type="button" onClick={() => void chooseVirusTotalFolder()} disabled={scanning}><Icon name="folder" /><span>{_("Scan a folder with VirusTotal")}</span></button>
+      {virusTotalHint && <p id="virustotal-hint" className="scan-actions-hint">{virusTotalHint}</p>}
     </div>
 
     {result && <><section className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span></div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}

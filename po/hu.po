@@ -6594,6 +6594,19 @@ msgstr "API-kulcs elérhető"
 msgid "Scan with VirusTotal"
 msgstr "Vizsgálat a VirusTotal használatával"
 
+#: desktop/src/pages/Scan.tsx:823
+msgid "Add one file to scan it with VirusTotal."
+msgstr "Adjon hozzá egy fájlt a VirusTotal-vizsgálathoz."
+
+#: desktop/src/pages/Scan.tsx:825
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "A VirusTotal fájlokat vizsgál, mappákat nem. A használatához válasszon egy fájlt."
+
+#: desktop/src/pages/Scan.tsx:827
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "A VirusTotal egyszerre egy fájlt vizsgál. A használatához távolítsa el a többi célt."
+
 #: desktop/src/pages/Scan.tsx:288 desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
@@ -6864,10 +6877,6 @@ msgstr "Open Security Audit"
 #: desktop/src/pages/Scan.tsx:898
 msgid "Run EICAR Test"
 msgstr "EICAR-teszt futtatása"
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Select exactly one file before using VirusTotal"
-msgstr "Select exactly one file before using VirusTotal"
 
 #: desktop/src/pages/Scan.tsx:898
 msgid "Scan a folder with VirusTotal"

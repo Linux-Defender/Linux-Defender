@@ -109,6 +109,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "urlscan.key_status",
     "urlscan.submit",
     "virustotal.auto_hash_check",
+    "virustotal.can_scan",
     "virustotal.cancel",
     "virustotal.folder_preview",
     "virustotal.folder_scan",

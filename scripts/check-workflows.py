@@ -41,32 +41,44 @@ PATH_FILTER_REQUIREMENTS = {
     "build-deb.yml": (
         ("push", "pull_request"),
         _COMMON_BUILD_PATHS | {
-            "debian/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-deb.yml",
+            "debian/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
+            ".github/workflows/build-deb.yml",
         },
     ),
     "build-rpm.yml": (
         ("push", "pull_request"),
         _COMMON_BUILD_PATHS | {
-            "rpm/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-rpm.yml",
+            "rpm/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
+            ".github/workflows/build-rpm.yml",
         },
     ),
     "build-appimage.yml": (
         ("push", "pull_request"),
         _COMMON_BUILD_PATHS | {
-            "appimage/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-appimage.yml",
+            "appimage/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
+            ".github/workflows/build-appimage.yml",
         },
     ),
     "build-flatpak.yml": (
         ("push", "pull_request"),
         _COMMON_BUILD_PATHS | {
-            "flathub/**", "scripts/flatpak-release-source.awk",
+            "flathub/**", "rust-toolchain.toml", "scripts/flatpak-release-source.awk",
             "scripts/generate-flatpak-sources.sh", "scripts/fix-yarn-lock-specs.py",
             ".github/workflows/build-flatpak.yml",
         },
     ),
     "build-snap.yml": (
         ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {"snap/**", ".github/workflows/build-snap.yml"},
+        _COMMON_BUILD_PATHS | {
+            "snap/**", "rust-toolchain.toml", ".github/workflows/build-snap.yml",
+        },
+    ),
+    "zizmor.yml": (
+        ("push", "pull_request"),
+        {
+            ".github/workflows/**", ".github/actions/**",
+            ".github/dependabot.yml", ".github/zizmor.yml",
+        },
     ),
     "nix.yml": (
         ("push", "pull_request"),
@@ -411,6 +423,21 @@ def main() -> int:
                     failures.append(f"{path.name}: {event} path filter names a missing path: {entry}")
 
     zizmor_path = WORKFLOWS / "zizmor.yml"
+
+    # Flatpak and Snap keep the independent v* tag trigger alongside the
+    # reusable call from release.yml; it was restored after an audit review.
+    for name in ("build-flatpak.yml", "build-snap.yml"):
+        path = WORKFLOWS / name
+        if not path.is_file():
+            continue
+        parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
+        push = triggers.get("push") if isinstance(triggers, dict) else None
+        tags = push.get("tags") if isinstance(push, dict) else None
+        if not isinstance(tags, list) or "v*" not in [str(tag) for tag in tags]:
+            failures.append(
+                f"{name}: push trigger must keep the standalone v* release tag trigger"
+            )
 
     # The online action-pin check must be a blocking Workflow Audit step.
     if not zizmor_path.is_file():

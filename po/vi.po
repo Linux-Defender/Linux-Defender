@@ -6499,6 +6499,19 @@ msgstr "Đã có khóa API"
 msgid "Scan with VirusTotal"
 msgstr "Quét bằng VirusTotal"
 
+#: desktop/src/pages/Scan.tsx:823
+msgid "Add one file to scan it with VirusTotal."
+msgstr "Thêm một tệp để quét bằng VirusTotal."
+
+#: desktop/src/pages/Scan.tsx:825
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "VirusTotal quét tệp, không quét thư mục. Hãy chọn một tệp để sử dụng."
+
+#: desktop/src/pages/Scan.tsx:827
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "VirusTotal quét từng tệp một. Hãy xóa các mục tiêu khác để sử dụng."
+
 #: desktop/src/pages/Scan.tsx:288 desktop/src/pages/SettingsPreferences.tsx:562
 #: desktop/src/pages/SettingsPreferences.tsx:589
 msgid "API Key"
@@ -6759,10 +6772,6 @@ msgstr "Open Security Audit"
 #: desktop/src/pages/Scan.tsx:898
 msgid "Run EICAR Test"
 msgstr "Chạy thử nghiệm EICAR"
-
-#: desktop/src/pages/Scan.tsx:898
-msgid "Select exactly one file before using VirusTotal"
-msgstr "Select exactly one file before using VirusTotal"
 
 #: desktop/src/pages/Scan.tsx:898
 msgid "Scan a folder with VirusTotal"

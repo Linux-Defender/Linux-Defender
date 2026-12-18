@@ -256,5 +256,62 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         )
 
 
+    def test_workflow_audit_actions_glob_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/zizmor.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("      - '.github/actions/**'\n", text)
+        path.write_text(text.replace("      - '.github/actions/**'\n", "", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("zizmor.yml: push path filter omits required input .github/actions/**", result.stderr)
+
+    def test_workflow_audit_config_path_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/zizmor.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("      - '.github/zizmor.yml'\n", text)
+        path.write_text(text.replace("      - '.github/zizmor.yml'\n", "", 2), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("zizmor.yml: push path filter omits required input .github/zizmor.yml", result.stderr)
+
+    def test_workflow_audit_pull_request_cannot_lose_paths(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/zizmor.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "  pull_request:\n    branches: [main]\n    paths:\n"
+        self.assertIn(marker, text)
+        start = text.index(marker)
+        end = text.index("  # Weekly run", start)
+        path.write_text(text[:start] + "  pull_request:\n    branches: [main]\n" + text[end:], encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("zizmor.yml: pull_request trigger has no paths filter", result.stderr)
+
+    def test_package_filters_require_toolchain_file(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn('      - "rust-toolchain.toml"\n', text)
+        path.write_text(text.replace('      - "rust-toolchain.toml"\n', "", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("build-deb.yml: push path filter omits required input rust-toolchain.toml", result.stderr)
+
+    def test_flatpak_and_snap_keep_release_tag_triggers(self) -> None:
+        for name in ("build-flatpak.yml", "build-snap.yml"):
+            root = self.fixture()
+            path = root / f".github/workflows/{name}"
+            text = path.read_text(encoding="utf-8")
+            self.assertIn("    tags: ['v*']\n", text)
+            path.write_text(text.replace("    tags: ['v*']\n", "", 1), encoding="utf-8")
+            result = run(root)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(
+                f"{name}: push trigger must keep the standalone v* release tag trigger",
+                result.stderr,
+            )
+
 if __name__ == "__main__":
     unittest.main()

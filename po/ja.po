@@ -5559,6 +5559,19 @@ msgstr "API キーを利用できます"
 msgid "Scan with VirusTotal"
 msgstr "VirusTotal でスキャン"
 
+#: desktop/src/pages/Scan.tsx:823
+msgid "Add one file to scan it with VirusTotal."
+msgstr "VirusTotal でスキャンするファイルを 1 つ追加してください。"
+
+#: desktop/src/pages/Scan.tsx:825
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "VirusTotal はフォルダーではなくファイルをスキャンします。使用するにはファイルを 1 つ選択してください。"
+
+#: desktop/src/pages/Scan.tsx:827
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "VirusTotal は一度に 1 つのファイルだけをスキャンします。使用するには他の対象を削除してください。"
+
 #: desktop/src/pages/Scan.tsx:289
 msgid "API Key"
 msgstr "API キー"
@@ -5739,10 +5752,6 @@ msgstr "ローカルのファイルやフォルダーをここにドロップす
 #: desktop/src/pages/Scan.tsx:861
 msgid "Run EICAR Test"
 msgstr "EICAR テストを実行"
-
-#: desktop/src/pages/Scan.tsx:862
-msgid "Select exactly one file before using VirusTotal"
-msgstr ""
 
 #: desktop/src/pages/Scan.tsx:872
 msgid "Scan a folder with VirusTotal"

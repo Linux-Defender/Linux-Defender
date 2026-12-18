@@ -3,7 +3,7 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "c30cff73a82ac0d5b7bf5b5ba54660ea127ac360",
+      "commit": "2825b071eb138894bfa45806eadc99c09c3c2c37",
       "reviewedAt": "2026-12-18",
       "release": {
         "tag": "v0.6.2",
@@ -115,48 +115,48 @@
       "id": "clamui-docs",
       "kind": "page",
       "url": "https://clamui.com/docs/",
-      "sha256": "c37f669f4c3682661fd1236ec5cb746859194726ad3ff6f48640e76ac0f3e8b2",
-      "reviewedAt": "2026-12-17",
+      "sha256": "bab3aad1708095e4161909367c6fbcd2b1c37633ffe1879e0632986003aef52b",
+      "reviewedAt": "2026-12-18",
       "note": "Upstream documentation landing and navigation."
     },
     {
       "id": "clamui-release-notes",
       "kind": "page",
       "url": "https://clamui.com/docs/reference/release-notes/",
-      "sha256": "0e7796baec2cd090235138f31b756d592ab518e4814b423ee2c3a6b91be9e7e5",
-      "reviewedAt": "2026-12-17",
+      "sha256": "4604c95007ec19a9e038e47de7a8e680f4eacedd65ce54f52808c4de569f5e6f",
+      "reviewedAt": "2026-12-18",
       "note": "Upstream app release notes."
     },
     {
       "id": "clamui-changelog",
       "kind": "page",
       "url": "https://clamui.com/docs/reference/changelog/",
-      "sha256": "e9a38e8d33f9116104a12090084256aafb44ba31ef54157d485eba9c1c7b735b",
-      "reviewedAt": "2026-12-17",
+      "sha256": "810b202dd7dcdfb988a4a02157c0ce703d4e6029fa989c0fd6e73e8648ea93a0",
+      "reviewedAt": "2026-12-18",
       "note": "Upstream changelog."
     },
     {
       "id": "clamui-quarantine",
       "kind": "page",
       "url": "https://clamui.com/docs/guides/quarantine/",
-      "sha256": "d137ee3139763d34d650c803b8780a75efb9def51f0f66bd48b1b300e5df786a",
-      "reviewedAt": "2026-12-17",
+      "sha256": "074e7e9cdacd9eca10b2e261cd58c35a99b5bfb5ab553279cbaaa3594ff65d65",
+      "reviewedAt": "2026-12-18",
       "note": "Quarantine confirmation behavior we ported."
     },
     {
       "id": "clamui-tray",
       "kind": "page",
       "url": "https://clamui.com/docs/guides/tray/",
-      "sha256": "597b88be08fc4fca76bba60b224b171f35f1985436a352ac146c0f7bab363d70",
-      "reviewedAt": "2026-12-17",
+      "sha256": "f94dbe15609e46670ece44d395f263b3cb3b77205ee994a48a80682a79a33e46",
+      "reviewedAt": "2026-12-18",
       "note": "Tray and Quit confirmation behavior we ported."
     },
     {
       "id": "clamui-docs-sitemap",
       "kind": "sitemap",
       "url": "https://clamui.com/sitemap-0.xml",
-      "sha256": "d270875d9beb40faa6d9cbeaa4fd4723d31b0f679f992b57305f0c08434920c8",
-      "reviewedAt": "2026-12-17",
+      "sha256": "eb138992cc4e15949d93549bde8546426830a56f974b63172cdb42c62f3c5163",
+      "reviewedAt": "2026-12-18",
       "note": "New or removed upstream docs pages."
     },
     {

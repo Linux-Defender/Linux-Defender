@@ -1,3 +1,34 @@
+## 2026-12-18 workflow removal guard, VirusTotal single-file fix, and upstream review
+
+The restored workflow paths are now pinned against silent removal.
+`scripts/check-workflows.py` requires `.github/actions/**` and
+`.github/zizmor.yml` in both `push` and `pull_request` filters of
+`.github/workflows/zizmor.yml`, requires `rust-toolchain.toml` in all five
+packaging filters, and requires the standalone `v*` tag triggers on
+`build-flatpak.yml` and `build-snap.yml`; `scripts/tests/test_workflow_triggers.py`
+has five negative tests for those removals, including a path-filtered zizmor PR
+losing its paths. `docs/documentation/SCRIPTS.md` records the guard.
+
+ClamUI main advanced from `c30cff73` to `2825b071`. Four commits were read:
+`6d2b8200` Dependabot action bumps, `f7a2c7d7` language-list docs, `614330a9`
+VirusTotal single-file fix, and `2825b071` optional YARA-X second engine.
+`614330a9` is ported: `crates/linux-defender-core/src/virustotal.rs` adds
+`virustotal.can_scan` with a regular-file test, `desktop/src-tauri/src/runtime.rs`
+allowlists the operation, `desktop/src/virusTotalTarget.ts`
+holds `virusTotalActionState`, `Scan.tsx` shows the three aria-described hints
+and keeps the separate folder action, `desktop/a11y/mock-ipc.ts` mocks the new
+operation, and `desktop/tests/virusTotalTarget.test.ts` covers file, folder,
+unknown and stale-selection answers. The three hints use the new 1,770-message
+catalog set (1,316 Japanese draft translations), with `po/TRANSLATION-REVIEW.md`
+and the documented count refreshed. The language-list docs are not adopted
+because this product still has Japanese as a 74% draft while Estonian ships.
+YARA-X is deferred: its rule-package download/update pipeline would change the
+documented user-managed ClamAV YARA boundary and needs a dedicated security and
+release review. `parity-lock.json` advances to `2825b071` and the six reviewed
+site fingerprints are refreshed (zero drift in `check-upstream-freshness.py`);
+`PARITY-MATRIX.md`, `STATUS.md`, `CHANGELOG.md`, the 0.8.0 notes, readiness,
+the published scanning/FAQ guides and the request ledger carry the same decisions.
+
 ## 2026-12-18 workflow filters restored with real backing files
 
 The earlier removals were not requested; the owner asked why entries were
