@@ -1109,7 +1109,19 @@ details.audit-row > .audit-details {
 }
 
 .field > small,
-.field-control > small { font-weight: 400; }
+.field-control > small {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-weight: 400;
+}
+
+.preference-row > .field-control {
+  min-width: 0;
+  max-width: min(100%, 520px);
+}
 
 .scan-profile-row > .field {
   grid-template-columns: minmax(72px, 140px) minmax(0, 1fr);

@@ -271,6 +271,10 @@ function themeLabel(theme: string): string {
   if (theme === "dark") return _("Dark");
   if (theme === "contrast") return _("High Contrast");
   if (theme === "sepia") return _("Sepia");
+  // Match the language picker's wording: both follow an automatic system
+  // preference, and the old "System" label read as a third theme. Keep the
+  // plain fallback for an unknown value; the catalog already ships it.
+  if (theme === "system") return _("Automatic (System)");
   return _("System");
 }
 

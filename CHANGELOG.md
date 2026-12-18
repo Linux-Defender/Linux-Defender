@@ -58,6 +58,10 @@
   XDG portal value was applied unconditionally. `appearance_system_accent` is
   now an opt-in setting (default `false`) that restores the previous behaviour,
   while High Contrast, Sepia and custom stylesheets keep their own accent.
+- The theme picker's System option now reads **Automatic (System)**, matching
+  the language picker, and the restart hint wraps instead of running into its
+  button. The wording reuses the existing translated string, so no catalog
+  changed.
 - Pull-request merge commits no longer fail the repository-freshness gate as
   "unpushed" work. The gate accepts a `pull_request` event as a commit in
   flight, so Dependabot PRs can be green; being behind `main` still fails, and

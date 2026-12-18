@@ -1439,3 +1439,9 @@ Proof: `default_settings()` test, the `usesSystemAccent` frontend test, 154
 desktop tests, `check-palette-parity.py`, and the accessibility mock now answers
 `settings.get` with the new key. The browser screenshots were already green;
 only the live app's system-accent path changed.
+
+The same pass removed a wording inconsistency: the theme picker said "System"
+while the language picker said "Automatic (System)" for the same
+follow-the-system idea. The theme label now reuses the existing translated
+"Automatic (System)" string, so no catalog changed, and the language restart
+hint wraps cleanly beside its button.
