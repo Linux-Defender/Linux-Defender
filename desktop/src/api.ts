@@ -216,6 +216,7 @@ export type StartupState = {
   tray_available: boolean;
   system_titlebar: boolean;
   appearance_theme?: string;
+  appearance_system_accent?: boolean;
   version: string;
   debug_log?: string;
   active_jobs?: string[];

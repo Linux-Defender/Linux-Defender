@@ -16,6 +16,7 @@ export const CUSTOM_STYLESHEET_ID = "user-theme-css";
 
 let currentChoice: ThemeChoice = "system";
 let lastAccent: string | null = null;
+let systemAccentEnabled = false;
 let watchingSystem = false;
 
 export function isCustomTheme(choice: string): choice is `file:${string}` {
@@ -36,6 +37,15 @@ export function resolveTheme(choice: string, prefersDark: boolean): ThemeName {
 /** High Contrast, Sepia, and user stylesheets keep the accent they define. */
 export function themeKeepsOwnAccent(choice: string): boolean {
   return choice === "contrast" || choice === "sepia" || isCustomTheme(choice);
+}
+
+/**
+ * The desktop accent is opt-in. By default the Guardian green is used on the
+ * built-in System, Light and Dark themes, which keeps the app and site on the
+ * same palette; a theme that defines its own accent always wins.
+ */
+export function usesSystemAccent(choice: string, enabled: boolean): boolean {
+  return enabled && !themeKeepsOwnAccent(choice);
 }
 
 function systemPrefersDark(): boolean {
@@ -165,10 +175,10 @@ export async function applyTheme(choice: unknown, root: HTMLElement = document.d
   root.dataset.themeChoice = value;
   root.dataset.scheme = resolved === "dark" || resolved === "contrast" ? "dark" : "light";
   root.style.colorScheme = root.dataset.scheme;
-  if (themeKeepsOwnAccent(value)) {
-    clearInlineAccent(root);
-  } else {
+  if (usesSystemAccent(value, systemAccentEnabled)) {
     applyAccentColor(lastAccent, root);
+  } else {
+    clearInlineAccent(root);
   }
   if (!isCustomTheme(value)) {
     replaceCustomStylesheet(null);
@@ -184,12 +194,22 @@ export async function applyTheme(choice: unknown, root: HTMLElement = document.d
   }
 }
 
-/** Remembers the desktop accent and only uses it on themes that do not define their own. */
-export function applySystemAccent(accent: string | null): void {
+/** Remembers the desktop accent; only applies it when the setting is enabled. */
+export function applySystemAccent(accent: string | null, root: HTMLElement = document.documentElement): void {
   lastAccent = accent;
-  if (themeKeepsOwnAccent(currentChoice)) {
-    clearInlineAccent(document.documentElement);
+  if (usesSystemAccent(currentChoice, systemAccentEnabled)) {
+    applyAccentColor(accent, root);
   } else {
-    applyAccentColor(accent);
+    clearInlineAccent(root);
+  }
+}
+
+/** Turns the opt-in desktop accent on or off without reloading the window. */
+export function setSystemAccentEnabled(enabled: boolean, root: HTMLElement = document.documentElement): void {
+  systemAccentEnabled = enabled;
+  if (usesSystemAccent(currentChoice, enabled)) {
+    applyAccentColor(lastAccent, root);
+  } else {
+    clearInlineAccent(root);
   }
 }

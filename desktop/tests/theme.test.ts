@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { resolveTheme, themeKeepsOwnAccent } from "../src/theme";
+import { resolveTheme, themeKeepsOwnAccent, usesSystemAccent } from "../src/theme";
 
 describe("theme choice", () => {
   test("system follows the desktop and explicit themes do not", () => {
@@ -17,6 +17,16 @@ describe("theme choice", () => {
   test("a custom stylesheet follows the desktop scheme as its base", () => {
     expect(resolveTheme("file:custom.css", true)).toBe("dark");
     expect(resolveTheme("file:mine.css", false)).toBe("light");
+  });
+
+  test("the desktop accent is opt-in and never overrides an explicit accent", () => {
+    expect(usesSystemAccent("system", false)).toBe(false);
+    expect(usesSystemAccent("dark", false)).toBe(false);
+    expect(usesSystemAccent("system", true)).toBe(true);
+    expect(usesSystemAccent("dark", true)).toBe(true);
+    expect(usesSystemAccent("contrast", true)).toBe(false);
+    expect(usesSystemAccent("sepia", true)).toBe(false);
+    expect(usesSystemAccent("file:mine.css", true)).toBe(false);
   });
 
   test("only themes that define an accent keep it", () => {

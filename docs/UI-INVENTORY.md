@@ -129,7 +129,7 @@ accessibility work while adopting safe upstream ideas additively.
 - Bounded VirusTotal file/folder scans with progress, cancellation, and an explicit-consent upload path pinned to the reviewed SHA-256.
 - Privileged-helper lifecycle: onboarding, trust errors, config recovery, protocol v4.
 - Device auto-scan, Flatpak file-manager integration, live daemon logs, EICAR self-test,
-  profile import/export, quarantine integrity rescan, system accent color, tray actions.
+  profile import/export, quarantine integrity rescan, opt-in system accent (Guardian green by default), tray actions.
 
 ## Website
 

@@ -104,6 +104,8 @@ subfolders, symlinks, FIFOs, or devices, at most 256 KiB, UTF-8 only.
 
 **Preferences → Behavior → Appearance** offers System, Light, Dark, High Contrast, and Sepia. System follows the desktop colour preference; the explicit choices do not. High Contrast and Sepia define their own accent so the desktop accent cannot lower their contrast.
 
+The built-in themes keep the Guardian green by default, so the app and site share one accent. Set `"appearance_system_accent": true` in `settings.json` to follow the desktop accent instead; the setting is read at startup, and High Contrast, Sepia and custom stylesheets still keep their own accent. This is opt-in because a desktop accent such as a custom KDE colour can otherwise replace the product palette with an unrelated hue.
+
 To use your own theme, choose **Custom stylesheet…** once. Linux Defender creates `themes/custom.css` with a commented template, selects it, and reloads it on the next start. Edit the CSS variables declared in `desktop/src/styles.css`; the file is inserted after the application stylesheet, so it can override colours without rebuilding the app. **Open Themes Folder** opens the directory and **Reload** re-reads the selected file.
 
 Custom stylesheets are read by the core, not the webview. The `appearance.read` operation accepts only a plain `.css` file directly inside the themes folder, rejects symlinks that resolve outside it, refuses FIFOs and devices, limits the file to 256 KiB, and requires UTF-8. Remote `@import`, remote `url()` images, and scripts are blocked by the desktop content-security policy. Set `LINUX_DEFENDER_NO_CUSTOM_CSS=1` to start with the built-in theme and ignore a stylesheet that prevents the window from loading.

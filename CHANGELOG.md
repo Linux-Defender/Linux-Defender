@@ -52,6 +52,12 @@
 
 ### Fixed
 
+- The app no longer adopts a custom desktop accent by default. Its built-in
+  System, Light and Dark themes use the Guardian green, matching the site; a
+  pink or other custom KDE accent was replacing the product palette because the
+  XDG portal value was applied unconditionally. `appearance_system_accent` is
+  now an opt-in setting (default `false`) that restores the previous behaviour,
+  while High Contrast, Sepia and custom stylesheets keep their own accent.
 - Pull-request merge commits no longer fail the repository-freshness gate as
   "unpushed" work. The gate accepts a `pull_request` event as a commit in
   flight, so Dependabot PRs can be green; being behind `main` still fails, and

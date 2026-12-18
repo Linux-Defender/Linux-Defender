@@ -10,6 +10,9 @@ pub struct StartupState {
     /// Saved appearance choice. The renderer applies it before the first
     /// paint, so a dark or high-contrast theme never flashes the light default.
     pub appearance_theme: String,
+    /// Whether the renderer follows the desktop accent. False keeps the
+    /// Guardian green so the app and site share one palette.
+    pub appearance_system_accent: bool,
     pub debug_log: String,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub active_jobs: Vec<String>,

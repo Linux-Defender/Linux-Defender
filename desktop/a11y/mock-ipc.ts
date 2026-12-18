@@ -122,6 +122,7 @@ const networkSocket = {
 const defaultSettings: Record<string, unknown> = {
   language: "en",
   appearance_theme: "system",
+  appearance_system_accent: false,
   notifications_enabled: true,
   minimize_to_tray: false,
   start_minimized: false,

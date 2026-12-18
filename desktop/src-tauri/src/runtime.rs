@@ -584,6 +584,14 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
         .and_then(|settings| settings.get("appearance_theme").and_then(Value::as_str))
         .unwrap_or("system")
         .to_owned();
+    let appearance_system_accent = settings
+        .as_ref()
+        .and_then(|settings| {
+            settings
+                .get("appearance_system_accent")
+                .and_then(Value::as_bool)
+        })
+        .unwrap_or(false);
     let (saved_window, window_state_invalid) =
         match window_state::load(&ctx.paths.config_dir, (360.0, 480.0)) {
             Ok(state) => (state, false),
@@ -606,6 +614,7 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
             version: env!("CARGO_PKG_VERSION").into(),
             system_titlebar,
             appearance_theme,
+            appearance_system_accent,
             debug_log: linux_defender_core::logs::debug_log_path(&ctx)
                 .to_string_lossy()
                 .into_owned(),

@@ -1417,3 +1417,25 @@ and 422 to disabling it or changing the default setup (`not-configured`), so it
 stays dormant; the checked-in `codeql.yml` is the only analysis that runs. The
 changelog, request ledger and this history now say that instead of claiming a
 removal that never happened.
+
+## 2026-12-17 the pink accent was the desktop accent, not a broken theme
+
+The app looked pink on a machine whose site is green. It was not a broken
+palette: KDE's `kdeglobals` reported `AccentColor=233,58,154` (a magenta), the
+XDG desktop portal exposed it, and `applySystemAccent` applied it to the
+built-in System, Light and Dark themes. The site has no way to read that value,
+so it stayed Guardian green. The two surfaces were both working as written and
+still disagreed.
+
+The brand accent now wins by default. `appearance_system_accent` is a boolean
+setting, default `false`; `desktop/src/main.tsx` reads it before the first paint,
+`theme.ts` only applies the portal accent when it is true, and High Contrast,
+Sepia and custom stylesheets continue to keep their own accent. Setting it true
+restores the previous follow-the-desktop behaviour. The setting is documented in
+the configuration reference and `docs/DESIGN.md`; no UI string was added, so no
+catalog changed.
+
+Proof: `default_settings()` test, the `usesSystemAccent` frontend test, 154
+desktop tests, `check-palette-parity.py`, and the accessibility mock now answers
+`settings.get` with the new key. The browser screenshots were already green;
+only the live app's system-accent path changed.
