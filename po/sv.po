@@ -7127,10 +7127,6 @@ msgstr ""
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Starta om Linux Defender för att tillämpa det nya språket"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
-msgid "Automatic (System)"
-msgstr "Automatiskt (systemet)"
-
 #: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Starta om nu"
@@ -7184,10 +7180,6 @@ msgstr "Välj ett färgtema eller läs in din egen stilmall från temamappen."
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Tema"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "Använd systemets accentfärg"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -9240,3 +9232,15 @@ msgstr ""
 
 #~ msgid "Could not restart ClamUI: {error}"
 #~ msgstr "Det gick inte att starta om ClamUI: {error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "Automatiskt (systemspråk)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "Automatiskt (systemtema)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "Använd skrivbordets accentfärg"

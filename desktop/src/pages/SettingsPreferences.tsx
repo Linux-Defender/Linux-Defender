@@ -274,7 +274,7 @@ function themeLabel(theme: string): string {
   // Match the language picker's wording: both follow an automatic system
   // preference, and the old "System" label read as a third theme. Keep the
   // plain fallback for an unknown value; the catalog already ships it.
-  if (theme === "system") return _("Automatic (System)");
+  if (theme === "system") return _("Automatic (system theme)");
   return _("System");
 }
 
@@ -396,7 +396,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
     <Section title={_("Language")} description={_("Override the application language. Restart Linux Defender to apply a language change.")}>
       <Field label={_("Language")}><select value={selectedLanguage} onChange={async (event) => {
         if (await saveSetting("language", event.target.value)) notify(_("Restart Linux Defender to apply the new language"), "info");
-      }}><option value="auto">{_("Automatic (System)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select>
+      }}><option value="auto">{_("Automatic (system language)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select>
         <small className="muted">{_("Restart Linux Defender to apply the new language")} <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-restart"))}>{_("Restart Now")}</button></small>
       </Field>
     </Section>
@@ -421,7 +421,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
         </div>
       </Field>
       <Field
-        label={_("Use system accent color")}
+        label={_("Match desktop accent color")}
         detail={accentLocked ? undefined : _("Follow the desktop accent instead of Guardian green.")}
       >
         <input

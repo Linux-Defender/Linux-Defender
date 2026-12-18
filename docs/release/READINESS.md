@@ -15,7 +15,7 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   without a re-verification, and `screenshots/verified.json` records the UI commit
   each capture was checked against - a pixel-identical change still needs the
   record, because it produces no PNG commit at all.
-- **Appearance:** the desktop accent is a visible **Use system accent color**
+- **Appearance:** the desktop accent is a visible **Match desktop accent color**
   checkbox in Preferences -> Behavior -> Appearance, off by default. The two
   new messages ship in all eleven active catalogs and the Japanese draft; the
   Preferences capture now shows the control. The checkbox is disabled while
@@ -44,10 +44,10 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `4be06d1c` (reviewed 2026-12-17) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,312 of 1,767 messages, with its name
+- **Japanese is a draft, not shipped:** 1,313 of 1,768 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The two accent-checkbox messages bring every active
-  catalog to 1,767 entries.
+  catalog to 1,768 entries.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -91,7 +91,7 @@ answer sheet with an Open table; run the checks before trusting any number here.
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,767** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,312 of 1,767, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,768** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,313 of 1,768, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Screenshots:** all 13 shipped images were regenerated on 2026-12-18 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
   URLs re-pinned to the commit that holds them (`619b328e`). That is a two-commit

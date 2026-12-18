@@ -10,7 +10,7 @@ colors, spacing, and shapes from the tokens below instead of hard-coding values.
 
 - **One accent.** Safety green marks the live, healthy, and actionable path. Nothing
   else competes with it; secondary emphasis uses neutral ink, not a second hue.
-  The built-in themes use it by default. The **Use system accent color** checkbox
+  The built-in themes use it by default. The **Match desktop accent color** checkbox
   in **Preferences → Behavior → Appearance** is an opt-in escape hatch for people
   who want their desktop accent; `appearance_system_accent` stores the same choice.
   It never overrides High Contrast, Sepia or a custom stylesheet, and the checkbox

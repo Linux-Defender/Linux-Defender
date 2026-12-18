@@ -7136,10 +7136,6 @@ msgstr ""
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
-msgid "Automatic (System)"
-msgstr "Automatikus (rendszer)"
-
 #: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Restart Now"
@@ -7194,10 +7190,6 @@ msgstr ""
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Téma"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "Rendszer kiemelőszínének használata"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -8757,3 +8749,14 @@ msgid ""
 "without it."
 msgstr "A kiemelt segédprogram nem telepíthető automatikusan ezen a rendszeren. Az adatbázis-, szkenner- és valós idejű védelem beállításainak szüksége van rá; minden más működik nélküle."
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "Automatikus (rendszer nyelve)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "Automatikus (rendszer témája)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "Asztali kiemelőszín használata"

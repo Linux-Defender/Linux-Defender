@@ -7022,10 +7022,6 @@ msgstr ""
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
-msgid "Automatic (System)"
-msgstr "Automatic (System)"
-
 #: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Restart Now"
@@ -7080,10 +7076,6 @@ msgstr ""
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Theme"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "Use system accent color"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -8620,3 +8612,14 @@ msgid ""
 "without it."
 msgstr "The privileged helper cannot be installed automatically on this system. Database, Scanner and On-Access settings need it; everything else works without it."
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "Automatic (system language)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "Automatic (system theme)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "Match desktop accent color"

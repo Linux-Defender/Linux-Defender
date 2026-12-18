@@ -10,7 +10,7 @@
   pinned as readable-text fingerprints, and the host ClamAV engine release has
   its own pin. One issue is opened on drift, the report is uploaded, and a clean
   run closes the issue automatically.
-- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,312 of 1,767
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,313 of 1,768
   messages imported from ClamUI and adapted to this product's names. It stays
   out of the language picker and every package until complete, but its display
   name and date format are already wired; the cross-layer guard now keeps draft
@@ -63,10 +63,11 @@
   accent. The checkbox adds two translated strings to every catalog. It is
   disabled while High Contrast, Sepia or a custom stylesheet is selected, so it
   never promises a change that the theme deliberately ignores.
-- The theme picker's System option now reads **Automatic (System)**, matching
-  the language picker, and the restart hint wraps instead of running into its
-  button. The wording reuses the existing translated string, so the picker itself
-  changed no catalog; the new accent checkbox adds its own two messages.
+- The theme picker's System option now reads **Automatic (system theme)** and
+  the language picker reads **Automatic (system language)**, so neither hides
+  what it follows. The accent opt-in reads **Match desktop accent color**. The
+  three messages are translated in every catalog, and the restart hint wraps
+  instead of running into its button.
 - Pull-request merge commits no longer fail the repository-freshness gate as
   "unpushed" work. The gate accepts a `pull_request` event as a commit in
   flight, so Dependabot PRs can be green; being behind `main` still fails, and

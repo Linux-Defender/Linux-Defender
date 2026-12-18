@@ -6871,10 +6871,6 @@ msgstr ""
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
-msgid "Automatic (System)"
-msgstr "自动（跟随系统）"
-
 #: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Restart Now"
@@ -6926,10 +6922,6 @@ msgstr "选择配色主题，或从主题文件夹加载您自己的样式表。
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "主题"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "使用系统强调色"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -8445,3 +8437,14 @@ msgid ""
 "without it."
 msgstr "此系统无法自动安装特权助手。数据库、扫描器和实时防护设置需要它；其他功能无需它也能正常使用。"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "自动（系统语言）"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "自动（系统主题）"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "匹配桌面强调色"

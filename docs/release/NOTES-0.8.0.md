@@ -23,7 +23,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - Network shows real sockets: listener/connection cards, service names beside
   well-known ports, reachability pills that pair colour with words, VirusTotal
   and open/copy actions, and filters that match service and port.
-- Appearance has a visible **Use system accent color** checkbox instead of a
+- Appearance has a visible **Match desktop accent color** checkbox instead of a
   settings-file-only key. It is off by default, so the app and site share the
   Guardian green; checking it follows the desktop accent immediately and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own and
@@ -52,7 +52,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,312 of 1,767 messages) and stays out of the picker and packages until
+  draft (1,313 of 1,768 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

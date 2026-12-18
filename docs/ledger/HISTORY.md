@@ -9,7 +9,7 @@ Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and
 The first fix stopped a custom KDE accent from replacing the product palette, but
 it left the escape hatch in `settings.json`. The maintainer asked for a real
 control in the Appearance area, not a documented key. Preferences now carries
-**Use system accent color** beside the theme picker.
+**Match desktop accent color** beside the theme picker, now labelled Automatic (system theme), while the language picker says Automatic (system language).
 
 Off is the default and keeps the Guardian green, so the app and the site match.
 Checking the box applies the desktop accent immediately through the same
@@ -27,7 +27,7 @@ captures were rechecked, the reviewed manifest and the AppStream pin refreshed,
 and the website copies kept equal.
 
 Proof: desktop type-check and build, 155 Bun tests including an apply/clear
-regression, `check-translations.sh` (1,767 active, Japanese draft 1,312),
+regression, `check-translations.sh` (1,768 active, Japanese draft 1,313),
 screenshot freshness 13/13, branding 18 assets, and capture coverage 12 pages
 across both browser paths.
 

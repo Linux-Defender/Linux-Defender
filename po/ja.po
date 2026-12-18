@@ -6033,10 +6033,6 @@ msgstr "アプリの表示言語を指定します。Linux Defender の再起動
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Linux Defender を再起動して言語の変更を反映してください"
 
-#: desktop/src/pages/SettingsPreferences.tsx:392
-msgid "Automatic (System)"
-msgstr "自動（システム設定）"
-
 #: desktop/src/pages/SettingsPreferences.tsx:395
 msgid "Restart Now"
 msgstr "今すぐ再起動"
@@ -6084,10 +6080,6 @@ msgstr ""
 #: desktop/src/pages/SettingsPreferences.tsx:403
 msgid "Theme"
 msgstr "テーマ"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "システムのアクセントカラーを使用"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -7154,3 +7146,14 @@ msgstr "システムは保護されています"
 msgid "A scan is in progress — finish it before restarting"
 msgstr ""
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "自動（システム言語）"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "自動（システムテーマ）"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "デスクトップのアクセントカラーに合わせる"

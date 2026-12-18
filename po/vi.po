@@ -7031,10 +7031,6 @@ msgstr ""
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:372
-msgid "Automatic (System)"
-msgstr "Tự động (theo hệ thống)"
-
 #: desktop/src/pages/SettingsPreferences.tsx:373
 msgid "Restart Now"
 msgstr "Restart Now"
@@ -7089,10 +7085,6 @@ msgstr ""
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid "Theme"
 msgstr "Giao diện"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Use system accent color"
-msgstr "Dùng màu nhấn của hệ thống"
 
 #: desktop/src/pages/SettingsPreferences.tsx
 msgid "Follow the desktop accent instead of Guardian green."
@@ -8633,3 +8625,14 @@ msgid ""
 "without it."
 msgstr "Trợ lý đặc quyền không thể được cài đặt tự động trên hệ thống này. Các cài đặt Cơ sở dữ liệu, Trình quét và Bảo vệ theo thời gian thực cần đến nó; mọi thứ khác vẫn hoạt động mà không cần."
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system language)"
+msgstr "Tự động (ngôn ngữ hệ thống)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Automatic (system theme)"
+msgstr "Tự động (chủ đề hệ thống)"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Match desktop accent color"
+msgstr "Dùng màu nhấn của màn hình"
