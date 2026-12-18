@@ -8,8 +8,9 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ### Update 2026-12-18
 
-- **Screenshots:** all 13 were regenerated for the visible accent choice and the
-  AppStream URLs re-pinned at `96a6b3ab` (2026-12-18); earlier pins are
+- **Screenshots:** all 13 were regenerated for the visible accent choice, the
+  Scan capture was reviewed again for the VirusTotal target hint, and the
+  AppStream URLs were re-pinned at `dde12ce0` (2026-12-18); earlier pins are
   history.
   `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
   without a re-verification, and `screenshots/verified.json` records the UI commit

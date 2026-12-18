@@ -1,5 +1,14 @@
 ## 2026-12-18 workflow removal guard, VirusTotal single-file fix, and upstream review
 
+The Scan hint changes the rendered Scan page, so `screenshots/scan_view-2026-12e.png`
+was recaptured from the visual harness at 900x700, reviewed, and recorded with its
+new digest in `scripts/screenshot-manifest.json` and `screenshots/verified.json`
+against UI commit `7ba813c0`. The hint spans the action grid below the four
+buttons so the 2x2 layout stays intact. Commit `dde12ce0` carries the reviewed
+capture, and `data/io.github.linuxdefender.linuxdefender.metainfo.xml` re-pins
+all thirteen AppStream URLs to it; `check-screenshot-freshness.py --provenance`,
+its pixel comparison, and `check-screenshot-branding.py` pass.
+
 The restored workflow paths are now pinned against silent removal.
 `scripts/check-workflows.py` requires `.github/actions/**` and
 `.github/zizmor.yml` in both `push` and `pull_request` filters of

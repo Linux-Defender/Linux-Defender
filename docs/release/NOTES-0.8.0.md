@@ -83,7 +83,8 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   `virustotal.can_scan`: only one regular file enables it, with the reason
   shown beside the button (`aria-describedby`) for empty, folder, symlink,
   unreadable or multi-target selections. The separate folder-upload action is
-  unchanged, and the three hints are translated in every catalog.
+  unchanged, the three hints are translated in every catalog, and the reviewed
+  Scan capture with its manifest digest and AppStream pin is refreshed.
 - The release copy and packaging audit is enforced: `check-release-copy.py`
   scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
   this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
