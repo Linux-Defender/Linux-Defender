@@ -16,6 +16,7 @@ import subprocess
 import tempfile
 import unittest
 import zlib
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -125,6 +126,23 @@ class ScreenshotFreshnessTests(unittest.TestCase):
         write_png(root / "screenshots" / "social-preview.png", 8, 8, lambda x, y: (0, 0, 0))
         code, err = self.run_guard(root, fresh)
         self.assertEqual(code, 0, err)
+
+    def test_capture_tells_the_harness_where_to_write(self) -> None:
+        """--fresh must control the capture, not just the comparison.
+
+        The harness used to always write /tmp/screenshot-check, so a caller that
+        passed another directory compared against an empty folder and every image
+        looked missing.
+        """
+        tmp = tempfile.TemporaryDirectory(prefix="ld-freshness-")
+        self.addCleanup(tmp.cleanup)
+        out = Path(tmp.name) / "capture-out"
+        completed = mock.Mock(returncode=0, stdout="", stderr="")
+        with mock.patch.object(freshness.subprocess, "run", return_value=completed) as run:
+            freshness.capture(Path(tmp.name), out)
+        self.assertTrue(out.is_dir())
+        env = run.call_args.kwargs["env"]
+        self.assertEqual(env["SCREENSHOT_OUT"], str(out))
 
     def test_no_capture_folder_is_not_a_pass(self) -> None:
         root, _ = self.fixture()

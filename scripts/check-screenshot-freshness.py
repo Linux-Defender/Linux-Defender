@@ -171,8 +171,14 @@ def served(root: Path):
 
 
 def capture(root: Path, out: Path) -> None:
+    out.mkdir(parents=True, exist_ok=True)
     result = subprocess.run(
-        ["bun", str(CAPTURE), "--check"], cwd=str(root), capture_output=True, text=True, check=False
+        ["bun", str(CAPTURE), "--check"],
+        cwd=str(root),
+        capture_output=True,
+        text=True,
+        check=False,
+        env={**os.environ, "SCREENSHOT_OUT": str(out)},
     )
     if result.returncode != 0:
         print(result.stdout, file=sys.stderr)

@@ -11,7 +11,9 @@
 import { chromium } from "../website/node_modules/playwright/index.mjs";
 import { mkdir, copyFile } from "node:fs/promises";
 
-const outDir = process.argv.includes("--check") ? "/tmp/screenshot-check" : "screenshots";
+// `--check` writes outside the repository. The freshness checker passes an
+// explicit directory so comparisons cannot accidentally read a stale default.
+const outDir = process.env.SCREENSHOT_OUT || (process.argv.includes("--check") ? "/tmp/screenshot-check" : "screenshots");
 const harnessUrl = process.env.HARNESS_URL ?? "http://127.0.0.1:1420/visual-harness.html";
 
 // shipped name -> harness view (and whether the threat state is forced).
