@@ -6,7 +6,7 @@ import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
-import { applyTheme, BUILTIN_THEMES, type ThemesResponse } from "../theme";
+import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, type ThemesResponse } from "../theme";
 function backendLabel(backend: string): string {
   if (backend === "keyring") return _("keyring");
   if (backend === "plaintext_fallback") return _("plaintext fallback");
@@ -415,6 +415,21 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
           <button type="button" onClick={() => void openThemesFolder()}>{_("Open Themes Folder")}</button>
           <button type="button" onClick={() => void applyTheme(configuredTheme).catch((error: unknown) => notify(_("Unable to load the theme stylesheet: {error}", { error: errorMessage(error) }), "error"))}>{_("Reload")}</button>
         </div>
+      </Field>
+      <Field
+        label={_("Use system accent color")}
+        detail={_("Follow the desktop accent instead of Guardian green.")}
+      >
+        <input
+          type="checkbox"
+          checked={valueBoolean(settings, "appearance_system_accent", false)}
+          onChange={async (event) => {
+            const checked = event.target.checked;
+            if (await saveSetting("appearance_system_accent", checked)) {
+              setSystemAccentEnabled(checked);
+            }
+          }}
+        />
       </Field>
     </Section>
     <Section title={_("Window Appearance")} description={_("Choose how the application window frame is drawn.")}>

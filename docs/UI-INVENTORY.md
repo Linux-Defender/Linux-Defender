@@ -106,6 +106,9 @@ accessibility work while adopting safe upstream ideas additively.
   Preferences is open, batches all pending privileged edits into one save; the
   explicit Save & Apply button and the Save category remain available. Path lists can
   be reordered by drag or up/down buttons, and provider rows show external-link icons.
+  Appearance carries the theme picker and a separate **Use system accent color**
+  checkbox, off by default; checked, it follows the desktop accent live and after
+  restart, while High Contrast, Sepia and custom stylesheets keep their own accent.
 
 ## Shared UI components and visual language
 
@@ -118,7 +121,7 @@ accessibility work while adopting safe upstream ideas additively.
   tablists, switches, progress bars, terminal-style log, skeleton/empty states,
   `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
-  literals; 9 translated locales in `po/LINGUAS` plus the source-language `po/en.po`. Reuse IDs, do not rename them casually.
+  literals; eleven translated locales in `po/LINGUAS` plus the source-language `po/en.po`. Reuse IDs, do not rename them casually.
 
 ## Unique features that must not be dropped in a merge
 

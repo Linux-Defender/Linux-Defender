@@ -10,7 +10,7 @@
   pinned as readable-text fingerprints, and the host ClamAV engine release has
   its own pin. One issue is opened on drift, the report is uploaded, and a clean
   run closes the issue automatically.
-- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,310 of 1,765
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,312 of 1,767
   messages imported from ClamUI and adapted to this product's names. It stays
   out of the language picker and every package until complete, but its display
   name and date format are already wired; the cross-layer guard now keeps draft
@@ -56,12 +56,15 @@
   System, Light and Dark themes use the Guardian green, matching the site; a
   pink or other custom KDE accent was replacing the product palette because the
   XDG portal value was applied unconditionally. `appearance_system_accent` is
-  now an opt-in setting (default `false`) that restores the previous behaviour,
-  while High Contrast, Sepia and custom stylesheets keep their own accent.
+  now an opt-in setting (default `false`) with a visible **Use system accent
+  color** checkbox under **Preferences → Behavior → Appearance**; checking it
+  applies the remembered desktop accent immediately and restores the previous
+  behaviour, while High Contrast, Sepia and custom stylesheets keep their own
+  accent. The checkbox adds two translated strings to every catalog.
 - The theme picker's System option now reads **Automatic (System)**, matching
   the language picker, and the restart hint wraps instead of running into its
-  button. The wording reuses the existing translated string, so no catalog
-  changed.
+  button. The wording reuses the existing translated string, so the picker itself
+  changed no catalog; the new accent checkbox adds its own two messages.
 - Pull-request merge commits no longer fail the repository-freshness gate as
   "unpushed" work. The gate accepts a `pull_request` event as a commit in
   flight, so Dependabot PRs can be green; being behind `main` still fails, and

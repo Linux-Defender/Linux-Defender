@@ -1304,7 +1304,7 @@ read in full rather than waved through with a pin refresh:
   matches that promise instead of closing after its five-second bound, so a
   scan is never abandoned in an unknown state.
 - **`4be06d1c` Japanese and locale-aware statistics.** `po/ja.po` is imported
-  as a draft with 1,310 of 1,765 messages translated (74%), listed in both
+  as a draft with 1,310 of 1,765 messages translated (74% at that commit), listed in both
   `po/LINGUAS` and `po/DRAFT_LINGUAS`, with a display name and a
   `%Y/%m/%d %H:%M %:z` date format so it is ready if it is completed. It is
   filtered out of the picker and packages, and the cross-layer guard now
@@ -1312,7 +1312,7 @@ read in full rather than waved through with a pin refresh:
   selected language with fixed year/month/day fields, and the four totals use
   the same locale; `desktop/tests/statistics.test.ts` pins both.
 
-Verification: `scripts/check-translations.sh` (draft 1,310/1,765, all active
+Verification: `scripts/check-translations.sh` (draft 1,310/1,765 then, all active
 catalogs complete), `scripts/check-cross-layer.py`, `check-parity-matrix.py`,
 the desktop build and 153 tests, and 336 core library tests. The rustls/rusqlite
 change is covered by the workspace check and the next full gate run.

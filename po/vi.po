@@ -7090,6 +7090,14 @@ msgstr ""
 msgid "Theme"
 msgstr "Giao diện"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Use system accent color"
+msgstr "Dùng màu nhấn của hệ thống"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "Theo màu nhấn của màn hình thay vì màu xanh Guardian."
+
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "

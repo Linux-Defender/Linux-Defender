@@ -10,9 +10,10 @@ colors, spacing, and shapes from the tokens below instead of hard-coding values.
 
 - **One accent.** Safety green marks the live, healthy, and actionable path. Nothing
   else competes with it; secondary emphasis uses neutral ink, not a second hue.
-  The built-in themes use it by default; `appearance_system_accent` is an opt-in
-  escape hatch for people who want their desktop accent, and it never overrides
-  High Contrast, Sepia or a custom stylesheet.
+  The built-in themes use it by default. The **Use system accent color** checkbox
+  in **Preferences → Behavior → Appearance** is an opt-in escape hatch for people
+  who want their desktop accent; `appearance_system_accent` stores the same choice.
+  It never overrides High Contrast, Sepia or a custom stylesheet.
 - **Ink and paper.** The dark shell reads as a control surface; the light theme reads
   as paper. Both share the same green and the same geometry.
 - **Quiet destructive actions.** Destructive controls are tonal (outlined, danger

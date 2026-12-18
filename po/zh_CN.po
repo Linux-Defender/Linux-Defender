@@ -6927,6 +6927,14 @@ msgstr "选择配色主题，或从主题文件夹加载您自己的样式表。
 msgid "Theme"
 msgstr "主题"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Use system accent color"
+msgstr "使用系统强调色"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "跟随桌面强调色，而不是 Guardian 绿色。"
+
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "

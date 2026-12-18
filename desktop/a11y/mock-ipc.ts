@@ -27,6 +27,9 @@ const startupState = {
   active_jobs: [],
   system_titlebar: false,
   system_titlebar_default: false,
+  // A custom desktop accent is present but ignored until the opt-in is on.
+  accent: "#e93a9a",
+  appearance_system_accent: false,
 };
 
 // ?scenario=onboarding starts the app as if the privileged helper were not set up yet.

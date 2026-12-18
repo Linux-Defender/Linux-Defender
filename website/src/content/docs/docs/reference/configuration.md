@@ -34,6 +34,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | Key | Default | Meaning |
 | --- | --- | --- |
 | `appearance_theme` | `"system"` | `system`, `light`, `dark`, `contrast`, `sepia`, or `file:<name>.css` for a stylesheet in the themes folder. Unknown values follow the desktop preference; see [Themes and custom stylesheets](#themes-and-custom-stylesheets) |
+| `appearance_system_accent` | `false` | Follow the desktop accent in the built-in System, Light and Dark themes. Off keeps Guardian green; High Contrast, Sepia and custom stylesheets always keep their own accent |
 | `language` | `"auto"` | Automatic system locale, or one of `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN`; every shipped catalog is complete, and unsupported saved or system locales use English |
 | `notifications_enabled` | `true` | Global application notifications |
 | `minimize_to_tray` / `start_minimized` | `false` | `start_minimized` is authoritative; `minimize_to_tray` is a retained compatibility key |
@@ -102,9 +103,9 @@ of leaving the window unstyled. A theme is a single plain `.css` file: no
 subfolders, symlinks, FIFOs, or devices, at most 256 KiB, UTF-8 only.
 
 
-**Preferences → Behavior → Appearance** offers System, Light, Dark, High Contrast, and Sepia. System follows the desktop colour preference; the explicit choices do not. High Contrast and Sepia define their own accent so the desktop accent cannot lower their contrast.
+**Preferences → Behavior → Appearance** offers System, Light, Dark, High Contrast, Sepia, and the **Use system accent color** checkbox. System follows the desktop colour preference; the explicit choices do not. High Contrast and Sepia define their own accent so the desktop accent cannot lower their contrast.
 
-The built-in themes keep the Guardian green by default, so the app and site share one accent. Set `"appearance_system_accent": true` in `settings.json` to follow the desktop accent instead; the setting is read at startup, and High Contrast, Sepia and custom stylesheets still keep their own accent. This is opt-in because a desktop accent such as a custom KDE colour can otherwise replace the product palette with an unrelated hue.
+The built-in themes keep the Guardian green by default, so the app and site share one accent. Tick **Use system accent color** to follow the desktop accent instead; the change applies immediately, and the saved `"appearance_system_accent": true` key makes it survive a restart. The same key can be edited in `settings.json`. High Contrast, Sepia and custom stylesheets still keep their own accent, so this opt-in cannot lower their contrast. It is off by default because a desktop accent such as a custom KDE colour can otherwise replace the product palette with an unrelated hue.
 
 To use your own theme, choose **Custom stylesheet…** once. Linux Defender creates `themes/custom.css` with a commented template, selects it, and reloads it on the next start. Edit the CSS variables declared in `desktop/src/styles.css`; the file is inserted after the application stylesheet, so it can override colours without rebuilding the app. **Open Themes Folder** opens the directory and **Reload** re-reads the selected file.
 

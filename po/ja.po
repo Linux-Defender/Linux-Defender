@@ -6085,6 +6085,14 @@ msgstr ""
 msgid "Theme"
 msgstr "テーマ"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Use system accent color"
+msgstr "システムのアクセントカラーを使用"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "Guardian の緑の代わりにデスクトップのアクセントカラーに従います。"
+
 #: desktop/src/pages/SettingsPreferences.tsx:407
 msgid "High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""

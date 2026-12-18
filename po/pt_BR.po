@@ -7193,6 +7193,14 @@ msgstr ""
 msgid "Theme"
 msgstr "Tema"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Use system accent color"
+msgstr "Usar a cor de destaque do sistema"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "Seguir o destaque da área de trabalho em vez do verde Guardian."
+
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "

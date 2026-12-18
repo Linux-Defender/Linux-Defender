@@ -7185,6 +7185,14 @@ msgstr "Välj ett färgtema eller läs in din egen stilmall från temamappen."
 msgid "Theme"
 msgstr "Tema"
 
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Use system accent color"
+msgstr "Använd systemets accentfärg"
+
+#: desktop/src/pages/SettingsPreferences.tsx
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "Följ skrivbordets accentfärg i stället för Guardian-grönt."
+
 #: desktop/src/pages/SettingsPreferences.tsx:384
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "

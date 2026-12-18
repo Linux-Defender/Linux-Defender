@@ -12,7 +12,7 @@
       };
       window.__TAURI_INTERNALS__ = {
         invoke: async (cmd, args) => {
-          if (cmd === "startup_state") return { version: "0.7.6", tray_available: false, active_jobs: [], accent: null };
+          if (cmd === "startup_state") return { version: "0.7.6", tray_available: false, active_jobs: [], accent: "#e93a9a", appearance_system_accent: false };
           if (cmd === "plugin:event|listen") return "harness-event";
           if (cmd === "plugin:event|unlisten") return null;
           if (cmd === "request") {

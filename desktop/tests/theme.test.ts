@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { resolveTheme, themeKeepsOwnAccent, usesSystemAccent } from "../src/theme";
+import { applySystemAccent, resolveTheme, setSystemAccentEnabled, themeKeepsOwnAccent, usesSystemAccent } from "../src/theme";
 
 describe("theme choice", () => {
   test("system follows the desktop and explicit themes do not", () => {
@@ -27,6 +27,23 @@ describe("theme choice", () => {
     expect(usesSystemAccent("contrast", true)).toBe(false);
     expect(usesSystemAccent("sepia", true)).toBe(false);
     expect(usesSystemAccent("file:mine.css", true)).toBe(false);
+  });
+
+  test("the live opt-in switch applies and clears the remembered desktop accent", () => {
+    const values = new Map<string, string>();
+    const root = {
+      style: {
+        setProperty: (property: string, value: string) => values.set(property, value),
+        removeProperty: (property: string) => values.delete(property),
+      },
+    } as unknown as HTMLElement;
+
+    applySystemAccent("#e93a9a", root);
+    expect(values.has("--accent")).toBe(false);
+    setSystemAccentEnabled(true, root);
+    expect(values.get("--accent")).toBe("#e93a9a");
+    setSystemAccentEnabled(false, root);
+    expect(values.has("--accent")).toBe(false);
   });
 
   test("only themes that define an accent keep it", () => {
