@@ -15,8 +15,8 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import unittest.mock
 import zlib
-from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -137,8 +137,8 @@ class ScreenshotFreshnessTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory(prefix="ld-freshness-")
         self.addCleanup(tmp.cleanup)
         out = Path(tmp.name) / "capture-out"
-        completed = mock.Mock(returncode=0, stdout="", stderr="")
-        with mock.patch.object(freshness.subprocess, "run", return_value=completed) as run:
+        completed = unittest.mock.Mock(returncode=0, stdout="", stderr="")
+        with unittest.mock.patch.object(freshness.subprocess, "run", return_value=completed) as run:
             freshness.capture(Path(tmp.name), out)
         self.assertTrue(out.is_dir())
         env = run.call_args.kwargs["env"]

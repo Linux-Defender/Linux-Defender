@@ -31,6 +31,13 @@ regression, `check-translations.sh` (1,768 active, Japanese draft 1,313),
 screenshot freshness 13/13, branding 18 assets, and capture coverage 12 pages
 across both browser paths.
 
+CodeQL then reported open note #102 (`py/import-and-import-from`) in the new
+freshness test: it had imported `unittest` and `from unittest import mock`.
+The test now uses `import unittest.mock` once. Because the note is only visible
+after a push, `scripts/check-python-imports.py` now makes the same check a
+blocking local gate, with negative tests and a script-index entry; every tracked
+Python file passes it.
+
 ## 2026-12-16 the safekeep registry and the local paths come back
 
 The previous pass removed a personal screenshot (`sys`), an empty

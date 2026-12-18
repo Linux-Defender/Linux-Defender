@@ -52,6 +52,10 @@
 
 ### Fixed
 
+- Closed CodeQL note #102 in the screenshot-freshness test by using one import
+  form, and added `scripts/check-python-imports.py` to `check-all.sh` so mixed
+  `import x` / `from x import y` cannot reach `main` again without a local
+  failure.
 - The app no longer adopts a custom desktop accent by default. Its built-in
   System, Light and Dark themes use the Guardian green, matching the site; a
   pink or other custom KDE accent was replacing the product palette because the

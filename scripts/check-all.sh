@@ -77,6 +77,8 @@ python3 scripts/check-cii-criteria.py || fail "OpenSSF Best Practices criteria s
 python3 scripts/check-credential-sealing.py || fail "stored credentials are sealed before they reach disk"
 python3 scripts/check-frontend-guards.py || fail "a guarded field stays guarded in every view"
 python3 scripts/check-scripts-index.py || fail "script index coverage"
+python3 scripts/check-python-imports.py || fail "mixed Python import forms (CodeQL py/import-and-import-from)"
+python3 scripts/tests/test_python_imports.py >/dev/null || fail "Python import style guard tests"
 python3 scripts/check-reuse-compliance.py || fail "REUSE and secret-scan compliance"
 python3 scripts/tests/test_reuse_compliance.py >/dev/null || fail "REUSE compliance guard tests"
 python3 scripts/check-watchers.py || fail "watcher index coverage"
