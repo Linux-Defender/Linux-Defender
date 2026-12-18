@@ -31,6 +31,11 @@ MASTER_DOCS = (
     "website/src/content/docs/docs/download.md",
     "website/src/content/docs/docs/contributing/development.md",
     "website/src/content/docs/docs/contributing/security.md",
+    "website/src/content/docs/docs/contributing/signing.md",
+    "website/src/content/docs/docs/guides/faq.md",
+    "website/src/content/docs/docs/guides/history.md",
+    "website/src/content/docs/docs/reference/desktop-integrations.md",
+    "website/src/content/docs/docs/troubleshooting.md",
     "docs/clamui-fork/STATUS.md",
 )
 
@@ -77,8 +82,8 @@ def check(root: Path = ROOT) -> list[str]:
         # spelled-out count immediately before a format word must match the
         # number of formats the list actually holds.
         for match in re.finditer(
-            r"\b(?:all\s+|the\s+|across\s+|of\s+)?(six|seven|five|four|eight)\b"
-            r"[^.;\n]{0,40}?\b(?:formats|format|package formats)\b",
+            r"\b(?:all\s+|the\s+|across\s+)?(six|seven|five|four|eight)(?:\*\*)?\s+"
+            r"(?:(?:app|package|supported|installable)\s+)?formats?\b",
             text,
             re.IGNORECASE,
         ):
@@ -91,6 +96,33 @@ def check(root: Path = ROOT) -> list[str]:
             if count != len(FORMATS):
                 failures.append(
                     f"{rel} says \"{match.group(0).strip()}\" but {len(FORMATS)} formats ship"
+                )
+        # Six of the seven formats install the GUI; RPM is the helper-only
+        # seventh. A sentence that says seven paths install the app shipped in
+        # getting-started.md while every count check looked only at the word
+        # "formats".
+        for match in re.finditer(
+            r"\b(six|seven|five|four|eight)\b[^.;\n]{0,30}?\bof them\b"
+            r"[^.;\n]{0,50}?\b(?:app|apps|application|applications)\b",
+            text,
+            re.IGNORECASE,
+        ):
+            word = match.group(1).lower()
+            count = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}[word]
+            if count != 6:
+                failures.append(
+                    f"{rel} says \"{match.group(0).strip()}\" but 6 app packages ship "
+                    f"(the seventh format is the helper-only RPM)"
+                )
+        for match in re.finditer(
+            r"\b(six|seven|five|four|eight)\s+app\s+(?:packages?|formats?|paths?)\b",
+            text,
+            re.IGNORECASE,
+        ):
+            count = {"four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}[match.group(1).lower()]
+            if count != 6:
+                failures.append(
+                    f"{rel} says \"{match.group(0).strip()}\" but 6 app packages ship"
                 )
 
     for fmt, directory in PACKAGING.items():

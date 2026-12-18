@@ -97,7 +97,7 @@ What that does **not** mean yet:
   asset ships with the next release.
 - Snap bundles build for x86_64 and aarch64 and attach to releases from the
   next tag onward (the published `v0.7.6` predates them), with no Snap Store
-  listing. AUR recipes and a Flathub listing are separate or unpublished.
+  listing. AUR recipes remain unsubmitted, and no Flathub listing exists yet.
 - Importing ClamTk preferences, history, schedules, and quarantine is
   **incomplete**; see the [FAQ](website/src/content/docs/docs/guides/faq.md) and
   the [installation guide](website/src/content/docs/docs/installation.md).
@@ -147,7 +147,7 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 - Scan supports Files & Folders and Website URL modes with explicit consent before any online submission.
 - Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, and opt-in VirusTotal hash checks.
 - Protected host settings go through the version-matched `linux-defender-apply-preferences` helper and Polkit policy; source builds can install the locally built helper from the blocked-settings dialog.
-- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
+- File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every app format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions, and Nix embeds them for the manager; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
 - Remaining parity work is tracked in [the revival records](docs/clamui-fork/PARITY-MATRIX.md) and [the fork status](docs/clamui-fork/STATUS.md).
 
 ## For source development
@@ -168,7 +168,7 @@ cargo test --workspace --locked
 
 Run `./scripts/deep-audit.sh` for the canonical exhaustive audit, or `/deep-audit` in Claude Code. See the [development guide](website/src/content/docs/docs/contributing/development.md) for the full validation and packaging workflow. Run `bash scripts/audit-consistency.sh` for a single full local consistency audit.
 
-Dependabot only opens pull requests. Its updates are grouped per ecosystem, capped by `open-pull-requests-limit`, and never rebased onto a moving `main`; nothing auto-merges, and a maintainer merges each one. GitHub's approval setting covers fork pull requests only, so a Dependabot branch still runs its checks on open (measured on #46); the enforceable parts are the caps, the single merge click, and the refresh workflow, which regenerates the Flatpak sources (`gh workflow run dependabot-refresh.yml -f pr_number=<n>`) before merging. `main-health.yml` sweeps every other workflow every two hours and keeps a single "Failed runs on main" issue that mirrors the current state; the schedule watches the repo instead of reacting to each completion, so one push cannot fan out into dozens of duplicate runs.
+Dependabot only opens pull requests. Its updates are grouped per ecosystem, capped by `open-pull-requests-limit`, and kept rebased onto a moving `main` with `rebase-strategy: auto`; nothing auto-merges, and a maintainer merges each one. GitHub's approval setting covers fork pull requests only, so a Dependabot branch still runs its checks on open (measured on #46); the enforceable parts are the caps, the single merge click, and the refresh workflow, which regenerates the Flatpak sources (`gh workflow run dependabot-refresh.yml -f pr_number=<n>`) before merging. `main-health.yml` sweeps every other workflow every two hours and keeps a single "Failed runs on main" issue that mirrors the current state; the schedule watches the repo instead of reacting to each completion, so one push cannot fan out into dozens of duplicate runs.
 
 ## What never disappears
 

@@ -19,11 +19,11 @@ spec.loader.exec_module(checker)
 
 
 class ReleaseCopyTests(TestCase):
-    def run_main(self, root: Path) -> tuple[int, str]:
+    def run_main(self, root: Path, search: list[Path] | None = None) -> tuple[int, str]:
         err = io.StringIO()
         with (
             mock.patch.object(checker, "ROOT", root),
-            mock.patch.object(checker, "SEARCH", [root / "docs"]),
+            mock.patch.object(checker, "SEARCH", search if search is not None else [root / "docs"]),
             mock.patch.object(checker, "RELEASE_NOTES", root / "RELEASE_NOTES.md"),
             contextlib.redirect_stdout(io.StringIO()),
             contextlib.redirect_stderr(err),
@@ -72,6 +72,49 @@ class ReleaseCopyTests(TestCase):
             code, err = self.run_main(root)
             self.assertEqual(code, 1)
             self.assertEqual(err.count("references its own version 0.7.6"), 2)
+
+    def test_root_security_and_changelog_are_scanned(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs").mkdir()
+            (root / "SECURITY.md").write_text(
+                "Linux Defender is published on the Snap Store.\n", encoding="utf-8"
+            )
+            (root / "CHANGELOG.md").write_text(
+                "Linux Defender is still in development.\n", encoding="utf-8"
+            )
+            (root / "RELEASE_NOTES.md").write_text("# Linux Defender 0.7.6\n", encoding="utf-8")
+            code, err = self.run_main(
+                root,
+                search=[
+                    root / "SECURITY.md",
+                    root / "CHANGELOG.md",
+                    root / "docs",
+                ],
+            )
+            self.assertEqual(code, 1)
+            self.assertIn("SECURITY.md", err)
+            self.assertIn("CHANGELOG.md", err)
+
+    def test_draft_notes_cannot_reference_their_own_version(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs/release").mkdir(parents=True)
+            (root / "docs/release/NOTES-0.8.0.md").write_text(
+                "# Linux Defender 0.8.0 — draft\n\n"
+                "Linux Defender 0.8.0 is built on top of 0.8.0.\n",
+                encoding="utf-8",
+            )
+            (root / "RELEASE_NOTES.md").write_text("# Linux Defender 0.7.6\n", encoding="utf-8")
+            code, err = self.run_main(root, search=[])
+            self.assertEqual(code, 1)
+            self.assertIn("NOTES-0.8.0.md", err)
+            self.assertIn("references its own version 0.8.0", err)
+
+    def test_production_release_copy_includes_all_surfaces(self) -> None:
+        for surface in ("SECURITY.md", "CHANGELOG.md", "RELEASE_NOTES.md", "CONTRIBUTING.md"):
+            self.assertIn(checker.ROOT / surface, checker.SEARCH)
+        self.assertTrue((checker.ROOT / "docs/release/NOTES-0.8.0.md").is_file())
 
 
 class ProductionReleaseCopyTests(TestCase):

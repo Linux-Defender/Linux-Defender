@@ -14,7 +14,7 @@ Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pr
 
 ## Which format?
 
-You do not have to choose from a matrix. All seven formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak and Snap add sandboxing or store updates when available.
+You do not have to choose from a matrix. All seven formats share one version, app id and host-ClamAV boundary; the Fedora/RHEL RPM ships only the matching privileged helper and AUR builds from source. Run `./scripts/recommend-format.sh` from a source checkout for a read-only recommendation for this host: native DEB or AUR where they exist, the helper RPM plus AppImage on Fedora/RHEL, and AppImage as the universal fallback. Flatpak adds sandboxing and can use a Flathub listing once published; Snap uses classic confinement to reach host ClamAV and attaches to releases cut from the current workflow, with no Snap Store listing yet.
 
 ## Host ClamAV
 
@@ -268,15 +268,17 @@ locally with the `.local.yml` recipe in `flathub/`.
 
 ## Snap (classic confinement)
 
-`snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; releases cut
+`snap/snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; releases cut
 from the current workflow attach both snaps, while the published `v0.7.6`
-predates that and no Snap Store publication exists. Build the snap you install
-with `snapcraft pack`. Classic confinement
-is required because the app runs host ClamAV, edits host configuration through
-Polkit, and manages user systemd timers. Either way the install is deliberate:
+predates that and no Snap Store publication exists. Download the matching
+release `.snap` and verify it against `SHA256SUMS`, or build one locally with
+`snapcraft pack`. Classic confinement is required because the app runs host
+ClamAV, edits host configuration through Polkit, and manages user systemd
+timers. Either way the install is deliberate:
 
 ```bash
-snapcraft pack
+# use the verified release asset, or build locally with `snapcraft pack`
+# snapcraft pack
 sudo snap install --dangerous --classic ./linux-defender_*_amd64.snap
 ```
 

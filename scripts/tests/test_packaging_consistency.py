@@ -47,5 +47,35 @@ class AurTagPinTests(TestCase):
         self.assertEqual(failures, [])
 
 
+class AurDraftLocaleTests(TestCase):
+    def test_repository_recipe_excludes_drafts(self) -> None:
+        failures: list[str] = []
+        checker.verify_aur_draft_locale_exclusion(failures)
+        self.assertEqual(failures, [])
+
+    def test_recipe_that_reads_raw_linguas_is_rejected(self) -> None:
+        failures: list[str] = []
+        checker.verify_aur_draft_locale_exclusion(
+            failures,
+            'while IFS= read -r lang; do echo "$lang"; done < po/LINGUAS\n',
+        )
+        self.assertTrue(
+            any("po/DRAFT_LINGUAS" in failure for failure in failures), failures
+        )
+        self.assertTrue(
+            any("does not skip a po/LINGUAS entry" in failure for failure in failures),
+            failures,
+        )
+
+    def test_recipe_that_reads_drafts_without_skipping_is_rejected(self) -> None:
+        failures: list[str] = []
+        checker.verify_aur_draft_locale_exclusion(
+            failures,
+            'while read -r lang; do echo "$lang"; done < po/DRAFT_LINGUAS\n',
+        )
+        self.assertEqual(len(failures), 1)
+        self.assertIn("does not skip a po/LINGUAS entry", failures[0])
+
+
 if __name__ == "__main__":
     main()

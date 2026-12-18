@@ -36,6 +36,25 @@ class LinkTests(TestCase):
         with mock.patch.object(checker, "SOURCES", [path]):
             return checker.links()
 
+    def test_website_mdx_pages_are_scanned(self) -> None:
+        for rel in (
+            "website/src/content/docs/docs/reference/changelog.mdx",
+            "website/src/content/docs/docs/reference/release-notes.mdx",
+        ):
+            self.assertIn(ROOT / rel, checker.SOURCES)
+
+    def test_an_mdx_link_is_extracted(self) -> None:
+        path = self.root / "page.mdx"
+        path.write_text(
+            "[notes](https://linux-defender.github.io/Linux-Defender/release-notes/)\n",
+            encoding="utf-8",
+        )
+        with mock.patch.object(checker, "SOURCES", [path]):
+            self.assertEqual(
+                checker.links(),
+                ["https://linux-defender.github.io/Linux-Defender/release-notes/"],
+            )
+
     def test_only_our_origin_is_collected(self) -> None:
         found = self.extract(
             "[a](https://linux-defender.github.io/Linux-Defender/docs/installation/)\n"

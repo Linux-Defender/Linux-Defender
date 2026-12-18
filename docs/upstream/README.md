@@ -19,7 +19,8 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 
 ## Where our side lives
 
-- The dead line we came from and the release decision: [`../revival/`](../revival/README.md)
+- The dead line we came from: [`../revival/`](../revival/README.md)
+- Release records and readiness: [`../release/`](../release/README.md)
 - Evidence that the work happened, and what is still open: [`../ledger/REQUESTS.md`](../ledger/REQUESTS.md)
 - ClamUI fork relationship, porting status and parity matrix: [`../clamui-fork/`](../clamui-fork/README.md)
 - How to build, test and ship: [`../documentation/`](../documentation/README.md)

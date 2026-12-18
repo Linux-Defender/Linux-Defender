@@ -2,15 +2,15 @@
 
 Index: [release](README.md).
 
-Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-18, for the next model)
 
-### Update 2026-12-15
+### Update 2026-12-18
 
 - **Screenshots:** all 13 were regenerated for the visible accent choice and the
-  AppStream URLs re-pinned at `96a6b3ab` (2026-12-18); the `afefa01f` and
-  `9cb59f60` pins described below are history.
+  AppStream URLs re-pinned at `96a6b3ab` (2026-12-18); earlier pins are
+  history.
   `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
   without a re-verification, and `screenshots/verified.json` records the UI commit
   each capture was checked against - a pixel-identical change still needs the
@@ -33,11 +33,13 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Unreleased section of `CHANGELOG.md`, run `scripts/release-readiness.py` until
   it prints READY, then follow the release skill (tag, sign, draft, verify
   assets, re-pin the AUR). Nothing in this paragraph is done yet.
-- **Verified 2026-12-15:** `CHECK OK`, `DEEP AUDIT OK: 0 failure(s)`, and every
-  workflow on `92587de5` green. v0.7.6 is still the published release; main has
-  moved past it with docs, site, guidance and screenshots only - the shipped
-  binaries and the tag are untouched.
-
+- **Changelog and copy audit:** the Unreleased changelog was merged into one
+  section set without duplicate headings or repeated fixes; release copy for
+  Snap/Nix/RPM, signing, troubleshooting, FAQ, history, integrations, the blog,
+  README and CONTRIBUTING now matches the shipped formats and Dependabot's
+  auto-rebase policy; and new guards block duplicate changelog headings, the
+  stale phrases corrected here, release-copy drift in `SECURITY.md`/`CHANGELOG.md`/
+  the 0.8.0 notes draft, and the seven-app-path overcount in format docs.
 
 ### Update 2026-12-17
 
@@ -80,8 +82,16 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   personal screenshot data is gone) and listed under Keep in
   `docs/ledger/REMOVALS.md`; no cleanup may remove it.
 
-Also a **dated snapshot**. `docs/ledger/REQUESTS.md` is the per-request
-answer sheet with an Open table; run the checks before trusting any number here.
+### Update 2026-12-15
+
+- **Verified 2026-12-15:** `CHECK OK`, `DEEP AUDIT OK: 0 failure(s)`, and every
+  workflow on `92587de5` green. v0.7.6 is still the published release; main has
+  moved past it with docs, site, guidance and screenshots only - the shipped
+  binaries and the tag are untouched.
+
+### Dated snapshot, 2026-12-07 (superseded by the updates above)
+
+This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQUESTS.md` is the per-request answer sheet with an Open table; run the checks before trusting any number here.
 
 - **Release:** **v0.7.6** is published at `ae87804a` (`isDraft=false`,
   `isPrerelease=false`, marked Latest) with the same 15 assets as 0.7.3-0.7.5.
@@ -94,12 +104,6 @@ answer sheet with an Open table; run the checks before trusting any number here.
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
 - **Catalogs:** all eleven shipped catalogs are complete at **1,768** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,313 of 1,768, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
-- **Screenshots:** all 13 shipped images were regenerated on 2026-12-18 from the
-  current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
-  URLs re-pinned to the commit that holds them (`96a6b3ab`). That is a two-commit
-  change by construction: the pin can only name a commit that already contains the
-  bytes it pins, so the image commit is made with `--no-verify` and the pin commit
-  passes the hook. Push both together so CI only ever runs on the green tip.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";
@@ -143,13 +147,14 @@ answer sheet with an Open table; run the checks before trusting any number here.
   CI builds and checksums exist; publishing each is a store submission or an AUR
   push that needs an account only the owner holds. DeepWiki's own summary of this
   repository agrees that none is live.
-- **Next-model checklist:** read this section, then ``ledger/REQUESTS.md``; run
+- **Next-model checklist:** read this section, then ``../ledger/REQUESTS.md``; run
   `bash scripts/check-all.sh` and `bash scripts/deep-audit.sh --no-report`; confirm
   CI on the tip; only then touch a release tag, and only through
   `sign-release-tag.yml` (see `ai/skills/linux-defender-release/SKILL.md`).
+
 ## Handoff state, 2026-12-05 (superseded by the snapshot above)
 
-This section is a **dated snapshot**, not a live status page. When it disagrees with a command below, the command wins. The requirement ledger (``ledger/HISTORY.md``) and the parity matrix (``../clamui-fork/PARITY-MATRIX.md``) are the canonical historical records; re-run the checks before acting on any number here.
+This section is a **dated snapshot**, not a live status page. When it disagrees with a command below, the command wins. The requirement ledger (``../ledger/HISTORY.md``) and the parity matrix (``../clamui-fork/PARITY-MATRIX.md``) are the canonical historical records; re-run the checks before acting on any number here.
 
 - **Tip at the 0.7.3 release:** `a080c225` (`aur: pin 0.7.3 recipes to the final reviewed tree`), the commit `v0.7.3` points at. This report is committed on top, so use `git rev-parse HEAD` for the current tip and `git ls-remote origin refs/heads/main` to confirm the push. Clean tree, only branch `main`.
 - **Recent commits:** `5400f3cb` fixed the file-manager integration manager so every packaged format lists all four managers; `914a64f6` prepared 0.7.3 (versions, notes, AppStream entry, catalogs, audit ledger row); `67df742a` made the asset comparison portable to the older Flatpak SDK compiler; `a080c225` re-pinned both AUR recipes to the final reviewed tree with the real archive checksum. Earlier: `2e30bded`/`0bf4dad0`/`d919c666` prepared and published 0.7.2. Behind them: `691093e0` pinned the `2026-12e` screenshots, `25140553` was the ClamUI v0.6.2 parity review, `e88bbd74` kept MDX non-built.

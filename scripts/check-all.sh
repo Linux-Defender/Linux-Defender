@@ -266,6 +266,7 @@ python3 scripts/tests/test_code_scanning.py >/dev/null || fail "code scanning al
 python3 scripts/tests/test_doc_ownership.py >/dev/null || fail "doc ownership guard tests"
 python3 scripts/generate-doc-map.py --check || fail "documentation map stale (run generate-doc-map.py)"
 python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
+python3 scripts/tests/test_stale_phrases.py >/dev/null || fail "stale phrase guard tests"
 
 step "Source invariants (apply path, retired event, CSP)"
 python3 scripts/check-dependencies-inventory.py --check || fail "dependency inventory"

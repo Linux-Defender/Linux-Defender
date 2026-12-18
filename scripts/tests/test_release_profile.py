@@ -44,6 +44,73 @@ class ReleaseProfileTests(unittest.TestCase):
         self.assertTrue(any("strip=false" in f for f in guard.check(root)))
 
 
+class AppImageRetryTests(unittest.TestCase):
+    """The AppImage bundler retry must return the real failure status."""
+
+    def run_retry(self, mode: str) -> tuple[subprocess.CompletedProcess[str], int]:
+        script = (ROOT / "appimage/build-appimage.sh").read_text(encoding="utf-8")
+        match = __import__("re").search(r"run_tauri_bundle\(\) \{.*?\n\}", script, __import__("re").S)
+        self.assertIsNotNone(match, "run_tauri_bundle function not found")
+        with tempfile.TemporaryDirectory(prefix="ld-appimage-retry-") as tmp:
+            root = Path(tmp)
+            (root / "desktop").mkdir()
+            stub_dir = root / "bin"
+            stub_dir.mkdir()
+            count = root / "count"
+            stub = stub_dir / "bun"
+            stub.write_text(
+                "#!/usr/bin/env bash\n"
+                "echo call >> \"$COUNT_FILE\"\n"
+                "if [ \"$STUB_MODE\" = retry ]; then\n"
+                "  echo 'http status: 503'\n"
+                "  exit 9\n"
+                "fi\n"
+                "echo 'a real compile error'\n"
+                "exit 7\n",
+                encoding="utf-8",
+            )
+            stub.chmod(0o755)
+            harness = root / "harness.sh"
+            harness.write_text(
+                "#!/usr/bin/env bash\n"
+                "set -euo pipefail\n"
+                "PROJECT_ROOT=\"$TEST_ROOT\"\n"
+                "TAURI_CONFIG=\"$TEST_ROOT/desktop/src-tauri/tauri.conf.json\"\n"
+                "log() { :; }\n"
+                "die() { exit 1; }\n"
+                "sleep() { :; }\n"
+                + match.group(0) + "\n"
+                "if run_tauri_bundle; then rc=0; else rc=$?; fi\n"
+                "echo \"RC=$rc\"\n",
+                encoding="utf-8",
+            )
+            env = {
+                **os.environ,
+                "PATH": f"{stub_dir}:{os.environ.get('PATH', '')}",
+                "COUNT_FILE": str(count),
+                "STUB_MODE": mode,
+                "TEST_ROOT": str(root),
+            }
+            result = subprocess.run(
+                ["bash", str(harness)], capture_output=True, text=True, env=env, check=False
+            )
+            attempts = len(count.read_text(encoding="utf-8").splitlines()) if count.exists() else 0
+            return result, attempts
+
+    def test_retryable_failure_returns_the_real_status_after_three_tries(self) -> None:
+        result, attempts = self.run_retry("retry")
+        self.assertEqual(attempts, 3, result.stdout + result.stderr)
+        self.assertIn("RC=9", result.stdout)
+        self.assertNotIn("RC=0", result.stdout)
+        self.assertIn("http status: 503", result.stderr)
+
+    def test_non_retryable_failure_fails_on_the_first_attempt(self) -> None:
+        result, attempts = self.run_retry("fail")
+        self.assertEqual(attempts, 1, result.stdout + result.stderr)
+        self.assertIn("RC=7", result.stdout)
+        self.assertIn("a real compile error", result.stderr)
+
+
 # Git exports GIT_INDEX_FILE (the real index lock) and GIT_DIR to pre-commit
 # hooks. A fixture repository that inherited them would commit into this
 # checkout instead of its own temporary directory, so every git call below

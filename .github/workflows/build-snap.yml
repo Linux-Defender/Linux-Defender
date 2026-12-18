@@ -3,7 +3,8 @@ name: Build Snap
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    # Releases call this workflow from release.yml; a standalone push-tag
+    # trigger would build the same Snap twice.
     paths:
       - "crates/**"
       - "desktop/**"
@@ -15,7 +16,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - ".github/workflows/build-snap.yml"
   pull_request:
     branches: [main]
@@ -30,7 +33,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - ".github/workflows/build-snap.yml"
 
   workflow_dispatch:

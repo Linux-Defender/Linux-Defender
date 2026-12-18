@@ -31,7 +31,7 @@ Yes. 0.7.6 is the latest published release, with signed DEB app/helper, RPM help
 
 ## What distributions are supported?
 
-No distribution has a formal support claim for 0.7.6. The `v0.7.6` release provides x86_64/arm64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles. Snap and AUR remain local source/preview paths. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
+No distribution has a formal support claim for 0.7.6. The `v0.7.6` release provides x86_64/arm64 DEB app/helper, RPM helper, AppImage, and x86_64/aarch64 Flatpak bundles. Snap packages attach to releases cut from the current workflow (the published `v0.7.6` predates them) with no Snap Store publication yet; AUR recipes remain unsubmitted source recipes, and Nix builds from the flake. An initial Sway/CachyOS window and tray pass is recorded, but interactive checks remain open. The app needs GTK 3 and WebKitGTK 4.1. See the [installation guide](/Linux-Defender/docs/installation/) for the per-target status.
 
 ## Does it run on Ubuntu 22.04 or Pop!_OS 22.04?
 

@@ -1,8 +1,88 @@
+## 2026-12-18 workflow path filters and blocking online checks
+
+A workflow audit found gaps that local gates could not see. Package builds
+read `AUTHORS`, `LICENSE` and `signing-key.asc` through the core crate but their
+path filters omitted all three, while listing a `rust-toolchain.toml` that no
+longer exists; Nix also omitted `vendor/**` and `assets/**`, the website omitted
+screenshots/icons/changelog/release notes used by its build, the SBOM omitted
+`Cargo.toml` and `desktop/package.json`, and `zizmor.yml` filtered on a missing
+`.github/zizmor.yml`. The filters now cover those inputs, dead entries are gone,
+and `scripts/check-workflows.py` rejects both a missing path in a filter and a
+required input that dropped out of push or pull-request paths.
+
+Flatpak and Snap were triggered both by `release.yml` (`workflow_call`) and a
+standalone `push.tags: v*`, so every tag built each format twice. The duplicate
+tag triggers are removed, and the workflow guard fails if a workflow called by
+the release is also tag-triggered.
+
+The online action-pin check only ran as an advisory line inside
+`audit-consistency.sh`; it is now a blocking step in the Workflow Audit job, and
+the upstream inventory URL check is blocking in Doc Links. `check-gate-wiring`
+learned that a `|| echo ADVISORY` line or a `--comments-only` invocation is not
+a blocking gate, so it can no longer be satisfied by a check that never fails.
+Its own audit now reports 164 checkers across 42 gates.
+
+The AUR `package()` loop installed every entry of `po/LINGUAS`, including the
+Japanese draft in `po/DRAFT_LINGUAS` that `build.rs` and the Debian build omit.
+It now subtracts the draft list; `check-packaging-consistency.py` requires that
+exclusion and rejects a recipe restored to raw `po/LINGUAS`. `check-site-links`
+now also probes absolute self-links in website `.mdx` pages, which were outside
+the scan. All new rules have negative tests; the release notes also correct the
+Dependabot cooldown wording from 7 to 14 days.
+
 # Revival history
 
 This is the dated log of the revival passes. The per-request answer sheet is [REQUESTS.md](REQUESTS.md); the Open table there is authoritative for what is unfinished. Index: [ledger](README.md).
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
+
+## 2026-12-18 changelog and release-copy audit
+
+The last audit before the next release cut the Unreleased `CHANGELOG.md` from
+five `### Added`, three `### Changed` and four `### Fixed` headings into one
+section set per kind, removing a duplicated late-cancel and error-prefix fix.
+Current-state claims that had drifted inside Unreleased were corrected as well:
+the documentation mesh is eight folders and 56 routes, `docs/revival/` holds
+only the dead ClamTk line (release records are in `docs/release/`, proof in
+`docs/ledger/`), six app packages ship plus the helper-only RPM, and Dependabot
+keeps branches rebased with `rebase-strategy: auto`.
+
+The same pass reconciled live copy across the README, site, blog, signing,
+troubleshooting, FAQ, history, desktop-integration, contributing and release
+documents: FAQ and installation copy stop calling Snap a local preview or
+promising Flatpak/Snap store updates; signing names the reviewed ClamUI pin
+`4be06d1c`/`v0.6.2` and the unsigned classic Snap assets; troubleshooting and
+desktop-integration docs say the Configure Integration manager exists in every
+packaged build (including Flatpak and Nix); history and README name Nix and the
+helper-only RPM in the shared-store description; the README matches Dependabot's
+auto-rebase policy; `docs/release/READINESS.md` is newest-first with one
+screenshot entry and corrected relative ledger paths; and
+`docs/release/NOTES-0.8.0.md` covers the appearance labels, second dependency
+refresh, scan layout, screenshot output-directory fix, and release/packaging
+audit. `docs/upstream/README.md` and the parity matrix still had stale revival
+ownership and hard-coded 54-page-run claims, both corrected.
+
+Each stale claim is now denied by `scripts/check-stale-phrases.py`, with its
+old denylist reasons corrected (eleven shipped catalogs, six app formats plus
+the helper). `scripts/check-changelog-coverage.py` rejects duplicate Unreleased
+headings, repeated bullets and repeated opening sentences;
+`scripts/check-release-copy.py` scans `SECURITY.md`, `CHANGELOG.md`,
+`RELEASE_NOTES.md`, `CONTRIBUTING.md` and the 0.8.0 notes draft for self
+references; `scripts/check-format-coverage.py` requires the FAQ, signing,
+history, integrations and troubleshooting guides and rejects the seven-app-path
+overcount; and `scripts/tests/test_stale_phrases.py` proves the denylist and
+record exemptions. All are wired into `scripts/check-all.sh`, indexed in
+`docs/documentation/SCRIPTS.md`, and recorded here.
+
+## 2026-12-18 screenshot captures honor the requested output directory
+
+`10837bf7` fixed `scripts/check-screenshot-freshness.py --fresh <dir>`: it
+passed a comparison directory to `scripts/capture-screenshots.mjs`, but the
+harness always wrote `/tmp/screenshot-check`, so any other directory reported
+every image missing. The checker now creates the output directory and passes
+`SCREENSHOT_OUT` in the capture environment, the harness prefers it over the
+default, and `scripts/tests/test_screenshot_freshness.py` pins the handoff;
+`screenshots/verified.json` was refreshed for the reviewed UI commit.
 
 ## 2026-12-18 full deep audit and release-status reconciliation
 

@@ -25,4 +25,4 @@ Install the repository hooks before contributing so formatting and frontend type
 
 Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-The [issue and PR ledgers](docs/revival/) describe ongoing upstream parity work; review does not mean every report is implemented. Please keep those records current when porting behavior from ClamTk or another related scanner.
+The [request ledger](docs/ledger/REQUESTS.md) and [dated history](docs/ledger/HISTORY.md) describe ongoing work and its proof; the [parity matrix](docs/clamui-fork/PARITY-MATRIX.md) records the upstream ClamUI, ClamTk and Lenspect relationship. Review does not mean every report is implemented. Please keep those records current when porting behavior from ClamTk or another related scanner.

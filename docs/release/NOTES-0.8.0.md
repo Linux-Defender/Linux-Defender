@@ -27,13 +27,27 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   settings-file-only key. It is off by default, so the app and site share the
   Guardian green; checking it follows the desktop accent immediately and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own and
-  disable the checkbox, so it never promises a change the theme ignores.
+  disable the checkbox, so it never promises a change the theme ignores. The
+  theme picker now says **Automatic (system theme)** and the language picker
+  says **Automatic (system language)**.
 - Audit runs on open and keeps its per-check commands and Learn more links; the
   Components tab gained guides for NixOS, Snap, Alpine, Gentoo and Void.
-- Scan actions lay out in four columns on wide windows, so labels no longer clip
-  between 900 and 1280 pixels.
+- Scan actions stay in two columns until four genuinely fit at a 1280px content
+  window, so labels no longer clip between 900 and 1280 pixels. The Scan tab also
+  orders the actions that start a scan before the result they produce, and the
+  Preferences category strip, quarantine header and action grid fit narrow
+  windows.
 - Cancelling an update kills the whole process group without needing `procps`,
   and clamd/freshclam detection reads `/proc` for the same reason.
+- The Quit confirmation matches its documentation, quitting from the tray during
+  a scan asks first, and the shut-down-when-done preference is reachable from the
+  Scan screen. On/off preferences use the same switch style, failed requests show
+  the core's own message without an added `Error:` prefix, and a late cancel
+  reply cannot overwrite a finished scan's outcome.
+- Quarantine records survive an unmounted volume, deleting a missing entry fails
+  instead of reporting success, an infected target that also carries an error
+  keeps its error output, and scan/quarantine fixes from upstream cover folder
+  exclusions, shared history counts and local-time aging.
 
 ## Release engineering and CI
 
@@ -43,12 +57,30 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   cancellation and daemon detection depending on `procps`, and the tests sending
   SIGINT through `/bin/kill`.
 - Every container image and the pinned Rust toolchain are named by sha256;
-  CodeQL's Pinned-Dependencies alert on the new job is fixed and no code-scanning
+  CodeQL's Pinned-Dependencies alert on the new job is fixed, CodeQL note #102 in
+  the screenshot-freshness test is closed with one import, and no code-scanning
   alert is open.
 - Screenshots are decided by ancestry **and** timestamp against
   `screenshots/verified.json`, and `check-capture-coverage.py` fails when a page
   has no capture in either browser path or the review harness loses a field the
-  page validates.
+  page validates. `check-screenshot-freshness.py --fresh` passes its output
+  directory to the capture script through `SCREENSHOT_OUT`; previously the
+  harness always wrote `/tmp/screenshot-check`, so any other comparison
+  directory reported every image missing.
+- Workflow path filters and the offline workflow guard are hardened: every
+  package build triggers on the embedded `AUTHORS`, `LICENSE` and
+  `signing-key.asc`, Nix also on `vendor/**` and `assets/**`, the website on
+  screenshots/icons/changelog/release notes, and the SBOM on `Cargo.toml` and
+  `desktop/package.json`; dead path entries are rejected. Flatpak and Snap no
+  longer build twice on a release tag, the AUR recipe skips the Japanese draft
+  catalog in `po/DRAFT_LINGUAS`, and the online action-pin and upstream-URL
+  checks block their CI jobs rather than only advising.
+- The release copy and packaging audit is enforced: `check-release-copy.py`
+  scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
+  this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
+  filters, dependency inventory, all 35 workflow references and the 17-asset
+  release set (4 DEB, 4 RPM including the detached signature, 3 AppImage, 2
+  Flatpak, 2 classic Snap, SBOM and `SHA256SUMS`).
 
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
@@ -57,7 +89,11 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
   Starlight 0.43.3, markdown-satteri 0.5 and LHCI 0.17, with the Flatpak
-  sources and dependency inventory regenerated.
+  sources and dependency inventory regenerated. A second compatible refresh
+  landed 18 Cargo crates, `@astrojs/sitemap` 3.7.8,
+  `@modelcontextprotocol/server` 2.6.0 and TypeScript 7.1.2; Tauri API 2.13 and
+  site TypeScript 7 stay held. Dependabot checks are staggered across the week,
+  use a 14-day cooldown, auto-rebase open PRs and delete merged branches.
 
 ## Documentation
 
@@ -68,6 +104,11 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   routes), so a reader can reach the decision, the proof, the fork, the build
   guide, the release record and the tooling from anywhere; the ledger is its own
   folder and release records are no longer filed with the dead line.
+- Release copy, FAQ, installation, signing, troubleshooting, desktop-integration,
+  history, the blog, README and CONTRIBUTING agree on Snap as a release asset
+  from the current workflow onward (no store listing), Nix and the helper-only
+  RPM, and the reviewed ClamUI pin. The Unreleased changelog has one section set
+  and no duplicate fixes, and guards block the old claims and structures.
 
 ## Release status at draft time
 

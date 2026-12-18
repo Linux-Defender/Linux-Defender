@@ -88,6 +88,41 @@ class ChangelogCoverage(unittest.TestCase):
         result = self.run_gate(self.history, "")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
+    def test_duplicate_unreleased_headings_fail(self) -> None:
+        broken = self.changelog.replace("### Changed", "### Added", 1)
+        result = self.run_gate(self.history, broken)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("repeats the ### Added heading", result.stderr)
+
+    def test_duplicate_bullets_in_unreleased_fail(self) -> None:
+        broken = self.changelog.replace(
+            "### Changed\n\n",
+            "### Changed\n\n- A repeated test bullet for the shape guard.\n"
+            "- A repeated test bullet for the shape guard.\n",
+            1,
+        )
+        result = self.run_gate(self.history, broken)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("repeats a bullet", result.stderr)
+
+    def test_duplicate_opening_sentences_fail(self) -> None:
+        broken = self.changelog.replace(
+            "### Changed\n\n",
+            "### Changed\n\n"
+            "- A repeated test opening sentence for the shape guard. First detail.\n"
+            "- A repeated test opening sentence for the shape guard. Second detail.\n",
+            1,
+        )
+        result = self.run_gate(self.history, broken)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("repeats an opening sentence", result.stderr)
+
+    def test_missing_unreleased_section_fails(self) -> None:
+        broken = self.changelog.replace("## [Unreleased]", "## [0.8.0]", 1)
+        result = self.run_gate(self.history, broken)
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("no [Unreleased] section", result.stderr)
+
     def test_the_real_tree_passes(self) -> None:
         result = self.run_gate(self.history, self.changelog)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

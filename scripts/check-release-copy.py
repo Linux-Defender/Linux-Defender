@@ -19,7 +19,15 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Shipped, human-facing copy only. Upstream skill references and vendored
 # tool output are not our claims about this product.
-SEARCH = [ROOT / "website/src", ROOT / "docs", ROOT / "README.md"]
+SEARCH = [
+    ROOT / "website/src",
+    ROOT / "docs",
+    ROOT / "README.md",
+    ROOT / "SECURITY.md",
+    ROOT / "CHANGELOG.md",
+    ROOT / "RELEASE_NOTES.md",
+    ROOT / "CONTRIBUTING.md",
+]
 SKIP_PARTS = (
     "node_modules",
     "/dist/",
@@ -53,6 +61,7 @@ STORE_CLAIMS = [
 ]
 
 RELEASE_NOTES = ROOT / "RELEASE_NOTES.md"
+NOTES_DRAFT = Path("docs/release/NOTES-0.8.0.md")
 SELF_REFERENCES = [
     r"latest published release,\s*following\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
     r"on top of (?:the )?signed\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
@@ -66,21 +75,29 @@ def negated(text: str, start: int) -> bool:
 
 
 def release_notes_problems() -> list[str]:
-    if not RELEASE_NOTES.is_file():
-        return []
-    text = RELEASE_NOTES.read_text(encoding="utf-8", errors="ignore")
-    headline = re.search(r"^#?\s*Linux Defender ([0-9]+\.[0-9]+\.[0-9]+)", text, re.M)
-    if not headline:
-        return ["RELEASE_NOTES.md has no Linux Defender version headline"]
-    version = headline.group(1)
     problems: list[str] = []
-    for pattern in SELF_REFERENCES:
-        for match in re.finditer(pattern, text, re.I):
-            if match.group(1) == version:
-                line = text[: match.start()].count("\n") + 1
-                problems.append(
-                    f"RELEASE_NOTES.md:{line}: \"{match.group(0)}\" references its own version {version}"
-                )
+    notes_files = [RELEASE_NOTES, ROOT / NOTES_DRAFT]
+    for path in notes_files:
+        if not path.is_file():
+            continue
+        try:
+            label = str(path.relative_to(ROOT))
+        except ValueError:
+            label = path.name
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        headline = re.search(r"^#?\s*Linux Defender ([0-9]+\.[0-9]+\.[0-9]+)", text, re.M)
+        if not headline:
+            if path == RELEASE_NOTES:
+                problems.append(f"{label} has no Linux Defender version headline")
+            continue
+        version = headline.group(1)
+        for pattern in SELF_REFERENCES:
+            for match in re.finditer(pattern, text, re.I):
+                if match.group(1) == version:
+                    line = text[: match.start()].count("\n") + 1
+                    problems.append(
+                        f"{label}:{line}: \"{match.group(0)}\" references its own version {version}"
+                    )
     return problems
 
 

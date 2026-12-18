@@ -60,6 +60,7 @@ class RepoFreshness(unittest.TestCase):
                 # not silently turn into "commit in flight" and pass.
                 "GITHUB_ACTIONS": "",
                 "GITHUB_EVENT_NAME": "",
+                "GITHUB_REF": "",
                 **(env or {}),
             },
         )
@@ -100,6 +101,41 @@ class RepoFreshness(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("OK", result.stdout)
+
+    def test_a_dependabot_refresh_dispatch_is_in_flight(self) -> None:
+        # dependabot-refresh.yml dispatches consistency.yml on the bot branch.
+        (self.repo / "b.txt").write_text("two\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "two")
+        for ref in (
+            "refs/heads/dependabot/cargo/serde-1.0",
+            "refs/heads/dependabot/bun/vite-8.4.4",
+            "refs/heads/dependabot/npm_and_yarn/playwright-1.66",
+        ):
+            result = self.run_gate(
+                "--allow-dev-server",
+                env={
+                    "GITHUB_ACTIONS": "true",
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "GITHUB_REF": ref,
+                },
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_workflow_dispatch_outside_dependabot_is_not_in_flight(self) -> None:
+        (self.repo / "b.txt").write_text("two\n", encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-qm", "two")
+        for ref in ("refs/heads/main", "refs/heads/feature", "refs/heads/dependabot/other/x"):
+            result = self.run_gate(
+                "--allow-dev-server",
+                env={
+                    "GITHUB_ACTIONS": "true",
+                    "GITHUB_EVENT_NAME": "workflow_dispatch",
+                    "GITHUB_REF": ref,
+                },
+            )
+            self.assertEqual(result.returncode, 1, ref + "\n" + result.stdout + result.stderr)
 
     def test_being_behind_fails_even_with_a_commit_in_flight(self) -> None:
         (self.repo / "c.txt").write_text("three\n", encoding="utf-8")

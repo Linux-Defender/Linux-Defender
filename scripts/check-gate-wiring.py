@@ -27,6 +27,7 @@ GATES = (
     ROOT / "scripts/update-all.sh",
     ROOT / "scripts/hooks/pre-commit",
     ROOT / "scripts/hooks/pre-push",
+    ROOT / "scripts/deep-audit.sh",
 )
 CHECKER = re.compile(r"^scripts/(?:check-[A-Za-z0-9_.-]+|tests/test_[A-Za-z0-9_.-]+)\.(?:py|sh|ts)$")
 # These checkers are deliberately informational: their workflows open a review
@@ -55,9 +56,18 @@ BLOCKING_GATES = {
     "scripts/audit-consistency.sh",
     "scripts/check-translations.sh",
     "scripts/update-all.sh",
+    "scripts/deep-audit.sh",
     "scripts/hooks/pre-commit",
     "scripts/hooks/pre-push",
+    # Workflows whose network check is deliberately blocking on schedule/PR:
+    # retagged actions and dead upstream inventory URLs must fail here.
+    ".github/workflows/zizmor.yml",
+    ".github/workflows/doc-links.yml",
 }
+# A reference that swallows failure (`|| echo ADVISORY...`, `|| true`) is not
+# a blocking gate, and `--comments-only` only checks offline comments, not the
+# online tag resolution.
+ADVISORY = re.compile(r"\|\|\s*(?:echo\s+[\"']?ADVISORY|true\b)", re.IGNORECASE)
 INVOCATION = re.compile(
     r"(?:python3?|bun|node|sh|bash)?\s*(?:\.?/scripts/|scripts/|\$SCRIPT_DIR/)"
     r"([A-Za-z0-9_.\-/]+\.(?:py|sh|ts))"
@@ -83,7 +93,9 @@ def main() -> int:
         return 1
 
     referenced: dict[str, set[str]] = {}
+    all_referenced: dict[str, set[str]] = {}
     for gate in gate_paths:
+        source = str(gate.relative_to(ROOT))
         for line in gate.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
             if not stripped or stripped.startswith(("#", '"', "- \"")):
@@ -93,23 +105,28 @@ def main() -> int:
             command = re.sub(
                 r"^(?:if\s+[^;]+;\s+then\s+|then\s+|else\s+|fi\s*;?\s*)", "", command
             )
+            advisory = bool(ADVISORY.search(command))
             for match in INVOCATION.finditer(command):
                 name = match.group(1)
-                referenced.setdefault(f"scripts/{name}", set()).add(
-                    str(gate.relative_to(ROOT))
-                )
+                checker_name = f"scripts/{name}"
+                all_referenced.setdefault(checker_name, set()).add(source)
+                if advisory:
+                    continue
+                if checker_name == "scripts/check-action-pins.py" and "--comments-only" in command:
+                    continue
+                referenced.setdefault(checker_name, set()).add(source)
 
     failures: list[str] = []
     for gate in missing_gates:
         failures.append(f"declared gate {gate.relative_to(ROOT)} is missing")
-    for missing in sorted(set(referenced) - tracked):
+    for missing in sorted(set(all_referenced) - tracked):
         failures.append(
-            f"{', '.join(sorted(referenced[missing]))} invokes {missing}, which is not tracked"
+            f"{', '.join(sorted(all_referenced[missing]))} invokes {missing}, which is not tracked"
         )
     for checker in checkers:
         if checker in INFORMATIONAL:
             expected = INFORMATIONAL[checker]
-            if expected and expected not in referenced.get(checker, set()):
+            if expected and expected not in all_referenced.get(checker, set()):
                 failures.append(f"{checker} is no longer invoked by {expected}")
             continue
         blocking_sources = {

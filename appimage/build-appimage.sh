@@ -135,8 +135,12 @@ run_tauri_bundle() {
             bun run tauri build --verbose --features host-power-off --config "$TAURI_CONFIG" --bundles appimage) >"$output" 2>&1; then
             rm -f "$output"
             return 0
+        else
+            # Capture the failed command's status inside the else branch. An
+            # `if` with no taken branch exits 0, so `status=$?` after `fi`
+            # reported success and hid a failed build behind stale artifacts.
+            status=$?
         fi
-        status=$?
         cat "$output" >&2
         if [ "$attempt" -ge 3 ] || ! grep -Eqi 'http status: 5[0-9][0-9]|timed out|connection reset|temporary failure|Could not resolve|network is unreachable' "$output"; then
             rm -f "$output"

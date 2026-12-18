@@ -14,7 +14,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - ".github/workflows/install-ubuntu-build-deps.sh"
       - ".github/workflows/build-deb.yml"
   pull_request:
@@ -30,7 +32,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - ".github/workflows/install-ubuntu-build-deps.sh"
       - ".github/workflows/build-deb.yml"
   workflow_dispatch:

@@ -46,9 +46,11 @@ bash scripts/check-all.sh || fail "static consistency checks"
 step "External documentation links (all Markdown/MDX, advisory)"
 python3 scripts/check-external-links.py || echo "ADVISORY: external link check reported failures; see the doc-links workflow" >&2
 
-step "Upstream URLs (advisory)"
+step "Action pins (advisory locally; blocking in Workflow Audit)"
 python3 scripts/check-action-pins.py || echo "ADVISORY: action pin check reported a moved tag; see the Workflow Audit job" >&2
-python3 scripts/check-upstream-urls.py || echo "ADVISORY: upstream URL check reported failures; see the upstream watcher" >&2
+
+step "Upstream URLs (advisory locally; blocking in Doc Links)"
+python3 scripts/check-upstream-urls.py || echo "ADVISORY: upstream URL check reported failures; see the Doc Links workflow" >&2
 
 step "Git sync"
 LOCAL=$(git rev-parse HEAD)

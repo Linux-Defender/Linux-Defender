@@ -45,7 +45,7 @@ ClamWin is often mentioned too, but it runs on Windows only.
 | ArsenTech ClamAV GUI | Active | Rust, Tauri, React | GPL-3.0 | AppImage, `.deb`, `.rpm` |
 | KlamAV-Py | Active, very new | Python, PySide6 | GPL-3.0 | AppImage, `.deb`, AUR |
 
-Linux Defender's release assets are built and verified by CI, but it is not published on Flathub, the Snap Store, or the AUR yet; those are recipes you build or submit yourself. Its Flatpak bundles are checksummed, not GPG-signed.
+Linux Defender's release assets are built and verified by CI. It is not published on Flathub, the Snap Store, or the AUR yet; Flatpak bundles and classic Snap packages ship as GitHub release assets (releases cut from the current workflow attach the Snap packages; `v0.7.6` predates them), while the store and AUR recipes remain separate. Its Flatpak bundles and Snap packages are checksummed, not GPG-signed.
 
 ## Features
 

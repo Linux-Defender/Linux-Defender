@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "website/**"
+      - "screenshots/**"
+      - "icons/**"
+      - "CHANGELOG.md"
+      - "RELEASE_NOTES.md"
       - ".github/workflows/website.yml"
       - "scripts/check-built-links.py"
   workflow_dispatch:

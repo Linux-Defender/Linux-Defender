@@ -82,10 +82,24 @@ package() {
   cp -a assets/integrations-native/. "$pkgdir/usr/share/linux-defender/integrations/"
   find "$pkgdir/usr/share/linux-defender/integrations" -type f -name '*.sh' -exec chmod 0755 '{}' +
 
+  # po/LINGUAS includes tracked drafts (currently ja); po/DRAFT_LINGUAS keeps
+  # them out of the language picker and packages until complete, exactly as
+  # build.rs and the Debian build do.
+  draft_langs=""
+  if [ -f po/DRAFT_LINGUAS ]; then
+    while IFS= read -r draft || [ -n "$draft" ]; do
+      draft="${draft%%#*}"
+      draft="$(printf '%s' "$draft" | tr -d '[:space:]')"
+      [ -n "$draft" ] && draft_langs="$draft_langs $draft"
+    done < po/DRAFT_LINGUAS
+  fi
   while IFS= read -r lang || [ -n "$lang" ]; do
     lang="${lang%%#*}"
     lang="$(printf '%s' "$lang" | tr -d '[:space:]')"
     [ -z "$lang" ] && continue
+    case " $draft_langs " in
+      *" $lang "*) continue ;;
+    esac
     [ -f "po/$lang.po" ] || continue
     install -d "$pkgdir/usr/share/locale/$lang/LC_MESSAGES"
     msgfmt -o "$pkgdir/usr/share/locale/$lang/LC_MESSAGES/linux-defender.mo" "po/$lang.po"

@@ -3,10 +3,10 @@ name: Build Flatpak
 on:
   push:
     branches: [main]
-    tags: ['v*']
     # Flatpak was the only package format without a path filter, so a
     # documentation-only push rebuilt the whole bundle on both architectures.
-    # Releases (tags) and manual/reusable runs stay unfiltered.
+    # Releases call this workflow from release.yml; standalone push-tag
+    # triggers would build the same bundle twice.
     paths:
       - "crates/**"
       - "desktop/**"
@@ -18,7 +18,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - "scripts/flatpak-release-source.awk"
       - "scripts/generate-flatpak-sources.sh"
       - "scripts/fix-yarn-lock-specs.py"
@@ -36,7 +38,9 @@ on:
       - "vendor/**"
       - "Cargo.toml"
       - "Cargo.lock"
-      - "rust-toolchain.toml"
+      - "AUTHORS"
+      - "LICENSE"
+      - "signing-key.asc"
       - "scripts/flatpak-release-source.awk"
       - "scripts/generate-flatpak-sources.sh"
       - "scripts/fix-yarn-lock-specs.py"

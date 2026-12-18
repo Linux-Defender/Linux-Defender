@@ -92,8 +92,8 @@ step "Parity and maintenance guards"
 for checker in check-format-coverage check-screenshot-branding check-boot-diagnostics \
                check-website-a11y check-release-profile check-ipc-operations \
                check-support-parity check-upstream-freshness check-signatures \
-               check-signature-feeds check-external-links check-gate-wiring \
-               check-scripts-index check-file-modes; do
+               check-signature-feeds check-external-links check-upstream-urls \
+               check-gate-wiring check-scripts-index check-file-modes; do
     run "$checker" python3 "scripts/$checker.py"
 done
 

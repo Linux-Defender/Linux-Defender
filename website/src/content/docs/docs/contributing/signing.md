@@ -39,9 +39,10 @@ python3 scripts/release-readiness.py --create-tag X.Y.Z
 
 It never pushes. Pushing that tag is the moment you decide to start
 `Release`; review the notes and the resulting draft release first. Upstream
-release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, with `main` pinned at `e912fb49`); the
-weekly `Upstream Freshness` workflow watches pinned heads and skills, and never
-auto-merges upstream content.
+release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, with `main` pinned at `4be06d1c` as recorded in `parity-lock.json`); the
+weekly `Upstream Freshness` workflow watches pinned repository heads, release
+tags plus notes and asset digests, the ClamUI/ClamAV sites and docs, and
+imported skills, and never auto-merges upstream content.
 
 ### Signing a tag without a local passphrase
 
@@ -66,7 +67,7 @@ signatures and checksums.
 
 ## When the release workflow runs
 
-The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, and x86_64/aarch64 Flatpak bundles. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
+The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and unsigned classic Snap packages for amd64 and arm64. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each AppImage architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles and Snap packages are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
 
 Starting a release remains a human decision. The `v0.7.6` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
@@ -89,8 +90,9 @@ Before installing, fetch `SHA256SUMS` and the checked-in public key, confirm the
 - **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
 - **AppImage**: verify the detached `.sig` with `gpgv --keyring <release-keyring.gpg> <AppImage>.sig <AppImage>` and confirm the asset name in `SHA256SUMS`; use the image for your architecture and do not run an unverified AppImage.
 - **Flatpak**: verify the commit/bundle signature with `flatpak install --from`; no host engine is bundled.
-- **Snap**: check the assertion and publisher before `snap install --dangerous --classic`.
+- **Snap**: a release `.snap` is a local bundle with no store assertion; verify its SHA-256 in `SHA256SUMS`, then install with `snap install --dangerous --classic`.
 - **AUR**: source recipes only; verify the pinned commit and SHA-256 in `PKGBUILD`/`.SRCINFO`.
+- **Nix**: builds from the flake (`nix build .#linux-defender` or the NixOS/Home Manager module); the trust boundary is the source tree, not a signed release asset.
 
 Never bypass a failed check with `--nogpgcheck` or an equivalent flag.
 

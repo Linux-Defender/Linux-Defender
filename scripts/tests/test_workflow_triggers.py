@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 CHECKER = ROOT / "scripts/check-workflows.py"
 WORKFLOWS = ROOT / ".github/workflows"
@@ -34,6 +36,29 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         shutil.copytree(WORKFLOWS, root / ".github/workflows")
+        # The guard also verifies that path filters name existing root paths,
+        # so the throwaway tree needs every simple path the real filters list.
+        for path in (root / ".github/workflows").glob("*.yml"):
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+            triggers = data.get(True, data.get("on")) if isinstance(data, dict) else {}
+            if not isinstance(triggers, dict):
+                continue
+            for event in ("push", "pull_request"):
+                conf = triggers.get(event)
+                paths = conf.get("paths") if isinstance(conf, dict) else None
+                if not isinstance(paths, list):
+                    continue
+                for entry in paths:
+                    if not isinstance(entry, str):
+                        continue
+                    clean = entry.lstrip("!")
+                    if any(ch in clean for ch in "*?[]"):
+                        continue
+                    target = root / clean
+                    if target.exists():
+                        continue
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_text("fixture\n", encoding="utf-8")
         return root
 
     def test_real_repository_passes(self) -> None:
@@ -162,6 +187,65 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("shell syntax error", result.stderr)
         self.assertIn("upstream-freshness.yml", result.stderr)
 
+
+    def test_dead_path_filter_is_rejected(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace('      - "Cargo.toml"\n', '      - "Cargo.toml"\n      - "rust-toolchain.toml"\n', 1)
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("names a missing path: rust-toolchain.toml", result.stderr)
+
+    def test_missing_required_path_input_is_rejected(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn('      - "signing-key.asc"\n', text)
+        path.write_text(text.replace('      - "signing-key.asc"\n', ""), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("push path filter omits required input signing-key.asc", result.stderr)
+        self.assertIn("pull_request path filter omits required input signing-key.asc", result.stderr)
+
+    def test_release_called_workflow_cannot_also_push_on_tags(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-snap.yml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace(
+            "  push:\n    branches: [main]\n",
+            "  push:\n    branches: [main]\n    tags: [\"v*\"]\n",
+            1,
+        )
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("the release would build it twice", result.stderr)
+
+    def test_blocking_online_action_pin_step_is_required(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/zizmor.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("run: python3 scripts/check-action-pins.py", text)
+        path.write_text(
+            text.replace("run: python3 scripts/check-action-pins.py", "run: echo skipped", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("online action-pin check is not a blocking step", result.stderr)
+
+    def test_website_path_filter_includes_site_inputs(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/website.yml"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(
+            text.replace('      - "screenshots/**"\n', "", 1), encoding="utf-8"
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("website.yml: pull_request path filter omits required input screenshots/**", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

@@ -148,6 +148,26 @@ def verify_flatpak_fontconfig(failures: list[str]) -> None:
             failures.append(f"{rel} does not install the WOFF fontconfig workaround")
 
 
+def verify_aur_draft_locale_exclusion(failures: list[str], pkgbuild: str | None = None) -> None:
+    """AUR must install only release locales, never po/DRAFT_LINGUAS entries.
+
+    build.rs and the Debian build skip drafts; the AUR PKGBUILD iterated raw
+    po/LINGUAS and installed ja.po (a tracked draft) despite the language
+    picker hiding it.
+    """
+    text = read(APP_PKG) if pkgbuild is None else pkgbuild
+    if "< po/DRAFT_LINGUAS" not in text:
+        failures.append("AUR PKGBUILD does not read po/DRAFT_LINGUAS to exclude draft locales")
+    if not re.search(
+        r'case\s+"\s*\$draft_langs\s*"\s+in.*?\$lang.*?continue',
+        text,
+        re.S,
+    ):
+        failures.append(
+            "AUR PKGBUILD does not skip a po/LINGUAS entry present in po/DRAFT_LINGUAS"
+        )
+
+
 def verify_flatpak_sources(failures: list[str]) -> None:
     """Offline Flatpak sources must match the locked Cargo and Bun inputs."""
     import base64
@@ -385,6 +405,7 @@ def main() -> int:
             if version_match:
                 verify_aur_tag(pin, version_match.group(1), failures)
 
+    verify_aur_draft_locale_exclusion(failures)
     verify_flatpak_sources(failures)
     verify_flatpak_fontconfig(failures)
     verify_aur_tarball_hash(failures)

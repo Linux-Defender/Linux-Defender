@@ -68,6 +68,12 @@ class SurfaceFormatParityTest(unittest.TestCase):
         self.assertIn("nixos)", self.recommend)
         self.assertIn("All seven formats", self.recommend)
 
+    def test_recommender_does_not_promise_unpublished_stores(self) -> None:
+        self.assertNotIn("sandboxing or store updates", self.recommend)
+        self.assertNotIn("via Flathub once published", self.recommend)
+        self.assertIn("Flathub listing not published yet", self.recommend)
+        self.assertIn("no Snap Store listing yet", self.recommend)
+
     def test_guard_fails_when_a_hero_chip_is_deleted(self) -> None:
         """Prove the rule by removing Nix from a copy of the real hero."""
         with tempfile.TemporaryDirectory(prefix="ld-surface-") as tmp:

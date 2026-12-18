@@ -9,14 +9,12 @@ on:
       - '.github/workflows/**'
       - '.github/actions/**'
       - '.github/dependabot.yml'
-      - '.github/zizmor.yml'
   pull_request:
     branches: [main]
     paths:
       - '.github/workflows/**'
       - '.github/actions/**'
       - '.github/dependabot.yml'
-      - '.github/zizmor.yml'
   # Weekly run picks up new audits and online findings (for example newly
   # known-vulnerable actions) without a workflow change.
   schedule:
@@ -41,6 +39,13 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      # Online tag resolution blocks this job: a retagged action must fail the
+      # Workflow Audit, not stay advisory in a local audit or weekly note.
+      - name: Verify action pins against upstream tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/check-action-pins.py
 
       # Findings are printed and annotated in the job; no SARIF upload, so the
       # job needs no security-events permission. Exceptions live inline in the

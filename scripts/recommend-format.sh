@@ -46,11 +46,11 @@ alt=""
 if [ -x /nix/var/nix/profiles/default/bin/nix ] || command -v nix >/dev/null 2>&1; then
     alt="Nix flake (\`nix run github:Linux-Defender/Linux-Defender\`) — best when you manage the host declaratively"
 elif command -v flatpak >/dev/null 2>&1; then
-    alt="Flatpak (sandboxed, via Flathub once published) — best when you prefer isolation and store updates"
+    alt="Flatpak (sandboxed; release bundle, Flathub listing not published yet) — best when you prefer isolation"
 elif command -v snap >/dev/null 2>&1; then
-    alt="Snap (classic confinement) — best when snapd is your package layer"
+    alt="Snap (classic confinement; attached to current releases, no Snap Store listing yet) — best when snapd is your package layer"
 else
-    alt="Flatpak or Snap can be added later for sandboxing or store updates"
+    alt="Flatpak or Snap can be added later; Flatpak adds sandboxing, Snap uses classic confinement and ships as a release asset"
 fi
 
 printf 'Recommended for this host (%s): %s\n' "${ID:-unknown}" "$recommend"

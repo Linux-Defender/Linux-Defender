@@ -25,6 +25,7 @@ ORIGIN = "https://linux-defender.github.io/Linux-Defender"
 SOURCES = [ROOT / "README.md"]
 SOURCES += sorted((ROOT / "docs").rglob("*.md"))
 SOURCES += sorted((ROOT / "website" / "src" / "content" / "docs").rglob("*.md"))
+SOURCES += sorted((ROOT / "website" / "src" / "content" / "docs").rglob("*.mdx"))
 LINK_RE = re.compile(r"https://linux-defender\.github\.io/Linux-Defender[^\s)\]\"'<>`]*")
 PLACEHOLDER = set("{}<>")
 DEAD = {404, 410}

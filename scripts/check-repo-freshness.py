@@ -122,7 +122,19 @@ def main(argv: list[str]) -> int:
         and os.environ.get("GITHUB_EVENT_NAME", "").strip()
         in ("pull_request", "pull_request_target")
     )
-    commit_in_flight = commit_in_flight or ci_pull_request
+    # dependabot-refresh.yml dispatches consistency.yml on the update branch;
+    # that is an explicit verification of an in-flight bot PR, mirroring the
+    # branch exemption in check-repo-state.py, not an accidental unpushed commit.
+    dependabot_dispatch = (
+        os.environ.get("GITHUB_ACTIONS", "").strip().lower() == "true"
+        and os.environ.get("GITHUB_EVENT_NAME", "").strip() == "workflow_dispatch"
+        and re.fullmatch(
+            r"refs/heads/dependabot/(?:cargo|bun|npm_and_yarn)/[A-Za-z0-9._/+~-]+",
+            os.environ.get("GITHUB_REF", "").strip(),
+        )
+        is not None
+    )
+    commit_in_flight = commit_in_flight or ci_pull_request or dependabot_dispatch
     if head != upstream and not (commit_in_flight and ahead.isdigit() and int(ahead) > 0 and behind == "0"):
         failures.append(
             f"HEAD {head[:8]} is not origin/main {upstream[:8]} "

@@ -22,9 +22,73 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 if len(sys.argv) == 3 and sys.argv[1] == "--root":
     ROOT = Path(sys.argv[2]).resolve()
+WORKFLOWS = ROOT / ".github" / "workflows"
 # Build workflows that do not follow the build-<format>.yml prefix. Nix is the
 # seventh format and owns nix.yml, so a prefix-only rule never saw it.
 FORMAT_BUILD_WORKFLOWS = {"nix"}
+
+# Path filters must name every input a package or site build actually reads.
+# Shared root files (LICENSE, AUTHORS, signing-key.asc) were omitted while an
+# obsolete rust-toolchain.toml was listed; the Nix fileset reads vendor/assets
+# too. Both push and pull_request filters are checked because a main push must
+# rebuild for the same inputs as a PR.
+_COMMON_BUILD_PATHS = {
+    "crates/**", "desktop/**", "data/**", "assets/**", "icons/**", "po/**",
+    "vendor/**", "Cargo.toml", "Cargo.lock", "AUTHORS", "LICENSE", "signing-key.asc",
+}
+PATH_FILTER_REQUIREMENTS = {
+    "build-deb.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {
+            "debian/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-deb.yml",
+        },
+    ),
+    "build-rpm.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {
+            "rpm/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-rpm.yml",
+        },
+    ),
+    "build-appimage.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {
+            "appimage/**", ".github/workflows/install-ubuntu-build-deps.sh", ".github/workflows/build-appimage.yml",
+        },
+    ),
+    "build-flatpak.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {
+            "flathub/**", "scripts/flatpak-release-source.awk",
+            "scripts/generate-flatpak-sources.sh", "scripts/fix-yarn-lock-specs.py",
+            ".github/workflows/build-flatpak.yml",
+        },
+    ),
+    "build-snap.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {"snap/**", ".github/workflows/build-snap.yml"},
+    ),
+    "nix.yml": (
+        ("push", "pull_request"),
+        _COMMON_BUILD_PATHS | {
+            "nix/**", "flake.nix", "flake.lock", "scripts/check-nix-packaging.py",
+            ".github/workflows/nix.yml",
+        },
+    ),
+    "website.yml": (
+        ("pull_request",),
+        {
+            "website/**", "screenshots/**", "icons/**", "CHANGELOG.md", "RELEASE_NOTES.md",
+            ".github/workflows/website.yml", "scripts/check-built-links.py",
+        },
+    ),
+    "build-sbom.yml": (
+        ("pull_request",),
+        {
+            ".github/workflows/build-sbom.yml", "Cargo.toml", "Cargo.lock",
+            "desktop/package.json", "desktop/bun.lock",
+        },
+    ),
+}
 TRIGGERS = {
     "push", "pull_request", "schedule", "workflow_dispatch", "workflow_call",
     "release", "issue_comment", "pull_request_target", "repository_dispatch",
@@ -295,6 +359,93 @@ def main() -> int:
     ):
         if needle not in deploy_text:
             failures.append(f"deploy-website.yml: {reason}")
+
+    # Path filters: cover required build inputs and never name a path that
+    # does not exist (the dead rust-toolchain.toml hid missing root inputs).
+    for name, (events, required) in PATH_FILTER_REQUIREMENTS.items():
+        path = WORKFLOWS / name
+        if not path.is_file():
+            failures.append(f"{name}: path-filter guard target is missing")
+            continue
+        parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
+        for event in events:
+            conf = triggers.get(event) if isinstance(triggers, dict) else None
+            paths = conf.get("paths") if isinstance(conf, dict) else None
+            if not isinstance(paths, list):
+                failures.append(f"{name}: {event} trigger has no paths filter")
+                continue
+            clues = {str(item).lstrip("!") for item in paths if isinstance(item, str)}
+            for required_path in sorted(required - clues):
+                failures.append(f"{name}: {event} path filter omits required input {required_path}")
+
+    for path in workflows:
+        parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
+        if not isinstance(triggers, dict):
+            continue
+        for event in ("push", "pull_request"):
+            conf = triggers.get(event)
+            paths = conf.get("paths") if isinstance(conf, dict) else None
+            if not isinstance(paths, list):
+                continue
+            for entry in paths:
+                if not isinstance(entry, str):
+                    continue
+                clean = entry.lstrip("!")
+                if not clean or any(ch in clean for ch in "*?[]"):
+                    continue
+                if clean.startswith("./"):
+                    clean = clean[2:]
+                if not (ROOT / clean).exists():
+                    failures.append(f"{path.name}: {event} path filter names a missing path: {entry}")
+
+    # A workflow called by release.yml must not also build on push tags.
+    release_path = WORKFLOWS / "release.yml"
+    if release_path.is_file():
+        release = yaml.load(release_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        called = set()
+        for job in (release.get("jobs") or {}).values() if isinstance(release, dict) else ():
+            if isinstance(job, dict) and ".github/workflows/" in str(job.get("uses", "")):
+                called.add(str(job["uses"]).rsplit("/", 1)[-1])
+        for path in workflows:
+            if path.name not in called:
+                continue
+            parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+            triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
+            push = triggers.get("push") if isinstance(triggers, dict) else None
+            if isinstance(push, dict) and "tags" in push:
+                failures.append(
+                    f"{path.name}: called by release.yml and also push-triggered on tags; "
+                    "the release would build it twice"
+                )
+
+    # The online action-pin check must be a blocking Workflow Audit step.
+    zizmor_path = WORKFLOWS / "zizmor.yml"
+    if not zizmor_path.is_file():
+        failures.append("zizmor.yml: missing Workflow Audit workflow")
+    else:
+        zizmor = yaml.load(zizmor_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        online_blocking = False
+        for job in (zizmor.get("jobs") or {}).values() if isinstance(zizmor, dict) else ():
+            if not isinstance(job, dict):
+                continue
+            for step in job.get("steps") or []:
+                if not isinstance(step, dict) or not isinstance(step.get("run"), str):
+                    continue
+                run = step["run"]
+                if (
+                    "python3 scripts/check-action-pins.py" in run
+                    and "--comments-only" not in run
+                    and "||" not in run
+                    and step.get("continue-on-error") is not True
+                ):
+                    online_blocking = True
+        if not online_blocking:
+            failures.append(
+                "zizmor.yml: online action-pin check is not a blocking step "
+                "(a retagged action would go unnoticed)"
+            )
 
     if failures:
         print("Workflow failures:", file=sys.stderr)

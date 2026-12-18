@@ -19,7 +19,7 @@ linux-defender history --help
 linux-defender history --json
 ```
 
-Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak logs are under `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/`. Native packages (DEB, RPM, AUR), the AppImage, and the classic Snap share the normal per-user store, so they see the same history when run as the same user. Flatpak keeps a separate sandboxed store. **Clear All** affects only the store used by the running build.
+Native logs are JSON files under `~/.local/share/linux-defender/logs/`; Flatpak logs are under `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/logs/`. Native app packages (DEB, AUR, Nix), the AppImage, and the classic Snap share the normal per-user store, so they see the same history when run as the same user; the helper-only RPM writes no app history. Flatpak keeps a separate sandboxed store. **Clear All** affects only the store used by the running build.
 
 ## Daemon output
 
