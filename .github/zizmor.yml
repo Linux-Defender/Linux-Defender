@@ -1,0 +1,3 @@
+# zizmor discovers this file at the repository root. Rules remain at their defaults
+# (none disabled or ignored); the Workflow Audit job still runs with strict collection.
+rules: {}

@@ -43,9 +43,11 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Upstream drift review:** ClamUI advanced three CI-only commits
   (`b9ccb567`, `0e2bbb41`, `c30cff73`) with PR title/DCO checks, informational
   mutation testing, CODEOWNERS and harden-runner egress reporting; no app code
-  changed. The one applicable trigger change was adopted (`zizmor.yml` runs on
-  every pull request without a path filter, guarded by `check-workflows.py`),
-  and the pin moved to `c30cff73` (reviewed 2026-12-18).
+  changed. Upstream's unfiltered `zizmor.yml` pull_request trigger was reviewed
+  but not adopted: this repository keeps its explicit workflow/actions/
+  dependabot/zizmor path filter, with `.github/actions/README.md`,
+  `.github/zizmor.yml` and `rust-toolchain.toml` making every filter entry
+  real, and the pin moved to `c30cff73` (reviewed 2026-12-18).
 
 ### Update 2026-12-17
 

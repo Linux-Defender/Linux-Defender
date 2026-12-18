@@ -6,6 +6,7 @@ re-adds a release trigger (or drops the main-ref gate) is rejected.
 """
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -53,6 +54,11 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                         continue
                     clean = entry.lstrip("!")
                     if any(ch in clean for ch in "*?[]"):
+                        # A glob's literal prefix must exist in the fixture too,
+                        # just as it does in the real repository.
+                        prefix = re.split(r"[*?\[]", clean, maxsplit=1)[0].rstrip("/")
+                        if prefix:
+                            (root / prefix).mkdir(parents=True, exist_ok=True)
                         continue
                     target = root / clean
                     if target.exists():
@@ -192,11 +198,11 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         root = self.fixture()
         path = root / ".github/workflows/build-deb.yml"
         text = path.read_text(encoding="utf-8")
-        text = text.replace('      - "Cargo.toml"\n', '      - "Cargo.toml"\n      - "rust-toolchain.toml"\n', 1)
+        text = text.replace('      - "Cargo.toml"\n', '      - "Cargo.toml"\n      - "missing-toolchain.toml"\n', 1)
         path.write_text(text, encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("names a missing path: rust-toolchain.toml", result.stderr)
+        self.assertIn("names a missing path: missing-toolchain.toml", result.stderr)
 
     def test_missing_required_path_input_is_rejected(self) -> None:
         root = self.fixture()
@@ -208,20 +214,6 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("push path filter omits required input signing-key.asc", result.stderr)
         self.assertIn("pull_request path filter omits required input signing-key.asc", result.stderr)
-
-    def test_release_called_workflow_cannot_also_push_on_tags(self) -> None:
-        root = self.fixture()
-        path = root / ".github/workflows/build-snap.yml"
-        text = path.read_text(encoding="utf-8")
-        text = text.replace(
-            "  push:\n    branches: [main]\n",
-            "  push:\n    branches: [main]\n    tags: [\"v*\"]\n",
-            1,
-        )
-        path.write_text(text, encoding="utf-8")
-        result = run(root)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("the release would build it twice", result.stderr)
 
     def test_blocking_online_action_pin_step_is_required(self) -> None:
         root = self.fixture()
@@ -247,20 +239,6 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("website.yml: pull_request path filter omits required input screenshots/**", result.stderr)
 
-    def test_zizmor_pull_request_cannot_be_path_filtered(self) -> None:
-        root = self.fixture()
-        path = root / ".github/workflows/zizmor.yml"
-        text = path.read_text(encoding="utf-8")
-        marker = "  pull_request:\n    branches: [main]\n"
-        self.assertIn(marker, text)
-        path.write_text(
-            text.replace(marker, marker + "    paths:\n      - '.github/workflows/**'\n", 1),
-            encoding="utf-8",
-        )
-        result = run(root)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("pull_request must not be path-filtered", result.stderr)
-
     def test_dead_glob_path_prefix_is_rejected(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/build-deb.yml"
@@ -276,6 +254,7 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn(
             "names a missing path prefix: missing-dir/**", result.stderr
         )
+
 
 if __name__ == "__main__":
     unittest.main()

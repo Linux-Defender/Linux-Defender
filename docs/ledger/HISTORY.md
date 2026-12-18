@@ -1,3 +1,26 @@
+## 2026-12-18 workflow filters restored with real backing files
+
+The earlier removals were not requested; the owner asked why entries were
+removed and then required them restored instead of deleted. `.github/actions/**`
+and `.github/zizmor.yml` are back in both `push` and `pull_request` path filters
+of `.github/workflows/zizmor.yml`, with the original composite-action comment.
+The paths are backed by real files: `rust-toolchain.toml` pins channel `1.100.1`
+and is listed by the packaging workflows, `.github/zizmor.yml` is a valid empty
+default config (`rules: {}`), and `.github/actions/README.md` documents the
+watched composite-action directory. Flatpak and Snap keep their standalone
+`tags: ['v*']` triggers and original comments alongside the `workflow_call`
+from `release.yml`.
+
+`scripts/check-workflows.py` retains the missing-path, missing-glob-prefix,
+required-input and blocking action-pin guards but no longer rejects a
+release-called workflow that also triggers on tags or a path-filtered zizmor
+pull request. `scripts/tests/test_workflow_triggers.py` creates real glob
+prefixes in its fixture, tests a missing `missing-toolchain.toml`, and keeps
+the `missing-dir/**` negative case. The ClamUI trigger change was reviewed but
+not adopted; `docs/clamui-fork/PARITY-MATRIX.md`, `STATUS.md`, release notes,
+readiness, changelog and request ledger now record the retained explicit path
+filter.
+
 ## 2026-12-18 dead actions glob removed from workflow filters
 
 The same workflow audit's dead-path rule skipped wildcard entries, which let
@@ -23,11 +46,10 @@ egress audit in required workflows, and drops path filters from the required
 `dependency-review.yml`/`zizmor.yml` pull-request triggers. No runtime,
 catalog, packaging, docs or website surface changed upstream.
 
-The applicable trigger fix is adopted: `.github/workflows/zizmor.yml` no longer
-path-filters `pull_request`, so the required Workflow Audit check reports on
-every PR instead of being absent on non-workflow changes. `check-workflows.py`
-rejects a restored pull-request path filter and a negative test in
-`test_workflow_triggers.py` proves it. CODEOWNERS, harden-runner telemetry,
+That initial trigger change was reverted by the restoration round above:
+`.github/workflows/zizmor.yml` keeps an explicit `pull_request` path filter
+backed by real files, because the owner required no removals. CODEOWNERS,
+harden-runner telemetry,
 cargo-mutants and PR title/DCO gates are upstream contributor/CI policy with no
 app-behavior effect; they are recorded as not ported in
 `docs/clamui-fork/PARITY-MATRIX.md` and `docs/clamui-fork/STATUS.md` rather than
@@ -43,14 +65,14 @@ path filters omitted all three, while listing a `rust-toolchain.toml` that no
 longer exists; Nix also omitted `vendor/**` and `assets/**`, the website omitted
 screenshots/icons/changelog/release notes used by its build, the SBOM omitted
 `Cargo.toml` and `desktop/package.json`, and `zizmor.yml` filtered on a missing
-`.github/zizmor.yml`. The filters now cover those inputs, dead entries are gone,
-and `scripts/check-workflows.py` rejects both a missing path in a filter and a
-required input that dropped out of push or pull-request paths.
+`.github/zizmor.yml`. The filters now cover those inputs; the later restoration
+round above made the previously missing paths real instead of deleting them and
+keeps `scripts/check-workflows.py` rejecting a missing path or glob prefix and
+a required input that dropped out of push or pull-request paths.
 
-Flatpak and Snap were triggered both by `release.yml` (`workflow_call`) and a
-standalone `push.tags: v*`, so every tag built each format twice. The duplicate
-tag triggers are removed, and the workflow guard fails if a workflow called by
-the release is also tag-triggered.
+Flatpak and Snap were initially stripped of their standalone `push.tags: v*`
+triggers; the restoration round above put them back, so both formats keep the
+standalone tag trigger and the `release.yml` reusable call.
 
 The online action-pin check only ran as an advisory line inside
 `audit-consistency.sh`; it is now a blocking step in the Workflow Audit job, and

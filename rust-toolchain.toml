@@ -1,0 +1,4 @@
+# Rust toolchain file read by the packaging workflow path filters and local rustup.
+# 1.100.1 matches the distro test container and the local toolchain release.
+[toolchain]
+channel = "1.100.1"

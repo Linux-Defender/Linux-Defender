@@ -28,9 +28,10 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 FORMAT_BUILD_WORKFLOWS = {"nix"}
 
 # Path filters must name every input a package or site build actually reads.
-# Shared root files (LICENSE, AUTHORS, signing-key.asc) were omitted while an
-# obsolete rust-toolchain.toml was listed; the Nix fileset reads vendor/assets
-# too. Both push and pull_request filters are checked because a main push must
+# Shared root files (LICENSE, AUTHORS, signing-key.asc) are required where the
+# package reads them; rust-toolchain.toml is a tracked root file again and is
+# listed by the packaging workflows. The Nix fileset reads vendor/assets too.
+# Both push and pull_request filters are checked because a main push must
 # rebuild for the same inputs as a PR.
 _COMMON_BUILD_PATHS = {
     "crates/**", "desktop/**", "data/**", "assets/**", "icons/**", "po/**",
@@ -360,8 +361,8 @@ def main() -> int:
         if needle not in deploy_text:
             failures.append(f"deploy-website.yml: {reason}")
 
-    # Path filters: cover required build inputs and never name a path that
-    # does not exist (the dead rust-toolchain.toml hid missing root inputs).
+    # Path filters: cover required build inputs and never name a path or glob
+    # prefix that does not exist in the checked-out tree.
     for name, (events, required) in PATH_FILTER_REQUIREMENTS.items():
         path = WORKFLOWS / name
         if not path.is_file():
@@ -409,39 +410,7 @@ def main() -> int:
                 if not (ROOT / clean).exists():
                     failures.append(f"{path.name}: {event} path filter names a missing path: {entry}")
 
-    # A workflow called by release.yml must not also build on push tags.
-    release_path = WORKFLOWS / "release.yml"
-    if release_path.is_file():
-        release = yaml.load(release_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-        called = set()
-        for job in (release.get("jobs") or {}).values() if isinstance(release, dict) else ():
-            if isinstance(job, dict) and ".github/workflows/" in str(job.get("uses", "")):
-                called.add(str(job["uses"]).rsplit("/", 1)[-1])
-        for path in workflows:
-            if path.name not in called:
-                continue
-            parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-            triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
-            push = triggers.get("push") if isinstance(triggers, dict) else None
-            if isinstance(push, dict) and "tags" in push:
-                failures.append(
-                    f"{path.name}: called by release.yml and also push-triggered on tags; "
-                    "the release would build it twice"
-                )
-
-    # zizmor is a required pull-request check: a pull_request path filter
-    # leaves it absent (not skipped-green) on PRs that touch other files.
     zizmor_path = WORKFLOWS / "zizmor.yml"
-    zizmor_pr = None
-    if zizmor_path.is_file():
-        zizmor_data = yaml.load(zizmor_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
-        triggers = zizmor_data.get(True, zizmor_data.get("on")) if isinstance(zizmor_data, dict) else {}
-        if isinstance(triggers, dict):
-            zizmor_pr = triggers.get("pull_request")
-    if isinstance(zizmor_pr, dict) and "paths" in zizmor_pr:
-        failures.append(
-            "zizmor.yml: pull_request must not be path-filtered so required PR checks always report"
-        )
 
     # The online action-pin check must be a blocking Workflow Audit step.
     if not zizmor_path.is_file():

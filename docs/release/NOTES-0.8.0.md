@@ -69,12 +69,14 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   directory reported every image missing.
 - Workflow path filters and the offline workflow guard are hardened: every
   package build triggers on the embedded `AUTHORS`, `LICENSE` and
-  `signing-key.asc`, Nix also on `vendor/**` and `assets/**`, the website on
+  `signing-key.asc` plus the real `rust-toolchain.toml` (channel 1.100.1), Nix
+  also on `vendor/**` and `assets/**`, the website on
   screenshots/icons/changelog/release notes, and the SBOM on `Cargo.toml` and
-  `desktop/package.json`; dead path entries are rejected. Flatpak and Snap no
-  longer build twice on a release tag, the AUR recipe skips the Japanese draft
-  catalog in `po/DRAFT_LINGUAS`, and the online action-pin and upstream-URL
-  checks block their CI jobs rather than only advising.
+  `desktop/package.json`; every path and glob prefix must exist. Flatpak and
+  Snap keep their standalone `tags: ['v*']` triggers alongside the Release
+  workflow, the AUR recipe skips the Japanese draft catalog in
+  `po/DRAFT_LINGUAS`, and the online action-pin and upstream-URL checks block
+  their CI jobs rather than only advising.
 - The release copy and packaging audit is enforced: `check-release-copy.py`
   scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
   this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
@@ -99,8 +101,10 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 - ClamUI's pin advanced to `c30cff73` after reviewing three CI-only commits
   (PR title/DCO checks, informational mutation testing, CODEOWNERS and
-  harden-runner egress audit); no app code changed. `zizmor.yml` now runs on
-  every pull request without a path filter so its required check always reports.
+  harden-runner egress audit); no app code changed. Upstream's unfiltered
+  `zizmor.yml` pull_request trigger was reviewed but not adopted; this
+  repository keeps its explicit path filter with `.github/actions/**` and
+  `.github/zizmor.yml` backed by real files.
 - Upstream Freshness covers app releases (tag plus a digest of notes and assets),
   the ClamUI docs pages and sitemap, the ClamAV site and the ClamAV engine
   release, not only repository heads. A clean run closes the review issue.
