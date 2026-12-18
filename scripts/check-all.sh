@@ -90,6 +90,7 @@ python3 scripts/tests/test_external_links.py >/dev/null 2>&1 || fail "external l
 
 step "All package formats (DEB/RPM/AppImage/Flatpak/Snap/AUR) and Sway wiring"
 python3 scripts/check-packaging-consistency.py || fail "packaging consistency"
+python3 scripts/tests/test_packaging_consistency.py >/dev/null || fail "packaging consistency guard tests"
 python3 scripts/check-nix-packaging.py || fail "nix packaging"
 python3 scripts/tests/test_nix_packaging.py >/dev/null || fail "nix packaging guard tests"
 python3 scripts/check-packaging-license.py || fail "package license staging"
@@ -268,6 +269,7 @@ python3 scripts/check-stale-phrases.py || fail "stale documentation claim"
 
 step "Source invariants (apply path, retired event, CSP)"
 python3 scripts/check-dependencies-inventory.py --check || fail "dependency inventory"
+python3 scripts/tests/test_dependencies_inventory.py >/dev/null || fail "dependency inventory guard tests"
 python3 scripts/check-advisory-policy.py || fail "cargo-deny and osv-scanner policy"
 python3 scripts/tests/test_advisory_policy.py >/dev/null || fail "advisory policy guard tests"
 python3 scripts/check-website-version.py || fail "website version"
@@ -276,6 +278,7 @@ python3 scripts/tests/test_preview_nav.py >/dev/null || fail "preview navigation
 python3 scripts/check-button-display.py || fail "button display utilities"
 python3 scripts/check-palette-parity.py || fail "app/site palette parity"
 python3 scripts/check-release-copy.py || fail "release copy"
+python3 scripts/tests/test_release_copy.py >/dev/null || fail "release copy guard tests"
 python3 scripts/check-semantic-colors.py || fail "caution states must not use error colours"
 python3 scripts/check-rss-feed.py
 python3 scripts/check-blog-widgets.py
