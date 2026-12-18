@@ -34,7 +34,10 @@ skip, no bundled engine/rules, and the YARA guide; the cross-layer `yara`
 contract covers core, runtime, frontend, site and docs. `deny.toml` admits the
 `Apache-2.0 WITH LLVM-exception` license used by YARA-X dependencies, the CI
 test jobs run core tests with `--features yara --locked` after a plain check,
-and Flatpak cargo sources were regenerated for the offline build.
+and Flatpak cargo sources were regenerated for the offline build. All 13
+shipped screenshots were re-captured from the current harness and matched the
+live UI pixel-for-pixel, so `screenshots/verified.json` now records `a9cb3973`
+while the reviewed images and AppStream pins remain valid unchanged.
 
 ## 2026-12-18 workflow removal guard, VirusTotal single-file fix, and upstream review
 
