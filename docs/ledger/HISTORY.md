@@ -5,11 +5,13 @@ removed and then required them restored instead of deleted. `.github/actions/**`
 and `.github/zizmor.yml` are back in both `push` and `pull_request` path filters
 of `.github/workflows/zizmor.yml`, with the original composite-action comment.
 The paths are backed by real files: `rust-toolchain.toml` pins channel `1.100.1`
-and is listed by the packaging workflows, `.github/zizmor.yml` is a valid empty
-default config (`rules: {}`), and `.github/actions/README.md` documents the
-watched composite-action directory. Flatpak and Snap keep their standalone
-`tags: ['v*']` triggers and original comments alongside the `workflow_call`
-from `release.yml`.
+with `clippy` and `rustfmt`, every `dtolnay/rust-toolchain` workflow step
+installs that same toolchain and components so the override cannot select a
+component-less toolchain, and the packaging workflows list the file.
+`.github/zizmor.yml` is a valid empty default config (`rules: {}`), and
+`.github/actions/README.md` documents the watched composite-action directory.
+Flatpak and Snap keep their standalone `tags: ['v*']` triggers and original
+comments alongside the `workflow_call` from `release.yml`.
 
 `scripts/check-workflows.py` retains the missing-path, missing-glob-prefix,
 required-input and blocking action-pin guards but no longer rejects a
