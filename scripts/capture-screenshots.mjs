@@ -68,6 +68,17 @@ try {
         window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: result }));
       }, mockScanResult);
     }
+    if (view === "preferences") {
+      // The shipped Preferences capture must show Appearance, including the
+      // opt-in desktop-accent checkbox, rather than only the language header.
+      await page.evaluate(() => {
+        const scroller = document.querySelector(".page-scroll");
+        const heading = [...document.querySelectorAll("h2")].find((node) => node.textContent?.trim() === "Appearance");
+        if (!scroller || !heading) return;
+        const delta = heading.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+        scroller.scrollTop += delta - 80;
+      });
+    }
     await page.waitForTimeout(450);
     // Text laid out in the fallback face and re-rendered once the webfont lands
     // differs by a few dozen antialiased pixels, which made --check flaky: the
