@@ -108,6 +108,13 @@
               ]}
             ] };
             if (a === "virustotal.key_status") return { present: false, status: "not_configured" };
+            if (a === "yara.status") return {
+              available: true, enabled: false, tier: "core", installed: false, update_due: true,
+              engine_version: "1.25.0",
+              state: { release: null, rules_compiled: 0, skipped_total: 0, checked_at: null, digest_verified: true }
+            };
+            if (a === "yara.update") return { updated: false, reason: "disabled" };
+            if (a === "yara.auto_update") return { updated: false, reason: "disabled" };
             if (a === "urlscan.key_status") return { present: false, status: "not_configured" };
             if (a === "app.credits") return { contributors: [], translator_credits: null };
             return {};

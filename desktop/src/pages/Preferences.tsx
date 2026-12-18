@@ -8,7 +8,7 @@ import SettingsPreferences from "./SettingsPreferences";
 
 type Settings = Record<string, unknown>;
 type ConfigSection = "database" | "scanner" | "scheduled" | "onaccess" | "save";
-type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "virustotal" | "urlscan" | "debug" | "save";
+type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "yara_x" | "virustotal" | "urlscan" | "debug" | "save";
 
 export type PreferencesHandle = { flush: (mode: "direct" | "full") => Promise<void> };
 
@@ -45,6 +45,7 @@ const NAVIGATION_GROUPS: Array<{ id: string; label: () => string; items: Navigat
     label: () => _("Online Checks"),
     items: [
       { id: "yara", label: () => _("YARA Rules") },
+      { id: "yara_x", label: () => _("YARA-X") },
       { id: "virustotal", label: () => _("VirusTotal") },
       { id: "urlscan", label: () => _("urlscan.io") },
     ],
@@ -61,7 +62,7 @@ const NAVIGATION_GROUPS: Array<{ id: string; label: () => string; items: Navigat
 const NAVIGATION: NavigationItem[] = NAVIGATION_GROUPS.flatMap((group) => group.items);
 
 
-/** The twelve-page preferences host. Config pages stay mounted to retain unsaved drafts. */
+/** The thirteen-page preferences host. Config pages stay mounted to retain unsaved drafts. */
 const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Preferences({ active, onSaveStatusChange }, ref) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const settingsRef = useRef<Settings>({});

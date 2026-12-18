@@ -190,7 +190,7 @@ pub fn frontend_settings(mut settings: Value) -> Value {
 /// exceeded the macro's recursion limit once the list grew, and a crate-wide
 /// limit bump would also hide real recursion problems elsewhere.
 pub fn default_settings() -> Value {
-    let entries: [(&str, Value); 45] = [
+    let entries: [(&str, Value); 47] = [
         ("language", Value::String("auto".into())),
         ("appearance_theme", Value::String("system".into())),
         // Opt-in: the Guardian green keeps the app and site identical. Turning
@@ -254,6 +254,10 @@ pub fn default_settings() -> Value {
         ("device_auto_scan_delay_seconds", Value::from(3)),
         ("device_auto_scan_auto_quarantine", Value::Bool(false)),
         ("device_auto_scan_skip_on_battery", Value::Bool(true)),
+        // Optional second engine (upstream ClamUI #655): off by default and
+        // bounded to YARA Forge rule packages selected in Preferences.
+        ("yara_enabled", Value::Bool(false)),
+        ("yara_tier", Value::String("core".into())),
     ];
     let mut settings: serde_json::Map<String, Value> = entries
         .into_iter()

@@ -16,6 +16,12 @@ fuzzing = ["dep:tempfile"]
 # Opt-in: allow the core to power the machine off after a scan when the user
 # asked for it. Without this feature the request is logged and nothing runs.
 host-power-off = []
+# Optional YARA-X scan engine (#655), enabled by the desktop app. Package
+# recipes build linux-defender-scheduled-scan without it (the Nix recipe builds
+# both binaries in one Cargo invocation, so feature unification may link the
+# engine there); scheduled scans skip YARA-X at runtime, and builds without the
+# feature report the engine as unavailable.
+yara = ["dep:yara-x"]
 
 [dependencies]
 base64.workspace = true
@@ -41,6 +47,7 @@ tempfile = { workspace = true, optional = true }
 url.workspace = true
 uuid.workspace = true
 walkdir.workspace = true
+yara-x = { workspace = true, optional = true }
 zip.workspace = true
 zbus5.workspace = true
 jiff = { version = "1.1.1", features = ["serde", "tz-system"] }

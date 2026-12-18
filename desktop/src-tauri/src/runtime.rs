@@ -118,6 +118,9 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "virustotal.key_status",
     "virustotal.scan",
     "virustotal.url_scan",
+    "yara.auto_update",
+    "yara.status",
+    "yara.update",
 ];
 
 const MAX_PATH_GRANTS: usize = 4096;

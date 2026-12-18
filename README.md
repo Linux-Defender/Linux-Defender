@@ -137,7 +137,7 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 - Ship one desktop app and one primary UI; do not require users to launch a separate Perl/GTK ClamTk app.
 - Keep ClamAV and FreshClam installed and updated by the Linux distribution; never bundle an engine or signatures.
 - Preserve useful ClamTk/ClamUI workflows through tested ports; keep compatibility identifiers only as migration contracts.
-- Keep local YARA rules opt-in and user-managed. Never download arbitrary signature feeds automatically.
+- Keep local YARA rules opt-in and user-managed. Optional YARA-X downloads only a checksum-verified YARA Forge package when explicitly enabled; never download arbitrary signature feeds automatically.
 - Make VirusTotal file sharing and urlscan submissions explicit; report remote services separately from local antivirus verdicts.
 - Use the same Linux Defender identity and host-ClamAV boundary in every package format.
 
@@ -145,7 +145,7 @@ Linux Defender does not bundle an engine or signature database. Scanning, quaran
 
 - The Rust/Tauri/React foundation provides scanning, quarantine, scheduling, history, database controls, a system audit, and VirusTotal/urlscan integration.
 - Scan supports Files & Folders and Website URL modes with explicit consent before any online submission.
-- Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, and opt-in VirusTotal hash checks.
+- Preferences cover close-button behavior (minimize, quit, or ask), start in tray, launch at login, the system/CSD title bar, desktop notifications, auto-quarantine, exclusions, scheduled scans, local YARA rules, optional YARA-X with YARA Forge rule packages, and opt-in VirusTotal hash checks.
 - Protected host settings go through the version-matched `linux-defender-apply-preferences` helper and Polkit policy; source builds can install the locally built helper from the blocked-settings dialog.
 - File-manager integrations (Nautilus/Nemo/Dolphin/Thunar) and a native SNI/DBusMenu tray ship in every app format. The in-app **Preferences → Behavior → Configure Integration** manager installs, repairs, and removes them in every packaged build; a source checkout hides it. DEB, Snap, AppImage, and AUR stage the native file-manager actions, and Nix embeds them for the manager; the Fedora/RHEL RPM ships the privileged helper and policy only, with actions supplied by the accompanying AppImage; AppImage bundles the native launcher assets under `usr/share/linux-defender/integrations`.
 - Remaining parity work is tracked in [the revival records](docs/clamui-fork/PARITY-MATRIX.md) and [the fork status](docs/clamui-fork/STATUS.md).
@@ -200,7 +200,7 @@ Every package shares the same core, version, app id and host-ClamAV boundary —
 
 ## Scanner boundary
 
-The app controls host-installed `clamscan`, `clamdscan`, and `freshclam`. FreshClam updates the shared system signature database (`main`, `daily`, `bytecode`). Linux Defender also supports local, user-managed YARA rules for standalone `clamscan`; YARA adds to the shared signatures rather than replacing them. The suggested custom-feed list only fills the draft — the user reviews and saves it, and database updates remain the host FreshClam service's job. Third-party feeds with registration or restrictive policies are not auto-configured.
+The app controls host-installed `clamscan`, `clamdscan`, and `freshclam`. FreshClam updates the shared system signature database (`main`, `daily`, `bytecode`). Linux Defender also supports local, user-managed YARA rules for standalone `clamscan`; YARA adds to the shared signatures rather than replacing them. The optional YARA-X second engine is off by default: when enabled it downloads a SHA-256-verified YARA Forge rule package (`core`, `extended`, or `full`), updates it weekly, runs after ClamAV on manual and device scans, leaves matches for manual review, and stays out of scheduled scans; no rules are bundled. The suggested custom-feed list only fills the draft — the user reviews and saves it, and database updates remain the host FreshClam service's job. Third-party feeds with registration or restrictive policies are not auto-configured.
 
 ## Upstream credits and relationship
 

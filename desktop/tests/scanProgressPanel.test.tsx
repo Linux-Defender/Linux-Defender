@@ -5,10 +5,14 @@ import { ScanProgressPanel } from "../src/ScanProgressPanel";
 
 type Progress = ComponentProps<typeof ScanProgressPanel>["progress"];
 
-function renderProgress(progress: Progress, showLiveProgress = true): string {
+function renderProgress(
+  progress: Progress,
+  showLiveProgress = true,
+  liveThreats: ComponentProps<typeof ScanProgressPanel>["liveThreats"] = [],
+): string {
   return renderToStaticMarkup(createElement(ScanProgressPanel, {
     progress,
-    liveThreats: [],
+    liveThreats,
     showLiveProgress,
     multipleTargets: true,
     onCancel: () => {},
@@ -62,6 +66,23 @@ describe("ScanProgressPanel", () => {
     expect(markup).toContain("2 files scanned");
     expect(markup).not.toContain("scanned overall");
     expect(progressTag(markup)).toContain('value="25"');
+  });
+
+  test("shows YARA-X progress and labels live rule matches without mislabeling ClamAV threats", () => {
+    const markup = renderProgress(
+      { files_scanned: 12, files_total: 20, percentage: 60, yara_files_scanned: 2, yara_files_total: 20 },
+      true,
+      [
+        { file_path: "/tmp/rule.txt", threat_name: "YARA.Example_Rule", engine: "yara" },
+        { file_path: "/tmp/eicar.com", threat_name: "Win.Test.EICAR_HDB-1", engine: "clamav" },
+      ],
+    );
+    expect(markup).toContain("Checking YARA rules: 2 of 20 files");
+    expect(markup).toContain("Rule match (YARA)");
+    expect(markup.match(/Rule match \(YARA\)/g)?.length).toBe(1);
+    expect(markup).toContain("YARA.Example_Rule");
+    expect(markup).toContain("Win.Test.EICAR_HDB-1");
+    expect(markup).not.toContain("File estimate is approximate; progress is indeterminate.");
   });
 
   test("keeps target and overall counts visible when live progress is disabled", () => {

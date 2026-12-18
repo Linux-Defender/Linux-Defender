@@ -187,6 +187,7 @@ forgotten or orphaned.
 - [website/src/content/docs/docs/guides/settings](../website/src/content/docs/docs/guides/settings.md)
 - [website/src/content/docs/docs/guides/statistics](../website/src/content/docs/docs/guides/statistics.md)
 - [website/src/content/docs/docs/guides/tray](../website/src/content/docs/docs/guides/tray.md)
+- [website/src/content/docs/docs/guides/yara](../website/src/content/docs/docs/guides/yara.md)
 - [website/src/content/docs/docs/index](../website/src/content/docs/docs/index.md)
 - [website/src/content/docs/docs/installation](../website/src/content/docs/docs/installation.md)
 - [website/src/content/docs/docs/reference/changelog](../website/src/content/docs/docs/reference/changelog.mdx)

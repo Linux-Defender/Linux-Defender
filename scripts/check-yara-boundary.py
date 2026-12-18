@@ -31,7 +31,12 @@ def check(root: Path = ROOT) -> list[str]:
             if path.is_file()
         ]
     allowed = "crates/linux-defender-core/assets/yara/linux-defender-default.yar"
-    bundled = [rel for rel in tracked if rel.lower().endswith((".yar", ".yara"))]
+    bundled = [
+        rel
+        for rel in tracked
+        if rel.lower().endswith((".yar", ".yara"))
+        or ("yara-forge" in rel.lower() and rel.lower().endswith(".zip"))
+    ]
     unexpected = [rel for rel in bundled if rel != allowed]
     if unexpected:
         failures.append(f"unexpected YARA rules bundled: {', '.join(unexpected)}")
@@ -101,6 +106,66 @@ def check(root: Path = ROOT) -> list[str]:
         docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
         if docs.exists() and "linux-defender-examples.yar.example" not in docs.read_text(encoding="utf-8"):
             failures.append("YARA example is not documented")
+
+    # Optional YARA-X engine: compiled only behind the Cargo feature, off by
+    # default, checked against a published digest, bounded, and skipped by
+    # scheduled scans even when the binary links it.
+    core_manifest = root / "crates/linux-defender-core/Cargo.toml"
+    core_text = core_manifest.read_text(encoding="utf-8") if core_manifest.exists() else ""
+    if 'yara = ["dep:yara-x"]' not in core_text:
+        failures.append("core Cargo.toml must define the optional yara feature")
+    if "yara-x = { workspace = true, optional = true }" not in core_text:
+        failures.append("core Cargo.toml must keep yara-x as an optional dependency")
+    desktop_manifest = root / "desktop/src-tauri/Cargo.toml"
+    desktop_text = desktop_manifest.read_text(encoding="utf-8") if desktop_manifest.exists() else ""
+    if 'features = ["yara"]' not in desktop_text:
+        failures.append("desktop Cargo.toml must enable the core yara feature")
+    settings_text = settings.read_text(encoding="utf-8") if settings.exists() else ""
+    if '("yara_enabled", Value::Bool(false))' not in settings_text:
+        failures.append("YARA-X must default to disabled")
+    if '("yara_tier", Value::String("core".into()))' not in settings_text:
+        failures.append("YARA-X tier must default to core")
+
+    yara_rs = root / "crates/linux-defender-core/src/yara.rs"
+    if not yara_rs.exists():
+        failures.append("optional YARA-X engine module crates/linux-defender-core/src/yara.rs is missing")
+    else:
+        yara_text = yara_rs.read_text(encoding="utf-8")
+        for marker in (
+            "YARAHQ/yara-forge/releases/latest",
+            "digest_verified",
+            "MAX_PACKAGE_ZIP",
+            "MAX_RULES_SOURCE",
+            "MAX_SCAN_FILE",
+            "SCAN_TIMEOUT",
+            "auto_update",
+            "update_due",
+        ):
+            if marker not in yara_text:
+                failures.append(f"YARA-X engine marker {marker} is missing")
+
+    if scanner.exists():
+        scanner_text = scanner.read_text(encoding="utf-8")
+        if "crate::yara::active_rules" not in scanner_text:
+            failures.append("scanner does not load active YARA-X rules")
+        if "if request.scheduled" not in scanner_text:
+            failures.append("scanner must skip YARA-X for scheduled scans")
+    else:
+        failures.append("scanner.rs is missing")
+
+    guide = root / "website/src/content/docs/docs/guides/yara.md"
+    if not guide.exists():
+        failures.append("YARA-X guide website/src/content/docs/docs/guides/yara.md is missing")
+    else:
+        guide_text = guide.read_text(encoding="utf-8").lower()
+        for marker in (
+            "yara forge",
+            "sha-256",
+            "scheduled scans use clamav only",
+            "no yara-x rules are bundled",
+        ):
+            if marker not in guide_text:
+                failures.append(f"YARA-X guide must mention {marker!r}")
 
     contracts = root / "scripts/cross-layer-contracts.json"
     if not contracts.exists() or '"id": "yara"' not in contracts.read_text(encoding="utf-8"):

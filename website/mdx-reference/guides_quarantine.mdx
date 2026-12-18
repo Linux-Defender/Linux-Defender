@@ -19,6 +19,8 @@ Use **Rescan** on a quarantined item to check it in place. Linux Defender first 
 older than 30 days; the app asks for confirmation first, while
 `linux-defender quarantine delete` does not. Quarantine is isolation, not a backup.
 
+YARA-X **Rule match (YARA)** entries are indicators that may be false positives, not confirmed malware. **Quarantine All**, device auto-quarantine, and `linux-defender scan --quarantine` leave them in place; use the entry's own **Quarantine** button after checking the file. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/).
+
 ## Work in the GUI
 
 Open **Quarantine**, search by threat or original path, then choose **Restore** or **Delete** for an item. Browse bounded pages with **Previous** and **Next**. **Refresh** starts a fresh view that includes newly added items; storage totals cover the whole quarantine. If restoration fails an integrity check, do not manually restore the file.

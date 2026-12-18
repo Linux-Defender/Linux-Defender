@@ -29,8 +29,11 @@ linux-defender status --json
 | `quarantine` | List, restore, or delete [quarantined files](/Linux-Defender/docs/guides/quarantine/) |
 | `profile` | List, show, export, or import [scan profiles](/Linux-Defender/docs/guides/profiles/) |
 | `status` | Check ClamAV and its signature database |
+| `yara` | Manage optional [YARA-X rules](/Linux-Defender/docs/guides/yara/), update them, or scan paths with them |
 | `history` | Read recent [activity](/Linux-Defender/docs/guides/history/) |
 | `help` | Show usage for a specific command, for example `linux-defender help scan` |
 | `install-privileged-helper` | [Install the helper](/Linux-Defender/docs/contributing/development/) on a supported native or source installation |
+
+`linux-defender yara status` prints the engine and rule-package JSON, `yara update [--tier core|extended|full] [--force]` downloads and verifies a package, and `yara scan [--rules FILE] [--json] PATH...` scans directly. The scan command exits `0` clean, `1` when a rule matched, `2` when it could not check everything, and `130` when cancelled. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/).
 
 To scan a filename that starts with a dash **headlessly**, put the delimiter after the subcommand, as in `linux-defender scan -- --example.txt`. The pre-rename `clamui` executable names remain accepted as compatibility aliases.

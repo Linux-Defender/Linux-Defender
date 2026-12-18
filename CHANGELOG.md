@@ -10,13 +10,36 @@
   pinned as readable-text fingerprints, and the host ClamAV engine release has
   its own pin. One issue is opened on drift, the report is uploaded, and a clean
   run closes the issue automatically.
-- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,316 of 1,770
-  messages imported from ClamUI and adapted to this product's names. It stays
-  out of the language picker and every package until complete, but its display
-  name and date format are already wired; the cross-layer guard now keeps draft
-  catalogs out of the shipped-locale lists.
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,351 of 1,805
+  messages imported from ClamUI, adapted to this product's names, and updated
+  with upstream's YARA-X translations. It stays out of the language picker and
+  every package until complete, but its display name and date format are
+  already wired; the cross-layer guard now keeps draft catalogs out of the
+  shipped-locale lists.
 - Statistics dates and counts follow the selected language, so Japanese and
   Chinese read `2026/02/03` instead of a locale-guessed order.
+- Optional YARA-X second engine: `crates/linux-defender-core/src/yara.rs`
+  (Cargo feature `yara`, enabled by the desktop app and left out of the
+  `linux-defender-scheduled-scan` package build) adds downloadable YARA Forge
+  rule packages (`core`, `extended`, or `full`). It is off by default; turning
+  it on in **Preferences → YARA-X** or running `linux-defender yara update`
+  downloads a package only after the published SHA-256 checksum verifies it,
+  updates it weekly, stores rules and compiled data owner-only, and skips
+  individual rules YARA-X cannot compile. Enabled scans run it after ClamAV on
+  the same files and exclusions; scheduled scans explicitly stay ClamAV-only.
+  Matches appear as `YARA.<rule>` **Rule match (YARA)** indicators, are never
+  auto-quarantined (device scans, scheduled scans, CLI `--quarantine`, and
+  **Quarantine All** leave them in place), and stay available for individual
+  review. `linux-defender yara status|update|scan` covers the CLI, the settings
+  and CLI output are translated in every shipped catalog from upstream's
+  translations, and the new YARA guide is linked from the site guides,
+  settings, scanning, quarantine, FAQ, troubleshooting, CLI and configuration
+  references. No YARA rules are bundled. See
+  [Scan with YARA rules](https://linux-defender.github.io/Linux-Defender/docs/guides/yara/).
+- `scripts/merge-catalogs.py` now decodes PO escapes correctly (so a new
+  leading-newline fallback is a real newline instead of a literal `\n`), keeps
+  draft catalogs genuinely partial instead of filling their old gaps with
+  English, and the catalog header duplicated translation lines are removed.
 - CI now tests the core crate on **Debian 12 and Fedora 41** as well as Ubuntu. The
   test workflow builds each in its own container (`distro` job, matrix, `fail-fast:
   false`), so a glibc, OpenSSL or compiler difference between the distros the
@@ -282,7 +305,7 @@
 
 ### Upstream parity
 
-- Reviewed ClamUI from `c30cff73` through `2825b071` (2026-12-18): Dependabot action bumps (`6d2b8200`), language-list docs (`f7a2c7d7`), the VirusTotal single-file guard (`614330a9`) and the optional YARA-X second engine (`2825b071`). Ported the VirusTotal guard through `virustotal.can_scan` with the `desktop/src/virusTotalTarget.ts` state helper, Scan page hints, mocks, tests and translated strings. Kept this product's language state (Japanese remains a 1,316/1,770 draft and Estonian ships) and deferred YARA-X because its network rule-download/update pipeline is outside the documented user-managed ClamAV YARA boundary; both decisions are recorded in `PARITY-MATRIX.md` and `STATUS.md`. Reviewed the six changed upstream site pages and refreshed their fingerprints in `parity-lock.json`; `check-upstream-freshness.py` reports zero drift.
+- Reviewed ClamUI from `c30cff73` through `2825b071` (2026-12-18): Dependabot action bumps (`6d2b8200`), language-list docs (`f7a2c7d7`), the VirusTotal single-file guard (`614330a9`) and the optional YARA-X second engine (`2825b071`). Ported the VirusTotal guard through `virustotal.can_scan` with the `desktop/src/virusTotalTarget.ts` state helper, Scan page hints, mocks, tests and translated strings. Ported YARA-X as an opt-in `yara` feature across the core, Tauri allowlist, Preferences (**YARA-X**), scan progress, results review, CLI, packaging tests and the [YARA guide](https://linux-defender.github.io/Linux-Defender/docs/guides/yara/), with 35 upstream-translated strings carried into the shipped catalogs and Japanese draft, and an Estonian completion for the new entries because upstream's Estonian catalog is still a draft. Kept this product's language state (Japanese is a 1,351/1,805 draft and Estonian ships), so upstream's language-list docs are not adopted. Reviewed the six changed upstream site pages and refreshed their fingerprints in `parity-lock.json`; `check-upstream-freshness.py` reports zero drift.
 - Reviewed ClamUI's three new CI-only commits after `4be06d1c` and advanced `parity-lock.json` to `c30cff73` (2026-12-18); no app, catalog, packaging or website code changed upstream. Upstream's unfiltered `zizmor.yml` pull_request trigger was reviewed but not adopted: this repository keeps its explicit workflow/actions/dependabot/zizmor path filter, with every listed path backed by a real file and guarded by `check-workflows.py`. Upstream's CODEOWNERS, harden-runner egress audit, cargo-mutants and PR title/DCO gates are CI policy specific to its contributor flow and are recorded in `PARITY-MATRIX.md` rather than copied. `check-upstream-freshness.py` reports zero drift.
 - Starting minimised no longer reports a page that never mounted. The main window is hidden before the page mounts, WebKitGTK may not run scripts in an unmapped window, and the ten-second watchdog therefore warned on every tray start - a warning that is always wrong trains people to ignore the one that matters. It waits for the window to be on screen (re-armed by `show_window`, one at a time), writes an INFO line with the milestone timeline if it stays hidden, and warns only about a page that stayed blank while visible; `hidden_start_explains` covers the hidden-on-purpose case.
 - A cancelled scan no longer reports "No threats found." in text output. Only part of the targets had been covered, so the last line a person reads was an all-clear; `scan` now prints "Scan cancelled by user" and suppresses it, matching the `cancelled` status `--json` already carried (upstream #631). The test cancels a live scan through a blocking fake `clamscan` and fails with the old output when the condition is restored.

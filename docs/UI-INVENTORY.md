@@ -95,7 +95,8 @@ accessibility work while adopting safe upstream ideas additively.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
   actions, copy/export, fullscreen log, verdict/status badges.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
-  `ConfigPreferences.tsx`): 12 categories; deep-link `args.section`; optimistic per-key
+  `ConfigPreferences.tsx`): 13 categories including the optional YARA-X page;
+  deep-link `args.section`; optimistic per-key
   settings autosave with rollback; staged config validation, on-access loop prevention,
   manual configuration recovery, durable path tracking and explicit Save & Apply. A
   header **Save** button is available (disabled while clean); the Save category has a separate **Save & Apply** button, and switching
@@ -110,6 +111,10 @@ accessibility work while adopting safe upstream ideas additively.
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.
+  **YARA-X** manages the optional second engine: enable/disable, Core/Extended/Full
+  package choice, status/skipped-rule count, **Update Rules Now**, engine version,
+  license/YARA Forge links, and the clear rule-match/manual-review warning; local
+  YARA Rules stay a separate category.
 
 ## Shared UI components and visual language
 

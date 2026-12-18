@@ -1,3 +1,7 @@
+// The default settings object in settings.rs is one `json!` literal that
+// outgrows the default macro recursion limit.
+#![recursion_limit = "256"]
+
 pub type AppResult<T> = Result<T, String>;
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -32,6 +36,11 @@ pub mod updater;
 pub mod urlhaus;
 pub mod urlscan;
 pub mod virustotal;
+#[cfg(feature = "yara")]
+pub mod yara;
+#[cfg(not(feature = "yara"))]
+#[path = "yara_unavailable.rs"]
+pub mod yara;
 
 pub use common::{Context, Event, Job, Paths};
 use serde_json::Value;
@@ -69,6 +78,7 @@ pub fn dispatch(ctx: &Context, operation: &str, args: Value) -> AppResult<Value>
         "scheduler" => instrument(ctx, "scheduler", || scheduler::dispatch(ctx, action, args)),
         "platform" => instrument(ctx, "platform", || platform::dispatch(ctx, action, args)),
         "i18n" => instrument(ctx, "i18n", || i18n::dispatch(ctx, action, args)),
+        "yara" => instrument(ctx, "yara", || yara::dispatch(ctx, action, args)),
         "shutdown" => instrument(ctx, "shutdown", || shutdown::dispatch(ctx, action, args)),
         "privileged" => instrument(ctx, "privileged", || {
             privileged::dispatch(ctx, action, args)

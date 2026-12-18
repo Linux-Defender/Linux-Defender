@@ -21,6 +21,8 @@ A manual update needs an administrator prompt. On Flatpak and some minimal deskt
 
 ClamAV loads compatible signature files from its configured database directory. Linux Defender shows a recognized-file inventory and can pass selected local YARA files alongside that database for standalone scans. It does not yet install or automatically update every third-party feed. FreshClam and the system package/service own the shared ClamAV database.
 
+Optional [YARA-X](/Linux-Defender/docs/guides/yara/) is separate: off by default, it downloads a checksum-verified YARA Forge package (`core`, `extended`, or `full`) only when you enable it or run `linux-defender yara update`. It runs after ClamAV on scans you start and device scans, never on scheduled scans, and no rules are bundled in any package.
+
 ## Can I check a website URL or a folder with VirusTotal?
 
 Yes. Choose **Website URL** in Scan: **Both services** is the default and checks the URL with VirusTotal and urlscan together, or choose one service explicitly. VirusTotal also accepts one regular file through the Scan action (folders, symlinks and multiple targets keep it inactive with the reason shown beside it) and confirmed folder uploads through the separate folder action. These are online reputation checks: Linux Defender asks before sending data and keeps their results separate from the local ClamAV verdict. Review the provider's privacy and visibility terms before submitting.
@@ -47,7 +49,7 @@ Do not execute it. Quarantine unknown, critical, or high-severity files first; i
 
 ## Are false positives possible?
 
-Yes, especially for heuristic, packed, administrative, and potentially unwanted tools. Update definitions, research the exact detection, check provenance and hashes, and compare independent engines only when disclosure is acceptable. Keep a suspicious file quarantined while deciding. Report confirmed false-positive detections to the [ClamAV project](https://github.com/Cisco-Talos/clamav/issues/new/choose), including the exact signature name, file hash, and why the file is legitimate. Linux Defender does not maintain the signature database; it uses the host ClamAV definitions.
+Yes, especially for heuristic, packed, administrative, and potentially unwanted tools. YARA-X rule matches are indicators too; Core has fewer false positives while Extended and Full include noisier rules, and **Quarantine All** leaves rule matches in place for manual review. Update definitions, research the exact detection, check provenance and hashes, and compare independent engines only when disclosure is acceptable. Keep a suspicious file quarantined while deciding. Report confirmed ClamAV false-positive detections to the [ClamAV project](https://github.com/Cisco-Talos/clamav/issues/new/choose), including the exact signature name, file hash, and why the file is legitimate. Linux Defender does not maintain the ClamAV signature database; it uses the host ClamAV definitions.
 
 ## Will scans slow down my system?
 

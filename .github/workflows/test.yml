@@ -53,8 +53,11 @@ jobs:
           # Pull requests restore the main cache but never replace it.
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
+      - name: Check core without YARA-X
+        run: cargo check -p linux-defender-core --locked
+
       - name: Run headless core tests
-        run: cargo test -p linux-defender-core --locked
+        run: cargo test -p linux-defender-core --features yara --locked
 
   desktop:
     name: Tauri desktop build
@@ -240,5 +243,5 @@ jobs:
               groupadd -o -g "$HOST_GID" tester 2>/dev/null || true
               useradd -o -u "$HOST_UID" -g "$HOST_GID" -m tester
               chown -R "$HOST_UID:$HOST_GID" /src /usr/local/rustup
-              su - tester -c "export RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/tmp/cargo PATH=/usr/local/cargo/bin:\$PATH; mkdir -p /tmp/cargo; cd /src && cargo test -p linux-defender-core --locked"
+              su - tester -c "export RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/tmp/cargo PATH=/usr/local/cargo/bin:\$PATH; mkdir -p /tmp/cargo; cd /src && cargo test -p linux-defender-core --features yara --locked"
             '

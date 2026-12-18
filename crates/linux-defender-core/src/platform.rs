@@ -1627,6 +1627,8 @@ fn threat_details(result: &Value) -> Vec<Value> {
                 .into_iter()
                 .flatten()
         })
+        // YARA-X rule matches are never quarantined automatically.
+        .filter(|threat| !crate::scanner::is_rule_match(threat))
         .filter_map(|threat| {
             let path = threat.get("file_path").and_then(Value::as_str)?;
             let threat_name = threat.get("threat_name").and_then(Value::as_str)?;
@@ -1884,6 +1886,31 @@ mod appimage_integration_tests {
         assert_eq!(
             rewritten.bytes,
             Cow::Borrowed(b"Name=Unrelated\n".as_slice())
+        );
+    }
+}
+
+#[cfg(test)]
+mod threat_detail_tests {
+    use super::*;
+
+    #[test]
+    fn threat_details_skip_yara_rule_matches_and_deduplicate_clamav_threats() {
+        let result = json!({
+            "threat_details": [
+                {"file_path": "/tmp/a", "threat_name": "Eicar", "engine": "clamav"},
+                {"file_path": "/tmp/a", "threat_name": "YARA.Rule", "engine": "yara"}
+            ],
+            "per_target_results": [{
+                "threat_details": [
+                    {"file_path": "/tmp/a", "threat_name": "Eicar"},
+                    {"file_path": "/tmp/b", "threat_name": "YARA.Other", "engine": "yara"}
+                ]
+            }]
+        });
+        assert_eq!(
+            threat_details(&result),
+            vec![json!({"path": "/tmp/a", "threat_name": "Eicar"})]
         );
     }
 }

@@ -19,6 +19,7 @@ Linux Defender uses its own XDG data directory and Flatpak app ID. On first laun
 | Debug logs | `~/.local/share/linux-defender/debug/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/debug/` |
 | VirusTotal daily count | `~/.local/share/linux-defender/virustotal-quota.json` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/virustotal-quota.json` |
 | Theme stylesheets | `~/.config/linux-defender/themes/` | `~/.var/app/io.github.linuxdefender.linuxdefender/config/linux-defender/themes/` |
+| YARA-X rules, compiled rules, and state | `~/.local/share/linux-defender/yara/` | `~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/yara/` |
 
 `XDG_CONFIG_HOME` and `XDG_DATA_HOME` change native base paths. In Flatpak they apply inside the sandbox. Back up both locations, not only `settings.json`:
 
@@ -43,6 +44,8 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `scan_backend` | `"auto"` | `auto`, `daemon`, or `clamscan` |
 | `daemon_socket_path` | `""` | Optional daemon socket override |
 | `yara_rules_directory` | `""` | Folder of local YARA rules passed to standalone `clamscan` scans; empty keeps the bundled EICAR-test-only rule under `<data-dir>/yara/` |
+| `yara_enabled` | `false` | Opt in to the optional YARA-X engine after ClamAV on scans you start and device scans. The separate local YARA rules folder above stays unchanged; scheduled scans always use ClamAV only |
+| `yara_tier` | `"core"` | YARA Forge rule package: `core` (high-confidence), `extended`, or `full` (noisy). Unknown values fall back to `core`; changing tiers updates the installed package |
 | `virustotal_auto_hash_check` | `false` | Opt-in: after a scan, look up the SHA-256 of at most 20 files (100 MiB each) at VirusTotal. It never uploads a file and needs a configured API key; see [Desktop integrations](/Linux-Defender/docs/reference/desktop-integrations/) for the privacy bounds |
 | `audit_limited_scan` | `false` | The Security audit page also runs a bounded non-recursive scan of the top-level files in `/etc`, `/home`, and `/tmp` |
 | `show_live_progress` | `true` | Detailed scan progress |
@@ -132,6 +135,8 @@ Custom stylesheets are read by the core, not the webview. The `appearance.read` 
 ## Signature files and YARA rules
 
 Linux Defender scans with the configured host ClamAV database, which FreshClam maintains. The Database view can inventory recognized files in the configured database directory; that inventory alone does not prove that a running `clamd` loaded each file. Local YARA files are additive for standalone `clamscan` scans; daemon scans cannot load those per-scan rule files. Linux Defender does not install or update arbitrary third-party feeds.
+
+The optional YARA-X engine is separate from the local ClamAV YARA folder. It is off by default. When enabled, it checks for a new [YARA Forge](https://yarahq.github.io/) release weekly and downloads the selected `core`, `extended`, or `full` package from GitHub only after a published SHA-256 digest verifies it; no rule package is bundled. Rules and compiled files live in the `yara/` data directory shown above with owner-only permissions, and `linux-defender yara` manages them from the CLI. YARA-X runs after ClamAV on scans you start and device scans, skips files larger than 64 MiB and kernel pseudo filesystems, and leaves matches in place for manual review because rule matches can be false positives. Scheduled scans use ClamAV only. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/) for tiers, limits, licenses, and exit codes.
 
 ## Scan backend and mounted devices
 

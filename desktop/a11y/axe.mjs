@@ -34,7 +34,7 @@ const pages = [
   ["Results", "Results"],
   ["Profiles", "Profiles"],
 ];
-const preferenceCategories = ["Behavior", "Exclusions", "Database", "Scanner", "Scheduled", "Device Scan", "On-Access", "YARA Rules", "VirusTotal", "urlscan.io", "Debug", "Save"];
+const preferenceCategories = ["Behavior", "Exclusions", "Database", "Scanner", "Scheduled", "Device Scan", "On-Access", "YARA Rules", "YARA-X", "VirusTotal", "urlscan.io", "Debug", "Save"];
 const schemes = ["light", "dark"];
 
 const { origin, close: closeServer } = await serveStatic(root);

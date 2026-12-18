@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -24,13 +25,74 @@ class YaraBoundaryTests(unittest.TestCase):
             '    condition:\n        $eicar\n}\n'
         )
 
+    def _fixture(self, root: Path) -> None:
+        self._add_default_rule(root)
+        core = root / "crates/linux-defender-core/src"
+        core.mkdir(parents=True)
+        (root / "crates/linux-defender-core/Cargo.toml").write_text(
+            'yara = ["dep:yara-x"]\n'
+            "yara-x = { workspace = true, optional = true }\n"
+        )
+        desktop = root / "desktop/src"
+        desktop.mkdir(parents=True, exist_ok=True)
+        (root / "desktop/src-tauri").mkdir(parents=True)
+        (root / "desktop/src-tauri/Cargo.toml").write_text(
+            'linux-defender-core = { path = "../../crates/linux-defender-core", features = ["yara"] }\n'
+        )
+        # Mirrors the real defaults entries, so the guard is proven against
+        # the shape settings.rs actually uses.
+        (core / "settings.rs").write_text(
+            '("yara_rules_directory", Value::String("".into())),\n'
+            '("yara_enabled", Value::Bool(false)),\n'
+            '("yara_tier", Value::String("core".into())),\n'
+        )
+        (core / "scanner.rs").write_text(
+            "MAX_LOCAL_YARA_FILES MAX_LOCAL_YARA_FILE_BYTES MAX_LOCAL_YARA_TOTAL_BYTES provision_default_yara\n"
+            "crate::yara::active_rules(ctx); if request.scheduled {}\n"
+        )
+        (core / "yara.rs").write_text(
+            "// https://api.github.com/repos/YARAHQ/yara-forge/releases/latest\n"
+            "digest_verified MAX_PACKAGE_ZIP MAX_RULES_SOURCE MAX_SCAN_FILE SCAN_TIMEOUT\n"
+            "fn auto_update(ctx) {} fn update_due(ctx) {}\n"
+        )
+        for rel in (
+            "website/src/content/docs/docs/reference/scan-backends.md",
+            "website/src/content/docs/docs/guides/settings.md",
+        ):
+            path = root / rel
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("ClamAV subset and host database are required.\n")
+        guide = root / "website/src/content/docs/docs/guides/yara.md"
+        guide.write_text(
+            "Use YARA Forge rules after a SHA-256 check. No YARA-X rules are bundled.\n"
+            "Scheduled scans use ClamAV only.\n"
+        )
+        (desktop / "suggestedYara.ts").write_text(
+            "SUGGESTED_YARA_SOURCES; nothing is downloaded or enabled automatically\n"
+        )
+        example_dir = root / "assets/yara"
+        example_dir.mkdir(parents=True, exist_ok=True)
+        example = example_dir / "linux-defender-examples.yar.example"
+        example.write_text('rule ok { strings: $a = "x" condition: $a }\n')
+        docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
+        docs.write_text("linux-defender-examples.yar.example; ClamAV subset and host database are required.\n")
+        source = desktop / "suggestedYara.ts"
+        source.write_text(
+            source.read_text(encoding="utf-8")
+            + "\nexport const YARA_EXAMPLE_RULES = "
+            + json.dumps(example.read_text(encoding="utf-8"))
+            + ";\n"
+        )
+        (root / "scripts").mkdir()
+        (root / "scripts/cross-layer-contracts.json").write_text('{"id": "yara"}')
+
     def test_real_repository_passes(self) -> None:
         self.assertEqual(guard.check(), [])
 
     def test_bundled_rule_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self._add_default_rule(root)
+            self._fixture(root)
             (root / "rules.yar").write_text("rule x { condition: true }")
             failures = guard.check(root)
             self.assertTrue(any("unexpected YARA rules bundled" in f for f in failures))
@@ -38,42 +100,53 @@ class YaraBoundaryTests(unittest.TestCase):
     def test_missing_bound_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            self._add_default_rule(root)
-            core = root / "crates/linux-defender-core/src"
-            core.mkdir(parents=True)
-            # Mirrors the real defaults entry, so the guard is proven against
-            # the shape settings.rs actually uses.
-            (core / "settings.rs").write_text(
-                '("yara_rules_directory", Value::String("".into())),\n'
-            )
-            (core / "scanner.rs").write_text("MAX_LOCAL_YARA_FILES MAX_LOCAL_YARA_FILE_BYTES MAX_LOCAL_YARA_TOTAL_BYTES provision_default_yara\n")
-            for rel in (
-                "website/src/content/docs/docs/reference/scan-backends.md",
-                "website/src/content/docs/docs/guides/settings.md",
-            ):
-                path = root / rel
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text("ClamAV subset and host database are required.\n")
-            desktop = root / "desktop/src"
-            desktop.mkdir(parents=True, exist_ok=True)
-            (desktop / "suggestedYara.ts").write_text(
-                "SUGGESTED_YARA_SOURCES; nothing is downloaded or enabled automatically\n"
-            )
-            example_dir = root / "assets/yara"
-            example_dir.mkdir(parents=True, exist_ok=True)
-            example = example_dir / "linux-defender-examples.yar.example"
-            example.write_text("rule ok { strings: $a = \"x\" condition: $a }\n")
-            docs = root / "website/src/content/docs/docs/reference/scan-backends.md"
-            docs.write_text("linux-defender-examples.yar.example; ClamAV subset and host database are required.\n")
-            source = desktop / "suggestedYara.ts"
-            import json
-            source.write_text(source.read_text(encoding="utf-8") + "\nexport const YARA_EXAMPLE_RULES = " + json.dumps(example.read_text(encoding="utf-8")) + ";\n")
-            (root / "scripts").mkdir()
-            (root / "scripts/cross-layer-contracts.json").write_text('{"id": "yara"}')
+            self._fixture(root)
             self.assertEqual(guard.check(root), [])
-            (core / "scanner.rs").write_text("no bounds\n")
+            core = root / "crates/linux-defender-core/src"
+            (core / "scanner.rs").write_text(
+                "crate::yara::active_rules(ctx); if request.scheduled {}\n"
+            )
             failures = guard.check(root)
             self.assertTrue(any("MAX_LOCAL_YARA_FILES" in f for f in failures))
+
+    def test_yara_x_feature_defaults_and_gate_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            self.assertEqual(guard.check(root), [])
+            desktop = root / "desktop/src-tauri/Cargo.toml"
+            desktop.write_text('linux-defender-core = { path = "../../crates/linux-defender-core" }\n')
+            failures = guard.check(root)
+            self.assertTrue(any("desktop Cargo.toml must enable" in f for f in failures))
+
+            self._fixture(Path(tmp) / "second")
+            root = Path(tmp) / "second"
+            scanner = root / "crates/linux-defender-core/src/scanner.rs"
+            text = scanner.read_text()
+            scanner.write_text(text.replace("if request.scheduled", "if false"))
+            failures = guard.check(root)
+            self.assertTrue(any("must skip YARA-X for scheduled scans" in f for f in failures))
+
+    def test_yara_x_defaults_and_guide_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            settings = root / "crates/linux-defender-core/src/settings.rs"
+            settings.write_text(
+                settings.read_text().replace(
+                    '("yara_enabled", Value::Bool(false)),',
+                    '("yara_enabled", Value::Bool(true)),',
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(any("YARA-X must default to disabled" in f for f in failures))
+
+            self._fixture(Path(tmp) / "second")
+            root = Path(tmp) / "second"
+            guide = root / "website/src/content/docs/docs/guides/yara.md"
+            guide.unlink()
+            failures = guard.check(root)
+            self.assertTrue(any("YARA-X guide" in f for f in failures))
 
 
 if __name__ == "__main__":

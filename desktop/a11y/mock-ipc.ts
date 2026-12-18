@@ -59,6 +59,7 @@ const profile = {
 
 const threats = [
   { file_path: "/home/user/Downloads/eicar.com", threat_name: "Win.Test.EICAR_HDB-1", category: "test", severity: "low" },
+  { file_path: "/home/user/Downloads/tool.bin", threat_name: "YARA.Example_Rule", category: "YARA", severity: "medium", engine: "yara" },
 ];
 
 const scanResult = {
@@ -67,14 +68,14 @@ const scanResult = {
   path: "/home/user/Downloads",
   scanned_files: 1280,
   scanned_dirs: 96,
-  infected_count: 1,
+  infected_count: 2,
   threat_details: threats,
   skipped_files: [],
   skipped_count: 0,
 };
 
 const logEntries = [
-  { id: "log-1", timestamp: iso(2), type: "scan", status: "infected", summary: "Scan of /home/user/Downloads: 1 threat", scanned_files: 1280, infected_count: 1, details: "Scanned 1280 files", path: "/home/user/Downloads", duration: 12.4, scheduled: false },
+  { id: "log-1", timestamp: iso(2), type: "scan", status: "infected", summary: "Scan of /home/user/Downloads: 2 threats", scanned_files: 1280, infected_count: 2, details: "Scanned 1280 files", path: "/home/user/Downloads", duration: 12.4, scheduled: false },
   { id: "log-2", timestamp: iso(30), type: "update", status: "success", summary: "Virus database updated", details: "main.cvd, daily.cld", duration: 8.1, scheduled: true },
 ];
 
@@ -151,6 +152,8 @@ const defaultSettings: Record<string, unknown> = {
   ],
   scan_backend: "auto",
   yara_rules_directory: "",
+  yara_enabled: false,
+  yara_tier: "core",
   daemon_socket_path: "",
   clamd_conf_path: "",
   freshclam_conf_path: "",
@@ -275,6 +278,17 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     scope: "user",
   }),
   "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "yara.status": () => ({
+    available: true,
+    enabled: false,
+    tier: "core",
+    installed: false,
+    update_due: true,
+    engine_version: "1.25.0",
+    state: { release: null, rules_compiled: 0, skipped_total: 0, checked_at: null, digest_verified: true },
+  }),
+  "yara.update": () => ({ updated: false, reason: "disabled" }),
+  "yara.auto_update": () => ({ updated: false, reason: "disabled" }),
   "virustotal.can_scan": (args) => ({ file: /\/[^/]+\.[^/]+$/.test(String(args.path)) }),
   "config.detect": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, exists: true, readable: true }),
   "config.load": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, readable: true, values: {} }),

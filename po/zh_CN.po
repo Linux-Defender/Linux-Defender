@@ -4,12 +4,10 @@
 # SPDX-FileCopyrightText: 2026 Markson Hosben <marksonhosben@proton.me>
 msgid ""
 msgstr ""
-"无论来自发行版软件包、Flatpak、Snap、AUR 配方还是 Nix "
-"flake，这个窗口都是同一个应用；只是打包方式不同。只有受保护的主机 ClamAV 设置需要特权助手。"
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-12 20:19-0500\n"
+"POT-Creation-Date: 2026-12-18 17:26-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -20,412 +18,393 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 23.08.5\n"
 
-#: crates/linux-defender-core/src/audit.rs:450
+#: crates/linux-defender-core/src/audit.rs:449
 msgid "ClamAV is not installed"
 msgstr "未安装 ClamAV"
 
-msgid "Could not find the running freshclam service"
-msgstr "找不到正在运行的 freshclam 服务"
-
-#: crates/linux-defender-core/src/audit.rs:456
+#: crates/linux-defender-core/src/audit.rs:455
 msgid "Install ClamAV to enable virus scanning"
 msgstr "安装 ClamAV 以启用病毒扫描"
 
-#: crates/linux-defender-core/src/audit.rs:474
+#: crates/linux-defender-core/src/audit.rs:473
 msgid "Installed: {version}"
 msgstr "已安装：{version}"
 
-msgid "No further entries to show."
-msgstr "没有更多条目可显示。"
-
-msgid "Restart requested for the freshclam service ({unit})"
-msgstr "已请求重启 freshclam 服务（{unit}）"
-
-msgid "See per-distribution instructions"
-msgstr "查看各发行版的安装说明"
-
-#: crates/linux-defender-core/src/scheduler.rs:515
-msgid "The AppImage for scheduled scans is missing or cannot be executed."
-msgstr "计划扫描所用的 AppImage 缺失或无法执行。"
-
-#: crates/linux-defender-core/src/audit.rs:491
+#: crates/linux-defender-core/src/audit.rs:490
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "已是最新（构建于 {date}，距今 {days} 天）"
 
-#: crates/linux-defender-core/src/audit.rs:509
-#: crates/linux-defender-core/src/audit.rs:530
+#: crates/linux-defender-core/src/audit.rs:508
+#: crates/linux-defender-core/src/audit.rs:529
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "病毒库构建于 {date}（距今 {days} 天）"
 
-#: crates/linux-defender-core/src/audit.rs:518
+#: crates/linux-defender-core/src/audit.rs:517
 msgid "Update virus database to ensure protection"
 msgstr "更新病毒库以确保防护"
 
-#: crates/linux-defender-core/src/audit.rs:538
+#: crates/linux-defender-core/src/audit.rs:537
 msgid "Database is critically outdated. Update immediately."
 msgstr "病毒库已严重过期，请立即更新。"
 
-#: crates/linux-defender-core/src/audit.rs:559
+#: crates/linux-defender-core/src/audit.rs:558
 msgid "Database files exist but age could not be determined"
 msgstr "病毒库文件存在，但无法确定其生成时间"
 
-#: crates/linux-defender-core/src/audit.rs:564
+#: crates/linux-defender-core/src/audit.rs:563
 msgid "No virus database found"
 msgstr "未找到病毒库"
 
-#: crates/linux-defender-core/src/audit.rs:568
+#: crates/linux-defender-core/src/audit.rs:567
 msgid "Download virus database"
 msgstr "下载病毒库"
 
-#: crates/linux-defender-core/src/audit.rs:586
+#: crates/linux-defender-core/src/audit.rs:585
 msgid "Service {name} is running"
 msgstr "服务 {name} 正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:598
+#: crates/linux-defender-core/src/audit.rs:597
 msgid "Daemon is responding"
 msgstr "守护进程响应正常"
 
-#: crates/linux-defender-core/src/audit.rs:606
+#: crates/linux-defender-core/src/audit.rs:605
 msgid "ClamAV daemon is not running"
 msgstr "ClamAV 守护进程未运行"
 
-#: crates/linux-defender-core/src/audit.rs:608
+#: crates/linux-defender-core/src/audit.rs:607
 msgid "Start the daemon for faster scanning"
 msgstr "启动守护进程以加快扫描速度"
 
-#: crates/linux-defender-core/src/audit.rs:629
+#: crates/linux-defender-core/src/audit.rs:628
 msgid "Freshclam service is active"
 msgstr "Freshclam 服务正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:637
+#: crates/linux-defender-core/src/audit.rs:636
 msgid "Freshclam automatic update service is not running"
 msgstr "Freshclam 自动更新服务未运行"
 
-#: crates/linux-defender-core/src/audit.rs:642
+#: crates/linux-defender-core/src/audit.rs:641
 msgid "Enable automatic database updates"
 msgstr "启用病毒库自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:666
+#: crates/linux-defender-core/src/audit.rs:665
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:674
+#: crates/linux-defender-core/src/audit.rs:673
 msgid "Scheduled scans are not enabled"
 msgstr "尚未启用定时扫描"
 
-#: crates/linux-defender-core/src/audit.rs:676
+#: crates/linux-defender-core/src/audit.rs:675
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "请在“首选项 → 计划”中启用定时扫描"
 
-#: crates/linux-defender-core/src/audit.rs:687
+#: crates/linux-defender-core/src/audit.rs:686
 msgid "No scheduling backend is available on this system"
 msgstr "此系统上没有可用的计时调度后端"
 
-#: crates/linux-defender-core/src/audit.rs:692
+#: crates/linux-defender-core/src/audit.rs:691
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "定时扫描需要 systemd 用户会话或 cron"
 
-#: crates/linux-defender-core/src/audit.rs:882
+#: crates/linux-defender-core/src/audit.rs:893
 msgid "Open Ports"
 msgstr "Open Ports"
 
-msgid "You are on the first page."
-msgstr "您已在第一页。"
-
-#: crates/linux-defender-core/src/audit.rs:888
+#: crates/linux-defender-core/src/audit.rs:899
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} 个端口正在监听，风险端口：{ports}"
 
-#: crates/linux-defender-core/src/audit.rs:899
+#: crates/linux-defender-core/src/audit.rs:910
 msgid "Review if these services need to be exposed"
 msgstr "确认这些服务是否需要对外开放"
 
-#: crates/linux-defender-core/src/audit.rs:906
+#: crates/linux-defender-core/src/audit.rs:917
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} 个端口正在监听"
 
-#: crates/linux-defender-core/src/audit.rs:914
+#: crates/linux-defender-core/src/audit.rs:925
 msgid "Review open ports and close unnecessary services"
 msgstr "检查开放端口并关闭不必要的服务"
 
-#: crates/linux-defender-core/src/audit.rs:927
+#: crates/linux-defender-core/src/audit.rs:938
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "部分网络套接字记录无法读取。"
 
-#: crates/linux-defender-core/src/audit.rs:934
+#: crates/linux-defender-core/src/audit.rs:945
 msgid "No open ports detected"
 msgstr "未检测到开放端口"
 
-#: crates/linux-defender-core/src/audit.rs:986
+#: crates/linux-defender-core/src/audit.rs:997
 msgid "AppArmor is enabled"
 msgstr "AppArmor 已启用"
 
-#: crates/linux-defender-core/src/audit.rs:996
+#: crates/linux-defender-core/src/audit.rs:1007
 msgid "AppArmor module is loaded but not enabled"
 msgstr "AppArmor 模块已加载但未启用"
 
-#: crates/linux-defender-core/src/audit.rs:998
+#: crates/linux-defender-core/src/audit.rs:1009
 msgid "Enable AppArmor for application sandboxing"
 msgstr "启用 AppArmor 以实现应用程序沙箱隔离"
 
-#: crates/linux-defender-core/src/audit.rs:1021
+#: crates/linux-defender-core/src/audit.rs:1032
 msgid "SELinux is enforcing"
 msgstr "SELinux 处于强制模式"
 
-#: crates/linux-defender-core/src/audit.rs:1029
+#: crates/linux-defender-core/src/audit.rs:1040
 msgid "SELinux is in permissive mode"
 msgstr "SELinux 处于宽容模式"
 
-#: crates/linux-defender-core/src/audit.rs:1031
+#: crates/linux-defender-core/src/audit.rs:1042
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "建议切换到强制模式以增强防护"
 
-#: crates/linux-defender-core/src/audit.rs:1043
+#: crates/linux-defender-core/src/audit.rs:1054
 msgid "SELinux is disabled"
 msgstr "SELinux 已禁用"
 
-#: crates/linux-defender-core/src/audit.rs:1046
+#: crates/linux-defender-core/src/audit.rs:1057
 msgid "Enable SELinux for mandatory access control"
 msgstr "启用 SELinux 以实施强制访问控制"
 
-#: crates/linux-defender-core/src/audit.rs:1054
 #: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1076
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1092
+#: crates/linux-defender-core/src/audit.rs:1103
 msgid "Automatic security updates are enabled"
 msgstr "已启用自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1103
+#: crates/linux-defender-core/src/audit.rs:1114
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades 已安装但已禁用"
 
-#: crates/linux-defender-core/src/audit.rs:1105
+#: crates/linux-defender-core/src/audit.rs:1116
 msgid "Enable automatic security updates"
 msgstr "启用自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1119
+#: crates/linux-defender-core/src/audit.rs:1130
 msgid "DNF automatic updates are enabled"
 msgstr "已启用 DNF 自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:1130
+#: crates/linux-defender-core/src/audit.rs:1141
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic 已安装，但定时器未激活"
 
-#: crates/linux-defender-core/src/audit.rs:1135
+#: crates/linux-defender-core/src/audit.rs:1146
 msgid "Enable automatic updates"
 msgstr "启用自动更新"
 
-#: crates/linux-defender-core/src/audit.rs:1149
+#: crates/linux-defender-core/src/audit.rs:1160
 msgid "Could not determine automatic update status"
 msgstr "无法确定自动更新状态"
 
-#: crates/linux-defender-core/src/audit.rs:1151
+#: crates/linux-defender-core/src/audit.rs:1162
 msgid "Configure automatic security updates"
 msgstr "配置自动安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1166
+#: crates/linux-defender-core/src/audit.rs:1177
 msgid "System reboot required to apply updates"
 msgstr "需要重启系统以应用更新"
 
-#: crates/linux-defender-core/src/audit.rs:1168
+#: crates/linux-defender-core/src/audit.rs:1179
 msgid "Reboot the system to apply pending security updates"
 msgstr "重启系统以应用待处理的安全更新"
 
-#: crates/linux-defender-core/src/audit.rs:1190
+#: crates/linux-defender-core/src/audit.rs:1201
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1191
+#: crates/linux-defender-core/src/audit.rs:1202
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1198
+#: crates/linux-defender-core/src/audit.rs:1209
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1199
+#: crates/linux-defender-core/src/audit.rs:1210
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1214
+#: crates/linux-defender-core/src/audit.rs:1225
 msgid "{name} is installed but not running"
 msgstr "{name} 已安装但未运行"
 
-#: crates/linux-defender-core/src/audit.rs:1233
+#: crates/linux-defender-core/src/audit.rs:1244
 msgid "No intrusion detection system found"
 msgstr "未找到入侵检测系统"
 
-#: crates/linux-defender-core/src/audit.rs:1235
+#: crates/linux-defender-core/src/audit.rs:1246
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "安装 fail2ban 或 CrowdSec 以抵御攻击"
 
-#: crates/linux-defender-core/src/audit.rs:1262
+#: crates/linux-defender-core/src/audit.rs:1273
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "SSH 服务器未运行（无远程攻击面）"
 
-#: crates/linux-defender-core/src/audit.rs:1276
+#: crates/linux-defender-core/src/audit.rs:1287
 msgid "SSH server is running"
 msgstr "SSH 服务器正在运行"
 
-#: crates/linux-defender-core/src/audit.rs:1286
+#: crates/linux-defender-core/src/audit.rs:1297
 msgid "Could not read SSH configuration"
 msgstr "无法读取 SSH 配置"
 
-#: crates/linux-defender-core/src/audit.rs:1305
+#: crates/linux-defender-core/src/audit.rs:1316
 msgid "Root login: {value}"
 msgstr "root 登录：{value}"
 
-#: crates/linux-defender-core/src/audit.rs:1317
+#: crates/linux-defender-core/src/audit.rs:1328
 msgid "Root login is allowed ({value})"
 msgstr "允许 root 登录（{value}）"
 
-#: crates/linux-defender-core/src/audit.rs:1323
+#: crates/linux-defender-core/src/audit.rs:1334
 msgid "Disable root SSH login for security"
 msgstr "禁用 root 用户的 SSH 登录以提高安全性"
 
-#: crates/linux-defender-core/src/audit.rs:1338
+#: crates/linux-defender-core/src/audit.rs:1349
 msgid "Password authentication is disabled (key-only)"
 msgstr "已禁用密码认证（仅允许密钥认证）"
 
-#: crates/linux-defender-core/src/audit.rs:1346
+#: crates/linux-defender-core/src/audit.rs:1357
 msgid "Password authentication is enabled"
 msgstr "已启用密码认证"
 
-#: crates/linux-defender-core/src/audit.rs:1348
+#: crates/linux-defender-core/src/audit.rs:1359
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "建议禁用密码认证，改用 SSH 密钥"
 
-#: crates/linux-defender-core/src/audit.rs:1366
+#: crates/linux-defender-core/src/audit.rs:1377
 msgid "X11 forwarding is disabled"
 msgstr "已禁用 X11 转发"
 
-#: crates/linux-defender-core/src/audit.rs:1374
+#: crates/linux-defender-core/src/audit.rs:1385
 msgid "X11 forwarding is enabled"
 msgstr "已启用 X11 转发"
 
-#: crates/linux-defender-core/src/audit.rs:1376
+#: crates/linux-defender-core/src/audit.rs:1387
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "禁用 X11 转发以缩小攻击面"
 
-#: crates/linux-defender-core/src/audit.rs:1439
+#: crates/linux-defender-core/src/audit.rs:1450
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1462
+#: crates/linux-defender-core/src/audit.rs:1473
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster 正在运行并保护网络连接"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1488
+#: crates/linux-defender-core/src/audit.rs:1499
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr "在 Portmaster 中授权 Linux Defender 查看各模块状态"
 
-#: crates/linux-defender-core/src/audit.rs:1494
+#: crates/linux-defender-core/src/audit.rs:1505
 msgid "Authorize"
 msgstr "授权"
 
-#: crates/linux-defender-core/src/audit.rs:1505
+#: crates/linux-defender-core/src/audit.rs:1516
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster 已安装但未运行"
 
-#: crates/linux-defender-core/src/audit.rs:1507
+#: crates/linux-defender-core/src/audit.rs:1518
 msgid "Start the Portmaster service to enable network protection"
 msgstr "启动 Portmaster 服务以启用网络保护"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1521
+#: crates/linux-defender-core/src/audit.rs:1532
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "未检测到 — 可选的网络监控工具和应用程序防火墙"
 
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1548
 msgid "Could not probe Portmaster: {error}"
 msgstr "无法探测 Portmaster：{error}"
 
-#: crates/linux-defender-core/src/audit.rs:1596
+#: crates/linux-defender-core/src/audit.rs:1607
 msgid "{name} is not installed"
 msgstr "未安装 {name}"
 
-#: crates/linux-defender-core/src/audit.rs:1603
+#: crates/linux-defender-core/src/audit.rs:1614
 msgid "Install {name} for comprehensive security auditing"
 msgstr "安装 {name} 以进行全面的安全审计"
 
-#: crates/linux-defender-core/src/audit.rs:1609
+#: crates/linux-defender-core/src/audit.rs:1620
 msgid "Install chkrootkit for rootkit detection"
 msgstr "安装 chkrootkit 以检测 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1612
+#: crates/linux-defender-core/src/audit.rs:1623
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
-#: crates/linux-defender-core/src/audit.rs:1632
+#: crates/linux-defender-core/src/audit.rs:1643
 msgid "Authentication was cancelled"
 msgstr "身份验证已取消"
 
-#: crates/linux-defender-core/src/audit.rs:1640
+#: crates/linux-defender-core/src/audit.rs:1651
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Lynis 审计在 5 分钟后超时"
 
-#: crates/linux-defender-core/src/audit.rs:1642
+#: crates/linux-defender-core/src/audit.rs:1653
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "rootkit 扫描在 5 分钟后超时"
 
-#: crates/linux-defender-core/src/audit.rs:1662
-#: crates/linux-defender-core/src/audit.rs:1709
+#: crates/linux-defender-core/src/audit.rs:1673
+#: crates/linux-defender-core/src/audit.rs:1720
 msgid "Failed to run Lynis: {error}"
 msgstr "运行 Lynis 失败：{error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1668
+#: crates/linux-defender-core/src/audit.rs:1679
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1738
+#: crates/linux-defender-core/src/audit.rs:1749
 msgid "Score: {score}/100"
 msgstr "得分：{score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1746
+#: crates/linux-defender-core/src/audit.rs:1757
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "运行 'sudo lynis audit system' 以获取详细建议"
 
-#: crates/linux-defender-core/src/audit.rs:1763
+#: crates/linux-defender-core/src/audit.rs:1774
 msgid "Audit completed (exit code {code})"
 msgstr "审计已完成（退出码 {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1820
-#: crates/linux-defender-core/src/audit.rs:1834
+#: crates/linux-defender-core/src/audit.rs:1831
+#: crates/linux-defender-core/src/audit.rs:1845
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "无法完成 rootkit 扫描（退出码 {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1848
+#: crates/linux-defender-core/src/audit.rs:1859
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1851
+#: crates/linux-defender-core/src/audit.rs:1862
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1877
+#: crates/linux-defender-core/src/audit.rs:1888
 msgid "No rootkits detected"
 msgstr "未检测到 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1889
+#: crates/linux-defender-core/src/audit.rs:1900
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "检测到 {count} 个疑似 rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1897
+#: crates/linux-defender-core/src/audit.rs:1908
 msgid "Investigate the detected threats immediately"
 msgstr "请立即调查检测到的威胁"
 
-#: crates/linux-defender-core/src/audit.rs:2058
+#: crates/linux-defender-core/src/audit.rs:2069
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "防火墙"
@@ -798,45 +777,48 @@ msgstr "OpenSnitch 图形界面不可用。"
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "无法启动 OpenSnitch 图形界面：{error}"
 
-#: crates/linux-defender-core/src/cli.rs:113
-#: crates/linux-defender-core/src/cli.rs:361
-#: crates/linux-defender-core/src/cli.rs:380
-#: crates/linux-defender-core/src/cli.rs:552
-#: crates/linux-defender-core/src/cli.rs:561
+#: crates/linux-defender-core/src/cli.rs:116
+#: crates/linux-defender-core/src/cli.rs:374
+#: crates/linux-defender-core/src/cli.rs:393
+#: crates/linux-defender-core/src/cli.rs:571
 #: crates/linux-defender-core/src/cli.rs:593
-#: crates/linux-defender-core/src/cli.rs:633
-#: crates/linux-defender-core/src/cli.rs:1369
-#: crates/linux-defender-core/src/cli.rs:1411
-#: crates/linux-defender-core/src/cli.rs:2034
-#: crates/linux-defender-core/src/cli.rs:2039
+#: crates/linux-defender-core/src/cli.rs:625
+#: crates/linux-defender-core/src/cli.rs:665
+#: crates/linux-defender-core/src/cli.rs:1443
+#: crates/linux-defender-core/src/cli.rs:1485
+#: crates/linux-defender-core/src/cli.rs:2203
+#: crates/linux-defender-core/src/cli.rs:2275
+#: crates/linux-defender-core/src/cli.rs:2378
+#: crates/linux-defender-core/src/cli.rs:2389
+#: crates/linux-defender-core/src/cli.rs:2394
 msgid "error"
 msgstr "错误"
 
-#: crates/linux-defender-core/src/cli.rs:114
+#: crates/linux-defender-core/src/cli.rs:117
 msgid "Unknown command: {command}"
 msgstr "未知命令：{command}"
 
 #. Translators: The em dash separates the application name from its description.
-#: crates/linux-defender-core/src/cli.rs:197
+#: crates/linux-defender-core/src/cli.rs:203
 msgid "Linux Defender — ClamAV antivirus management\n"
 msgstr "Linux Defender — ClamAV antivirus management\n"
 
-#: crates/linux-defender-core/src/cli.rs:203
+#: crates/linux-defender-core/src/cli.rs:209
 msgid "Usage:"
 msgstr "用法："
 
 #. Translators: Keep `linux-defender` unchanged; it is the command name.
-#: crates/linux-defender-core/src/cli.rs:206
+#: crates/linux-defender-core/src/cli.rs:212
 msgid "  linux-defender                   Launch the graphical interface"
 msgstr "  linux-defender                   启动图形界面"
 
 #. Translators: Keep `linux-defender`, `<command>`, and `[args]` unchanged; they are command syntax.
-#: crates/linux-defender-core/src/cli.rs:214
+#: crates/linux-defender-core/src/cli.rs:220
 msgid "  linux-defender <command> [args]   Run a CLI command\n"
 msgstr "  linux-defender <command> [args]   运行 CLI 命令\n"
 
 #. Translators: Keep `linux-defender`, `--open`, `--`, and `<path>...` unchanged.
-#: crates/linux-defender-core/src/cli.rs:222
+#: crates/linux-defender-core/src/cli.rs:228
 msgid ""
 "  linux-defender --open <path>...  Open paths in the graphical interface\n"
 "  linux-defender -- <path>...      Same as --open\n"
@@ -844,7 +826,7 @@ msgstr ""
 "  linux-defender --open <path>...  Open paths in the graphical interface\n"
 "  linux-defender -- <path>...      Same as --open\n"
 
-#: crates/linux-defender-core/src/cli.rs:230
+#: crates/linux-defender-core/src/cli.rs:236
 msgid ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
@@ -852,11 +834,11 @@ msgstr ""
 "An existing file or directory in the current directory takes precedence over "
 "a subcommand of the same name only when no other arguments follow."
 
-#: crates/linux-defender-core/src/cli.rs:235
+#: crates/linux-defender-core/src/cli.rs:241
 msgid "Commands:"
 msgstr "命令："
 
-#: crates/linux-defender-core/src/cli.rs:239
+#: crates/linux-defender-core/src/cli.rs:245
 msgid ""
 "\n"
 "Common per-command options:"
@@ -865,96 +847,101 @@ msgstr ""
 "Common per-command options:"
 
 #. Translators: Keep `--json` and `JSON` unchanged; they are a CLI flag and data format.
-#: crates/linux-defender-core/src/cli.rs:242
+#: crates/linux-defender-core/src/cli.rs:248
 msgid "  --json                   Machine-readable JSON output"
 msgstr "  --json                   输出机器可读的 JSON"
 
 #. Translators: Keep `-v` and `--verbose` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:250
+#: crates/linux-defender-core/src/cli.rs:256
 msgid "  -v, --verbose            Verbose output (scan only)"
 msgstr "  -v, --verbose            Verbose output (scan only)"
 
 #. Translators: Keep `-h` and `--help` unchanged; they are CLI flags.
-#: crates/linux-defender-core/src/cli.rs:258
+#: crates/linux-defender-core/src/cli.rs:264
 msgid "  -h, --help               Show help for any command\n"
 msgstr "  -h, --help               显示任意命令的帮助\n"
 
 #. Translators: Keep the quoted `linux-defender help <command>` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:266
+#: crates/linux-defender-core/src/cli.rs:272
 msgid "Run 'linux-defender help <command>' for usage examples."
 msgstr "运行 'linux-defender help <command>' 查看用法示例。"
 
 #. Translators: Keep the quoted `linux-defender` command unchanged.
-#: crates/linux-defender-core/src/cli.rs:274
+#: crates/linux-defender-core/src/cli.rs:280
 msgid "Run 'linux-defender' without arguments to launch the GUI."
 msgstr "不带参数运行 'linux-defender' 即可启动图形界面。"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:286
+#: crates/linux-defender-core/src/cli.rs:292
 msgid "Scan files or directories for threats"
 msgstr "扫描文件或目录以查找威胁"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:293
+#: crates/linux-defender-core/src/cli.rs:299
 msgid "Manage quarantined files"
 msgstr "管理已隔离的文件"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:300
+#: crates/linux-defender-core/src/cli.rs:306
 msgid "Manage scan profiles"
 msgstr "管理扫描配置文件"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:307
+#: crates/linux-defender-core/src/cli.rs:313
 msgid "Show ClamAV and Linux Defender status"
 msgstr "Show ClamAV and Linux Defender status"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:314
+#: crates/linux-defender-core/src/cli.rs:320
 msgid "View scan history"
 msgstr "查看扫描历史记录"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:321
+#: crates/linux-defender-core/src/cli.rs:327
+msgid "Update YARA-X rules and scan with them (optional engine)"
+msgstr "更新 YARA-X 规则并用其扫描（可选引擎）"
+
+#. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
+#: crates/linux-defender-core/src/cli.rs:334
 msgid ""
 "Install the polkit helper for saving system ClamAV configs (native host only)"
 msgstr "安装 polkit 辅助程序，以保存系统 ClamAV 配置（仅限宿主机原生环境）"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:328
+#: crates/linux-defender-core/src/cli.rs:341
 msgid "Show this help message"
 msgstr "显示此帮助信息"
 
 #. Translators: Keep `linux-defender` and `[COMMAND]` command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/cli.rs:343
+#: crates/linux-defender-core/src/cli.rs:356
 msgid "Usage: linux-defender help [COMMAND]"
 msgstr "用法：linux-defender help [COMMAND]"
 
-#: crates/linux-defender-core/src/cli.rs:351
+#: crates/linux-defender-core/src/cli.rs:364
 msgid ""
 "Display an overview of all commands or detailed help for a specific one."
 msgstr "显示所有命令的概览，或指定命令的详细帮助。"
 
 #. Translators: Keep `help` unchanged; it is the literal CLI subcommand.
-#: crates/linux-defender-core/src/cli.rs:362
+#: crates/linux-defender-core/src/cli.rs:375
 msgid "help accepts at most one command"
 msgstr "help 最多接受一个命令"
 
-#: crates/linux-defender-core/src/cli.rs:381
+#: crates/linux-defender-core/src/cli.rs:394
 msgid "Unknown command: {name}"
 msgstr "Unknown command: {name}"
 
 #. Translators: Keep `{name}` as the command name and `{summary}` as its translated description; the em dash separates them.
-#: crates/linux-defender-core/src/cli.rs:393
+#: crates/linux-defender-core/src/cli.rs:406
 msgid "linux-defender {name} — {summary}\n"
 msgstr "linux-defender {name} — {summary}\n"
 
-#: crates/linux-defender-core/src/cli.rs:403
+#: crates/linux-defender-core/src/cli.rs:416
 msgid "Examples:"
 msgstr "示例："
 
 #. Translators: Keep the quoted `linux-defender {name} --help` command unchanged; preserve `{name}` as the command name.
-#: crates/linux-defender-core/src/cli.rs:409
+#: crates/linux-defender-core/src/cli.rs:422
 msgid ""
 "\n"
 "Run 'linux-defender {name} --help' for full option reference."
@@ -963,43 +950,45 @@ msgstr ""
 "运行 'linux-defender {name} --help' 查看完整选项说明。"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:485
-#: crates/linux-defender-core/src/cli.rs:510
+#: crates/linux-defender-core/src/cli.rs:504
+#: crates/linux-defender-core/src/cli.rs:529
 msgid "--profile requires NAME"
 msgstr "--profile requires NAME"
 
-#: crates/linux-defender-core/src/cli.rs:523
-#: crates/linux-defender-core/src/cli.rs:1882
+#: crates/linux-defender-core/src/cli.rs:542
+#: crates/linux-defender-core/src/cli.rs:1956
+#: crates/linux-defender-core/src/cli.rs:2204
 msgid "unrecognized argument: {argument}"
 msgstr "无法识别的参数：{argument}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:541
+#: crates/linux-defender-core/src/cli.rs:560
 msgid "the following arguments are required: PATH"
 msgstr "the following arguments are required: PATH"
 
-#: crates/linux-defender-core/src/cli.rs:553
+#: crates/linux-defender-core/src/cli.rs:572
+#: crates/linux-defender-core/src/cli.rs:2282
 msgid "No valid paths to scan"
 msgstr "没有可扫描的有效路径"
 
-#: crates/linux-defender-core/src/cli.rs:569
+#: crates/linux-defender-core/src/cli.rs:601
 msgid "ClamAV not available: {error}"
 msgstr "ClamAV 不可用：{error}"
 
-#: crates/linux-defender-core/src/cli.rs:581
+#: crates/linux-defender-core/src/cli.rs:613
 msgid "ClamAV version: {version}"
 msgstr "ClamAV 版本：{version}"
 
-#: crates/linux-defender-core/src/cli.rs:604
+#: crates/linux-defender-core/src/cli.rs:636
 msgid "Using profile: {name}"
 msgstr "使用配置文件：{name}"
 
-#: crates/linux-defender-core/src/cli.rs:623
+#: crates/linux-defender-core/src/cli.rs:655
 msgid "Scanning: {path}"
 msgstr "正在扫描：{path}"
 
 #. Translators: Keep `linux-defender`, uppercase metavariables, brackets, and all `--` flags unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:706
+#: crates/linux-defender-core/src/cli.rs:751
 msgid ""
 "Usage: linux-defender scan PATH [PATH ...] [--no-recursive] [--profile NAME] "
 "[--quarantine] [--json] [--verbose]"
@@ -1008,7 +997,7 @@ msgstr ""
 "[--quarantine] [--json] [--verbose]"
 
 #. Translators: Preserve the numeric exit-code meanings.
-#: crates/linux-defender-core/src/cli.rs:714
+#: crates/linux-defender-core/src/cli.rs:759
 msgid ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
@@ -1016,20 +1005,28 @@ msgstr ""
 "Scan one or more files or directories with ClamAV.\n"
 "Exit codes: 0 = clean, 1 = threats found, 2 = error, 130 = cancelled."
 
-#: crates/linux-defender-core/src/cli.rs:731
+#: crates/linux-defender-core/src/cli.rs:777
+#: crates/linux-defender-core/src/cli.rs:2270
 msgid "Path not found: {path}"
 msgstr "未找到路径：{path}"
 
-#: crates/linux-defender-core/src/cli.rs:773
+#: crates/linux-defender-core/src/cli.rs:820
 msgid "Profile not found: {name}"
 msgstr "未找到配置文件：{name}"
 
-#: crates/linux-defender-core/src/cli.rs:872
+#: crates/linux-defender-core/src/cli.rs:922
+#: crates/linux-defender-core/src/cli.rs:2343
 msgid "Scanned {count} file in {duration:.1f}s"
 msgid_plural "Scanned {count} files in {duration:.1f}s"
 msgstr[0] "已扫描 {count} 个文件，用时 {duration:.1f} 秒"
 
-#: crates/linux-defender-core/src/cli.rs:885
+#: crates/linux-defender-core/src/cli.rs:934
+#: crates/linux-defender-core/src/cli.rs:2352
+#: crates/linux-defender-core/src/scanner.rs:3235
+msgid "Scan cancelled by user"
+msgstr "用户已取消扫描"
+
+#: crates/linux-defender-core/src/cli.rs:941
 msgid ""
 "\n"
 "Threat found: {count}"
@@ -1040,7 +1037,19 @@ msgstr[0] ""
 "\n"
 "发现威胁：{count} 个"
 
-#: crates/linux-defender-core/src/cli.rs:910
+#. Translators: YARA is a product name; keep it unchanged.
+#: crates/linux-defender-core/src/cli.rs:970
+msgid ""
+"\n"
+"Left in place: {count} YARA rule match. Check it before you move it to "
+"quarantine."
+msgid_plural ""
+"\n"
+"Left in place: {count} YARA rule matches. Check them before you move them to "
+"quarantine."
+msgstr[0] "\n保留原位：{count} 个 YARA 规则匹配。移入隔离区前请先检查。"
+
+#: crates/linux-defender-core/src/cli.rs:984
 msgid ""
 "\n"
 "Quarantined: {count} file"
@@ -1051,7 +1060,7 @@ msgstr[0] ""
 "\n"
 "已隔离：{count} 个文件"
 
-#: crates/linux-defender-core/src/cli.rs:920
+#: crates/linux-defender-core/src/cli.rs:994
 msgid ""
 "\n"
 "Failed to quarantine:"
@@ -1059,12 +1068,13 @@ msgstr ""
 "\n"
 "隔离失败："
 
-#: crates/linux-defender-core/src/cli.rs:932
-#: crates/linux-defender-core/src/logs.rs:1601
+#: crates/linux-defender-core/src/cli.rs:1006
+#: crates/linux-defender-core/src/logs.rs:1640
 msgid "Threats Detected"
 msgstr "检测到威胁"
 
-#: crates/linux-defender-core/src/cli.rs:938
+#: crates/linux-defender-core/src/cli.rs:1012
+#: crates/linux-defender-core/src/cli.rs:2355
 msgid ""
 "\n"
 "Scan completed with errors:"
@@ -1072,318 +1082,319 @@ msgstr ""
 "\n"
 "扫描已完成，但出现错误："
 
-#: crates/linux-defender-core/src/cli.rs:943
+#: crates/linux-defender-core/src/cli.rs:1017
+#: crates/linux-defender-core/src/cli.rs:2360
 msgid "No threats found."
 msgstr "未发现威胁。"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:952
-#: crates/linux-defender-core/src/cli.rs:974
+#: crates/linux-defender-core/src/cli.rs:1026
+#: crates/linux-defender-core/src/cli.rs:1048
 msgid "Usage: linux-defender quarantine <list|restore|delete> [args]"
 msgstr "用法：linux-defender quarantine <list|restore|delete> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:962
+#: crates/linux-defender-core/src/cli.rs:1036
 msgid "Usage: linux-defender quarantine list [--json]"
 msgstr "用法：linux-defender quarantine list [--json]"
 
 #. Translators: Keep `linux-defender`, `restore`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:966
+#: crates/linux-defender-core/src/cli.rs:1040
 msgid "Usage: linux-defender quarantine restore ID"
 msgstr "用法：linux-defender quarantine restore ID"
 
 #. Translators: Keep `linux-defender`, `delete`, and `ID` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:970
+#: crates/linux-defender-core/src/cli.rs:1044
 msgid "Usage: linux-defender quarantine delete ID"
 msgstr "用法：linux-defender quarantine delete ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:987
+#: crates/linux-defender-core/src/cli.rs:1061
 msgid "quarantine list accepts only --json"
 msgstr "quarantine list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1008
+#: crates/linux-defender-core/src/cli.rs:1082
 msgid "No quarantined files."
 msgstr "没有已隔离的文件。"
 
-#: crates/linux-defender-core/src/cli.rs:1025
-#: crates/linux-defender-core/src/logs.rs:1284
+#: crates/linux-defender-core/src/cli.rs:1099
+#: crates/linux-defender-core/src/logs.rs:1288
 msgid "ID"
 msgstr "ID"
 
-#: crates/linux-defender-core/src/cli.rs:1026
+#: crates/linux-defender-core/src/cli.rs:1100
 msgid "File"
 msgstr "文件"
 
-#: crates/linux-defender-core/src/cli.rs:1027
+#: crates/linux-defender-core/src/cli.rs:1101
 msgid "Threat"
 msgstr "威胁"
 
-#: crates/linux-defender-core/src/cli.rs:1028
-#: crates/linux-defender-core/src/cli.rs:1938
+#: crates/linux-defender-core/src/cli.rs:1102
+#: crates/linux-defender-core/src/cli.rs:2012
 msgid "Date"
 msgstr "日期"
 
-#: crates/linux-defender-core/src/cli.rs:1029
+#: crates/linux-defender-core/src/cli.rs:1103
 msgid "Size"
 msgstr "大小"
 
-#: crates/linux-defender-core/src/cli.rs:1044
+#: crates/linux-defender-core/src/cli.rs:1118
 msgid "{count} entry ({size} total)"
 msgid_plural "{count} entries ({size} total)"
 msgstr[0] "{count} 个条目（共 {size}）"
 
 #. Translators: Keep `quarantine`, command-valued `{action}`, and `ID` unchanged.
-#: crates/linux-defender-core/src/cli.rs:1062
-#: crates/linux-defender-core/src/cli.rs:1076
+#: crates/linux-defender-core/src/cli.rs:1136
+#: crates/linux-defender-core/src/cli.rs:1150
 msgid "quarantine {action} requires ID"
 msgstr "quarantine {action} 需要指定 ID"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1092
+#: crates/linux-defender-core/src/cli.rs:1166
 msgid "ID must be an integer"
 msgstr "ID must be an integer"
 
-#: crates/linux-defender-core/src/cli.rs:1123
+#: crates/linux-defender-core/src/cli.rs:1197
 msgid "Restored"
 msgstr "已还原"
 
-#: crates/linux-defender-core/src/cli.rs:1125
+#: crates/linux-defender-core/src/cli.rs:1199
 msgid "Deleted"
 msgstr "已删除"
 
-#: crates/linux-defender-core/src/cli.rs:1132
+#: crates/linux-defender-core/src/cli.rs:1206
 msgid "{verb}: {path}"
 msgstr "{verb}：{path}"
 
-#: crates/linux-defender-core/src/cli.rs:1142
+#: crates/linux-defender-core/src/cli.rs:1216
 msgid "Restore failed"
 msgstr "还原失败"
 
-#: crates/linux-defender-core/src/cli.rs:1144
+#: crates/linux-defender-core/src/cli.rs:1218
 msgid "Delete failed"
 msgstr "删除失败"
 
-#: crates/linux-defender-core/src/cli.rs:1151
+#: crates/linux-defender-core/src/cli.rs:1225
 msgid "{prefix}: {error}"
 msgstr "{prefix}：{error}"
 
-#: crates/linux-defender-core/src/cli.rs:1165
+#: crates/linux-defender-core/src/cli.rs:1239
 msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
-#: crates/linux-defender-core/src/cli.rs:1232
-#: crates/linux-defender-core/src/quarantine.rs:508
-#: crates/linux-defender-core/src/quarantine.rs:545
+#: crates/linux-defender-core/src/cli.rs:1306
+#: crates/linux-defender-core/src/quarantine.rs:546
+#: crates/linux-defender-core/src/quarantine.rs:583
 msgid "Quarantine entry not found: {id}"
 msgstr "未找到隔离条目：{id}"
 
 #. Translators: Keep `linux-defender`, angle-bracket choices, and `[args]` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1245
-#: crates/linux-defender-core/src/cli.rs:1271
+#: crates/linux-defender-core/src/cli.rs:1319
+#: crates/linux-defender-core/src/cli.rs:1345
 msgid "Usage: linux-defender profile <list|show|export|import> [args]"
 msgstr "用法：linux-defender profile <list|show|export|import> [args]"
 
 #. Translators: Keep `linux-defender`, `list`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1255
+#: crates/linux-defender-core/src/cli.rs:1329
 msgid "Usage: linux-defender profile list [--json]"
 msgstr "用法：linux-defender profile list [--json]"
 
 #. Translators: Keep `linux-defender`, `show`, `NAME`, and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1259
+#: crates/linux-defender-core/src/cli.rs:1333
 msgid "Usage: linux-defender profile show NAME [--json]"
 msgstr "用法：linux-defender profile show NAME [--json]"
 
 #. Translators: Keep `linux-defender`, `export`, `NAME`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1263
+#: crates/linux-defender-core/src/cli.rs:1337
 msgid "Usage: linux-defender profile export NAME FILE"
 msgstr "用法：linux-defender profile export NAME FILE"
 
 #. Translators: Keep `linux-defender`, `import`, and `FILE` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1267
+#: crates/linux-defender-core/src/cli.rs:1341
 msgid "Usage: linux-defender profile import FILE"
 msgstr "用法：linux-defender profile import FILE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1284
+#: crates/linux-defender-core/src/cli.rs:1358
 msgid "profile list accepts only --json"
 msgstr "profile list accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1304
+#: crates/linux-defender-core/src/cli.rs:1378
 msgid "No scan profiles configured."
 msgstr "尚无扫描配置文件。"
 
-#: crates/linux-defender-core/src/cli.rs:1320
+#: crates/linux-defender-core/src/cli.rs:1394
 msgid " (+{n} more)"
 msgstr " （另有 {n} 项）"
 
-#: crates/linux-defender-core/src/cli.rs:1325
+#: crates/linux-defender-core/src/cli.rs:1399
 msgid "(none)"
 msgstr "（无）"
 
-#: crates/linux-defender-core/src/cli.rs:1330
-#: crates/linux-defender-core/src/cli.rs:1536
+#: crates/linux-defender-core/src/cli.rs:1404
+#: crates/linux-defender-core/src/cli.rs:1610
 msgid "yes"
 msgstr "是"
 
-#: crates/linux-defender-core/src/cli.rs:1332
-#: crates/linux-defender-core/src/cli.rs:1538
+#: crates/linux-defender-core/src/cli.rs:1406
+#: crates/linux-defender-core/src/cli.rs:1612
 msgid "no"
 msgstr "否"
 
-#: crates/linux-defender-core/src/cli.rs:1340
+#: crates/linux-defender-core/src/cli.rs:1414
 msgid "Name"
 msgstr "名称"
 
-#: crates/linux-defender-core/src/cli.rs:1341
+#: crates/linux-defender-core/src/cli.rs:1415
 msgid "Targets"
 msgstr "目标"
 
-#: crates/linux-defender-core/src/cli.rs:1342
+#: crates/linux-defender-core/src/cli.rs:1416
 msgid "Default"
 msgstr "默认"
 
-#: crates/linux-defender-core/src/cli.rs:1343
+#: crates/linux-defender-core/src/cli.rs:1417
 msgid "Updated"
 msgstr "更新时间"
 
-#: crates/linux-defender-core/src/cli.rs:1351
+#: crates/linux-defender-core/src/cli.rs:1425
 msgid "{count} profile"
 msgid_plural "{count} profiles"
 msgstr[0] "{count} 个配置文件"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1388
-#: crates/linux-defender-core/src/cli.rs:1400
+#: crates/linux-defender-core/src/cli.rs:1462
+#: crates/linux-defender-core/src/cli.rs:1474
 msgid "profile export requires NAME and FILE"
 msgstr "profile export requires NAME and FILE"
 
 #. Translators: Preserve `{name}` as the profile name and `{path}` as its destination; quotation marks may be localized.
-#: crates/linux-defender-core/src/cli.rs:1426
+#: crates/linux-defender-core/src/cli.rs:1500
 msgid "Exported '{name}' to {path}"
 msgstr "已将“{name}”导出到 {path}"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1446
-#: crates/linux-defender-core/src/cli.rs:1458
+#: crates/linux-defender-core/src/cli.rs:1520
+#: crates/linux-defender-core/src/cli.rs:1532
 msgid "profile import requires FILE"
 msgstr "profile import requires FILE"
 
-#: crates/linux-defender-core/src/cli.rs:1471
+#: crates/linux-defender-core/src/cli.rs:1545
 msgid "Imported profile: {name}"
 msgstr "已导入配置文件：{name}"
 
-#: crates/linux-defender-core/src/cli.rs:1481
+#: crates/linux-defender-core/src/cli.rs:1555
 msgid "unknown profile action"
 msgstr "unknown profile action"
 
 #. Translators: Preserve command-valued `{usage}`, `NAME`, and the `--json` CLI flag.
-#: crates/linux-defender-core/src/cli.rs:1495
-#: crates/linux-defender-core/src/cli.rs:1508
+#: crates/linux-defender-core/src/cli.rs:1569
+#: crates/linux-defender-core/src/cli.rs:1582
 msgid "{usage} requires NAME and optional --json"
 msgstr "{usage} 必须指定 NAME，--json 为可选参数"
 
-#: crates/linux-defender-core/src/cli.rs:1531
+#: crates/linux-defender-core/src/cli.rs:1605
 msgid "Name:        {name}"
 msgstr "名称：       {name}"
 
-#: crates/linux-defender-core/src/cli.rs:1534
+#: crates/linux-defender-core/src/cli.rs:1608
 msgid "ID:          {id}"
 msgstr "ID：         {id}"
 
-#: crates/linux-defender-core/src/cli.rs:1542
+#: crates/linux-defender-core/src/cli.rs:1616
 msgid "Default:     {value}"
 msgstr "默认：       {value}"
 
-#: crates/linux-defender-core/src/cli.rs:1551
+#: crates/linux-defender-core/src/cli.rs:1625
 msgid "Description: {description}"
 msgstr "描述：       {description}"
 
-#: crates/linux-defender-core/src/cli.rs:1561
+#: crates/linux-defender-core/src/cli.rs:1635
 msgid "Created:     {created}"
 msgstr "创建时间：   {created}"
 
-#: crates/linux-defender-core/src/cli.rs:1570
+#: crates/linux-defender-core/src/cli.rs:1644
 msgid "Updated:     {updated}"
 msgstr "更新时间：   {updated}"
 
-#: crates/linux-defender-core/src/cli.rs:1576
+#: crates/linux-defender-core/src/cli.rs:1650
 msgid "Targets:"
 msgstr "目标："
 
-#: crates/linux-defender-core/src/cli.rs:1585
+#: crates/linux-defender-core/src/cli.rs:1659
 msgid "  (none)"
 msgstr "  （无）"
 
-#: crates/linux-defender-core/src/cli.rs:1596
+#: crates/linux-defender-core/src/cli.rs:1670
 msgid "Exclusions:"
 msgstr "排除项："
 
-#: crates/linux-defender-core/src/cli.rs:1601
+#: crates/linux-defender-core/src/cli.rs:1675
 msgid "  path:    {path}"
 msgstr "  路径：    {path}"
 
-#: crates/linux-defender-core/src/cli.rs:1608
+#: crates/linux-defender-core/src/cli.rs:1682
 msgid "  pattern: {pattern}"
 msgstr "  匹配模式：{pattern}"
 
-#: crates/linux-defender-core/src/cli.rs:1620
+#: crates/linux-defender-core/src/cli.rs:1694
 msgid "Options:"
 msgstr "选项："
 
 #. Translators: Keep `linux-defender` and `--json` unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1634
+#: crates/linux-defender-core/src/cli.rs:1708
 msgid "Usage: linux-defender status [--json]"
 msgstr "用法：linux-defender status [--json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1645
+#: crates/linux-defender-core/src/cli.rs:1719
 msgid "status accepts only --json"
 msgstr "status accepts only --json"
 
-#: crates/linux-defender-core/src/cli.rs:1695
+#: crates/linux-defender-core/src/cli.rs:1769
 msgid "ClamAV"
 msgstr "ClamAV"
 
-#: crates/linux-defender-core/src/cli.rs:1700
+#: crates/linux-defender-core/src/cli.rs:1774
 msgid "  Version:  {version}"
 msgstr "  版本：    {version}"
 
-#: crates/linux-defender-core/src/cli.rs:1707
+#: crates/linux-defender-core/src/cli.rs:1781
 msgid "  Status:   not available"
 msgstr "  状态：    不可用"
 
-#: crates/linux-defender-core/src/cli.rs:1711
+#: crates/linux-defender-core/src/cli.rs:1785
 msgid "  Error:    {error}"
 msgstr "  错误：    {error}"
 
-#: crates/linux-defender-core/src/cli.rs:1717
+#: crates/linux-defender-core/src/cli.rs:1791
 msgid "  Backend:  {backend}"
 msgstr "  后端：    {backend}"
 
-#: crates/linux-defender-core/src/cli.rs:1726
+#: crates/linux-defender-core/src/cli.rs:1800
 msgid "  Daemon:   {daemon}"
 msgstr "  守护进程：{daemon}"
 
-#: crates/linux-defender-core/src/cli.rs:1728
+#: crates/linux-defender-core/src/cli.rs:1802
 msgid "Quarantine"
 msgstr "隔离区"
 
-#: crates/linux-defender-core/src/cli.rs:1732
-#: crates/linux-defender-core/src/cli.rs:1751
+#: crates/linux-defender-core/src/cli.rs:1806
+#: crates/linux-defender-core/src/cli.rs:1825
 msgid "  Entries:  {count}"
 msgstr "  条目数：  {count}"
 
-#: crates/linux-defender-core/src/cli.rs:1741
+#: crates/linux-defender-core/src/cli.rs:1815
 msgid "  Size:     {size}"
 msgstr "  大小：    {size}"
 
-#: crates/linux-defender-core/src/cli.rs:1743
+#: crates/linux-defender-core/src/cli.rs:1817
 msgid "Scan History"
 msgstr "扫描历史"
 
 #. Translators: Keep `linux-defender`, all `--` flags, `N`, and type choices unchanged; they are CLI syntax.
-#: crates/linux-defender-core/src/cli.rs:1764
+#: crates/linux-defender-core/src/cli.rs:1838
 msgid ""
 "Usage: linux-defender history [--limit N] [--type scan|update|virustotal] [--"
 "json]"
@@ -1392,148 +1403,159 @@ msgstr ""
 "json]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1784
+#: crates/linux-defender-core/src/cli.rs:1858
 msgid "--limit requires N"
 msgstr "--limit requires N"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1795
-#: crates/linux-defender-core/src/cli.rs:1809
-#: crates/linux-defender-core/src/cli.rs:1823
+#: crates/linux-defender-core/src/cli.rs:1869
+#: crates/linux-defender-core/src/cli.rs:1883
+#: crates/linux-defender-core/src/cli.rs:1897
 msgid "--limit must be a positive integer"
 msgstr "--limit must be a positive integer"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1836
+#: crates/linux-defender-core/src/cli.rs:1910
 msgid "--type requires TYPE"
 msgstr "--type requires TYPE"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:1845
-#: crates/linux-defender-core/src/cli.rs:1858
-#: crates/linux-defender-core/src/cli.rs:1871
+#: crates/linux-defender-core/src/cli.rs:1919
+#: crates/linux-defender-core/src/cli.rs:1932
+#: crates/linux-defender-core/src/cli.rs:1945
 msgid "--type must be scan, update, or virustotal"
 msgstr "--type must be scan, update, or virustotal"
 
-#: crates/linux-defender-core/src/cli.rs:1901
+#: crates/linux-defender-core/src/cli.rs:1975
 msgid "Failed to load history: {error}"
 msgstr "加载历史记录失败：{error}"
 
-#: crates/linux-defender-core/src/cli.rs:1916
+#: crates/linux-defender-core/src/cli.rs:1990
 msgid "No scan history found."
 msgstr "未找到扫描历史记录。"
 
-#: crates/linux-defender-core/src/cli.rs:1939
-#: crates/linux-defender-core/src/logs.rs:1294
+#: crates/linux-defender-core/src/cli.rs:2013
+#: crates/linux-defender-core/src/logs.rs:1298
 msgid "Type"
 msgstr "类型"
 
-#: crates/linux-defender-core/src/cli.rs:1940
-#: crates/linux-defender-core/src/logs.rs:1299
+#: crates/linux-defender-core/src/cli.rs:2014
+#: crates/linux-defender-core/src/logs.rs:1303
 msgid "Status"
 msgstr "状态"
 
-#: crates/linux-defender-core/src/cli.rs:1941
-#: crates/linux-defender-core/src/logs.rs:1318
+#: crates/linux-defender-core/src/cli.rs:2015
+#: crates/linux-defender-core/src/logs.rs:1322
 msgid "Summary"
 msgstr "摘要"
 
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
 #. Translators: Preserve `{shown}` and `{total}` as counts and keep the `--limit` CLI flag unchanged.
-#: crates/linux-defender-core/src/cli.rs:1959
+#: crates/linux-defender-core/src/cli.rs:2033
 msgid "Showing {shown} of {total} entry. Use --limit to see more."
 msgid_plural "Showing {shown} of {total} entries. Use --limit to see more."
 msgstr[0] "显示 {shown} 条记录，共 {total} 条。使用 --limit 查看更多。"
 
 #. Translators: Keep `linux-defender install-privileged-helper` unchanged; it is the CLI command.
-#: crates/linux-defender-core/src/cli.rs:1994
+#: crates/linux-defender-core/src/cli.rs:2068
 msgid "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 msgstr "Usage: linux-defender install-privileged-helper [--prefix PATH]"
 
 #. Translators: CLI flags, command and action names, and uppercase metavariables are literal tokens kept unchanged.
-#: crates/linux-defender-core/src/cli.rs:2011
+#: crates/linux-defender-core/src/cli.rs:2085
 msgid "install-privileged-helper accepts only --prefix PATH"
 msgstr "install-privileged-helper accepts only --prefix PATH"
 
-#: crates/linux-defender-core/src/config.rs:432
-#: crates/linux-defender-core/src/config.rs:451
+#. Translators: Keep `linux-defender yara`, the subcommands and the options unchanged; they are CLI syntax.
+#: crates/linux-defender-core/src/cli.rs:2106
+msgid ""
+"Usage: linux-defender yara status\n"
+"       linux-defender yara update [--tier core|extended|full] [--force]\n"
+"       linux-defender yara scan [--rules FILE] [--json] PATH..."
+msgstr ""
+"用法：linux-defender yara status\n    linux-defender yara update [--tier "
+"core|extended|full] [--force]\n    linux-defender yara scan [--rules FILE] "
+"[--json] PATH..."
+
+#: crates/linux-defender-core/src/config.rs:431
+#: crates/linux-defender-core/src/config.rs:450
 msgid "Configuration file not found"
 msgstr "未找到配置文件"
 
-#: crates/linux-defender-core/src/config.rs:516
+#: crates/linux-defender-core/src/config.rs:515
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "定时扫描配置无效：{error}"
 
-#: crates/linux-defender-core/src/config.rs:575
-#: crates/linux-defender-core/src/config.rs:633
+#: crates/linux-defender-core/src/config.rs:574
+#: crates/linux-defender-core/src/config.rs:632
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr "由于此前直接写入配置失败，未尝试执行"
 
-#: crates/linux-defender-core/src/config.rs:613
+#: crates/linux-defender-core/src/config.rs:612
 msgid "Protected configuration write failed"
 msgstr "写入受保护配置失败"
 
-#: crates/linux-defender-core/src/config.rs:696
+#: crates/linux-defender-core/src/config.rs:695
 msgid "Cannot save configuration paths: {error}"
 msgstr "无法保存配置路径：{error}"
 
-#: crates/linux-defender-core/src/config.rs:726
-#: crates/linux-defender-core/src/config.rs:760
+#: crates/linux-defender-core/src/config.rs:725
+#: crates/linux-defender-core/src/config.rs:759
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "无法保存定时扫描首选项：{error}"
 
-#: crates/linux-defender-core/src/config.rs:739
-#: crates/linux-defender-core/src/config.rs:748
+#: crates/linux-defender-core/src/config.rs:738
+#: crates/linux-defender-core/src/config.rs:747
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr "应用定时扫描配置失败：{error}"
 
-#: crates/linux-defender-core/src/config.rs:822
+#: crates/linux-defender-core/src/config.rs:821
 msgid "Configuration path appears more than once: {path}"
 msgstr "配置路径重复出现：{path}"
 
-#: crates/linux-defender-core/src/config.rs:830
+#: crates/linux-defender-core/src/config.rs:829
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "共享 {setting} 的配置类型必须使用相同的路径"
 
-#: crates/linux-defender-core/src/config.rs:851
-#: crates/linux-defender-core/src/config.rs:1235
+#: crates/linux-defender-core/src/config.rs:850
+#: crates/linux-defender-core/src/config.rs:1236
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:858
+#: crates/linux-defender-core/src/config.rs:857
 msgid "Cannot prepare {path}: {error}"
 msgstr "无法准备 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:956
+#: crates/linux-defender-core/src/config.rs:955
 msgid "Cannot read {path}: {error}"
 msgstr "无法读取 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:966
+#: crates/linux-defender-core/src/config.rs:965
 msgid "Configuration is not a regular file: {path}"
 msgstr "配置文件不是普通文件：{path}"
 
-#: crates/linux-defender-core/src/config.rs:972
+#: crates/linux-defender-core/src/config.rs:971
 msgid "Cannot create {path}: {error}"
 msgstr "无法创建 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:981
+#: crates/linux-defender-core/src/config.rs:980
 msgid "Cannot write {path}: {error}"
 msgstr "无法写入 {path}：{error}"
 
-#: crates/linux-defender-core/src/config.rs:1129
-#: crates/linux-defender-core/src/config.rs:1139
+#: crates/linux-defender-core/src/config.rs:1130
+#: crates/linux-defender-core/src/config.rs:1140
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr "Configuration directive {key} cannot be changed through Linux Defender"
 
-#: crates/linux-defender-core/src/config.rs:1159
+#: crates/linux-defender-core/src/config.rs:1160
 msgid "{key}: command hooks are not allowed in Linux Defender configuration"
 msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
 
-#: crates/linux-defender-core/src/config.rs:1171
+#: crates/linux-defender-core/src/config.rs:1172
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr "{key}: running ClamAV as root is not allowed"
 
-#: crates/linux-defender-core/src/config.rs:1188
+#: crates/linux-defender-core/src/config.rs:1189
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1541,41 +1563,41 @@ msgstr ""
 "访问时扫描至少需要一项防循环排除规则：排除用户名、排除用户 ID 或排除 root 用"
 "户"
 
-#: crates/linux-defender-core/src/config.rs:1241
+#: crates/linux-defender-core/src/config.rs:1242
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}：无效的布尔值：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1271
+#: crates/linux-defender-core/src/config.rs:1272
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}：值 {value} 小于最小值 {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1282
+#: crates/linux-defender-core/src/config.rs:1283
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}：值 {value} 超过最大值 {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1294
+#: crates/linux-defender-core/src/config.rs:1295
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}：无效的整数：{value}"
 
-#: crates/linux-defender-core/src/config.rs:1303
+#: crates/linux-defender-core/src/config.rs:1304
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}：大小值必须以数字开头：{value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1320
+#: crates/linux-defender-core/src/config.rs:1321
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1340
+#: crates/linux-defender-core/src/config.rs:1341
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr "{key}: path must stay inside the standard ClamAV directories"
 
-#: crates/linux-defender-core/src/config.rs:1360
+#: crates/linux-defender-core/src/config.rs:1361
 msgid "{key}: string value cannot be empty"
 msgstr "{key}：字符串值不能为空"
 
-#: crates/linux-defender-core/src/config.rs:1371
+#: crates/linux-defender-core/src/config.rs:1372
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}：URL 必须以 http(s)://、ftp(s):// 或 file:// 开头"
 
@@ -1589,118 +1611,118 @@ msgstr "存储在设置文件中（密钥环不可用 — 安全性较低）"
 msgid "translator-credits"
 msgstr "Markson Hosben <marksonhosben@proton.me>"
 
-#: crates/linux-defender-core/src/host.rs:553
+#: crates/linux-defender-core/src/host.rs:591
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:559
+#: crates/linux-defender-core/src/host.rs:597
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:565
+#: crates/linux-defender-core/src/host.rs:603
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:570
+#: crates/linux-defender-core/src/host.rs:608
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1193
+#: crates/linux-defender-core/src/host.rs:1298
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1196
+#: crates/linux-defender-core/src/host.rs:1301
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1201
+#: crates/linux-defender-core/src/host.rs:1306
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1204
+#: crates/linux-defender-core/src/host.rs:1309
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1210
+#: crates/linux-defender-core/src/host.rs:1315
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1216
+#: crates/linux-defender-core/src/host.rs:1321
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1226
+#: crates/linux-defender-core/src/host.rs:1331
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
 msgstr "未安装 {binary}。请为您使用的发行版安装所需的 ClamAV 软件包。"
 
-#: crates/linux-defender-core/src/logs.rs:1277
+#: crates/linux-defender-core/src/logs.rs:1281
 msgid "SCAN LOG"
 msgstr "扫描日志"
 
-#: crates/linux-defender-core/src/logs.rs:1279
+#: crates/linux-defender-core/src/logs.rs:1283
 msgid "UPDATE LOG"
 msgstr "更新日志"
 
-#: crates/linux-defender-core/src/logs.rs:1289
+#: crates/linux-defender-core/src/logs.rs:1293
 msgid "Timestamp"
 msgstr "时间戳"
 
-#: crates/linux-defender-core/src/logs.rs:1304
+#: crates/linux-defender-core/src/logs.rs:1308
 msgid "Duration"
 msgstr "耗时"
 
-#: crates/linux-defender-core/src/logs.rs:1312
+#: crates/linux-defender-core/src/logs.rs:1316
 msgid "Full Output"
 msgstr "完整输出"
 
-#: crates/linux-defender-core/src/logs.rs:1343
+#: crates/linux-defender-core/src/logs.rs:1347
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} 秒"
 
-#: crates/linux-defender-core/src/logs.rs:1352
+#: crates/linux-defender-core/src/logs.rs:1356
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1364
+#: crates/linux-defender-core/src/logs.rs:1368
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1588
+#: crates/linux-defender-core/src/logs.rs:1627
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "扫描完成"
 
-#: crates/linux-defender-core/src/logs.rs:1591
+#: crates/linux-defender-core/src/logs.rs:1630
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "发现 {count} 个威胁{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1606
+#: crates/linux-defender-core/src/logs.rs:1645
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "扫描已取消"
 
-#: crates/linux-defender-core/src/logs.rs:1609
+#: crates/linux-defender-core/src/logs.rs:1648
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "扫描出错"
 
-#: crates/linux-defender-core/src/logs.rs:1620
+#: crates/linux-defender-core/src/logs.rs:1659
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "已扫描：{count} 个文件"
 
-#: crates/linux-defender-core/src/logs.rs:1627
+#: crates/linux-defender-core/src/logs.rs:1666
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} 个目录"
 
-#: crates/linux-defender-core/src/logs.rs:1638
+#: crates/linux-defender-core/src/logs.rs:1677
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "发现威胁：{count} 个"
@@ -1823,7 +1845,7 @@ msgid "Reading configuration"
 msgstr "读取配置"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3245
+#: crates/linux-defender-core/src/privileged.rs:3253
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr "特权助手安装失败。请重试或手动安装。"
@@ -1832,7 +1854,8 @@ msgstr "特权助手安装失败。请重试或手动安装。"
 msgid ""
 "On NixOS the privileged helper and its Polkit policy come from the "
 "configuration module, so there is nothing to install from here."
-msgstr "在 NixOS 上，特权助手及其 Polkit 规则来自配置模块，因此这里无需安装任何内容。"
+msgstr ""
+"在 NixOS 上，特权助手及其 Polkit 规则来自配置模块，因此这里无需安装任何内容。"
 
 #. Translators: keep "Flatpak" and "linux-defender-privileged-helper" unchanged.
 #: crates/linux-defender-core/src/privileged/cli_install.rs:35
@@ -1868,97 +1891,97 @@ msgstr ""
 "Installed privileged helper at {bin} and polkit policy at {policy}. Saving "
 "system ClamAV configuration from Linux Defender should now work."
 
-#: crates/linux-defender-core/src/profiles.rs:243
-#: crates/linux-defender-core/src/profiles.rs:314
+#: crates/linux-defender-core/src/profiles.rs:244
+#: crates/linux-defender-core/src/profiles.rs:315
 msgid "Profile name must be a string"
 msgstr "配置文件名称必须是字符串"
 
-#: crates/linux-defender-core/src/profiles.rs:247
+#: crates/linux-defender-core/src/profiles.rs:248
 msgid "Cannot rename a default profile"
 msgstr "无法重命名默认配置文件"
 
-#: crates/linux-defender-core/src/profiles.rs:251
+#: crates/linux-defender-core/src/profiles.rs:252
 msgid "Cannot change whether a profile is default"
 msgstr "无法更改配置文件的默认状态"
 
-#: crates/linux-defender-core/src/profiles.rs:299
+#: crates/linux-defender-core/src/profiles.rs:300
 msgid "Cannot delete default profile"
 msgstr "无法删除默认配置文件"
 
 #. Translators: Preserve `{path}` exactly as a user-provided file path and `{error}` as the filesystem diagnostic.
-#: crates/linux-defender-core/src/profiles.rs:339
+#: crates/linux-defender-core/src/profiles.rs:340
 msgid "Could not read import file '{path}': {error}"
 msgstr "无法读取导入文件“{path}”：{error}"
 
-#: crates/linux-defender-core/src/profiles.rs:393
+#: crates/linux-defender-core/src/profiles.rs:394
 msgid "Could not serialize profile export: {error}"
 msgstr "无法序列化配置文件的导出数据：{error}"
 
 #. Translators: Preserve `{id}` exactly; it is the profile's technical identifier.
-#: crates/linux-defender-core/src/profiles.rs:506
+#: crates/linux-defender-core/src/profiles.rs:507
 msgid "Profile with ID '{id}' not found"
 msgstr "未找到 ID 为“{id}”的配置文件"
 
-#: crates/linux-defender-core/src/profiles.rs:585
+#: crates/linux-defender-core/src/profiles.rs:586
 msgid "Profile name cannot be empty"
 msgstr "配置文件名称不能为空"
 
-#: crates/linux-defender-core/src/profiles.rs:588
+#: crates/linux-defender-core/src/profiles.rs:589
 msgid "Profile name cannot exceed {max} characters"
 msgstr "配置文件名称不能超过 {max} 个字符"
 
 #. Translators: Preserve `{name}` exactly; it is a user-provided profile name.
-#: crates/linux-defender-core/src/profiles.rs:598
+#: crates/linux-defender-core/src/profiles.rs:599
 msgid "Profile name '{name}' already exists"
 msgstr "配置文件名称“{name}”已存在"
 
 #. Translators: Keep `paths` unchanged; it is the configuration key.
-#: crates/linux-defender-core/src/profiles.rs:610
+#: crates/linux-defender-core/src/profiles.rs:611
 msgid "Exclusions 'paths' must be a list"
 msgstr "排除项中的“paths”必须是列表"
 
-#: crates/linux-defender-core/src/profiles.rs:619
+#: crates/linux-defender-core/src/profiles.rs:620
 msgid "Exclusion path must be a string"
 msgstr "排除路径必须是字符串"
 
 #. Translators: Keep `patterns` unchanged; it is the configuration key.
-#: crates/linux-defender-core/src/profiles.rs:625
+#: crates/linux-defender-core/src/profiles.rs:626
 msgid "Exclusions 'patterns' must be a list"
 msgstr "排除项中的“patterns”必须是列表"
 
-#: crates/linux-defender-core/src/profiles.rs:636
+#: crates/linux-defender-core/src/profiles.rs:637
 msgid "Exclusion pattern cannot be empty"
 msgstr "排除模式不能为空"
 
-#: crates/linux-defender-core/src/profiles.rs:645
+#: crates/linux-defender-core/src/profiles.rs:646
 msgid "{kind} cannot be empty"
 msgstr "{kind} 不能为空"
 
-#: crates/linux-defender-core/src/profiles.rs:648
+#: crates/linux-defender-core/src/profiles.rs:649
 msgid "Invalid {kind}: contains invalid characters"
 msgstr "无效的 {kind}：包含无效字符"
 
-#: crates/linux-defender-core/src/profiles.rs:657
+#: crates/linux-defender-core/src/profiles.rs:658
 msgid "Invalid {kind} path format: {path}"
 msgstr "{kind} 路径格式无效：{path}"
 
 #. Translators: Preserve `{name}` exactly; it is a user-provided profile name.
-#: crates/linux-defender-core/src/profiles.rs:679
+#: crates/linux-defender-core/src/profiles.rs:680
 msgid "Could not generate unique name for '{name}'"
 msgstr "无法为“{name}”生成唯一名称"
 
-#: crates/linux-defender-core/src/quarantine.rs:460
+#: crates/linux-defender-core/src/quarantine.rs:498
 msgid "Quarantine metadata was written but could not be read"
 msgstr "隔离区元数据已写入，但无法读取"
 
-#: crates/linux-defender-core/src/quarantine.rs:482
+#: crates/linux-defender-core/src/quarantine.rs:520
 msgid ""
 "Failed to record quarantine entry in database. File has been restored to "
 "original location."
 msgstr "无法将隔离记录写入数据库。文件已还原至原始位置。"
 
 #. Translators: Preserve `{error}` as a localized failure description and `{path}` as a user-provided file path.
-#: crates/linux-defender-core/src/quarantine.rs:485
+#: crates/linux-defender-core/src/quarantine.rs:523
 msgid ""
 "Failed to record quarantine entry in database. Rollback also failed: "
 "{error}. File may be orphaned at: {path}"
@@ -1966,7 +1989,7 @@ msgstr ""
 "无法将隔离记录写入数据库。回滚也失败：{error}。文件可能遗留在以下位置且无对应"
 "记录：{path}"
 
-#: crates/linux-defender-core/src/quarantine.rs:533
+#: crates/linux-defender-core/src/quarantine.rs:571
 msgid ""
 "File restored successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -1974,7 +1997,7 @@ msgstr ""
 "文件已成功还原，但无法删除数据库记录。清理记录前，该文件可能仍会显示在列表"
 "中。"
 
-#: crates/linux-defender-core/src/quarantine.rs:565
+#: crates/linux-defender-core/src/quarantine.rs:609
 msgid ""
 "File deleted successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -1983,20 +2006,20 @@ msgstr ""
 "中。"
 
 #. Translators: Preserve `{path}` as a user-provided file path and `{error}` as the filesystem diagnostic.
-#: crates/linux-defender-core/src/quarantine.rs:1599
+#: crates/linux-defender-core/src/quarantine.rs:1743
 msgid "Cannot quarantine {path}: {error}"
 msgstr "无法隔离 {path}：{error}"
 
 #. Translators: The em dash separates the integrity failure from its consequence.
-#: crates/linux-defender-core/src/quarantine.rs:1617
+#: crates/linux-defender-core/src/quarantine.rs:1761
 msgid "File hash mismatch — file may be corrupted"
 msgstr "文件哈希值不匹配 — 文件可能已损坏"
 
-#: crates/linux-defender-core/src/scanner.rs:532
+#: crates/linux-defender-core/src/scanner.rs:557
 msgid "No ClamAV database files were found in standard host locations"
 msgstr "未在宿主机的标准位置找到 ClamAV 数据库文件"
 
-#: crates/linux-defender-core/src/scanner.rs:626
+#: crates/linux-defender-core/src/scanner.rs:658
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2004,12 +2027,8 @@ msgstr ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 
-#: crates/linux-defender-core/src/scanner.rs:3020
-msgid "Scan cancelled by user"
-msgstr "用户已取消扫描"
-
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:3027
+#: crates/linux-defender-core/src/scanner.rs:3242
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2018,33 +2037,33 @@ msgstr ""
 "ClamAV 无法读取病毒数据库。请检查数据库文件是否存在以及您是否有读取权限（例如"
 "通过 'clamav' 组），或改用 ClamAV 守护进程后端。"
 
-#: crates/linux-defender-core/src/scanner.rs:3040
+#: crates/linux-defender-core/src/scanner.rs:3255
 msgid "No files could be scanned"
 msgstr "未能扫描任何文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3046
+#: crates/linux-defender-core/src/scanner.rs:3261
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "扫描目标不存在或包含无效的 NUL 字节"
 
-#: crates/linux-defender-core/src/scanner.rs:3053
+#: crates/linux-defender-core/src/scanner.rs:3268
 msgid "Scan target is not a regular file or directory"
 msgstr "扫描目标不是普通文件或目录"
 
-#: crates/linux-defender-core/src/scanner.rs:3062
+#: crates/linux-defender-core/src/scanner.rs:3277
 msgid "Threats were detected, but details are unavailable."
 msgstr "检测到威胁，但无法提供详细信息。"
 
-#: crates/linux-defender-core/src/scanner.rs:3074
+#: crates/linux-defender-core/src/scanner.rs:3289
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "无法访问 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3087
+#: crates/linux-defender-core/src/scanner.rs:3302
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "无法读取 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3106
+#: crates/linux-defender-core/src/scanner.rs:3321
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2053,12 +2072,16 @@ msgid_plural ""
 "partially scanned"
 msgstr[0] "扫描期间出现 {count} 条非致命警告；部分文件可能未被完整扫描"
 
-#: crates/linux-defender-core/src/scheduler.rs:1088
+#: crates/linux-defender-core/src/scheduler.rs:515
+msgid "The AppImage for scheduled scans is missing or cannot be executed."
+msgstr "计划扫描所用的 AppImage 缺失或无法执行。"
+
+#: crates/linux-defender-core/src/scheduler.rs:1270
 msgid "Scheduled scan cancelled"
 msgstr "定时扫描已取消"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1107
+#: crates/linux-defender-core/src/scheduler.rs:1289
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2067,125 +2090,125 @@ msgstr ""
 "[--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1148
+#: crates/linux-defender-core/src/scheduler.rs:1330
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1157
+#: crates/linux-defender-core/src/scheduler.rs:1339
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "已跳过定时扫描（使用电池供电）"
 
-#: crates/linux-defender-core/src/scheduler.rs:1174
+#: crates/linux-defender-core/src/scheduler.rs:1356
 msgid "Warning: Target does not exist: {target}"
 msgstr "警告：目标不存在：{target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1186
+#: crates/linux-defender-core/src/scheduler.rs:1368
 msgid "Error: No valid scan targets found"
 msgstr "错误：未找到有效的扫描目标"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1190
+#: crates/linux-defender-core/src/scheduler.rs:1372
 msgid "Dry run mode — scan not executed"
 msgstr "试运行模式 — 未执行扫描"
 
-#: crates/linux-defender-core/src/scheduler.rs:1198
+#: crates/linux-defender-core/src/scheduler.rs:1380
 msgid "  Skip on battery: {value}"
 msgstr "  电池供电时跳过扫描：{value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1203
+#: crates/linux-defender-core/src/scheduler.rs:1385
 msgid "  Auto quarantine: {value}"
 msgstr "  自动隔离：{value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1211
+#: crates/linux-defender-core/src/scheduler.rs:1393
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} 个目标：{targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1235
+#: crates/linux-defender-core/src/scheduler.rs:1417
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "定时扫描失败：ClamAV 不可用"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1245
+#: crates/linux-defender-core/src/scheduler.rs:1427
 msgid "Error: ClamAV not available — {error}"
 msgstr "错误：ClamAV 不可用 — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1254
+#: crates/linux-defender-core/src/scheduler.rs:1436
 msgid "Scheduled Scan Failed"
 msgstr "定时扫描失败"
 
-#: crates/linux-defender-core/src/scheduler.rs:1255
+#: crates/linux-defender-core/src/scheduler.rs:1437
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV 不可用。请安装 ClamAV。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1327
+#: crates/linux-defender-core/src/scheduler.rs:1510
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
 msgstr[0] "定时扫描发现 {infected} 个威胁，已隔离 {quarantined} 个"
 
-#: crates/linux-defender-core/src/scheduler.rs:1338
+#: crates/linux-defender-core/src/scheduler.rs:1521
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "定时扫描发现 {count} 个威胁"
 
-#: crates/linux-defender-core/src/scheduler.rs:1347
+#: crates/linux-defender-core/src/scheduler.rs:1530
 msgid "Scheduled scan completed with errors"
 msgstr "定时扫描已完成，但有错误"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1350
+#: crates/linux-defender-core/src/scheduler.rs:1533
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] "计划扫描已完成 — 已扫描 {count} 个文件，未发现威胁"
 
-#: crates/linux-defender-core/src/scheduler.rs:1365
+#: crates/linux-defender-core/src/scheduler.rs:1548
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "扫描耗时：{duration:.1f} 秒"
 
-#: crates/linux-defender-core/src/scheduler.rs:1367
+#: crates/linux-defender-core/src/scheduler.rs:1550
 msgid "Files Scanned: {count}"
 msgstr "已扫描文件：{count} 个"
 
-#: crates/linux-defender-core/src/scheduler.rs:1368
+#: crates/linux-defender-core/src/scheduler.rs:1551
 msgid "Threats Found: {count}"
 msgstr "发现威胁：{count} 个"
 
-#: crates/linux-defender-core/src/scheduler.rs:1369
+#: crates/linux-defender-core/src/scheduler.rs:1552
 msgid "Targets: {targets}"
 msgstr "目标：{targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1373
+#: crates/linux-defender-core/src/scheduler.rs:1556
 msgid "Quarantined: {count}"
 msgstr "已隔离：{count} 个"
 
-#: crates/linux-defender-core/src/scheduler.rs:1378
+#: crates/linux-defender-core/src/scheduler.rs:1561
 msgid "Quarantine Failed: {count}"
 msgstr "隔离失败：{count} 个"
 
-#: crates/linux-defender-core/src/scheduler.rs:1406
+#: crates/linux-defender-core/src/scheduler.rs:1589
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "定时扫描：检测到威胁！"
 
-#: crates/linux-defender-core/src/scheduler.rs:1412
+#: crates/linux-defender-core/src/scheduler.rs:1595
 msgid "Scheduled Scan Completed"
 msgstr "定时扫描已完成"
 
-#: crates/linux-defender-core/src/scheduler.rs:1413
+#: crates/linux-defender-core/src/scheduler.rs:1596
 msgid "Scan completed with some errors. Check logs for details."
 msgstr "扫描已完成，但出现了一些错误。详情请查看日志。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1421
+#: crates/linux-defender-core/src/scheduler.rs:1604
 msgid "Scheduled Scan Complete"
 msgstr "定时扫描已完成"
 
-#: crates/linux-defender-core/src/scheduler.rs:1434
+#: crates/linux-defender-core/src/scheduler.rs:1617
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "隔离失败：{count} 个文件"
 
-#: crates/linux-defender-core/src/scheduler.rs:1460
+#: crates/linux-defender-core/src/scheduler.rs:1643
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2193,15 +2216,15 @@ msgstr ""
 "电量：{percent:.0f}%\n"
 "已根据电池供电设置跳过扫描。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1465
+#: crates/linux-defender-core/src/scheduler.rs:1648
 msgid "Scan skipped due to battery-aware settings."
 msgstr "已根据电池供电设置跳过扫描。"
 
-#: crates/linux-defender-core/src/scheduler.rs:1471
+#: crates/linux-defender-core/src/scheduler.rs:1654
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "跳过扫描：当前使用电池供电（电量 {percent:.0f}%）"
 
-#: crates/linux-defender-core/src/scheduler.rs:1476
+#: crates/linux-defender-core/src/scheduler.rs:1659
 msgid "Skipping scan: running on battery power"
 msgstr "跳过扫描：当前使用电池供电"
 
@@ -2295,47 +2318,58 @@ msgstr "DNS 解析出错。请检查网络连接。"
 msgid "Update failed with an unknown error. Check the logs for details."
 msgstr "更新失败，出现未知错误。详情请查看日志。"
 
+#. Translators: Keep `freshclam` unchanged.
+#: crates/linux-defender-core/src/updater.rs:803
+msgid "Could not find the running freshclam service"
+msgstr "找不到正在运行的 freshclam 服务"
+
+#. Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
+#: crates/linux-defender-core/src/updater.rs:820
+#: crates/linux-defender-core/src/updater.rs:845
+msgid "Restart requested for the freshclam service ({unit})"
+msgstr "已请求重启 freshclam 服务（{unit}）"
+
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1110
-#: crates/linux-defender-core/src/updater.rs:1407
+#: crates/linux-defender-core/src/updater.rs:1168
+#: crates/linux-defender-core/src/updater.rs:1465
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1141
+#: crates/linux-defender-core/src/updater.rs:1199
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1280
+#: crates/linux-defender-core/src/updater.rs:1338
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "数据库更新已完成 — 已更新 {count} 个数据库"
 
-#: crates/linux-defender-core/src/updater.rs:1290
+#: crates/linux-defender-core/src/updater.rs:1348
 msgid "Database update was requested but could not be confirmed"
 msgstr "已请求数据库更新，但无法确认"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1294
+#: crates/linux-defender-core/src/updater.rs:1352
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1369
+#: crates/linux-defender-core/src/updater.rs:1427
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
-#: crates/linux-defender-core/src/updater.rs:1461
+#: crates/linux-defender-core/src/updater.rs:1510
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
 msgstr "freshclam 服务已接受更新请求，但未出现更新的数据库。请查看服务日志。"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1470
+#: crates/linux-defender-core/src/updater.rs:1519
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2620,266 +2654,313 @@ msgstr "正在扫描设备"
 msgid "Device Scan Complete"
 msgstr "设备扫描完成"
 
-#: desktop/src-tauri/src/runtime.rs:540
+#: desktop/src-tauri/src/runtime.rs:566
 msgid "Quick Scan"
 msgstr "快速扫描"
 
-#: desktop/src-tauri/src/runtime.rs:541
+#: desktop/src-tauri/src/runtime.rs:567
 msgid "Full Scan"
 msgstr "全盘扫描"
 
-#: desktop/src-tauri/src/runtime.rs:542
+#: desktop/src-tauri/src/runtime.rs:568
 msgid "Home Folder"
 msgstr "主文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:543
+#: desktop/src-tauri/src/runtime.rs:569
 msgid "Update Database"
 msgstr "更新数据库"
 
-#: desktop/src-tauri/src/runtime.rs:544
+#: desktop/src-tauri/src/runtime.rs:570
 msgid "Scan Profile"
 msgstr "扫描配置方案"
 
-#: desktop/src-tauri/src/runtime.rs:545
+#: desktop/src-tauri/src/runtime.rs:571
 msgid "Quit"
 msgstr "退出"
 
-#: desktop/src-tauri/src/runtime.rs:546
+#: desktop/src-tauri/src/runtime.rs:572
 msgid "Scanning…"
 msgstr "正在扫描…"
 
-#: desktop/src-tauri/src/runtime.rs:547
+#: desktop/src-tauri/src/runtime.rs:573
 msgid "Updating…"
 msgstr "正在更新…"
 
-#: desktop/src-tauri/src/runtime.rs:951
+#: desktop/src-tauri/src/runtime.rs:986
 msgid "Add Folders"
 msgstr "添加文件夹"
 
-#: desktop/src-tauri/src/runtime.rs:953
+#: desktop/src-tauri/src/runtime.rs:988
 msgid "Add Files"
 msgstr "添加文件"
 
-#: desktop/src-tauri/src/runtime.rs:1038
+#: desktop/src-tauri/src/runtime.rs:1073
 msgid "Export"
 msgstr "导出"
 
-#: desktop/src-tauri/src/runtime.rs:1300
+#: desktop/src-tauri/src/runtime.rs:1335
 msgid "Open"
 msgstr "打开"
 
-#: desktop/src/App.tsx:122 desktop/src/pages/Overview.tsx:146
+#: desktop/src/App.tsx:123 desktop/src/pages/Overview.tsx:146
 msgid "Overview"
 msgstr "概览"
 
-#: desktop/src/App.tsx:124 desktop/src/App.tsx:1183
-#: desktop/src/pages/Scan.tsx:808 desktop/src/pages/Scan.tsx:810
+#: desktop/src/App.tsx:125 desktop/src/App.tsx:1271
+#: desktop/src/pages/Scan.tsx:832 desktop/src/pages/Scan.tsx:834
 msgid "Scan"
 msgstr "扫描"
 
-#: desktop/src/App.tsx:126 desktop/src/pages/Database.tsx:288
+#: desktop/src/App.tsx:127 desktop/src/pages/Database.tsx:288
 #: desktop/src/pages/Preferences.tsx:37
 msgid "Database"
 msgstr "数据库"
 
-#: desktop/src/App.tsx:128 desktop/src/pages/Logs.tsx:386
+#: desktop/src/App.tsx:129 desktop/src/pages/Logs.tsx:386
 msgid "Logs"
 msgstr "日志"
 
-#: desktop/src/App.tsx:130
+#: desktop/src/App.tsx:131
 msgid "Components"
 msgstr "组件"
 
-#: desktop/src/App.tsx:134 desktop/src/pages/Overview.tsx:173
+#: desktop/src/App.tsx:135 desktop/src/pages/Overview.tsx:173
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Statistics"
 msgstr "统计信息"
 
-#: desktop/src/App.tsx:136
+#: desktop/src/App.tsx:137
 msgid "Audit"
 msgstr "审计"
 
-#: desktop/src/App.tsx:138
+#: desktop/src/App.tsx:139
 msgid "Network"
 msgstr "网络"
 
-#: desktop/src/App.tsx:140 desktop/src/App.tsx:995 desktop/src/App.tsx:1094
-#: desktop/src/App.tsx:1185 desktop/src/pages/Preferences.tsx:211
+#: desktop/src/App.tsx:141 desktop/src/App.tsx:1054 desktop/src/App.tsx:1153
+#: desktop/src/App.tsx:1273 desktop/src/pages/Preferences.tsx:212
 msgid "Preferences"
 msgstr "首选项"
 
-#: desktop/src/App.tsx:142
+#: desktop/src/App.tsx:143
 msgid "Profiles"
 msgstr "配置方案"
 
-#: desktop/src/App.tsx:144 desktop/src/pages/Results.tsx:344
-#: desktop/src/pages/Results.tsx:345
+#: desktop/src/App.tsx:145 desktop/src/pages/Results.tsx:347
+#: desktop/src/pages/Results.tsx:348
 msgid "Results"
 msgstr "结果"
 
-#: desktop/src/App.tsx:322 desktop/src/pages/ConfigPreferences.tsx:646
+#: desktop/src/App.tsx:339 desktop/src/pages/ConfigPreferences.tsx:646
 msgid "Could not open link"
 msgstr "无法打开链接"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:463 desktop/src/App.tsx:478 desktop/src/App.tsx:496
-#: desktop/src/pages/Scan.tsx:579
+#: desktop/src/App.tsx:486 desktop/src/App.tsx:501 desktop/src/App.tsx:519
+#: desktop/src/pages/Scan.tsx:594
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "正在扫描——请等待扫描完成后再更改扫描目标"
 
-#: desktop/src/App.tsx:542
+#: desktop/src/App.tsx:565
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "安装特权辅助程序时返回了无效状态。"
 
-#: desktop/src/App.tsx:549
+#: desktop/src/App.tsx:572
 msgid "The privileged helper was installed successfully."
 msgstr "特权辅助程序已成功安装。"
 
-#: desktop/src/App.tsx:551
+#: desktop/src/App.tsx:574
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr "特权辅助程序仍不可用。请重试或手动安装。"
 
-#: desktop/src/App.tsx:867
+#: desktop/src/App.tsx:923
 msgid "The privileged-helper status returned an invalid response."
 msgstr "查询特权辅助程序状态时返回了无效响应。"
 
-#: desktop/src/App.tsx:986
+#: desktop/src/App.tsx:1045
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:993
+#: desktop/src/App.tsx:1052
 msgid "Back"
 msgstr "返回"
 
-#: desktop/src/App.tsx:1000 desktop/src/App.tsx:1001 desktop/src/App.tsx:1003
+#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060 desktop/src/App.tsx:1062
 #: desktop/src/pages/ConfigPreferences.tsx:1150
-#: desktop/src/pages/Profiles.tsx:113 desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Profiles.tsx:113 desktop/src/pages/Scan.tsx:292
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: desktop/src/App.tsx:1000 desktop/src/App.tsx:1001
+#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060
 msgid "Save every pending change"
 msgstr "Save every pending change"
 
-#: desktop/src/App.tsx:1000 desktop/src/App.tsx:1001
+#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1003 desktop/src/pages/Preferences.tsx:57
+#: desktop/src/App.tsx:1062 desktop/src/pages/Preferences.tsx:58
 msgid "Save"
 msgstr "保存"
 
-#: desktop/src/App.tsx:1026
+#: desktop/src/App.tsx:1085
 msgid "Scan File or Folder"
 msgstr "扫描文件或文件夹"
 
-#: desktop/src/App.tsx:1033
+#: desktop/src/App.tsx:1092
 msgid "Choose scan targets"
 msgstr "选择扫描目标"
 
-#: desktop/src/App.tsx:1043
+#: desktop/src/App.tsx:1102
 msgid "Scan Files"
 msgstr "扫描文件"
 
-#: desktop/src/App.tsx:1047
+#: desktop/src/App.tsx:1106
 msgid "Scan Folders"
 msgstr "扫描文件夹"
 
-#: desktop/src/App.tsx:1054
+#: desktop/src/App.tsx:1113
 msgid "Scan System (Quick Scan)"
 msgstr "扫描系统（快速扫描）"
 
-#: desktop/src/App.tsx:1056
+#: desktop/src/App.tsx:1115
 msgid "About"
 msgstr "关于"
 
-#: desktop/src/App.tsx:1064 desktop/src/App.tsx:1065
+#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
 msgid "Menu"
 msgstr "菜单"
 
-#: desktop/src/App.tsx:1084
+#: desktop/src/App.tsx:1143
 msgid "Application menu"
 msgstr "应用程序菜单"
 
-#: desktop/src/App.tsx:1107
+#: desktop/src/App.tsx:1166
 msgid "Main navigation"
 msgstr "主导航"
 
-#: desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1167
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1112
+#: desktop/src/App.tsx:1171
 msgid "Views"
 msgstr "视图"
 
-#: desktop/src/App.tsx:1129
+#: desktop/src/App.tsx:1188
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1146 desktop/src/pages/Quarantine.tsx:372
+#: desktop/src/App.tsx:1205 desktop/src/App.tsx:1212
+#: desktop/src/pages/Quarantine.tsx:372
 msgid "Dismiss"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1172
+#: desktop/src/App.tsx:1209
+msgid ""
+"The privileged helper cannot be installed automatically on this system. "
+"Database, Scanner and On-Access settings need it; everything else works "
+"without it."
+msgstr ""
+"此系统无法自动安装特权助手。数据库、扫描器和实时防护设置需要它；其他功能无需"
+"它也能正常使用。"
+
+#: desktop/src/App.tsx:1210
+msgid "See per-distribution instructions"
+msgstr "查看各发行版的安装说明"
+
+#: desktop/src/App.tsx:1239
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1173
+#: desktop/src/App.tsx:1240
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1175
+#: desktop/src/App.tsx:1242
 msgid "Version"
 msgstr "版本"
 
-#: desktop/src/App.tsx:1176 desktop/src/pages/SettingsPreferences.tsx:369
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/App.tsx:1243 desktop/src/pages/SettingsPreferences.tsx:479
+#: desktop/src/pages/SettingsPreferences.tsx:480
 msgid "Language"
 msgstr "语言"
 
-#: desktop/src/App.tsx:1177
+#: desktop/src/App.tsx:1244
 msgid "License"
 msgstr "许可证"
 
-#: desktop/src/App.tsx:1180
+#: desktop/src/App.tsx:1249
+msgid "Engine"
+msgstr "引擎"
+
+#: desktop/src/App.tsx:1252
+msgid "Host ClamAV, never bundled"
+msgstr "主机的 ClamAV，从不捆绑"
+
+#: desktop/src/App.tsx:1255
+msgid "Runtime"
+msgstr "运行时"
+
+#: desktop/src/App.tsx:1258
+msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
+msgstr "GTK 3 + WebKitGTK 4.1 或系统自带的工具包"
+
+#: desktop/src/App.tsx:1261
+msgid "Formats"
+msgstr "格式"
+
+#: desktop/src/App.tsx:1266
+msgid ""
+"This window is the same app whether it came from a distribution package, "
+"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
+"Only protected host ClamAV settings need the privileged helper."
+msgstr ""
+"无论来自发行版软件包、Flatpak、Snap、AUR 配方还是 Nix flake，这个窗口都是同一"
+"个应用；只是打包方式不同。只有受保护的主机 ClamAV 设置需要特权助手。"
+
+#: desktop/src/App.tsx:1266
+msgid "Install the helper from Preferences"
+msgstr "在偏好设置中安装助手"
+
+#: desktop/src/App.tsx:1268
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: desktop/src/App.tsx:1190
+#: desktop/src/App.tsx:1278
 msgid "Project website"
 msgstr "项目网站"
 
-#: desktop/src/App.tsx:1191 desktop/src/pages/ConfigPreferences.tsx:1056
+#: desktop/src/App.tsx:1279 desktop/src/pages/ConfigPreferences.tsx:1056
 msgid "Documentation"
 msgstr "文档"
 
-#: desktop/src/App.tsx:1192
+#: desktop/src/App.tsx:1280
 msgid "Issue tracker"
 msgstr "问题跟踪器"
 
-#: desktop/src/App.tsx:1194
+#: desktop/src/App.tsx:1282
 msgid "Could not load contributor credits: {error}"
 msgstr "无法加载贡献者鸣谢：{error}"
 
-#: desktop/src/App.tsx:1199
+#: desktop/src/App.tsx:1287
 msgid "Contributors"
 msgstr "贡献者"
 
-#: desktop/src/App.tsx:1208
+#: desktop/src/App.tsx:1296
 msgid "Translator credits"
 msgstr "翻译者鸣谢"
 
-#: desktop/src/App.tsx:1211
+#: desktop/src/App.tsx:1299
 msgid "Loading contributor credits…"
 msgstr "正在加载贡献者鸣谢…"
 
-#: desktop/src/App.tsx:1213
+#: desktop/src/App.tsx:1301
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1214
+#: desktop/src/App.tsx:1302
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -2887,56 +2968,56 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1215 desktop/src/pages/Scan.tsx:290
+#: desktop/src/App.tsx:1303 desktop/src/pages/Scan.tsx:293
 msgid "Remember my choice"
 msgstr "记住我的选择"
 
-#: desktop/src/App.tsx:1216 desktop/src/App.tsx:1220
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Database.tsx:360
+#: desktop/src/App.tsx:1304 desktop/src/App.tsx:1308
+#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:360
 #: desktop/src/pages/Database.tsx:386 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Network.tsx:557 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Profiles.tsx:247 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/Results.tsx:255 desktop/src/pages/Scan.tsx:282
-#: desktop/src/pages/Scan.tsx:902 desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
-#: desktop/src/pages/SettingsPreferences.tsx:678
+#: desktop/src/pages/Results.tsx:258 desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:932 desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:804
 #: desktop/src/pages/Urlscan.tsx:381
 msgid "Cancel"
 msgstr "取消"
 
-#: desktop/src/App.tsx:1216 desktop/src/pages/SettingsPreferences.tsx:157
+#: desktop/src/App.tsx:1304 desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Minimize to tray"
 msgstr "最小化到系统托盘"
 
-#: desktop/src/App.tsx:1218
+#: desktop/src/App.tsx:1306
 msgid "Scan in Progress"
 msgstr "正在扫描"
 
-#: desktop/src/App.tsx:1219
+#: desktop/src/App.tsx:1307
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "扫描仍在进行。取消扫描可能会导致结果不完整。"
 
-#: desktop/src/App.tsx:1220
+#: desktop/src/App.tsx:1308
 msgid "Keep Scanning"
 msgstr "继续扫描"
 
-#: desktop/src/App.tsx:1220
+#: desktop/src/App.tsx:1308
 msgid "Cancel Scan and Close"
 msgstr "取消扫描并关闭"
 
-#: desktop/src/App.tsx:1220 desktop/src/ConfigurationRecovery.tsx:94
+#: desktop/src/App.tsx:1308 desktop/src/ConfigurationRecovery.tsx:94
 #: desktop/src/HelperTrustErrorDialog.tsx:88 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:383
-#: desktop/src/pages/Scan.tsx:389 desktop/src/pages/Scan.tsx:401
-#: desktop/src/pages/SettingsPreferences.tsx:439
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:386
+#: desktop/src/pages/Scan.tsx:392 desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Close"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1222
+#: desktop/src/App.tsx:1310
 msgid "Install Privileged Helper"
 msgstr "安装特权辅助程序"
 
-#: desktop/src/App.tsx:1223
+#: desktop/src/App.tsx:1311
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -2944,12 +3025,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1225 desktop/src/HelperTrustErrorDialog.tsx:53
+#: desktop/src/App.tsx:1313 desktop/src/HelperTrustErrorDialog.tsx:53
 msgid "Installing the helper requires administrator authorization."
 msgstr "安装该辅助程序需要管理员授权。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1226
+#: desktop/src/App.tsx:1314
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -2957,27 +3038,27 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1231 desktop/src/HelperTrustErrorDialog.tsx:79
+#: desktop/src/App.tsx:1319 desktop/src/HelperTrustErrorDialog.tsx:79
 msgid "Installing privileged helper…"
 msgstr "正在安装特权辅助程序…"
 
-#: desktop/src/App.tsx:1233
+#: desktop/src/App.tsx:1321
 msgid "Not now"
 msgstr "暂不"
 
-#: desktop/src/App.tsx:1233 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
 msgid "Installing…"
 msgstr "正在安装…"
 
-#: desktop/src/App.tsx:1233 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
 msgid "Try Again"
 msgstr "重试"
 
-#: desktop/src/App.tsx:1233 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
 msgid "Install Helper"
 msgstr "安装辅助程序"
 
-#: desktop/src/App.tsx:1233
+#: desktop/src/App.tsx:1321
 msgid "Open Preferences"
 msgstr "打开首选项"
 
@@ -3008,8 +3089,8 @@ msgstr "配置路径已复制到剪贴板"
 msgid "Could not copy configuration path."
 msgstr "无法复制配置路径。"
 
-#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:245
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:277
 msgid "Copy Path"
 msgstr "复制路径"
 
@@ -3179,7 +3260,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "目标 {index}/{count}：{path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Results.tsx:142 desktop/src/pages/Scan.tsx:799
+#: desktop/src/pages/Results.tsx:145 desktop/src/pages/Scan.tsx:814
 msgid "Scan target"
 msgstr "扫描目标"
 
@@ -3200,37 +3281,45 @@ msgstr "正在等待扫描数据…"
 msgid "Scan progress"
 msgstr "扫描进度"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:900
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:890
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "已扫描 {count} 个文件"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:900
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:48
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} 个威胁"
 
-#: desktop/src/ScanProgressPanel.tsx:29
+#: desktop/src/ScanProgressPanel.tsx:30
+msgid "Checking YARA rules: {done} of {total} files"
+msgstr "正在检查 YARA 规则：{done}/{total} 个文件"
+
+#: desktop/src/ScanProgressPanel.tsx:31
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "文件估计是近似值；进度为不定的。"
 
-#: desktop/src/ScanProgressPanel.tsx:31
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:248
+msgid "Rule match (YARA)"
+msgstr "规则匹配（YARA）"
+
+#: desktop/src/ScanProgressPanel.tsx:33
 msgid ""
 "Live progress is disabled. The completed scan result will remain available."
 msgstr "实时进度已禁用。扫描完成后仍可查看结果。"
 
-#: desktop/src/ScanProgressPanel.tsx:32
+#: desktop/src/ScanProgressPanel.tsx:34
 msgid "Cancel All"
 msgstr "全部取消"
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
 #: desktop/src/pages/Overview.tsx:33 desktop/src/pages/Results.tsx:81
-#: desktop/src/pages/Statistics.tsx:34 desktop/src/protection.ts:233
+#: desktop/src/pages/Statistics.tsx:34 desktop/src/protection.ts:244
 msgid "Error"
 msgstr "错误"
 
-#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:49
+#: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:52
 #: desktop/src/pages/Network.tsx:491 desktop/src/pages/Network.tsx:492
 msgid "Retry"
 msgstr "重试"
@@ -3284,19 +3373,19 @@ msgid "Cancelled"
 msgstr "已取消"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:53
-#: desktop/src/pages/Audit.tsx:514 desktop/src/pages/Components.tsx:147
+#: desktop/src/pages/Audit.tsx:514 desktop/src/pages/Components.tsx:182
 #: desktop/src/pages/Logs.tsx:114 desktop/src/pages/Logs.tsx:129
 #: desktop/src/pages/Overview.tsx:51 desktop/src/pages/Overview.tsx:227
 #: desktop/src/pages/Results.tsx:72 desktop/src/pages/Results.tsx:86
 #: desktop/src/pages/Results.tsx:93
-#: desktop/src/pages/SettingsPreferences.tsx:652
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:778
+#: desktop/src/pages/SettingsPreferences.tsx:802
 #: desktop/src/pages/Statistics.tsx:37 desktop/src/pages/Urlscan.tsx:317
-#: desktop/src/pages/Urlscan.tsx:379 desktop/src/protection.ts:234
+#: desktop/src/pages/Urlscan.tsx:379 desktop/src/protection.ts:245
 msgid "Unknown"
 msgstr "未知"
 
-#: desktop/src/main.tsx:46
+#: desktop/src/main.tsx:49
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
 
@@ -3421,7 +3510,7 @@ msgstr "正在审计…"
 msgid "Refresh audit"
 msgstr "刷新审计结果"
 
-#: desktop/src/pages/Audit.tsx:426 desktop/src/protection.ts:229
+#: desktop/src/pages/Audit.tsx:426 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "受保护"
 
@@ -3585,18 +3674,18 @@ msgstr "Binding"
 msgid "Process"
 msgstr "进程"
 
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:189
+#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Components.tsx:224
 msgid "Command copied to clipboard"
 msgstr "命令已复制到剪贴板"
 
-#: desktop/src/pages/Audit.tsx:570 desktop/src/pages/Components.tsx:192
+#: desktop/src/pages/Audit.tsx:570 desktop/src/pages/Components.tsx:227
 msgid "Could not copy command: {error}"
 msgstr "无法复制命令：{error}"
 
-#: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Audit.tsx:579 desktop/src/pages/Components.tsx:310
 #: desktop/src/pages/Logs.tsx:435 desktop/src/pages/Logs.tsx:460
-#: desktop/src/pages/Scan.tsx:900 desktop/src/pages/Scan.tsx:905
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:935
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Copy"
 msgstr "复制"
 
@@ -3620,49 +3709,49 @@ msgstr "Acknowledging…"
 msgid "Acknowledge"
 msgstr "Acknowledge"
 
-#: desktop/src/pages/Components.tsx:83
+#: desktop/src/pages/Components.tsx:118
 msgid "Virus Scanner"
 msgstr "病毒扫描器"
 
-#: desktop/src/pages/Components.tsx:85
+#: desktop/src/pages/Components.tsx:120
 msgid "Database Updater"
 msgstr "病毒库更新器"
 
-#: desktop/src/pages/Components.tsx:87
+#: desktop/src/pages/Components.tsx:122
 msgid "Daemon Scanner Client"
 msgstr "扫描守护进程客户端"
 
-#: desktop/src/pages/Components.tsx:89
+#: desktop/src/pages/Components.tsx:124
 msgid "Scanner Daemon"
 msgstr "扫描守护进程"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/Components.tsx:96
+#: desktop/src/pages/Components.tsx:131
 msgid "clamscan performs on-demand virus scans."
 msgstr "clamscan 可按需执行病毒扫描。"
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:101
+#: desktop/src/pages/Components.tsx:136
 msgid "freshclam downloads current virus definitions."
 msgstr "freshclam 用于下载最新的病毒库。"
 
 #. Translators: Keep clamdscan and clamd unchanged; they are command and service names.
-#: desktop/src/pages/Components.tsx:106
+#: desktop/src/pages/Components.tsx:141
 msgid "clamdscan uses the clamd daemon for faster scanning."
 msgstr "clamdscan 使用 clamd 守护进程加快扫描速度。"
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:111
+#: desktop/src/pages/Components.tsx:146
 msgid "clamd is the ClamAV daemon for faster scans."
 msgstr "clamd 是 ClamAV 的守护进程，可加快扫描速度。"
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:121
+#: desktop/src/pages/Components.tsx:156
 msgid "After installation, update virus definitions with freshclam."
 msgstr "安装后，请使用 freshclam 更新病毒库。"
 
 #. Translators: Keep the embedded shell commands and service name unchanged.
-#: desktop/src/pages/Components.tsx:126
+#: desktop/src/pages/Components.tsx:161
 msgid ""
 "Enable the service for automatic updates: sudo systemctl enable clamav-"
 "freshclam; sudo systemctl start clamav-freshclam"
@@ -3671,12 +3760,12 @@ msgstr ""
 "start clamav-freshclam"
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:131
+#: desktop/src/pages/Components.tsx:166
 msgid "Requires the clamd daemon to be running."
 msgstr "需要 clamd 守护进程处于运行状态。"
 
 #. Translators: Keep the embedded file path, command, and command-line options unchanged.
-#: desktop/src/pages/Components.tsx:136
+#: desktop/src/pages/Components.tsx:171
 msgid ""
 "Configuration is auto-detected in Preferences. On Fedora, Linux Defender "
 "uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify "
@@ -3688,44 +3777,44 @@ msgstr ""
 "socket permissions and run: clamdscan --config-file=/etc/clamd.d/scan.conf --"
 "ping 3"
 
-#: desktop/src/pages/Components.tsx:144 desktop/src/pages/Logs.tsx:108
+#: desktop/src/pages/Components.tsx:179 desktop/src/pages/Logs.tsx:108
 msgid "Running"
 msgstr "正在运行"
 
-#: desktop/src/pages/Components.tsx:144
-#: desktop/src/pages/SettingsPreferences.tsx:430
+#: desktop/src/pages/Components.tsx:179
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Installed"
 msgstr "已安装"
 
-#: desktop/src/pages/Components.tsx:145 desktop/src/pages/Logs.tsx:110
+#: desktop/src/pages/Components.tsx:180 desktop/src/pages/Logs.tsx:110
 msgid "Stopped"
 msgstr "已停止"
 
-#: desktop/src/pages/Components.tsx:146 desktop/src/pages/Logs.tsx:112
-#: desktop/src/pages/SettingsPreferences.tsx:432
+#: desktop/src/pages/Components.tsx:181 desktop/src/pages/Logs.tsx:112
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid "Not installed"
 msgstr "未安装"
 
-#: desktop/src/pages/Components.tsx:201
+#: desktop/src/pages/Components.tsx:236
 msgid "ClamAV components"
 msgstr "ClamAV 组件"
 
-#: desktop/src/pages/Components.tsx:202
+#: desktop/src/pages/Components.tsx:237
 msgid ""
 "Check host-side ClamAV tools and copy distribution-specific setup commands."
 msgstr "检查主机上的 ClamAV 工具，并复制适用于相应发行版的配置命令。"
 
-#: desktop/src/pages/Components.tsx:205 desktop/src/pages/Components.tsx:229
+#: desktop/src/pages/Components.tsx:240 desktop/src/pages/Components.tsx:264
 #: desktop/src/pages/Database.tsx:292 desktop/src/pages/Database.tsx:315
 msgid "Checking…"
 msgstr "正在检查…"
 
-#: desktop/src/pages/Components.tsx:205 desktop/src/pages/Database.tsx:292
-#: desktop/src/pages/Scan.tsx:811
+#: desktop/src/pages/Components.tsx:240 desktop/src/pages/Database.tsx:292
+#: desktop/src/pages/Scan.tsx:835
 msgid "Refresh status"
 msgstr "刷新状态"
 
-#: desktop/src/pages/Components.tsx:209
+#: desktop/src/pages/Components.tsx:244
 msgid ""
 "Setup instructions are copy-only. Linux Defender never installs packages or "
 "starts services for you."
@@ -3733,47 +3822,47 @@ msgstr ""
 "Setup instructions are copy-only. Linux Defender never installs packages or "
 "starts services for you."
 
-#: desktop/src/pages/Components.tsx:210
+#: desktop/src/pages/Components.tsx:245
 msgid "Could not check component status: {error}"
 msgstr "无法检查组件状态：{error}"
 
-#: desktop/src/pages/Components.tsx:211
+#: desktop/src/pages/Components.tsx:246
 msgid "Detected host family: {distro}."
 msgstr "检测到的主机发行版系列：{distro}。"
 
-#: desktop/src/pages/Components.tsx:216
+#: desktop/src/pages/Components.tsx:251
 msgid "Components Status"
 msgstr "组件状态"
 
-#: desktop/src/pages/Components.tsx:229
+#: desktop/src/pages/Components.tsx:264
 msgid "Version unavailable"
 msgstr "无法获取版本"
 
-#: desktop/src/pages/Components.tsx:246
+#: desktop/src/pages/Components.tsx:281
 msgid "Hide details"
 msgstr "隐藏详情"
 
-#: desktop/src/pages/Components.tsx:246
+#: desktop/src/pages/Components.tsx:281
 msgid "Show details"
 msgstr "显示详情"
 
-#: desktop/src/pages/Components.tsx:253
+#: desktop/src/pages/Components.tsx:288
 msgid "Suggested for the detected system:"
 msgstr "根据检测到的系统，建议使用："
 
-#: desktop/src/pages/Components.tsx:256
+#: desktop/src/pages/Components.tsx:291
 msgid "Commands for supported distributions:"
 msgstr "适用于受支持发行版的命令："
 
-#: desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Components.tsx:310
 msgid "Copied: {command}"
 msgstr "Copied: {command}"
 
-#: desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Components.tsx:310
 msgid "Copy command: {command}"
 msgstr "Copy command: {command}"
 
-#: desktop/src/pages/Components.tsx:275
+#: desktop/src/pages/Components.tsx:310
 msgid "Copied"
 msgstr "已复制"
 
@@ -3857,7 +3946,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:316
 #: desktop/src/pages/ConfigPreferences.tsx:379
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:636
 msgid "Add"
 msgstr "添加"
 
@@ -3889,8 +3978,8 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:335
 #: desktop/src/pages/ConfigPreferences.tsx:397
 #: desktop/src/pages/Profiles.tsx:100 desktop/src/pages/Profiles.tsx:107
-#: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Scan.tsx:853
-#: desktop/src/pages/SettingsPreferences.tsx:436
+#: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Remove"
 msgstr "移除"
 
@@ -3945,7 +4034,8 @@ msgstr "扫描后端设置已保存。"
 msgid ""
 "This host builds its ClamAV configuration from configuration.nix; change the "
 "value there and rebuild."
-msgstr "此主机根据 configuration.nix 生成 ClamAV 配置；请在那里修改值并重新构建。"
+msgstr ""
+"此主机根据 configuration.nix 生成 ClamAV 配置；请在那里修改值并重新构建。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:679
 msgid "Still loading configuration files. Try Save & Apply again in a moment."
@@ -4038,13 +4128,17 @@ msgstr "此主机根据 configuration.nix 生成 ClamAV 配置"
 msgid ""
 "The files below come from the Nix store, so the next build would undo an "
 "edit made here. Change the matching option and rebuild instead."
-msgstr "以下文件来自 Nix 存储，下次构建会撤销在此所做的修改。请改为修改对应的选项并重新构建。"
+msgstr ""
+"以下文件来自 Nix 存储，下次构建会撤销在此所做的修改。请改为修改对应的选项并重"
+"新构建。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:992
 msgid ""
 "Mail scanning: services.clamav.clamscan. Scanner and daemon: "
 "services.clamav.daemon. Signature updates: services.clamav.updater."
-msgstr "邮件扫描：services.clamav.clamscan。扫描器与守护进程：services.clamav.daemon。签名更新：services.clamav.updater。"
+msgstr ""
+"邮件扫描：services.clamav.clamscan。扫描器与守护进程："
+"services.clamav.daemon。签名更新：services.clamav.updater。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:993
 msgid ""
@@ -4052,7 +4146,7 @@ msgid ""
 msgstr "本次会话中暂存的更改不会写入配置文件。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:997
-#: desktop/src/pages/SettingsPreferences.tsx:408
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Database Updates"
 msgstr "病毒库更新"
 
@@ -4432,7 +4526,7 @@ msgid "Used for monthly scans."
 msgstr "用于每月扫描。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1125
-#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:852
+#: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:876
 msgid "Scan Targets"
 msgstr "扫描目标"
 
@@ -4444,7 +4538,7 @@ msgstr ""
 "尚未配置扫描目标。计划扫描将使用您的主目录，但不会将其保存为显式指定的目标。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1127
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Skip on Battery"
 msgstr "使用电池时跳过"
 
@@ -4473,7 +4567,9 @@ msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
 "incomplete scans, and scans that found threats, never shut down."
-msgstr "当计划扫描完成且未发现威胁时，一分钟倒计时会提示关机，并可以取消。已取消、失败和未完成的扫描，以及发现威胁的扫描，绝不会关机。"
+msgstr ""
+"当计划扫描完成且未发现威胁时，一分钟倒计时会提示关机，并可以取消。已取消、失"
+"败和未完成的扫描，以及发现威胁的扫描，绝不会关机。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Also After Manual Scans"
@@ -4998,9 +5094,9 @@ msgstr "以往的扫描和更新操作"
 #: desktop/src/pages/Logs.tsx:413 desktop/src/pages/Logs.tsx:447
 #: desktop/src/pages/Network.tsx:486 desktop/src/pages/Overview.tsx:148
 #: desktop/src/pages/Quarantine.tsx:387
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
-#: desktop/src/pages/SettingsPreferences.tsx:671
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:797
 #: desktop/src/pages/Statistics.tsx:140
 msgid "Refresh"
 msgstr "刷新"
@@ -5010,12 +5106,12 @@ msgid "Export CSV"
 msgstr "导出 CSV"
 
 #: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:438
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Results.tsx:277
 msgid "Export JSON"
 msgstr "导出 JSON"
 
 #: desktop/src/pages/Logs.tsx:416 desktop/src/pages/Logs.tsx:459
-#: desktop/src/pages/Scan.tsx:852
+#: desktop/src/pages/Scan.tsx:876
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -5059,7 +5155,7 @@ msgid "Export Text"
 msgstr "导出文本"
 
 #: desktop/src/pages/Logs.tsx:439 desktop/src/pages/Logs.tsx:449
-#: desktop/src/pages/Results.tsx:225 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Results.tsx:228 desktop/src/pages/Scan.tsx:890
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -5207,8 +5303,8 @@ msgstr "正在刷新…"
 
 #: desktop/src/pages/Network.tsx:486 desktop/src/pages/Overview.tsx:136
 #: desktop/src/pages/Overview.tsx:214
-#: desktop/src/pages/SettingsPreferences.tsx:668
-#: desktop/src/pages/SettingsPreferences.tsx:671
+#: desktop/src/pages/SettingsPreferences.tsx:794
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "Loading…"
 msgstr "正在加载…"
 
@@ -5386,28 +5482,28 @@ msgstr "防护状态"
 msgid "Last Scan"
 msgstr "上次扫描"
 
-#: desktop/src/pages/Overview.tsx:170 desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Overview.tsx:170 desktop/src/pages/Scan.tsx:883
 msgid "Start Scan"
 msgstr "开始扫描"
 
-#: desktop/src/pages/Overview.tsx:182 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Overview.tsx:182 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:146
 msgid "Latest scan"
 msgstr "最近一次扫描"
 
-#: desktop/src/pages/Overview.tsx:187 desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Overview.tsx:187 desktop/src/pages/Results.tsx:277
 msgid "Last scanned"
 msgstr "上次扫描时间"
 
-#: desktop/src/pages/Overview.tsx:189 desktop/src/pages/Results.tsx:230
+#: desktop/src/pages/Overview.tsx:189 desktop/src/pages/Results.tsx:233
 msgid "Files scanned"
 msgstr "已扫描文件数"
 
-#: desktop/src/pages/Overview.tsx:190 desktop/src/pages/Results.tsx:232
+#: desktop/src/pages/Overview.tsx:190 desktop/src/pages/Results.tsx:235
 msgid "Threats found"
 msgstr "发现的威胁"
 
-#: desktop/src/pages/Overview.tsx:197 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Overview.tsx:197 desktop/src/pages/Scan.tsx:890
 #: desktop/src/pages/Statistics.tsx:149
 msgid "View Results"
 msgstr "查看结果"
@@ -5433,7 +5529,7 @@ msgid "Set up"
 msgstr "设置"
 
 #: desktop/src/pages/Overview.tsx:255
-#: desktop/src/pages/SettingsPreferences.tsx:597
+#: desktop/src/pages/SettingsPreferences.tsx:723
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
@@ -5471,8 +5567,8 @@ msgid "App"
 msgstr "应用"
 
 #: desktop/src/pages/Preferences.tsx:28
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Behavior"
 msgstr "行为"
 
@@ -5501,43 +5597,48 @@ msgid "Online Checks"
 msgstr "在线检查"
 
 #: desktop/src/pages/Preferences.tsx:47
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:249
 msgid "YARA Rules"
 msgstr "YARA 规则"
 
-#: desktop/src/pages/Preferences.tsx:48 desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Preferences.tsx:48
+#: desktop/src/pages/SettingsPreferences.tsx:331
+msgid "YARA-X"
+msgstr "YARA-X"
+
+#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:289
 #: desktop/src/pages/Urlscan.tsx:300 desktop/src/pages/Urlscan.tsx:333
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:281
+#: desktop/src/pages/Preferences.tsx:50 desktop/src/pages/Urlscan.tsx:281
 #: desktop/src/pages/Urlscan.tsx:299 desktop/src/pages/Urlscan.tsx:333
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:54
+#: desktop/src/pages/Preferences.tsx:55
 msgid "Support"
 msgstr "支持"
 
-#: desktop/src/pages/Preferences.tsx:56
+#: desktop/src/pages/Preferences.tsx:57
 msgid "Debug"
 msgstr "调试"
 
-#: desktop/src/pages/Preferences.tsx:136
-#: desktop/src/pages/SettingsPreferences.tsx:180
+#: desktop/src/pages/Preferences.tsx:137
+#: desktop/src/pages/SettingsPreferences.tsx:196
 msgid "Unable to load preferences: {error}"
 msgstr "无法加载首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:194
+#: desktop/src/pages/Preferences.tsx:186
+#: desktop/src/pages/SettingsPreferences.tsx:210
 msgid "Could not save preference: {error}"
 msgstr "无法保存首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:206
+#: desktop/src/pages/Preferences.tsx:207
 msgid "Loading preferences…"
 msgstr "正在加载首选项…"
 
-#: desktop/src/pages/Preferences.tsx:213
+#: desktop/src/pages/Preferences.tsx:214
 msgid "Preference categories"
 msgstr "首选项类别"
 
@@ -5573,7 +5674,7 @@ msgstr "默认配置文件的名称受保护"
 msgid "Description"
 msgstr "描述"
 
-#: desktop/src/pages/Profiles.tsx:100 desktop/src/pages/Scan.tsx:853
+#: desktop/src/pages/Profiles.tsx:100 desktop/src/pages/Scan.tsx:877
 msgid "No targets added"
 msgstr "未添加目标"
 
@@ -5582,7 +5683,7 @@ msgid "Add Path"
 msgstr "添加路径"
 
 #: desktop/src/pages/Profiles.tsx:105 desktop/src/pages/Profiles.tsx:108
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:641
 msgid "Pattern"
 msgstr "匹配模式"
 
@@ -5636,7 +5737,7 @@ msgstr "配置方案已导入"
 msgid "Profile export did not return data"
 msgstr "导出配置方案时未返回数据"
 
-#: desktop/src/pages/Profiles.tsx:204 desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Profiles.tsx:204 desktop/src/pages/Results.tsx:269
 msgid "JSON Files"
 msgstr "JSON 文件"
 
@@ -5692,8 +5793,8 @@ msgstr "复制"
 
 #: desktop/src/pages/Profiles.tsx:238 desktop/src/pages/Profiles.tsx:246
 #: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Quarantine.tsx:413
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Delete"
 msgstr "删除"
 
@@ -5920,14 +6021,21 @@ msgstr "此页没有条目。"
 msgid "Unknown Threat"
 msgstr "未知威胁"
 
-#: desktop/src/pages/Quarantine.tsx:394 desktop/src/pages/Quarantine.tsx:396
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Quarantine.tsx:396 desktop/src/pages/Results.tsx:248
 msgid "Quarantined"
 msgstr "已隔离"
 
 #: desktop/src/pages/Quarantine.tsx:400
+msgid "You are on the first page."
+msgstr "您已在第一页。"
+
+#: desktop/src/pages/Quarantine.tsx:400
 msgid "Previous"
 msgstr "上一页"
+
+#: desktop/src/pages/Quarantine.tsx:400
+msgid "No further entries to show."
+msgstr "没有更多条目可显示。"
 
 #: desktop/src/pages/Quarantine.tsx:400
 msgid "Next"
@@ -6094,286 +6202,284 @@ msgstr "The scan stopped before it finished; results may be incomplete."
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:148
+#: desktop/src/pages/Results.tsx:151
 msgid "No scan output is available"
 msgstr "无可用的扫描输出"
 
-#: desktop/src/pages/Results.tsx:150
+#: desktop/src/pages/Results.tsx:153
 msgid "Text Files"
 msgstr "文本文件"
 
-#: desktop/src/pages/Results.tsx:212
+#: desktop/src/pages/Results.tsx:215
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:222
+#: desktop/src/pages/Results.tsx:225
 msgid "Scan Results"
 msgstr "扫描结果"
 
-#: desktop/src/pages/Results.tsx:224 desktop/src/pages/Results.tsx:287
+#: desktop/src/pages/Results.tsx:227 desktop/src/pages/Results.tsx:290
 msgid "Copy or Export"
 msgstr "复制或导出"
 
-#: desktop/src/pages/Results.tsx:226
+#: desktop/src/pages/Results.tsx:229
 msgid "Quarantine All"
 msgstr "全部隔离"
 
-#: desktop/src/pages/Results.tsx:231
+#: desktop/src/pages/Results.tsx:234
 msgid "Directories"
 msgstr "目录"
 
-#: desktop/src/pages/Results.tsx:233
+#: desktop/src/pages/Results.tsx:236
 msgid "Not accessible"
 msgstr "无法访问"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:244
 msgid "Detected Threats"
 msgstr "检测到的威胁"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:244
+msgid ""
+"{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
+"malware, and can be false positives. Check each file before you move it to "
+"quarantine; Quarantine All leaves them out."
+msgid_plural ""
+"{count} files matched a YARA rule. Rule matches are indicators, not "
+"confirmed malware, and can be false positives. Check each file before you "
+"move it to quarantine; Quarantine All leaves them out."
+msgstr[0] "{count} 个文件匹配了 YARA 规则。规则匹配只是迹象，并非已确认的恶意软件，可能是误报。请在隔离前逐一检查这些文件；“全部隔离”不会包含它们。"
+
+#: desktop/src/pages/Results.tsx:244
 msgid "Large result set: displaying threats in batches."
 msgstr "结果较多，正在分批显示威胁。"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:248
 msgid "Excluded"
 msgstr "已排除"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:248
 msgid "Exclude"
 msgstr "排除"
 
-#: desktop/src/pages/Results.tsx:246 desktop/src/pages/Results.tsx:277
+#: desktop/src/pages/Results.tsx:249 desktop/src/pages/Results.tsx:280
 msgid "Show {count} more"
 msgstr "再显示 {count} 项"
 
-#: desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:251
 msgid "Files Not Accessible"
 msgstr "无法访问的文件"
 
-#: desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:251
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "其他无法访问的文件未在此视图中显示。"
 
-#: desktop/src/pages/Results.tsx:249 desktop/src/pages/Results.tsx:250
-#: desktop/src/pages/Scan.tsx:900 desktop/src/pages/Scan.tsx:905
+#: desktop/src/pages/Results.tsx:252 desktop/src/pages/Results.tsx:253
+#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:935
 msgid "Scan details"
 msgstr "扫描详情"
 
-#: desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Results.tsx:254
 msgid "Quarantine File"
 msgstr "隔离文件"
 
-#: desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Results.tsx:254
 msgid "Quarantine All Threats"
 msgstr "隔离所有威胁"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Results.tsx:254
 msgid "Move '{path}' to quarantine?"
 msgstr "将“{path}”移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:258
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "将检测到的 {count} 个文件移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:258
 msgid "This removes each original file from its current location."
 msgstr "此操作会将每个原始文件从当前位置移除。"
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:258
 msgid "Quarantining…"
 msgstr "正在隔离…"
 
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Results.tsx:277
 msgid "VirusTotal Results"
 msgstr "VirusTotal 检测结果"
 
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Results.tsx:277
 msgid "Detections"
 msgstr "检出数"
 
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Results.tsx:277
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
-#: desktop/src/pages/Results.tsx:274
+#: desktop/src/pages/Results.tsx:277
 msgid "Copy Hash"
 msgstr "复制哈希值"
 
-#: desktop/src/pages/Results.tsx:274 desktop/src/pages/Scan.tsx:400
+#: desktop/src/pages/Results.tsx:277 desktop/src/pages/Scan.tsx:403
 msgid "View on VirusTotal"
 msgstr "在 VirusTotal 上查看"
 
-#: desktop/src/pages/Results.tsx:277
+#: desktop/src/pages/Results.tsx:280
 msgid "Detection Details"
 msgstr "检测详情"
 
-#: desktop/src/pages/Results.tsx:277
+#: desktop/src/pages/Results.tsx:280
 msgid "Large result set: displaying detections in batches."
 msgstr "结果较多，正在分批显示检测结果。"
 
-#: desktop/src/pages/Results.tsx:277
+#: desktop/src/pages/Results.tsx:280
 msgid "No result"
 msgstr "无结果"
 
-#: desktop/src/pages/Results.tsx:345
+#: desktop/src/pages/Results.tsx:348
 msgid "Review scan findings and take action on detected threats."
 msgstr "查看扫描结果，并处理检测到的威胁。"
 
-#: desktop/src/pages/Results.tsx:345
+#: desktop/src/pages/Results.tsx:348
 msgid "Back to Scan"
 msgstr "返回扫描"
 
-#: desktop/src/pages/Results.tsx:346
+#: desktop/src/pages/Results.tsx:349
 msgid "No results yet"
 msgstr "暂无结果"
 
-#: desktop/src/pages/Results.tsx:346
+#: desktop/src/pages/Results.tsx:349
 msgid "Start a scan to see its results here."
 msgstr "开始扫描后即可在此查看结果。"
 
-#: desktop/src/pages/Scan.tsx:101
+#: desktop/src/pages/Scan.tsx:104
 msgid "Scan complete with warnings"
 msgstr "扫描完成，但有警告"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:102
+#: desktop/src/pages/Scan.tsx:105
 msgid "Scan complete — no threats found"
 msgstr "扫描完成——未发现威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:110
+#: desktop/src/pages/Scan.tsx:113
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "扫描完成——检测到 {count} 个威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:121
+#: desktop/src/pages/Scan.tsx:124
 msgid "Scan cancelled — partial results are available"
 msgstr "扫描已取消——可查看部分结果"
 
-#: desktop/src/pages/Scan.tsx:126 desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:129 desktop/src/pages/Scan.tsx:816
 msgid "Scan error"
 msgstr "扫描出错"
 
-#: desktop/src/pages/Scan.tsx:126
+#: desktop/src/pages/Scan.tsx:129
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: desktop/src/pages/Scan.tsx:190 desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:193 desktop/src/pages/Scan.tsx:391
 #: desktop/src/pages/Urlscan.tsx:265
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:230
+#: desktop/src/pages/Scan.tsx:233
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr "API 密钥必须由 64 个十六进制字符组成"
 
-#: desktop/src/pages/Scan.tsx:262 desktop/src/pages/Scan.tsx:372
+#: desktop/src/pages/Scan.tsx:265 desktop/src/pages/Scan.tsx:375
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:263 desktop/src/pages/Scan.tsx:373
+#: desktop/src/pages/Scan.tsx:266 desktop/src/pages/Scan.tsx:376
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:266
+#: desktop/src/pages/Scan.tsx:269
 msgid "VirusTotal Scan"
 msgstr "VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:268
+#: desktop/src/pages/Scan.tsx:271
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender 会先在 VirusTotal 上检查文件哈希。"
 
-#: desktop/src/pages/Scan.tsx:269
+#: desktop/src/pages/Scan.tsx:272
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal 不认识此文件。要上传吗？"
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:275
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:275
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:275
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:275
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:273
+#: desktop/src/pages/Scan.tsx:276
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:274 desktop/src/pages/Scan.tsx:395
+#: desktop/src/pages/Scan.tsx:277 desktop/src/pages/Scan.tsx:398
 #: desktop/src/pages/Urlscan.tsx:291 desktop/src/pages/Urlscan.tsx:321
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:275 desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:399
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:279
+#: desktop/src/pages/Scan.tsx:282
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal 可能会与其付费客户共享上传的文件。"
 
-#: desktop/src/pages/Scan.tsx:281
+#: desktop/src/pages/Scan.tsx:284
 msgid "Uploading…"
 msgstr "正在上传…"
 
-#: desktop/src/pages/Scan.tsx:281
+#: desktop/src/pages/Scan.tsx:284
 msgid "Upload"
 msgstr "上传"
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:288
 msgid "API key available"
 msgstr "API 密钥可用"
 
-#: desktop/src/pages/Scan.tsx:286 desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:289 desktop/src/pages/Scan.tsx:885
 msgid "Scan with VirusTotal"
 msgstr "使用 VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:823
-msgid "Add one file to scan it with VirusTotal."
-msgstr "添加一个文件以使用 VirusTotal 扫描。"
-
-#: desktop/src/pages/Scan.tsx:825
-msgid "VirusTotal scans files, not folders. Choose one file to use it."
-msgstr "VirusTotal 只扫描文件，不扫描文件夹。请选择一个文件后再使用。"
-
-#: desktop/src/pages/Scan.tsx:827
-msgid ""
-"VirusTotal scans one file at a time. Remove the other targets to use it."
-msgstr "VirusTotal 一次只扫描一个文件。请移除其他目标后再使用。"
-
-#: desktop/src/pages/Scan.tsx:288 desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/Scan.tsx:291 desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "API Key"
 msgstr "API 密钥"
 
-#: desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Scan.tsx:292
 msgid "Save & Scan"
 msgstr "保存并扫描"
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:294
 msgid "Upload file manually"
 msgstr "手动上传文件"
 
-#: desktop/src/pages/Scan.tsx:377
+#: desktop/src/pages/Scan.tsx:380
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:378
+#: desktop/src/pages/Scan.tsx:381
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -6382,254 +6488,267 @@ msgstr ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
-
-#: desktop/src/pages/Scan.tsx:379
-msgid ""
-"This action includes hidden files, skips symbolic links, and is limited to "
-"100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
-msgstr ""
-"This action includes hidden files, skips symbolic links, and is limited to "
-"100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
 #: desktop/src/pages/Scan.tsx:382
+msgid ""
+"This action includes hidden files, skips symbolic links, and is limited to "
+"100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
+msgstr ""
+"This action includes hidden files, skips symbolic links, and is limited to "
+"100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
+
+#: desktop/src/pages/Scan.tsx:385
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:385
+#: desktop/src/pages/Scan.tsx:388
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:386
+#: desktop/src/pages/Scan.tsx:389
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:387
+#: desktop/src/pages/Scan.tsx:390
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:389
+#: desktop/src/pages/Scan.tsx:392
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:395
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:395
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:395
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:395
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:396
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:402
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:402
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:402
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:446
+#: desktop/src/pages/Scan.tsx:450
 msgid "Unable to load scan profiles"
 msgstr "无法加载扫描配置文件"
 
-#: desktop/src/pages/Scan.tsx:453
+#: desktop/src/pages/Scan.tsx:457
 msgid "Unable to check scanner status"
 msgstr "无法检查扫描器状态"
 
-#: desktop/src/pages/Scan.tsx:501
+#: desktop/src/pages/Scan.tsx:505
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:515 desktop/src/pages/Scan.tsx:597
+#: desktop/src/pages/Scan.tsx:519 desktop/src/pages/Scan.tsx:612
 msgid "Please select a file or folder to scan"
 msgstr "请选择要扫描的文件或文件夹"
 
-#: desktop/src/pages/Scan.tsx:529
+#: desktop/src/pages/Scan.tsx:533
 msgid "Starting scan…"
 msgstr "正在启动扫描…"
 
-#: desktop/src/pages/Scan.tsx:597
+#: desktop/src/pages/Scan.tsx:612
 msgid "Quick Scan profile has no valid targets"
 msgstr "“快速扫描”配置文件中没有有效的扫描目标"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:611 desktop/src/pages/Scan.tsx:715
-#: desktop/src/pages/Scan.tsx:785
+#: desktop/src/pages/Scan.tsx:626 desktop/src/pages/Scan.tsx:730
+#: desktop/src/pages/Scan.tsx:800
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "正在扫描——请等待扫描完成后再添加目标"
 
-#: desktop/src/pages/Scan.tsx:631
+#: desktop/src/pages/Scan.tsx:646
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal 每次只能扫描一个文件；已忽略 {count} 个选中项。"
 
-#: desktop/src/pages/Scan.tsx:646 desktop/src/pages/Scan.tsx:794
+#: desktop/src/pages/Scan.tsx:661 desktop/src/pages/Scan.tsx:809
 msgid "Only local files and folders can be scanned"
 msgstr "只能扫描本地文件和文件夹"
 
-#: desktop/src/pages/Scan.tsx:724
+#: desktop/src/pages/Scan.tsx:739
 msgid "Unable to choose scan targets"
 msgstr "无法选择扫描目标"
 
-#: desktop/src/pages/Scan.tsx:733
+#: desktop/src/pages/Scan.tsx:748
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:748
+#: desktop/src/pages/Scan.tsx:763
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:749
+#: desktop/src/pages/Scan.tsx:764
 msgid "Cancelling scan…"
 msgstr "正在取消扫描…"
 
-#: desktop/src/pages/Scan.tsx:752
+#: desktop/src/pages/Scan.tsx:767
 msgid "Unable to cancel scan"
 msgstr "无法取消扫描"
 
-#: desktop/src/pages/Scan.tsx:768
+#: desktop/src/pages/Scan.tsx:783
 msgid "Running EICAR test…"
 msgstr "正在运行 EICAR 测试…"
 
-#: desktop/src/pages/Scan.tsx:810
+#: desktop/src/pages/Scan.tsx:825
+msgid "Add one file to scan it with VirusTotal."
+msgstr "添加一个文件以使用 VirusTotal 扫描。"
+
+#: desktop/src/pages/Scan.tsx:827
+msgid "VirusTotal scans files, not folders. Choose one file to use it."
+msgstr "VirusTotal 只扫描文件，不扫描文件夹。请选择一个文件后再使用。"
+
+#: desktop/src/pages/Scan.tsx:829
+msgid ""
+"VirusTotal scans one file at a time. Remove the other targets to use it."
+msgstr "VirusTotal 一次只扫描一个文件。请移除其他目标后再使用。"
+
+#: desktop/src/pages/Scan.tsx:834
 msgid "Backend"
 msgstr "后端"
 
-#: desktop/src/pages/Scan.tsx:811
+#: desktop/src/pages/Scan.tsx:835
 msgid "Manage Profiles"
 msgstr "管理配置文件"
 
-#: desktop/src/pages/Scan.tsx:816
+#: desktop/src/pages/Scan.tsx:840
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:834
+#: desktop/src/pages/Scan.tsx:858
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:835 desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Scan.tsx:859 desktop/src/pages/Urlscan.tsx:306
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:838 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Scan.tsx:862 desktop/src/pages/Scan.tsx:890
 msgid "Details"
 msgstr "详情"
 
-#: desktop/src/pages/Scan.tsx:842
+#: desktop/src/pages/Scan.tsx:866
 msgid "Profile"
 msgstr "配置文件"
 
-#: desktop/src/pages/Scan.tsx:848
+#: desktop/src/pages/Scan.tsx:872
 msgid "No Profile (Manual)"
 msgstr "无配置文件（手动）"
 
-#: desktop/src/pages/Scan.tsx:852
+#: desktop/src/pages/Scan.tsx:876
 msgid "Drop local files or folders here, or add them below."
 msgstr "将本地文件或文件夹拖放到此处，或在下方添加。"
 
-#: desktop/src/pages/Scan.tsx:863
-msgid "Shut Down When Done"
-msgstr "Shut Down When Done"
-
-#: desktop/src/pages/Scan.tsx:864
-msgid ""
-"Power the computer off after a scan that finds nothing, so an unattended "
-"scan does not leave it running all night."
-msgstr ""
-"Power the computer off after a scan that finds nothing, so an unattended "
-"scan does not leave it running all night."
-
-#: desktop/src/pages/Scan.tsx:869
-msgid "Shut down after a clean scan"
-msgstr "Shut down after a clean scan"
-
-#: desktop/src/pages/Scan.tsx:870
-msgid "Applies to this scan and is saved for the next one."
-msgstr "Applies to this scan and is saved for the next one."
-
-#: desktop/src/pages/Scan.tsx:875
-msgid ""
-"A one-minute countdown starts only after a scan that finishes normally and "
-"finds no threats."
-msgstr ""
-"A one-minute countdown starts only after a scan that finishes normally and "
-"finds no threats."
-
-#: desktop/src/pages/Scan.tsx:876
-msgid "Threats, errors, or a cancelled scan leave the computer on."
-msgstr "Threats, errors, or a cancelled scan leave the computer on."
-
-#: desktop/src/pages/Scan.tsx:877
-msgid "You can cancel the one-minute countdown from the dialog."
-msgstr "You can cancel the one-minute countdown from the dialog."
-
-#: desktop/src/pages/Scan.tsx:879
-msgid "The last scan found no threats: the countdown starts after this scan."
-msgstr "The last scan found no threats: the countdown starts after this scan."
-
-#: desktop/src/pages/Scan.tsx:879
-msgid "The last scan did not start the shut-down countdown."
-msgstr "The last scan did not start the shut-down countdown."
-
-#: desktop/src/pages/Scan.tsx:886
-msgid "Full System Check"
-msgstr "Full System Check"
-
-#: desktop/src/pages/Scan.tsx:887
-msgid ""
-"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
-msgstr ""
-"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
-
-#: desktop/src/pages/Scan.tsx:891
-msgid "Runs the three checks in sequence with administrator authorization."
-msgstr "Runs the three checks in sequence with administrator authorization."
-
-#: desktop/src/pages/Scan.tsx:892
-msgid "Takes several minutes; the results stay in Security Audit."
-msgstr "Takes several minutes; the results stay in Security Audit."
-
-#: desktop/src/pages/Scan.tsx:894
-msgid "Open Security Audit"
-msgstr "Open Security Audit"
-
-#: desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:884
 msgid "Run EICAR Test"
 msgstr "运行 EICAR 测试"
 
-#: desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:886
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:897
+msgid "Shut Down When Done"
+msgstr "Shut Down When Done"
+
+#: desktop/src/pages/Scan.tsx:898
+msgid ""
+"Power the computer off after a scan that finds nothing, so an unattended "
+"scan does not leave it running all night."
+msgstr ""
+"Power the computer off after a scan that finds nothing, so an unattended "
+"scan does not leave it running all night."
+
+#: desktop/src/pages/Scan.tsx:903
+msgid "Shut down after a clean scan"
+msgstr "Shut down after a clean scan"
+
+#: desktop/src/pages/Scan.tsx:904
+msgid "Applies to this scan and is saved for the next one."
+msgstr "Applies to this scan and is saved for the next one."
+
+#: desktop/src/pages/Scan.tsx:909
+msgid ""
+"A one-minute countdown starts only after a scan that finishes normally and "
+"finds no threats."
+msgstr ""
+"A one-minute countdown starts only after a scan that finishes normally and "
+"finds no threats."
+
+#: desktop/src/pages/Scan.tsx:910
+msgid "Threats, errors, or a cancelled scan leave the computer on."
+msgstr "Threats, errors, or a cancelled scan leave the computer on."
+
+#: desktop/src/pages/Scan.tsx:911
+msgid "You can cancel the one-minute countdown from the dialog."
+msgstr "You can cancel the one-minute countdown from the dialog."
+
+#: desktop/src/pages/Scan.tsx:913
+msgid "The last scan found no threats: the countdown starts after this scan."
+msgstr "The last scan found no threats: the countdown starts after this scan."
+
+#: desktop/src/pages/Scan.tsx:913
+msgid "The last scan did not start the shut-down countdown."
+msgstr "The last scan did not start the shut-down countdown."
+
+#: desktop/src/pages/Scan.tsx:920
+msgid "Full System Check"
+msgstr "Full System Check"
+
+#: desktop/src/pages/Scan.tsx:921
+msgid ""
+"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+msgstr ""
+"Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
+
+#: desktop/src/pages/Scan.tsx:925
+msgid "Runs the three checks in sequence with administrator authorization."
+msgstr "Runs the three checks in sequence with administrator authorization."
+
+#: desktop/src/pages/Scan.tsx:926
+msgid "Takes several minutes; the results stay in Security Audit."
+msgstr "Takes several minutes; the results stay in Security Audit."
+
+#: desktop/src/pages/Scan.tsx:928
+msgid "Open Security Audit"
+msgstr "Open Security Audit"
+
+#: desktop/src/pages/Scan.tsx:932
 msgid "Virus database is not available"
 msgstr "病毒库不可用"
 
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:932
 msgid "Update the database before starting a scan."
 msgstr "开始扫描前请先更新病毒库。"
 
-#: desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:932
 msgid "Open Database Updates"
 msgstr "打开病毒库更新页面"
 
@@ -6709,41 +6828,40 @@ msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} 字节"
 
-#: desktop/src/pages/SettingsPreferences.tsx:158
+#: desktop/src/pages/SettingsPreferences.tsx:174
 msgid "Quit completely"
 msgstr "Quit completely"
 
-#: desktop/src/pages/SettingsPreferences.tsx:159
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:175
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Always ask"
 msgstr "始终询问"
 
-#: desktop/src/pages/SettingsPreferences.tsx:219
+#: desktop/src/pages/SettingsPreferences.tsx:236
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "无法选择 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:227
+#: desktop/src/pages/SettingsPreferences.tsx:244
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "无法打开 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:232
+#: desktop/src/pages/SettingsPreferences.tsx:249
 msgid ""
-"Add local YARA rules that ClamAV can load during standalone scans. Linux "
-"Defender does not download or update YARA rules; manage this folder yourself."
-msgstr ""
-"Add local YARA rules that ClamAV can load during standalone scans. Linux "
-"Defender does not download or update YARA rules; manage this folder yourself."
+"Add local YARA rules that ClamAV can load during standalone scans. This "
+"rules folder is not downloaded or updated automatically; for optional YARA "
+"Forge rules use the YARA-X tab."
+msgstr "Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; for optional YARA Forge rules use the YARA-X tab."
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:250
 msgid "Rules Folder"
 msgstr "规则文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:233
+#: desktop/src/pages/SettingsPreferences.tsx:250
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "仅加载此文件夹中的普通 .yar 和 .yara 文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:236
+#: desktop/src/pages/SettingsPreferences.tsx:253
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -6752,17 +6870,17 @@ msgstr ""
 "规则仅由独立 clamscan 后端使用。存在规则时，自动扫描会选择该后端；明确选择的"
 "守护进程后端无法加载这些规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:237
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
 msgstr "仅使用可信来源的规则。ClamAV 仅支持部分 YARA 规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:239
+#: desktop/src/pages/SettingsPreferences.tsx:256
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:241
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -6770,19 +6888,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:242
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:242
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:242
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:243
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -6790,84 +6908,231 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:263
 msgid "Choose Folder"
 msgstr "选择文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Open Folder"
 msgstr "打开文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:285
+msgid "Core"
+msgstr "核心"
+
+#: desktop/src/pages/SettingsPreferences.tsx:285
+msgid "High-confidence rules with the fewest false positives."
+msgstr "高可信度规则，误报最少。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:286
+msgid "Extended"
+msgstr "扩展"
+
+#: desktop/src/pages/SettingsPreferences.tsx:286
+msgid ""
+"More rules, including some with a higher false-positive rate. Check every "
+"match before you act on it."
+msgstr "更多规则，其中部分误报率较高。请在采取措施前检查每个匹配。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:287
+msgid "Full"
+msgstr "完整"
+
+#: desktop/src/pages/SettingsPreferences.tsx:287
+msgid ""
+"All rules, including noisy ones. Expect false positives on ordinary files "
+"and check every match before you act on it."
+msgstr "全部规则，包括不太可靠的规则。普通文件也可能出现误报，请在采取措施前检查每个匹配。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:305
+msgid "YARA rules are up to date"
+msgstr "YARA 规则已是最新"
+
+#: desktop/src/pages/SettingsPreferences.tsx:307
+msgid "Could not update YARA rules: {error}"
+msgstr "无法更新 YARA 规则：{error}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:323
+msgid "Downloading and compiling rules…"
+msgstr "正在下载并编译规则…"
+
+#: desktop/src/pages/SettingsPreferences.tsx:325
+msgid "Release {release}, {count} rule"
+msgid_plural "Release {release}, {count} rules"
+msgstr[0] "版本 {release}，{count} 条规则"
+
+#: desktop/src/pages/SettingsPreferences.tsx:326
+msgid "Not downloaded"
+msgstr "未下载"
+
+#: desktop/src/pages/SettingsPreferences.tsx:331
+msgid ""
+"Also scan files with community YARA rules from YARA Forge. Matches appear in "
+"the threat list as rule matches and are never moved to quarantine "
+"automatically."
+msgstr "同时使用 YARA Forge 的社区 YARA 规则扫描文件。匹配项会作为规则匹配显示在威胁列表中，且绝不会被自动隔离。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:332
+msgid "This build of Linux Defender does not include the YARA-X engine."
+msgstr "此 Linux Defender 版本不包含 YARA-X 引擎。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:333
+msgid "Enable YARA-X Rules"
+msgstr "启用 YARA-X 规则"
+
+#: desktop/src/pages/SettingsPreferences.tsx:333
+msgid "The selected rule package is downloaded when you turn this on."
+msgstr "开启后将下载所选的规则包。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:334
+msgid "Rule Package"
+msgstr "规则包"
+
+#: desktop/src/pages/SettingsPreferences.tsx:335
+msgid ""
+"Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
+"scans use ClamAV only."
+msgstr "在 Linux Defender 中启动的扫描和设备扫描会使用 YARA-X。计划扫描只使用 ClamAV。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:337
+msgid "Rules"
+msgstr "规则"
+
+#: desktop/src/pages/SettingsPreferences.tsx:337
+msgid "Rules are checked for updates once a week while Linux Defender runs."
+msgstr "Linux Defender 运行期间每周检查一次规则更新。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:338
+msgid "Last checked {date}"
+msgstr "上次检查：{date}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:339
+msgid "{count} rule could not be compiled and is skipped."
+msgid_plural "{count} rules could not be compiled and are skipped."
+msgstr[0] "{count} 条规则无法编译，已跳过。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:340
+msgid ""
+"The release did not publish a checksum, so the download could not be "
+"verified."
+msgstr "该版本未发布校验和，因此无法验证下载内容。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:341
+msgid "Update Rules Now"
+msgstr "立即更新规则"
+
+#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
+msgid "Information"
+msgstr "信息"
+
+#: desktop/src/pages/SettingsPreferences.tsx:344
+msgid ""
+"Rule packages come from the YARA Forge project, which collects rules from "
+"many public repositories. Linux Defender downloads them from the YARA Forge "
+"releases on GitHub and checks them against the SHA-256 checksum published "
+"with each release; they are not part of Linux Defender."
+msgstr ""
+"规则包来自 YARA Forge 项目，该项目汇集了许多公共仓库中的规则。Linux Defender 从 GitHub 上的 YARA Forge "
+"发布版本下载规则包，并用每个版本公布的 SHA-256 校验和进行验证；它们不属于 Linux Defender。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:345
+msgid ""
+"Each rule keeps the license of its source, for example the Detection Rule "
+"License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
+"names every source with its license, and every rule names its author. If you "
+"share rules or matches, credit the authors as their license requires."
+msgstr ""
+"每条规则保留其来源的许可证，例如 Detection Rule License (DRL) 1.1、CC BY-SA 4.0、BSD 或 Apache "
+"2.0。下载的规则包会列出每个来源及其许可证，每条规则也会注明作者。如果你分享规则或匹配结果，请按照其许可证要求注明作者。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:346
+msgid "Engine: YARA-X {version}"
+msgstr "引擎：YARA-X {version}"
+
+#: desktop/src/pages/SettingsPreferences.tsx:347
+msgid "About YARA Forge"
+msgstr "关于 YARA Forge"
+
+#: desktop/src/pages/SettingsPreferences.tsx:347
+msgid "Detection Rule License 1.1"
+msgstr "Detection Rule License 1.1"
+
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid "Light"
 msgstr "浅色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:255
+#: desktop/src/pages/SettingsPreferences.tsx:354
 msgid "Dark"
 msgstr "深色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:256
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "High Contrast"
 msgstr "高对比度"
 
-#: desktop/src/pages/SettingsPreferences.tsx:257
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "Sepia"
 msgstr "棕褐色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:258
+#: desktop/src/pages/SettingsPreferences.tsx:360
+msgid "Automatic (system theme)"
+msgstr "自动（系统主题）"
+
+#: desktop/src/pages/SettingsPreferences.tsx:361
 msgid "System"
 msgstr "跟随系统"
 
-#: desktop/src/pages/SettingsPreferences.tsx:290
+#: desktop/src/pages/SettingsPreferences.tsx:397
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "无法读取主题样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:306
+#: desktop/src/pages/SettingsPreferences.tsx:413
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "无法创建自定义样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:314
-#: desktop/src/pages/SettingsPreferences.tsx:393
+#: desktop/src/pages/SettingsPreferences.tsx:421
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "无法加载主题样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:324
+#: desktop/src/pages/SettingsPreferences.tsx:431
 msgid "Unable to open the themes folder: {error}"
 msgstr "无法打开主题文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:443
 msgid "Unable to read file manager integrations: {error}"
 msgstr "无法读取文件管理器集成信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:460
 msgid "{name} integration removed"
 msgstr "已移除 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:352
+#: desktop/src/pages/SettingsPreferences.tsx:462
 msgid "{name} integration repaired"
 msgstr "已修复 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:463
 msgid "{name} integration installed"
 msgstr "已安装 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:466
 msgid "install"
 msgstr "install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:466
 msgid "repair"
 msgstr "repair"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:466
 msgid "remove"
 msgstr "remove"
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:467
 msgid "Integration {action} failed: {error}"
 msgstr "集成操作（{action}）失败：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:369
+#: desktop/src/pages/SettingsPreferences.tsx:479
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -6875,68 +7140,68 @@ msgstr ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 
-#: desktop/src/pages/SettingsPreferences.tsx:371
-#: desktop/src/pages/SettingsPreferences.tsx:373
+#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:373
+#: desktop/src/pages/SettingsPreferences.tsx:482
+msgid "Automatic (system language)"
+msgstr "自动（系统语言）"
+
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "Restart Now"
 msgstr "Restart Now"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
-#: desktop/src/pages/SettingsPreferences.tsx:379
+#: desktop/src/pages/SettingsPreferences.tsx:486
+#: desktop/src/pages/SettingsPreferences.tsx:489
 msgid "Window Behavior"
 msgstr "窗口行为"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:486
 msgid "Configure what happens when closing the main window."
 msgstr "配置关闭主窗口时的行为。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:377
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "When closing window"
 msgstr "关闭窗口时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:378
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Start in System Tray"
 msgstr "启动时驻留系统托盘"
 
-#: desktop/src/pages/SettingsPreferences.tsx:378
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Launch in the background and show only the tray icon."
 msgstr "在后台启动，仅显示托盘图标。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:379
+#: desktop/src/pages/SettingsPreferences.tsx:489
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
 msgstr "系统托盘不可用。窗口行为设置需要系统托盘处于启用状态。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:380
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:383
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid "Appearance"
 msgstr "外观"
 
-#: desktop/src/pages/SettingsPreferences.tsx:383
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "选择配色主题，或从主题文件夹加载您自己的样式表。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Theme"
 msgstr "主题"
 
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Follow the desktop accent instead of Guardian green."
-msgstr "跟随桌面强调色，而不是 Guardian 绿色。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:384
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -6944,36 +7209,44 @@ msgstr ""
 "高对比度和棕褐色保留各自的强调色。自定义样式表是纯 CSS，限制为 256 KB，且不会"
 "加载远程资源。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:388
-#: desktop/src/pages/SettingsPreferences.tsx:389
+#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Custom: {name}"
 msgstr "自定义：{name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:390
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid "Custom stylesheet…"
 msgstr "自定义样式表…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:392
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Open Themes Folder"
 msgstr "打开主题文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:393
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Reload"
 msgstr "重新加载"
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:507
+msgid "Match desktop accent color"
+msgstr "匹配桌面强调色"
+
+#: desktop/src/pages/SettingsPreferences.tsx:508
+msgid "Follow the desktop accent instead of Guardian green."
+msgstr "跟随桌面强调色，而不是 Guardian 绿色。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:523
 msgid "Window Appearance"
 msgstr "窗口外观"
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:523
 msgid "Choose how the application window frame is drawn."
 msgstr "选择应用程序窗口边框的绘制方式。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:398
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Use System Title Bar"
 msgstr "使用系统标题栏"
 
-#: desktop/src/pages/SettingsPreferences.tsx:398
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -6981,35 +7254,35 @@ msgstr ""
 "关闭此选项可在 Linux Defender 内绘制最小化、最大化和关闭控件。重新启动以应"
 "用。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:400
+#: desktop/src/pages/SettingsPreferences.tsx:526
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "重新启动 Linux Defender 以应用标题栏更改"
 
-#: desktop/src/pages/SettingsPreferences.tsx:404
+#: desktop/src/pages/SettingsPreferences.tsx:530
 msgid "Scan Behavior"
 msgstr "扫描行为"
 
-#: desktop/src/pages/SettingsPreferences.tsx:405
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Show Live Scan Progress"
 msgstr "显示实时扫描进度"
 
-#: desktop/src/pages/SettingsPreferences.tsx:405
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Display files being scanned in real time."
 msgstr "实时显示正在扫描的文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:406
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "Desktop Notifications"
 msgstr "桌面通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:406
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "允许发送扫描、更新、设备和 VirusTotal 通知。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:409
+#: desktop/src/pages/SettingsPreferences.tsx:535
 msgid "Update inactivity timeout (minutes)"
 msgstr "更新无输出超时（分钟）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:409
+#: desktop/src/pages/SettingsPreferences.tsx:535
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -7017,12 +7290,12 @@ msgstr ""
 "Minutes without output before stopping a manual database update.Active "
 "updates have no total time limit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:548
+#: desktop/src/pages/SettingsPreferences.tsx:549
 msgid "File Manager Integration"
 msgstr "文件管理器集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:548
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -7030,223 +7303,223 @@ msgstr ""
 "为支持的文件管理器添加上下文菜单操作。已安装的软件包会自动配置；其他格式可在"
 "此处添加。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:548
 msgid "Configure Integration"
 msgstr "配置集成"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:424
+#: desktop/src/pages/SettingsPreferences.tsx:550
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:433
+#: desktop/src/pages/SettingsPreferences.tsx:559
 msgid "Partially installed"
 msgstr "部分已安装"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:561
 msgid "Not available"
 msgstr "不可用"
 
-#: desktop/src/pages/SettingsPreferences.tsx:435
+#: desktop/src/pages/SettingsPreferences.tsx:561
 msgid "missing"
 msgstr "缺失"
 
-#: desktop/src/pages/SettingsPreferences.tsx:436
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Repair"
 msgstr "修复"
 
-#: desktop/src/pages/SettingsPreferences.tsx:436
+#: desktop/src/pages/SettingsPreferences.tsx:562
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:467
+#: desktop/src/pages/SettingsPreferences.tsx:593
 msgid "This exclusion already exists"
 msgstr "此排除项已存在"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:609
 msgid "Unable to choose exclusions: {error}"
 msgstr "无法选择排除项：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:618
 msgid "Preset Exclusions"
 msgstr "预设排除项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:618
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr "可从扫描中排除的常见目录。更改会立即保存。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:629
 msgid "Custom Exclusions"
 msgstr "自定义排除项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:629
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
 msgstr "选择文件或文件夹，或输入绝对文件路径或匹配模式。更改会立即保存。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:635
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:635
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude 或 *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:641
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:517
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Remove {pattern}"
 msgstr "移除 {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "General"
 msgstr "常规"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Automatically scan storage devices when they are connected."
 msgstr "连接存储设备时自动扫描。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Enable Device Auto-Scan"
 msgstr "启用设备自动扫描"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Device Types"
 msgstr "设备类型"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "选择允许扫描的已挂载设备类型。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Options"
 msgstr "选项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Max Device Size (GB)"
 msgstr "最大设备容量（GB）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr "0 表示不限制容量；不接受容量超过 10,000 GB 的设备。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Scan Delay (seconds)"
 msgstr "扫描延迟（秒）"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:659
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "挂载后等待指定时间再扫描（0～60 秒）。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Auto-Quarantine Threats"
 msgstr "自动隔离威胁"
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Notifications"
 msgstr "通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Show desktop notifications for device scan events."
 msgstr "在设备扫描事件发生时显示桌面通知。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "桌面通知已在“行为”设置中全局禁用。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:675
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr "VirusTotal API 密钥必须由 64 个十六进制字符组成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:678
+#: desktop/src/pages/SettingsPreferences.tsx:706
 msgid "Unable to save the API key"
 msgstr "无法保存 API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/pages/SettingsPreferences.tsx:684
+#: desktop/src/pages/SettingsPreferences.tsx:712
 msgid "Unable to delete the API key"
 msgstr "无法删除 API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
 msgstr ""
 "密钥存储在操作系统密钥环或显式启用的兼容性备用存储中，绝不会返回给界面。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "Configured ({masked}) using {backend}"
 msgstr "已配置（{masked}），使用 {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 #: desktop/src/pages/Urlscan.tsx:78
 msgid "masked"
 msgstr "已隐藏"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Keyring is locked"
 msgstr "密钥环已锁定"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Keyring unavailable"
 msgstr "密钥环不可用"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 #: desktop/src/pages/Urlscan.tsx:84
 msgid "Not configured"
 msgstr "未配置"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Exactly 64 hexadecimal characters."
 msgstr "必须恰好为 64 个十六进制字符。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Save Key"
 msgstr "保存密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Get a free API key"
 msgstr "获取免费的 API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Delete Key"
 msgstr "删除密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "When API key is missing"
 msgstr "缺少 API 密钥时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Open VirusTotal website"
 msgstr "打开 VirusTotal 网站"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Show notification only"
 msgstr "仅显示通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Automatic hash check"
 msgstr "自动哈希检查"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7254,11 +7527,11 @@ msgstr ""
 "扫描后使用 VirusTotal 检查文件哈希。不会上传文件。需要已配置的密钥；每次扫描"
 "最多 20 个文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Request Limits"
 msgstr "请求限制"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7266,68 +7539,63 @@ msgstr ""
 "默认值对应免费套餐。如果您的 API 密钥允许更多请求，可以调高这些值；0 表示关闭"
 "限制，交由 VirusTotal 进行限流。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Requests per Minute"
 msgstr "每分钟请求数"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Requests per Day"
 msgstr "每天请求数"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Counted across restarts."
 msgstr "跨重启累计计数。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
-msgid "Information"
-msgstr "信息"
-
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
 msgstr "免费版：每分钟 4 次请求，每天 500 次请求。可扫描最大 650 MB 的文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid "Delete VirusTotal API key"
 msgstr "删除 VirusTotal API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:688
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
 msgstr ""
 "此操作将从安全存储中移除密钥。如需使用 VirusTotal 扫描，您需要重新输入密钥。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:576
+#: desktop/src/pages/SettingsPreferences.tsx:702
 #: desktop/src/pages/Urlscan.tsx:133
 msgid "Enter your urlscan API key."
 msgstr "Enter your urlscan API key."
 
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:703
 msgid "The urlscan API key cannot contain spaces."
 msgstr "The urlscan API key cannot contain spaces."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 #: desktop/src/pages/Urlscan.tsx:368
 msgid "Get an API key"
 msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Open urlscan.io website"
 msgstr "打开 urlscan.io 网站"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -7335,7 +7603,7 @@ msgstr ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -7345,11 +7613,11 @@ msgstr ""
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:589
+#: desktop/src/pages/SettingsPreferences.tsx:715
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -7357,181 +7625,181 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:604
+#: desktop/src/pages/SettingsPreferences.tsx:730
 msgid "Unable to read debug logs: {error}"
 msgstr "无法读取调试日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:612
+#: desktop/src/pages/SettingsPreferences.tsx:738
 msgid "Unable to read system information: {error}"
 msgstr "无法读取系统信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:619
+#: desktop/src/pages/SettingsPreferences.tsx:745
 msgid "ZIP archives"
 msgstr "ZIP 压缩包"
 
-#: desktop/src/pages/SettingsPreferences.tsx:620
+#: desktop/src/pages/SettingsPreferences.tsx:746
 msgid "All files"
 msgstr "所有文件"
 
-#: desktop/src/pages/SettingsPreferences.tsx:622
+#: desktop/src/pages/SettingsPreferences.tsx:748
 msgid "Logs exported successfully"
 msgstr "日志导出成功"
 
-#: desktop/src/pages/SettingsPreferences.tsx:624
+#: desktop/src/pages/SettingsPreferences.tsx:750
 msgid "Unable to export logs: {error}"
 msgstr "无法导出日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:636
+#: desktop/src/pages/SettingsPreferences.tsx:762
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "已清除 {count} 个日志文件"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:765
 msgid "Unable to clear logs: {error}"
 msgstr "无法清除日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:646
+#: desktop/src/pages/SettingsPreferences.tsx:772
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:648
+#: desktop/src/pages/SettingsPreferences.tsx:774
 msgid "Installation Type: {value}"
 msgstr "安装类型：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:649
+#: desktop/src/pages/SettingsPreferences.tsx:775
 msgid "Distribution: {value}"
 msgstr "发行版：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:776
 msgid "Desktop Environment: {value}"
 msgstr "桌面环境：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:651
+#: desktop/src/pages/SettingsPreferences.tsx:777
 msgid "Rust Runtime: {value}"
 msgstr "Rust 运行时：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:652
+#: desktop/src/pages/SettingsPreferences.tsx:778
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri 运行时：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:653
+#: desktop/src/pages/SettingsPreferences.tsx:779
 msgid "Platform: {value}"
 msgstr "平台：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:654
+#: desktop/src/pages/SettingsPreferences.tsx:780
 msgid "Architecture: {value}"
 msgstr "架构：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:655
+#: desktop/src/pages/SettingsPreferences.tsx:781
 msgid "Version: {value}"
 msgstr "版本：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "System information copied to clipboard"
 msgstr "系统信息已复制到剪贴板"
 
-#: desktop/src/pages/SettingsPreferences.tsx:661
+#: desktop/src/pages/SettingsPreferences.tsx:787
 msgid "Unable to copy system information: {error}"
 msgstr "无法复制系统信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:792
 msgid "Logging Settings"
 msgstr "日志设置"
 
-#: desktop/src/pages/SettingsPreferences.tsx:666
+#: desktop/src/pages/SettingsPreferences.tsx:792
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "日志级别越高，记录的内容越详细。更改会立即生效。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:667
+#: desktop/src/pages/SettingsPreferences.tsx:793
 msgid "Log Level"
 msgstr "日志级别"
 
-#: desktop/src/pages/SettingsPreferences.tsx:668
+#: desktop/src/pages/SettingsPreferences.tsx:794
 msgid "Log File Location"
 msgstr "日志文件位置"
 
-#: desktop/src/pages/SettingsPreferences.tsx:670
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Log Management"
 msgstr "日志管理"
 
-#: desktop/src/pages/SettingsPreferences.tsx:670
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr "将日志导出为 ZIP 压缩包以供技术支持使用，或永久清除应用程序日志。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:671
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "Current Log Size"
 msgstr "当前日志大小"
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:798
 msgid "Export Logs"
 msgstr "导出日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:798
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "将所有已脱敏的调试日志保存为 ZIP 压缩包。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:673
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Clear Logs"
 msgstr "清除日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:673
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "This permanently deletes all debug log files."
 msgstr "此操作将永久删除所有调试日志文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:673
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Clear"
 msgstr "清除"
 
-#: desktop/src/pages/SettingsPreferences.tsx:675
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "System Information"
 msgstr "系统信息"
 
-#: desktop/src/pages/SettingsPreferences.tsx:675
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "Useful for troubleshooting and bug reports."
 msgstr "便于排查问题和提交错误报告。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Installation Type"
 msgstr "安装类型"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Distribution"
 msgstr "发行版"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Desktop Environment"
 msgstr "桌面环境"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Rust Runtime"
 msgstr "Rust 运行时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Tauri Runtime"
 msgstr "Tauri 运行时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Platform"
 msgstr "平台"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Copy System Info"
 msgstr "复制系统信息"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Copy all system information to the clipboard."
 msgstr "将所有系统信息复制到剪贴板。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:676
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Loading system information…"
 msgstr "正在加载系统信息…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:678
+#: desktop/src/pages/SettingsPreferences.tsx:804
 msgid "Clear logs"
 msgstr "清除日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:678
+#: desktop/src/pages/SettingsPreferences.tsx:804
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -7540,7 +7808,7 @@ msgid_plural ""
 "cannot be undone."
 msgstr[0] "这将永久删除 {count} 个日志文件，总大小为 {size}。此操作无法撤销。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:678
+#: desktop/src/pages/SettingsPreferences.tsx:804
 msgid "Delete Logs"
 msgstr "删除日志"
 
@@ -8090,62 +8358,62 @@ msgstr "Target details not retained"
 msgid "No target recorded"
 msgstr "未记录目标"
 
-#: desktop/src/protection.ts:212
+#: desktop/src/protection.ts:223
 msgid "No scans recorded"
 msgstr "暂无扫描记录"
 
-#: desktop/src/protection.ts:215
+#: desktop/src/protection.ts:226
 msgid "less than an hour ago"
 msgstr "不到一小时前"
 
-#: desktop/src/protection.ts:218
+#: desktop/src/protection.ts:229
 msgid "{count} hour ago"
 msgid_plural "{count} hours ago"
 msgstr[0] "{count} 小时前"
 
-#: desktop/src/protection.ts:222
+#: desktop/src/protection.ts:233
 msgid "{count} day ago"
 msgid_plural "{count} days ago"
 msgstr[0] "{count} 天前"
 
-#: desktop/src/protection.ts:225
+#: desktop/src/protection.ts:236
 msgid "{count} week ago"
 msgid_plural "{count} weeks ago"
 msgstr[0] "{count} 周前"
 
-#: desktop/src/protection.ts:230
+#: desktop/src/protection.ts:241
 msgid "At Risk"
 msgstr "存在风险"
 
-#: desktop/src/protection.ts:231
+#: desktop/src/protection.ts:242
 msgid "Unprotected"
 msgstr "未受保护"
 
-#: desktop/src/protection.ts:232
+#: desktop/src/protection.ts:243
 msgid "No Data"
 msgstr "暂无数据"
 
-#: desktop/src/protection.ts:238
+#: desktop/src/protection.ts:249
 msgid "No scans performed yet"
 msgstr "尚未执行任何扫描"
 
-#: desktop/src/protection.ts:239
+#: desktop/src/protection.ts:250
 msgid "Last scan was over 30 days ago"
 msgstr "距上次扫描已超过 30 天"
 
-#: desktop/src/protection.ts:240
+#: desktop/src/protection.ts:251
 msgid "Last scan was over a week ago"
 msgstr "距上次扫描已超过一周"
 
-#: desktop/src/protection.ts:241
+#: desktop/src/protection.ts:252
 msgid "Virus definitions are over 7 days old"
 msgstr "病毒特征库已超过 7 天未更新"
 
-#: desktop/src/protection.ts:242
+#: desktop/src/protection.ts:253
 msgid "Virus definitions are over 1 day old"
 msgstr "病毒特征库已超过 1 天未更新"
 
-#: desktop/src/protection.ts:243
+#: desktop/src/protection.ts:254
 msgid "System is protected"
 msgstr "系统已受到保护"
 
@@ -8153,38 +8421,15 @@ msgstr "系统已受到保护"
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
 
-#. Translators: the antivirus engine this app drives; it is ClamAV on the host and is never bundled.
-msgid "Engine"
-msgstr "引擎"
+#~ msgid ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. Linux "
+#~ "Defender does not download or update YARA rules; manage this folder "
+#~ "yourself."
+#~ msgstr ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. Linux "
+#~ "Defender does not download or update YARA rules; manage this folder "
+#~ "yourself."
 
-#. Translators: the desktop toolkit the window is drawn with. AppImage and Flatpak bundle it; other formats use the host's.
-msgid "Runtime"
-msgstr "运行时"
-
-#. Translators: keep `GTK 3` and `WebKitGTK 4.1` unchanged; they are library names.
-msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
-msgstr "GTK 3 + WebKitGTK 4.1 或系统自带的工具包"
-
-#. Translators: the package formats this release ships in. The format names on the value line are product names and stay unchanged.
-msgid "Formats"
-msgstr "格式"
-
-#. Translators: keep `ClamAV` unchanged; it is the name of the antivirus engine.
-msgid "Host ClamAV, never bundled"
-msgstr "主机的 ClamAV，从不捆绑"
-
-#. Translators: names the Preferences page that installs the privileged helper.
-msgid "Install the helper from Preferences"
-msgstr "在偏好设置中安装助手"
-
-#. Translators: keep `Flatpak`, `Snap`, `AUR`, `Nix`, `ClamAV` unchanged; they are product and format names.
-msgid ""
-"This window is the same app whether it came from a distribution package, "
-"Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
-"Only protected host ClamAV settings need the privileged helper."
-msgstr ""
-"无论来自发行版软件包、Flatpak、Snap、AUR 配方还是 Nix "
-"flake，这个窗口都是同一个应用；只是打包方式不同。只有受保护的主机 ClamAV 设置需要特权助手。"
 #~ msgid ""
 #~ "When a scheduled scan finishes with no threats, ask to power the machine "
 #~ "off after a one-minute countdown you can cancel. Cancelled, failed, "
@@ -8440,20 +8685,3 @@ msgstr ""
 
 #~ msgid "Security Audit Complete"
 #~ msgstr "安全审计完成"
-msgid ""
-"The privileged helper cannot be installed automatically on this system. "
-"Database, Scanner and On-Access settings need it; everything else works "
-"without it."
-msgstr "此系统无法自动安装特权助手。数据库、扫描器和实时防护设置需要它；其他功能无需它也能正常使用。"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Automatic (system language)"
-msgstr "自动（系统语言）"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Automatic (system theme)"
-msgstr "自动（系统主题）"
-
-#: desktop/src/pages/SettingsPreferences.tsx
-msgid "Match desktop accent color"
-msgstr "匹配桌面强调色"

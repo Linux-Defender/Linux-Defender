@@ -215,6 +215,7 @@ export default function SettingsPreferences({
   if (selectedPage === "exclusions") return <ExclusionsPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "device_scan") return <DeviceScanPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "yara") return <YaraPage settings={settings} saveSetting={saveSetting} />;
+  if (selectedPage === "yara_x") return <YaraXPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "virustotal") return <VirusTotalPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "urlscan") return <UrlscanPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "debug") return <DebugPage settings={settings} saveSetting={saveSetting} />;
@@ -245,7 +246,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
   };
 
   return <div className="settings-preferences">
-    <Section title={_("YARA Rules")} description={_("Add local YARA rules that ClamAV can load during standalone scans. Linux Defender does not download or update YARA rules; manage this folder yourself.")}>
+    <Section title={_("YARA Rules")} description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; for optional YARA Forge rules use the YARA-X tab.")}>
       <Field label={_("Rules Folder")} detail={_("Only regular .yar and .yara files in this folder are loaded.")}>
         <input type="text" value={directory} onChange={(event) => setDirectory(event.target.value)} onBlur={() => void saveSetting("yara_rules_directory", directory.trim())} />
       </Field>
@@ -262,6 +263,88 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
         <button type="button" onClick={() => void chooseDirectory()}>{_("Choose Folder")}</button>
         <button type="button" disabled={!directory.trim()} onClick={() => void openDirectory()}>{_("Open Folder")}</button>
       </div>
+    </Section>
+  </div>;
+}
+
+type YaraStatus = {
+  available?: boolean;
+  engine_version?: string;
+  installed: boolean;
+  update_due: boolean;
+  state: {
+    release?: string | null;
+    rules_compiled?: number;
+    skipped_total?: number;
+    checked_at?: number | null;
+    digest_verified?: boolean;
+  };
+};
+
+const YARA_TIERS = [
+  { id: "core", label: () => _("Core"), detail: () => _("High-confidence rules with the fewest false positives.") },
+  { id: "extended", label: () => _("Extended"), detail: () => _("More rules, including some with a higher false-positive rate. Check every match before you act on it.") },
+  { id: "full", label: () => _("Full"), detail: () => _("All rules, including noisy ones. Expect false positives on ordinary files and check every match before you act on it.") },
+];
+
+function YaraXPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
+  const [status, setStatus] = useState<YaraStatus | null>(null);
+  const [busy, setBusy] = useState(false);
+  const enabled = valueBoolean(settings, "yara_enabled", false);
+  const tier = valueString(settings, "yara_tier", "core");
+  const tierInfo = YARA_TIERS.find((entry) => entry.id === tier) ?? YARA_TIERS[0];
+  const refresh = useCallback(async () => {
+    try { setStatus(await request<YaraStatus>("yara.status")); } catch { setStatus(null); }
+  }, []);
+  useEffect(() => { void refresh(); }, [refresh, enabled, tier]);
+
+  const update = async (selectedTier: string, force: boolean) => {
+    setBusy(true);
+    try {
+      await request("yara.update", { tier: selectedTier, force });
+      notify(_("YARA rules are up to date"), "success");
+    } catch (error) {
+      notify(_("Could not update YARA rules: {error}", { error: errorMessage(error) }), "error");
+    } finally {
+      setBusy(false);
+      void refresh();
+    }
+  };
+  const toggle = async (checked: boolean) => {
+    if (await saveSetting("yara_enabled", checked) && checked) await update(tier, false);
+  };
+  const selectTier = async (next: string) => {
+    if (await saveSetting("yara_tier", next) && enabled) await update(next, false);
+  };
+
+  const state = status?.state;
+  const checked = state?.checked_at ? new Date(state.checked_at * 1000).toLocaleString() : null;
+  const statusText = busy
+    ? _("Downloading and compiling rules…")
+    : status?.installed && state?.release
+      ? ngettext("Release {release}, {count} rule", "Release {release}, {count} rules", state.rules_compiled ?? 0, { release: state.release, count: String(state.rules_compiled ?? 0) })
+      : _("Not downloaded");
+
+  const unavailable = status?.available === false;
+
+  return <div className="settings-preferences">
+    <Section title={_("YARA-X")} description={_("Also scan files with community YARA rules from YARA Forge. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
+      {unavailable && <p className="notice warning">{_("This build of Linux Defender does not include the YARA-X engine.")}</p>}
+      <Field label={_("Enable YARA-X Rules")} detail={_("The selected rule package is downloaded when you turn this on.")}><input type="checkbox" checked={enabled} disabled={busy || unavailable} onChange={(event) => void toggle(event.target.checked)} /></Field>
+      <Field label={_("Rule Package")} detail={tierInfo.detail()}><select value={tier} disabled={busy || unavailable} onChange={(event) => void selectTier(event.target.value)}>{YARA_TIERS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label()}</option>)}</select></Field>
+      <p className="muted">{_("Scans you start in Linux Defender and device scans use YARA-X. Scheduled scans use ClamAV only.")}</p>
+    </Section>
+    <Section title={_("Rules")} description={_("Rules are checked for updates once a week while Linux Defender runs.")}>
+      <Field label={_("Status")} detail={checked ? _("Last checked {date}", { date: checked }) : undefined}><span>{statusText}</span></Field>
+      {state?.skipped_total ? <p>{ngettext("{count} rule could not be compiled and is skipped.", "{count} rules could not be compiled and are skipped.", state.skipped_total, { count: String(state.skipped_total) })}</p> : null}
+      {status?.installed && state?.digest_verified === false ? <p>{_("The release did not publish a checksum, so the download could not be verified.")}</p> : null}
+      <div className="button-row"><button type="button" disabled={busy || unavailable} onClick={() => void update(tier, true)}>{_("Update Rules Now")}</button></div>
+    </Section>
+    <Section title={_("Information")}>
+      <p>{_("Rule packages come from the YARA Forge project, which collects rules from many public repositories. Linux Defender downloads them from the YARA Forge releases on GitHub and checks them against the SHA-256 checksum published with each release; they are not part of Linux Defender.")}</p>
+      <p>{_("Each rule keeps the license of its source, for example the Detection Rule License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package names every source with its license, and every rule names its author. If you share rules or matches, credit the authors as their license requires.")}</p>
+      {status?.engine_version && <p className="muted">{_("Engine: YARA-X {version}", { version: status.engine_version })}</p>}
+      <div className="button-row"><button type="button" onClick={() => void openExternal("https://yarahq.github.io/")}>{_("About YARA Forge")}</button><button type="button" onClick={() => void openExternal("https://github.com/SigmaHQ/Detection-Rule-License")}>{_("Detection Rule License 1.1")}</button></div>
     </Section>
   </div>;
 }

@@ -92,9 +92,17 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   release set (4 DEB, 4 RPM including the detached signature, 3 AppImage, 2
   Flatpak, 2 classic Snap, SBOM and `SHA256SUMS`).
 
+- Optional YARA-X second engine: **Preferences → YARA-X** enables a YARA Forge
+  rule package (`core`, `extended`, or `full`) after a published SHA-256
+  checksum verifies the download, updates weekly, and runs after ClamAV on
+  scans you start and device scans; scheduled scans stay ClamAV only. Matches
+  appear as **Rule match (YARA)** indicators named `YARA.<rule>` and are never
+  quarantined automatically. `linux-defender yara status|update|scan` mirrors
+  the controls from the CLI, and the new YARA guide covers tiers, limits,
+  licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,316 of 1,770 messages) and stays out of the picker and packages until
+  draft (1,351 of 1,805 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
@@ -110,8 +118,9 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - ClamUI's pin advanced to `2825b071` after reviewing `6d2b8200` action bumps
   (CI-only), `f7a2c7d7` language-list docs (not adopted: Japanese remains a
   draft and Estonian ships), `614330a9` VirusTotal single-file gating (ported)
-  and `2825b071` YARA-X optional engine (deferred pending a separate
-  security/release decision because of its rule-download pipeline). Upstream's
+  and `2825b071` YARA-X optional engine (ported with verified YARA Forge
+  packages, weekly updates, manual-review matches and ClamAV-only scheduled
+  scans; translated YARA-X strings and the new YARA guide are included). Upstream's
   unfiltered `zizmor.yml` pull_request trigger remains not adopted; this
   repository keeps its explicit path filter with `.github/actions/**` and
   `.github/zizmor.yml` backed by real files.

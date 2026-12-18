@@ -248,19 +248,33 @@
     },
     {
       "id": "yara",
-      "why": "Local YARA rules must exist in core, UI, and docs.",
+      "why": "Local YARA rules and the optional YARA-X engine must exist in core, runtime, UI, site, and docs.",
       "layers": {
         "core": [
-          "yara"
+          "yara",
+          "yara_enabled",
+          "yara_tier",
+          "YARA Forge"
+        ],
+        "runtime": [
+          "yara.status",
+          "yara.update",
+          "yara.auto_update"
         ],
         "frontend": [
-          "yara"
+          "YARA-X",
+          "yara_enabled",
+          "yara_tier"
         ],
         "site": [
-          "yara"
+          "yara",
+          "YARA Forge",
+          "YARA-X"
         ],
         "docs": [
-          "yara"
+          "yara",
+          "YARA Forge",
+          "YARA-X"
         ]
       }
     },

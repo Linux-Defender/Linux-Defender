@@ -74,7 +74,7 @@ class FillEmptyEntriesTest(unittest.TestCase):
             '"Common per-command options:"\n'
         )
         updated, filled = merge_catalogs.fill_empty_entries(
-            wrapped, {"\\nCommon per-command options:"}
+            wrapped, {"\nCommon per-command options:"}
         )
         self.assertEqual(filled, 0)
         self.assertEqual(updated, wrapped)
@@ -91,11 +91,11 @@ class FillEmptyEntriesTest(unittest.TestCase):
             'msgstr[1] ""\n'
         )
         updated, filled = merge_catalogs.fill_empty_entries(
-            plural, {"\\nThreat found: {count}"}
+            plural, {"\nThreat found: {count}"}
         )
         self.assertEqual(filled, 1)
-        self.assertIn('msgstr[0] "\\\\nThreat found: {count}"', updated)
-        self.assertIn('msgstr[1] "\\\\nThreats found: {count}"', updated)
+        self.assertIn('msgstr[0] "\\nThreat found: {count}"', updated)
+        self.assertIn('msgstr[1] "\\nThreats found: {count}"', updated)
 
     def test_plural_entries_keep_every_form(self) -> None:
         plural = (

@@ -29,7 +29,7 @@ The source build now ships the canonical `linux-defender` command, and the pre-r
 
 ## Results and detections
 
-Linux Defender displays clean, infected, error, or cancelled results with a file path and ClamAV detection name. A cancelled scan keeps the partial result collected before cancellation. Severity badges are guidance derived from detection names, not proof of actual malware behavior. Treat critical/high detections urgently; for uncertain, low, or heuristic detections, quarantine first and investigate.
+Linux Defender displays clean, infected, error, or cancelled results with a file path and ClamAV detection name. If optional YARA-X is enabled, matches appear after ClamAV with a **Rule match (YARA)** badge and a `YARA.<rule>` name; treat them as indicators that need review, not confirmed malware, and check them individually before quarantining. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/). A cancelled scan keeps the partial result collected before cancellation. Severity badges are guidance derived from detection names, not proof of actual malware behavior. Treat critical/high detections urgently; for uncertain, low, or heuristic detections, quarantine first and investigate.
 
 **Quarantine** moves the file to owner-only storage, hashes it with SHA-256, and verifies that hash when restoring. It is safer than deleting immediately. See [quarantine](/Linux-Defender/docs/guides/quarantine/).
 

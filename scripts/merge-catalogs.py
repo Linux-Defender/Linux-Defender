@@ -20,11 +20,28 @@ PO = ROOT / "po"
 
 
 def unquote(value: str) -> str:
-    return value.replace('\\"', '"').replace("\\\\", "\\")
+    """Decode the PO/C escape sequences that can appear in msgids."""
+    escapes = {"n": "\n", "t": "\t", "r": "\r", '"': '"', "\\": "\\"}
+    result: list[str] = []
+    index = 0
+    while index < len(value):
+        if value[index] == "\\" and index + 1 < len(value) and value[index + 1] in escapes:
+            result.append(escapes[value[index + 1]])
+            index += 2
+        else:
+            result.append(value[index])
+            index += 1
+    return "".join(result)
 
 
 def quoted(value: str) -> str:
-    return value.replace("\\", "\\\\").replace('"', '\\"')
+    return (
+        value.replace("\\", "\\\\")
+        .replace('"', '\\"')
+        .replace("\n", "\\n")
+        .replace("\t", "\\t")
+        .replace("\r", "\\r")
+    )
 
 
 def blocks(text: str) -> list[str]:
@@ -181,6 +198,12 @@ def main() -> int:
 
     linguas = [line.strip() for line in (PO / "LINGUAS").read_text(encoding="utf-8").splitlines()
                if line.strip() and not line.strip().startswith("#")]
+    draft_path = PO / "DRAFT_LINGUAS"
+    drafts = {
+        line.strip()
+        for line in (draft_path.read_text(encoding="utf-8").splitlines() if draft_path.exists() else [])
+        if line.strip() and not line.strip().startswith("#")
+    }
     if missing := [locale for locale in linguas if not (PO / f"{locale}.po").exists()]:
         print(f"::error::po/LINGUAS lists catalogs that do not exist: {', '.join(missing)}")
         return 1
@@ -202,7 +225,15 @@ def main() -> int:
         # A translation only gets the entries this run introduced or left
         # untranslated; the source catalog must never keep an empty message,
         # because English is its own translation.
-        wanted = all_messages if catalog == source else new | untranslated(catalog)
+        if catalog == source:
+            wanted = all_messages
+        elif catalog.stem in drafts:
+            # Draft catalogs are intentionally partial. Never fill their gaps
+            # with English, including new messages; msgmerge leaves them empty
+            # so the draft's translated count stays honest.
+            wanted = set()
+        else:
+            wanted = new | untranslated(catalog)
         if not wanted:
             continue
         updated, filled = fill_empty_entries(catalog.read_text(encoding="utf-8"), wanted)

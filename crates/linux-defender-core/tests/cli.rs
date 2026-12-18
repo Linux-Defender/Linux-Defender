@@ -86,6 +86,7 @@ fn root_help_is_headless_and_lists_all_documented_commands() {
         "history",
         "help",
         "install-privileged-helper",
+        "yara",
     ] {
         assert!(
             output.contains(command),
@@ -162,6 +163,10 @@ fn each_cli_topic_has_a_subprocess_help_path() {
         (
             &["install-privileged-helper", "--help"][..],
             &["Usage: linux-defender install-privileged-helper"][..],
+        ),
+        (
+            &["yara", "--help"][..],
+            &["Usage: linux-defender yara", "yara scan"][..],
         ),
     ] {
         let mut command = cli();
@@ -982,6 +987,181 @@ fn leading_global_flags_are_normalized_without_recursion() {
         );
         let _ = std::fs::remove_dir_all(root);
     }
+}
+
+#[test]
+fn yara_cli_reports_status_and_rejects_invalid_arguments() {
+    let mut command = cli();
+    let root = isolated_xdg(&mut command);
+    let output = command
+        .args(["yara", "status"])
+        .output()
+        .expect("run yara status");
+    assert!(output.status.success(), "{}", stderr(&output));
+    let payload: serde_json::Value =
+        serde_json::from_str(&stdout(&output)).expect("yara status is JSON");
+    assert!(payload.get("available").is_some());
+    assert!(payload.get("tier").is_some());
+
+    for (args, message) in [
+        (
+            &["yara", "update", "--tier", "invalid"][..],
+            "--tier requires",
+        ),
+        (&["yara", "update", "--bogus"][..], "Unknown option"),
+        (&["yara", "scan"][..], "No paths specified"),
+        (&["yara", "bogus"][..], "Usage: linux-defender yara"),
+    ] {
+        let output = cli_with_xdg(&root)
+            .args(args)
+            .output()
+            .expect("run invalid yara command");
+        assert_eq!(output.status.code(), Some(2), "{args:?}");
+        let rendered = format!("{}{}", stdout(&output), stderr(&output));
+        assert!(
+            rendered.contains(message),
+            "{args:?} omitted {message}: {rendered}"
+        );
+    }
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[cfg(feature = "yara")]
+#[test]
+fn yara_cli_scans_rules_and_returns_match_exit_codes() {
+    let mut setup = cli();
+    let root = isolated_xdg(&mut setup);
+    let rules = root.join("rules.yar");
+    std::fs::write(
+        &rules,
+        "rule Fixture_Marker { meta: score = 95 strings: $a = \"EVILMARKER\" condition: $a }\n",
+    )
+    .expect("write rules");
+    let target = root.join("target.bin");
+    std::fs::write(&target, b"EVILMARKER").expect("write target");
+
+    let output = cli_with_xdg(&root)
+        .args([
+            "yara",
+            "scan",
+            "--rules",
+            rules.to_str().unwrap(),
+            "--json",
+            target.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run yara scan json");
+    assert_eq!(output.status.code(), Some(1), "{}", stderr(&output));
+    let payload: serde_json::Value =
+        serde_json::from_str(&stdout(&output)).expect("yara scan json");
+    assert_eq!(payload["status"], "infected");
+    assert_eq!(payload["threats"][0]["engine"], "yara");
+    assert_eq!(payload["threats"][0]["threat_name"], "YARA.Fixture_Marker");
+    assert_eq!(payload["rules_matched"][0]["rules"][0], "Fixture_Marker");
+
+    let clean = root.join("clean.bin");
+    std::fs::write(&clean, b"nothing here").expect("write clean target");
+    let output = cli_with_xdg(&root)
+        .args([
+            "yara",
+            "scan",
+            "--rules",
+            rules.to_str().unwrap(),
+            clean.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run yara clean scan");
+    assert!(output.status.success(), "{}", stderr(&output));
+    assert!(stdout(&output).contains("No threats found."));
+
+    let missing = root.join("missing.bin");
+    let output = cli_with_xdg(&root)
+        .args([
+            "yara",
+            "scan",
+            "--rules",
+            rules.to_str().unwrap(),
+            missing.to_str().unwrap(),
+        ])
+        .output()
+        .expect("run yara missing scan");
+    assert_eq!(output.status.code(), Some(2), "{}", stderr(&output));
+
+    let _ = std::fs::remove_dir_all(root);
+}
+
+#[cfg(feature = "yara")]
+#[test]
+fn scan_quarantine_leaves_yara_rule_matches_in_place() {
+    use linux_defender_core::{yara, Context, Paths};
+    let mut setup = cli();
+    let root = isolated_xdg(&mut setup);
+    let home = root.join("home");
+    let config = root.join("config/linux-defender");
+    let data = root.join("data/linux-defender");
+    for directory in [&home, &config, &data] {
+        std::fs::create_dir_all(directory).expect("create yara cli test directory");
+    }
+    let context = Context::with_paths(Paths {
+        home: home.clone(),
+        config_dir: config.clone(),
+        data_dir: data.clone(),
+    })
+    .expect("yara cli context");
+    context
+        .update_settings(serde_json::json!({
+            "scan_backend": "clamscan",
+            "yara_enabled": true,
+            "yara_tier": "core",
+        }))
+        .expect("yara cli settings");
+    yara::install_source(
+        &context,
+        yara::Tier::Core,
+        "fixture",
+        "rule Fixture_Marker { meta: score = 95 strings: $a = \"EVILMARKER\" condition: $a }\n",
+        "0".repeat(64),
+        true,
+    )
+    .expect("install yara cli rules");
+    let bin = root.join("bin");
+    std::fs::create_dir_all(&bin).expect("create clamscan fixture directory");
+    let clamscan = bin.join("clamscan");
+    std::fs::write(
+        &clamscan,
+        "#!/bin/sh\nLC_ALL=C\nfor argument; do target=$argument; done\nprintf '%s: OK\\n' \"$target\"\nprintf 'Scanned files: 1\\nInfected files: 0\\n'\nexit 0\n",
+    )
+    .expect("write clamscan fixture");
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&clamscan, std::fs::Permissions::from_mode(0o700))
+            .expect("clamscan fixture mode");
+    }
+    let target = root.join("rule-target.bin");
+    std::fs::write(&target, b"EVILMARKER").expect("write yara target");
+    let old_path = std::env::var_os("PATH").unwrap_or_default();
+    let mut paths = vec![bin];
+    paths.extend(std::env::split_paths(&old_path));
+    let path = std::env::join_paths(paths).expect("join fixture path");
+    let output = cli_with_xdg(&root)
+        .env("PATH", path)
+        .args([
+            "scan",
+            "--quarantine",
+            "--json",
+            target.to_str().expect("utf-8 target"),
+        ])
+        .output()
+        .expect("run yara scan quarantine");
+    assert_eq!(output.status.code(), Some(1), "{}", stderr(&output));
+    let payload: serde_json::Value =
+        serde_json::from_str(&stdout(&output)).expect("scan quarantine json");
+    assert_eq!(payload["status"], "infected");
+    assert_eq!(payload["threats"][0]["engine"], "yara");
+    assert_eq!(payload["quarantined"], 0);
+    assert!(payload.get("quarantine_failures").is_none());
+    assert!(target.is_file(), "YARA match was quarantined automatically");
+    let _ = std::fs::remove_dir_all(root);
 }
 
 #[test]

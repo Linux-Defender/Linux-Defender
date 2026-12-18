@@ -1,3 +1,41 @@
+## 2026-12-18 YARA-X second engine port
+
+ClamUI's `2825b071` optional YARA-X engine is ported in full instead of deferred.
+`crates/linux-defender-core/src/yara.rs` is the feature-gated engine (`yara =
+["dep:yara-x"]`, enabled by the desktop app; `yara_unavailable.rs` keeps builds
+without the feature compiling and reporting it unavailable). It downloads YARA
+Forge `core`/`extended`/`full` packages only after the GitHub-published SHA-256
+verifies, bounds release JSON/zip/rule-source/download/scan input, stores rules
+and compiled data owner-only, skips uncompilable rules one by one, checks
+weekly and guards updates with one shared lock across windows and the CLI.
+`yara.status`, `yara.update`, and `yara.auto_update` are in the Tauri allowlist;
+`linux-defender yara status|update|scan` exposes the CLI. Preferences gains a
+**YARA-X** page and the app checks for updates on startup and every six hours.
+Scans you start and device scans run YARA-X after ClamAV with the same
+exclusions; scheduled scans explicitly skip it (`scheduled_scans_ignore_enabled_yara_rules`
+proves no match or warning). Matches carry `engine: "yara"`, display as
+**Rule match (YARA)** with `YARA.<rule>` names, and are never auto-quarantined:
+device auto-quarantine, scheduled auto-quarantine, CLI `--quarantine` (which
+reports how many it left) and **Quarantine All** keep them for individual
+review. New docs are the YARA guide plus updates across settings, scanning,
+quarantine, FAQ, troubleshooting, CLI and configuration references, all linked
+from the site and DOC-MAP.
+
+Upstream's 35 YARA-X translations were adapted into the active catalogs and
+Japanese draft; `po/et.po` was translated locally because upstream's Estonian
+catalog is still a draft. `scripts/merge-catalogs.py` now decodes PO escapes
+(`\n`/`\t`/`\r`/quotes/backslashes) symmetrically, keeps draft catalogs
+genuinely partial instead of filling their missing entries with English, and
+removes preexisting stray translation lines embedded in PO headers. Catalogs
+are now 1,805 messages (1,351 Japanese translations, 75%); `docs/translations/README.md`
+and `po/TRANSLATION-REVIEW.md` were refreshed. The YARA boundary guard now also
+checks the optional feature defaults, bounded engine markers, scheduled-scan
+skip, no bundled engine/rules, and the YARA guide; the cross-layer `yara`
+contract covers core, runtime, frontend, site and docs. `deny.toml` admits the
+`Apache-2.0 WITH LLVM-exception` license used by YARA-X dependencies, the CI
+test jobs run core tests with `--features yara --locked` after a plain check,
+and Flatpak cargo sources were regenerated for the offline build.
+
 ## 2026-12-18 workflow removal guard, VirusTotal single-file fix, and upstream review
 
 The Scan hint changes the rendered Scan page, so `screenshots/scan_view-2026-12e.png`
@@ -31,10 +69,12 @@ unknown and stale-selection answers. The three hints use the new 1,770-message
 catalog set (1,316 Japanese draft translations), with `po/TRANSLATION-REVIEW.md`
 and the documented count refreshed. The language-list docs are not adopted
 because this product still has Japanese as a 74% draft while Estonian ships.
-YARA-X is deferred: its rule-package download/update pipeline would change the
-documented user-managed ClamAV YARA boundary and needs a dedicated security and
-release review. `parity-lock.json` advances to `2825b071` and the six reviewed
-site fingerprints are refreshed (zero drift in `check-upstream-freshness.py`);
+YARA-X was deferred at that moment: its rule-package download/update pipeline
+would change the documented user-managed ClamAV YARA boundary and needed a
+dedicated security and release review; it was subsequently ported in the
+2026-12-18 YARA-X second engine port section above. `parity-lock.json`
+advances to `2825b071` and the six reviewed site fingerprints are refreshed
+(zero drift in `check-upstream-freshness.py`);
 `PARITY-MATRIX.md`, `STATUS.md`, `CHANGELOG.md`, the 0.8.0 notes, readiness,
 the published scanning/FAQ guides and the request ledger carry the same decisions.
 

@@ -1464,6 +1464,7 @@ fn run_scheduled_inner(args: &[String], ctx: Context) -> AppResult<i32> {
             .and_then(Value::as_array)
             .into_iter()
             .flatten()
+            .filter(|threat| !scanner::is_rule_match(threat))
         {
             if ctx.interrupted() {
                 return Ok(130);

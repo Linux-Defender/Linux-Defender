@@ -261,6 +261,7 @@ pub(crate) fn detection(raw: &[u8]) -> Option<ThreatDetail> {
         threat_name: crate::common::sanitize_line(threat_name),
         category: categorize(Some(threat_name)),
         severity: classify_severity(Some(threat_name)).as_str().to_owned(),
+        engine: "clamav".into(),
     })
 }
 
