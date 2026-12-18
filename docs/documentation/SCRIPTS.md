@@ -23,6 +23,9 @@ application runtime dependencies.
 - `scripts/tests/test_skill_twins.py` — an imported skill's compiled guide must resolve under both names; fails when `AGENTS.md` and its `REFERENCE.md` twin drift, or when the gate stops guarding them.
 - `scripts/tests/test_continue_on_error.py` — negative tests proving the `continue-on-error` guard rejects an unjustified step, a moved step, and a recorded step that vanished.
 - `scripts/tests/test_upstream_freshness.py` — negative tests proving a throttled GitHub API falls back to the authenticated client and that a genuine double failure still raises instead of guessing a branch.
+- `scripts/tests/test_dependencies_inventory.py` — proves `check-dependencies-inventory.py` verifies read-only by default, fails on stale inventory, regenerates only with `--write`, and accepts `--check`.
+- `scripts/tests/test_packaging_consistency.py` — proves the AUR pin must match the `v$pkgver` tag commit when the tag exists, and fails on a mismatch or missing tag.
+- `scripts/tests/test_release_copy.py` — proves positive store-listing claims fail while negated statements pass, and release notes that cite their own version fail.
 - `scripts/check-preview-nav.py` — fails when the homepage's illustrative interface preview stops matching the app's real navigation in `desktop/src/App.tsx` (destination order, labels, and the "more views" group).
 - `scripts/tests/test_preview_nav.py` — negative tests for the preview guard: a missing destination, an invented one, a reordered list, and a misplaced or absent group divider each fail.
 - `scripts/check-app-control-feedback.py` — every `<button>` must be wired (handler, submit, or a stated reason it is disabled), a save/apply handler must never `return` silently while the page believes it has unsaved edits, and an awaited request must have failure handling in its own handler. Caps the class of bug where Save & Apply answers a click with nothing.
