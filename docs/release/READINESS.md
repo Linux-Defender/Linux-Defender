@@ -9,7 +9,7 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
 ### Update 2026-12-15
 
 - **Screenshots:** all 13 were regenerated for the visible accent choice and the
-  AppStream URLs re-pinned at `619b328e` (2026-12-18); the `afefa01f` and
+  AppStream URLs re-pinned at `96a6b3ab` (2026-12-18); the `afefa01f` and
   `9cb59f60` pins described below are history.
   `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
   without a re-verification, and `screenshots/verified.json` records the UI commit
@@ -94,7 +94,7 @@ answer sheet with an Open table; run the checks before trusting any number here.
 - **Catalogs:** all eleven shipped catalogs are complete at **1,768** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,313 of 1,768, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Screenshots:** all 13 shipped images were regenerated on 2026-12-18 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
-  URLs re-pinned to the commit that holds them (`619b328e`). That is a two-commit
+  URLs re-pinned to the commit that holds them (`96a6b3ab`). That is a two-commit
   change by construction: the pin can only name a commit that already contains the
   bytes it pins, so the image commit is made with `--no-verify` and the pin commit
   passes the hook. Push both together so CI only ever runs on the green tip.
