@@ -83,6 +83,31 @@ class DependabotConfigTests(unittest.TestCase):
         problems = CHECKER.check(path)
         self.assertTrue(any("no biweekly interval" in p for p in problems), problems)
 
+    def test_cron_without_cronjob_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"cron\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("requires a five-field cronjob" in p for p in problems), problems)
+
+    def test_cronjob_with_weekly_fails(self) -> None:
+        path = write(
+            "version: 2\n"
+            "updates:\n"
+            "  - package-ecosystem: \"cargo\"\n"
+            "    directory: \"/\"\n"
+            "    schedule:\n"
+            "      interval: \"weekly\"\n"
+            "      cronjob: \"0 9 1,15 * *\"\n"
+        )
+        problems = CHECKER.check(path)
+        self.assertTrue(any("schedule.cronjob requires interval: cron" in p for p in problems), problems)
+
     def test_short_cooldown_fails(self) -> None:
         path = write(
             "version: 2\n"

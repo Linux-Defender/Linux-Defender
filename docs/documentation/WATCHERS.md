@@ -75,6 +75,12 @@ step below. The updater is configured for noise control rather than speed:
   release matures for two weeks and one sweep cannot open five PRs at once.
   Dependabot has no `biweekly` interval; weekly discovery plus the cooldown is
   the supported approximation, not an invalid schedule.
+- The checker also accepts `interval: cron` with a five-field `cronjob` as a
+  general alternative, and proves the rule with tests. The shipped config does
+  **not** use it: the weekly schedule plus the explicit `day:` per ecosystem is
+  the simpler, readable path, and a test pins the Monday-to-Friday sequence. A
+  cron experiment was tried and reverted; its rationale stays in `HISTORY.md`
+  rather than replacing the weekday schedule.
 - No auto-merge exists on the repository or in a workflow: a maintainer merges
   the PR, and the branch is deleted so a merged update cannot leave a duplicate
   branch behind.

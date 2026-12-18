@@ -1405,8 +1405,9 @@ twice-monthly jobs. GitHub accepted the cron configuration and all five update
 jobs succeeded, but it was more machinery than the request needed and it
 removed the readable per-day schedule. It was reverted: every ecosystem is back
 to `weekly` with its own `day` (Cargo Monday through Actions Friday), the
-14-day cooldown and `auto` rebase remain, and `cron` was removed from the
-checker so there is one simple path. A test now pins the shipped weekday
+14-day cooldown and `auto` rebase remain. `cron` stays accepted by the checker
+as an unused general alternative (with its own tests), so the knowledge is not
+lost, but it is not used by the shipped config. A test pins the shipped weekday
 sequence, cooldown and rebase settings, so a later cleanup cannot silently drop
 the `day:` fields again.
 

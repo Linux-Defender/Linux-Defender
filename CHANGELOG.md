@@ -30,8 +30,11 @@
   Tuesday, site Wednesday, assist Thursday, Actions Friday) with a 14-day
   cooldown, so one sweep cannot queue five PRs and the whole matrix at once and
   each release matures before a PR opens. Dependabot has no `biweekly`
-  interval; the checker rejects that value, a shorter cooldown and a non-`auto`
-  rebase strategy, with four negative tests.
+  interval; the checker rejects that value, a shorter cooldown, a non-`auto`
+  rebase strategy and malformed schedule combinations, with six negative tests.
+  It also accepts `interval: cron` with a five-field `cronjob` as an unused
+  alternative; the shipped schedule deliberately stays on the readable weekly
+  `day:` form.
 - Removed the stale Dependabot `@tauri-apps/cli >= 2.13.0` ignore (2.13.1 ships
   and builds everywhere). The duplicate dynamic CodeQL entry cannot be deleted
   or disabled through the API (`422 Unable to disable this workflow`) and its

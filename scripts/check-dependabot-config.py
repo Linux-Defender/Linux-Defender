@@ -32,7 +32,7 @@ CONFIG = ROOT / ".github" / "dependabot.yml"
 
 # Ecosystems whose updater does not accept `update-types` inside a group.
 NO_UPDATE_TYPES = {"github-actions"}
-VALID_INTERVALS = {"daily", "weekly", "monthly"}
+VALID_INTERVALS = {"daily", "weekly", "monthly", "cron"}
 MIN_COOLDOWN_DAYS = 14
 
 
@@ -67,8 +67,19 @@ def check(config: Path = CONFIG) -> list[str]:
                     f"{ecosystem} {directory}: schedule.interval must be one of "
                     f"{sorted(VALID_INTERVALS)}; the updater has no biweekly interval"
                 )
-            if "day" in schedule and interval != "weekly":
-                failures.append(f"{ecosystem} {directory}: schedule.day requires interval: weekly")
+            if interval == "cron":
+                cronjob = schedule.get("cronjob")
+                if not isinstance(cronjob, str) or len(cronjob.split()) != 5:
+                    failures.append(
+                        f"{ecosystem} {directory}: interval: cron requires a five-field cronjob"
+                    )
+                if "day" in schedule:
+                    failures.append(f"{ecosystem} {directory}: schedule.day is only for interval: weekly")
+            else:
+                if "cronjob" in schedule:
+                    failures.append(f"{ecosystem} {directory}: schedule.cronjob requires interval: cron")
+                if "day" in schedule and interval != "weekly":
+                    failures.append(f"{ecosystem} {directory}: schedule.day requires interval: weekly")
         cooldown = entry.get("cooldown")
         if cooldown is not None:
             days = cooldown.get("default-days") if isinstance(cooldown, dict) else None
