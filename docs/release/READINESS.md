@@ -4,16 +4,21 @@ Index: [release](README.md).
 
 Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-06, for the next model)
+## Current handoff state (2026-12-18, for the next model)
 
 ### Update 2026-12-15
 
-- **Screenshots:** all 13 were regenerated from the current UI and the AppStream
-  URLs re-pinned at `afefa01f`; the `9cb59f60` pin described below is history.
+- **Screenshots:** all 13 were regenerated for the visible accent choice and the
+  AppStream URLs re-pinned at `619b328e` (2026-12-18); the `afefa01f` and
+  `9cb59f60` pins described below are history.
   `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
   without a re-verification, and `screenshots/verified.json` records the UI commit
   each capture was checked against - a pixel-identical change still needs the
   record, because it produces no PNG commit at all.
+- **Appearance:** the desktop accent is a visible **Use system accent color**
+  checkbox in Preferences -> Behavior -> Appearance, off by default. The two
+  new messages ship in all eleven active catalogs and the Japanese draft; the
+  Preferences capture now shows the control.
 - **Host-tool guidance:** the app and the website reference page cover ten
   families now (adding NixOS, Snap, Alpine, Gentoo and Void), and Alpine, Gentoo
   and Void are detected from `/etc/os-release`, so the audit names `apk`, `emerge`
@@ -40,7 +45,8 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `4be06d1c` (reviewed 2026-12-17) with issue #65 closed after a green re-run.
 - **Japanese is a draft, not shipped:** 1,312 of 1,767 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
-  eleven shipped catalogs.
+  eleven shipped catalogs. The two accent-checkbox messages bring every active
+  catalog to 1,767 entries.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -85,9 +91,9 @@ answer sheet with an Open table; run the checks before trusting any number here.
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
 - **Catalogs:** all eleven shipped catalogs are complete at **1,767** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,312 of 1,767, 74%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
-- **Screenshots:** all 13 shipped images were regenerated on 2026-12-06 from the
+- **Screenshots:** all 13 shipped images were regenerated on 2026-12-18 from the
   current UI through `scripts/capture-screenshots.mjs`, reviewed, and the AppStream
-  URLs re-pinned to the commit that holds them (`9cb59f60`). That is a two-commit
+  URLs re-pinned to the commit that holds them (`619b328e`). That is a two-commit
   change by construction: the pin can only name a commit that already contains the
   bytes it pins, so the image commit is made with `--no-verify` and the pin commit
   passes the hook. Push both together so CI only ever runs on the green tip.

@@ -4,6 +4,31 @@ This is the dated log of the revival passes. The per-request answer sheet is [RE
 
 Audit date: 2026-11-28 (fine-comb drill waves 1-7, packaging reproducibility and final reconciliation complete). This consolidates Kira's requests in the Linux Defender revival chat with the current local checkout. Research counts and upstream state refer to the dated snapshots in the linked ledgers, not live GitHub status.
 
+## 2026-12-18 the accent opt-in becomes a visible, live choice
+
+The first fix stopped a custom KDE accent from replacing the product palette, but
+it left the escape hatch in `settings.json`. The maintainer asked for a real
+control in the Appearance area, not a documented key. Preferences now carries
+**Use system accent color** beside the theme picker.
+
+Off is the default and keeps the Guardian green, so the app and the site match.
+Checking the box applies the desktop accent immediately through the same
+`setSystemAccentEnabled` path used at startup; the saved
+`appearance_system_accent` key makes it survive a restart. High Contrast, Sepia
+and custom stylesheets still define their own accent and are never overridden.
+The harness and the accessibility mock now provide a real desktop accent, so the
+live path is testable rather than assumed.
+
+The Preferences screenshot was re-captured after scrolling to Appearance, so the
+shipped image shows the control instead of only the language header. All thirteen
+captures were rechecked, the reviewed manifest and the AppStream pin refreshed,
+and the website copies kept equal.
+
+Proof: desktop type-check and build, 155 Bun tests including an apply/clear
+regression, `check-translations.sh` (1,767 active, Japanese draft 1,312),
+screenshot freshness 13/13, branding 18 assets, and capture coverage 12 pages
+across both browser paths.
+
 ## 2026-12-16 the safekeep registry and the local paths come back
 
 The previous pass removed a personal screenshot (`sys`), an empty
