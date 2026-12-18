@@ -1,13 +1,12 @@
 name: Workflow Audit
 
-# zizmor reviews the workflows and composite actions themselves: unpinned
-# actions, over-broad permissions, template injection, credential persistence.
+# zizmor reviews the workflow files themselves: unpinned actions, over-broad
+# permissions, template injection, credential persistence.
 on:
   push:
     branches: [main]
     paths:
       - '.github/workflows/**'
-      - '.github/actions/**'
       - '.github/dependabot.yml'
   # Every pull request, without a path filter, so a required check always
   # reports (a filtered workflow stays absent on the pull requests it skips).

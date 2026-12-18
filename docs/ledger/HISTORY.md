@@ -1,3 +1,17 @@
+## 2026-12-18 dead actions glob removed from workflow filters
+
+The same workflow audit's dead-path rule skipped wildcard entries, which let
+`.github/workflows/zizmor.yml` keep `.github/actions/**` in its push filter even
+though no `.github/actions/` directory exists in the repository. The entry is
+removed and the zizmor header now describes the workflow files it actually
+audits. `scripts/check-workflows.py` validates the literal directory prefix of
+every glob in every push/pull_request path filter, so a dead glob fails, and
+`scripts/tests/test_workflow_triggers.py` has a negative test for a missing
+`missing-dir/**` prefix. `scripts/check-action-pins.py` and
+`docs/documentation/SCRIPTS.md` now call the skipped refs "moving refs" and
+name the actual `dtolnay/rust-toolchain#v1` and `github/codeql-action#v4`
+comments instead of an unused `#stable` spelling.
+
 ## 2026-12-18 ClamUI upstream review: three CI-only commits
 
 `check-upstream-freshness.py` reported ClamUI main moving from `4be06d1c` to

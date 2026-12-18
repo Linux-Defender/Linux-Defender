@@ -7,8 +7,9 @@ crazy-max/ghaction-import-gpg retagged v7 after this repository pinned it, so
 the workflow kept running an older commit until the weekly zizmor run noticed.
 This check resolves each comment against the upstream tag and fails on a mismatch.
 
-Branch refs (dtolnay/rust-toolchain#stable, github/codeql-action#v4) move by
-design because they receive security fixes; they are skipped. Monorepo actions
+Moving refs (branches or major tags: dtolnay/rust-toolchain#v1/#stable,
+github/codeql-action#v4) move by design because they receive security fixes;
+they are skipped. Monorepo actions
 (flatpak/flatpak-github-actions/flatpak-builder#v6) tag the repository while the
 action lives in a subdirectory, so the tag resolves through that path.
 Run with --update to rewrite every stale pin to its current tag commit.

@@ -393,10 +393,19 @@ def main() -> int:
                 if not isinstance(entry, str):
                     continue
                 clean = entry.lstrip("!")
-                if not clean or any(ch in clean for ch in "*?[]"):
+                if not clean:
                     continue
                 if clean.startswith("./"):
                     clean = clean[2:]
+                if any(ch in clean for ch in "*?[]"):
+                    # A glob whose literal directory prefix does not exist can
+                    # never match anything (the dead `.github/actions/**`).
+                    prefix = re.split(r"[*?\[]", clean, maxsplit=1)[0].rstrip("/")
+                    if prefix and not (ROOT / prefix).exists():
+                        failures.append(
+                            f"{path.name}: {event} path filter names a missing path prefix: {entry}"
+                        )
+                    continue
                 if not (ROOT / clean).exists():
                     failures.append(f"{path.name}: {event} path filter names a missing path: {entry}")
 

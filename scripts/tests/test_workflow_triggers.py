@@ -261,5 +261,21 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("pull_request must not be path-filtered", result.stderr)
 
+    def test_dead_glob_path_prefix_is_rejected(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace(
+            '      - "Cargo.toml"\n',
+            '      - "Cargo.toml"\n      - "missing-dir/**"\n',
+            1,
+        )
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(
+            "names a missing path prefix: missing-dir/**", result.stderr
+        )
+
 if __name__ == "__main__":
     unittest.main()
