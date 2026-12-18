@@ -10,21 +10,17 @@ version: 2
 # earlier rebase-strategy: disabled stopped force-pushes but left PRs stale,
 # which is the trade-off this deliberately reverses.
 #
-# Dependabot has no biweekly interval, so the schedule uses interval: cron with
-# a twice-monthly cronjob (1/15, 2/16, 3/17, 4/18, 5/19) plus a 14-day cooldown.
-# That is the supported biweekly-equivalent: two update windows a month, each
-# release maturing for two weeks, and a different day per ecosystem so one
-# sweep cannot open five PRs and trigger the whole matrix at once.
-#
-# Earlier policy kept for context: weekly discovery plus a 14-day cooldown. It
-# was safe, but it still checked every week; the cron schedule now selects the
-# two run days directly instead of relying on the cooldown alone.
+# Dependabot has no biweekly interval. Weekly discovery plus a 14-day cooldown
+# gives each release two weeks to mature before a PR opens, which is the
+# biweekly cadence without an invalid schedule. Each ecosystem runs on its own
+# weekday so one sweep cannot open five PRs and trigger the whole matrix at
+# once.
 updates:
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
-      interval: "cron"
-      cronjob: "0 9 1,15 * *"
+      interval: "weekly"
+      day: "monday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     ignore:
@@ -54,8 +50,8 @@ updates:
   - package-ecosystem: "bun"
     directory: "/desktop"
     schedule:
-      interval: "cron"
-      cronjob: "0 9 2,16 * *"
+      interval: "weekly"
+      day: "tuesday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     cooldown:
@@ -85,8 +81,8 @@ updates:
   - package-ecosystem: "bun"
     directory: "/website"
     schedule:
-      interval: "cron"
-      cronjob: "0 9 3,17 * *"
+      interval: "weekly"
+      day: "wednesday"
     open-pull-requests-limit: 2
     rebase-strategy: "auto"
     cooldown:
@@ -116,8 +112,8 @@ updates:
   - package-ecosystem: "bun"
     directory: "/ai/mcp/linux-defender-assist"
     schedule:
-      interval: "cron"
-      cronjob: "0 9 4,18 * *"
+      interval: "weekly"
+      day: "thursday"
     open-pull-requests-limit: 1
     rebase-strategy: "auto"
     cooldown:
@@ -139,8 +135,8 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "cron"
-      cronjob: "0 9 5,19 * *"
+      interval: "weekly"
+      day: "friday"
     open-pull-requests-limit: 1
     rebase-strategy: "auto"
     cooldown:

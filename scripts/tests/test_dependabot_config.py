@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 SPEC = importlib.util.spec_from_file_location(
     "check_dependabot_config", ROOT / "scripts" / "check-dependabot-config.py"
@@ -79,32 +81,7 @@ class DependabotConfigTests(unittest.TestCase):
             "      interval: \"biweekly\"\n"
         )
         problems = CHECKER.check(path)
-        self.assertTrue(any("biweekly is not a Dependabot interval" in p for p in problems), problems)
-
-    def test_cron_without_cronjob_fails(self) -> None:
-        path = write(
-            "version: 2\n"
-            "updates:\n"
-            "  - package-ecosystem: \"cargo\"\n"
-            "    directory: \"/\"\n"
-            "    schedule:\n"
-            "      interval: \"cron\"\n"
-        )
-        problems = CHECKER.check(path)
-        self.assertTrue(any("requires a five-field cronjob" in p for p in problems), problems)
-
-    def test_cronjob_with_weekly_fails(self) -> None:
-        path = write(
-            "version: 2\n"
-            "updates:\n"
-            "  - package-ecosystem: \"cargo\"\n"
-            "    directory: \"/\"\n"
-            "    schedule:\n"
-            "      interval: \"weekly\"\n"
-            "      cronjob: \"0 9 1,15 * *\"\n"
-        )
-        problems = CHECKER.check(path)
-        self.assertTrue(any("schedule.cronjob requires interval: cron" in p for p in problems), problems)
+        self.assertTrue(any("no biweekly interval" in p for p in problems), problems)
 
     def test_short_cooldown_fails(self) -> None:
         path = write(
@@ -145,6 +122,18 @@ class DependabotConfigTests(unittest.TestCase):
         )
         problems = CHECKER.check(path)
         self.assertTrue(any("schedule.day requires interval: weekly" in p for p in problems), problems)
+
+    def test_shipped_schedule_keeps_staggered_weekdays(self) -> None:
+        data = yaml.safe_load(CHECKER.CONFIG.read_text(encoding="utf-8"))
+        entries = data["updates"]
+        self.assertEqual(
+            [entry["schedule"].get("day") for entry in entries],
+            ["monday", "tuesday", "wednesday", "thursday", "friday"],
+        )
+        for entry in entries:
+            self.assertEqual(entry["schedule"]["interval"], "weekly")
+            self.assertEqual(entry["cooldown"]["default-days"], 14)
+            self.assertEqual(entry["rebase-strategy"], "auto")
 
     def test_missing_schedule_fails(self) -> None:
         path = write(
