@@ -479,7 +479,7 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
         "  notes.",
         "- **Release:** read the release notes and confirm the asset set; port",
         "  applicable behavior, then re-pin `release.tag`, `release.digest` and",
-        "  `releaseReviewedAt`.",
+        "  `release.reviewedAt`.",
         "- **Site/docs:** read the changed page(s), port what applies, then refresh",
         "  the surface `sha256` and `reviewedAt`.",
         "",
@@ -520,6 +520,7 @@ def main(argv: list[str] | None = None) -> int:
             "Review before refreshing skills-lock.json, parity-lock.json, or the imported payloads.",
             file=sys.stderr,
         )
+        return 1
     return 0
 
 

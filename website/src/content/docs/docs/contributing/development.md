@@ -5,7 +5,7 @@ description: Build and validate the Linux Defender Rust core, Tauri desktop, pac
 
 ## Prerequisites
 
-Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.7.6 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, and Flatpak artifacts, and the reviewed `v0.7.6` tag is published; Snap and AUR remain separate packaging paths.
+Python 3 is required for the built-site link checker, catalog tools, and Flatpak source generation. Linux Defender 0.7.6 is the latest published release, built on the reviewed ClamUI Rust/Tauri/React source baseline. It has a headless Rust core (`crates/linux-defender-core`) and a Tauri 2 desktop (`desktop/src-tauri`) with a React/TypeScript frontend (`desktop/`). The desktop needs the Linux WebKitGTK **4.1** API and GTK 3 development libraries. Python is not an application build or runtime dependency. The `Release` workflow builds the attached DEB, RPM, AppImage, Flatpak, and classic Snap artifacts (Snap attaches from the next release onward; the published `v0.7.6` predates it), and the AUR recipes remain a separate source path.
 
 ### Debian or Ubuntu
 
@@ -272,7 +272,7 @@ Recorded migration evidence includes Rust workspace tests and strict Clippy, rea
 
 ## Packaging boundaries
 
-Linux Defender currently has build definitions for all seven formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.7.6` release publishes the signed native, AppImage, and Flatpak artifacts.
+Linux Defender currently has build definitions for all seven formats: Debian application and privileged-helper packages (amd64/arm64), a Fedora/RHEL privileged-helper RPM (x86_64/aarch64), native x86_64 and aarch64 AppImages, a GNOME 51 Flatpak (x86_64/aarch64) with Flathub manifests, a classic-confinement Snap (amd64/arm64), a Nix flake with NixOS and Home Manager modules (`flake.nix`, `nix/`), and CachyOS/Arch AUR source recipes in `aur/` for the app and matching helper (x86_64/aarch64); the AUR recipes are not submitted to the AUR yet. These are packaging targets, not a tested all-distro support guarantee; the `v0.7.6` release publishes the signed native, AppImage, and Flatpak artifacts, and releases from the current workflow attach both Snap packages.
 
 A Debian release is a version- and architecture-matched application/helper pair. Flatpak declares GNOME 51 and dependencies for `x86_64` and `aarch64`, but a local build validates only its native architecture. AppImage builds natively for `x86_64` and `aarch64`; there is no cross-compilation. Fedora RPMs are helper-only. The Snap uses classic confinement so it can call host ClamAV directly, and the AUR recipes build from the pinned source commit. Every format retains the host ClamAV boundary and the same version and application id.
 
@@ -385,7 +385,7 @@ bun run --cwd website check
 bun run --cwd website build
 ```
 
-Do not edit generated `website/public/` or `website/dist/`. Keep the active `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, and `zh_CN` gettext catalogs in `po/` and listed in `po/LINGUAS` (`po/DRAFT_LINGUAS` stays empty unless a started catalog is not ready to ship); Rust build tooling and packaging export each catalog for the core and UI. Localized historical scan-summary recognition is embedded build data, not an archived catalog source, and catalog extraction, loading, and packaging have no Python runtime dependency. See [translation](/Linux-Defender/docs/contributing/translating/) for the catalog workflow.
+Do not edit generated `website/public/` or `website/dist/`. Keep the active `de`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, and `zh_CN` gettext catalogs in `po/` and listed in `po/LINGUAS` (the source language `en` is not listed); `po/DRAFT_LINGUAS` names tracked catalogs that are not ready to ship (currently `ja`). Rust build tooling and packaging export each catalog in `LINGUAS` except drafts for the core and UI. Localized historical scan-summary recognition is embedded build data, not an archived catalog source, and catalog extraction, loading, and packaging have no Python runtime dependency. See [translation](/Linux-Defender/docs/contributing/translating/) for the catalog workflow.
 
 ## Update the application icon
 

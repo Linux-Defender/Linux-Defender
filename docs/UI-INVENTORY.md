@@ -122,7 +122,7 @@ accessibility work while adopting safe upstream ideas additively.
   tablists, switches, progress bars, terminal-style log, skeleton/empty states,
   `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
-  literals; eleven translated locales in `po/LINGUAS` plus the source-language `po/en.po`. Reuse IDs, do not rename them casually.
+  literals; eleven shipped translated locales (`po/LINGUAS` minus `po/DRAFT_LINGUAS`) plus the source-language `po/en.po` and the tracked draft `po/ja.po`. Reuse IDs, do not rename them casually.
 
 ## Unique features that must not be dropped in a merge
 

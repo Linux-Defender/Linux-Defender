@@ -9,7 +9,7 @@ Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save imm
 
 | Task | Page |
 | --- | --- |
-| Language, launch at login, close behavior, tray startup, live progress, manual update timeout, window title bar | Behavior |
+| Language, launch at login, close behavior, tray startup, live progress, manual update timeout, theme and desktop accent, window title bar | Behavior |
 | Select ClamAV mode and socket | Scanner |
 | Schedule recurring scans | Scheduled |
 | Definition update settings | Database |
@@ -32,6 +32,10 @@ For every raw key, default, location, and host boundary see [Configuration](/Lin
 
 **Preferences → Behavior → Window Appearance** has a **Use System Title Bar** checkbox. It is enabled by default, so the desktop keeps drawing the window title bar and controls. Clear it to let Linux Defender draw an in-window header bar with minimize, maximize or restore, and close controls; the header also remains a drag handle for moving the window. The choice is stored as `use_system_titlebar` and takes effect after restarting the app. Closing, minimizing, or maximizing still follows the same scan guard and close policy as the system controls.
 
+## Theme and desktop accent
+
+**Preferences → Behavior → Appearance** offers **Automatic (system theme)**, **Light**, **Dark**, **High Contrast**, **Sepia**, and a custom stylesheet. **Automatic (system theme)** follows the desktop colour preference before the first paint; the explicit choices do not. Tick **Match desktop accent color** to follow the desktop accent instead of the default Guardian green in the Automatic, Light and Dark themes. The choice is stored as `appearance_system_accent`, applies immediately and survives a restart; it is off by default. High Contrast, Sepia and custom stylesheets keep their own accent and disable the checkbox so the opt-in never promises a change the theme ignores.
+
 ## Entering numeric values
 
 Number fields use a native, labelled input with themed pointer-only `−`/`+` helpers; arrow keys and typing work as usual. Values are committed on blur or Enter, and empty, non-numeric or out-of-range input is rejected instead of being coerced to zero. Bounds are 1–1440 minutes for update inactivity, 0–10000 GB for device size, and 0–60 seconds for scan delay.
@@ -42,7 +46,7 @@ Number fields use a native, labelled input with themed pointer-only `−`/`+` he
 
 ## Language
 
-Open **Preferences → Behavior → Language** to use **Automatic (system language)** or choose `de`, `en`, `es`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN`. Restart Linux Defender after changing the selection so the core, CLI, tray, and desktop load the same catalog. The **Restart Now** button performs the restart in place and refuses while a scan is running. See [translation](/Linux-Defender/docs/contributing/translating/) for regional locale normalization and plural-form conventions.
+Open **Preferences → Behavior → Language** to use **Automatic (system language)** or choose `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, or `zh_CN`. Restart Linux Defender after changing the selection so the core, CLI, tray, and desktop load the same catalog. The **Restart Now** button performs the restart in place and refuses while a scan is running. See [translation](/Linux-Defender/docs/contributing/translating/) for regional locale normalization and plural-form conventions.
 
 ## Database update timeout
 

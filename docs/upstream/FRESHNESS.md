@@ -56,6 +56,9 @@ fixed pin therefore cannot leave a stale "review needed" issue open.
 
        python3 scripts/check-upstream-freshness.py | tee /tmp/freshness.json
 
+   The checker exits non-zero while drift or fetch errors remain; the workflow
+   captures and parses the JSON report before failing in its final step.
+
 2. Read the linked commit, release notes or page. Port what applies; do not
    refresh a pin to make a check green.
 3. Copy the reported `actual` / `current` value into the matching pin and set

@@ -97,9 +97,12 @@ gh release view vX.Y.Z --json isDraft,assets \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["isDraft"], len(d["assets"])); [print(a["name"], a["size"]) for a in d["assets"]]'
 ```
 
-Expected set for this project (15 assets): both `.deb` packages for x86_64
-and aarch64, the rpm helper, the AppImage, x86_64 and aarch64 Flatpak
-bundles, the SBOM, and `SHA256SUMS` — verify every name is present and no
+Expected set for this project (17 assets for releases cut from the current
+workflow onward; `v0.7.6` had 15 before Snap was attached): DEB app and
+privileged-helper packages for x86_64 and aarch64 (4), RPM helper packages
+with `.asc` signatures (4), the AppImage with `.sig` and `.zsync` (3),
+x86_64 and aarch64 Flatpak bundles (2), amd64 and arm64 Snap packages (2),
+the CycloneDX SBOM, and `SHA256SUMS` — verify every name is present and no
 asset is zero-length. Then confirm the signature verifies:
 
 ```bash

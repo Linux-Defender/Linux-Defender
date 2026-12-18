@@ -61,7 +61,7 @@ service-menu MIME coverage. **Deliberately deferred:** the Nautilus
 folder-background “Scan directory for threats...” item (it needs a
 `nautilus-python` extension, conflicting with the no-Python-runtime rule), the
 ~50 translated desktop-file labels in each action file (new IDs require POT +
-10-catalog parity), and Thunar `TryExec`/`StartupNotify` metadata (native and
+11-catalog parity), and Thunar `TryExec`/`StartupNotify` metadata (native and
 Flatpak assets must remain launcher-aligned). These are recorded, not forgotten,
 in `docs/clamui-fork/PARITY-MATRIX.md`.
 

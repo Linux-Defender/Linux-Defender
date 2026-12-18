@@ -21,8 +21,9 @@ EXPECTED_WORKFLOWS = {
     "build-flatpak.yml", "build-rpm.yml", "build-sbom.yml", "build-snap.yml", "codeql.yml",
     "consistency.yml", "dependabot-refresh.yml", "dependency-audit.yml",
     "dependency-review.yml", "deploy-website.yml", "doc-links.yml", "i18n.yml",
-    "lint.yml", "main-health.yml", "packaging-sync.yml", "proof-html.yml", "release.yml", "reuse.yml",
-    "secret-scan.yml",
+    "fuzz.yml", "lint.yml", "main-health.yml", "nix.yml", "osv-scan.yml", "packaging-sync.yml",
+    "proof-html.yml", "release.yml", "reuse.yml", "scorecard.yml", "secret-scan.yml",
+    "sign-release-tag.yml",
     "signature-database.yml", "test.yml", "upstream-freshness.yml", "website.yml",
     "zizmor.yml",
 }

@@ -16,9 +16,10 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   each capture was checked against - a pixel-identical change still needs the
   record, because it produces no PNG commit at all.
 - **Appearance:** the desktop accent is a visible **Match desktop accent color**
-  checkbox in Preferences -> Behavior -> Appearance, off by default. The two
-  new messages ship in all eleven active catalogs and the Japanese draft; the
-  Preferences capture now shows the control. The checkbox is disabled while
+  checkbox in Preferences -> Behavior -> Appearance, off by default. The three
+  appearance messages (theme label, language label and accent checkbox) ship in
+  all eleven active catalogs and the Japanese draft; the Preferences capture now
+  shows the control. The checkbox is disabled while
   High Contrast, Sepia or a custom stylesheet is selected.
 - **Host-tool guidance:** the app and the website reference page cover ten
   families now (adding NixOS, Snap, Alpine, Gentoo and Void), and Alpine, Gentoo
@@ -46,8 +47,8 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `4be06d1c` (reviewed 2026-12-17) with issue #65 closed after a green re-run.
 - **Japanese is a draft, not shipped:** 1,313 of 1,768 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
-  eleven shipped catalogs. The two accent-checkbox messages bring every active
-  catalog to 1,768 entries.
+  eleven shipped catalogs. The three appearance messages (theme label, language label and accent
+  checkbox) bring every active catalog to 1,768 entries.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -70,8 +71,9 @@ Date: 2026-11-30. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `xvfb-run` with software GL, so the real Tauri/WebKitGTK window is capturable
   without a desktop; a missing runner fails before any file is written.
 - **Stores:** `docs/release/STORES.md` records the exact AUR, Flathub and Snap
-  submission steps and the human blockers; each stays a CI artifact until those
-  steps are done.
+  submission steps and the human blockers; each stays out of its external store
+  until those steps are done (Snap and Flatpak bundles ship as release assets;
+  AUR is source-only).
 - **Final head 2026-12-16:** the tip of main, every workflow green, 0 open CodeQL
   alerts, `DEEP AUDIT OK: 0 failure(s)`, 486+ guard tests, `CHECK OK`.
 - **`sys`:** tracked deliberately as a 562-byte sanitized PostScript notice (the

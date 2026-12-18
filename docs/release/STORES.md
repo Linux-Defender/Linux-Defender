@@ -7,9 +7,9 @@ a person rather than a forgotten chore.
 
 | Channel | What exists in the repo | What is missing | Proof it is ready |
 | --- | --- | --- | --- |
-| AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; `check-packaging-consistency.py` pins the source as an ancestor of HEAD |
+| AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; `check-packaging-consistency.py` pins both recipes to the `v0.7.6` tag commit and verifies the source tarball SHA-256 |
 | Flathub | `flathub/` manifest, `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks |
-| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64 |
+| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets from the next release onward |
 
 ## AUR
 
@@ -45,13 +45,13 @@ snapcraft pack
 snapcraft upload --release=stable linux-defender_0.8.0_amd64.snap
 ```
 
-The snap uses strict confinement and reaches host ClamAV through the interfaces
-declared in `snap/snapcraft.yaml`; the store review decides whether each
-interface is granted.
+The snap uses classic confinement because it executes host ClamAV and host
+tools, which strict confinement cannot reach; there is no snap interface grant
+to request. The store review decides whether the registered name is accepted.
 
 ## What this folder does not promise
 
 No store listing is implied by a green build. The website and the release notes
-say "CI artifact / source recipe" for exactly these three channels until the
-steps above are done, and `scripts/check-release-copy.py` fails if the site
-starts claiming otherwise.
+describe these channels as unpublished or source-only until the steps above are
+done, and `scripts/check-release-copy.py` fails if shipped copy claims a store
+listing is live (or calls the released product unfinished).

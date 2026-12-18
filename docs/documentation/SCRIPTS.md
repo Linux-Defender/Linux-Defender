@@ -137,7 +137,7 @@ application runtime dependencies.
 - `scripts/check-palette-parity.py` — parses `desktop/src/styles.css` and `website/src/styles/global.css` in both colour schemes and fails when the app and site disagree on accent, accent-hover, accent-foreground, warning, or any of the seven `--status-*` tokens site's "How to read protection status" section paints (ok, caution, danger, unknown, and their three surfaces); the two products had drifted to forest-with-white-text on the site versus sage-with-dark-text in the app.
 - `scripts/check-button-display.py` — fails when an unprefixed Tailwind `hidden` sits next to `btn`/`btn-primary`/`btn-ghost`; the component display rule outranks that utility, so the element never hides and the header overflows on phones.
 - `scripts/check-website-version.py` — verifies every website version literal matches the workspace version in Cargo.toml.
-- `scripts/check-dependencies-inventory.py` — regenerates and verifies `dependencies.txt` from Cargo.toml, Cargo.lock and desktop/package.json.
+- `scripts/check-dependencies-inventory.py` — verifies `dependencies.txt` from Cargo.toml, Cargo.lock and desktop/package.json by default (`--check` alias); `--write` regenerates it.
 - `scripts/check-source-invariants.py` — explicit-apply path, retired event channel, CSP.
 - `scripts/check-stale-phrases.py` — known stale claims.
 - `scripts/check-sway-integration.py` — Sway wiring (build-time).

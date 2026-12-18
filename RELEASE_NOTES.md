@@ -1,8 +1,8 @@
 # Linux Defender 0.7.6
 
-Linux Defender 0.7.6 is a reachability and discoverability release on top of the signed 0.7.6 release. It keeps the same asset set: signed DEB app/helper, RPM helper, and AppImage artifacts, checksummed x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`.
+Linux Defender 0.7.6 is a reachability and discoverability release on top of the signed 0.7.5 release. It keeps the same asset set: signed DEB app/helper, RPM helper, and AppImage artifacts, checksummed x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`.
 
-The DEB app/helper, RPM helper, AppImage, and both Flatpak bundles are built and verified by CI. Snap and the AUR remain preview/source recipes rather than published store packages, and Nix installs from the flake at the repository root (`nix build .#linux-defender`, or the NixOS/Home Manager module) rather than from a release asset.
+The DEB app/helper, RPM helper, AppImage, and both Flatpak bundles are built and verified by CI. Snap has no Snap Store publication yet and the AUR source recipes remain unsubmitted, while Nix installs from the flake at the repository root (`nix build .#linux-defender`, or the NixOS/Home Manager module) rather than from a release asset.
 
 Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.6-x86_64.AppImage` and `linux-defender-x86_64.flatpak`. `linux-defender-aarch64.flatpak` is only for ARM64 machines and will not run on x86_64. Check every download with `sha256sum --ignore-missing -c SHA256SUMS`. The AppImage needs host FUSE 2 (`libfuse2`); where FUSE is unavailable, run it as `APPIMAGE_EXTRACT_AND_RUN=1 ./Linux-Defender-0.7.6-x86_64.AppImage`.
 
@@ -24,6 +24,6 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.7.6-x86_64.AppIma
 
 ## Release status
 
-`v0.7.6` is the latest published release, following `v0.7.6`. Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR recipes are not submitted to the AUR. Host ClamAV and FreshClam remain required; no engine or signature database is bundled.
+`v0.7.6` is the latest published release, following `v0.7.5`. Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR recipes are not submitted to the AUR. Host ClamAV and FreshClam remain required; no engine or signature database is bundled.
 
 Verify every published artifact with the checked-in release key, fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`, and the release `SHA256SUMS` before installation. The Flatpak bundles are checksummed but not GPG-signed; the detached AppImage signature covers the AppImage asset. See the website's release-verification, installation, and troubleshooting pages for the exact per-format commands and current caveats.

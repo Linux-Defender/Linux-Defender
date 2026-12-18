@@ -48,7 +48,7 @@ STALE = {
     "docs/revival/FINAL-REPORT.md": "the release-readiness report is docs/release/READINESS.md",
     "docs/revival/CHAT-AND-PROJECT-AUDIT.md": "the dated history is docs/ledger/HISTORY.md",
     "docs/revival/REQUEST-LEDGER.md": "the request answer sheet is docs/ledger/REQUESTS.md",
-    "Releases from `v0.7.7`": "no v0.7.7 exists; snaps are CI/local builds, not release assets",
+    "Releases from `v0.7.7`": "no v0.7.7 exists; the current release workflow attaches snap assets from the next release onward",
     "Giscus remains opt-in and off": "giscus is enabled against the project-owned discussions repository",
     "Giscus stays off": "giscus is enabled against the project-owned discussions repository",
     "release readiness + `ledger/`": "release records live in docs/release; proof lives in docs/ledger",
@@ -89,6 +89,24 @@ STALE = {
     "4 existing helper tests": "the full Rust workspace suite now passes",
     "stalled in CLI subprocess tests": "the full Rust workspace suite now passes",
     "tests were stopped": "the full Rust workspace suite now passes",
+    "development snapshot without a published security-response SLA or a published release": (
+        "the v0.7.6 release is published; describe the current release state instead"
+    ),
+    "Flatpak and Snap are built and verified by CI but are not attached as signed release assets": (
+        "releases publish Flatpak bundles; current workflow also attaches Snap packages"
+    ),
+    "No Linux Defender release packages are currently published": (
+        "the v0.7.6 release publishes packages; describe the real asset set"
+    ),
+    "Snap remains a CI preview": (
+        "current release workflow attaches Snap packages; no Snap Store publication exists"
+    ),
+    "Snap remains a CI artifact": (
+        "current release workflow attaches Snap packages; no Snap Store publication exists"
+    ),
+    "no snap is attached to a release": (
+        "v0.7.6 predates Snap release assets; current workflow attaches both snaps"
+    ),
     "No Linux Defender signed installer packages are published": (
         "the v0.6.0 release publishes signed Debian, RPM, and AppImage assets; "
         "describe the release instead of denying it exists"

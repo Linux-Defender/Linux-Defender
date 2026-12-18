@@ -60,13 +60,12 @@
   System, Light and Dark themes use the Guardian green, matching the site; a
   pink or other custom KDE accent was replacing the product palette because the
   XDG portal value was applied unconditionally. `appearance_system_accent` is
-  now an opt-in setting (default `false`) with a visible **Use system accent
+  now an opt-in setting (default `false`) with a visible **Match desktop accent
   color** checkbox under **Preferences → Behavior → Appearance**; checking it
   applies the remembered desktop accent immediately and restores the previous
   behaviour, while High Contrast, Sepia and custom stylesheets keep their own
-  accent. The checkbox adds two translated strings to every catalog. It is
-  disabled while High Contrast, Sepia or a custom stylesheet is selected, so it
-  never promises a change that the theme deliberately ignores.
+  accent. It is disabled while High Contrast, Sepia or a custom stylesheet is
+  selected, so it never promises a change that the theme deliberately ignores.
 - The theme picker's System option now reads **Automatic (system theme)** and
   the language picker reads **Automatic (system language)**, so neither hides
   what it follows. The accent opt-in reads **Match desktop accent color**. The
@@ -87,6 +86,17 @@
   since `v0.7.6` with a disposition, and `scripts/check-removals.py` fails an
   unrecorded one or a missing must-keep path. The original needle matching is
   back for ordinary files, with the strict rule kept only for module-like names.
+- Deep release and packaging audit: `check-release-copy.py` rejects positive
+  store-listing claims and release notes referencing their own version;
+  `check-format-payloads.py` covers Nix (six GUI formats plus the helper);
+  `check-packaging-consistency.py` maps Nix to `nix.yml` and checks the AUR pin
+  against `v$pkgver`; `check-repo-consistency.py` inventories all 35 workflows;
+  `check-dependencies-inventory.py` verifies read-only by default (`--write`
+  regenerates); `check-upstream-freshness.py` exits nonzero on drift/errors
+  while the workflow captures the report first; `build-snap.yml` has path
+  filters; `release.yml` and the release skill describe the 17-asset set
+  accurately. Stale counts, the old accent label, `po/LINGUAS` model docs, and
+  ledger paths/collapsed rows were corrected.
 - `desktop/package.json` has a `test` script, so `bun run test` runs the 152
   frontend tests instead of silently exiting 0 and looking green.
 - `sys` (a 5.4 MB personal screenshot from the 0.7.6 preparation) was restored at
@@ -94,10 +104,13 @@
   notice, so the path survives with no personal data; it is in the Keep registry,
   and `check-dead-files.py` no longer accepts a bare `import sys` as proof that a
   file named `sys` is alive.
-- Snap is described honestly: the site says CI builds it and it must be packed
-  locally, not that a `v0.7.7` release attaches it. The generated blog author page
-  is linked, `DOC-MAP.md` groups release and ledger records by owner, stale
-  revival/giscus claims are corrected, and `check-stale-phrases.py` guards them.
+- Release status is described honestly across every surface: `v0.7.6` has the
+  15 verified assets and no Snap asset, releases cut from the current release
+  workflow attach both classic Snap packages (no Snap Store publication), and
+  `SECURITY.md` no longer denies the published release or shipped packages. The
+  generated blog author page is linked, `DOC-MAP.md` groups release and ledger
+  records by owner, stale revival/giscus claims are corrected, and
+  `check-stale-phrases.py` guards them.
 - The two remaining CodeQL `hard-coded-cryptographic-value` findings are fixed
   at source: the HKDF output buffers are default-initialised instead of written
   as zero-array literals, so no alert is left dismissed. Behaviour is unchanged.
@@ -439,7 +452,7 @@
 ### Release artifacts
 
 - AppImage signing now creates a detached `.sig` after appimagetool embeds the image signature, then verifies the detached signature against the final AppImage with the pinned release key. This fixes the release job's false expectation that appimagetool creates a detached sidecar itself.
-- The release workflow now waits for both Flatpak architectures, attaches their bundles with the DEB/RPM/AppImage files, and generates a `SHA256SUMS` manifest. Snap remains a CI preview artifact rather than a published store package.
+- The release workflow now waits for both Flatpak architectures, attaches their bundles with the DEB/RPM/AppImage files, and generates a `SHA256SUMS` manifest. At that snapshot Snap remained a CI preview artifact rather than a published store package.
 
 ### Largest fine-comb review (2026-11-30)
 

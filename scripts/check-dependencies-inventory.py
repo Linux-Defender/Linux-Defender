@@ -2,9 +2,10 @@
 """Generate and verify the dependency inventory.
 
 `dependencies.txt` is a derived artifact: every listed version comes from the
-workspace manifests, Cargo.lock and desktop/package.json. Regenerate with
-`python3 scripts/check-dependencies-inventory.py` and verify with `--check`.
-A stale inventory fails the single static gate instead of silently drifting.
+workspace manifests, Cargo.lock and desktop/package.json. Verify by default
+(`--check` is accepted as an explicit alias) and regenerate with `--write`.
+A stale inventory fails the single static gate instead of silently drifting,
+and a plain audit run never mutates the tracked file.
 """
 from __future__ import annotations
 
@@ -103,15 +104,19 @@ def render() -> str:
 
 def main() -> int:
     expected = render()
-    if "--check" in sys.argv:
-        actual = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
-        if actual != expected:
-            print("Dependency inventory is stale; run python3 scripts/check-dependencies-inventory.py", file=sys.stderr)
-            return 1
-        print(f"Dependencies inventory OK: {len(OUTPUT.read_text(encoding='utf-8').splitlines())} lines")
+    if "--write" in sys.argv:
+        OUTPUT.write_text(expected, encoding="utf-8")
+        shown = OUTPUT.relative_to(ROOT) if OUTPUT.is_relative_to(ROOT) else OUTPUT
+        print(f"Wrote {shown}")
         return 0
-    OUTPUT.write_text(expected, encoding="utf-8")
-    print(f"Wrote {OUTPUT.relative_to(ROOT)}")
+    actual = OUTPUT.read_text(encoding="utf-8") if OUTPUT.is_file() else ""
+    if actual != expected:
+        print(
+            "Dependency inventory is stale; run python3 scripts/check-dependencies-inventory.py --write",
+            file=sys.stderr,
+        )
+        return 1
+    print(f"Dependencies inventory OK: {len(OUTPUT.read_text(encoding='utf-8').splitlines())} lines")
     return 0
 
 

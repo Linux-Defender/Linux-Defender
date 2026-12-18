@@ -8,7 +8,7 @@ badge:
 
 ## Release status
 
-Linux Defender **0.7.6 is the latest published release**. The `v0.7.6` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap remains a CI preview. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
+Linux Defender **0.7.6 is the latest published release**. The `v0.7.6` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap packages attach to releases cut from the current release workflow (the published `v0.7.6` has no snap asset) and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
 Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
 
@@ -120,7 +120,7 @@ Linux Defender does not ship a universal in-app self-updater. The `v0.7.6` relea
 | Fedora Atomic | Helper-only RPM delivered by verified `rpm-ostree` layering plus reboot; no immutable-host source installer. |
 | openSUSE Tumbleweed/Leap | Host ClamAV install guidance only (`sudo zypper install clamav`); use the AppImage or Flatpak for the desktop app. |
 | AUR (Arch derivatives) | Local source recipes for app and helper in `aur/`; not submitted to the AUR and no update channel. |
-| Snap | Classic-confinement amd64 and arm64 builds produced by CI; no snap is attached to a release and there is no Snap Store publication yet. Build one locally with `snapcraft pack`. |
+| Snap | Classic-confinement amd64 and arm64 builds produced by CI; releases cut from the current workflow attach both snaps, while `v0.7.6` predates that and there is no Snap Store publication yet. Build one locally with `snapcraft pack`. |
 | Flatpak | CI builds x86_64 and aarch64; the `v0.7.6` release publishes both bundles. No Flathub listing is published. |
 | AppImage | The `v0.7.6` release attaches the signed x86_64 AppImage, its detached signature, and zsync metadata. The CI matrix also builds a native aarch64 image, which ships from the next release. |
 | Other distributions | No compatibility claim until build, install, update, desktop, and scanner behavior are tested there. |
@@ -268,9 +268,10 @@ locally with the `.local.yml` recipe in `flathub/`.
 
 ## Snap (classic confinement)
 
-`snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; no Snap Store
-publication exists and no snap is attached to a release, so build the snap you
-install with `snapcraft pack`. Classic confinement
+`snapcraft.yaml` builds amd64 and arm64 snaps on the core22 base; releases cut
+from the current workflow attach both snaps, while the published `v0.7.6`
+predates that and no Snap Store publication exists. Build the snap you install
+with `snapcraft pack`. Classic confinement
 is required because the app runs host ClamAV, edits host configuration through
 Polkit, and manages user systemd timers. Either way the install is deliberate:
 

@@ -53,11 +53,10 @@ jobs:
     permissions:
       contents: read
 
-  # Snap was built and smoke-tested on main but never attached to a release, so
-  # the one format with a store-ready artifact was the one users could not
-  # download from the release page. Attaching it keeps all six formats on the
-  # same tag; installing it is "snap install --dangerous" until a store listing
-  # exists.
+  # Snap is built and smoke-tested on main and attached to releases cut from
+  # this workflow onward (the published v0.7.6 predates that). Attaching it keeps
+  # the DEB, AppImage, Flatpak and Snap artifacts on the same tag; installing it
+  # is "snap install --dangerous --classic" until a Snap Store listing exists.
   build-snap:
     uses: $/.github/workflows/build-snap.yml
     permissions:

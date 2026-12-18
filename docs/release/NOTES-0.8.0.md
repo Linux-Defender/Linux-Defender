@@ -72,5 +72,6 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 ## Release status at draft time
 
 `v0.7.6` is still the latest published release. Flatpak has no Flathub listing,
-Snap is a CI artifact, the AUR recipes are not submitted, and host ClamAV and
-FreshClam remain required. Re-run `scripts/release-readiness.py` before tagging.
+this release attaches the classic Snap packages (with no Snap Store publication
+yet), the AUR recipes are not submitted, and host ClamAV and FreshClam remain
+required. Re-run `scripts/release-readiness.py` before tagging.

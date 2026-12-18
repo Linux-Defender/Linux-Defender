@@ -72,6 +72,22 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_expected_workflow_removal_fails_closed(self) -> None:
+        """A workflow dropped from the additive-only inventory must fail."""
+        target = ROOT / ".github/workflows/sign-release-tag.yml"
+        backup = target.with_name(target.name + ".bak")
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.rename(backup)
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("expected workflow was removed: sign-release-tag.yml", result.stderr)
+        finally:
+            if backup.exists():
+                backup.rename(target)
+            if not target.exists():
+                target.write_text(original, encoding="utf-8")
+
     def test_declared_triggers_are_the_only_ones_referenced(self) -> None:
         """A workflow must not reason about a trigger it no longer declares.
 

@@ -65,6 +65,34 @@ class DefaultBranchTests(TestCase):
             self.assertIsNone(checker.gh_default_branch("owner/repo"))
 
 
+class ExitStatusTests(TestCase):
+    """The standalone command must fail when the workflow would fail."""
+
+    def report(self, drift=0, errors=0):
+        return {
+            "counts": {"skill": drift, "repository": 0, "release": 0, "site": 0},
+            "drift": [{"kind": "skill", "skill": "demo", "source": "o/r", "skillPath": "SKILL.md",
+                       "expected": "a", "actual": "b", "url": "https://example.com"}] * drift,
+            "errors": ["boom"] * errors,
+        }
+
+    def run_main(self, report):
+        import contextlib, io
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(checker, "collect", return_value=report), \
+             contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            return checker.main([])
+
+    def test_a_clean_report_exits_zero(self) -> None:
+        self.assertEqual(self.run_main(self.report()), 0)
+
+    def test_drift_exits_nonzero(self) -> None:
+        self.assertEqual(self.run_main(self.report(drift=1)), 1)
+
+    def test_fetch_errors_exit_nonzero(self) -> None:
+        self.assertEqual(self.run_main(self.report(errors=1)), 1)
+
+
 if __name__ == "__main__":
     main()
 

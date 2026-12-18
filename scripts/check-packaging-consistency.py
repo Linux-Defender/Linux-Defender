@@ -63,7 +63,7 @@ FORMATS = {
         "files": ["flake.nix", "flake.lock", "nix/README.md", "nix/package.nix",
                   "nix/nixos-module.nix", "nix/home-manager-module.nix",
                   "nix/tests/nixos.nix"],
-        "workflow": "build-all.yml",
+        "workflow": "nix.yml",
         "marker": "linux-defender",
     },
 }
@@ -121,6 +121,20 @@ def verify_aur_tarball_hash(failures: list[str]) -> None:
         failures.append("AUR recipes pin different sha256sums; run scripts/pin-aur-release.py")
     if app_version and helper_version and app_version.group(1) != helper_version.group(1):
         failures.append("AUR recipes declare different pkgver values")
+
+
+def verify_aur_tag(pin: str, version: str, failures: list[str]) -> None:
+    """When v<version> exists, the AUR source pin must be that tag's commit."""
+    tag = f"v{version}"
+    result = subprocess.run(
+        ["git", "rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}"],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    if result.returncode == 0 and pin != result.stdout.strip():
+        failures.append(
+            f"AUR source pin {pin[:12]} does not match {tag} commit "
+            f"{result.stdout.strip()[:12]}; run scripts/pin-aur-release.py {tag}"
+        )
 
 
 def verify_flatpak_fontconfig(failures: list[str]) -> None:
@@ -346,8 +360,11 @@ def main() -> int:
                 failures.append(f"stale .SRCINFO: {srcinfo.relative_to(ROOT)}")
 
     # The pinned source commit must be real history, not a mistyped or
-    # unreviewed SHA that no one can build from.
+    # unreviewed SHA that no one can build from, and under its declared pkgver
+    # it must point at that release tag when the tag exists. A stale ancestor
+    # from an earlier release is not a valid source for the package version.
     pin_match = re.search(r"^_commit=([0-9a-f]{40})$", app, re.M)
+    version_match = re.search(r"^pkgver=([0-9.]+)$", app, re.M)
     if pin_match:
         pin = pin_match.group(1)
         known = subprocess.run(
@@ -356,14 +373,17 @@ def main() -> int:
         ).returncode == 0
         if not known:
             print(f"note: AUR pin {pin[:12]} is absent from this shallow clone; ancestry not checked")
-        elif subprocess.run(
-            ["git", "merge-base", "--is-ancestor", pin, "HEAD"],
-            cwd=ROOT, capture_output=True,
-        ).returncode != 0:
-            failures.append(
-                f"AUR source pin {pin[:12]} is not an ancestor of HEAD "
-                "(mistyped or unreviewed commit)"
-            )
+        else:
+            if subprocess.run(
+                ["git", "merge-base", "--is-ancestor", pin, "HEAD"],
+                cwd=ROOT, capture_output=True,
+            ).returncode != 0:
+                failures.append(
+                    f"AUR source pin {pin[:12]} is not an ancestor of HEAD "
+                    "(mistyped or unreviewed commit)"
+                )
+            if version_match:
+                verify_aur_tag(pin, version_match.group(1), failures)
 
     verify_flatpak_sources(failures)
     verify_flatpak_fontconfig(failures)

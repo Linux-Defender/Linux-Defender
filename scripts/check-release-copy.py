@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail when shipped site or docs copy calls the released app unfinished.
+"""Fail when shipped site or docs copy drifts on release status or store claims.
 
 The hero preview caption read "Illustration only; Linux Defender is still in
 development." on the front page of a 0.7.6 release. It survived several
@@ -38,6 +38,51 @@ PATTERNS = [
     r"illustration only",
 ]
 
+# Positive store-listing claims. Negated statements ("no Flathub listing is
+# published", "not submitted to the AUR") are allowed and checked below.
+STORE_CLAIMS = [
+    r"available on (?:the )?flathub",
+    r"published on (?:the )?flathub",
+    r"flathub listing is (?:live|available|published)",
+    r"available on (?:the )?snap store",
+    r"published on (?:the )?snap store",
+    r"snap store (?:listing|publication) is (?:live|available|published)",
+    r"available on (?:the )?aur\b",
+    r"published on (?:the )?aur\b",
+    r"aur package is (?:live|available|published)",
+]
+
+RELEASE_NOTES = ROOT / "RELEASE_NOTES.md"
+SELF_REFERENCES = [
+    r"latest published release,\s*following\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
+    r"on top of (?:the )?signed\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
+    r"on top of\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
+]
+
+
+def negated(text: str, start: int) -> bool:
+    window = text[max(0, start - 48):start]
+    return bool(re.search(r"\b(?:no|not|never|neither|without|none)\b[^.;]{0,36}$", window))
+
+
+def release_notes_problems() -> list[str]:
+    if not RELEASE_NOTES.is_file():
+        return []
+    text = RELEASE_NOTES.read_text(encoding="utf-8", errors="ignore")
+    headline = re.search(r"^#?\s*Linux Defender ([0-9]+\.[0-9]+\.[0-9]+)", text, re.M)
+    if not headline:
+        return ["RELEASE_NOTES.md has no Linux Defender version headline"]
+    version = headline.group(1)
+    problems: list[str] = []
+    for pattern in SELF_REFERENCES:
+        for match in re.finditer(pattern, text, re.I):
+            if match.group(1) == version:
+                line = text[: match.start()].count("\n") + 1
+                problems.append(
+                    f"RELEASE_NOTES.md:{line}: \"{match.group(0)}\" references its own version {version}"
+                )
+    return problems
+
 
 def files() -> list[Path]:
     found: list[Path] = []
@@ -63,12 +108,21 @@ def main() -> int:
             for match in re.finditer(pattern, text):
                 line = text[: match.start()].count("\n") + 1
                 problems.append(str(path.relative_to(ROOT)) + ":" + str(line) + ": " + match.group(0))
+        for pattern in STORE_CLAIMS:
+            for match in re.finditer(pattern, text):
+                if negated(text, match.start()):
+                    continue
+                line = text[: match.start()].count("\n") + 1
+                problems.append(
+                    str(path.relative_to(ROOT)) + ":" + str(line) + ": unverified store claim: " + match.group(0)
+                )
+    problems.extend(release_notes_problems())
     if problems:
-        print("Released product described as unfinished:", file=sys.stderr)
+        print("Release copy problems:", file=sys.stderr)
         for problem in problems:
             print("  - " + problem, file=sys.stderr)
         return 1
-    print("Release copy OK: no page calls Linux Defender unfinished")
+    print("Release copy OK: no unfinished-product or self-referential release copy")
     return 0
 
 

@@ -28,7 +28,7 @@ You do not have to compare feature lists. Run `./scripts/recommend-format.sh` fr
 - **RPM helper + AppImage** (Fedora/RHEL): signed privileged helper, portable app.
 - **AppImage**: universal single file on any distro; bundles GTK 3 and WebKitGTK 4.1, uses host ClamAV.
 - **Flatpak**: sandboxed release bundles for x86_64 and aarch64; no Flathub listing is published yet. Host tools via `flatpak-spawn --host`.
-- **Snap**: classic confinement for hosts managed by snapd; CI builds it, but no snap is attached to `v0.7.6`, so pack it locally with `snapcraft pack`.
+- **Snap**: classic confinement for hosts managed by snapd; CI builds it and releases cut from the current workflow attach both snaps, but no snap is attached to `v0.7.6`, so use a current release or pack it locally with `snapcraft pack`.
 - **Nix**: `nix run github:Linux-Defender/Linux-Defender` for the app alone, or the flake's NixOS module to install it, its privileged helper and policy, and `services.clamav` declaratively.
 
 Every format keeps host ClamAV outside the package — the engine and signature database are never bundled.

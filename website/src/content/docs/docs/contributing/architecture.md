@@ -30,7 +30,7 @@ flowchart TB
 
 ## Localization and credits
 
-`po/LINGUAS` names the gettext catalogs: `de`, `en`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, and `zh_CN`; every one of them ships, and `po/DRAFT_LINGUAS` is the empty slot a started-but-incomplete catalog would occupy. The Rust core supplies the selected catalog and its plural rule to the CLI, tray, and frontend; catalog extraction, loading, and packaging have no Python runtime dependency.
+`po/LINGUAS` lists every tracked gettext catalog excluding the source language `en`; `po/DRAFT_LINGUAS` names the tracked catalogs that are not shipped yet (currently `ja`). Shipped catalogs are `LINGUAS` minus `DRAFT_LINGUAS`: `de`, `es`, `et`, `fr`, `hu`, `it`, `nb`, `pt_BR`, `sv`, `vi`, and `zh_CN`, plus the source `en`. The Rust core supplies the selected catalog and its plural rule to the CLI, tray, and frontend; catalog extraction, loading, and packaging have no Python runtime dependency.
 
 The root [`AUTHORS`](https://github.com/Linux-Defender/Linux-Defender/blob/main/AUTHORS) file is the canonical contributor list. The Rust build embeds it so every package can render About contributor credits offline, in the file's exact order. About shows translator credits only when the active catalog contains genuine contributor names; the literal `translator-credits` message is not a credit.
 

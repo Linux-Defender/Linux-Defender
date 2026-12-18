@@ -95,9 +95,9 @@ What that does **not** mean yet:
 
 - The AppImage matrix builds native x86_64 and aarch64 images; the aarch64
   asset ships with the next release.
-- Snap bundles build for x86_64 and aarch64 and attach to the next release,
-  with no Snap Store listing. AUR recipes and a Flathub listing are separate or
-  unpublished.
+- Snap bundles build for x86_64 and aarch64 and attach to releases from the
+  next tag onward (the published `v0.7.6` predates them), with no Snap Store
+  listing. AUR recipes and a Flathub listing are separate or unpublished.
 - Importing ClamTk preferences, history, schedules, and quarantine is
   **incomplete**; see the [FAQ](website/src/content/docs/docs/guides/faq.md) and
   the [installation guide](website/src/content/docs/docs/installation.md).

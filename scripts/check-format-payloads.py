@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Every format must ship the same user-visible payload.
 
-The six formats are not identical by design: the RPM is the privileged helper
-only and Flatpak uses its own sandboxed launcher actions. Everything else should
-be the same app. A format that quietly forgets the icon, the AppStream metadata,
+The seven formats are not identical by design: the RPM is the privileged helper
+only, Flatpak uses its own sandboxed launcher actions, and Nix gets the
+integration actions from the core's embedded assets instead of staging them.
+Everything else should be the same app. A format that quietly forgets the icon, the AppStream metadata,
 or the file-manager actions still builds, still passes its tests, and only looks
 wrong once someone installs it.
 
@@ -30,6 +31,7 @@ GUI_FORMATS = {
     "DEB": "debian/build-deb.sh",
     "AppImage": "appimage/build-appimage.sh",
     "Flatpak": "flathub/io.github.linuxdefender.linuxdefender.yml",
+    "Nix": "nix/package.nix",
     "Snap": "snap/snapcraft.yaml",
 }
 HELPER_FORMATS = {"RPM": "rpm/linux-defender-privileged-helper.spec"}
@@ -58,6 +60,9 @@ INTEGRATIONS = {
     "Snap": "assets/integrations-native",
     "Flatpak": "crates/linux-defender-core/assets/integrations",
 }
+EMBEDDED_INTEGRATIONS = {
+    "Nix": ("crates/linux-defender-core/src/platform.rs", "assets/integrations"),
+}
 
 
 def resolve(text: str) -> str:
@@ -81,9 +86,17 @@ def main() -> int:
         for kind, token in GUI_PAYLOAD.items():
             if token not in text:
                 failures.append(f"{label} does not install the {kind} ({token})")
-        integration = INTEGRATIONS[label]
-        if integration not in text:
-            failures.append(f"{label} does not stage {integration}")
+        if label in INTEGRATIONS:
+            integration = INTEGRATIONS[label]
+            if integration not in text:
+                failures.append(f"{label} does not stage {integration}")
+        elif label in EMBEDDED_INTEGRATIONS:
+            source_rel, token = EMBEDDED_INTEGRATIONS[label]
+            source = ROOT / source_rel
+            if not source.is_file() or token not in source.read_text(encoding="utf-8", errors="replace"):
+                failures.append(f"{label} core does not embed {token} from {source_rel}")
+        elif label != "RPM":
+            failures.append(f"{label} has no integration asset mapping")
 
     for label, relative in HELPER_FORMATS.items():
         path = ROOT / relative
@@ -107,8 +120,8 @@ def main() -> int:
 
     print(
         f"Format payload OK: {len(GUI_FORMATS)} GUI formats ship the same "
-        f"{len(GUI_PAYLOAD)} payload kinds, {len(HELPER_FORMATS)} helper format ships its "
-        f"{len(HELPER_PAYLOAD)}"
+        f"{len(GUI_PAYLOAD)} payload kinds (Nix embeds integration assets), "
+        f"{len(HELPER_FORMATS)} helper format ships its {len(HELPER_PAYLOAD)}"
     )
     return 0
 

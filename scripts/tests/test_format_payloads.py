@@ -55,6 +55,7 @@ class PayloadTests(TestCase):
             "DEB": "debian/build-deb.sh",
             "AppImage": "appimage/build-appimage.sh",
             "Flatpak": "flathub/io.github.linuxdefender.linuxdefender.yml",
+            "Nix": "nix/package.nix",
             "Snap": "snap/snapcraft.yaml",
         }
         for label, relative in self.formats.items():
@@ -64,6 +65,10 @@ class PayloadTests(TestCase):
                                     "crates/linux-defender-core/assets/integrations")
             self.write(relative, text)
         self.write("rpm/linux-defender-privileged-helper.spec", HELPER)
+        self.write(
+            "crates/linux-defender-core/src/platform.rs",
+            'const INTEGRATIONS: &str = "assets/integrations";\n',
+        )
 
     def tearDown(self) -> None:
         self.temp.cleanup()
@@ -88,6 +93,19 @@ class PayloadTests(TestCase):
     def test_a_complete_payload_passes(self) -> None:
         code, err = self.run_guard()
         self.assertEqual(code, 0, err)
+
+    def test_nix_missing_embedded_integrations_is_named(self) -> None:
+        self.write("crates/linux-defender-core/src/platform.rs", "// integration assets removed\n")
+        code, err = self.run_guard()
+        self.assertEqual(code, 1)
+        self.assertIn("Nix core does not embed assets/integrations", err)
+
+    def test_nix_missing_raster_icon_is_named(self) -> None:
+        path = self.root / self.formats["Nix"]
+        path.write_text(path.read_text().replace("icons/$_id.png", "icons/removed.png"), encoding="utf-8")
+        code, err = self.run_guard()
+        self.assertEqual(code, 1)
+        self.assertIn("Nix does not install the raster icon", err)
 
     def test_a_missing_raster_icon_is_named(self) -> None:
         path = self.root / self.formats["AUR"]
