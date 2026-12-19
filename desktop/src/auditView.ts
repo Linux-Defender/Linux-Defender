@@ -17,6 +17,7 @@ export type AuditCheck = {
   launch_command?: string | null;
   launch_label?: string | null;
   service_name?: string | null;
+  install_target?: string | null;
   optional_missing?: boolean;
   essential?: boolean;
   previous_result?: boolean;

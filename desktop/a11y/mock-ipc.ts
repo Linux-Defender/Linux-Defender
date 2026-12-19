@@ -105,6 +105,7 @@ const auditCheck = (id: string, name: string, status: string, detail: string, ex
   launch_command: null,
   launch_label: null,
   service_name: null,
+  install_target: null,
   optional_missing: false,
   essential: true,
   listening_ports: null,
@@ -278,6 +279,7 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   }),
   "audit.last": () => ({ timestamp: Math.floor(NOW / 1000), sections: [] }),
   "audit.service_action": () => ({ ok: true, cancelled: false }),
+  "audit.install_target": () => ({ ok: true, cancelled: false, reboot_required: false }),
   "network.snapshot": () => ({
     status: "available",
     captured_at: iso(0),

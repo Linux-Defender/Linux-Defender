@@ -3264,3 +3264,25 @@ pre.notice {
 .url-accounts > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .combined-service { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 6px; }
 .combined-service > span { flex: 1 1 220px; overflow-wrap: break-word; }
+
+/* Audit page: keep the deep-scan launcher and action rows visually separate
+   from result lists, so primary controls never collapse into one squished
+   strip on narrow windows. */
+.audit-deep-launcher {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.audit-deep-launcher .section-header { margin-bottom: 8px; }
+.audit-deep-actions { justify-content: flex-start; }
+.audit-details { display: grid; gap: 10px; }
+.audit-details > * { margin: 0; }
+.audit-details .actions { justify-content: flex-start; }
+.audit-details .row { flex-wrap: wrap; }
+.audit-page .audit-category > .section-header { margin-bottom: 8px; }
+.audit-page .audit-category > .actions { margin-top: 8px; }
+@media (max-width: 720px) {
+  .audit-deep-launcher .section-header > .actions { width: 100%; }
+  .audit-deep-actions .button { flex: 1 1 auto; justify-content: center; }
+}

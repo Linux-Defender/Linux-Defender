@@ -48,6 +48,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "appearance.template",
     "audit.acknowledge",
     "audit.deep",
+    "audit.install_target",
     "audit.last",
     "audit.launch",
     "audit.portmaster_authorize",

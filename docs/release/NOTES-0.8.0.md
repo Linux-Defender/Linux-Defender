@@ -110,7 +110,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,379 of 1,835 messages) and stays out of the picker and packages until
+  draft (1,395 of 1,849 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

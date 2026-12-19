@@ -34,9 +34,11 @@ Selected `.yar` and `.yara` files can be added in **Preferences → YARA Rules**
 
 ## Install a daemon
 
-The commands below are copy-only: Linux Defender never installs packages or
-starts services for you. Run them as an administrator on the host. The app's
-Components page offers the same per-family commands: **Ubuntu/Debian**
+On supported distributions the Components page can install a missing ClamAV
+component and start or stop the daemon with explicit administrator
+authorization; unsupported systems and manual setups can use the commands
+below as an administrator on the host. The app's Components page offers the
+same per-family commands: **Ubuntu/Debian**
 `sudo apt install clamav`, **Fedora Workstation** `sudo dnf install clamav`,
 **Fedora Atomic** `sudo rpm-ostree install clamav`, **Arch Linux**
 `sudo pacman -S clamav`, and **openSUSE Tumbleweed/Leap**

@@ -517,6 +517,27 @@ fn host_systemd_unit_exists(name: &str) -> bool {
     .unwrap_or(false)
 }
 
+/// Resolve the installed ClamAV daemon unit for explicit Start/Stop actions.
+/// Only the three fixed unit names are ever considered; PATH is not consulted.
+pub(crate) fn clamd_service_unit() -> Option<&'static str> {
+    ["clamav-daemon", "clamd@scan", "clamd"]
+        .into_iter()
+        .find(|service| {
+            let active = run_host(
+                "systemctl",
+                &["is-active".to_owned(), (*service).to_owned()],
+                Some(5),
+            )
+            .map(|output| {
+                String::from_utf8_lossy(&output.stdout)
+                    .trim()
+                    .eq_ignore_ascii_case("active")
+            })
+            .unwrap_or(false);
+            active || host_systemd_unit_exists(service)
+        })
+}
+
 fn clamd_daemon_status() -> (String, Option<String>) {
     let mut saw_service = false;
     for service in [
@@ -1068,6 +1089,9 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
         (Distro::FedoraAtomic, "clamdscan" | "clamd") => {
             "sudo rpm-ostree install clamd\nsudo systemctl reboot"
         }
+        (Distro::FedoraAtomic, "intrusion_prevention") => {
+            "sudo rpm-ostree install fail2ban\nsudo systemctl reboot"
+        }
         (Distro::FedoraAtomic, "lynis") => "sudo rpm-ostree install lynis\nsudo systemctl reboot",
         (Distro::FedoraAtomic, "chkrootkit") => {
             "sudo rpm-ostree install chkrootkit\nsudo systemctl reboot"
@@ -1139,6 +1163,264 @@ pub(crate) fn install_command_for(distro: Distro, target: &str) -> Option<String
     Some(command.to_owned())
 }
 
+/// A fixed, shell-free package installation plan. Package names and manager
+/// flags are chosen only from this allowlist; no frontend string becomes an
+/// argument. The plan installs packages only — service starts remain explicit.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub(crate) struct InstallPlan {
+    pub program: &'static str,
+    pub args: Vec<String>,
+    pub needs_reboot: bool,
+}
+
+fn install_plan_with(
+    program: &'static str,
+    flags: &[&str],
+    packages: &[&str],
+    needs_reboot: bool,
+) -> InstallPlan {
+    let mut args = flags
+        .iter()
+        .map(|flag| (*flag).to_owned())
+        .collect::<Vec<_>>();
+    args.extend(packages.iter().map(|package| (*package).to_owned()));
+    InstallPlan {
+        program,
+        args,
+        needs_reboot,
+    }
+}
+
+pub(crate) fn install_plan(distro: Distro, target: &str) -> Option<InstallPlan> {
+    let (program, flags, packages, needs_reboot) = match (distro, target) {
+        (Distro::Debian, "clamav" | "clamscan") => (
+            "apt-get",
+            &["install", "-y", "--no-install-recommends"][..],
+            &["clamav", "clamav-daemon"][..],
+            false,
+        ),
+        (Distro::Debian, "freshclam") => (
+            "apt-get",
+            &["install", "-y", "--no-install-recommends"][..],
+            &["clamav-freshclam"][..],
+            false,
+        ),
+        (Distro::Debian, "clamdscan" | "clamd") => (
+            "apt-get",
+            &["install", "-y", "--no-install-recommends"][..],
+            &["clamav-daemon"][..],
+            false,
+        ),
+        (Distro::Debian, "intrusion_prevention") => {
+            ("apt-get", &["install", "-y"][..], &["fail2ban"][..], false)
+        }
+        (Distro::Debian, "lynis") => ("apt-get", &["install", "-y"][..], &["lynis"][..], false),
+        (Distro::Debian, "chkrootkit") => (
+            "apt-get",
+            &["install", "-y"][..],
+            &["chkrootkit"][..],
+            false,
+        ),
+        (Distro::Debian, "rkhunter") => {
+            ("apt-get", &["install", "-y"][..], &["rkhunter"][..], false)
+        }
+        (Distro::Debian, "net-tools") => {
+            ("apt-get", &["install", "-y"][..], &["net-tools"][..], false)
+        }
+        (Distro::Fedora, "clamav" | "clamscan") => (
+            "dnf",
+            &["install", "-y"][..],
+            &["clamav", "clamd"][..],
+            false,
+        ),
+        (Distro::Fedora, "freshclam") => (
+            "dnf",
+            &["install", "-y"][..],
+            &["clamav-freshclam"][..],
+            false,
+        ),
+        (Distro::Fedora, "clamdscan" | "clamd") => {
+            ("dnf", &["install", "-y"][..], &["clamd"][..], false)
+        }
+        (Distro::Fedora, "intrusion_prevention") => {
+            ("dnf", &["install", "-y"][..], &["fail2ban"][..], false)
+        }
+        (Distro::Fedora, "lynis") => ("dnf", &["install", "-y"][..], &["lynis"][..], false),
+        (Distro::Fedora, "chkrootkit") => {
+            ("dnf", &["install", "-y"][..], &["chkrootkit"][..], false)
+        }
+        (Distro::Fedora, "rkhunter") => ("dnf", &["install", "-y"][..], &["rkhunter"][..], false),
+        (Distro::Fedora, "net-tools") => ("dnf", &["install", "-y"][..], &["net-tools"][..], false),
+        (Distro::FedoraAtomic, "clamav" | "clamscan") => (
+            "rpm-ostree",
+            &["install"][..],
+            &["clamav", "clamd"][..],
+            true,
+        ),
+        (Distro::FedoraAtomic, "freshclam") => (
+            "rpm-ostree",
+            &["install"][..],
+            &["clamav-freshclam"][..],
+            true,
+        ),
+        (Distro::FedoraAtomic, "clamdscan" | "clamd") => {
+            ("rpm-ostree", &["install"][..], &["clamd"][..], true)
+        }
+        (Distro::FedoraAtomic, "intrusion_prevention") => {
+            ("rpm-ostree", &["install"][..], &["fail2ban"][..], true)
+        }
+        (Distro::FedoraAtomic, "lynis") => ("rpm-ostree", &["install"][..], &["lynis"][..], true),
+        (Distro::FedoraAtomic, "chkrootkit") => {
+            ("rpm-ostree", &["install"][..], &["chkrootkit"][..], true)
+        }
+        (Distro::FedoraAtomic, "rkhunter") => {
+            ("rpm-ostree", &["install"][..], &["rkhunter"][..], true)
+        }
+        (Distro::FedoraAtomic, "net-tools") => {
+            ("rpm-ostree", &["install"][..], &["net-tools"][..], true)
+        }
+        (Distro::Arch, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["clamav"][..],
+            false,
+        ),
+        (Distro::Arch, "intrusion_prevention") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["fail2ban"][..],
+            false,
+        ),
+        (Distro::Arch, "lynis") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["lynis"][..],
+            false,
+        ),
+        (Distro::Arch, "chkrootkit") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["chkrootkit"][..],
+            false,
+        ),
+        (Distro::Arch, "rkhunter") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["rkhunter"][..],
+            false,
+        ),
+        (Distro::Arch, "net-tools") => (
+            "pacman",
+            &["-S", "--noconfirm", "--needed"][..],
+            &["net-tools"][..],
+            false,
+        ),
+        (Distro::Suse, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["clamav"][..],
+            false,
+        ),
+        (Distro::Suse, "intrusion_prevention") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["fail2ban"][..],
+            false,
+        ),
+        (Distro::Suse, "lynis") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["lynis"][..],
+            false,
+        ),
+        (Distro::Suse, "chkrootkit") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["chkrootkit"][..],
+            false,
+        ),
+        (Distro::Suse, "rkhunter") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["rkhunter"][..],
+            false,
+        ),
+        (Distro::Suse, "net-tools") => (
+            "zypper",
+            &["--non-interactive", "install"][..],
+            &["net-tools"][..],
+            false,
+        ),
+        (Distro::Alpine, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
+            ("apk", &["add", "--no-cache"][..], &["clamav"][..], false)
+        }
+        (Distro::Alpine, "intrusion_prevention") => {
+            ("apk", &["add", "--no-cache"][..], &["fail2ban"][..], false)
+        }
+        (Distro::Alpine, "lynis") => ("apk", &["add", "--no-cache"][..], &["lynis"][..], false),
+        (Distro::Alpine, "chkrootkit") => (
+            "apk",
+            &["add", "--no-cache"][..],
+            &["chkrootkit"][..],
+            false,
+        ),
+        (Distro::Alpine, "rkhunter") => {
+            ("apk", &["add", "--no-cache"][..], &["rkhunter"][..], false)
+        }
+        (Distro::Alpine, "net-tools") => {
+            ("apk", &["add", "--no-cache"][..], &["net-tools"][..], false)
+        }
+        (Distro::Gentoo, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["app-antivirus/clamav"][..],
+            false,
+        ),
+        (Distro::Gentoo, "intrusion_prevention") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["net-analyzer/fail2ban"][..],
+            false,
+        ),
+        (Distro::Gentoo, "lynis") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["app-admin/lynis"][..],
+            false,
+        ),
+        (Distro::Gentoo, "chkrootkit") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["app-forensics/chkrootkit"][..],
+            false,
+        ),
+        (Distro::Gentoo, "rkhunter") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["app-forensics/rkhunter"][..],
+            false,
+        ),
+        (Distro::Gentoo, "net-tools") => (
+            "emerge",
+            &["--noreplace"][..],
+            &["sys-apps/net-tools"][..],
+            false,
+        ),
+        (Distro::Void, "clamav" | "clamscan" | "freshclam" | "clamdscan" | "clamd") => {
+            ("xbps-install", &["-y"][..], &["clamav"][..], false)
+        }
+        (Distro::Void, "intrusion_prevention") => {
+            ("xbps-install", &["-y"][..], &["fail2ban"][..], false)
+        }
+        (Distro::Void, "lynis") => ("xbps-install", &["-y"][..], &["lynis"][..], false),
+        (Distro::Void, "chkrootkit") => ("xbps-install", &["-y"][..], &["chkrootkit"][..], false),
+        (Distro::Void, "rkhunter") => ("xbps-install", &["-y"][..], &["rkhunter"][..], false),
+        (Distro::Void, "net-tools") => ("xbps-install", &["-y"][..], &["net-tools"][..], false),
+        _ => return None,
+    };
+    Some(install_plan_with(program, flags, packages, needs_reboot))
+}
+
 fn missing_tool_message(binary: &str) -> String {
     match install_command(binary) {
         Some(command) => format!("{binary} is not installed. Please install it with: {command}"),
@@ -1178,7 +1460,7 @@ pub fn components_status(config_path: Option<&str>) -> Value {
         status: daemon_status.clone(),
         detail: daemon_detail,
         version: None,
-        install_command: (daemon_status != "running")
+        install_command: matches!(daemon_status.as_str(), "not_installed" | "unknown")
             .then(|| install_command("clamd"))
             .flatten(),
     });
@@ -1550,6 +1832,63 @@ mod tests {
         for target in ["clamav", "freshclam", "clamd", "lynis", "rkhunter"] {
             assert_eq!(install_command_for(Distro::NixOS, target), None);
         }
+    }
+
+    #[test]
+    fn install_plans_match_copy_commands_and_never_include_shell_syntax() {
+        let targets = [
+            "clamav",
+            "clamscan",
+            "freshclam",
+            "clamdscan",
+            "clamd",
+            "intrusion_prevention",
+            "lynis",
+            "chkrootkit",
+            "rkhunter",
+            "net-tools",
+        ];
+        for distro in [
+            Distro::Debian,
+            Distro::Fedora,
+            Distro::FedoraAtomic,
+            Distro::Arch,
+            Distro::Suse,
+            Distro::Alpine,
+            Distro::Gentoo,
+            Distro::Void,
+        ] {
+            for target in targets {
+                let plan = install_plan(distro, target)
+                    .unwrap_or_else(|| panic!("missing plan for {distro:?}/{target}"));
+                let command = install_command_for(distro, target)
+                    .unwrap_or_else(|| panic!("missing copy command for {distro:?}/{target}"));
+                assert!(
+                    plan.args.iter().all(|arg| arg.chars().all(|character| {
+                        character.is_ascii_alphanumeric()
+                            || matches!(character, '-' | '_' | '/' | '.')
+                    })),
+                    "unsafe argument in {distro:?}/{target}: {:?}",
+                    plan.args
+                );
+                for arg in &plan.args {
+                    if arg.starts_with('-') || matches!(arg.as_str(), "install" | "add") {
+                        continue;
+                    }
+                    assert!(
+                        command.contains(arg),
+                        "{distro:?}/{target}: package {arg} is missing from `{command}`"
+                    );
+                }
+                assert_eq!(plan.needs_reboot, distro == Distro::FedoraAtomic);
+            }
+            assert!(install_plan(distro, "firewall").is_none());
+            assert!(install_plan(distro, "bash").is_none());
+        }
+        assert!(install_plan(Distro::NixOS, "clamav").is_none());
+        let debian = install_plan(Distro::Debian, "clamd").expect("Debian clamd plan");
+        assert_eq!(debian.program, "apt-get");
+        assert!(debian.args.iter().any(|arg| arg == "-y"));
     }
 
     #[test]

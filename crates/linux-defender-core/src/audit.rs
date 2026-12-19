@@ -23,6 +23,7 @@ mod acknowledgements;
 mod firewall;
 mod last_report;
 mod opensnitch;
+mod packages;
 mod services;
 
 #[cfg(test)]
@@ -111,6 +112,11 @@ pub struct AuditCheck {
     /// Start/Stop control. The service action accepts only these names.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub service_name: Option<String>,
+    /// Fixed allowlisted key for an administrator-authorized package install.
+    /// The frontend never supplies package names; the core maps this key to a
+    /// distro-specific package manager plan.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub install_target: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub listening_ports: Option<NetworkSnapshot>,
     /// Untranslated key that tells apart different causes of the same status
@@ -197,6 +203,7 @@ impl AuditCheck {
             launch_command: None,
             launch_label: None,
             service_name: None,
+            install_target: None,
             listening_ports: None,
             cause: String::new(),
             previous_result: false,
@@ -458,6 +465,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         missing.essential = true;
         missing.recommendation = Some(tr(ctx, tr!("Install ClamAV to enable virus scanning")));
         missing.install_command = install_command("clamav");
+        missing.install_target = Some("clamav".to_owned());
         missing.info_url = Some(URL_CLAMAV.to_owned());
         section.push(missing);
         return section;
@@ -580,6 +588,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
     let daemon_active = ["clamav-daemon", "clamd@scan", "clamd"]
         .iter()
         .find_map(|service| service_active(service).0.then_some(*service));
+    let clamd_unit = crate::host::clamd_service_unit();
     let mut daemon = if let Some(service) = daemon_active {
         check(
             ctx,
@@ -609,9 +618,21 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             tr(ctx, tr!("ClamAV daemon is not running")),
         );
         check.recommendation = Some(tr(ctx, tr!("Start the daemon for faster scanning")));
-        check.install_command = Some("sudo systemctl start clamav-daemon".to_owned());
+        if let Some(unit) = clamd_unit {
+            check.install_command = Some(format!("sudo systemctl start {unit}"));
+        } else {
+            check.recommendation = Some(tr(
+                ctx,
+                tr!("Install the ClamAV daemon for faster scanning"),
+            ));
+            check.install_command = install_command("clamd");
+            check.install_target = Some("clamd".to_owned());
+        }
         check
     };
+    if clamd_unit.is_some() {
+        daemon.service_name = Some("clamd".to_owned());
+    }
     daemon.info_url = Some(URL_CLAMD.to_owned());
     daemon.essential = true;
     section.push(daemon);
@@ -1266,6 +1287,7 @@ fn check_intrusion_detection(ctx: &Context) -> AuditSection {
             "Install fail2ban or CrowdSec to protect against attacks",
         ));
         row.install_command = install_command("intrusion_prevention");
+        row.install_target = Some("intrusion_prevention".to_owned());
         row.info_url = Some(URL_FAIL2BAN.to_owned());
         section.push(row);
     }
@@ -1645,6 +1667,7 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             row.recommendation = Some(tr(ctx, tr!("Install rkhunter for rootkit detection")));
         }
         row.install_command = install_command(target);
+        row.install_target = Some(target.to_owned());
         row.info_url = Some(url.to_owned());
         section.push(row);
         return section;
@@ -1907,6 +1930,7 @@ fn deep_rootkit(
                 tr!("Install net-tools so chkrootkit can inspect network state"),
             ));
             row.install_command = install_command("net-tools");
+            row.install_target = Some("net-tools".to_owned());
         }
         row.info_url = Some(url.to_owned());
         section.push(row);
@@ -2020,6 +2044,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
         "revoke" => acknowledgements::dispatch(ctx, action, &args),
         "ufw_status" => firewall::request_ufw_status(ctx),
         "service_action" => services::dispatch(ctx, &args),
+        "install_target" => packages::dispatch(ctx, &args),
         "deep" => {
             let tool = args.get("tool").and_then(Value::as_str).ok_or_else(|| {
                 "audit.deep requires tool 'lynis', 'chkrootkit', or 'rkhunter'".to_owned()

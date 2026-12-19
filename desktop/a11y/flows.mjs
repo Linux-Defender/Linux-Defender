@@ -459,12 +459,140 @@ describe("contextual help links", () => {
     ]);
     await nav(app.page, "Components (Ctrl+4)");
     await app.page.getByRole("button", { name: "Learn more", exact: true }).click();
-    await app.page.getByRole("button", { name: "Open Security Audit", exact: true }).click();
+    await app.page.waitForTimeout(100);
     assert.equal(
       (await app.calls("open_external")).at(-1).url,
       "https://docs.clamav.net/",
     );
-    await app.page.waitForTimeout(100);
+    assert.equal(await app.page.getByRole("button", { name: "Open Security Audit", exact: true }).count(), 0);
+    await app.close();
+  });
+});
+
+describe("automatic setup actions", () => {
+  test("Components installs a missing ClamAV component explicitly and refreshes its status", async () => {
+    const app = await openApp(() => {
+      let installed = false;
+      const component = (id, name, status, detail, installCommand) => ({
+        id,
+        name,
+        status,
+        detail,
+        version: status === "installed" ? "ClamAV 1.4.3" : null,
+        install_command: installCommand,
+      });
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            component("clamscan", "ClamAV Scanner", installed ? "installed" : "missing", installed ? null : "clamscan is not installed", installed ? null : "sudo apt install clamav"),
+            component("freshclam", "Virus Database Updater", "installed", null, null),
+            component("clamdscan", "ClamAV Daemon Scanner", "installed", null, null),
+            component("clamd", "ClamAV Daemon", "stopped", "clamd service is installed but not active", null),
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+        }),
+        "audit.install_target": (args) => {
+          installed = args.target === "clamscan";
+          return { ok: true, cancelled: false, reboot_required: false };
+        },
+      };
+    });
+    await nav(app.page, "Components (Ctrl+4)");
+    assert.equal(await app.page.getByRole("button", { name: "Open Security Audit", exact: true }).count(), 0);
+    assert.equal(await app.page.getByText("Setup instructions are copy-only", { exact: false }).count(), 0);
+    await app.page.getByRole("button", { name: "Install ClamAV", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Installed ClamAV", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.install_target"), [{ target: "clamscan" }]);
+    await app.page.getByRole("button", { name: "Install ClamAV", exact: true }).waitFor({ state: "detached" });
+    await app.page.getByRole("button", { name: "Start clamd", exact: true }).waitFor();
+    await app.close();
+  });
+
+  test("Components starts and stops the ClamAV daemon with explicit authorization", async () => {
+    const app = await openApp(() => {
+      let running = false;
+      const component = (id, name, status, detail) => ({
+        id,
+        name,
+        status,
+        detail,
+        version: null,
+        install_command: null,
+      });
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            component("clamscan", "ClamAV Scanner", "installed", null),
+            component("freshclam", "Virus Database Updater", "installed", null),
+            component("clamdscan", "ClamAV Daemon Scanner", "installed", null),
+            component("clamd", "ClamAV Daemon", running ? "running" : "stopped", running ? "clamd.service is active" : "clamd service is installed but not active"),
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+        }),
+        "audit.service_action": (args) => {
+          running = args.service === "clamd" && args.action === "start";
+          return { ok: true, cancelled: false };
+        },
+      };
+    });
+    await nav(app.page, "Components (Ctrl+4)");
+    assert.deepEqual(await app.calls("audit.service_action"), [], "opening Components never changes a service");
+    await app.page.getByRole("button", { name: "Start clamd", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Started clamd", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [{ service: "clamd", action: "start" }]);
+    await app.page.getByRole("button", { name: "Stop clamd", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Stopped clamd", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [
+      { service: "clamd", action: "start" },
+      { service: "clamd", action: "stop" },
+    ]);
+    await app.page.getByRole("button", { name: "Start clamd", exact: true }).waitFor();
+    await app.close();
+  });
+
+  test("a missing deep-scan tool installs with an allowlisted target and then runs", async () => {
+    const app = await openApp(() => {
+      let installed = false;
+      const row = () => ({
+        id: "rkhunter",
+        fingerprint: "rkhunter-v1",
+        acknowledged: false,
+        name: "rkhunter",
+        status: installed ? "pass" : "unknown",
+        detail: installed ? "No rootkits detected" : "rkhunter is not installed",
+        recommendation: installed ? null : "Install rkhunter for rootkit detection",
+        install_command: installed ? null : "sudo apt install rkhunter",
+        install_target: installed ? null : "rkhunter",
+        info_url: "https://rkhunter.sourceforge.io/",
+        launch_command: null,
+        launch_label: null,
+        service_name: null,
+        optional_missing: !installed,
+        essential: false,
+        listening_ports: null,
+      });
+      window.__mockOverrides = {
+        "audit.deep": () => ({
+          category: "deep_scan_rootkit",
+          title: "Rootkit Detection",
+          icon_name: "system-run-symbolic",
+          overall_status: installed ? "pass" : "unknown",
+          checks: [row()],
+        }),
+        "audit.install_target": (args) => {
+          installed = args.target === "rkhunter";
+          return { ok: true, cancelled: false, reboot_required: false };
+        },
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.getByRole("button", { name: "Run rkhunter", exact: true }).click();
+    await app.page.getByText("rkhunter is not installed", { exact: true }).waitFor();
+    await app.page.getByRole("button", { name: "Install rkhunter", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Installed rkhunter", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.install_target"), [{ target: "rkhunter" }]);
+    await app.page.getByText("No rootkits detected", { exact: true }).waitFor();
+    assert.ok((await app.calls("audit.deep")).length >= 2, "the deep scan re-runs after install");
     await app.close();
   });
 });

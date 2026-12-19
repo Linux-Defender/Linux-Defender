@@ -31,7 +31,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   navigation), axe 56 desktop page runs and 26 website runs with no violations,
   website build/link checks, all 13 screenshots recaptured and reviewed with the
   manifest and provenance record refreshed in `adac4b90` with AppStream
-  re-pinned to it, 1,835-string catalogs with Japanese at 1,379, and the full
+  re-pinned to it, 1,849-string catalogs with Japanese at 1,395, and the full
   static/deep audit. No live Polkit prompt, service
   lifecycle change, external submission or real malware sample was exercised;
   those remain explicit human boundaries.
@@ -88,7 +88,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `2825b071` with Dependabot action bumps, language-list docs, the VirusTotal
   single-file guard, and the optional YARA-X second engine. The VirusTotal
   guard (`614330a9`) is ported through `virustotal.can_scan` with Scan hints,
-  helper/tests and translated strings. Japanese remains a 1,379/1,835 draft and
+  helper/tests and translated strings. Japanese remains a 1,395/1,849 draft and
   Estonian ships, so the language docs are not adopted. YARA-X is **ported** as
   the opt-in `yara` feature: Preferences → YARA-X, `linux-defender yara`,
   verified YARA Forge packages, weekly updates, owner-only rules, manual-review
@@ -107,12 +107,12 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `2825b071` (reviewed 2026-12-18) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,379 of 1,835 messages, with its name
+- **Japanese is a draft, not shipped:** 1,395 of 1,849 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
   checkbox) brought every active catalog to 1,770 entries at that update; the
   YARA-X strings brought the set to 1,808, and the audit guidance and
-  service-control strings now bring it to 1,835.
+  service-control strings now bring it to 1,849.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -165,7 +165,7 @@ This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQ
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,835** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,379 of 1,835, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,849** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,395 of 1,849, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";

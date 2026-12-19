@@ -3,7 +3,7 @@ import { useEffect, useState, type JSX } from "react";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
-import { copyText, navigate, notify, request } from "../api";
+import { copyText, notify, request } from "../api";
 import { errorMessage } from "../errorMessage";
 
 type ComponentId = "clamscan" | "freshclam" | "clamdscan" | "clamd";
@@ -138,6 +138,13 @@ function componentTitle(id: ComponentId): string {
   }
 }
 
+const INSTALL_NAMES: Record<ComponentId, string> = {
+  clamscan: "ClamAV",
+  freshclam: "freshclam",
+  clamdscan: "clamdscan",
+  clamd: "clamd",
+};
+
 function componentDescription(id: ComponentId): string {
   switch (id) {
     case "clamscan":
@@ -208,6 +215,8 @@ export default function Components(): JSX.Element {
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
+  const [installing, setInstalling] = useState<ComponentId | null>(null);
+  const [serviceBusy, setServiceBusy] = useState<ComponentId | null>(null);
 
   const refresh = async (): Promise<void> => {
     setChecking(true);
@@ -220,7 +229,7 @@ export default function Components(): JSX.Element {
       setComponents(status.components);
       setInstallCommands(commands);
     } catch (requestError) {
-      setError(errorMessage(requestError));
+      setError(_("Could not check component status: {error}", { error: errorMessage(requestError) }));
     } finally {
       setChecking(false);
     }
@@ -240,6 +249,73 @@ export default function Components(): JSX.Element {
       notify(_("Could not copy command: {error}", { error: errorMessage(copyError) }), "error");
     }
   };
+  const installComponent = async (definition: ComponentDefinition): Promise<void> => {
+    if (installing || serviceBusy) return;
+    setInstalling(definition.id);
+    setError(null);
+    try {
+      const response = await request<{ ok: boolean; cancelled: boolean; reboot_required?: boolean }>("audit.install_target", { target: definition.id });
+      if (response.cancelled) {
+        notify(_("Administrator authorization was cancelled."), "info");
+        return;
+      }
+      if (!response.ok) {
+        setError(_("The package install did not complete."));
+        return;
+      }
+      const name = INSTALL_NAMES[definition.id];
+      notify(
+        response.reboot_required
+          ? _("Installed {name}. Reboot to finish.", { name })
+          : _("Installed {name}", { name }),
+        "success",
+      );
+      await refresh();
+    } catch (installError) {
+      setError(errorMessage(installError));
+    } finally {
+      setInstalling(null);
+    }
+  };
+
+  const controlClamd = async (action: "start" | "stop"): Promise<void> => {
+    if (installing || serviceBusy) return;
+    setServiceBusy("clamd");
+    setError(null);
+    try {
+      const response = await request<{ ok: boolean; cancelled: boolean }>("audit.service_action", {
+        service: "clamd",
+        action,
+      });
+      if (response.cancelled) {
+        notify(_("Administrator authorization was cancelled."), "info");
+        return;
+      }
+      if (!response.ok) {
+        setError(_("The service request did not complete."));
+        return;
+      }
+      notify(
+        action === "start"
+          ? _(
+            // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
+            "Started {name}",
+            { name: "clamd" },
+          )
+          : _(
+            // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
+            "Stopped {name}",
+            { name: "clamd" },
+          ),
+        "success",
+      );
+      await refresh();
+    } catch (serviceError) {
+      setError(errorMessage(serviceError));
+    } finally {
+      setServiceBusy(null);
+    }
+  };
   const detectedDistro = installCommands?.distro;
 
   return (
@@ -247,7 +323,7 @@ export default function Components(): JSX.Element {
       <header className="page-header">
         <div>
           <h1 id="components-title">{_("ClamAV components")}</h1>
-          <p>{_("Check host-side ClamAV tools and copy distribution-specific setup commands.")}</p>
+          <p>{_("Install missing ClamAV tools, start or stop the daemon, and review setup commands for your distribution. Actions ask for administrator authorization and run only when you choose them.")}</p>
         </div>
         <div className="actions">
           <HelpLink href="https://docs.clamav.net/" />
@@ -257,9 +333,7 @@ export default function Components(): JSX.Element {
         </div>
       </header>
 
-      <p className="notice warning">{_("Setup instructions are copy-only. Linux Defender never installs packages or starts services for you.")}</p>
-      <p className="notice">{_("For firewall, intrusion-prevention, update, and deep-scan guidance, open the Security Audit.")} <button className="button" onClick={() => navigate("audit")} type="button">{_("Open Security Audit")}</button></p>
-      {error && <p className="notice error" role="alert">{_("Could not check component status: {error}", { error })}</p>}
+      {error && <p className="notice error" role="alert">{error}</p>}
       {detectedDistro && detectedDistro !== "unknown" && <p className="muted">{_("Detected host family: {distro}.", { distro: DISTRO_LABELS[detectedDistro] ?? detectedDistro.replace("_", " ") })}</p>}
 
       <section aria-labelledby="components-status-heading">
@@ -281,6 +355,13 @@ export default function Components(): JSX.Element {
             const version = component?.version || (checking ? _("Checking…") : _("Version unavailable"));
             const detail = component?.detail;
             const renderedDetail = detail && detail.trim() === version.trim() ? null : detail;
+            const canInstall = state === "missing" || state === "not_installed";
+            const clamdAction = definition.id === "clamd" && state === "stopped"
+              ? "start"
+              : definition.id === "clamd" && state === "running"
+                ? "stop"
+                : null;
+            const busy = installing !== null || serviceBusy !== null || checking;
             return (
               <article className="group-row component-row" key={definition.id} role="listitem">
                 <div className="component-summary">
@@ -294,6 +375,28 @@ export default function Components(): JSX.Element {
                   </div>
                   <div className="actions">
                     <span className={`status-badge ${statusClass(state)}`}>{statusLabel(state)}</span>
+                    {canInstall && <button className={`button${clamdAction ? "" : " primary"}`} disabled={busy} onClick={() => void installComponent(definition)} type="button">
+                      <Icon name="download" />{installing === definition.id
+                        ? _("Installing…")
+                        : _(
+                          // Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
+                          "Install {name}",
+                          { name: INSTALL_NAMES[definition.id] },
+                        )}
+                    </button>}
+                    {clamdAction && <button className={`button${clamdAction === "start" ? " primary" : ""}`} disabled={busy} onClick={() => void controlClamd(clamdAction)} type="button">
+                      {clamdAction === "start"
+                        ? _(
+                          // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
+                          "Start {name}",
+                          { name: "clamd" },
+                        )
+                        : _(
+                          // Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
+                          "Stop {name}",
+                          { name: "clamd" },
+                        )}
+                    </button>}
                     <button aria-controls={detailId} aria-expanded={open} className="button" onClick={() => setExpanded(open ? null : definition.id)} type="button">
                       {open ? _("Hide details") : _("Show details")}
                     </button>

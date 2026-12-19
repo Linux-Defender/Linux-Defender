@@ -1,3 +1,40 @@
+## 2026-12-19 audit out-of-box setup actions and Audit layout repair
+
+The Audit and Components screens could describe missing tools but never install
+them, and the previous layout pushed deep-scan actions below the optional
+checks while a copy-only warning and an Audit cross-link in Components
+contradicted the out-of-box request. `crates/linux-defender-core/src/audit/packages.rs`
+now implements the strict `audit.install_target` operation: fixed allowlisted
+targets (`clamav`, `clamscan`, `freshclam`, `clamd`, `clamdscan`,
+`intrusion_prevention`, `lynis`, `chkrootkit`, `rkhunter`, `net-tools`), a
+per-distro plan from `host::install_plan` only (Debian/Fedora/Fedora Atomic/
+Arch/Suse/Alpine/Gentoo/Void; NixOS has no automatic installer), trusted
+root-owned `pkexec` plus the planned package manager (no shell, bounded 900s
+capture), cancellation/denial handling and translations. Fedora Atomic plans
+mount the package and request a reboot; the UI reports that and refreshes.
+`host::clamd_service_unit` resolves the installed ClamAV daemon unit instead of
+assuming `clamav-daemon`, and `audit/services.rs` adds `clamd` to the existing
+`audit.service_action` starter/stopper allowlist. Audit install rows now add an
+**Install {name}** button (and run a newly installed deep tool afterward), while
+Components installs missing ClamAV components and starts/stops `clamd` directly
+without the old copy-only warning or Components-to-Audit cross-link. The Audit
+header now carries **Run all security scans** plus **Refresh audit**, the Deep
+scans launcher with **Run {tool}** buttons sits near the top, and spacing/wrap
+rules keep rows readable on narrow windows. Runtime allowlists, mock IPC,
+Playwright flows, core tests, cross-layer contracts, UI inventory, website
+guides and all 13 catalogs (1,849 strings; Japanese draft 1,395) were updated.
+
+Validation: `cargo fmt --all -- --check`, core tests (including 359 unit tests
+with the YARA feature), clippy `-D warnings`, desktop typecheck and 168 Bun
+tests, 23 Playwright UI flows, desktop axe 56 runs, website check/build and
+26 axe runs, MDX mirror tests, gettext/POT checks, 13/13 screenshot recapture
+with refreshed manifest/provenance, and `check-all.sh`/deep audit. No live
+Polkit prompt, package install, service start/stop, desktop/tray click, live
+external submission or malware sample was performed; actions remain opt-in
+and explicit, never automatic on app open or exit. The reviewed captures are
+in the setup-actions commit; AppStream is pinned to that commit in the
+follow-up commit so every commit is pushed alone.
+
 ## 2026-12-19 audit service controls, guidance, root-only deep tools and MCP hardening
 
 The Audit screen could previously only describe fail2ban/CrowdSec and run
@@ -26,7 +63,7 @@ view has a header link, and Preferences has a top link plus section links for
 Appearance, Language, YARA Rules, YARA-X and System Information. The Security
 Audit and Settings guides and their MDX mirrors were updated; 29 new source
 messages were merged into all 13 catalogs, bringing the POT and shipped
-catalogs to 1,835 strings and Japanese to 1,379 (75%).
+catalogs to 1,849 strings and Japanese to 1,395 (75%).
 
 The MCP helper was hardened in the same pass: `sanitizeToolText` now removes
 complete CSI/OSC sequences and credential values/bearer tokens before

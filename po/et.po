@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 01:27-0500\n"
+"POT-Creation-Date: 2026-12-19 03:42-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -17,407 +17,410 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: crates/linux-defender-core/src/audit.rs:416
-#: crates/linux-defender-core/src/audit.rs:1107
+#: crates/linux-defender-core/src/audit.rs:423
+#: crates/linux-defender-core/src/audit.rs:1126
 msgid "Automatic security updates are enabled"
 msgstr "Automaatsed turvauuendused on lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:424
-#: crates/linux-defender-core/src/audit.rs:1171
+#: crates/linux-defender-core/src/audit.rs:431
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "Configure automatic security updates"
 msgstr "Seadista automaatsed turvauuendused"
 
-#: crates/linux-defender-core/src/audit.rs:426
-#: crates/linux-defender-core/src/audit.rs:1150
+#: crates/linux-defender-core/src/audit.rs:433
+#: crates/linux-defender-core/src/audit.rs:1169
 msgid "Enable automatic updates"
 msgstr "Luba automaatuuendused"
 
-#: crates/linux-defender-core/src/audit.rs:453
+#: crates/linux-defender-core/src/audit.rs:460
 msgid "ClamAV is not installed"
 msgstr "ClamAV pole paigaldatud"
 
-#: crates/linux-defender-core/src/audit.rs:459
+#: crates/linux-defender-core/src/audit.rs:466
 msgid "Install ClamAV to enable virus scanning"
 msgstr "Viiruste tuvastamiseks paigalda ClamAV"
 
-#: crates/linux-defender-core/src/audit.rs:477
+#: crates/linux-defender-core/src/audit.rs:485
 msgid "Installed: {version}"
 msgstr "Paigaldatud versioon: {version}"
 
-#: crates/linux-defender-core/src/audit.rs:494
+#: crates/linux-defender-core/src/audit.rs:502
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "Ajakohane ({days} päeva vana, koostatud {date})"
 msgstr[1] "Ajakohane ({days} päeva vana, koostatud {date})"
 
-#: crates/linux-defender-core/src/audit.rs:512
-#: crates/linux-defender-core/src/audit.rs:533
+#: crates/linux-defender-core/src/audit.rs:520
+#: crates/linux-defender-core/src/audit.rs:541
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "Andmebaas on {days} päeva vana (koostatud {date})"
 msgstr[1] "Andmebaas on {days} päeva vana (koostatud {date})"
 
-#: crates/linux-defender-core/src/audit.rs:521
+#: crates/linux-defender-core/src/audit.rs:529
 msgid "Update virus database to ensure protection"
 msgstr "Uuenda viiruste andmebaasi kaitse tagamiseks"
 
-#: crates/linux-defender-core/src/audit.rs:541
+#: crates/linux-defender-core/src/audit.rs:549
 msgid "Database is critically outdated. Update immediately."
 msgstr "Andmebaas on kriitiliselt aegunud. Uuenda kohe."
 
-#: crates/linux-defender-core/src/audit.rs:562
+#: crates/linux-defender-core/src/audit.rs:570
 msgid "Database files exist but age could not be determined"
 msgstr "Andmebaasi failid on olemas, kuid vanust ei saanud määrata"
 
-#: crates/linux-defender-core/src/audit.rs:567
+#: crates/linux-defender-core/src/audit.rs:575
 msgid "No virus database found"
 msgstr "Ühtegi viiruste andmebaasi ei leidu"
 
-#: crates/linux-defender-core/src/audit.rs:571
+#: crates/linux-defender-core/src/audit.rs:579
 msgid "Download virus database"
 msgstr "Laadi viiruste andmebaas alla"
 
-#: crates/linux-defender-core/src/audit.rs:589
+#: crates/linux-defender-core/src/audit.rs:598
 msgid "Service {name} is running"
 msgstr "Taustateenus „{name}“ töötab"
 
-#: crates/linux-defender-core/src/audit.rs:601
+#: crates/linux-defender-core/src/audit.rs:610
 msgid "Daemon is responding"
 msgstr "Taustateenus vastab päringutele"
 
-#: crates/linux-defender-core/src/audit.rs:609
+#: crates/linux-defender-core/src/audit.rs:618
 msgid "ClamAV daemon is not running"
 msgstr "ClamAV taustateenus ei tööta"
 
-#: crates/linux-defender-core/src/audit.rs:611
+#: crates/linux-defender-core/src/audit.rs:620
 msgid "Start the daemon for faster scanning"
 msgstr "Kiiremaks viiruseotsinguks käivita tauatsteenus"
 
-#: crates/linux-defender-core/src/audit.rs:632
+#: crates/linux-defender-core/src/audit.rs:623
+msgid "Install the ClamAV daemon for faster scanning"
+msgstr "Paigalda ClamAV deemon kiiremate skaneerimiste jaoks."
+
+#: crates/linux-defender-core/src/audit.rs:651
 msgid "Freshclam service is active"
 msgstr "Freshclami teenus on aktiivne"
 
-#: crates/linux-defender-core/src/audit.rs:640
+#: crates/linux-defender-core/src/audit.rs:659
 msgid "Freshclam automatic update service is not running"
 msgstr "Freshclami autommatsete uuenduste teenus ei tööta"
 
-#: crates/linux-defender-core/src/audit.rs:645
+#: crates/linux-defender-core/src/audit.rs:664
 msgid "Enable automatic database updates"
 msgstr "Lülita viiruste andmebaasi automaatne uuendamine sisse"
 
-#: crates/linux-defender-core/src/audit.rs:669
+#: crates/linux-defender-core/src/audit.rs:688
 msgid "Scheduled scans are enabled"
 msgstr "Ajastatud viiruseotsing on lülitatud sisse"
 
-#: crates/linux-defender-core/src/audit.rs:677
+#: crates/linux-defender-core/src/audit.rs:696
 msgid "Scheduled scans are not enabled"
 msgstr "Ajastatud viiruseotsing pole lülitatud sisse"
 
-#: crates/linux-defender-core/src/audit.rs:679
+#: crates/linux-defender-core/src/audit.rs:698
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Lülita ajastatud viiruseotsing sisse valikust: Eelistused → Ajastamine"
 
-#: crates/linux-defender-core/src/audit.rs:690
+#: crates/linux-defender-core/src/audit.rs:709
 msgid "No scheduling backend is available on this system"
 msgstr "Selles süsteemis pole ajastamise taustaprogrammi saadaval"
 
-#: crates/linux-defender-core/src/audit.rs:695
+#: crates/linux-defender-core/src/audit.rs:714
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "Ajastatud skaneerimised vajavad systemd kasutajaseanssi või croni"
 
-#: crates/linux-defender-core/src/audit.rs:897
+#: crates/linux-defender-core/src/audit.rs:916
 msgid "Open Ports"
 msgstr "Avatud pordid"
 
-#: crates/linux-defender-core/src/audit.rs:903
+#: crates/linux-defender-core/src/audit.rs:922
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} porti kuulab, riskantsed pordid: {ports}"
 msgstr[1] "{count} porti kuulab, riskantsed pordid: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:914
+#: crates/linux-defender-core/src/audit.rs:933
 msgid "Review if these services need to be exposed"
 msgstr "Kontrolli, kas need teenused peavad olema avatud"
 
-#: crates/linux-defender-core/src/audit.rs:921
+#: crates/linux-defender-core/src/audit.rs:940
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} porti kuulab"
 msgstr[1] "{count} porti kuulab"
 
-#: crates/linux-defender-core/src/audit.rs:929
+#: crates/linux-defender-core/src/audit.rs:948
 msgid "Review open ports and close unnecessary services"
 msgstr "Vaata avatud pordid üle ja sulge mittevajalikud teenused"
 
-#: crates/linux-defender-core/src/audit.rs:942
+#: crates/linux-defender-core/src/audit.rs:961
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "Mõnda võrgupesa rida ei saanud lugeda."
 
-#: crates/linux-defender-core/src/audit.rs:949
+#: crates/linux-defender-core/src/audit.rs:968
 msgid "No open ports detected"
 msgstr "Avatud porte ei tuvastatud"
 
-#: crates/linux-defender-core/src/audit.rs:1001
+#: crates/linux-defender-core/src/audit.rs:1020
 msgid "AppArmor is enabled"
 msgstr "AppArmor on lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:1011
+#: crates/linux-defender-core/src/audit.rs:1030
 msgid "AppArmor module is loaded but not enabled"
 msgstr "AppArmor moodul on laaditud, kuid pole lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:1013
+#: crates/linux-defender-core/src/audit.rs:1032
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Luba AppArmor rakenduste liivakastiks"
 
-#: crates/linux-defender-core/src/audit.rs:1036
+#: crates/linux-defender-core/src/audit.rs:1055
 msgid "SELinux is enforcing"
 msgstr "SELinux on jõustavas režiimis"
 
-#: crates/linux-defender-core/src/audit.rs:1044
+#: crates/linux-defender-core/src/audit.rs:1063
 msgid "SELinux is in permissive mode"
 msgstr "SELinux on lubavas režiimis"
 
-#: crates/linux-defender-core/src/audit.rs:1046
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "Kaalu üleminekut jõustavale režiimile tugevama kaitse jaoks"
 
-#: crates/linux-defender-core/src/audit.rs:1058
+#: crates/linux-defender-core/src/audit.rs:1077
 msgid "SELinux is disabled"
 msgstr "SELinux on keelatud"
 
-#: crates/linux-defender-core/src/audit.rs:1061
+#: crates/linux-defender-core/src/audit.rs:1080
 msgid "Enable SELinux for mandatory access control"
 msgstr "Luba SELinux kohustuslikuks juurdepääsukontrolliks"
 
-#: crates/linux-defender-core/src/audit.rs:1069
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1088
+#: crates/linux-defender-core/src/audit.rs:1099
 msgid "SELinux status could not be determined"
 msgstr "SELinux olekut ei saanud määrata"
 
-#: crates/linux-defender-core/src/audit.rs:1118
+#: crates/linux-defender-core/src/audit.rs:1137
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades on paigaldatud, kuid keelatud"
 
-#: crates/linux-defender-core/src/audit.rs:1120
+#: crates/linux-defender-core/src/audit.rs:1139
 msgid "Enable automatic security updates"
 msgstr "Luba automaatsed turvauuendused"
 
-#: crates/linux-defender-core/src/audit.rs:1134
+#: crates/linux-defender-core/src/audit.rs:1153
 msgid "DNF automatic updates are enabled"
 msgstr "DNF automaatuuendused on lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:1145
+#: crates/linux-defender-core/src/audit.rs:1164
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic on paigaldatud, kuid taimer pole aktiivne"
 
-#: crates/linux-defender-core/src/audit.rs:1169
+#: crates/linux-defender-core/src/audit.rs:1188
 msgid "Could not determine automatic update status"
 msgstr "Automaatuuenduste olekut ei saanud määrata"
 
-#: crates/linux-defender-core/src/audit.rs:1193
+#: crates/linux-defender-core/src/audit.rs:1212
 msgid "System reboot required to apply updates"
 msgstr "Uuenduste rakendamiseks on vaja süsteemi taaskäivitada"
 
-#: crates/linux-defender-core/src/audit.rs:1195
+#: crates/linux-defender-core/src/audit.rs:1214
 msgid "Reboot the system to apply pending security updates"
 msgstr "Taaskäivita süsteem, et rakendada ootel turvauuendused"
 
-#: crates/linux-defender-core/src/audit.rs:1217
+#: crates/linux-defender-core/src/audit.rs:1236
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban on aktiivne ja kaitseb teenuseid"
 
-#: crates/linux-defender-core/src/audit.rs:1218
+#: crates/linux-defender-core/src/audit.rs:1237
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Käivita fail2ban kaitseks jõumeetodil sisselogimiskatsete eest"
 
-#: crates/linux-defender-core/src/audit.rs:1225
+#: crates/linux-defender-core/src/audit.rs:1244
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec on aktiivne koos kogukonna ohuluurega"
 
-#: crates/linux-defender-core/src/audit.rs:1226
+#: crates/linux-defender-core/src/audit.rs:1245
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Käivita CrowdSec ühiseks sissetungi tõrjeks"
 
-#: crates/linux-defender-core/src/audit.rs:1242
+#: crates/linux-defender-core/src/audit.rs:1261
 msgid "{name} is installed but not running"
 msgstr "{name} on paigaldatud, kuid ei tööta"
 
-#: crates/linux-defender-core/src/audit.rs:1262
+#: crates/linux-defender-core/src/audit.rs:1281
 msgid "No intrusion detection system found"
 msgstr "Sissetungituvastussüsteemi ei leitud"
 
-#: crates/linux-defender-core/src/audit.rs:1264
+#: crates/linux-defender-core/src/audit.rs:1283
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Paigalda fail2ban või CrowdSec kaitseks rünnakute eest"
 
-#: crates/linux-defender-core/src/audit.rs:1291
+#: crates/linux-defender-core/src/audit.rs:1311
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "SSH server ei tööta (kaugrünnaku pinda pole)"
 
-#: crates/linux-defender-core/src/audit.rs:1305
+#: crates/linux-defender-core/src/audit.rs:1325
 msgid "SSH server is running"
 msgstr "SSH server töötab"
 
-#: crates/linux-defender-core/src/audit.rs:1315
+#: crates/linux-defender-core/src/audit.rs:1335
 msgid "Could not read SSH configuration"
 msgstr "SSH seadistust ei saanud lugeda"
 
-#: crates/linux-defender-core/src/audit.rs:1334
+#: crates/linux-defender-core/src/audit.rs:1354
 msgid "Root login: {value}"
 msgstr "Root-sisselogimine: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1346
+#: crates/linux-defender-core/src/audit.rs:1366
 msgid "Root login is allowed ({value})"
 msgstr "Root-sisselogimine on lubatud ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1352
+#: crates/linux-defender-core/src/audit.rs:1372
 msgid "Disable root SSH login for security"
 msgstr "Keela root'i SSH-sisselogimine turvalisuse huvides"
 
-#: crates/linux-defender-core/src/audit.rs:1367
+#: crates/linux-defender-core/src/audit.rs:1387
 msgid "Password authentication is disabled (key-only)"
 msgstr "Parooliautentimine on keelatud (ainult võti)"
 
-#: crates/linux-defender-core/src/audit.rs:1375
+#: crates/linux-defender-core/src/audit.rs:1395
 msgid "Password authentication is enabled"
 msgstr "Parooliautentimine on lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:1377
+#: crates/linux-defender-core/src/audit.rs:1397
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Kaalu parooliautentimise keelamist SSH-võtmete kasuks"
 
-#: crates/linux-defender-core/src/audit.rs:1395
+#: crates/linux-defender-core/src/audit.rs:1415
 msgid "X11 forwarding is disabled"
 msgstr "X11 edastus on keelatud"
 
-#: crates/linux-defender-core/src/audit.rs:1403
+#: crates/linux-defender-core/src/audit.rs:1423
 msgid "X11 forwarding is enabled"
 msgstr "X11 edastus on lubatud"
 
-#: crates/linux-defender-core/src/audit.rs:1405
+#: crates/linux-defender-core/src/audit.rs:1425
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Keela X11 edastus rünnakupinna vähendamiseks"
 
-#: crates/linux-defender-core/src/audit.rs:1468
+#: crates/linux-defender-core/src/audit.rs:1488
 msgid "Application firewalls"
 msgstr "Rakenduste tulemüürid"
 
-#: crates/linux-defender-core/src/audit.rs:1491
+#: crates/linux-defender-core/src/audit.rs:1511
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster töötab ja kaitseb ühendusi"
 
-#: crates/linux-defender-core/src/audit.rs:1517
+#: crates/linux-defender-core/src/audit.rs:1537
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr "Autoriseeri Linux Defender Portmasteris moodulipõhise tervise jaoks"
 
-#: crates/linux-defender-core/src/audit.rs:1523
+#: crates/linux-defender-core/src/audit.rs:1543
 msgid "Authorize"
 msgstr "Autoriseeri"
 
-#: crates/linux-defender-core/src/audit.rs:1534
+#: crates/linux-defender-core/src/audit.rs:1554
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster on paigaldatud, kuid ei tööta"
 
-#: crates/linux-defender-core/src/audit.rs:1536
+#: crates/linux-defender-core/src/audit.rs:1556
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Käivita Portmasteri teenus võrgukaitse lubamiseks"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1550
+#: crates/linux-defender-core/src/audit.rs:1570
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Ei tuvastatud — valikuline võrgujälgija ja rakenduste tulemüür"
 
-#: crates/linux-defender-core/src/audit.rs:1566
+#: crates/linux-defender-core/src/audit.rs:1586
 msgid "Could not probe Portmaster: {error}"
 msgstr "Portmasteri kontrollimine ebaõnnestus: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1629
+#: crates/linux-defender-core/src/audit.rs:1649
 msgid "{name} is not installed"
 msgstr "{name} pole paigaldatud"
 
-#: crates/linux-defender-core/src/audit.rs:1636
+#: crates/linux-defender-core/src/audit.rs:1656
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Paigalda {name} põhjalikuks turvaauditiks"
 
-#: crates/linux-defender-core/src/audit.rs:1642
+#: crates/linux-defender-core/src/audit.rs:1662
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Paigalda chkrootkit juurkomplektide tuvastamiseks"
 
-#: crates/linux-defender-core/src/audit.rs:1645
+#: crates/linux-defender-core/src/audit.rs:1665
 msgid "Install rkhunter for rootkit detection"
 msgstr "Paigalda rkhunter juurkomplektide tuvastamiseks"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
-#: crates/linux-defender-core/src/audit.rs:1658
+#: crates/linux-defender-core/src/audit.rs:1683
 msgid "Could not run {name}: administrator authorization is unavailable"
 msgstr ""
-"{name} ei saanud käivitada: administraatori autoriseerimine pole "
-"saadaval"
+"{name} ei saanud käivitada: administraatori autoriseerimine pole saadaval"
 
-#: crates/linux-defender-core/src/audit.rs:1682
+#: crates/linux-defender-core/src/audit.rs:1707
 msgid "Authentication was cancelled"
 msgstr "Autentimine katkestati"
 
-#: crates/linux-defender-core/src/audit.rs:1690
+#: crates/linux-defender-core/src/audit.rs:1715
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Lynise audit aegus 5 minuti järel"
 
-#: crates/linux-defender-core/src/audit.rs:1692
+#: crates/linux-defender-core/src/audit.rs:1717
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "Juurkomplektide skaneerimine aegus 5 minuti järel"
 
-#: crates/linux-defender-core/src/audit.rs:1712
-#: crates/linux-defender-core/src/audit.rs:1759
+#: crates/linux-defender-core/src/audit.rs:1737
+#: crates/linux-defender-core/src/audit.rs:1784
 msgid "Failed to run Lynis: {error}"
 msgstr "Lynise käivitamine ebaõnnestus: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1718
+#: crates/linux-defender-core/src/audit.rs:1743
 msgid "Failed to run {name}: {error}"
 msgstr "{name} käivitamine ebaõnnestus: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1788
+#: crates/linux-defender-core/src/audit.rs:1813
 msgid "Score: {score}/100"
 msgstr "Punktisumma: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1796
+#: crates/linux-defender-core/src/audit.rs:1821
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "Üksikasjalike soovituste jaoks käivita 'sudo lynis audit system'"
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1838
 msgid "Audit completed (exit code {code})"
 msgstr "Audit lõpetati (väljumiskood {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1870
-#: crates/linux-defender-core/src/audit.rs:1884
+#: crates/linux-defender-core/src/audit.rs:1895
+#: crates/linux-defender-core/src/audit.rs:1909
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Juurkomplektide skaneerimist ei saanud lõpetada (väljumine {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1898
+#: crates/linux-defender-core/src/audit.rs:1923
 msgid "Rootkit Scan"
 msgstr "Juurkomplektide skaneerimine"
 
-#: crates/linux-defender-core/src/audit.rs:1901
+#: crates/linux-defender-core/src/audit.rs:1926
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Paigalda net-tools, et chkrootkit saaks võrgu olekut kontrollida"
 
-#: crates/linux-defender-core/src/audit.rs:1927
+#: crates/linux-defender-core/src/audit.rs:1953
 msgid "No rootkits detected"
 msgstr "Juurkomplekte ei tuvastatud"
 
-#: crates/linux-defender-core/src/audit.rs:1939
+#: crates/linux-defender-core/src/audit.rs:1965
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "Tuvastati {count} võimalik juurkomplekt"
 msgstr[1] "Tuvastati {count} võimalik juurkomplekt"
 
-#: crates/linux-defender-core/src/audit.rs:1947
+#: crates/linux-defender-core/src/audit.rs:1973
 msgid "Investigate the detected threats immediately"
 msgstr "Uuri tuvastatud ohte kohe"
 
-#: crates/linux-defender-core/src/audit.rs:2109
+#: crates/linux-defender-core/src/audit.rs:2136
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Tulemüür"
@@ -818,41 +821,85 @@ msgstr "OpenSnitchi graafiline liides pole saadaval."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "OpenSnitchi graafilise liidese käivitamine ebaõnnestus: {error}"
 
-#: crates/linux-defender-core/src/audit/services.rs:30
+#: crates/linux-defender-core/src/audit/packages.rs:35
+msgid "Administrator authorization for installing packages is unavailable."
+msgstr "Administraatori autoriseerimine pakettide installimiseks pole saadaval."
+
+#: crates/linux-defender-core/src/audit/packages.rs:41
+#: crates/linux-defender-core/src/audit/packages.rs:47
+msgid ""
+"No automatic installer is available for this system. Copy the setup command "
+"instead."
+msgstr "Selle süsteemi jaoks pole automaatset paigaldajat saadaval. Kopeeri selle asemel seadistuskommando."
+
+#: crates/linux-defender-core/src/audit/packages.rs:53
+msgid "The package manager was not found at a trusted system path."
+msgstr "Paketihaldurit ei leitud usaldusväärsest süsteemsest asukohast."
+
+#: crates/linux-defender-core/src/audit/packages.rs:63
+msgid "The package install request could not be started."
+msgstr "Paketi paigalduse taotlust ei saanud alustada."
+
+#: crates/linux-defender-core/src/audit/packages.rs:69
+msgid "The package install request timed out."
+msgstr "Paketi paigalduse taotluse aegumisaeg möödus."
+
+#: crates/linux-defender-core/src/audit/packages.rs:74
+msgid ""
+"Administrator authorization for installing packages was denied or "
+"unavailable."
+msgstr "Administraatori autoriseerimine pakettide installimiseks keelduti või pole saadaval."
+
+#: crates/linux-defender-core/src/audit/packages.rs:88
+msgid "Could not install the requested packages (exit {code})"
+msgstr "Nõutud pakette ei saanud installida (väljumiskood {code})."
+
+#: crates/linux-defender-core/src/audit/packages.rs:94
+msgid "Could not install the requested packages: {detail}"
+msgstr "Nõutud pakette ei saanud installida: {detail}"
+
+#: crates/linux-defender-core/src/audit/packages.rs:101
+msgid "The package install request returned incomplete or invalid output."
+msgstr "Paketi paigalduse taotlus tagastas puuduliku või vigase väljundi."
+
+#: crates/linux-defender-core/src/audit/services.rs:31
+msgid "The ClamAV daemon service is not installed."
+msgstr "ClamAV deemoni teenus pole installitud."
+
+#: crates/linux-defender-core/src/audit/services.rs:35
 msgid "Administrator authorization for changing service state is unavailable."
 msgstr "Teenuse oleku muutmise administraatori autoriseerimine pole saadaval."
 
-#: crates/linux-defender-core/src/audit/services.rs:36
+#: crates/linux-defender-core/src/audit/services.rs:41
 msgid "The system service manager was not found at a trusted system path."
 msgstr ""
-"Süsteemi teenusehaldurit ei leitud usaldusväärsest süsteemsest "
-"asukohast."
+"Süsteemi teenusehaldurit ei leitud usaldusväärsest süsteemsest asukohast."
 
-#: crates/linux-defender-core/src/audit/services.rs:50
+#: crates/linux-defender-core/src/audit/services.rs:55
 msgid "The service request could not be started."
 msgstr "Teenuse taotlust ei saanud alustada."
 
-#: crates/linux-defender-core/src/audit/services.rs:52
+#: crates/linux-defender-core/src/audit/services.rs:57
 msgid "The service request timed out."
 msgstr "Teenuse taotluse aegumisaeg möödus."
 
-#: crates/linux-defender-core/src/audit/services.rs:57
+#: crates/linux-defender-core/src/audit/services.rs:62
 msgid ""
 "Administrator authorization for changing service state was denied or "
 "unavailable."
 msgstr ""
-"Teenuse oleku muutmise administraatori autoriseerimine keelduti "
-"või pole saadaval."
+"Teenuse oleku muutmise administraatori autoriseerimine keelduti või pole "
+"saadaval."
 
-#: crates/linux-defender-core/src/audit/services.rs:66
+#: crates/linux-defender-core/src/audit/services.rs:73
 msgid "Could not change the {service} service (exit {code})"
 msgstr "Teenust {service} ei saanud muuta (väljumiskood {code})"
 
-#: crates/linux-defender-core/src/audit/services.rs:72
+#: crates/linux-defender-core/src/audit/services.rs:82
 msgid "Could not change the {service} service: {detail}"
 msgstr "Teenust {service} ei saanud muuta: {detail}"
 
-#: crates/linux-defender-core/src/audit/services.rs:82
+#: crates/linux-defender-core/src/audit/services.rs:89
 msgid "The service request returned incomplete or invalid output."
 msgstr "Teenuse taotlus tagastas puuduliku või vigase väljundi."
 
@@ -1715,47 +1762,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr "Priit Jõerüüt 2026"
 
-#: crates/linux-defender-core/src/host.rs:555
+#: crates/linux-defender-core/src/host.rs:576
 msgid "clamd daemon is running"
 msgstr "clamd deemon töötab"
 
-#: crates/linux-defender-core/src/host.rs:561
+#: crates/linux-defender-core/src/host.rs:582
 msgid "clamd service is installed but not active"
 msgstr "clamd teenus on paigaldatud, kuid pole aktiivne"
 
-#: crates/linux-defender-core/src/host.rs:567
+#: crates/linux-defender-core/src/host.rs:588
 msgid "clamd is not installed"
 msgstr "clamd pole paigaldatud"
 
-#: crates/linux-defender-core/src/host.rs:572
+#: crates/linux-defender-core/src/host.rs:593
 msgid "clamd daemon is not running"
 msgstr "clamd deemon ei tööta"
 
-#: crates/linux-defender-core/src/host.rs:1262
+#: crates/linux-defender-core/src/host.rs:1544
 msgid "Daemon not responding: {error}"
 msgstr "Deemon ei vasta: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1265
+#: crates/linux-defender-core/src/host.rs:1547
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} leiti, kuid tagastas vea: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1270
+#: crates/linux-defender-core/src/host.rs:1552
 msgid "{service} is active"
 msgstr "{service} on aktiivne"
 
-#: crates/linux-defender-core/src/host.rs:1273
+#: crates/linux-defender-core/src/host.rs:1555
 msgid "No virus database files found in {path}"
 msgstr "Viiruste andmebaasi faile ei leitud asukohast {path}"
 
-#: crates/linux-defender-core/src/host.rs:1279
+#: crates/linux-defender-core/src/host.rs:1561
 msgid "Error accessing database {path}: {error}"
 msgstr "Viga andmebaasile {path} juurdepääsul: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1285
+#: crates/linux-defender-core/src/host.rs:1567
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} pole paigaldatud. Paigalda see käsuga: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1295
+#: crates/linux-defender-core/src/host.rs:1577
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -2485,14 +2532,14 @@ msgid "Restart requested for the freshclam service ({unit})"
 msgstr "Freshclami teenuse taaskäivitust paluti ({unit})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1197
-#: crates/linux-defender-core/src/updater.rs:1494
+#: crates/linux-defender-core/src/updater.rs:1198
+#: crates/linux-defender-core/src/updater.rs:1495
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 "Töötab teine freshclami eksemplar (PID {pid}). Peata see esmalt: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1228
+#: crates/linux-defender-core/src/updater.rs:1229
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Uuendamine aegus {minutes} minuti järel ilma väljundita"
@@ -2500,26 +2547,26 @@ msgstr[1] "Uuendamine aegus {minutes} minuti järel ilma väljundita"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1367
+#: crates/linux-defender-core/src/updater.rs:1368
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "Andmebaasi uuendamine lõpetatud — uuendati {count} andmebaasi"
 msgstr[1] "Andmebaasi uuendamine lõpetatud — uuendati {count} andmebaasi"
 
-#: crates/linux-defender-core/src/updater.rs:1377
+#: crates/linux-defender-core/src/updater.rs:1378
 msgid "Database update was requested but could not be confirmed"
 msgstr "Andmebaasi uuendamist paluti, kuid seda ei saanud kinnitada"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1381
+#: crates/linux-defender-core/src/updater.rs:1382
 msgid "Database update completed — Already up to date"
 msgstr "Andmebaasi uuendamine lõpetatud — juba ajakohane"
 
-#: crates/linux-defender-core/src/updater.rs:1456
+#: crates/linux-defender-core/src/updater.rs:1457
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Valitud freshclami seadistust pole olemas: {path}"
 
-#: crates/linux-defender-core/src/updater.rs:1539
+#: crates/linux-defender-core/src/updater.rs:1540
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
@@ -2528,7 +2575,7 @@ msgstr ""
 "ilmnenud. Kontrolli teenuse logi."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1548
+#: crates/linux-defender-core/src/updater.rs:1549
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2821,51 +2868,51 @@ msgstr "Seadme skaneerimine"
 msgid "Device Scan Complete"
 msgstr "Seadme skaneerimine lõpetatud"
 
-#: desktop/src-tauri/src/runtime.rs:568
+#: desktop/src-tauri/src/runtime.rs:569
 msgid "Quick Scan"
 msgstr "Kiirskaneerimine"
 
-#: desktop/src-tauri/src/runtime.rs:569
+#: desktop/src-tauri/src/runtime.rs:570
 msgid "Full Scan"
 msgstr "Täielik skaneerimine"
 
-#: desktop/src-tauri/src/runtime.rs:570
+#: desktop/src-tauri/src/runtime.rs:571
 msgid "Home Folder"
 msgstr "Kodukataloog"
 
-#: desktop/src-tauri/src/runtime.rs:571
+#: desktop/src-tauri/src/runtime.rs:572
 msgid "Update Database"
 msgstr "Uuenda andmebaasi"
 
-#: desktop/src-tauri/src/runtime.rs:572
+#: desktop/src-tauri/src/runtime.rs:573
 msgid "Scan Profile"
 msgstr "Skaneerimisprofiil"
 
-#: desktop/src-tauri/src/runtime.rs:573
+#: desktop/src-tauri/src/runtime.rs:574
 msgid "Quit"
 msgstr "Välju"
 
-#: desktop/src-tauri/src/runtime.rs:574
+#: desktop/src-tauri/src/runtime.rs:575
 msgid "Scanning…"
 msgstr "Skaneerimine…"
 
-#: desktop/src-tauri/src/runtime.rs:575
+#: desktop/src-tauri/src/runtime.rs:576
 msgid "Updating…"
 msgstr "Uuendamine…"
 
-#: desktop/src-tauri/src/runtime.rs:994
+#: desktop/src-tauri/src/runtime.rs:995
 msgid "Add Folders"
 msgstr "Lisa katalooge"
 
-#: desktop/src-tauri/src/runtime.rs:996
+#: desktop/src-tauri/src/runtime.rs:997
 msgid "Add Files"
 msgstr "Lisa faile"
 
-#: desktop/src-tauri/src/runtime.rs:1081
+#: desktop/src-tauri/src/runtime.rs:1082
 msgid "Export"
 msgstr "Ekspordi"
 
-#: desktop/src-tauri/src/runtime.rs:1343
+#: desktop/src-tauri/src/runtime.rs:1344
 msgid "Open"
 msgstr "Ava"
 
@@ -2879,7 +2926,7 @@ msgid "Scan"
 msgstr "Skaneeri"
 
 #: desktop/src/App.tsx:125 desktop/src/pages/Database.tsx:289
-#: desktop/src/pages/Preferences.tsx:37
+#: desktop/src/pages/Preferences.tsx:38
 msgid "Database"
 msgstr "Andmebaas"
 
@@ -2905,7 +2952,7 @@ msgid "Network"
 msgstr "Võrk"
 
 #: desktop/src/App.tsx:139 desktop/src/App.tsx:1032 desktop/src/App.tsx:1131
-#: desktop/src/App.tsx:1251 desktop/src/pages/Preferences.tsx:208
+#: desktop/src/App.tsx:1251 desktop/src/pages/Preferences.tsx:209
 msgid "Preferences"
 msgstr "Eelistused"
 
@@ -2970,7 +3017,7 @@ msgstr "Salvesta kõik ootel muudatused"
 msgid "Everything is saved"
 msgstr "Kõik on salvestatud"
 
-#: desktop/src/App.tsx:1040 desktop/src/pages/Preferences.tsx:58
+#: desktop/src/App.tsx:1040 desktop/src/pages/Preferences.tsx:59
 msgid "Save"
 msgstr "Salvesta"
 
@@ -3055,8 +3102,8 @@ msgstr ""
 msgid "Version"
 msgstr "Versioon"
 
-#: desktop/src/App.tsx:1221 desktop/src/pages/SettingsPreferences.tsx:479
-#: desktop/src/pages/SettingsPreferences.tsx:480
+#: desktop/src/App.tsx:1221 desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Language"
 msgstr "Keel"
 
@@ -3153,14 +3200,14 @@ msgstr "Jäta mu valik meelde"
 #: desktop/src/pages/Network.tsx:561 desktop/src/pages/Profiles.tsx:247
 #: desktop/src/pages/Profiles.tsx:248 desktop/src/pages/Quarantine.tsx:415
 #: desktop/src/pages/Results.tsx:259 desktop/src/pages/Scan.tsx:286
-#: desktop/src/pages/Scan.tsx:933 desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/Scan.tsx:933 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:814
 #: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr "Katkesta"
 
-#: desktop/src/App.tsx:1282 desktop/src/pages/SettingsPreferences.tsx:173
+#: desktop/src/App.tsx:1282 desktop/src/pages/SettingsPreferences.tsx:183
 msgid "Minimize to tray"
 msgstr "Minimeeri salve"
 
@@ -3185,7 +3232,7 @@ msgstr "Katkesta skaneerimine ja sulge"
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:387
 #: desktop/src/pages/Scan.tsx:393 desktop/src/pages/Scan.tsx:405
-#: desktop/src/pages/SettingsPreferences.tsx:565
+#: desktop/src/pages/SettingsPreferences.tsx:575
 msgid "Close"
 msgstr "Sulge"
 
@@ -3223,6 +3270,7 @@ msgid "Not now"
 msgstr "Mitte praegu"
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
+#: desktop/src/pages/Audit.tsx:793 desktop/src/pages/Components.tsx:380
 msgid "Installing…"
 msgstr "Paigaldamine…"
 
@@ -3292,7 +3340,7 @@ msgstr "Seadistuse sisu"
 msgid "Could not open documentation: {error}"
 msgstr "Dokumentatsiooni ei saanud avada: {error}"
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:707
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:812
 #: desktop/src/pages/Network.tsx:561
 msgid "Open in browser"
 msgstr "Ava brauseris"
@@ -3590,14 +3638,14 @@ msgstr "Nakatunud"
 msgid "Cancelled"
 msgstr "Katkestatud"
 
-#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:93
-#: desktop/src/pages/Audit.tsx:628 desktop/src/pages/Components.tsx:195
+#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
+#: desktop/src/pages/Audit.tsx:720 desktop/src/pages/Components.tsx:202
 #: desktop/src/pages/Logs.tsx:115 desktop/src/pages/Logs.tsx:130
 #: desktop/src/pages/Overview.tsx:52 desktop/src/pages/Overview.tsx:231
 #: desktop/src/pages/Results.tsx:73 desktop/src/pages/Results.tsx:87
 #: desktop/src/pages/Results.tsx:94
-#: desktop/src/pages/SettingsPreferences.tsx:778
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:38 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
 msgid "Unknown"
@@ -3607,38 +3655,37 @@ msgstr "Teadmata"
 msgid "Linux Defender could not start"
 msgstr "Linux Defender ei saanud käivituda"
 
-#: desktop/src/pages/Audit.tsx:40
+#: desktop/src/pages/Audit.tsx:54
 msgid "ClamAV Health"
 msgstr "ClamAVi tervis"
 
-#: desktop/src/pages/Audit.tsx:42
+#: desktop/src/pages/Audit.tsx:56
 msgid "Access Control"
 msgstr "Juurdepääsukontroll"
 
-#: desktop/src/pages/Audit.tsx:43
+#: desktop/src/pages/Audit.tsx:57
 msgid "Automatic Updates"
 msgstr "Automaatsed uuendused"
 
-#: desktop/src/pages/Audit.tsx:44
+#: desktop/src/pages/Audit.tsx:58
 msgid "Intrusion Detection"
 msgstr "Sissetungituvastus"
 
-#: desktop/src/pages/Audit.tsx:45
+#: desktop/src/pages/Audit.tsx:59
 msgid "SSH Security"
 msgstr "SSH turvalisus"
 
-#: desktop/src/pages/Audit.tsx:46
+#: desktop/src/pages/Audit.tsx:60
 msgid "Portmaster"
 msgstr "Portmaster"
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Audit.tsx:54
+#: desktop/src/pages/Audit.tsx:68
 msgid "Checks the ClamAV scanner, virus database, daemon, and update service."
 msgstr ""
-"Kontrollib ClamAV-skannerit, viiruseandmebaasi, deemonit ja "
-"uuendusteenust."
+"Kontrollib ClamAV-skannerit, viiruseandmebaasi, deemonit ja uuendusteenust."
 
-#: desktop/src/pages/Audit.tsx:59
+#: desktop/src/pages/Audit.tsx:73
 msgid ""
 "Reviews firewall managers, kernel rules, listening ports, and firewall "
 "interfaces."
@@ -3647,205 +3694,247 @@ msgstr ""
 "tulemüüriliideseid."
 
 #. Translators: Keep AppArmor and SELinux unchanged; they are security module names.
-#: desktop/src/pages/Audit.tsx:61
+#: desktop/src/pages/Audit.tsx:75
 msgid "Reports whether AppArmor or SELinux mandatory access control is active."
 msgstr ""
-"Teatab, kas AppArmori või SELinuxi kohustuslik juurdepääsukontroll "
-"on aktiivne."
+"Teatab, kas AppArmori või SELinuxi kohustuslik juurdepääsukontroll on "
+"aktiivne."
 
-#: desktop/src/pages/Audit.tsx:66
+#: desktop/src/pages/Audit.tsx:80
 msgid "Checks automatic update services and whether a reboot is pending."
 msgstr ""
-"Kontrollib automaatse uuendamise teenuseid ja kas taaskäivitus on "
-"ootel."
+"Kontrollib automaatse uuendamise teenuseid ja kas taaskäivitus on ootel."
 
 #. Translators: Keep fail2ban and CrowdSec unchanged; they are service names.
-#: desktop/src/pages/Audit.tsx:68
+#: desktop/src/pages/Audit.tsx:82
 msgid ""
 "Checks fail2ban and CrowdSec and lets you start or stop an installed service "
 "with authorization."
 msgstr ""
-"Kontrollib fail2bani ja CrowdSeci ning võimaldab autoriseeritult "
-"paigaldatud teenust käivitada või peatada."
+"Kontrollib fail2bani ja CrowdSeci ning võimaldab autoriseeritult paigaldatud "
+"teenust käivitada või peatada."
 
-#: desktop/src/pages/Audit.tsx:73
+#: desktop/src/pages/Audit.tsx:87
 msgid "Reviews SSH server availability and key security settings."
 msgstr "Hindab SSH-serveri saadavust ja peamisi turbeseadeid."
 
 #. Translators: Keep Portmaster and OpenSnitch unchanged; they are product names.
-#: desktop/src/pages/Audit.tsx:75
+#: desktop/src/pages/Audit.tsx:89
 msgid ""
 "Reports optional application firewalls such as Portmaster and OpenSnitch."
 msgstr ""
-"Teatab valikulistest rakendustulemüüridest, nagu Portmaster ja "
-"OpenSnitch."
+"Teatab valikulistest rakendustulemüüridest, nagu Portmaster ja OpenSnitch."
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:80
+#: desktop/src/pages/Audit.tsx:94
 msgid ""
 "Optional administrator-authorized Lynis, chkrootkit, and rkhunter scans."
 msgstr ""
-"Valikulised administraatori autoriseeritud Lynise, chkrootkiti ja "
-"rkhunteri skaneerimised."
+"Valikulised administraatori autoriseeritud Lynise, chkrootkiti ja rkhunteri "
+"skaneerimised."
 
-#: desktop/src/pages/Audit.tsx:88 desktop/src/pages/Audit.tsx:525
+#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:634
 msgid "Checking"
 msgstr "Kontrollimine"
 
-#: desktop/src/pages/Audit.tsx:89 desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:103 desktop/src/pages/Audit.tsx:596
 msgid "Pass"
 msgstr "Läbitud"
 
-#: desktop/src/pages/Audit.tsx:90 desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:104 desktop/src/pages/Audit.tsx:596
 msgid "Warning"
 msgstr "Hoiatus"
 
-#: desktop/src/pages/Audit.tsx:91
+#: desktop/src/pages/Audit.tsx:105
 msgid "Fail"
 msgstr "Ebaõnnestus"
 
-#: desktop/src/pages/Audit.tsx:92 desktop/src/pages/Logs.tsx:129
+#: desktop/src/pages/Audit.tsx:106 desktop/src/pages/Logs.tsx:129
 msgid "Skipped"
 msgstr "Vahele jäetud"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:274
+#: desktop/src/pages/Audit.tsx:289
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Piiratud kohalik skaneerimine: kontrolliti {files} faili, leiti {threats} "
 "ohtu"
 
-#: desktop/src/pages/Audit.tsx:282
+#: desktop/src/pages/Audit.tsx:297
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} turvaprobleem vajab tähelepanu"
 msgstr[1] "{count} turvaprobleem vajab tähelepanu"
 
-#: desktop/src/pages/Audit.tsx:283
+#: desktop/src/pages/Audit.tsx:298
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} auditi kontroll vajab ülevaatamist"
 msgstr[1] "{count} auditi kontroll vajab ülevaatamist"
 
-#: desktop/src/pages/Audit.tsx:284
+#: desktop/src/pages/Audit.tsx:299
 msgid "Security audit completed"
 msgstr "Turvaaudit lõpetatud"
 
-#: desktop/src/pages/Audit.tsx:322
+#: desktop/src/pages/Audit.tsx:337
 msgid "Could not receive progressive audit results: {error}"
 msgstr "Järkjärgulisi auditi tulemusi ei saanud vastu võtta: {error}"
 
-#: desktop/src/pages/Audit.tsx:366
+#: desktop/src/pages/Audit.tsx:395
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "Audit esitas toetamata GUI-käivitustoimingu."
 
-#: desktop/src/pages/Audit.tsx:371
+#: desktop/src/pages/Audit.tsx:400
 msgid "The selected application did not start"
 msgstr "Valitud rakendus ei käivitunud"
 
-#: desktop/src/pages/Audit.tsx:384
+#: desktop/src/pages/Audit.tsx:413
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Portmasteri autoriseerimine antud; auditit värskendatakse."
 
-#: desktop/src/pages/Audit.tsx:387
+#: desktop/src/pages/Audit.tsx:416
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmasteri autoriseerimine katkestati."
 
-#: desktop/src/pages/Audit.tsx:389
+#: desktop/src/pages/Audit.tsx:418
 msgid "Portmaster authorization was not granted."
 msgstr "Portmasteri autoriseerimist ei antud."
 
-#: desktop/src/pages/Audit.tsx:456
+#: desktop/src/pages/Audit.tsx:485 desktop/src/pages/Audit.tsx:519
+#: desktop/src/pages/Components.tsx:259 desktop/src/pages/Components.tsx:291
 msgid "Administrator authorization was cancelled."
 msgstr "Administraatori autoriseerimine tühistati."
 
-#: desktop/src/pages/Audit.tsx:460
+#: desktop/src/pages/Audit.tsx:489 desktop/src/pages/Components.tsx:295
 msgid "The service request did not complete."
 msgstr "Teenuse taotlust ei lõpetatud."
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:465
+#: desktop/src/pages/Audit.tsx:494 desktop/src/pages/Components.tsx:300
 msgid "Started {name}"
 msgstr "{name} käivitatud"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:470
+#: desktop/src/pages/Audit.tsx:499 desktop/src/pages/Components.tsx:305
 msgid "Stopped {name}"
 msgstr "{name} peatatud"
 
-#: desktop/src/pages/Audit.tsx:502
+#: desktop/src/pages/Audit.tsx:523 desktop/src/pages/Components.tsx:263
+msgid "The package install did not complete."
+msgstr "Paketi paigaldus ei lõppenud."
+
+#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:269
+msgid "Installed {name}. Reboot to finish."
+msgstr "Installitud: {name}. Lõpetamiseks taaskäivita."
+
+#: desktop/src/pages/Audit.tsx:530 desktop/src/pages/Components.tsx:270
+msgid "Installed {name}"
+msgstr "{name} installitud"
+
+#: desktop/src/pages/Audit.tsx:557
+msgid "Running all security scans…"
+msgstr "Kõigi turbeskaneerimiste käivitamine…"
+
+#. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
+#: desktop/src/pages/Audit.tsx:559 desktop/src/pages/Audit.tsx:618
+msgid "Running {tool}…"
+msgstr "{tool} käivitamine…"
+
+#: desktop/src/pages/Audit.tsx:564
+msgid "Run all security scans"
+msgstr "Käivita kõik turbeskaneerimised"
+
+#: desktop/src/pages/Audit.tsx:570
 msgid "System security audit"
 msgstr "Süsteemi turvaaudit"
 
-#: desktop/src/pages/Audit.tsx:503
+#: desktop/src/pages/Audit.tsx:571
 msgid ""
-"Inspect your security posture and follow guidance. Read-only checks run "
-"locally; explicit service controls and deep scans ask for administrator "
-"authorization only when you choose them."
-msgstr ""
-"Vaadake üle oma turbeseisund ja järgige juhiseid. Kirjutuskaitstud "
-"kontrollid töötavad kohapeal; selgesõnalised teenusejuhtimised ja "
-"põhjalikud skaneerimised küsivad administraatori autoriseerimist "
-"ainult siis, kui valite need."
+"Review your security posture, install missing tools, and start or stop "
+"protections. Actions run only when you choose them and ask for administrator "
+"authorization."
+msgstr "Vaata üle oma turbeseis, paigalda puuduvad tööriistad ning käivita või peatage kaitsefunktsioonid. Toimingud käivitatakse ainult sinu valikul ja nõuavad administraatori autoriseerimist."
 
-#: desktop/src/pages/Audit.tsx:510
-msgid "Hide missing optional items"
-msgstr "Peida puuduvad valikulised üksused"
-
-#: desktop/src/pages/Audit.tsx:511
-msgid "Include limited local malware scan"
-msgstr "Kaasa piiratud kohalik pahavara skaneerimine"
-
-#: desktop/src/pages/Audit.tsx:512
+#: desktop/src/pages/Audit.tsx:578
 msgid "Auditing…"
 msgstr "Auditeerimine…"
 
-#: desktop/src/pages/Audit.tsx:512
+#: desktop/src/pages/Audit.tsx:578
 msgid "Refresh audit"
 msgstr "Värskenda auditit"
 
-#: desktop/src/pages/Audit.tsx:519 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:584
+msgid "Hide missing optional items"
+msgstr "Peida puuduvad valikulised üksused"
+
+#: desktop/src/pages/Audit.tsx:585
+msgid "Include limited local malware scan"
+msgstr "Kaasa piiratud kohalik pahavara skaneerimine"
+
+#: desktop/src/pages/Audit.tsx:592 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "Kaitstud"
 
-#: desktop/src/pages/Audit.tsx:519
+#: desktop/src/pages/Audit.tsx:592
 msgid "Checking your system…"
 msgstr "Süsteemi kontrollimine…"
 
-#: desktop/src/pages/Audit.tsx:519
+#: desktop/src/pages/Audit.tsx:592
 msgid "Action recommended"
 msgstr "Soovitatav tegevus"
 
-#: desktop/src/pages/Audit.tsx:520
+#: desktop/src/pages/Audit.tsx:593
 msgid "Essential security checks are passing."
 msgstr "Põhilised turbekontrollid on läbitud."
 
-#: desktop/src/pages/Audit.tsx:520
+#: desktop/src/pages/Audit.tsx:593
 msgid "Running the essential security checks."
 msgstr "Põhiliste turbekontrollide käivitamine."
 
-#: desktop/src/pages/Audit.tsx:520
+#: desktop/src/pages/Audit.tsx:593
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "Üks või mitu põhikontrolli vajavad sinu tähelepanu. Vaata allpool jaotist "
 "Põhikontrollid."
 
-#: desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:596
 msgid "{count} issue"
 msgid_plural "{count} issues"
 msgstr[0] "{count} probleem"
 msgstr[1] "{count} probleem"
 
-#: desktop/src/pages/Audit.tsx:523
+#: desktop/src/pages/Audit.tsx:596
 msgid "unavailable or skipped"
 msgstr "pole saadaval või jäeti vahele"
 
-#: desktop/src/pages/Audit.tsx:527
+#: desktop/src/pages/Audit.tsx:601
+msgid "Deep scans"
+msgstr "Süvaskaneerimised"
+
+#. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
+#: desktop/src/pages/Audit.tsx:602
+msgid ""
+"Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
+"ask for administrator authorization; missing tools show an Install button in "
+"their result."
+msgstr "Käivita kõik turbeskaneeringud või käivita üks tööriist. Lynis, chkrootkit ja rkhunter nõuavad administraatori autoriseerimist; puuduvad tööriistad näitavad tulemuses nuppu Installi."
+
+#. Translators: "Deep scans" must match the section heading used elsewhere in this page.
+#: desktop/src/pages/Audit.tsx:608
+msgid "Learn more about Deep scans"
+msgstr "Lisateave põhjalike skaneerimiste kohta"
+
+#. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
+#: desktop/src/pages/Audit.tsx:623
+msgid "Run {tool}"
+msgstr "Käivita {tool}"
+
+#: desktop/src/pages/Audit.tsx:636
 msgid "Essentials"
 msgstr "Põhikontrollid"
 
-#: desktop/src/pages/Audit.tsx:527
+#: desktop/src/pages/Audit.tsx:636
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -3853,11 +3942,11 @@ msgstr ""
 "Need kontrollid määravad ülalpool näidatava oleku Kaitstud. Kinnitatud "
 "kontrolle enam ei arvestata."
 
-#: desktop/src/pages/Audit.tsx:533
+#: desktop/src/pages/Audit.tsx:642
 msgid "Acknowledged"
 msgstr "Kinnitatud"
 
-#: desktop/src/pages/Audit.tsx:534
+#: desktop/src/pages/Audit.tsx:643
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3865,15 +3954,15 @@ msgstr ""
 "Need kontrollid vaadati üle ja kinnitati. Neid ei arvestata enam ülalpool "
 "näidatava oleku Kaitstud hulka."
 
-#: desktop/src/pages/Audit.tsx:539
+#: desktop/src/pages/Audit.tsx:648
 msgid "Revoking…"
 msgstr "Tühistamine…"
 
-#: desktop/src/pages/Audit.tsx:539
+#: desktop/src/pages/Audit.tsx:648
 msgid "Revoke"
 msgstr "Tühista"
 
-#: desktop/src/pages/Audit.tsx:543
+#: desktop/src/pages/Audit.tsx:652
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
@@ -3881,150 +3970,124 @@ msgstr ""
 "Valikulised kõvenduskontrollid on informatiivsed. Need ei mõjuta ülalpool "
 "näidatavat olekut Kaitstud."
 
-#: desktop/src/pages/Audit.tsx:554
-msgid "Deep scans"
-msgstr "Süvaskaneerimised"
-
-#. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:554
-msgid ""
-"Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
-"security scans to perform every check in sequence; each may request "
-"administrator authorization."
-msgstr ""
-"Lynist, chkrootkiti ja rkhunterit ei käivitata kunagi automaatselt. Kõigi "
-"kontrollide järjestikuseks tegemiseks käivita kõik turbeskaneerimised; "
-"igaüks võib nõuda administraatori autoriseerimist."
-
-#. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:557
-msgid "Learn more about Deep scans"
-msgstr "Lisateave põhjalike skaneerimiste kohta"
-
-#: desktop/src/pages/Audit.tsx:562
-msgid "Running all security scans…"
-msgstr "Kõigi turbeskaneerimiste käivitamine…"
-
-#. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:562
-msgid "Running {tool}…"
-msgstr "{tool} käivitamine…"
-
-#: desktop/src/pages/Audit.tsx:566
-msgid "Run all security scans"
-msgstr "Käivita kõik turbeskaneerimised"
-
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:591
+#: desktop/src/pages/Audit.tsx:683
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster — ei tuvastatud (valikuline)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:596
+#: desktop/src/pages/Audit.tsx:688
 msgid "Portmaster — could not probe"
 msgstr "Portmaster — ei saanud kontrollida"
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:608
+#: desktop/src/pages/Audit.tsx:700
+#: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr "Lisateave jaotise {section} kohta"
 
-#: desktop/src/pages/Audit.tsx:616
+#: desktop/src/pages/Audit.tsx:708
 msgid "No audit details were returned."
 msgstr "Auditi üksikasju ei tagastatud."
 
-#: desktop/src/pages/Audit.tsx:638
+#: desktop/src/pages/Audit.tsx:730
 msgid "All interfaces"
 msgstr "Kõik liidesed"
 
-#: desktop/src/pages/Audit.tsx:639
+#: desktop/src/pages/Audit.tsx:731
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:639
+#: desktop/src/pages/Audit.tsx:731
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:640 desktop/src/pages/Database.tsx:315
+#: desktop/src/pages/Audit.tsx:732 desktop/src/pages/Database.tsx:315
 #: desktop/src/pages/Overview.tsx:54
 msgid "Unavailable"
 msgstr "Pole saadaval"
 
-#: desktop/src/pages/Audit.tsx:644
+#: desktop/src/pages/Audit.tsx:736
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} kuulaja rida"
 msgstr[1] "{count} kuulaja rida"
 
-#: desktop/src/pages/Audit.tsx:644
+#: desktop/src/pages/Audit.tsx:736
 msgid "Snapshot limit reached"
 msgstr "Hetktõmmise piirang on täis"
 
-#: desktop/src/pages/Audit.tsx:646
+#: desktop/src/pages/Audit.tsx:738
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr "Kuulavad võrgupesad ei tõenda, et port on tulemüüri kaudu kättesaadav."
 
-#: desktop/src/pages/Audit.tsx:648
+#: desktop/src/pages/Audit.tsx:740
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: desktop/src/pages/Audit.tsx:648 desktop/src/pages/Network.tsx:339
+#: desktop/src/pages/Audit.tsx:740 desktop/src/pages/Network.tsx:339
 msgid "Local address"
 msgstr "Kohalik aadress"
 
-#: desktop/src/pages/Audit.tsx:648
+#: desktop/src/pages/Audit.tsx:740
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:648
+#: desktop/src/pages/Audit.tsx:740
 msgid "Binding"
 msgstr "Sidumine"
 
-#: desktop/src/pages/Audit.tsx:648 desktop/src/pages/Network.tsx:344
+#: desktop/src/pages/Audit.tsx:740 desktop/src/pages/Network.tsx:344
 msgid "Process"
 msgstr "Protsess"
 
-#: desktop/src/pages/Audit.tsx:678 desktop/src/pages/Components.tsx:237
+#: desktop/src/pages/Audit.tsx:776 desktop/src/pages/Components.tsx:246
 msgid "Command copied to clipboard"
 msgstr "Käsk kopeeriti lõikelauale"
 
-#: desktop/src/pages/Audit.tsx:680 desktop/src/pages/Components.tsx:240
+#: desktop/src/pages/Audit.tsx:778 desktop/src/pages/Components.tsx:249
 msgid "Could not copy command: {error}"
 msgstr "Käsku ei saanud kopeerida: {error}"
 
-#: desktop/src/pages/Audit.tsx:692 desktop/src/pages/Components.tsx:333
-#: desktop/src/pages/Logs.tsx:436 desktop/src/pages/Logs.tsx:461
-#: desktop/src/pages/Scan.tsx:891 desktop/src/pages/Scan.tsx:936
-#: desktop/src/pages/SettingsPreferences.tsx:802
-msgid "Copy"
-msgstr "Kopeeri"
+#. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
+#. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
+#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Components.tsx:381
+msgid "Install {name}"
+msgstr "Installi {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:695
+#: desktop/src/pages/Audit.tsx:800 desktop/src/pages/Components.tsx:389
 msgid "Start {name}"
 msgstr "Käivita {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:700
+#: desktop/src/pages/Audit.tsx:805 desktop/src/pages/Components.tsx:394
 msgid "Stop {name}"
 msgstr "Peata {name}"
 
-#: desktop/src/pages/Audit.tsx:705
+#: desktop/src/pages/Audit.tsx:810
 msgid "Authorizing…"
 msgstr "Autoriseerimine…"
 
-#: desktop/src/pages/Audit.tsx:707
+#: desktop/src/pages/Audit.tsx:812
 msgid "Learn more (opens in browser)"
 msgstr "Lisateave (avaneb brauseris)"
 
-#: desktop/src/pages/Audit.tsx:708
+#: desktop/src/pages/Audit.tsx:813
 msgid "Acknowledging…"
 msgstr "Kinnitamine…"
 
-#: desktop/src/pages/Audit.tsx:708
+#: desktop/src/pages/Audit.tsx:813
 msgid "Acknowledge"
 msgstr "Kinnita"
+
+#: desktop/src/pages/Audit.tsx:815 desktop/src/pages/Components.tsx:436
+#: desktop/src/pages/Logs.tsx:436 desktop/src/pages/Logs.tsx:461
+#: desktop/src/pages/Scan.tsx:891 desktop/src/pages/Scan.tsx:936
+#: desktop/src/pages/SettingsPreferences.tsx:812
+msgid "Copy"
+msgstr "Kopeeri"
 
 #: desktop/src/pages/Components.tsx:131
 msgid "Virus Scanner"
@@ -4043,32 +4106,32 @@ msgid "Scanner Daemon"
 msgstr "Skanneri deemon"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/Components.tsx:144
+#: desktop/src/pages/Components.tsx:151
 msgid "clamscan performs on-demand virus scans."
 msgstr "clamscan teeb nõudmisel viirusekontrolli."
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:149
+#: desktop/src/pages/Components.tsx:156
 msgid "freshclam downloads current virus definitions."
 msgstr "freshclam laadib alla värsked viiruste definitsioonid."
 
 #. Translators: Keep clamdscan and clamd unchanged; they are command and service names.
-#: desktop/src/pages/Components.tsx:154
+#: desktop/src/pages/Components.tsx:161
 msgid "clamdscan uses the clamd daemon for faster scanning."
 msgstr "clamdscan kasutab kiiremaks skaneerimiseks clamd deemonit."
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:159
+#: desktop/src/pages/Components.tsx:166
 msgid "clamd is the ClamAV daemon for faster scans."
 msgstr "clamd on ClamAVi deemon kiiremate skaneerimiste jaoks."
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:169
+#: desktop/src/pages/Components.tsx:176
 msgid "After installation, update virus definitions with freshclam."
 msgstr "Pärast paigaldamist uuenda viiruste definitsioone freshclamiga."
 
 #. Translators: Keep the embedded shell commands and service name unchanged.
-#: desktop/src/pages/Components.tsx:174
+#: desktop/src/pages/Components.tsx:181
 msgid ""
 "Enable the service for automatic updates: sudo systemctl enable clamav-"
 "freshclam; sudo systemctl start clamav-freshclam"
@@ -4077,12 +4140,12 @@ msgstr ""
 "freshclam; sudo systemctl start clamav-freshclam"
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:179
+#: desktop/src/pages/Components.tsx:186
 msgid "Requires the clamd daemon to be running."
 msgstr "Nõuab clamd deemoni töötamist."
 
 #. Translators: Keep the embedded file path, command, and command-line options unchanged.
-#: desktop/src/pages/Components.tsx:184
+#: desktop/src/pages/Components.tsx:191
 msgid ""
 "Configuration is auto-detected in Preferences. On Fedora, Linux Defender "
 "uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify "
@@ -4094,111 +4157,91 @@ msgstr ""
 "kontrolli võrgupesa õigusi ja käivita: clamdscan --config-file=/etc/clamd.d/"
 "scan.conf --ping 3"
 
-#: desktop/src/pages/Components.tsx:192 desktop/src/pages/Logs.tsx:109
+#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:109
 msgid "Running"
 msgstr "Töötab"
 
-#: desktop/src/pages/Components.tsx:192
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/Components.tsx:199
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Installed"
 msgstr "Paigaldatud"
 
-#: desktop/src/pages/Components.tsx:193 desktop/src/pages/Logs.tsx:111
+#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:111
 msgid "Stopped"
 msgstr "Peatatud"
 
-#: desktop/src/pages/Components.tsx:194 desktop/src/pages/Logs.tsx:113
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:113
+#: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Not installed"
 msgstr "Pole paigaldatud"
 
-#: desktop/src/pages/Components.tsx:249
+#: desktop/src/pages/Components.tsx:232
+msgid "Could not check component status: {error}"
+msgstr "Komponentide olekut ei saanud kontrollida: {error}"
+
+#: desktop/src/pages/Components.tsx:325
 msgid "ClamAV components"
 msgstr "ClamAV komponendid"
 
-#: desktop/src/pages/Components.tsx:250
+#: desktop/src/pages/Components.tsx:326
 msgid ""
-"Check host-side ClamAV tools and copy distribution-specific setup commands."
-msgstr ""
-"Kontrolli hostipoolseid ClamAV tööriistu ja kopeeri distributsioonipõhised "
-"seadistuskäsud."
+"Install missing ClamAV tools, start or stop the daemon, and review setup "
+"commands for your distribution. Actions ask for administrator authorization "
+"and run only when you choose them."
+msgstr "Paigalda puuduvad ClamAV tööriistad, käivita või peata deemon ning vaata oma distributsiooni seadistuskommandosid. Toimingud nõuavad administraatori autoriseerimist ja käivitatakse ainult sinu valikul."
 
-#: desktop/src/pages/Components.tsx:255 desktop/src/pages/Components.tsx:281
+#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:355
 #: desktop/src/pages/Database.tsx:295 desktop/src/pages/Database.tsx:319
 msgid "Checking…"
 msgstr "Kontrollin…"
 
-#: desktop/src/pages/Components.tsx:255 desktop/src/pages/Database.tsx:295
+#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Database.tsx:295
 #: desktop/src/pages/Scan.tsx:836
 msgid "Refresh status"
 msgstr "Värskenda olekut"
 
-#: desktop/src/pages/Components.tsx:260
-msgid ""
-"Setup instructions are copy-only. Linux Defender never installs packages or "
-"starts services for you."
-msgstr ""
-"Seadistusjuhised on ainult kopeerimiseks. Linux Defender ei paigalda kunagi "
-"pakette ega käivita sinu eest teenuseid."
-
-#: desktop/src/pages/Components.tsx:261
-msgid ""
-"For firewall, intrusion-prevention, update, and deep-scan guidance, open the "
-"Security Audit."
-msgstr ""
-"Tulemüüri, sissetungi tõrje, uuenduste ja põhjalike skaneerimiste "
-"juhiste leidmiseks avage turbekontroll."
-
-#: desktop/src/pages/Components.tsx:261 desktop/src/pages/Scan.tsx:929
-msgid "Open Security Audit"
-msgstr "Ava turvaaudit"
-
-#: desktop/src/pages/Components.tsx:262
-msgid "Could not check component status: {error}"
-msgstr "Komponentide olekut ei saanud kontrollida: {error}"
-
-#: desktop/src/pages/Components.tsx:263
+#: desktop/src/pages/Components.tsx:337
 msgid "Detected host family: {distro}."
 msgstr "Tuvastatud hosti perekond: {distro}."
 
-#: desktop/src/pages/Components.tsx:268
+#: desktop/src/pages/Components.tsx:342
 msgid "Components Status"
 msgstr "Komponentide olek"
 
-#: desktop/src/pages/Components.tsx:281
+#: desktop/src/pages/Components.tsx:355
 msgid "Version unavailable"
 msgstr "Versioon pole saadaval"
 
-#: desktop/src/pages/Components.tsx:298
+#: desktop/src/pages/Components.tsx:401
 msgid "Hide details"
 msgstr "Peida üksikasjad"
 
-#: desktop/src/pages/Components.tsx:298
+#: desktop/src/pages/Components.tsx:401
 msgid "Show details"
 msgstr "Näita üksikasju"
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Components.tsx:305
+#: desktop/src/pages/Components.tsx:408
 msgid "ClamAV documentation"
 msgstr "ClamAV dokumentatsioon"
 
-#: desktop/src/pages/Components.tsx:311
+#: desktop/src/pages/Components.tsx:414
 msgid "Suggested for the detected system:"
 msgstr "Soovitatud tuvastatud süsteemile:"
 
-#: desktop/src/pages/Components.tsx:314
+#: desktop/src/pages/Components.tsx:417
 msgid "Commands for supported distributions:"
 msgstr "Käsud toetatud distributsioonidele:"
 
-#: desktop/src/pages/Components.tsx:333
+#: desktop/src/pages/Components.tsx:436
 msgid "Copied: {command}"
 msgstr "Kopeeritud: {command}"
 
-#: desktop/src/pages/Components.tsx:333
+#: desktop/src/pages/Components.tsx:436
 msgid "Copy command: {command}"
 msgstr "Kopeeri käsk: {command}"
 
-#: desktop/src/pages/Components.tsx:333
+#: desktop/src/pages/Components.tsx:436
 msgid "Copied"
 msgstr "Kopeeritud"
 
@@ -4283,7 +4326,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:342
 #: desktop/src/pages/ConfigPreferences.tsx:405
-#: desktop/src/pages/SettingsPreferences.tsx:636
+#: desktop/src/pages/SettingsPreferences.tsx:646
 msgid "Add"
 msgstr "Lisa"
 
@@ -4316,7 +4359,7 @@ msgstr "Eemalda {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:423
 #: desktop/src/pages/Profiles.tsx:101 desktop/src/pages/Profiles.tsx:108
 #: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:878
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr "Eemalda"
 
@@ -4491,7 +4534,7 @@ msgstr ""
 "kirjutata."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1049
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Database Updates"
 msgstr "Andmebaasi uuendused"
 
@@ -4891,7 +4934,7 @@ msgstr ""
 "kodukataloogi, ilma et salvestaks selle selgesõnalise sihtmärgina."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1179
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Skip on Battery"
 msgstr "Jäta aku toitel vahele"
 
@@ -5470,9 +5513,9 @@ msgstr "Varasemad skaneerimis- ja uuendustoimingud"
 #: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:448
 #: desktop/src/pages/Network.tsx:489 desktop/src/pages/Overview.tsx:151
 #: desktop/src/pages/Quarantine.tsx:389
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:807
 #: desktop/src/pages/Statistics.tsx:141
 msgid "Refresh"
 msgstr "Uuenda"
@@ -5685,8 +5728,8 @@ msgstr "Värskendamine…"
 
 #: desktop/src/pages/Network.tsx:489 desktop/src/pages/Overview.tsx:137
 #: desktop/src/pages/Overview.tsx:218
-#: desktop/src/pages/SettingsPreferences.tsx:794
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:807
 msgid "Loading…"
 msgstr "Laadin…"
 
@@ -5916,7 +5959,7 @@ msgid "Set up"
 msgstr "Seadista"
 
 #: desktop/src/pages/Overview.tsx:259
-#: desktop/src/pages/SettingsPreferences.tsx:723
+#: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fail"
@@ -5952,83 +5995,83 @@ msgstr "Vaata skaneerimisloge"
 msgid "See detailed scan history"
 msgstr "Vaata üksikasjalikku skaneerimisajalugu"
 
-#: desktop/src/pages/Preferences.tsx:26
+#: desktop/src/pages/Preferences.tsx:27
 msgid "App"
 msgstr "Rakendus"
 
-#: desktop/src/pages/Preferences.tsx:28
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/Preferences.tsx:29
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Behavior"
 msgstr "Käitumine"
 
-#: desktop/src/pages/Preferences.tsx:29 desktop/src/pages/Profiles.tsx:105
+#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Profiles.tsx:105
 msgid "Exclusions"
 msgstr "Välistused"
 
-#: desktop/src/pages/Preferences.tsx:30
+#: desktop/src/pages/Preferences.tsx:31
 msgid "Device Scan"
 msgstr "Seadme skaneerimine"
 
-#: desktop/src/pages/Preferences.tsx:38
+#: desktop/src/pages/Preferences.tsx:39
 msgid "Scanner"
 msgstr "Skanner"
 
-#: desktop/src/pages/Preferences.tsx:39
+#: desktop/src/pages/Preferences.tsx:40
 msgid "Scheduled"
 msgstr "Ajastatud"
 
-#: desktop/src/pages/Preferences.tsx:40
+#: desktop/src/pages/Preferences.tsx:41
 msgid "On-Access"
 msgstr "Pääsupõhine"
 
-#: desktop/src/pages/Preferences.tsx:45
+#: desktop/src/pages/Preferences.tsx:46
 msgid "Online Checks"
 msgstr "Võrguühendusega kontrollid"
 
-#: desktop/src/pages/Preferences.tsx:47
-#: desktop/src/pages/SettingsPreferences.tsx:249
+#: desktop/src/pages/Preferences.tsx:48
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "YARA Rules"
 msgstr "YARA reeglid"
 
-#: desktop/src/pages/Preferences.tsx:48
-#: desktop/src/pages/SettingsPreferences.tsx:331
+#: desktop/src/pages/Preferences.tsx:49
+#: desktop/src/pages/SettingsPreferences.tsx:341
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Preferences.tsx:50 desktop/src/pages/Urlscan.tsx:310
 #: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:50 desktop/src/pages/Urlscan.tsx:302
+#: desktop/src/pages/Preferences.tsx:51 desktop/src/pages/Urlscan.tsx:302
 #: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:55
+#: desktop/src/pages/Preferences.tsx:56
 msgid "Support"
 msgstr "Tugi"
 
-#: desktop/src/pages/Preferences.tsx:57
+#: desktop/src/pages/Preferences.tsx:58
 msgid "Debug"
 msgstr "Silumine"
 
-#: desktop/src/pages/Preferences.tsx:137
-#: desktop/src/pages/SettingsPreferences.tsx:196
+#: desktop/src/pages/Preferences.tsx:138
+#: desktop/src/pages/SettingsPreferences.tsx:206
 msgid "Unable to load preferences: {error}"
 msgstr "Eelistusi ei saa laadida: {error}"
 
-#: desktop/src/pages/Preferences.tsx:186
-#: desktop/src/pages/SettingsPreferences.tsx:210
+#: desktop/src/pages/Preferences.tsx:187
+#: desktop/src/pages/SettingsPreferences.tsx:220
 msgid "Could not save preference: {error}"
 msgstr "Eelistust ei saanud salvestada: {error}"
 
-#: desktop/src/pages/Preferences.tsx:203
+#: desktop/src/pages/Preferences.tsx:204
 msgid "Loading preferences…"
 msgstr "Eelistuste laadimine…"
 
-#: desktop/src/pages/Preferences.tsx:210
+#: desktop/src/pages/Preferences.tsx:211
 msgid "Preference categories"
 msgstr "Eelistuste kategooriad"
 
@@ -6073,7 +6116,7 @@ msgid "Add Path"
 msgstr "Lisa tee"
 
 #: desktop/src/pages/Profiles.tsx:106 desktop/src/pages/Profiles.tsx:109
-#: desktop/src/pages/SettingsPreferences.tsx:641
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Pattern"
 msgstr "Muster"
 
@@ -6184,8 +6227,8 @@ msgstr "Dubleeri"
 
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:247
 #: desktop/src/pages/Quarantine.tsx:400 desktop/src/pages/Quarantine.tsx:415
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Delete"
 msgstr "Kustuta"
 
@@ -6874,8 +6917,8 @@ msgstr "API võti on saadaval"
 msgid "Scan with VirusTotal"
 msgstr "Skaneeri VirusTotaliga"
 
-#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "API Key"
 msgstr "API võti"
 
@@ -7161,6 +7204,10 @@ msgstr "Runs the three checks in sequence with administrator authorization."
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
+#: desktop/src/pages/Scan.tsx:929
+msgid "Open Security Audit"
+msgstr "Ava turvaaudit"
+
 #: desktop/src/pages/Scan.tsx:933
 msgid "Virus database is not available"
 msgstr "Viiruste andmebaas pole saadaval"
@@ -7173,102 +7220,102 @@ msgstr "Enne skaneerimise alustamist uuenda andmebaasi."
 msgid "Open Database Updates"
 msgstr "Ava andmebaasi uuendused"
 
-#: desktop/src/pages/SettingsPreferences.tsx:11
+#: desktop/src/pages/SettingsPreferences.tsx:12
 #: desktop/src/pages/Urlscan.tsx:23
 msgid "keyring"
 msgstr "võtmerõngas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:12
+#: desktop/src/pages/SettingsPreferences.tsx:13
 #: desktop/src/pages/Urlscan.tsx:24
 msgid "plaintext fallback"
 msgstr "varulahendus lihttekstina"
 
-#: desktop/src/pages/SettingsPreferences.tsx:13
+#: desktop/src/pages/SettingsPreferences.tsx:14
 #: desktop/src/pages/Urlscan.tsx:25
 msgid "none"
 msgstr "puudub"
 
-#: desktop/src/pages/SettingsPreferences.tsx:57
+#: desktop/src/pages/SettingsPreferences.tsx:58
 msgid "Node.js dependencies"
 msgstr "Node.js sõltuvused"
 
-#: desktop/src/pages/SettingsPreferences.tsx:58
+#: desktop/src/pages/SettingsPreferences.tsx:59
 msgid "Git repository data"
 msgstr "Giti hoidla andmed"
 
-#: desktop/src/pages/SettingsPreferences.tsx:59
+#: desktop/src/pages/SettingsPreferences.tsx:60
 msgid "Python virtual environment"
 msgstr "Pythoni virtuaalkeskkond"
 
-#: desktop/src/pages/SettingsPreferences.tsx:60
+#: desktop/src/pages/SettingsPreferences.tsx:61
 msgid "Build output directory"
 msgstr "Buildi väljundkataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:62
 msgid "Distribution output directory"
 msgstr "Distributsiooni väljundkataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:62
+#: desktop/src/pages/SettingsPreferences.tsx:63
 msgid "Python bytecode cache"
 msgstr "Pythoni baitkoodi vahemälu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:81
+#: desktop/src/pages/SettingsPreferences.tsx:82
 msgid "Removable Devices"
 msgstr "Eemaldatavad seadmed"
 
-#: desktop/src/pages/SettingsPreferences.tsx:81
+#: desktop/src/pages/SettingsPreferences.tsx:82
 msgid "USB flash drives, SD cards, and removable media"
 msgstr "USB mälupulgad, SD-kaardid ja eemaldatavad andmekandjad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:83
 msgid "External Drives"
 msgstr "Välised kõvakettad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:83
 msgid "Ejectable external HDDs and SSDs"
 msgstr "Väljavõetavad välised HDD-d ja SSD-d"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:84
 msgid "Network Mounts"
 msgstr "Võrgumonteeringud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:84
 msgid "NFS, SMB/CIFS, and SSHFS mounts"
 msgstr "NFS, SMB/CIFS ja SSHFS monteeringud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:85
 msgid "Internal Volumes"
 msgstr "Sisemised köited"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:85
 msgid "Non-removable local storage"
 msgstr "Mitte-eemaldatav kohalik salvestusruum"
 
-#: desktop/src/pages/SettingsPreferences.tsx:100
+#: desktop/src/pages/SettingsPreferences.tsx:101
 msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} bait"
 msgstr[1] "{count} bait"
 
-#: desktop/src/pages/SettingsPreferences.tsx:174
+#: desktop/src/pages/SettingsPreferences.tsx:184
 msgid "Quit completely"
 msgstr "Sulge täielikult"
 
-#: desktop/src/pages/SettingsPreferences.tsx:175
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:185
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Always ask"
 msgstr "Küsi alati"
 
-#: desktop/src/pages/SettingsPreferences.tsx:236
+#: desktop/src/pages/SettingsPreferences.tsx:246
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "YARA reeglite kataloogi ei saa valida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:244
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "YARA reeglite kataloogi ei saa avada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:249
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. This "
 "rules folder is not downloaded or updated automatically; for optional YARA "
@@ -7278,15 +7325,15 @@ msgstr ""
 "ajal laadida. Seda reeglite kataloogi ei laadita ega uuendata automaatselt; "
 "valikuliste YARA Forge reeglite jaoks kasuta vahekaarti YARA-X."
 
-#: desktop/src/pages/SettingsPreferences.tsx:250
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Rules Folder"
 msgstr "Reeglite kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:250
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Laaditakse ainult selle kataloogi tavalised .yar ja .yara failid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:253
+#: desktop/src/pages/SettingsPreferences.tsx:263
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -7296,7 +7343,7 @@ msgstr ""
 "Automaatne skaneerimine valib selle, kui reeglid on olemas; selgesõnaliselt "
 "valitud deemoni taustaprogramm ei saa neid reegleid laadida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -7304,11 +7351,11 @@ msgstr ""
 "Kasuta reegleid ainult usaldusväärsetest allikatest. ClamAV toetab YARA "
 "reeglite alamhulka."
 
-#: desktop/src/pages/SettingsPreferences.tsx:256
+#: desktop/src/pages/SettingsPreferences.tsx:266
 msgid "Suggested documentation"
 msgstr "Soovitatud dokumentatsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:258
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -7316,19 +7363,19 @@ msgstr ""
 "Need lingid selgitavad reeglite vormingut. Midagi ei laadita ega lubata "
 "automaatselt; lisa ainult üle vaadatud reeglid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid "Example rules copied"
 msgstr "Näidisreeglid kopeeritud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid "Could not copy example rules: {error}"
 msgstr "Näidisreegleid ei saanud kopeerida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid "Copy example rules"
 msgstr "Kopeeri näidisreeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:270
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -7336,28 +7383,28 @@ msgstr ""
 "Näidis on ClamAV-iga ühilduv ja inertne, kuni kopeerid selle .yar failina "
 "oma reeglite kataloogi ja vaatad selle üle."
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Choose Folder"
 msgstr "Vali kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:274
 msgid "Open Folder"
 msgstr "Ava kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:285
+#: desktop/src/pages/SettingsPreferences.tsx:295
 msgid "Core"
 msgstr "Põhi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:285
+#: desktop/src/pages/SettingsPreferences.tsx:295
 msgid "High-confidence rules with the fewest false positives."
 msgstr ""
 "Kõrge usaldusväärsusega reeglid, millel on kõige vähem valepositiivseid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:286
+#: desktop/src/pages/SettingsPreferences.tsx:296
 msgid "Extended"
 msgstr "Laiendatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:286
+#: desktop/src/pages/SettingsPreferences.tsx:296
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
@@ -7365,11 +7412,11 @@ msgstr ""
 "Rohkem reegleid, sealhulgas mõned suurema valepositiivsuse määraga. "
 "Kontrolli iga vastet enne selle alusel tegutsemist."
 
-#: desktop/src/pages/SettingsPreferences.tsx:287
+#: desktop/src/pages/SettingsPreferences.tsx:297
 msgid "Full"
 msgstr "Täielik"
 
-#: desktop/src/pages/SettingsPreferences.tsx:287
+#: desktop/src/pages/SettingsPreferences.tsx:297
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
@@ -7377,29 +7424,29 @@ msgstr ""
 "Kõik reeglid, ka müra tekitavad. Tavaliste failide puhul võib esineda "
 "valepositiivseid; kontrolli iga vastet enne selle alusel tegutsemist."
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:315
 msgid "YARA rules are up to date"
 msgstr "YARA reeglid on ajakohased"
 
-#: desktop/src/pages/SettingsPreferences.tsx:307
+#: desktop/src/pages/SettingsPreferences.tsx:317
 msgid "Could not update YARA rules: {error}"
 msgstr "YARA reeglite uuendamine ebaõnnestus: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:333
 msgid "Downloading and compiling rules…"
 msgstr "Reeglite allalaadimine ja koostamine…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:325
+#: desktop/src/pages/SettingsPreferences.tsx:335
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] "Väljalase {release}, {count} reegel"
 msgstr[1] "Väljalase {release}, {count} reeglit"
 
-#: desktop/src/pages/SettingsPreferences.tsx:326
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Not downloaded"
 msgstr "Alla laadimata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:331
+#: desktop/src/pages/SettingsPreferences.tsx:341
 msgid ""
 "Also scan files with community YARA rules from YARA Forge. Matches appear in "
 "the threat list as rule matches and are never moved to quarantine "
@@ -7409,23 +7456,23 @@ msgstr ""
 "kuvatakse ohuloendis reegli vastetena ja neid ei panda kunagi automaatselt "
 "karantiini."
 
-#: desktop/src/pages/SettingsPreferences.tsx:332
+#: desktop/src/pages/SettingsPreferences.tsx:342
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr "Selles Linux Defenderi koostises ei sisaldu YARA-X mootor."
 
-#: desktop/src/pages/SettingsPreferences.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Enable YARA-X Rules"
 msgstr "Luba YARA-X reeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr "Valitud reeglipakett laaditakse alla, kui selle sisse lülitad."
 
-#: desktop/src/pages/SettingsPreferences.tsx:334
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Rule Package"
 msgstr "Reeglipakett"
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:345
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
@@ -7433,26 +7480,26 @@ msgstr ""
 "Linux Defenderis alustatud skaneerimised ja seadmete skaneerimised kasutavad "
 "YARA-X-i. Ajastatud skaneerimised kasutavad ainult ClamAV-i."
 
-#: desktop/src/pages/SettingsPreferences.tsx:337
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "Rules"
 msgstr "Reeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:337
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr ""
 "Reeglite uuendusi kontrollitakse kord nädalas, kui Linux Defender töötab."
 
-#: desktop/src/pages/SettingsPreferences.tsx:338
+#: desktop/src/pages/SettingsPreferences.tsx:348
 msgid "Last checked {date}"
 msgstr "Viimati kontrollitud {date}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:339
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] "{count} reegel ei õnnestunud koostada ja see jäetakse vahele."
 msgstr[1] "{count} reeglit ei õnnestunud koostada ja need jäetakse vahele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:340
+#: desktop/src/pages/SettingsPreferences.tsx:350
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
@@ -7460,17 +7507,17 @@ msgstr ""
 "Väljalase ei avaldanud kontrollsummat, seega ei saanud allalaadimist "
 "kontrollida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "Update Rules Now"
 msgstr "Uuenda reegleid kohe"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Information"
 msgstr "Teave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:354
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -7482,7 +7529,7 @@ msgstr ""
 "olevatest YARA Forge'i väljalasetest ja kontrollib neid iga väljalasega "
 "avaldatud SHA-256 kontrollsumma vastu; need ei ole Linux Defenderi osa."
 
-#: desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -7494,92 +7541,92 @@ msgstr ""
 "allika koos selle litsentsiga ja iga reegel nimetab oma autorit. Kui jagad "
 "reegleid või vasteid, märgi autorid vastavalt nende litsentsi nõuetele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:346
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "Engine: YARA-X {version}"
 msgstr "Mootor: YARA-X {version}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "About YARA Forge"
 msgstr "Teave YARA Forge'i kohta"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "Detection Rule License 1.1"
 msgstr "Detection Rule License 1.1"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:363
 msgid "Light"
 msgstr "Hele"
 
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Dark"
 msgstr "Tume"
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:365
 msgid "High Contrast"
 msgstr "Suur kontrast"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:366
 msgid "Sepia"
 msgstr "Seepia"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:370
 msgid "Automatic (system theme)"
 msgstr "Automaatne (süsteemi teema)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:361
+#: desktop/src/pages/SettingsPreferences.tsx:371
 msgid "System"
 msgstr "Süsteem"
 
-#: desktop/src/pages/SettingsPreferences.tsx:397
+#: desktop/src/pages/SettingsPreferences.tsx:407
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "Teemade stiililehti ei saanud lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:413
+#: desktop/src/pages/SettingsPreferences.tsx:423
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "Kohandatud stiililehte ei saanud luua: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:431
+#: desktop/src/pages/SettingsPreferences.tsx:513
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "Teema stiililehte ei saanud laadida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:431
+#: desktop/src/pages/SettingsPreferences.tsx:441
 msgid "Unable to open the themes folder: {error}"
 msgstr "Teemade kausta ei saanud avada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:443
+#: desktop/src/pages/SettingsPreferences.tsx:453
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Failihalduri integratsioone ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:460
+#: desktop/src/pages/SettingsPreferences.tsx:470
 msgid "{name} integration removed"
 msgstr "{name} integratsioon eemaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:462
+#: desktop/src/pages/SettingsPreferences.tsx:472
 msgid "{name} integration repaired"
 msgstr "{name} integratsioon parandatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:463
+#: desktop/src/pages/SettingsPreferences.tsx:473
 msgid "{name} integration installed"
 msgstr "{name} integratsioon paigaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:466
+#: desktop/src/pages/SettingsPreferences.tsx:476
 msgid "install"
 msgstr "paigalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:466
+#: desktop/src/pages/SettingsPreferences.tsx:476
 msgid "repair"
 msgstr "paranda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:466
+#: desktop/src/pages/SettingsPreferences.tsx:476
 msgid "remove"
 msgstr "eemalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:467
+#: desktop/src/pages/SettingsPreferences.tsx:477
 msgid "Integration {action} failed: {error}"
 msgstr "Integratsiooni toiming {action} ebaõnnestus: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:479
+#: desktop/src/pages/SettingsPreferences.tsx:489
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -7587,41 +7634,41 @@ msgstr ""
 "Alista rakenduse keel. Keelemuudatuse rakendamiseks taaskäivita Linux "
 "Defender."
 
-#: desktop/src/pages/SettingsPreferences.tsx:481
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:491
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Uue keele rakendamiseks taaskäivita Linux Defender"
 
-#: desktop/src/pages/SettingsPreferences.tsx:482
+#: desktop/src/pages/SettingsPreferences.tsx:492
 msgid "Automatic (system language)"
 msgstr "Automaatne (süsteemi keel)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:493
 msgid "Restart Now"
 msgstr "Taaskäivita kohe"
 
-#: desktop/src/pages/SettingsPreferences.tsx:486
-#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:496
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Window Behavior"
 msgstr "Akna käitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:486
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Configure what happens when closing the main window."
 msgstr "Seadista, mis juhtub põhiakna sulgemisel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid "When closing window"
 msgstr "Akna sulgemisel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:488
+#: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "Start in System Tray"
 msgstr "Käivitu süsteemisalves"
 
-#: desktop/src/pages/SettingsPreferences.tsx:488
+#: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "Launch in the background and show only the tray icon."
 msgstr "Käivitu taustal ja näita ainult salveikooni."
 
-#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -7629,28 +7676,28 @@ msgstr ""
 "Süsteemisalv pole saadaval. Akna käitumise seaded nõuavad aktiivset "
 "süsteemisalve."
 
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid "Startup"
 msgstr "Käivitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:491
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Launch at login"
 msgstr "Käivitu sisselogimisel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Appearance"
 msgstr "Välimus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "Valige värviskeem või laadige oma stiilileht teemade kaustast."
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Theme"
 msgstr "Skeem"
 
-#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -7658,44 +7705,44 @@ msgstr ""
 "Suur kontrast ja Sepia säilitavad oma aktsendivärvi. Kohandatud stiililehed "
 "on tavaline CSS, piiratud 256 KB-ga ja ei laadi kaugressursse."
 
-#: desktop/src/pages/SettingsPreferences.tsx:498
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Custom: {name}"
 msgstr "Kohandatud: {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Custom stylesheet…"
 msgstr "Kohandatud stiilileht…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:512
 msgid "Open Themes Folder"
 msgstr "Ava teemade kaust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:513
 msgid "Reload"
 msgstr "Laadi uuesti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:517
 msgid "Match desktop accent color"
 msgstr "Kasuta töölaua aktsentvärvi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:518
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr "Järgi töölaua aktsenti Guardian-rohelise asemel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Window Appearance"
 msgstr "Akna välimus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:533
 msgid "Choose how the application window frame is drawn."
 msgstr "Vali, kuidas rakenduse aknaraam joonistatakse."
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Use System Title Bar"
 msgstr "Kasuta süsteemset tiitliriba"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -7703,35 +7750,35 @@ msgstr ""
 "Lülita see välja, et joonistada minimeerimise, maksimeerimise ja sulgemise "
 "juhtelemendid Linux Defenderi sees. Muudatuse rakendamiseks taaskäivita."
 
-#: desktop/src/pages/SettingsPreferences.tsx:526
+#: desktop/src/pages/SettingsPreferences.tsx:536
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Tiitliriba muudatuse rakendamiseks taaskäivita Linux Defender"
 
-#: desktop/src/pages/SettingsPreferences.tsx:530
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Scan Behavior"
 msgstr "Skaneerimise käitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:531
+#: desktop/src/pages/SettingsPreferences.tsx:541
 msgid "Show Live Scan Progress"
 msgstr "Näita skaneerimise reaalajas edenemist"
 
-#: desktop/src/pages/SettingsPreferences.tsx:531
+#: desktop/src/pages/SettingsPreferences.tsx:541
 msgid "Display files being scanned in real time."
 msgstr "Näita skaneeritavaid faile reaalajas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:532
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Desktop Notifications"
 msgstr "Töölauateated"
 
-#: desktop/src/pages/SettingsPreferences.tsx:532
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "Luba skaneerimise, uuendamise, seadme ja VirusTotali teateid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:535
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid "Update inactivity timeout (minutes)"
 msgstr "Uuendamise tegevusetuse ajalõpp (minutid)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:535
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -7739,12 +7786,12 @@ msgstr ""
 "Minutid ilma väljundita enne käsitsi andmebaasi uuendamise peatamist. "
 "Aktiivsetel uuendustel pole koguaja piirangut."
 
-#: desktop/src/pages/SettingsPreferences.tsx:548
-#: desktop/src/pages/SettingsPreferences.tsx:549
+#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:559
 msgid "File Manager Integration"
 msgstr "Failihalduri integratsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:548
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -7752,61 +7799,61 @@ msgstr ""
 "Lisa toetatud failihalduritele kontekstimenüü toimingud. Paigaldatud paketid "
 "seadistavad need automaatselt; teised vormingud saab need siin lisada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:548
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid "Configure Integration"
 msgstr "Seadista integratsioon"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:550
+#: desktop/src/pages/SettingsPreferences.tsx:560
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Paigalda, paranda või eemalda kontekstimenüü toimingud 'Skaneeri Linux "
 "Defenderiga'."
 
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Partially installed"
 msgstr "Osaliselt paigaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid "Not available"
 msgstr "Pole saadaval"
 
-#: desktop/src/pages/SettingsPreferences.tsx:561
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid "missing"
 msgstr "puudu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Repair"
 msgstr "Paranda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:562
+#: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Install"
 msgstr "Paigalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:593
+#: desktop/src/pages/SettingsPreferences.tsx:603
 msgid "This exclusion already exists"
 msgstr "See väljund on juba olemas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:609
+#: desktop/src/pages/SettingsPreferences.tsx:619
 msgid "Unable to choose exclusions: {error}"
 msgstr "Väljundeid ei saa valida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:618
+#: desktop/src/pages/SettingsPreferences.tsx:628
 msgid "Preset Exclusions"
 msgstr "Eelseadistatud väljundid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:618
+#: desktop/src/pages/SettingsPreferences.tsx:628
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Levinud kataloogid, mida skaneerimisest välja jätta. Muudatused "
 "salvestatakse kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:629
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Custom Exclusions"
 msgstr "Kohandatud väljundid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:629
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -7814,98 +7861,98 @@ msgstr ""
 "Vali failid või kataloogid või sisesta absoluutne failitee või muster. "
 "Muudatused salvestatakse kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:635
+#: desktop/src/pages/SettingsPreferences.tsx:645
 msgid "Exclusion pattern"
 msgstr "Väljundi muster"
 
-#: desktop/src/pages/SettingsPreferences.tsx:635
+#: desktop/src/pages/SettingsPreferences.tsx:645
 msgid "/path/to/exclude or *.tmp"
 msgstr "/tee/mida/välja/jätta või *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:641
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Directory"
 msgstr "Kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:643
+#: desktop/src/pages/SettingsPreferences.tsx:653
 msgid "Remove {pattern}"
 msgstr "Eemalda {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "General"
 msgstr "Üldine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Skaneeri salvestusseadmeid automaatselt nende ühendamisel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Enable Device Auto-Scan"
 msgstr "Luba seadmete automaatskaneerimine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Device Types"
 msgstr "Seadmetüübid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Vali, millist tüüpi monteeritud seadmeid võib skaneerida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Options"
 msgstr "Valikud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Max Device Size (GB)"
 msgstr "Maksimaalne seadme suurus (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 tähendab, et suuruspiirangut pole; üle 10 000 GB suuruseid seadmeid ei "
 "võeta vastu."
 
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Scan Delay (seconds)"
 msgstr "Skaneerimise viivitus (sekundid)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:659
+#: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Oota pärast monteerimist enne skaneerimist (0–60 sekundit)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Auto-Quarantine Threats"
 msgstr "Ohtude automaatne karantiini panek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Notifications"
 msgstr "Teated"
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Show desktop notifications for device scan events."
 msgstr "Näita seadme skaneerimise sündmuste kohta töölauateateid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Töölauateated on jaotises Käitumine üldiselt välja lülitatud."
 
-#: desktop/src/pages/SettingsPreferences.tsx:675
+#: desktop/src/pages/SettingsPreferences.tsx:685
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 "VirusTotali API võtmed peavad olema täpselt 64 kuueteistkümnendsüsteemi märki"
 
-#: desktop/src/pages/SettingsPreferences.tsx:678
-#: desktop/src/pages/SettingsPreferences.tsx:706
+#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:716
 msgid "Unable to save the API key"
 msgstr "API võtit ei saa salvestada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:684
-#: desktop/src/pages/SettingsPreferences.tsx:712
+#: desktop/src/pages/SettingsPreferences.tsx:694
+#: desktop/src/pages/SettingsPreferences.tsx:722
 msgid "Unable to delete the API key"
 msgstr "API võtit ei saa kustutada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -7913,71 +7960,71 @@ msgstr ""
 "Võtmed salvestatakse operatsioonisüsteemi võtmerõngasse või selgesõnaliselt "
 "lubatud ühilduvusvarulahendusse; neid ei tagastata kunagi liidesele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "Configured ({masked}) using {backend}"
 msgstr "Seadistatud ({masked}), kasutades {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/Urlscan.tsx:78
 msgid "masked"
 msgstr "maskeeritud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Keyring is locked"
 msgstr "Võtmerõngas on lukus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Keyring unavailable"
 msgstr "Võtmerõngas pole saadaval"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/Urlscan.tsx:84
 msgid "Not configured"
 msgstr "Pole seadistatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Täpselt 64 kuueteistkümnendsüsteemi märki."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Save Key"
 msgstr "Salvesta võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Get a free API key"
 msgstr "Hangi tasuta API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Delete Key"
 msgstr "Kustuta võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "When API key is missing"
 msgstr "Kui API võti puudub"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Open VirusTotal website"
 msgstr "Ava VirusTotali veebileht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Show notification only"
 msgstr "Näita ainult teadet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Automatic hash check"
 msgstr "Automaatne räsikontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -7986,11 +8033,11 @@ msgstr ""
 "laadita üles. Nõuab seadistatud võtit; piiratud 20 failiga skaneerimise "
 "kohta."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Request Limits"
 msgstr "Päringupiirangud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -7999,19 +8046,19 @@ msgstr ""
 "lubab rohkem päringuid; 0 lülitab piirangu välja ja jätab piiramise "
 "VirusTotali hooleks."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Requests per Minute"
 msgstr "Päringuid minutis"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Requests per Day"
 msgstr "Päringuid päevas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Counted across restarts."
 msgstr "Arvestatakse üle taaskäivituste."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -8019,16 +8066,16 @@ msgstr ""
 "Tasuta tase: 4 päringut minutis, 500 päevas. Skaneerida saab kuni 650 MB "
 "faile."
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Open URL inspection"
 msgstr "Ava URL-i kontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid "Delete VirusTotal API key"
 msgstr "Kustuta VirusTotali API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
+#: desktop/src/pages/SettingsPreferences.tsx:698
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -8036,29 +8083,29 @@ msgstr ""
 "See eemaldab võtme turvalisest hoidlast. VirusTotali skaneerimise "
 "kasutamiseks tuleb see uuesti sisestada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:702
+#: desktop/src/pages/SettingsPreferences.tsx:712
 #: desktop/src/pages/Urlscan.tsx:133
 msgid "Enter your urlscan API key."
 msgstr "Sisesta oma urlscani API võti."
 
-#: desktop/src/pages/SettingsPreferences.tsx:703
+#: desktop/src/pages/SettingsPreferences.tsx:713
 msgid "The urlscan API key cannot contain spaces."
 msgstr "urlscani API võti ei tohi sisaldada tühikuid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Kleebi API võti oma urlscan.io kontoseadetest."
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/Urlscan.tsx:389
 msgid "Get an API key"
 msgstr "Hangi API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Open urlscan.io website"
 msgstr "Ava urlscan.io veebileht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -8066,7 +8113,7 @@ msgstr ""
 "urlscan.io külastab veebisaite kaugbrauseris ja salvestab lehe tegevuse. See "
 "pole kohalik failiskaneerimine ega viirustõrje otsus."
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -8076,11 +8123,11 @@ msgstr ""
 "võib paljastada privaatseid või sisemisi aadresse. Ära esita kunagi "
 "sisselogimislinke, seansitokeneid ega konfidentsiaalset teavet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Delete urlscan.io API key"
 msgstr "Kustuta urlscan.io API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:715
+#: desktop/src/pages/SettingsPreferences.tsx:725
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -8088,182 +8135,182 @@ msgstr ""
 "See eemaldab võtme turvalisest hoidlast. URL-ide urlscan.iole esitamiseks "
 "tuleb see uuesti sisestada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:730
+#: desktop/src/pages/SettingsPreferences.tsx:740
 msgid "Unable to read debug logs: {error}"
 msgstr "Silumisloge ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:738
+#: desktop/src/pages/SettingsPreferences.tsx:748
 msgid "Unable to read system information: {error}"
 msgstr "Süsteemiteavet ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:745
+#: desktop/src/pages/SettingsPreferences.tsx:755
 msgid "ZIP archives"
 msgstr "ZIP-arhiivid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:746
+#: desktop/src/pages/SettingsPreferences.tsx:756
 msgid "All files"
 msgstr "Kõik failid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:748
+#: desktop/src/pages/SettingsPreferences.tsx:758
 msgid "Logs exported successfully"
 msgstr "Logid eksporditi edukalt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:750
+#: desktop/src/pages/SettingsPreferences.tsx:760
 msgid "Unable to export logs: {error}"
 msgstr "Loge ei saa eksportida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:762
+#: desktop/src/pages/SettingsPreferences.tsx:772
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} logifail tühjendatud"
 msgstr[1] "{count} logifail tühjendatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:765
+#: desktop/src/pages/SettingsPreferences.tsx:775
 msgid "Unable to clear logs: {error}"
 msgstr "Loge ei saa tühjendada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:772
+#: desktop/src/pages/SettingsPreferences.tsx:782
 msgid "Linux Defender System Information"
 msgstr "Linux Defenderi süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:774
+#: desktop/src/pages/SettingsPreferences.tsx:784
 msgid "Installation Type: {value}"
 msgstr "Paigalduse tüüp: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:775
+#: desktop/src/pages/SettingsPreferences.tsx:785
 msgid "Distribution: {value}"
 msgstr "Distributsioon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:776
+#: desktop/src/pages/SettingsPreferences.tsx:786
 msgid "Desktop Environment: {value}"
 msgstr "Töölauakeskkond: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:777
+#: desktop/src/pages/SettingsPreferences.tsx:787
 msgid "Rust Runtime: {value}"
 msgstr "Rusti runtime: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:778
+#: desktop/src/pages/SettingsPreferences.tsx:788
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri runtime: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:779
+#: desktop/src/pages/SettingsPreferences.tsx:789
 msgid "Platform: {value}"
 msgstr "Platvorm: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:780
+#: desktop/src/pages/SettingsPreferences.tsx:790
 msgid "Architecture: {value}"
 msgstr "Arhitektuur: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:781
+#: desktop/src/pages/SettingsPreferences.tsx:791
 msgid "Version: {value}"
 msgstr "Versioon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:785
+#: desktop/src/pages/SettingsPreferences.tsx:795
 msgid "System information copied to clipboard"
 msgstr "Süsteemiteave kopeeriti lõikelauale"
 
-#: desktop/src/pages/SettingsPreferences.tsx:787
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "Unable to copy system information: {error}"
 msgstr "Süsteemiteavet ei saa kopeerida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:792
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Logging Settings"
 msgstr "Logimisseaded"
 
-#: desktop/src/pages/SettingsPreferences.tsx:792
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "Kõrgemad tasemed loovad üksikasjalikumaid loge ja rakenduvad kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:793
+#: desktop/src/pages/SettingsPreferences.tsx:803
 msgid "Log Level"
 msgstr "Logitase"
 
-#: desktop/src/pages/SettingsPreferences.tsx:794
+#: desktop/src/pages/SettingsPreferences.tsx:804
 msgid "Log File Location"
 msgstr "Logifaili asukoht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:796
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid "Log Management"
 msgstr "Logihaldus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:796
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr "Ekspordi ZIP-arhiiv toe jaoks või tühjenda rakenduse logid jäädavalt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:807
 msgid "Current Log Size"
 msgstr "Praegune logi suurus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:798
+#: desktop/src/pages/SettingsPreferences.tsx:808
 msgid "Export Logs"
 msgstr "Ekspordi logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:798
+#: desktop/src/pages/SettingsPreferences.tsx:808
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Salvesta kõik puhastatud silumislogid ZIP-arhiivi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:809
 msgid "Clear Logs"
 msgstr "Tühjenda logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:809
 msgid "This permanently deletes all debug log files."
 msgstr "See kustutab jäädavalt kõik silumislogifailid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:809
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:801
+#: desktop/src/pages/SettingsPreferences.tsx:811
 msgid "System Information"
 msgstr "Süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:801
+#: desktop/src/pages/SettingsPreferences.tsx:811
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Kasulik tõrkeotsinguks ja veateadete jaoks."
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Installation Type"
 msgstr "Paigalduse tüüp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Distribution"
 msgstr "Distributsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Desktop Environment"
 msgstr "Töölauakeskkond"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Rust Runtime"
 msgstr "Rusti runtime"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Tauri Runtime"
 msgstr "Tauri runtime"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Platform"
 msgstr "Platvorm"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy System Info"
 msgstr "Kopeeri süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy all system information to the clipboard."
 msgstr "Kopeeri kogu süsteemiteave lõikelauale."
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Loading system information…"
 msgstr "Süsteemiteabe laadimine…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:814
 msgid "Clear logs"
 msgstr "Tühjenda logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:814
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -8277,7 +8324,7 @@ msgstr[1] ""
 "See kustutab jäädavalt {count} logifaili kogumahuga {size}. Seda toimingut "
 "ei saa tagasi võtta."
 
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:814
 msgid "Delete Logs"
 msgstr "Kustuta logid"
 
@@ -8903,6 +8950,46 @@ msgstr "Süsteem on kaitstud"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "Skaneerimine on pooleli — enne taaskäivitamist lõpeta see"
+
+#~ msgid ""
+#~ "Inspect your security posture and follow guidance. Read-only checks run "
+#~ "locally; explicit service controls and deep scans ask for administrator "
+#~ "authorization only when you choose them."
+#~ msgstr ""
+#~ "Vaadake üle oma turbeseisund ja järgige juhiseid. Kirjutuskaitstud "
+#~ "kontrollid töötavad kohapeal; selgesõnalised teenusejuhtimised ja "
+#~ "põhjalikud skaneerimised küsivad administraatori autoriseerimist ainult "
+#~ "siis, kui valite need."
+
+#~ msgid ""
+#~ "Lynis, chkrootkit, and rkhunter are never run automatically. Run all "
+#~ "security scans to perform every check in sequence; each may request "
+#~ "administrator authorization."
+#~ msgstr ""
+#~ "Lynist, chkrootkiti ja rkhunterit ei käivitata kunagi automaatselt. Kõigi "
+#~ "kontrollide järjestikuseks tegemiseks käivita kõik turbeskaneerimised; "
+#~ "igaüks võib nõuda administraatori autoriseerimist."
+
+#~ msgid ""
+#~ "Check host-side ClamAV tools and copy distribution-specific setup "
+#~ "commands."
+#~ msgstr ""
+#~ "Kontrolli hostipoolseid ClamAV tööriistu ja kopeeri "
+#~ "distributsioonipõhised seadistuskäsud."
+
+#~ msgid ""
+#~ "Setup instructions are copy-only. Linux Defender never installs packages "
+#~ "or starts services for you."
+#~ msgstr ""
+#~ "Seadistusjuhised on ainult kopeerimiseks. Linux Defender ei paigalda "
+#~ "kunagi pakette ega käivita sinu eest teenuseid."
+
+#~ msgid ""
+#~ "For firewall, intrusion-prevention, update, and deep-scan guidance, open "
+#~ "the Security Audit."
+#~ msgstr ""
+#~ "Tulemüüri, sissetungi tõrje, uuenduste ja põhjalike skaneerimiste juhiste "
+#~ "leidmiseks avage turbekontroll."
 
 #~ msgid "Unable to open the audit guide: {error}"
 #~ msgstr "Auditi juhendit ei saanud avada: {error}"

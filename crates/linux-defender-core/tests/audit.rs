@@ -24,6 +24,7 @@ fn audit_check(status: AuditStatus) -> AuditCheck {
         launch_command: None,
         launch_label: None,
         service_name: None,
+        install_target: None,
         listening_ports: None,
     }
 }

@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1835 translated messages. | 116 |
-| es | 1835 translated messages. | 117 |
-| et | 1835 translated messages. | 12 |
-| fr | 1835 translated messages. | 117 |
-| hu | 1835 translated messages. | 117 |
-| it | 1835 translated messages. | 117 |
-| ja (draft, not shipped) | 1379 translated messages, 456 untranslated messages. | n/a |
-| nb | 1835 translated messages. | 117 |
-| pt_BR | 1835 translated messages. | 117 |
-| vi | 1835 translated messages. | 124 |
-| zh_CN | 1835 translated messages. | 117 |
-| sv | 1835 translated messages. | 17 |
+| de | 1849 translated messages. | 115 |
+| es | 1849 translated messages. | 116 |
+| et | 1849 translated messages. | 12 |
+| fr | 1849 translated messages. | 116 |
+| hu | 1849 translated messages. | 116 |
+| it | 1849 translated messages. | 116 |
+| ja (draft, not shipped) | 1395 translated messages, 454 untranslated messages. | n/a |
+| nb | 1849 translated messages. | 116 |
+| pt_BR | 1849 translated messages. | 116 |
+| vi | 1849 translated messages. | 123 |
+| zh_CN | 1849 translated messages. | 116 |
+| sv | 1849 translated messages. | 17 |
 
 ## de
 
@@ -69,7 +69,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 76 more
+- … 75 more
 
 ## es
 
@@ -113,7 +113,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## et
 
@@ -172,7 +172,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## hu
 
@@ -216,7 +216,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## it
 
@@ -260,7 +260,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## nb
 
@@ -304,7 +304,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## pt_BR
 
@@ -348,7 +348,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## vi
 
@@ -392,7 +392,7 @@ expected state, not a gap in a shipped language.
 - `Failed to remove {path}: {error}`
 - `Failed to set permissions on {path}: {error}`
 - `Failed to write {path}: {error}`
-- … 84 more
+- … 83 more
 
 ## zh_CN
 
@@ -436,7 +436,7 @@ expected state, not a gap in a shipped language.
 - `Integration destination contains a symlink: {path}`
 - `Integration destination escapes {path}`
 - `Invalid JSON response from API`
-- … 77 more
+- … 76 more
 
 ## sv
 
@@ -460,7 +460,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1379 translated messages, 456 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1395 translated messages, 454 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

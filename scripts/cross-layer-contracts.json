@@ -388,43 +388,51 @@
         "frontend": [
           "rkhunter",
           "Run all security scans",
-          "System Security Check"
+          "System Security Check",
+          "Run {tool}"
         ],
         "site": [
           "rkhunter",
           "Run all security scans",
-          "System Security Check"
+          "System Security Check",
+          "Run {tool}"
         ],
         "docs": [
           "rkhunter",
           "deep scan",
-          "System Security Check"
+          "System Security Check",
+          "Run {tool}"
         ]
       }
     },
     {
       "id": "audit-service-control",
-      "why": "Explicit fail2ban/CrowdSec Start and Stop controls must stay wired across core validation, Tauri allowlist, frontend actions, site guide, and docs.",
+      "why": "Explicit fail2ban/CrowdSec/ClamAV daemon Start and Stop controls must stay wired across core validation, Tauri allowlist, frontend actions, site guide, and docs.",
       "layers": {
         "core": [
           "service_action",
           "service_name",
-          "fail2ban"
+          "fail2ban",
+          "clamd"
         ],
         "runtime": [
           "audit.service_action"
         ],
         "frontend": [
           "audit.service_action",
-          "service_name"
+          "service_name",
+          "Start {name}",
+          "Stop {name}"
         ],
         "site": [
           "Start fail2ban",
-          "Stop fail2ban"
+          "Stop fail2ban",
+          "Start/Stop clamd"
         ],
         "docs": [
           "service_action",
-          "fail2ban"
+          "fail2ban",
+          "clamd"
         ]
       }
     },
@@ -678,6 +686,32 @@
         ],
         "docs": [
           "linux-defender-apply-preferences"
+        ]
+      }
+    },
+    {
+      "id": "audit-package-install",
+      "why": "Administrator-authorized Install actions for missing security tools must stay allowlisted in core, exposed through the runtime, wired in Ambient Audit and Components, and documented.",
+      "layers": {
+        "core": [
+          "install_target",
+          "install_plan",
+          "apt-get"
+        ],
+        "runtime": [
+          "audit.install_target"
+        ],
+        "frontend": [
+          "audit.install_target",
+          "Install {name}"
+        ],
+        "site": [
+          "Install {name}",
+          "Install fail2ban"
+        ],
+        "docs": [
+          "install_target",
+          "Install {name}"
         ]
       }
     }

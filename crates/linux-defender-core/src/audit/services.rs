@@ -11,7 +11,7 @@ use std::time::Duration;
 
 const AUTH_TIMEOUT: Duration = Duration::from_secs(120);
 const OUTPUT_LIMIT: usize = 64 * 1024;
-const ALLOWED_SERVICES: [&str; 2] = ["fail2ban", "crowdsec"];
+const ALLOWED_SERVICES: [&str; 3] = ["fail2ban", "crowdsec", "clamd"];
 const ALLOWED_ACTIONS: [&str; 2] = ["start", "stop"];
 
 pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
@@ -26,6 +26,11 @@ pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
         .filter(|action| ALLOWED_ACTIONS.contains(action))
         .ok_or_else(|| "audit.service_action requires an allowlisted action".to_owned())?;
 
+    let unit = match service {
+        "clamd" => crate::host::clamd_service_unit()
+            .ok_or_else(|| tr(ctx, tr!("The ClamAV daemon service is not installed.")))?,
+        _ => service,
+    };
     let Some(pkexec) = crate::host::trusted_host_binary("pkexec") else {
         return Err(tr(
             ctx,
@@ -43,7 +48,7 @@ pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
         "--disable-internal-agent".to_owned(),
         systemctl,
         action.to_owned(),
-        service.to_owned(),
+        unit.to_owned(),
     ];
     let command = watched_host_command(&pkexec, &arguments);
     let output = run_bounded_command(command, Some(AUTH_TIMEOUT), OUTPUT_LIMIT)
@@ -111,6 +116,8 @@ mod tests {
         assert!(error.contains("allowlisted service"), "{error}");
         let error =
             dispatch(&ctx, &json!({"service": "fail2ban", "action": "restart"})).unwrap_err();
+        assert!(error.contains("allowlisted action"), "{error}");
+        let error = dispatch(&ctx, &json!({"service": "clamd", "action": "restart"})).unwrap_err();
         assert!(error.contains("allowlisted action"), "{error}");
         let error = dispatch(&ctx, &json!({})).unwrap_err();
         assert!(error.contains("allowlisted service"), "{error}");

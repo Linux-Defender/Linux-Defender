@@ -64,10 +64,13 @@ accessibility work while adopting safe upstream ideas additively.
   clear-all, live daemon refresh, fullscreen log viewport. Keep the visible note that
   history is local to each installation format and that **Clear All** affects only that
   installation.
-- **Components** (`pages/Components.tsx`): host-tool status and copy-only per-distro
-  install commands (never auto-installed). Keep the header and per-component **Learn
-  more** links (`HelpLink.tsx`) to the ClamAV manual and the **Open Security Audit**
-  cross-link for host security-tool guidance.
+- **Components** (`pages/Components.tsx`): host-tool status, per-component
+  **Install {name}** actions for missing ClamAV tools, **Start/Stop clamd** for an
+  installed daemon, and copyable per-distro commands as the manual fallback. Keep the
+  header and per-component **Learn more** links (`HelpLink.tsx`) to the ClamAV manual;
+  do not add an Audit cross-link or a copy-only warning here. Install and service
+  actions use `audit.install_target` and `audit.service_action` with explicit
+  administrator authorization only.
 - **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
   clear-old confirmation, restore/delete confirmation, focus-to-banner.
 - **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards and CSS trend
@@ -87,14 +90,17 @@ accessibility work while adopting safe upstream ideas additively.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
-  authorize/launch/GitHub actions, and explicit **Start/Stop** controls for an installed
-  fail2ban or CrowdSec service (fixed unit allowlist, authorized through pkexec, the
-  `audit.service_action` request accepts only `start`/`stop`, never automatic on app
-  open/exit). Each section has a short description and **Learn more**
-  link to its guide anchor; refreshing preserves completed deep-scan results, and one
-  failing deep tool does not hide the others. Statistics also carries a Latest scan card.
-  Keep the two opt-in toggles and Refresh audit in their own `.audit-controls` row below the
-  title; crowding them into `.page-header` overlaps the heading at narrower widths.
+  authorize/launch/GitHub actions, **Install {name}** for missing allowlisted tools, and
+  explicit **Start/Stop** controls for installed fail2ban, CrowdSec, and ClamAV daemon
+  services (fixed allowlist, authorized through pkexec; `audit.service_action` accepts
+  only `start`/`stop`, and `audit.install_target` only fixed target keys; nothing is
+  automatic on app open/exit). Keep **Run all security scans** and **Refresh audit** in
+  the page header and a separate Deep scans launcher with individual **Run {tool}**
+  buttons high on the page; not at the bottom. Each section has a short description and
+  **Learn more** link to its guide anchor; refreshing preserves completed deep-scan
+  results, and one failing deep tool does not hide the others. Keep the two opt-in
+  toggles in their own `.audit-controls` row below the title, and keep the deep launcher
+  card and action rows spaced so they do not look squished at narrow widths.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
   per-IP VirusTotal report disclosure confirmation.
 - **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/
