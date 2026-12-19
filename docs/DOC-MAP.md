@@ -136,6 +136,7 @@ forgotten or orphaned.
 - [appimage/README](../appimage/README.md)
 - [aur/README](../aur/README.md)
 - [debian/README](../debian/README.md)
+- [desktop/a11y/README](../desktop/a11y/README.md)
 - [flathub/README](../flathub/README.md)
 - [flathub/RELEASE_NOTES](../flathub/RELEASE_NOTES.md)
 - [fuzz/README](../fuzz/README.md)
