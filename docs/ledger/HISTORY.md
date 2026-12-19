@@ -18,6 +18,23 @@ changelog record the review. `check-upstream-freshness.py` and
 `check-parity-matrix.py` report zero drift. No visual sources changed, so the
 reviewed screenshots and AppStream pin remain intact.
 
+## 2026-12-19 CLI test temp-root isolation (no user-facing change)
+
+A deep-audit `cargo test --workspace` run failed
+`a_cancelled_scan_never_claims_no_threats_in_text_output` with exit 2 and
+`/bin/sh: .../bin/clamscan: No such file or directory`, while CI and isolated
+reruns passed. The failing temp root still existed with only its recreated
+`config/` and `data/` directories, its `bin/clamscan` and target gone:
+parallel CLI tests can call `isolated_xdg` in the same clock nanosecond and
+get the same directory, so a finishing test's `remove_dir_all` deleted the
+still-running test's fake scanner. `isolated_xdg` in
+`crates/linux-defender-core/tests/cli.rs` now adds a process-wide
+`AtomicU64` sequence to the temp directory name, making collisions
+impossible. The targeted cancelled-scan test passed five consecutive
+`cargo test -p linux-defender-core --features yara --locked --test cli` runs,
+and `cargo test --workspace --locked` passed in full. No production code or
+visual change.
+
 ## 2026-12-19 audit out-of-box setup actions and Audit layout repair
 
 The Audit and Components screens could describe missing tools but never install

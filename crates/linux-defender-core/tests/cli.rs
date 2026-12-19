@@ -4,9 +4,14 @@ use std::{
     os::unix::{fs::PermissionsExt, process::ExitStatusExt},
     path::PathBuf,
     process::{Command, Output, Stdio},
+    sync::atomic::{AtomicU64, Ordering},
     thread,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
+
+/// Parallel tests can read the same clock nanosecond; the process id alone is
+/// not enough to keep their temporary roots apart.
+static TEMP_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 /// Sends SIGINT to a child without spawning `kill`.
 ///
@@ -46,8 +51,9 @@ fn stderr(output: &Output) -> String {
 
 fn isolated_xdg(command: &mut Command) -> PathBuf {
     let root = std::env::temp_dir().join(format!(
-        "linux-defender-cli-test-{}-{}",
+        "linux-defender-cli-test-{}-{}-{}",
         std::process::id(),
+        TEMP_SEQUENCE.fetch_add(1, Ordering::Relaxed),
         SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .expect("current time")
