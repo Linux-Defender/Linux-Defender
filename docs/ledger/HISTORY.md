@@ -1,3 +1,28 @@
+## 2026-12-18 one commit per push and same-commit screenshot verification
+
+The Actions tab was not empty or disabled: the public page returned HTTP 200
+with the current run IDs embedded and the API reported all 15 runs for
+`4309aec3` completed successfully. The reason individual commits showed no
+workflow runs is GitHub's push-event semantics: only the tip commit of a push
+gets `push` workflow runs, so commits batched behind a tip (`fb9664a1` behind
+`4309aec3`, `f6a2f400`/`fab0051e`/`fbe18c36` behind `004fc098`) had zero runs of
+their own. Those historical commits cannot be given push runs retroactively
+without rewriting refs.
+
+The future path is fixed in code. `scripts/check-push-ref.py` now counts the
+commits in a `main` update with `git rev-list --count` and refuses more than
+one, failing closed when the range cannot be verified; `scripts/tests/test_check_push_ref.py`
+runs real temporary repositories for the single-commit pass, the two-commit
+refusal and the unverifiable case. `scripts/check-screenshot-freshness.py`
+records `visual_sources_digest` (SHA-256 over the exact paths and bytes of
+`VISUAL_SOURCES`) in `screenshots/verified.json`, so a visual change and its
+verification record can be committed together without a follow-up commit; legacy
+records without `ui_digest` keep the ancestry/timestamp checks.
+`scripts/tests/test_screenshot_freshness.py` proves same-commit verification
+passes and digest drift fails, and `--capture --serve` again matched all 13
+shipped captures pixel-for-pixel with no dev server left running. The rule is
+in `ai/AI-ENFORCEMENT.md`, the scripts index, readiness and changelog.
+
 ## 2026-12-18 startup error, AppImage launch, and 0.7.6 package verification
 
 The remembered 0.7.6 Flatpak symptom was investigated without claiming its

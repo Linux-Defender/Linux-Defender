@@ -64,6 +64,12 @@ fail.
    builds, clippy, tests, git/CI sync, and every external documentation link).
    Pre-commit runs all static checks; pre-push runs the full audit. Do not
    bypass hooks to "save time."
+9. **Push one commit at a time.** GitHub only creates `push` workflow runs for
+   the tip commit of a push; a batch push leaves earlier commits with zero
+   workflow runs. The pre-push guard refuses a `main` update carrying more than
+   one new commit. Commit and push each verified change separately, and keep a
+   visual change plus its `screenshots/verified.json` content-digest record in
+   the same commit — never create a follow-up verification-only commit.
 
 ## Automatic enforcement (already installed)
 

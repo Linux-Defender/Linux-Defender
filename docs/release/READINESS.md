@@ -14,8 +14,13 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   history.
   `scripts/check-screenshot-freshness.py` now fails when the visual UI moves
   without a re-verification, and `screenshots/verified.json` records the UI commit
-  each capture was checked against - a pixel-identical change still needs the
-  record, because it produces no PNG commit at all.
+  each capture was checked against plus `visual_sources_digest` (a SHA-256 of the
+  exact visual-source paths and bytes) so a visual change and its verification
+  can be one commit; legacy records keep ancestry and timestamp checks.
+- **One commit per push:** `scripts/check-push-ref.py` refuses a `main` update
+  carrying more than one new commit, because GitHub only creates `push` workflow
+  runs for the tip commit. Every change is committed and pushed separately so
+  every commit becomes a workflow-triggering tip and appears in Actions.
 - **CodeQL generated-output guard:** the YARA-X push surfaced 774
   `rust/unused-variable` alerts in generated `target/debug/build/cranelift-codegen/`
   files because `build-mode: none` scans untracked Rust output. Both CodeQL init

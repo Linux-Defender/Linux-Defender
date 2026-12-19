@@ -206,6 +206,16 @@ class ProvenanceTests(unittest.TestCase):
         }
         (root / "screenshots/verified.json").write_text(json.dumps(payload), encoding="utf-8")
 
+    def record_digest(self, root: Path, digest: str | None = None) -> None:
+        payload = {
+            "ui_digest": (
+                digest if digest is not None else freshness.visual_sources_digest(root)
+            ),
+            "ui_commit_line": "pending 2026-12-18",
+            "verified_epoch": 0,
+        }
+        (root / "screenshots/verified.json").write_text(json.dumps(payload), encoding="utf-8")
+
     def run_provenance(self, root: Path) -> tuple[int, str]:
         err = io.StringIO()
         with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
@@ -242,13 +252,42 @@ class ProvenanceTests(unittest.TestCase):
         self.assertIn("timestamp say stale", err)
         self.assertNotIn("ancestry and timestamp", err)
 
+    def test_same_commit_digest_record_passes(self) -> None:
+        """A visual change plus its verification can be one workflow-triggering commit."""
+        root = self.repo()
+        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        self.record_digest(root)
+        self.commit(root, "ui change with verification in the same commit")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 0, err)
+
+    def test_digest_mismatch_fails(self) -> None:
+        root = self.repo()
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui")
+        self.record_digest(root)
+        (root / "desktop/src/pages/Scan.tsx").write_text("v2\n", encoding="utf-8")
+        self.commit(root, "ui changed without recapture")
+        code, err = self.run_provenance(root)
+        self.assertEqual(code, 1)
+        self.assertIn("content digest changed", err)
+
+    def test_record_verification_writes_the_digest(self) -> None:
+        root = self.repo()
+        (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
+        self.commit(root, "ui", when="2026-12-15T11:00:00+00:00")
+        freshness.record_verification(root, when=4102444800)
+        payload = json.loads((root / "screenshots/verified.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["ui_digest"], freshness.visual_sources_digest(root))
+        self.assertEqual(payload["verified_epoch"], 4102444800)
+
     def test_a_missing_record_fails_closed(self) -> None:
         root = self.repo()
         (root / "desktop/src/pages/Scan.tsx").write_text("v1\n", encoding="utf-8")
         self.commit(root, "ui")
         code, err = self.run_provenance(root)
         self.assertEqual(code, 1)
-        self.assertIn("nothing records which UI commit", err)
+        self.assertIn("nothing records which UI content", err)
 
     def test_a_non_visual_change_does_not_demand_a_capture(self) -> None:
         root = self.repo()

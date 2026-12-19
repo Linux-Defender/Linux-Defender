@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import json
 import os
 import signal
@@ -48,6 +49,33 @@ MAX_DIFF_FRACTION = 0.002
 # surface on purpose: a Rust fix or a translation does not need a re-capture.
 VISUAL_SOURCES = ("desktop/src/pages", "desktop/src/components", "desktop/src/styles.css")
 VERIFIED = "screenshots/verified.json"
+
+
+def visual_sources_digest(root: Path) -> str:
+    """Hash the exact visual-source content and paths, immune to git rewrites.
+
+    A content digest lets the verification record live in the same commit as
+    the UI change it proves, so one commit is enough for a visual change and
+    every commit can be pushed on its own as a workflow-triggering tip.
+    """
+    files: list[Path] = []
+    for source in VISUAL_SOURCES:
+        path = root / source
+        if path.is_file():
+            files.append(path)
+        elif path.is_dir():
+            files.extend(p for p in path.rglob("*") if p.is_file())
+    digest = hashlib.sha256()
+    for path in sorted(files, key=lambda p: p.relative_to(root).as_posix()):
+        relative = path.relative_to(root).as_posix()
+        data = path.read_bytes()
+        digest.update(relative.encode("utf-8"))
+        digest.update(b"\0")
+        digest.update(str(len(data)).encode("ascii"))
+        digest.update(b"\0")
+        digest.update(data)
+        digest.update(b"\0")
+    return "sha256:" + digest.hexdigest()
 
 
 def read_png(data: bytes) -> tuple[int, int, list[bytearray]]:
@@ -238,17 +266,18 @@ def newest_commit_epoch(root: Path, *paths: str) -> int | None:
 
 
 def record_verification(root: Path, when: float | None = None) -> None:
-    """Write down which UI commit the captures were checked against.
+    """Write down exactly which visual UI content the captures were checked against.
 
     The screenshots' own commit cannot be the evidence: a change that leaves every
     pixel identical is still a change, and re-recording identical PNGs produces no
-    commit at all. This records the visual-surface commit that was live when the
-    capture ran, so "verified against the current UI" is a fact rather than an
-    inference from file dates.
+    commit at all. The content digest records the actual visual source tree, so
+    the record can be committed together with the UI change it proves; the commit
+    and timestamp fields stay as human-readable provenance for older tools.
     """
     ui = newest_commit(root, *VISUAL_SOURCES)
     line = newest_commit_line(root, *VISUAL_SOURCES)
     payload = {
+        "ui_digest": visual_sources_digest(root),
         "ui_commit": ui,
         "ui_commit_line": line,
         "verified_epoch": int(when if when is not None else time.time()),
@@ -286,31 +315,45 @@ def provenance(root: Path) -> list[str]:
     nobody re-captured. Stated as "the screenshots must be refreshed at least as
     recently as the visual surface they show".
 
-    The evidence is `screenshots/verified.json`, written by `--capture`: the
-    visual-surface commit that was live when the capture ran, and when it ran. The
-    screenshots' own commit cannot carry this, because a change that leaves every
-    pixel identical produces no commit at all - and that is a real case, not a
-    corner one.
-
-    Two signals are checked on purpose, and either one can fail it:
+    The evidence is `screenshots/verified.json`, written by `--capture`. It records
+    a SHA-256 digest of the exact visual-source content, so a visual change and its
+    reverification can live in the same commit and the commit can be pushed alone.
+    Legacy records without `ui_digest` fall back to the original commit-ancestry
+    and timestamp signals, where either one can fail it:
 
     - **ancestry** - the recorded UI commit must contain the newest visual-surface
-      commit, proven with `merge-base --is-ancestor`. This is the exact question
-      and it cannot be fooled by clock skew.
-    - **timestamps** - the capture must not predate the change in seconds. It is
-      redundant for the ordinary case and catches the one ancestry cannot
-      describe: a history rewrite, where the recorded commit is newer but no
-      longer a descendant.
+      commit, proven with `merge-base --is-ancestor`.
+    - **timestamps** - the capture must not predate the change in seconds; this
+      catches a history rewrite where the recorded commit is newer but not a
+      descendant.
     """
-    ui = newest_commit(root, *VISUAL_SOURCES)
-    if not ui:
-        return []
     record = read_verification(root)
     if record is None:
         return [
-            f"there is no {VERIFIED}: nothing records which UI commit the screenshots were "
+            f"there is no {VERIFIED}: nothing records which UI content the screenshots were "
             "checked against. Run scripts/check-screenshot-freshness.py --capture --serve"
         ]
+    if "ui_digest" in record:
+        recorded_digest = record.get("ui_digest")
+        if not isinstance(recorded_digest, str) or not recorded_digest:
+            return [f"{VERIFIED} has an invalid ui_digest"]
+        actual_digest = visual_sources_digest(root)
+        if recorded_digest == actual_digest:
+            return []
+        ui_line = (
+            newest_commit_line(root, *VISUAL_SOURCES)
+            or record.get("ui_commit_line")
+            or "the current working tree"
+        )
+        return [
+            f"the visual UI content ({ui_line}) no longer matches the verified capture "
+            f"(content digest changed): re-capture, review, and refresh the manifest "
+            "and the AppStream pin"
+        ]
+
+    ui = newest_commit(root, *VISUAL_SOURCES)
+    if not ui:
+        return []
     recorded = record.get("ui_commit")
     if not isinstance(recorded, str) or not recorded:
         return [f"{VERIFIED} does not name a ui_commit"]
