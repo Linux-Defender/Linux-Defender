@@ -6,6 +6,7 @@ re-adds a release trigger (or drops the main-ref gate) is rejected.
 """
 from __future__ import annotations
 
+import os
 import re
 import shutil
 import subprocess
@@ -181,6 +182,171 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("changes job lost its fail-closed check (files list possibly truncated)", result.stderr)
+
+    def test_packages_path_gating_covers_every_legacy_format_filter(self) -> None:
+        """f6a2f400 moved per-format path filters into packages.yml.
+
+        Exercise the real changes-job shell against the paths that used to sit
+        in build-deb/rpm/appimage/flatpak/snap, plus the fail-closed fallbacks.
+        Without this, a deleted common() or matches() path would pass the
+        marker checks in check-workflows.py while silently skipping a package.
+        """
+        packages = yaml.safe_load((WORKFLOWS / "packages.yml").read_text(encoding="utf-8"))
+        script = "\n".join(
+            str(step.get("run", ""))
+            for step in packages["jobs"]["changes"]["steps"]
+            if isinstance(step, dict)
+        )
+        package_names = ("deb", "rpm", "appimage", "flatpak", "snap")
+        cases: dict[str, set[str]] = {}
+        common = (
+            "crates/linux-defender-core/src/lib.rs",
+            "desktop/src/App.tsx",
+            "data/io.github.linuxdefender.linuxdefender.metainfo.xml",
+            "assets/integrations-native/io.github.linuxdefender.linuxdefender-virustotal.desktop",
+            "icons/io.github.linuxdefender.linuxdefender.png",
+            "po/en.po",
+            "vendor/glib-0.18.5/src/lib.rs",
+            "Cargo.toml",
+            "Cargo.lock",
+            "rust-toolchain.toml",
+            "AUTHORS",
+            "LICENSE",
+            "signing-key.asc",
+        )
+        for path in common:
+            cases[path] = set(package_names)
+        for package, paths in {
+            "deb": ("debian/DEBIAN/control", ".github/workflows/build-deb.yml"),
+            "rpm": (
+                "rpm/linux-defender-privileged-helper.spec",
+                ".github/workflows/build-rpm.yml",
+            ),
+            "appimage": (
+                "appimage/AppImageBuilder.yml",
+                ".github/workflows/build-appimage.yml",
+            ),
+            "flatpak": (
+                "flathub/io.github.linuxdefender.linuxdefender.yml",
+                "scripts/flatpak-release-source.awk",
+                "scripts/generate-flatpak-sources.sh",
+                "scripts/fix-yarn-lock-specs.py",
+                ".github/workflows/build-flatpak.yml",
+            ),
+            "snap": ("snap/snapcraft.yaml", ".github/workflows/build-snap.yml"),
+        }.items():
+            for path in paths:
+                cases[path] = {package}
+        cases[".github/workflows/install-ubuntu-build-deps.sh"] = {"deb", "rpm", "appimage"}
+        cases[".github/workflows/packages.yml"] = set(package_names)
+        for path in ("README.md", "docs/UI-INVENTORY.md", "website/README.md"):
+            cases[path] = set()
+
+        with tempfile.TemporaryDirectory(prefix="ld-packages-gating-") as directory:
+            tmp = Path(directory)
+            bin_dir = tmp / "bin"
+            bin_dir.mkdir()
+            gh = bin_dir / "gh"
+            gh.write_text(
+                "#!/bin/sh\nset -eu\n"
+                'case " $* " in\n'
+                '  *"?per_page=1"*) printf \'%s\\n\' "${MOCK_STATUS:-ahead}" ;;\n'
+                '  *" --paginate "*)\n'
+                '    [ "${MOCK_API_FAIL:-0}" != "1" ] || exit 1\n'
+                '    cat "$MOCK_FILES" ;;\n'
+                '  *) echo "unexpected gh args: $*" >&2; exit 99 ;;\n'
+                "esac\n",
+                encoding="utf-8",
+            )
+            gh.chmod(0o755)
+            files_file = tmp / "files"
+            out_file = tmp / "output"
+
+            def run(
+                paths: list[str],
+                *,
+                event: str = "push",
+                labels: str = "",
+                forced: str = "false",
+                status: str = "ahead",
+                api_fail: str = "0",
+                before: str = "1" * 40,
+                after: str = "2" * 40,
+            ) -> set[str]:
+                files_file.write_text(
+                    "\n".join(paths) + ("\n" if paths else ""), encoding="utf-8"
+                )
+                out_file.write_text("", encoding="utf-8")
+                env = {
+                    **os.environ,
+                    "PATH": f"{bin_dir}:{os.environ['PATH']}",
+                    "EVENT_NAME": event,
+                    "PR_LABELS": labels,
+                    "FORCED": forced,
+                    "BEFORE_SHA": before,
+                    "AFTER_SHA": after,
+                    "PR_BASE_SHA": "3" * 40,
+                    "PR_HEAD_SHA": "4" * 40,
+                    "REPO": "Linux-Defender/Linux-Defender",
+                    "GH_TOKEN": "test",
+                    "GITHUB_OUTPUT": str(out_file),
+                    "MOCK_FILES": str(files_file),
+                    "MOCK_STATUS": status,
+                    "MOCK_API_FAIL": api_fail,
+                }
+                result = subprocess.run(
+                    ["bash", "-euo", "pipefail", "-c", script],
+                    cwd=ROOT,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                outputs = dict(
+                    line.split("=", 1)
+                    for line in out_file.read_text(encoding="utf-8").splitlines()
+                    if "=" in line
+                )
+                return {p for p in package_names if outputs.get(p) == "true"}
+
+            for path, expected in sorted(cases.items()):
+                for event in ("push", "pull_request"):
+                    with self.subTest(path=path, event=event):
+                        self.assertEqual(run([path], event=event), expected)
+
+            for label, kwargs in (
+                ("label build-packages", {"event": "pull_request", "labels": "build-packages"}),
+                ("force push", {"forced": "true"}),
+                ("compare API error", {"api_fail": "1"}),
+                ("empty file list", {"paths": []}),
+                ("file-list truncation", {"paths": [f"docs/file{i}.txt" for i in range(300)]}),
+                ("push history diverged", {"status": "diverged"}),
+                ("workflow dispatch", {"event": "workflow_dispatch", "before": "", "after": "", "paths": []}),
+            ):
+                with self.subTest(fallback=label):
+                    paths = kwargs.pop("paths", ["README.md"])
+                    self.assertEqual(run(paths, **kwargs), set(package_names))
+            with self.subTest(fallback="pull request diverged"):
+                self.assertEqual(
+                    run(["appimage/AppImageBuilder.yml"], event="pull_request", status="diverged"),
+                    {"appimage"},
+                )
+            with self.subTest(fallback="renamed file previous path"):
+                self.assertEqual(
+                    run(["docs/renamed.md", "appimage/AppImageBuilder.yml"]),
+                    {"appimage"},
+                )
+
+        changes = packages["jobs"]["changes"]
+        self.assertIn("github.event.action != 'labeled'", changes.get("if", ""))
+        self.assertIn("build-packages", changes.get("if", ""))
+        concurrency = packages.get("concurrency") or {}
+        self.assertIn("github.event.pull_request.number", str(concurrency.get("group", "")))
+        self.assertEqual(
+            concurrency.get("cancel-in-progress"),
+            "${{ github.event_name == 'pull_request' }}",
+        )
 
     def test_package_workflow_must_not_run_prs_directly(self) -> None:
         root = self.fixture()

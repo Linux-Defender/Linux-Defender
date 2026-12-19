@@ -1163,6 +1163,9 @@ fn default_yara_rule_is_provisioned_once_and_user_folder_wins() {
 
 #[test]
 fn standalone_scan_uses_builtin_eicar_rule_without_changing_daemon_behavior() {
+    // Races with fixture tests prepending fake clamscan/clamdscan binaries to
+    // PATH would turn this host ClamAV check into a false "clean" result.
+    let _environment = environment_lock();
     // CI runners may not have host ClamAV; the ClamAV-validated built-in rule
     // is checked by scripts/check-yara-boundary.py when clamscan is present.
     if !std::process::Command::new("clamscan")

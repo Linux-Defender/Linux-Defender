@@ -18,6 +18,36 @@ changelog record the review. `check-upstream-freshness.py` and
 `check-parity-matrix.py` report zero drift. No visual sources changed, so the
 reviewed screenshots and AppStream pin remain intact.
 
+## 2026-12-19 scanner EICAR test environment-lock isolation (no user-facing change)
+
+The pre-push parallel scan found `standalone_scan_uses_builtin_eicar_rule_without_changing_daemon_behavior`
+returning `clean` once: unlike the other scanner tests that probe or run the
+host `clamscan`/`clamdscan`, it did not hold the test file's `ENV_LOCK` while
+fixture tests prepended fake `clamscan`/`clamdscan` binaries to `PATH`. Added
+`environment_lock()` to the test so PATH mutations cannot race its host scan;
+it still skips when ClamAV is absent on CI. Verified the full scanner suite
+and the pre-push audit pass.
+
+## 2026-12-19 packages workflow path-gating regression coverage (no user-facing change)
+
+`f6a2f400` moved the explicit push/pull_request path filters and concurrency
+out of `build-deb.yml`, `build-rpm.yml`, `build-appimage.yml`,
+`build-flatpak.yml` and `build-snap.yml` into the changed-file shell matcher in
+`.github/workflows/packages.yml`. A one-off reconstruction against `f6a2f400^`
+showed all removed filters still map to the same formats (`common()` exact
+files and directories, per-format packaging paths, Flatpak's three scripts,
+`install-ubuntu-build-deps.sh` for deb/rpm/appimage only, `packages.yml` for
+all formats, and docs-only changes matching none), plus the label, force-push,
+compare-error, empty-list, 300-file truncate, diverged-history and dispatch
+fallbacks. The existing guard only checked markers in the script, so a deleted
+`common()`/`matches()` path could still pass. Added
+`test_packages_path_gating_covers_every_legacy_format_filter` to
+`scripts/tests/test_workflow_triggers.py`: it runs the real `packages.yml`
+changes shell with a mock `gh` against every legacy path family, both event
+types, negative docs paths, rename/previous-filename handling, every
+fail-closed fallback, and the PR/scoped concurrency and foreign-label gate.
+All 27 tests pass; no production workflow or package behavior changed.
+
 ## 2026-12-19 CLI test temp-root isolation (no user-facing change)
 
 A deep-audit `cargo test --workspace` run failed
