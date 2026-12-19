@@ -44,7 +44,7 @@ with refreshed `scripts/screenshot-manifest.json` and `screenshots/verified.json
 `check-all.sh` and `deep-audit.sh`. No live Polkit prompt, service start/stop,
 desktop/tray click, package install, external submission or malware sample was
 performed; those remain explicit human boundaries. Pushed one commit at a time
-(see the follow-up AppStream pin commit for the refreshed capture commit SHA);
+(the reviewed captures are in `adac4b90` and this follow-up pins AppStream to it);
 historical batched commits cannot be retroactively given own workflow runs.
 
 ## 2026-12-18 one commit per push and same-commit screenshot verification

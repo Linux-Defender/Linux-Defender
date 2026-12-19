@@ -30,8 +30,9 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   deep-scan failure independence and refresh preservation, and Learn more
   navigation), axe 56 desktop page runs and 26 website runs with no violations,
   website build/link checks, all 13 screenshots recaptured and reviewed with the
-  manifest and provenance record refreshed, 1,835-string catalogs with Japanese
-  at 1,379, and the full static/deep audit. No live Polkit prompt, service
+  manifest and provenance record refreshed in `adac4b90` with AppStream
+  re-pinned to it, 1,835-string catalogs with Japanese at 1,379, and the full
+  static/deep audit. No live Polkit prompt, service
   lifecycle change, external submission or real malware sample was exercised;
   those remain explicit human boundaries.
 - **Next release: 0.8.0** remains uncut; version files stay at 0.7.6.
@@ -277,4 +278,4 @@ Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/
 
 ## Explicitly dispositioned upstream and manual work
 
-The previously recorded implementation deferrals are closed or recorded as deliberate policy/non-goals in ``../clamui-fork/PARITY-MATRIX.md`` and ``../clamui-fork/STATUS.md``: #404 helper version recheck, #409/#397 opt-in window decorations and #411 tray busy animation are implemented; third-party signed feeds, a real-time watcher, scan cache and full Flush UI remain deliberate non-goals; ClamUI #375 is unavailable upstream; and live desktop/tray clicks, real package installs, interactive Polkit authorization, live VirusTotal/urlscan submissions and real malware samples remain explicit human/external boundaries. No Linux Defender feature was removed to adopt upstream work.
+The previously recorded implementation deferrals are closed or recorded as deliberate policy/non-goals in ``../clamui-fork/PARITY-MATRIX.md`` and ``../clamui-fork/STATUS.md``: #404 helper version recheck (merged upstream 2026-11-30), #409/#397 opt-in window decorations and #411 tray busy animation are implemented; third-party signed feeds, a real-time watcher, scan cache and full Flush UI remain deliberate non-goals; ClamUI #375 is unavailable upstream; and live desktop/tray clicks, real package installs, interactive Polkit authorization, live VirusTotal/urlscan submissions and real malware samples remain explicit human/external boundaries. No Linux Defender feature was removed to adopt upstream work.
