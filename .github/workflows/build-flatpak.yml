@@ -1,62 +1,18 @@
 name: Build Flatpak
 
+# Pull requests and pushes to main are started by packages.yml, which only
+# calls the format builds when package-relevant paths changed or the PR carries
+# the build-packages label. Releases, Build All Packages and manual runs call
+# this workflow directly with the same inputs.
 on:
   push:
-    branches: [main]
     tags: ['v*']
-    # Flatpak was the only package format without a path filter, so a
-    # documentation-only push rebuilt the whole bundle on both architectures.
-    # Releases (tags) and manual/reusable runs stay unfiltered.
-    paths:
-      - "crates/**"
-      - "desktop/**"
-      - "flathub/**"
-      - "data/**"
-      - "assets/**"
-      - "icons/**"
-      - "po/**"
-      - "vendor/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - "AUTHORS"
-      - "LICENSE"
-      - "signing-key.asc"
-      - "scripts/flatpak-release-source.awk"
-      - "scripts/generate-flatpak-sources.sh"
-      - "scripts/fix-yarn-lock-specs.py"
-      - ".github/workflows/build-flatpak.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "crates/**"
-      - "desktop/**"
-      - "flathub/**"
-      - "data/**"
-      - "assets/**"
-      - "icons/**"
-      - "po/**"
-      - "vendor/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - "AUTHORS"
-      - "LICENSE"
-      - "signing-key.asc"
-      - "scripts/flatpak-release-source.awk"
-      - "scripts/generate-flatpak-sources.sh"
-      - "scripts/fix-yarn-lock-specs.py"
-      - ".github/workflows/build-flatpak.yml"
   workflow_dispatch:
   workflow_call:
 
 # A newer push to the same PR cancels stale checks. Pushes to main, manual
 # runs, schedules, and reusable calls keep unique runs and are never cancelled.
 permissions: {}
-
-concurrency:
-  group: build-flatpak-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build-flatpak:

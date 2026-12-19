@@ -64,6 +64,19 @@ class AppControlFeedbackGuardTest(unittest.TestCase):
         code, out = run_guard(self.root)
         self.assertEqual(code, 0, out)
 
+    def test_ownerless_auto_flush_with_no_changes_is_allowed(self) -> None:
+        self.write("Page.tsx", """
+            export function Page() {
+              const saveAndApply = useCallback(async (includeSeeded = true) => {
+                if (!includeSeeded && changes.length === 0) return;
+                if (changes.length === 0) { notify(_("No changes to apply."), "info"); return; }
+              }, []);
+              return <button type="button" onClick={() => void saveAndApply()}>{_("Save & Apply")}</button>;
+            }
+        """)
+        code, out = run_guard(self.root)
+        self.assertEqual(code, 0, out)
+
     def test_save_that_returns_silently_fails(self) -> None:
         self.write("Page.tsx", """
             export function Page() {

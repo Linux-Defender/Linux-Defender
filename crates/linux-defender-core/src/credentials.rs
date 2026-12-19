@@ -166,11 +166,15 @@ impl CredentialStore {
     }
 
     pub fn get(&self, account: Account) -> AppResult<Option<String>> {
-        match keyring_get(&self.ctx, account) {
-            Ok(Some(secret)) => Ok(Some(secret.trim().to_owned())),
-            Err(KeyringFailure::Locked) => Err("System keyring is locked".into()),
-            Ok(None) | Err(KeyringFailure::Unavailable) => self.fallback_get(account),
+        let secret = match keyring_get(&self.ctx, account) {
+            Ok(Some(secret)) => Some(secret.trim().to_owned()),
+            Err(KeyringFailure::Locked) => return Err("System keyring is locked".into()),
+            Ok(None) | Err(KeyringFailure::Unavailable) => self.fallback_get(account)?,
+        };
+        if let Some(secret) = secret.as_deref() {
+            crate::logs::register_secret(secret);
         }
+        Ok(secret)
     }
 
     pub fn status(&self, account: Account) -> AppResult<CredentialInfo> {
@@ -214,6 +218,7 @@ impl CredentialStore {
             }
         }
 
+        crate::logs::register_secret(secret);
         match keyring_set(&self.ctx, account, secret) {
             Ok(()) => {
                 // A previously stored plaintext fallback must not survive a
@@ -252,8 +257,12 @@ impl CredentialStore {
     /// Delete is deliberately best-effort per backing store, but a settings
     /// write error remains visible because a plaintext secret could remain.
     pub fn delete(&self, account: Account) -> AppResult<bool> {
+        let previous = self.get(account).ok().flatten();
         let keyring_deleted = keyring_delete(&self.ctx, account).unwrap_or(false);
         let fallback_deleted = self.clear_fallback(account)?;
+        if let Some(secret) = previous.as_deref() {
+            crate::logs::unregister_secret(secret);
+        }
         Ok(keyring_deleted || fallback_deleted)
     }
 

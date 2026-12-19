@@ -29,6 +29,8 @@ FILES = [
     "website/src/styles/starlight.css",
     "desktop/vite.a11y.config.ts",
     "desktop/a11y/axe.mjs",
+    "desktop/a11y/flows.mjs",
+    "desktop/a11y/README.md",
     "desktop/a11y/axe-exemptions.json",
     "desktop/a11y/index.html",
     "desktop/a11y/main.ts",
@@ -132,6 +134,17 @@ def test_exemption_without_a_reason_is_rejected() -> None:
         assert "exemption without a rule and reason" in result.stderr
 
 
+def test_desktop_flow_step_drift_is_reported() -> None:
+    with tempfile.TemporaryDirectory() as raw:
+        tmp = Path(raw)
+        fixture(tmp)
+        path = tmp / ".github/workflows/a11y-desktop.yml"
+        path.write_text(path.read_text().replace("bun run flows", "bun run a11y"), encoding="utf-8")
+        result = run(tmp)
+        assert result.returncode == 1
+        assert "bun run flows" in result.stderr
+
+
 def test_workflow_step_drift_is_reported() -> None:
     with tempfile.TemporaryDirectory() as raw:
         tmp = Path(raw)
@@ -152,6 +165,7 @@ def main() -> int:
         test_exemption_without_a_reason_is_rejected,
         test_phone_header_clipping_returns,
         test_workflow_step_drift_is_reported,
+        test_desktop_flow_step_drift_is_reported,
     ]
     for test in tests:
         test()

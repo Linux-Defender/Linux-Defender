@@ -5,14 +5,17 @@ use std::{
     any::{Any, TypeId},
     collections::HashMap,
     env,
-    ffi::{OsStr, OsString},
+    ffi::{CStr, CString, OsStr, OsString},
     fs::{self, File, OpenOptions},
-    io::Write,
-    os::unix::{
-        ffi::{OsStrExt, OsStringExt},
-        fs::{OpenOptionsExt, PermissionsExt},
+    io::{self, Write},
+    os::{
+        fd::{AsRawFd, FromRawFd},
+        unix::{
+            ffi::{OsStrExt, OsStringExt},
+            fs::{OpenOptionsExt, PermissionsExt},
+        },
     },
-    path::{Path, PathBuf},
+    path::{Component, Path, PathBuf},
     process::Command,
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -420,6 +423,109 @@ impl Drop for Job {
     }
 }
 
+fn open_directory_nofollow(path: &Path) -> io::Result<File> {
+    let mut directory = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC)
+        .open("/")?;
+    for component in path.components() {
+        match component {
+            Component::RootDir | Component::CurDir => continue,
+            Component::Normal(name) => {
+                let name = CString::new(name.as_bytes()).map_err(|_| {
+                    io::Error::new(io::ErrorKind::InvalidInput, "path contains NUL")
+                })?;
+                directory = open_at_directory(directory.as_raw_fd(), &name)?;
+            }
+            _ => {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "path contains a non-normal component",
+                ))
+            }
+        }
+    }
+    Ok(directory)
+}
+
+fn open_at_directory(parent_fd: libc::c_int, name: &CStr) -> io::Result<File> {
+    let fd = unsafe {
+        libc::openat(
+            parent_fd,
+            name.as_ptr(),
+            libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW | libc::O_CLOEXEC,
+            0,
+        )
+    };
+    if fd < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(unsafe { File::from_raw_fd(fd) })
+}
+
+fn open_or_create_child_directory(parent: &File, name: &CStr) -> io::Result<File> {
+    match open_at_directory(parent.as_raw_fd(), name) {
+        Ok(child) => Ok(child),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {
+            if unsafe { libc::mkdirat(parent.as_raw_fd(), name.as_ptr(), 0o777) } != 0 {
+                let error = io::Error::last_os_error();
+                if error.kind() != io::ErrorKind::AlreadyExists {
+                    return Err(error);
+                }
+            }
+            let child = open_at_directory(parent.as_raw_fd(), name)?;
+            parent.sync_all()?;
+            Ok(child)
+        }
+        Err(error) => Err(error),
+    }
+}
+
+fn open_parent_directory(parent: &Path) -> AppResult<File> {
+    let absolute = if parent.is_absolute() {
+        parent.to_path_buf()
+    } else {
+        env::current_dir()
+            .map_err(|error| format!("failed to resolve {}: {error}", parent.display()))?
+            .join(parent)
+    };
+    let mut existing = absolute.clone();
+    let mut missing = Vec::<OsString>::new();
+    loop {
+        match fs::symlink_metadata(&existing) {
+            Ok(_) => break,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => {
+                let Some(name) = existing.file_name() else {
+                    return Err(format!(
+                        "failed to create {}: no existing parent directory",
+                        parent.display()
+                    ));
+                };
+                missing.push(name.to_os_string());
+                if !existing.pop() {
+                    return Err(format!(
+                        "failed to create {}: no existing parent directory",
+                        parent.display()
+                    ));
+                }
+            }
+            Err(error) => return Err(format!("failed to create {}: {error}", parent.display())),
+        }
+    }
+    let canonical = existing
+        .canonicalize()
+        .map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
+    let mut directory = open_directory_nofollow(&canonical)
+        .map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
+    for name in missing.into_iter().rev() {
+        let c_name = CString::new(name.as_bytes())
+            .map_err(|_| format!("failed to create {}: path contains NUL", parent.display()))?;
+        directory = open_or_create_child_directory(&directory, &c_name)
+            .map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
+    }
+    Ok(directory)
+}
+
 pub fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> AppResult<()> {
     let parent = match path
         .parent()
@@ -429,54 +535,74 @@ pub fn atomic_write(path: &Path, bytes: &[u8], mode: u32) -> AppResult<()> {
         None if path.file_name().is_some() => Path::new("."),
         None => return Err(format!("{} has no parent directory", path.display())),
     };
-    fs::create_dir_all(parent)
-        .map_err(|error| format!("failed to create {}: {error}", parent.display()))?;
+    let leaf = path
+        .file_name()
+        .ok_or_else(|| format!("{} has no file name", path.display()))?;
+    let leaf_name = CString::new(leaf.as_bytes())
+        .map_err(|_| format!("{} contains a NUL byte", path.display()))?;
+    let parent_directory = open_parent_directory(parent)?;
+    let parent_fd = parent_directory.as_raw_fd();
+    let file_label = leaf.to_string_lossy();
 
     let mut temporary = None;
     for _ in 0..32 {
-        let candidate = parent.join(format!(
-            ".{}.{}.tmp",
-            path.file_name()
-                .and_then(|name| name.to_str())
-                .unwrap_or("linux-defender"),
-            Uuid::new_v4()
-        ));
-        let file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(mode)
-            .custom_flags(libc::O_CLOEXEC | libc::O_NOFOLLOW)
-            .open(&candidate);
-        match file {
-            Ok(file) => {
-                temporary = Some((candidate, file));
-                break;
-            }
-            Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => continue,
-            Err(error) => return Err(format!("failed to create temporary settings file: {error}")),
+        let candidate = format!(".{file_label}.{}.tmp", Uuid::new_v4());
+        let candidate = CString::new(candidate)
+            .map_err(|_| "temporary file name contains a NUL byte".to_owned())?;
+        let fd = unsafe {
+            libc::openat(
+                parent_fd,
+                candidate.as_ptr(),
+                libc::O_WRONLY | libc::O_CREAT | libc::O_EXCL | libc::O_CLOEXEC | libc::O_NOFOLLOW,
+                mode as libc::mode_t,
+            )
+        };
+        if fd >= 0 {
+            temporary = Some((candidate, unsafe { File::from_raw_fd(fd) }));
+            break;
         }
+        let error = io::Error::last_os_error();
+        if error.kind() == io::ErrorKind::AlreadyExists {
+            continue;
+        }
+        return Err(format!("failed to create temporary settings file: {error}"));
     }
 
-    let Some((temporary_path, mut file)) = temporary else {
+    let Some((temporary_name, mut file)) = temporary else {
         return Err("failed to allocate a temporary file".to_owned());
     };
+    let mut renamed = false;
     let write_result = (|| -> AppResult<()> {
         file.set_permissions(fs::Permissions::from_mode(mode))
             .map_err(|error| format!("failed to restrict temporary file permissions: {error}"))?;
         file.write_all(bytes)
-            .map_err(|error| format!("failed to write {}: {error}", temporary_path.display()))?;
+            .map_err(|error| format!("failed to write {}: {error}", path.display()))?;
         file.sync_all()
-            .map_err(|error| format!("failed to sync {}: {error}", temporary_path.display()))?;
-        fs::rename(&temporary_path, path)
-            .map_err(|error| format!("failed to replace {}: {error}", path.display()))?;
-        File::open(parent)
-            .and_then(|directory| directory.sync_all())
+            .map_err(|error| format!("failed to sync {}: {error}", path.display()))?;
+        let status = unsafe {
+            libc::renameat(
+                parent_fd,
+                temporary_name.as_ptr(),
+                parent_fd,
+                leaf_name.as_ptr(),
+            )
+        };
+        if status != 0 {
+            return Err(format!(
+                "failed to replace {}: {}",
+                path.display(),
+                io::Error::last_os_error()
+            ));
+        }
+        renamed = true;
+        parent_directory
+            .sync_all()
             .map_err(|error| format!("failed to sync {}: {error}", parent.display()))?;
         Ok(())
     })();
 
-    if write_result.is_err() {
-        let _ = fs::remove_file(&temporary_path);
+    if write_result.is_err() && !renamed {
+        let _ = unsafe { libc::unlinkat(parent_fd, temporary_name.as_ptr(), 0) };
     }
     write_result
 }
@@ -1387,5 +1513,43 @@ mod tests {
     #[test]
     fn path_wire_rejects_uri_authorities() {
         assert!(path_from_wire("file://host/tmp/item").is_err());
+    }
+    #[test]
+    fn atomic_write_creates_missing_parent_directories_and_replaces() {
+        let root = tempfile::tempdir().expect("create root");
+        let target = root.path().join("nested/config/settings.json");
+        atomic_write(&target, b"first", 0o600).expect("create nested file");
+        assert_eq!(fs::read(&target).expect("read first"), b"first");
+        atomic_write(&target, b"second", 0o600).expect("replace file");
+        assert_eq!(fs::read(&target).expect("read second"), b"second");
+        assert_eq!(
+            fs::metadata(&target)
+                .expect("metadata")
+                .permissions()
+                .mode()
+                & 0o777,
+            0o600
+        );
+    }
+
+    #[test]
+    fn atomic_write_follows_preexisting_symlink_prefix_but_rejects_symlink_child() {
+        let root = tempfile::tempdir().expect("create root");
+        let real = root.path().join("real");
+        fs::create_dir(&real).expect("real directory");
+        let link = root.path().join("link");
+        std::os::unix::fs::symlink(&real, &link).expect("prefix symlink");
+        let target = link.join("nested/file");
+        atomic_write(&target, b"ok", 0o600).expect("existing symlink prefix");
+        assert_eq!(fs::read(real.join("nested/file")).expect("target"), b"ok");
+
+        let outside = root.path().join("outside");
+        fs::create_dir(&outside).expect("outside directory");
+        let bad = root.path().join("bad-link");
+        std::os::unix::fs::symlink(&outside, &bad).expect("child symlink");
+        let parent = File::open(root.path()).expect("open root");
+        let name = CString::new("bad-link").expect("name");
+        assert!(open_or_create_child_directory(&parent, &name).is_err());
+        assert!(fs::read_dir(&outside).expect("outside").next().is_none());
     }
 }

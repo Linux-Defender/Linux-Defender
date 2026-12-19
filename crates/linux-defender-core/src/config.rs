@@ -536,6 +536,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
         .collect::<Vec<_>>();
     let mut durable_groups = Vec::<String>::new();
     let mut failures = Vec::<Value>::new();
+    let mut privileged_write_failed = false;
 
     for proposal in proposals.iter().filter(|proposal| proposal.changed) {
         backup_config(&proposal.path);
@@ -603,6 +604,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
                     if result.applied_paths.iter().any(|applied| applied == path) {
                         outcomes[index].written = true;
                     } else {
+                        privileged_write_failed = true;
                         let error = result
                             .failures
                             .iter()
@@ -617,6 +619,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
                 }
             }
             Err(error) => {
+                privileged_write_failed = true;
                 for index in protected {
                     outcomes[index].error = Some(error.clone());
                     failures.push(failure(
@@ -785,6 +788,7 @@ fn save(ctx: &Context, args: Value, apply_schedule: bool) -> AppResult<Value> {
 
     let mut response = json!({
         "status": status,
+        "privileged_write_failed": privileged_write_failed,
         "durable_groups": durable_groups,
         "failures": failures,
         "configs": outcomes.iter().map(ConfigOutcome::value).collect::<Vec<_>>(),
@@ -869,7 +873,8 @@ fn prepare_proposals(ctx: &Context, arguments: &Map<String, Value>) -> AppResult
         }
         let mut proposal = loaded.replace_values(proposed_values);
         proposal.normalize_size_units();
-        let errors = validate_values(ctx, kind, &proposal.values);
+        let mut errors = validate_changed_values(ctx, kind, &loaded.values, &proposal.values);
+        errors.extend(validate_cross_key_constraints(ctx, kind, &proposal.values));
         if !errors.is_empty() {
             return Err(errors.join("\n"));
         }
@@ -1148,6 +1153,71 @@ fn validate_proposed_changes(
     errors
 }
 
+fn validate_key(ctx: &Context, key: &str, entries: &[String]) -> Vec<String> {
+    let mut errors = Vec::new();
+    if COMMAND_HOOK_DIRECTIVES.contains(&key) && !entries.is_empty() {
+        errors.push(
+            crate::i18n::translate(
+                ctx,
+                "{key}: command hooks are not allowed in Linux Defender configuration",
+            )
+            .replace("{key}", key),
+        );
+        return errors;
+    }
+    if matches!(key, "DatabaseOwner" | "User")
+        && entries.iter().any(|entry| is_root_identity(entry))
+    {
+        errors.push(
+            crate::i18n::translate(ctx, "{key}: running ClamAV as root is not allowed")
+                .replace("{key}", key),
+        );
+        return errors;
+    }
+    for value in entries {
+        if let Some(error) = validate_option(ctx, key, value) {
+            errors.push(error);
+        }
+    }
+    errors
+}
+
+fn validate_cross_key_constraints(
+    ctx: &Context,
+    kind: ConfigKind,
+    values: &BTreeMap<String, Vec<String>>,
+) -> Vec<String> {
+    if kind.resolved_kind() == ConfigKind::Clamd
+        && values
+            .get("OnAccessIncludePath")
+            .is_some_and(|paths| !paths.is_empty())
+        && !has_onaccess_loop_prevention(values)
+    {
+        return vec![crate::i18n::translate(
+            ctx,
+            "On-Access scanning requires at least one loop-prevention exclusion: Exclude Username, Exclude User ID, or Exclude Root User",
+        )];
+    }
+    Vec::new()
+}
+
+fn validate_changed_values(
+    ctx: &Context,
+    kind: ConfigKind,
+    loaded: &BTreeMap<String, Vec<String>>,
+    proposed: &BTreeMap<String, Vec<String>>,
+) -> Vec<String> {
+    let mut errors = Vec::new();
+    for (key, entries) in proposed {
+        if loaded.get(key) == Some(entries) {
+            continue;
+        }
+        errors.extend(validate_key(ctx, key, entries));
+    }
+    let _ = kind;
+    errors
+}
+
 fn validate_values(
     ctx: &Context,
     kind: ConfigKind,
@@ -1155,42 +1225,9 @@ fn validate_values(
 ) -> Vec<String> {
     let mut errors = Vec::new();
     for (key, entries) in values {
-        if COMMAND_HOOK_DIRECTIVES.contains(&key.as_str()) && !entries.is_empty() {
-            errors.push(
-                crate::i18n::translate(
-                    ctx,
-                    "{key}: command hooks are not allowed in Linux Defender configuration",
-                )
-                .replace("{key}", key),
-            );
-            continue;
-        }
-        if matches!(key.as_str(), "DatabaseOwner" | "User")
-            && entries.iter().any(|entry| is_root_identity(entry))
-        {
-            errors.push(
-                crate::i18n::translate(ctx, "{key}: running ClamAV as root is not allowed")
-                    .replace("{key}", key),
-            );
-            continue;
-        }
-        for value in entries {
-            if let Some(error) = validate_option(ctx, key, value) {
-                errors.push(error);
-            }
-        }
+        errors.extend(validate_key(ctx, key, entries));
     }
-    if kind.resolved_kind() == ConfigKind::Clamd
-        && values
-            .get("OnAccessIncludePath")
-            .is_some_and(|paths| !paths.is_empty())
-        && !has_onaccess_loop_prevention(values)
-    {
-        errors.push(crate::i18n::translate(
-            ctx,
-            "On-Access scanning requires at least one loop-prevention exclusion: Exclude Username, Exclude User ID, or Exclude Root User",
-        ));
-    }
+    errors.extend(validate_cross_key_constraints(ctx, kind, values));
     errors
 }
 

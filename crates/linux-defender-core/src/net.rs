@@ -1,7 +1,86 @@
 //! Small networking helpers shared by the online-inspection transports.
 
+use std::net::{IpAddr, ToSocketAddrs};
 use std::thread;
 use std::time::Duration;
+use url::Url;
+
+pub(crate) const PRIVATE_URL_ERROR: &str =
+    "Private and local network addresses cannot be submitted";
+pub(crate) type HostResolver = fn(&str, u16) -> Result<Vec<IpAddr>, &'static str>;
+
+/// Resolves a submitted URL host once, using the local system resolver. Any
+/// resolved address that is loopback, private, link-local, multicast or
+/// otherwise non-public rejects the URL before it is sent to an online service.
+/// Resolution failure is closed too: an unverifiable host is not submitted.
+pub(crate) fn system_resolve_host(host: &str, port: u16) -> Result<Vec<IpAddr>, &'static str> {
+    let addresses = (host, port)
+        .to_socket_addrs()
+        .map_err(|_| PRIVATE_URL_ERROR)?
+        .map(|address| address.ip())
+        .collect::<Vec<_>>();
+    if addresses.is_empty() {
+        return Err(PRIVATE_URL_ERROR);
+    }
+    Ok(addresses)
+}
+
+pub(crate) fn is_non_public_ip(ip: IpAddr) -> bool {
+    match ip {
+        IpAddr::V4(v4) => {
+            let octets = v4.octets();
+            v4.is_loopback()
+                || v4.is_private()
+                || v4.is_link_local()
+                || v4.is_unspecified()
+                || v4.is_broadcast()
+                || v4.is_multicast()
+                || v4.is_documentation()
+                || (octets[0] == 100 && (64..=127).contains(&octets[1]))
+                || (octets[0] == 198 && (18..=19).contains(&octets[1]))
+        }
+        IpAddr::V6(v6) => {
+            v6.is_loopback()
+                || v6.is_unspecified()
+                || v6.is_unique_local()
+                || v6.is_unicast_link_local()
+                || v6.is_multicast()
+                || v6
+                    .to_ipv4()
+                    .is_some_and(|mapped| is_non_public_ip(IpAddr::V4(mapped)))
+        }
+    }
+}
+
+pub(crate) fn validate_public_resolution(
+    url: &Url,
+    resolver: HostResolver,
+) -> Result<(), &'static str> {
+    match url.host() {
+        Some(url::Host::Ipv4(v4)) => {
+            return if is_non_public_ip(IpAddr::V4(v4)) {
+                Err(PRIVATE_URL_ERROR)
+            } else {
+                Ok(())
+            };
+        }
+        Some(url::Host::Ipv6(v6)) => {
+            return if is_non_public_ip(IpAddr::V6(v6)) {
+                Err(PRIVATE_URL_ERROR)
+            } else {
+                Ok(())
+            };
+        }
+        _ => {}
+    }
+    let host = url.host_str().ok_or(PRIVATE_URL_ERROR)?;
+    let port = url.port_or_known_default().ok_or(PRIVATE_URL_ERROR)?;
+    let addresses = resolver(host, port).map_err(|_| PRIVATE_URL_ERROR)?;
+    if addresses.is_empty() || addresses.iter().any(|ip| is_non_public_ip(*ip)) {
+        return Err(PRIVATE_URL_ERROR);
+    }
+    Ok(())
+}
 
 /// The desktop proxy resolver's answer, reduced to what an HTTP client can use.
 #[derive(Debug, Clone, PartialEq, Eq)]

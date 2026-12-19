@@ -6,7 +6,7 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 | Workflow | Schedule | Watches |
 | --- | --- | --- |
 | `consistency.yml` | Weekly | Full repo/app/site audit: static checks, builds, clippy, tests, git/CI sync. |
-| `a11y-desktop.yml` | Weekly | axe-core WCAG 2.2 A/AA over the desktop UI in light and dark themes, with a mocked native bridge. |
+| `a11y-desktop.yml` | Weekly | axe-core WCAG 2.2 A/AA and Playwright UI flows over the desktop UI in light and dark themes, with a mocked native bridge. |
 | `codeql.yml` | Weekly | Code scanning for Actions workflows, TypeScript, Python, and Rust with security and quality queries; `.github/codeql/codeql-config.yml` excludes untracked build output such as `target/`. |
 | `dependency-audit.yml` | Weekly | Rust and all Bun workspaces, including the MCP assist server. |
 | `deploy-website.yml` | Weekly | Published site rebuild so the latest-release navigation stays current. Runs on `ubuntu-latest`, whose image ships third-party apt repositories; the Chromium install for Mermaid therefore retries, falls back to a browser-only install, and proves the browser launches before the build depends on it. |
@@ -26,9 +26,16 @@ documentation; `scripts/check-watchers.py` verifies the index cannot drift.
 validation, and a Debian 12/Fedora 41 container matrix (`distro`) so a distro toolchain
 difference fails before a tag instead of after it.
 
-Event/PR workflows (`test.yml`, `lint.yml`, `build-*.yml`, `release.yml`, `sign-release-tag.yml`,
+Event/PR workflows (`test.yml`, `lint.yml`, `release.yml`, `sign-release-tag.yml`,
 `i18n.yml`, `website.yml`, `dependency-review.yml`,
-`dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events. Every
+`dependabot-refresh.yml`, `auto-assign.yml`) run on their declared events.
+`packages.yml` gates `build-deb.yml`, `build-rpm.yml`, `build-appimage.yml`,
+`build-flatpak.yml` and `build-snap.yml` on pull requests and pushes to `main`:
+a `changes` job compares the triggering commits (or the PR base/head) and only
+calls the formats whose package inputs changed, or all five when the
+`build-packages` label is present or the comparison is uncertain. The five
+format workflows remain `workflow_dispatch`/`workflow_call` reusable workflows,
+and Flatpak/Snap keep their standalone `v*` tag triggers. Every
 workflow also declares `workflow_dispatch` so it can be triggered manually for
 verification, and every workflow is listed in the README badges index.
 

@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-18 17:26-0500\n"
+"POT-Creation-Date: 2026-12-18 20:21-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -46,394 +46,397 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: crates/linux-defender-core/src/audit.rs:449
+#: crates/linux-defender-core/src/audit.rs:414
+#: crates/linux-defender-core/src/audit.rs:1107
+msgid "Automatic security updates are enabled"
+msgstr "Cập nhật bảo mật tự động đã bật"
+
+#: crates/linux-defender-core/src/audit.rs:422
+#: crates/linux-defender-core/src/audit.rs:1171
+msgid "Configure automatic security updates"
+msgstr "Cấu hình cập nhật bảo mật tự động"
+
+#: crates/linux-defender-core/src/audit.rs:424
+#: crates/linux-defender-core/src/audit.rs:1150
+msgid "Enable automatic updates"
+msgstr "Bật cập nhật tự động"
+
+#: crates/linux-defender-core/src/audit.rs:453
 msgid "ClamAV is not installed"
 msgstr "ClamAV chưa được cài đặt"
 
-#: crates/linux-defender-core/src/audit.rs:455
+#: crates/linux-defender-core/src/audit.rs:459
 msgid "Install ClamAV to enable virus scanning"
 msgstr "Cài đặt ClamAV để có thể quét virus"
 
-#: crates/linux-defender-core/src/audit.rs:473
+#: crates/linux-defender-core/src/audit.rs:477
 msgid "Installed: {version}"
 msgstr "Đã cài đặt: {version}"
 
-#: crates/linux-defender-core/src/audit.rs:490
+#: crates/linux-defender-core/src/audit.rs:494
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
 msgstr[0] "Đã cập nhật ({days} ngày tuổi, tạo ngày {date})"
 
-#: crates/linux-defender-core/src/audit.rs:508
-#: crates/linux-defender-core/src/audit.rs:529
+#: crates/linux-defender-core/src/audit.rs:512
+#: crates/linux-defender-core/src/audit.rs:533
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
 msgstr[0] "Cơ sở dữ liệu đã {days} ngày tuổi (tạo ngày {date})"
 
-#: crates/linux-defender-core/src/audit.rs:517
+#: crates/linux-defender-core/src/audit.rs:521
 msgid "Update virus database to ensure protection"
 msgstr "Cập nhật cơ sở dữ liệu virus để đảm bảo được bảo vệ"
 
-#: crates/linux-defender-core/src/audit.rs:537
+#: crates/linux-defender-core/src/audit.rs:541
 msgid "Database is critically outdated. Update immediately."
 msgstr "Cơ sở dữ liệu đã lỗi thời nghiêm trọng. Hãy cập nhật ngay."
 
-#: crates/linux-defender-core/src/audit.rs:558
+#: crates/linux-defender-core/src/audit.rs:562
 msgid "Database files exist but age could not be determined"
 msgstr "Đã có tệp cơ sở dữ liệu nhưng không xác định được tuổi của chúng"
 
-#: crates/linux-defender-core/src/audit.rs:563
+#: crates/linux-defender-core/src/audit.rs:567
 msgid "No virus database found"
 msgstr "Không tìm thấy cơ sở dữ liệu virus"
 
-#: crates/linux-defender-core/src/audit.rs:567
+#: crates/linux-defender-core/src/audit.rs:571
 msgid "Download virus database"
 msgstr "Tải xuống cơ sở dữ liệu virus"
 
-#: crates/linux-defender-core/src/audit.rs:585
+#: crates/linux-defender-core/src/audit.rs:589
 msgid "Service {name} is running"
 msgstr "Dịch vụ {name} đang chạy"
 
-#: crates/linux-defender-core/src/audit.rs:597
+#: crates/linux-defender-core/src/audit.rs:601
 msgid "Daemon is responding"
 msgstr "Dịch vụ đang phản hồi"
 
-#: crates/linux-defender-core/src/audit.rs:605
+#: crates/linux-defender-core/src/audit.rs:609
 msgid "ClamAV daemon is not running"
 msgstr "Dịch vụ ClamAV không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:607
+#: crates/linux-defender-core/src/audit.rs:611
 msgid "Start the daemon for faster scanning"
 msgstr "Khởi động dịch vụ để quét nhanh hơn"
 
-#: crates/linux-defender-core/src/audit.rs:628
+#: crates/linux-defender-core/src/audit.rs:632
 msgid "Freshclam service is active"
 msgstr "Dịch vụ Freshclam đang hoạt động"
 
-#: crates/linux-defender-core/src/audit.rs:636
+#: crates/linux-defender-core/src/audit.rs:640
 msgid "Freshclam automatic update service is not running"
 msgstr "Dịch vụ cập nhật tự động Freshclam không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:641
+#: crates/linux-defender-core/src/audit.rs:645
 msgid "Enable automatic database updates"
 msgstr "Bật cập nhật cơ sở dữ liệu tự động"
 
-#: crates/linux-defender-core/src/audit.rs:665
+#: crates/linux-defender-core/src/audit.rs:669
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:673
+#: crates/linux-defender-core/src/audit.rs:677
 msgid "Scheduled scans are not enabled"
 msgstr "Quét theo lịch chưa được bật"
 
-#: crates/linux-defender-core/src/audit.rs:675
+#: crates/linux-defender-core/src/audit.rs:679
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Hãy bật quét theo lịch trong Tùy chọn → Lịch quét"
 
-#: crates/linux-defender-core/src/audit.rs:686
+#: crates/linux-defender-core/src/audit.rs:690
 msgid "No scheduling backend is available on this system"
 msgstr "Không có phần mềm nền lập lịch trình nào sẵn sàng trên hệ thống này"
 
-#: crates/linux-defender-core/src/audit.rs:691
+#: crates/linux-defender-core/src/audit.rs:695
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "Quét theo lịch trình yêu cầu phiên người dùng systemd hoặc cron"
 
-#: crates/linux-defender-core/src/audit.rs:893
+#: crates/linux-defender-core/src/audit.rs:897
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:899
+#: crates/linux-defender-core/src/audit.rs:903
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} cổng đang lắng nghe, các cổng rủi ro: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:910
+#: crates/linux-defender-core/src/audit.rs:914
 msgid "Review if these services need to be exposed"
 msgstr "Xem xét liệu các dịch vụ này có thật sự cần được mở ra ngoài hay không"
 
-#: crates/linux-defender-core/src/audit.rs:917
+#: crates/linux-defender-core/src/audit.rs:921
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} cổng đang lắng nghe"
 
-#: crates/linux-defender-core/src/audit.rs:925
+#: crates/linux-defender-core/src/audit.rs:929
 msgid "Review open ports and close unnecessary services"
 msgstr "Xem lại các cổng đang mở và tắt các dịch vụ không cần thiết"
 
-#: crates/linux-defender-core/src/audit.rs:938
+#: crates/linux-defender-core/src/audit.rs:942
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "Không thể đọc một số dòng socket mạng."
 
-#: crates/linux-defender-core/src/audit.rs:945
+#: crates/linux-defender-core/src/audit.rs:949
 msgid "No open ports detected"
 msgstr "Không phát hiện cổng nào đang mở"
 
-#: crates/linux-defender-core/src/audit.rs:997
+#: crates/linux-defender-core/src/audit.rs:1001
 msgid "AppArmor is enabled"
 msgstr "AppArmor đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1007
+#: crates/linux-defender-core/src/audit.rs:1011
 msgid "AppArmor module is loaded but not enabled"
 msgstr "Mô-đun AppArmor đã được nạp nhưng chưa bật"
 
-#: crates/linux-defender-core/src/audit.rs:1009
+#: crates/linux-defender-core/src/audit.rs:1013
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Bật AppArmor để chạy ứng dụng trong môi trường cô lập"
 
-#: crates/linux-defender-core/src/audit.rs:1032
+#: crates/linux-defender-core/src/audit.rs:1036
 msgid "SELinux is enforcing"
 msgstr "SELinux đang ở chế độ thực thi (enforcing)"
 
-#: crates/linux-defender-core/src/audit.rs:1040
+#: crates/linux-defender-core/src/audit.rs:1044
 msgid "SELinux is in permissive mode"
 msgstr "SELinux đang ở chế độ cho phép (permissive)"
 
-#: crates/linux-defender-core/src/audit.rs:1042
+#: crates/linux-defender-core/src/audit.rs:1046
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "Nên cân nhắc chuyển sang chế độ thực thi (enforcing) để bảo vệ tốt hơn"
 
-#: crates/linux-defender-core/src/audit.rs:1054
+#: crates/linux-defender-core/src/audit.rs:1058
 msgid "SELinux is disabled"
 msgstr "SELinux đã tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1057
+#: crates/linux-defender-core/src/audit.rs:1061
 msgid "Enable SELinux for mandatory access control"
 msgstr "Bật SELinux để kiểm soát truy cập bắt buộc"
 
-#: crates/linux-defender-core/src/audit.rs:1065
-#: crates/linux-defender-core/src/audit.rs:1076
+#: crates/linux-defender-core/src/audit.rs:1069
+#: crates/linux-defender-core/src/audit.rs:1080
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1103
-msgid "Automatic security updates are enabled"
-msgstr "Cập nhật bảo mật tự động đã bật"
-
-#: crates/linux-defender-core/src/audit.rs:1114
+#: crates/linux-defender-core/src/audit.rs:1118
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades đã được cài đặt nhưng đang tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1116
+#: crates/linux-defender-core/src/audit.rs:1120
 msgid "Enable automatic security updates"
 msgstr "Bật cập nhật bảo mật tự động"
 
-#: crates/linux-defender-core/src/audit.rs:1130
+#: crates/linux-defender-core/src/audit.rs:1134
 msgid "DNF automatic updates are enabled"
 msgstr "Cập nhật tự động của DNF đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1141
+#: crates/linux-defender-core/src/audit.rs:1145
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic đã được cài đặt nhưng bộ hẹn giờ chưa hoạt động"
 
-#: crates/linux-defender-core/src/audit.rs:1146
-msgid "Enable automatic updates"
-msgstr "Bật cập nhật tự động"
-
-#: crates/linux-defender-core/src/audit.rs:1160
+#: crates/linux-defender-core/src/audit.rs:1169
 msgid "Could not determine automatic update status"
 msgstr "Không thể xác định trạng thái cập nhật tự động"
 
-#: crates/linux-defender-core/src/audit.rs:1162
-msgid "Configure automatic security updates"
-msgstr "Cấu hình cập nhật bảo mật tự động"
-
-#: crates/linux-defender-core/src/audit.rs:1177
+#: crates/linux-defender-core/src/audit.rs:1188
 msgid "System reboot required to apply updates"
 msgstr "Cần khởi động lại hệ thống để áp dụng bản cập nhật"
 
-#: crates/linux-defender-core/src/audit.rs:1179
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "Reboot the system to apply pending security updates"
 msgstr "Khởi động lại hệ thống để áp dụng các bản cập nhật bảo mật đang chờ"
 
-#: crates/linux-defender-core/src/audit.rs:1201
+#: crates/linux-defender-core/src/audit.rs:1212
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1202
+#: crates/linux-defender-core/src/audit.rs:1213
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1209
+#: crates/linux-defender-core/src/audit.rs:1220
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1210
+#: crates/linux-defender-core/src/audit.rs:1221
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1225
+#: crates/linux-defender-core/src/audit.rs:1236
 msgid "{name} is installed but not running"
 msgstr "{name} đã được cài đặt nhưng không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1244
+#: crates/linux-defender-core/src/audit.rs:1255
 msgid "No intrusion detection system found"
 msgstr "Không tìm thấy hệ thống phát hiện xâm nhập"
 
-#: crates/linux-defender-core/src/audit.rs:1246
+#: crates/linux-defender-core/src/audit.rs:1257
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Cài đặt fail2ban hoặc CrowdSec để bảo vệ trước các cuộc tấn công"
 
-#: crates/linux-defender-core/src/audit.rs:1273
+#: crates/linux-defender-core/src/audit.rs:1284
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "Máy chủ SSH không chạy (không có bề mặt tấn công từ xa)"
 
-#: crates/linux-defender-core/src/audit.rs:1287
+#: crates/linux-defender-core/src/audit.rs:1298
 msgid "SSH server is running"
 msgstr "Máy chủ SSH đang chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1297
+#: crates/linux-defender-core/src/audit.rs:1308
 msgid "Could not read SSH configuration"
 msgstr "Không thể đọc cấu hình SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1316
+#: crates/linux-defender-core/src/audit.rs:1327
 msgid "Root login: {value}"
 msgstr "Đăng nhập root: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1328
+#: crates/linux-defender-core/src/audit.rs:1339
 msgid "Root login is allowed ({value})"
 msgstr "Đăng nhập root đang được cho phép ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1334
+#: crates/linux-defender-core/src/audit.rs:1345
 msgid "Disable root SSH login for security"
 msgstr "Tắt đăng nhập SSH bằng root để bảo mật"
 
-#: crates/linux-defender-core/src/audit.rs:1349
+#: crates/linux-defender-core/src/audit.rs:1360
 msgid "Password authentication is disabled (key-only)"
 msgstr "Xác thực bằng mật khẩu đã tắt (chỉ dùng khóa)"
 
-#: crates/linux-defender-core/src/audit.rs:1357
+#: crates/linux-defender-core/src/audit.rs:1368
 msgid "Password authentication is enabled"
 msgstr "Xác thực bằng mật khẩu đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1359
+#: crates/linux-defender-core/src/audit.rs:1370
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Nên cân nhắc tắt xác thực bằng mật khẩu và chuyển sang dùng khóa SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1377
+#: crates/linux-defender-core/src/audit.rs:1388
 msgid "X11 forwarding is disabled"
 msgstr "Chuyển tiếp X11 đã tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1385
+#: crates/linux-defender-core/src/audit.rs:1396
 msgid "X11 forwarding is enabled"
 msgstr "Chuyển tiếp X11 đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1387
+#: crates/linux-defender-core/src/audit.rs:1398
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Tắt chuyển tiếp X11 để thu hẹp bề mặt tấn công"
 
-#: crates/linux-defender-core/src/audit.rs:1450
+#: crates/linux-defender-core/src/audit.rs:1461
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1473
+#: crates/linux-defender-core/src/audit.rs:1484
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster đang chạy và bảo vệ các kết nối"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1499
+#: crates/linux-defender-core/src/audit.rs:1510
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 "Ủy quyền cho Linux Defender trong Portmaster để xem tình trạng từng mô-đun"
 
-#: crates/linux-defender-core/src/audit.rs:1505
+#: crates/linux-defender-core/src/audit.rs:1516
 msgid "Authorize"
 msgstr "Cấp quyền"
 
-#: crates/linux-defender-core/src/audit.rs:1516
+#: crates/linux-defender-core/src/audit.rs:1527
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster đã được cài đặt nhưng không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1518
+#: crates/linux-defender-core/src/audit.rs:1529
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Khởi động dịch vụ Portmaster để bật bảo vệ mạng"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1532
+#: crates/linux-defender-core/src/audit.rs:1543
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Không phát hiện — trình giám sát mạng và tường lửa ứng dụng tùy chọn"
 
-#: crates/linux-defender-core/src/audit.rs:1548
+#: crates/linux-defender-core/src/audit.rs:1559
 msgid "Could not probe Portmaster: {error}"
 msgstr "Không thể kiểm tra Portmaster: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1607
+#: crates/linux-defender-core/src/audit.rs:1618
 msgid "{name} is not installed"
 msgstr "{name} chưa được cài đặt"
 
-#: crates/linux-defender-core/src/audit.rs:1614
+#: crates/linux-defender-core/src/audit.rs:1625
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Cài đặt {name} để kiểm tra bảo mật toàn diện"
 
-#: crates/linux-defender-core/src/audit.rs:1620
+#: crates/linux-defender-core/src/audit.rs:1631
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Cài đặt chkrootkit để phát hiện rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1623
+#: crates/linux-defender-core/src/audit.rs:1634
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
-#: crates/linux-defender-core/src/audit.rs:1643
+#: crates/linux-defender-core/src/audit.rs:1654
 msgid "Authentication was cancelled"
 msgstr "Đã hủy xác thực"
 
-#: crates/linux-defender-core/src/audit.rs:1651
+#: crates/linux-defender-core/src/audit.rs:1662
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Kiểm tra bảo mật bằng Lynis đã hết thời gian chờ sau 5 phút"
 
-#: crates/linux-defender-core/src/audit.rs:1653
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "Quét rootkit đã hết thời gian chờ sau 5 phút"
 
-#: crates/linux-defender-core/src/audit.rs:1673
-#: crates/linux-defender-core/src/audit.rs:1720
+#: crates/linux-defender-core/src/audit.rs:1684
+#: crates/linux-defender-core/src/audit.rs:1731
 msgid "Failed to run Lynis: {error}"
 msgstr "Không thể chạy Lynis: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1679
+#: crates/linux-defender-core/src/audit.rs:1690
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1749
+#: crates/linux-defender-core/src/audit.rs:1760
 msgid "Score: {score}/100"
 msgstr "Điểm: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1757
+#: crates/linux-defender-core/src/audit.rs:1768
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "Chạy “sudo lynis audit system” để xem các khuyến nghị chi tiết"
 
-#: crates/linux-defender-core/src/audit.rs:1774
+#: crates/linux-defender-core/src/audit.rs:1785
 msgid "Audit completed (exit code {code})"
 msgstr "Đã hoàn tất kiểm tra bảo mật (mã thoát {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1831
-#: crates/linux-defender-core/src/audit.rs:1845
+#: crates/linux-defender-core/src/audit.rs:1842
+#: crates/linux-defender-core/src/audit.rs:1856
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Không thể hoàn tất quét rootkit (mã thoát {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1859
+#: crates/linux-defender-core/src/audit.rs:1870
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1862
+#: crates/linux-defender-core/src/audit.rs:1873
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1888
+#: crates/linux-defender-core/src/audit.rs:1899
 msgid "No rootkits detected"
 msgstr "Không phát hiện rootkit nào"
 
-#: crates/linux-defender-core/src/audit.rs:1900
+#: crates/linux-defender-core/src/audit.rs:1911
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "Phát hiện {count} rootkit tiềm ẩn"
 
-#: crates/linux-defender-core/src/audit.rs:1908
+#: crates/linux-defender-core/src/audit.rs:1919
 msgid "Investigate the detected threats immediately"
 msgstr "Hãy điều tra ngay các mối đe dọa đã phát hiện"
 
-#: crates/linux-defender-core/src/audit.rs:2069
+#: crates/linux-defender-core/src/audit.rs:2080
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Tường lửa"
@@ -1090,7 +1093,7 @@ msgstr[0] "Đã quét {count} tệp trong {duration:.1f}s"
 
 #: crates/linux-defender-core/src/cli.rs:934
 #: crates/linux-defender-core/src/cli.rs:2352
-#: crates/linux-defender-core/src/scanner.rs:3235
+#: crates/linux-defender-core/src/scanner.rs:3240
 msgid "Scan cancelled by user"
 msgstr "Người dùng đã hủy quá trình quét"
 
@@ -1116,7 +1119,8 @@ msgid_plural ""
 "Left in place: {count} YARA rule matches. Check them before you move them to "
 "quarantine."
 msgstr[0] ""
-"\nĐể nguyên: {count} kết quả khớp quy tắc YARA. Hãy kiểm tra trước khi chuyển "
+"\n"
+"Để nguyên: {count} kết quả khớp quy tắc YARA. Hãy kiểm tra trước khi chuyển "
 "vào khu cách ly."
 
 #: crates/linux-defender-core/src/cli.rs:984
@@ -1139,7 +1143,7 @@ msgstr ""
 "Không thể cách ly:"
 
 #: crates/linux-defender-core/src/cli.rs:1006
-#: crates/linux-defender-core/src/logs.rs:1640
+#: crates/linux-defender-core/src/logs.rs:1681
 msgid "Threats Detected"
 msgstr "Phát hiện mối đe dọa"
 
@@ -1188,7 +1192,7 @@ msgid "No quarantined files."
 msgstr "Không có tệp nào đã cách ly."
 
 #: crates/linux-defender-core/src/cli.rs:1099
-#: crates/linux-defender-core/src/logs.rs:1288
+#: crates/linux-defender-core/src/logs.rs:1329
 msgid "ID"
 msgstr "ID"
 
@@ -1505,17 +1509,17 @@ msgid "No scan history found."
 msgstr "Không tìm thấy lịch sử quét."
 
 #: crates/linux-defender-core/src/cli.rs:2013
-#: crates/linux-defender-core/src/logs.rs:1298
+#: crates/linux-defender-core/src/logs.rs:1339
 msgid "Type"
 msgstr "Loại"
 
 #: crates/linux-defender-core/src/cli.rs:2014
-#: crates/linux-defender-core/src/logs.rs:1303
+#: crates/linux-defender-core/src/logs.rs:1344
 msgid "Status"
 msgstr "Trạng thái"
 
 #: crates/linux-defender-core/src/cli.rs:2015
-#: crates/linux-defender-core/src/logs.rs:1322
+#: crates/linux-defender-core/src/logs.rs:1363
 msgid "Summary"
 msgstr "Tóm tắt"
 
@@ -1544,9 +1548,9 @@ msgid ""
 "       linux-defender yara update [--tier core|extended|full] [--force]\n"
 "       linux-defender yara scan [--rules FILE] [--json] PATH..."
 msgstr ""
-"Cách dùng: linux-defender yara status\n           linux-defender yara update "
-"[--tier core|extended|full] [--force]\n           linux-defender yara scan "
-"[--rules FILE] [--json] PATH..."
+"Cách dùng: linux-defender yara status\n"
+"           linux-defender yara update [--tier core|extended|full] [--force]\n"
+"           linux-defender yara scan [--rules FILE] [--json] PATH..."
 
 #: crates/linux-defender-core/src/config.rs:431
 #: crates/linux-defender-core/src/config.rs:450
@@ -1557,64 +1561,64 @@ msgstr "Không tìm thấy tệp cấu hình"
 msgid "Invalid scheduled scan configuration: {error}"
 msgstr "Cấu hình quét theo lịch không hợp lệ: {error}"
 
-#: crates/linux-defender-core/src/config.rs:574
-#: crates/linux-defender-core/src/config.rs:632
+#: crates/linux-defender-core/src/config.rs:575
+#: crates/linux-defender-core/src/config.rs:635
 msgid "Not attempted because an earlier direct configuration write failed"
 msgstr "Chưa thực hiện vì một lần ghi cấu hình trực tiếp trước đó đã thất bại"
 
-#: crates/linux-defender-core/src/config.rs:612
+#: crates/linux-defender-core/src/config.rs:614
 msgid "Protected configuration write failed"
 msgstr "Ghi cấu hình được bảo vệ thất bại"
 
-#: crates/linux-defender-core/src/config.rs:695
+#: crates/linux-defender-core/src/config.rs:698
 msgid "Cannot save configuration paths: {error}"
 msgstr "Không thể lưu đường dẫn cấu hình: {error}"
 
-#: crates/linux-defender-core/src/config.rs:725
-#: crates/linux-defender-core/src/config.rs:759
+#: crates/linux-defender-core/src/config.rs:728
+#: crates/linux-defender-core/src/config.rs:762
 msgid "Cannot save scheduled scan preferences: {error}"
 msgstr "Không thể lưu tùy chọn quét theo lịch: {error}"
 
-#: crates/linux-defender-core/src/config.rs:738
-#: crates/linux-defender-core/src/config.rs:747
+#: crates/linux-defender-core/src/config.rs:741
+#: crates/linux-defender-core/src/config.rs:750
 msgid "Failed to apply scheduled scan configuration: {error}"
 msgstr "Không thể áp dụng cấu hình quét theo lịch: {error}"
 
-#: crates/linux-defender-core/src/config.rs:821
+#: crates/linux-defender-core/src/config.rs:825
 msgid "Configuration path appears more than once: {path}"
 msgstr "Đường dẫn cấu hình xuất hiện nhiều lần: {path}"
 
-#: crates/linux-defender-core/src/config.rs:829
+#: crates/linux-defender-core/src/config.rs:833
 msgid "Configuration kinds sharing {setting} must use the same path"
 msgstr "Các loại cấu hình dùng chung {setting} phải dùng cùng một đường dẫn"
 
-#: crates/linux-defender-core/src/config.rs:850
-#: crates/linux-defender-core/src/config.rs:1236
+#: crates/linux-defender-core/src/config.rs:854
+#: crates/linux-defender-core/src/config.rs:1273
 msgid "{key}: value contains a control character"
 msgstr "{key}: value contains a control character"
 
-#: crates/linux-defender-core/src/config.rs:857
+#: crates/linux-defender-core/src/config.rs:861
 msgid "Cannot prepare {path}: {error}"
 msgstr "Không thể chuẩn bị {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:955
+#: crates/linux-defender-core/src/config.rs:960
 msgid "Cannot read {path}: {error}"
 msgstr "Không thể đọc {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:965
+#: crates/linux-defender-core/src/config.rs:970
 msgid "Configuration is not a regular file: {path}"
 msgstr "Cấu hình không phải là tệp thông thường: {path}"
 
-#: crates/linux-defender-core/src/config.rs:971
+#: crates/linux-defender-core/src/config.rs:976
 msgid "Cannot create {path}: {error}"
 msgstr "Không thể tạo {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:980
+#: crates/linux-defender-core/src/config.rs:985
 msgid "Cannot write {path}: {error}"
 msgstr "Không thể ghi {path}: {error}"
 
-#: crates/linux-defender-core/src/config.rs:1130
-#: crates/linux-defender-core/src/config.rs:1140
+#: crates/linux-defender-core/src/config.rs:1135
+#: crates/linux-defender-core/src/config.rs:1145
 msgid "Configuration directive {key} cannot be changed through Linux Defender"
 msgstr "Configuration directive {key} cannot be changed through Linux Defender"
 
@@ -1626,7 +1630,7 @@ msgstr "{key}: command hooks are not allowed in Linux Defender configuration"
 msgid "{key}: running ClamAV as root is not allowed"
 msgstr "{key}: running ClamAV as root is not allowed"
 
-#: crates/linux-defender-core/src/config.rs:1189
+#: crates/linux-defender-core/src/config.rs:1196
 msgid ""
 "On-Access scanning requires at least one loop-prevention exclusion: Exclude "
 "Username, Exclude User ID, or Exclude Root User"
@@ -1634,46 +1638,46 @@ msgstr ""
 "Quét thời gian thực cần ít nhất một ngoại lệ để tránh vòng lặp quét: Loại "
 "trừ tên người dùng, Loại trừ ID người dùng hoặc Loại trừ người dùng root"
 
-#: crates/linux-defender-core/src/config.rs:1242
+#: crates/linux-defender-core/src/config.rs:1279
 msgid "{key}: invalid boolean value: {value}"
 msgstr "{key}: giá trị boolean không hợp lệ: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1272
+#: crates/linux-defender-core/src/config.rs:1309
 msgid "{key}: value {value} is below minimum {minimum}"
 msgstr "{key}: giá trị {value} nhỏ hơn mức tối thiểu {minimum}"
 
-#: crates/linux-defender-core/src/config.rs:1283
+#: crates/linux-defender-core/src/config.rs:1320
 msgid "{key}: value {value} exceeds maximum {maximum}"
 msgstr "{key}: giá trị {value} vượt quá mức tối đa {maximum}"
 
-#: crates/linux-defender-core/src/config.rs:1295
+#: crates/linux-defender-core/src/config.rs:1332
 msgid "{key}: not a valid integer: {value}"
 msgstr "{key}: không phải số nguyên hợp lệ: {value}"
 
-#: crates/linux-defender-core/src/config.rs:1304
+#: crates/linux-defender-core/src/config.rs:1341
 msgid "{key}: size must start with a number: {value}"
 msgstr "{key}: kích thước phải bắt đầu bằng một số: {value}"
 
 #. Translators: '..' is a literal path-traversal token shown unchanged; {key} is a setting name.
-#: crates/linux-defender-core/src/config.rs:1321
+#: crates/linux-defender-core/src/config.rs:1358
 msgid "{key}: path must be non-empty and cannot traverse with '..'"
 msgstr "{key}: path must be non-empty and cannot traverse with '..'"
 
 #. Translators: {key} is a setting name; the quoted paths are fixed locations.
-#: crates/linux-defender-core/src/config.rs:1341
+#: crates/linux-defender-core/src/config.rs:1378
 msgid "{key}: path must stay inside the standard ClamAV directories"
 msgstr "{key}: path must stay inside the standard ClamAV directories"
 
-#: crates/linux-defender-core/src/config.rs:1361
+#: crates/linux-defender-core/src/config.rs:1398
 msgid "{key}: string value cannot be empty"
 msgstr "{key}: giá trị chuỗi không được để trống"
 
-#: crates/linux-defender-core/src/config.rs:1372
+#: crates/linux-defender-core/src/config.rs:1409
 msgid "{key}: URL must start with http(s)://, ftp(s)://, or file://"
 msgstr "{key}: URL phải bắt đầu bằng http(s)://, ftp(s):// hoặc file://"
 
 #. Translators: The em dash separates the fallback state from its security warning.
-#: crates/linux-defender-core/src/credentials.rs:240
+#: crates/linux-defender-core/src/credentials.rs:245
 msgid "Stored in settings file (keyring unavailable — less secure)"
 msgstr "Lưu trong tệp cài đặt (kho khóa không khả dụng — kém an toàn hơn)"
 
@@ -1682,47 +1686,47 @@ msgstr "Lưu trong tệp cài đặt (kho khóa không khả dụng — kém an 
 msgid "translator-credits"
 msgstr "dinhkarate"
 
-#: crates/linux-defender-core/src/host.rs:591
+#: crates/linux-defender-core/src/host.rs:555
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:597
+#: crates/linux-defender-core/src/host.rs:561
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:603
+#: crates/linux-defender-core/src/host.rs:567
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:608
+#: crates/linux-defender-core/src/host.rs:572
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1298
+#: crates/linux-defender-core/src/host.rs:1262
 msgid "Daemon not responding: {error}"
 msgstr "Dịch vụ không phản hồi: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1301
+#: crates/linux-defender-core/src/host.rs:1265
 msgid "{binary} found but returned error: {error}"
 msgstr "Đã tìm thấy {binary} nhưng chương trình trả về lỗi: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1306
+#: crates/linux-defender-core/src/host.rs:1270
 msgid "{service} is active"
 msgstr "{service} đang hoạt động"
 
-#: crates/linux-defender-core/src/host.rs:1309
+#: crates/linux-defender-core/src/host.rs:1273
 msgid "No virus database files found in {path}"
 msgstr "Không tìm thấy tệp cơ sở dữ liệu virus nào trong {path}"
 
-#: crates/linux-defender-core/src/host.rs:1315
+#: crates/linux-defender-core/src/host.rs:1279
 msgid "Error accessing database {path}: {error}"
 msgstr "Lỗi khi truy cập cơ sở dữ liệu {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1321
+#: crates/linux-defender-core/src/host.rs:1285
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} chưa được cài đặt. Hãy cài đặt bằng lệnh: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1331
+#: crates/linux-defender-core/src/host.rs:1295
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1730,72 +1734,72 @@ msgstr ""
 "{binary} chưa được cài đặt. Hãy cài đặt gói ClamAV cần thiết cho bản phân "
 "phối đang dùng."
 
-#: crates/linux-defender-core/src/logs.rs:1281
+#: crates/linux-defender-core/src/logs.rs:1322
 msgid "SCAN LOG"
 msgstr "NHẬT KÝ QUÉT"
 
-#: crates/linux-defender-core/src/logs.rs:1283
+#: crates/linux-defender-core/src/logs.rs:1324
 msgid "UPDATE LOG"
 msgstr "NHẬT KÝ CẬP NHẬT"
 
-#: crates/linux-defender-core/src/logs.rs:1293
+#: crates/linux-defender-core/src/logs.rs:1334
 msgid "Timestamp"
 msgstr "Thời điểm"
 
-#: crates/linux-defender-core/src/logs.rs:1308
+#: crates/linux-defender-core/src/logs.rs:1349
 msgid "Duration"
 msgstr "Thời lượng"
 
-#: crates/linux-defender-core/src/logs.rs:1316
+#: crates/linux-defender-core/src/logs.rs:1357
 msgid "Full Output"
 msgstr "Toàn bộ đầu ra"
 
-#: crates/linux-defender-core/src/logs.rs:1347
+#: crates/linux-defender-core/src/logs.rs:1388
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} giây"
 
-#: crates/linux-defender-core/src/logs.rs:1356
+#: crates/linux-defender-core/src/logs.rs:1397
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1368
+#: crates/linux-defender-core/src/logs.rs:1409
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1627
+#: crates/linux-defender-core/src/logs.rs:1668
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Quét hoàn tất"
 
-#: crates/linux-defender-core/src/logs.rs:1630
+#: crates/linux-defender-core/src/logs.rs:1671
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Tìm thấy {count} mối đe dọa{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1645
+#: crates/linux-defender-core/src/logs.rs:1686
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Đã hủy quét"
 
-#: crates/linux-defender-core/src/logs.rs:1648
+#: crates/linux-defender-core/src/logs.rs:1689
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Lỗi quét"
 
-#: crates/linux-defender-core/src/logs.rs:1659
+#: crates/linux-defender-core/src/logs.rs:1700
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Đã quét: {count} tệp"
 
-#: crates/linux-defender-core/src/logs.rs:1666
+#: crates/linux-defender-core/src/logs.rs:1707
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} thư mục"
 
-#: crates/linux-defender-core/src/logs.rs:1677
+#: crates/linux-defender-core/src/logs.rs:1718
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Số mối đe dọa tìm thấy: {count}"
@@ -1877,56 +1881,56 @@ msgid "Failed to remove {path}: {error}"
 msgstr "Failed to remove {path}: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1202
+#: crates/linux-defender-core/src/privileged.rs:1204
 msgid "Authorization was cancelled while {operation}."
 msgstr "Đã hủy cấp quyền khi {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1208
+#: crates/linux-defender-core/src/privileged.rs:1210
 msgid "The privileged helper is unavailable while {operation}."
 msgstr "Trình trợ giúp đặc quyền không khả dụng khi {operation}."
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1214
+#: crates/linux-defender-core/src/privileged.rs:1216
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr "Trình trợ giúp đặc quyền đã từ chối PKEXEC_UID khi {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1220
+#: crates/linux-defender-core/src/privileged.rs:1222
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr "Trình trợ giúp đặc quyền báo không khớp giao thức khi {operation}."
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1226
+#: crates/linux-defender-core/src/privileged.rs:1228
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 "Trình trợ giúp đặc quyền gặp lỗi khi {operation} (mã thoát {code}): {detail}."
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1234
+#: crates/linux-defender-core/src/privileged.rs:1236
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr "Trình trợ giúp đặc quyền gặp lỗi khi {operation} (mã thoát {code})."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1241
+#: crates/linux-defender-core/src/privileged.rs:1243
 msgid "The privileged helper was terminated while {operation}."
 msgstr "Trình trợ giúp đặc quyền đã bị buộc dừng khi {operation}."
 
-#: crates/linux-defender-core/src/privileged.rs:1304
+#: crates/linux-defender-core/src/privileged.rs:1306
 msgid "Applying configuration"
 msgstr "đang áp dụng cấu hình"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1306
+#: crates/linux-defender-core/src/privileged.rs:1308
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr "{message} Một hoặc nhiều lần thay thế trước đó có thể đã thành công."
 
-#: crates/linux-defender-core/src/privileged.rs:1548
+#: crates/linux-defender-core/src/privileged.rs:1550
 msgid "Reading configuration"
 msgstr "đang đọc cấu hình"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3253
+#: crates/linux-defender-core/src/privileged.rs:3297
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -2106,7 +2110,7 @@ msgstr ""
 "Không tìm thấy tệp cơ sở dữ liệu ClamAV nào ở các vị trí tiêu chuẩn trên hệ "
 "thống chủ"
 
-#: crates/linux-defender-core/src/scanner.rs:658
+#: crates/linux-defender-core/src/scanner.rs:663
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2115,7 +2119,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:3242
+#: crates/linux-defender-core/src/scanner.rs:3247
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2125,33 +2129,33 @@ msgstr ""
 "dữ liệu có tồn tại và bạn có quyền đọc (ví dụ: thông qua nhóm 'clamav'), "
 "hoặc dùng phần nền daemon ClamAV."
 
-#: crates/linux-defender-core/src/scanner.rs:3255
+#: crates/linux-defender-core/src/scanner.rs:3260
 msgid "No files could be scanned"
 msgstr "Không thể quét tệp nào"
 
-#: crates/linux-defender-core/src/scanner.rs:3261
+#: crates/linux-defender-core/src/scanner.rs:3266
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "Mục tiêu quét không tồn tại hoặc chứa byte NUL không hợp lệ"
 
-#: crates/linux-defender-core/src/scanner.rs:3268
+#: crates/linux-defender-core/src/scanner.rs:3273
 msgid "Scan target is not a regular file or directory"
 msgstr "Mục tiêu quét không phải là tệp hoặc thư mục thông thường"
 
-#: crates/linux-defender-core/src/scanner.rs:3277
+#: crates/linux-defender-core/src/scanner.rs:3282
 msgid "Threats were detected, but details are unavailable."
 msgstr "Đã phát hiện các mối đe dọa, nhưng không có thông tin chi tiết."
 
-#: crates/linux-defender-core/src/scanner.rs:3289
+#: crates/linux-defender-core/src/scanner.rs:3294
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "Không thể truy cập {count} tệp"
 
-#: crates/linux-defender-core/src/scanner.rs:3302
+#: crates/linux-defender-core/src/scanner.rs:3307
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "Không thể đọc {count} tệp"
 
-#: crates/linux-defender-core/src/scanner.rs:3321
+#: crates/linux-defender-core/src/scanner.rs:3326
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2167,12 +2171,12 @@ msgid "The AppImage for scheduled scans is missing or cannot be executed."
 msgstr ""
 "Tệp AppImage cho các lần quét theo lịch bị thiếu hoặc không thể chạy được."
 
-#: crates/linux-defender-core/src/scheduler.rs:1270
+#: crates/linux-defender-core/src/scheduler.rs:1288
 msgid "Scheduled scan cancelled"
 msgstr "Đã hủy quét theo lịch"
 
 #. Translators: Keep `linux-defender-scheduled-scan`, flags, `PATH`, and command syntax unchanged; translate the `Usage:` label.
-#: crates/linux-defender-core/src/scheduler.rs:1289
+#: crates/linux-defender-core/src/scheduler.rs:1307
 msgid ""
 "Usage: linux-defender-scheduled-scan [--skip-on-battery] [--auto-quarantine] "
 "[--target PATH] [--dry-run] [--verbose|-v]"
@@ -2181,128 +2185,128 @@ msgstr ""
 "quarantine] [--target PATH] [--dry-run] [--verbose|-v]"
 
 #. Translators: The ellipsis indicates that the scheduled scan is starting.
-#: crates/linux-defender-core/src/scheduler.rs:1330
+#: crates/linux-defender-core/src/scheduler.rs:1348
 msgid "Linux Defender scheduled scan starting…"
 msgstr "Linux Defender scheduled scan starting…"
 
-#: crates/linux-defender-core/src/scheduler.rs:1339
+#: crates/linux-defender-core/src/scheduler.rs:1357
 msgid "Scheduled scan skipped (on battery power)"
 msgstr "Đã bỏ qua quét theo lịch (đang dùng pin)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1356
+#: crates/linux-defender-core/src/scheduler.rs:1374
 msgid "Warning: Target does not exist: {target}"
 msgstr "Cảnh báo: Mục tiêu không tồn tại: {target}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1368
+#: crates/linux-defender-core/src/scheduler.rs:1386
 msgid "Error: No valid scan targets found"
 msgstr "Lỗi: Không tìm thấy mục tiêu quét hợp lệ nào"
 
 #. Translators: The em dash separates the dry-run state from its consequence.
-#: crates/linux-defender-core/src/scheduler.rs:1372
+#: crates/linux-defender-core/src/scheduler.rs:1390
 msgid "Dry run mode — scan not executed"
 msgstr "Chế độ chạy thử — không thực hiện quét"
 
-#: crates/linux-defender-core/src/scheduler.rs:1380
+#: crates/linux-defender-core/src/scheduler.rs:1398
 msgid "  Skip on battery: {value}"
 msgstr "  Bỏ qua khi dùng pin: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1385
+#: crates/linux-defender-core/src/scheduler.rs:1403
 msgid "  Auto quarantine: {value}"
 msgstr "  Tự động cách ly: {value}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1393
+#: crates/linux-defender-core/src/scheduler.rs:1411
 msgid "  {count} target: {targets:?}"
 msgid_plural "  {count} targets: {targets:?}"
 msgstr[0] "  {count} mục tiêu: {targets:?}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1417
+#: crates/linux-defender-core/src/scheduler.rs:1435
 msgid "Scheduled scan failed: ClamAV not available"
 msgstr "Quét theo lịch thất bại: ClamAV không khả dụng"
 
 #. Translators: The em dash separates the unavailable component from `{error}`; preserve the raw diagnostic placeholder.
-#: crates/linux-defender-core/src/scheduler.rs:1427
+#: crates/linux-defender-core/src/scheduler.rs:1445
 msgid "Error: ClamAV not available — {error}"
 msgstr "Lỗi: ClamAV không khả dụng — {error}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1436
+#: crates/linux-defender-core/src/scheduler.rs:1454
 msgid "Scheduled Scan Failed"
 msgstr "Quét theo lịch thất bại"
 
-#: crates/linux-defender-core/src/scheduler.rs:1437
+#: crates/linux-defender-core/src/scheduler.rs:1455
 msgid "ClamAV is not available. Please install ClamAV."
 msgstr "ClamAV không khả dụng. Vui lòng cài đặt ClamAV."
 
-#: crates/linux-defender-core/src/scheduler.rs:1510
+#: crates/linux-defender-core/src/scheduler.rs:1528
 msgid "Scheduled scan found {infected} threat, {quarantined} quarantined"
 msgid_plural ""
 "Scheduled scan found {infected} threats, {quarantined} quarantined"
 msgstr[0] ""
 "Quét theo lịch phát hiện {infected} mối đe dọa, đã cách ly {quarantined}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1521
+#: crates/linux-defender-core/src/scheduler.rs:1539
 msgid "Scheduled scan found {count} threat"
 msgid_plural "Scheduled scan found {count} threats"
 msgstr[0] "Quét theo lịch phát hiện {count} mối đe dọa"
 
-#: crates/linux-defender-core/src/scheduler.rs:1530
+#: crates/linux-defender-core/src/scheduler.rs:1548
 msgid "Scheduled scan completed with errors"
 msgstr "Quét theo lịch đã hoàn tất nhưng có lỗi"
 
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
 #. Translators: The em dash separates the summary from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/scheduler.rs:1533
+#: crates/linux-defender-core/src/scheduler.rs:1551
 msgid "Scheduled scan completed — {count} file scanned, no threats"
 msgid_plural "Scheduled scan completed — {count} files scanned, no threats"
 msgstr[0] ""
 "Quét theo lịch đã hoàn tất — đã quét {count} tệp, không có mối đe dọa"
 
-#: crates/linux-defender-core/src/scheduler.rs:1548
+#: crates/linux-defender-core/src/scheduler.rs:1566
 msgid "Scan Duration: {duration:.1f} seconds"
 msgstr "Thời gian quét: {duration:.1f} giây"
 
-#: crates/linux-defender-core/src/scheduler.rs:1550
+#: crates/linux-defender-core/src/scheduler.rs:1568
 msgid "Files Scanned: {count}"
 msgstr "Số tệp đã quét: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1551
+#: crates/linux-defender-core/src/scheduler.rs:1569
 msgid "Threats Found: {count}"
 msgstr "Số mối đe dọa phát hiện: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1552
+#: crates/linux-defender-core/src/scheduler.rs:1570
 msgid "Targets: {targets}"
 msgstr "Mục tiêu: {targets}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1556
+#: crates/linux-defender-core/src/scheduler.rs:1574
 msgid "Quarantined: {count}"
 msgstr "Đã cách ly: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1561
+#: crates/linux-defender-core/src/scheduler.rs:1579
 msgid "Quarantine Failed: {count}"
 msgstr "Cách ly thất bại: {count}"
 
-#: crates/linux-defender-core/src/scheduler.rs:1589
+#: crates/linux-defender-core/src/scheduler.rs:1607
 msgid "Scheduled Scan: Threats Detected!"
 msgstr "Quét theo lịch: Phát hiện mối đe dọa!"
 
-#: crates/linux-defender-core/src/scheduler.rs:1595
+#: crates/linux-defender-core/src/scheduler.rs:1613
 msgid "Scheduled Scan Completed"
 msgstr "Quét theo lịch đã hoàn tất"
 
-#: crates/linux-defender-core/src/scheduler.rs:1596
+#: crates/linux-defender-core/src/scheduler.rs:1614
 msgid "Scan completed with some errors. Check logs for details."
 msgstr ""
 "Quá trình quét đã hoàn tất nhưng có một số lỗi. Xem nhật ký để biết chi tiết."
 
-#: crates/linux-defender-core/src/scheduler.rs:1604
+#: crates/linux-defender-core/src/scheduler.rs:1622
 msgid "Scheduled Scan Complete"
 msgstr "Quét theo lịch đã hoàn tất"
 
-#: crates/linux-defender-core/src/scheduler.rs:1617
+#: crates/linux-defender-core/src/scheduler.rs:1635
 msgid "Failed to quarantine: {count} file"
 msgid_plural "Failed to quarantine: {count} files"
 msgstr[0] "Không thể cách ly: {count} tệp"
 
-#: crates/linux-defender-core/src/scheduler.rs:1643
+#: crates/linux-defender-core/src/scheduler.rs:1661
 msgid ""
 "Battery level: {percent:.0f}%\n"
 "Scan skipped due to battery-aware settings."
@@ -2310,15 +2314,15 @@ msgstr ""
 "Mức pin: {percent:.0f}%\n"
 "Đã bỏ qua lượt quét do cài đặt tiết kiệm pin."
 
-#: crates/linux-defender-core/src/scheduler.rs:1648
+#: crates/linux-defender-core/src/scheduler.rs:1666
 msgid "Scan skipped due to battery-aware settings."
 msgstr "Đã bỏ qua lượt quét do cài đặt tiết kiệm pin."
 
-#: crates/linux-defender-core/src/scheduler.rs:1654
+#: crates/linux-defender-core/src/scheduler.rs:1672
 msgid "Skipping scan: running on battery power ({percent:.0f}%)"
 msgstr "Bỏ qua lượt quét: đang dùng pin ({percent:.0f}%)"
 
-#: crates/linux-defender-core/src/scheduler.rs:1659
+#: crates/linux-defender-core/src/scheduler.rs:1677
 msgid "Skipping scan: running on battery power"
 msgstr "Bỏ qua lượt quét: đang dùng pin"
 
@@ -2416,25 +2420,25 @@ msgid "Update failed with an unknown error. Check the logs for details."
 msgstr "Update failed with an unknown error. Check the logs for details."
 
 #. Translators: Keep `freshclam` unchanged.
-#: crates/linux-defender-core/src/updater.rs:803
+#: crates/linux-defender-core/src/updater.rs:821
 msgid "Could not find the running freshclam service"
 msgstr "Không tìm thấy dịch vụ freshclam đang chạy"
 
 #. Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
-#: crates/linux-defender-core/src/updater.rs:820
-#: crates/linux-defender-core/src/updater.rs:845
+#: crates/linux-defender-core/src/updater.rs:838
+#: crates/linux-defender-core/src/updater.rs:863
 msgid "Restart requested for the freshclam service ({unit})"
 msgstr "Đã yêu cầu khởi động lại dịch vụ freshclam ({unit})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1168
-#: crates/linux-defender-core/src/updater.rs:1465
+#: crates/linux-defender-core/src/updater.rs:1186
+#: crates/linux-defender-core/src/updater.rs:1483
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1199
+#: crates/linux-defender-core/src/updater.rs:1217
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] ""
@@ -2442,26 +2446,26 @@ msgstr[0] ""
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1338
+#: crates/linux-defender-core/src/updater.rs:1356
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] ""
 "Cập nhật cơ sở dữ liệu đã hoàn tất — đã cập nhật {count} cơ sở dữ liệu"
 
-#: crates/linux-defender-core/src/updater.rs:1348
+#: crates/linux-defender-core/src/updater.rs:1366
 msgid "Database update was requested but could not be confirmed"
 msgstr "Đã yêu cầu cập nhật cơ sở dữ liệu nhưng không thể xác nhận"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1352
+#: crates/linux-defender-core/src/updater.rs:1370
 msgid "Database update completed — Already up to date"
 msgstr "Cập nhật cơ sở dữ liệu đã hoàn tất — đã là phiên bản mới nhất"
 
-#: crates/linux-defender-core/src/updater.rs:1427
+#: crates/linux-defender-core/src/updater.rs:1445
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Tệp cấu hình freshclam đã chọn không tồn tại: {path}"
 
-#: crates/linux-defender-core/src/updater.rs:1510
+#: crates/linux-defender-core/src/updater.rs:1528
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
@@ -2470,7 +2474,7 @@ msgstr ""
 "liệu mới hơn nào xuất hiện. Hãy kiểm tra nhật ký dịch vụ."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1519
+#: crates/linux-defender-core/src/updater.rs:1537
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2487,7 +2491,7 @@ msgid "URLhaus Auth-Key deleted"
 msgstr "URLhaus Auth-Key deleted"
 
 #: crates/linux-defender-core/src/urlhaus.rs:113
-#: crates/linux-defender-core/src/urlscan.rs:289
+#: crates/linux-defender-core/src/urlscan.rs:329
 msgid "Keyring is unavailable; the stored key could not be checked"
 msgstr "Keyring is unavailable; the stored key could not be checked"
 
@@ -2495,37 +2499,42 @@ msgstr "Keyring is unavailable; the stored key could not be checked"
 msgid "No URLhaus Auth-Key was configured"
 msgstr "No URLhaus Auth-Key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:271
+#: crates/linux-defender-core/src/urlscan.rs:311
 msgid "urlscan API key saved"
 msgstr "urlscan API key saved"
 
-#: crates/linux-defender-core/src/urlscan.rs:285
+#: crates/linux-defender-core/src/urlscan.rs:325
 msgid "urlscan API key deleted"
 msgstr "urlscan API key deleted"
 
-#: crates/linux-defender-core/src/urlscan.rs:291
+#: crates/linux-defender-core/src/urlscan.rs:331
 msgid "No urlscan API key was configured"
 msgstr "No urlscan API key was configured"
 
-#: crates/linux-defender-core/src/urlscan.rs:321
+#: crates/linux-defender-core/src/urlscan.rs:372
 msgid "Enter a valid HTTP or HTTPS URL"
 msgstr "Enter a valid HTTP or HTTPS URL"
 
-#: crates/linux-defender-core/src/urlscan.rs:325
+#: crates/linux-defender-core/src/urlscan.rs:376
 msgid "URL must use HTTP or HTTPS and cannot contain login credentials"
 msgstr "URL must use HTTP or HTTPS and cannot contain login credentials"
 
-#: crates/linux-defender-core/src/urlscan.rs:330
-#: crates/linux-defender-core/src/virustotal.rs:1772
+#: crates/linux-defender-core/src/urlscan.rs:381
+#: crates/linux-defender-core/src/virustotal.rs:1802
 msgid "Private and local network addresses cannot be submitted"
 msgstr "Private and local network addresses cannot be submitted"
 
-#: crates/linux-defender-core/src/urlscan.rs:334
+#: crates/linux-defender-core/src/urlscan.rs:385
+#: crates/linux-defender-core/src/virustotal.rs:1773
+msgid "Scan cancelled"
+msgstr "Scan cancelled"
+
+#: crates/linux-defender-core/src/urlscan.rs:386
 msgid "urlscan response is too large"
 msgstr "urlscan response is too large"
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/urlscan.rs:335
+#: crates/linux-defender-core/src/urlscan.rs:387
 msgid ""
 "Could not connect to urlscan. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
@@ -2534,7 +2543,7 @@ msgstr ""
 "trong cài đặt proxy hệ thống hoặc trong HTTPS_PROXY."
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/urlscan.rs:340
+#: crates/linux-defender-core/src/urlscan.rs:392
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which urlscan lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
@@ -2542,15 +2551,11 @@ msgstr ""
 "Cài đặt proxy hệ thống chỉ cung cấp proxy SOCKS, mà tra cứu urlscan không "
 "thể sử dụng. Hãy định cấu hình proxy HTTP hoặc đặt HTTPS_PROXY."
 
-#: crates/linux-defender-core/src/virustotal.rs:1743
-msgid "Scan cancelled"
-msgstr "Scan cancelled"
-
-#: crates/linux-defender-core/src/virustotal.rs:1744
+#: crates/linux-defender-core/src/virustotal.rs:1774
 msgid "API rate limit exceeded"
 msgstr "API rate limit exceeded"
 
-#: crates/linux-defender-core/src/virustotal.rs:1745
+#: crates/linux-defender-core/src/virustotal.rs:1775
 msgid ""
 "Daily VirusTotal request limit reached. Try again later or raise the limit "
 "in Preferences."
@@ -2558,16 +2563,16 @@ msgstr ""
 "Đã đạt giới hạn yêu cầu VirusTotal hàng ngày. Hãy thử lại sau hoặc tăng giới "
 "hạn trong Tùy chọn."
 
-#: crates/linux-defender-core/src/virustotal.rs:1746
+#: crates/linux-defender-core/src/virustotal.rs:1776
 msgid "Invalid API key"
 msgstr "Invalid API key"
 
-#: crates/linux-defender-core/src/virustotal.rs:1747
+#: crates/linux-defender-core/src/virustotal.rs:1777
 msgid "Request timed out after retries"
 msgstr "Request timed out after retries"
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/virustotal.rs:1748
+#: crates/linux-defender-core/src/virustotal.rs:1778
 msgid ""
 "Could not connect to VirusTotal. If your network requires a proxy, set it in "
 "the system proxy settings or in HTTPS_PROXY."
@@ -2576,7 +2581,7 @@ msgstr ""
 "trong cài đặt proxy hệ thống hoặc trong HTTPS_PROXY."
 
 #. Translators: Keep HTTPS_PROXY unchanged; it is the name of an environment variable.
-#: crates/linux-defender-core/src/virustotal.rs:1753
+#: crates/linux-defender-core/src/virustotal.rs:1783
 msgid ""
 "The system proxy settings only offer a SOCKS proxy, which VirusTotal lookups "
 "cannot use. Configure an HTTP proxy or set HTTPS_PROXY."
@@ -2584,131 +2589,131 @@ msgstr ""
 "Cài đặt proxy hệ thống chỉ cung cấp proxy SOCKS, mà tra cứu VirusTotal không "
 "thể sử dụng. Hãy định cấu hình proxy HTTP hoặc đặt HTTPS_PROXY."
 
-#: crates/linux-defender-core/src/virustotal.rs:1758
+#: crates/linux-defender-core/src/virustotal.rs:1788
 msgid "Request failed"
 msgstr "Request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1759
+#: crates/linux-defender-core/src/virustotal.rs:1789
 msgid "API request failed"
 msgstr "API request failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1760
+#: crates/linux-defender-core/src/virustotal.rs:1790
 msgid "Invalid JSON response from API"
 msgstr "Invalid JSON response from API"
 
-#: crates/linux-defender-core/src/virustotal.rs:1761
+#: crates/linux-defender-core/src/virustotal.rs:1791
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: crates/linux-defender-core/src/virustotal.rs:1762
+#: crates/linux-defender-core/src/virustotal.rs:1792
 msgid "Analysis still in progress"
 msgstr "Analysis still in progress"
 
-#: crates/linux-defender-core/src/virustotal.rs:1764
+#: crates/linux-defender-core/src/virustotal.rs:1794
 msgid "Malformed response: missing analysis stats"
 msgstr "Malformed response: missing analysis stats"
 
-#: crates/linux-defender-core/src/virustotal.rs:1766
+#: crates/linux-defender-core/src/virustotal.rs:1796
 msgid "API key not configured"
 msgstr "API key not configured"
 
-#: crates/linux-defender-core/src/virustotal.rs:1767
+#: crates/linux-defender-core/src/virustotal.rs:1797
 msgid "Invalid URL"
 msgstr "Invalid URL"
 
-#: crates/linux-defender-core/src/virustotal.rs:1768
+#: crates/linux-defender-core/src/virustotal.rs:1798
 msgid "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 msgstr "Only HTTP and HTTPS URLs without embedded credentials can be submitted"
 
-#: crates/linux-defender-core/src/virustotal.rs:1776
+#: crates/linux-defender-core/src/virustotal.rs:1806
 msgid "API key lacks required permissions"
 msgstr "API key lacks required permissions"
 
-#: crates/linux-defender-core/src/virustotal.rs:1789
+#: crates/linux-defender-core/src/virustotal.rs:1819
 msgid "File too large ({size}MB). Maximum size is {max}MB"
 msgstr "Tệp quá lớn ({size}MB). Kích thước tối đa là {max}MB"
 
-#: crates/linux-defender-core/src/virustotal.rs:1793
+#: crates/linux-defender-core/src/virustotal.rs:1823
 msgid "Invalid file path"
 msgstr "Đường dẫn tệp không hợp lệ"
 
-#: crates/linux-defender-core/src/virustotal.rs:1795
+#: crates/linux-defender-core/src/virustotal.rs:1825
 msgid "Path is not a regular file"
 msgstr "Đường dẫn không phải là tệp thông thường"
 
-#: crates/linux-defender-core/src/virustotal.rs:1797
+#: crates/linux-defender-core/src/virustotal.rs:1827
 msgid "File changed while hashing"
 msgstr "Tệp đã thay đổi trong khi tính mã băm"
 
-#: crates/linux-defender-core/src/virustotal.rs:1799
+#: crates/linux-defender-core/src/virustotal.rs:1829
 msgid "File changed before upload"
 msgstr "Tệp đã thay đổi trước khi tải lên"
 
-#: crates/linux-defender-core/src/virustotal.rs:1801
+#: crates/linux-defender-core/src/virustotal.rs:1831
 msgid "File changed during upload"
 msgstr "Tệp đã thay đổi trong khi tải lên"
 
-#: crates/linux-defender-core/src/virustotal.rs:1810
+#: crates/linux-defender-core/src/virustotal.rs:1840
 #: desktop/src-tauri/src/notifications.rs:173
 msgid "VirusTotal: Clean scan"
 msgstr "VirusTotal: Kết quả quét sạch"
 
-#: crates/linux-defender-core/src/virustotal.rs:1813
+#: crates/linux-defender-core/src/virustotal.rs:1843
 #: desktop/src-tauri/src/notifications.rs:175
 msgid "VirusTotal: {detections}/{total} engines detected threats"
 msgstr "VirusTotal: {detections}/{total} công cụ phát hiện mối đe dọa"
 
-#: crates/linux-defender-core/src/virustotal.rs:1820
+#: crates/linux-defender-core/src/virustotal.rs:1850
 #: desktop/src-tauri/src/notifications.rs:179
 msgid "VirusTotal: Threats detected"
 msgstr "VirusTotal: Phát hiện mối đe dọa"
 
-#: crates/linux-defender-core/src/virustotal.rs:1821
+#: crates/linux-defender-core/src/virustotal.rs:1851
 #: desktop/src-tauri/src/notifications.rs:181
 msgid "VirusTotal: Rate limit exceeded"
 msgstr "VirusTotal: Bị giới hạn tạm thời"
 
-#: crates/linux-defender-core/src/virustotal.rs:1822
+#: crates/linux-defender-core/src/virustotal.rs:1852
 #: desktop/src-tauri/src/notifications.rs:180
 msgid "VirusTotal: Analysis pending"
 msgstr "VirusTotal: Đang chờ phân tích"
 
-#: crates/linux-defender-core/src/virustotal.rs:1825
+#: crates/linux-defender-core/src/virustotal.rs:1855
 msgid "VirusTotal: File not previously analyzed"
 msgstr "VirusTotal: Tệp chưa từng được phân tích"
 
-#: crates/linux-defender-core/src/virustotal.rs:1827
+#: crates/linux-defender-core/src/virustotal.rs:1857
 #: desktop/src-tauri/src/notifications.rs:182
 msgid "VirusTotal: File too large for upload"
 msgstr "VirusTotal: Tệp quá lớn để tải lên"
 
-#: crates/linux-defender-core/src/virustotal.rs:1828
+#: crates/linux-defender-core/src/virustotal.rs:1858
 #: desktop/src-tauri/src/notifications.rs:183
 msgid "VirusTotal: Scan error"
 msgstr "VirusTotal: Lỗi quét"
 
-#: crates/linux-defender-core/src/virustotal.rs:1833
+#: crates/linux-defender-core/src/virustotal.rs:1863
 msgid "Detections: {detections}/{total}"
 msgstr "Số phát hiện: {detections}/{total}"
 
-#: crates/linux-defender-core/src/virustotal.rs:1847
+#: crates/linux-defender-core/src/virustotal.rs:1877
 msgid "Error: {error}"
 msgstr "Lỗi: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:2391
+#: crates/linux-defender-core/src/virustotal.rs:2421
 msgid "API key saved"
 msgstr "Đã lưu khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:2404
+#: crates/linux-defender-core/src/virustotal.rs:2434
 msgid "API key deleted"
 msgstr "Đã xóa khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:2406
+#: crates/linux-defender-core/src/virustotal.rs:2436
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:2408
+#: crates/linux-defender-core/src/virustotal.rs:2438
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -2757,216 +2762,216 @@ msgstr "Đang quét thiết bị"
 msgid "Device Scan Complete"
 msgstr "Đã quét xong thiết bị"
 
-#: desktop/src-tauri/src/runtime.rs:566
+#: desktop/src-tauri/src/runtime.rs:567
 msgid "Quick Scan"
 msgstr "Quét nhanh"
 
-#: desktop/src-tauri/src/runtime.rs:567
+#: desktop/src-tauri/src/runtime.rs:568
 msgid "Full Scan"
 msgstr "Quét toàn bộ"
 
-#: desktop/src-tauri/src/runtime.rs:568
+#: desktop/src-tauri/src/runtime.rs:569
 msgid "Home Folder"
 msgstr "Thư mục chính"
 
-#: desktop/src-tauri/src/runtime.rs:569
+#: desktop/src-tauri/src/runtime.rs:570
 msgid "Update Database"
 msgstr "Cập nhật cơ sở dữ liệu"
 
-#: desktop/src-tauri/src/runtime.rs:570
+#: desktop/src-tauri/src/runtime.rs:571
 msgid "Scan Profile"
 msgstr "Quét theo hồ sơ"
 
-#: desktop/src-tauri/src/runtime.rs:571
+#: desktop/src-tauri/src/runtime.rs:572
 msgid "Quit"
 msgstr "Thoát"
 
-#: desktop/src-tauri/src/runtime.rs:572
+#: desktop/src-tauri/src/runtime.rs:573
 msgid "Scanning…"
 msgstr "Đang quét…"
 
-#: desktop/src-tauri/src/runtime.rs:573
+#: desktop/src-tauri/src/runtime.rs:574
 msgid "Updating…"
 msgstr "Đang cập nhật…"
 
-#: desktop/src-tauri/src/runtime.rs:986
+#: desktop/src-tauri/src/runtime.rs:987
 msgid "Add Folders"
 msgstr "Thêm thư mục"
 
-#: desktop/src-tauri/src/runtime.rs:988
+#: desktop/src-tauri/src/runtime.rs:989
 msgid "Add Files"
 msgstr "Thêm tệp"
 
-#: desktop/src-tauri/src/runtime.rs:1073
+#: desktop/src-tauri/src/runtime.rs:1074
 msgid "Export"
 msgstr "Xuất"
 
-#: desktop/src-tauri/src/runtime.rs:1335
+#: desktop/src-tauri/src/runtime.rs:1336
 msgid "Open"
 msgstr "Mở"
 
-#: desktop/src/App.tsx:123 desktop/src/pages/Overview.tsx:146
+#: desktop/src/App.tsx:121 desktop/src/pages/Overview.tsx:146
 msgid "Overview"
 msgstr "Tổng quan"
 
-#: desktop/src/App.tsx:125 desktop/src/App.tsx:1271
+#: desktop/src/App.tsx:123 desktop/src/App.tsx:1249
 #: desktop/src/pages/Scan.tsx:832 desktop/src/pages/Scan.tsx:834
 msgid "Scan"
 msgstr "Quét"
 
-#: desktop/src/App.tsx:127 desktop/src/pages/Database.tsx:288
+#: desktop/src/App.tsx:125 desktop/src/pages/Database.tsx:288
 #: desktop/src/pages/Preferences.tsx:37
 msgid "Database"
 msgstr "Cơ sở dữ liệu"
 
-#: desktop/src/App.tsx:129 desktop/src/pages/Logs.tsx:386
+#: desktop/src/App.tsx:127 desktop/src/pages/Logs.tsx:386
 msgid "Logs"
 msgstr "Nhật ký"
 
-#: desktop/src/App.tsx:131
+#: desktop/src/App.tsx:129
 msgid "Components"
 msgstr "Thành phần"
 
-#: desktop/src/App.tsx:135 desktop/src/pages/Overview.tsx:173
+#: desktop/src/App.tsx:133 desktop/src/pages/Overview.tsx:173
 #: desktop/src/pages/Statistics.tsx:139
 msgid "Statistics"
 msgstr "Thống kê"
 
-#: desktop/src/App.tsx:137
+#: desktop/src/App.tsx:135
 msgid "Audit"
 msgstr "Kiểm tra bảo mật"
 
-#: desktop/src/App.tsx:139
+#: desktop/src/App.tsx:137
 msgid "Network"
 msgstr "Mạng"
 
-#: desktop/src/App.tsx:141 desktop/src/App.tsx:1054 desktop/src/App.tsx:1153
-#: desktop/src/App.tsx:1273 desktop/src/pages/Preferences.tsx:212
+#: desktop/src/App.tsx:139 desktop/src/App.tsx:1032 desktop/src/App.tsx:1131
+#: desktop/src/App.tsx:1251 desktop/src/pages/Preferences.tsx:208
 msgid "Preferences"
 msgstr "Tùy chọn"
 
-#: desktop/src/App.tsx:143
+#: desktop/src/App.tsx:141
 msgid "Profiles"
 msgstr "Hồ sơ quét"
 
-#: desktop/src/App.tsx:145 desktop/src/pages/Results.tsx:347
+#: desktop/src/App.tsx:143 desktop/src/pages/Results.tsx:347
 #: desktop/src/pages/Results.tsx:348
 msgid "Results"
 msgstr "Kết quả"
 
-#: desktop/src/App.tsx:339 desktop/src/pages/ConfigPreferences.tsx:646
+#: desktop/src/App.tsx:313 desktop/src/pages/ConfigPreferences.tsx:679
 msgid "Could not open link"
 msgstr "Không thể mở liên kết"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:486 desktop/src/App.tsx:501 desktop/src/App.tsx:519
+#: desktop/src/App.tsx:460 desktop/src/App.tsx:475 desktop/src/App.tsx:493
 #: desktop/src/pages/Scan.tsx:594
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Đang quét — hãy đợi quá trình quét hoàn tất trước khi thay đổi mục tiêu"
 
-#: desktop/src/App.tsx:565
+#: desktop/src/App.tsx:539
 msgid "The privileged-helper installation returned an invalid status."
 msgstr ""
 "Quá trình cài đặt trình trợ giúp đặc quyền trả về trạng thái không hợp lệ."
 
-#: desktop/src/App.tsx:572
+#: desktop/src/App.tsx:546
 msgid "The privileged helper was installed successfully."
 msgstr "Đã cài đặt trình trợ giúp đặc quyền thành công."
 
-#: desktop/src/App.tsx:574
+#: desktop/src/App.tsx:548
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "Trình trợ giúp đặc quyền vẫn chưa khả dụng. Hãy thử lại hoặc cài đặt thủ "
 "công."
 
-#: desktop/src/App.tsx:923
+#: desktop/src/App.tsx:901
 msgid "The privileged-helper status returned an invalid response."
 msgstr ""
 "Yêu cầu kiểm tra trạng thái trình trợ giúp đặc quyền trả về phản hồi không "
 "hợp lệ."
 
-#: desktop/src/App.tsx:1045
+#: desktop/src/App.tsx:1023
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:1052
+#: desktop/src/App.tsx:1030
 msgid "Back"
 msgstr "Quay lại"
 
-#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060 desktop/src/App.tsx:1062
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/App.tsx:1037 desktop/src/App.tsx:1038 desktop/src/App.tsx:1040
+#: desktop/src/pages/ConfigPreferences.tsx:1202
 #: desktop/src/pages/Profiles.tsx:113 desktop/src/pages/Scan.tsx:292
 msgid "Saving…"
 msgstr "Đang lưu…"
 
-#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060
+#: desktop/src/App.tsx:1037 desktop/src/App.tsx:1038
 msgid "Save every pending change"
 msgstr "Save every pending change"
 
-#: desktop/src/App.tsx:1059 desktop/src/App.tsx:1060
+#: desktop/src/App.tsx:1037 desktop/src/App.tsx:1038
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1062 desktop/src/pages/Preferences.tsx:58
+#: desktop/src/App.tsx:1040 desktop/src/pages/Preferences.tsx:58
 msgid "Save"
 msgstr "Lưu"
 
-#: desktop/src/App.tsx:1085
+#: desktop/src/App.tsx:1063
 msgid "Scan File or Folder"
 msgstr "Quét tệp hoặc thư mục"
 
-#: desktop/src/App.tsx:1092
+#: desktop/src/App.tsx:1070
 msgid "Choose scan targets"
 msgstr "Chọn mục tiêu quét"
 
-#: desktop/src/App.tsx:1102
+#: desktop/src/App.tsx:1080
 msgid "Scan Files"
 msgstr "Quét tệp"
 
-#: desktop/src/App.tsx:1106
+#: desktop/src/App.tsx:1084
 msgid "Scan Folders"
 msgstr "Quét thư mục"
 
-#: desktop/src/App.tsx:1113
+#: desktop/src/App.tsx:1091
 msgid "Scan System (Quick Scan)"
 msgstr "Quét hệ thống (quét nhanh)"
 
-#: desktop/src/App.tsx:1115
+#: desktop/src/App.tsx:1093
 msgid "About"
 msgstr "Giới thiệu"
 
-#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
+#: desktop/src/App.tsx:1101 desktop/src/App.tsx:1102
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:1143
+#: desktop/src/App.tsx:1121
 msgid "Application menu"
 msgstr "Menu ứng dụng"
 
-#: desktop/src/App.tsx:1166
+#: desktop/src/App.tsx:1144
 msgid "Main navigation"
 msgstr "Điều hướng chính"
 
-#: desktop/src/App.tsx:1167
+#: desktop/src/App.tsx:1145
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1149
 msgid "Views"
 msgstr "Các trang"
 
-#: desktop/src/App.tsx:1188
+#: desktop/src/App.tsx:1166
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1205 desktop/src/App.tsx:1212
+#: desktop/src/App.tsx:1183 desktop/src/App.tsx:1190
 #: desktop/src/pages/Quarantine.tsx:372
 msgid "Dismiss"
 msgstr "Bỏ qua"
 
-#: desktop/src/App.tsx:1209
+#: desktop/src/App.tsx:1187
 msgid ""
 "The privileged helper cannot be installed automatically on this system. "
 "Database, Scanner and On-Access settings need it; everything else works "
@@ -2976,52 +2981,52 @@ msgstr ""
 "đặt Cơ sở dữ liệu, Trình quét và Bảo vệ theo thời gian thực cần đến nó; mọi "
 "thứ khác vẫn hoạt động mà không cần."
 
-#: desktop/src/App.tsx:1210
+#: desktop/src/App.tsx:1188
 msgid "See per-distribution instructions"
 msgstr "Xem hướng dẫn theo từng bản phân phối"
 
-#: desktop/src/App.tsx:1239
+#: desktop/src/App.tsx:1217
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1240
+#: desktop/src/App.tsx:1218
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1242
+#: desktop/src/App.tsx:1220
 msgid "Version"
 msgstr "Phiên bản"
 
-#: desktop/src/App.tsx:1243 desktop/src/pages/SettingsPreferences.tsx:479
+#: desktop/src/App.tsx:1221 desktop/src/pages/SettingsPreferences.tsx:479
 #: desktop/src/pages/SettingsPreferences.tsx:480
 msgid "Language"
 msgstr "Ngôn ngữ"
 
-#: desktop/src/App.tsx:1244
+#: desktop/src/App.tsx:1222
 msgid "License"
 msgstr "Giấy phép"
 
-#: desktop/src/App.tsx:1249
+#: desktop/src/App.tsx:1227
 msgid "Engine"
 msgstr "Bộ máy quét"
 
-#: desktop/src/App.tsx:1252
+#: desktop/src/App.tsx:1230
 msgid "Host ClamAV, never bundled"
 msgstr "ClamAV của máy, không bao giờ đóng gói kèm"
 
-#: desktop/src/App.tsx:1255
+#: desktop/src/App.tsx:1233
 msgid "Runtime"
 msgstr "Môi trường chạy"
 
-#: desktop/src/App.tsx:1258
+#: desktop/src/App.tsx:1236
 msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
 msgstr "GTK 3 + WebKitGTK 4.1 hoặc bộ công cụ của máy"
 
-#: desktop/src/App.tsx:1261
+#: desktop/src/App.tsx:1239
 msgid "Formats"
 msgstr "Định dạng"
 
-#: desktop/src/App.tsx:1266
+#: desktop/src/App.tsx:1244
 msgid ""
 "This window is the same app whether it came from a distribution package, "
 "Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
@@ -3031,47 +3036,47 @@ msgstr ""
 "Snap, các công thức AUR hay flake Nix; chỉ khác trình đóng gói. Chỉ các cài "
 "đặt ClamAV được bảo vệ của máy mới cần trình trợ giúp đặc quyền."
 
-#: desktop/src/App.tsx:1266
+#: desktop/src/App.tsx:1244
 msgid "Install the helper from Preferences"
 msgstr "Cài đặt trình trợ giúp trong Tùy chọn"
 
-#: desktop/src/App.tsx:1268
+#: desktop/src/App.tsx:1246
 msgid "Keyboard shortcuts"
 msgstr "Phím tắt"
 
-#: desktop/src/App.tsx:1278
+#: desktop/src/App.tsx:1256
 msgid "Project website"
 msgstr "Trang web dự án"
 
-#: desktop/src/App.tsx:1279 desktop/src/pages/ConfigPreferences.tsx:1056
+#: desktop/src/App.tsx:1257 desktop/src/pages/ConfigPreferences.tsx:1108
 msgid "Documentation"
 msgstr "Tài liệu"
 
-#: desktop/src/App.tsx:1280
+#: desktop/src/App.tsx:1258
 msgid "Issue tracker"
 msgstr "Trình theo dõi sự cố"
 
-#: desktop/src/App.tsx:1282
+#: desktop/src/App.tsx:1260
 msgid "Could not load contributor credits: {error}"
 msgstr "Không thể tải danh sách người đóng góp: {error}"
 
-#: desktop/src/App.tsx:1287
+#: desktop/src/App.tsx:1265
 msgid "Contributors"
 msgstr "Người đóng góp"
 
-#: desktop/src/App.tsx:1296
+#: desktop/src/App.tsx:1274
 msgid "Translator credits"
 msgstr "Người dịch"
 
-#: desktop/src/App.tsx:1299
+#: desktop/src/App.tsx:1277
 msgid "Loading contributor credits…"
 msgstr "Đang tải danh sách người đóng góp…"
 
-#: desktop/src/App.tsx:1301
+#: desktop/src/App.tsx:1279
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1302
+#: desktop/src/App.tsx:1280
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -3079,11 +3084,11 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1303 desktop/src/pages/Scan.tsx:293
+#: desktop/src/App.tsx:1281 desktop/src/pages/Scan.tsx:293
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
-#: desktop/src/App.tsx:1304 desktop/src/App.tsx:1308
+#: desktop/src/App.tsx:1282 desktop/src/App.tsx:1286
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:360
 #: desktop/src/pages/Database.tsx:386 desktop/src/pages/Logs.tsx:459
 #: desktop/src/pages/Network.tsx:557 desktop/src/pages/Profiles.tsx:246
@@ -3092,43 +3097,43 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 #: desktop/src/pages/Scan.tsx:932 desktop/src/pages/SettingsPreferences.tsx:688
 #: desktop/src/pages/SettingsPreferences.tsx:715
 #: desktop/src/pages/SettingsPreferences.tsx:804
-#: desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr "Hủy"
 
-#: desktop/src/App.tsx:1304 desktop/src/pages/SettingsPreferences.tsx:173
+#: desktop/src/App.tsx:1282 desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Minimize to tray"
 msgstr "Thu nhỏ xuống khay hệ thống"
 
-#: desktop/src/App.tsx:1306
+#: desktop/src/App.tsx:1284
 msgid "Scan in Progress"
 msgstr "Đang quét"
 
-#: desktop/src/App.tsx:1307
+#: desktop/src/App.tsx:1285
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "Quá trình quét vẫn đang chạy. Nếu hủy, kết quả có thể không đầy đủ."
 
-#: desktop/src/App.tsx:1308
+#: desktop/src/App.tsx:1286
 msgid "Keep Scanning"
 msgstr "Tiếp tục quét"
 
-#: desktop/src/App.tsx:1308
+#: desktop/src/App.tsx:1286
 msgid "Cancel Scan and Close"
 msgstr "Hủy quét và đóng"
 
-#: desktop/src/App.tsx:1308 desktop/src/ConfigurationRecovery.tsx:94
-#: desktop/src/HelperTrustErrorDialog.tsx:88 desktop/src/Modal.tsx:132
+#: desktop/src/App.tsx:1286 desktop/src/ConfigurationRecovery.tsx:95
+#: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:386
 #: desktop/src/pages/Scan.tsx:392 desktop/src/pages/Scan.tsx:404
 #: desktop/src/pages/SettingsPreferences.tsx:565
 msgid "Close"
 msgstr "Đóng"
 
-#: desktop/src/App.tsx:1310
+#: desktop/src/App.tsx:1288
 msgid "Install Privileged Helper"
 msgstr "Cài đặt trình trợ giúp đặc quyền"
 
-#: desktop/src/App.tsx:1311
+#: desktop/src/App.tsx:1289
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3136,12 +3141,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1313 desktop/src/HelperTrustErrorDialog.tsx:53
+#: desktop/src/App.tsx:1291 desktop/src/HelperTrustErrorDialog.tsx:73
 msgid "Installing the helper requires administrator authorization."
 msgstr "Việc cài đặt trình trợ giúp cần được cấp quyền quản trị."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1314
+#: desktop/src/App.tsx:1292
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -3149,35 +3154,35 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1319 desktop/src/HelperTrustErrorDialog.tsx:79
+#: desktop/src/App.tsx:1297 desktop/src/HelperTrustErrorDialog.tsx:99
 msgid "Installing privileged helper…"
 msgstr "Đang cài đặt trình trợ giúp đặc quyền…"
 
-#: desktop/src/App.tsx:1321
+#: desktop/src/App.tsx:1299
 msgid "Not now"
 msgstr "Để sau"
 
-#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
 msgid "Installing…"
 msgstr "Đang cài đặt…"
 
-#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:50
 msgid "Try Again"
 msgstr "Thử lại"
 
-#: desktop/src/App.tsx:1321 desktop/src/HelperTrustErrorDialog.tsx:87
+#: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:46
 msgid "Install Helper"
 msgstr "Cài đặt trình trợ giúp"
 
-#: desktop/src/App.tsx:1321
+#: desktop/src/App.tsx:1299
 msgid "Open Preferences"
 msgstr "Mở Tùy chọn"
 
-#: desktop/src/ConfigurationRecovery.tsx:67
+#: desktop/src/ConfigurationRecovery.tsx:68
 msgid "Configuration from failed save attempt"
 msgstr "Cấu hình từ lần lưu không thành công"
 
-#: desktop/src/ConfigurationRecovery.tsx:69
+#: desktop/src/ConfigurationRecovery.tsx:70
 msgid ""
 "These are the configuration contents from the failed save attempt. Some "
 "files may already have changed. Check each target before replacing its "
@@ -3187,7 +3192,7 @@ msgstr ""
 "bị thay đổi. Hãy kiểm tra từng tệp đích trước khi thay thế nội dung của tệp "
 "đó."
 
-#: desktop/src/ConfigurationRecovery.tsx:70
+#: desktop/src/ConfigurationRecovery.tsx:71
 msgid ""
 "Configuration contents may include sensitive values. Copy and store them "
 "carefully."
@@ -3195,60 +3200,71 @@ msgstr ""
 "Nội dung cấu hình có thể chứa giá trị nhạy cảm. Hãy sao chép và lưu trữ cẩn "
 "thận."
 
-#: desktop/src/ConfigurationRecovery.tsx:79
+#: desktop/src/ConfigurationRecovery.tsx:80
 msgid "Configuration path copied to clipboard"
 msgstr "Đã sao chép đường dẫn cấu hình vào bộ nhớ tạm"
 
-#: desktop/src/ConfigurationRecovery.tsx:80
+#: desktop/src/ConfigurationRecovery.tsx:81
 msgid "Could not copy configuration path."
 msgstr "Không thể sao chép đường dẫn cấu hình."
 
-#: desktop/src/ConfigurationRecovery.tsx:81 desktop/src/pages/Results.tsx:248
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:248
 #: desktop/src/pages/Results.tsx:277
 msgid "Copy Path"
 msgstr "Sao chép đường dẫn"
 
-#: desktop/src/ConfigurationRecovery.tsx:84
+#: desktop/src/ConfigurationRecovery.tsx:85
 msgid "Configuration content copied to clipboard"
 msgstr "Đã sao chép nội dung cấu hình vào bộ nhớ tạm"
 
-#: desktop/src/ConfigurationRecovery.tsx:85
+#: desktop/src/ConfigurationRecovery.tsx:86
 msgid "Could not copy configuration content."
 msgstr "Không thể sao chép nội dung cấu hình."
 
-#: desktop/src/ConfigurationRecovery.tsx:86
+#: desktop/src/ConfigurationRecovery.tsx:87
 msgid "Copy Content"
 msgstr "Sao chép nội dung"
 
-#: desktop/src/ConfigurationRecovery.tsx:89
+#: desktop/src/ConfigurationRecovery.tsx:90
 msgid "Configuration content"
 msgstr "Nội dung cấu hình"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:37 desktop/src/pages/Audit.tsx:560
+#: desktop/src/HelperTrustErrorDialog.tsx:39
+msgid ""
+"The installed privileged helper does not match this Linux Defender release."
+msgstr ""
+"Trình trợ giúp đặc quyền đã cài đặt không khớp với bản phát hành Linux "
+"Defender này."
+
+#: desktop/src/HelperTrustErrorDialog.tsx:41
+msgid ""
+"Linux Defender could not save protected settings because its system helper "
+"is not installed."
+msgstr ""
+"Linux Defender could not save protected settings because its system helper "
+"is not installed."
+
+#: desktop/src/HelperTrustErrorDialog.tsx:43
+msgid ""
+"Linux Defender blocked this operation because its system helper is missing "
+"or is not securely installed."
+msgstr ""
+"Linux Defender blocked this operation because its system helper is missing "
+"or is not securely installed."
+
+#: desktop/src/HelperTrustErrorDialog.tsx:46
+msgid "Update Helper"
+msgstr "Cập nhật trình trợ giúp"
+
+#: desktop/src/HelperTrustErrorDialog.tsx:55 desktop/src/pages/Audit.tsx:560
 msgid "Could not open documentation: {error}"
 msgstr "Không thể mở tài liệu: {error}"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:41
+#: desktop/src/HelperTrustErrorDialog.tsx:59
 msgid "Protected settings are blocked"
 msgstr "Cài đặt được bảo vệ đang bị chặn"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:47
-msgid ""
-"Linux Defender could not save protected settings because its system helper "
-"is not installed."
-msgstr ""
-"Linux Defender could not save protected settings because its system helper "
-"is not installed."
-
-#: desktop/src/HelperTrustErrorDialog.tsx:48
-msgid ""
-"Linux Defender blocked this operation because its system helper is missing "
-"or is not securely installed."
-msgstr ""
-"Linux Defender blocked this operation because its system helper is missing "
-"or is not securely installed."
-
-#: desktop/src/HelperTrustErrorDialog.tsx:49
+#: desktop/src/HelperTrustErrorDialog.tsx:65
 msgid ""
 "The helper provides administrator-authorized access to protected ClamAV "
 "settings."
@@ -3256,8 +3272,14 @@ msgstr ""
 "Trình trợ giúp cung cấp quyền truy cập vào các cài đặt ClamAV được bảo vệ "
 "khi được quản trị viên cho phép."
 
+#: desktop/src/HelperTrustErrorDialog.tsx:68
+msgid "Installed helper version: {installed}. Expected version: {expected}."
+msgstr ""
+"Phiên bản trình trợ giúp đã cài đặt: {installed}. Phiên bản cần có: "
+"{expected}."
+
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/HelperTrustErrorDialog.tsx:54
+#: desktop/src/HelperTrustErrorDialog.tsx:74
 msgid ""
 "On Fedora with DNF, installation also adds the Linux Defender signing key to "
 "the system RPM keyring."
@@ -3265,11 +3287,11 @@ msgstr ""
 "On Fedora with DNF, installation also adds the Linux Defender signing key to "
 "the system RPM keyring."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:60
+#: desktop/src/HelperTrustErrorDialog.tsx:80
 msgid "Helper location"
 msgstr "Vị trí trình trợ giúp"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:63
+#: desktop/src/HelperTrustErrorDialog.tsx:83
 msgid ""
 "The helper must be an executable file owned by root, not a symbolic link, "
 "and other users must not be able to change it."
@@ -3277,11 +3299,11 @@ msgstr ""
 "Trình trợ giúp phải là tệp thực thi thuộc sở hữu của root, không phải liên "
 "kết tượng trưng, và người dùng khác không được phép thay đổi tệp này."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:64
+#: desktop/src/HelperTrustErrorDialog.tsx:84
 msgid "How to fix it"
 msgstr "Cách khắc phục"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:67
+#: desktop/src/HelperTrustErrorDialog.tsx:87
 msgid ""
 "Use Install Helper below to install the trusted helper that was built with "
 "this application."
@@ -3289,41 +3311,41 @@ msgstr ""
 "Use Install Helper below to install the trusted helper that was built with "
 "this application."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:69
+#: desktop/src/HelperTrustErrorDialog.tsx:89
 msgid ""
 "Install the matching helper from the same trusted Linux Defender release."
 msgstr ""
 "Install the matching helper from the same trusted Linux Defender release."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:70
+#: desktop/src/HelperTrustErrorDialog.tsx:90
 msgid ""
 "Reinstall the matching helper from the same trusted Linux Defender release."
 msgstr ""
 "Reinstall the matching helper from the same trusted Linux Defender release."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:71
+#: desktop/src/HelperTrustErrorDialog.tsx:91
 msgid "Then return to Preferences and repeat the action."
 msgstr "Sau đó quay lại Tùy chọn và thực hiện lại thao tác."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:73
+#: desktop/src/HelperTrustErrorDialog.tsx:93
 msgid ""
 "Do not change the permissions of an unknown executable to bypass this check."
 msgstr ""
 "Không thay đổi quyền của một tệp thực thi không rõ nguồn gốc để vượt qua "
 "bước kiểm tra này."
 
-#: desktop/src/HelperTrustErrorDialog.tsx:75 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1161
+#: desktop/src/HelperTrustErrorDialog.tsx:95 desktop/src/UiErrorBoundary.tsx:36
+#: desktop/src/pages/ConfigPreferences.tsx:1213
 msgid "Technical details"
 msgstr "Chi tiết kỹ thuật"
 
-#: desktop/src/HelperTrustErrorDialog.tsx:82
+#: desktop/src/HelperTrustErrorDialog.tsx:102
 msgid "Open repair instructions"
 msgstr "Mở hướng dẫn khắc phục"
 
 #. Translators: This button opens the failed native configuration snapshot.
-#: desktop/src/HelperTrustErrorDialog.tsx:83
-#: desktop/src/pages/ConfigPreferences.tsx:1165
+#: desktop/src/HelperTrustErrorDialog.tsx:103
+#: desktop/src/pages/ConfigPreferences.tsx:1217
 msgid "See Configuration"
 msgstr "Xem cấu hình"
 
@@ -3500,8 +3522,8 @@ msgstr "Đã hủy"
 #: desktop/src/pages/Results.tsx:93
 #: desktop/src/pages/SettingsPreferences.tsx:778
 #: desktop/src/pages/SettingsPreferences.tsx:802
-#: desktop/src/pages/Statistics.tsx:37 desktop/src/pages/Urlscan.tsx:317
-#: desktop/src/pages/Urlscan.tsx:379 desktop/src/protection.ts:245
+#: desktop/src/pages/Statistics.tsx:37 desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
 msgid "Unknown"
 msgstr "Không xác định"
 
@@ -3993,76 +4015,76 @@ msgstr "Copy command: {command}"
 msgid "Copied"
 msgstr "Đã sao chép"
 
-#: desktop/src/pages/ConfigPreferences.tsx:87
+#: desktop/src/pages/ConfigPreferences.tsx:88
 msgid "Monday"
 msgstr "Thứ Hai"
 
-#: desktop/src/pages/ConfigPreferences.tsx:88
+#: desktop/src/pages/ConfigPreferences.tsx:89
 msgid "Tuesday"
 msgstr "Thứ Ba"
 
-#: desktop/src/pages/ConfigPreferences.tsx:89
+#: desktop/src/pages/ConfigPreferences.tsx:90
 msgid "Wednesday"
 msgstr "Thứ Tư"
 
-#: desktop/src/pages/ConfigPreferences.tsx:90
+#: desktop/src/pages/ConfigPreferences.tsx:91
 msgid "Thursday"
 msgstr "Thứ Năm"
 
-#: desktop/src/pages/ConfigPreferences.tsx:91
+#: desktop/src/pages/ConfigPreferences.tsx:92
 msgid "Friday"
 msgstr "Thứ Sáu"
 
-#: desktop/src/pages/ConfigPreferences.tsx:92
+#: desktop/src/pages/ConfigPreferences.tsx:93
 msgid "Saturday"
 msgstr "Thứ Bảy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:93
+#: desktop/src/pages/ConfigPreferences.tsx:94
 msgid "Sunday"
 msgstr "Chủ Nhật"
 
-#: desktop/src/pages/ConfigPreferences.tsx:96
+#: desktop/src/pages/ConfigPreferences.tsx:97
 msgid "Hourly"
 msgstr "Hằng giờ"
 
-#: desktop/src/pages/ConfigPreferences.tsx:97
+#: desktop/src/pages/ConfigPreferences.tsx:98
 msgid "Daily"
 msgstr "Hằng ngày"
 
-#: desktop/src/pages/ConfigPreferences.tsx:98
+#: desktop/src/pages/ConfigPreferences.tsx:99
 msgid "Weekly"
 msgstr "Hằng tuần"
 
-#: desktop/src/pages/ConfigPreferences.tsx:99
+#: desktop/src/pages/ConfigPreferences.tsx:100
 msgid "Monthly"
 msgstr "Hằng tháng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:119
+#: desktop/src/pages/ConfigPreferences.tsx:120
 msgid "URLhaus feed (malware URL blocklist)"
 msgstr "Feed URLhaus (danh sách chặn URL phần mềm độc hại)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:207
+#: desktop/src/pages/ConfigPreferences.tsx:233
 msgid "No configuration file selected"
 msgstr "Chưa chọn tệp cấu hình"
 
-#: desktop/src/pages/ConfigPreferences.tsx:214
+#: desktop/src/pages/ConfigPreferences.tsx:240
 msgid "The file is not currently readable."
 msgstr "Hiện không thể đọc tệp này."
 
-#: desktop/src/pages/ConfigPreferences.tsx:217
+#: desktop/src/pages/ConfigPreferences.tsx:243
 msgid "Detect"
 msgstr "Phát hiện"
 
-#: desktop/src/pages/ConfigPreferences.tsx:218
+#: desktop/src/pages/ConfigPreferences.tsx:244
 msgid "Browse"
 msgstr "Duyệt"
 
-#: desktop/src/pages/ConfigPreferences.tsx:219
+#: desktop/src/pages/ConfigPreferences.tsx:245
 msgid "Authorize read"
 msgstr "Cấp quyền đọc"
 
 #. Translators: Save & Apply and Authorize read are button labels; use their translations.
-#: desktop/src/pages/ConfigPreferences.tsx:222
+#: desktop/src/pages/ConfigPreferences.tsx:248
 msgid ""
 "Selecting a file keeps the path in this pending proposal. Save & Apply "
 "persists it only after the complete proposal is valid. Authorization is "
@@ -4072,39 +4094,39 @@ msgstr ""
 "dụng” chỉ lưu lại đường dẫn khi toàn bộ đề xuất hợp lệ. Quyền chỉ được yêu "
 "cầu khi bạn chủ động chọn “Cấp quyền đọc”."
 
-#: desktop/src/pages/ConfigPreferences.tsx:316
-#: desktop/src/pages/ConfigPreferences.tsx:379
+#: desktop/src/pages/ConfigPreferences.tsx:342
+#: desktop/src/pages/ConfigPreferences.tsx:405
 #: desktop/src/pages/SettingsPreferences.tsx:636
 msgid "Add"
 msgstr "Thêm"
 
-#: desktop/src/pages/ConfigPreferences.tsx:333
-#: desktop/src/pages/ConfigPreferences.tsx:395
+#: desktop/src/pages/ConfigPreferences.tsx:359
+#: desktop/src/pages/ConfigPreferences.tsx:421
 msgid "Move {item} up"
 msgstr "Move {item} up"
 
-#: desktop/src/pages/ConfigPreferences.tsx:333
-#: desktop/src/pages/ConfigPreferences.tsx:395
+#: desktop/src/pages/ConfigPreferences.tsx:359
+#: desktop/src/pages/ConfigPreferences.tsx:421
 msgid "Move up"
 msgstr "Move up"
 
-#: desktop/src/pages/ConfigPreferences.tsx:334
-#: desktop/src/pages/ConfigPreferences.tsx:396
+#: desktop/src/pages/ConfigPreferences.tsx:360
+#: desktop/src/pages/ConfigPreferences.tsx:422
 msgid "Move {item} down"
 msgstr "Move {item} down"
 
-#: desktop/src/pages/ConfigPreferences.tsx:334
-#: desktop/src/pages/ConfigPreferences.tsx:396
+#: desktop/src/pages/ConfigPreferences.tsx:360
+#: desktop/src/pages/ConfigPreferences.tsx:422
 msgid "Move down"
 msgstr "Move down"
 
-#: desktop/src/pages/ConfigPreferences.tsx:335
-#: desktop/src/pages/ConfigPreferences.tsx:397
+#: desktop/src/pages/ConfigPreferences.tsx:361
+#: desktop/src/pages/ConfigPreferences.tsx:423
 msgid "Remove {item}"
 msgstr "Remove {item}"
 
-#: desktop/src/pages/ConfigPreferences.tsx:335
-#: desktop/src/pages/ConfigPreferences.tsx:397
+#: desktop/src/pages/ConfigPreferences.tsx:361
+#: desktop/src/pages/ConfigPreferences.tsx:423
 #: desktop/src/pages/Profiles.tsx:100 desktop/src/pages/Profiles.tsx:107
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Scan.tsx:877
 #: desktop/src/pages/SettingsPreferences.tsx:562
@@ -4112,25 +4134,25 @@ msgid "Remove"
 msgstr "Gỡ bỏ"
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:365
+#: desktop/src/pages/ConfigPreferences.tsx:391
 msgid "Enter an http, https, ftp, ftps, or file URL."
 msgstr "Nhập URL http, https, ftp, ftps hoặc file."
 
-#: desktop/src/pages/ConfigPreferences.tsx:377
+#: desktop/src/pages/ConfigPreferences.tsx:403
 msgid "Add URLs"
 msgstr "Thêm URL"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:518
+#: desktop/src/pages/ConfigPreferences.tsx:544
 msgid "Configuration file selection is pending Save & Apply."
 msgstr "Lựa chọn tệp cấu hình đang chờ “Lưu và áp dụng”."
 
-#: desktop/src/pages/ConfigPreferences.tsx:541
-#: desktop/src/pages/ConfigPreferences.tsx:549
+#: desktop/src/pages/ConfigPreferences.tsx:567
+#: desktop/src/pages/ConfigPreferences.tsx:575
 msgid "No configuration file was found."
 msgstr "Không tìm thấy tệp cấu hình nào."
 
-#: desktop/src/pages/ConfigPreferences.tsx:554
+#: desktop/src/pages/ConfigPreferences.tsx:580
 msgid ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
@@ -4138,11 +4160,11 @@ msgstr ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
 
-#: desktop/src/pages/ConfigPreferences.tsx:566
+#: desktop/src/pages/ConfigPreferences.tsx:592
 msgid "Select a .conf configuration file."
 msgstr "Chọn một tệp cấu hình .conf."
 
-#: desktop/src/pages/ConfigPreferences.tsx:600
+#: desktop/src/pages/ConfigPreferences.tsx:626
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
@@ -4150,15 +4172,15 @@ msgstr ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:639
+#: desktop/src/pages/ConfigPreferences.tsx:672
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:663
+#: desktop/src/pages/ConfigPreferences.tsx:696
 msgid "Scan backend saved."
 msgstr "Đã lưu cơ chế quét."
 
-#: desktop/src/pages/ConfigPreferences.tsx:674
+#: desktop/src/pages/ConfigPreferences.tsx:707
 msgid ""
 "This host builds its ClamAV configuration from configuration.nix; change the "
 "value there and rebuild."
@@ -4166,16 +4188,16 @@ msgstr ""
 "Máy này tạo cấu hình ClamAV từ configuration.nix; hãy sửa giá trị ở đó rồi "
 "dựng lại."
 
-#: desktop/src/pages/ConfigPreferences.tsx:679
+#: desktop/src/pages/ConfigPreferences.tsx:712
 msgid "Still loading configuration files. Try Save & Apply again in a moment."
 msgstr "Still loading configuration files. Try Save & Apply again in a moment."
 
-#: desktop/src/pages/ConfigPreferences.tsx:705
-#: desktop/src/pages/ConfigPreferences.tsx:712
+#: desktop/src/pages/ConfigPreferences.tsx:746
+#: desktop/src/pages/ConfigPreferences.tsx:753
 msgid "Choose a configuration file before applying its changes."
 msgstr "Hãy chọn tệp cấu hình trước khi áp dụng thay đổi."
 
-#: desktop/src/pages/ConfigPreferences.tsx:725
+#: desktop/src/pages/ConfigPreferences.tsx:766
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
@@ -4183,78 +4205,78 @@ msgstr ""
 "Quét thời gian thực yêu cầu loại trừ một tên người dùng, UID hoặc người dùng "
 "root để tránh vòng lặp quét."
 
-#: desktop/src/pages/ConfigPreferences.tsx:732
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:774
+#: desktop/src/pages/ConfigPreferences.tsx:867
 msgid "No changes to apply."
 msgstr "Không có thay đổi nào để áp dụng."
 
-#: desktop/src/pages/ConfigPreferences.tsx:747
-#: desktop/src/pages/ConfigPreferences.tsx:908
+#: desktop/src/pages/ConfigPreferences.tsx:790
+#: desktop/src/pages/ConfigPreferences.tsx:966
 msgid "Configuration validation failed."
 msgstr "Kiểm tra tính hợp lệ của cấu hình không thành công."
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
+#: desktop/src/pages/ConfigPreferences.tsx:867
 msgid "Configuration saved and applied."
 msgstr "Đã lưu và áp dụng cấu hình."
 
-#: desktop/src/pages/ConfigPreferences.tsx:825
-#: desktop/src/pages/ConfigPreferences.tsx:845
+#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:897
 msgid "Some changes could not be applied."
 msgstr "Không thể áp dụng một số thay đổi."
 
-#: desktop/src/pages/ConfigPreferences.tsx:826
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Saved groups"
 msgstr "Nhóm đã lưu"
 
-#: desktop/src/pages/ConfigPreferences.tsx:854
+#: desktop/src/pages/ConfigPreferences.tsx:906
 msgid "Checking scanner status…"
 msgstr "Đang kiểm tra trạng thái trình quét…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:856
+#: desktop/src/pages/ConfigPreferences.tsx:908
 msgid "Daemon connected"
 msgstr "Đã kết nối dịch vụ"
 
-#: desktop/src/pages/ConfigPreferences.tsx:857
+#: desktop/src/pages/ConfigPreferences.tsx:909
 msgid "Scanner available"
 msgstr "Trình quét khả dụng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:857
+#: desktop/src/pages/ConfigPreferences.tsx:909
 msgid "Scanner unavailable"
 msgstr "Trình quét không khả dụng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:919
 msgid "Scan PE Files"
 msgstr "Quét tệp PE"
 
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:920
 msgid "Scan ELF Files"
 msgstr "Quét tệp ELF"
 
-#: desktop/src/pages/ConfigPreferences.tsx:869
+#: desktop/src/pages/ConfigPreferences.tsx:921
 msgid "Scan OLE2 Files"
 msgstr "Quét tệp OLE2"
 
-#: desktop/src/pages/ConfigPreferences.tsx:870
+#: desktop/src/pages/ConfigPreferences.tsx:922
 msgid "Scan PDF Files"
 msgstr "Quét tệp PDF"
 
-#: desktop/src/pages/ConfigPreferences.tsx:871
+#: desktop/src/pages/ConfigPreferences.tsx:923
 msgid "Scan HTML Files"
 msgstr "Quét tệp HTML"
 
-#: desktop/src/pages/ConfigPreferences.tsx:872
+#: desktop/src/pages/ConfigPreferences.tsx:924
 msgid "Scan Archive Files"
 msgstr "Quét tệp nén"
 
-#: desktop/src/pages/ConfigPreferences.tsx:927
+#: desktop/src/pages/ConfigPreferences.tsx:987
 msgid "Changes saved."
 msgstr "Changes saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:990
+#: desktop/src/pages/ConfigPreferences.tsx:1042
 msgid "This host builds the ClamAV configuration from configuration.nix"
 msgstr "Máy này tạo cấu hình ClamAV từ configuration.nix"
 
-#: desktop/src/pages/ConfigPreferences.tsx:991
+#: desktop/src/pages/ConfigPreferences.tsx:1043
 msgid ""
 "The files below come from the Nix store, so the next build would undo an "
 "edit made here. Change the matching option and rebuild instead."
@@ -4262,7 +4284,7 @@ msgstr ""
 "Các tệp dưới đây đến từ kho Nix, nên lần dựng tiếp theo sẽ hoàn tác thay đổi "
 "thực hiện ở đây. Hãy đổi tùy chọn tương ứng rồi dựng lại."
 
-#: desktop/src/pages/ConfigPreferences.tsx:992
+#: desktop/src/pages/ConfigPreferences.tsx:1044
 msgid ""
 "Mail scanning: services.clamav.clamscan. Scanner and daemon: "
 "services.clamav.daemon. Signature updates: services.clamav.updater."
@@ -4270,80 +4292,80 @@ msgstr ""
 "Quét thư: services.clamav.clamscan. Trình quét và dịch vụ: "
 "services.clamav.daemon. Cập nhật chữ ký: services.clamav.updater."
 
-#: desktop/src/pages/ConfigPreferences.tsx:993
+#: desktop/src/pages/ConfigPreferences.tsx:1045
 msgid ""
 "Changes staged in this session are not written to the configuration files."
 msgstr ""
 "Các thay đổi đã chuẩn bị trong phiên này không được ghi vào tệp cấu hình."
 
-#: desktop/src/pages/ConfigPreferences.tsx:997
+#: desktop/src/pages/ConfigPreferences.tsx:1049
 #: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Database Updates"
 msgstr "Cập nhật cơ sở dữ liệu"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:998
+#: desktop/src/pages/ConfigPreferences.tsx:1050
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1002
+#: desktop/src/pages/ConfigPreferences.tsx:1054
 msgid "Paths"
 msgstr "Đường dẫn"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1003
+#: desktop/src/pages/ConfigPreferences.tsx:1055
 msgid "Database Directory"
 msgstr "Thư mục cơ sở dữ liệu"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1004
+#: desktop/src/pages/ConfigPreferences.tsx:1056
 msgid "Update Log File"
 msgstr "Tệp nhật ký cập nhật"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1005
+#: desktop/src/pages/ConfigPreferences.tsx:1057
 msgid "PID File"
 msgstr "Tệp PID"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1006
+#: desktop/src/pages/ConfigPreferences.tsx:1058
 msgid "Notify ClamD Config"
 msgstr "Cấu hình ClamD cần thông báo"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1007
+#: desktop/src/pages/ConfigPreferences.tsx:1059
 msgid "Log timestamps"
 msgstr "Ghi dấu thời gian vào nhật ký"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1008
+#: desktop/src/pages/ConfigPreferences.tsx:1060
 msgid "Verbose logging"
 msgstr "Ghi nhật ký chi tiết"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1009
+#: desktop/src/pages/ConfigPreferences.tsx:1061
 msgid "Syslog logging"
 msgstr "Ghi nhật ký vào syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1011
+#: desktop/src/pages/ConfigPreferences.tsx:1063
 msgid "Update Behavior"
 msgstr "Hành vi cập nhật"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1012
+#: desktop/src/pages/ConfigPreferences.tsx:1064
 msgid "Checks per day"
 msgstr "Số lần kiểm tra mỗi ngày"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1012
+#: desktop/src/pages/ConfigPreferences.tsx:1064
 msgid "0 disables automatic checks."
 msgstr "0 sẽ tắt kiểm tra tự động."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1013
+#: desktop/src/pages/ConfigPreferences.tsx:1065
 msgid "Database Mirror"
 msgstr "Máy chủ tải xuống cơ sở dữ liệu"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1015
+#: desktop/src/pages/ConfigPreferences.tsx:1067
 msgid "Custom Signature Databases"
 msgstr "Cơ sở dữ liệu chữ ký virus tùy chỉnh"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1017
+#: desktop/src/pages/ConfigPreferences.tsx:1069
 msgid "Suggested"
 msgstr "Đề xuất"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1018
+#: desktop/src/pages/ConfigPreferences.tsx:1070
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -4352,7 +4374,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1022
+#: desktop/src/pages/ConfigPreferences.tsx:1074
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -4360,24 +4382,24 @@ msgstr ""
 "Các giao thức URL được hỗ trợ: http, https, ftp, ftps và file. Dán từng URL "
 "của nhà cung cấp thành một mục riêng."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1027
+#: desktop/src/pages/ConfigPreferences.tsx:1079
 msgid "Signature Providers"
 msgstr "Nhà cung cấp chữ ký virus"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1028
+#: desktop/src/pages/ConfigPreferences.tsx:1080
 msgid "Registration is required; URLs include your personal API key."
 msgstr "Cần đăng ký; URL chứa khóa API cá nhân của bạn."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1028
-#: desktop/src/pages/ConfigPreferences.tsx:1032
-#: desktop/src/pages/ConfigPreferences.tsx:1033
-#: desktop/src/pages/ConfigPreferences.tsx:1034
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/pages/ConfigPreferences.tsx:1084
+#: desktop/src/pages/ConfigPreferences.tsx:1085
+#: desktop/src/pages/ConfigPreferences.tsx:1086
+#: desktop/src/pages/ConfigPreferences.tsx:1087
 msgid "Open provider"
 msgstr "Mở trang nhà cung cấp"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:1029
+#: desktop/src/pages/ConfigPreferences.tsx:1081
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -4385,7 +4407,7 @@ msgstr ""
 "Hãy dùng fangfrisch hoặc clamav-unofficial-sigs; nhà cung cấp này không hỗ "
 "trợ thêm trực tiếp bằng URL tùy chỉnh."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1033
+#: desktop/src/pages/ConfigPreferences.tsx:1085
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -4393,13 +4415,13 @@ msgstr ""
 "Chữ ký băm và chữ ký suy luận miễn phí cho phần mềm độc hại Linux và web "
 "shell từ Linux Malware Detect."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1034
+#: desktop/src/pages/ConfigPreferences.tsx:1086
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr ""
 "Cơ sở dữ liệu chữ ký virus cộng đồng cho mã băm, web shell và phần mềm độc "
 "hại nói chung."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1035
+#: desktop/src/pages/ConfigPreferences.tsx:1087
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
@@ -4407,140 +4429,140 @@ msgstr ""
 "Danh sách chặn URL phần mềm độc hại miễn phí, được bật theo mặc định. Được "
 "thêm tự động vào Cơ sở dữ liệu chữ ký tùy chỉnh."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1037
+#: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "Proxy Settings"
 msgstr "Cài đặt proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1038
+#: desktop/src/pages/ConfigPreferences.tsx:1090
 msgid "Proxy Server"
 msgstr "Máy chủ proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1039
+#: desktop/src/pages/ConfigPreferences.tsx:1091
 msgid "Proxy Port"
 msgstr "Cổng proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1039
+#: desktop/src/pages/ConfigPreferences.tsx:1091
 msgid "0 disables the proxy port."
 msgstr "0 sẽ tắt cổng proxy."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1040
+#: desktop/src/pages/ConfigPreferences.tsx:1092
 msgid "Proxy Username"
 msgstr "Tên người dùng proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1041
+#: desktop/src/pages/ConfigPreferences.tsx:1093
 msgid "Proxy Password"
 msgstr "Mật khẩu proxy"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1046
+#: desktop/src/pages/ConfigPreferences.tsx:1098
 msgid "Scanner Settings"
 msgstr "Cài đặt trình quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1048
+#: desktop/src/pages/ConfigPreferences.tsx:1100
 msgid "Scan Backend"
 msgstr "Cơ chế quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1048
+#: desktop/src/pages/ConfigPreferences.tsx:1100
 msgid "Auto (prefer daemon)"
 msgstr "Tự động (ưu tiên dịch vụ)"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:1048
+#: desktop/src/pages/ConfigPreferences.tsx:1100
 msgid "ClamAV Daemon (clamd)"
 msgstr "Dịch vụ ClamAV (clamd)"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:1051
+#: desktop/src/pages/ConfigPreferences.tsx:1103
 msgid "Standalone Scanner (clamscan)"
 msgstr "Trình quét độc lập (clamscan)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1055
+#: desktop/src/pages/ConfigPreferences.tsx:1107
 msgid "Daemon Status"
 msgstr "Trạng thái dịch vụ"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1055
+#: desktop/src/pages/ConfigPreferences.tsx:1107
 msgid "Refresh Status"
 msgstr "Làm mới trạng thái"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1058
-#: desktop/src/pages/ConfigPreferences.tsx:1079
+#: desktop/src/pages/ConfigPreferences.tsx:1110
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1062
+#: desktop/src/pages/ConfigPreferences.tsx:1114
 msgid "File Type Scanning"
 msgstr "Quét theo loại tệp"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1065
+#: desktop/src/pages/ConfigPreferences.tsx:1117
 msgid "Performance and Limits"
 msgstr "Hiệu năng và giới hạn"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1066
-#: desktop/src/pages/ConfigPreferences.tsx:1105
+#: desktop/src/pages/ConfigPreferences.tsx:1118
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "Max File Size (MB)"
 msgstr "Kích thước tệp tối đa (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1066
-#: desktop/src/pages/ConfigPreferences.tsx:1067
-#: desktop/src/pages/ConfigPreferences.tsx:1069
-#: desktop/src/pages/ConfigPreferences.tsx:1105
+#: desktop/src/pages/ConfigPreferences.tsx:1118
+#: desktop/src/pages/ConfigPreferences.tsx:1119
+#: desktop/src/pages/ConfigPreferences.tsx:1121
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "0 means unlimited."
 msgstr "0 nghĩa là không giới hạn."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1067
+#: desktop/src/pages/ConfigPreferences.tsx:1119
 msgid "Max Scan Size (MB)"
 msgstr "Dung lượng quét tối đa (MB)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1068
+#: desktop/src/pages/ConfigPreferences.tsx:1120
 msgid "Max Archive Recursion"
 msgstr "Độ sâu lồng tối đa của tệp nén"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1069
+#: desktop/src/pages/ConfigPreferences.tsx:1121
 msgid "Max Files in Archive"
 msgstr "Số tệp tối đa trong tệp nén"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1071
+#: desktop/src/pages/ConfigPreferences.tsx:1123
 msgid "Logging"
 msgstr "Ghi nhật ký"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1072
+#: desktop/src/pages/ConfigPreferences.tsx:1124
 msgid "Log File Path"
 msgstr "Đường dẫn tệp nhật ký"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1073
+#: desktop/src/pages/ConfigPreferences.tsx:1125
 msgid "Verbose Logging"
 msgstr "Ghi nhật ký chi tiết"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1073
+#: desktop/src/pages/ConfigPreferences.tsx:1125
 msgid "Syslog Logging"
 msgstr "Ghi nhật ký vào syslog"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1078
+#: desktop/src/pages/ConfigPreferences.tsx:1130
 msgid "On-Access Scanning"
 msgstr "Quét thời gian thực"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1083
+#: desktop/src/pages/ConfigPreferences.tsx:1135
 msgid "Monitored Paths"
 msgstr "Đường dẫn được giám sát"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1084
+#: desktop/src/pages/ConfigPreferences.tsx:1136
 msgid "Include Paths"
 msgstr "Đường dẫn bao gồm"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1085
+#: desktop/src/pages/ConfigPreferences.tsx:1137
 msgid "Exclude Paths"
 msgstr "Đường dẫn loại trừ"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1088
+#: desktop/src/pages/ConfigPreferences.tsx:1140
 msgid "Behavior Settings"
 msgstr "Cài đặt hành vi"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1089
+#: desktop/src/pages/ConfigPreferences.tsx:1141
 msgid "Prevention Mode"
 msgstr "Chế độ ngăn chặn"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1089
+#: desktop/src/pages/ConfigPreferences.tsx:1141
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -4548,31 +4570,31 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1093
+#: desktop/src/pages/ConfigPreferences.tsx:1145
 msgid "Extra Scanning"
 msgstr "Quét bổ sung"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1093
+#: desktop/src/pages/ConfigPreferences.tsx:1145
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1097
+#: desktop/src/pages/ConfigPreferences.tsx:1149
 msgid "Deny on Error"
 msgstr "Chặn truy cập khi gặp lỗi"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1097
+#: desktop/src/pages/ConfigPreferences.tsx:1149
 msgid "Block file access if scanning fails or encounters an error."
 msgstr "Chặn quyền truy cập tệp nếu quá trình quét thất bại hoặc gặp lỗi."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1098
+#: desktop/src/pages/ConfigPreferences.tsx:1150
 msgid "Disable DDD"
 msgstr "Tắt DDD"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1098
+#: desktop/src/pages/ConfigPreferences.tsx:1150
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -4580,31 +4602,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1103
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid "Performance Settings"
 msgstr "Cài đặt hiệu năng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1104
+#: desktop/src/pages/ConfigPreferences.tsx:1156
 msgid "Max Threads"
 msgstr "Số luồng tối đa"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1106
+#: desktop/src/pages/ConfigPreferences.tsx:1158
 msgid "Curl Timeout (seconds)"
 msgstr "Thời gian chờ Curl (giây)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1106
+#: desktop/src/pages/ConfigPreferences.tsx:1158
 msgid "0 disables the timeout."
 msgstr "0 sẽ tắt thời gian chờ."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1107
+#: desktop/src/pages/ConfigPreferences.tsx:1159
 msgid "Retry Attempts"
 msgstr "Số lần thử lại"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1109
+#: desktop/src/pages/ConfigPreferences.tsx:1161
 msgid "Scan Loop Prevention"
 msgstr "Chống quét lặp vòng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1110
+#: desktop/src/pages/ConfigPreferences.tsx:1162
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -4612,60 +4634,60 @@ msgstr ""
 "Cần ít nhất một ngoại lệ chống lặp vòng. Hãy loại trừ tài khoản dịch vụ "
 "clamav, UID của tài khoản đó hoặc root để tránh quét đệ quy."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1111
+#: desktop/src/pages/ConfigPreferences.tsx:1163
 msgid "Exclude Username"
 msgstr "Loại trừ tên người dùng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1112
+#: desktop/src/pages/ConfigPreferences.tsx:1164
 msgid "Exclude User ID"
 msgstr "Loại trừ ID người dùng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1113
+#: desktop/src/pages/ConfigPreferences.tsx:1165
 msgid "Exclude Root User"
 msgstr "Loại trừ người dùng root"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1118
+#: desktop/src/pages/ConfigPreferences.tsx:1170
 msgid "Scheduled Scans"
 msgstr "Quét theo lịch"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1119
+#: desktop/src/pages/ConfigPreferences.tsx:1171
 msgid "Schedule"
 msgstr "Lịch quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1120
+#: desktop/src/pages/ConfigPreferences.tsx:1172
 msgid "Enable Scheduled Scans"
 msgstr "Bật quét theo lịch"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1121
+#: desktop/src/pages/ConfigPreferences.tsx:1173
 msgid "Scan Frequency"
 msgstr "Tần suất quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1122
+#: desktop/src/pages/ConfigPreferences.tsx:1174
 msgid "Scan Time (24-hour)"
 msgstr "Thời gian quét (định dạng 24 giờ)"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1123
+#: desktop/src/pages/ConfigPreferences.tsx:1175
 msgid "Day of Week"
 msgstr "Ngày trong tuần"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1123
+#: desktop/src/pages/ConfigPreferences.tsx:1175
 msgid "Used for weekly scans."
 msgstr "Dùng cho quét hằng tuần."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1176
 msgid "Day of Month"
 msgstr "Ngày trong tháng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1176
 msgid "Used for monthly scans."
 msgstr "Dùng cho quét hằng tháng."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1125
+#: desktop/src/pages/ConfigPreferences.tsx:1177
 #: desktop/src/pages/Profiles.tsx:99 desktop/src/pages/Scan.tsx:876
 msgid "Scan Targets"
 msgstr "Mục tiêu quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1126
+#: desktop/src/pages/ConfigPreferences.tsx:1178
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
@@ -4673,32 +4695,32 @@ msgstr ""
 "Chưa cấu hình mục tiêu nào. Lượt quét theo lịch sẽ dùng thư mục cá nhân của "
 "bạn mà không lưu thư mục đó thành mục tiêu cụ thể."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1127
+#: desktop/src/pages/ConfigPreferences.tsx:1179
 #: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Skip on Battery"
 msgstr "Bỏ qua khi dùng pin"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1127
+#: desktop/src/pages/ConfigPreferences.tsx:1179
 msgid "Do not start scheduled scans while on battery power."
 msgstr "Không bắt đầu quét theo lịch khi máy đang chạy bằng pin."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1180
 msgid "Auto-Quarantine"
 msgstr "Tự động cách ly"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1128
+#: desktop/src/pages/ConfigPreferences.tsx:1180
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "Tự động cách ly các mối đe dọa được phát hiện khi quét theo lịch."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1130
+#: desktop/src/pages/ConfigPreferences.tsx:1182
 msgid "After a Scan"
 msgstr "Sau một lần quét"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1132
+#: desktop/src/pages/ConfigPreferences.tsx:1184
 msgid "Shut Down After a Scheduled Scan"
 msgstr "Tắt máy sau khi quét theo lịch"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1132
+#: desktop/src/pages/ConfigPreferences.tsx:1184
 msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
@@ -4709,11 +4731,11 @@ msgstr ""
 "chưa hoàn tất, cùng các lần quét phát hiện mối đe dọa, sẽ không bao giờ tắt "
 "máy."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1133
+#: desktop/src/pages/ConfigPreferences.tsx:1185
 msgid "Also After Manual Scans"
 msgstr "Cũng sau khi quét thủ công"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1133
+#: desktop/src/pages/ConfigPreferences.tsx:1185
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
@@ -4721,7 +4743,7 @@ msgstr ""
 "Áp dụng cùng một bộ đếm ngược cho các lần quét bạn khởi chạy từ ứng dụng, "
 "không chỉ những lần quét theo lịch."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1135
+#: desktop/src/pages/ConfigPreferences.tsx:1187
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
@@ -4729,17 +4751,17 @@ msgstr ""
 "Các giá trị này được áp dụng cùng phần còn lại của cấu hình. Màn hình Quét "
 "có cùng công tắc và lưu ngay."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1140
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1192
+#: desktop/src/pages/ConfigPreferences.tsx:1202
 msgid "Save & Apply"
 msgstr "Lưu và áp dụng"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1141
+#: desktop/src/pages/ConfigPreferences.tsx:1193
 msgid "Apply Configuration"
 msgstr "Áp dụng cấu hình"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1142
+#: desktop/src/pages/ConfigPreferences.tsx:1194
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -4749,7 +4771,7 @@ msgstr ""
 "cầu cấp quyền."
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1146
+#: desktop/src/pages/ConfigPreferences.tsx:1198
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -4758,23 +4780,23 @@ msgstr ""
 "đề xuất clamd.conf; biểu mẫu này không thể ghi đè các thay đổi riêng của "
 "biểu mẫu kia."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1152
+#: desktop/src/pages/ConfigPreferences.tsx:1204
 msgid "Loading configuration files…"
 msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1154
+#: desktop/src/pages/ConfigPreferences.tsx:1206
 msgid "Unsaved edits in this session."
 msgstr "Unsaved edits in this session."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1155
+#: desktop/src/pages/ConfigPreferences.tsx:1207
 msgid "Everything is saved."
 msgstr "Everything is saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1175
+#: desktop/src/pages/ConfigPreferences.tsx:1227
 msgid "Keep your unsaved edits?"
 msgstr "Keep your unsaved edits?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1178
+#: desktop/src/pages/ConfigPreferences.tsx:1230
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
@@ -4784,11 +4806,11 @@ msgstr ""
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1180
+#: desktop/src/pages/ConfigPreferences.tsx:1232
 msgid "Keep edits"
 msgstr "Keep edits"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1185
+#: desktop/src/pages/ConfigPreferences.tsx:1237
 msgid "Discard edits and open"
 msgstr "Discard edits and open"
 
@@ -4837,7 +4859,7 @@ msgstr "không thể xác định độ mới"
 msgid "Virus database available"
 msgstr "Đã có cơ sở dữ liệu virus"
 
-#: desktop/src/pages/Database.tsx:99 desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Database.tsx:99 desktop/src/pages/Urlscan.tsx:311
 msgid "Status: {status}"
 msgstr "Trạng thái: {status}"
 
@@ -5767,13 +5789,13 @@ msgstr "Quy tắc YARA"
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:289
-#: desktop/src/pages/Urlscan.tsx:300 desktop/src/pages/Urlscan.tsx:333
+#: desktop/src/pages/Preferences.tsx:49 desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:50 desktop/src/pages/Urlscan.tsx:281
-#: desktop/src/pages/Urlscan.tsx:299 desktop/src/pages/Urlscan.tsx:333
+#: desktop/src/pages/Preferences.tsx:50 desktop/src/pages/Urlscan.tsx:302
+#: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
@@ -5795,11 +5817,11 @@ msgstr "Không tải được tùy chọn: {error}"
 msgid "Could not save preference: {error}"
 msgstr "Không lưu được tùy chọn: {error}"
 
-#: desktop/src/pages/Preferences.tsx:207
+#: desktop/src/pages/Preferences.tsx:203
 msgid "Loading preferences…"
 msgstr "Đang tải tùy chọn…"
 
-#: desktop/src/pages/Preferences.tsx:214
+#: desktop/src/pages/Preferences.tsx:210
 msgid "Preference categories"
 msgstr "Danh mục tùy chọn"
 
@@ -6552,7 +6574,7 @@ msgid "Unknown error"
 msgstr "Lỗi không xác định"
 
 #: desktop/src/pages/Scan.tsx:193 desktop/src/pages/Scan.tsx:391
-#: desktop/src/pages/Urlscan.tsx:265
+#: desktop/src/pages/Urlscan.tsx:286
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
@@ -6603,11 +6625,12 @@ msgid "Upload progress"
 msgstr "Upload progress"
 
 #: desktop/src/pages/Scan.tsx:277 desktop/src/pages/Scan.tsx:398
-#: desktop/src/pages/Urlscan.tsx:291 desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:312 desktop/src/pages/Urlscan.tsx:342
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
 #: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Urlscan.tsx:343
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
@@ -6778,7 +6801,8 @@ msgstr "The scan had already finished; no cancellation was needed."
 msgid "Cancelling scan…"
 msgstr "Đang hủy quét…"
 
-#: desktop/src/pages/Scan.tsx:767
+#: desktop/src/pages/Scan.tsx:767 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr "Không thể hủy quét"
 
@@ -6815,7 +6839,7 @@ msgstr "Scan type"
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:859 desktop/src/pages/Urlscan.tsx:306
+#: desktop/src/pages/Scan.tsx:859 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr "Website URL"
 
@@ -7108,8 +7132,8 @@ msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
 msgstr ""
-"Nhiều quy tắc hơn, gồm một số quy tắc có tỷ lệ cảnh báo sai cao hơn. Hãy kiểm "
-"tra từng kết quả khớp trước khi xử lý."
+"Nhiều quy tắc hơn, gồm một số quy tắc có tỷ lệ cảnh báo sai cao hơn. Hãy "
+"kiểm tra từng kết quả khớp trước khi xử lý."
 
 #: desktop/src/pages/SettingsPreferences.tsx:287
 msgid "Full"
@@ -7150,9 +7174,9 @@ msgid ""
 "the threat list as rule matches and are never moved to quarantine "
 "automatically."
 msgstr ""
-"Quét thêm tệp bằng các quy tắc YARA của cộng đồng từ YARA Forge. Kết quả khớp "
-"xuất hiện trong danh sách mối đe dọa dưới dạng khớp quy tắc và không bao giờ "
-"được cách ly tự động."
+"Quét thêm tệp bằng các quy tắc YARA của cộng đồng từ YARA Forge. Kết quả "
+"khớp xuất hiện trong danh sách mối đe dọa dưới dạng khớp quy tắc và không "
+"bao giờ được cách ly tự động."
 
 #: desktop/src/pages/SettingsPreferences.tsx:332
 msgid "This build of Linux Defender does not include the YARA-X engine."
@@ -7175,8 +7199,8 @@ msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
 msgstr ""
-"Các lần quét bạn bắt đầu trong Linux Defender và quét thiết bị sử dụng "
-"YARA-X. Quét theo lịch chỉ dùng ClamAV."
+"Các lần quét bạn bắt đầu trong Linux Defender và quét thiết bị sử dụng YARA-"
+"X. Quét theo lịch chỉ dùng ClamAV."
 
 #: desktop/src/pages/SettingsPreferences.tsx:337
 msgid "Rules"
@@ -7184,7 +7208,9 @@ msgstr "Quy tắc"
 
 #: desktop/src/pages/SettingsPreferences.tsx:337
 msgid "Rules are checked for updates once a week while Linux Defender runs."
-msgstr "Khi Linux Defender đang chạy, quy tắc được kiểm tra cập nhật mỗi tuần một lần."
+msgstr ""
+"Khi Linux Defender đang chạy, quy tắc được kiểm tra cập nhật mỗi tuần một "
+"lần."
 
 #: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Last checked {date}"
@@ -7199,7 +7225,9 @@ msgstr[0] "{count} quy tắc không biên dịch được và bị bỏ qua."
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
-msgstr "Bản phát hành không công bố mã kiểm tra, nên không thể xác minh bản tải xuống."
+msgstr ""
+"Bản phát hành không công bố mã kiểm tra, nên không thể xác minh bản tải "
+"xuống."
 
 #: desktop/src/pages/SettingsPreferences.tsx:341
 msgid "Update Rules Now"
@@ -7788,7 +7816,7 @@ msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Paste the API key from your urlscan.io account settings."
 
 #: desktop/src/pages/SettingsPreferences.tsx:715
-#: desktop/src/pages/Urlscan.tsx:368
+#: desktop/src/pages/Urlscan.tsx:389
 msgid "Get an API key"
 msgstr "Get an API key"
 
@@ -8213,23 +8241,23 @@ msgstr "Unable to save the API key: {error}"
 msgid "Unable to delete the API key: {error}"
 msgstr "Unable to delete the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:198
+#: desktop/src/pages/Urlscan.tsx:204
 msgid "Submitted to urlscan.io"
 msgstr "Submitted to urlscan.io"
 
-#: desktop/src/pages/Urlscan.tsx:210
+#: desktop/src/pages/Urlscan.tsx:216
 msgid "Submitted to VirusTotal"
 msgstr "Submitted to VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:219
+#: desktop/src/pages/Urlscan.tsx:225
 msgid "URL submitted to both services"
 msgstr "URL submitted to both services"
 
-#: desktop/src/pages/Urlscan.tsx:219
+#: desktop/src/pages/Urlscan.tsx:225
 msgid "URL submitted successfully"
 msgstr "URL submitted successfully"
 
-#: desktop/src/pages/Urlscan.tsx:229
+#: desktop/src/pages/Urlscan.tsx:250
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -8237,7 +8265,7 @@ msgstr ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 
-#: desktop/src/pages/Urlscan.tsx:231
+#: desktop/src/pages/Urlscan.tsx:252
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -8245,7 +8273,7 @@ msgstr ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 
-#: desktop/src/pages/Urlscan.tsx:232
+#: desktop/src/pages/Urlscan.tsx:253
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -8253,39 +8281,39 @@ msgstr ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 
-#: desktop/src/pages/Urlscan.tsx:247
+#: desktop/src/pages/Urlscan.tsx:268
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr "Nhập khóa API urlscan của bạn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:248
+#: desktop/src/pages/Urlscan.tsx:269
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr "Nhập khóa API VirusTotal của bạn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:257
+#: desktop/src/pages/Urlscan.tsx:278
 msgid "Opened the urlscan.io website in your browser"
 msgstr "Đã mở trang web urlscan.io trong trình duyệt"
 
-#: desktop/src/pages/Urlscan.tsx:258
+#: desktop/src/pages/Urlscan.tsx:279
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr "Đã mở trang tải lên VirusTotal trong trình duyệt"
 
-#: desktop/src/pages/Urlscan.tsx:264
+#: desktop/src/pages/Urlscan.tsx:285
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr "Định cấu hình khóa API urlscan trong Tùy chọn trước khi gửi URL."
 
-#: desktop/src/pages/Urlscan.tsx:271
+#: desktop/src/pages/Urlscan.tsx:292
 msgid "Service accounts"
 msgstr "Service accounts"
 
-#: desktop/src/pages/Urlscan.tsx:271
+#: desktop/src/pages/Urlscan.tsx:292
 msgid "urlscan.io account"
 msgstr "urlscan.io account"
 
-#: desktop/src/pages/Urlscan.tsx:271
+#: desktop/src/pages/Urlscan.tsx:292
 msgid "VirusTotal account"
 msgstr "VirusTotal account"
 
-#: desktop/src/pages/Urlscan.tsx:273
+#: desktop/src/pages/Urlscan.tsx:294
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -8293,7 +8321,7 @@ msgstr ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/Urlscan.tsx:274
+#: desktop/src/pages/Urlscan.tsx:295
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -8301,43 +8329,43 @@ msgstr ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 
-#: desktop/src/pages/Urlscan.tsx:282 desktop/src/pages/Urlscan.tsx:290
+#: desktop/src/pages/Urlscan.tsx:303 desktop/src/pages/Urlscan.tsx:311
 msgid "Could not submit: {error}"
 msgstr "Could not submit: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:282
+#: desktop/src/pages/Urlscan.tsx:303
 msgid "Result available for review"
 msgstr "Result available for review"
 
-#: desktop/src/pages/Urlscan.tsx:282 desktop/src/pages/Urlscan.tsx:287
+#: desktop/src/pages/Urlscan.tsx:303 desktop/src/pages/Urlscan.tsx:308
 msgid "Not submitted"
 msgstr "Not submitted"
 
-#: desktop/src/pages/Urlscan.tsx:283 desktop/src/pages/Urlscan.tsx:317
+#: desktop/src/pages/Urlscan.tsx:304 desktop/src/pages/Urlscan.tsx:338
 msgid "Open urlscan result"
 msgstr "Open urlscan result"
 
-#: desktop/src/pages/Urlscan.tsx:296
+#: desktop/src/pages/Urlscan.tsx:317
 msgid "Website URL inspection"
 msgstr "Website URL inspection"
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:318
 msgid "URL scan service"
 msgstr "URL scan service"
 
-#: desktop/src/pages/Urlscan.tsx:298
+#: desktop/src/pages/Urlscan.tsx:319
 msgid "Both services"
 msgstr "Both services"
 
-#: desktop/src/pages/Urlscan.tsx:304
+#: desktop/src/pages/Urlscan.tsx:325
 msgid "Submit a website for inspection"
 msgstr "Submit a website for inspection"
 
-#: desktop/src/pages/Urlscan.tsx:307
+#: desktop/src/pages/Urlscan.tsx:328
 msgid "Result visibility"
 msgstr "Result visibility"
 
-#: desktop/src/pages/Urlscan.tsx:309
+#: desktop/src/pages/Urlscan.tsx:330
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -8347,7 +8375,7 @@ msgstr ""
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Urlscan.tsx:331
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -8357,60 +8385,60 @@ msgstr ""
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:312
+#: desktop/src/pages/Urlscan.tsx:333
 msgid "urlscan could not submit this URL"
 msgstr "urlscan could not submit this URL"
 
-#: desktop/src/pages/Urlscan.tsx:312
+#: desktop/src/pages/Urlscan.tsx:333
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal could not check this URL"
 
-#: desktop/src/pages/Urlscan.tsx:314
+#: desktop/src/pages/Urlscan.tsx:335
 msgid "Combined assessment"
 msgstr "Combined assessment"
 
-#: desktop/src/pages/Urlscan.tsx:317
+#: desktop/src/pages/Urlscan.tsx:338
 msgid "Submission accepted"
 msgstr "Submission accepted"
 
-#: desktop/src/pages/Urlscan.tsx:317
+#: desktop/src/pages/Urlscan.tsx:338
 msgid "Visibility: {visibility}"
 msgstr "Visibility: {visibility}"
 
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:339
 msgid "VirusTotal reported detections"
 msgstr "VirusTotal reported detections"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:339
 msgid "Analysis complete — no detections reported"
 msgstr "Analysis complete — no detections reported"
 
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:342
 msgid "Analysis is still processing"
 msgstr "Analysis is still processing"
 
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:342
 msgid "VirusTotal rate limit reached"
 msgstr "VirusTotal rate limit reached"
 
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:342
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotal analysis failed"
 
-#: desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:342
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr "{detections} of {total} URL engines reported suspicious or malicious"
 
-#: desktop/src/pages/Urlscan.tsx:322 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Urlscan.tsx:343 desktop/src/pages/Urlscan.tsx:402
 msgid "Submitting…"
 msgstr "Submitting…"
 
-#: desktop/src/pages/Urlscan.tsx:322
+#: desktop/src/pages/Urlscan.tsx:343
 msgid "Review submission"
 msgstr "Review submission"
 
-#: desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Urlscan.tsx:348
 msgid ""
 "API keys are stored in the operating system keyring when available and are "
 "never sent to the interface. Manage them here or in Preferences."
@@ -8419,92 +8447,92 @@ msgstr ""
 "never sent to the interface. Manage them here or in Preferences."
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:334
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "urlscan.io API key"
 msgstr "urlscan.io API key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:334 desktop/src/pages/Urlscan.tsx:337
+#: desktop/src/pages/Urlscan.tsx:355 desktop/src/pages/Urlscan.tsx:358
 msgid "VirusTotal API key"
 msgstr "VirusTotal API key"
 
-#: desktop/src/pages/Urlscan.tsx:340
+#: desktop/src/pages/Urlscan.tsx:361
 msgid "Paste your urlscan API key"
 msgstr "Paste your urlscan API key"
 
-#: desktop/src/pages/Urlscan.tsx:340
+#: desktop/src/pages/Urlscan.tsx:361
 msgid "Paste your VirusTotal API key"
 msgstr "Paste your VirusTotal API key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:363
 msgid "Save key (urlscan.io)"
 msgstr "Save key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:345
+#: desktop/src/pages/Urlscan.tsx:366
 msgid "Save key (VirusTotal)"
 msgstr "Save key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:348
+#: desktop/src/pages/Urlscan.tsx:369
 msgid "Save key"
 msgstr "Save key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:348
+#: desktop/src/pages/Urlscan.tsx:369
 msgid "Delete key (urlscan.io)"
 msgstr "Delete key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:351
+#: desktop/src/pages/Urlscan.tsx:372
 msgid "Delete key (VirusTotal)"
 msgstr "Delete key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:354
+#: desktop/src/pages/Urlscan.tsx:375
 msgid "Delete key"
 msgstr "Delete key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:355
+#: desktop/src/pages/Urlscan.tsx:376
 msgid "Manage in Preferences (urlscan.io)"
 msgstr "Manage in Preferences (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:358
+#: desktop/src/pages/Urlscan.tsx:379
 msgid "Manage in Preferences (VirusTotal)"
 msgstr "Manage in Preferences (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:361
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "Manage in Preferences"
 msgstr "Manage in Preferences"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:362
+#: desktop/src/pages/Urlscan.tsx:383
 msgid "Get an API key (urlscan.io)"
 msgstr "Get an API key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:365
+#: desktop/src/pages/Urlscan.tsx:386
 msgid "Get an API key (VirusTotal)"
 msgstr "Get an API key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:372
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "Refresh key status"
 msgstr "Refresh key status"
 
-#: desktop/src/pages/Urlscan.tsx:375
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Confirm submission to both services"
 msgstr "Confirm submission to both services"
 
-#: desktop/src/pages/Urlscan.tsx:375
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Confirm urlscan submission"
 msgstr "Confirm urlscan submission"
 
-#: desktop/src/pages/Urlscan.tsx:375
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Confirm VirusTotal URL submission"
 msgstr "Confirm VirusTotal URL submission"
 
-#: desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:398
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -8512,7 +8540,7 @@ msgstr ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 
-#: desktop/src/pages/Urlscan.tsx:378
+#: desktop/src/pages/Urlscan.tsx:399
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -8520,15 +8548,15 @@ msgstr ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 
-#: desktop/src/pages/Urlscan.tsx:379
+#: desktop/src/pages/Urlscan.tsx:400
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:379
+#: desktop/src/pages/Urlscan.tsx:400
 msgid "Visibility"
 msgstr "Visibility"
 
-#: desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Urlscan.tsx:402
 msgid "Submit URL"
 msgstr "Submit URL"
 

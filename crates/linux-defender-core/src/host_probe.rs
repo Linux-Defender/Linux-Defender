@@ -161,6 +161,165 @@ fn incomplete_limited_output() -> LimitedCommandOutput {
     }
 }
 
+#[derive(Debug)]
+pub(crate) struct BoundedHostOutput {
+    pub status: Option<ExitStatus>,
+    pub stdout: Vec<u8>,
+    pub stderr: Vec<u8>,
+    pub timed_out: bool,
+}
+
+const HOST_EXIT_DRAIN_GRACE: Duration = Duration::from_millis(200);
+
+/// Runs a host command with bounded output and a process-group deadline.
+///
+/// A descendant that inherits stdout/stderr must not keep a request thread
+/// blocked after the direct child exits; once the child is reaped the group is
+/// given a short drain grace and then terminated.
+pub(crate) fn run_bounded_command(
+    mut command: Command,
+    timeout: Option<Duration>,
+    output_limit: usize,
+) -> io::Result<BoundedHostOutput> {
+    command
+        .stdin(Stdio::null())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .process_group(0);
+    let mut child = command.spawn()?;
+    let Some(mut stdout_reader) = child.stdout.take() else {
+        terminate_limited_process_group(child);
+        return Err(io::Error::other("host command stdout pipe was unavailable"));
+    };
+    let Some(mut stderr_reader) = child.stderr.take() else {
+        drop(stdout_reader);
+        terminate_limited_process_group(child);
+        return Err(io::Error::other("host command stderr pipe was unavailable"));
+    };
+    if set_limited_nonblocking(&stdout_reader).is_err()
+        || set_limited_nonblocking(&stderr_reader).is_err()
+    {
+        drop(stdout_reader);
+        drop(stderr_reader);
+        terminate_limited_process_group(child);
+        return Err(io::Error::other("host command pipe configuration failed"));
+    }
+
+    let started = Instant::now();
+    let deadline = timeout.map(|duration| started + duration);
+    let mut stdout = Vec::new();
+    let mut stderr = Vec::new();
+    let mut stdout_closed = false;
+    let mut stderr_closed = false;
+    let mut status: Option<ExitStatus> = None;
+    let mut exited_at: Option<Instant> = None;
+    let mut timed_out = false;
+
+    loop {
+        if status.is_none() {
+            match child.try_wait() {
+                Ok(Some(current)) => {
+                    status = Some(current);
+                    exited_at = Some(Instant::now());
+                }
+                Ok(None) => {}
+                Err(_) => break,
+            }
+        }
+        if stdout_closed && stderr_closed && status.is_some() {
+            break;
+        }
+        if status.is_none() && deadline.is_some_and(|deadline| Instant::now() >= deadline) {
+            timed_out = true;
+            break;
+        }
+        if let (Some(current), Some(exited_at)) = (status.as_ref(), exited_at) {
+            let _ = current;
+            if !(stdout_closed && stderr_closed)
+                && Instant::now() >= exited_at + HOST_EXIT_DRAIN_GRACE
+            {
+                break;
+            }
+        }
+        if stdout_closed && stderr_closed {
+            std::thread::sleep(Duration::from_millis(5));
+            continue;
+        }
+
+        let mut wait = LIMITED_POLL_INTERVAL;
+        if let Some(deadline) = deadline.filter(|_| status.is_none()) {
+            wait = wait.min(deadline.saturating_duration_since(Instant::now()));
+        }
+        if let Some(exited_at) = exited_at.filter(|_| status.is_some()) {
+            wait = wait
+                .min((exited_at + HOST_EXIT_DRAIN_GRACE).saturating_duration_since(Instant::now()));
+        }
+        if wait.is_zero() {
+            wait = Duration::from_millis(1);
+        }
+        let (stdout_ready, stderr_ready) = match poll_limited_output(
+            &stdout_reader,
+            &stderr_reader,
+            stdout_closed,
+            stderr_closed,
+            wait,
+        ) {
+            Ok(ready) => ready,
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(_) => break,
+        };
+        if stdout_ready && !stdout_closed {
+            stdout_closed =
+                drain_capped_pipe(&mut stdout_reader, &mut stdout, output_limit).unwrap_or(true);
+        }
+        if stderr_ready && !stderr_closed {
+            stderr_closed =
+                drain_capped_pipe(&mut stderr_reader, &mut stderr, output_limit).unwrap_or(true);
+        }
+    }
+
+    if status.is_none() {
+        timed_out = true;
+        drop(stdout_reader);
+        drop(stderr_reader);
+        terminate_limited_process_group(child);
+    } else {
+        if !(stdout_closed && stderr_closed) {
+            let group = child.id() as libc::pid_t;
+            let _ = unsafe { libc::kill(-group, libc::SIGKILL) };
+        }
+        drop(stdout_reader);
+        drop(stderr_reader);
+    }
+    Ok(BoundedHostOutput {
+        status,
+        stdout,
+        stderr,
+        timed_out,
+    })
+}
+
+fn drain_capped_pipe<R: Read>(
+    reader: &mut R,
+    output: &mut Vec<u8>,
+    output_limit: usize,
+) -> io::Result<bool> {
+    let mut buffer = [0_u8; LIMITED_READ_CHUNK];
+    loop {
+        match reader.read(&mut buffer) {
+            Ok(0) => return Ok(true),
+            Ok(read) => {
+                let retained = output_limit.saturating_sub(output.len());
+                let keep = read.min(retained);
+                output.extend_from_slice(&buffer[..keep]);
+            }
+            Err(error) if error.kind() == io::ErrorKind::WouldBlock => return Ok(false),
+            Err(error) if error.kind() == io::ErrorKind::Interrupted => continue,
+            Err(error) => return Err(error),
+        }
+    }
+}
+
 fn set_limited_nonblocking<R: AsRawFd>(reader: &R) -> io::Result<()> {
     let descriptor = reader.as_raw_fd();
     let flags = unsafe { libc::fcntl(descriptor, libc::F_GETFL) };

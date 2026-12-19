@@ -63,3 +63,9 @@ jobs:
       - name: Check accessibility
         working-directory: desktop/a11y
         run: bun run a11y
+
+      # Drives the real pages through scan, quarantine, update, preferences and
+      # key-handling flows with per-test native overrides; no live services.
+      - name: Check desktop UI flows
+        working-directory: desktop/a11y
+        run: bun run flows

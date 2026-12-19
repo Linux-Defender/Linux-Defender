@@ -417,6 +417,51 @@ fn url_submission_polls_the_analysis_and_reports_url_engine_detections() {
     );
 }
 
+fn url_resolver_loopback(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>, &'static str> {
+    Ok(vec![std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST)])
+}
+
+fn url_resolver_failure(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>, &'static str> {
+    Err("resolver unavailable")
+}
+
+#[test]
+fn url_submission_rejects_hostnames_that_resolve_private_or_do_not_resolve() {
+    let fake = Arc::new(FakeHttp::default());
+    let client = VirusTotalClient::with_transport_and_resolver(
+        "a1",
+        "http://fake/api/v3",
+        fake.clone(),
+        url_resolver_loopback,
+    )
+    .unwrap();
+    let result = client.scan_url(
+        "https://internal.example.test/secret",
+        &AtomicBool::new(false),
+    );
+    assert_eq!(result.status, VTScanStatus::Error);
+    assert!(result
+        .error_message
+        .as_deref()
+        .is_some_and(|message| { message.contains("Private and local network addresses") }));
+    assert!(fake.requests().is_empty());
+
+    let fake = Arc::new(FakeHttp::default());
+    let client = VirusTotalClient::with_transport_and_resolver(
+        "a1",
+        "http://fake/api/v3",
+        fake.clone(),
+        url_resolver_failure,
+    )
+    .unwrap();
+    let result = client.scan_url(
+        "https://unresolvable.example.test/",
+        &AtomicBool::new(false),
+    );
+    assert_eq!(result.status, VTScanStatus::Error);
+    assert!(fake.requests().is_empty());
+}
+
 #[test]
 fn url_submission_rejects_credentials_and_non_web_schemes_before_network() {
     let fake = Arc::new(FakeHttp::default());

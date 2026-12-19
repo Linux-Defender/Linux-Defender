@@ -557,13 +557,31 @@ fn systemd_status(ctx: &Context) -> AppResult<Value> {
 /// file or directory`, which it prints after changing into the spool directory.
 fn read_crontab() -> AppResult<Option<String>> {
     let output = run_host("crontab", &["-l"])?;
-    if output.status.success() {
-        return String::from_utf8(output.stdout)
+    parse_crontab_listing(
+        output.status.success(),
+        output.status.code(),
+        &output.stdout,
+        &output.stderr,
+    )
+}
+
+/// Classifies a `crontab -l` result without touching the live crontab.
+///
+/// Bytes that are not UTF-8 are refused instead of being replaced lossily, so
+/// writing an edited copy can never corrupt an unrelated non-UTF-8 crontab.
+fn parse_crontab_listing(
+    success: bool,
+    exit_code: Option<i32>,
+    stdout: &[u8],
+    stderr: &[u8],
+) -> AppResult<Option<String>> {
+    if success {
+        return String::from_utf8(stdout.to_vec())
             .map(Some)
             .map_err(|_| "Crontab contains invalid UTF-8".to_string());
     }
-    if output.status.code() == Some(1) && output.stdout.is_empty() {
-        let stderr = String::from_utf8_lossy(&output.stderr);
+    if exit_code == Some(1) && stdout.is_empty() {
+        let stderr = String::from_utf8_lossy(stderr);
         let message = stderr.trim_end();
         if message
             .strip_prefix("no crontab for ")
@@ -575,7 +593,7 @@ fn read_crontab() -> AppResult<Option<String>> {
     }
     Err(format!(
         "Failed to read crontab: {}",
-        output_message(&output)
+        String::from_utf8_lossy(stderr).trim()
     ))
 }
 
@@ -1844,6 +1862,64 @@ mod tests {
         assert!(is_our_cron_marker("# ClamUI Scheduled Scan"));
         assert!(!is_our_cron_marker("# some other job"));
         assert!(is_our_cron_marker("   # ClamUI Scheduled Scan  "));
+    }
+
+    #[test]
+    fn crontab_listing_refuses_non_utf8_and_never_treats_it_as_empty() {
+        use super::parse_crontab_listing;
+
+        assert_eq!(
+            parse_crontab_listing(true, Some(0), b"0 0 * * * /bin/true\n", b"").unwrap(),
+            Some("0 0 * * * /bin/true\n".to_owned())
+        );
+        let error =
+            parse_crontab_listing(true, Some(0), b"0 0 * * * /bin/true \xff\n", b"").unwrap_err();
+        assert!(error.contains("invalid UTF-8"), "{error}");
+    }
+
+    #[test]
+    fn crontab_listing_recognizes_vixie_busybox_and_failure_outputs() {
+        use super::parse_crontab_listing;
+
+        assert_eq!(
+            parse_crontab_listing(false, Some(1), b"", b"no crontab for kira\n").unwrap(),
+            None
+        );
+        let current_user = String::from_utf8(
+            std::process::Command::new("id")
+                .arg("-un")
+                .output()
+                .expect("id -un")
+                .stdout,
+        )
+        .expect("utf-8 user name");
+        let busybox = format!(
+            "crontab: can't open '{}': No such file or directory\n",
+            current_user.trim()
+        );
+        assert_eq!(
+            parse_crontab_listing(false, Some(1), b"", busybox.as_bytes()).unwrap(),
+            None
+        );
+        assert!(parse_crontab_listing(
+            false,
+            Some(1),
+            b"",
+            b"crontab: can't open 'someone-else': No such file or directory\n",
+        )
+        .is_err());
+        assert!(parse_crontab_listing(false, Some(1), b"", b"no crontab for\n").is_err());
+        assert!(parse_crontab_listing(false, Some(1), b"", b"no crontab for a b\n").is_err());
+        assert!(
+            parse_crontab_listing(false, Some(2), b"", b"permission denied\n")
+                .unwrap_err()
+                .contains("permission denied")
+        );
+        assert!(
+            parse_crontab_listing(false, Some(1), b"junk", b"no crontab for kira\n")
+                .unwrap_err()
+                .contains("Failed to read crontab")
+        );
     }
 
     #[test]

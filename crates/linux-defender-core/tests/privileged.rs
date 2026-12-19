@@ -156,3 +156,50 @@ fn symlinked_staged_source_is_rejected_without_opening_its_target() {
     let _ = fs::remove_dir(&root);
     assert!(result.is_err());
 }
+
+#[test]
+fn symlinked_staged_source_directory_cannot_escape_the_private_root() {
+    let root = temporary_directory("symlink-parent-root");
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o700))
+        .expect("make staging root private");
+    let outside = temporary_directory("symlink-parent-outside");
+    fs::set_permissions(&outside, fs::Permissions::from_mode(0o700))
+        .expect("make outside directory private");
+    let outside_file = outside.join("secret.conf");
+    fs::write(&outside_file, b"outside").expect("write outside sentinel");
+    fs::set_permissions(&outside_file, fs::Permissions::from_mode(0o600))
+        .expect("make outside sentinel private");
+    let link = root.join("escape");
+    std::os::unix::fs::symlink(&outside, &link).expect("create directory symlink inside root");
+
+    let result = open_verified_staged_source(&link.join("secret.conf"), uid(), &root);
+
+    let _ = fs::remove_file(&link);
+    let _ = fs::remove_file(&outside_file);
+    let _ = fs::remove_dir(&outside);
+    let _ = fs::remove_dir(&root);
+    assert!(result.is_err());
+}
+
+#[test]
+fn staged_source_under_a_private_subdirectory_is_opened() {
+    let root = temporary_directory("nested-source-root");
+    fs::set_permissions(&root, fs::Permissions::from_mode(0o700))
+        .expect("make staging root private");
+    let nested = root.join("write-test");
+    fs::create_dir(&nested).expect("create nested staging directory");
+    fs::set_permissions(&nested, fs::Permissions::from_mode(0o700))
+        .expect("make nested staging directory private");
+    let source = nested.join("config.conf");
+    fs::write(&source, b"LogVerbose yes").expect("write staged config");
+    fs::set_permissions(&source, fs::Permissions::from_mode(0o600))
+        .expect("make staged config private");
+
+    let file = open_verified_staged_source(&source, uid(), &root)
+        .expect("open nested staged source through the root descriptor");
+
+    drop(file);
+    let _ = fs::remove_file(&source);
+    let _ = fs::remove_dir(&nested);
+    let _ = fs::remove_dir(&root);
+}

@@ -731,16 +731,19 @@ pub struct VirusTotalClient {
     limiter: Arc<RateLimiter>,
     limits: VtRateLimits,
     daily_quota_file: Option<PathBuf>,
+    resolver: Option<crate::net::HostResolver>,
 }
 
 impl VirusTotalClient {
     pub fn new(api_key: &str) -> AppResult<Self> {
-        Self::with_limiter(
+        let mut client = Self::with_limiter(
             api_key,
             VT_API_BASE,
             Arc::new(ReqwestTransport::new(api_key)?),
             Arc::new(RateLimiter::new()),
-        )
+        )?;
+        client.resolver = Some(crate::net::system_resolve_host);
+        Ok(client)
     }
 
     fn new_for_context(ctx: &Context, api_key: &str) -> AppResult<Self> {
@@ -753,6 +756,7 @@ impl VirusTotalClient {
         )?;
         client.limits = VtRateLimits::from_settings(&ctx.settings()?);
         client.daily_quota_file = Some(ctx.paths.data_dir.join(DAILY_QUOTA_FILE));
+        client.resolver = Some(crate::net::system_resolve_host);
         Ok(client)
     }
 
@@ -762,6 +766,18 @@ impl VirusTotalClient {
         transport: Arc<dyn HttpTransport>,
     ) -> AppResult<Self> {
         Self::with_limiter(api_key, base_url, transport, Arc::new(RateLimiter::new()))
+    }
+
+    pub fn with_transport_and_resolver(
+        api_key: &str,
+        base_url: impl Into<String>,
+        transport: Arc<dyn HttpTransport>,
+        resolver: crate::net::HostResolver,
+    ) -> AppResult<Self> {
+        let mut client =
+            Self::with_limiter(api_key, base_url, transport, Arc::new(RateLimiter::new()))?;
+        client.resolver = Some(resolver);
+        Ok(client)
     }
 
     fn with_limiter(
@@ -779,6 +795,7 @@ impl VirusTotalClient {
             limiter,
             limits: VtRateLimits::FREE_TIER,
             daily_quota_file: None,
+            resolver: None,
         })
     }
 
@@ -913,11 +930,22 @@ impl VirusTotalClient {
     ) -> VTUrlScanResult {
         let started = Instant::now();
         let mut result = match validate_scan_url(raw_url) {
-            Ok(url) => self.scan_url_inner(&url, cancelled),
+            Ok(url) => match self.check_url_resolution(&url) {
+                Ok(()) => self.scan_url_inner(&url, cancelled),
+                Err(message) => VTUrlScanResult::error(url.as_str(), message),
+            },
             Err(message) => VTUrlScanResult::error("", message),
         };
         result.duration = started.elapsed().as_secs_f64();
         result
+    }
+
+    fn check_url_resolution(&self, url: &str) -> Result<(), &'static str> {
+        let Some(resolver) = self.resolver else {
+            return Ok(());
+        };
+        let parsed = Url::parse(url).map_err(|_| crate::net::PRIVATE_URL_ERROR)?;
+        crate::net::validate_public_resolution(&parsed, resolver)
     }
 
     fn scan_url_inner(

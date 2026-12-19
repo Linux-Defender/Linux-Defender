@@ -10,7 +10,7 @@
   pinned as readable-text fingerprints, and the host ClamAV engine release has
   its own pin. One issue is opened on drift, the report is uploaded, and a clean
   run closes the issue automatically.
-- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,351 of 1,805
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,351 of 1,808
   messages imported from ClamUI, adapted to this product's names, and updated
   with upstream's YARA-X translations. It stays out of the language picker and
   every package until complete, but its display name and date format are
@@ -119,6 +119,7 @@
 
 ### Fixed
 
+- The recorded hardening deferrals are closed. `config.rs` now validates only changed values and cross-key constraints, `config.save` reports `privileged_write_failed` and the helper-trust dialog re-checks `privileged.status` to detect a missing, untrusted or version-mismatched helper with a translated **Update Helper** action; staging opens every source directory and leaf through `openat`/`O_NOFOLLOW`; `urlscan` has a cancellable job and public-resolution guard; host/audit commands drain bounded pipes without waiting on descendants; non-UTF-8 crontabs are refused; openSUSE `os-update.timer` and both reboot-needed markers are audited; `atomic_write` creates parents without following symlinks; registered secrets are redacted as bare text; tray profile labels are sanitized; and `release.yml` verifies tags before signed builds. Unit, integration, desktop, translation and workflow tests cover every path.
 - CodeQL no longer scans generated dependency output. The Rust extractor in
   `build-mode: none` walked the workspace after the workflow built YARA-X, so
   774 `rust/unused-variable` alerts were recorded against generated
@@ -170,7 +171,7 @@
   store-listing claims and release notes referencing their own version;
   `check-format-payloads.py` covers Nix (six GUI formats plus the helper);
   `check-packaging-consistency.py` maps Nix to `nix.yml` and checks the AUR pin
-  against `v$pkgver`; `check-repo-consistency.py` inventories all 35 workflows;
+  against `v$pkgver`; `check-repo-consistency.py` inventories all 36 workflows;
   `check-dependencies-inventory.py` verifies read-only by default (`--write`
   regenerates); `check-upstream-freshness.py` exits nonzero on drift/errors
   while the workflow captures the report first; `build-snap.yml` has path
@@ -260,6 +261,7 @@
 
 ### Documentation
 
+- The translation catalogs, generated `po/TRANSLATION-REVIEW.md`, `docs/translations/README.md`, release readiness, 0.8.0 notes, changelog, parity matrix and `docs/clamui-fork/STATUS.md` are synchronized at 1,808 messages per shipped catalog (Japanese remains a 1,351/1,808 draft), 36 workflows and the closing-pass dispositions; the parity matrix and status now record every closed deferral separately from deliberate non-ports and manual/account boundaries.
 - Every documentation index can now reach every other one it should: the ledger was a dead end that could only find the revival, and nothing linked the assistant hub at all. A label that pointed at nothing was fixed, and `check-doc-ownership.py` fails when a route disappears.
 - The upstream link check no longer reports a burst of connection failures as dead links: when nearly every unverified URL fails in transit while the network probes answer, it defers instead of claiming a fact nobody established. A genuinely dead link still fails.
 - `docs/revival/` now holds only the dead ClamTk line. The 352K ledger of request proof moved to `docs/ledger/`, release records live in `docs/release/`, and `scripts/check-revival-scope.py` rejects any record or folder that does not belong there, so it cannot fill up again.
@@ -270,6 +272,7 @@
 
 ### Packaging
 
+- The upstream `packages.yml` gating workflow is ported. It runs on pull requests and pushes to `main`, compares the changed files (or the PR base/head), fails closed on API errors, truncated lists, force-pushes or empty/diverged comparisons, and calls only the affected reusable format workflows unless the `build-packages` label is present. The five build workflows keep `workflow_call`, `workflow_dispatch` and the Flatpak/Snap `v*` tag triggers; `check-workflows.py`, its regression tests, the README badge and the watcher docs are updated for all 36 workflows.
 - The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
 - The AppImage build script selects the host architecture, rejects unsupported ones, and accepts a pinned `APPIMAGE_RUNTIME`; release downloads merge both per-architecture artifacts.
 - The shared AppStream metadata lists the 0.7.5 notes under 0.7.5 instead of repeating them as a second 0.7.6 release, so software centers show one entry per version.
@@ -279,6 +282,8 @@
 
 ### Guards
 
+- The desktop Playwright UI flow suite runs in CI. `desktop/a11y/flows.mjs` drives scan success/failure/cancel/late-cancel, quarantine restore/failure, database update/failure, preferences direct/authorized/partial saves, VirusTotal key handling and URL inspection submit/cancel/missing-key through the mocked bridge, fails on unmocked IPC or page errors, and runs alongside axe in `a11y-desktop.yml`; `check-website-a11y.py` and its negative tests guard the step and harness wiring.
+- `check-app-control-feedback.py` accepts the ownerless auto-flush early return only when its `!includeSeeded` guard is present, while an explicit Save & Apply still has to report why there are no changes; a regression test pins both sides.
 - A checkout that is behind, dirty or holding a dead dev server is now a failing gate instead of a surprise. `scripts/check-repo-freshness.py` fails when `HEAD` is not `origin/main`, when uncommitted work is lying around, when a previous dev run left a lock, or when a process still listens on :1420 and holds Vite's command lock - the state that made `bun run tauri dev` exit with a lock error that reads like a broken project. It names the holding PID and command rather than killing it. Six negative tests run it against throwaway clones, so it never touches a running app.
 - A fix recorded only in the revival ledger can no longer ship silently. `scripts/check-changelog-coverage.py` reads every round of `docs/ledger/HISTORY.md` and fails unless this file names one of the files, functions or commands that round is about, exempting a round only when its own heading says nothing user-facing changed. It found two 2026-12-12 fixes that had never been written up here; the watchdog one is now the entry above. Seven negative tests pin it, and disabling the comparison makes three of them fail.
 - A newly shipped translation can no longer hide behind a word: the catalog set is derived from `po/LINGUAS`, and `check-cross-layer.py` fails unless every shipped code appears in each hand-written locale list (the contributor guide, the parity skill, the public docs and the packaging record), while the MCP translation tools build their locale schema from the same file. Swedish had shipped in `09c499f6` while seven lists still enumerated the older set and the MCP server rejected `sv`. Catalog counts in prose are also rejected by the stale-phrase guard, so the wording is "every shipped catalog".
@@ -313,7 +318,7 @@
 
 ### Upstream parity
 
-- Reviewed ClamUI from `c30cff73` through `2825b071` (2026-12-18): Dependabot action bumps (`6d2b8200`), language-list docs (`f7a2c7d7`), the VirusTotal single-file guard (`614330a9`) and the optional YARA-X second engine (`2825b071`). Ported the VirusTotal guard through `virustotal.can_scan` with the `desktop/src/virusTotalTarget.ts` state helper, Scan page hints, mocks, tests and translated strings. Ported YARA-X as an opt-in `yara` feature across the core, Tauri allowlist, Preferences (**YARA-X**), scan progress, results review, CLI, packaging tests and the [YARA guide](https://linux-defender.github.io/Linux-Defender/docs/guides/yara/), with 35 upstream-translated strings carried into the shipped catalogs and Japanese draft, and an Estonian completion for the new entries because upstream's Estonian catalog is still a draft. Kept this product's language state (Japanese is a 1,351/1,805 draft and Estonian ships), so upstream's language-list docs are not adopted. Reviewed the six changed upstream site pages and refreshed their fingerprints in `parity-lock.json`; `check-upstream-freshness.py` reports zero drift.
+- Reviewed ClamUI from `c30cff73` through `2825b071` (2026-12-18): Dependabot action bumps (`6d2b8200`), language-list docs (`f7a2c7d7`), the VirusTotal single-file guard (`614330a9`) and the optional YARA-X second engine (`2825b071`). Ported the VirusTotal guard through `virustotal.can_scan` with the `desktop/src/virusTotalTarget.ts` state helper, Scan page hints, mocks, tests and translated strings. Ported YARA-X as an opt-in `yara` feature across the core, Tauri allowlist, Preferences (**YARA-X**), scan progress, results review, CLI, packaging tests and the [YARA guide](https://linux-defender.github.io/Linux-Defender/docs/guides/yara/), with 35 upstream-translated strings carried into the shipped catalogs and Japanese draft, and an Estonian completion for the new entries because upstream's Estonian catalog is still a draft. Kept this product's language state (Japanese is a 1,351/1,808 draft and Estonian ships), so upstream's language-list docs are not adopted. Reviewed the six changed upstream site pages and refreshed their fingerprints in `parity-lock.json`; `check-upstream-freshness.py` reports zero drift.
 - Reviewed ClamUI's three new CI-only commits after `4be06d1c` and advanced `parity-lock.json` to `c30cff73` (2026-12-18); no app, catalog, packaging or website code changed upstream. Upstream's unfiltered `zizmor.yml` pull_request trigger was reviewed but not adopted: this repository keeps its explicit workflow/actions/dependabot/zizmor path filter, with every listed path backed by a real file and guarded by `check-workflows.py`. Upstream's CODEOWNERS, harden-runner egress audit, cargo-mutants and PR title/DCO gates are CI policy specific to its contributor flow and are recorded in `PARITY-MATRIX.md` rather than copied. `check-upstream-freshness.py` reports zero drift.
 - Starting minimised no longer reports a page that never mounted. The main window is hidden before the page mounts, WebKitGTK may not run scripts in an unmapped window, and the ten-second watchdog therefore warned on every tray start - a warning that is always wrong trains people to ignore the one that matters. It waits for the window to be on screen (re-armed by `show_window`, one at a time), writes an INFO line with the milestone timeline if it stays hidden, and warns only about a page that stayed blank while visible; `hidden_start_explains` covers the hidden-on-purpose case.
 - A cancelled scan no longer reports "No threats found." in text output. Only part of the targets had been covered, so the last line a person reads was an all-clear; `scan` now prints "Scan cancelled by user" and suppresses it, matching the `cancelled` status `--json` already carried (upstream #631). The test cancels a live scan through a blocking fake `clamscan` and fails with the old output when the condition is restored.

@@ -148,6 +148,8 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
         "website/public/scrollable-regions.js",
         "desktop/vite.a11y.config.ts",
         "desktop/a11y/axe.mjs",
+        "desktop/a11y/flows.mjs",
+        "desktop/a11y/README.md",
         "desktop/a11y/axe-exemptions.json",
         "desktop/a11y/index.html",
         "desktop/a11y/main.ts",
@@ -221,7 +223,7 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
         if needle not in website_workflow:
             failures.append(f".github/workflows/website.yml lost: {needle}")
     desktop_workflow = read(root, ".github/workflows/a11y-desktop.yml")
-    for needle in ("desktop/a11y", "bun run a11y", "playwright install", "branches: [main]"):
+    for needle in ("desktop/a11y", "bun run a11y", "bun run flows", "playwright install", "branches: [main]"):
         if needle not in desktop_workflow:
             failures.append(f".github/workflows/a11y-desktop.yml lost: {needle}")
     if "a11y-desktop.yml/badge.svg" not in read(root, "README.md"):
@@ -252,7 +254,7 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
     if package.get("name") != "linux-defender-a11y":
         failures.append("desktop/a11y/package.json is not the isolated Linux Defender harness")
     mock = read(root, "desktop/a11y/mock-ipc.ts")
-    for needle in ("startup_state", "\"request\"", "\"logs.statistics\"", "\"scanner.scan\""):
+    for needle in ("startup_state", "\"request\"", "\"logs.statistics\"", "\"scanner.scan\"", "__mockOverrides", "__ipcCalls"):
         if needle not in mock:
             failures.append(f"desktop/a11y/mock-ipc.ts lost mocked operation {needle}")
     if "../src/main" not in read(root, "desktop/a11y/main.ts"):
@@ -262,7 +264,8 @@ def check_accessibility_wiring(root: Path = ROOT) -> list[str]:
 
     scripts = read(root, "docs/documentation/SCRIPTS.md")
     for rel in ("scripts/axe-support.mjs", "website/scripts/axe.mjs",
-                "website/scripts/lighthouse.mjs", "desktop/a11y/axe.mjs"):
+                "website/scripts/lighthouse.mjs", "desktop/a11y/axe.mjs",
+                "desktop/a11y/flows.mjs", "desktop/a11y/README.md"):
         if rel not in scripts:
             failures.append(f"docs/documentation/SCRIPTS.md does not describe {rel}")
 

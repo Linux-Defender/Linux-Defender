@@ -10,7 +10,7 @@ type Settings = Record<string, unknown>;
 type ConfigSection = "database" | "scanner" | "scheduled" | "onaccess" | "save";
 type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "yara_x" | "virustotal" | "urlscan" | "debug" | "save";
 
-export type PreferencesHandle = { flush: (mode: "direct" | "full") => Promise<void> };
+export type PreferencesHandle = { flush: (mode: "direct" | "full" | "explicit") => Promise<void> };
 
 type PreferencesProps = {
   /** True while Preferences is the visible page; false means it was closed. */
@@ -77,7 +77,7 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
   const configRef = useRef<ConfigPreferencesHandle>(null);
   const wasActive = useRef(active);
 
-  const flush = useCallback(async (mode: "direct" | "full"): Promise<void> => {
+  const flush = useCallback(async (mode: "direct" | "full" | "explicit"): Promise<void> => {
     await configRef.current?.flush(mode);
   }, []);
   useImperativeHandle(ref, () => ({ flush }), [flush]);
@@ -195,10 +195,6 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
   }, []);
 
   const selectPage = (item: (typeof NAVIGATION)[number]) => {
-    if (NAVIGATION.find((entry) => entry.id === selected)?.config && item.config === undefined) {
-      // Leave a config section: save only changes that need no authorization.
-      window.dispatchEvent(new CustomEvent("linux-defender-config-leave"));
-    }
     setSelected(item.id);
     if (item.config) setConfigSection(item.config);
   };

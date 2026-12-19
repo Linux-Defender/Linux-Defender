@@ -6,6 +6,7 @@ use reqwest::blocking::Client;
 use reqwest::redirect::Policy;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 use url::Url;
 use uuid::Uuid;
@@ -141,6 +142,7 @@ impl HttpTransport for ReqwestTransport {
 pub struct UrlscanClient {
     api_key: String,
     transport: Box<dyn HttpTransport>,
+    resolver: Option<crate::net::HostResolver>,
 }
 
 impl UrlscanClient {
@@ -151,6 +153,7 @@ impl UrlscanClient {
         Ok(Self {
             api_key: api_key.to_owned(),
             transport: Box::new(ReqwestTransport::new()),
+            resolver: Some(crate::net::system_resolve_host),
         })
     }
 
@@ -161,14 +164,51 @@ impl UrlscanClient {
         Ok(Self {
             api_key: api_key.to_owned(),
             transport,
+            resolver: None,
+        })
+    }
+
+    pub fn with_transport_and_resolver(
+        api_key: &str,
+        transport: Box<dyn HttpTransport>,
+        resolver: crate::net::HostResolver,
+    ) -> AppResult<Self> {
+        if api_key.trim().is_empty() {
+            return Err("urlscan API key is not configured".into());
+        }
+        Ok(Self {
+            api_key: api_key.to_owned(),
+            transport,
+            resolver: Some(resolver),
         })
     }
 
     pub fn submit(&self, input: &str, visibility: Visibility) -> AppResult<Submission> {
+        self.submit_cancellable(input, visibility, &AtomicBool::new(false))
+    }
+
+    pub fn submit_cancellable(
+        &self,
+        input: &str,
+        visibility: Visibility,
+        cancelled: &AtomicBool,
+    ) -> AppResult<Submission> {
         let url = validate_url(input)?;
+        if cancelled.load(Ordering::Acquire) {
+            return Err("Scan cancelled".into());
+        }
+        if let Some(resolver) = self.resolver {
+            crate::net::validate_public_resolution(&url, resolver).map_err(str::to_owned)?;
+        }
+        if cancelled.load(Ordering::Acquire) {
+            return Err("Scan cancelled".into());
+        }
         let response = self
             .transport
             .submit(&self.api_key, url.as_str(), visibility)?;
+        if cancelled.load(Ordering::Acquire) {
+            return Err("Scan cancelled".into());
+        }
         if !(200..300).contains(&response.status) {
             return Err(match response.status {
                 401 | 403 => "urlscan rejected the API key or its permissions".into(),
@@ -300,15 +340,26 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                 .and_then(Value::as_str)
                 .and_then(|value| serde_json::from_value(json!(value)).ok())
                 .ok_or_else(|| "Choose a valid urlscan visibility".to_owned())?;
+            let id = args
+                .get("id")
+                .and_then(Value::as_str)
+                .filter(|id| !id.is_empty())
+                .map(str::to_owned)
+                .unwrap_or_else(|| format!("urlscan-{}", Uuid::new_v4()));
+            let job = ctx.job(&id)?;
             let key = CredentialStore::new(ctx)
                 .get(Account::UrlscanApiKey)?
                 .ok_or_else(|| {
                     "Set a personal urlscan API key before submitting a URL".to_owned()
                 })?;
             let result = UrlscanClient::new(&key)?
-                .submit(url, visibility)
+                .submit_cancellable(url, visibility, &job.cancelled)
                 .map_err(|error| localize_submit_error(ctx, error))?;
             serde_json::to_value(result).map_err(|_| "Unable to serialize urlscan result".into())
+        }
+        "cancel" => {
+            let id = required_string(&args, "id")?;
+            Ok(json!({"cancelled": ctx.cancel(id)}))
         }
         _ => Err(format!("Unknown urlscan action: {action}")),
     }
@@ -331,6 +382,7 @@ fn localize_submit_error(ctx: &Context, error: String) -> String {
             ctx,
             "Private and local network addresses cannot be submitted",
         ),
+        "Scan cancelled" => tr(ctx, "Scan cancelled"),
         "urlscan response is too large" => tr(ctx, "urlscan response is too large"),
         URLSCAN_CONNECTION_FAILED => tr(
             ctx,

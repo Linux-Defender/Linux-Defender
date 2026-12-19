@@ -1,3 +1,60 @@
+## 2026-12-18 closing pass: workflow gating, all actionable deferrals, and synchronized records
+
+The recorded implementation deferrals were closed rather than re-listed. The
+five package builds were already reusable; the missing piece was the upstream
+`packages.yml` dispatcher, now ported as `.github/workflows/packages.yml`. It
+runs `changes` on pull requests and pushes to `main` (plus manual dispatch),
+compares the PR base/head or the triggering push range, fails closed on API
+errors, truncated compare output, force-pushes, empty or diverged ranges, and
+calls only the affected `build-{deb,rpm,appimage,flatpak,snap}.yml` workflows
+unless the `build-packages` label is present. Those five workflows keep
+`workflow_call`/`workflow_dispatch` and Flatpak/Snap keep their standalone
+`v*` tag triggers; `check-workflows.py` guards the call/threshold/fail-closed
+invariants, `test_workflow_triggers.py` adds negative cases, and the README,
+AGENTS, watchers, packaging consistency, scripts index and release notes now
+count 36 badged workflows.
+
+The hardening deferrals are implemented and tested: `config.rs` validates
+changed values and cross-key constraints without blocking unrelated saves;
+`config.save` reports `privileged_write_failed`; `helperTrustError.ts` and
+`HelperTrustErrorDialog.tsx` re-check `privileged.status` after a protected
+write and distinguish missing, untrusted and version-mismatched installed
+helpers with a translated **Update Helper** action (#404); `privileged.rs`
+opens staging sources through the verified root descriptor with
+`openat`/`O_NOFOLLOW` and both root and subdirectory tests; `urlscan.rs` adds
+`urlscan.cancel` and public-resolution validation; `net.rs` rejects non-public
+DNS answers for both online providers; `host_probe.rs` provides bounded
+descendant-safe pipes for `host.rs` and `audit.rs`; `scheduler.rs` refuses
+non-UTF-8 crontabs with Vixie/BusyBox/failure tests; `audit.rs` adds the SUSE
+`os-update.timer` row and both reboot-needed markers; `common.rs` walks and
+creates atomic-write parents with `openat`/`mkdirat` under `O_NOFOLLOW`;
+`logs.rs` redacts registered secrets as bare text; `updater.rs` covers custom
+feed/versioned database parsing, secret-safe failures and marker-changed
+service confirmation (#427/#458); `tray.rs` sanitizes profile labels; and
+`release.yml` runs tag/ref preflight before signed builds. Desktop UI flow
+tests (`desktop/a11y/flows.mjs`) now run in `a11y-desktop.yml` alongside axe.
+
+Translations were synchronized for the three helper-trust strings: the POT and
+all thirteen catalogs carry 1,808 source entries (twelve shipped catalogs are
+complete; Japanese remains a 1,351/1,808 draft), `po/TRANSLATION-REVIEW.md` was
+regenerated, and `docs/translations/README.md`, the release readiness/notes
+files, `docs/clamui-fork/STATUS.md`, `PARITY-MATRIX.md`, `CHANGELOG.md` and
+this ledger were reconciled. Remaining items are explicitly external/manual
+(live tray/desktop, package installation through Polkit, live online
+submissions, malware samples, external stores/accounts), upstream-unavailable
+(#375), policy non-goals (`Replaces`/`Conflicts`, contributor-only CI and
+cosmetic upstream assets), or desktop-API/host-layout boundaries, not pending
+implementation work.
+
+Validation before commit: `cargo fmt --all`, `cargo test --workspace --locked`
+(including 369 core lib tests; 1 environment-gated ignored), `cargo test -p
+linux-defender-core --features yara --locked`, `cargo clippy --workspace
+--all-targets --locked -- -D warnings`, desktop `tsc --noEmit` and 164 Bun
+tests, axe 56 page runs, adapted Playwright flows 16/16, website check/build and
+built-link validation, screenshot freshness, `check-translations.sh`,
+`update-pot.sh --check`, changelog/release-copy/stale-phrase checks, and all
+static gates in `check-all.sh` except the expected dirty-worktree check.
+
 ## 2026-12-18 CodeQL ignores generated build output
 
 The first CodeQL analysis on the YARA-X port opened 774 `rust/unused-variable`

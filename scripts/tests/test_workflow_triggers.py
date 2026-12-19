@@ -111,14 +111,13 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         root = self.fixture()
         path = root / ".github/workflows/build-deb.yml"
         text = path.read_text(encoding="utf-8")
-        self.assertIn(
-            "group: build-deb-${{ github.event.pull_request.number || github.run_id }}",
-            text,
-        )
+        marker = "permissions:\n"
+        self.assertIn(marker, text)
         path.write_text(
             text.replace(
-                "group: build-deb-${{",
-                "group: ${{ github.workflow }}-$",
+                marker,
+                "concurrency:\n  group: ${{ github.workflow }}-build-deb\n  cancel-in-progress: false\n\n" + marker,
+                1,
             ),
             encoding="utf-8",
         )
@@ -146,6 +145,64 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         result = run(root)
         self.assertEqual(result.returncode, 1)
         self.assertIn("does not call nix.yml", result.stderr)
+
+    def test_packages_workflow_must_call_every_format(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("uses: $/.github/workflows/build-deb.yml", text)
+        path.write_text(
+            text.replace("uses: $/.github/workflows/build-deb.yml", "uses: $/.github/workflows/build-rpm.yml", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("packages.yml: deb job must call build-deb.yml", result.stderr)
+
+    def test_packages_jobs_must_require_changes_gate(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("if: needs.changes.outputs.flatpak == 'true'", text)
+        path.write_text(
+            text.replace("if: needs.changes.outputs.flatpak == 'true'", "if: always()", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("packages.yml: flatpak job must run only when changes.outputs.flatpak is true", result.stderr)
+
+    def test_packages_changes_job_cannot_drop_fail_closed_checks(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/packages.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("files list possibly truncated", text)
+        path.write_text(text.replace("files list possibly truncated", "truncated", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("changes job lost its fail-closed check (files list possibly truncated)", result.stderr)
+
+    def test_package_workflow_must_not_run_prs_directly(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-deb.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "  workflow_dispatch:\n"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "  pull_request:\n    branches: [main]\n" + marker, 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must not run directly on pull requests", result.stderr)
+
+    def test_package_workflow_must_not_run_main_pushes_directly(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/build-rpm.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = "  workflow_dispatch:\n"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "  push:\n    branches: [main]\n" + marker, 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must not run directly on pushes", result.stderr)
 
     def test_self_repository_syntax_is_required(self) -> None:
         root = self.fixture()
@@ -196,9 +253,9 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
 
     def test_dead_path_filter_is_rejected(self) -> None:
         root = self.fixture()
-        path = root / ".github/workflows/build-deb.yml"
+        path = root / ".github/workflows/nix.yml"
         text = path.read_text(encoding="utf-8")
-        text = text.replace('      - "Cargo.toml"\n', '      - "Cargo.toml"\n      - "missing-toolchain.toml"\n', 1)
+        text = text.replace('      - "nix/**"\n', '      - "nix/**"\n      - "missing-toolchain.toml"\n', 1)
         path.write_text(text, encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
@@ -206,14 +263,14 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
 
     def test_missing_required_path_input_is_rejected(self) -> None:
         root = self.fixture()
-        path = root / ".github/workflows/build-deb.yml"
+        path = root / ".github/workflows/nix.yml"
         text = path.read_text(encoding="utf-8")
         self.assertIn('      - "signing-key.asc"\n', text)
         path.write_text(text.replace('      - "signing-key.asc"\n', ""), encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("push path filter omits required input signing-key.asc", result.stderr)
-        self.assertIn("pull_request path filter omits required input signing-key.asc", result.stderr)
+        self.assertIn("nix.yml: push path filter omits required input signing-key.asc", result.stderr)
+        self.assertIn("nix.yml: pull_request path filter omits required input signing-key.asc", result.stderr)
 
     def test_blocking_online_action_pin_step_is_required(self) -> None:
         root = self.fixture()
@@ -241,11 +298,11 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
 
     def test_dead_glob_path_prefix_is_rejected(self) -> None:
         root = self.fixture()
-        path = root / ".github/workflows/build-deb.yml"
+        path = root / ".github/workflows/nix.yml"
         text = path.read_text(encoding="utf-8")
         text = text.replace(
-            '      - "Cargo.toml"\n',
-            '      - "Cargo.toml"\n      - "missing-dir/**"\n',
+            '      - "nix/**"\n',
+            '      - "nix/**"\n      - "missing-dir/**"\n',
             1,
         )
         path.write_text(text, encoding="utf-8")
@@ -289,15 +346,15 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("zizmor.yml: pull_request trigger has no paths filter", result.stderr)
 
-    def test_package_filters_require_toolchain_file(self) -> None:
+    def test_nix_filters_require_flake_lock(self) -> None:
         root = self.fixture()
-        path = root / ".github/workflows/build-deb.yml"
+        path = root / ".github/workflows/nix.yml"
         text = path.read_text(encoding="utf-8")
-        self.assertIn('      - "rust-toolchain.toml"\n', text)
-        path.write_text(text.replace('      - "rust-toolchain.toml"\n', "", 1), encoding="utf-8")
+        self.assertIn('      - "flake.lock"\n', text)
+        path.write_text(text.replace('      - "flake.lock"\n', "", 1), encoding="utf-8")
         result = run(root)
         self.assertEqual(result.returncode, 1)
-        self.assertIn("build-deb.yml: push path filter omits required input rust-toolchain.toml", result.stderr)
+        self.assertIn("nix.yml: push path filter omits required input flake.lock", result.stderr)
 
     def test_flatpak_and_snap_keep_release_tag_triggers(self) -> None:
         for name in ("build-flatpak.yml", "build-snap.yml"):
@@ -312,6 +369,27 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
                 f"{name}: push trigger must keep the standalone v* release tag trigger",
                 result.stderr,
             )
+
+    def test_release_build_must_wait_for_preflight_tag_check(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("    needs: preflight\n", text)
+        text = text.replace("    needs: preflight\n", "", 1)
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("must need preflight", result.stderr)
+
+    def test_release_preflight_verification_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        text = text.replace("      - name: Verify release tag\n", "      - name: Check something else\n", 1)
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing preflight job", result.stderr)
 
 if __name__ == "__main__":
     unittest.main()

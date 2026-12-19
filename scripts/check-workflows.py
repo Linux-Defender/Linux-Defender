@@ -38,41 +38,6 @@ _COMMON_BUILD_PATHS = {
     "vendor/**", "Cargo.toml", "Cargo.lock", "AUTHORS", "LICENSE", "signing-key.asc",
 }
 PATH_FILTER_REQUIREMENTS = {
-    "build-deb.yml": (
-        ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {
-            "debian/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
-            ".github/workflows/build-deb.yml",
-        },
-    ),
-    "build-rpm.yml": (
-        ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {
-            "rpm/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
-            ".github/workflows/build-rpm.yml",
-        },
-    ),
-    "build-appimage.yml": (
-        ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {
-            "appimage/**", "rust-toolchain.toml", ".github/workflows/install-ubuntu-build-deps.sh",
-            ".github/workflows/build-appimage.yml",
-        },
-    ),
-    "build-flatpak.yml": (
-        ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {
-            "flathub/**", "rust-toolchain.toml", "scripts/flatpak-release-source.awk",
-            "scripts/generate-flatpak-sources.sh", "scripts/fix-yarn-lock-specs.py",
-            ".github/workflows/build-flatpak.yml",
-        },
-    ),
-    "build-snap.yml": (
-        ("push", "pull_request"),
-        _COMMON_BUILD_PATHS | {
-            "snap/**", "rust-toolchain.toml", ".github/workflows/build-snap.yml",
-        },
-    ),
     "zizmor.yml": (
         ("push", "pull_request"),
         {
@@ -292,6 +257,34 @@ def main() -> int:
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     if "fail_on_unmatched_files: true" not in release:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
+    # Tag/ref validation must gate the signed builds, not run after them.
+    try:
+        release_jobs = (yaml.safe_load(release) or {}).get("jobs", {})
+    except yaml.YAMLError:
+        release_jobs = {}
+    preflight = release_jobs.get("preflight")
+    preflight_names = [
+        str(step.get("name", "")).lower()
+        for step in (preflight or {}).get("steps", [])
+        if isinstance(step, dict)
+    ]
+    if not isinstance(preflight, dict) or not any(
+        "verify release tag" in name for name in preflight_names
+    ):
+        failures.append("release.yml: missing preflight job that verifies the release tag and ref")
+    for build_job in (
+        "build-deb", "build-rpm", "build-appimage", "build-flatpak", "build-snap", "build-sbom",
+    ):
+        job = release_jobs.get(build_job) or {}
+        needs = job.get("needs")
+        needs = [needs] if isinstance(needs, str) else (needs or [])
+        if "preflight" not in needs:
+            failures.append(f"release.yml: {build_job} must need preflight")
+    release_job = release_jobs.get("release") or {}
+    release_needs = release_job.get("needs")
+    release_needs = [release_needs] if isinstance(release_needs, str) else (release_needs or [])
+    if "preflight" not in release_needs:
+        failures.append("release.yml: release must need preflight")
 
     import re as _re
     for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
@@ -372,6 +365,90 @@ def main() -> int:
     ):
         if needle not in deploy_text:
             failures.append(f"deploy-website.yml: {reason}")
+
+    # Package gating: PR/main package builds run only through packages.yml.
+    # The format workflows remain callable, dispatchable and (for Flatpak and
+    # Snap) tag-triggerable; they must not also listen to PRs or pushes to main,
+    # which would double-build every package.
+    packages_path = WORKFLOWS / "packages.yml"
+    if not packages_path.is_file():
+        failures.append("packages.yml: missing package gating workflow")
+    else:
+        try:
+            packages = yaml.load(packages_path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        except yaml.YAMLError:
+            packages = None
+        if not isinstance(packages, dict):
+            failures.append("packages.yml: invalid workflow mapping")
+        else:
+            package_triggers = packages.get(True, packages.get("on"))
+            package_jobs = packages.get("jobs") or {}
+            if not isinstance(package_triggers, dict):
+                failures.append("packages.yml: missing or malformed on: triggers")
+            else:
+                push = package_triggers.get("push")
+                if not isinstance(push, dict) or push.get("branches") != ["main"] or "paths" in push:
+                    failures.append("packages.yml: push trigger must target main without a paths filter (the changes job decides)")
+                pr = package_triggers.get("pull_request")
+                if not isinstance(pr, dict) or pr.get("branches") != ["main"] or "paths" in pr:
+                    failures.append("packages.yml: pull_request trigger must target main without a paths filter (the changes job decides)")
+                elif not {"opened", "synchronize", "reopened", "labeled"} <= set(pr.get("types") or []):
+                    failures.append("packages.yml: pull_request types must include opened, synchronize, reopened and labeled")
+            changes = package_jobs.get("changes") if isinstance(package_jobs, dict) else None
+            if not isinstance(changes, dict):
+                failures.append("packages.yml: missing changes job")
+            else:
+                if not isinstance(changes.get("steps"), list):
+                    failures.append("packages.yml: changes job has no steps")
+                script = "\n".join(
+                    str(step.get("run", "")) for step in (changes.get("steps") or [])
+                    if isinstance(step, dict)
+                )
+                for marker in (
+                    "build-packages", "compare/$from...$to", ".previous_filename",
+                    "files list possibly truncated", "no previous commit", "force push",
+                ):
+                    if marker not in script:
+                        failures.append(f"packages.yml: changes job lost its fail-closed check ({marker})")
+            for package in ("deb", "rpm", "appimage", "flatpak", "snap"):
+                job = package_jobs.get(package) if isinstance(package_jobs, dict) else None
+                if not isinstance(job, dict):
+                    failures.append(f"packages.yml: missing {package} job")
+                    continue
+                if job.get("uses") != f"$/.github/workflows/build-{package}.yml":
+                    failures.append(f"packages.yml: {package} job must call build-{package}.yml")
+                needs = job.get("needs")
+                needs = [needs] if isinstance(needs, str) else (needs or [])
+                if "changes" not in needs:
+                    failures.append(f"packages.yml: {package} job must need changes")
+                if job.get("if") != f"needs.changes.outputs.{package} == 'true'":
+                    failures.append(f"packages.yml: {package} job must run only when changes.outputs.{package} is true")
+
+    for name in ("build-deb.yml", "build-rpm.yml", "build-appimage.yml", "build-flatpak.yml", "build-snap.yml"):
+        path = WORKFLOWS / name
+        if not path.is_file():
+            continue
+        try:
+            parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=UniqueKeyLoader)
+        except yaml.YAMLError:
+            continue
+        triggers = parsed.get(True, parsed.get("on")) if isinstance(parsed, dict) else {}
+        if not isinstance(triggers, dict):
+            continue
+        for required in ("workflow_dispatch", "workflow_call"):
+            if required not in triggers:
+                failures.append(f"{name}: package format build lost its {required} trigger")
+        if "pull_request" in triggers:
+            failures.append(f"{name}: must not run directly on pull requests; packages.yml gates PR builds")
+        if name in ("build-flatpak.yml", "build-snap.yml"):
+            push = triggers.get("push")
+            tags = push.get("tags") if isinstance(push, dict) else None
+            if not isinstance(push, dict) or "v*" not in [str(tag) for tag in (tags or [])]:
+                failures.append(f"{name}: push trigger must keep the standalone v* release tag trigger")
+            elif "branches" in push or "paths" in push:
+                failures.append(f"{name}: tag push trigger must not carry branch or path filters")
+        elif "push" in triggers:
+            failures.append(f"{name}: must not run directly on pushes; packages.yml gates main builds")
 
     # Path filters: cover required build inputs and never name a path or glob
     # prefix that does not exist in the checked-out tree.

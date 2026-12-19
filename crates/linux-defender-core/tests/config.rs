@@ -547,3 +547,49 @@ fn launch_at_login_rejects_a_non_boolean_patch() {
         json!(false)
     );
 }
+
+#[test]
+fn save_preserves_untouched_invalid_directive_when_unrelated_value_changes() {
+    let fixture = TestContext::new();
+    let path = fixture.config("clamd.conf");
+    fs::create_dir_all(&fixture.root).expect("root");
+    fs::write(&path, "LogVerbose maybe\nMaxThreads 2\n").expect("config fixture");
+
+    let saved = dispatch(
+        &fixture.context,
+        "save",
+        json!({
+            "configs": [{
+                "kind": "clamd",
+                "path": path,
+                "values": {
+                    "LogVerbose": ["maybe"],
+                    "MaxThreads": ["4"]
+                }
+            }]
+        }),
+    )
+    .expect("unrelated change should not validate an untouched directive");
+    assert_eq!(saved["status"], "applied");
+    assert_eq!(
+        fs::read_to_string(&path).expect("saved document"),
+        "LogVerbose maybe\nMaxThreads 4\n"
+    );
+
+    let error = dispatch(
+        &fixture.context,
+        "save",
+        json!({
+            "configs": [{
+                "kind": "clamd",
+                "path": path,
+                "values": {
+                    "LogVerbose": ["not-a-boolean"],
+                    "MaxThreads": ["4"]
+                }
+            }]
+        }),
+    )
+    .expect_err("changing the invalid directive must still be rejected");
+    assert!(error.contains("LogVerbose"), "unexpected error: {error}");
+}

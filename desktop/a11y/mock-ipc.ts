@@ -9,6 +9,10 @@ type Payload = InvokeArgs | undefined;
 declare global {
   interface Window {
     __a11yUnmocked?: string[];
+    /** Per-action native overrides installed by a UI flow before app startup. */
+    __mockOverrides?: Record<string, unknown>;
+    /** Requests the real UI sent through the mocked bridge, in order. */
+    __ipcCalls?: Array<{ action: string; args: Record<string, unknown> }>;
   }
 }
 
@@ -186,6 +190,7 @@ const defaultSettings: Record<string, unknown> = {
 
 const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   "i18n.catalog": () => catalog,
+  "app.startup_ready": () => null,
   "app.credits": () => ({ contributors: ["Example Contributor https://github.com/example"], translator_credits: null }),
   "appearance.list": () => ({ directory: "/home/user/.config/linux-defender/themes", themes: [], disabled: false, max_bytes: 65536 }),
   "appearance.template": () => ({ file: "custom.css" }),
@@ -234,7 +239,7 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
       { label: "2026-11-25", scans: 5, threats: 2 },
       { label: "2026-11-26", scans: 6, threats: 0 },
     ],
-    protection: { level: "protected", message: "System is protected", last_scan_timestamp: iso(2), last_scan_age_hours: 2 },
+    protection_status: { level: "protected", message: "System is protected", last_scan_timestamp: iso(2), last_scan_age_hours: 2 },
   }),
   "updater.status": () => ({
     freshclam: { installed: true, version_or_error: "ClamAV 1.4.3", path: "/usr/bin/freshclam" },
@@ -278,6 +283,40 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     scope: "user",
   }),
   "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "virustotal.key_delete": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "virustotal.url_scan": () => ({
+    status: "clean",
+    url: "https://example.org/",
+    analysis_id: "vt-url-1",
+    detections: 0,
+    total_engines: 90,
+    analysis_url: "https://www.virustotal.com/gui/url/vt-url-1",
+  }),
+  "virustotal.cancel": () => ({ cancelled: true }),
+  "virustotal.auto_hash_check": () => ({ checked: 0, results: [] }),
+  "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "urlscan.key_delete": () => ({ present: false, backend: "none", status: "not_configured" }),
+  "urlscan.submit": () => ({
+    uuid: "urlscan-1",
+    url: "https://example.org/",
+    visibility: "private",
+    result_url: "https://urlscan.io/result/urlscan-1/",
+  }),
+  "urlscan.cancel": () => ({ cancelled: true }),
+  "quarantine.restore": () => ({ status: "success" }),
+  "quarantine.delete": () => ({ status: "success" }),
+  "updater.update": () => ({
+    status: "success",
+    stdout: "",
+    stderr: "",
+    exit_code: 0,
+    databases_updated: 1,
+    error_message: null,
+    update_method: "manual",
+    updated_databases: ["daily.cld"],
+    up_to_date_databases: [],
+    rate_limited_databases: {},
+  }),
   "yara.status": () => ({
     available: true,
     enabled: false,
@@ -294,6 +333,13 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   "config.load": (args) => ({ kind: args.kind, path: `/etc/clamav/${args.kind}.conf`, readable: true, values: {} }),
   "config.needs_elevation": () => ({ needs_elevation: false }),
   "config.validate": () => ({ valid: true, errors: [] }),
+  "config.apply": (args) => ({
+    status: "applied",
+    manual_configurations: [],
+    configs: Array.isArray(args.configs)
+      ? args.configs.map((config) => ({ ...(config as Record<string, unknown>), changed: true, written: true }))
+      : [],
+  }),
 };
 
 function operation(payload: Payload): { action: string; args: Record<string, unknown> } {
@@ -312,6 +358,16 @@ export function mockInvoke(command: string, payload?: Payload): unknown {
       return null;
     case "request": {
       const { action, args } = operation(payload);
+      (window.__ipcCalls ??= []).push({ action, args });
+      if (window.__mockOverrides && Object.prototype.hasOwnProperty.call(window.__mockOverrides, action)) {
+        const override = window.__mockOverrides[action];
+        if (typeof override === "function") {
+          const result = (override as (args: Record<string, unknown>) => unknown)(args);
+          if (result !== undefined) return result;
+        } else if (override !== undefined) {
+          return override;
+        }
+      }
       const handler = operations[action];
       if (handler) return handler(args);
       (window.__a11yUnmocked ??= []).push(action);
@@ -319,6 +375,8 @@ export function mockInvoke(command: string, payload?: Payload): unknown {
     }
     case "choose_paths":
       return { paths: ["/home/user/Downloads"] };
+    case "window_control":
+      return true;
     case "plugin:window|is_maximized":
     case "plugin:window|is_fullscreen":
       return false;

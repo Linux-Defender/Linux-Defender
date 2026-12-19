@@ -13,31 +13,49 @@ Written so a successor can continue without loss.
 | **Desktop port** | `accent_color.rs`, `clipboard.rs` (GTK), `Dashboard`/`ScanOverview` superseded by LD's `Overview`; modules `accentColor.ts`, `configAuthorize.ts`, `configDraft.ts`, `initialMountedPages.ts`, `pageId.ts`, `pathList.ts`, `savePlan.ts`, `ScanProgressPanel.tsx` — all wired; tests in `desktop/tests/`. |
 | **Desktop wiring** | `main.rs`, `runtime.rs` (accent + clipboard + snap opener + guarded app_restart), `model.rs` (`StartupState.accent`), `Cargo.toml` deps. |
 | **Packaging/distro** | `snap/`, `icons/`, `scripts/install-nemo-actions.sh`, `data/` desktop, AppStream, Nautilus and PolicyKit files, screenshots, `.github/FUNDING.yml`, `build-snap.yml`, `flathub/cargo-sources.json` refreshed for cookie 0.18.3. |
-| **Translations** | POT regenerated; every shipped catalog merged with all source messages and passing `check-translations.sh`, `msgcmp`, `msgfmt -c`, `update-pot.sh --check`. All eleven shipped catalogs carry the 1,805 source entries. Japanese is a draft (`po/ja.po`, 1,351 of 1,805, 75%) listed in `po/LINGUAS` and `po/DRAFT_LINGUAS`, with its picker name and date format already wired but filtered from the picker and packages until complete. Human review of remaining identical-English candidates is recorded in `po/TRANSLATION-REVIEW.md`. |
+| **Translations** | POT regenerated; every shipped catalog merged with all source messages and passing `check-translations.sh`, `msgcmp`, `msgfmt -c`, `update-pot.sh --check`. All eleven shipped catalogs carry the 1,808 source entries. Japanese is a draft (`po/ja.po`, 1,351 of 1,808, 75%) listed in `po/LINGUAS` and `po/DRAFT_LINGUAS`, with its picker name and date format already wired but filtered from the picker and packages until complete. Human review of remaining identical-English candidates is recorded in `po/TRANSLATION-REVIEW.md`. |
 | **Upstream freshness** | The weekly check pins each reviewed repository head, its latest release tag and a digest of the notes/assets, the ClamUI site/docs/sitemap and ClamAV site as readable-text fingerprints, and the ClamAV engine release. Drift and fetch errors open one issue, the run fails, and a clean run closes it. See `docs/upstream/FRESHNESS.md`. |
 | **Upstream port 4be06d1c** | Dependencies refreshed from `cb21471d`; Quit and old-item delete confirmations documented from `fdbdf921`, with the close path now staying open when a cancelled scan does not stop in five seconds; Japanese draft plus locale-aware statistics dates and totals from `4be06d1c`, pinned and tested. |
-| **Upstream review 2825b071** | Four commits after `c30cff73` reviewed: `6d2b8200` Dependabot action bumps (CI-only); `f7a2c7d7` language-list docs (not adopted: Japanese remains a 1,351/1,805 draft and Estonian ships); `614330a9` VirusTotal single-file guard (**ported** as `virustotal.can_scan` plus `virusTotalActionState` and Scan hints/tests); `2825b071` optional YARA-X second engine (**ported**). Upstream's unfiltered zizmor pull_request trigger remains not adopted; explicit path filters with real backing files and the workflow guard stay. Pin advanced in `parity-lock.json` (reviewed 2026-12-18), zero drift. |
+| **Upstream review 2825b071** | Four commits after `c30cff73` reviewed: `6d2b8200` Dependabot action bumps (CI-only); `f7a2c7d7` language-list docs (not adopted: Japanese remains a 1,351/1,808 draft and Estonian ships); `614330a9` VirusTotal single-file guard (**ported** as `virustotal.can_scan` plus `virusTotalActionState` and Scan hints/tests); `2825b071` optional YARA-X second engine (**ported**). Upstream's unfiltered zizmor pull_request trigger remains not adopted; explicit path filters with real backing files and the workflow guard stay. Pin advanced in `parity-lock.json` (reviewed 2026-12-18), zero drift. |
 | **YARA-X (ported)** | Upstream #655 adds optional YARA-X with downloadable YARA Forge packages. Ported opt-in as the `yara` Cargo feature (enabled by the desktop app; separate package builds leave it out of the scheduled-scan helper and scheduled scans skip YARA-X at runtime): YARA Forge `core`/`extended`/`full` packages verified by published SHA-256, weekly checks, owner-only rules and compiled data, per-rule compile skips, Preferences → YARA-X, scan progress, **Rule match (YARA)** results, manual quarantine only (never device/CLI auto-quarantine or **Quarantine All**), explicit ClamAV-only scheduled scans, and `linux-defender yara status|update|scan`. Existing local `.yar`/`.yara` rules through ClamAV remain separate and unchanged. 35 upstream translations are ported into shipped catalogs and Japanese, with Estonian completed locally; the new YARA guide and all affected docs are linked and checked. |
 | **Docs** | This folder (README, STATUS, PARITY-MATRIX, REBRAND), `docs/upstream/` (REPOSITORIES inventory), `docs/release/` (readiness and notes), `docs/ledger/` (proof), `docs/documentation/`, `docs/README.md`, `docs/translations/`, `po/MISSING_TRANSLATIONS.txt`. |
-| **Packaging matrix** | All seven formats are checked together by `scripts/check-packaging-consistency.py` (version, rebranded app id, workflow, README badge, helper path, host-ClamAV boundary, release asset patterns): DEB (app + helper), RPM (helper), AppImage, Flatpak, Snap, AUR (app + helper), and Nix (flake package, NixOS module, Home Manager module, NixOS VM test, kept in agreement with the core by `scripts/check-nix-packaging.py`). Host-tool component guides are aligned between app and website and checked against the reviewed upstream snapshot by `scripts/check-host-tool-guidance.py`; `Build AUR` is a standalone peer of `Build Snap`/`Build Debian Package`; `Build All Packages` calls the six native build workflows plus `Nix`, which also runs on its own, `check-integration-parity.py` verifies format-correct launcher variants, and `Packaging Sync` runs weekly. AppImage builds natively for x86_64 and aarch64 (no cross-compilation), with pinned appimagetool/runtime and per-architecture signatures; `v0.7.6` published the x86_64 image and the aarch64 asset ships with the next release. None of the formats bundle an engine or signature database. |
+| **Packaging matrix** | All seven formats are checked together by `scripts/check-packaging-consistency.py` (version, rebranded app id, workflow, README badge, helper path, host-ClamAV boundary, release asset patterns): DEB (app + helper), RPM (helper), AppImage, Flatpak, Snap, AUR (app + helper), and Nix (flake package, NixOS module, Home Manager module, NixOS VM test, kept in agreement with the core by `scripts/check-nix-packaging.py`). Host-tool component guides are aligned between app and website and checked against the reviewed upstream snapshot by `scripts/check-host-tool-guidance.py`; `Build AUR` is a standalone peer of `Build Snap`/`Build Debian Package`; `Packages` gates the five format builds on pull requests and pushes to main by changed package inputs or the `build-packages` label (fail-closed on API/truncation/force-push/empty diffs; `packages.yml` has no path filter of its own so the changes job can decide), while `Build All Packages` calls the six native build workflows plus `Nix`, which also runs on its own, `check-integration-parity.py` verifies format-correct launcher variants, and `Packaging Sync` runs weekly. AppImage builds natively for x86_64 and aarch64 (no cross-compilation), with pinned appimagetool/runtime and per-architecture signatures; `v0.7.6` published the x86_64 image and the aarch64 asset ships with the next release. None of the formats bundle an engine or signature database. |
 | **Arch/AUR + Sway support** | `aur/PKGBUILD` + `aur/linux-defender-privileged-helper/PKGBUILD` + generated `.SRCINFO` build the Rust/Tauri app, scheduled-scan CLI, and version-matched root-owned helper from one pinned source commit; rebranded assets and all eleven translated gettext catalogs installed; host ClamAV/database never bundled; Sway/wlroots tray and portal `optdepends` documented in the installation and tray guides; `scripts/check-packaging-consistency.py` enforces all seven formats in `check-all.sh`; reference `Estemobs/aur-clamui` reviewed and independently reimplemented, not copied. Not published to the AUR, and Sway launch, SNI icon, and grim capture are validated; deeper tray interactions remain unverified. |
 | **Agent tooling** | `linux-defender-parity` + `linux-defender-integrations` skills; `scripts/check-all.sh` single source of truth for static checks and `scripts/audit-consistency.sh` full audit; pre-commit/pre-push hooks and `.github/workflows/consistency.yml` enforce them; `scripts/cross-layer-contracts.json` + `check-cross-layer.py` enforce feature parity across layers; `check-repo-consistency.py` enforces version/app-id/inventory agreement; `check-signatures.py` + `check-signature-feeds.py` and the `Signature Database` workflow verify host database, EICAR, and the product-default URLhaus feed (key redacted, nothing bundled); `ai/AI-ENFORCEMENT.md` injected via the Claude Code settings hooks, with git hooks and CI as the tool-neutral path shared by Claude Code and DeepAI Code; `Upstream Freshness` workflow auto-detects skill drift; imported skills locally adapted; PR-triggered workflows cancel superseded runs per PR (upstream ClamUI #363 behavior, enforced by `check-workflows.py`); `AGENTS.md` and `CLAUDE.md` stay at the root; all other AI content lives in the `ai/` hub with thin Claude Code and DeepAI Code links. |
+| **Hardening closing pass (2026-12-18)** | Closed the recorded implementation deferrals: updater service-confirmation marker + cancellation tests and custom-feed secret-safe diagnostics (#427/#458); helper version mismatch detection and post-save recheck with translated Update Helper dialog (#404); root-fd `openat`/`O_NOFOLLOW` staging verification; `urlscan.cancel` with cancellation/SSRF resolution guards; bounded descendant-safe host/audit command pipes; crontab non-UTF-8 refusal; openSUSE `os-update.timer` and both reboot-needed markers; `atomic_write` safe parent walking; registered-secret redaction for bare tokens; changed-value config validation; tray SNI label sanitization; release tag preflight before signed builds. |
+| **CI and packaging closure (2026-12-18)** | Ported upstream `packages.yml` gating for the five package builds (PR label/changed-file/fail-closed comparison, no path filter on the dispatcher), keeping reusable `workflow_call`/`workflow_dispatch` builds and Flatpak/Snap tag triggers; 36 workflows badged and consistent; Playwright desktop UI flows wired into `a11y-desktop.yml`; Packages badge and watcher docs updated. |
 | **Validation** | `cargo fmt/clippy/test`, `bun check/build/test`, and `bash scripts/audit-consistency.sh` pass. Historical counts and environment-dependent helper/CLI failures are recorded in `docs/ledger/HISTORY.md`; they are not re-claimed as passing here. |
 
-## Current deferral records
+## Remaining boundaries (no open implementation deferral)
 
-Older scanner-concurrency and Flush deferrals are detailed below; newer items
-are recorded with reasons in the ledger and parity review, not forgotten:
-daemon thread pool, urlscan cancellation and quarantine cleanup timing, openSUSE `os-update.timer`,
-package `Replaces`/`Conflicts`, staging TOCTOU, CSP inline-style exceptions,
-ClamUI #375 (an unimplemented UX request), and several performance items. See
-`docs/ledger/HISTORY.md` (rows 94, 95, 104, 114, 116) and
-`docs/clamui-fork/PARITY-MATRIX.md` for the current dispositions.
+Every safely actionable item from the recorded deferral list is implemented and
+covered by tests in this tree: daemon thread-pool scanning (#225 sharding),
+urlscan cancellation, quarantine cleanup throttling and unmounted-volume safety,
+openSUSE `os-update.timer` and reboot markers, protected-save helper version
+recheck (#404), FreshClam service-update verification (#427/#458), staging
+root-fd TOCTOU closure, CSP (`style-src 'self'` with CSSOM custom styles),
+performance items (coalesced desktop progress, bounded log/database work,
+incremental configuration loading), tray label sanitization, and the workflow
+gating port. What remains is deliberately not local implementation work:
 
-## Deliberate deferral (documented, not forgotten)
+- **External/manual boundaries:** live desktop pointer/tray rendering, actual
+  package installation through a desktop Polkit prompt, live VirusTotal/urlscan
+  submissions, real malware samples, live external stores (Flathub/Snap Store/AUR),
+  and repository settings/accounts held by the owner.
+- **Upstream-unavailable or policy non-goals:** ClamUI #375 has no upstream code;
+  package-level `Replaces`/`Conflicts` for pre-rename packages are declined to
+  avoid removing an installed upstream app without consent; upstream
+  contributor-only CI policies (CODEOWNERS, cargo-mutants, DCO/title gates) are
+  not copied; upstream branding/demo scaffolding and cosmetically superseded
+  pages are not used.
+- **Desktop-API limits:** `open_path` revalidates immediately before opening but
+  a portal/fd-based opener does not exist uniformly; host-specific
+  systemd/cron directory layouts stay a per-distro policy boundary.
 
-Porting status for previously deferred upstream work. Anything still open here
-carries the reason it is open.
+## Prior deferral closure notes
+
+Porting status for previously deferred upstream work is now closed; the notes
+below keep the historical detail and what was intentionally not adopted.
 
 `crates/linux-defender-core/src/scanner.rs`: upstream's concurrent daemon scan
 sharding (`run_daemon_file_lists`, `daemon_worker_count`,
@@ -59,7 +77,7 @@ From the unmaintained ClamTk companion plugins
 (`clamtk-gnome`, `clamtk-kde`, `nemo-sendto-clamtk`, `thunar-sendto-clamtk`), the
 portable behaviors are already present or adopted independently: multi-target
 `%F` pass-through, list-form launching without a shell, and full-file-type KDE
-service-menu MIME coverage. **Deliberately deferred:** the Nautilus
+service-menu MIME coverage. **Deliberately not adopted:** the Nautilus
 folder-background “Scan directory for threats...” item (it needs a
 `nautilus-python` extension, conflicting with the no-Python-runtime rule), the
 ~50 translated desktop-file labels in each action file (new IDs require POT +

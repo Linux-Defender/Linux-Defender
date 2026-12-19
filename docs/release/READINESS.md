@@ -52,7 +52,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `2825b071` with Dependabot action bumps, language-list docs, the VirusTotal
   single-file guard, and the optional YARA-X second engine. The VirusTotal
   guard (`614330a9`) is ported through `virustotal.can_scan` with Scan hints,
-  helper/tests and translated strings. Japanese remains a 1,351/1,805 draft and
+  helper/tests and translated strings. Japanese remains a 1,351/1,808 draft and
   Estonian ships, so the language docs are not adopted. YARA-X is **ported** as
   the opt-in `yara` feature: Preferences → YARA-X, `linux-defender yara`,
   verified YARA Forge packages, weekly updates, owner-only rules, manual-review
@@ -71,11 +71,11 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `2825b071` (reviewed 2026-12-18) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,351 of 1,805 messages, with its name
+- **Japanese is a draft, not shipped:** 1,351 of 1,808 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
   checkbox) brought every active catalog to 1,770 entries at that update; the
-  YARA-X strings now bring the current set to 1,805.
+  YARA-X strings now bring the current set to 1,808.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -128,7 +128,7 @@ This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQ
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,805** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,351 of 1,805, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,808** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,351 of 1,808, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";

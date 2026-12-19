@@ -18,7 +18,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  preflight:
+    name: Verify release tag and ref
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Verify release tag
+        env:
+          REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          case "$REQUESTED_TAG" in
+            v*) ;;
+            *) echo "workflow_dispatch requires an existing v* tag" >&2; exit 1 ;;
+          esac
+          if [ "$GITHUB_REF" != "refs/tags/$REQUESTED_TAG" ]; then
+            echo "dispatch ref $GITHUB_REF does not match tag $REQUESTED_TAG" >&2
+            exit 1
+          fi
+
   build-deb:
+    needs: preflight
     uses: $/.github/workflows/build-deb.yml
     permissions:
       contents: read
@@ -29,6 +50,7 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-rpm:
+    needs: preflight
     uses: $/.github/workflows/build-rpm.yml
     permissions:
       contents: read
@@ -39,6 +61,7 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-appimage:
+    needs: preflight
     uses: $/.github/workflows/build-appimage.yml
     permissions:
       contents: read
@@ -49,6 +72,7 @@ jobs:
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
 
   build-flatpak:
+    needs: preflight
     uses: $/.github/workflows/build-flatpak.yml
     permissions:
       contents: read
@@ -58,6 +82,7 @@ jobs:
   # the DEB, AppImage, Flatpak and Snap artifacts on the same tag; installing it
   # is "snap install --dangerous --classic" until a Snap Store listing exists.
   build-snap:
+    needs: preflight
     uses: $/.github/workflows/build-snap.yml
     permissions:
       contents: read
@@ -65,12 +90,13 @@ jobs:
   # SBOM is generated in the same run as the packages, so the release ships a
   # dependency inventory that matches the exact lockfiles it was built from.
   build-sbom:
+    needs: preflight
     uses: $/.github/workflows/build-sbom.yml
     permissions:
       contents: read
 
   release:
-    needs: [build-deb, build-rpm, build-appimage, build-flatpak, build-snap, build-sbom]
+    needs: [preflight, build-deb, build-rpm, build-appimage, build-flatpak, build-snap, build-sbom]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: release
@@ -139,20 +165,6 @@ jobs:
             cd release-assets
             sha256sum -- * > SHA256SUMS
           )
-
-      - name: Verify release tag
-        env:
-          REQUESTED_TAG: ${{ inputs.tag || github.ref_name }}
-        run: |
-          set -euo pipefail
-          case "$REQUESTED_TAG" in
-            v*) ;;
-            *) echo "workflow_dispatch requires an existing v* tag" >&2; exit 1 ;;
-          esac
-          if [ "$GITHUB_REF" != "refs/tags/$REQUESTED_TAG" ]; then
-            echo "dispatch ref $GITHUB_REF does not match tag $REQUESTED_TAG" >&2
-            exit 1
-          fi
 
       - name: Read release notes
         id: notes

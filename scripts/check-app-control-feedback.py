@@ -77,7 +77,7 @@ def check_save_feedback(path: Path, text: str, failures: list[str]) -> None:
                 # or this attempt was superseded. They are not failures.
                 guards = ("isCurrent", "currentOperationId", "sequence.current",
                           "configLoadCount > 0", "busy", "proposals.length === 0",
-                          "direct.length === 0", "!path")
+                          "direct.length === 0", "!path", "!includeSeeded")
                 if any(g in stripped[-260:] for g in guards):
                     continue
                 line = text.count("\n", 0, body_start + r.start()) + 1

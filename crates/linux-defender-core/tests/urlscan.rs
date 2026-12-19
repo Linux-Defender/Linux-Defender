@@ -2,6 +2,7 @@ use linux_defender_core::credentials::{attributes, Account, URLSCAN_API_KEY};
 use linux_defender_core::urlscan::{
     validate_url, HttpResponse, HttpTransport, UrlscanClient, Visibility, URLSCAN_API_URL,
 };
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 type CapturedSubmissions = Arc<Mutex<Vec<(String, String, Visibility)>>>;
@@ -134,4 +135,117 @@ fn empty_api_keys_are_rejected_and_secret_settings_are_never_returned_to_the_ui(
     let frontend = linux_defender_core::settings::frontend_settings(settings);
     assert!(frontend.get("urlscan_api_key").is_none());
     assert_eq!(frontend["other_setting"], true);
+}
+
+fn resolves_to_loopback(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>, &'static str> {
+    Ok(vec![std::net::IpAddr::V4(std::net::Ipv4Addr::LOCALHOST)])
+}
+
+fn resolves_to_public(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>, &'static str> {
+    Ok(vec![std::net::IpAddr::V4(std::net::Ipv4Addr::new(
+        93, 184, 216, 34,
+    ))])
+}
+
+fn resolution_fails(_host: &str, _port: u16) -> Result<Vec<std::net::IpAddr>, &'static str> {
+    Err("resolver unavailable")
+}
+
+#[test]
+fn submission_rejects_hostnames_resolving_to_private_addresses_before_network() {
+    let (transport, captured) = fake(r#"{"uuid":"68e26c59-2eae-437b-aeb1-cf750fafe7d7"}"#, 200);
+    let client = UrlscanClient::with_transport_and_resolver(
+        "test-api-key",
+        Box::new(transport),
+        resolves_to_loopback,
+    )
+    .unwrap();
+    let error = client
+        .submit("https://internal.example.test/secret", Visibility::Private)
+        .unwrap_err();
+    assert!(
+        error.contains("Private and local network addresses"),
+        "{error}"
+    );
+    assert!(captured.lock().unwrap().is_empty());
+
+    let (transport, captured) = fake("{}", 200);
+    let client = UrlscanClient::with_transport_and_resolver(
+        "test-api-key",
+        Box::new(transport),
+        resolution_fails,
+    )
+    .unwrap();
+    assert!(client
+        .submit("https://unresolvable.example.test/", Visibility::Private)
+        .is_err());
+    assert!(captured.lock().unwrap().is_empty());
+}
+
+#[test]
+fn submission_accepts_hostnames_resolving_to_public_addresses() {
+    let (transport, captured) = fake(r#"{"uuid":"68e26c59-2eae-437b-aeb1-cf750fafe7d7"}"#, 200);
+    let client = UrlscanClient::with_transport_and_resolver(
+        "test-api-key",
+        Box::new(transport),
+        resolves_to_public,
+    )
+    .unwrap();
+    let result = client
+        .submit("https://example.test/", Visibility::Private)
+        .unwrap();
+    assert_eq!(result.uuid, "68e26c59-2eae-437b-aeb1-cf750fafe7d7");
+    assert_eq!(captured.lock().unwrap().len(), 1);
+}
+
+struct CancelOnSubmit {
+    cancelled: Arc<AtomicBool>,
+    captured: CapturedSubmissions,
+}
+
+impl HttpTransport for CancelOnSubmit {
+    fn submit(
+        &self,
+        api_key: &str,
+        url: &str,
+        visibility: Visibility,
+    ) -> Result<HttpResponse, String> {
+        self.captured
+            .lock()
+            .unwrap()
+            .push((api_key.to_owned(), url.to_owned(), visibility));
+        self.cancelled.store(true, Ordering::Release);
+        Ok(HttpResponse {
+            status: 200,
+            body: br#"{"uuid":"68e26c59-2eae-437b-aeb1-cf750fafe7d7"}"#.to_vec(),
+        })
+    }
+}
+
+#[test]
+fn cancellation_stops_a_urlscan_submission_before_and_after_network() {
+    let (transport, captured) = fake(r#"{"uuid":"68e26c59-2eae-437b-aeb1-cf750fafe7d7"}"#, 200);
+    let client = UrlscanClient::with_transport("test-api-key", Box::new(transport)).unwrap();
+    let cancelled = AtomicBool::new(true);
+    let error = client
+        .submit_cancellable("https://example.test/", Visibility::Private, &cancelled)
+        .unwrap_err();
+    assert!(error.contains("Scan cancelled"), "{error}");
+    assert!(captured.lock().unwrap().is_empty());
+
+    let cancelled = Arc::new(AtomicBool::new(false));
+    let captured = Arc::new(Mutex::new(Vec::new()));
+    let client = UrlscanClient::with_transport(
+        "test-api-key",
+        Box::new(CancelOnSubmit {
+            cancelled: Arc::clone(&cancelled),
+            captured: Arc::clone(&captured),
+        }),
+    )
+    .unwrap();
+    let error = client
+        .submit_cancellable("https://example.test/", Visibility::Private, &cancelled)
+        .unwrap_err();
+    assert!(error.contains("Scan cancelled"), "{error}");
+    assert_eq!(captured.lock().unwrap().len(), 1);
 }

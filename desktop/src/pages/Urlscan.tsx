@@ -178,10 +178,16 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
   };
 
   const submissionToken = useRef(0);
+  const activeJobs = useRef<{ urlscan?: string; virustotal?: string }>({});
   const submit = async (): Promise<void> => {
     const token = ++submissionToken.current;
     const submittedUrl = url.trim();
     const submittedTargets = activeProviders(provider);
+    const jobIds = {
+      urlscan: submittedTargets.includes("urlscan") ? `urlscan-${crypto.randomUUID()}` : undefined,
+      virustotal: submittedTargets.includes("virustotal") ? `vt-url-${crypto.randomUUID()}` : undefined,
+    };
+    activeJobs.current = jobIds;
     setBusy(true);
     setError(null);
     setConfirm(false);
@@ -193,12 +199,12 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     try {
       const outcomes = await Promise.allSettled(targets.map(async (target) => {
         if (target === "urlscan") {
-          const result = await request<UrlscanSubmission>("urlscan.submit", { url: submittedUrl, visibility });
+          const result = await request<UrlscanSubmission>("urlscan.submit", { id: jobIds.urlscan, url: submittedUrl, visibility });
           if (token === submissionToken.current) setUrlscanResult(result);
           return _("Submitted to urlscan.io");
         }
         const result = await request<VirusTotalSubmission>("virustotal.url_scan", {
-          id: `vt-url-${crypto.randomUUID()}`,
+          id: jobIds.virustotal,
           url: submittedUrl,
         });
         if (token === submissionToken.current) setVirusTotalResult(result);
@@ -221,7 +227,22 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
+      if (token === submissionToken.current) activeJobs.current = {};
       setBusy(false);
+    }
+  };
+
+  const cancelSubmission = async (): Promise<void> => {
+    const ids = activeJobs.current;
+    const jobs: Array<Promise<{ cancelled?: boolean }>> = [];
+    if (ids.urlscan) jobs.push(request<{ cancelled?: boolean }>("urlscan.cancel", { id: ids.urlscan }));
+    if (ids.virustotal) jobs.push(request<{ cancelled?: boolean }>("virustotal.cancel", { id: ids.virustotal }));
+    if (jobs.length === 0) return;
+    try {
+      const responses = await Promise.all(jobs);
+      if (responses.every((response) => response.cancelled === false)) notify(_("Unable to cancel scan"), "warning");
+    } catch (reason) {
+      notify(_("Unable to cancel scan"), "error");
     }
   };
 
@@ -319,7 +340,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
           // Translators: The em dash is a prose break; use target-language punctuation.
           "Analysis complete — no detections reported"
         ) : virusTotalResult.status === "pending" ? _("Analysis is still processing") : virusTotalResult.status === "rate_limited" ? _("VirusTotal rate limit reached") : _("VirusTotal analysis failed")}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => safeOpen(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
-      <div className="button-row"><button className="button primary" type="button" disabled={busy || !isPublicHttpUrl(url)} onClick={review}>{busy ? _("Submitting…") : _("Review submission")}</button></div>
+      <div className="button-row"><button className="button primary" type="button" disabled={busy || !isPublicHttpUrl(url)} onClick={review}>{busy ? _("Submitting…") : _("Review submission")}</button>{busy ? <button className="button" type="button" onClick={() => void cancelSubmission()}>{_("Cancel scan")}</button> : null}</div>
     </section>
 
     <details className="preference-section form-section url-accounts">

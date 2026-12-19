@@ -1,0 +1,388 @@
+// UI flow checks: drive the real frontend build (.a11y-dist, mocked native
+// bridge) through the paths a user depends on and check what the page shows
+// and which native requests it sends.
+// Usage: node --test --test-concurrency=1 a11y/flows.mjs (from desktop/,
+// after the a11y build). The dist directory can be overridden with
+// LINUX_DEFENDER_A11Y_DIST (or the historical CLAMUI_A11Y_DIST name).
+import assert from "node:assert/strict";
+import { resolve } from "node:path";
+import { after, before, describe, test } from "node:test";
+
+import { chromium } from "playwright";
+
+import { serveStatic } from "../../scripts/axe-support.mjs";
+
+const root = resolve(process.env.LINUX_DEFENDER_A11Y_DIST ?? process.env.CLAMUI_A11Y_DIST ?? ".a11y-dist");
+let server;
+let browser;
+
+before(async () => {
+  server = await serveStatic(root);
+  browser = await chromium.launch();
+});
+
+after(async () => {
+  await browser?.close();
+  server?.close();
+});
+
+/**
+ * Open the app. `overrides` runs in the page before the app starts and may set
+ * window.__mockOverrides; native failures are thrown as strings, like Tauri does.
+ */
+async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)" } = {}) {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1100, height: 760 } });
+  const page = await context.newPage();
+  const consoleText = [];
+  const pageErrors = [];
+  page.on("console", (message) => consoleText.push(message.text()));
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  if (overrides) await page.addInitScript(overrides, arg);
+  await page.goto(`${server.origin}/index.html`);
+  await page.getByRole("button", { name: ready, exact: true }).waitFor({ timeout: 15_000 });
+  const calls = (action) => page.evaluate((name) => (window.__ipcCalls ?? []).filter((call) => call.action === name).map((call) => call.args), action);
+  const close = async () => {
+    assert.deepEqual(pageErrors, [], "uncaught errors in the page");
+    const unmocked = await page.evaluate(() => window.__a11yUnmocked ?? []);
+    assert.deepEqual(unmocked, [], "the flow reached an operation with no mock answer");
+    await context.close();
+  };
+  return { page, calls, consoleText, close };
+}
+
+// Sidebar entries only: the header's scan button is also named "Scan" in a narrow window.
+const nav = (page, name) => page.locator(".sidebar").getByRole("button", { name, exact: true }).click();
+
+async function startScan(page) {
+  await nav(page, "Scan (Ctrl+1)");
+  await page.getByRole("button", { name: "Add Folders" }).click();
+  await page.getByRole("button", { name: "Start Scan" }).click();
+}
+
+describe("scan", () => {
+  test("a finished scan shows its outcome and the threat on the Results page", async () => {
+    const app = await openApp();
+    await startScan(app.page);
+    await app.page.locator("#latest-scan-title").waitFor();
+    assert.equal(await app.page.locator("#scan-files-panel > .notice").innerText(), "Scan complete — 2 threats detected");
+    const summary = await app.page.locator(".scan-result-summary").innerText();
+    assert.match(summary, /1280 files scanned/);
+    assert.match(summary, /2 threats/);
+    const [scan] = await app.calls("scanner.scan");
+    assert.deepEqual(scan.paths, ["/home/user/Downloads"]);
+    await app.page.getByRole("button", { name: "View Results" }).click();
+    await app.page.locator(".results-page").getByText("Win.Test.EICAR_HDB-1").first().waitFor();
+    await app.close();
+  });
+
+  test("a native scan failure shows the runtime's message as is", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "scanner.scan": () => { throw "clamscan was not found on this system"; } };
+    });
+    await startScan(app.page);
+    const notice = app.page.locator("#scan-files-panel > .notice.error");
+    await notice.waitFor();
+    assert.equal(await notice.getAttribute("role"), "alert");
+    assert.match(await notice.innerText(), /^Scan error/);
+    assert.equal(await notice.locator("pre").textContent(), "clamscan was not found on this system");
+    await app.close();
+  });
+
+  test("cancelling sends the running scan's id and reports the partial result", async () => {
+    const app = await openApp(() => {
+      let finish;
+      window.__mockOverrides = {
+        // The scan answers before the cancel request does, as when clamscan exits at once.
+        "scanner.scan": () => new Promise((resolve) => { finish = resolve; }),
+        "scanner.cancel": () => {
+          finish({ status: "cancelled", scanned_files: 3, infected_count: 0, threat_details: [] });
+          return { cancelled: true };
+        },
+      };
+    });
+    await startScan(app.page);
+    await app.page.getByRole("button", { name: "Cancel", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    const [scan] = await app.calls("scanner.scan");
+    const [cancel] = await app.calls("scanner.cancel");
+    assert.equal(cancel.id, scan.id);
+    assert.equal(await app.page.locator("#scan-files-panel > .notice").innerText(), "Scan cancelled — partial results are available");
+    assert.equal(await app.page.getByRole("button", { name: "Start Scan" }).isEnabled(), true);
+    await app.close();
+  });
+
+  test("a cancel that fails after the scan already finished keeps the scan's outcome", async () => {
+    const app = await openApp(() => {
+      let finish;
+      window.__mockOverrides = {
+        "scanner.scan": () => new Promise((resolve) => { finish = resolve; }),
+        // The scan ends on its own, then the late cancel finds nothing left to stop.
+        "scanner.cancel": () => {
+          finish({ status: "clean", scanned_files: 12, infected_count: 0, threat_details: [] });
+          return new Promise((_, reject) => setTimeout(() => reject("no running scan with that id"), 50));
+        },
+      };
+    });
+    await startScan(app.page);
+    await app.page.getByRole("button", { name: "Cancel", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    await app.page.waitForTimeout(200);
+    assert.equal(await app.page.locator("#scan-files-panel > .notice.error").count(), 0);
+    assert.equal(await app.page.locator(".toast.error").count(), 0);
+    assert.match(await app.page.locator("#scan-files-panel > .notice").innerText(), /^Scan complete/);
+    await app.close();
+  });
+});
+
+describe("quarantine", () => {
+  test("restoring a file asks first, then restores that entry and refreshes the list", async () => {
+    const app = await openApp(() => {
+      let restored = false;
+      const empty = { entries: [], totalSize: 0, entryCount: 0, matchedCount: 0, cursor: null, nextCursor: null };
+      window.__mockOverrides = {
+        "quarantine.restore": () => { restored = true; return { status: "success" }; },
+        // After the restore the list is empty; before it the default entry is served.
+        "quarantine.list": () => (restored ? empty : undefined),
+      };
+    });
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.locator(".quarantine-page").getByRole("button", { name: "Restore", exact: true }).click();
+    const dialog = app.page.getByRole("dialog", { name: "Restore Quarantined File?" });
+    assert.match(await dialog.innerText(), /restored to \/home\/user\/Downloads\/eicar\.com/);
+    assert.deepEqual(await app.calls("quarantine.restore"), [], "nothing is restored before the confirmation");
+    await dialog.getByRole("button", { name: "Restore Anyway" }).click();
+    await app.page.getByText("File restored successfully.").waitFor();
+    assert.deepEqual(await app.calls("quarantine.restore"), [{ id: 1 }]);
+    await app.page.getByText("No Quarantined Files.", { exact: false }).waitFor();
+    await app.close();
+  });
+
+  test("a failed delete keeps the entry and shows the runtime's reason", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "quarantine.delete": () => { throw "the quarantined payload failed its integrity check"; } };
+    });
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.locator(".quarantine-page").getByRole("button", { name: "Delete", exact: true }).click();
+    await app.page.getByRole("dialog").getByRole("button", { name: "Delete", exact: true }).click();
+    await app.page.locator(".status-banner.error").waitFor();
+    assert.equal(await app.page.locator(".status-banner.error span").innerText(), "Failed to delete quarantined file: the quarantined payload failed its integrity check");
+    assert.equal(await app.page.getByRole("heading", { name: "Win.Test.EICAR_HDB-1" }).count(), 1);
+    await app.close();
+  });
+});
+
+describe("database update", () => {
+  test("an update reports its outcome and refreshes the status", async () => {
+    const app = await openApp();
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.getByRole("button", { name: "Update database" }).click();
+    await app.page.locator(".toast.success").getByText("Database update completed", { exact: true }).waitFor();
+    assert.equal((await app.calls("updater.update")).length, 1);
+    assert.ok((await app.calls("updater.status")).length >= 2, "status is read again after the update");
+    await app.close();
+  });
+
+  test("a failed update shows the runtime's message", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "updater.update": () => { throw "freshclam could not reach the database mirror"; } };
+    });
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.getByRole("button", { name: "Update database" }).click();
+    const alert = app.page.locator(".page").getByRole("alert");
+    await alert.waitFor();
+    assert.equal(await alert.innerText(), "freshclam could not reach the database mirror");
+    assert.equal(await app.page.getByRole("button", { name: "Update database" }).isEnabled(), true);
+    await app.close();
+  });
+});
+
+describe("preferences flush", () => {
+  async function editMirror(page, value) {
+    const categories = page.getByRole("navigation", { name: "Preference categories" });
+    await categories.getByRole("button", { name: "Database", exact: true }).click();
+    await page.getByLabel("Database Mirror").fill(value);
+    return categories;
+  }
+  const appliedConfigs = async (app) => (await app.calls("config.apply")).map((call) => call.configs.map((config) => [config.kind, config.values.DatabaseMirror?.[0]]));
+
+  test("leaving a section saves directly writable files at once", async () => {
+    const app = await openApp();
+    await nav(app.page, "Preferences");
+    const categories = await editMirror(app.page, "mirror.example");
+    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Changes saved.", { exact: true }).waitFor();
+    assert.deepEqual(await appliedConfigs(app), [[["freshclam", "mirror.example"]]]);
+    await app.close();
+  });
+
+  test("a file that needs authorization waits for Save & Apply", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "config.needs_elevation": () => ({ needs_elevation: true }) };
+    });
+    await nav(app.page, "Preferences");
+    const categories = await editMirror(app.page, "mirror.example");
+    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    await app.page.waitForFunction(() => window.__ipcCalls.some((call) => call.action === "config.needs_elevation"));
+    await app.page.waitForTimeout(300);
+    assert.deepEqual(await appliedConfigs(app), [], "leaving the section must not ask for authorization");
+    await categories.getByRole("button", { name: "Save", exact: true }).click();
+    await app.page.getByRole("button", { name: "Save & Apply", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Configuration saved and applied.", { exact: true }).waitFor();
+    assert.deepEqual(await appliedConfigs(app), [[["freshclam", "mirror.example"]]]);
+    await app.close();
+  });
+
+  test("a partly applied save reports it and keeps the unsaved file pending", async () => {
+    const app = await openApp(() => {
+      let attempts = 0;
+      window.__mockOverrides = {
+        "config.needs_elevation": () => ({ needs_elevation: true }),
+        "config.apply": (args) => {
+          attempts += 1;
+          if (attempts > 1) return { status: "applied", manual_configurations: [], configs: args.configs.map((config) => ({ ...config, changed: true, written: true })) };
+          return {
+            status: "partially_applied",
+            manual_configurations: [],
+            configs: args.configs.map((config) => ({ kind: config.kind, path: config.path, changed: true, written: false, error: "permission denied" })),
+          };
+        },
+      };
+    });
+    await nav(app.page, "Preferences");
+    const categories = await editMirror(app.page, "mirror.example");
+    await categories.getByRole("button", { name: "Save", exact: true }).click();
+    await app.page.getByRole("button", { name: "Save & Apply", exact: true }).click();
+    await app.page.getByText("Some changes could not be applied.").first().waitFor();
+    assert.equal(await app.page.locator(".toast.success").getByText("Configuration saved and applied.", { exact: true }).count(), 0);
+    // The edit stays pending, so the next explicit Save & Apply sends it again.
+    await app.page.getByRole("button", { name: "Save & Apply", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Configuration saved and applied.", { exact: true }).waitFor();
+    assert.deepEqual(await appliedConfigs(app), [[["freshclam", "mirror.example"]], [["freshclam", "mirror.example"]]]);
+    await app.close();
+  });
+});
+
+describe("VirusTotal key", () => {
+  const KEY = "0123456789abcdef".repeat(4);
+
+  test("a saved key goes only to the keyring request and never stays in the page", async () => {
+    const app = await openApp(() => {
+      let saved = false;
+      window.__mockOverrides = {
+        "virustotal.key_save": () => { saved = true; return { present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }; },
+        "virustotal.key_status": () => (saved
+          ? { present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }
+          : { present: false, backend: "none", status: "not_configured" }),
+      };
+    });
+    await nav(app.page, "Preferences");
+    await app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "VirusTotal", exact: true }).click();
+    const input = app.page.getByLabel(/^API Key/);
+    await input.fill(KEY);
+    await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
+    await app.page.getByText("Configured (0123…cdef)", { exact: false }).waitFor();
+    assert.equal(await input.inputValue(), "");
+    const leaks = await app.page.evaluate((key) => {
+      const found = [];
+      if (document.documentElement.outerHTML.includes(key)) found.push("DOM");
+      for (const store of [sessionStorage, localStorage]) {
+        for (let index = 0; index < store.length; index += 1) {
+          if (store.getItem(store.key(index))?.includes(key)) found.push(`storage ${store.key(index)}`);
+        }
+      }
+      for (const input of document.querySelectorAll("input")) if (input.value.includes(key)) found.push("input value");
+      for (const call of window.__ipcCalls) if (call.action !== "virustotal.key_save" && JSON.stringify(call.args).includes(key)) found.push(call.action);
+      return found;
+    }, KEY);
+    assert.deepEqual(leaks, []);
+    assert.deepEqual(app.consoleText.filter((line) => line.includes(KEY)), []);
+    assert.deepEqual(await app.calls("virustotal.key_save"), [{ key: KEY }]);
+    await app.close();
+  });
+
+  test("a failed save does not echo the runtime's error, which may quote the key", async () => {
+    const app = await openApp((key) => {
+      window.__mockOverrides = { "virustotal.key_save": () => { throw `keyring refused ${key}`; } };
+    }, KEY);
+    await nav(app.page, "Preferences");
+    await app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "VirusTotal", exact: true }).click();
+    await app.page.getByLabel(/^API Key/).fill(KEY);
+    await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
+    await app.page.locator(".toast.error").getByText("Unable to save the API key").waitFor();
+    const body = await app.page.evaluate(() => document.body.innerText);
+    assert.equal(body.includes(KEY), false);
+    await app.close();
+  });
+});
+
+describe("URL inspection", () => {
+  test("submitting to both services sends the chosen jobs and cancels those exact jobs", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "urlscan.submit": () => new Promise((resolve) => { window.__finishUrlscan = resolve; }),
+        "virustotal.url_scan": () => new Promise((resolve) => { window.__finishVirusTotal = resolve; }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.getByRole("button", { name: "Cancel scan", exact: true }).waitFor();
+    const [urlscanSubmit] = await app.calls("urlscan.submit");
+    const [vtSubmit] = await app.calls("virustotal.url_scan");
+    assert.equal(urlscanSubmit.url, "https://example.org/");
+    assert.equal(vtSubmit.url, "https://example.org/");
+    await app.page.getByRole("button", { name: "Cancel scan", exact: true }).click();
+    await app.page.waitForFunction(() => {
+      const calls = window.__ipcCalls ?? [];
+      return calls.some((call) => call.action === "urlscan.cancel") && calls.some((call) => call.action === "virustotal.cancel");
+    });
+    const [urlscanCancel] = await app.calls("urlscan.cancel");
+    const [vtCancel] = await app.calls("virustotal.cancel");
+    assert.equal(urlscanCancel.id, urlscanSubmit.id);
+    assert.equal(vtCancel.id, vtSubmit.id);
+    await app.page.evaluate(() => {
+      window.__finishUrlscan({ uuid: "urlscan-1", url: "https://example.org/", visibility: "private", result_url: "https://urlscan.io/result/urlscan-1/" });
+      window.__finishVirusTotal({ status: "clean", url: "https://example.org/", detections: 0, total_engines: 90 });
+    });
+    await app.page.getByRole("button", { name: "Review submission" }).waitFor();
+    await app.close();
+  });
+
+  test("submitting a private address is refused before any service request", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("http://127.0.0.1/");
+    const review = app.page.getByRole("button", { name: "Review submission" });
+    assert.equal(await review.isDisabled(), true);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await app.close();
+  });
+
+  test("the URL form names the missing urlscan key before submitting", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByText("Configure a urlscan API key in Preferences before submitting a URL.").waitFor();
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    await app.close();
+  });
+});

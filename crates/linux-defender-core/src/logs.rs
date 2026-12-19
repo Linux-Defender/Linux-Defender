@@ -15,11 +15,52 @@ use std::{
         unix::fs::{MetadataExt, OpenOptionsExt},
     },
     path::{Component, Path, PathBuf},
-    sync::LazyLock,
+    sync::{LazyLock, Mutex, OnceLock},
     time::UNIX_EPOCH,
 };
 use uuid::Uuid;
 use zip::write::SimpleFileOptions;
+
+static REGISTERED_SECRETS: OnceLock<Mutex<BTreeMap<String, ()>>> = OnceLock::new();
+
+fn registered_secrets() -> &'static Mutex<BTreeMap<String, ()>> {
+    REGISTERED_SECRETS.get_or_init(|| Mutex::new(BTreeMap::new()))
+}
+
+/// Remember a configured credential so bare occurrences are redacted in logs
+/// and history entries even when no key name precedes the value.
+pub(crate) fn register_secret(secret: &str) {
+    let secret = secret.trim();
+    if secret.len() < 8 {
+        return;
+    }
+    if let Ok(mut secrets) = registered_secrets().lock() {
+        secrets.insert(secret.to_owned(), ());
+    }
+}
+
+pub(crate) fn unregister_secret(secret: &str) {
+    let secret = secret.trim();
+    if let Ok(mut secrets) = registered_secrets().lock() {
+        secrets.remove(secret);
+    }
+}
+
+fn redact_registered_secrets(output: &mut String) {
+    let mut secrets: Vec<String> = match registered_secrets().lock() {
+        Ok(secrets) => secrets.keys().cloned().collect(),
+        Err(_) => return,
+    };
+    if secrets.is_empty() {
+        return;
+    }
+    secrets.sort_by_key(|secret| std::cmp::Reverse(secret.len()));
+    for secret in secrets {
+        if output.contains(&secret) {
+            *output = output.replace(&secret, "[REDACTED_SECRET]");
+        }
+    }
+}
 
 const INDEX_FILE: &str = "log_index.json";
 const LOG_PRIVACY_MARKER: &str = ".log-privacy-version";
@@ -1871,6 +1912,7 @@ pub fn redact(value: &str) -> String {
     let output = HASH.replace_all(&output, "[REDACTED_HASH]");
     let mut output = redact_paths(&output);
     redact_secrets(&mut output);
+    redact_registered_secrets(&mut output);
     output
 }
 
@@ -2162,7 +2204,10 @@ fn restrict_file(path: &Path) -> AppResult<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::{load_entries, logs_dir, read_debug_text, save, valid_id};
+    use super::{
+        load_entries, logs_dir, read_debug_text, redact, register_secret, save, unregister_secret,
+        valid_id,
+    };
     use crate::common::{Context, Paths};
     use serde_json::json;
     use std::{fs, os::unix::fs::symlink};
@@ -2315,5 +2360,14 @@ mod tests {
             read_debug_text(&regular).expect("regular read"),
             "diagnostic"
         );
+    }
+    #[test]
+    fn registered_credentials_are_redacted_as_bare_text() {
+        let token = "registered-secret-token-9f3a7c1d";
+        register_secret(token);
+        let redacted = redact(&format!("failed with {token} in response"));
+        assert!(!redacted.contains(token), "{redacted}");
+        assert!(redacted.contains("[REDACTED_SECRET]"), "{redacted}");
+        unregister_secret(token);
     }
 }

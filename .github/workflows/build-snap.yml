@@ -1,53 +1,17 @@
 name: Build Snap
 
+# Pull requests and pushes to main are started by packages.yml, which only
+# calls the format builds when package-relevant paths changed or the PR carries
+# the build-packages label. Releases, Build All Packages and manual runs call
+# this workflow directly with the same inputs.
 on:
   push:
-    branches: [main]
     tags: ['v*']
-    paths:
-      - "crates/**"
-      - "desktop/**"
-      - "snap/**"
-      - "data/**"
-      - "assets/**"
-      - "icons/**"
-      - "po/**"
-      - "vendor/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - "AUTHORS"
-      - "LICENSE"
-      - "signing-key.asc"
-      - ".github/workflows/build-snap.yml"
-  pull_request:
-    branches: [main]
-    paths:
-      - "crates/**"
-      - "desktop/**"
-      - "snap/**"
-      - "data/**"
-      - "assets/**"
-      - "icons/**"
-      - "po/**"
-      - "vendor/**"
-      - "Cargo.toml"
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - "AUTHORS"
-      - "LICENSE"
-      - "signing-key.asc"
-      - ".github/workflows/build-snap.yml"
-
   workflow_dispatch:
   workflow_call:
 
 # A newer push to the same PR cancels stale checks. Pushes to main, manual
 # runs, schedules, and reusable calls keep unique runs and are never cancelled.
-concurrency:
-  group: build-snap-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 permissions:
   contents: read
 

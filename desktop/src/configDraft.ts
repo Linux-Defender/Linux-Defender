@@ -47,3 +47,17 @@ export function isConfigDraftDirty(document: Pick<ConfigDraftLike, "values" | "b
   if (!document) return false;
   return !valuesEqual(document.values, document.baseline) || document.path !== document.baselinePath;
 }
+
+/** The changed values only, so validation doesn't re-check untouched directives. */
+export function changedConfigValues(values: ConfigValues, baseline: ConfigValues): ConfigValues {
+  const changed: ConfigValues = {};
+  const keys = new Set([...Object.keys(values), ...Object.keys(baseline)]);
+  for (const key of keys) {
+    const next = values[key] ?? [];
+    const previous = baseline[key] ?? [];
+    if (next.length !== previous.length || next.some((value, index) => value !== previous[index])) {
+      changed[key] = next;
+    }
+  }
+  return changed;
+}

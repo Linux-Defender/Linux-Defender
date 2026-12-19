@@ -20,7 +20,13 @@ import {
   type ManualConfiguration,
 } from "./ConfigurationRecovery";
 import { HelperTrustErrorDialog } from "./HelperTrustErrorDialog";
-import { helperTrustFailure, isHelperTrustError } from "./helperTrustError";
+import {
+  helperStatusFrom,
+  helperTrustFailure,
+  isHelperTrustError,
+  type HelperSaveFailure,
+  type HelperStatus,
+} from "./helperTrustError";
 import { Icon, type IconName } from "./Icon";
 import { _, activeCatalog } from "./i18n";
 import { INITIAL_MOUNTED_PAGES } from "./initialMountedPages";
@@ -46,14 +52,6 @@ import { ScanEndWaiters, waitForScanEnd } from "./scanEnd";
 type NavigationDetail = { page: PageId; args: Record<string, unknown> };
 type Toast = { id: number; message: string; type: "success" | "error" | "info" | "warning" };
 type StartupInfo = { version: string; trayAvailable: boolean; systemTitlebar: boolean };
-type HelperStatus = {
-  version: string;
-  detail: string | null;
-  installed: boolean;
-  installable: boolean;
-  needsOnboarding: boolean;
-};
-
 const MemoDatabase = memo(Database);
 
 const pageComponents: Record<Exclude<PageId, "database">, ComponentType<{ active: boolean }>> = {
@@ -206,30 +204,6 @@ function toastClass(type: Toast["type"]): string {
   }
 }
 
-function helperStatusFrom(value: unknown): HelperStatus | null {
-  if (
-    typeof value !== "object" ||
-    value === null ||
-    !("version" in value) ||
-    typeof value.version !== "string" ||
-    !("installed" in value) ||
-    typeof value.installed !== "boolean" ||
-    !("installable" in value) ||
-    typeof value.installable !== "boolean" ||
-    !("needs_onboarding" in value) ||
-    typeof value.needs_onboarding !== "boolean"
-  ) {
-    return null;
-  }
-  return {
-    version: value.version,
-    detail: "detail" in value && typeof value.detail === "string" ? value.detail : null,
-    installed: value.installed,
-    installable: value.installable,
-    needsOnboarding: value.needs_onboarding,
-  };
-}
-
 /**
  * `initialSystemTitlebar` comes from the startup state read before the first
  * render, so the header bar does not change after the window appears.
@@ -241,7 +215,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   const [previousPage, setPreviousPage] = useState<Exclude<PageId, "preferences">>("overview");
   const [mountedPages, setMountedPages] = useState<Set<PageId>>(() => new Set(INITIAL_MOUNTED_PAGES));
   const [toasts, setToasts] = useState<Toast[]>([]);
-  const [helperTrustError, setHelperTrustError] = useState<string | null>(null);
+  const [helperTrustError, setHelperTrustError] = useState<{ rawError: string; status?: HelperStatus | null } | null>(null);
   const [recoveryConfigurations, setRecoveryConfigurations] = useState<readonly ManualConfiguration[] | null>(null);
   const [recoveryOpen, setRecoveryOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -294,13 +268,13 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
     setRecoveryConfigurations(configurations);
     setRecoveryOpen(true);
   }, []);
-  const helperFailedWithConfiguration = useCallback((rawError: string, configurations: readonly ManualConfiguration[]): void => {
+  const helperFailedWithConfiguration = useCallback((failure: HelperSaveFailure, configurations: readonly ManualConfiguration[]): void => {
     setHelperError(null);
     setHelperStatus(null);
     setOnboardingOpen(false);
     setRecoveryConfigurations(configurations.length > 0 ? configurations : null);
     setRecoveryOpen(false);
-    setHelperTrustError(rawError);
+    setHelperTrustError(failure);
   }, []);
   const configurationRecoveryActions = useMemo(() => ({
     open: openConfigurationRecovery,
@@ -313,7 +287,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       setHelperStatus(null);
       setOnboardingOpen(false);
       clearConfigurationRecovery();
-      setHelperTrustError(message);
+      setHelperTrustError({ rawError: message });
       return;
     }
     const toast = { id: Date.now() + Math.floor(Math.random() * 1000), message, type };
@@ -617,7 +591,11 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   }, []);
 
   useEffect(() => {
-    if (!helperTrustError || helperTrustFailure(helperTrustError) !== "missing") {
+    if (
+      !helperTrustError ||
+      helperTrustError.status !== undefined ||
+      helperTrustFailure(helperTrustError.rawError) !== "missing"
+    ) {
       return;
     }
     let disposed = false;
@@ -1058,7 +1036,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
               disabled={!preferencesSaveStatus.dirty || preferencesSaveStatus.busy}
               title={preferencesSaveStatus.busy ? _("Saving…") : preferencesSaveStatus.dirty ? _("Save every pending change") : _("Everything is saved")}
               aria-label={preferencesSaveStatus.busy ? _("Saving…") : preferencesSaveStatus.dirty ? _("Save every pending change") : _("Everything is saved")}
-              onClick={() => void preferencesRef.current?.flush("full")}
+              onClick={() => void preferencesRef.current?.flush("explicit")}
             >{preferencesSaveStatus.busy ? _("Saving…") : _("Save")}</button>
           </div>
         ) : null}
@@ -1224,8 +1202,8 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         configurations={recoveryConfigurations}
         onClose={() => setRecoveryOpen(false)}
       /> : helperTrustError ? <HelperTrustErrorDialog
-        rawError={helperTrustError}
-        canInstall={helperStatus?.installed === false && helperStatus.installable === true}
+        rawError={helperTrustError.rawError}
+        status={helperTrustError.status === undefined ? helperStatus : helperTrustError.status}
         installing={helperInstalling}
         installError={helperError}
         onInstall={() => void installHelper()}

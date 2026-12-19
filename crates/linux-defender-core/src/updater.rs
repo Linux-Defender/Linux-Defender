@@ -756,20 +756,38 @@ fn database_marker() -> Option<String> {
     (!marker.is_empty()).then_some(marker)
 }
 
-fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool {
+fn confirm_service_update_with(
+    before: Option<&str>,
+    cancelled: &AtomicBool,
+    attempts: u32,
+    wait: Duration,
+    mut marker: impl FnMut() -> Option<String>,
+) -> bool {
     let Some(before) = before else {
         return false;
     };
-    for _ in 0..15 {
+    for _ in 0..attempts {
         if cancelled.load(Ordering::Acquire) {
             return false;
         }
-        thread::sleep(Duration::from_secs(1));
-        if database_marker().as_deref() != Some(before) {
+        if !wait.is_zero() {
+            thread::sleep(wait);
+        }
+        if marker().as_deref() != Some(before) {
             return true;
         }
     }
     false
+}
+
+fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool {
+    confirm_service_update_with(
+        before,
+        cancelled,
+        15,
+        Duration::from_secs(1),
+        database_marker,
+    )
 }
 
 /// The active freshclam unit, resolved right before the restart is requested.
@@ -1661,8 +1679,9 @@ mod tests {
     }
 
     use super::{
-        database_in, parse_output, pipe_output, redact_result, run_update_command,
-        use_service_for_update, UpdateOutputBuffer, UpdateResult, UpdateStatus,
+        confirm_service_update_with, database_in, failed_custom_database, parse_output,
+        pipe_output, redact_result, run_update_command, use_service_for_update, UpdateOutputBuffer,
+        UpdateResult, UpdateStatus,
     };
     use crate::{Context, Paths};
     use std::io::Cursor;
@@ -1753,6 +1772,77 @@ mod tests {
             Some("daily.cvd")
         );
         assert_eq!(database_in("main.hdb updated").as_deref(), Some("main.hdb"));
+    }
+
+    #[test]
+    fn custom_urlhaus_database_up_to_date_and_versioned_names_parse() {
+        let (updated, up_to_date, rate_limited) =
+            parse_output("urlhaus_clamav.ndb is up-to-date\n", "");
+        assert!(updated.is_empty() && rate_limited.is_empty());
+        assert_eq!(up_to_date, vec!["urlhaus_clamav.ndb".to_owned()]);
+        assert_eq!(
+            database_in("daily-27001.cvd updated (version: 27001, sigs: 1)").as_deref(),
+            Some("daily.cvd")
+        );
+    }
+
+    #[test]
+    fn custom_feed_failure_names_host_and_file_but_never_the_url_secret() {
+        let secret = "4bf8c78f1e2c86892a179019b21653d9c6f8469596e87501";
+        let line = format!(
+            "Update failed for custom database URL: https://urlhaus-api.abuse.ch/v2/files/exports/{secret}/urlhaus_clamav.ndb"
+        );
+        let (host, file) = failed_custom_database(&line, "").unwrap();
+        assert_eq!(host, "urlhaus-api.abuse.ch");
+        assert_eq!(file, "urlhaus_clamav.ndb");
+        let mut result = UpdateResult::error("Update failed".to_owned());
+        result.stderr = line;
+        redact_result(&mut result);
+        assert!(!result.stderr.contains(secret));
+    }
+
+    #[test]
+    fn service_confirmation_requires_a_changed_marker_and_honours_cancel() {
+        let cancelled = AtomicBool::new(false);
+        let unchanged = confirm_service_update_with(
+            Some("daily.cld 10 100"),
+            &cancelled,
+            3,
+            Duration::ZERO,
+            || Some("daily.cld 10 100".to_owned()),
+        );
+        assert!(!unchanged);
+        let mut calls = 0;
+        let changed = confirm_service_update_with(
+            Some("daily.cld 10 100"),
+            &cancelled,
+            3,
+            Duration::ZERO,
+            || {
+                calls += 1;
+                if calls < 2 {
+                    Some("daily.cld 10 100".to_owned())
+                } else {
+                    Some("daily.cld 20 200".to_owned())
+                }
+            },
+        );
+        assert!(changed);
+        assert!(!confirm_service_update_with(
+            None,
+            &cancelled,
+            3,
+            Duration::ZERO,
+            || Some("daily.cld 20 200".to_owned()),
+        ));
+        cancelled.store(true, std::sync::atomic::Ordering::Release);
+        assert!(!confirm_service_update_with(
+            Some("daily.cld 10 100"),
+            &cancelled,
+            3,
+            Duration::ZERO,
+            || Some("daily.cld 20 200".to_owned()),
+        ));
     }
 
     #[test]

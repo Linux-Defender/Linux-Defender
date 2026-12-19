@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { isConfigDraftDirty, valuesEqual } from "../src/configDraft";
+import { changedConfigValues, isConfigDraftDirty, valuesEqual } from "../src/configDraft";
 
 describe("valuesEqual", () => {
   test("treats identical key/value maps as equal regardless of key order", () => {
@@ -62,5 +62,18 @@ describe("isConfigDraftDirty", () => {
 
   test("a null document is never dirty", () => {
     expect(isConfigDraftDirty(null)).toBe(false);
+  });
+});
+
+describe("changedConfigValues", () => {
+  test("only submits changed keys and removals", () => {
+    expect(changedConfigValues(
+      { LogVerbose: ["maybe"], MaxThreads: ["4"], Added: ["x"] },
+      { LogVerbose: ["maybe"], MaxThreads: ["2"], Removed: ["y"] },
+    )).toEqual({ MaxThreads: ["4"], Added: ["x"], Removed: [] });
+  });
+
+  test("returns an empty map when nothing changed", () => {
+    expect(changedConfigValues({ A: ["1"] }, { A: ["1"] })).toEqual({});
   });
 });

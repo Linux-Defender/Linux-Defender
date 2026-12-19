@@ -69,7 +69,7 @@ FORMATS = {
 }
 BADGES = [
     "build-appimage.yml", "build-aur.yml", "build-deb.yml", "build-flatpak.yml", "build-rpm.yml",
-    "build-snap.yml", "packaging-sync.yml", "signature-database.yml",
+    "build-snap.yml", "packages.yml", "packaging-sync.yml", "signature-database.yml",
     "doc-links.yml", "upstream-freshness.yml", "consistency.yml", "test.yml",
 ]
 

@@ -15,8 +15,7 @@ use std::fs;
 use std::io::Read;
 use std::os::unix::fs::OpenOptionsExt;
 use std::path::Path;
-use std::process::Stdio;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 const MAX_HOST_OUTPUT_BYTES: u64 = 4 * 1024 * 1024;
 const DATABASE_SUFFIXES: &[&str] = &["cvd", "cld", "cud"];
@@ -127,61 +126,26 @@ pub fn run_host_os(
 }
 
 fn run_host_command(
-    mut command: std::process::Command,
+    command: std::process::Command,
     program: &str,
     timeout: Option<u64>,
 ) -> AppResult<std::process::Output> {
-    command.stdout(Stdio::piped()).stderr(Stdio::piped());
-    let mut child = command
-        .spawn()
-        .map_err(|error| format!("Unable to run {program}: {error}"))?;
-    let deadline = timeout.map(|seconds| Instant::now() + Duration::from_secs(seconds));
-    // Drain both pipes while polling: wait_with_output() after try_wait()
-    // deadlocks when the child fills a pipe buffer before exiting.
-    let stdout_handle = child.stdout.take().map(|mut pipe| {
-        std::thread::spawn(move || {
-            let mut bytes = Vec::new();
-            let _ = (&mut pipe)
-                .take(MAX_HOST_OUTPUT_BYTES + 1)
-                .read_to_end(&mut bytes);
-            bytes.truncate(MAX_HOST_OUTPUT_BYTES as usize);
-            bytes
-        })
-    });
-    let stderr_handle = child.stderr.take().map(|mut pipe| {
-        std::thread::spawn(move || {
-            let mut bytes = Vec::new();
-            let _ = (&mut pipe)
-                .take(MAX_HOST_OUTPUT_BYTES + 1)
-                .read_to_end(&mut bytes);
-            bytes.truncate(MAX_HOST_OUTPUT_BYTES as usize);
-            bytes
-        })
-    });
-    let status = loop {
-        if let Some(status) = child
-            .try_wait()
-            .map_err(|error| format!("Unable to wait for {program}: {error}"))?
-        {
-            break status;
-        }
-        if deadline.is_some_and(|deadline| Instant::now() >= deadline) {
-            let _ = child.kill();
-            let _ = child.wait();
-            return Err(format!("{program} timed out"));
-        }
-        std::thread::sleep(Duration::from_millis(10));
-    };
-    let stdout = stdout_handle
-        .and_then(|handle| handle.join().ok())
-        .unwrap_or_default();
-    let stderr = stderr_handle
-        .and_then(|handle| handle.join().ok())
-        .unwrap_or_default();
+    let output = crate::host_probe::run_bounded_command(
+        command,
+        timeout.map(Duration::from_secs),
+        MAX_HOST_OUTPUT_BYTES as usize,
+    )
+    .map_err(|error| format!("Unable to run {program}: {error}"))?;
+    if output.timed_out {
+        return Err(format!("{program} timed out"));
+    }
+    let status = output
+        .status
+        .ok_or_else(|| format!("Unable to wait for {program}"))?;
     Ok(std::process::Output {
         status,
-        stdout,
-        stderr,
+        stdout: output.stdout,
+        stderr: output.stderr,
     })
 }
 
@@ -1403,6 +1367,7 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
 
 #[cfg(test)]
 mod tests {
+    use std::time::Instant;
     #[cfg(target_os = "linux")]
     #[test]
     fn process_lookup_reads_the_name_from_proc() {
@@ -1768,5 +1733,21 @@ mod tests {
                 .expect("inventory large database directory");
         assert_eq!(inventory.files, 6_000);
         assert!(inventory.latest_modified_unix.is_some());
+    }
+    #[test]
+    fn host_command_does_not_wait_for_descendant_holding_pipes() {
+        let started = Instant::now();
+        let output = run_host(
+            "/bin/sh",
+            &["-c".to_owned(), "(/bin/sleep 10) & printf done".to_owned()],
+            Some(2),
+        )
+        .expect("host command with a lingering descendant");
+        assert_eq!(output.status.code(), Some(0));
+        assert_eq!(String::from_utf8_lossy(&output.stdout), "done");
+        assert!(
+            started.elapsed() < Duration::from_secs(1),
+            "descendant-held pipes must not block the request thread"
+        );
     }
 }

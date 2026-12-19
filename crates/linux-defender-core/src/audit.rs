@@ -309,63 +309,33 @@ fn run_command(program: &str, args: &[&str], timeout: Duration) -> CommandOutput
         .iter()
         .map(|value| (*value).to_owned())
         .collect::<Vec<_>>();
-    let mut command: Command = host_command(program, &arguments);
+    let command: Command = host_command(program, &arguments);
     // Audits have no terminal input. Lynis can still prompt about ownership
     // in cron mode when Homebrew installed its files under a non-root user.
-    command
-        .stdin(Stdio::null())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    let Ok(mut child) = command.spawn() else {
-        return CommandOutput {
-            code: None,
-            stdout: String::new(),
-            stderr: "command not found".to_owned(),
-        };
-    };
-    let stdout = child.stdout.take();
-    let stderr = child.stderr.take();
-    // Drain both pipes while the process runs. Waiting before draining can
-    // deadlock a host command that fills either OS pipe buffer.
-    let stdout_reader = std::thread::spawn(move || read_pipe(stdout));
-    let stderr_reader = std::thread::spawn(move || read_pipe(stderr));
-    let started = std::time::Instant::now();
-    let status = loop {
-        match child.try_wait() {
-            Ok(Some(status)) => break Some(status),
-            Ok(None) if started.elapsed() < timeout => {
-                std::thread::sleep(Duration::from_millis(25));
+    let result = crate::host_probe::run_bounded_command(command, Some(timeout), 4 * 1024 * 1024);
+    let output = match result {
+        Ok(output) => output,
+        Err(_) => {
+            return CommandOutput {
+                code: None,
+                stdout: String::new(),
+                stderr: "command not found".to_owned(),
             }
-            Ok(None) => {
-                let _ = child.kill();
-                let _ = child.wait();
-                break None;
-            }
-            Err(_) => break None,
         }
     };
-    let stdout = stdout_reader.join().unwrap_or_default();
-    let stderr = stderr_reader.join().unwrap_or_default();
-    if status.is_none() && started.elapsed() >= timeout {
+    if output.timed_out || output.status.is_none() {
         return CommandOutput {
             code: None,
             stdout: String::new(),
             stderr: "command timed out".to_owned(),
         };
     }
+    let status = output.status;
     CommandOutput {
         code: status.and_then(|status| status.code()),
-        stdout: sanitize_text(&String::from_utf8_lossy(&stdout)),
-        stderr: sanitize_line(&String::from_utf8_lossy(&stderr)),
+        stdout: sanitize_text(&String::from_utf8_lossy(&output.stdout)),
+        stderr: sanitize_line(&String::from_utf8_lossy(&output.stderr)),
     }
-}
-
-fn read_pipe(pipe: Option<impl Read>) -> Vec<u8> {
-    let mut bytes = Vec::new();
-    if let Some(mut pipe) = pipe {
-        let _ = pipe.read_to_end(&mut bytes);
-    }
-    bytes
 }
 
 fn command_ok(program: &str, args: &[&str]) -> bool {
@@ -426,6 +396,34 @@ fn service_installed(service: &str) -> bool {
 
 fn install_command(target: &str) -> Option<String> {
     crate::host::install_command(target)
+}
+
+const REBOOT_MARKERS: [&str; 2] = ["/var/run/reboot-required", "/run/reboot-needed"];
+
+fn os_update_row(ctx: &Context, active: bool) -> AuditCheck {
+    if active {
+        return check(
+            ctx,
+            "os_update",
+            "openSUSE os-update",
+            AuditStatus::Pass,
+            tr(ctx, tr!("Automatic security updates are enabled")),
+        );
+    }
+    let mut row = check(
+        ctx,
+        "os_update",
+        "openSUSE os-update",
+        AuditStatus::Warning,
+        tr(ctx, tr!("Configure automatic security updates")),
+    );
+    row.recommendation = Some(tr(ctx, tr!("Enable automatic updates")));
+    row.install_command = install_command("automatic_updates");
+    row
+}
+
+fn reboot_required_from_paths(paths: &[&std::path::Path]) -> bool {
+    paths.iter().any(|path| fs::metadata(path).is_ok())
 }
 
 fn clamd_connection() -> bool {
@@ -1151,6 +1149,11 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
             found = true;
         }
     }
+    if !found && matches!(crate::host::distro(), Some(crate::host::Distro::Suse)) {
+        let active = service_active("os-update.timer").0;
+        section.push(os_update_row(ctx, active));
+        found = true;
+    }
     if !found {
         let mut row = check(
             ctx,
@@ -1164,9 +1167,16 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
         section.push(row);
     }
     let reboot_required = if is_flatpak() {
-        command_ok("test", &["-f", "/var/run/reboot-required"])
+        REBOOT_MARKERS
+            .iter()
+            .any(|path| command_ok("test", &["-f", path]))
     } else {
-        fs::metadata("/var/run/reboot-required").is_ok()
+        reboot_required_from_paths(
+            &REBOOT_MARKERS
+                .iter()
+                .map(std::path::Path::new)
+                .collect::<Vec<_>>(),
+        )
     };
     if reboot_required {
         let mut row = check(

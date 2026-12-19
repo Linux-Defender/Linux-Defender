@@ -7,8 +7,8 @@ import { Modal } from "../Modal";
 import { type ManualConfiguration, useConfigurationRecovery } from "../ConfigurationRecovery";
 import { cloneValues, mergeAuthorizedConfig } from "../configAuthorize";
 import { ensureProviderUrls, visibleCustomUrls } from "../suggestedUrls";
-import { isConfigDraftDirty } from "../configDraft";
-import { isHelperTrustError } from "../helperTrustError";
+import { changedConfigValues, isConfigDraftDirty } from "../configDraft";
+import { isHelperTrustError, recheckHelperAfterSave } from "../helperTrustError";
 import { _ } from "../i18n";
 import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
 import { partitionByElevation, pendingProposals } from "../savePlan";
@@ -72,6 +72,7 @@ type Schedule = {
 type ApplyResult = {
   status: "applied" | "partially_applied" | "failed" | "no_changes";
   manual_configurations: readonly ManualConfiguration[];
+  privileged_write_failed?: boolean;
   durable_groups?: string[];
   failures?: Array<{ group: string; message: string; path?: string }>;
   configs?: Array<{ kind: ConfigKind; path: string; changed: boolean; written: boolean; error?: string }>;
@@ -167,6 +168,31 @@ function valuesForMany(values: ConfigValues, key: string, next: string[]): Confi
   const copied = cloneValues(values);
   if (next.length) copied[key] = next;
   else delete copied[key];
+  return copied;
+}
+
+/**
+ * Provider URLs are seeded into the draft as suggestions and must not be written
+ * until an explicit Save & Apply. Remove URLs this session added (and that are
+ * not already in the saved baseline) from an automatic save proposal; user
+ * edits to other directives still save on leave. The draft keeps the seeded
+ * values, so the explicit Save & Apply still writes them.
+ */
+function withoutSeededProviderUrls(
+  values: ConfigValues,
+  seeded: ReadonlyMap<string, readonly string[]>,
+  path: string,
+  baseline: ConfigValues,
+): ConfigValues {
+  const tracked = seeded.get(path);
+  if (!tracked?.length) return values;
+  const saved = new Set(baseline.DatabaseCustomURL ?? []);
+  const drop = new Set(tracked.filter((url) => !saved.has(url)));
+  if (drop.size === 0) return values;
+  const copied = cloneValues(values);
+  const remaining = (copied.DatabaseCustomURL ?? []).filter((url) => !drop.has(url));
+  if (remaining.length > 0) copied.DatabaseCustomURL = remaining;
+  else delete copied.DatabaseCustomURL;
   return copied;
 }
 
@@ -402,7 +428,7 @@ function CustomUrlListField({ values, onChange, showSuggested }: { values: strin
 }
 
 export type ConfigPreferencesHandle = {
-  flush: (mode: "direct" | "full") => Promise<void>;
+  flush: (mode: "direct" | "full" | "explicit") => Promise<void>;
 };
 
 const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string }>(function ConfigPreferences({ section }, ref) {
@@ -628,12 +654,19 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
   }, [refreshUrlhausFeed]);
 
   const autoAddedPaths = useRef(new Set<string>());
+  const seededProviderUrls = useRef(new Map<string, string[]>());
   useEffect(() => {
     if (!freshclam || !urlhausFeedUrl || autoAddedPaths.current.has(freshclam.path)) return;
     const current = freshclam.values.DatabaseCustomURL ?? [];
     const ensured = ensureProviderUrls(current, urlhausFeedUrl);
     autoAddedPaths.current.add(freshclam.path);
     if (!ensured.changed) return;
+    const saved = new Set(freshclam.baseline.DatabaseCustomURL ?? []);
+    const added = ensured.values.filter((url) => !current.includes(url) && !saved.has(url));
+    if (added.length > 0) {
+      const previous = seededProviderUrls.current.get(freshclam.path) ?? [];
+      seededProviderUrls.current.set(freshclam.path, [...new Set([...previous, ...added])]);
+    }
     updateConfig("freshclam", (values) => valuesForMany(values, "DatabaseCustomURL", ensured.values));
     // Translators: Save & Apply is a button label; use its translation.
     notify(_("URLhaus feed added to the draft. Save & Apply to write it."), "success");
@@ -669,7 +702,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     }
   }, [backend, refreshScanner]);
 
-  const saveAndApply = useCallback(async () => {
+  const saveAndApply = useCallback(async (includeSeeded = true): Promise<void> => {
     if (managedConfig) {
       notify(_("This host builds its ClamAV configuration from configuration.nix; change the value there and rebuild."), "warning");
       return;
@@ -696,7 +729,15 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     const scheduleSnapshot = { ...schedule, schedule_targets: [...schedule.schedule_targets] };
     // Re-read the pending selection through a ref: it changes far more often
     // than the save callback should be rebuilt.
-    const changedConfigs = pendingProposals([freshclamSnapshot, clamdSnapshot]);
+    const rawConfigChanges = pendingProposals([freshclamSnapshot, clamdSnapshot]);
+    const changedConfigs = includeSeeded
+      ? rawConfigChanges
+      : rawConfigChanges.flatMap((proposal) => {
+        const snapshot = proposal.kind === "freshclam" ? freshclamSnapshot : clamdSnapshot;
+        const baseline = snapshot?.baseline ?? EMPTY_VALUES;
+        const values = withoutSeededProviderUrls(proposal.values, seededProviderUrls.current, proposal.path, baseline);
+        return Object.keys(changedConfigValues(values, baseline)).length > 0 ? [{ ...proposal, values }] : [];
+      });
     // A configuration file the user picked but has not confirmed yet is kept
     // as a pending selection. Treating it as "nothing to save" would answer a
     // deliberate Save & Apply with silence, so name it and offer the choice
@@ -728,6 +769,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       return;
     }
     const scheduleChanged = !schedulesEqual(scheduleSnapshot, scheduleBaseline);
+    if (!includeSeeded && changedConfigs.length === 0 && !scheduleChanged) return;
     if (changedConfigs.length === 0 && !scheduleChanged) {
       const message = _("No changes to apply.");
       setReport({ tone: "info", message });
@@ -738,7 +780,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     setBusy(true);
     try {
       for (const config of changedConfigs) {
-        const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: config.kind, values: config.values });
+        const snapshot = config.kind === "freshclam" ? freshclamSnapshot : clamdSnapshot;
+        const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: config.kind, values: changedConfigValues(config.values, snapshot?.baseline ?? {}) });
         if (!isCurrentAttempt()) {
           return;
         }
@@ -771,6 +814,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       if (clamdPathDurable && clamdSnapshot) {
         persistedConfigPaths.current.clamd = clamdSnapshot.path;
       }
+      const sentFreshclam = changedConfigs.find((config) => config.kind === "freshclam")?.values ?? freshclamSnapshot?.values;
+      const sentClamd = changedConfigs.find((config) => config.kind === "clamd")?.values ?? clamdSnapshot?.values;
       if (freshclamSnapshot && (written.has("freshclam") || freshclamPathDurable)) {
         setFreshclam((current) => {
           if (!current) return current;
@@ -778,7 +823,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
           return {
             ...current,
             baselinePath: freshclamPathDurable ? freshclamSnapshot.path : current.baselinePath,
-            baseline: wroteCurrentDocument ? cloneValues(freshclamSnapshot.values) : current.baseline,
+            baseline: wroteCurrentDocument && sentFreshclam ? cloneValues(sentFreshclam) : current.baseline,
           };
         });
       }
@@ -790,7 +835,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
           return {
             ...current,
             baselinePath: clamdPathDurable ? clamdSnapshot.path : current.baselinePath,
-            baseline: wroteCurrentDocument ? cloneValues(clamdSnapshot.values) : current.baseline,
+            baseline: wroteCurrentDocument && sentClamd ? cloneValues(sentClamd) : current.baseline,
             needsSizeUnitMigration: persistedCurrentDocument ? false : current.needsSizeUnitMigration,
           };
         });
@@ -814,9 +859,6 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
           .map((config) => ({ context: config.path, rawError: config.error })),
         ...(result.schedule?.error ? [{ context: "schedule", rawError: result.schedule.error }] : []),
       ];
-      const helperFailure = tone === "warning" || tone === "error"
-        ? diagnostics.find(({ rawError }) => isHelperTrustError(rawError))?.rawError
-        : undefined;
       const technicalDetails = diagnostics
         .map(({ context, rawError }) => `${context}: ${rawError}`)
         .filter((failure, index, allFailures) => allFailures.indexOf(failure) === index)
@@ -825,8 +867,18 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
         result.status === "applied" ? _("Configuration saved and applied.") : result.status === "no_changes" ? _("No changes to apply.") : _("Some changes could not be applied."),
         durable && `${_("Saved groups")}: ${durable}`,
       ].filter(Boolean).join("\n");
+      const helperFailure = tone === "warning" || tone === "error"
+        ? await recheckHelperAfterSave(
+          result.privileged_write_failed === true,
+          diagnostics.map(({ rawError }) => rawError),
+          () => request("privileged.status"),
+        )
+        : null;
+      if (!isCurrentAttempt()) {
+        return;
+      }
       const hasUnconfirmedConfiguration = (result.configs ?? []).some((config) => config.changed && !config.written);
-      const recoveryConfigurations = hasUnconfirmedConfiguration && !helperFailure ? result.manual_configurations : [];
+      const recoveryConfigurations = hasUnconfirmedConfiguration ? result.manual_configurations : [];
       setManualConfigurations(recoveryConfigurations);
       setReport({ tone, message, ...(technicalDetails ? { technicalDetails } : {}) });
       if (helperFailure) {
@@ -882,7 +934,12 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       freshclam && { ...freshclam, values: cloneValues(freshclam.values), baseline: cloneValues(freshclam.baseline) },
       clamd && { ...clamd, values: cloneValues(clamd.values), baseline: cloneValues(clamd.baseline) },
     ];
-    const proposals = pendingProposals(snapshots);
+    const proposals = pendingProposals(snapshots).flatMap((proposal) => {
+      const snapshot = proposal.kind === "freshclam" ? snapshots[0] : snapshots[1];
+      const baseline = snapshot?.baseline ?? EMPTY_VALUES;
+      const values = withoutSeededProviderUrls(proposal.values, seededProviderUrls.current, proposal.path, baseline);
+      return Object.keys(changedConfigValues(values, baseline)).length > 0 ? [{ ...proposal, values }] : [];
+    });
     if (proposals.length === 0) return;
     const needsElevation = new Map<string, boolean>();
     for (const proposal of proposals) {
@@ -900,7 +957,8 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     if (direct.length === 0) return;
     try {
       for (const proposal of direct) {
-        const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: proposal.kind, values: proposal.values });
+        const snapshot = proposal.kind === "freshclam" ? snapshots[0] : snapshots[1];
+        const validation = await request<{ valid: boolean; errors: string[] }>("config.validate", { kind: proposal.kind, values: changedConfigValues(proposal.values, snapshot?.baseline ?? {}) });
         if (!isCurrent()) return;
         if (!validation.valid) {
           // Leaving the section used to drop an invalid draft without a word,
@@ -912,13 +970,15 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
       const result = await request<ApplyResult>("config.apply", { configs: direct });
       if (!isCurrent()) return;
       const written = new Set((result.configs ?? []).filter((config) => config.written).map((config) => config.kind));
-      if (written.has("freshclam") && snapshots[0]) {
-        setFreshclam((current) => current ? { ...current, baseline: cloneValues(snapshots[0]!.values) } : current);
+      const sentFreshclam = proposals.find((proposal) => proposal.kind === "freshclam")?.values ?? snapshots[0]?.values;
+      const sentClamd = proposals.find((proposal) => proposal.kind === "clamd")?.values ?? snapshots[1]?.values;
+      if (written.has("freshclam") && snapshots[0] && sentFreshclam) {
+        setFreshclam((current) => current ? { ...current, baseline: cloneValues(sentFreshclam) } : current);
       }
-      if (written.has("clamd") && clamd && snapshots[1]) {
+      if (written.has("clamd") && clamd && snapshots[1] && sentClamd) {
         setClamd((current) => current ? {
           ...current,
-          baseline: cloneValues(snapshots[1]!.values),
+          baseline: cloneValues(sentClamd),
           needsSizeUnitMigration: false,
         } : current);
       }
@@ -934,17 +994,9 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
 
   const flushDirectRef = useRef(flushDirect);
   useEffect(() => { flushDirectRef.current = flushDirect; }, [flushDirect]);
-  const mountedSection = useRef(section);
-  useEffect(() => {
-    if (mountedSection.current === section) return;
-    mountedSection.current = section;
-    void flushDirectRef.current();
-  }, [section]);
-  useEffect(() => {
-    const onLeave = (): void => { void flushDirectRef.current(); };
-    window.addEventListener("linux-defender-config-leave", onLeave);
-    return () => window.removeEventListener("linux-defender-config-leave", onLeave);
-  }, []);
+  // Preferences owns the section-change flush through its single selected-page
+  // effect. Keeping a second listener here caused two concurrent direct saves
+  // on one click, and both could still see the old baseline and write twice.
 
   const configDirty = Boolean(
     (freshclam && isConfigDraftDirty(freshclam))
@@ -975,9 +1027,9 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     // ClamUI-compatible flushing: "direct" writes edits needing no
     // authorization; "full" batches every pending proposal into one save.
     flush: async (mode) => {
-      if (mode === "full") {
+      if (mode === "explicit" || mode === "full") {
         if (!configDirtyRef.current) return;
-        await saveAndApply();
+        await saveAndApply(mode === "explicit");
       } else {
         await flushDirectRef.current();
       }

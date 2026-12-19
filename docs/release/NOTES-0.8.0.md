@@ -90,7 +90,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - The release copy and packaging audit is enforced: `check-release-copy.py`
   scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
   this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
-  filters, dependency inventory, all 35 workflow references and the 17-asset
+  filters, dependency inventory, all 36 workflow references and the 17-asset
   release set (4 DEB, 4 RPM including the detached signature, 3 AppImage, 2
   Flatpak, 2 classic Snap, SBOM and `SHA256SUMS`).
 
@@ -104,7 +104,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,351 of 1,805 messages) and stays out of the picker and packages until
+  draft (1,351 of 1,808 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

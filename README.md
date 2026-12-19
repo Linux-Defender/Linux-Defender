@@ -34,6 +34,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Desktop Accessibility](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/a11y-desktop.yml)
 [![Deploy website](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/deploy-website.yml)
 [![Build All Packages](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-all.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-all.yml)
+[![Packages](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/packages.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/packages.yml)
 [![Refresh Dependabot sources](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependabot-refresh.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependabot-refresh.yml)
 [![Dependency Review](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-review.yml)
 [![Proof HTML](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/proof-html.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/proof-html.yml)

@@ -4,7 +4,7 @@ use ksni::{
 };
 
 mod busy_icon;
-use linux_defender_core::common::{expand_path, is_flatpak, path_to_wire};
+use linux_defender_core::common::{expand_path, is_flatpak, path_to_wire, sanitize_line};
 use serde_json::{json, Value};
 use std::{
     sync::{
@@ -419,19 +419,22 @@ impl Tray for NativeTray {
                 profile.get("id").and_then(Value::as_str),
                 profile.get("name").and_then(Value::as_str),
             ) {
-                let label: &str =
-                    if profile.get("is_default").and_then(Value::as_bool) == Some(true) {
-                        match name {
-                            "Quick Scan" => &self.labels.quick_scan,
-                            "Full Scan" => &self.labels.full_scan,
-                            "Home Folder" => &self.labels.home_folder,
-                            _ => name,
-                        }
-                    } else {
-                        name
-                    };
+                let label = if profile.get("is_default").and_then(Value::as_bool) == Some(true) {
+                    match name {
+                        "Quick Scan" => self.labels.quick_scan.as_str(),
+                        "Full Scan" => self.labels.full_scan.as_str(),
+                        "Home Folder" => self.labels.home_folder.as_str(),
+                        _ => name,
+                    }
+                } else {
+                    name
+                };
+                let label = sanitize_line(label);
+                if label.trim().is_empty() {
+                    continue;
+                }
                 profile_items.push(Self::item(
-                    label,
+                    &label,
                     "document-properties",
                     self.emit.clone(),
                     "select-profile",
@@ -747,6 +750,31 @@ mod tests {
             })
             .collect();
         assert_eq!(items, vec!["Quick Scan", "Home Folder", "Custom Profile"]);
+    }
+
+    #[test]
+    fn custom_profile_labels_are_sanitized_for_the_session_menu() {
+        let profiles = vec![
+            json!({ "id": "x", "name": "Bad\nName\u{1b}[31m\u{202e}" }),
+            json!({ "id": "y", "name": "\u{1b}[0m\n" }),
+        ];
+        let menu = tray(TrayStatus::Protected, profiles).menu();
+        let submenu = menu
+            .iter()
+            .find_map(|item| match item {
+                MenuItem::SubMenu(submenu) => Some(submenu),
+                _ => None,
+            })
+            .expect("custom profiles must render a submenu");
+        let items: Vec<String> = submenu
+            .submenu
+            .iter()
+            .filter_map(|item| match item {
+                MenuItem::Standard(standard) => Some(standard.label.clone()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(items, vec!["Bad Name"]);
     }
 
     #[test]

@@ -127,3 +127,48 @@ fn rkhunter_findings_are_bounded_and_sanitized() {
     assert!(findings[0].starts_with("Warning:"));
     assert!(findings.iter().all(|line| !line.contains("\u{202e}")));
 }
+
+#[test]
+fn bounded_command_does_not_wait_for_descendant_holding_pipes() {
+    let started = std::time::Instant::now();
+    let output = run_command(
+        "/bin/sh",
+        &["-c", "(/bin/sleep 10) & printf 'done\n'"],
+        Duration::from_secs(2),
+    );
+    assert_eq!(output.code, Some(0));
+    assert_eq!(output.stdout, "done\n");
+    assert!(
+        started.elapsed() < Duration::from_secs(1),
+        "descendant-held pipes must not block the audit request"
+    );
+}
+
+#[test]
+fn opensuse_os_update_rows_and_reboot_flags_cover_installed_and_pending_states() {
+    use super::{os_update_row, reboot_required_from_paths, AuditStatus};
+    let temp = tempfile::TempDir::new().unwrap();
+    let ctx = Context::with_paths(Paths {
+        home: temp.path().join("home"),
+        config_dir: temp.path().join("config"),
+        data_dir: temp.path().join("data"),
+    })
+    .unwrap();
+    let active = os_update_row(&ctx, true);
+    assert_eq!(active.id, "os_update");
+    assert_eq!(active.status, AuditStatus::Pass);
+    assert!(active
+        .detail
+        .contains("Automatic security updates are enabled"));
+    let inactive = os_update_row(&ctx, false);
+    assert_eq!(inactive.status, AuditStatus::Warning);
+    assert!(inactive
+        .recommendation
+        .as_deref()
+        .is_some_and(|value| value.contains("Enable automatic updates")));
+
+    let absent = temp.path().join("reboot-needed");
+    assert!(!reboot_required_from_paths(&[absent.as_path()]));
+    fs::write(&absent, b"1").unwrap();
+    assert!(reboot_required_from_paths(&[absent.as_path()]));
+}
