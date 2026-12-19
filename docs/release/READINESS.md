@@ -45,9 +45,10 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   NixOS/unknown/manual cases in `componentsView.ts`, exercise every installation
   format and precedence in Rust, and add NixOS manual and Alpine-in-Flatpak
   OpenRC Playwright flows (25 UI flows total, 171 Bun tests); all 13 screenshots
-  were recaptured and reviewed. No live Polkit prompt, package installation,
-  service change, tray click, external submission or real malware sample was
-  run.
+  were recaptured and reviewed, and AppStream now pins the screenshot commit
+  `628d1e7f` (the pin is a follow-up commit because it names an immutable SHA).
+  No live Polkit prompt, package installation, service change, tray click,
+  external submission or real malware sample was run.
 - **MCP helper hardening:** `sanitizeToolText` strips full control/credential
   data, subprocess timeouts use `SIGKILL`, keyring preflight keeps only exit
   statuses, and `ld_helper_probe` checks the policy action, every `auth_admin`

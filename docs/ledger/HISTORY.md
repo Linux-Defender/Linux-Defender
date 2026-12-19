@@ -32,8 +32,8 @@ and readiness. Regenerated POT/catalogs with `scripts/merge-catalogs.py` to
 1,860 messages (Japanese draft 1,391 of 1,860) and refreshed the translation
 review. Recaptured all 13 screenshots, updated `scripts/screenshot-manifest.json`,
 recorded `screenshots/verified.json` with `scripts/check-screenshot-freshness.py
---capture --serve` (13/13 match), and refreshed the AppStream pin in the
-follow-up commit because the pin names the screenshot commit's immutable SHA.
+--capture --serve` (13/13 match), and pinned AppStream to the screenshot commit
+`628d1e7f` in a follow-up commit because the pin names an immutable SHA.
 Proof: desktop typecheck, 171 Bun tests, 25 Playwright flows, desktop axe 56
 runs, website axe 26 runs, workspace Rust tests with YARA, clippy `-D warnings`,
 `cargo fmt --check`, gettext catalog checks and static/deep audit; no live
