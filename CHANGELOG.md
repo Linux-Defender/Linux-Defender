@@ -4,6 +4,7 @@
 
 ### Added
 
+- Reviewed ClamUI's next translation-only commit `da7d8854` (upstream #667), which refines Estonian Weblate translations. Synced its 26 refreshed entries into `po/et.po` (including corrected singular/plural database-age strings and the updated Contributors, Paths, Debug, Phishing and General labels), advanced the `parity-lock.json` pin to `da7d8854700c129a6b0f60008cac7c5491c80139` (reviewed 2026-12-19), and refreshed the current-pin references in the parity matrix, fork status, signing guide and release notes; `check-upstream-freshness.py` reports zero drift.
 - Upstream Freshness now watches more than repository heads: every reviewed
   source pins its latest release tag plus a digest of the release notes and
   assets, the ClamUI site/docs pages and sitemap and the ClamAV project site are

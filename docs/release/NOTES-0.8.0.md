@@ -132,6 +132,10 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   unfiltered `zizmor.yml` pull_request trigger remains not adopted; this
   repository keeps its explicit path filter with `.github/actions/**` and
   `.github/zizmor.yml` backed by real files.
+- ClamUI's pin then advanced from `2825b071` to `da7d8854` (reviewed 2026-12-19)
+  for the translation-only Estonian Weblate refresh (#667); the 26 refreshed
+  entries, including corrected singular/plural database-age strings, are synced
+  into `po/et.po` and `check-upstream-freshness.py` reports zero drift.
 - Upstream Freshness covers app releases (tag plus a digest of notes and assets),
   the ClamUI docs pages and sitemap, the ClamAV site and the ClamAV engine
   release, not only repository heads. A clean run closes the review issue.

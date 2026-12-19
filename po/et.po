@@ -47,15 +47,15 @@ msgstr "Paigaldatud versioon: {version}"
 #: crates/linux-defender-core/src/audit.rs:502
 msgid "Up to date ({days} day old, built {date})"
 msgid_plural "Up to date ({days} days old, built {date})"
-msgstr[0] "Ajakohane ({days} päeva vana, koostatud {date})"
-msgstr[1] "Ajakohane ({days} päeva vana, koostatud {date})"
+msgstr[0] "Uuendatud ({days} päev vana, kompileeritud {date})"
+msgstr[1] "Uuendatud ({days} päeva vana, kompileeritud {date})"
 
 #: crates/linux-defender-core/src/audit.rs:520
 #: crates/linux-defender-core/src/audit.rs:541
 msgid "Database is {days} day old (built {date})"
 msgid_plural "Database is {days} days old (built {date})"
-msgstr[0] "Andmebaas on {days} päeva vana (koostatud {date})"
-msgstr[1] "Andmebaas on {days} päeva vana (koostatud {date})"
+msgstr[0] "Andmebaas on {days} päev vana (kompileeritud {date})"
+msgstr[1] "Andmebaas on {days} päeva vana (kompileeritud {date})"
 
 #: crates/linux-defender-core/src/audit.rs:529
 msgid "Update virus database to ensure protection"
@@ -67,7 +67,7 @@ msgstr "Andmebaas on kriitiliselt aegunud. Uuenda kohe."
 
 #: crates/linux-defender-core/src/audit.rs:570
 msgid "Database files exist but age could not be determined"
-msgstr "Andmebaasi failid on olemas, kuid vanust ei saanud määrata"
+msgstr "Andmebaasifailid on olemas, kuid nende vanuse tuvastamine ei õnnestu"
 
 #: crates/linux-defender-core/src/audit.rs:575
 msgid "No virus database found"
@@ -3168,7 +3168,7 @@ msgstr "Kaastööliste nimekirja ei saanud laadida: {error}"
 
 #: desktop/src/App.tsx:1265
 msgid "Contributors"
-msgstr "Kaastöölised"
+msgstr "Kaasautorid"
 
 #: desktop/src/App.tsx:1274
 msgid "Translator credits"
@@ -4545,7 +4545,7 @@ msgstr "freshclam.conf"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1054
 msgid "Paths"
-msgstr "Teed"
+msgstr "Asukohad"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1055
 msgid "Database Directory"
@@ -6055,7 +6055,7 @@ msgstr "Tugi"
 
 #: desktop/src/pages/Preferences.tsx:58
 msgid "Debug"
-msgstr "Silumine"
+msgstr "Silumine ja veaotsing"
 
 #: desktop/src/pages/Preferences.tsx:138
 #: desktop/src/pages/SettingsPreferences.tsx:206
@@ -6579,7 +6579,7 @@ msgstr "Makro"
 
 #: desktop/src/pages/Results.tsx:69
 msgid "Phishing"
-msgstr "Andmepüük"
+msgstr "Õngitsus"
 
 #: desktop/src/pages/Results.tsx:70
 msgid "Heuristic"
@@ -7879,7 +7879,7 @@ msgstr "Eemalda {pattern}"
 
 #: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "General"
-msgstr "Üldine"
+msgstr "Üldseadistused"
 
 #: desktop/src/pages/SettingsPreferences.tsx:669
 msgid "Automatically scan storage devices when they are connected."

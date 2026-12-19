@@ -1,3 +1,23 @@
+## 2026-12-19 upstream da7d8854 Estonian translation refresh
+
+`check-upstream-freshness.py` reported ClamUI had advanced one commit from
+`2825b071` to `da7d8854` (upstream #667, `chore(l10n): update Estonian
+translation`). The full diff touched only `po/et.po`: 26 entries were filled
+in or refined on Weblate, with no code, UI, packaging, workflow or website
+change. This product's `po/et.po` already carried complete Estonian coverage,
+so the eight entries that differed were synced to the upstream wording and
+plural forms: the two database-age strings now use singular/plural correctly,
+the age-unknown message matches upstream, and the Contributors, Paths, Debug,
+Phishing and General labels were refreshed (the rest already matched).
+`msgfmt`, `check-translations.sh` (1,849 translated messages, Japanese draft
+1,395/1,849) and `generate-translation-review.py` passed. `parity-lock.json`
+now pins `da7d8854700c129a6b0f60008cac7c5491c80139` with `reviewedAt`
+2026-12-19; the parity matrix (new current row and top/bottom pin text), fork
+status, signing guide and its MDX mirror, release readiness/notes and
+changelog record the review. `check-upstream-freshness.py` and
+`check-parity-matrix.py` report zero drift. No visual sources changed, so the
+reviewed screenshots and AppStream pin remain intact.
+
 ## 2026-12-19 audit out-of-box setup actions and Audit layout repair
 
 The Audit and Components screens could describe missing tools but never install

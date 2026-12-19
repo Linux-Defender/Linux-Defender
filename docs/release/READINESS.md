@@ -98,7 +98,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   its explicit workflow/actions/dependabot/zizmor path filter, with
   `.github/actions/README.md`, `.github/zizmor.yml` and `rust-toolchain.toml`
   making every filter entry real and guarding it against removal. Pin moved to
-  `2825b071` (reviewed 2026-12-18); six site fingerprints refreshed;
+  `da7d8854` (reviewed 2026-12-19; the translation-only Estonian refresh after `2825b071`); six site fingerprints refreshed;
   `check-upstream-freshness.py` zero drift.
 
 ### Update 2026-12-17
@@ -106,7 +106,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Upstream freshness is broad:** repository heads, releases (tag, notes and
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
-  `2825b071` (reviewed 2026-12-18) with issue #65 closed after a green re-run.
+  `da7d8854` (reviewed 2026-12-19; Estonian translation refresh after `2825b071`) with issue #65 closed after a green re-run.
 - **Japanese is a draft, not shipped:** 1,395 of 1,849 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
