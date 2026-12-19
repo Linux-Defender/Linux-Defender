@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 03:42-0500\n"
+"POT-Creation-Date: 2026-12-19 14:38-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -47,17 +47,17 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: crates/linux-defender-core/src/audit.rs:423
-#: crates/linux-defender-core/src/audit.rs:1126
+#: crates/linux-defender-core/src/audit.rs:1128
 msgid "Automatic security updates are enabled"
 msgstr "Cập nhật bảo mật tự động đã bật"
 
 #: crates/linux-defender-core/src/audit.rs:431
-#: crates/linux-defender-core/src/audit.rs:1190
+#: crates/linux-defender-core/src/audit.rs:1192
 msgid "Configure automatic security updates"
 msgstr "Cấu hình cập nhật bảo mật tự động"
 
 #: crates/linux-defender-core/src/audit.rs:433
-#: crates/linux-defender-core/src/audit.rs:1169
+#: crates/linux-defender-core/src/audit.rs:1171
 msgid "Enable automatic updates"
 msgstr "Bật cập nhật tự động"
 
@@ -120,332 +120,332 @@ msgstr "Dịch vụ ClamAV không chạy"
 msgid "Start the daemon for faster scanning"
 msgstr "Khởi động dịch vụ để quét nhanh hơn"
 
-#: crates/linux-defender-core/src/audit.rs:623
+#: crates/linux-defender-core/src/audit.rs:624
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "Cài đặt daemon ClamAV để quét nhanh hơn."
 
-#: crates/linux-defender-core/src/audit.rs:651
+#: crates/linux-defender-core/src/audit.rs:653
 msgid "Freshclam service is active"
 msgstr "Dịch vụ Freshclam đang hoạt động"
 
-#: crates/linux-defender-core/src/audit.rs:659
+#: crates/linux-defender-core/src/audit.rs:661
 msgid "Freshclam automatic update service is not running"
 msgstr "Dịch vụ cập nhật tự động Freshclam không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:664
+#: crates/linux-defender-core/src/audit.rs:666
 msgid "Enable automatic database updates"
 msgstr "Bật cập nhật cơ sở dữ liệu tự động"
 
-#: crates/linux-defender-core/src/audit.rs:688
+#: crates/linux-defender-core/src/audit.rs:690
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:696
+#: crates/linux-defender-core/src/audit.rs:698
 msgid "Scheduled scans are not enabled"
 msgstr "Quét theo lịch chưa được bật"
 
-#: crates/linux-defender-core/src/audit.rs:698
+#: crates/linux-defender-core/src/audit.rs:700
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Hãy bật quét theo lịch trong Tùy chọn → Lịch quét"
 
-#: crates/linux-defender-core/src/audit.rs:709
+#: crates/linux-defender-core/src/audit.rs:711
 msgid "No scheduling backend is available on this system"
 msgstr "Không có phần mềm nền lập lịch trình nào sẵn sàng trên hệ thống này"
 
-#: crates/linux-defender-core/src/audit.rs:714
+#: crates/linux-defender-core/src/audit.rs:716
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr "Quét theo lịch trình yêu cầu phiên người dùng systemd hoặc cron"
 
-#: crates/linux-defender-core/src/audit.rs:916
+#: crates/linux-defender-core/src/audit.rs:918
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:922
+#: crates/linux-defender-core/src/audit.rs:924
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} cổng đang lắng nghe, các cổng rủi ro: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:933
+#: crates/linux-defender-core/src/audit.rs:935
 msgid "Review if these services need to be exposed"
 msgstr "Xem xét liệu các dịch vụ này có thật sự cần được mở ra ngoài hay không"
 
-#: crates/linux-defender-core/src/audit.rs:940
+#: crates/linux-defender-core/src/audit.rs:942
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} cổng đang lắng nghe"
 
-#: crates/linux-defender-core/src/audit.rs:948
+#: crates/linux-defender-core/src/audit.rs:950
 msgid "Review open ports and close unnecessary services"
 msgstr "Xem lại các cổng đang mở và tắt các dịch vụ không cần thiết"
 
-#: crates/linux-defender-core/src/audit.rs:961
+#: crates/linux-defender-core/src/audit.rs:963
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "Không thể đọc một số dòng socket mạng."
 
-#: crates/linux-defender-core/src/audit.rs:968
+#: crates/linux-defender-core/src/audit.rs:970
 msgid "No open ports detected"
 msgstr "Không phát hiện cổng nào đang mở"
 
-#: crates/linux-defender-core/src/audit.rs:1020
+#: crates/linux-defender-core/src/audit.rs:1022
 msgid "AppArmor is enabled"
 msgstr "AppArmor đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1030
+#: crates/linux-defender-core/src/audit.rs:1032
 msgid "AppArmor module is loaded but not enabled"
 msgstr "Mô-đun AppArmor đã được nạp nhưng chưa bật"
 
-#: crates/linux-defender-core/src/audit.rs:1032
+#: crates/linux-defender-core/src/audit.rs:1034
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Bật AppArmor để chạy ứng dụng trong môi trường cô lập"
 
-#: crates/linux-defender-core/src/audit.rs:1055
+#: crates/linux-defender-core/src/audit.rs:1057
 msgid "SELinux is enforcing"
 msgstr "SELinux đang ở chế độ thực thi (enforcing)"
 
-#: crates/linux-defender-core/src/audit.rs:1063
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "SELinux is in permissive mode"
 msgstr "SELinux đang ở chế độ cho phép (permissive)"
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1067
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "Nên cân nhắc chuyển sang chế độ thực thi (enforcing) để bảo vệ tốt hơn"
 
-#: crates/linux-defender-core/src/audit.rs:1077
+#: crates/linux-defender-core/src/audit.rs:1079
 msgid "SELinux is disabled"
 msgstr "SELinux đã tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1082
 msgid "Enable SELinux for mandatory access control"
 msgstr "Bật SELinux để kiểm soát truy cập bắt buộc"
 
-#: crates/linux-defender-core/src/audit.rs:1088
-#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1090
+#: crates/linux-defender-core/src/audit.rs:1101
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1137
+#: crates/linux-defender-core/src/audit.rs:1139
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades đã được cài đặt nhưng đang tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1139
+#: crates/linux-defender-core/src/audit.rs:1141
 msgid "Enable automatic security updates"
 msgstr "Bật cập nhật bảo mật tự động"
 
-#: crates/linux-defender-core/src/audit.rs:1153
+#: crates/linux-defender-core/src/audit.rs:1155
 msgid "DNF automatic updates are enabled"
 msgstr "Cập nhật tự động của DNF đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1164
+#: crates/linux-defender-core/src/audit.rs:1166
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic đã được cài đặt nhưng bộ hẹn giờ chưa hoạt động"
 
-#: crates/linux-defender-core/src/audit.rs:1188
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "Could not determine automatic update status"
 msgstr "Không thể xác định trạng thái cập nhật tự động"
 
-#: crates/linux-defender-core/src/audit.rs:1212
+#: crates/linux-defender-core/src/audit.rs:1214
 msgid "System reboot required to apply updates"
 msgstr "Cần khởi động lại hệ thống để áp dụng bản cập nhật"
 
-#: crates/linux-defender-core/src/audit.rs:1214
+#: crates/linux-defender-core/src/audit.rs:1216
 msgid "Reboot the system to apply pending security updates"
 msgstr "Khởi động lại hệ thống để áp dụng các bản cập nhật bảo mật đang chờ"
 
-#: crates/linux-defender-core/src/audit.rs:1236
+#: crates/linux-defender-core/src/audit.rs:1238
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1237
+#: crates/linux-defender-core/src/audit.rs:1239
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1244
+#: crates/linux-defender-core/src/audit.rs:1246
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1245
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1261
+#: crates/linux-defender-core/src/audit.rs:1263
 msgid "{name} is installed but not running"
 msgstr "{name} đã được cài đặt nhưng không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1281
+#: crates/linux-defender-core/src/audit.rs:1283
 msgid "No intrusion detection system found"
 msgstr "Không tìm thấy hệ thống phát hiện xâm nhập"
 
-#: crates/linux-defender-core/src/audit.rs:1283
+#: crates/linux-defender-core/src/audit.rs:1285
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Cài đặt fail2ban hoặc CrowdSec để bảo vệ trước các cuộc tấn công"
 
-#: crates/linux-defender-core/src/audit.rs:1311
+#: crates/linux-defender-core/src/audit.rs:1313
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "Máy chủ SSH không chạy (không có bề mặt tấn công từ xa)"
 
-#: crates/linux-defender-core/src/audit.rs:1325
+#: crates/linux-defender-core/src/audit.rs:1327
 msgid "SSH server is running"
 msgstr "Máy chủ SSH đang chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1335
+#: crates/linux-defender-core/src/audit.rs:1337
 msgid "Could not read SSH configuration"
 msgstr "Không thể đọc cấu hình SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1354
+#: crates/linux-defender-core/src/audit.rs:1356
 msgid "Root login: {value}"
 msgstr "Đăng nhập root: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1366
+#: crates/linux-defender-core/src/audit.rs:1368
 msgid "Root login is allowed ({value})"
 msgstr "Đăng nhập root đang được cho phép ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1372
+#: crates/linux-defender-core/src/audit.rs:1374
 msgid "Disable root SSH login for security"
 msgstr "Tắt đăng nhập SSH bằng root để bảo mật"
 
-#: crates/linux-defender-core/src/audit.rs:1387
+#: crates/linux-defender-core/src/audit.rs:1389
 msgid "Password authentication is disabled (key-only)"
 msgstr "Xác thực bằng mật khẩu đã tắt (chỉ dùng khóa)"
 
-#: crates/linux-defender-core/src/audit.rs:1395
+#: crates/linux-defender-core/src/audit.rs:1397
 msgid "Password authentication is enabled"
 msgstr "Xác thực bằng mật khẩu đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1397
+#: crates/linux-defender-core/src/audit.rs:1399
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Nên cân nhắc tắt xác thực bằng mật khẩu và chuyển sang dùng khóa SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1415
+#: crates/linux-defender-core/src/audit.rs:1417
 msgid "X11 forwarding is disabled"
 msgstr "Chuyển tiếp X11 đã tắt"
 
-#: crates/linux-defender-core/src/audit.rs:1423
+#: crates/linux-defender-core/src/audit.rs:1425
 msgid "X11 forwarding is enabled"
 msgstr "Chuyển tiếp X11 đã bật"
 
-#: crates/linux-defender-core/src/audit.rs:1425
+#: crates/linux-defender-core/src/audit.rs:1427
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Tắt chuyển tiếp X11 để thu hẹp bề mặt tấn công"
 
-#: crates/linux-defender-core/src/audit.rs:1488
+#: crates/linux-defender-core/src/audit.rs:1490
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1511
+#: crates/linux-defender-core/src/audit.rs:1513
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster đang chạy và bảo vệ các kết nối"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1539
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 "Ủy quyền cho Linux Defender trong Portmaster để xem tình trạng từng mô-đun"
 
-#: crates/linux-defender-core/src/audit.rs:1543
+#: crates/linux-defender-core/src/audit.rs:1545
 msgid "Authorize"
 msgstr "Cấp quyền"
 
-#: crates/linux-defender-core/src/audit.rs:1554
+#: crates/linux-defender-core/src/audit.rs:1556
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster đã được cài đặt nhưng không chạy"
 
-#: crates/linux-defender-core/src/audit.rs:1556
+#: crates/linux-defender-core/src/audit.rs:1558
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Khởi động dịch vụ Portmaster để bật bảo vệ mạng"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1570
+#: crates/linux-defender-core/src/audit.rs:1572
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Không phát hiện — trình giám sát mạng và tường lửa ứng dụng tùy chọn"
 
-#: crates/linux-defender-core/src/audit.rs:1586
+#: crates/linux-defender-core/src/audit.rs:1588
 msgid "Could not probe Portmaster: {error}"
 msgstr "Không thể kiểm tra Portmaster: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1649
+#: crates/linux-defender-core/src/audit.rs:1651
 msgid "{name} is not installed"
 msgstr "{name} chưa được cài đặt"
 
-#: crates/linux-defender-core/src/audit.rs:1656
+#: crates/linux-defender-core/src/audit.rs:1658
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Cài đặt {name} để kiểm tra bảo mật toàn diện"
 
-#: crates/linux-defender-core/src/audit.rs:1662
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Cài đặt chkrootkit để phát hiện rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1665
+#: crates/linux-defender-core/src/audit.rs:1667
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
-#: crates/linux-defender-core/src/audit.rs:1683
+#: crates/linux-defender-core/src/audit.rs:1685
 msgid "Could not run {name}: administrator authorization is unavailable"
 msgstr "Không thể chạy {name}: không có quyền xác thực quản trị viên"
 
-#: crates/linux-defender-core/src/audit.rs:1707
+#: crates/linux-defender-core/src/audit.rs:1709
 msgid "Authentication was cancelled"
 msgstr "Đã hủy xác thực"
 
-#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1717
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Kiểm tra bảo mật bằng Lynis đã hết thời gian chờ sau 5 phút"
 
-#: crates/linux-defender-core/src/audit.rs:1717
+#: crates/linux-defender-core/src/audit.rs:1719
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "Quét rootkit đã hết thời gian chờ sau 5 phút"
 
-#: crates/linux-defender-core/src/audit.rs:1737
-#: crates/linux-defender-core/src/audit.rs:1784
+#: crates/linux-defender-core/src/audit.rs:1739
+#: crates/linux-defender-core/src/audit.rs:1786
 msgid "Failed to run Lynis: {error}"
 msgstr "Không thể chạy Lynis: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1743
+#: crates/linux-defender-core/src/audit.rs:1745
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1815
 msgid "Score: {score}/100"
 msgstr "Điểm: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1821
+#: crates/linux-defender-core/src/audit.rs:1823
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "Chạy “sudo lynis audit system” để xem các khuyến nghị chi tiết"
 
-#: crates/linux-defender-core/src/audit.rs:1838
+#: crates/linux-defender-core/src/audit.rs:1840
 msgid "Audit completed (exit code {code})"
 msgstr "Đã hoàn tất kiểm tra bảo mật (mã thoát {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1895
-#: crates/linux-defender-core/src/audit.rs:1909
+#: crates/linux-defender-core/src/audit.rs:1897
+#: crates/linux-defender-core/src/audit.rs:1911
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Không thể hoàn tất quét rootkit (mã thoát {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1923
+#: crates/linux-defender-core/src/audit.rs:1925
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1926
+#: crates/linux-defender-core/src/audit.rs:1928
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1953
+#: crates/linux-defender-core/src/audit.rs:1955
 msgid "No rootkits detected"
 msgstr "Không phát hiện rootkit nào"
 
-#: crates/linux-defender-core/src/audit.rs:1965
+#: crates/linux-defender-core/src/audit.rs:1967
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "Phát hiện {count} rootkit tiềm ẩn"
 
-#: crates/linux-defender-core/src/audit.rs:1973
+#: crates/linux-defender-core/src/audit.rs:1975
 msgid "Investigate the detected threats immediately"
 msgstr "Hãy điều tra ngay các mối đe dọa đã phát hiện"
 
-#: crates/linux-defender-core/src/audit.rs:2136
+#: crates/linux-defender-core/src/audit.rs:2138
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Tường lửa"
@@ -853,44 +853,48 @@ msgstr "Giao diện đồ họa OpenSnitch không có sẵn."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Không thể khởi chạy giao diện đồ họa OpenSnitch: {error}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:35
+#: crates/linux-defender-core/src/audit/packages.rs:36
 msgid "Administrator authorization for installing packages is unavailable."
 msgstr "Quyền xác thực quản trị viên để cài đặt gói không khả dụng."
 
-#: crates/linux-defender-core/src/audit/packages.rs:41
-#: crates/linux-defender-core/src/audit/packages.rs:47
+#: crates/linux-defender-core/src/audit/packages.rs:42
+#: crates/linux-defender-core/src/audit/packages.rs:48
 msgid ""
 "No automatic installer is available for this system. Copy the setup command "
 "instead."
-msgstr "Không có trình cài đặt tự động cho hệ thống này. Hãy sao chép lệnh thiết lập thay thế."
+msgstr ""
+"Không có trình cài đặt tự động cho hệ thống này. Hãy sao chép lệnh thiết lập "
+"thay thế."
 
-#: crates/linux-defender-core/src/audit/packages.rs:53
+#: crates/linux-defender-core/src/audit/packages.rs:54
 msgid "The package manager was not found at a trusted system path."
 msgstr "Không tìm thấy trình quản lý gói tại đường dẫn hệ thống đáng tin cậy."
 
-#: crates/linux-defender-core/src/audit/packages.rs:63
+#: crates/linux-defender-core/src/audit/packages.rs:64
 msgid "The package install request could not be started."
 msgstr "Không thể bắt đầu yêu cầu cài đặt gói."
 
-#: crates/linux-defender-core/src/audit/packages.rs:69
+#: crates/linux-defender-core/src/audit/packages.rs:70
 msgid "The package install request timed out."
 msgstr "Yêu cầu cài đặt gói đã hết thời gian chờ."
 
-#: crates/linux-defender-core/src/audit/packages.rs:74
+#: crates/linux-defender-core/src/audit/packages.rs:75
 msgid ""
 "Administrator authorization for installing packages was denied or "
 "unavailable."
-msgstr "Quyền xác thực quản trị viên để cài đặt gói đã bị từ chối hoặc không khả dụng."
+msgstr ""
+"Quyền xác thực quản trị viên để cài đặt gói đã bị từ chối hoặc không khả "
+"dụng."
 
-#: crates/linux-defender-core/src/audit/packages.rs:88
+#: crates/linux-defender-core/src/audit/packages.rs:89
 msgid "Could not install the requested packages (exit {code})"
 msgstr "Không thể cài đặt các gói được yêu cầu (mã thoát {code})."
 
-#: crates/linux-defender-core/src/audit/packages.rs:94
+#: crates/linux-defender-core/src/audit/packages.rs:95
 msgid "Could not install the requested packages: {detail}"
 msgstr "Không thể cài đặt các gói được yêu cầu: {detail}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:101
+#: crates/linux-defender-core/src/audit/packages.rs:102
 msgid "The package install request returned incomplete or invalid output."
 msgstr "Yêu cầu cài đặt gói trả về đầu ra không đầy đủ hoặc không hợp lệ."
 
@@ -3830,7 +3834,10 @@ msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
 "authorization."
-msgstr "Xem lại tình trạng bảo mật, cài đặt các công cụ còn thiếu và khởi động hoặc dừng các biện pháp bảo vệ. Các thao tác chỉ chạy khi bạn chọn và yêu cầu xác thực quản trị viên."
+msgstr ""
+"Xem lại tình trạng bảo mật, cài đặt các công cụ còn thiếu và khởi động hoặc "
+"dừng các biện pháp bảo vệ. Các thao tác chỉ chạy khi bạn chọn và yêu cầu xác "
+"thực quản trị viên."
 
 #: desktop/src/pages/Audit.tsx:578
 msgid "Auditing…"
@@ -3893,7 +3900,10 @@ msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
 "their result."
-msgstr "Chạy tất cả quét bảo mật hoặc khởi động một công cụ. Lynis, chkrootkit và rkhunter yêu cầu xác thực quản trị viên; công cụ còn thiếu hiển thị nút Cài đặt trong kết quả."
+msgstr ""
+"Chạy tất cả quét bảo mật hoặc khởi động một công cụ. Lynis, chkrootkit và "
+"rkhunter yêu cầu xác thực quản trị viên; công cụ còn thiếu hiển thị nút Cài "
+"đặt trong kết quả."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
 #: desktop/src/pages/Audit.tsx:608
@@ -4163,7 +4173,10 @@ msgid ""
 "Install missing ClamAV tools, start or stop the daemon, and review setup "
 "commands for your distribution. Actions ask for administrator authorization "
 "and run only when you choose them."
-msgstr "Cài đặt các công cụ ClamAV còn thiếu, khởi động hoặc dừng daemon và xem lại các lệnh thiết lập cho bản phân phối của bạn. Các thao tác yêu cầu xác thực quản trị viên và chỉ chạy khi bạn chọn."
+msgstr ""
+"Cài đặt các công cụ ClamAV còn thiếu, khởi động hoặc dừng daemon và xem lại "
+"các lệnh thiết lập cho bản phân phối của bạn. Các thao tác yêu cầu xác thực "
+"quản trị viên và chỉ chạy khi bạn chọn."
 
 #: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:355
 #: desktop/src/pages/Database.tsx:295 desktop/src/pages/Database.tsx:319

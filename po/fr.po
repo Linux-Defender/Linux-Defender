@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 03:42-0500\n"
+"POT-Creation-Date: 2026-12-19 14:38-0500\n"
 "PO-Revision-Date: 2026-06-30 13:00+0200\n"
 "Last-Translator: Robin GUY <contact@robinguy.fr>\n"
 "Language-Team: French\n"
@@ -20,17 +20,17 @@ msgstr ""
 "X-Generator: Poedit 3.9\n"
 
 #: crates/linux-defender-core/src/audit.rs:423
-#: crates/linux-defender-core/src/audit.rs:1126
+#: crates/linux-defender-core/src/audit.rs:1128
 msgid "Automatic security updates are enabled"
 msgstr "Les mises à jour automatiques de sécurité sont activées"
 
 #: crates/linux-defender-core/src/audit.rs:431
-#: crates/linux-defender-core/src/audit.rs:1190
+#: crates/linux-defender-core/src/audit.rs:1192
 msgid "Configure automatic security updates"
 msgstr "Configurer les mises à jour de sécurité automatiques"
 
 #: crates/linux-defender-core/src/audit.rs:433
-#: crates/linux-defender-core/src/audit.rs:1169
+#: crates/linux-defender-core/src/audit.rs:1171
 msgid "Enable automatic updates"
 msgstr "Activer les mises à jour automatiques"
 
@@ -97,351 +97,351 @@ msgstr "Le service n'est pas en cours d'exécution"
 msgid "Start the daemon for faster scanning"
 msgstr "Démarrez le service pour accélérer les analyses"
 
-#: crates/linux-defender-core/src/audit.rs:623
+#: crates/linux-defender-core/src/audit.rs:624
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "Installez le démon ClamAV pour des analyses plus rapides."
 
-#: crates/linux-defender-core/src/audit.rs:651
+#: crates/linux-defender-core/src/audit.rs:653
 msgid "Freshclam service is active"
 msgstr "Le service freshclam est actif"
 
-#: crates/linux-defender-core/src/audit.rs:659
+#: crates/linux-defender-core/src/audit.rs:661
 msgid "Freshclam automatic update service is not running"
 msgstr ""
 "Le service de mise à jour automatique Freshclam n'est pas en cours "
 "d'exécution"
 
-#: crates/linux-defender-core/src/audit.rs:664
+#: crates/linux-defender-core/src/audit.rs:666
 msgid "Enable automatic database updates"
 msgstr "Activer les mises à jour automatiques de la base virale"
 
-#: crates/linux-defender-core/src/audit.rs:688
+#: crates/linux-defender-core/src/audit.rs:690
 msgid "Scheduled scans are enabled"
 msgstr "Scheduled scans are enabled"
 
-#: crates/linux-defender-core/src/audit.rs:696
+#: crates/linux-defender-core/src/audit.rs:698
 msgid "Scheduled scans are not enabled"
 msgstr "Les analyses planifiées ne sont pas activées"
 
-#: crates/linux-defender-core/src/audit.rs:698
+#: crates/linux-defender-core/src/audit.rs:700
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Activez les analyses planifiées dans Préférences → Planification"
 
-#: crates/linux-defender-core/src/audit.rs:709
+#: crates/linux-defender-core/src/audit.rs:711
 msgid "No scheduling backend is available on this system"
 msgstr "Aucun backend de planification n'est disponible sur ce système"
 
-#: crates/linux-defender-core/src/audit.rs:714
+#: crates/linux-defender-core/src/audit.rs:716
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr ""
 "Les analyses planifiées nécessitent une session utilisateur systemd ou cron"
 
-#: crates/linux-defender-core/src/audit.rs:916
+#: crates/linux-defender-core/src/audit.rs:918
 msgid "Open Ports"
 msgstr "Open Ports"
 
-#: crates/linux-defender-core/src/audit.rs:922
+#: crates/linux-defender-core/src/audit.rs:924
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} port en écoute, ports à risque : {ports}"
 msgstr[1] "{count} ports en écoute, ports à risque : {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:933
+#: crates/linux-defender-core/src/audit.rs:935
 msgid "Review if these services need to be exposed"
 msgstr "Vérifiez si ces services doivent être exposés"
 
-#: crates/linux-defender-core/src/audit.rs:940
+#: crates/linux-defender-core/src/audit.rs:942
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} port en écoute"
 msgstr[1] "{count} ports en écoute"
 
-#: crates/linux-defender-core/src/audit.rs:948
+#: crates/linux-defender-core/src/audit.rs:950
 msgid "Review open ports and close unnecessary services"
 msgstr "Vérifiez les ports ouverts et arrêtez les services inutiles"
 
-#: crates/linux-defender-core/src/audit.rs:961
+#: crates/linux-defender-core/src/audit.rs:963
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr ""
 "Certaines lignes de la liste des interfaces de connexion réseau n’ont pas pu "
 "être lues."
 
-#: crates/linux-defender-core/src/audit.rs:968
+#: crates/linux-defender-core/src/audit.rs:970
 msgid "No open ports detected"
 msgstr "Aucun port ouvert détecté"
 
-#: crates/linux-defender-core/src/audit.rs:1020
+#: crates/linux-defender-core/src/audit.rs:1022
 msgid "AppArmor is enabled"
 msgstr "AppArmor est activé"
 
-#: crates/linux-defender-core/src/audit.rs:1030
+#: crates/linux-defender-core/src/audit.rs:1032
 msgid "AppArmor module is loaded but not enabled"
 msgstr "Le module AppArmor est chargé mais n'est pas activé"
 
-#: crates/linux-defender-core/src/audit.rs:1032
+#: crates/linux-defender-core/src/audit.rs:1034
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Activez AppArmor pour permettre les bacs-à-sable d'applications"
 
-#: crates/linux-defender-core/src/audit.rs:1055
+#: crates/linux-defender-core/src/audit.rs:1057
 msgid "SELinux is enforcing"
 msgstr "SELinux est en mode strict"
 
-#: crates/linux-defender-core/src/audit.rs:1063
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "SELinux is in permissive mode"
 msgstr "SELinux est en mode permissif"
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1067
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr ""
 "Envisagez de passer en mode d’application pour une protection renforcée"
 
-#: crates/linux-defender-core/src/audit.rs:1077
+#: crates/linux-defender-core/src/audit.rs:1079
 msgid "SELinux is disabled"
 msgstr "SELinux est désactivé"
 
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1082
 msgid "Enable SELinux for mandatory access control"
 msgstr "Activez SELinux pour bénéficier du contrôle d'accès obligatoire"
 
-#: crates/linux-defender-core/src/audit.rs:1088
-#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1090
+#: crates/linux-defender-core/src/audit.rs:1101
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
-#: crates/linux-defender-core/src/audit.rs:1137
+#: crates/linux-defender-core/src/audit.rs:1139
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades est installé mais désactivé"
 
-#: crates/linux-defender-core/src/audit.rs:1139
+#: crates/linux-defender-core/src/audit.rs:1141
 msgid "Enable automatic security updates"
 msgstr "Activer les mises à jour de sécurité automatiques"
 
-#: crates/linux-defender-core/src/audit.rs:1153
+#: crates/linux-defender-core/src/audit.rs:1155
 msgid "DNF automatic updates are enabled"
 msgstr "Les mises à jour automatiques DNF sont activées"
 
-#: crates/linux-defender-core/src/audit.rs:1164
+#: crates/linux-defender-core/src/audit.rs:1166
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF automatic est installé mais son minuteur n'est pas activé"
 
-#: crates/linux-defender-core/src/audit.rs:1188
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "Could not determine automatic update status"
 msgstr "Impossible de déterminer l'état des mises à jour automatiques"
 
-#: crates/linux-defender-core/src/audit.rs:1212
+#: crates/linux-defender-core/src/audit.rs:1214
 msgid "System reboot required to apply updates"
 msgstr "Redémarrage de l'ordinateur requis pour appliquer les mises à jour"
 
-#: crates/linux-defender-core/src/audit.rs:1214
+#: crates/linux-defender-core/src/audit.rs:1216
 msgid "Reboot the system to apply pending security updates"
 msgstr ""
 "Redémarrez le système pour appliquer les mises à jour de sécurité en attente"
 
-#: crates/linux-defender-core/src/audit.rs:1236
+#: crates/linux-defender-core/src/audit.rs:1238
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban is active and protecting services"
 
-#: crates/linux-defender-core/src/audit.rs:1237
+#: crates/linux-defender-core/src/audit.rs:1239
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Start fail2ban to protect against brute force attacks"
 
-#: crates/linux-defender-core/src/audit.rs:1244
+#: crates/linux-defender-core/src/audit.rs:1246
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec is active with community threat intelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1245
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Start CrowdSec for collaborative intrusion prevention"
 
-#: crates/linux-defender-core/src/audit.rs:1261
+#: crates/linux-defender-core/src/audit.rs:1263
 msgid "{name} is installed but not running"
 msgstr "{name} est installé, mais n’est pas en cours d’exécution"
 
-#: crates/linux-defender-core/src/audit.rs:1281
+#: crates/linux-defender-core/src/audit.rs:1283
 msgid "No intrusion detection system found"
 msgstr "Aucun système de détection des intrusions trouvé"
 
-#: crates/linux-defender-core/src/audit.rs:1283
+#: crates/linux-defender-core/src/audit.rs:1285
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Installez fail2ban ou CrowdSec pour vous protéger contre les attaques"
 
-#: crates/linux-defender-core/src/audit.rs:1311
+#: crates/linux-defender-core/src/audit.rs:1313
 msgid "SSH server is not running (no remote attack surface)"
 msgstr ""
 "Le serveur SSH n'est pas en cours d'exécution (aucune exposition aux "
 "attaques à distance)"
 
-#: crates/linux-defender-core/src/audit.rs:1325
+#: crates/linux-defender-core/src/audit.rs:1327
 msgid "SSH server is running"
 msgstr "Le serveur SSH est en cours d'exécution"
 
-#: crates/linux-defender-core/src/audit.rs:1335
+#: crates/linux-defender-core/src/audit.rs:1337
 msgid "Could not read SSH configuration"
 msgstr "Impossible de lire la configuration SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1354
+#: crates/linux-defender-core/src/audit.rs:1356
 msgid "Root login: {value}"
 msgstr "Connexion root : {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1366
+#: crates/linux-defender-core/src/audit.rs:1368
 msgid "Root login is allowed ({value})"
 msgstr "La connexion root est autorisée ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1372
+#: crates/linux-defender-core/src/audit.rs:1374
 msgid "Disable root SSH login for security"
 msgstr "Désactivez la connexion root via SSH pour plus de sécurité"
 
-#: crates/linux-defender-core/src/audit.rs:1387
+#: crates/linux-defender-core/src/audit.rs:1389
 msgid "Password authentication is disabled (key-only)"
 msgstr "L'authentification par mot de passe est désactivée (clef uniquement)"
 
-#: crates/linux-defender-core/src/audit.rs:1395
+#: crates/linux-defender-core/src/audit.rs:1397
 msgid "Password authentication is enabled"
 msgstr "L'authentification par mot de passe est activée"
 
-#: crates/linux-defender-core/src/audit.rs:1397
+#: crates/linux-defender-core/src/audit.rs:1399
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr ""
 "Envisagez de désactiver l’authentification par mot de passe au profit des "
 "clés SSH"
 
-#: crates/linux-defender-core/src/audit.rs:1415
+#: crates/linux-defender-core/src/audit.rs:1417
 msgid "X11 forwarding is disabled"
 msgstr "X11 Forwarding est désactivé"
 
-#: crates/linux-defender-core/src/audit.rs:1423
+#: crates/linux-defender-core/src/audit.rs:1425
 msgid "X11 forwarding is enabled"
 msgstr "X11 Forwarding est activé"
 
-#: crates/linux-defender-core/src/audit.rs:1425
+#: crates/linux-defender-core/src/audit.rs:1427
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Désactivez X11 Forwarding pour réduire la surface d'attaque"
 
-#: crates/linux-defender-core/src/audit.rs:1488
+#: crates/linux-defender-core/src/audit.rs:1490
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
-#: crates/linux-defender-core/src/audit.rs:1511
+#: crates/linux-defender-core/src/audit.rs:1513
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster est opérationnel et protège les connexions"
 
 #
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1539
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 "Autoriser Linux Defender dans Portmaster à consulter l’état de chaque module"
 
-#: crates/linux-defender-core/src/audit.rs:1543
+#: crates/linux-defender-core/src/audit.rs:1545
 msgid "Authorize"
 msgstr "Autoriser"
 
-#: crates/linux-defender-core/src/audit.rs:1554
+#: crates/linux-defender-core/src/audit.rs:1556
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster est installé mais n'est pas en cours d'exécution"
 
-#: crates/linux-defender-core/src/audit.rs:1556
+#: crates/linux-defender-core/src/audit.rs:1558
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Démarrez le service Portmaster pour activer la protection réseau"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1570
+#: crates/linux-defender-core/src/audit.rs:1572
 msgid "Not detected — optional network monitor and application firewall"
 msgstr ""
 "Non détecté — outil facultatif combinant surveillance du réseau et pare-feu "
 "applicatif"
 
-#: crates/linux-defender-core/src/audit.rs:1586
+#: crates/linux-defender-core/src/audit.rs:1588
 msgid "Could not probe Portmaster: {error}"
 msgstr "Impossible de sonder Portmaster : {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1649
+#: crates/linux-defender-core/src/audit.rs:1651
 msgid "{name} is not installed"
 msgstr "{name} n’est pas installé"
 
-#: crates/linux-defender-core/src/audit.rs:1656
+#: crates/linux-defender-core/src/audit.rs:1658
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Installez {name} pour un audit de sécurité complet"
 
-#: crates/linux-defender-core/src/audit.rs:1662
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Installez chkrootkit pour détecter des rootkits"
 
-#: crates/linux-defender-core/src/audit.rs:1665
+#: crates/linux-defender-core/src/audit.rs:1667
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
-#: crates/linux-defender-core/src/audit.rs:1683
+#: crates/linux-defender-core/src/audit.rs:1685
 msgid "Could not run {name}: administrator authorization is unavailable"
 msgstr ""
 "Impossible d’exécuter {name} : l’autorisation administrateur est indisponible"
 
-#: crates/linux-defender-core/src/audit.rs:1707
+#: crates/linux-defender-core/src/audit.rs:1709
 msgid "Authentication was cancelled"
 msgstr "L'authentification a été annulée"
 
-#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1717
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "L’audit Lynis a expiré après 5 minutes"
 
-#: crates/linux-defender-core/src/audit.rs:1717
+#: crates/linux-defender-core/src/audit.rs:1719
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "L’analyse de rootkits a expiré après 5 minutes"
 
-#: crates/linux-defender-core/src/audit.rs:1737
-#: crates/linux-defender-core/src/audit.rs:1784
+#: crates/linux-defender-core/src/audit.rs:1739
+#: crates/linux-defender-core/src/audit.rs:1786
 msgid "Failed to run Lynis: {error}"
 msgstr "Échec de l’exécution de Lynis : {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1743
+#: crates/linux-defender-core/src/audit.rs:1745
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1815
 msgid "Score: {score}/100"
 msgstr "Score : {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1821
+#: crates/linux-defender-core/src/audit.rs:1823
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr ""
 "Exécutez « sudo lynis audit system » pour obtenir des recommandations "
 "détaillées"
 
-#: crates/linux-defender-core/src/audit.rs:1838
+#: crates/linux-defender-core/src/audit.rs:1840
 msgid "Audit completed (exit code {code})"
 msgstr "Audit terminé (code de sortie {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1895
-#: crates/linux-defender-core/src/audit.rs:1909
+#: crates/linux-defender-core/src/audit.rs:1897
+#: crates/linux-defender-core/src/audit.rs:1911
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "L’analyse de rootkits n’a pas pu être terminée (sortie {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1923
+#: crates/linux-defender-core/src/audit.rs:1925
 msgid "Rootkit Scan"
 msgstr "Rootkit Scan"
 
-#: crates/linux-defender-core/src/audit.rs:1926
+#: crates/linux-defender-core/src/audit.rs:1928
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
 
-#: crates/linux-defender-core/src/audit.rs:1953
+#: crates/linux-defender-core/src/audit.rs:1955
 msgid "No rootkits detected"
 msgstr "Aucun rootkit détecté"
 
-#: crates/linux-defender-core/src/audit.rs:1965
+#: crates/linux-defender-core/src/audit.rs:1967
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "{count} rootkit potentiel détecté"
 msgstr[1] "{count} rootkits potentiels détectés"
 
-#: crates/linux-defender-core/src/audit.rs:1973
+#: crates/linux-defender-core/src/audit.rs:1975
 msgid "Investigate the detected threats immediately"
 msgstr "Enquêtez immédiatement sur les menaces détectées"
 
-#: crates/linux-defender-core/src/audit.rs:2136
+#: crates/linux-defender-core/src/audit.rs:2138
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Pare-feu"
@@ -852,46 +852,55 @@ msgstr "L'interface graphique OpenSnitch n'est pas disponible."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Impossible de lancer l’interface graphique OpenSnitch : {error}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:35
+#: crates/linux-defender-core/src/audit/packages.rs:36
 msgid "Administrator authorization for installing packages is unavailable."
-msgstr "L’autorisation administrateur pour installer des paquets est indisponible."
+msgstr ""
+"L’autorisation administrateur pour installer des paquets est indisponible."
 
-#: crates/linux-defender-core/src/audit/packages.rs:41
-#: crates/linux-defender-core/src/audit/packages.rs:47
+#: crates/linux-defender-core/src/audit/packages.rs:42
+#: crates/linux-defender-core/src/audit/packages.rs:48
 msgid ""
 "No automatic installer is available for this system. Copy the setup command "
 "instead."
-msgstr "Aucun installateur automatique n’est disponible pour ce système. Copiez plutôt la commande d’installation."
+msgstr ""
+"Aucun installateur automatique n’est disponible pour ce système. Copiez "
+"plutôt la commande d’installation."
 
-#: crates/linux-defender-core/src/audit/packages.rs:53
+#: crates/linux-defender-core/src/audit/packages.rs:54
 msgid "The package manager was not found at a trusted system path."
-msgstr "Le gestionnaire de paquets est introuvable à un emplacement système de confiance."
+msgstr ""
+"Le gestionnaire de paquets est introuvable à un emplacement système de "
+"confiance."
 
-#: crates/linux-defender-core/src/audit/packages.rs:63
+#: crates/linux-defender-core/src/audit/packages.rs:64
 msgid "The package install request could not be started."
 msgstr "La demande d’installation du paquet n’a pas pu être lancée."
 
-#: crates/linux-defender-core/src/audit/packages.rs:69
+#: crates/linux-defender-core/src/audit/packages.rs:70
 msgid "The package install request timed out."
 msgstr "La demande d’installation du paquet a expiré."
 
-#: crates/linux-defender-core/src/audit/packages.rs:74
+#: crates/linux-defender-core/src/audit/packages.rs:75
 msgid ""
 "Administrator authorization for installing packages was denied or "
 "unavailable."
-msgstr "L’autorisation administrateur pour installer des paquets a été refusée ou est indisponible."
+msgstr ""
+"L’autorisation administrateur pour installer des paquets a été refusée ou "
+"est indisponible."
 
-#: crates/linux-defender-core/src/audit/packages.rs:88
+#: crates/linux-defender-core/src/audit/packages.rs:89
 msgid "Could not install the requested packages (exit {code})"
 msgstr "Impossible d’installer les paquets demandés (code de sortie {code})."
 
-#: crates/linux-defender-core/src/audit/packages.rs:94
+#: crates/linux-defender-core/src/audit/packages.rs:95
 msgid "Could not install the requested packages: {detail}"
 msgstr "Impossible d’installer les paquets demandés : {detail}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:101
+#: crates/linux-defender-core/src/audit/packages.rs:102
 msgid "The package install request returned incomplete or invalid output."
-msgstr "La demande d’installation du paquet a renvoyé une sortie incomplète ou invalide."
+msgstr ""
+"La demande d’installation du paquet a renvoyé une sortie incomplète ou "
+"invalide."
 
 #: crates/linux-defender-core/src/audit/services.rs:31
 msgid "The ClamAV daemon service is not installed."
@@ -3929,7 +3938,10 @@ msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
 "authorization."
-msgstr "Vérifiez votre posture de sécurité, installez les outils manquants et démarrez ou arrêtez les protections. Les actions ne s’exécutent que lorsque vous les choisissez et demandent une autorisation administrateur."
+msgstr ""
+"Vérifiez votre posture de sécurité, installez les outils manquants et "
+"démarrez ou arrêtez les protections. Les actions ne s’exécutent que lorsque "
+"vous les choisissez et demandent une autorisation administrateur."
 
 #: desktop/src/pages/Audit.tsx:578
 msgid "Auditing…"
@@ -3993,7 +4005,10 @@ msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
 "their result."
-msgstr "Lancez toutes les analyses de sécurité ou démarrez un outil. Lynis, chkrootkit et rkhunter demandent une autorisation administrateur ; les outils manquants affichent un bouton Installer dans leur résultat."
+msgstr ""
+"Lancez toutes les analyses de sécurité ou démarrez un outil. Lynis, "
+"chkrootkit et rkhunter demandent une autorisation administrateur ; les "
+"outils manquants affichent un bouton Installer dans leur résultat."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
 #: desktop/src/pages/Audit.tsx:608
@@ -4265,7 +4280,11 @@ msgid ""
 "Install missing ClamAV tools, start or stop the daemon, and review setup "
 "commands for your distribution. Actions ask for administrator authorization "
 "and run only when you choose them."
-msgstr "Installez les outils ClamAV manquants, démarrez ou arrêtez le démon et consultez les commandes de configuration pour votre distribution. Les actions demandent une autorisation administrateur et ne s’exécutent que lorsque vous les choisissez."
+msgstr ""
+"Installez les outils ClamAV manquants, démarrez ou arrêtez le démon et "
+"consultez les commandes de configuration pour votre distribution. Les "
+"actions demandent une autorisation administrateur et ne s’exécutent que "
+"lorsque vous les choisissez."
 
 #: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:355
 #: desktop/src/pages/Database.tsx:295 desktop/src/pages/Database.tsx:319

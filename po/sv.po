@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 03:42-0500\n"
+"POT-Creation-Date: 2026-12-19 14:38-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -21,17 +21,17 @@ msgstr ""
 "X-Generator: Weblate 2026.12.2.dev0\n"
 
 #: crates/linux-defender-core/src/audit.rs:423
-#: crates/linux-defender-core/src/audit.rs:1126
+#: crates/linux-defender-core/src/audit.rs:1128
 msgid "Automatic security updates are enabled"
 msgstr "Automatiska säkerhetsuppdateringar är aktiverade"
 
 #: crates/linux-defender-core/src/audit.rs:431
-#: crates/linux-defender-core/src/audit.rs:1190
+#: crates/linux-defender-core/src/audit.rs:1192
 msgid "Configure automatic security updates"
 msgstr "Ställ in automatiska säkerhetsuppdateringar"
 
 #: crates/linux-defender-core/src/audit.rs:433
-#: crates/linux-defender-core/src/audit.rs:1169
+#: crates/linux-defender-core/src/audit.rs:1171
 msgid "Enable automatic updates"
 msgstr "Aktivera automatiska uppdateringar"
 
@@ -96,337 +96,337 @@ msgstr "ClamAV-bakgrundstjänsten körs inte"
 msgid "Start the daemon for faster scanning"
 msgstr "Starta bakgrundstjänsten för snabbare genomsökning"
 
-#: crates/linux-defender-core/src/audit.rs:623
+#: crates/linux-defender-core/src/audit.rs:624
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "Installera ClamAV-demonen för snabbare genomsökningar."
 
-#: crates/linux-defender-core/src/audit.rs:651
+#: crates/linux-defender-core/src/audit.rs:653
 msgid "Freshclam service is active"
 msgstr "Tjänsten Freshclam är aktiv"
 
-#: crates/linux-defender-core/src/audit.rs:659
+#: crates/linux-defender-core/src/audit.rs:661
 msgid "Freshclam automatic update service is not running"
 msgstr "Freshclams automatiska uppdateringstjänst körs inte"
 
-#: crates/linux-defender-core/src/audit.rs:664
+#: crates/linux-defender-core/src/audit.rs:666
 msgid "Enable automatic database updates"
 msgstr "Aktivera automatiska databasuppdateringar"
 
-#: crates/linux-defender-core/src/audit.rs:688
+#: crates/linux-defender-core/src/audit.rs:690
 msgid "Scheduled scans are enabled"
 msgstr "Schemalagda genomsökningar är aktiverade"
 
-#: crates/linux-defender-core/src/audit.rs:696
+#: crates/linux-defender-core/src/audit.rs:698
 msgid "Scheduled scans are not enabled"
 msgstr "Schemalagda genomsökningar är inte aktiverade"
 
-#: crates/linux-defender-core/src/audit.rs:698
+#: crates/linux-defender-core/src/audit.rs:700
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr "Aktivera schemalagda genomsökningar under Inställningar → Schema"
 
-#: crates/linux-defender-core/src/audit.rs:709
+#: crates/linux-defender-core/src/audit.rs:711
 msgid "No scheduling backend is available on this system"
 msgstr "Det finns ingen schemaläggare tillgänglig på systemet"
 
-#: crates/linux-defender-core/src/audit.rs:714
+#: crates/linux-defender-core/src/audit.rs:716
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr ""
 "Schemalagda genomsökningar kräver en systemd-användarsession eller cron"
 
-#: crates/linux-defender-core/src/audit.rs:916
+#: crates/linux-defender-core/src/audit.rs:918
 msgid "Open Ports"
 msgstr "Öppna portar"
 
-#: crates/linux-defender-core/src/audit.rs:922
+#: crates/linux-defender-core/src/audit.rs:924
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] "{count} port lyssnar, riskabla portar: {ports}"
 msgstr[1] "{count} portar lyssnar, riskabla portar: {ports}"
 
-#: crates/linux-defender-core/src/audit.rs:933
+#: crates/linux-defender-core/src/audit.rs:935
 msgid "Review if these services need to be exposed"
 msgstr "Kontrollera om dessa tjänster behöver vara åtkomliga utifrån"
 
-#: crates/linux-defender-core/src/audit.rs:940
+#: crates/linux-defender-core/src/audit.rs:942
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] "{count} port lyssnar"
 msgstr[1] "{count} portar lyssnar"
 
-#: crates/linux-defender-core/src/audit.rs:948
+#: crates/linux-defender-core/src/audit.rs:950
 msgid "Review open ports and close unnecessary services"
 msgstr "Granska öppna portar och stäng onödiga tjänster"
 
-#: crates/linux-defender-core/src/audit.rs:961
+#: crates/linux-defender-core/src/audit.rs:963
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr "Det gick inte att läsa vissa rader med nätverksuttag."
 
-#: crates/linux-defender-core/src/audit.rs:968
+#: crates/linux-defender-core/src/audit.rs:970
 msgid "No open ports detected"
 msgstr "Inga öppna portar upptäcktes"
 
-#: crates/linux-defender-core/src/audit.rs:1020
+#: crates/linux-defender-core/src/audit.rs:1022
 msgid "AppArmor is enabled"
 msgstr "AppArmor är aktiverat"
 
-#: crates/linux-defender-core/src/audit.rs:1030
+#: crates/linux-defender-core/src/audit.rs:1032
 msgid "AppArmor module is loaded but not enabled"
 msgstr "AppArmor-modulen är laddad men inte aktiverad"
 
-#: crates/linux-defender-core/src/audit.rs:1032
+#: crates/linux-defender-core/src/audit.rs:1034
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Aktivera AppArmor för att isolera program"
 
-#: crates/linux-defender-core/src/audit.rs:1055
+#: crates/linux-defender-core/src/audit.rs:1057
 msgid "SELinux is enforcing"
 msgstr "SELinux tillämpar säkerhetspolicyn"
 
-#: crates/linux-defender-core/src/audit.rs:1063
+#: crates/linux-defender-core/src/audit.rs:1065
 msgid "SELinux is in permissive mode"
 msgstr "SELinux är i tillåtande läge"
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1067
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr "Överväg att byta till tvingande läge för bättre skydd"
 
-#: crates/linux-defender-core/src/audit.rs:1077
+#: crates/linux-defender-core/src/audit.rs:1079
 msgid "SELinux is disabled"
 msgstr "SELinux är inaktiverat"
 
-#: crates/linux-defender-core/src/audit.rs:1080
+#: crates/linux-defender-core/src/audit.rs:1082
 msgid "Enable SELinux for mandatory access control"
 msgstr "Aktivera SELinux för obligatorisk åtkomstkontroll"
 
-#: crates/linux-defender-core/src/audit.rs:1088
-#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1090
+#: crates/linux-defender-core/src/audit.rs:1101
 msgid "SELinux status could not be determined"
 msgstr "SELinux-status kunde inte fastställas"
 
-#: crates/linux-defender-core/src/audit.rs:1137
+#: crates/linux-defender-core/src/audit.rs:1139
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended Upgrades är installerat men inaktiverat"
 
-#: crates/linux-defender-core/src/audit.rs:1139
+#: crates/linux-defender-core/src/audit.rs:1141
 msgid "Enable automatic security updates"
 msgstr "Aktivera automatiska säkerhetsuppdateringar"
 
-#: crates/linux-defender-core/src/audit.rs:1153
+#: crates/linux-defender-core/src/audit.rs:1155
 msgid "DNF automatic updates are enabled"
 msgstr "Automatiska uppdateringar med DNF är aktiverade"
 
-#: crates/linux-defender-core/src/audit.rs:1164
+#: crates/linux-defender-core/src/audit.rs:1166
 msgid "DNF automatic is installed but timer is not active"
 msgstr "DNF Automatic är installerat men timern är inte aktiv"
 
-#: crates/linux-defender-core/src/audit.rs:1188
+#: crates/linux-defender-core/src/audit.rs:1190
 msgid "Could not determine automatic update status"
 msgstr "Det gick inte att avgöra statusen för automatiska uppdateringar"
 
-#: crates/linux-defender-core/src/audit.rs:1212
+#: crates/linux-defender-core/src/audit.rs:1214
 msgid "System reboot required to apply updates"
 msgstr "Systemet måste startas om för att uppdateringarna ska börja gälla"
 
-#: crates/linux-defender-core/src/audit.rs:1214
+#: crates/linux-defender-core/src/audit.rs:1216
 msgid "Reboot the system to apply pending security updates"
 msgstr "Starta om systemet för att tillämpa väntande säkerhetsuppdateringar"
 
-#: crates/linux-defender-core/src/audit.rs:1236
+#: crates/linux-defender-core/src/audit.rs:1238
 msgid "fail2ban is active and protecting services"
 msgstr "fail2ban är aktivt och skyddar tjänster"
 
-#: crates/linux-defender-core/src/audit.rs:1237
+#: crates/linux-defender-core/src/audit.rs:1239
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr "Starta fail2ban för att skydda mot brute force-attacker"
 
-#: crates/linux-defender-core/src/audit.rs:1244
+#: crates/linux-defender-core/src/audit.rs:1246
 msgid "CrowdSec is active with community threat intelligence"
 msgstr "CrowdSec är aktivt med community-hotellintelligence"
 
-#: crates/linux-defender-core/src/audit.rs:1245
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr "Starta CrowdSec för samarbetsbaserad intrångsförebyggande"
 
-#: crates/linux-defender-core/src/audit.rs:1261
+#: crates/linux-defender-core/src/audit.rs:1263
 msgid "{name} is installed but not running"
 msgstr "{name} är installerat men körs inte"
 
-#: crates/linux-defender-core/src/audit.rs:1281
+#: crates/linux-defender-core/src/audit.rs:1283
 msgid "No intrusion detection system found"
 msgstr "Inget intrångsdetekteringssystem hittades"
 
-#: crates/linux-defender-core/src/audit.rs:1283
+#: crates/linux-defender-core/src/audit.rs:1285
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Installera fail2ban eller CrowdSec för att skydda mot angrepp"
 
-#: crates/linux-defender-core/src/audit.rs:1311
+#: crates/linux-defender-core/src/audit.rs:1313
 msgid "SSH server is not running (no remote attack surface)"
 msgstr "SSH-servern körs inte (ingen angreppsyta för fjärranslutningar)"
 
-#: crates/linux-defender-core/src/audit.rs:1325
+#: crates/linux-defender-core/src/audit.rs:1327
 msgid "SSH server is running"
 msgstr "SSH-servern körs"
 
-#: crates/linux-defender-core/src/audit.rs:1335
+#: crates/linux-defender-core/src/audit.rs:1337
 msgid "Could not read SSH configuration"
 msgstr "Det gick inte att läsa SSH-konfigurationen"
 
-#: crates/linux-defender-core/src/audit.rs:1354
+#: crates/linux-defender-core/src/audit.rs:1356
 msgid "Root login: {value}"
 msgstr "Rotinloggning: {value}"
 
-#: crates/linux-defender-core/src/audit.rs:1366
+#: crates/linux-defender-core/src/audit.rs:1368
 msgid "Root login is allowed ({value})"
 msgstr "Rotinloggning är tillåten ({value})"
 
-#: crates/linux-defender-core/src/audit.rs:1372
+#: crates/linux-defender-core/src/audit.rs:1374
 msgid "Disable root SSH login for security"
 msgstr "Inaktivera SSH-inloggning som root av säkerhetsskäl"
 
-#: crates/linux-defender-core/src/audit.rs:1387
+#: crates/linux-defender-core/src/audit.rs:1389
 msgid "Password authentication is disabled (key-only)"
 msgstr "Lösenordsautentisering är inaktiverad (endast nyckel)"
 
-#: crates/linux-defender-core/src/audit.rs:1395
+#: crates/linux-defender-core/src/audit.rs:1397
 msgid "Password authentication is enabled"
 msgstr "Lösenordsautentisering är aktiverad"
 
-#: crates/linux-defender-core/src/audit.rs:1397
+#: crates/linux-defender-core/src/audit.rs:1399
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr ""
 "Överväg att inaktivera lösenordsautentisering och använda SSH-nycklar i "
 "stället"
 
-#: crates/linux-defender-core/src/audit.rs:1415
+#: crates/linux-defender-core/src/audit.rs:1417
 msgid "X11 forwarding is disabled"
 msgstr "X11-vidarebefordran är inaktiverad"
 
-#: crates/linux-defender-core/src/audit.rs:1423
+#: crates/linux-defender-core/src/audit.rs:1425
 msgid "X11 forwarding is enabled"
 msgstr "X11-vidarebefordran är aktiverad"
 
-#: crates/linux-defender-core/src/audit.rs:1425
+#: crates/linux-defender-core/src/audit.rs:1427
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr "Inaktivera X11-vidarebefordran för att minska angreppsytan"
 
-#: crates/linux-defender-core/src/audit.rs:1488
+#: crates/linux-defender-core/src/audit.rs:1490
 msgid "Application firewalls"
 msgstr "Programbrandväggar"
 
-#: crates/linux-defender-core/src/audit.rs:1511
+#: crates/linux-defender-core/src/audit.rs:1513
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster körs och skyddar anslutningar"
 
-#: crates/linux-defender-core/src/audit.rs:1537
+#: crates/linux-defender-core/src/audit.rs:1539
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr "Auktorisera Linux Defender i Portmaster för per-modulhälsa"
 
-#: crates/linux-defender-core/src/audit.rs:1543
+#: crates/linux-defender-core/src/audit.rs:1545
 msgid "Authorize"
 msgstr "Ge behörighet"
 
-#: crates/linux-defender-core/src/audit.rs:1554
+#: crates/linux-defender-core/src/audit.rs:1556
 msgid "Portmaster is installed but not running"
 msgstr "Portmaster är installerat men körs inte"
 
-#: crates/linux-defender-core/src/audit.rs:1556
+#: crates/linux-defender-core/src/audit.rs:1558
 msgid "Start the Portmaster service to enable network protection"
 msgstr "Starta Portmaster-tjänsten för att aktivera nätverksskydd"
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1570
+#: crates/linux-defender-core/src/audit.rs:1572
 msgid "Not detected — optional network monitor and application firewall"
 msgstr "Hittades inte — valfri nätverksövervakare och programbrandvägg"
 
-#: crates/linux-defender-core/src/audit.rs:1586
+#: crates/linux-defender-core/src/audit.rs:1588
 msgid "Could not probe Portmaster: {error}"
 msgstr "Det gick inte att kontrollera Portmaster: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1649
+#: crates/linux-defender-core/src/audit.rs:1651
 msgid "{name} is not installed"
 msgstr "{name} är inte installerat"
 
-#: crates/linux-defender-core/src/audit.rs:1656
+#: crates/linux-defender-core/src/audit.rs:1658
 msgid "Install {name} for comprehensive security auditing"
 msgstr "Installera {name} för en fullständig säkerhetsgranskning"
 
-#: crates/linux-defender-core/src/audit.rs:1662
+#: crates/linux-defender-core/src/audit.rs:1664
 msgid "Install chkrootkit for rootkit detection"
 msgstr "Installera chkrootkit för att upptäcka rootkit"
 
-#: crates/linux-defender-core/src/audit.rs:1665
+#: crates/linux-defender-core/src/audit.rs:1667
 msgid "Install rkhunter for rootkit detection"
 msgstr "Installera rkhunter för rootkit-detektion"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
-#: crates/linux-defender-core/src/audit.rs:1683
+#: crates/linux-defender-core/src/audit.rs:1685
 msgid "Could not run {name}: administrator authorization is unavailable"
 msgstr ""
 "Kunde inte köra {name}: administratörsauktorisering är inte tillgänglig"
 
-#: crates/linux-defender-core/src/audit.rs:1707
+#: crates/linux-defender-core/src/audit.rs:1709
 msgid "Authentication was cancelled"
 msgstr "Autentiseringen avbröts"
 
-#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1717
 msgid "Lynis audit timed out after 5 minutes"
 msgstr "Tidsgränsen för Lynis-granskningen på 5 minuter överskreds"
 
-#: crates/linux-defender-core/src/audit.rs:1717
+#: crates/linux-defender-core/src/audit.rs:1719
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr "Tidsgränsen för rootkit-genomsökningen på 5 minuter överskreds"
 
-#: crates/linux-defender-core/src/audit.rs:1737
-#: crates/linux-defender-core/src/audit.rs:1784
+#: crates/linux-defender-core/src/audit.rs:1739
+#: crates/linux-defender-core/src/audit.rs:1786
 msgid "Failed to run Lynis: {error}"
 msgstr "Det gick inte att köra Lynis: {error}"
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1743
+#: crates/linux-defender-core/src/audit.rs:1745
 msgid "Failed to run {name}: {error}"
 msgstr "Misslyckades med att köra {name}: {error}"
 
-#: crates/linux-defender-core/src/audit.rs:1813
+#: crates/linux-defender-core/src/audit.rs:1815
 msgid "Score: {score}/100"
 msgstr "Poäng: {score}/100"
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1821
+#: crates/linux-defender-core/src/audit.rs:1823
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr "Kör 'sudo lynis audit system' för detaljerade rekommendationer"
 
-#: crates/linux-defender-core/src/audit.rs:1838
+#: crates/linux-defender-core/src/audit.rs:1840
 msgid "Audit completed (exit code {code})"
 msgstr "Granskningen slutfördes (avslutningskod {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1895
-#: crates/linux-defender-core/src/audit.rs:1909
+#: crates/linux-defender-core/src/audit.rs:1897
+#: crates/linux-defender-core/src/audit.rs:1911
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Rootkit-genomsökningen kunde inte slutföras (avslutningskod {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1923
+#: crates/linux-defender-core/src/audit.rs:1925
 msgid "Rootkit Scan"
 msgstr "Rootkittskanning"
 
-#: crates/linux-defender-core/src/audit.rs:1926
+#: crates/linux-defender-core/src/audit.rs:1928
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Installera net-tools så att chkrootkit kan inspektera nätverksstatus"
 
-#: crates/linux-defender-core/src/audit.rs:1953
+#: crates/linux-defender-core/src/audit.rs:1955
 msgid "No rootkits detected"
 msgstr "Inga rootkit upptäcktes"
 
-#: crates/linux-defender-core/src/audit.rs:1965
+#: crates/linux-defender-core/src/audit.rs:1967
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] "{count} potentiellt rootkit upptäckt"
 msgstr[1] "{count} potentiella rootkit upptäckta"
 
-#: crates/linux-defender-core/src/audit.rs:1973
+#: crates/linux-defender-core/src/audit.rs:1975
 msgid "Investigate the detected threats immediately"
 msgstr "Undersök de upptäckta hoten omedelbart"
 
-#: crates/linux-defender-core/src/audit.rs:2136
+#: crates/linux-defender-core/src/audit.rs:2138
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr "Brandvägg"
@@ -832,46 +832,52 @@ msgstr "OpenSnitch grafiska gränssnitt är inte tillgängligt."
 msgid "Could not launch OpenSnitch graphical interface: {error}"
 msgstr "Det gick inte att starta OpenSnitch grafiska gränssnitt: {error}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:35
+#: crates/linux-defender-core/src/audit/packages.rs:36
 msgid "Administrator authorization for installing packages is unavailable."
-msgstr "Administratörsauktorisering för att installera paket är inte tillgänglig."
+msgstr ""
+"Administratörsauktorisering för att installera paket är inte tillgänglig."
 
-#: crates/linux-defender-core/src/audit/packages.rs:41
-#: crates/linux-defender-core/src/audit/packages.rs:47
+#: crates/linux-defender-core/src/audit/packages.rs:42
+#: crates/linux-defender-core/src/audit/packages.rs:48
 msgid ""
 "No automatic installer is available for this system. Copy the setup command "
 "instead."
-msgstr "Ingen automatisk installationsprogramvara är tillgänglig för det här systemet. Kopiera installationskommandot i stället."
+msgstr ""
+"Ingen automatisk installationsprogramvara är tillgänglig för det här "
+"systemet. Kopiera installationskommandot i stället."
 
-#: crates/linux-defender-core/src/audit/packages.rs:53
+#: crates/linux-defender-core/src/audit/packages.rs:54
 msgid "The package manager was not found at a trusted system path."
 msgstr "Pakethanteraren hittades inte på en betrodd systemsökväg."
 
-#: crates/linux-defender-core/src/audit/packages.rs:63
+#: crates/linux-defender-core/src/audit/packages.rs:64
 msgid "The package install request could not be started."
 msgstr "Paketinstallationsförfrågan kunde inte startas."
 
-#: crates/linux-defender-core/src/audit/packages.rs:69
+#: crates/linux-defender-core/src/audit/packages.rs:70
 msgid "The package install request timed out."
 msgstr "Paketinstallationsförfrågan tog för lång tid."
 
-#: crates/linux-defender-core/src/audit/packages.rs:74
+#: crates/linux-defender-core/src/audit/packages.rs:75
 msgid ""
 "Administrator authorization for installing packages was denied or "
 "unavailable."
-msgstr "Administratörsauktorisering för att installera paket nekades eller är inte tillgänglig."
+msgstr ""
+"Administratörsauktorisering för att installera paket nekades eller är inte "
+"tillgänglig."
 
-#: crates/linux-defender-core/src/audit/packages.rs:88
+#: crates/linux-defender-core/src/audit/packages.rs:89
 msgid "Could not install the requested packages (exit {code})"
 msgstr "Kunde inte installera de begärda paketen (avslutningskod {code})."
 
-#: crates/linux-defender-core/src/audit/packages.rs:94
+#: crates/linux-defender-core/src/audit/packages.rs:95
 msgid "Could not install the requested packages: {detail}"
 msgstr "Kunde inte installera de begärda paketen: {detail}"
 
-#: crates/linux-defender-core/src/audit/packages.rs:101
+#: crates/linux-defender-core/src/audit/packages.rs:102
 msgid "The package install request returned incomplete or invalid output."
-msgstr "Paketinstallationsförfrågan returnerade ofullständig eller ogiltig utdata."
+msgstr ""
+"Paketinstallationsförfrågan returnerade ofullständig eller ogiltig utdata."
 
 #: crates/linux-defender-core/src/audit/services.rs:31
 msgid "The ClamAV daemon service is not installed."
@@ -3885,7 +3891,10 @@ msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
 "authorization."
-msgstr "Granska din säkerhetsstatus, installera saknade verktyg och starta eller stoppa skydd. Åtgärder körs bara när du väljer dem och begär administratörsauktorisering."
+msgstr ""
+"Granska din säkerhetsstatus, installera saknade verktyg och starta eller "
+"stoppa skydd. Åtgärder körs bara när du väljer dem och begär "
+"administratörsauktorisering."
 
 #: desktop/src/pages/Audit.tsx:578
 msgid "Auditing…"
@@ -3950,7 +3959,10 @@ msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
 "their result."
-msgstr "Kör alla säkerhetsgenomsökningar eller starta ett verktyg. Lynis, chkrootkit och rkhunter begär administratörsauktorisering; saknade verktyg visar en Installera-knapp i resultatet."
+msgstr ""
+"Kör alla säkerhetsgenomsökningar eller starta ett verktyg. Lynis, chkrootkit "
+"och rkhunter begär administratörsauktorisering; saknade verktyg visar en "
+"Installera-knapp i resultatet."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
 #: desktop/src/pages/Audit.tsx:608
@@ -4221,7 +4233,10 @@ msgid ""
 "Install missing ClamAV tools, start or stop the daemon, and review setup "
 "commands for your distribution. Actions ask for administrator authorization "
 "and run only when you choose them."
-msgstr "Installera saknade ClamAV-verktyg, starta eller stoppa demonen och granska installationskommandon för din distribution. Åtgärder begär administratörsauktorisering och körs bara när du väljer dem."
+msgstr ""
+"Installera saknade ClamAV-verktyg, starta eller stoppa demonen och granska "
+"installationskommandon för din distribution. Åtgärder begär "
+"administratörsauktorisering och körs bara när du väljer dem."
 
 #: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:355
 #: desktop/src/pages/Database.tsx:295 desktop/src/pages/Database.tsx:319

@@ -33,11 +33,16 @@ Event/PR workflows (`test.yml`, `lint.yml`, `release.yml`, `sign-release-tag.yml
 `build-flatpak.yml` and `build-snap.yml` on pull requests and pushes to `main`:
 a `changes` job compares the triggering commits (or the PR base/head) and only
 calls the formats whose package inputs changed, or all five when the
-`build-packages` label is present or the comparison is uncertain. The five
-format workflows remain `workflow_dispatch`/`workflow_call` reusable workflows,
-and Flatpak/Snap keep their standalone `v*` tag triggers. Every
-workflow also declares `workflow_dispatch` so it can be triggered manually for
-verification, and every workflow is listed in the README badges index.
+`build-packages` label is present or the comparison is uncertain. `common()` and
+`matches()` in `packages.yml` are the single source of truth for the path
+routes; each format workflow repeats its own route list in its header comment
+and links back there, without duplicating the triggers, so a push cannot
+double-build a package. Pull-request cancellation lives in `packages.yml`'s
+concurrency group. The five format workflows remain
+`workflow_dispatch`/`workflow_call` reusable workflows, and Flatpak/Snap keep
+their standalone `v*` tag triggers. Every workflow also declares
+`workflow_dispatch` so it can be triggered manually for verification, and every
+workflow is listed in the README badges index.
 
 One workflow is a watchdog rather than a check of its own: `main-health.yml`
 sweeps every other workflow every two hours (and on demand), opens a single

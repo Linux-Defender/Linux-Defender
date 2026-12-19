@@ -1,3 +1,22 @@
+## 2026-12-19 package route comments restored and full regen (no user-facing change)
+
+`f6a2f400` moved the explicit push/pull_request path filters and concurrency
+out of the five format workflows into `.github/workflows/packages.yml`; their
+headers still carried a stale "A newer push to the same PR cancels stale
+checks..." comment even though the concurrency block had moved. Restored each
+format's route list to its `build-*.yml` header as comments linking to the
+authoritative `packages.yml` `common()`/`matches()` matcher. They are comments,
+not duplicate triggers, so a push cannot double-build a package; the
+pull-request cancellation note now points at `packages.yml`'s concurrency
+group. `docs/documentation/WATCHERS.md` explains the single-source link.
+Regenerated the POT and all 13 catalogs with `update-pot.sh` and
+`merge-catalogs.py` (1,849 strings, 0 new messages; source-line references and
+POT creation date refreshed), and verified the translation review and doc map
+are current. Proof: `check-workflows.py` 36 workflows OK, all 27 trigger-guard
+tests, the legacy path matrix, desktop axe 56 runs, desktop UI flows 23/23,
+website axe 26 runs, gettext/catalog checks, and the pre-push consistency
+audit. No runtime behavior, trigger, or user-facing text changed.
+
 ## 2026-12-19 upstream da7d8854 Estonian translation refresh
 
 `check-upstream-freshness.py` reported ClamUI had advanced one commit from

@@ -4,6 +4,15 @@ name: Build AppImage
 # calls the format builds when package-relevant paths changed or the PR carries
 # the build-packages label. Releases, Build All Packages and manual runs call
 # this workflow directly with the same inputs.
+#
+# packages.yml (common() and matches()) is the single source of truth for the
+# paths that select this format. The route list is repeated here as comments,
+# not duplicate triggers, so a push cannot double-build the package:
+#   all formats: Cargo.toml, Cargo.lock, rust-toolchain.toml, AUTHORS, LICENSE,
+#                signing-key.asc, crates/**, desktop/**, data/**, assets/**,
+#                icons/**, po/**, vendor/**, .github/workflows/packages.yml
+#   appimage only: appimage/**, .github/workflows/build-appimage.yml,
+#                 .github/workflows/install-ubuntu-build-deps.sh
 on:
   workflow_dispatch:
     inputs:
@@ -23,8 +32,9 @@ on:
       GPG_PASSPHRASE:
         required: false
 
-# A newer push to the same PR cancels stale checks. Pushes to main, manual
-# runs, schedules, and reusable calls keep unique runs and are never cancelled.
+# Pull-request runs are cancelled by a newer push through packages.yml's
+# concurrency group. Direct release, Build All Packages, tag and manual runs
+# are not pull-request-triggered and are never cancelled here.
 permissions:
   contents: read
 
