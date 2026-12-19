@@ -57,6 +57,10 @@ class StalePhraseTests(TestCase):
             "five app packages",
             "sandboxing or store updates",
             "assertion and publisher",
+            "Open Security Audit shortcut",
+            "and **Open Security Audit**)",
+            "deep scans sit in a dedicated bottom section",
+            "20 UI flow tests",
         ):
             self.assertIn(phrase, checker.STALE)
 

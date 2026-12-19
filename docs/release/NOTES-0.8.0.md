@@ -30,14 +30,21 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   disable the checkbox, so it never promises a change the theme ignores. The
   theme picker now says **Automatic (system theme)** and the language picker
   says **Automatic (system language)**.
-- Audit runs on open and keeps its per-check commands and Learn more links; every
-  section now carries a plain-language description and a guide anchor, deep scans
-  keep completed results across refresh and one failed tool does not hide the
-  others, and installed fail2ban or CrowdSec rows offer explicit, authorized
-  **Start**/**Stop** controls without ever changing services on app open or exit.
-  The Components tab gained guides for NixOS, Snap, Alpine, Gentoo and Void, plus
-  per-component ClamAV manual links and an **Open Security Audit** shortcut; the
-  other views, including Preferences, carry the same **Learn more** guidance.
+- Audit runs on open and leads with **Run all security scans** and **Refresh
+  audit**; every section carries a plain-language description and a guide
+  anchor, the Deep scans launcher with **Run {tool}** sits near the top, deep
+  scans keep completed results across refresh and one failed tool does not hide
+  the others. Installed fail2ban, CrowdSec and ClamAV daemon rows offer
+  explicit, authorized **Start**/**Stop** controls without ever changing
+  services on app open or exit. Missing allowlisted ClamAV components, fail2ban
+  and deep-scan tools show **Install {name}**, which asks for graphical
+  administrator authorization, runs the fixed package-manager plan through
+  trusted `pkexec` with no shell, reports cancellation or the Fedora Atomic
+  reboot requirement, and runs a newly installed deep tool immediately.
+  Components has guides for NixOS, Snap, Alpine, Gentoo and Void plus
+  per-component ClamAV manual links, with no copy-only warning and no Audit
+  cross-link; all main views, including Preferences, carry **Learn more**
+  guidance.
 - Scan actions stay in two columns until four genuinely fit at a 1280px content
   window, so labels no longer clip between 900 and 1280 pixels. The Scan tab also
   orders the actions that start a scan before the result they produce, and the
@@ -75,7 +82,11 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   directory to the capture script through `SCREENSHOT_OUT`; previously the
   harness always wrote `/tmp/screenshot-check`, so any other comparison
   directory reported every image missing.
-- Workflow path filters and the offline workflow guard are hardened: every
+- PR and main package builds run only through `packages.yml`, whose
+  fail-closed changed-file gate calls the format workflows (or all five for
+  the `build-packages` label or an uncertain comparison); each format header
+  repeats its route list and links back there, without duplicate triggers.
+  Workflow path filters and the offline workflow guard are hardened: every
   package build triggers on the embedded `AUTHORS`, `LICENSE` and
   `signing-key.asc` plus the real `rust-toolchain.toml` (channel 1.100.1), Nix
   also on `vendor/**` and `assets/**`, the website on

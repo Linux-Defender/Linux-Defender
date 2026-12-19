@@ -172,6 +172,11 @@ STALE = {
     "assertion and publisher": "release Snap packages are local bundles with no store assertion",
     "via Flathub once published": "state that no Flathub listing exists yet",
     "and the release decision": "release records live in docs/release; docs/revival holds only the dead ClamTk line",
+    "Open Security Audit shortcut": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
+    "and **Open Security Audit**)": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
+    "per-component ClamAV manual links and an **Open Security Audit**": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
+    "deep scans sit in a dedicated bottom section": "the Deep scans launcher sits near the top of Audit",
+    "20 UI flow tests": "do not hard-code the UI flow count; 23 flows now pass",
 }
 
 

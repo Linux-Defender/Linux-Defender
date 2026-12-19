@@ -71,6 +71,13 @@
 
 ### Changed
 
+- The 0.8.0 release-notes draft and readiness handoff now match the shipped app:
+  they describe the **Install {name}** setup actions, **Start**/**Stop clamd**
+  controls, the top-of-page Deep scans launcher and the removed Components
+  Audit cross-link, and `check-stale-phrases.py` rejects the removed **Open
+  Security Audit** claims, old bottom-launcher wording and hard-coded UI-flow
+  count. The package workflow route comments and regenerated POT/catalog
+  source-line references are recorded as well.
 - The local MCP assist helper is hardened too: `sanitizeToolText` strips complete CSI/OSC escape sequences and credential-shaped values or bearer tokens before truncation, timed-out subprocesses are killed with `SIGKILL`, `ld_online_preflight` checks key presence only from `secret-tool lookup` exit statuses without retaining or returning the secret, and `ld_helper_probe` verifies the installed and packaged Polkit action, every `auth_admin` session gate, regular-file type and non-group/world-writable mode. Its sanitizer test runs in `check-all.sh`.
 - The privileged updater paths are hardened too: elevated `freshclam` restart and forced update resolve `pkexec`, `systemctl`, `freshclam`, and the transaction `sh` only from trusted root-owned system locations instead of `PATH`, with tests pinning the trusted lookups and the forced-update shell resolution.
 - Refreshed the remaining compatible dependencies: 18 Cargo crates, the site's

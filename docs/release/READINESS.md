@@ -2,40 +2,61 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-19, for the next model)
 
 ### Update 2026-12-19
 
-- **Audit service controls and guidance:** installed fail2ban and CrowdSec rows
-  now offer explicit **Start**/**Stop** controls through `audit.service_action`,
-  a fixed service/action allowlist (`fail2ban`/`crowdsec`, `start`/`stop`), and
-  trusted root-owned `pkexec`/`systemctl` paths without a shell. Cancellation
-  changes nothing, success reports and refreshes, and the app never starts or
-  stops these services on open, refresh, minimize or exit. Every Audit section
-  carries a description and **Learn more** anchor, deep scans sit in a dedicated
-  bottom section (results preserved across refresh, one failed tool does not
-  hide the others), and trusted root-only executables such as Arch's `0700`
-  rkhunter work while deep tools never come from `PATH`. The shared `HelpLink`
-  adds matching guidance to Components (with per-component ClamAV links and
-  **Open Security Audit**), all top-level views, and Preferences sections.
-- **MCP helper hardening:** `sanitizeToolText`, `SIGKILL` subprocess timeouts,
-  exit-status-only keyring preflight, and `ld_helper_probe` policy/action,
-  `auth_admin`, file-type and permission checks; sanitizer tests run in
-  `check-all.sh`.
-- **Evidence:** workspace Rust tests and YARA-feature tests pass, clippy
-  `-D warnings` and `cargo fmt --check` pass, desktop typecheck/build, 168 Bun
-  tests, 20 UI flow tests (including explicit service start/stop, cancellation,
-  deep-scan failure independence and refresh preservation, and Learn more
-  navigation), axe 56 desktop page runs and 26 website runs with no violations,
-  website build/link checks, all 13 screenshots recaptured and reviewed with the
-  manifest and provenance record refreshed in `adac4b90` with AppStream
-  re-pinned to it, 1,849-string catalogs with Japanese at 1,395, and the full
-  static/deep audit. No live Polkit prompt, service
-  lifecycle change, external submission or real malware sample was exercised;
-  those remain explicit human boundaries.
-- **Next release: 0.8.0** remains uncut; version files stay at 0.7.6.
+- **Audit controls, out-of-box setup and layout:** installed fail2ban,
+  CrowdSec and ClamAV daemon rows offer explicit **Start**/**Stop** controls
+  through `audit.service_action` with a fixed service/action allowlist and
+  trusted root-owned `pkexec`/`systemctl` paths, no shell, cancellation/no-op
+  reporting, and never automatic on open, refresh, minimize or exit. Missing
+  allowlisted ClamAV components, fail2ban and deep-scan tools show **Install
+  {name}** through `audit.install_target` with a fixed target allowlist,
+  trusted `pkexec` plus host package-manager plan, no shell, a 900-second
+  bound, cancellation/reboot reporting, and a newly installed deep tool runs
+  right after installation. Audit's header leads with **Run all security
+  scans** and **Refresh audit**; the Deep scans launcher with **Run {tool}**
+  sits near the top, not bottom; completed results survive refresh and one
+  failed tool does not hide the others; every audit section carries a
+  description and **Learn more** anchor; trusted root-only executables such as
+  Arch's `0700` rkhunter work while deep tools never come from `PATH`. The
+  shared `HelpLink` adds matching guidance to Audit, Components (per-component
+  ClamAV manual links; no copy-only warning and no Audit cross-link), all
+  top-level views, and Preferences sections.
+- **MCP helper hardening:** `sanitizeToolText` strips full control/credential
+  data, subprocess timeouts use `SIGKILL`, keyring preflight keeps only exit
+  statuses, and `ld_helper_probe` checks the policy action, every `auth_admin`
+  gate, regular-file type and non-world-writable permissions; sanitizer tests
+  run in `check-all.sh`.
+- **Workflow package routing:** `packages.yml` (`common()`/`matches()`) is the
+  single source of truth for PR/main package triggers, including fail-closed
+  label/force-push/API-error/truncation fallbacks and PR-scoped concurrency.
+  Each of the five `build-*.yml` headers repeats its own route list as a
+  comment linking back to it (not duplicate triggers, so pushes cannot
+  double-build); the stale per-workflow PR-cancellation comments were
+  corrected. `check-workflows.py`, its 27 guard tests and the legacy path
+  matrix cover every removed filter.
+- **Evidence:** workspace Rust tests with YARA, clippy `-D warnings`,
+  `cargo fmt --check`, desktop typecheck/build, 168 Bun tests, 23 UI flow
+  tests (including install/start/stop, cancellation, deep-scan independence,
+  refresh preservation and Learn more navigation), 56 desktop axe page runs
+  and 26 website runs with no violations, website build/link checks, all 13
+  screenshots recaptured/reviewed with current manifest/provenance and
+  AppStream pinned to the repaired captures (`846a3ec0`, pinned in
+  `13e3b172`), 1,849-string catalogs (Japanese draft 1,395) with refreshed
+  POT source-line references, and the full static/deep audit with 0 failures.
+  No live Polkit prompt, package installation, service lifecycle change,
+  tray/desktop click, external submission or real malware sample was
+  exercised; those remain explicit human boundaries.
+- **Next release: 0.8.0** remains uncut; version files stay at 0.7.6 and
+  `v0.7.6` remains the latest published release. At cut time: bump the
+  workspace version to 0.8.0, rewrite `RELEASE_NOTES.md` from the Unreleased
+  section of `CHANGELOG.md` and the 0.8.0 draft, run
+  `scripts/release-readiness.py` until READY, then follow the release skill
+  (signer tag, release build, verify assets, re-pin AUR).
 
 ### Update 2026-12-18
 

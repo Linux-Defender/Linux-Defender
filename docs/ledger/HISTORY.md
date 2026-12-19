@@ -1,3 +1,20 @@
+## 2026-12-19 0.8.0 notes and readiness handoff corrected (no user-facing change)
+
+A release-readiness read found `docs/release/NOTES-0.8.0.md` and the top
+`docs/release/READINESS.md` handoff still describing the removed Components
+**Open Security Audit** shortcut, Deep scans at the bottom, 20 UI flow tests
+and the older `adac4b90` capture record. The shipped `846a3ec0` app has
+out-of-box **Install {name}** actions, **Start**/**Stop clamd** controls, the
+Deep scans launcher near the top, no Components cross-link and 23 UI flows.
+Updated both release documents to the current shipped behavior and package
+routing, added stale-phrase denials and negative-test entries in
+`scripts/check-stale-phrases.py` and `scripts/tests/test_stale_phrases.py`,
+added a `CHANGELOG.md` bullet, and marked the older REQUESTS row superseded.
+Verified `check-stale-phrases.py` (114 claims absent from 225 files),
+`test_stale_phrases.py` 4/4, `check-release-copy.py`,
+`check-changelog-coverage.py`, `check-all.sh`, and the full pre-push audit; no
+runtime, trigger or user-facing app text changed.
+
 ## 2026-12-19 package route comments restored and full regen (no user-facing change)
 
 `f6a2f400` moved the explicit push/pull_request path filters and concurrency
