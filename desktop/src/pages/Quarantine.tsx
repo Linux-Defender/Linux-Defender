@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { notify, onEvent, request } from "../api";
 import { errorMessage } from "../errorMessage";
 import { isQuarantineChange } from "../quarantineEvents";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -368,6 +369,7 @@ export default function Quarantine({ active }: { active: boolean }) {
         <h1>{_("Quarantine")}</h1>
         <p>{_("Secure storage for isolated threats.")}</p>
       </div>
+      <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/quarantine/" /></div>
     </header>
     {banner && <div ref={bannerRef} tabIndex={-1} className={`status-banner ${banner.type}`} role={banner.type === "error" ? "alert" : "status"}><span>{banner.message}</span><button className="icon-button" type="button" aria-label={_("Dismiss")} title={_("Dismiss")} onClick={() => setBanner(null)}><Icon name="close" /></button></div>}
     <section aria-labelledby="storage-heading">

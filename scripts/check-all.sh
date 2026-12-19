@@ -124,7 +124,7 @@ python3 scripts/tests/test_wrapping.py >/dev/null || fail "text wrapping guard t
 python3 scripts/check-nothing-lost.py || fail "nothing-lost inventory"
 python3 scripts/tests/test_nothing_lost.py >/dev/null || fail "nothing-lost guard tests"
 ( cd desktop && bun test ) >/dev/null || fail "desktop unit tests"
-( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build ) >/dev/null || fail "MCP assist server type-check"
+( cd ai/mcp/linux-defender-assist && bun install --frozen-lockfile >/dev/null && bun run build && bun run test ) >/dev/null || fail "MCP assist server type-check"
 
 step "Startup diagnostics and site accessibility guards"
 python3 scripts/check-website-a11y.py || fail "website accessibility or Lighthouse wiring drift"

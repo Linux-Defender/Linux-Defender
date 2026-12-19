@@ -1,3 +1,52 @@
+## 2026-12-19 audit service controls, guidance, root-only deep tools and MCP hardening
+
+The Audit screen could previously only describe fail2ban/CrowdSec and run
+read-only checks; it had no way to act on an installed service, deep-scan
+results were lost on refresh, one failed deep tool hid successful ones, and
+Arch's `0700 root:root` rkhunter was rejected by the generic executable trust
+check. `audit/services.rs` now implements the strict `audit.service_action`
+operation: allowlisted services (`fail2ban`, `crowdsec`) and actions
+(`start`, `stop`), trusted root-owned `pkexec`/`systemctl` resolution with
+`--disable-internal-agent`, bounded command capture, translation-safe errors,
+and exit 126 reported as cancellation instead of failure. The runtime allowlist,
+mock IPC, cross-layer contract, a11y flows (start, stop, cancel), core/UI unit
+tests and the Security Audit guide cover it. The UI never starts or stops a
+service on open, refresh, minimize or exit; the controls are explicit and ask
+for authorization only when chosen.
+
+Deep scans now resolve their executables through `trusted_host_binary` rather
+than `PATH`, and `privileged.rs` proves a root-owned 0700 executable is trusted,
+fixing rkhunter on Arch. `run_all` continues after a failed tool and reports
+the failures separately, while standard refreshes preserve completed deep
+sections; a new flow test covers one failing tool and refresh retention.
+`HelpLink.tsx` centralizes localized documentation actions with a failure
+notice: Audit has section descriptions and guide anchors, Components has
+per-component ClamAV manual links plus **Open Security Audit**, every top-level
+view has a header link, and Preferences has a top link plus section links for
+Appearance, Language, YARA Rules, YARA-X and System Information. The Security
+Audit and Settings guides and their MDX mirrors were updated; 29 new source
+messages were merged into all 13 catalogs, bringing the POT and shipped
+catalogs to 1,835 strings and Japanese to 1,379 (75%).
+
+The MCP helper was hardened in the same pass: `sanitizeToolText` now removes
+complete CSI/OSC sequences and credential values/bearer tokens before
+truncation, subprocess timeouts use `SIGKILL`, `ld_online_preflight` uses only
+`secret-tool lookup` exit statuses and never retains key output, and
+`ld_helper_probe` verifies the installed and packaged policy action plus every
+`auth_admin` session gate, regular-file type and group/world-writable mode.
+`src/sanitize.test.ts` covers the sanitizer and runs in `check-all.sh`.
+
+Validation: `cargo fmt --all -- --check`, workspace Rust tests, YARA-feature
+tests, clippy `-D warnings`, desktop typecheck/build, 168 Bun tests, 20
+Playwright UI flows, desktop axe 56 runs, website build/linked docs, website axe
+26 runs, gettext/POT/POTFILES checks, 13/13 screenshots recaptured and reviewed
+with refreshed `scripts/screenshot-manifest.json` and `screenshots/verified.json`,
+`check-all.sh` and `deep-audit.sh`. No live Polkit prompt, service start/stop,
+desktop/tray click, package install, external submission or malware sample was
+performed; those remain explicit human boundaries. Pushed one commit at a time
+(see the follow-up AppStream pin commit for the refreshed capture commit SHA);
+historical batched commits cannot be retroactively given own workflow runs.
+
 ## 2026-12-18 one commit per push and same-commit screenshot verification
 
 The Actions tab was not empty or disabled: the public page returned HTTP 200

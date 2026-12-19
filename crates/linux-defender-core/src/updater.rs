@@ -848,10 +848,13 @@ fn restart_service(ctx: &Context) -> AppResult<String> {
     let Some(pkexec) = trusted_host_binary("pkexec") else {
         return Err(format!("Failed to restart freshclam service: {stderr}"));
     };
+    let Some(systemctl) = trusted_host_binary("systemctl") else {
+        return Err(format!("Failed to restart freshclam service: {stderr}"));
+    };
     let output = run_host(
         &pkexec,
         &[
-            "systemctl".to_owned(),
+            systemctl,
             "--no-block".to_owned(),
             "restart".to_owned(),
             unit.to_owned(),
@@ -931,6 +934,13 @@ fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> 
         host_binary("freshclam")
     }
     .ok_or_else(|| "freshclam executable not found".to_owned())?;
+    // The forced-update transaction runs under pkexec. Resolve its shell from
+    // a trusted system path too; never let PATH choose the root shell.
+    let shell = if pkexec.is_some() {
+        trusted_host_binary("sh")
+    } else {
+        Some("sh".to_owned())
+    };
     let config = config_path.map(|path| format!("--config-file={path}"));
     if force {
         let database_dir = freshclam_database_dir(config_path);
@@ -948,10 +958,12 @@ fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> 
         ];
         args.push(config.unwrap_or_default());
         if let Some(pkexec) = pkexec {
+            let shell =
+                shell.ok_or_else(|| "shell executable not found at a trusted path".to_owned())?;
             return Ok(host_command(
                 &pkexec,
                 &[
-                    "sh".to_owned(),
+                    shell,
                     args[0].clone(),
                     args[1].clone(),
                     args[2].clone(),
@@ -961,7 +973,7 @@ fn update_command(force: bool, config_path: Option<&str>) -> AppResult<Command> 
                 ],
             ));
         }
-        return Ok(host_command("sh", &args));
+        return Ok(host_command(shell.as_deref().unwrap_or("sh"), &args));
     }
     let mut args = vec![freshclam];
     if let Some(config) = config {
@@ -1582,6 +1594,10 @@ mod tests {
             body.contains("trusted_host_binary(\"pkexec\")"),
             "the retry must use a pkexec that was resolved from a trusted root-owned path"
         );
+        assert!(
+            body.contains("trusted_host_binary(\"systemctl\")"),
+            "the elevated retry must use a systemctl resolved from a trusted root-owned path"
+        );
         // The second argument list is the elevated one: the first belongs to
         // the unprivileged attempt, and only this one reaches pkexec.
         let elevated = body.split("&[").nth(2).expect("the elevated argument list");
@@ -1601,6 +1617,24 @@ mod tests {
         assert!(
             !body.contains("UpdateStatus::Success"),
             "restart_service must not claim the update succeeded; the caller confirms the database"
+        );
+    }
+
+    #[test]
+    fn the_elevated_force_update_uses_trusted_shell_and_freshclam_paths() {
+        let source =
+            std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/src/updater.rs"))
+                .expect("read updater source");
+        let body = source
+            .split("fn update_command(force: bool, config_path: Option<&str>)")
+            .nth(1)
+            .expect("update_command is still there");
+        let body = body.split("\n}\n").next().expect("a function body");
+        assert!(body.contains("trusted_host_binary(\"pkexec\")"));
+        assert!(body.contains("trusted_host_binary(\"freshclam\")"));
+        assert!(
+            body.contains("trusted_host_binary(\"sh\")"),
+            "the privileged force-update shell must not come from PATH"
         );
     }
 

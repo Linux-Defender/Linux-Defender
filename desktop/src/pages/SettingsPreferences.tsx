@@ -2,6 +2,7 @@ import { cloneElement, isValidElement, useCallback, useEffect, useMemo, useRef, 
 import { errorMessage } from "../errorMessage";
 import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
 import { _, activeCatalog, ngettext } from "../i18n";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
@@ -164,8 +165,17 @@ function Field({ label, children, detail }: { label: string; children: ReactNode
   return <label className="preference-row setting-row"><span className="row-copy"><strong>{label}</strong>{detail && <small>{detail}</small>}</span><span className="field-control">{control}</span></label>;
 }
 
-function Section({ title, children, description }: { title: string; children?: ReactNode; description?: string }) {
-  return <section className="preference-section form-section"><h2 className="section-heading">{title}</h2>{description && <p>{description}</p>}{children}</section>;
+function Section({ title, children, description, help }: { title: string; children?: ReactNode; description?: string; help?: string }) {
+  return (
+    <section className="preference-section form-section">
+      <div className="section-heading-row">
+        <h2 className="section-heading">{title}</h2>
+        {help && <HelpLink href={help} ariaLabel={_("Learn more about {section}", { section: title })} />}
+      </div>
+      {description && <p>{description}</p>}
+      {children}
+    </section>
+  );
 }
 
 /** Auto-saved preference pages. Optional props allow the component to be mounted independently. */
@@ -246,7 +256,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
   };
 
   return <div className="settings-preferences">
-    <Section title={_("YARA Rules")} description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; for optional YARA Forge rules use the YARA-X tab.")}>
+    <Section title={_("YARA Rules")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; for optional YARA Forge rules use the YARA-X tab.")}>
       <Field label={_("Rules Folder")} detail={_("Only regular .yar and .yara files in this folder are loaded.")}>
         <input type="text" value={directory} onChange={(event) => setDirectory(event.target.value)} onBlur={() => void saveSetting("yara_rules_directory", directory.trim())} />
       </Field>
@@ -328,7 +338,7 @@ function YaraXPage({ settings, saveSetting }: { settings: Settings; saveSetting:
   const unavailable = status?.available === false;
 
   return <div className="settings-preferences">
-    <Section title={_("YARA-X")} description={_("Also scan files with community YARA rules from YARA Forge. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
+    <Section title={_("YARA-X")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" description={_("Also scan files with community YARA rules from YARA Forge. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
       {unavailable && <p className="notice warning">{_("This build of Linux Defender does not include the YARA-X engine.")}</p>}
       <Field label={_("Enable YARA-X Rules")} detail={_("The selected rule package is downloaded when you turn this on.")}><input type="checkbox" checked={enabled} disabled={busy || unavailable} onChange={(event) => void toggle(event.target.checked)} /></Field>
       <Field label={_("Rule Package")} detail={tierInfo.detail()}><select value={tier} disabled={busy || unavailable} onChange={(event) => void selectTier(event.target.value)}>{YARA_TIERS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label()}</option>)}</select></Field>
@@ -476,7 +486,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
     : activeCatalog()?.language ?? "en";
 
   return <div className="settings-preferences">
-    <Section title={_("Language")} description={_("Override the application language. Restart Linux Defender to apply a language change.")}>
+    <Section title={_("Language")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#language" description={_("Override the application language. Restart Linux Defender to apply a language change.")}>
       <Field label={_("Language")}><select value={selectedLanguage} onChange={async (event) => {
         if (await saveSetting("language", event.target.value)) notify(_("Restart Linux Defender to apply the new language"), "info");
       }}><option value="auto">{_("Automatic (system language)")}</option>{languages.map((language) => <option key={language.code} value={language.code}>{language.name}</option>)}</select>
@@ -490,7 +500,7 @@ function BehaviorPage({ settings, saveSetting, trayAvailable, isSourceCheckout }
     <Section title={_("Startup")}>
       <Field label={_("Launch at login")}><input type="checkbox" checked={valueBoolean(settings, "launch_at_login", false)} onChange={(event) => void saveSetting("launch_at_login", event.target.checked)} /></Field>
     </Section>
-    <Section title={_("Appearance")} description={_("Choose a colour theme or load your own stylesheet from the themes folder.")}>
+    <Section title={_("Appearance")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#theme-and-desktop-accent" description={_("Choose a colour theme or load your own stylesheet from the themes folder.")}>
       <Field label={_("Theme")} detail={_("High Contrast and Sepia keep their own accent. Custom stylesheets are plain CSS, limited to 256 KB, and cannot load remote resources.")}>
         <div className="button-row">
           <select value={configuredTheme} onChange={(event) => void chooseTheme(event.target.value)}>
@@ -798,7 +808,7 @@ function DebugPage({ settings, saveSetting }: { settings: Settings; saveSetting:
       <Field label={_("Export Logs")} detail={_("Save all sanitized debug logs to a ZIP archive.")}><button type="button" disabled={!debug || debug.file_count === 0} onClick={() => void exportLogs()}>{_("Export")}</button></Field>
       <Field label={_("Clear Logs")} detail={_("This permanently deletes all debug log files.")}><button type="button" className="destructive" disabled={!debug || debug.file_count === 0} onClick={() => setClearOpen(true)}>{_("Clear")}</button></Field>
     </Section>
-    <Section title={_("System Information")} description={_("Useful for troubleshooting and bug reports.")}>
+    <Section title={_("System Information")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#diagnostics-and-system-information" description={_("Useful for troubleshooting and bug reports.")}>
       {system ? <><Field label={_("Installation Type")} detail={system.installation_type}><span /></Field><Field label={_("Distribution")} detail={system.distribution}><span /></Field><Field label={_("Desktop Environment")} detail={system.desktop_environment}><span /></Field><Field label={_("Rust Runtime")} detail={system.rust_runtime}><span /></Field><Field label={_("Tauri Runtime")} detail={system.tauri_runtime ?? _("Unknown")}><span /></Field><Field label={_("Platform")} detail={`${system.platform} (${system.architecture})`}><span /></Field><Field label={_("Copy System Info")} detail={_("Copy all system information to the clipboard.")}><button type="button" onClick={() => void copySystem()}>{_("Copy")}</button></Field></> : <p>{_("Loading system information…")}</p>}
     </Section>
     {clearOpen && <Modal title={_("Clear logs")} onClose={() => setClearOpen(false)}><p>{ngettext("This permanently deletes {count} log file totaling {size}. This action cannot be undone.", "This permanently deletes {count} log files totaling {size}. This action cannot be undone.", debug?.file_count ?? 0, { size: debug ? formatBytes(debug.total_bytes) : formatBytes(0) })}</p><div className="button-row"><button type="button" className="button" onClick={() => setClearOpen(false)}>{_("Cancel")}</button><button type="button" className="button destructive" onClick={() => void clearLogs()}>{_("Delete Logs")}</button></div></Modal>}

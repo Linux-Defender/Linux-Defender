@@ -30,8 +30,14 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   disable the checkbox, so it never promises a change the theme ignores. The
   theme picker now says **Automatic (system theme)** and the language picker
   says **Automatic (system language)**.
-- Audit runs on open and keeps its per-check commands and Learn more links; the
-  Components tab gained guides for NixOS, Snap, Alpine, Gentoo and Void.
+- Audit runs on open and keeps its per-check commands and Learn more links; every
+  section now carries a plain-language description and a guide anchor, deep scans
+  keep completed results across refresh and one failed tool does not hide the
+  others, and installed fail2ban or CrowdSec rows offer explicit, authorized
+  **Start**/**Stop** controls without ever changing services on app open or exit.
+  The Components tab gained guides for NixOS, Snap, Alpine, Gentoo and Void, plus
+  per-component ClamAV manual links and an **Open Security Audit** shortcut; the
+  other views, including Preferences, carry the same **Learn more** guidance.
 - Scan actions stay in two columns until four genuinely fit at a 1280px content
   window, so labels no longer clip between 900 and 1280 pixels. The Scan tab also
   orders the actions that start a scan before the result they produce, and the
@@ -104,7 +110,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,351 of 1,808 messages) and stays out of the picker and packages until
+  draft (1,379 of 1,835 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

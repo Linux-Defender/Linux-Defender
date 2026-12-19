@@ -6,13 +6,12 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import * as z from "zod/v4";
+import { sanitizeToolText } from "./sanitize";
 
 const runFile = promisify(execFile);
 const ROOT = resolve(fileURLToPath(new URL(".", import.meta.url)), "../../../..");
 const READ = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
 const LOCAL = { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false } as const;
-
-const MAX_TOOL_TEXT = 20_000;
 
 // The active catalogs are authoritative in po/LINGUAS; hard-coding the list
 // silently hid a newly shipped catalog from the review tools.
@@ -21,14 +20,6 @@ const ACTIVE_LOCALES = (await runFile("cat", ["po/LINGUAS"], { cwd: ROOT }))
   .map((line) => line.trim())
   .filter((line) => line.length > 0 && !line.startsWith("#"));
 const localeSchema = z.enum(ACTIVE_LOCALES as [string, ...string[]]);
-
-function sanitizeToolText(value: string): string {
-  return value
-    .replace(/\x1b\][^\x07]*\x07/g, "")
-    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
-    .replace(/(api[_-]?key|auth[_-]?key|token)=[^\s&]+/gi, "$1=[REDACTED]")
-    .slice(0, MAX_TOOL_TEXT);
-}
 
 async function command(
   file: string,
@@ -40,6 +31,7 @@ async function command(
       cwd: ROOT,
       maxBuffer: 4 * 1024 * 1024,
       timeout: timeoutMs,
+      killSignal: "SIGKILL",
     });
     return { code: 0, out: sanitizeToolText(stdout), err: sanitizeToolText(stderr), timedOut: false };
   } catch (error) {
@@ -230,14 +222,37 @@ server.registerTool(
     const policy = "/usr/share/polkit-1/actions/io.github.linuxdefender.linuxdefender.policy";
     const stat = await command("stat", ["-c", "%u %a %F", helper]);
     const fields = stat.out.trim().split(/\s+/);
+    const mode = fields[1] ? Number.parseInt(fields[1], 8) : Number.NaN;
+    const modeValid = Number.isFinite(mode);
+    const actionId = "io.github.linux_defender.linuxdefender.apply-preferences";
+    const policyDeclares = (text: string): { action: boolean; auth_admin: boolean } => {
+      const action = new RegExp(`<action\\s+id="${actionId.replaceAll(".", "\\.")}"`).test(text);
+      const defaults = text.match(/<defaults>([\s\S]*?)<\/defaults>/)?.[1] ?? "";
+      const authAdmin = ["allow_any", "allow_inactive", "allow_active"].every((sessionClass) =>
+        new RegExp(`<${sessionClass}>auth_admin[^<]*<\/${sessionClass}>`).test(defaults),
+      );
+      return { action, auth_admin: action && authAdmin };
+    };
+    const installedPolicy = (await command("test", ["-f", policy])).code === 0
+      ? await readRepoFile(policy)
+      : "";
+    const packagedPolicy = await readRepoFile("data/io.github.linuxdefender.linuxdefender.policy");
+    const installed = policyDeclares(installedPolicy);
+    const packaged = policyDeclares(packagedPolicy);
     const result = {
       helper,
       policy,
       helper_exists: stat.code === 0,
       root_owned: fields[0] === "0",
-      executable: Boolean(fields[1] && parseInt(fields[1], 8) & 0o111),
+      executable: modeValid && (mode & 0o111) !== 0,
+      regular_file: fields.slice(2).join(" ").startsWith("regular"),
+      group_or_world_writable: modeValid && (mode & 0o022) !== 0,
       legacy_helper_exists: (await command("test", ["-f", legacy])).code === 0,
       policy_exists: (await command("test", ["-f", policy])).code === 0,
+      policy_action_declared: installed.action,
+      policy_auth_admin: installed.auth_admin,
+      packaged_policy_action_declared: packaged.action,
+      packaged_policy_auth_admin: packaged.auth_admin,
       note: "Authorization itself requires an interactive pkexec session performed by a human.",
     };
     return { content: [{ type: "text" as const, text: text(result) }], structuredContent: result };
@@ -258,16 +273,16 @@ server.registerTool(
   },
   async ({ service, target }) => {
     const username = service === "virustotal" ? "virustotal_api_key" : "urlscan_api_key";
+    // `secret-tool lookup` prints the secret itself; use only its exit status
+    // and never concatenate or return its output.
     const [canonical, legacy] = await Promise.all([
-      command("secret-tool", ["search", "--all", "service", "linux-defender", "username", username]),
-      command("secret-tool", ["search", "--all", "service", "clamui", "username", username]),
+      command("secret-tool", ["lookup", "service", "linux-defender", "username", username]),
+      command("secret-tool", ["lookup", "service", "clamui", "username", username]),
     ]);
-    const lookup = { out: `${canonical.out}
-${legacy.out}` };
     const result = {
       service,
       target,
-      key_present: lookup.out.trim().length > 0,
+      key_present: canonical.code === 0 || legacy.code === 0,
       submission_performed: false,
       disclosure: service === "virustotal"
         ? "A hash lookup shares the hash; a file upload shares file contents."

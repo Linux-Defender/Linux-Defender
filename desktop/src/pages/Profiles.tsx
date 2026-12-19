@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext } from "../i18n";
@@ -224,7 +225,7 @@ export default function Profiles() {
   };
 
   return <section className="page profile-layout" aria-label={_("Scan Profiles")}>
-    <header className="page-header"><div><h1>{_("Scan Profiles")}</h1><p>{_("Save targets, exclusions, and scan options for reuse.")}</p></div><div className="actions profile-toolbar"><button className="button" onClick={() => void importProfile()} disabled={busyId !== null}><Icon name="upload" />{_("Import")}</button><button className="button" onClick={() => setConfirmRestore(true)} disabled={busyId !== null}><Icon name="refresh" />{_("Restore Defaults")}</button><button className="button primary" onClick={() => setEditing(null)} disabled={busyId !== null}><Icon name="plus" />{_("New Profile")}</button></div></header>
+    <header className="page-header"><div><h1>{_("Scan Profiles")}</h1><p>{_("Save targets, exclusions, and scan options for reuse.")}</p></div><div className="actions profile-toolbar"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/profiles/" /><button className="button" onClick={() => void importProfile()} disabled={busyId !== null}><Icon name="upload" />{_("Import")}</button><button className="button" onClick={() => setConfirmRestore(true)} disabled={busyId !== null}><Icon name="refresh" />{_("Restore Defaults")}</button><button className="button primary" onClick={() => setEditing(null)} disabled={busyId !== null}><Icon name="plus" />{_("New Profile")}</button></div></header>
     {error && <p className="notice error" role="alert">{error}</p>}
     {loading ? <p className="empty-state">{_("Loading profiles…")}</p> : profiles.length === 0 ? <div className="empty-state"><p>{_("No profiles available")}</p></div> : <div className="profile-list grouped-list">{profiles.map((profile) => {
       const profileNameId = `profile-name-${profile.id}`;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from "react";
 
 import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, type NetworkReachability, type NetworkSnapshot, type NetworkSocket } from "../api";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -482,9 +483,12 @@ export default function Network(): JSX.Element {
         <h1 id="network-title">{_("Network Connections")}</h1>
         <p>{_("View the current listening ports and socket peers from one local snapshot.")}</p>
       </div>
-      <button className="button" disabled={loading} onClick={() => void refresh()} type="button" data-network-refresh="true">
-        <Icon name="refresh" />{loading ? (snapshot ? _("Refreshing…") : _("Loading…")) : _("Refresh")}
-      </button>
+      <div className="actions">
+        <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/security-audit/#network-connections" />
+        <button className="button" disabled={loading} onClick={() => void refresh()} type="button" data-network-refresh="true">
+          <Icon name="refresh" />{loading ? (snapshot ? _("Refreshing…") : _("Loading…")) : _("Refresh")}
+        </button>
+      </div>
     </header>
 
     {loading && !snapshot ? <div className="status-banner" role="status">{_("Loading network connections…")}</div> : null}

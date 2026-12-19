@@ -2,6 +2,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useSta
 
 import { notify, onEvent, request, startupState } from "../api";
 import { errorMessage } from "../errorMessage";
+import { HelpLink } from "../HelpLink";
 import { _ } from "../i18n";
 import ConfigPreferences, { type ConfigPreferencesHandle } from "./ConfigPreferences";
 import SettingsPreferences from "./SettingsPreferences";
@@ -224,6 +225,9 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
           ))}
         </nav>
         <section className="preferences-content">
+          <div className="preferences-help-row">
+            <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/" />
+          </div>
           <div hidden={showsConfig}>
             <SettingsPreferences
               selectedPage={selected}

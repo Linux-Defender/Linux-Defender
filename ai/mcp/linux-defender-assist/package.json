@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "bun run src/index.ts",
-    "build": "tsc --noEmit"
+    "build": "tsc --noEmit",
+    "test": "bun run src/sanitize.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",

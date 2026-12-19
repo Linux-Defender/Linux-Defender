@@ -44,7 +44,7 @@ This server deliberately does **not** install packages, start services, invoke
 actions stay with the user or the application, which has the explicit consent
 and Rust-side validation.
 
-Build check: `(cd ai/mcp/linux-defender-assist && bun run build)`.
+Build and sanitizer check: `(cd ai/mcp/linux-defender-assist && bun run build && bun run test)`. Tool output is stripped of terminal control sequences and credential-shaped key/value or bearer tokens before truncation; timed-out subprocesses are killed with `SIGKILL`, the online preflight uses only `secret-tool lookup` status without ever storing or returning the secret, and `ld_helper_probe` verifies the installed and packaged policy action plus `auth_admin` gates, regular-file type, and non-group/world-writable mode.
 
 ## Verifying the server itself
 

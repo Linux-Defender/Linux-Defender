@@ -65,7 +65,9 @@ accessibility work while adopting safe upstream ideas additively.
   history is local to each installation format and that **Clear All** affects only that
   installation.
 - **Components** (`pages/Components.tsx`): host-tool status and copy-only per-distro
-  install commands (never auto-installed).
+  install commands (never auto-installed). Keep the header and per-component **Learn
+  more** links (`HelpLink.tsx`) to the ClamAV manual and the **Open Security Audit**
+  cross-link for host security-tool guidance.
 - **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
   clear-old confirmation, restore/delete confirmation, focus-to-banner.
 - **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards and CSS trend
@@ -85,7 +87,12 @@ accessibility work while adopting safe upstream ideas additively.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
   rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
-  authorize/launch/GitHub actions. Statistics also carries a Latest scan card.
+  authorize/launch/GitHub actions, and explicit **Start/Stop** controls for an installed
+  fail2ban or CrowdSec service (fixed unit allowlist, authorized through pkexec, the
+  `audit.service_action` request accepts only `start`/`stop`, never automatic on app
+  open/exit). Each section has a short description and **Learn more**
+  link to its guide anchor; refreshing preserves completed deep-scan results, and one
+  failing deep tool does not hide the others. Statistics also carries a Latest scan card.
   Keep the two opt-in toggles and Refresh audit in their own `.audit-controls` row below the
   title; crowding them into `.page-header` overlaps the heading at narrower widths.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
@@ -107,7 +114,7 @@ accessibility work while adopting safe upstream ideas additively.
   Preferences is open, batches all pending privileged edits into one save; the
   explicit Save & Apply button and the Save category remain available. Path lists can
   be reordered by drag or up/down buttons, and provider rows show external-link icons.
-  Appearance carries the theme picker and a separate **Match desktop accent color**
+  A **Learn more** link sits at the top of Preferences, and Appearance, Language, YARA Rules, YARA-X and System Information sections carry their own contextual **Learn more** links to the matching guide anchors. Appearance carries the theme picker and a separate **Match desktop accent color**
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.

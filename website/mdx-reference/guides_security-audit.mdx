@@ -1,33 +1,26 @@
 ---
 title: Run the security audit
-description: Review host-security signals and optional authorized deep scans.
+description: Review host-security signals, explicit service controls, and optional authorized deep scans.
 ---
 
-The **Audit** view is advisory: it reports status and recommendations but does not install packages, edit host configuration, enable services, or remediate findings. Opening it runs the standard audit; **Refresh Audit** runs it again without administrator authentication.
+The **Audit** view reports host-security signals, explains each finding, and offers explicit actions. Most checks are read-only; opening Audit runs the standard audit and **Refresh Audit** runs it again without administrator authentication. Explicit actions — starting or stopping an installed intrusion-prevention service, reading UFW status with administrator access, Portmaster authorization, and deep scans — ask for administrator authorization only when you choose them. Linux Defender never installs packages, edits host configuration, or remediates findings, and it never starts or stops services when the app opens or exits.
 
-The compact summary shows the issue total alongside icon-led warning, pass, and unavailable counters. Their labels are available on hover and to assistive technology. Click a disclosure chevron, or press <kbd>Enter</kbd> or <kbd>Space</kbd> while it is focused, to expand or collapse its details. **Learn more** opens approved documentation in your browser.
+The compact summary shows the issue total alongside icon-led warning, pass, and unavailable counters. Their labels are available on hover and to assistive technology. Click a disclosure chevron, or press <kbd>Enter</kbd> or <kbd>Space</kbd> while it is focused, to expand or collapse its details. Each section has a short description and its own **Learn more** link to the matching heading here; each actionable check row has **Learn more** for upstream documentation plus Copy, Open, Authorize, or Start/Stop when applicable.
 
 ## Acknowledging findings
 
 A warning can be **Acknowledged** from its row. Linux Defender stores a fingerprint of the finding and stops counting acknowledged items toward the Protected/Action summary; **Revoke** restores them. This is a local record only — it does not change the underlying host setting.
 
-## Standard checks
-
-The audit reviews ClamAV health and definitions, firewall state and selected listening services, the mandatory-access-control indicators (AppArmor `enabled` plus a mounted securityfs interface, and SELinux via `getenforce` with `/sys/kernel/security/lsm` and `/sys/fs/selinux/enforce` as fallbacks), automatic updates and pending reboot, fail2ban/CrowdSec, selected SSH settings, and optional Portmaster availability. Only one major LSM can be active; if Smack or TOMOYO is active, the SELinux row is omitted rather than reported as a false negative; the AppArmor row is omitted only when SELinux is active or its parameter cannot be read. When Portmaster rejects a stored token, Linux Defender clears it so authorization can be requested again.
-
-The AppArmor row is omitted when its `enabled` parameter is unreadable or SELinux reports enforcing/permissive; an unmounted securityfs yields a Warning row. Failed or unavailable SELinux probes omit the SELinux row; an unrecognized mode is reported **Unknown**. Other host permissions and distribution differences can also produce **Unknown**. A passing status summarizes only checks Linux Defender could perform, not a security guarantee.
+## Show or hide optional items
 
 Select **Hide missing optional items** to hide only optional entries reported as missing or not detected. This changes the view, not the audit totals: installed or inactive components, unknown results, essential findings and the Protected/Action recommended summary stay unchanged. Clear the checkbox to show them again.
 
-Expand **Open Ports** for a table of TCP listeners and bound UDP sockets with protocol, numeric port, local bind address, address family and any process name/PID the host exposes. The summary counts distinct port numbers, so one port can have more table rows when several addresses or protocols bind it. A listening socket is not proof of reachability through a firewall; partial observations retain available rows, and unavailable observations are not treated as an empty result. Process attribution may be unavailable because host permissions do not expose it or the process exited during the snapshot.
+## ClamAV health
 
-The application-firewall checks report Portmaster and OpenSnitch independently. OpenSnitch's service and local graphical interface have separate rows: a running service does not prove traffic is filtered, and an installed GUI does not prove a connected daemon. When a GUI target is found, **Open OpenSnitch** explicitly requests a host GUI launch; a successful launch request does not prove a window appeared. Unconfirmed optional components are **Skipped** and unavailable probes are **Unknown**, not proof of absence.
+This section reviews ClamAV installation, virus definitions, the ClamAV daemon, the Freshclam automatic-update service, and optional scheduled scans. The Components view carries the per-component status and copy-only per-distribution install commands, with a **Learn more** link to the matching upstream ClamAV manual page.
 
-When UFW is **Unknown** and a trusted host executable is available, **Check UFW with administrator access** explicitly asks for a graphical administrator prompt to read the fixed `ufw status verbose` command. It does not change firewall settings, does not authorize the other probes, and cancellation leaves the existing findings unchanged. A successful result applies only to the current view; **Refresh Audit** performs the standard unprivileged audit again.
 
 ## Firewall inventory
-
-OpenSnitch is optional and inventory-only: the audit notes whether its service and GUI launcher exist, without claiming to verify filtering rules.
 
 The firewall check inventories supported host components independently: UFW, firewalld, native nftables rules, legacy or compatibility `iptables` rules for IPv4 and IPv6, and the optional Gufw, Firewall Config, and Plasma Firewall interfaces. A package, graphical interface, startup setting, active-exited service, or non-empty ruleset is not by itself evidence that the host accepts or blocks incoming traffic.
 
@@ -38,6 +31,36 @@ For UFW, the audit reads `ufw status verbose` and accepts only its explicit runt
 Where the host permits access, native kernel rules are examined independently. nftables inspection considers only live, non-dormant filter base chains attached to `input`; `iptables-save` and `ip6tables-save` inspect each family's filter `INPUT` policy. IPv4 and IPv6 remain separate evidence. A restrictive default policy supports only that default-policy finding, and permitted or custom rule exceptions remain qualified. NAT, `FORWARD`, Docker or other non-empty rules, ordinary named chains, and comments do not prove host-input protection; neither does this bounded inspection prove full network reachability. See the [nftables manual](https://netfilter.org/projects/nftables/manpage.html) and [iptables-save manual](https://man7.org/linux/man-pages/man8/iptables-save.8.html).
 
 Missing policy-inspection tools, permission denial, malformed or incomplete output, and timeouts are **Unknown**, not proof that a firewall is disabled. Unconfirmed optional graphical interfaces are **Skipped**. UFW and a firewalld bus owner can indicate a potential concurrent-manager situation, but do not prove a rule conflict. nftables and iptables are overlapping kernel-rule engines rather than competing firewall managers. These firewall probes never enable an alternative firewall, acquire root access, open an authorization dialog, or change firewall configuration.
+
+Expand **Open Ports** for a table of TCP listeners and bound UDP sockets with protocol, numeric port, local bind address, address family and any process name/PID the host exposes. The summary counts distinct port numbers, so one port can have more table rows when several addresses or protocols bind it. A listening socket is not proof of reachability through a firewall; partial observations retain available rows, and unavailable observations are not treated as an empty result. Process attribution may be unavailable because host permissions do not expose it or the process exited during the snapshot.
+
+When UFW is **Unknown** and a trusted host executable is available, **Check UFW with administrator access** explicitly asks for a graphical administrator prompt to read the fixed `ufw status verbose` command. It does not change firewall settings, does not authorize the other probes, and cancellation leaves the existing findings unchanged. A successful result applies only to the current view; **Refresh Audit** performs the standard unprivileged audit again.
+
+## Access control
+
+The audit reviews the mandatory-access-control indicators: AppArmor `enabled` plus a mounted securityfs interface, and SELinux via `getenforce` with `/sys/kernel/security/lsm` and `/sys/fs/selinux/enforce` as fallbacks. Only one major LSM can be active; if Smack or TOMOYO is active, the SELinux row is omitted rather than reported as a false negative; the AppArmor row is omitted only when SELinux is active or its parameter cannot be read. The AppArmor row is also omitted when its `enabled` parameter is unreadable or SELinux reports enforcing/permissive; an unmounted securityfs yields a Warning row. Failed or unavailable SELinux probes omit the SELinux row; an unrecognized mode is reported **Unknown**.
+
+Other host permissions and distribution differences can also produce **Unknown**. A passing status summarizes only checks Linux Defender could perform, not a security guarantee.
+
+## Automatic updates
+
+This section checks `unattended-upgrades` (`APT::Periodic::Unattended-Upgrade`), `dnf-automatic.timer` when `dnf` is present, or openSUSE's `os-update.timer`, and reports pending reboot markers from `/var/run/reboot-required` or `/run/reboot-needed`. A missing or undetermined updater is **Unknown** rather than a pass, and optional scheduled scans are informational.
+
+## Service controls
+
+An installed **fail2ban** or **CrowdSec** row shows a primary **Start fail2ban** / **Start CrowdSec** button while the service is stopped and a **Stop fail2ban** / **Stop CrowdSec** button while it is active. Choosing one opens graphical administrator authorization for only that fixed allowlisted unit and action (`systemctl start|stop fail2ban|crowdsec`). Linux Defender invokes trusted root-owned system paths directly with no shell, changes nothing when authorization is cancelled, and reports and refreshes the audit on success. Installing a missing service remains copy-only through the displayed distribution command.
+
+These controls are always explicit and manual. Linux Defender never starts or stops fail2ban or CrowdSec when the app opens, refreshes, minimizes, or exits, so closing the app leaves the service running. A running service can still be reviewed and stopped from its Audit row; **Refresh audit** rechecks the current unit state.
+
+## SSH security
+
+SSH rows report whether the SSH server is active, read the effective configuration when available, and flag root login, password authentication, and X11 forwarding settings. A stopped SSH server reports no remote SSH attack surface rather than claiming the configuration was checked.
+
+## Application firewalls
+
+The application-firewall checks report Portmaster and OpenSnitch independently. OpenSnitch's service and local graphical interface have separate rows: a running service does not prove traffic is filtered, and an installed GUI does not prove a connected daemon. When a GUI target is found, **Open OpenSnitch** explicitly requests a host GUI launch; a successful launch request does not prove a window appeared. Unconfirmed optional components are **Skipped** and unavailable probes are **Unknown**, not proof of absence.
+
+Portmaster is optional and inventory-only when not detected. When Portmaster rejects a stored token, Linux Defender clears it so authorization can be requested again; **Authorize** remains an explicit action.
 
 ## Network connections
 
@@ -51,10 +74,9 @@ The view uses the host [`ss` socket inventory](https://manpages.ubuntu.com/manpa
 
 For an eligible public, unscoped IP address, the VirusTotal icon opens that IP's report in the browser only after a confirmation names the exact address and explains the external disclosure; cancellation opens nothing. The browser request shares that IP with VirusTotal/browser services; it sends no port, process data, or API key and is never automatic. Private, special-purpose, scoped, or wildcard addresses retain a disabled VirusTotal icon whose reason is available in its tooltip rather than inline prose. Do not use the report for sensitive addresses: [VirusTotal's IP documentation](https://docs.virustotal.com/reference/ip-info) warns that queried indicators enter its dataset. The conservative eligibility rules exclude special-purpose space documented by the [IANA IPv4](https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml) and [IPv6](https://www.iana.org/assignments/iana-ipv6-special-registry/iana-ipv6-special-registry.xhtml) registries. A report is contextual information, not a safety, reputation, reachability, or security guarantee.
 
-
 ## Deep scans
 
-The **Run all security scans** button performs [Lynis](https://cisofy.com/lynis/), `chkrootkit`, and [rkhunter](https://rkhunter.sourceforge.io/) in sequence; nothing runs automatically. Install the host tools first, expect an administrator prompt where the host requires one and several minutes of run time, and run them only on systems you are authorized to assess. Cancelled authorization reports **Skipped**. `chkrootkit` and `rkhunter` share one **Rootkit Detection** section; both results stay visible when scans run in sequence. `chkrootkit` also needs `netstat` from `net-tools` on the host — without it the scan reports "can't detect netstat variant" and the view offers the matching install command. Missing tools are marked optional and never make the audit fail by themselves. These are complementary checks, not replacements for host ClamAV, and their results are not a security guarantee.
+The **Run all security scans** button performs [Lynis](https://cisofy.com/lynis/), `chkrootkit`, and [rkhunter](https://rkhunter.sourceforge.io/) in sequence; nothing runs automatically, and one tool failing no longer hides the results of the other scans. Install the host tools first, expect an administrator prompt where the host requires one and several minutes of run time, and run them only on systems you are authorized to assess. Deep-scan tools are resolved only from trusted root-owned system paths, never from `PATH`; the same trust rule accepts root-only executables such as Arch's `0700 root:root` rkhunter, so an installed tool is not misreported as missing. Cancelled authorization reports **Skipped**. `chkrootkit` and `rkhunter` share one **Rootkit Detection** section; both results stay visible when scans run in sequence, and refreshing the standard audit preserves completed deep-scan results. `chkrootkit` also needs `netstat` from `net-tools` on the host — without it the scan reports "can't detect netstat variant" and the view offers the matching install command. Missing tools are marked optional and never make the audit fail by themselves. These are complementary checks, not replacements for host ClamAV, and their results are not a security guarantee.
 
 | Status | Meaning |
 | --- | --- |

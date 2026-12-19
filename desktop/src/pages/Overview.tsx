@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { navigate, notify, onEvent, request } from "../api";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import {
@@ -144,9 +145,12 @@ export default function Overview({ active }: { active: boolean }) {
   return <main className="page overview-page">
     <header className="page-header">
       <div><h1>{_("Overview")}</h1><p>{_("Your protection at a glance.")}</p></div>
-      <button className="button" type="button" onClick={() => void refreshOverview()} disabled={loading}>
-        <Icon name="refresh" />{_("Refresh")}
-      </button>
+      <div className="actions">
+        <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/overview/" />
+        <button className="button" type="button" onClick={() => void refreshOverview()} disabled={loading}>
+          <Icon name="refresh" />{_("Refresh")}
+        </button>
+      </div>
     </header>
 
     {error && <p className="error-banner" role="alert">{_("Unable to load statistics")}: {error}</p>}

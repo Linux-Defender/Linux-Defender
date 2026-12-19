@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1808 translated messages. | 116 |
-| es | 1808 translated messages. | 117 |
-| et | 1808 translated messages. | 12 |
-| fr | 1808 translated messages. | 117 |
-| hu | 1808 translated messages. | 117 |
-| it | 1808 translated messages. | 117 |
-| ja (draft, not shipped) | 1351 translated messages, 457 untranslated messages. | n/a |
-| nb | 1808 translated messages. | 117 |
-| pt_BR | 1808 translated messages. | 117 |
-| vi | 1808 translated messages. | 124 |
-| zh_CN | 1808 translated messages. | 117 |
-| sv | 1808 translated messages. | 17 |
+| de | 1835 translated messages. | 116 |
+| es | 1835 translated messages. | 117 |
+| et | 1835 translated messages. | 12 |
+| fr | 1835 translated messages. | 117 |
+| hu | 1835 translated messages. | 117 |
+| it | 1835 translated messages. | 117 |
+| ja (draft, not shipped) | 1379 translated messages, 456 untranslated messages. | n/a |
+| nb | 1835 translated messages. | 117 |
+| pt_BR | 1835 translated messages. | 117 |
+| vi | 1835 translated messages. | 124 |
+| zh_CN | 1835 translated messages. | 117 |
+| sv | 1835 translated messages. | 17 |
 
 ## de
 
@@ -460,7 +460,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1351 translated messages, 457 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1379 translated messages, 456 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

@@ -403,6 +403,49 @@
       }
     },
     {
+      "id": "audit-service-control",
+      "why": "Explicit fail2ban/CrowdSec Start and Stop controls must stay wired across core validation, Tauri allowlist, frontend actions, site guide, and docs.",
+      "layers": {
+        "core": [
+          "service_action",
+          "service_name",
+          "fail2ban"
+        ],
+        "runtime": [
+          "audit.service_action"
+        ],
+        "frontend": [
+          "audit.service_action",
+          "service_name"
+        ],
+        "site": [
+          "Start fail2ban",
+          "Stop fail2ban"
+        ],
+        "docs": [
+          "service_action",
+          "fail2ban"
+        ]
+      }
+    },
+    {
+      "id": "contextual-help-links",
+      "why": "Contextual Learn more actions must stay a shared component used by Audit, Components, and the other top-level views, and must remain documented.",
+      "layers": {
+        "frontend": [
+          "HelpLink",
+          "Learn more"
+        ],
+        "site": [
+          "Learn more"
+        ],
+        "docs": [
+          "HelpLink",
+          "Learn more"
+        ]
+      }
+    },
+    {
       "id": "portmaster",
       "why": "Portmaster audit check and authorization stay wired across core, frontend, site and parity docs.",
       "layers": {

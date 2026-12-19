@@ -16,6 +16,7 @@ export type AuditCheck = {
   info_url?: string | null;
   launch_command?: string | null;
   launch_label?: string | null;
+  service_name?: string | null;
   optional_missing?: boolean;
   essential?: boolean;
   previous_result?: boolean;
@@ -80,6 +81,16 @@ export function acknowledgedChecks(sections: readonly AuditSection[]): AuditChec
 /** Optional checks that are still visible outside the acknowledged section. */
 export function visibleOptionalChecks(section: AuditSection): AuditCheck[] {
   return section.checks.filter((check) => check.essential !== true && !check.acknowledged);
+}
+
+/** The state-appropriate explicit service control for an audit row, if any.
+ * A running service offers Stop; an installed-but-stopped service offers
+ * Start. Missing or probing rows expose neither action. */
+export function serviceActionFor(check: AuditCheck): "start" | "stop" | null {
+  if (!check.service_name) return null;
+  if (check.status === "pass") return "stop";
+  if (check.status === "warning") return "start";
+  return null;
 }
 
 export function isFullyAcknowledged(section: AuditSection): boolean {

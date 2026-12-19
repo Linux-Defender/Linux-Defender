@@ -43,7 +43,7 @@ Number fields use a native, labelled input with themed pointer-only `−`/`+` he
 
 ## Diagnostics and system information
 
-**Components** (`Ctrl+4`) shows host ClamAV binaries, database state and the exact install/update commands for the current distribution. Preferences → **Debug** offers **System Information**, **Copy System Info** and **Export Logs**; include those in reports after redacting private paths. Device auto-scan skip reasons are recorded in the debug log as `auto-scan skipped: …`.
+**Components** (`Ctrl+4`) shows host ClamAV binaries, database state and the exact install/update commands for the current distribution, with **Learn more** links to the matching ClamAV manual pages and a shortcut to the **Security Audit** for host-tool guidance. Other views also carry a **Learn more** link beside their header actions. In Preferences, a **Learn more** link at the top and beside Appearance, Language, YARA Rules, YARA-X and System Information opens the matching settings or YARA guide. Preferences → **Debug** offers **System Information**, **Copy System Info** and **Export Logs**; include those in reports after redacting private paths. Device auto-scan skip reasons are recorded in the debug log as `auto-scan skipped: …`.
 
 ## Language
 

@@ -4,7 +4,37 @@ Index: [release](README.md).
 
 Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-18, for the next model)
+## Current handoff state (2026-12-19, for the next model)
+
+### Update 2026-12-19
+
+- **Audit service controls and guidance:** installed fail2ban and CrowdSec rows
+  now offer explicit **Start**/**Stop** controls through `audit.service_action`,
+  a fixed service/action allowlist (`fail2ban`/`crowdsec`, `start`/`stop`), and
+  trusted root-owned `pkexec`/`systemctl` paths without a shell. Cancellation
+  changes nothing, success reports and refreshes, and the app never starts or
+  stops these services on open, refresh, minimize or exit. Every Audit section
+  carries a description and **Learn more** anchor, deep scans sit in a dedicated
+  bottom section (results preserved across refresh, one failed tool does not
+  hide the others), and trusted root-only executables such as Arch's `0700`
+  rkhunter work while deep tools never come from `PATH`. The shared `HelpLink`
+  adds matching guidance to Components (with per-component ClamAV links and
+  **Open Security Audit**), all top-level views, and Preferences sections.
+- **MCP helper hardening:** `sanitizeToolText`, `SIGKILL` subprocess timeouts,
+  exit-status-only keyring preflight, and `ld_helper_probe` policy/action,
+  `auth_admin`, file-type and permission checks; sanitizer tests run in
+  `check-all.sh`.
+- **Evidence:** workspace Rust tests and YARA-feature tests pass, clippy
+  `-D warnings` and `cargo fmt --check` pass, desktop typecheck/build, 168 Bun
+  tests, 20 UI flow tests (including explicit service start/stop, cancellation,
+  deep-scan failure independence and refresh preservation, and Learn more
+  navigation), axe 56 desktop page runs and 26 website runs with no violations,
+  website build/link checks, all 13 screenshots recaptured and reviewed with the
+  manifest and provenance record refreshed, 1,835-string catalogs with Japanese
+  at 1,379, and the full static/deep audit. No live Polkit prompt, service
+  lifecycle change, external submission or real malware sample was exercised;
+  those remain explicit human boundaries.
+- **Next release: 0.8.0** remains uncut; version files stay at 0.7.6.
 
 ### Update 2026-12-18
 
@@ -57,7 +87,7 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `2825b071` with Dependabot action bumps, language-list docs, the VirusTotal
   single-file guard, and the optional YARA-X second engine. The VirusTotal
   guard (`614330a9`) is ported through `virustotal.can_scan` with Scan hints,
-  helper/tests and translated strings. Japanese remains a 1,351/1,808 draft and
+  helper/tests and translated strings. Japanese remains a 1,379/1,835 draft and
   Estonian ships, so the language docs are not adopted. YARA-X is **ported** as
   the opt-in `yara` feature: Preferences → YARA-X, `linux-defender yara`,
   verified YARA Forge packages, weekly updates, owner-only rules, manual-review
@@ -76,11 +106,12 @@ Date: 2026-12-18. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `2825b071` (reviewed 2026-12-18) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,351 of 1,808 messages, with its name
+- **Japanese is a draft, not shipped:** 1,379 of 1,835 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
   checkbox) brought every active catalog to 1,770 entries at that update; the
-  YARA-X strings now bring the current set to 1,808.
+  YARA-X strings brought the set to 1,808, and the audit guidance and
+  service-control strings now bring it to 1,835.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -133,7 +164,7 @@ This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQ
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,808** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,351 of 1,808, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,835** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,379 of 1,835, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";
@@ -244,6 +275,6 @@ Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/
 - Live VirusTotal and urlscan answers cannot be proven without sending real hashes and URLs, which this project refuses on principle; the online integration is proven up to the request it would send (`ld_online_preflight`), and no data is submitted.
 - Translator wording is a review by native speakers, so it stays with humans; what automation owns is that no catalog drifts unnoticed (`po/LINGUAS`-derived guards, `TRANSLATION-REVIEW.md`, the MCP review tools with per-locale output) and that the review report has no unreviewed long English strings left.
 
-## Open, explicitly dispositioned upstream work
+## Explicitly dispositioned upstream and manual work
 
-Restart-helper version recheck (#404, merged upstream 2026-11-30 but deferred here), client-side window decorations (#409/#397), tray busy animation (#411), third-party signed feeds, and an app-side real-time watcher are recorded in ``../clamui-fork/PARITY-MATRIX.md`` with reasons; none was silently skipped, and no Linux Defender feature was removed to adopt upstream work.
+The previously recorded implementation deferrals are closed or recorded as deliberate policy/non-goals in ``../clamui-fork/PARITY-MATRIX.md`` and ``../clamui-fork/STATUS.md``: #404 helper version recheck, #409/#397 opt-in window decorations and #411 tray busy animation are implemented; third-party signed feeds, a real-time watcher, scan cache and full Flush UI remain deliberate non-goals; ClamUI #375 is unavailable upstream; and live desktop/tray clicks, real package installs, interactive Polkit authorization, live VirusTotal/urlscan submissions and real malware samples remain explicit human/external boundaries. No Linux Defender feature was removed to adopt upstream work.

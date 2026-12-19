@@ -7,6 +7,7 @@ import {
   essentialChecks,
   isFullyAcknowledged,
   overallOf,
+  serviceActionFor,
   visibleOptionalChecks,
   type AuditCheck,
   type AuditSection,
@@ -97,5 +98,15 @@ describe("an audit that stopped early", () => {
     // The run was interrupted: its checks cannot vouch for the machine.
     expect(bannerStatusOfRun(sections, false)).toBe("checking");
     expect(bannerStatusOfRun(sections, true)).toBe("pass");
+  });
+});
+
+describe("audit service controls", () => {
+  test("only an installed service row offers the state-appropriate explicit action", () => {
+    expect(serviceActionFor(check("warning", { service_name: "fail2ban" }))).toBe("start");
+    expect(serviceActionFor(check("pass", { service_name: "fail2ban" }))).toBe("stop");
+    expect(serviceActionFor(check("warning"))).toBeNull();
+    expect(serviceActionFor(check("unknown", { service_name: "fail2ban" }))).toBeNull();
+    expect(serviceActionFor(check("skipped", { service_name: "crowdsec" }))).toBeNull();
   });
 });

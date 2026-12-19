@@ -23,6 +23,7 @@ mod acknowledgements;
 mod firewall;
 mod last_report;
 mod opensnitch;
+mod services;
 
 #[cfg(test)]
 mod tests;
@@ -106,6 +107,10 @@ pub struct AuditCheck {
     pub launch_command: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub launch_label: Option<String>,
+    /// Fixed systemd unit name when this row has an explicit, allowlisted
+    /// Start/Stop control. The service action accepts only these names.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub service_name: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub listening_ports: Option<NetworkSnapshot>,
     /// Untranslated key that tells apart different causes of the same status
@@ -191,6 +196,7 @@ impl AuditCheck {
             info_url: None,
             launch_command: None,
             launch_label: None,
+            service_name: None,
             listening_ports: None,
             cause: String::new(),
             previous_result: false,
@@ -1223,6 +1229,7 @@ fn check_intrusion_detection(ctx: &Context) -> AuditSection {
     ] {
         if service_active(service).0 {
             let mut row = check(ctx, service, name, AuditStatus::Pass, tr(ctx, detail));
+            row.service_name = Some(service.to_owned());
             row.info_url = Some(url.to_owned());
             section.push(row);
             found = true;
@@ -1240,6 +1247,7 @@ fn check_intrusion_detection(ctx: &Context) -> AuditSection {
             );
             row.recommendation = Some(tr(ctx, start));
             row.install_command = Some(format!("sudo systemctl start {service}"));
+            row.service_name = Some(service.to_owned());
             row.info_url = Some(url.to_owned());
             section.push(row);
             found = true;
@@ -1608,7 +1616,11 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
         _ => return unknown_deep(ctx, tool),
     };
     let mut section = AuditSection::new(ctx, category, title, "system-run-symbolic");
-    let Some(path) = host_binary(executable) else {
+    // Deep scans are handed to pkexec, so never resolve them through PATH: a
+    // user-writable `lynis`, `chkrootkit` or `rkhunter` earlier in PATH would
+    // become root code execution. Trusted system binaries are accepted even
+    // when they are root-only (Arch ships rkhunter as 0700 root:root).
+    let Some(path) = crate::host::trusted_host_binary(executable) else {
         let mut row = check(
             ctx,
             tool,
@@ -1637,9 +1649,30 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
         section.push(row);
         return section;
     };
-    let mut command = vec![path.as_str()];
+    let Some(pkexec) = crate::host::trusted_host_binary("pkexec") else {
+        let mut row = check(
+            ctx,
+            tool,
+            if tool == "lynis" {
+                "Lynis Audit"
+            } else {
+                "Rootkit Scan"
+            },
+            AuditStatus::Unknown,
+            text(
+                ctx,
+                // Translators: Keep the {name} placeholder; it is the tool name.
+                "Could not run {name}: administrator authorization is unavailable",
+                &[("{name}", name.to_owned())],
+            ),
+        );
+        row.info_url = Some(url.to_owned());
+        section.push(row);
+        return section;
+    };
+    let mut command = vec!["--disable-internal-agent", path.as_str()];
     command.extend(arguments.iter().copied());
-    let output = run_command("pkexec", &command, DEEP_SCAN_TIMEOUT);
+    let output = run_command(&pkexec, &command, DEEP_SCAN_TIMEOUT);
     if matches!(output.code, Some(126 | 127)) {
         let mut row = check(
             ctx,
@@ -1986,6 +2019,7 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
         "acknowledge" => acknowledgements::dispatch(ctx, action, &args),
         "revoke" => acknowledgements::dispatch(ctx, action, &args),
         "ufw_status" => firewall::request_ufw_status(ctx),
+        "service_action" => services::dispatch(ctx, &args),
         "deep" => {
             let tool = args.get("tool").and_then(Value::as_str).ok_or_else(|| {
                 "audit.deep requires tool 'lynis', 'chkrootkit', or 'rkhunter'".to_owned()

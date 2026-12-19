@@ -1,4 +1,5 @@
 import { DragEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext, scanStatusLabel } from "../i18n";
@@ -832,7 +833,7 @@ export default function Scan() {
   return <section className="page scan-page" onDragOver={scanMode === "files" ? (event) => event.preventDefault() : undefined} onDrop={scanMode === "files" ? drop : undefined} aria-label={_("Scan")}>
     <header className="page-header">
       <div><h1>{_("Scan")}</h1><p className="muted">{scanner?.active_backend || scanner?.backend ? `${_("Backend")}: ${scanner.active_backend ?? scanner.backend}` : ""}</p></div>
-      <div className="actions"><button className="button" onClick={() => void refreshStatus()} disabled={scanning}>{_("Refresh status")}</button><button className="button" onClick={() => navigate("profiles")}>{_("Manage Profiles")}</button></div>
+      <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => void refreshStatus()} disabled={scanning}>{_("Refresh status")}</button><button className="button" onClick={() => navigate("profiles")}>{_("Manage Profiles")}</button></div>
     </header>
     <div
       className="tab-list scan-mode-tabs"

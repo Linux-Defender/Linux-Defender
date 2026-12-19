@@ -23,6 +23,7 @@ fn audit_check(status: AuditStatus) -> AuditCheck {
         info_url: None,
         launch_command: None,
         launch_label: None,
+        service_name: None,
         listening_ports: None,
     }
 }

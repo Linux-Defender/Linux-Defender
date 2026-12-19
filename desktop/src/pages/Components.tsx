@@ -1,8 +1,9 @@
 import { useEffect, useState, type JSX } from "react";
 
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
-import { copyText, notify, request } from "../api";
+import { copyText, navigate, notify, request } from "../api";
 import { errorMessage } from "../errorMessage";
 
 type ComponentId = "clamscan" | "freshclam" | "clamdscan" | "clamd";
@@ -111,6 +112,18 @@ const DEFINITIONS: ComponentDefinition[] = [
     ],
   },
 ];
+
+function componentDocumentation(id: ComponentId): string {
+  switch (id) {
+    case "clamscan":
+      return "https://docs.clamav.net/manual/Usage/Scanning.html";
+    case "freshclam":
+      return "https://docs.clamav.net/manual/Usage/SignatureManagement.html";
+    case "clamdscan":
+    case "clamd":
+      return "https://docs.clamav.net/manual/Usage/Scanning.html#clamd";
+  }
+}
 
 function componentTitle(id: ComponentId): string {
   switch (id) {
@@ -236,12 +249,16 @@ export default function Components(): JSX.Element {
           <h1 id="components-title">{_("ClamAV components")}</h1>
           <p>{_("Check host-side ClamAV tools and copy distribution-specific setup commands.")}</p>
         </div>
-        <button className="button" disabled={checking} onClick={() => void refresh()} type="button">
-          <Icon name="refresh" />{checking ? _("Checking…") : _("Refresh status")}
-        </button>
+        <div className="actions">
+          <HelpLink href="https://docs.clamav.net/" />
+          <button className="button" disabled={checking} onClick={() => void refresh()} type="button">
+            <Icon name="refresh" />{checking ? _("Checking…") : _("Refresh status")}
+          </button>
+        </div>
       </header>
 
       <p className="notice warning">{_("Setup instructions are copy-only. Linux Defender never installs packages or starts services for you.")}</p>
+      <p className="notice">{_("For firewall, intrusion-prevention, update, and deep-scan guidance, open the Security Audit.")} <button className="button" onClick={() => navigate("audit")} type="button">{_("Open Security Audit")}</button></p>
       {error && <p className="notice error" role="alert">{_("Could not check component status: {error}", { error })}</p>}
       {detectedDistro && detectedDistro !== "unknown" && <p className="muted">{_("Detected host family: {distro}.", { distro: DISTRO_LABELS[detectedDistro] ?? detectedDistro.replace("_", " ") })}</p>}
 
@@ -284,6 +301,12 @@ export default function Components(): JSX.Element {
                 </div>
                 <div className="component-details" hidden={!open} id={detailId}>
                   <p>{description}</p>
+                  <div className="actions">
+                    <HelpLink href={componentDocumentation(definition.id)} label={_(
+                      // Translators: Keep ClamAV unchanged; it is the scanner product name.
+                      "ClamAV documentation",
+                    )} />
+                  </div>
                   {preferredCommand && <>
                     <p className="muted">{_("Suggested for the detected system:")}</p>
                     <Command command={preferredCommand} copied={copied === preferredCommand} onCopy={copyCommand} />

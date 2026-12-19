@@ -693,6 +693,17 @@ mod helper_trust_tests {
     }
 
     #[test]
+    fn host_metadata_accepts_root_only_executable() {
+        // Arch ships rkhunter as 0700 root:root. The caller cannot execute it
+        // directly, but pkexec can; a trusted root executable must stay valid
+        // for a privileged launcher.
+        assert!(host_metadata_is_trusted(
+            host_stat_metadata(0o100700, 0).as_bytes(),
+            true
+        ));
+    }
+
+    #[test]
     fn host_metadata_rejects_symlink_and_nonregular_entries() {
         assert!(!host_metadata_is_trusted(
             host_stat_metadata(0o120755, 0).as_bytes(),

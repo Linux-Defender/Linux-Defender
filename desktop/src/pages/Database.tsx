@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 
 import { _, ngettext } from "../i18n";
 import { notify, onEvent, request } from "../api";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { errorMessage } from "../errorMessage";
@@ -288,9 +289,12 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
           <h1 id="database-title">{_("Database")}</h1>
           <p>{_("Update ClamAV virus definitions and inspect their current state.")}</p>
         </div>
-        <button className="button" disabled={loadingStatus} onClick={() => void refreshStatus()} type="button">
-          <Icon name="refresh" />{loadingStatus ? _("Checking…") : _("Refresh status")}
-        </button>
+        <div className="actions">
+          <HelpLink href="https://docs.clamav.net/manual/Usage/SignatureManagement.html" />
+          <button className="button" disabled={loadingStatus} onClick={() => void refreshStatus()} type="button">
+            <Icon name="refresh" />{loadingStatus ? _("Checking…") : _("Refresh status")}
+          </button>
+        </div>
       </header>
 
       {statusError && <p className="notice error" role="alert">{_("Could not read updater status: {error}", { error: statusError })}</p>}

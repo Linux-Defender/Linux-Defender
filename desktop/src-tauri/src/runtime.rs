@@ -53,6 +53,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "audit.portmaster_authorize",
     "audit.revoke",
     "audit.run",
+    "audit.service_action",
     "audit.ufw_status",
     "components.install_commands",
     "components.status",

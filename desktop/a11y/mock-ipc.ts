@@ -92,7 +92,7 @@ const component = (id: string, name: string, status: string, version: string | n
   install_command: null,
 });
 
-const auditCheck = (id: string, name: string, status: string, detail: string) => ({
+const auditCheck = (id: string, name: string, status: string, detail: string, extra: Record<string, unknown> = {}) => ({
   id,
   fingerprint: `${id}-fingerprint`,
   acknowledged: false,
@@ -104,9 +104,11 @@ const auditCheck = (id: string, name: string, status: string, detail: string) =>
   info_url: null,
   launch_command: null,
   launch_label: null,
+  service_name: null,
   optional_missing: false,
   essential: true,
   listening_ports: null,
+  ...extra,
 });
 
 const networkSocket = {
@@ -271,8 +273,11 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     sections: [
       { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [auditCheck("clamav-db", "Virus definitions", "pass", "Definitions are current.")] },
       { category: "firewall", title: "Firewall", icon_name: "network", overall_status: "warning", checks: [auditCheck("ufw", "UFW", "warning", "The firewall is inactive.")] },
+      { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: "warning", checks: [auditCheck("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { service_name: "fail2ban", essential: false })] },
     ],
   }),
+  "audit.last": () => ({ timestamp: Math.floor(NOW / 1000), sections: [] }),
+  "audit.service_action": () => ({ ok: true, cancelled: false }),
   "network.snapshot": () => ({
     status: "available",
     captured_at: iso(0),
@@ -375,6 +380,13 @@ export function mockInvoke(command: string, payload?: Payload): unknown {
     }
     case "choose_paths":
       return { paths: ["/home/user/Downloads"] };
+    case "open_external": {
+      const fields = payload && !Array.isArray(payload) && typeof payload === "object"
+        ? payload as { url?: unknown }
+        : {};
+      (window.__ipcCalls ??= []).push({ action: "open_external", args: { url: String(fields.url ?? "") } });
+      return null;
+    }
     case "window_control":
       return true;
     case "plugin:window|is_maximized":

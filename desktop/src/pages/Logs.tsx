@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { copyText, notify, onEvent, request, saveText } from "../api";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _, ngettext, scanStatusLabel } from "../i18n";
 import { Modal } from "../Modal";
@@ -383,7 +384,7 @@ export default function Logs({ active }: { active: boolean }) {
 
   return (
     <main className="page logs-page">
-      <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review previous scan and update operations.")}</p></div></header>
+      <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review previous scan and update operations.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/history/" /></div></header>
       <div
         className="tab-list"
         role="tablist"

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { resultStore, type ResultKind } from "../resultStore";
+import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext, scanStatusLabel } from "../i18n";
@@ -345,7 +346,7 @@ export default function Results() {
 
   const hasResults = useMemo(() => scan !== null || virusTotal !== null, [scan, virusTotal]);
   return <section className="page results-page" aria-label={_("Results")}>
-    <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></header>
+    <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></div></header>
     {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}-${virusTotal.scan_date ?? ""}`} result={virusTotal} />}</>}
   </section>;
 }

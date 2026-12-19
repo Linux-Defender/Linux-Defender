@@ -315,6 +315,160 @@ describe("VirusTotal key", () => {
   });
 });
 
+describe("audit service controls", () => {
+  test("starting fail2ban is explicit, authorized, reported, and refreshes the audit", async () => {
+    const app = await openApp(() => {
+      let started = false;
+      const fail2ban = () => ({
+        id: "fail2ban",
+        fingerprint: "fail2ban-v2",
+        acknowledged: false,
+        name: "fail2ban",
+        status: started ? "pass" : "warning",
+        detail: started ? "fail2ban is active and protecting services" : "fail2ban is installed but not running",
+        recommendation: started ? null : "Start fail2ban to protect against brute force attacks",
+        install_command: started ? null : "sudo systemctl start fail2ban",
+        info_url: "https://github.com/fail2ban/fail2ban/wiki",
+        launch_command: null,
+        launch_label: null,
+        service_name: "fail2ban",
+        optional_missing: false,
+        essential: false,
+        listening_ports: null,
+      });
+      window.__mockOverrides = {
+        "audit.run": () => ({
+          timestamp: 1,
+          sections: [{ category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: started ? "pass" : "warning", checks: [fail2ban()] }],
+        }),
+        "audit.service_action": (args) => {
+          started = args.service === "fail2ban" && args.action === "start";
+          return { ok: true, cancelled: false };
+        },
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    assert.deepEqual(await app.calls("audit.service_action"), [], "opening Audit never changes a service");
+    await app.page.getByRole("button", { name: "Start fail2ban", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Started fail2ban", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.service_action"), [{ service: "fail2ban", action: "start" }]);
+    await app.page.getByRole("button", { name: "Stop fail2ban", exact: true }).waitFor();
+    const audits = await app.calls("audit.run");
+    assert.ok(audits.length >= 2, "the audit refreshes after the service action");
+    await app.close();
+  });
+
+  test("cancelled authorization leaves the service status unchanged", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "audit.run": () => ({
+          timestamp: 1,
+          sections: [{
+            category: "intrusion_detection",
+            title: "Intrusion Detection",
+            icon_name: "warning",
+            overall_status: "warning",
+            checks: [{
+              id: "fail2ban",
+              fingerprint: "fail2ban-v2",
+              acknowledged: false,
+              name: "fail2ban",
+              status: "warning",
+              detail: "fail2ban is installed but not running",
+              recommendation: "Start fail2ban to protect against brute force attacks",
+              install_command: "sudo systemctl start fail2ban",
+              info_url: "https://github.com/fail2ban/fail2ban/wiki",
+              launch_command: null,
+              launch_label: null,
+              service_name: "fail2ban",
+              optional_missing: false,
+              essential: false,
+              listening_ports: null,
+            }],
+          }],
+        }),
+        "audit.service_action": () => ({ ok: false, cancelled: true }),
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.getByRole("button", { name: "Start fail2ban", exact: true }).click();
+    await app.page.locator(".toast").getByText("Administrator authorization was cancelled.", { exact: true }).waitFor();
+    assert.equal((await app.calls("audit.run")).length, 1);
+    await app.page.getByRole("button", { name: "Start fail2ban", exact: true }).waitFor();
+    await app.close();
+  });
+});
+
+describe("audit deep scans", () => {
+  test("one failing tool does not hide the others and a refresh preserves completed results", async () => {
+    const app = await openApp(() => {
+      const section = (category, title, name, status, detail) => ({
+        category,
+        title,
+        icon_name: "security-high-symbolic",
+        overall_status: status,
+        checks: [{
+          id: name.toLowerCase(),
+          fingerprint: `${name.toLowerCase()}-v1`,
+          acknowledged: false,
+          name,
+          status,
+          detail,
+          recommendation: null,
+          install_command: null,
+          info_url: null,
+          launch_command: null,
+          launch_label: null,
+          service_name: null,
+          optional_missing: false,
+          essential: false,
+          listening_ports: null,
+        }],
+      });
+      window.__mockOverrides = {
+        "audit.deep": (args) => {
+          if (args.tool === "lynis") return section("deep_scan_lynis", "Lynis Audit", "Lynis", "pass", "Lynis completed cleanly");
+          if (args.tool === "rkhunter") return section("deep_scan_rootkit", "Rootkit Detection", "rkhunter", "warning", "Review one rootkit warning");
+          throw "chkrootkit is unavailable";
+        },
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.getByRole("button", { name: "Run all security scans", exact: true }).click();
+    await app.page.locator(".error-banner").getByText("chkrootkit is unavailable", { exact: true }).waitFor();
+    await app.page.getByText("Lynis completed cleanly", { exact: true }).waitFor();
+    await app.page.getByText("Review one rootkit warning", { exact: true }).waitFor();
+    const before = (await app.calls("audit.run")).length;
+    await app.page.getByRole("button", { name: "Refresh audit", exact: true }).click();
+    await app.page.getByText("Lynis completed cleanly", { exact: true }).waitFor();
+    await app.page.getByText("Review one rootkit warning", { exact: true }).waitFor();
+    assert.ok((await app.calls("audit.run")).length > before, "refresh re-runs the quick audit");
+    await app.close();
+  });
+});
+
+describe("contextual help links", () => {
+  test("Learn more opens the matching guide and documentation in the browser", async () => {
+    const app = await openApp();
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.getByRole("button", { name: "Learn more", exact: true }).click();
+    await app.page.getByRole("button", { name: "Learn more about Intrusion Detection", exact: true }).click();
+    assert.deepEqual(await app.calls("open_external"), [
+      { url: "https://linux-defender.github.io/Linux-Defender/docs/guides/security-audit/" },
+      { url: "https://linux-defender.github.io/Linux-Defender/docs/guides/security-audit/#service-controls" },
+    ]);
+    await nav(app.page, "Components (Ctrl+4)");
+    await app.page.getByRole("button", { name: "Learn more", exact: true }).click();
+    await app.page.getByRole("button", { name: "Open Security Audit", exact: true }).click();
+    assert.equal(
+      (await app.calls("open_external")).at(-1).url,
+      "https://docs.clamav.net/",
+    );
+    await app.page.waitForTimeout(100);
+    await app.close();
+  });
+});
+
 describe("URL inspection", () => {
   test("submitting to both services sends the chosen jobs and cancels those exact jobs", async () => {
     const app = await openApp(() => {
