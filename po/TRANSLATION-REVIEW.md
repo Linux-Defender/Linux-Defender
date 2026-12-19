@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1849 translated messages. | 115 |
-| es | 1849 translated messages. | 116 |
-| et | 1849 translated messages. | 12 |
-| fr | 1849 translated messages. | 116 |
-| hu | 1849 translated messages. | 116 |
-| it | 1849 translated messages. | 116 |
-| ja (draft, not shipped) | 1395 translated messages, 454 untranslated messages. | n/a |
-| nb | 1849 translated messages. | 116 |
-| pt_BR | 1849 translated messages. | 116 |
-| vi | 1849 translated messages. | 123 |
-| zh_CN | 1849 translated messages. | 116 |
-| sv | 1849 translated messages. | 17 |
+| de | 1860 translated messages. | 117 |
+| es | 1860 translated messages. | 118 |
+| et | 1860 translated messages. | 14 |
+| fr | 1860 translated messages. | 118 |
+| hu | 1860 translated messages. | 118 |
+| it | 1860 translated messages. | 118 |
+| ja (draft, not shipped) | 1391 translated messages, 469 untranslated messages. | n/a |
+| nb | 1860 translated messages. | 118 |
+| pt_BR | 1860 translated messages. | 118 |
+| vi | 1860 translated messages. | 125 |
+| zh_CN | 1860 translated messages. | 118 |
+| sv | 1860 translated messages. | 19 |
 
 ## de
 
@@ -47,6 +47,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -67,9 +69,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 75 more
+- … 77 more
 
 ## es
 
@@ -91,6 +91,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -111,15 +113,15 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## et
 
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Applies to this scan and is saved for the next one.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Could not save the shut-down preference: {error}`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Runs the three checks in sequence with administrator authorization.`
@@ -150,6 +152,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -170,9 +174,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## hu
 
@@ -194,6 +196,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -214,9 +218,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## it
 
@@ -238,6 +240,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -258,9 +262,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## nb
 
@@ -282,6 +284,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -302,9 +306,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## pt_BR
 
@@ -326,6 +328,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -346,9 +350,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## vi
 
@@ -372,6 +374,8 @@ expected state, not a gap in a shipped language.
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -390,9 +394,7 @@ expected state, not a gap in a shipped language.
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- … 83 more
+- … 85 more
 
 ## zh_CN
 
@@ -414,6 +416,8 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
@@ -434,9 +438,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- `Integration destination escapes {path}`
-- `Invalid JSON response from API`
-- … 76 more
+- … 78 more
 
 ## sv
 
@@ -444,6 +446,8 @@ expected state, not a gap in a shipped language.
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
+- `Automatic installation is unavailable for this host. Use the setup command in details below.`
+- `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
@@ -460,7 +464,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1395 translated messages, 454 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1391 translated messages, 469 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

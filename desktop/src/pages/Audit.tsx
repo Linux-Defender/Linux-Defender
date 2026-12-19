@@ -263,7 +263,7 @@ export default function Audit(): JSX.Element {
   };
 
 
-  const runAudit = async (): Promise<void> => {
+  const runAudit = async (notifyResult = true): Promise<void> => {
     if (running || deepRunning) return;
     const sequence = ++runSequence.current;
     const preservedDeep = sectionsRef.current.filter(isDeepSection);
@@ -293,10 +293,12 @@ export default function Audit(): JSX.Element {
         ), "info");
       }
       setAuditComplete(true);
-      const summary = countSummary(report.sections);
-      if (summary.fail > 0) notify(ngettext("{count} security issue needs attention", "{count} security issues need attention", summary.fail, { count: summary.fail }), "warning");
-      else if (summary.warning > 0) notify(ngettext("{count} audit check needs review", "{count} audit checks need review", summary.warning, { count: summary.warning }), "warning");
-      else notify(_("Security audit completed"), "success");
+      if (notifyResult) {
+        const summary = countSummary(report.sections);
+        if (summary.fail > 0) notify(ngettext("{count} security issue needs attention", "{count} security issues need attention", summary.fail, { count: summary.fail }), "warning");
+        else if (summary.warning > 0) notify(ngettext("{count} audit check needs review", "{count} audit checks need review", summary.warning, { count: summary.warning }), "warning");
+        else notify(_("Security audit completed"), "success");
+      }
     } catch (requestError) {
       if (runSequence.current === sequence) setError(errorMessage(requestError));
     } finally {
@@ -328,14 +330,14 @@ export default function Audit(): JSX.Element {
     }).then((cleanup) => {
       if (active) {
         unlisten = cleanup;
-        void restoreLastReport().then(() => { if (active) void runAudit(); });
+        void restoreLastReport().then(() => { if (active) void runAudit(false); });
       } else {
         cleanup();
       }
     }).catch((eventError) => {
       if (active) {
         setError(_("Could not receive progressive audit results: {error}", { error: errorMessage(eventError) }));
-        void restoreLastReport().then(() => { if (active) void runAudit(); });
+        void restoreLastReport().then(() => { if (active) void runAudit(false); });
       }
     });
     return () => {
@@ -411,7 +413,7 @@ export default function Audit(): JSX.Element {
       const response = await request<{ authorized: boolean; cancelled: boolean; message?: string }>("audit.portmaster_authorize");
       if (response.authorized) {
         notify(_("Portmaster authorization granted; refreshing audit."), "success");
-        await runAudit();
+        await runAudit(false);
       } else if (response.cancelled) {
         notify(_("Portmaster authorization was cancelled."), "info");
       } else {
@@ -503,7 +505,7 @@ export default function Audit(): JSX.Element {
           ),
         "success",
       );
-      await runAudit();
+      await runAudit(false);
     } catch (serviceError) {
       setError(errorMessage(serviceError));
     }
@@ -530,7 +532,7 @@ export default function Audit(): JSX.Element {
           : _("Installed {name}", { name }),
         "success",
       );
-      await runAudit();
+      await runAudit(false);
       if ((DEEP_TOOLS as readonly string[]).includes(target)) {
         await runDeep(target as DeepTool);
       }
@@ -551,6 +553,13 @@ export default function Audit(): JSX.Element {
   const heroStatus = bannerStatusOfRun(sections, auditComplete);
   const tierSections = CATEGORY_ORDER.map((category) => sections.find((section) => section.category === category)).filter((section): section is AuditSection => section !== undefined);
   const deepSections = sections.filter(isDeepSection);
+  const visibleTierSections = tierSections
+    .map((section) => {
+      const checks = visibleOptionalChecks(section);
+      return { ...section, checks, overall_status: overallOf(checks) };
+    })
+    .filter((section) => section.checks.length > 0 && !isFullyAcknowledged({ ...section, checks: section.checks }))
+    .filter((section) => !hideMissingOptional || section.checks.some((check) => check.status !== "unknown" && check.status !== "skipped"));
 
   const auditBusy = running || deepRunning !== null;
   const allDeepLabel = deepRunning === "all"
@@ -577,23 +586,30 @@ export default function Audit(): JSX.Element {
           <button className="button" disabled={auditBusy} onClick={() => void runAudit()} type="button">
             <Icon name="refresh" />{running ? _("Auditing…") : _("Refresh audit")}
           </button>
-          <HelpLink onClick={() => openGuide()} />
         </div>
       </header>
       <div className="audit-controls">
         <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
         <label className="label-inline"><input type="checkbox" checked={includeLimitedScan} onChange={(event) => toggleLimitedScan(event.target.checked)} />{_("Include limited local malware scan")}</label>
+        <HelpLink onClick={() => openGuide()} />
       </div>
 
       {error && <p className="error-banner" role="alert">{error}</p>}
-      {(sections.length > 0 || running) && <div className={`audit-hero ${heroStatus === "pass" ? "protected" : heroStatus === "checking" ? "checking" : "attention"}`} role="status">
-        <Icon name={heroStatus === "pass" ? "check-circle" : heroStatus === "checking" ? "refresh" : "warning"} />
-        <div>
-          <h2>{heroStatus === "pass" ? _("Protected") : heroStatus === "checking" ? _("Checking your system…") : _("Action recommended")}</h2>
-          <p>{heroStatus === "pass" ? _("Essential security checks are passing.") : heroStatus === "checking" ? _("Running the essential security checks.") : _("One or more essential checks need your attention. Review Essentials below.")}</p>
+      {(sections.length > 0 || running) && <section className={`audit-status ${heroStatus === "pass" ? "protected" : heroStatus === "checking" ? "checking" : "attention"}`} aria-labelledby="audit-status-heading">
+        <div className="audit-status-copy">
+          <span className="audit-status-mark" aria-hidden="true"><Icon name={heroStatus === "pass" ? "check-circle" : heroStatus === "checking" ? "refresh" : "warning"} /></span>
+          <div>
+            <h2 id="audit-status-heading">{heroStatus === "pass" ? _("Protected") : heroStatus === "checking" ? _("Checking your system…") : _("Action recommended")}</h2>
+            <p>{heroStatus === "pass" ? _("Essential security checks are passing.") : heroStatus === "checking" ? _("Running the essential security checks.") : _("One or more essential checks need your attention. Review Essentials below.")}</p>
+          </div>
         </div>
-      </div>}
-      {(sections.length > 0 || running) && <div className="status-banner audit-overview" role="status"><span className="audit-overview-result"><Icon name={statusIcon("fail")} /><strong>{ngettext("{count} issue", "{count} issues", summary.fail, { count: summary.fail })}</strong></span><span className="audit-overview-metrics"><span role="img" aria-label={`${_("Warning")}: ${summary.warning}`} className="audit-metric warning" title={_("Warning")}><Icon name={statusIcon("warning")} /><span>{summary.warning}</span></span><span role="img" aria-label={`${_("Pass")}: ${summary.pass}`} className="audit-metric success" title={_("Pass")}><Icon name={statusIcon("pass")} /><span>{summary.pass}</span></span><span role="img" aria-label={`${_("unavailable or skipped")}: ${summary.unknown}`} className="audit-metric" title={_("unavailable or skipped")}><Icon name={statusIcon("unknown")} /><span>{summary.unknown}</span></span></span></div>}
+        <ul className="audit-summary-metrics">
+          <li className={`audit-summary-metric${summary.fail > 0 ? " active" : ""} issue`}><span>{_("Issues")}</span><strong>{summary.fail}</strong></li>
+          <li className={`audit-summary-metric${summary.warning > 0 ? " active" : ""} warning`}><span>{_("Warnings")}</span><strong>{summary.warning}</strong></li>
+          <li className={`audit-summary-metric${summary.pass > 0 ? " active" : ""} pass`}><span>{_("Passed")}</span><strong>{summary.pass}</strong></li>
+          <li className={`audit-summary-metric${summary.unknown > 0 ? " active" : ""} unknown`}><span>{_("Unknown")}</span><strong>{summary.unknown}</strong></li>
+        </ul>
+      </section>}
 
       <section className="audit-category audit-deep-launcher" aria-labelledby="deep-scans-heading">
         <header className="section-header">
@@ -628,8 +644,10 @@ export default function Audit(): JSX.Element {
             </button>
           ))}
         </div>
+        {deepSections.length > 0 && <div className="audit-deep-results">
+          {deepSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
+        </div>}
       </section>
-      {deepSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
 
       {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2><p>{categoryGuide(category).description}</p></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
       {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
@@ -649,15 +667,15 @@ export default function Audit(): JSX.Element {
           </article>)}
         </div>
       </details>}
-      {tierSections.length > 0 && <p className="muted">{_("Optional hardening checks are informational. They do not affect the Protected status above.")}</p>}
-      {tierSections
-        .map((section) => {
-          const checks = visibleOptionalChecks(section);
-          return { ...section, checks, overall_status: overallOf(checks) };
-        })
-        .filter((section) => section.checks.length > 0 && !isFullyAcknowledged({ ...section, checks: section.checks }))
-        .filter((section) => !hideMissingOptional || section.checks.some((check) => check.status !== "unknown" && check.status !== "skipped"))
-        .map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
+      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
+            <p>{_("Optional hardening checks are informational. They do not affect the Protected status above.")}</p>
+          </div>
+        </header>
+        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
+      </section>}
 
     </main>
   );

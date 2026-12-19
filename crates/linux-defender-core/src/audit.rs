@@ -585,22 +585,31 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         }
     }
 
-    let daemon_active = ["clamav-daemon", "clamd@scan", "clamd"]
-        .iter()
-        .find_map(|service| service_active(service).0.then_some(*service));
-    let clamd_unit = crate::host::clamd_service_unit();
-    let mut daemon = if let Some(service) = daemon_active {
-        check(
-            ctx,
-            "clamav_daemon",
-            "ClamAV Daemon",
-            AuditStatus::Pass,
-            text(
+    let (daemon_state, _) = crate::host::clamd_daemon_status();
+    let clamd_service = crate::host::clamd_service();
+    let daemon_active = daemon_state == "running";
+    let mut daemon = if daemon_active {
+        if let Some(service) = clamd_service {
+            check(
                 ctx,
-                "Service {name} is running",
-                &[("{name}", service.to_owned())],
-            ),
-        )
+                "clamav_daemon",
+                "ClamAV Daemon",
+                AuditStatus::Pass,
+                text(
+                    ctx,
+                    "Service {name} is running",
+                    &[("{name}", service.display_name().to_owned())],
+                ),
+            )
+        } else {
+            check(
+                ctx,
+                "clamav_daemon",
+                "ClamAV Daemon",
+                AuditStatus::Pass,
+                tr(ctx, tr!("Daemon is responding")),
+            )
+        }
     } else if clamd_connection() {
         check(
             ctx,
@@ -618,8 +627,8 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             tr(ctx, tr!("ClamAV daemon is not running")),
         );
         check.recommendation = Some(tr(ctx, tr!("Start the daemon for faster scanning")));
-        if let Some(unit) = clamd_unit {
-            check.install_command = Some(format!("sudo systemctl start {unit}"));
+        if let Some(service) = clamd_service {
+            check.install_command = Some(service.start_command());
         } else {
             check.recommendation = Some(tr(
                 ctx,
@@ -630,7 +639,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         }
         check
     };
-    if clamd_unit.is_some() {
+    if clamd_service.is_some() {
         daemon.service_name = Some("clamd".to_owned());
     }
     daemon.info_url = Some(URL_CLAMD.to_owned());

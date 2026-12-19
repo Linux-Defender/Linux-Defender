@@ -64,13 +64,17 @@ accessibility work while adopting safe upstream ideas additively.
   clear-all, live daemon refresh, fullscreen log viewport. Keep the visible note that
   history is local to each installation format and that **Clear All** affects only that
   installation.
-- **Components** (`pages/Components.tsx`): host-tool status, per-component
-  **Install {name}** actions for missing ClamAV tools, **Start/Stop clamd** for an
-  installed daemon, and copyable per-distro commands as the manual fallback. Keep the
-  header and per-component **Learn more** links (`HelpLink.tsx`) to the ClamAV manual;
-  do not add an Audit cross-link or a copy-only warning here. Install and service
-  actions use `audit.install_target` and `audit.service_action` with explicit
-  administrator authorization only.
+- **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
+  card (host family, installation/package format, automatic-install availability) above
+  **Component status**, per-component **Install {name}** actions for missing ClamAV
+  tools, **Start/Stop clamd** for an installed daemon, and copyable per-distro commands
+  as the manual fallback. Keep the header and per-component **Learn more** links
+  (`HelpLink.tsx`) to the ClamAV manual; do not add an Audit cross-link or a copy-only
+  warning here. Install and service actions use `audit.install_target` and
+  `audit.service_action` with explicit administrator authorization only. When the host
+  reports no automatic installer (for example NixOS or an unknown distribution) or no
+  supported ClamAV service manager, keep the automatic action unavailable and explain
+  which setup command in the row details is the manual path.
 - **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
   clear-old confirmation, restore/delete confirmation, focus-to-banner.
 - **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards and CSS trend
@@ -88,19 +92,27 @@ accessibility work while adopting safe upstream ideas additively.
   (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,
   visible in Preferences/Audit, and documented in the site reference.
 - **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
-  rkhunter), issue/warning/pass summary, Protected/Action hero, Essentials and
+  rkhunter), issue/warning/pass summary, Protected/Action status, Essentials and
   Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
   authorize/launch/GitHub actions, **Install {name}** for missing allowlisted tools, and
   explicit **Start/Stop** controls for installed fail2ban, CrowdSec, and ClamAV daemon
   services (fixed allowlist, authorized through pkexec; `audit.service_action` accepts
   only `start`/`stop`, and `audit.install_target` only fixed target keys; nothing is
   automatic on app open/exit). Keep **Run all security scans** and **Refresh audit** in
-  the page header and a separate Deep scans launcher with individual **Run {tool}**
-  buttons high on the page; not at the bottom. Each section has a short description and
-  **Learn more** link to its guide anchor; refreshing preserves completed deep-scan
-  results, and one failing deep tool does not hide the others. Keep the two opt-in
-  toggles in their own `.audit-controls` row below the title, and keep the deep launcher
-  card and action rows spaced so they do not look squished at narrow widths.
+  one right-aligned page-header action row; below it render the two opt-in toggles +
+  **Learn more** in `.audit-controls`, then a `.audit-status` card with the
+  Protected/Checking/Action copy and labeled **Issues / Warnings / Passed / Unknown**
+  metrics, then the Deep scans launcher card with individual **Run {tool}** buttons high
+  on the page (completed deep results nest inside `.audit-deep-results` in that card),
+  then Essentials as a flat check list, the Acknowledged disclosure, and the Optional
+  hardening wrapper. Do not restore the old `.audit-hero`/`.audit-overview` blocks.
+  Each section has a short description and **Learn more** link to its guide anchor;
+  refreshing preserves completed deep-scan results, and one failing deep tool does not
+  hide the others. Keep the deep launcher card and action rows spaced so they do not
+  look squished at narrow widths; background/auto refreshes keep their own toast and do
+  not emit a second audit-summary toast. `.page-header > .actions` stays `flex: 0 0 auto`
+  so header buttons share one row at desktop widths and stack only at the narrow media
+  breakpoint.
 - **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
   per-IP VirusTotal report disclosure confirmation.
 - **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/

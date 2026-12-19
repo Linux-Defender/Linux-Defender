@@ -1,6 +1,7 @@
 //! Explicit start/stop controls for the intrusion-prevention services the
 //! audit reports. Only fixed unit names and actions are accepted; the request
-//! is an unprivileged read of one `systemctl` command, never a shell string.
+//! runs one trusted service-manager command (systemd, or the ClamAV daemon's
+//! OpenRC/runit manager on Alpine, Gentoo, and Void), never a shell string.
 
 use super::{text, tr, Context};
 use crate::common::{sanitize_line, watched_host_command};
@@ -26,10 +27,15 @@ pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
         .filter(|action| ALLOWED_ACTIONS.contains(action))
         .ok_or_else(|| "audit.service_action requires an allowlisted action".to_owned())?;
 
-    let unit = match service {
-        "clamd" => crate::host::clamd_service_unit()
-            .ok_or_else(|| tr(ctx, tr!("The ClamAV daemon service is not installed.")))?,
-        _ => service,
+    let (manager, manager_args) = match service {
+        "clamd" => {
+            let clamd = crate::host::clamd_service()
+                .ok_or_else(|| tr(ctx, tr!("The ClamAV daemon service is not installed.")))?;
+            clamd
+                .control(action)
+                .ok_or_else(|| "audit.service_action requires an allowlisted action".to_owned())?
+        }
+        _ => ("systemctl", vec![action.to_owned(), service.to_owned()]),
     };
     let Some(pkexec) = crate::host::trusted_host_binary("pkexec") else {
         return Err(tr(
@@ -37,19 +43,15 @@ pub(super) fn dispatch(ctx: &Context, args: &Value) -> AppResult<Value> {
             tr!("Administrator authorization for changing service state is unavailable."),
         ));
     };
-    let Some(systemctl) = crate::host::trusted_host_binary("systemctl") else {
+    let Some(manager_binary) = crate::host::trusted_host_binary(manager) else {
         return Err(tr(
             ctx,
             tr!("The system service manager was not found at a trusted system path."),
         ));
     };
 
-    let arguments = [
-        "--disable-internal-agent".to_owned(),
-        systemctl,
-        action.to_owned(),
-        unit.to_owned(),
-    ];
+    let mut arguments = vec!["--disable-internal-agent".to_owned(), manager_binary];
+    arguments.extend(manager_args);
     let command = watched_host_command(&pkexec, &arguments);
     let output = run_bounded_command(command, Some(AUTH_TIMEOUT), OUTPUT_LIMIT)
         .map_err(|_| tr(ctx, tr!("The service request could not be started.")))?;

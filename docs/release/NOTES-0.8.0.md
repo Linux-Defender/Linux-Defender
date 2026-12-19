@@ -41,6 +41,14 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   administrator authorization, runs the fixed package-manager plan through
   trusted `pkexec` with no shell, reports cancellation or the Fedora Atomic
   reboot requirement, and runs a newly installed deep tool immediately.
+  Audit now presents one status card with labeled **Issues / Warnings /
+  Passed / Unknown** counts, nests completed deep-scan results inside the top
+  **Deep scans** card, and groups informational checks under **Optional
+  hardening**. Components shows a **Host environment** card naming the detected
+  host family, package format (Flatpak, AppImage, Snap, DEB, RPM, AUR, Nix,
+  source or native) and automatic-install availability, and disables automatic
+  actions with manual guidance when the host has no installer or supported
+  service manager; ClamAV daemon control follows systemd, OpenRC or runit.
   Components has guides for NixOS, Snap, Alpine, Gentoo and Void plus
   per-component ClamAV manual links, with no copy-only warning and no Audit
   cross-link; all main views, including Preferences, carry **Learn more**
@@ -121,7 +129,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,395 of 1,849 messages) and stays out of the picker and packages until
+  draft (1,391 of 1,860 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

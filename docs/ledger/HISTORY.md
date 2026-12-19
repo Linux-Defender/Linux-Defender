@@ -1,3 +1,45 @@
+## 2026-12-19 Audit clarity pass, Components host environment and universal service control
+
+The Audit tab still presented its overall state as a separate hero over a
+summary banner, kept the Deep scans launcher detached from its results, and
+let background refreshes emit a second audit-summary toast; Components named
+the host family only in a trailing line, could offer an Install button for an
+unavailable installer or a Start button without a supported service manager,
+and could not explain all seven package formats. Updated `desktop/src/pages/Audit.tsx`
+and `desktop/src/styles.css` to one `.audit-status` card with labeled **Issues /
+Warnings / Passed / Unknown** metrics, move the header `HelpLink` into the
+opt-in controls row, nest completed deep results inside the Deep scans card,
+flatten **Essentials**, keep Acknowledged folded, and group informational tiers
+under **Optional hardening**; install/service/open/refresh flows now suppress
+duplicate audit-summary toasts. `desktop/src/pages/Components.tsx` now shows a
+**Host environment** card with host family, installation/package format and
+automatic-install availability; `desktop/src/componentsView.ts` holds the
+distro labels, legacy automatic-install fallback and service-manager decision
+with unit tests for every family. Automatic actions are disabled with a
+row-local manual-command explanation when `components.install_commands` reports
+no plan or `components.status` reports no supported service manager, while
+Alpine/Gentoo/Void daemon guides include their boot command. Extended
+`crates/linux-defender-core/src/host.rs` and `audit/services.rs` with fixed
+systemd/OpenRC/runit ClamAV daemon start/stop commands and
+`platform.rs` names Flatpak, Snap, AppImage, source, Nix, DEB, RPM, Arch and
+native installations while skipping package-ownership probes for runtime
+formats. `.page-header > .actions` now stays `flex: 0 0 auto` so all tabs keep
+their header buttons on one right-aligned row at desktop widths (narrow media
+still stacks). Added NixOS manual and Alpine-in-Flatpak/OpenRC Playwright flows,
+kept existing install/start/stop and deep-scan flows (25 total), and updated
+`docs/UI-INVENTORY.md`, website host-tool guidance and MDX mirror, release notes
+and readiness. Regenerated POT/catalogs with `scripts/merge-catalogs.py` to
+1,860 messages (Japanese draft 1,391 of 1,860) and refreshed the translation
+review. Recaptured all 13 screenshots, updated `scripts/screenshot-manifest.json`,
+recorded `screenshots/verified.json` with `scripts/check-screenshot-freshness.py
+--capture --serve` (13/13 match), and refreshed the AppStream pin in the
+follow-up commit because the pin names the screenshot commit's immutable SHA.
+Proof: desktop typecheck, 171 Bun tests, 25 Playwright flows, desktop axe 56
+runs, website axe 26 runs, workspace Rust tests with YARA, clippy `-D warnings`,
+`cargo fmt --check`, gettext catalog checks and static/deep audit; no live
+Polkit prompt, package installation, service change, tray/desktop click,
+external submission or real malware sample was run.
+
 ## 2026-12-19 0.8.0 notes and readiness handoff corrected (no user-facing change)
 
 A release-readiness read found `docs/release/NOTES-0.8.0.md` and the top

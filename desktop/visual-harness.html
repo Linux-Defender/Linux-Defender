@@ -59,13 +59,24 @@
             };
             if (a === "components.status") return {
               components: [
-                { id: "clamscan", name: "clamscan", status: "installed", detail: "ClamAV 1.5.4", version: "1.5.4", install_command: null },
-                { id: "freshclam", name: "freshclam", status: "installed", detail: "Ready", version: "1.5.4", install_command: null },
-                { id: "clamd", name: "clamd", status: "stopped", detail: "Daemon not running", version: null, install_command: null }
+                { id: "clamscan", name: "clamscan", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "freshclam", name: "freshclam", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "clamdscan", name: "clamdscan", status: "installed", detail: null, version: "ClamAV 1.5.4", install_command: null },
+                { id: "clamd", name: "clamd", status: "running", detail: "clamav-daemon.service is active", version: null, install_command: null }
               ],
-              database: { available: true, detail: "daily 28194", path: "/var/lib/clamav" }
+              database: { available: true, detail: "daily 28194", path: "/var/lib/clamav" },
+              clamd_service: "systemd"
             };
-            if (a === "components.install_commands") return { distro: "arch", commands: {} };
+            if (a === "components.install_commands") return {
+              distro: "arch",
+              automatic_install: true,
+              commands: {
+                clamav: "sudo pacman -S clamav",
+                freshclam: "sudo pacman -S clamav",
+                clamdscan: "sudo pacman -S clamav",
+                clamd: "sudo pacman -S clamav"
+              }
+            };
             // The page rejects a snapshot without `scope` and shows its retry
             // error instead, which is how the review capture once shipped an
             // error card for a working page.
@@ -93,20 +104,37 @@
             if (a === "logs.list" || a === "logs.get" || a === "logs.daemon") return [];
             if (a === "logs.debug_info") return {};
             if (a === "quarantine.list") return { entries: [], total_size: 0, entry_count: 0, matched_count: 0, cursor: null, next_cursor: null };
-            if (a === "platform.system_info") return { installation_type: "native", distribution: "CachyOS", desktop_environment: "Sway", platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.7.6", rust_runtime: "stable", tauri_runtime: "2" };
+            if (a === "platform.system_info") return { installation_type: "Flatpak", distribution: "CachyOS", desktop_environment: "KDE Plasma", platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.7.6", rust_runtime: "stable", tauri_runtime: "2" };
             if (a === "platform.integrations_status") return { integrations: [] };
             if (a === "config.load" || a === "config.detect" || a === "config.validate") return {};
             if (a === "urlhaus.feed_url") return {};
             if (a === "config.needs_elevation") return {};
-            if (a === "audit.run") return { timestamp: 0, sections: [
-              { category: "clamav_health", title: "ClamAV health", icon_name: "check-circle", overall_status: "pass", checks: [
-                { name: "Engine installed", status: "pass", detail: "clamscan is available" },
-                { name: "Database fresh", status: "warning", detail: "Definitions were updated three days ago" }
-              ]},
-              { category: "deep_scan_lynis", title: "Lynis", icon_name: "audit", overall_status: "unknown", checks: [
-                { name: "Deep audit", status: "unknown", detail: "Not run yet" }
-              ]}
-            ] };
+            if (a === "audit.run") {
+              const check = (id, name, status, detail, extra = {}) => ({
+                id, fingerprint: id, acknowledged: false, name, status, detail,
+                recommendation: status === "pass" ? null : "Review this setting.",
+                install_command: null, info_url: null, launch_command: null, launch_label: null,
+                service_name: null, install_target: null, optional_missing: false,
+                essential: true, listening_ports: null, ...extra
+              });
+              return { timestamp: 0, sections: [
+                { category: "clamav_health", title: "ClamAV Health", icon_name: "security-high-symbolic", overall_status: "warning", checks: [
+                  check("clamav_installation", "ClamAV Installation", "pass", "Installed: ClamAV 1.5.4", { info_url: "https://docs.clamav.net/" }),
+                  check("virus_database", "Virus Database", "warning", "Database is 4 days old (built 2026-11-26)", { recommendation: "Update virus database to ensure protection", install_command: "sudo freshclam", info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" }),
+                  check("clamav_daemon", "ClamAV Daemon", "pass", "Service clamav-daemon is running", { service_name: "clamd", info_url: "https://docs.clamav.net/manual/Usage/Scanning.html#clamd" }),
+                  check("freshclam_updates", "Automatic Updates", "pass", "Freshclam service is active", { essential: false, info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" })
+                ]},
+                { category: "firewall", title: "Firewall", icon_name: "network-wired-symbolic", overall_status: "pass", checks: [
+                  check("firewall", "UFW", "pass", "UFW is active with a default deny policy")
+                ]},
+                { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "dialog-warning-symbolic", overall_status: "warning", checks: [
+                  check("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { recommendation: "Start fail2ban to protect against brute force attacks", install_command: "sudo systemctl start fail2ban", info_url: "https://github.com/fail2ban/fail2ban/wiki", service_name: "fail2ban", essential: false })
+                ]},
+                { category: "ssh_hardening", title: "SSH Security", icon_name: "network-server-symbolic", overall_status: "pass", checks: [
+                  check("ssh", "SSH Server", "pass", "SSH is not exposed", { essential: false })
+                ]}
+              ] };
+            }
             if (a === "virustotal.key_status") return { present: false, status: "not_configured" };
             if (a === "yara.status") return {
               available: true, enabled: false, tier: "core", installed: false, update_due: true,

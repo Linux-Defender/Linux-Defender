@@ -26,6 +26,28 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   shared `HelpLink` adds matching guidance to Audit, Components (per-component
   ClamAV manual links; no copy-only warning and no Audit cross-link), all
   top-level views, and Preferences sections.
+- **Audit and Components clarity pass:** Audit now leads with one
+  `.audit-status` card carrying labeled **Issues**, **Warnings**, **Passed** and
+  **Unknown** metrics, moves **Learn more** into the opt-in controls row, nests
+  completed deep-scan results inside the top **Deep scans** card, flattens
+  **Essentials**, and groups informational tiers under **Optional hardening**;
+  background/auto refreshes no longer fire a duplicate summary toast. Components
+  adds a **Host environment** card that names the detected host family,
+  installation/package format (Flatpak, AppImage, Snap, DEB, RPM, AUR, Nix,
+  source or native) and automatic-install availability, disables automatic
+  actions with a row-local manual-command explanation when the host has no
+  installer or supported service manager, and shows Alpine/Gentoo/Void daemon
+  boot commands in its ClamAV daemon guide. ClamAV daemon Start/Stop now
+  supports systemd, OpenRC (`rc-service`) and runit (`sv`) via fixed commands
+  in `host.rs`; installation-format detection also names Snap, Nix and Arch
+  packages in `platform.rs`; page-header action groups stay on one right-aligned
+  row at desktop widths. New tests enumerate all nine distro families and the
+  NixOS/unknown/manual cases in `componentsView.ts`, exercise every installation
+  format and precedence in Rust, and add NixOS manual and Alpine-in-Flatpak
+  OpenRC Playwright flows (25 UI flows total, 171 Bun tests); all 13 screenshots
+  were recaptured and reviewed. No live Polkit prompt, package installation,
+  service change, tray click, external submission or real malware sample was
+  run.
 - **MCP helper hardening:** `sanitizeToolText` strips full control/credential
   data, subprocess timeouts use `SIGKILL`, keyring preflight keeps only exit
   statuses, and `ld_helper_probe` checks the policy action, every `auth_admin`
@@ -40,13 +62,14 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   corrected. `check-workflows.py`, its 27 guard tests and the legacy path
   matrix cover every removed filter.
 - **Evidence:** workspace Rust tests with YARA, clippy `-D warnings`,
-  `cargo fmt --check`, desktop typecheck/build, 168 Bun tests, 23 UI flow
+  `cargo fmt --check`, desktop typecheck/build, 171 Bun tests, 25 UI flow
   tests (including install/start/stop, cancellation, deep-scan independence,
-  refresh preservation and Learn more navigation), 56 desktop axe page runs
+  refresh preservation, Learn more navigation, NixOS manual setup and
+  Alpine-in-Flatpak OpenRC controls), 56 desktop axe page runs
   and 26 website runs with no violations, website build/link checks, all 13
   screenshots recaptured/reviewed with current manifest/provenance and
   AppStream pinned to the repaired captures (`846a3ec0`, pinned in
-  `13e3b172`), 1,849-string catalogs (Japanese draft 1,395) with refreshed
+  `13e3b172`), 1,860-string catalogs (Japanese draft 1,391) with refreshed
   POT source-line references, and the full static/deep audit with 0 failures.
   No live Polkit prompt, package installation, service lifecycle change,
   tray/desktop click, external submission or real malware sample was
@@ -109,7 +132,7 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `2825b071` with Dependabot action bumps, language-list docs, the VirusTotal
   single-file guard, and the optional YARA-X second engine. The VirusTotal
   guard (`614330a9`) is ported through `virustotal.can_scan` with Scan hints,
-  helper/tests and translated strings. Japanese remains a 1,395/1,849 draft and
+  helper/tests and translated strings. Japanese remains a 1,391/1,860 draft and
   Estonian ships, so the language docs are not adopted. YARA-X is **ported** as
   the opt-in `yara` feature: Preferences → YARA-X, `linux-defender yara`,
   verified YARA Forge packages, weekly updates, owner-only rules, manual-review
@@ -128,12 +151,12 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   asset digests), ClamUI/ClamAV sites and the ported docs pages are pinned;
   drift opens one issue and a clean run closes it. The ClamUI pin is
   `da7d8854` (reviewed 2026-12-19; Estonian translation refresh after `2825b071`) with issue #65 closed after a green re-run.
-- **Japanese is a draft, not shipped:** 1,395 of 1,849 messages, with its name
+- **Japanese is a draft, not shipped:** 1,391 of 1,860 messages, with its name
   and date format wired and the cross-layer guard excluding drafts from the
   eleven shipped catalogs. The three appearance messages (theme label, language label and accent
   checkbox) brought every active catalog to 1,770 entries at that update; the
   YARA-X strings brought the set to 1,808, and the audit guidance and
-  service-control strings now bring it to 1,849.
+  service-control strings now bring it to 1,860.
 - **Dependabot audit:** both open PRs (#67, #66) were blocked by the
   repository-freshness gate reading a pull request's synthetic merge commit as
   unpushed work. The gate now recognizes a pull-request event, its tests clear
@@ -186,7 +209,7 @@ This section is a **[dated snapshot]**, not a live status page. `docs/ledger/REQ
   `aes-gcm` 0.11, `walkdir` 3, the `--xvfb` capture mode and the CI pull retry
   landed after `ae87804a`; the published v0.7.6 tag and its 15 assets are
   unchanged, and 0.8.0 will be cut from this clean tree.
-- **Catalogs:** all eleven shipped catalogs are complete at **1,849** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,395 of 1,849, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
+- **Catalogs:** all eleven shipped catalogs are complete at **1,860** messages each, with a current POT (`scripts/update-pot.sh` moves only the creation date). Japanese is a tracked draft (`po/ja.po`, 1,391 of 1,860, 75%) in `po/DRAFT_LINGUAS`, with its display name and date format ready but filtered from the picker and packages until complete. The published v0.7.6 tag predates the Estonian completion and carries ten catalogs at 1,678; the tree since then adds the completed Estonian catalog.
 - **Site:** install-first hero (`Install Linux Defender`, `Star on GitHub`, `Open
   the repository`, format chips, Engine/Runtime/License facts); `#build-and-test`
   still reachable as the secondary destination; "How to read protection status";

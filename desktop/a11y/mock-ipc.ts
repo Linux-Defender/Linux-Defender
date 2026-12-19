@@ -257,8 +257,18 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
       component("clamd", "clamd", "running", "ClamAV 1.4.3"),
     ],
     database: { available: true, detail: null, path: "/var/lib/clamav" },
+    clamd_service: "systemd",
   }),
-  "components.install_commands": () => ({ distro: "debian", commands: { clamscan: "sudo apt install clamav" } }),
+  "components.install_commands": () => ({
+    distro: "debian",
+    automatic_install: true,
+    commands: {
+      clamav: "sudo apt install clamav",
+      freshclam: "sudo apt install clamav-freshclam",
+      clamdscan: "sudo apt install clamav-daemon",
+      clamd: "sudo apt install clamav-daemon",
+    },
+  }),
   "quarantine.list": () => ({
     entries: [
       { id: 1, originalPath: "/home/user/Downloads/eicar.com", quarantinePath: "/home/user/.local/share/linux-defender/quarantine/1", threatName: "Win.Test.EICAR_HDB-1", detectionDate: iso(26), fileSize: 68, fileHash: "275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f", originalPermissions: 420 },

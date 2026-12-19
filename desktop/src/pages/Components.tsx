@@ -4,6 +4,12 @@ import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { copyText, notify, request } from "../api";
+import {
+  automaticInstallAvailable,
+  distroLabel,
+  serviceControlAvailable,
+  type DistroFamily,
+} from "../componentsView";
 import { errorMessage } from "../errorMessage";
 
 type ComponentId = "clamscan" | "freshclam" | "clamdscan" | "clamd";
@@ -21,11 +27,18 @@ type ComponentStatus = {
 type ComponentsStatus = {
   components: ComponentStatus[];
   database: { available: boolean; detail: string | null; path: string | null };
+  clamd_service?: string | null;
 };
 
 type InstallCommands = {
-  distro: "debian" | "fedora" | "fedora_atomic" | "arch" | "suse" | "unknown";
+  distro: DistroFamily;
   commands: Record<string, string>;
+  automatic_install?: boolean;
+};
+
+type SystemInfo = {
+  installation_type?: string;
+  distribution?: string;
 };
 
 type Guide = { distro: string; command: string };
@@ -33,21 +46,6 @@ type Guide = { distro: string; command: string };
 type ComponentDefinition = {
   id: ComponentId;
   guides: Guide[];
-};
-
-// The line above the guides and the guide rows must name a family the same
-// way, or a reader cannot tell which row the app means. Keys are the ids the
-// core reports from /etc/os-release.
-const DISTRO_LABELS: Record<string, string> = {
-  debian: "Ubuntu/Debian",
-  fedora: "Fedora Workstation",
-  fedora_atomic: "Fedora Atomic",
-  arch: "Arch Linux",
-  suse: "openSUSE Tumbleweed/Leap",
-  nixos: "NixOS / Nix",
-  alpine: "Alpine Linux",
-  gentoo: "Gentoo",
-  void: "Void Linux",
 };
 
 const DEFINITIONS: ComponentDefinition[] = [
@@ -106,9 +104,9 @@ const DEFINITIONS: ComponentDefinition[] = [
       { distro: "openSUSE Tumbleweed/Leap", command: "sudo zypper install clamav\nsudo systemctl enable --now clamd" },
       { distro: "NixOS / Nix", command: "nix profile install nixpkgs#clamav" },
       { distro: "Any distribution (Snap)", command: "sudo snap install clamav" },
-      { distro: "Alpine Linux", command: "sudo apk add clamav" },
-      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav" },
-      { distro: "Void Linux", command: "sudo xbps-install clamav" },
+      { distro: "Alpine Linux", command: "sudo apk add clamav\nsudo rc-update add clamd default" },
+      { distro: "Gentoo", command: "sudo emerge app-antivirus/clamav\nsudo rc-update add clamd default" },
+      { distro: "Void Linux", command: "sudo xbps-install clamav\nsudo ln -s /etc/sv/clamd /var/service/" },
     ],
   },
 ];
@@ -211,6 +209,8 @@ function statusClass(status: ComponentState): string {
 export default function Components(): JSX.Element {
   const [components, setComponents] = useState<ComponentStatus[]>([]);
   const [installCommands, setInstallCommands] = useState<InstallCommands | null>(null);
+  const [systemInfo, setSystemInfo] = useState<SystemInfo | null>(null);
+  const [clamdService, setClamdService] = useState<string | null | undefined>(undefined);
   const [expanded, setExpanded] = useState<ComponentId | null>(null);
   const [checking, setChecking] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -222,12 +222,15 @@ export default function Components(): JSX.Element {
     setChecking(true);
     setError(null);
     try {
-      const [status, commands] = await Promise.all([
+      const [status, commands, info] = await Promise.all([
         request<ComponentsStatus>("components.status"),
         request<InstallCommands>("components.install_commands"),
+        request<SystemInfo>("platform.system_info").catch(() => null),
       ]);
       setComponents(status.components);
       setInstallCommands(commands);
+      setSystemInfo(info);
+      setClamdService(status.clamd_service);
     } catch (requestError) {
       setError(_("Could not check component status: {error}", { error: errorMessage(requestError) }));
     } finally {
@@ -317,9 +320,19 @@ export default function Components(): JSX.Element {
     }
   };
   const detectedDistro = installCommands?.distro;
+  const automaticInstall = installCommands
+    ? automaticInstallAvailable(detectedDistro, installCommands.automatic_install)
+    : null;
+  const installSupported = automaticInstall === true;
+  const serviceControllable = serviceControlAvailable(clamdService);
+  const familyLabel = distroLabel(detectedDistro) ?? (checking ? _("Checking…") : _("Unknown distribution"));
+  const formatLabel = systemInfo?.installation_type || (checking ? _("Checking…") : _("Unknown"));
+  const installLabel = automaticInstall === null
+    ? (checking ? _("Checking…") : _("Unknown"))
+    : automaticInstall ? _("Available for this host") : _("Manual setup only");
 
   return (
-    <section className="page" aria-labelledby="components-title">
+    <section className="page components-page" aria-labelledby="components-title">
       <header className="page-header">
         <div>
           <h1 id="components-title">{_("ClamAV components")}</h1>
@@ -334,12 +347,21 @@ export default function Components(): JSX.Element {
       </header>
 
       {error && <p className="notice error" role="alert">{error}</p>}
-      {detectedDistro && detectedDistro !== "unknown" && <p className="muted">{_("Detected host family: {distro}.", { distro: DISTRO_LABELS[detectedDistro] ?? detectedDistro.replace("_", " ") })}</p>}
+
+      <section className="card components-context" aria-labelledby="components-context-heading">
+        <h2 className="section-heading" id="components-context-heading">{_("Host environment")}</h2>
+        <p className="muted">{_("ClamAV tools are detected on the host in every package format, including Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages.")}</p>
+        <div className="components-context-facts">
+          <div className="components-context-fact"><span>{_("Host family")}</span><strong>{familyLabel}</strong></div>
+          <div className="components-context-fact"><span>{_("Package format")}</span><strong>{formatLabel}</strong></div>
+          <div className="components-context-fact"><span>{_("Automatic install")}</span><strong>{installLabel}</strong></div>
+        </div>
+      </section>
 
       <section aria-labelledby="components-status-heading">
         <header className="section-header">
           <div>
-            <h2 className="section-heading" id="components-status-heading">{_("Components Status")}</h2>
+            <h2 className="section-heading" id="components-status-heading">{_("Component status")}</h2>
           </div>
         </header>
         <div className="grouped-list components-list" role="list">
@@ -355,12 +377,15 @@ export default function Components(): JSX.Element {
             const version = component?.version || (checking ? _("Checking…") : _("Version unavailable"));
             const detail = component?.detail;
             const renderedDetail = detail && detail.trim() === version.trim() ? null : detail;
-            const canInstall = state === "missing" || state === "not_installed";
-            const clamdAction = definition.id === "clamd" && state === "stopped"
+            const needsInstall = state === "missing" || state === "not_installed";
+            const canInstall = needsInstall && installSupported;
+            const manualInstall = needsInstall && installCommands !== null && !installSupported;
+            const clamdAction = definition.id === "clamd" && serviceControllable && state === "stopped"
               ? "start"
-              : definition.id === "clamd" && state === "running"
+              : definition.id === "clamd" && serviceControllable && state === "running"
                 ? "stop"
                 : null;
+            const manualService = definition.id === "clamd" && !serviceControllable && (state === "stopped" || state === "running");
             const busy = installing !== null || serviceBusy !== null || checking;
             return (
               <article className="group-row component-row" key={definition.id} role="listitem">
@@ -372,6 +397,8 @@ export default function Components(): JSX.Element {
                       <span className="metadata-item">{version}</span>
                     </p>
                     {renderedDetail && <p className="row-description">{renderedDetail}</p>}
+                    {manualInstall && !checking && <p className="row-description muted">{_("Automatic installation is unavailable for this host. Use the setup command in details below.")}</p>}
+                    {manualService && !checking && <p className="row-description muted">{_("Automatic service control is unavailable for this host. Use the command in details below.")}</p>}
                   </div>
                   <div className="actions">
                     <span className={`status-badge ${statusClass(state)}`}>{statusLabel(state)}</span>

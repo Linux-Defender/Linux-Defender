@@ -64,7 +64,8 @@ one installs `clamscan`, `freshclam` and `clamdscan` together:
 
 Which service manager you use decides how the daemon starts, and the app reads
 the host rather than assuming: `systemctl` on systemd distributions, `rc-service`
-on Alpine, `rc-update` on Gentoo, and `sv` on Void.
+on Alpine and Gentoo, and `sv` on Void. Enable OpenRC's boot service with
+`rc-update add clamd default` (the app starts and stops it with `rc-service`).
 
 ```bash
 # Debian/Ubuntu
@@ -92,7 +93,7 @@ sudo systemctl enable --now clamd
 
 Fedora uses `/etc/clamd.d/scan.conf`; Linux Defender invokes `clamdscan --config-file=/etc/clamd.d/scan.conf`. If a running Fedora daemon is unavailable, check its `LocalSocketMode` and `LocalSocketGroup`.
 
-Flatpak users install all ClamAV tools on the **host**. Linux Defender invokes them through `flatpak-spawn --host` and auto-detects the host daemon.
+Every package format uses the host's ClamAV tools rather than bundling them. Flatpak invokes them through `flatpak-spawn --host` and auto-detects the host daemon; AppImage and classic Snap run on the host and use the same host binaries, service manager and database; DEB, AUR, Nix and source builds do too.
 
 Database availability is checked on the host too, including `DatabaseDirectory` from the configured `clamd.conf` or `freshclam.conf`. Do not copy host definitions into the sandbox; read-only database detection does not require the privileged helper.
 

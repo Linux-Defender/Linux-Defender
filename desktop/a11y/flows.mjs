@@ -550,6 +550,90 @@ describe("automatic setup actions", () => {
     await app.close();
   });
 
+  test("Components reports a NixOS host as manual setup and keeps service control honest", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            { id: "clamscan", name: "ClamAV Scanner", status: "missing", detail: "clamscan is not installed", version: null, install_command: null },
+            { id: "freshclam", name: "Virus Database Updater", status: "installed", detail: null, version: "1.5.4", install_command: null },
+            { id: "clamdscan", name: "ClamAV Daemon Scanner", status: "missing", detail: "clamdscan is not installed", version: null, install_command: null },
+            { id: "clamd", name: "ClamAV Daemon", status: "stopped", detail: "clamd service is installed but not active", version: null, install_command: null },
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: null,
+        }),
+        "components.install_commands": () => ({ distro: "nixos", automatic_install: false, commands: {} }),
+        "platform.system_info": () => ({
+          installation_type: "Nix Package", distribution: "NixOS", desktop_environment: "KDE Plasma",
+          platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.7.6",
+          rust_runtime: "stable", tauri_runtime: "2",
+        }),
+      };
+    });
+    await nav(app.page, "Components (Ctrl+4)");
+    await app.page.getByText("Manual setup only", { exact: true }).waitFor();
+    const context = await app.page.locator(".components-context").innerText();
+    assert.match(context, /Host family\s+NixOS \/ Nix/);
+    assert.match(context, /Package format\s+Nix Package/);
+    assert.match(context, /Automatic install\s+Manual setup only/);
+    assert.equal(await app.page.getByRole("button", { name: /^Install / }).count(), 0);
+    assert.equal(await app.page.getByRole("button", { name: "Start clamd", exact: true }).count(), 0);
+    assert.ok(await app.page.getByText("Automatic installation is unavailable for this host. Use the setup command in details below.").count() >= 1);
+    assert.ok(await app.page.getByText("Automatic service control is unavailable for this host. Use the command in details below.").count() >= 1);
+    assert.deepEqual(await app.calls("audit.install_target"), []);
+    assert.deepEqual(await app.calls("audit.service_action"), []);
+    await app.close();
+  });
+
+  test("Components detects an Alpine host inside Flatpak with OpenRC controls and host commands", async () => {
+    const app = await openApp(() => {
+      let installed = false;
+      window.__mockOverrides = {
+        "components.status": () => ({
+          components: [
+            { id: "clamscan", name: "ClamAV Scanner", status: installed ? "installed" : "missing", detail: installed ? null : "clamscan is not installed", version: installed ? "ClamAV 1.5.4" : null, install_command: installed ? null : "sudo apk add clamav" },
+            { id: "freshclam", name: "Virus Database Updater", status: "installed", detail: null, version: "1.5.4", install_command: null },
+            { id: "clamdscan", name: "ClamAV Daemon Scanner", status: "installed", detail: null, version: "1.5.4", install_command: null },
+            { id: "clamd", name: "ClamAV Daemon", status: "stopped", detail: "clamd service is installed but not active", version: null, install_command: null },
+          ],
+          database: { available: true, detail: null, path: "/var/lib/clamav" },
+          clamd_service: "openrc",
+        }),
+        "components.install_commands": () => ({
+          distro: "alpine",
+          automatic_install: true,
+          commands: { clamav: "sudo apk add clamav", freshclam: "sudo apk add clamav", clamdscan: "sudo apk add clamav", clamd: "sudo apk add clamav" },
+        }),
+        "platform.system_info": () => ({
+          installation_type: "Flatpak", distribution: "Alpine Linux", desktop_environment: "Plasma",
+          platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.7.6",
+          rust_runtime: "stable", tauri_runtime: "2",
+        }),
+        "audit.install_target": (args) => {
+          installed = args.target === "clamscan";
+          return { ok: true, cancelled: false, reboot_required: false };
+        },
+      };
+    });
+    await nav(app.page, "Components (Ctrl+4)");
+    await app.page.getByText("Available for this host", { exact: true }).waitFor();
+    const context = await app.page.locator(".components-context").innerText();
+    assert.match(context, /Host family\s+Alpine Linux/);
+    assert.match(context, /Package format\s+Flatpak/);
+    assert.match(context, /Automatic install\s+Available for this host/);
+    await app.page.getByRole("button", { name: "Start clamd", exact: true }).waitFor();
+    const scanner = app.page.locator(".component-row").filter({ hasText: "Virus Scanner" });
+    await scanner.getByRole("button", { name: "Show details", exact: true }).click();
+    assert.match(await scanner.innerText(), /Suggested for the detected system:\s*sudo apk add clamav/);
+    assert.match(await scanner.innerText(), /Alpine Linux/);
+    await app.page.getByRole("button", { name: "Install ClamAV", exact: true }).click();
+    await app.page.locator(".toast.success").getByText("Installed ClamAV", { exact: true }).waitFor();
+    assert.deepEqual(await app.calls("audit.install_target"), [{ target: "clamscan" }]);
+    await app.page.getByRole("button", { name: "Install ClamAV", exact: true }).waitFor({ state: "detached" });
+    await app.close();
+  });
+
   test("a missing deep-scan tool installs with an allowlisted target and then runs", async () => {
     const app = await openApp(() => {
       let installed = false;

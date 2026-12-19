@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 14:38-0500\n"
+"POT-Creation-Date: 2026-12-19 17:02-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,17 +20,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: crates/linux-defender-core/src/audit.rs:423
-#: crates/linux-defender-core/src/audit.rs:1128
+#: crates/linux-defender-core/src/audit.rs:1137
 msgid "Automatic security updates are enabled"
 msgstr ""
 
 #: crates/linux-defender-core/src/audit.rs:431
-#: crates/linux-defender-core/src/audit.rs:1192
+#: crates/linux-defender-core/src/audit.rs:1201
 msgid "Configure automatic security updates"
 msgstr ""
 
 #: crates/linux-defender-core/src/audit.rs:433
-#: crates/linux-defender-core/src/audit.rs:1171
+#: crates/linux-defender-core/src/audit.rs:1180
 msgid "Enable automatic updates"
 msgstr ""
 
@@ -84,344 +84,345 @@ msgid "Service {name} is running"
 msgstr ""
 
 #: crates/linux-defender-core/src/audit.rs:610
+#: crates/linux-defender-core/src/audit.rs:619
 msgid "Daemon is responding"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:618
+#: crates/linux-defender-core/src/audit.rs:627
 msgid "ClamAV daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:620
+#: crates/linux-defender-core/src/audit.rs:629
 msgid "Start the daemon for faster scanning"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:624
+#: crates/linux-defender-core/src/audit.rs:633
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:653
+#: crates/linux-defender-core/src/audit.rs:662
 msgid "Freshclam service is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:661
+#: crates/linux-defender-core/src/audit.rs:670
 msgid "Freshclam automatic update service is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:666
+#: crates/linux-defender-core/src/audit.rs:675
 msgid "Enable automatic database updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:690
+#: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:698
+#: crates/linux-defender-core/src/audit.rs:707
 msgid "Scheduled scans are not enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:700
+#: crates/linux-defender-core/src/audit.rs:709
 msgid "Enable scheduled scans in Preferences → Schedule"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:711
+#: crates/linux-defender-core/src/audit.rs:720
 msgid "No scheduling backend is available on this system"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:716
+#: crates/linux-defender-core/src/audit.rs:725
 msgid "Scheduled scans require a systemd user session or cron"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:918
+#: crates/linux-defender-core/src/audit.rs:927
 msgid "Open Ports"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:924
+#: crates/linux-defender-core/src/audit.rs:933
 msgid "{count} port listening, risky ports: {ports}"
 msgid_plural "{count} ports listening, risky ports: {ports}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:935
+#: crates/linux-defender-core/src/audit.rs:944
 msgid "Review if these services need to be exposed"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:942
+#: crates/linux-defender-core/src/audit.rs:951
 msgid "{count} port listening"
 msgid_plural "{count} ports listening"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:950
+#: crates/linux-defender-core/src/audit.rs:959
 msgid "Review open ports and close unnecessary services"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:963
+#: crates/linux-defender-core/src/audit.rs:972
 #: crates/linux-defender-core/src/network.rs:259
 msgid "Some network socket rows could not be read."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:970
+#: crates/linux-defender-core/src/audit.rs:979
 msgid "No open ports detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1022
+#: crates/linux-defender-core/src/audit.rs:1031
 msgid "AppArmor is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1032
+#: crates/linux-defender-core/src/audit.rs:1041
 msgid "AppArmor module is loaded but not enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1034
+#: crates/linux-defender-core/src/audit.rs:1043
 msgid "Enable AppArmor for application sandboxing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1057
+#: crates/linux-defender-core/src/audit.rs:1066
 msgid "SELinux is enforcing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1065
+#: crates/linux-defender-core/src/audit.rs:1074
 msgid "SELinux is in permissive mode"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1067
+#: crates/linux-defender-core/src/audit.rs:1076
 msgid "Consider switching to enforcing mode for stronger protection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1079
+#: crates/linux-defender-core/src/audit.rs:1088
 msgid "SELinux is disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1082
+#: crates/linux-defender-core/src/audit.rs:1091
 msgid "Enable SELinux for mandatory access control"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1090
-#: crates/linux-defender-core/src/audit.rs:1101
+#: crates/linux-defender-core/src/audit.rs:1099
+#: crates/linux-defender-core/src/audit.rs:1110
 msgid "SELinux status could not be determined"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1139
+#: crates/linux-defender-core/src/audit.rs:1148
 msgid "Unattended upgrades is installed but disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1141
+#: crates/linux-defender-core/src/audit.rs:1150
 msgid "Enable automatic security updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1155
+#: crates/linux-defender-core/src/audit.rs:1164
 msgid "DNF automatic updates are enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1166
+#: crates/linux-defender-core/src/audit.rs:1175
 msgid "DNF automatic is installed but timer is not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1190
+#: crates/linux-defender-core/src/audit.rs:1199
 msgid "Could not determine automatic update status"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1214
+#: crates/linux-defender-core/src/audit.rs:1223
 msgid "System reboot required to apply updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1216
+#: crates/linux-defender-core/src/audit.rs:1225
 msgid "Reboot the system to apply pending security updates"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1238
+#: crates/linux-defender-core/src/audit.rs:1247
 msgid "fail2ban is active and protecting services"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1239
+#: crates/linux-defender-core/src/audit.rs:1248
 msgid "Start fail2ban to protect against brute force attacks"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1246
+#: crates/linux-defender-core/src/audit.rs:1255
 msgid "CrowdSec is active with community threat intelligence"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1247
+#: crates/linux-defender-core/src/audit.rs:1256
 msgid "Start CrowdSec for collaborative intrusion prevention"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1263
+#: crates/linux-defender-core/src/audit.rs:1272
 msgid "{name} is installed but not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1283
+#: crates/linux-defender-core/src/audit.rs:1292
 msgid "No intrusion detection system found"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1285
+#: crates/linux-defender-core/src/audit.rs:1294
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1313
+#: crates/linux-defender-core/src/audit.rs:1322
 msgid "SSH server is not running (no remote attack surface)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1327
+#: crates/linux-defender-core/src/audit.rs:1336
 msgid "SSH server is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1337
+#: crates/linux-defender-core/src/audit.rs:1346
 msgid "Could not read SSH configuration"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1356
+#: crates/linux-defender-core/src/audit.rs:1365
 msgid "Root login: {value}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1368
+#: crates/linux-defender-core/src/audit.rs:1377
 msgid "Root login is allowed ({value})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1374
+#: crates/linux-defender-core/src/audit.rs:1383
 msgid "Disable root SSH login for security"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1389
+#: crates/linux-defender-core/src/audit.rs:1398
 msgid "Password authentication is disabled (key-only)"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1397
+#: crates/linux-defender-core/src/audit.rs:1406
 msgid "Password authentication is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1399
+#: crates/linux-defender-core/src/audit.rs:1408
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1417
+#: crates/linux-defender-core/src/audit.rs:1426
 msgid "X11 forwarding is disabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1425
+#: crates/linux-defender-core/src/audit.rs:1434
 msgid "X11 forwarding is enabled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1427
+#: crates/linux-defender-core/src/audit.rs:1436
 msgid "Disable X11 forwarding to reduce attack surface"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1490
+#: crates/linux-defender-core/src/audit.rs:1499
 msgid "Application firewalls"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1513
+#: crates/linux-defender-core/src/audit.rs:1522
 msgid "Portmaster is running and protecting connections"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1539
+#: crates/linux-defender-core/src/audit.rs:1548
 msgid "Authorize Linux Defender in Portmaster for per-module health"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1545
+#: crates/linux-defender-core/src/audit.rs:1554
 msgid "Authorize"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1556
+#: crates/linux-defender-core/src/audit.rs:1565
 msgid "Portmaster is installed but not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1558
+#: crates/linux-defender-core/src/audit.rs:1567
 msgid "Start the Portmaster service to enable network protection"
 msgstr ""
 
 #. Translators: The em dash separates the detection result from the component description.
-#: crates/linux-defender-core/src/audit.rs:1572
+#: crates/linux-defender-core/src/audit.rs:1581
 msgid "Not detected — optional network monitor and application firewall"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1588
+#: crates/linux-defender-core/src/audit.rs:1597
 msgid "Could not probe Portmaster: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1651
+#: crates/linux-defender-core/src/audit.rs:1660
 msgid "{name} is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1658
+#: crates/linux-defender-core/src/audit.rs:1667
 msgid "Install {name} for comprehensive security auditing"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1664
+#: crates/linux-defender-core/src/audit.rs:1673
 msgid "Install chkrootkit for rootkit detection"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1667
+#: crates/linux-defender-core/src/audit.rs:1676
 msgid "Install rkhunter for rootkit detection"
 msgstr ""
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
-#: crates/linux-defender-core/src/audit.rs:1685
+#: crates/linux-defender-core/src/audit.rs:1694
 msgid "Could not run {name}: administrator authorization is unavailable"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1709
+#: crates/linux-defender-core/src/audit.rs:1718
 msgid "Authentication was cancelled"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1717
+#: crates/linux-defender-core/src/audit.rs:1726
 msgid "Lynis audit timed out after 5 minutes"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1719
+#: crates/linux-defender-core/src/audit.rs:1728
 msgid "Rootkit scan timed out after 5 minutes"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1739
-#: crates/linux-defender-core/src/audit.rs:1786
+#: crates/linux-defender-core/src/audit.rs:1748
+#: crates/linux-defender-core/src/audit.rs:1795
 msgid "Failed to run Lynis: {error}"
 msgstr ""
 
 #. Translators: Keep `{name}` and `{error}` unchanged; they are placeholders.
-#: crates/linux-defender-core/src/audit.rs:1745
+#: crates/linux-defender-core/src/audit.rs:1754
 msgid "Failed to run {name}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1815
+#: crates/linux-defender-core/src/audit.rs:1824
 msgid "Score: {score}/100"
 msgstr ""
 
 #. Translators: Keep the quoted shell command unchanged.
-#: crates/linux-defender-core/src/audit.rs:1823
+#: crates/linux-defender-core/src/audit.rs:1832
 msgid "Run 'sudo lynis audit system' for detailed recommendations"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1840
+#: crates/linux-defender-core/src/audit.rs:1849
 msgid "Audit completed (exit code {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1897
-#: crates/linux-defender-core/src/audit.rs:1911
+#: crates/linux-defender-core/src/audit.rs:1906
+#: crates/linux-defender-core/src/audit.rs:1920
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1925
+#: crates/linux-defender-core/src/audit.rs:1934
 msgid "Rootkit Scan"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1928
+#: crates/linux-defender-core/src/audit.rs:1937
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1955
+#: crates/linux-defender-core/src/audit.rs:1964
 msgid "No rootkits detected"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:1967
+#: crates/linux-defender-core/src/audit.rs:1976
 msgid "{count} potential rootkit detected"
 msgid_plural "{count} potential rootkits detected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: crates/linux-defender-core/src/audit.rs:1975
+#: crates/linux-defender-core/src/audit.rs:1984
 msgid "Investigate the detected threats immediately"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit.rs:2138
+#: crates/linux-defender-core/src/audit.rs:2147
 #: crates/linux-defender-core/src/audit/firewall.rs:900
 msgid "Firewall"
 msgstr ""
@@ -814,41 +815,41 @@ msgstr ""
 msgid "The package install request returned incomplete or invalid output."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:31
+#: crates/linux-defender-core/src/audit/services.rs:33
 msgid "The ClamAV daemon service is not installed."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:35
+#: crates/linux-defender-core/src/audit/services.rs:44
 msgid "Administrator authorization for changing service state is unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:41
+#: crates/linux-defender-core/src/audit/services.rs:50
 msgid "The system service manager was not found at a trusted system path."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:55
+#: crates/linux-defender-core/src/audit/services.rs:60
 msgid "The service request could not be started."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:57
+#: crates/linux-defender-core/src/audit/services.rs:62
 msgid "The service request timed out."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:62
+#: crates/linux-defender-core/src/audit/services.rs:67
 msgid ""
 "Administrator authorization for changing service state was denied or "
 "unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:73
+#: crates/linux-defender-core/src/audit/services.rs:78
 msgid "Could not change the {service} service (exit {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:82
+#: crates/linux-defender-core/src/audit/services.rs:87
 msgid "Could not change the {service} service: {detail}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:89
+#: crates/linux-defender-core/src/audit/services.rs:94
 msgid "The service request returned incomplete or invalid output."
 msgstr ""
 
@@ -1666,47 +1667,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:576
+#: crates/linux-defender-core/src/host.rs:680
 msgid "clamd daemon is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:582
+#: crates/linux-defender-core/src/host.rs:686
 msgid "clamd service is installed but not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:588
+#: crates/linux-defender-core/src/host.rs:692
 msgid "clamd is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:593
+#: crates/linux-defender-core/src/host.rs:697
 msgid "clamd daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1544
+#: crates/linux-defender-core/src/host.rs:1673
 msgid "Daemon not responding: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1547
+#: crates/linux-defender-core/src/host.rs:1676
 msgid "{binary} found but returned error: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1552
+#: crates/linux-defender-core/src/host.rs:1681
 msgid "{service} is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1555
+#: crates/linux-defender-core/src/host.rs:1684
 msgid "No virus database files found in {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1561
+#: crates/linux-defender-core/src/host.rs:1690
 msgid "Error accessing database {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1567
+#: crates/linux-defender-core/src/host.rs:1696
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1577
+#: crates/linux-defender-core/src/host.rs:1706
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1826,35 +1827,35 @@ msgid ""
 "installed and try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:767
+#: crates/linux-defender-core/src/platform.rs:810
 msgid "Invalid integration destination: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:771
+#: crates/linux-defender-core/src/platform.rs:814
 msgid "Integration destination escapes {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:775
+#: crates/linux-defender-core/src/platform.rs:818
 msgid "Integration destination contains a symlink: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:792
+#: crates/linux-defender-core/src/platform.rs:835
 msgid "Failed to create {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:795
+#: crates/linux-defender-core/src/platform.rs:838
 msgid "Failed to write {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:798
+#: crates/linux-defender-core/src/platform.rs:841
 msgid "Failed to inspect {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:801
+#: crates/linux-defender-core/src/platform.rs:844
 msgid "Failed to set permissions on {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:804
+#: crates/linux-defender-core/src/platform.rs:847
 msgid "Failed to remove {path}: {error}"
 msgstr ""
 
@@ -3069,7 +3070,7 @@ msgid "Not now"
 msgstr ""
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:793 desktop/src/pages/Components.tsx:380
+#: desktop/src/pages/Audit.tsx:811 desktop/src/pages/Components.tsx:407
 msgid "Installing…"
 msgstr ""
 
@@ -3135,7 +3136,7 @@ msgstr ""
 msgid "Could not open documentation: {error}"
 msgstr ""
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:812
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:830
 #: desktop/src/pages/Network.tsx:561
 msgid "Open in browser"
 msgstr ""
@@ -3408,11 +3409,12 @@ msgid "Cancelled"
 msgstr ""
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
-#: desktop/src/pages/Audit.tsx:720 desktop/src/pages/Components.tsx:202
-#: desktop/src/pages/Logs.tsx:115 desktop/src/pages/Logs.tsx:130
-#: desktop/src/pages/Overview.tsx:52 desktop/src/pages/Overview.tsx:231
-#: desktop/src/pages/Results.tsx:73 desktop/src/pages/Results.tsx:87
-#: desktop/src/pages/Results.tsx:94
+#: desktop/src/pages/Audit.tsx:610 desktop/src/pages/Audit.tsx:738
+#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Components.tsx:329
+#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Logs.tsx:115
+#: desktop/src/pages/Logs.tsx:130 desktop/src/pages/Overview.tsx:52
+#: desktop/src/pages/Overview.tsx:231 desktop/src/pages/Results.tsx:73
+#: desktop/src/pages/Results.tsx:87 desktop/src/pages/Results.tsx:94
 #: desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:38 desktop/src/pages/Urlscan.tsx:338
@@ -3491,15 +3493,15 @@ msgid ""
 "Optional administrator-authorized Lynis, chkrootkit, and rkhunter scans."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:634
+#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:652
 msgid "Checking"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:103 desktop/src/pages/Audit.tsx:596
+#: desktop/src/pages/Audit.tsx:103
 msgid "Pass"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:104 desktop/src/pages/Audit.tsx:596
+#: desktop/src/pages/Audit.tsx:104
 msgid "Warning"
 msgstr ""
 
@@ -3516,158 +3518,160 @@ msgstr ""
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:297
+#: desktop/src/pages/Audit.tsx:298
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:298
+#: desktop/src/pages/Audit.tsx:299
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:299
+#: desktop/src/pages/Audit.tsx:300
 msgid "Security audit completed"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:337
+#: desktop/src/pages/Audit.tsx:339
 msgid "Could not receive progressive audit results: {error}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:395
+#: desktop/src/pages/Audit.tsx:397
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:400
+#: desktop/src/pages/Audit.tsx:402
 msgid "The selected application did not start"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:413
+#: desktop/src/pages/Audit.tsx:415
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:416
+#: desktop/src/pages/Audit.tsx:418
 msgid "Portmaster authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:420
 msgid "Portmaster authorization was not granted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:485 desktop/src/pages/Audit.tsx:519
-#: desktop/src/pages/Components.tsx:259 desktop/src/pages/Components.tsx:291
+#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Audit.tsx:521
+#: desktop/src/pages/Components.tsx:262 desktop/src/pages/Components.tsx:294
 msgid "Administrator authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:489 desktop/src/pages/Components.tsx:295
+#: desktop/src/pages/Audit.tsx:491 desktop/src/pages/Components.tsx:298
 msgid "The service request did not complete."
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:494 desktop/src/pages/Components.tsx:300
+#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Components.tsx:303
 msgid "Started {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:499 desktop/src/pages/Components.tsx:305
+#: desktop/src/pages/Audit.tsx:501 desktop/src/pages/Components.tsx:308
 msgid "Stopped {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:523 desktop/src/pages/Components.tsx:263
+#: desktop/src/pages/Audit.tsx:525 desktop/src/pages/Components.tsx:266
 msgid "The package install did not complete."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:529 desktop/src/pages/Components.tsx:269
+#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:272
 msgid "Installed {name}. Reboot to finish."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:530 desktop/src/pages/Components.tsx:270
+#: desktop/src/pages/Audit.tsx:532 desktop/src/pages/Components.tsx:273
 msgid "Installed {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:557
+#: desktop/src/pages/Audit.tsx:566
 msgid "Running all security scans…"
 msgstr ""
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:559 desktop/src/pages/Audit.tsx:618
+#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Audit.tsx:634
 msgid "Running {tool}…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:564
+#: desktop/src/pages/Audit.tsx:573
 msgid "Run all security scans"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:570
+#: desktop/src/pages/Audit.tsx:579
 msgid "System security audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:571
+#: desktop/src/pages/Audit.tsx:580
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
 "authorization."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:578
+#: desktop/src/pages/Audit.tsx:587
 msgid "Auditing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:578
+#: desktop/src/pages/Audit.tsx:587
 msgid "Refresh audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:584
+#: desktop/src/pages/Audit.tsx:592
 msgid "Hide missing optional items"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:585
+#: desktop/src/pages/Audit.tsx:593
 msgid "Include limited local malware scan"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:592 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:602 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:592
+#: desktop/src/pages/Audit.tsx:602
 msgid "Checking your system…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:592
+#: desktop/src/pages/Audit.tsx:602
 msgid "Action recommended"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:593
+#: desktop/src/pages/Audit.tsx:603
 msgid "Essential security checks are passing."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:593
+#: desktop/src/pages/Audit.tsx:603
 msgid "Running the essential security checks."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:593
+#: desktop/src/pages/Audit.tsx:603
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:596
-msgid "{count} issue"
-msgid_plural "{count} issues"
-msgstr[0] ""
-msgstr[1] ""
-
-#: desktop/src/pages/Audit.tsx:596
-msgid "unavailable or skipped"
+#: desktop/src/pages/Audit.tsx:607
+msgid "Issues"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:601
+#: desktop/src/pages/Audit.tsx:608
+msgid "Warnings"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:609
+msgid "Passed"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:617
 msgid "Deep scans"
 msgstr ""
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:618
 msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
@@ -3675,223 +3679,227 @@ msgid ""
 msgstr ""
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:608
+#: desktop/src/pages/Audit.tsx:624
 msgid "Learn more about Deep scans"
 msgstr ""
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:623
+#: desktop/src/pages/Audit.tsx:639
 msgid "Run {tool}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:636
+#: desktop/src/pages/Audit.tsx:654
 msgid "Essentials"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:636
+#: desktop/src/pages/Audit.tsx:654
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:642
+#: desktop/src/pages/Audit.tsx:660
 msgid "Acknowledged"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:643
+#: desktop/src/pages/Audit.tsx:661
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:648
+#: desktop/src/pages/Audit.tsx:666
 msgid "Revoking…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:648
+#: desktop/src/pages/Audit.tsx:666
 msgid "Revoke"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:673
+msgid "Optional hardening"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:674
 msgid ""
 "Optional hardening checks are informational. They do not affect the "
 "Protected status above."
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:683
+#: desktop/src/pages/Audit.tsx:701
 msgid "Portmaster — not detected (optional)"
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:688
+#: desktop/src/pages/Audit.tsx:706
 msgid "Portmaster — could not probe"
 msgstr ""
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:700
+#: desktop/src/pages/Audit.tsx:718
 #: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:708
+#: desktop/src/pages/Audit.tsx:726
 msgid "No audit details were returned."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:730
+#: desktop/src/pages/Audit.tsx:748
 msgid "All interfaces"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:731
+#: desktop/src/pages/Audit.tsx:749
 msgid "IPv6"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:731
+#: desktop/src/pages/Audit.tsx:749
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:732 desktop/src/pages/Database.tsx:315
+#: desktop/src/pages/Audit.tsx:750 desktop/src/pages/Database.tsx:315
 #: desktop/src/pages/Overview.tsx:54
 msgid "Unavailable"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:736
+#: desktop/src/pages/Audit.tsx:754
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:736
+#: desktop/src/pages/Audit.tsx:754
 msgid "Snapshot limit reached"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:738
+#: desktop/src/pages/Audit.tsx:756
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:740
+#: desktop/src/pages/Audit.tsx:758
 msgid "Protocol"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:740 desktop/src/pages/Network.tsx:339
+#: desktop/src/pages/Audit.tsx:758 desktop/src/pages/Network.tsx:339
 msgid "Local address"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:740
+#: desktop/src/pages/Audit.tsx:758
 msgid "Port"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:740
+#: desktop/src/pages/Audit.tsx:758
 msgid "Binding"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:740 desktop/src/pages/Network.tsx:344
+#: desktop/src/pages/Audit.tsx:758 desktop/src/pages/Network.tsx:344
 msgid "Process"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:776 desktop/src/pages/Components.tsx:246
+#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Components.tsx:249
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:778 desktop/src/pages/Components.tsx:249
+#: desktop/src/pages/Audit.tsx:796 desktop/src/pages/Components.tsx:252
 msgid "Could not copy command: {error}"
 msgstr ""
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Components.tsx:381
+#: desktop/src/pages/Audit.tsx:812 desktop/src/pages/Components.tsx:408
 msgid "Install {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:800 desktop/src/pages/Components.tsx:389
+#: desktop/src/pages/Audit.tsx:818 desktop/src/pages/Components.tsx:416
 msgid "Start {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:805 desktop/src/pages/Components.tsx:394
+#: desktop/src/pages/Audit.tsx:823 desktop/src/pages/Components.tsx:421
 msgid "Stop {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:810
+#: desktop/src/pages/Audit.tsx:828
 msgid "Authorizing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:812
+#: desktop/src/pages/Audit.tsx:830
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:813
+#: desktop/src/pages/Audit.tsx:831
 msgid "Acknowledging…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:813
+#: desktop/src/pages/Audit.tsx:831
 msgid "Acknowledge"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:815 desktop/src/pages/Components.tsx:436
+#: desktop/src/pages/Audit.tsx:833 desktop/src/pages/Components.tsx:463
 #: desktop/src/pages/Logs.tsx:436 desktop/src/pages/Logs.tsx:461
 #: desktop/src/pages/Scan.tsx:891 desktop/src/pages/Scan.tsx:936
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:131
+#: desktop/src/pages/Components.tsx:129
 msgid "Virus Scanner"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:133
+#: desktop/src/pages/Components.tsx:131
 msgid "Database Updater"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:135
+#: desktop/src/pages/Components.tsx:133
 msgid "Daemon Scanner Client"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:137
+#: desktop/src/pages/Components.tsx:135
 msgid "Scanner Daemon"
 msgstr ""
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/Components.tsx:151
+#: desktop/src/pages/Components.tsx:149
 msgid "clamscan performs on-demand virus scans."
 msgstr ""
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:156
+#: desktop/src/pages/Components.tsx:154
 msgid "freshclam downloads current virus definitions."
 msgstr ""
 
 #. Translators: Keep clamdscan and clamd unchanged; they are command and service names.
-#: desktop/src/pages/Components.tsx:161
+#: desktop/src/pages/Components.tsx:159
 msgid "clamdscan uses the clamd daemon for faster scanning."
 msgstr ""
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:166
+#: desktop/src/pages/Components.tsx:164
 msgid "clamd is the ClamAV daemon for faster scans."
 msgstr ""
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:176
+#: desktop/src/pages/Components.tsx:174
 msgid "After installation, update virus definitions with freshclam."
 msgstr ""
 
 #. Translators: Keep the embedded shell commands and service name unchanged.
-#: desktop/src/pages/Components.tsx:181
+#: desktop/src/pages/Components.tsx:179
 msgid ""
 "Enable the service for automatic updates: sudo systemctl enable clamav-"
 "freshclam; sudo systemctl start clamav-freshclam"
 msgstr ""
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:186
+#: desktop/src/pages/Components.tsx:184
 msgid "Requires the clamd daemon to be running."
 msgstr ""
 
 #. Translators: Keep the embedded file path, command, and command-line options unchanged.
-#: desktop/src/pages/Components.tsx:191
+#: desktop/src/pages/Components.tsx:189
 msgid ""
 "Configuration is auto-detected in Preferences. On Fedora, Linux Defender "
 "uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify "
@@ -3899,91 +3907,135 @@ msgid ""
 "ping 3"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:109
+#: desktop/src/pages/Components.tsx:197 desktop/src/pages/Logs.tsx:109
 msgid "Running"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:199
+#: desktop/src/pages/Components.tsx:197
 #: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Installed"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:111
+#: desktop/src/pages/Components.tsx:198 desktop/src/pages/Logs.tsx:111
 msgid "Stopped"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:113
+#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:113
 #: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Not installed"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:232
+#: desktop/src/pages/Components.tsx:235
 msgid "Could not check component status: {error}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:325
+#: desktop/src/pages/Components.tsx:328 desktop/src/pages/Components.tsx:329
+#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:344
+#: desktop/src/pages/Components.tsx:377 desktop/src/pages/Database.tsx:295
+#: desktop/src/pages/Database.tsx:319
+msgid "Checking…"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:328
+msgid "Unknown distribution"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:332
+msgid "Available for this host"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:332
+msgid "Manual setup only"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:338
 msgid "ClamAV components"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:326
+#: desktop/src/pages/Components.tsx:339
 msgid ""
 "Install missing ClamAV tools, start or stop the daemon, and review setup "
 "commands for your distribution. Actions ask for administrator authorization "
 "and run only when you choose them."
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:355
-#: desktop/src/pages/Database.tsx:295 desktop/src/pages/Database.tsx:319
-msgid "Checking…"
-msgstr ""
-
-#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Database.tsx:295
+#: desktop/src/pages/Components.tsx:344 desktop/src/pages/Database.tsx:295
 #: desktop/src/pages/Scan.tsx:836
 msgid "Refresh status"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:337
-msgid "Detected host family: {distro}."
+#: desktop/src/pages/Components.tsx:352
+msgid "Host environment"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:342
-msgid "Components Status"
+#: desktop/src/pages/Components.tsx:353
+msgid ""
+"ClamAV tools are detected on the host in every package format, including "
+"Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages."
 msgstr ""
 
 #: desktop/src/pages/Components.tsx:355
+msgid "Host family"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:356
+msgid "Package format"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:357
+msgid "Automatic install"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:364
+msgid "Component status"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:377
 msgid "Version unavailable"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:401
-msgid "Hide details"
+#: desktop/src/pages/Components.tsx:400
+msgid ""
+"Automatic installation is unavailable for this host. Use the setup command "
+"in details below."
 msgstr ""
 
 #: desktop/src/pages/Components.tsx:401
+msgid ""
+"Automatic service control is unavailable for this host. Use the command in "
+"details below."
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:428
+msgid "Hide details"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:428
 msgid "Show details"
 msgstr ""
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Components.tsx:408
+#: desktop/src/pages/Components.tsx:435
 msgid "ClamAV documentation"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:414
+#: desktop/src/pages/Components.tsx:441
 msgid "Suggested for the detected system:"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:417
+#: desktop/src/pages/Components.tsx:444
 msgid "Commands for supported distributions:"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:436
+#: desktop/src/pages/Components.tsx:463
 msgid "Copied: {command}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:436
+#: desktop/src/pages/Components.tsx:463
 msgid "Copy command: {command}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:436
+#: desktop/src/pages/Components.tsx:463
 msgid "Copied"
 msgstr ""
 

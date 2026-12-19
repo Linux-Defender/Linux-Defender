@@ -4,6 +4,24 @@
 
 ### Added
 
+- Audit and Components received a second clarity pass. Audit now leads with one
+  `.audit-status` card carrying labeled **Issues / Warnings / Passed / Unknown**
+  metrics, moves **Learn more** into the opt-in controls row, nests completed
+  deep-scan results inside the top **Deep scans** card, flattens **Essentials**,
+  and groups informational tiers under **Optional hardening**; background audit
+  refreshes no longer fire a duplicate summary toast. Components adds a **Host
+  environment** card that names the detected host family, package format
+  (Flatpak, AppImage, Snap, DEB, RPM, AUR, Nix or native/source) and whether
+  automatic installation is available, and disables automatic actions with a
+  manual-command explanation when the host has no installer or supported
+  ClamAV service manager. ClamAV daemon control now supports systemd, OpenRC
+  and runit through fixed commands, and installation-format detection names
+  Snap, Nix and Arch packages as well as AppImage. Desktop page-header action
+  buttons now stay on one right-aligned row until the narrow breakpoint.
+  Added `componentsView` unit tests for every distro family plus NixOS manual
+  and Alpine-in-Flatpak UI flows (25 total), expanded host/format Rust tests,
+  refreshed the 13 screenshots and updated catalogs to 1,860 messages (Japanese
+  draft 1,391).
 - Reviewed ClamUI's next translation-only commit `da7d8854` (upstream #667), which refines Estonian Weblate translations. Synced its 26 refreshed entries into `po/et.po` (including corrected singular/plural database-age strings and the updated Contributors, Paths, Debug, Phishing and General labels), advanced the `parity-lock.json` pin to `da7d8854700c129a6b0f60008cac7c5491c80139` (reviewed 2026-12-19), and refreshed the current-pin references in the parity matrix, fork status, signing guide and release notes; `check-upstream-freshness.py` reports zero drift.
 - Upstream Freshness now watches more than repository heads: every reviewed
   source pins its latest release tag plus a digest of the release notes and
@@ -11,7 +29,7 @@
   pinned as readable-text fingerprints, and the host ClamAV engine release has
   its own pin. One issue is opened on drift, the report is uploaded, and a clean
   run closes the issue automatically.
-- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,395 of 1,849
+- Japanese is tracked as a gettext draft: `po/ja.po` carries 1,391 of 1,860
   messages imported from ClamUI, adapted to this product's names, and updated
   with upstream's YARA-X translations. It stays out of the language picker and
   every package until complete, but its display name and date format are

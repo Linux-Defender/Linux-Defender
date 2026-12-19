@@ -580,24 +580,81 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
+fn installation_type_from(
+    flatpak: bool,
+    snap: bool,
+    appimage: bool,
+    development: bool,
+    nix: bool,
+    debian_package: bool,
+    rpm_package: bool,
+    arch_package: bool,
+) -> &'static str {
+    if flatpak {
+        "Flatpak"
+    } else if snap {
+        "Snap"
+    } else if appimage {
+        "AppImage"
+    } else if development {
+        "Development (source)"
+    } else if nix {
+        "Nix Package"
+    } else if debian_package {
+        "Debian/Ubuntu Package"
+    } else if rpm_package {
+        "RPM Package"
+    } else if arch_package {
+        "Arch Package"
+    } else {
+        "Native"
+    }
+}
+
 fn system_info() -> Value {
     let flatpak = is_flatpak();
+    let snap = crate::common::is_snap();
     let executable = std::env::current_exe().ok();
-    let installation_type = if flatpak {
-        "Flatpak".to_owned()
-    } else if std::env::var_os("APPIMAGE").is_some() {
-        "AppImage".to_owned()
-    } else if executable
+    let appimage = !flatpak
+        && std::env::var_os("APPIMAGE").is_some()
+        && std::env::var_os("APPDIR").is_some_and(|appdir| {
+            executable.as_ref().is_some_and(|path| {
+                crate::common::appimage_gui_cwd(Some(appdir.as_os_str()), path).is_some()
+            })
+        });
+    let development = executable
         .as_ref()
-        .is_some_and(|path| path.components().any(|part| part.as_os_str() == "target"))
-    {
-        "Development (source)".to_owned()
-    } else if package_owns_executable("dpkg", "-S", executable.as_deref()) {
-        "Debian/Ubuntu Package".to_owned()
-    } else if package_owns_executable("rpm", "-qf", executable.as_deref()) {
-        "RPM Package".to_owned()
+        .is_some_and(|path| path.components().any(|part| part.as_os_str() == "target"));
+    let nix = executable
+        .as_ref()
+        .is_some_and(|path| path.starts_with("/nix/store"));
+    let installation_type = installation_type_from(
+        flatpak,
+        snap,
+        appimage,
+        development,
+        nix,
+        false,
+        false,
+        false,
+    );
+    // Package-ownership probes are host commands (three of them through
+    // flatpak-spawn), so only ask when no runtime format already named the
+    // installation.
+    let installation_type = if installation_type == "Native" {
+        installation_type_from(
+            false,
+            false,
+            false,
+            false,
+            false,
+            package_owns_executable("dpkg", "-S", executable.as_deref()),
+            package_owns_executable("rpm", "-qf", executable.as_deref()),
+            package_owns_executable("pacman", "-Qo", executable.as_deref()),
+        )
     } else {
-        "Native".to_owned()
+        installation_type
     };
 
     json!({
@@ -1743,6 +1800,69 @@ pub fn start_monitor(ctx: Context) -> AppResult<MonitorHandle> {
         shared,
         thread: Mutex::new(Some(thread)),
     })
+}
+
+#[cfg(test)]
+mod installation_type_tests {
+    use super::installation_type_from;
+
+    #[test]
+    fn every_supported_installation_format_is_named() {
+        // Runtime formats win over package ownership because their executables
+        // are mounted or confined copies, not the package-managed file.
+        assert_eq!(
+            installation_type_from(true, false, false, false, false, false, false, false),
+            "Flatpak"
+        );
+        assert_eq!(
+            installation_type_from(false, true, false, false, false, false, false, false),
+            "Snap"
+        );
+        assert_eq!(
+            installation_type_from(false, false, true, false, false, false, false, false),
+            "AppImage"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, true, false, false, false, false),
+            "Development (source)"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, false, true, false, false, false),
+            "Nix Package"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, false, false, true, false, false),
+            "Debian/Ubuntu Package"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, false, false, false, true, false),
+            "RPM Package"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, false, false, false, false, true),
+            "Arch Package"
+        );
+        assert_eq!(
+            installation_type_from(false, false, false, false, false, false, false, false),
+            "Native"
+        );
+    }
+
+    #[test]
+    fn runtime_formats_take_precedence_over_stale_package_ownership() {
+        assert_eq!(
+            installation_type_from(true, true, true, true, true, true, true, true),
+            "Flatpak"
+        );
+        assert_eq!(
+            installation_type_from(false, true, true, true, true, true, true, true),
+            "Snap"
+        );
+        assert_eq!(
+            installation_type_from(false, false, true, true, true, true, true, true),
+            "AppImage"
+        );
+    }
 }
 
 #[cfg(test)]

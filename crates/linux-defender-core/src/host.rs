@@ -517,66 +517,167 @@ fn host_systemd_unit_exists(name: &str) -> bool {
     .unwrap_or(false)
 }
 
-/// Resolve the installed ClamAV daemon unit for explicit Start/Stop actions.
-/// Only the three fixed unit names are ever considered; PATH is not consulted.
-pub(crate) fn clamd_service_unit() -> Option<&'static str> {
-    ["clamav-daemon", "clamd@scan", "clamd"]
-        .into_iter()
-        .find(|service| {
-            let active = run_host(
-                "systemctl",
-                &["is-active".to_owned(), (*service).to_owned()],
-                Some(5),
-            )
-            .map(|output| {
-                String::from_utf8_lossy(&output.stdout)
-                    .trim()
-                    .eq_ignore_ascii_case("active")
-            })
-            .unwrap_or(false);
-            active || host_systemd_unit_exists(service)
-        })
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) enum ClamdManager {
+    Systemd,
+    OpenRc,
+    Runit,
 }
 
-fn clamd_daemon_status() -> (String, Option<String>) {
-    let mut saw_service = false;
-    for service in [
-        "clamav-daemon.service",
-        "clamd@scan.service",
-        "clamd.service",
-    ] {
-        let Ok(output) = run_host(
-            "systemctl",
-            &["is-active".to_owned(), service.to_owned()],
-            Some(5),
-        ) else {
-            continue;
-        };
-        let state = String::from_utf8_lossy(&output.stdout)
-            .trim()
-            .to_ascii_lowercase();
-        if state == "active" {
-            return ("running".to_owned(), Some(format!("{service} is active")));
-        }
-        if matches!(
-            state.as_str(),
-            "inactive" | "failed" | "activating" | "deactivating"
-        ) && host_systemd_unit_exists(service)
-        {
-            saw_service = true;
+/// The installed ClamAV daemon service as the host actually manages it.
+/// Systemd unit names, the OpenRC service name and the runit service path are
+/// fixed allowlists; nothing from a request or environment becomes an argument.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub(crate) struct ClamdService {
+    pub(crate) manager: ClamdManager,
+    pub(crate) unit: &'static str,
+}
+
+impl ClamdService {
+    pub(crate) fn display_name(self) -> &'static str {
+        self.unit
+    }
+
+    pub(crate) fn start_command(self) -> String {
+        match self.manager {
+            ClamdManager::Systemd => format!("sudo systemctl start {}", self.unit),
+            ClamdManager::OpenRc => format!("sudo rc-service {} start", self.unit),
+            ClamdManager::Runit => format!("sudo sv start /var/service/{}", self.unit),
         }
     }
-    if !pids_named("clamd").is_empty()
+
+    /// Fixed program and arguments for an explicit start/stop request. The
+    /// caller resolves the program through the trusted host path allowlist and
+    /// runs it through pkexec; no shell string is ever constructed.
+    pub(crate) fn control(self, action: &str) -> Option<(&'static str, Vec<String>)> {
+        if !matches!(action, "start" | "stop") {
+            return None;
+        }
+        match self.manager {
+            ClamdManager::Systemd => {
+                Some(("systemctl", vec![action.to_owned(), self.unit.to_owned()]))
+            }
+            ClamdManager::OpenRc => {
+                Some(("rc-service", vec![self.unit.to_owned(), action.to_owned()]))
+            }
+            ClamdManager::Runit => Some((
+                "sv",
+                vec![action.to_owned(), format!("/var/service/{}", self.unit)],
+            )),
+        }
+    }
+}
+
+fn host_path_is_dir(path: &str) -> bool {
+    run_host("test", &["-d".to_owned(), path.to_owned()], Some(5))
+        .map(|output| output.status.success())
+        .unwrap_or(false)
+}
+
+fn proc_clamd_running() -> bool {
+    !pids_named("clamd").is_empty()
         || run_host("pgrep", &["-x".to_owned(), "clamd".to_owned()], Some(5))
             .map(|output| output.status.success())
             .unwrap_or(false)
-    {
+}
+
+fn systemd_clamd_service_and_active() -> (Option<&'static str>, bool) {
+    for service in ["clamav-daemon", "clamd@scan", "clamd"] {
+        let active = run_host(
+            "systemctl",
+            &["is-active".to_owned(), service.to_owned()],
+            Some(5),
+        )
+        .map(|output| {
+            String::from_utf8_lossy(&output.stdout)
+                .trim()
+                .eq_ignore_ascii_case("active")
+        })
+        .unwrap_or(false);
+        if active || host_systemd_unit_exists(service) {
+            return (Some(service), active);
+        }
+    }
+    (None, false)
+}
+
+fn openrc_clamd_running() -> bool {
+    run_host(
+        "rc-service",
+        &["clamd".to_owned(), "status".to_owned()],
+        Some(5),
+    )
+    .map(|output| output.status.success())
+    .unwrap_or(false)
+}
+
+fn runit_clamd_running() -> bool {
+    run_host(
+        "sv",
+        &["status".to_owned(), "/var/service/clamd".to_owned()],
+        Some(5),
+    )
+    .map(|output| {
+        String::from_utf8_lossy(&output.stdout)
+            .trim_start()
+            .starts_with("run:")
+    })
+    .unwrap_or(false)
+}
+
+fn clamd_service_probe() -> (Option<ClamdService>, bool) {
+    let (systemd_unit, systemd_active) = systemd_clamd_service_and_active();
+    if let Some(unit) = systemd_unit {
+        return (
+            Some(ClamdService {
+                manager: ClamdManager::Systemd,
+                unit,
+            }),
+            systemd_active || proc_clamd_running(),
+        );
+    }
+    if host_path_is_dir("/var/service/clamd") {
+        return (
+            Some(ClamdService {
+                manager: ClamdManager::Runit,
+                unit: "clamd",
+            }),
+            runit_clamd_running() || proc_clamd_running(),
+        );
+    }
+    if config_file_exists("/etc/init.d/clamd") {
+        return (
+            Some(ClamdService {
+                manager: ClamdManager::OpenRc,
+                unit: "clamd",
+            }),
+            openrc_clamd_running() || proc_clamd_running(),
+        );
+    }
+    (None, proc_clamd_running())
+}
+
+/// Resolve the installed ClamAV daemon service for explicit Start/Stop actions.
+/// Supports systemd, OpenRC (Alpine/Gentoo) and runit (Void) using fixed names.
+pub(crate) fn clamd_service() -> Option<ClamdService> {
+    clamd_service_probe().0
+}
+
+pub(crate) fn clamd_daemon_status() -> (String, Option<String>) {
+    let (service, running) = clamd_service_probe();
+    if running {
+        if let Some(systemd) = service.filter(|service| service.manager == ClamdManager::Systemd) {
+            return (
+                "running".to_owned(),
+                Some(format!("{}.service is active", systemd.unit)),
+            );
+        }
         return (
             "running".to_owned(),
             Some(tr!("clamd daemon is running").to_owned()),
         );
     }
-    if saw_service {
+    if service.is_some() {
         return (
             "stopped".to_owned(),
             Some(tr!("clamd service is installed but not active").to_owned()),
@@ -981,6 +1082,21 @@ pub(crate) enum Distro {
 
 pub(crate) fn distro() -> Option<Distro> {
     parse_distro(&read_host_file("/etc/os-release").ok()?)
+}
+
+fn distro_id(distro: Option<Distro>) -> &'static str {
+    match distro {
+        Some(Distro::Debian) => "debian",
+        Some(Distro::Fedora) => "fedora",
+        Some(Distro::FedoraAtomic) => "fedora_atomic",
+        Some(Distro::Arch) => "arch",
+        Some(Distro::Suse) => "suse",
+        Some(Distro::NixOS) => "nixos",
+        Some(Distro::Alpine) => "alpine",
+        Some(Distro::Gentoo) => "gentoo",
+        Some(Distro::Void) => "void",
+        None => "unknown",
+    }
 }
 
 /// Resolve a distribution family from an os-release document. Only the exact
@@ -1435,6 +1551,7 @@ pub fn components_status(config_path: Option<&str>) -> Value {
     let freshclam = check_tool("freshclam");
     let clamdscan = check_tool("clamdscan");
     let (daemon_status, daemon_detail) = clamd_daemon_status();
+    let clamd_service = clamd_service();
     let mut rows = [
         ("clamscan", "ClamAV Scanner", clamscan),
         ("freshclam", "Virus Database Updater", freshclam),
@@ -1464,7 +1581,16 @@ pub fn components_status(config_path: Option<&str>) -> Value {
             .then(|| install_command("clamd"))
             .flatten(),
     });
-    json!({"components": rows, "database": database_status(config_path)})
+    let service_manager = clamd_service.map(|service| match service.manager {
+        ClamdManager::Systemd => "systemd",
+        ClamdManager::OpenRc => "openrc",
+        ClamdManager::Runit => "runit",
+    });
+    json!({
+        "components": rows,
+        "database": database_status(config_path),
+        "clamd_service": service_manager,
+    })
 }
 
 pub fn battery_observation() -> BatteryObservation {
@@ -1617,6 +1743,7 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
             let commands: BTreeMap<&str, String> = [
                 "clamav",
                 "freshclam",
+                "clamdscan",
                 "clamd",
                 "firewall",
                 "firewall_gui",
@@ -1629,19 +1756,13 @@ pub fn dispatch(ctx: &crate::common::Context, action: &str, args: Value) -> AppR
             .into_iter()
             .filter_map(|target| install_command(target).map(|command| (target, command)))
             .collect();
-            let distro = match distro() {
-                Some(Distro::Debian) => "debian",
-                Some(Distro::Fedora) => "fedora",
-                Some(Distro::FedoraAtomic) => "fedora_atomic",
-                Some(Distro::Arch) => "arch",
-                Some(Distro::Suse) => "suse",
-                Some(Distro::NixOS) => "nixos",
-                Some(Distro::Alpine) => "alpine",
-                Some(Distro::Gentoo) => "gentoo",
-                Some(Distro::Void) => "void",
-                None => "unknown",
-            };
-            Ok(json!({"distro":distro,"commands":commands}))
+            let family = distro();
+            let distro = distro_id(family);
+            Ok(json!({
+                "distro": distro,
+                "commands": commands,
+                "automatic_install": family.is_some_and(|family| install_plan(family, "clamav").is_some()),
+            }))
         }
         _ => Err(format!("Unknown components action: {action}")),
     }
@@ -1755,6 +1876,70 @@ mod tests {
                 fallback_binary_paths("freshclam").contains(&path),
                 "privileged freshclam path must stay inside the fixed system paths"
             );
+        }
+    }
+
+    #[test]
+    fn clamd_service_control_uses_each_hosts_fixed_service_manager() {
+        let systemd = ClamdService {
+            manager: ClamdManager::Systemd,
+            unit: "clamd@scan",
+        };
+        assert_eq!(
+            systemd.control("start"),
+            Some((
+                "systemctl",
+                vec!["start".to_owned(), "clamd@scan".to_owned()]
+            ))
+        );
+        assert_eq!(systemd.start_command(), "sudo systemctl start clamd@scan");
+
+        let openrc = ClamdService {
+            manager: ClamdManager::OpenRc,
+            unit: "clamd",
+        };
+        assert_eq!(
+            openrc.control("stop"),
+            Some(("rc-service", vec!["clamd".to_owned(), "stop".to_owned()]))
+        );
+        assert_eq!(openrc.start_command(), "sudo rc-service clamd start");
+
+        let runit = ClamdService {
+            manager: ClamdManager::Runit,
+            unit: "clamd",
+        };
+        assert_eq!(
+            runit.control("start"),
+            Some((
+                "sv",
+                vec!["start".to_owned(), "/var/service/clamd".to_owned()]
+            ))
+        );
+        assert_eq!(runit.start_command(), "sudo sv start /var/service/clamd");
+
+        for service in [systemd, openrc, runit] {
+            assert_eq!(service.control("restart"), None);
+            assert_eq!(service.control("disable"), None);
+        }
+    }
+
+    #[test]
+    fn every_distro_family_has_a_stable_id_and_known_install_availability() {
+        for (distro, id) in [
+            (Some(Distro::Debian), "debian"),
+            (Some(Distro::Fedora), "fedora"),
+            (Some(Distro::FedoraAtomic), "fedora_atomic"),
+            (Some(Distro::Arch), "arch"),
+            (Some(Distro::Suse), "suse"),
+            (Some(Distro::NixOS), "nixos"),
+            (Some(Distro::Alpine), "alpine"),
+            (Some(Distro::Gentoo), "gentoo"),
+            (Some(Distro::Void), "void"),
+            (None, "unknown"),
+        ] {
+            assert_eq!(distro_id(distro), id);
+            let automatic = distro.is_some_and(|family| install_plan(family, "clamav").is_some());
+            assert_eq!(automatic, distro != Some(Distro::NixOS) && distro.is_some());
         }
     }
 

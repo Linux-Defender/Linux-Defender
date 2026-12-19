@@ -10,11 +10,11 @@ Status and instructions for the **Linux Defender** gettext catalogs.
   `po/en.po`, and the shipped translated catalogs
   `de es et fr hu it nb pt_BR sv vi zh_CN` — eleven translations beside the
   English source. `po/LINGUAS` names every one of them, plus the Japanese
-  draft `ja` in `po/DRAFT_LINGUAS`: 1,395 of 1,849 messages (75%), tracked but
+  draft `ja` in `po/DRAFT_LINGUAS`: 1,391 of 1,860 messages (75%), tracked but
   never shipped until complete.
 - **Automated status: green.** `update-pot.sh --check`, `check-potfiles.sh`,
   `check-translations.sh`, `msgfmt -c`, and `msgcmp` all pass. Every active
-  catalog contains all 1,849 source messages, including both plural forms where
+  catalog contains all 1,860 source messages, including both plural forms where
   the source has a plural.
 - **Human status: open by design.** The generated
   [`po/TRANSLATION-REVIEW.md`](../../po/TRANSLATION-REVIEW.md) lists long English
