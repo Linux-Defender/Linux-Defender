@@ -48,14 +48,17 @@ snapd/core22 runtime on this host, so not launched); and the AppImage exposed
 the cwd failure above. The host lacks `dpkg`, `rpm`, `snapcraft` and real
 installers/live accounts/malware were not exercised.
 
-Validation: `cargo fmt --all -- --check`, workspace and YARA-feature Rust tests,
-clippy `-D warnings`, desktop `tsc --noEmit`, 167 Bun tests, desktop production
-build, `check-source-invariants.py`, `check-changelog-coverage.py`,
+Validation: `cargo fmt --all -- --check`, workspace and YARA-feature Rust tests
+(370 core library tests, 1 environment-gated ignored), clippy `-D warnings`,
+desktop `tsc --noEmit`, 167 Bun tests, desktop production build,
+`check-source-invariants.py`, `check-changelog-coverage.py`,
 `check-frontend-guards.py`, `test_frontend_guards.py`, `test_ui_guards.py`,
 `check-boot-diagnostics.py`, `check-doc-links.py` (224 files),
-`check-doc-indexes.py` (8 folders), `check-doc-ownership.py` (56 routes),
-screenshot provenance/branding/capture guards, translation checks, static gates
-and post-push `deep-audit.sh`. The previously pushed `1d608440` had 11 green
+`check-doc-indexes.py` (8 folders), `check-doc-ownership.py` (56 routes), and
+`check-screenshot-freshness.py --capture --serve`: all 13 shipped captures were
+pixel-identical to the live harness, and `screenshots/verified.json` now records
+the visual-surface commit; translation checks, static gates and post-push
+`deep-audit.sh` passed. The previously pushed `1d608440` had 11 green
 workflows; `004fc098` had 16 with the Secret Scan failure fixed in `1d608440`;
 `f6a2f400`, `fab0051e` and `fbe18c36` were batched into one push and therefore
 had no workflow runs of their own. The installed system Flatpak remains
