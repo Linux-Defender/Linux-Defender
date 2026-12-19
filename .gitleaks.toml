@@ -28,3 +28,11 @@ description = "Public IndexNow verification key"
 condition = "AND"
 paths = ['''^\.github/workflows/deploy-website\.yml$''']
 regexes = ['''^5594d63eaa4ab5ea93c618335b17c072$''']
+
+# Synthetic key fixture in the desktop UI flow test; it is not a credential and
+# the test asserts the value never reaches the DOM or browser storage.
+[[allowlists]]
+description = "Synthetic VirusTotal key in desktop UI flow test"
+condition = "AND"
+paths = ['''^desktop/a11y/flows\.mjs$''']
+regexes = ['''^0123456789abcdef$''']
