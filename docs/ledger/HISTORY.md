@@ -14,8 +14,8 @@ commits in a `main` update with `git rev-list --count` and refuses more than
 one, failing closed when the range cannot be verified; `scripts/tests/test_check_push_ref.py`
 runs real temporary repositories for the single-commit pass, the two-commit
 refusal and the unverifiable case. `scripts/check-screenshot-freshness.py`
-records `visual_sources_digest` (SHA-256 over the exact paths and bytes of
-`VISUAL_SOURCES`) in `screenshots/verified.json`, so a visual change and its
+records `ui_digest` (the `visual_sources_digest` SHA-256 over the exact paths
+and bytes of `VISUAL_SOURCES`) in `screenshots/verified.json`, so a visual change and its
 verification record can be committed together without a follow-up commit; legacy
 records without `ui_digest` keep the ancestry/timestamp checks.
 `scripts/tests/test_screenshot_freshness.py` proves same-commit verification
