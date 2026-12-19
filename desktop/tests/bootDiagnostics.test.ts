@@ -19,4 +19,8 @@ describe("boot diagnostics", () => {
     expect(script).toContain("flush()");
     expect(script).toContain("debugLogPath()");
   });
+  test("records the rejection reason in the event trail", () => {
+    expect(script).toContain("mark(headline + (detail ?");
+    expect(script).toContain("String(detail).slice(0, 240)");
+  });
 });

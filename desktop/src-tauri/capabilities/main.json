@@ -18,6 +18,7 @@
     "allow-app-close",
     "allow-app-restart",
     "allow-window-control",
-    "allow-startup-state"
+    "allow-startup-state",
+    "notification:allow-is-permission-granted"
   ]
 }

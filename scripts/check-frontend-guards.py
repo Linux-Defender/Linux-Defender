@@ -18,6 +18,11 @@ The rule this checker enforces is narrow on purpose:
 Replies from the Rust core are already normalised in the pages that own them
 (``normalizedExclusions``, ``normalizedThemes``); this checker keeps the render
 sites honest so the normalisers cannot be bypassed later.
+
+It also rejects post-ES2022 runtime built-ins that the Vite es2022 target does
+not lower. The .deb and AppImage ship against WebKitGTK 4.1 on Ubuntu 22.04 and
+other older systems, where ``Promise.withResolvers`` and its ES2024 peers are
+absent even though the build succeeds.
 """
 
 from __future__ import annotations
@@ -30,6 +35,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # `x?.y.map(` - the optional chain is one level too shallow.
 SHALLOW_CHAIN = re.compile(r"(?<![\w.])([A-Za-z_$][\w$]*)\?\.([\w$]+)\.(map|filter|find|includes|join|slice|length)\b")
+# ES2023/ES2024 runtime built-ins not lowered by Vite's es2022 target.
+POST_ES2022 = re.compile(
+    r"\b(?:Promise\.withResolvers|Object\.groupBy|Map\.groupBy|Array\.fromAsync)\b"
+    r"|\.(?:toSorted|toReversed|toSpliced|isWellFormed|toWellFormed)\("
+)
 # Arrays that cannot be undefined in practice.
 SAFE_ROOTS = {
     "Array",
@@ -74,6 +84,19 @@ def scan(path: Path) -> list[str]:
                 f"{path.relative_to(ROOT)}:{number}: `{match.group(0)}` guards `{root}` but not "
                 f"`{match.group(2)}`; a reply without that field throws and blanks the view. "
                 f"Use `({root}?.{match.group(2)} ?? []).{match.group(3)}(` or normalise the reply first."
+            )
+        for match in POST_ES2022.finditer(text):
+            line_start = text.rfind("\n", 0, match.start()) + 1
+            line_end = text.find("\n", match.end())
+            if line_end == -1:
+                line_end = len(text)
+            if text[line_start:line_end].lstrip().startswith(("//", "*")):
+                continue
+            number = text.count("\n", 0, match.start()) + 1
+            failures.append(
+                f"{path.relative_to(ROOT)}:{number}: `{match.group(0)}` is post-ES2022 and "
+                "missing from WebKitGTK on older Ubuntu 22.04 systems; use an ES2022 "
+                "equivalent or a local fallback."
             )
     return failures
 

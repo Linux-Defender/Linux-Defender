@@ -2,6 +2,17 @@ import { useCallback, useEffect, useRef } from "react";
 
 type Refresh = () => Promise<void>;
 
+// Avoid Promise.withResolvers (ES2024/Safari 17.4): the .deb and AppImage run
+// on distributions whose WebKitGTK 4.1 can be older than that, such as Ubuntu
+// 22.04. An unresolved constructor is identical and works everywhere.
+function deferred(): { promise: Promise<void>; resolve: () => void } {
+  let resolve!: () => void;
+  const promise = new Promise<void>((settle) => {
+    resolve = settle;
+  });
+  return { promise, resolve };
+}
+
 type Waiter = {
   target: number;
   resolve: () => void;
@@ -58,7 +69,7 @@ export function useActivityRefresh(active: boolean, refresh: Refresh): (waitForC
       drainRef.current();
       return Promise.resolve();
     }
-    const { promise, resolve } = Promise.withResolvers<void>();
+    const { promise, resolve } = deferred();
     waitersRef.current.push({ target, resolve });
     drainRef.current();
     return promise;

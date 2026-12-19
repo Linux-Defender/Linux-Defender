@@ -74,6 +74,16 @@ class FrontendGuardTests(unittest.TestCase):
         result = self.invoke(root)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_post_es2022_runtime_api_fails(self) -> None:
+        root = self.tree()
+        page = root / PAGE
+        text = page.read_text(encoding="utf-8")
+        page.write_text(text + "\nconst compat = Promise.withResolvers<void>();\n", encoding="utf-8")
+        result = self.invoke(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("Promise.withResolvers", result.stderr)
+        self.assertIn("post-ES2022", result.stderr)
+
     def test_comment_lines_are_ignored(self) -> None:
         root = self.tree()
         page = root / PAGE

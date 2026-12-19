@@ -812,6 +812,12 @@ pub fn run(arguments: Vec<String>) -> Result<(), String> {
     let app = builder
         .build(tauri_context)
         .map_err(|error| error.to_string())?;
+    // Single-instance forwarding above and startup argument parsing already
+    // used the caller's directory. WebKitGTK inside the AppImage resolves its
+    // helper processes relative to `$APPDIR/usr`, so return there before the
+    // setup hook creates the webview; otherwise the window fails to start with
+    // "Unable to spawn a new child process ... ./lib/.../WebKitNetworkProcess".
+    linux_defender_core::common::restore_appimage_gui_cwd();
     app.run(move |handle, event| {
         if let RunEvent::Exit = event {
             if handle

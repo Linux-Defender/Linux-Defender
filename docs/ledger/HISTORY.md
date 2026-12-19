@@ -1,3 +1,66 @@
+## 2026-12-18 startup error, AppImage launch, and 0.7.6 package verification
+
+The remembered 0.7.6 Flatpak symptom was investigated without claiming its
+wording was reproduced. The installed system Flatpak (`c745b232`, built from
+`ae87804a`) was driven under X11 through all 12 pages and every Preferences tab
+with the WebKit inspector; console and JS exceptions were empty and its journal
+and debug log held no matching failure. A real every-launch frontend rejection
+was then found in current `main` and in the old source: `tauri-plugin-notification`
+injects an init script that calls `plugin:notification|is_permission_granted`,
+while `desktop/src-tauri/capabilities/main.json` did not grant it. The rejection
+was caught by `boot-diagnostics.js`, which queued the pre-React failure
+placeholder and showed it at `DOMContentLoaded` until React replaced it. The old
+0.7.6 diagnostics recorded `+3ms unhandled promise rejection`; the rebuilt
+diagnostic script added the rejection reason to the event trail and recorded
+`Command plugin:notification|is_permission_granted not allowed by ACL`. The
+read-only `notification:allow-is-permission-granted` capability is now granted
+(not `notify`/`request_permission`), the detail trail is pinned by
+`desktop/tests/bootDiagnostics.test.ts`, and `scripts/check-source-invariants.py`
+guards the grant while the plugin is registered. A clean live launch now records
+only `+0ms boot script ran` and `+23ms DOM ready`, with no rejection, no console
+messages, and all 12 pages plus Preferences tabs clean.
+
+Two other release-blocking defects were fixed in the same pass. Current
+`useActivityRefresh.ts` called ES2024 `Promise.withResolvers`, which older
+WebKitGTK 4.1 baselines such as Ubuntu 22.04's cannot parse; it now uses a local
+deferred Promise, `desktop/tests/activityRefresh.test.tsx` runs the hook with
+`Promise.withResolvers` removed, and `scripts/check-frontend-guards.py` rejects
+post-ES2022 runtime built-ins with a negative test in
+`scripts/tests/test_frontend_guards.py`. The CI AppImage GUI also failed to
+spawn `WebKitNetworkProcess`: the launch-directory fix left the process cwd at
+the caller's directory while bundled WebKit resolves helpers relative to
+`$APPDIR/usr`. `common.rs` gained `appimage_gui_cwd` and
+`restore_appimage_gui_cwd`, `runtime.rs` calls it after `builder.build` and
+before `app.run`, a core test covers bundled versus unrelated executables, and
+`scripts/check-source-invariants.py` pins the order. It was verified live in the
+extracted AppDir layout with a clean environment and relative GUI/CLI arguments;
+the host lacks `appimagetool`, so a fresh AppImage bundle was not rebuilt here.
+
+The CI artifacts from run `50429187808` (`004fc098`) were inspected beyond the
+build logs: the Flatpak bundle was installed user-scoped, launched live through
+all pages and Preferences tabs, quick-scanned two Downloads files clean,
+registered its tray StatusNotifierItem and was uninstalled; the DEB was
+extracted and its CLI `--help` and `status --json` run; the RPM helper was
+extracted (helper, Polkit policy, license; unprivileged invocation correctly
+refused `PKEXEC_UID validation failed`); the Snap squashfs metadata, desktop
+entry, AppStream metadata, integrations and launcher were inspected (no
+snapd/core22 runtime on this host, so not launched); and the AppImage exposed
+the cwd failure above. The host lacks `dpkg`, `rpm`, `snapcraft` and real
+installers/live accounts/malware were not exercised.
+
+Validation: `cargo fmt --all -- --check`, workspace and YARA-feature Rust tests,
+clippy `-D warnings`, desktop `tsc --noEmit`, 167 Bun tests, desktop production
+build, `check-source-invariants.py`, `check-changelog-coverage.py`,
+`check-frontend-guards.py`, `test_frontend_guards.py`, `test_ui_guards.py`,
+`check-boot-diagnostics.py`, `check-doc-links.py` (224 files),
+`check-doc-indexes.py` (8 folders), `check-doc-ownership.py` (56 routes),
+screenshot provenance/branding/capture guards, translation checks, static gates
+and post-push `deep-audit.sh`. The previously pushed `1d608440` had 11 green
+workflows; `004fc098` had 16 with the Secret Scan failure fixed in `1d608440`;
+`f6a2f400`, `fab0051e` and `fbe18c36` were batched into one push and therefore
+had no workflow runs of their own. The installed system Flatpak remains
+unchanged.
+
 ## 2026-12-18 closing pass: workflow gating, all actionable deferrals, and synchronized records
 
 The recorded implementation deferrals were closed rather than re-listed. The

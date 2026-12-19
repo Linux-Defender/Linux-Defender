@@ -648,6 +648,36 @@ pub fn launch_cwd_from(
     (dir.is_absolute() && dir.is_dir()).then_some(dir)
 }
 
+/// Returns the AppDir's `usr` directory for a running AppImage executable.
+///
+/// WebKitGTK in the AppImage resolves its helper processes through a relative
+/// `././/lib/<triplet>/webkit2gtk-4.1` path, so the GUI process must keep its
+/// working directory at `$APPDIR/usr`. Only an executable that lives inside
+/// the AppDir qualifies; a stale `APPDIR` inherited from another process is
+/// ignored.
+pub fn appimage_gui_cwd(appdir: Option<&OsStr>, executable: &Path) -> Option<PathBuf> {
+    let appdir = fs::canonicalize(appdir?).ok()?;
+    let executable = fs::canonicalize(executable).ok()?;
+    if !executable.starts_with(&appdir) {
+        return None;
+    }
+    let usr = fs::canonicalize(executable.parent()?.parent()?).ok()?;
+    (usr.starts_with(&appdir) && usr.join("lib").is_dir()).then_some(usr)
+}
+
+/// Moves an AppImage GUI process back into `$APPDIR/usr` after Tauri's
+/// single-instance plugin has observed the caller's directory and platform
+/// initialization starts the webview. The caller's directory is still used
+/// first for relative CLI and GUI target arguments.
+pub fn restore_appimage_gui_cwd() -> bool {
+    let Ok(executable) = env::current_exe() else {
+        return false;
+    };
+    let appdir = env::var_os("APPDIR");
+    appimage_gui_cwd(appdir.as_deref(), &executable)
+        .is_some_and(|dir| env::set_current_dir(dir).is_ok())
+}
+
 pub fn is_flatpak() -> bool {
     Path::new("/.flatpak-info").is_file()
 }
@@ -1148,6 +1178,35 @@ mod tests {
             ),
             None
         );
+    }
+
+    #[test]
+    fn appimage_gui_returns_to_the_bundled_usr_directory() {
+        // WebKitGTK's AppImage helper path is relative to $APPDIR/usr. Only
+        // the bundled executable may use the inherited APPDIR to get there.
+        let root = tempfile::tempdir().unwrap();
+        let appdir = root.path().join("AppDir");
+        let usr = appdir.join("usr");
+        let bin = usr.join("bin");
+        let lib = usr.join("lib");
+        fs::create_dir_all(&bin).unwrap();
+        fs::create_dir_all(&lib).unwrap();
+        let bundled = bin.join("linux-defender");
+        fs::write(&bundled, "").unwrap();
+        let outsider = root.path().join("bin/other");
+        fs::create_dir_all(outsider.parent().unwrap()).unwrap();
+        fs::write(&outsider, "").unwrap();
+
+        assert_eq!(
+            appimage_gui_cwd(Some(appdir.as_os_str()), &bundled),
+            Some(fs::canonicalize(&usr).unwrap())
+        );
+        assert_eq!(
+            appimage_gui_cwd(Some(appdir.as_os_str()), &outsider),
+            None,
+            "an unrelated executable inheriting APPDIR must stay put"
+        );
+        assert_eq!(appimage_gui_cwd(None, &bundled), None);
     }
 
     #[test]

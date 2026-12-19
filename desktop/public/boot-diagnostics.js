@@ -70,7 +70,7 @@
 
   function failed(headline, detail) {
     if (mounted()) return;
-    mark(headline);
+    mark(headline + (detail ? ": " + String(detail).slice(0, 240) : ""));
     pendingFailure = {
       headline: "Linux Defender could not start: " + headline,
       detail: detail + "\n\n" + snapshot(),

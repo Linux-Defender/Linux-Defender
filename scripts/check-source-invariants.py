@@ -243,6 +243,24 @@ def main() -> int:
         if required not in appimage_workflow:
             failures.append(f"AppImage release verification lost {required}")
 
+    # The AppImage launch-directory fix restores the caller's cwd at startup.
+    # WebKitGTK's bundled helper path is relative to $APPDIR/usr, so the GUI
+    # must return there after single-instance plugin setup and before the
+    # webview is created, or it cannot spawn WebKitNetworkProcess.
+    common = read(ROOT / "crates/linux-defender-core/src/common.rs")
+    runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
+    for required in ("pub fn appimage_gui_cwd(", "pub fn restore_appimage_gui_cwd("):
+        if required not in common:
+            failures.append(f"common.rs lost AppImage GUI cwd helper: {required}")
+    build_at = runtime.find(".build(tauri_context)")
+    gui_cwd_at = runtime.find("restore_appimage_gui_cwd()")
+    run_at = runtime.find("app.run(move |handle, event|")
+    if build_at == -1 or gui_cwd_at == -1 or run_at == -1 or not build_at < gui_cwd_at < run_at:
+        failures.append(
+            "runtime.rs must restore the AppImage GUI working directory after "
+            "builder.build (single-instance setup) and before app.run (webview creation)"
+        )
+
     extract_step = appimage_workflow.find("Extract AppImage for signing")
     key_step = appimage_workflow.find("Import GPG key")
     if extract_step == -1 or key_step == -1 or extract_step >= key_step:
@@ -253,6 +271,18 @@ def main() -> int:
         failures.append("Claude Code Stop hook lost the absolute project path")
 
     runtime = read(ROOT / "desktop/src-tauri/src/runtime.rs")
+    # tauri-plugin-notification's injected init script asks
+    # plugin:notification|is_permission_granted before the app mounts. Refusing
+    # it with an ACL error raises an unhandled rejection that briefly renders
+    # the boot-failure placeholder over the UI, so the read-only probe is granted.
+    if "tauri_plugin_notification::init()" in runtime and (
+        "notification:allow-is-permission-granted"
+        not in read(ROOT / "desktop/src-tauri/capabilities/main.json")
+    ):
+        failures.append(
+            "capabilities/main.json lost notification:allow-is-permission-granted "
+            "(the notification plugin startup probe rejects without it)"
+        )
     if "fn app_restart" not in runtime:
         failures.append("runtime.rs lost the app_restart command")
     if "fn app_restart" in runtime:
