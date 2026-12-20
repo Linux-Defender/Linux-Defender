@@ -81,6 +81,10 @@
             <caption>Scan profile management</caption>
             <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/73c58775a673711c6b5e4e3b1367b83252b60dc9/screenshots/profile_management-2026-12e.png</image>
         </screenshot>
+        <screenshot>
+            <caption>Guide index for views, sections, preferences, and guides</caption>
+            <image>https://raw.githubusercontent.com/Linux-Defender/Linux-Defender/73c58775a673711c6b5e4e3b1367b83252b60dc9/screenshots/index_view-2026-12e.png</image>
+        </screenshot>
     </screenshots>
     <launchable type="desktop-id">io.github.linuxdefender.linuxdefender.desktop</launchable>
 

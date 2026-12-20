@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { notify, onEvent, request } from "../api";
 import { errorMessage } from "../errorMessage";
 import { isQuarantineChange } from "../quarantineEvents";
@@ -375,6 +376,7 @@ export default function Quarantine({ active }: { active: boolean }) {
         <button className="button" type="button" onClick={() => void refreshEntries(false)} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
       </div>
     </header>
+      <SectionIndex page="quarantine" />
     {banner && <div ref={bannerRef} tabIndex={-1} className={`status-banner ${banner.type}`} role={banner.type === "error" ? "alert" : "status"}><span>{banner.message}</span><button className="icon-button" type="button" aria-label={_("Dismiss")} title={_("Dismiss")} onClick={() => setBanner(null)}><Icon name="close" /></button></div>}
     <SummaryCard
       facts={[

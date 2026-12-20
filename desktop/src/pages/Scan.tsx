@@ -1,4 +1,5 @@
 import { DragEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { HelpLink } from "../HelpLink";
 import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
@@ -836,6 +837,7 @@ export default function Scan() {
       <div><h1>{_("Scan")}</h1><p className="muted">{scanner?.active_backend || scanner?.backend ? `${_("Backend")}: ${scanner.active_backend ?? scanner.backend}` : ""}</p></div>
       <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => void refreshStatus()} disabled={scanning}>{_("Refresh status")}</button><button className="button" onClick={() => navigate("profiles")}>{_("Manage Profiles")}</button></div>
     </header>
+      <SectionIndex page="scan" />
     <div
       className="tab-list scan-mode-tabs"
       role="tablist"

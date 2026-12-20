@@ -175,7 +175,7 @@ describe("database update", () => {
   test("an update reports its outcome and refreshes the status", async () => {
     const app = await openApp();
     await nav(app.page, "Database (Ctrl+2)");
-    await app.page.getByRole("button", { name: "Update database" }).click();
+    await app.page.getByRole("button", { name: "Update database", exact: true }).click();
     await app.page.locator(".toast.success").getByText("Database update completed", { exact: true }).waitFor();
     assert.equal((await app.calls("updater.update")).length, 1);
     assert.ok((await app.calls("updater.status")).length >= 2, "status is read again after the update");
@@ -187,11 +187,11 @@ describe("database update", () => {
       window.__mockOverrides = { "updater.update": () => { throw "freshclam could not reach the database mirror"; } };
     });
     await nav(app.page, "Database (Ctrl+2)");
-    await app.page.getByRole("button", { name: "Update database" }).click();
+    await app.page.getByRole("button", { name: "Update database", exact: true }).click();
     const alert = app.page.locator(".page").getByRole("alert");
     await alert.waitFor();
     assert.equal(await alert.innerText(), "freshclam could not reach the database mirror");
-    assert.equal(await app.page.getByRole("button", { name: "Update database" }).isEnabled(), true);
+    assert.equal(await app.page.getByRole("button", { name: "Update database", exact: true }).isEnabled(), true);
     await app.close();
   });
 });
@@ -1002,6 +1002,50 @@ describe("page organization and summaries", () => {
     assert.match(statusText, /Protection Status/);
     assert.match(statusText, /System is protected/);
     assert.match(statusText, /Protected/);
+    await app.close();
+  });
+});
+
+
+describe("guide index and in-page contents", () => {
+  test("the Guide index searches views and guides, jumps to a section, and opens preferences categories", async () => {
+    const app = await openApp();
+    await nav(app.page, "Guide index");
+    await app.page.locator("#guide-index-title").waitFor();
+    assert.match(await app.page.locator("#guide-index-summary-heading").innerText(), /Index overview/);
+    assert.match(await app.page.locator(".guide-index-views").innerText(), /Audit/);
+    assert.match(await app.page.locator(".guide-index-docs-section").innerText(), /Documentation and guides/);
+
+    const search = app.page.getByPlaceholder("Search views, sections, preferences, and guides");
+    await search.fill("quarantine");
+    await app.page.locator("#guide-index-view-quarantine").waitFor();
+    assert.equal(await app.page.locator("#guide-index-view-audit").count(), 0, "non-matching views are filtered out");
+    assert.match(await app.page.locator(".guide-index-docs").innerText(), /Manage quarantine/);
+
+    await search.fill("");
+    await app.page.locator("#guide-index-view-audit").waitFor();
+    await app.page.locator('article[aria-labelledby="guide-index-view-audit"]').getByRole("button", { name: "Hardening checks", exact: true }).click();
+    await app.page.locator('section.content-page[data-page="audit"]:not([hidden])').waitFor();
+    await app.page.waitForFunction(() => document.activeElement?.id === "audit-hardening-heading");
+
+    await nav(app.page, "Guide index");
+    await app.page.locator('article[aria-labelledby="guide-index-view-preferences"]').getByRole("button", { name: "Scheduled", exact: true }).click();
+    await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
+    await app.page.locator('.preferences-navigation button[aria-current="page"]', { hasText: "Scheduled" }).waitFor();
+    await app.close();
+  });
+
+  test("every page exposes compact in-page contents and the Guide index link", async () => {
+    const app = await openApp();
+    const contents = app.page.getByRole("navigation", { name: "On this page" });
+    await contents.getByRole("button", { name: "Jump to Quick Actions", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "overview-actions-heading");
+    await contents.getByRole("button", { name: "Open the guide index", exact: true }).click();
+    await app.page.locator("#guide-index-title").waitFor();
+    await app.page.getByRole("button", { name: "Open Audit", exact: true }).click();
+    await app.page.locator('section.content-page[data-page="audit"]:not([hidden])').waitFor();
+    await app.page.getByRole("navigation", { name: "On this page" }).getByRole("button", { name: "Jump to Deep scans", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "deep-scans-heading");
     await app.close();
   });
 });

@@ -142,6 +142,7 @@
     "audit",
     "components",
     "database",
+    "index",
     "logs",
     "network",
     "overview",

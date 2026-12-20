@@ -86,6 +86,17 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   Profiles) start with `.summary-card`: a heading, optional context line, and three
   `.summary-fact` tiles in one row that collapses to one column under 720px. Keep the
   fact count at three so no tile is orphaned at tablet width.
+- **Guide index and in-page contents:** discoverability is additive. The sidebar
+  footer keeps Results, Profiles, then adds **Guide index** directly above
+  Preferences with the open-book icon; existing labels, order and sizing do not
+  change. Each data page keeps its header and content order, then shows a quiet
+  `.section-index` bar (`On this page`) below the header with wrapping outline
+  chips for its real anchors and one accent-soft **Guide index** chip. The Guide
+  index page uses the shared page header, a three-fact summary card, a two-by-two
+  Start here grid, a search field, view cards in sidebar order with section chips, and docs
+  cards in website sidebar order. It shows one count line and an empty-search
+  notice instead of rendering nothing. All strings wrap with `overflow-wrap:
+  break-word`, never split user words with `anywhere`.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
 - **Audit hardening groups and deep results:** Audit uses **Deep scans**,

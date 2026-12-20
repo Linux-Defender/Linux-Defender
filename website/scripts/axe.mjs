@@ -27,6 +27,7 @@ const pages = [
   "/docs/installation/",
   "/docs/getting-started/",
   "/docs/troubleshooting/",
+  "/docs/guides/guide-index/",
   "/docs/guides/scanning/",
   "/docs/guides/settings/",
   "/docs/guides/faq/",

@@ -13,6 +13,7 @@ Linux Defender is a Linux desktop interface for [ClamAV](https://www.clamav.net/
 
 ## Common tasks
 
+- [Find any view, section, preference, or guide with the Guide index](/Linux-Defender/docs/guides/guide-index/)
 - [Scan a file, folder, or removable drive](/Linux-Defender/docs/guides/scanning/)
 - [Review or remove quarantined files](/Linux-Defender/docs/guides/quarantine/)
 - [Scan with optional YARA-X and YARA Forge rules](/Linux-Defender/docs/guides/yara/)

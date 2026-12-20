@@ -26,8 +26,11 @@ accessibility work while adopting safe upstream ideas additively.
   `.header-actions` at `flex: 0 0 auto` in `styles.css`: a 100%-width title squeezes the actions into
   a wrapped row that overlaps the page header at narrow window widths.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
-  statistics, audit, network) plus a sidebar footer for Results, Profiles and
-  Preferences (also reachable from the application menu): `App.tsx`, `desktop/src/pageId.ts`.
+  statistics, audit, network) plus a sidebar footer for Results, Profiles,
+  **Guide index** and Preferences (also reachable from the application menu):
+  `App.tsx`, `desktop/src/pageId.ts`. Keep every existing item in its original
+  position and look; the 35th inline SVG icon is the open-book glyph used for
+  Guide index and the compact in-page contents bar.
 - Keyboard navigation: Ctrl+0..8, Ctrl+S/U/,/Q, Arrow/Home/End in menus and tablists,
   Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`.
   The canonical user-facing list lives in the website keyboard-shortcuts reference. The About dialog also lists every shortcut in-app; keep both in sync.
@@ -160,6 +163,28 @@ accessibility work while adopting safe upstream ideas additively.
   use/edit/duplicate/export/delete/import/restore-defaults.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
   actions, copy/export, fullscreen log, verdict/status badges.
+- **Guide index** (`pages/Index.tsx`, `desktop/src/appIndex.ts`,
+  `desktop/src/SectionIndex.tsx`): an additive book-style table of contents in
+  the sidebar footer directly above Preferences. It has four Start here cards in a two-by-two grid,
+  a three-fact summary card, search across views/sections/preferences/docs, App views in sidebar order
+  with direct section buttons, all 13 Preferences categories grouped as in
+  Preferences, and every website guide/reference/contributing page in docs
+  sidebar order. `SectionIndex.tsx` renders one compact **On this page** bar
+  below every data page's header (Overview, Scan, Database, Logs, Components,
+  Quarantine, Statistics, Audit, Network, Profiles, Results) with jump buttons
+  for its real section anchors plus a **Guide index** route; `App.tsx` resolves
+  `args.section` links after the page mounts, scrolls to the target and focuses
+  it for keyboard users. Page contents and existing card order/layout must not
+  move when this bar is present. Every Preferences category keeps its own
+  resolving guide URL in `PREFERENCE_GROUPS`, and the help row adds a unique
+  **Guide index** route beside the contextual **Learn more** link.
+  `scripts/check-guide-index.py` plus `scripts/tests/test_guide_index.py`
+  guard sidebar order, docs groups/paths/titles/anchors, section anchors,
+  preferences guides and the wired routes; the Playwright flows exercise the
+  search filter, section jump/focus, preferences category link and compact bars.
+  Keep `website/astro.config.mjs` and `desktop/src/appIndex.ts` `DOC_GROUPS` in
+  the same order and keep `website/src/components/ProductPreview.astro` in
+  sync with the sidebar footer.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
   `ConfigPreferences.tsx`): 13 categories including the optional YARA-X page;
   deep-link `args.section`; optimistic per-key
@@ -173,7 +198,7 @@ accessibility work while adopting safe upstream ideas additively.
   Preferences is open, batches all pending privileged edits into one save; the
   explicit Save & Apply button and the Save category remain available. Path lists can
   be reordered by drag or up/down buttons, and provider rows show external-link icons.
-  A **Learn more** link sits at the top of Preferences, and Appearance, Language, YARA Rules, YARA-X and System Information sections carry their own contextual **Learn more** links to the matching guide anchors. Appearance carries the theme picker and a separate **Match desktop accent color**
+  The help row carries a **Learn more** link to the selected category's matching guide, and Appearance, Language, YARA Rules, YARA-X and System Information sections carry their own contextual **Learn more** links to the matching guide anchors; the help row also offers **Guide index**. Appearance carries the theme picker and a separate **Match desktop accent color**
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.
@@ -184,7 +209,7 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Shared UI components and visual language
 
-- `Icon.tsx` (34 inline SVG icons), `SummaryCard.tsx`, `NumberStepper.tsx`, `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
+- `Icon.tsx` (35 inline SVG icons), `SummaryCard.tsx`, `SectionIndex.tsx`, `appIndex.ts`, `NumberStepper.tsx`, `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
   `ConfigurationRecovery.tsx`, `HelperTrustErrorDialog.tsx`, `UiErrorBoundary.tsx`.
 - Design tokens in `desktop/src/styles.css`: Guardian green accent/success, focus ring
   fixed to a high-contrast color, surface/group/control tokens, dark theme overrides,

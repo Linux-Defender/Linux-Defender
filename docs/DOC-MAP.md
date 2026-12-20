@@ -180,6 +180,7 @@ forgotten or orphaned.
 - [website/src/content/docs/docs/download](../website/src/content/docs/docs/download.md)
 - [website/src/content/docs/docs/getting-started](../website/src/content/docs/docs/getting-started.md)
 - [website/src/content/docs/docs/guides/faq](../website/src/content/docs/docs/guides/faq.md)
+- [website/src/content/docs/docs/guides/guide-index](../website/src/content/docs/docs/guides/guide-index.md)
 - [website/src/content/docs/docs/guides/history](../website/src/content/docs/docs/guides/history.md)
 - [website/src/content/docs/docs/guides/overview](../website/src/content/docs/docs/guides/overview.md)
 - [website/src/content/docs/docs/guides/profiles](../website/src/content/docs/docs/guides/profiles.md)

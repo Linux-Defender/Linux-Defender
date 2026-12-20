@@ -1,8 +1,9 @@
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from "react";
 
-import { notify, onEvent, request, startupState } from "../api";
+import { navigate, notify, onEvent, request, startupState } from "../api";
 import { errorMessage } from "../errorMessage";
 import { HelpLink } from "../HelpLink";
+import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import ConfigPreferences, { type ConfigPreferencesHandle } from "./ConfigPreferences";
 import SettingsPreferences from "./SettingsPreferences";
@@ -19,48 +20,48 @@ type PreferencesProps = {
   onSaveStatusChange?: (status: { dirty: boolean; busy: boolean }) => void;
 };
 
-type NavigationItem = { id: PreferencePage; label: () => string; config?: ConfigSection };
+type NavigationItem = { id: PreferencePage; label: () => string; config?: ConfigSection; guide: string };
 /** Categories in reading order, grouped so a dozen tabs stay easy to scan. */
-const NAVIGATION_GROUPS: Array<{ id: string; label: () => string; items: NavigationItem[] }> = [
+export const PREFERENCE_GROUPS: Array<{ id: string; label: () => string; items: NavigationItem[] }> = [
   {
     id: "app",
     label: () => _("App"),
     items: [
-      { id: "behavior", label: () => _("Behavior") },
-      { id: "exclusions", label: () => _("Exclusions") },
-      { id: "device_scan", label: () => _("Device Scan") },
+      { id: "behavior", label: () => _("Behavior"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/" },
+      { id: "exclusions", label: () => _("Exclusions"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#global-scan-exclusions" },
+      { id: "device_scan", label: () => _("Device Scan"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#choose-the-right-page" },
     ],
   },
   {
     id: "clamav",
     label: () => _("ClamAV"),
     items: [
-      { id: "database", label: () => _("Database"), config: "database" },
-      { id: "scanner", label: () => _("Scanner"), config: "scanner" },
-      { id: "scheduled", label: () => _("Scheduled"), config: "scheduled" },
-      { id: "onaccess", label: () => _("On-Access"), config: "onaccess" },
+      { id: "database", label: () => _("Database"), config: "database", guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#database-update-timeout" },
+      { id: "scanner", label: () => _("Scanner"), config: "scanner", guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#choose-the-right-page" },
+      { id: "scheduled", label: () => _("Scheduled"), config: "scheduled", guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/scheduling/" },
+      { id: "onaccess", label: () => _("On-Access"), config: "onaccess", guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#safe-defaults" },
     ],
   },
   {
     id: "checks",
     label: () => _("Online Checks"),
     items: [
-      { id: "yara", label: () => _("YARA Rules") },
-      { id: "yara_x", label: () => _("YARA-X") },
-      { id: "virustotal", label: () => _("VirusTotal") },
-      { id: "urlscan", label: () => _("urlscan.io") },
+      { id: "yara", label: () => _("YARA Rules"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" },
+      { id: "yara_x", label: () => _("YARA-X"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" },
+      { id: "virustotal", label: () => _("VirusTotal"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/" },
+      { id: "urlscan", label: () => _("urlscan.io"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#website-url-inspection" },
     ],
   },
   {
     id: "support",
     label: () => _("Support"),
     items: [
-      { id: "debug", label: () => _("Debug") },
-      { id: "save", label: () => _("Save"), config: "save" },
+      { id: "debug", label: () => _("Debug"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#diagnostics-and-system-information" },
+      { id: "save", label: () => _("Save"), config: "save", guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#host-configuration-warning" },
     ],
   },
 ];
-const NAVIGATION: NavigationItem[] = NAVIGATION_GROUPS.flatMap((group) => group.items);
+const NAVIGATION: NavigationItem[] = PREFERENCE_GROUPS.flatMap((group) => group.items);
 
 
 /** The thirteen-page preferences host. Config pages stay mounted to retain unsaved drafts. */
@@ -204,12 +205,13 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     return <main className="preferences-page" aria-busy="true"><p>{_("Loading preferences…")}</p></main>;
   }
 
-  const showsConfig = NAVIGATION.find((item) => item.id === selected)?.config !== undefined;
+  const selectedItem = NAVIGATION.find((item) => item.id === selected);
+  const showsConfig = selectedItem?.config !== undefined;
   return (
     <main className="preferences-page" aria-label={_("Preferences")}>
       <div className="preferences-layout">
         <nav className="preferences-navigation" aria-label={_("Preference categories")}>
-          {NAVIGATION_GROUPS.map((group) => (
+          {PREFERENCE_GROUPS.map((group) => (
             <div className="preferences-group" key={group.id} role="group" aria-label={group.label()}>
               <span className="preferences-group-label">{group.label()}</span>
               {group.items.map((item) => (
@@ -226,7 +228,8 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
         </nav>
         <section className="preferences-content">
           <div className="preferences-help-row">
-            <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/" />
+            <button aria-label={_("Open the guide index")} className="button section-index-all" type="button" onClick={() => navigate("index")}><Icon name="book" />{_("Guide index")}</button>
+            <HelpLink href={selectedItem?.guide ?? "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/"} />
           </div>
           <div hidden={showsConfig}>
             <SettingsPreferences

@@ -47,7 +47,17 @@ MAX_DIFF_FRACTION = 0.002
 
 # Files whose change can move a pixel the screenshots show. Scoped to the visual
 # surface on purpose: a Rust fix or a translation does not need a re-capture.
-VISUAL_SOURCES = ("desktop/src/pages", "desktop/src/components", "desktop/src/styles.css")
+VISUAL_SOURCES = (
+    "desktop/src/pages",
+    "desktop/src/components",
+    "desktop/src/styles.css",
+    "desktop/src/App.tsx",
+    "desktop/src/appIndex.ts",
+    "desktop/src/SectionIndex.tsx",
+    "desktop/src/Icon.tsx",
+    "desktop/src/SummaryCard.tsx",
+    "desktop/src/HelpLink.tsx",
+)
 VERIFIED = "screenshots/verified.json"
 
 

@@ -61,7 +61,7 @@ class AuditHierarchy(unittest.TestCase):
             end = text.index("      {running && CATEGORY_ORDER", start)
             block = text[start:end]
             text = text[:start] + text[end:]
-            anchor = '      {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">'
+            anchor = '      {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged" id="audit-acknowledged">'
             return text.replace(anchor, block + anchor, 1)
 
         self.rewrite(change)

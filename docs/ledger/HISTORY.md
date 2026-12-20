@@ -1,3 +1,36 @@
+## 2026-12-20 Book-style Guide index and per-page contents
+
+Added an additive **Guide index** page in the sidebar footer directly above
+Preferences (`desktop/src/appIndex.ts`, `desktop/src/pages/Index.tsx`,
+`desktop/src/SectionIndex.tsx`, `desktop/src/App.tsx`) without moving or
+restyling existing sidebar items, headers, cards or card order. The index has
+four Start here cards and a three-fact summary card, a live search filter across views, sections, all 13
+Preferences categories and every published docs page, app views in sidebar
+order with direct section jumps, grouped Preferences categories, and docs
+groups/paths/titles in website sidebar order. Every data page renders one
+compact **On this page** bar with its real section anchors and a **Guide index**
+route; `App.tsx` resolves `args.section` after the page mounts, scrolls to the
+target and focuses it for keyboard users. Preferences now maps every category to
+a resolving **Learn more** guide URL and adds a **Guide index** route beside it.
+Added the open-book icon (`Icon.tsx`, 35 inline icons), published
+`website/src/content/docs/docs/guides/guide-index.md`, linked it from the docs
+landing page and Guides sidebar, updated `ProductPreview.astro`, UI inventory,
+design guide, release notes, changelog and docs/scripts indexes. Added
+`scripts/check-guide-index.py` with five mutation tests in
+`scripts/tests/test_guide_index.py` wired into `check-all.sh`, extended
+`check-screenshot-freshness.py` `VISUAL_SOURCES` to cover the shell and new
+components, recorded the new page in `check-nothing-lost.py` (`scripts/nothing-lost.json`),
+added Guide index to axe and capture lists and added two Playwright flows.
+Regenerated POT/catalogs (1,996 messages; Japanese draft 1,385), docs map and
+screenshots; AppStream pin follows in the required follow-up commit. Proof:
+desktop typecheck/build, 171 Bun tests, 58 desktop axe runs, 29 Playwright flows;
+website check/build, 28 axe runs, 48-page build/link checks, 4-URL Lighthouse
+assertions, rendered guide page checked light/dark without console errors;
+`check-guide-index.py` and 5 mutation tests; 14/14 screenshot recapture and
+pixel verification; full static/deep audit. Boundaries: no live privileged/Polkit action, package install, service
+change, desktop pointer/tray click, live external submission or real malware
+sample was run.
+
 ## 2026-12-20 Root RELEASING/DESIGN guides, 20-asset release guard and boundary cleanup
 
 Moved the visual design guide from `docs/DESIGN.md` to root `DESIGN.md` with

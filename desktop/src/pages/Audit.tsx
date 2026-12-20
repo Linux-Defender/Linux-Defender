@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type JSX } from "react";
+import { SectionIndex } from "../SectionIndex";
 
 import { copyText, notify, onEvent, openExternal, request } from "../api";
 import { errorMessage } from "../errorMessage";
@@ -610,6 +611,7 @@ export default function Audit(): JSX.Element {
           </button>
         </div>
       </header>
+      <SectionIndex page="audit" />
       <div className="audit-controls">
         <label className="label-inline"><input type="checkbox" checked={hideMissingOptional} onChange={(event) => setHideMissingOptional(event.target.checked)} />{_("Hide missing optional items")}</label>
         <label className="label-inline"><input type="checkbox" checked={includeLimitedScan} onChange={(event) => toggleLimitedScan(event.target.checked)} />{_("Include limited local malware scan")}</label>
@@ -718,7 +720,7 @@ export default function Audit(): JSX.Element {
         </header>
         {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} collapsible expanded={Boolean(openOptionalGroups[section.category])} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} onToggleGroup={() => toggleOptionalGroup(section.category)} section={section} />)}
       </section>}
-      {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">
+      {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged" id="audit-acknowledged">
         <summary>{_("Acknowledged")}</summary>
         <p className="notice">{_("These checks were reviewed and acknowledged. They no longer count toward the Protected status above.")}</p>
         <div className="grouped-list audit-list" role="list">

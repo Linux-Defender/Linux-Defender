@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from "react";
+import { SectionIndex } from "../SectionIndex";
 
 import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, type NetworkReachability, type NetworkSnapshot, type NetworkSocket } from "../api";
 import { HelpLink } from "../HelpLink";
@@ -495,6 +496,7 @@ export default function Network(): JSX.Element {
         </button>
       </div>
     </header>
+      <SectionIndex page="network" />
 
     {loading && !snapshot ? <div className="status-banner" role="status">{_("Loading network connections…")}</div> : null}
     {error ? <section className="network-state error-banner" role="alert"><span>{error}</span><button className="button" onClick={() => void refresh()} type="button">{_("Retry")}</button></section> : null}
@@ -517,7 +519,7 @@ export default function Network(): JSX.Element {
         "Captured at {time}",
         { time: snapshot.captured_at },
       )}</p>
-      <div className="network-toolbar">
+      <div className="network-toolbar" id="network-toolbar">
         <div className="segmented-control" role="group" aria-label={_("Network socket filter")}>
           <button aria-pressed={filter === "all"} onClick={() => resetFilters("all")} type="button" data-network-filter="all">{_("All")}</button>
           <button aria-pressed={filter === "listener"} onClick={() => resetFilters("listener")} type="button" data-network-filter="listener">{_("Listening and bound")}</button>

@@ -33,6 +33,7 @@ const pages = [
   ["Network", "Network (Ctrl+8)"],
   ["Results", "Results"],
   ["Profiles", "Profiles"],
+  ["Guide index", "Guide index"],
 ];
 const preferenceCategories = ["Behavior", "Exclusions", "Database", "Scanner", "Scheduled", "Device Scan", "On-Access", "YARA Rules", "YARA-X", "VirusTotal", "urlscan.io", "Debug", "Save"];
 const schemes = ["light", "dark"];

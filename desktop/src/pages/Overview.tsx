@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { navigate, notify, onEvent, request } from "../api";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
@@ -152,6 +153,7 @@ export default function Overview({ active }: { active: boolean }) {
         </button>
       </div>
     </header>
+      <SectionIndex page="overview" />
 
     {error && <p className="error-banner" role="alert">{_("Unable to load statistics")}: {error}</p>}
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, type JSX } from "react";
+import { SectionIndex } from "../SectionIndex";
 
 import { HelpLink } from "../HelpLink";
 import { SummaryCard } from "../SummaryCard";
@@ -346,6 +347,7 @@ export default function Components(): JSX.Element {
           </button>
         </div>
       </header>
+      <SectionIndex page="components" />
 
       {error && <p className="notice error" role="alert">{error}</p>}
 

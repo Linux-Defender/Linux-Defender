@@ -60,8 +60,8 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 | --- | --- | --- |
 | ![Audit view](screenshots/audit_view-2026-12e.png) | ![Database view](screenshots/database_view-2026-12e.png) | ![History view](screenshots/history_view-2026-12e.png) |
 
-The remaining views — analysis trends, profiles, settings, and the component tab
-— live in [`screenshots/`](screenshots) and on the [website](https://linux-defender.github.io/Linux-Defender/).
+The remaining views — analysis trends, profiles, settings, the component tab,
+and the Guide index — live in [`screenshots/`](screenshots) and on the [website](https://linux-defender.github.io/Linux-Defender/).
 Every image is a rendering of the shipped UI; `scripts/check-screenshot-branding.py`
 fails if one changes without review.
 

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from "react";
+import { SectionIndex } from "../SectionIndex";
 
 import { _, ngettext } from "../i18n";
 import { notify, onEvent, request } from "../api";
@@ -306,6 +307,7 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
           </button>
         </div>
       </header>
+      <SectionIndex page="database" />
 
       {statusError && <p className="notice error" role="alert">{_("Could not read updater status: {error}", { error: statusError })}</p>}
       {actionError && <p className="notice error" role="alert">{actionError}</p>}

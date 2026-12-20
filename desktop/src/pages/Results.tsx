@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { resultStore, type ResultKind } from "../resultStore";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
@@ -242,7 +243,8 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
     </section>
     {error && <pre className="notice error" role="alert">{error}</pre>}
 
-    {threats.length > 0 && <section aria-labelledby="detected-threats-title"><header className="section-header"><div><h2 id="detected-threats-title">{_("Detected Threats")}</h2>{ruleMatches > 0 && <p className="notice warning">{ngettext("{count} file matched a YARA rule. Rule matches are indicators, not confirmed malware, and can be false positives. Check each file before you move it to quarantine; Quarantine All leaves them out.", "{count} files matched a YARA rule. Rule matches are indicators, not confirmed malware, and can be false positives. Check each file before you move it to quarantine; Quarantine All leaves them out.", ruleMatches, { count: ruleMatches })}</p>}{threats.length > PAGE_SIZE && <p className="notice warning">{_("Large result set: displaying threats in batches.")}</p>}</div></header><div className="grouped-list">{visibleThreats.map((threat, index) => {
+    {threats.length > 0 && <section aria-labelledby="detected-threats-title"><header className="section-header"><div><h2 id="detected-threats-title">{_("Detected Threats")}</h2>{ruleMatches > 0 && <p className="notice warning">{ngettext("{count} file matched a YARA rule. Rule matches are indicators, not confirmed malware, and can be false positives. Check each file before you move it to quarantine; Quarantine All leaves them out.", "{count} files matched a YARA rule. Rule matches are indicators, not confirmed malware, and can be false positives. Check each file before you move it to quarantine; Quarantine All leaves them out.", ruleMatches, { count: ruleMatches })}</p>}{threats.length > PAGE_SIZE && <p className="notice warning">{_("Large result set: displaying threats in batches.")}</p>}</div></header>
+      <div className="grouped-list">{visibleThreats.map((threat, index) => {
       const key = `${threat.file_path}-${index}`;
       const moved = quarantined.has(threat.file_path);
       const excluded = quarantined.has(`excluded:${threat.file_path}`);
@@ -347,6 +349,7 @@ export default function Results() {
   const hasResults = useMemo(() => scan !== null || virusTotal !== null, [scan, virusTotal]);
   return <section className="page results-page" aria-label={_("Results")}>
     <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></div></header>
+    <SectionIndex page="results" />
     {!hasResults ? <div className="empty-state"><h2>{_("No results yet")}</h2><p>{_("Start a scan to see its results here.")}</p></div> : <>{scan && <ScanResultPanel key={scan.id ?? `${scan.path}-${scan.status}-${scan.scanned_files}-${scan.infected_count ?? 0}-${scan.threat_details?.length ?? 0}`} result={scan} />}{virusTotal && <VirusTotalPanel key={virusTotal.sha256 || `${virusTotal.file_path}-${virusTotal.status}-${virusTotal.scan_date ?? ""}`} result={virusTotal} />}</>}
   </section>;
 }

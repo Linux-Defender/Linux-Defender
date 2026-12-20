@@ -38,6 +38,7 @@ import Components from "./pages/Components";
 import Database from "./pages/Database";
 import Logs from "./pages/Logs";
 import Network from "./pages/Network";
+import Index from "./pages/Index";
 import Overview from "./pages/Overview";
 import Preferences, { type PreferencesHandle } from "./pages/Preferences";
 import Profiles from "./pages/Profiles";
@@ -56,6 +57,7 @@ const MemoDatabase = memo(Database);
 
 const pageComponents: Record<Exclude<PageId, "database">, ComponentType<{ active: boolean }>> = {
   overview: Overview,
+  index: Index,
   scan: Scan,
   logs: Logs,
   components: Components,
@@ -73,7 +75,7 @@ const MemoPages = Object.fromEntries(
 ) as unknown as typeof pageComponents;
 
 const destinations: Array<{
-  id: Exclude<PageId, "preferences" | "profiles" | "results">;
+  id: Exclude<PageId, "preferences" | "profiles" | "results" | "index">;
   shortcut: string;
   icon: IconName;
 }> = [
@@ -141,6 +143,8 @@ function pageLabel(page: PageId): string {
       return _("Profiles");
     case "results":
       return _("Results");
+    case "index":
+      return _("Guide index");
   }
 }
 function isPageId(value: unknown): value is PageId {
@@ -157,6 +161,7 @@ function isPageId(value: unknown): value is PageId {
     case "preferences":
     case "profiles":
     case "results":
+    case "index":
       return true;
     default:
       return false;
@@ -210,7 +215,9 @@ function toastClass(type: Toast["type"]): string {
  */
 export default function App({ initialSystemTitlebar = null }: { initialSystemTitlebar?: boolean | null } = {}): ReactNode {
   const [activePage, setActivePage] = useState<PageId>("overview");
+  const [sectionRequest, setSectionRequest] = useState<{ page: PageId; section: string; nonce: number } | null>(null);
   const activePageRef = useRef<PageId>("overview");
+  const sectionRequestNonce = useRef(0);
   const lastFocusedPage = useRef<PageId | null>(null);
   const [previousPage, setPreviousPage] = useState<Exclude<PageId, "preferences">>("overview");
   const [mountedPages, setMountedPages] = useState<Set<PageId>>(() => new Set(INITIAL_MOUNTED_PAGES));
@@ -328,6 +335,10 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
       return next;
     });
     setActivePage(page);
+    if (typeof args.section === "string" && args.section) {
+      sectionRequestNonce.current += 1;
+      setSectionRequest({ page, section: args.section, nonce: sectionRequestNonce.current });
+    }
     window.dispatchEvent(new CustomEvent("linux-defender-page-selected", { detail: { page, args } }));
     if (page === "scan" && args.quickScan === true) {
       window.dispatchEvent(new CustomEvent("linux-defender-quick-scan"));
@@ -349,6 +360,65 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
     section?.focus();
   }, [activePage]);
 
+
+  // Section links from the page contents and the Guide index scroll to the
+  // target once the page has mounted, and focus it for keyboard users. Some
+  // targets (for example Audit's hardening section) render after the page's
+  // first async data load, so retry until the target exists and actually holds
+  // focus, then stop watching.
+  useEffect(() => {
+    if (!sectionRequest || sectionRequest.page !== activePage) return;
+    const selector = `section.content-page[data-page="${activePage}"]`;
+    const escaped = typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(sectionRequest.section)
+      : sectionRequest.section.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+    let cancelled = false;
+    let frame = 0;
+    let observer: MutationObserver | null = null;
+    const deadline = performance.now() + 5000;
+    const finish = (): void => {
+      observer?.disconnect();
+      observer = null;
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const tryFocus = (): boolean => {
+      if (cancelled) return true;
+      const root = document.querySelector<HTMLElement>(selector);
+      const target = root?.querySelector<HTMLElement>(`#${escaped}`);
+      if (!target) return false;
+      target.scrollIntoView({ block: "start" });
+      target.setAttribute("tabindex", "-1");
+      target.focus({ preventScroll: true });
+      if (document.activeElement !== target) return false;
+      finish();
+      return true;
+    };
+    if (tryFocus()) return;
+    const root = document.querySelector<HTMLElement>(selector);
+    if (root) {
+      observer = new MutationObserver(() => { tryFocus(); });
+      observer.observe(root, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden", "open"],
+      });
+    }
+    const tick = (): void => {
+      if (cancelled || tryFocus()) return;
+      if (performance.now() < deadline) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        finish();
+      }
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => {
+      cancelled = true;
+      finish();
+    };
+  }, [activePage, sectionRequest]);
 
   const preferencesRef = useRef<PreferencesHandle>(null);
   const [preferencesSaveStatus, setPreferencesSaveStatus] = useState({ dirty: false, busy: false });
@@ -1164,7 +1234,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
             ))}
           </nav>
           <nav className="sidebar-footer navigation" aria-label={_("More views")}>
-            {(["results", "profiles", "preferences"] as const).map((id) => (
+            {(["results", "profiles", "index", "preferences"] as const).map((id) => (
               <button
                 className="navigation-item"
                 key={id}
@@ -1172,7 +1242,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
                 aria-current={activePage === id ? "page" : undefined}
                 onClick={() => selectPage(id)}
               >
-                <Icon name={id === "results" ? "audit" : id === "profiles" ? "folder" : "settings"} />
+                <Icon name={id === "results" ? "audit" : id === "profiles" ? "folder" : id === "index" ? "book" : "settings"} />
                 <span className="navigation-label">{pageLabel(id)}</span>
               </button>
             ))}

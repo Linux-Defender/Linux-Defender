@@ -14,7 +14,7 @@ const [outDir = "/tmp/opencode/captures", harnessUrl = "http://127.0.0.1:1420/vi
 
 const views = [
   "overview", "scan", "database", "logs", "components", "quarantine",
-  "statistics", "audit", "network", "profiles", "results", "preferences",
+  "statistics", "audit", "network", "profiles", "results", "preferences", "index",
 ];
 
 // Results renders "No results yet" until a scan result event arrives; supply

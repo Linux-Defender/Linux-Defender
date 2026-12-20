@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { copyText, notify, onEvent, request, saveText } from "../api";
 import { HelpLink } from "../HelpLink";
 import { SummaryCard } from "../SummaryCard";
@@ -386,6 +387,7 @@ export default function Logs({ active }: { active: boolean }) {
   return (
     <main className="page logs-page">
       <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review previous scan and update operations.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/history/" /></div></header>
+      <SectionIndex page="logs" />
       <SummaryCard
         description={_("History entries and the host ClamAV daemon at a glance.")}
         facts={[

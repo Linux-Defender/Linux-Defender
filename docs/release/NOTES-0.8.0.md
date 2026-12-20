@@ -20,6 +20,18 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 ## App
 
+- **Guide index** sits in the sidebar footer directly above Preferences without
+  moving any existing item. It provides a searchable book-style table of
+  contents: four Start here cards, a three-fact summary card, every app view in sidebar order with direct
+  section jumps, all 13 Preferences categories grouped as in Preferences, and
+  every website guide, reference, and contributing page in docs sidebar order.
+  Each data page keeps its header, cards, and order and adds a compact **On this
+  page** bar with wrapping section chips plus a **Guide index** route; choosing a
+  chip scrolls to that section and focuses it. Preferences selects the matching
+  resolving guide for each category and adds a **Guide index** route. The
+  published `guides/guide-index.md` page documents the map, and
+  `scripts/check-guide-index.py` with mutation tests plus Playwright flows guard
+  the layout and links.
 - Network shows real sockets: listener/connection cards, service names beside
   well-known ports, reachability pills that pair colour with words, VirusTotal
   and open/copy actions, and filters that match service and port.

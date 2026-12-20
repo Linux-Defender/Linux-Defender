@@ -6,6 +6,37 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-20, for the next model)
 
+### Update 2026-12-20 (book-style Guide index and in-page contents)
+
+- **Additive discoverability:** Added **Guide index** to the sidebar footer
+  directly above Preferences without moving or restyling any existing item, plus
+  a compact **On this page** bar below every data page's header. The bar jumps
+  to that page's real section anchors and focuses them, and carries a **Guide
+  index** route. The new index page provides Start here cards, search across
+  views/sections/all 13 Preferences categories/docs, app views in sidebar order,
+  grouped Preferences categories, and every published docs page in sidebar
+  order. Preferences keeps all section-level Learn more links and now selects a
+  matching resolving guide for each category plus a Guide index route.
+- **Website and documentation parity:** Added published
+  `website/src/content/docs/docs/guides/guide-index.md`, linked it from the docs
+  landing page and Guides sidebar, added the sidebar item to
+  `ProductPreview.astro`, and updated `docs/UI-INVENTORY.md`, `DESIGN.md`,
+  `docs/release/NOTES-0.8.0.md`, `CHANGELOG.md`, the request/history ledger and
+  generated catalogs. `scripts/check-guide-index.py` plus five mutation tests
+  guard sidebar order, docs groups/paths/titles/anchors, section anchors,
+  Preferences guide resolution and wired routes; Playwright flows cover search,
+  section jump/focus, Preferences deep links and compact bars.
+- **Verification:** desktop typecheck/build, 171 Bun tests, 58 desktop axe runs,
+  29 Playwright flows; website check/build, 28 axe runs, 48-page build/link
+  checks, 4-URL Lighthouse assertions and rendered guide page checked in light
+  and dark without console errors; translations/POT regenerated to 1,996
+  messages (Japanese draft 1,385); all 14 shipped captures refreshed and
+  pixel-verified (including the new index view), manifest and provenance
+  refreshed, AppStream re-pinned in the follow-up commit; full static and deep
+  audit. Boundaries remain the documented external/manual actions; no live
+  Polkit prompt, package install, service change, tray/desktop click, external
+  submission or real malware sample was run.
+
 ### Update 2026-12-20 (root release/design guides and boundary cleanup)
 
 - **Root guides and skill:** Moved `DESIGN.md` from `docs/` to the repository

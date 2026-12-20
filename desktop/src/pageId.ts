@@ -10,4 +10,5 @@ export type PageId =
   | "network"
   | "preferences"
   | "profiles"
-  | "results";
+  | "results"
+  | "index";

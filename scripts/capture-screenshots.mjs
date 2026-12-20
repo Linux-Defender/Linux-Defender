@@ -31,6 +31,7 @@ const shots = [
   ["profile_management", "profiles", false],
   ["config_view", "preferences", false],
   ["results_view", "results", true],
+  ["index_view", "index", false],
 ];
 
 const mockScanResult = {

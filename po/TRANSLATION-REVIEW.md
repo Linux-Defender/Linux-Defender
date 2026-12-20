@@ -14,24 +14,25 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1880 translated messages. | 119 |
-| es | 1880 translated messages. | 120 |
-| et | 1880 translated messages. | 19 |
-| fr | 1880 translated messages. | 120 |
-| hu | 1880 translated messages. | 120 |
-| it | 1880 translated messages. | 120 |
-| ja (draft, not shipped) | 1385 translated messages, 495 untranslated messages. | n/a |
-| nb | 1880 translated messages. | 120 |
-| pt_BR | 1880 translated messages. | 120 |
-| vi | 1880 translated messages. | 127 |
-| zh_CN | 1880 translated messages. | 120 |
-| sv | 1880 translated messages. | 24 |
+| de | 1996 translated messages. | 152 |
+| es | 1996 translated messages. | 153 |
+| et | 1996 translated messages. | 52 |
+| fr | 1996 translated messages. | 153 |
+| hu | 1996 translated messages. | 153 |
+| it | 1996 translated messages. | 153 |
+| ja (draft, not shipped) | 1385 translated messages, 611 untranslated messages. | n/a |
+| nb | 1996 translated messages. | 153 |
+| pt_BR | 1996 translated messages. | 153 |
+| vi | 1996 translated messages. | 160 |
+| zh_CN | 1996 translated messages. | 153 |
+| sv | 1996 translated messages. | 57 |
 
 ## de
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -47,11 +48,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -60,22 +66,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 79 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 112 more
 
 ## es
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -91,11 +92,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -104,44 +110,61 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## et
 
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Applies to this scan and is saved for the next one.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not save the shut-down preference: {error}`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- `Find your way with the Guide index`
+- `Inspect listening sockets and connections, filter them, or group them by program.`
+- `Inspect scan and update records, daemon output, and exports.`
 - `Learn more about hardening checks`
+- `No matches. Try a different word or clear the search.`
+- `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
+- `Practical answers for scanning, detections, performance, and external drives.`
+- `Published from the canonical release change history.`
+- `Read protection posture, totals, and readiness checks without over-trusting them.`
+- `Read protection status, trends, and scan metrics by timeframe.`
+- `Release status and verification rules for signed packages.`
+- `Release status, per-format choices, and source-build guidance.`
+- `Reuse targets and exclusions safely.`
 - `Review host checks and optional deep scans`
+- `Review host-security signals, setup actions, service controls, and deep scans.`
+- `Review isolated files, rescan them, restore them, or delete them safely.`
+- `Review security posture, run deep scans, install missing tools, and manage service controls.`
+- `Review, restore, or permanently delete detected files.`
 - `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
 - `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
 - `Runs the three checks in sequence with administrator authorization.`
-- `Takes several minutes; the results stay in Security Audit.`
-- `The last scan did not start the shut-down countdown.`
-- `The last scan found no threats: the countdown starts after this scan.`
-- `Threats, errors, or a cancelled scan leave the computer on.`
-- `You can cancel the one-minute countdown from the dialog.`
-- `linux-defender {name} — {summary}\n`
+- `Search views, sections, preferences, and guides`
+- `Select targets, choose a profile, run a scan, test detection, or inspect a website URL.`
+- … 12 more
 
 ## fr
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -157,11 +180,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -170,22 +198,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## hu
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -201,11 +224,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -214,22 +242,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## it
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -245,11 +268,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -258,22 +286,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## nb
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -289,11 +312,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -302,22 +330,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## pt_BR
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -333,11 +356,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -346,22 +374,17 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## vi
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -379,13 +402,18 @@ expected state, not a gap in a shipped language.
 - `Authentication cancelled. Database update requires administrator privileges.`
 - `Authorization failed. Please try again and enter your password.`
 - `Authorization failed. You are not authorized to update the database.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
 - `Connection error. Please check your network connection.`
 - `Connection timed out. Please check your network connection.`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -393,19 +421,14 @@ expected state, not a gap in a shipped language.
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
-- `Enter a valid HTTP or HTTPS URL`
-- `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- … 87 more
+- … 120 more
 
 ## zh_CN
 
 - `  -v, --verbose            Verbose output (scan only)`
 - `  linux-defender --open <path>...  Open paths in the graphical interface\n  linux-defender -- <path>...      Same as --open\n`
 - `--limit must be a positive integer`
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
@@ -421,11 +444,16 @@ expected state, not a gap in a shipped language.
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
 - `Authentication cancelled. Database update requires administrator privileges.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Block access to infected files instead of only reporting them. Denies file opens via fanotify.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
 - `Configuration authorized. Your unsaved changes were kept; use Save & Apply to persist them.`
 - `Confirm submission to both services`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not copy example rules: {error}`
 - `Could not save the shut-down preference: {error}`
 - `CrowdSec is active with community threat intelligence`
@@ -434,47 +462,58 @@ expected state, not a gap in a shipped language.
 - `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
 - `Enter a valid HTTP or HTTPS URL`
 - `Essential security checks are passing.`
-- `Failed to create {path}: {error}`
-- `Failed to inspect {path}: {error}`
-- `Failed to remove {path}: {error}`
-- `Failed to set permissions on {path}: {error}`
-- `Failed to write {path}: {error}`
-- `File {current} of {total}: {stage}`
-- `Install net-tools so chkrootkit can inspect network state`
-- `Install rkhunter for rootkit detection`
-- `Integration destination contains a symlink: {path}`
-- … 80 more
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- … 113 more
 
 ## sv
 
+- `A book-style table of contents for every view, section, preference, and guide. Jump straight to what you need.`
 - `A one-minute countdown starts only after a scan that finishes normally and finds no threats.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
 - `Another freshclam instance is running (PID {pid}). Stop it first: {hint}`
 - `Applies to this scan and is saved for the next one.`
+- `Automate recurring scans without losing control of detections.`
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
+- `Build and validate the core, desktop app, packages, tests, and website.`
+- `Check virus definitions, update them through FreshClam, and review the update log.`
+- `Choose files or folders, pick a profile, test detection safely, or inspect a website URL.`
+- `Contributor Covenant 2.1 and its enforcement process.`
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
+- `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
+- `Every keyboard shortcut, focus rule, and modal behavior.`
+- `Every website guide, reference, and contributing page opens in your browser.`
+- `Find your way with the Guide index`
+- `Inspect listening sockets and connections, filter them, or group them by program.`
+- `Inspect scan and update records, daemon output, and exports.`
 - `Learn more about hardening checks`
+- `No matches. Try a different word or clear the search.`
+- `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
+- `Practical answers for scanning, detections, performance, and external drives.`
+- `Published from the canonical release change history.`
+- `Read protection posture, totals, and readiness checks without over-trusting them.`
+- `Read protection status, trends, and scan metrics by timeframe.`
+- `Release status and verification rules for signed packages.`
+- `Release status, per-format choices, and source-build guidance.`
+- `Reuse targets and exclusions safely.`
 - `Review host checks and optional deep scans`
+- `Review host-security signals, setup actions, service controls, and deep scans.`
+- `Review isolated files, rescan them, restore them, or delete them safely.`
+- `Review security posture, run deep scans, install missing tools, and manage service controls.`
+- `Review, restore, or permanently delete detected files.`
 - `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
 - `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
 - `Runs the three checks in sequence with administrator authorization.`
-- `Still loading configuration files. Try Save & Apply again in a moment.`
-- `Takes several minutes; the results stay in Security Audit.`
-- `The last scan did not start the shut-down countdown.`
-- `The last scan found no threats: the countdown starts after this scan.`
-- `This configuration file has unsaved edits. Opening another file would discard them. Keep your edits and use Save & Apply first, or open the other file and lose them.`
-- `Threats, errors, or a cancelled scan leave the computer on.`
-- `Unsaved edits in this session.`
-- `You can cancel the one-minute countdown from the dialog.`
-- `linux-defender {name} — {summary}\n`
+- … 17 more
 
 ## Draft catalogs
 
-- `ja` — 1385 translated messages, 495 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1385 translated messages, 611 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

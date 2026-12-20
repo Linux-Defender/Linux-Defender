@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SectionIndex } from "../SectionIndex";
 import { navigate, notify, onEvent, request } from "../api";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
@@ -140,6 +141,7 @@ export default function Statistics({ active }: { active: boolean }) {
       <div><h1>{_("Statistics")}</h1><p>{_("Scan history and current protection posture.")}</p></div>
       <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/statistics/" /><button className="button" type="button" onClick={() => void refreshStatistics()} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button></div>
     </header>
+      <SectionIndex page="statistics" />
     {error && <p className="error-banner" role="alert">{_("Unable to load statistics")}: {error}</p>}
     {latestScan && <section className="grouped-list overview-latest" aria-labelledby="statistics-latest-heading">
       <div className="group-row">

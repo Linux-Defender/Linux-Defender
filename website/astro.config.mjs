@@ -181,6 +181,7 @@ export default defineConfig({
         {
           label: "Guides",
           items: [
+            "docs/guides/guide-index",
             "docs/guides/overview",
             "docs/guides/scanning",
             "docs/guides/profiles",

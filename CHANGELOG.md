@@ -4,6 +4,22 @@
 
 ### Added
 
+- Added an additive book-style **Guide index** to the sidebar footer directly
+  above Preferences, with search across views, sections, all 13 Preferences
+  categories and every website guide/reference page in docs sidebar order, plus
+  four Start here cards, a balanced three-fact summary card, and direct section jumps. Every data view now shows a compact
+  **On this page** bar below its header with wrapping section chips and a
+  **Guide index** route; `App.tsx` scrolls to and focuses the requested section
+  after the page mounts. Preferences adds a **Guide index** route and selects a
+  matching resolving **Learn more** guide for every category. Existing sidebar
+  positions, page headers, card order and look remain unchanged. Added a
+  published `guides/guide-index.md` page, updated the website preview/sidebar,
+  UI inventory, design notes and release records. `scripts/check-guide-index.py`
+  plus `scripts/tests/test_guide_index.py` guard sidebar order, docs
+  groups/paths/titles/anchors, section anchors, Preferences guide URLs and all
+  wired routes; new Playwright flows cover search, section jump/focus,
+  Preferences deep links and compact bars. Updated unit/in-page screenshot
+  captures and provenance.
 - Release publishing now has one canonical operator guide at the repository root:
   `RELEASING.md` documents the exact version bump surfaces, the signed-tag
   workflow, the `GITHUB_TOKEN` rule that requires explicit Release dispatch
