@@ -27,7 +27,10 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   commit `4d38ae48` in this follow-up pin commit because the pin names an
   immutable SHA.
   No live Polkit prompt, package installation, service change, tray/desktop
-  click, external submission or real malware sample was run.
+  click, external submission or real malware sample was run. Follow-up: the
+  pin commit's CI exposed a cancelled-scan CLI test startup race; both tests
+  now wait for a fake-scanner marker before SIGINT (exit code 130 still
+  asserted), and the follow-up commit passed full local tests.
 - **Audit controls, out-of-box setup and layout:** installed fail2ban,
   CrowdSec and ClamAV daemon rows offer explicit **Start**/**Stop** controls
   through `audit.service_action` with a fixed service/action allowlist and

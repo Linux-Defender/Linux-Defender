@@ -6,7 +6,7 @@ use std::{
     process::{Command, Output, Stdio},
     sync::atomic::{AtomicU64, Ordering},
     thread,
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 /// Parallel tests can read the same clock nanosecond; the process id alone is
@@ -72,6 +72,22 @@ fn cli_with_xdg(root: &std::path::Path) -> Command {
     command.env("XDG_DATA_HOME", root.join("data"));
     command.env("LANGUAGE", "en");
     command
+}
+
+/// Waits until a fake scanner has actually started inside the CLI process.
+///
+/// A fixed sleep shorter than a loaded CI runner's process startup let SIGINT
+/// arrive before the CLI installed its handler, which killed the child by
+/// signal and produced no exit code instead of the documented 130.
+fn wait_for_scanner_start(marker: &std::path::Path) {
+    let deadline = Instant::now() + Duration::from_secs(10);
+    while !marker.exists() {
+        assert!(
+            Instant::now() < deadline,
+            "blocking fake scanner did not start within 10s"
+        );
+        thread::sleep(Duration::from_millis(10));
+    }
 }
 
 #[test]
@@ -882,6 +898,7 @@ fn sigint_cancels_a_live_headless_scan_with_cancelled_json() {
     std::fs::write(&target, b"clean").expect("create scan target");
 
     let scanner = bin.join("clamscan");
+    let marker = root.join("scanner-started");
     std::fs::write(
         &scanner,
         r#"#!/bin/sh
@@ -889,6 +906,7 @@ if [ "$1" = "--version" ]; then
   printf 'ClamAV 1.0\n'
   exit 0
 fi
+printf started > "$LINUX_DEFENDER_TEST_SCANNER_STARTED"
 exec /bin/sleep 30
 "#,
     )
@@ -898,12 +916,13 @@ exec /bin/sleep 30
 
     let child = command
         .env("PATH", &bin)
+        .env("LINUX_DEFENDER_TEST_SCANNER_STARTED", &marker)
         .args(["scan", "--json", target.to_str().expect("UTF-8 target")])
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
         .expect("start cancellable CLI scan");
-    thread::sleep(Duration::from_millis(250));
+    wait_for_scanner_start(&marker);
     send_sigint(&child).expect("send SIGINT to CLI scan");
     let output = child.wait_with_output().expect("reap CLI scan");
 
@@ -929,6 +948,7 @@ fn a_cancelled_scan_never_claims_no_threats_in_text_output() {
     std::fs::create_dir_all(&bin).expect("create fake scanner directory");
     std::fs::write(&target, b"clean").expect("create scan target");
     let scanner = bin.join("clamscan");
+    let marker = root.join("scanner-started");
     std::fs::write(
         &scanner,
         r#"#!/bin/sh
@@ -936,6 +956,7 @@ if [ "$1" = "--version" ]; then
   printf 'ClamAV 1.0\n'
   exit 0
 fi
+printf started > "$LINUX_DEFENDER_TEST_SCANNER_STARTED"
 exec /bin/sleep 30
 "#,
     )
@@ -945,13 +966,14 @@ exec /bin/sleep 30
 
     let child = cli_with_xdg(&root)
         .env("PATH", &bin)
+        .env("LINUX_DEFENDER_TEST_SCANNER_STARTED", &marker)
         .args(["scan"])
         .arg(&target)
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
         .expect("start text CLI scan");
-    thread::sleep(Duration::from_millis(250));
+    wait_for_scanner_start(&marker);
     send_sigint(&child).expect("send SIGINT to CLI scan");
     let output = child.wait_with_output().expect("reap text CLI scan");
 

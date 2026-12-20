@@ -1,3 +1,20 @@
+## 2026-12-19 Stabilize cancelled-scan CLI cancellation tests
+
+The pin commit's CI Consistency Audit failed only in
+`a_cancelled_scan_never_claims_no_threats_in_text_output` because the test slept
+a fixed 250 ms before sending SIGINT to the spawned CLI; a loaded CI runner
+started the process more slowly, so SIGINT hit before the CLI installed its
+signal handler and the child died by signal with no exit code. The fake
+`clamscan` in both cancellation tests in
+`crates/linux-defender-core/tests/cli.rs` now writes a marker file after its
+`--version` probe, and `wait_for_scanner_start` waits up to 10 seconds for that
+marker before sending SIGINT. This proves the CLI has reached the scan (handler
+installed, job registered) instead of guessing with a sleep. Both tests still
+assert exit code 130 and cancelled JSON/text output. Verified with
+`cargo fmt --check --all`, `cargo test -p linux-defender-core --test cli
+--locked cancel -- --test-threads=1` (2 passed), workspace tests with YARA, and
+the full static/consistency audit. No runtime behavior or screenshots changed.
+
 ## 2026-12-19 UI parity everywhere, Audit organization and site sync
 
 Audit and Components looked right while the other desktop views, the landing
