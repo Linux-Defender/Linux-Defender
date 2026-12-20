@@ -26,8 +26,8 @@ messages (Japanese draft 1,389) and refreshed the translation review. Recaptured
 all 13 screenshots (10 changed), reviewed every image, refreshed
 `scripts/screenshot-manifest.json`, and recorded `screenshots/verified.json`
 with `scripts/check-screenshot-freshness.py --capture --serve` (13/13 match);
-the AppStream pin is refreshed in the follow-up commit because the pin names
-the screenshot commit's immutable SHA. Proof: desktop typecheck/build, 171 Bun
+and pinned AppStream to the screenshot commit `4d38ae48` in the follow-up
+commit because the pin names the screenshot commit's immutable SHA. Proof: desktop typecheck/build, 171 Bun
 tests, 27 Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page
 website build/link checks, local visual review of all 13 captures and site
 preview light/dark, gettext and MDX mirror checks, and the full static/deep
