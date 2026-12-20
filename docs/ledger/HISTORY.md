@@ -1,3 +1,19 @@
+## 2026-12-20 Workflow red-run triage and screenshot showcase docs sync (no user-facing change)
+
+The Actions history showed four red Consistency Audit runs on screenshot
+commits `adac4b90`, `846a3ec0`, `628d1e7f`, and `4d38ae48`. Each is the known
+two-commit AppStream pin transition: the new screenshot blobs and manifest were
+committed one commit before the immutable `<image>` pin could name them. Their
+follow-up pin commits (`abdc0da3`, `13e3b172`, `2cb1f40d`, `8b390a1b`) all have
+green Consistency Audit runs, and `74c5928e` has every applicable workflow
+green. The four historical runs cannot be made green by re-running them without
+rewriting published history, so they remain as traceable failed transitions.
+While re-reading the matching docs, corrected the stale three-capture wording in
+`docs/documentation/SCRIPTS.md` and `website/README.md` to the four captures
+served by `scripts/capture-screenshots.mjs` and `ProductShots.astro`, then
+re-ran the full static, parity, desktop, website, accessibility, Rust and deep
+audit suites.
+
 ## 2026-12-19 Stabilize cancelled-scan CLI cancellation tests
 
 The pin commit's CI Consistency Audit failed only in
