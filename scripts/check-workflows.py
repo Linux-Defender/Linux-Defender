@@ -257,6 +257,28 @@ def main() -> int:
     release = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
     if "fail_on_unmatched_files: true" not in release:
         failures.append("release.yml: gh-release step lost fail_on_unmatched_files: true")
+    if (
+        "for arch in x86_64 aarch64; do" not in release
+        or 'test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 20' not in release
+        or "missing release asset:" not in release
+        or 'test -s "release-assets/linux-defender_${version}_amd64.snap"' not in release
+        or 'test -s "release-assets/linux-defender_${version}_arm64.snap"' not in release
+    ):
+        failures.append(
+            "release.yml: release asset validation must assert all 20 assets "
+            "(including exact Snap architecture filenames), "
+            "both AppImage architectures and every expected filename"
+        )
+    if (
+        "actions/attest-build-provenance@" not in release
+        or not re.search(r"actions/attest-build-provenance@[0-9a-f]{40}\s+#\s+v[0-9.]+", release)
+        or "attestations: write" not in release
+        or "id-token: write" not in release
+        or "subject-path: release-assets/*" not in release
+    ):
+        failures.append(
+            "release.yml: build provenance attestation of release-assets/* was removed"
+        )
     # Tag/ref validation must gate the signed builds, not run after them.
     try:
         release_jobs = (yaml.safe_load(release) or {}).get("jobs", {})

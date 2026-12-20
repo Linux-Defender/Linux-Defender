@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Negative tests for scripts/check-root-release-docs.py."""
+from __future__ import annotations
+
+import importlib.util
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+CHECKER = ROOT / "scripts/check-root-release-docs.py"
+
+spec = importlib.util.spec_from_file_location("check_root_release_docs", CHECKER)
+assert spec and spec.loader
+checker = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(checker)
+
+COPY = (
+    "README.md",
+    "RELEASING.md",
+    "DESIGN.md",
+    "AGENTS.md",
+    "docs/README.md",
+    "docs/release/READINESS.md",
+    "docs/release/NOTES-0.8.0.md",
+    "ai/skills/linux-defender-release/SKILL.md",
+    "website/README.md",
+)
+
+
+class RootReleaseDocsTests(unittest.TestCase):
+    def fixture(self) -> Path:
+        tmp = tempfile.TemporaryDirectory(prefix="ld-root-docs-")
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        for rel in COPY:
+            src = ROOT / rel
+            dst = root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(src, dst)
+        return root
+
+    def test_clean_fixture_passes(self) -> None:
+        self.assertEqual(checker.check(self.fixture()), [])
+
+    def test_missing_readme_links_fail(self) -> None:
+        root = self.fixture()
+        path = root / "README.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("[Release procedure](RELEASING.md)", "Release procedure"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("README.md does not use a markdown link to RELEASING.md" in f for f in failures), failures)
+
+    def test_missing_boundary_row_fails(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "| Real malware samples |"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "| Removed boundary |", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("missing human-only boundary row: Real malware samples" in f for f in failures), failures)
+
+    def test_signer_dispatch_truth_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("GITHUB_TOKEN", "token"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("`GITHUB_TOKEN`" in f for f in failures), failures)
+
+    def test_old_design_path_fails(self) -> None:
+        root = self.fixture()
+        path = root / "website/README.md"
+        path.write_text(path.read_text(encoding="utf-8") + "\nSee `docs/DESIGN.md`.\n", encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("docs/DESIGN.md" in f for f in failures), failures)
+
+    def test_stale_seventeen_asset_count_fails(self) -> None:
+        root = self.fixture()
+        path = root / "docs/release/NOTES-0.8.0.md"
+        path.write_text(path.read_text(encoding="utf-8") + "\n17 assets\n", encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("17-asset" in f for f in failures), failures)
+
+    def test_readiness_boundary_link_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / "docs/release/READINESS.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("RELEASING.md#live-verification-boundaries", "removed"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("canonical live-verification boundaries" in f for f in failures), failures)
+
+
+if __name__ == "__main__":
+    unittest.main()

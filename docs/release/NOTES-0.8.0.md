@@ -134,9 +134,13 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - The release copy and packaging audit is enforced: `check-release-copy.py`
   scans README, site docs, `SECURITY.md`, `CHANGELOG.md`, `RELEASE_NOTES.md` and
   this draft; the guards cover the Nix payload/workflow, AUR tag pin, Snap path
-  filters, dependency inventory, all 36 workflow references and the 17-asset
-  release set (4 DEB, 4 RPM including the detached signature, 3 AppImage, 2
-  Flatpak, 2 classic Snap, SBOM and `SHA256SUMS`).
+  filters, dependency inventory, all 36 workflow references and the 20-asset
+  release set (4 DEB, 4 RPM including detached signatures, 6 AppImage including
+  per-architecture `.sig`/`.zsync`, 2 Flatpak, 2 classic Snap, SBOM and
+  `SHA256SUMS`). The release job now validates every expected asset name and
+  count before creating the draft, and attests all staged assets with GitHub
+  build provenance; the root [RELEASING.md](../../RELEASING.md) guide and
+  signer pointer replace duplicated release instructions.
 
 - Optional YARA-X second engine: **Preferences → YARA-X** enables a YARA Forge
   rule package (`core`, `extended`, or `full`) after a published SHA-256

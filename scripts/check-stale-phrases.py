@@ -181,6 +181,9 @@ STALE = {
     "attention and actionable categories open by default": "every hardening category starts collapsed; attention is only sorted first",
     "20 UI flow tests": "do not hard-code the UI flow count; 27 flows now pass",
     "The page never installs or starts anything": "Components offers explicit Install {name} and Start/Stop clamd actions with administrator authorization, plus the manual fallback command",
+    "ClamTk data migration remains incomplete": "ClamUI data migrates automatically; ClamTk data is not imported automatically",
+    "Importing ClamTk preferences, history, schedules, and quarantine is": "state that ClamTk data is not imported automatically and requires a manual backup/reconfigure",
+    "Sway behavior still needs a real desktop validation pass": "Sway wiring is checked and an initial pass is recorded; pointer interaction is a documented human boundary",
 }
 
 

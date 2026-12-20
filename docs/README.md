@@ -23,7 +23,7 @@ states the rule, and the gates below enforce it.
 
 ## Direct contents
 
-- [DESIGN.md](DESIGN.md) — visual identity (Guardian color tokens, typography, component rules)
+- [Project-root guides](../README.md#documentation) — [`DESIGN.md`](../DESIGN.md) (visual identity), [`RELEASING.md`](../RELEASING.md) (release procedure), [`CONTRIBUTING.md`](../CONTRIBUTING.md), [`SECURITY.md`](../SECURITY.md)
 - [UI-INVENTORY.md](UI-INVENTORY.md) — do-not-lose catalog of every desktop and website UI surface before upstream-inspired rework
 - [DOC-MAP.md](DOC-MAP.md) — generated map of every Markdown/MDX document in the repository
 

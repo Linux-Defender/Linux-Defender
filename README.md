@@ -92,16 +92,21 @@ attaches:
 - x86_64 and aarch64 Flatpak bundles
 - a CycloneDX SBOM and `SHA256SUMS`
 
-What that does **not** mean yet:
+Release and distribution boundaries:
 
-- The AppImage matrix builds native x86_64 and aarch64 images; the aarch64
-  asset ships with the next release.
-- Snap bundles build for x86_64 and aarch64 and attach to releases from the
-  next tag onward (the published `v0.7.6` predates them), with no Snap Store
-  listing. AUR recipes remain unsubmitted, and no Flathub listing exists yet.
-- Importing ClamTk preferences, history, schedules, and quarantine is
-  **incomplete**; see the [FAQ](website/src/content/docs/docs/guides/faq.md) and
-  the [installation guide](website/src/content/docs/docs/installation.md).
+- The AppImage matrix builds native x86_64 and aarch64 images; `v0.7.6`
+  published x86_64 and the aarch64 asset attaches to releases cut from the
+  current workflow.
+- Snap bundles build for x86_64 and aarch64 and attach to releases cut from the
+  current workflow (`v0.7.6` predates them), with no Snap Store listing. AUR
+  recipes remain unsubmitted, and no Flathub listing exists yet. The
+  [release checklist](RELEASING.md#live-verification-boundaries) names these
+  external-account steps.
+- ClamTk preferences, history, schedules, and quarantine are **not imported
+  automatically**; keep a ClamTk backup and reconfigure them manually. The
+  ClamUI data migration is separate and automatic. See the
+  [FAQ](website/src/content/docs/docs/guides/faq.md) and
+  [installation guide](website/src/content/docs/docs/installation.md).
 - Do not treat an unreviewed development build as a signed release artifact.
 
 Legacy application, executable, helper, and data identifiers are kept as tested
@@ -185,14 +190,16 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [First scan](website/src/content/docs/docs/getting-started.md) — get a local scan running.
 - [User guides and troubleshooting](website/src/content/docs/docs/) — scanning, quarantine, schedules, privacy, recovery.
 - [Development, architecture, and packaging](website/src/content/docs/docs/contributing/development.md) — source, validation, packaging.
-- [Visual identity and screenshot regeneration](docs/DESIGN.md) — color tokens, components, brand assets.
+- [Release procedure](RELEASING.md) — prepare and verify a version, sign the tag in CI, review the draft assets, publish, re-pin AUR, and what remains a live human boundary.
+- [Visual identity and screenshot regeneration](DESIGN.md) — color tokens, components, brand assets.
 - [Contributor rules](AGENTS.md) and [canonical enforcement](ai/AI-ENFORCEMENT.md) — AI/tool-neutral rules and the single source of truth; the [AI hub](ai/README.md) maps every skill, command, plugin, and adapter.
 - [Script inventory](docs/documentation/SCRIPTS.md) — every maintenance script and checker, including `update-all.sh`, `local-run.sh`, and `capture-all.sh [out-dir] [--verify] [--agent]`.
 - [Documentation index](docs/README.md) — which folder owns which record — and the [generated documentation map](docs/DOC-MAP.md) — every tracked project document.
 - [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.
+- [Upstream research](docs/upstream/README.md) — [repository inventory](docs/upstream/REPOSITORIES.md), [ClamUI changelog](docs/upstream/CHANGELOG.md), [freshness pin policy](docs/upstream/FRESHNESS.md), and [Lenspect review](docs/upstream/LENSPECT.md).
 - [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
 - [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
-- [Final revival and release-readiness report](docs/release/READINESS.md).
+- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.0 notes draft](docs/release/NOTES-0.8.0.md), and [store submission guide](docs/release/STORES.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 
 ## One product, one choice made for you

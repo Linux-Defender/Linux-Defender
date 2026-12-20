@@ -18,7 +18,7 @@ DOCS = ROOT / "docs"
 # their own index. A new folder must be listed here or its documents are
 # invisible to the guard, so keep this as the single coverage list.
 INDEXED_FOLDERS = ("ai-tooling", "clamui-fork", "documentation", "ledger", "release", "revival", "translations", "upstream")
-ROOT_INDEXED_FILES = ("DESIGN.md",)
+ROOT_INDEXED_FILES = ()  # root-level guides are indexed by README.md
 
 
 def main() -> int:
@@ -43,7 +43,7 @@ def main() -> int:
             failures.append(f"docs/{name}/ is not linked from docs/README.md")
 
     # A document sitting directly in docs/ needs no index of its own, but it
-    # must be named by docs/README.md (DESIGN.md and UI-INVENTORY.md are).
+    # must be named by docs/README.md (UI-INVENTORY.md is).
     for doc in sorted(DOCS.glob("*.md")):
         if doc.name in {"README.md", "DOC-MAP.md"} or doc.name in ROOT_INDEXED_FILES:
             continue

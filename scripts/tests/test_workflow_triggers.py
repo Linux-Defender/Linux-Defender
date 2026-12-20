@@ -547,6 +547,26 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("must need preflight", result.stderr)
 
+    def test_release_asset_set_validation_cannot_be_weakened(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("for arch in x86_64 aarch64; do", text)
+        path.write_text(text.replace("for arch in x86_64 aarch64; do", "for arch in x86_64; do", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("release asset validation must assert all 20 assets", result.stderr)
+
+    def test_release_provenance_attestation_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("actions/attest-build-provenance@", text)
+        path.write_text(text.replace("actions/attest-build-provenance@", "actions/removed@", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("build provenance attestation", result.stderr)
+
     def test_release_preflight_verification_cannot_be_removed(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/release.yml"

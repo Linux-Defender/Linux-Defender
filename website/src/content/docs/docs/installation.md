@@ -10,7 +10,7 @@ badge:
 
 Linux Defender **0.7.6 is the latest published release**. The `v0.7.6` GitHub release attaches signed DEB app/helper, RPM helper, and x86_64 AppImage artifacts, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix now produces native x86_64 and aarch64 images; the aarch64 asset ships with the next release. AUR source recipes live in the repository's `aur/` directory but have not been submitted to the AUR; Snap packages attach to releases cut from the current release workflow (the published `v0.7.6` has no snap asset) and there is no Snap Store publication yet. The source checkout and those recipes remain the way to test unreleased changes. An upstream app package is a different product build.
 
-Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy directories are merged on first launch. Importing ClamTk preferences, history, schedules, and quarantine is still incomplete, so back up existing installs before testing.
+Canonical identifiers are `linux-defender` for the app, CLI, helper and data; pre-rename `clamui*` names and old XDG directories are tested compatibility aliases. Native builds use XDG paths and Flatpak uses `~/.var/app/io.github.linuxdefender.linuxdefender/`; legacy ClamUI directories are merged on first launch. ClamTk preferences, history, schedules, and quarantine are not imported automatically, so keep a ClamTk backup and reconfigure them manually before testing.
 
 ## Which format?
 
@@ -378,4 +378,4 @@ for Flatpak.
 - Use the built-in EICAR test or another harmless test fixture; do not download real malware.
 - Keep VirusTotal and urlscan checks opt-in. Read the confirmation each time; submitted files or URLs may be retained or shared by those services.
 - Test quarantine and restore with disposable files before trusting it with important data.
-- Back up the legacy ClamUI directories before upgrading: startup merges them into the Linux Defender locations and renames the old directory `<name>.migrated` (nothing is deleted). Importing ClamTk preferences, history, schedules, and quarantine is still incomplete.
+- Back up the legacy ClamUI directories before upgrading: startup merges them into the Linux Defender locations and renames the old directory `<name>.migrated` (nothing is deleted). ClamTk preferences, history, schedules, and quarantine are not imported automatically; keep a ClamTk backup and reconfigure them manually.

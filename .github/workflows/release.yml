@@ -102,6 +102,8 @@ jobs:
     environment: release
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -161,10 +163,40 @@ jobs:
           artifacts=(debs/* rpms/* appimages/* flatpaks/* snaps/* sboms/*)
           test "${#artifacts[@]}" -gt 0
           cp -- "${artifacts[@]}" release-assets/
+          # Validate the complete, architecture-specific release set before a
+          # draft can exist. Counts alone miss a missing architecture, so check
+          # every expected filename from the workspace version.
+          version="$(sed -n 's/^version *= *"\(.*\)"/\1/p' Cargo.toml | head -n1)"
+          test -n "$version"
+          for file in \
+            "linux-defender_${version}_amd64.deb" \
+            "linux-defender_${version}_arm64.deb" \
+            "linux-defender-privileged-helper_${version}_amd64.deb" \
+            "linux-defender-privileged-helper_${version}_arm64.deb" \
+            "linux-defender-privileged-helper-${version}-1.x86_64.rpm" \
+            "linux-defender-privileged-helper-${version}-1.x86_64.rpm.asc" \
+            "linux-defender-privileged-helper-${version}-1.aarch64.rpm" \
+            "linux-defender-privileged-helper-${version}-1.aarch64.rpm.asc" \
+            "linux-defender-x86_64.flatpak" \
+            "linux-defender-aarch64.flatpak" \
+            "linux-defender.cdx.json"; do
+            test -s "release-assets/$file" || { echo "missing release asset: $file" >&2; exit 1; }
+          done
+          for arch in x86_64 aarch64; do
+            for suffix in .AppImage .AppImage.sig .AppImage.zsync; do
+              file="Linux-Defender-${version}-${arch}${suffix}"
+              test -s "release-assets/$file" || { echo "missing release asset: $file" >&2; exit 1; }
+            done
+          done
+          test -s "release-assets/linux-defender_${version}_amd64.snap" || { echo "missing release asset: linux-defender_${version}_amd64.snap" >&2; exit 1; }
+          test -s "release-assets/linux-defender_${version}_arm64.snap" || { echo "missing release asset: linux-defender_${version}_arm64.snap" >&2; exit 1; }
+          test "$(find release-assets -maxdepth 1 -type f -name '*.snap' | wc -l)" -eq 2
+          test "$(find release-assets -maxdepth 1 -type f ! -name SHA256SUMS | wc -l)" -eq 19
           (
             cd release-assets
             sha256sum -- * > SHA256SUMS
           )
+          test "$(find release-assets -maxdepth 1 -type f | wc -l)" -eq 20
 
       - name: Read release notes
         id: notes
@@ -196,6 +228,11 @@ jobs:
             tail -n +2 RELEASE_NOTES.md
             printf '\n%s\n' "$delimiter"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Attest release provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: release-assets/*
 
       - name: Create draft release
         # The release upload needs the third-party action's asset globbing and

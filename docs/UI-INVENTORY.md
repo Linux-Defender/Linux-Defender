@@ -3,7 +3,7 @@
 This is the authoritative "every fiber" catalog of the Linux Defender desktop app and
 website. Before any large UI rework or upstream-inspired rehaul, read this file and
 verify every item below still exists and works. It complements the generated
-[documentation map](DOC-MAP.md) and the visual identity rules in [DESIGN.md](DESIGN.md).
+[documentation map](DOC-MAP.md) and the visual identity rules in [DESIGN.md](../DESIGN.md).
 
 The product is a fork/revival with its own identity. Upstream ClamUI and ClamTk are
 sources of behavior and inspiration, not replacements. Preserve Linux Defender's

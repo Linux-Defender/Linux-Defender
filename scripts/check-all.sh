@@ -29,6 +29,8 @@ python3 scripts/check-scan-layout.py || fail "the Scan tab buries its actions or
 python3 scripts/tests/test_scan_layout.py >/dev/null || fail "Scan layout guard tests"
 python3 scripts/check-audit-hierarchy.py || fail "Audit hierarchy (Deep scans near the top, always-visible category guidance)"
 python3 scripts/tests/test_audit_hierarchy.py >/dev/null || fail "Audit hierarchy guard tests"
+python3 scripts/check-root-release-docs.py || fail "root release documents, boundaries and skill pointer"
+python3 scripts/tests/test_root_release_docs.py >/dev/null || fail "root release document guard tests"
 python3 scripts/check-layout-fit.py || fail "the stylesheet no longer fits the window: clipped categories, ragged action rows, mismatched cards, or text-height labels"
 python3 scripts/tests/test_layout_fit.py >/dev/null || fail "layout fit guard tests"
 python3 scripts/tests/test_site_navigation.py >/dev/null || fail "site navigation guard tests"

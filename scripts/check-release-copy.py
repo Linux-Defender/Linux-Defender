@@ -27,6 +27,8 @@ SEARCH = [
     ROOT / "CHANGELOG.md",
     ROOT / "RELEASE_NOTES.md",
     ROOT / "CONTRIBUTING.md",
+    ROOT / "RELEASING.md",
+    ROOT / "DESIGN.md",
 ]
 SKIP_PARTS = (
     "node_modules",

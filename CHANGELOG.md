@@ -4,6 +4,32 @@
 
 ### Added
 
+- Release publishing now has one canonical operator guide at the repository root:
+  `RELEASING.md` documents the exact version bump surfaces, the signed-tag
+  workflow, the `GITHUB_TOKEN` rule that requires explicit Release dispatch
+  when the tag push starts no run, the 20-asset matrix (4 DEB, 4 RPM plus 4
+  detached `.asc`, 6 AppImage = x86_64/aarch64 x `.AppImage`/`.sig`/`.zsync`,
+  2 Flatpak, 2 classic Snap, SBOM, `SHA256SUMS`), draft asset and provenance
+  verification, publishing, AUR re-pinning, live human verification boundaries,
+  and stop conditions. The visual design guide moved to root `DESIGN.md`, the
+  release skill is a thin pointer to `RELEASING.md`, and `README.md` links both
+  guides. The release workflow now validates the workspace version and every
+  expected asset filename, requires exactly 19 staged files before `SHA256SUMS`
+  and 20 after, and publishes GitHub build-provenance attestations for all
+  release assets (including exact versioned Snap architecture names);
+  `scripts/check-repo-consistency.py` checks all eleven version surfaces
+  (Tauri config, desktop/MCP/enforcement packages, AppStream, Flatpak, AUR,
+  website) with mutation coverage, and `scripts/check-workflows.py`,
+  `scripts/tests/test_repo_consistency.py` and
+  `scripts/check-root-release-docs.py` (seven negative tests) guard the
+  validation, attestation, version surfaces, links, boundary rows and stale
+  17-asset count. The attestation action is pinned to the reviewed v4.2.2
+  commit `4d101475d8b20a2381f78447822ac1eab6504dd8` after the online pin guard
+  rejected a nonexistent SHA, and the Audit guide/MDX mirror use the direct
+  rkhunter source URL so external link checks stay green.
+  Stale ClamTk/Sway caveats, parity status rows, the ledger Open table and the
+  0.8.0 notes were reconciled with the documented boundaries; closed ledger
+  rows are preserved in an additive Closed table. Regenerated the doc map.
 - Audit's hierarchy was refined again after the top-level review: **Deep scans**
   now sits directly below the status card, followed by **Essentials**, compact
   **Hardening checks** categories, and the **Acknowledged** archive. The
@@ -136,7 +162,7 @@
 - Removal is documented for every format, and the local uninstaller is named. `uninstall.sh` existed and worked - it keeps every byte of user data - but no published page mentioned it, so a reader who installed by hand had no documented way back. The guide now covers DEB, RPM, Flatpak, Snap, and the script, and `check-install-guidance.py` fails when that section disappears.
 - The release notes and the release posts link each other. The notes page lists every release post and the blog, and both release posts link back to the notes, so a reader arrives at the written record from whichever end they started. A test fails when a release post and the notes page stop naming each other.
 - The blog explains the subject the app sits on: *Do you actually need antivirus on Linux?* answers where a desktop scanner earns its place, and *How ClamAV actually works on your desktop* covers `freshclam`, `clamscan`, `clamd`, `clamdscan`, where the database lives, who owns its updates, and why access-based scanning needs a daemon. Every claim in them is checked against this code, and both pages build and pass the link gates.
-- `AGENTS.md` now carries the visual-design rules that keep a UI change consistent with `docs/DESIGN.md`: one look per control type, tokens instead of hard-coded values, no raw WebKitGTK chrome, one focus system, both themes plus the system accent as an accent *pair* held equal by the palette gate, and before/after screenshots.
+- `AGENTS.md` now carries the visual-design rules that keep a UI change consistent with `DESIGN.md`: one look per control type, tokens instead of hard-coded values, no raw WebKitGTK chrome, one focus system, both themes plus the system accent as an accent *pair* held equal by the palette gate, and before/after screenshots.
 - Documentation indexes now carry a breadcrumb back to the project root, and the parity matrix names the reviewed ClamUI pin. The matrix still ended at a 2026-12-08 row while `parity-lock.json` recorded a 2026-12-10 review, so the review is written up and `scripts/check-parity-matrix.py` fails when the lock outruns the document.
 - Absolute links back to the project site are now checked. The dead-link gate only follows relative paths, so a README or doc pointing at a page that has since been renamed stayed broken and green; `scripts/check-site-links.py` follows those links, skips template placeholders, and fails on a 404 or 410.
 - Blog discussions now share one documented body. The first two release threads had drifted (one said "still belong", the other "belong"), so both are rewritten from a single template in BLOG-COMMENTS.md, and `scripts/check-blog-discussions.py` verifies every post's giscus term offline and, with `--sync`, against the same endpoint the browser uses.
@@ -275,7 +301,7 @@
   `check-dependencies-inventory.py` verifies read-only by default (`--write`
   regenerates); `check-upstream-freshness.py` exits nonzero on drift/errors
   while the workflow captures the report first; `build-snap.yml` has path
-  filters; `release.yml` and the release skill describe the 17-asset set
+  filters; `release.yml` and the release skill describe the asset set
   accurately. Stale counts, the old accent label, `po/LINGUAS` model docs, and
   ledger paths/collapsed rows were corrected.
 - `desktop/package.json` has a `test` script, so `bun run test` runs the frontend test suite instead of silently exiting 0 and looking green.
@@ -737,7 +763,7 @@
 
 ### Changed
 
-- Replaced the inherited visual identity with the Guardian design system: ink and paper surfaces, one safety-green accent for both themes, a shield brand mark, and tonal destructive actions. `docs/DESIGN.md` documents the tokens, component rules, and asset regeneration.
+- Replaced the inherited visual identity with the Guardian design system: ink and paper surfaces, one safety-green accent for both themes, a shield brand mark, and tonal destructive actions. `DESIGN.md` documents the tokens, component rules, and asset regeneration.
 - Renamed internal workspace names that have no installed contract: the headless crate is now `crates/linux-defender-core` (package `linux-defender-core`, library `linux_defender_core`), the gettext template is `po/linux-defender.pot`, the Flatpak module is `linux-defender`, the RPM version macro is `%{linux_defender_version}`, and the gettext contributor skill is `linux-defender-gettext`.
 - Completed the application-identity migration to `linux-defender`: the GUI/CLI command, `linux-defender-cli`, `linux-defender-scheduled-scan`, and `/usr/bin/linux-defender-apply-preferences` are now canonical, along with the `linux-defender-event` channel, `linux-defender` keyring service, `linux-defender.mo` catalog domain, systemd units, debug logs, and scheduler cache paths. Pre-rename executables, systemd units, cron lines, keyring entries, and `~/.config/clamui`/`~/.local/share/clamui` data remain readable as compatibility aliases so upgrades do not lose settings, schedules, or secrets.
 

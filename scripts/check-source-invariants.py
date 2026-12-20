@@ -336,7 +336,7 @@ def main() -> int:
     if "state.completed = true" not in read(ROOT / "desktop/src-tauri/src/scan_progress.rs"):
         failures.append("scan-complete no longer marks state completed before finish")
 
-    design = read(ROOT / "docs/DESIGN.md")
+    design = read(ROOT / "DESIGN.md")
     for required in ("2026-12e", "Number stepper", "focus-visible", "social-preview"):
         if required.lower() not in design.lower():
             failures.append(f"DESIGN.md lost {required} guidance")

@@ -18,7 +18,7 @@ const views = [
 ];
 
 // Results renders "No results yet" until a scan result event arrives; supply
-// the harmless EICAR fixture described in docs/DESIGN.md so the captured view
+// the harmless EICAR fixture described in DESIGN.md so the captured view
 // shows the real threat/quarantine UI.
 const mockScanResult = {
   id: "capture-eicar",

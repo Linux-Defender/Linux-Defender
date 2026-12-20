@@ -1,0 +1,311 @@
+# Releasing Linux Defender
+
+**Where this sits:** [project README](README.md) › release procedure · [release records](docs/release/README.md) · [documentation index](docs/README.md)
+
+This is the canonical, operator-facing release procedure. It owns the order of
+operations and the checks a maintainer runs; the dated proof that the current
+tree is ready lives in [docs/release/READINESS.md](docs/release/READINESS.md),
+the next release prose lives in [docs/release/NOTES-0.8.0.md](docs/release/NOTES-0.8.0.md),
+and store publishing lives in [docs/release/STORES.md](docs/release/STORES.md).
+The assistant skill at
+[ai/skills/linux-defender-release/SKILL.md](ai/skills/linux-defender-release/SKILL.md)
+is a pointer to this file, not a second procedure.
+
+A release is **irreversible**: a pushed tag cannot be moved and a published
+GitHub release cannot be re-versioned. Do every step in order, stop on the
+first failure, and fix forward with a new patch version rather than retagging.
+A release is also a **human decision**: automation never tags or publishes on
+its own.
+
+## What ships
+
+The current release workflow builds one release draft on a signed `vX.Y.Z` tag.
+Releases cut from this workflow attach **20 assets** (the published `v0.7.6`
+predates both the aarch64 AppImage and Snap, and has 15):
+
+| Group | Count | Assets |
+| --- | --- | --- |
+| Debian app and helper | 4 | `linux-defender_X.Y.Z_{amd64,arm64}.deb`, `linux-defender-privileged-helper_X.Y.Z_{amd64,arm64}.deb` |
+| RPM privileged helper | 4 | `linux-defender-privileged-helper-X.Y.Z-1.{x86_64,aarch64}.rpm` and their `.rpm.asc` signatures |
+| AppImage | 6 | `Linux-Defender-X.Y.Z-{x86_64,aarch64}.AppImage`, each with `.AppImage.sig` and `.AppImage.zsync` |
+| Flatpak | 2 | `linux-defender-x86_64.flatpak`, `linux-defender-aarch64.flatpak` (checksummed, not GPG-signed) |
+| Snap | 2 | classic-confinement `amd64` and `arm64` `.snap` bundles (checksummed, not GPG-signed) |
+| Supply chain | 2 | `linux-defender.cdx.json` (CycloneDX SBOM) and `SHA256SUMS` |
+
+The release job asserts this exact set (including both AppImage architectures
+and the versioned `linux-defender_X.Y.Z_amd64.snap` / `_arm64.snap` filenames)
+before it creates the draft, so a missing or renamed artifact fails the draft
+instead of producing a half-release. The checked-in
+signing key is `signing-key.asc`; the published fingerprint is
+`F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify every download with
+`SHA256SUMS`, the detached signatures, and the per-format commands in the
+[website signing guide](website/src/content/docs/docs/contributing/signing.md).
+
+## 0. Prepare the release commit
+
+Start from a clean `main` that is not behind `origin/main`. Use the
+[0.8.0 notes draft](docs/release/NOTES-0.8.0.md) and the `[Unreleased]` section
+of [CHANGELOG.md](CHANGELOG.md) as source material; re-read merged changes
+rather than assuming the draft is current.
+
+1. **Bump every version surface together.** `scripts/check-repo-consistency.py`
+   is the authority, and `scripts/check-website-version.py` cross-checks the
+   site. Update:
+   - `Cargo.toml` and `desktop/src-tauri/Cargo.toml` (`Cargo.lock` resolves to
+     the same workspace version)
+   - `desktop/src-tauri/tauri.conf.json`
+   - `desktop/package.json`
+   - `ai/mcp/linux-defender-assist/package.json`
+   - `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`
+   - `data/io.github.linuxdefender.linuxdefender.metainfo.xml` (add the new
+     `<release version="X.Y.Z" date="YYYY-MM-DD">` entry and keep old entries)
+   - `flathub/RELEASE_NOTES.md` (`# Linux Defender X.Y.Z release description`)
+   - `aur/PKGBUILD` and `aur/linux-defender-privileged-helper/PKGBUILD`
+     (`pkgver`, and `_commit` only if the AUR pin is being prepared; the
+     checksum is re-pinned after the release exists in step 6), then regenerate
+     both `.SRCINFO` files with `makepkg --printsrcinfo` rather than editing
+     them by hand
+   - `website/src/content/latest-release.ts` (`DOCUMENTED_VERSION`)
+   - if dependencies or build inputs changed, regenerate `dependencies.txt`,
+     lockfiles, and Flatpak sources with the owning checks, never by hand
+2. **Write the release body.** Replace [RELEASE_NOTES.md](RELEASE_NOTES.md)
+   with the current release prose. Its first line must be exactly
+   `# Linux Defender X.Y.Z` and it must contain the sentence
+   `` `vX.Y.Z` is the latest published release `` exactly once. The tag signer
+   and release workflow both fail closed if either is missing. Never mention
+   the same version as an earlier release.
+3. **Close the changelog.** Move the `[Unreleased]` entries under
+   `## [X.Y.Z] - YYYY-MM-DD`, leave an empty `## [Unreleased]` section for the
+   next cycle, and keep the provenance/coverage checks green. Update the
+   website release notes, docs, and package READMEs only where their live
+   status claims change; do not rewrite historical records.
+4. **Regenerate and sync.** Run `bash scripts/update-all.sh` to regenerate the
+   POT/catalogs, translation review and doc map (its final verification runs
+   `check-all.sh`, which needs a clean committed tree; if you run it before
+   committing, run it again after committing). Refresh screenshots only when
+   visual sources changed (the screenshot digest and the capture commit must
+   stay in sync); `update-all.sh --full` refreshes locked packaging sources when
+   dependencies changed.
+5. **Check upstream pins before cutting.** Run
+   `python3 scripts/check-upstream-freshness.py`. A pin is **never refreshed
+   just to make the checker green**: read every commit between the recorded pin
+   and the reported head, port what applies, and record the reviewed range in
+   the parity matrix, status, and history as described in
+   [docs/upstream/FRESHNESS.md](docs/upstream/FRESHNESS.md). Zero drift is a
+   release precondition; an unreviewed bump would silently drop upstream work.
+6. **Commit, push and run the gates on the exact commit.** The
+   `check-all.sh` freshness gate requires a clean committed tree, and
+   `release-readiness.py` requires the commit to equal `origin/main`; do not
+   expect either to pass while release edits are uncommitted. Commit the
+   release commit as **one commit** to `main` (if the pre-commit hook's
+   dirty-tree freshness check blocks the staged transition, use
+   `git commit --no-verify` only for that mechanical step; never bypass the
+   pre-push audit), then on that clean commit:
+   ```bash
+   SKIP_GIT_SYNC=1 bash scripts/audit-consistency.sh
+   git push origin main
+   ```
+   The pre-push hook repeats the full audit with `SKIP_GIT_SYNC=1`. Wait for
+   every workflow the push starts to turn green on that exact SHA, then run:
+   ```bash
+   python3 scripts/release-readiness.py --check-ci
+   bash scripts/deep-audit.sh --no-report
+   ```
+   `release-readiness.py` must print `READY: no tag created.` without
+   `--create-tag`, and deep audit checks cloud Actions and code scanning.
+   Workflows that do not run on a push (schedule/manual/path/tag/PR only) still
+   need their scheduled/dispatched proof where applicable; report the
+   missing-run workflows with their links instead of assuming they ran.
+
+## 1. Create the signed tag in CI
+
+Never create, push, force-update, or delete a release tag locally. The tag
+signer workflow imports the release key from repository secrets, proves the
+key decrypts and signs, validates the requested version against the workspace
+manifest and `RELEASE_NOTES.md`, checks that neither the local nor remote tag
+exists, creates the signed tag at the exact full SHA, pushes it twice
+(origin/token), and clones the remote tag back to verify its signature.
+
+```bash
+gh workflow run sign-release-tag.yml \
+  -f version=X.Y.Z -f commit=$(git rev-parse HEAD)
+run_id="$(gh run list --workflow sign-release-tag.yml --limit 1 \
+  --json databaseId --jq '.[0].databaseId')"
+gh run watch "$run_id" --exit-status
+git fetch --tags --force
+git tag -v vX.Y.Z    # must report a good signature from the release key
+```
+
+The signer's version shape is currently `^0\.[0-9]+\.[0-9]+$`; a future `1.0.0`
+release requires a reviewed update to that workflow before dispatch. If the
+signer fails, stop and fix the cause (or re-run it); never hand-push an unsigned
+tag. If an unsigned tag was pushed by mistake and nothing was published, cancel
+the runs it started and remove the ref through the GitHub API only as a last
+resort, then restart from the signer.
+
+## 2. Build the draft on the signed tag
+
+The signer pushes the tag with the workflow `GITHUB_TOKEN`, and GitHub does
+not start new push workflows from a `GITHUB_TOKEN` push. Therefore the release
+workflow must be dispatched explicitly against the signed tag after checking
+that no release run exists for it yet:
+
+```bash
+gh run list --workflow release.yml --limit 10 --json databaseId,headBranch,headSha,status,conclusion
+gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
+gh run list --workflow release.yml --limit 3 --json databaseId,headBranch,status
+gh run watch <run-id> --exit-status
+```
+
+- A tag pushed by a maintainer with their own credentials (not this canonical
+  signer path) can start a tag-push run; if one already exists for `vX.Y.Z`, do
+  not dispatch a duplicate. Wait for it or rerun a failed job.
+- The workflow's concurrency group prevents in-progress overlap, but duplicate
+  completed drafts are still avoidable by checking first.
+
+The workflow runs preflight tag/ref verification, signed DEB/RPM/AppImage
+builds, Flatpak, Snap, SBOM, and a release job that stages exactly 20 assets,
+writes `SHA256SUMS`, reads `RELEASE_NOTES.md`, and uploads a **draft** GitHub
+release (`draft: true`, `fail_on_unmatched_files: true`). A failure stops before a draft exists; never publish a failed draft yourself. Fix forward by rerunning
+the failed job, or by deleting the unpublished draft and tag only if necessary
+after cancelling the runs.
+
+## 3. Review the draft before publishing
+
+A draft is private; verify it rather than trusting the workflow summary:
+
+```bash
+gh release view vX.Y.Z --json isDraft,assets \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print("draft:", d["isDraft"], "assets:", len(d["assets"])); [print(a["name"], a["size"]) for a in d["assets"]]'
+```
+
+Confirm **exactly 20 assets**, every one non-zero, and each expected name from
+the table above is present:
+
+- 4 `.deb`, 4 `.rpm`/`.rpm.asc`, 6 AppImage (`.AppImage`, `.sig`, `.zsync` for
+  x86_64 and aarch64), 2 `.flatpak`, 2 `.snap`, `linux-defender.cdx.json`, and
+  `SHA256SUMS`.
+- Download the manifest and representative assets into a temporary directory,
+  then verify checksums and signatures:
+  ```bash
+  rm -rf /tmp/ld-release && mkdir -p /tmp/ld-release
+  repo="$(pwd)"
+  gh release download vX.Y.Z --dir /tmp/ld-release --pattern SHA256SUMS \
+    --pattern '*.deb' --pattern '*.rpm' --pattern '*.rpm.asc' \
+    --pattern '*.AppImage' --pattern '*.AppImage.sig' --pattern '*.AppImage.zsync' \
+    --pattern '*.flatpak' --pattern '*.snap' --pattern 'linux-defender.cdx.json'
+  cd /tmp/ld-release
+  sha256sum -c SHA256SUMS
+  gpg --import "$repo/signing-key.asc"
+  gpg --verify Linux-Defender-X.Y.Z-x86_64.AppImage.sig Linux-Defender-X.Y.Z-x86_64.AppImage
+  gpg --verify Linux-Defender-X.Y.Z-aarch64.AppImage.sig Linux-Defender-X.Y.Z-aarch64.AppImage
+  gpg --verify linux-defender-privileged-helper-X.Y.Z-1.x86_64.rpm.asc linux-defender-privileged-helper-X.Y.Z-1.x86_64.rpm
+  gpg --verify linux-defender-privileged-helper-X.Y.Z-1.aarch64.rpm.asc linux-defender-privileged-helper-X.Y.Z-1.aarch64.rpm
+  for deb in *.deb; do dpkg-sig --verify "$deb"; done
+  gh attestation verify linux-defender_X.Y.Z_amd64.deb --repo Linux-Defender/Linux-Defender
+  gh attestation verify Linux-Defender-X.Y.Z-x86_64.AppImage --repo Linux-Defender/Linux-Defender
+  ```
+  (For a quick check without `dpkg-sig`, `dpkg-deb --info` shows the embedded
+  signature metadata; `gpg --verify` is mandatory for both AppImages and both
+  RPM helper signatures.)
+- Confirm the release notes headline is `# Linux Defender X.Y.Z`, the latest
+  published release sentence names `vX.Y.Z`, the SBOM parses as JSON, and the
+  text does not claim a store listing that does not exist.
+
+Only after every check passes, publish:
+
+```bash
+gh release edit vX.Y.Z --draft=false --latest
+gh release view vX.Y.Z --json tagName,isDraft,isLatest,assets,publishedAt \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["tagName"], "draft:", d["isDraft"], "latest:", d["isLatest"], "assets:", len(d["assets"]))'
+```
+
+If something is wrong after publishing, do **not** move or delete the tag:
+ship a new patch version. If a draft has not been published, fix the workflow
+or notes and rerun rather than publishing a bad draft.
+
+## 4. Re-pin AUR and verify live surfaces
+
+Only after the release exists can the GitHub tree archive checksum be computed:
+
+```bash
+python3 scripts/pin-aur-release.py vX.Y.Z
+bash scripts/check-packaging-consistency.py
+```
+
+This updates both AUR `PKGBUILD`s, `pkgver`, `_commit`, source URL, checksum,
+and regenerated `.SRCINFO`s. Commit that re-pin as its own clean commit (one
+commit per push) after the full static checks pass, and wait for its CI.
+
+Then verify the live surfaces:
+
+- `curl -s https://api.github.com/repos/Linux-Defender/Linux-Defender/releases/latest`
+  returns `vX.Y.Z` and the asset set; the release is marked Latest and not a
+  draft.
+- The deployed website shows `DOCUMENTED_VERSION` (`X.Y.Z`) and its install
+  commands; the `Deploy website` workflow on the release commit is green and the
+  live page matches (bump the site constant in the release commit, not after).
+- The tag signature verifies against `signing-key.asc` and the release notes
+  are the text from `RELEASE_NOTES.md`.
+- Run the website's IndexNow helper if present and configured
+  (`website/scripts/indexnow.mjs`); it is an external submission and needs the
+  site's key, so run it deliberately as the maintainer and record the result.
+- Add a dated row to [docs/ledger/REQUESTS.md](docs/ledger/REQUESTS.md) naming
+  the tag, commit, asset count, verification commands, and the updated
+  [docs/release/READINESS.md](docs/release/READINESS.md) plus
+  [docs/ledger/HISTORY.md](docs/ledger/HISTORY.md) entry and matching
+  [CHANGELOG.md](CHANGELOG.md) round. Update the fork status/parity matrix only
+  if the release changes a reviewed upstream relationship.
+
+Store uploads are separate human actions, not part of the GitHub release:
+follow [docs/release/STORES.md](docs/release/STORES.md) for Flathub, Snap Store,
+and AUR submission. No store listing exists until a maintainer with that
+account publishes it; the repository must continue to describe that boundary
+honestly until it changes.
+
+## Live verification boundaries
+
+These checks are **human-only by design** in this environment. They are not
+unfinished local coding work, and an agent must not pretend they ran. Every row
+names the safe automated proof that already exists and the manual check the
+maintainer performs before relying on that surface.
+
+| Boundary | Why it stays human-only | Automated proof already in the repo | Manual check for the maintainer |
+| --- | --- | --- | --- |
+| Live privileged/Polkit helper and graphical authorization | An agent session cannot click a desktop Polkit prompt or perform privileged host mutation safely; `pkexec` must never be invoked by automation or tests. | Rust helper/policy staging tests, `check-host-tool-guidance.py`, cross-layer allowlists, desktop mocked authorization flows, `scripts/verify-tray-session.sh` (dry checks), and packaging payload checks. | On a real desktop session, trigger one helper-backed action (for example update definitions or install a missing allowlisted component), confirm the graphical Polkit prompt names Linux Defender, cancel once to prove nothing changes, then approve once and confirm the helper/version matches the app. |
+| Actual package installation | Installing DEB/RPM/AUR/Flatpak/Snap/Nix packages mutates the host and needs package-manager privileges; CI builds and smoke-tests artifacts but does not install every format on the reviewer's desktop. | Format builds and payload checks (`check-format-payloads.py`, packaging consistency, Nix VM test workflow, AppImage/RPM/DEB smoke steps in CI), signed artifact checks, and `scripts/recommend-format.sh` dry-run guidance. | Install the release artifact for your target format on a disposable VM or host account, launch it, confirm `--version`, host ClamAV detection, scan, quarantine/restore, tray/desktop entry, and uninstall/upgrade retain user data. |
+| Live service changes (systemd user units, timers, FreshClam/clamd) | Enabling, disabling, or starting services is a host state change and can affect unrelated workloads; tests use temporary HOME/unit fixtures. | Scheduler/Host tests, `audit/services.rs` allowlist tests, desktop flows with mocked service IPC, FreshClam discovery/ownership checks, and docs parity. | In a disposable user session or VM, create a schedule, verify the generated user unit/cron entry and timer next-run, start/stop an installed allowlisted service through the UI, then remove the schedule and confirm no stray unit or timer remains. |
+| Live desktop pointer/tray/portal interaction | Headless checks cannot click a real SNI tray, move a window between monitors, or exercise a compositor portal dialog; Sway/XFCE/Thunar/KDE/GNOME rendering and pointer routing vary by desktop. | Pure-Rust tray/DBus tests, harness/Playwright flows, desktop axe runs, real WebKitGTK screenshot capture, `scripts/validate-sway.sh` helper, `check-integration-parity.py`, and an initial recorded nested Sway session pass. | Run the app in each desktop you support: left-click and right-click tray actions, hide/minimize/restore during a scan, open/close a portal file dialog, trigger a file-manager action with multiple selected files, and check small-window layout. |
+| Live external submissions (VirusTotal, urlscan, store uploads, IndexNow) | Submitting real files/URLs or publishing to third-party stores needs explicit consent, personal API keys/accounts, and can retain data publicly; tests must never send data. | Consent/cancellation/limits tests in core + desktop, keyring tests with mocks, `check-release-copy.py` store-claim guard, CSP/site checks, and `docs/release/STORES.md` procedure. | With a personal key and disposable non-private sample/URL, confirm the confirmation dialog, submit once, observe progress/cancel, then delete the remote analysis if the provider supports it; for stores, complete the account-owner review steps in `STORES.md`. |
+| Real malware samples | Executing or handling live malware risks the host and is unnecessary to prove detection; EICAR is the harmless standard fixture. | EICAR scan tests, scanner parser/adversarial fixtures, fuzz targets, quarantine integrity/restore tests, and CLI smoke runs. | Optionally test a harmless EICAR fixture in a disposable VM/profile, then confirm detection, quarantine, rescan, restore, delete, and logs; never download live samples for routine release checks. |
+| Native-speaker translation review | Wording quality in each shipped language is a human review; automation proves catalogs compile, cover every source message, and surface candidates, not native sign-off. | `check-translations.sh`, compiled-catalog identity, the `po/` plural/placeholder guards, `po/TRANSLATION-REVIEW.md`, the MCP review tools, and cross-layer locale checks. | Native speakers review the shipped catalogs using the workflow in [docs/translations/README.md](docs/translations/README.md) and record sign-off there; automation keeps catalogs synchronized and rejects drift. |
+| Upstream-unavailable feature (`ClamUI #375`) | Upstream has no implementation or PR for this request, so there is no code to port; it is not a local unfinished change. | Parity matrix/status disposition, upstream freshness check (`check-upstream-freshness.py`), and ledger rows. | Re-check upstream when it changes; no release-blocking action exists here. |
+| External store/release-upload accounts | Flathub, Snap Store, AUR, and some release/upload credentials belong to the maintainer; the repository cannot create accounts or publish for them. | Store recipes/manifests, packaging consistency checks, release-copy guard, and `docs/release/STORES.md` step-by-step submission guide. | Submit through the accounts in `STORES.md`, review store feedback, and update the release status copy only after a listing is actually live. |
+
+Automated checks never invoke `pkexec`, install packages, change services, send
+data to VirusTotal/urlscan, or run malware; that is a safety boundary, not a
+coverage gap hidden in the suite. The same boundary list is recorded with the
+current proof in
+[docs/release/READINESS.md](docs/release/READINESS.md#human-only-boundaries)
+and tracked as an explicit Open item in
+[docs/ledger/REQUESTS.md](docs/ledger/REQUESTS.md#open).
+
+## 6. Stop conditions and reporting
+
+Stop and report exact facts instead of guessing when:
+
+- the working tree is dirty, `HEAD` is not `origin/main`, the local branch set
+  is not exactly `main`, or an expected CI run on the release commit is red;
+- `release-readiness.py` refuses or the signer/release workflow fails, the tag
+  already exists locally or remotely, or the signature does not verify;
+- the draft does not contain all 20 expected non-zero assets, `SHA256SUMS`
+  fails, any signature fails, or the release notes do not match the version;
+- a store account, credential, or external service is unavailable;
+- a human-only boundary above has not been exercised and you are about to claim
+  it is verified.
+
+When reporting completion, include the release commit and release/tag links,
+the exact workflow runs that succeeded, **any workflow that has no run for that
+commit with its link and reason**, and the list of human-only checks the
+maintainer still needs to perform. Never report a draft or an unsigned tag as a
+published release.

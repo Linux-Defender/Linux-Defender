@@ -22,8 +22,10 @@ forgotten or orphaned.
 - [CLAUDE](../CLAUDE.md)
 - [CODE_OF_CONDUCT](../CODE_OF_CONDUCT.md)
 - [CONTRIBUTING](../CONTRIBUTING.md)
+- [DESIGN](../DESIGN.md)
 - [README](../README.md)
 - [RELEASE_NOTES](../RELEASE_NOTES.md)
+- [RELEASING](../RELEASING.md)
 - [SECURITY](../SECURITY.md)
 - [ai/AI-ENFORCEMENT](../ai/AI-ENFORCEMENT.md)
 - [ai/CONTEXT](../ai/CONTEXT.md)
@@ -203,7 +205,6 @@ forgotten or orphaned.
 
 ## Repo documentation (root)
 
-- [docs/DESIGN](DESIGN.md)
 - [docs/README](README.md)
 - [docs/UI-INVENTORY](UI-INVENTORY.md)
 

@@ -3,7 +3,7 @@ title: Use the system tray
 description: Run Linux Defender in the background when the desktop supports SNI.
 ---
 
-Linux Defender's tray is optional. It uses an in-process, pure-Rust StatusNotifierItem and DBusMenu implementation. It does not run the retired Python tray subprocess and does not require a GTK or `libdbusmenu` tray binding. KDE Plasma, Cinnamon, MATE, and Budgie generally provide an SNI watcher; GNOME requires [AppIndicator Support](https://extensions.gnome.org/extension/615/appindicator-support/) or another compatible watcher. On Sway and other wlroots compositors, add a tray watcher to your bar (for example `waybar` with a `tray` module); the tray does not need a Python process or a `libdbusmenu` binding. Native dialogs there normally need `xdg-desktop-portal-wlr`. Sway behavior still needs a real desktop validation pass.
+Linux Defender's tray is optional. It uses an in-process, pure-Rust StatusNotifierItem and DBusMenu implementation. It does not run the retired Python tray subprocess and does not require a GTK or `libdbusmenu` tray binding. KDE Plasma, Cinnamon, MATE, and Budgie generally provide an SNI watcher; GNOME requires [AppIndicator Support](https://extensions.gnome.org/extension/615/appindicator-support/) or another compatible watcher. On Sway and other wlroots compositors, add a tray watcher to your bar (for example `waybar` with a `tray` module); the tray does not need a Python process or a `libdbusmenu` binding. Native dialogs there normally need `xdg-desktop-portal-wlr`. Sway wiring is checked every commit and an initial nested session pass is recorded below; pointer-driven interaction remains a documented human desktop boundary ([release verification boundaries](https://github.com/Linux-Defender/Linux-Defender/blob/main/RELEASING.md#live-verification-boundaries)).
 
 ## Configure behavior
 
@@ -29,8 +29,8 @@ app stays open so the operation is never abandoned in an unknown state.
 ### Validate on Sway
 
 Sway wiring is checked in every commit (Rust SNI tray, AUR `waybar`/`sway`/
-`xdg-desktop-portal-wlr` optdepends, and these guides), but a real Sway session
-still needs a human pass. From a running Sway session with `waybar`'s `tray`
+`xdg-desktop-portal-wlr` optdepends, and these guides). Interactive validation
+is a human desktop boundary; from a running Sway session with `waybar`'s `tray`
 module configured:
 
 ```bash

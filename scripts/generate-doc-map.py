@@ -20,7 +20,6 @@ SKIP_FILES = {"DOC-MAP.md"}
 AREA_GROUPS = {
     "README.md": "Repo documentation (root)",
     "DOC-MAP.md": "Repo documentation (root)",
-    "DESIGN.md": "Repo documentation (root)",
     "UI-INVENTORY.md": "Repo documentation (root)",
     "upstream": "External research: upstream and related projects",
     "revival": "Our decisions and evidence: revival records",

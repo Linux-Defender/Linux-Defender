@@ -1,3 +1,63 @@
+## 2026-12-20 Root RELEASING/DESIGN guides, 20-asset release guard and boundary cleanup
+
+Moved the visual design guide from `docs/DESIGN.md` to root `DESIGN.md` with
+`git mv` and updated every live reference (README, docs indexes, UI inventory,
+skills, capture/source/links/ownership/index guards and tests, website docs and
+README, release readiness/notes). Added root `RELEASING.md` as the single
+canonical operator procedure: exact version bump surfaces, the signed-tag
+workflow, the `GITHUB_TOKEN` rule requiring explicit `release.yml` dispatch
+when the tag push starts no run, the 20-asset matrix (4 DEB, 4 RPM plus 4
+`.asc`, 6 AppImage = x86_64/aarch64 x AppImage/.sig/.zsync, 2 Flatpak, 2 classic
+Snap, SBOM, `SHA256SUMS`), draft verification and provenance checks, publish,
+AUR re-pin, live verification boundaries with safe automated substitutes, and
+stop conditions. `ai/skills/linux-defender-release/SKILL.md` is now a thin
+pointer to that root guide; `scripts/check-release-copy.py` scans both root
+guides; `scripts/check-root-release-docs.py` and seven negative tests guard
+README links, boundary rows, the signer dispatch truth, the design path, the
+17-asset stale count and the readiness boundary link. `docs/documentation/SCRIPTS.md`
+and `scripts/check-all.sh` register the guard.
+
+Found and closed a real release-workflow documentation gap: the current
+`release.yml` ships both AppImage architectures, both classic Snap packages and
+build-provenance attestations, but the workflow did not validate the full
+expected set and docs still named a 17-asset release. The staging step now
+derives the workspace version and requires every expected DEB/RPM/asc/Flatpak/
+SBOM/AppImage filename plus the exact versioned
+`linux-defender_X.Y.Z_amd64.snap` and `_arm64.snap` names, exactly 19 files
+before `SHA256SUMS` and 20 after, and
+`actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8`
+(`v4.2.2`) attests `release-assets/*` with `id-token` and `attestations` write
+permissions. The first attestation pin (`43d14bc2b83d`) was not a real commit;
+`check-action-pins.py` exposed it, the real reviewed v4.2.2 commit
+`4d101475d8b20a2381f78447822ac1eab6504dd8` was verified to accept a glob/list
+`subject-path` (up to 1024 subjects), and `check-workflows.py` now requires a
+40-hex SHA plus version comment for the attestation action. Also replaced the
+redirecting `rkhunter.sourceforge.io` docs link with the direct
+`https://rkhunter.sourceforge.net/` in the guide and MDX mirror so the blocking
+external-link check stays green. `scripts/check-repo-consistency.py` now checks all eleven version
+surfaces instead of seven, adding `desktop/src-tauri/tauri.conf.json`,
+`ai/mcp/linux-defender-assist/package.json`, the enforcement plugin manifest
+and `website/src/content/latest-release.ts`; `scripts/tests/test_repo_consistency.py`
+adds a mutation test for each new surface (12 tests pass). `RELEASING.md`
+lists the full bump set, the AUR `.SRCINFO` regeneration, the real
+commit-then-`SKIP_GIT_SYNC=1 audit-consistency.sh` flow required by the
+freshness gate, the explicit signer run ID watch and a per-DEB verification
+loop. `scripts/check-workflows.py` and
+`scripts/tests/test_workflow_triggers.py` guard the asset validation,
+exact Snap names and attestation against silent weakening. Corrected the stale 17-asset wording in the signing
+guide/MDX mirror, 0.8.0 notes and changelog; replaced stale ClamTk/Sway caveats
+in FAQ/installation/tray and parity rows with the documented manual/staged
+boundary; added stale-phrase denials and tests.
+
+Cleaned `docs/ledger/REQUESTS.md` Open so it names only external account,
+human verification, upstream-unavailable, native-review and external Scorecard
+boundaries, moved resolved rows to a new additive Closed table, and repaired
+its misplaced table separator. Updated `docs/clamui-fork/PARITY-MATRIX.md`,
+`STATUS.md`, `docs/release/READINESS.md` and `NOTES-0.8.0.md` to distinguish
+current automated proof from human-only boundaries; regenerated the doc map.
+
+Proof: `scripts/tests/test_root_release_docs.py` 7/7, `scripts/tests/test_workflow_triggers.py` (29 pass), `scripts/tests/test_repo_consistency.py` (12 pass), `scripts/tests/test_stale_phrases.py`, full static `scripts/check-all.sh` and deep `scripts/audit-consistency.sh`, desktop typecheck/build/Bun tests (171 pass), desktop a11y/axe (56 runs) and Playwright flows (27), Rust fmt/clippy/workspace tests (380 core + 71 Tauri plus integration), website typecheck/build (47 pages)/axe (26 runs)/Lighthouse, CLI smoke, screenshot freshness 13/13 and branding 18/18, and zero open code-scanning alerts. A final clean audit and push follow this record. `v0.7.6` remains published with 15 assets; 0.8.0 remains uncut. Boundaries: no live privileged/Polkit action, package installation, service change, desktop pointer/tray click, live external submission, real malware sample, or store upload was performed.
+
 ## 2026-12-20 Upstream 94b0014e translation test hardening and Audit hierarchy guard
 
 Reviewed ClamUI commit `94b0014ec92cc32d094827ea7b22d3ca65b3353b` (upstream #669),
@@ -2313,7 +2373,7 @@ setting, default `false`; `desktop/src/main.tsx` reads it before the first paint
 `theme.ts` only applies the portal accent when it is true, and High Contrast,
 Sepia and custom stylesheets continue to keep their own accent. Setting it true
 restores the previous follow-the-desktop behaviour. The setting is documented in
-the configuration reference and `docs/DESIGN.md`; no UI string was added, so no
+the configuration reference and `DESIGN.md`; no UI string was added, so no
 catalog changed.
 
 Proof: `default_settings()` test, the `usesSystemAccent` frontend test, 154

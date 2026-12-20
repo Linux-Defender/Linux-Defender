@@ -77,16 +77,22 @@ def tracked_texts() -> dict[str, str]:
 def main() -> int:
     failures: list[str] = []
 
-    # Version agreement across production layers (the website has its own
-    # independent site version and is intentionally excluded).
+    # Version agreement across every production and published surface. The
+    # website constant and Tauri config are included here so a release bump
+    # cannot update the Cargo workspace while stranding a packaged or site
+    # version; check-website-version.py separately rejects stale prose versions.
     versions = {
         "workspace Cargo.toml": match(r'^version\s*=\s*"([^"]+)"', read("Cargo.toml"), "workspace version", failures),
         "Tauri Cargo.toml": match(r'^version\s*=\s*"([^"]+)"', read("desktop/src-tauri/Cargo.toml"), "Tauri version", failures),
+        "Tauri config": match(r'"version"\s*:\s*"([^"]+)"', read("desktop/src-tauri/tauri.conf.json"), "Tauri config version", failures),
         "desktop package.json": match(r'"version"\s*:\s*"([^"]+)"', read("desktop/package.json"), "desktop version", failures),
+        "MCP package.json": match(r'"version"\s*:\s*"([^"]+)"', read("ai/mcp/linux-defender-assist/package.json"), "MCP package version", failures),
+        "Enforcement plugin": match(r'"version"\s*:\s*"([^"]+)"', read("ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json"), "enforcement plugin version", failures),
         "AppStream release": match(r'<release\s+version="([^"]+)"', read(f"data/{APP_ID}.metainfo.xml"), "AppStream release", failures),
         "Flatpak release notes": match(r"^# Linux Defender ([0-9.]+) release description", read("flathub/RELEASE_NOTES.md"), "Flatpak release notes", failures),
         "AUR app": match(r"^pkgver=([0-9.]+)$", read("aur/PKGBUILD"), "AUR app version", failures),
         "AUR helper": match(r"^pkgver=([0-9.]+)$", read("aur/linux-defender-privileged-helper/PKGBUILD"), "AUR helper version", failures),
+        "website DOCUMENTED_VERSION": match(r'export const DOCUMENTED_VERSION = "([^"]+)"', read("website/src/content/latest-release.ts"), "website documented version", failures),
     }
     distinct = {v for v in versions.values() if v}
     if len(distinct) > 1:

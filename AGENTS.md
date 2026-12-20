@@ -232,9 +232,9 @@ Published documentation lives in `website/src/content/docs/docs/`. Start with:
 - [Configuration](website/src/content/docs/docs/reference/configuration.md) for persistent data and privileged host settings.
 - [Troubleshooting](website/src/content/docs/docs/troubleshooting.md) for user-facing recovery guidance.
 
-The visual identity is documented in [`docs/DESIGN.md`](docs/DESIGN.md): Guardian color
+The visual identity is documented in [`DESIGN.md`](DESIGN.md): Guardian color
 tokens, typography, component rules, and the brand-asset regeneration steps shared by
-the app and the website. `docs/DESIGN.md` owns the token values; these are the rules
+the app and the website. `DESIGN.md` owns the token values; these are the rules
 that keep a change consistent with it.
 
 - **One look per control type.** Every select, text input, number field, button, and

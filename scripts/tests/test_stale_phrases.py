@@ -65,6 +65,9 @@ class StalePhraseTests(TestCase):
             "attention and actionable categories open by default",
             "20 UI flow tests",
             "The page never installs or starts anything",
+            "ClamTk data migration remains incomplete",
+            "Importing ClamTk preferences, history, schedules, and quarantine is",
+            "Sway behavior still needs a real desktop validation pass",
         ):
             self.assertIn(phrase, checker.STALE)
 

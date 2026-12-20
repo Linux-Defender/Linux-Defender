@@ -6,6 +6,47 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-20, for the next model)
 
+### Update 2026-12-20 (root release/design guides and boundary cleanup)
+
+- **Root guides and skill:** Moved `DESIGN.md` from `docs/` to the repository
+  root (like README/CONTRIBUTING) and added root `RELEASING.md` as the single
+  canonical operator procedure. README links both; `docs/README.md`, indexes,
+  UI inventory, skills, capture/source/link/doc-map guards and website docs
+  point at the new paths. `ai/skills/linux-defender-release/SKILL.md` is now a
+  thin pointer rather than a duplicated, drifting procedure;
+  `scripts/check-release-copy.py` scans both root guides.
+- **Release workflow validation and provenance:** `release.yml` now derives the
+  workspace version, validates every expected DEB/RPM/asc/Flatpak/SBOM/AppImage
+  (x86_64+aarch64) filename and the exact versioned Snap architecture names,
+  requires exactly 19 staged assets before `SHA256SUMS` and 20 after, and
+  attests `release-assets/*` through
+  `actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8`
+  with `id-token` and `attestations` write permissions.
+  `check-repo-consistency.py` now checks all eleven version surfaces (adding
+  `desktop/src-tauri/tauri.conf.json`, the MCP package, the enforcement plugin
+  manifest and the website `DOCUMENTED_VERSION`), with mutation coverage in
+  `test_repo_consistency.py` (12 pass). `check-workflows.py` plus negative
+  tests guard the validation, exact Snap names and attestation; the guide/MDX
+  mirror, 0.8.0 notes and changelog now describe the 20-asset set accurately,
+  and `RELEASING.md` uses the committed clean-tree audit flow and exact signer
+  run watch.
+- **Caveat and boundary cleanup:** Replaced stale ClamTk automatic-import and
+  Sway/desktop-validation wording in FAQ/installation/tray and parity rows
+  with the documented manual/staged boundaries (stale-phrase denials and tests
+  added); split `docs/ledger/REQUESTS.md` Open into only external/human/
+  upstream/native-review/Scorecard boundaries with resolved rows preserved
+  additively in a Closed table; expanded
+  [RELEASING.md](../../RELEASING.md#live-verification-boundaries) with a
+  native-speaker translation review row and linked it from this report.
+  `scripts/check-root-release-docs.py` plus seven mutation tests are wired
+  into `check-all.sh`.
+- **Verification:** Full static/deep audit and test suites on this exact tree
+  (proof recorded in the ledger round above); zero open code-scanning alerts;
+  `v0.7.6` remains published with 15 assets, and 0.8.0 remains uncut until the
+  maintainer runs the documented release procedure. No live privileged/Polkit
+  action, package install, service change, desktop pointer/tray click, live
+  external submission, real malware sample, or store upload was performed.
+
 ### Update 2026-12-20 (upstream review and Audit guard)
 
 - **Upstream review `94b0014e`:** Reviewed ClamUI commit
@@ -423,7 +464,7 @@ Linux Defender is a single MIT-licensed product: a headless Rust core, a narrow 
 
 | Question | Canonical source |
 | --- | --- |
-| What features exist and how do they behave? | `docs/UI-INVENTORY.md`, `docs/DESIGN.md`, `website/src/content/docs/docs/` |
+| What features exist and how do they behave? | `docs/UI-INVENTORY.md`, `DESIGN.md`, `website/src/content/docs/docs/` |
 | What was requested, where is it satisfied, which check re-verifies it? | `docs/ledger/REQUESTS.md` (one row per ask, carrier + proof, Open table); the dated narrative is `docs/ledger/HISTORY.md` |
 | What was ported, deferred, superseded, and from which upstream commit? | `docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/STATUS.md`, `parity-lock.json` |
 | Which checkers/gates/scripts exist and where are they wired? | `docs/documentation/SCRIPTS.md`, `scripts/check-all.sh`, `scripts/cross-layer-contracts.json` |
@@ -446,6 +487,14 @@ bash scripts/backup-workspace.sh
 Local verification includes fmt, workspace tests, clippy `-D warnings`, desktop/website/MCP builds, gettext/catalog validation, packaging consistency, external links, screenshot pins, upstream freshness, and parity contracts. CI runs the same gates on every push/PR across all seven package formats.
 
 ## Human-only boundaries
+
+The canonical boundary checklist, the exact maintainer checks, and the safe
+automated substitute for each row live in
+[RELEASING.md](../../RELEASING.md#live-verification-boundaries). No live
+privileged/Polkit action, package installation, service change, desktop
+pointer/tray/portal interaction, live VirusTotal/urlscan submission, real
+malware sample, or external store/upload was performed by automation; the
+dated evidence below records what the automated substitutes proved.
 
 - No `pkexec` and no real VirusTotal/urlscan submissions were performed.
 - Release publishing is the maintainer's decision, not automation's. On 2026-12-06 the maintainer's standing direction covered the in-session fix release, so `v0.7.3` was tagged and published after the AppImage signature and checksums verified; without that direction `scripts/check-push-ref.py` still refuses the tag unless `ALLOW_RELEASE_TAG` names it.

@@ -31,7 +31,7 @@ Blog comments are documented separately: [blog comments](BLOG-COMMENTS.md) recor
 - **Architecture:** [`website/src/content/docs/docs/contributing/architecture.md`](../../website/src/content/docs/docs/contributing/architecture.md)
 - **Configuration:** [`website/src/content/docs/docs/reference/configuration.md`](../../website/src/content/docs/docs/reference/configuration.md)
 - **Development:** [`website/src/content/docs/docs/contributing/development.md`](../../website/src/content/docs/docs/contributing/development.md)
-- **Design tokens:** [`../../docs/DESIGN.md`](../../docs/DESIGN.md)
+- **Design tokens:** [`DESIGN.md`](../../DESIGN.md)
 
 ## Where to add what
 

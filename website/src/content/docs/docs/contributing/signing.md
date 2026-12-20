@@ -5,7 +5,7 @@ description: Current Linux Defender release status and the verification rules fo
 
 ## Linux Defender artifacts
 
-The `v0.7.6` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. The AppImage build matrix also produces a native aarch64 image for the next release. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
+The `v0.7.6` release is the latest published GitHub release. It provides signed Debian app and helper packages, signed RPM helper packages, a signed x86_64 AppImage with a detached signature and zsync metadata, x86_64/aarch64 Flatpak bundles, a CycloneDX SBOM, and `SHA256SUMS`. Releases cut from the current workflow attach both the native x86_64 and aarch64 AppImages and classic Snap packages alongside those formats, for 20 assets total. The tag points at the reviewed release commit. Do not treat an arbitrary tag, a development build, or a source checkout as a signed release.
 
 The Linux Defender release key is published in `signing-key.asc`. Its fingerprint is `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Verify that a package is linked from the [Linux Defender releases page](https://github.com/Linux-Defender/Linux-Defender/releases) and signed by this key before installation.
 
@@ -30,19 +30,15 @@ notes, the signing key/fingerprint, and optionally that CI on HEAD is green:
 python3 scripts/release-readiness.py --check-ci
 ```
 
-When the notes describe the version as a release candidate (not a snapshot),
-ask it to create a **local, annotated** tag:
-
-```bash
-python3 scripts/release-readiness.py --create-tag X.Y.Z
-```
-
-It never pushes. Pushing that tag is the moment you decide to start
-`Release`; review the notes and the resulting draft release first. Upstream
-release versions are reviewed manually (latest reviewed: ClamUI `v0.6.2`, with `main` pinned at `94b0014e` as recorded in `parity-lock.json`); the
-weekly `Upstream Freshness` workflow watches pinned repository heads, release
-tags plus notes and asset digests, the ClamUI/ClamAV sites and docs, and
-imported skills, and never auto-merges upstream content.
+It only reads the tree and GitHub CI state; it never creates or pushes a tag.
+Follow the canonical [release procedure](https://github.com/Linux-Defender/Linux-Defender/blob/main/RELEASING.md)
+for the complete ordered checklist; do not use `--create-tag` for an official
+release, because the signed tag must be created by the CI signer workflow.
+Upstream release versions are reviewed manually (latest reviewed: ClamUI
+`v0.6.2`, with `main` pinned at `94b0014e` as recorded in `parity-lock.json`);
+the weekly `Upstream Freshness` workflow watches pinned repository heads,
+release tags plus notes and asset digests, the ClamUI/ClamAV sites and docs,
+and imported skills, and never auto-merges upstream content.
 
 ### Signing a tag without a local passphrase
 
@@ -51,23 +47,30 @@ The release key and its passphrase live in the `GPG_PRIVATE_KEY` and
 commit without importing the secret key locally:
 
 1. Open **Actions → Sign Release Tag → Run workflow** on `main`.
-2. Enter the exact version (for example `0.7.6`) and the full 40-character
+2. Enter the exact version (for example `0.8.0`) and the full 40-character
    commit SHA that is currently the head of `main`.
 3. Run it. The workflow fails unless the version, the `RELEASE_NOTES.md`
-   headline, `origin/main`, and the checked-out commit all agree, and unless
-   the tag does not already exist.
+   headline and latest-published sentence, `origin/main`, and the checked-out
+   commit all agree, and unless the tag does not already exist locally or
+   remotely.
 4. It imports the key from the secrets, creates a signed annotated tag, verifies
-   the signature locally, and pushes only that tag.
+   the signature locally, pushes only that tag, and verifies the remote tag
+   object and signature from a fresh clone.
+5. Because the signer pushes with the workflow's `GITHUB_TOKEN`, that tag push
+   does not itself start another workflow run. Dispatch **Release** against the
+   signed tag:
+   ```bash
+   gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
+   ```
+   Watch that run, review the draft, and publish it only after verifying all 20
+   assets, signatures, checksums, and build provenance.
 
-The workflow is intentionally locked to exact inputs and never signs an
-arbitrary tree. After the tag exists, dispatch **Release** against the tag (a
-tag pushed with the workflow's `GITHUB_TOKEN` does not itself trigger another
-workflow run), review the draft, and publish it only after verifying the
-signatures and checksums.
+The tag-signer workflow is intentionally locked to exact inputs and never signs
+an arbitrary tree. Never create or push the tag locally.
 
 ## When the release workflow runs
 
-The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub**, or when a maintainer dispatches it manually. It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and unsigned classic Snap packages for amd64 and arm64. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each AppImage architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles and Snap packages are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets and signatures first.
+The reusable build workflows sign artifacts when invoked with `sign: true`; `Release` (`.github/workflows/release.yml`) assembles the release assets. It starts when a tag matching `v*` is **pushed to GitHub** by credentials that can trigger workflows, or when a maintainer dispatches it manually (the canonical signer path requires that explicit dispatch). It builds signed Debian app/helper packages, the signed RPM helper, signed native x86_64 and aarch64 AppImages, x86_64/aarch64 Flatpak bundles, and unsigned classic Snap packages for amd64 and arm64. Before creating the draft it asserts all 20 expected versioned assets are present and non-zero, writes `SHA256SUMS`, and generates GitHub build provenance attestations for the staged assets. It attaches all artifacts plus a CycloneDX SBOM and `SHA256SUMS` to a **draft** GitHub release whose notes come from `RELEASE_NOTES.md`. Each AppImage architecture has its own detached signature and zsync metadata, verified against the exact final file; Flatpak bundles and Snap packages are checksummed, not GPG-signed. The draft is not published automatically: a human reviews the assets, signatures, checksums, and provenance first.
 
 Starting a release remains a human decision. The `v0.7.6` tag is published; the next version becomes a release only when the maintainer creates and pushes its reviewed tag. Historical annotated version tags are allowed when they point into the current branch history; malformed or unreachable tags fail the release guards. Do not create or push another `v*` tag until the next version, changelog, release notes, CI state, and signing procedure have been reviewed. Read this page before dispatching `Release`, and never publish a draft that failed signature verification.
 
@@ -80,16 +83,16 @@ gh attestation verify ./linux-defender_<version>_amd64.deb \
   --repo Linux-Defender/Linux-Defender
 ```
 
-The same command works for `.rpm` assets. Attestation confirms the artifact was built by the repository workflow; it does not replace signature or checksum verification.
+The same command works for `.rpm`, AppImage, Flatpak, Snap, SBOM, and `SHA256SUMS` assets, because the release job attests every staged asset. Attestation confirms the artifact was built by the repository workflow; it does not replace signature or checksum verification.
 
 ## Verify published release assets by format
 
 Before installing, fetch `SHA256SUMS` and the checked-in public key, confirm the exact asset name, and verify the artifact's detached signature. A checksum from the same release corroborates the download but does not replace the signature:
 
-- **DEB app + helper**: verify both detached signatures with the checked-in public key and install only a matching version/architecture pair; `dpkg-sig --verify` on each `.deb`.
-- **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
+- **DEB app + helper**: verify each `.deb`'s embedded signature with `dpkg-sig --verify <deb>` against the release key and install only a matching version/architecture pair; `debsigs --verify` works too where available.
+- **RPM helper**: import the signing key into a throwaway keyring, verify with `rpm --checksig` and the detached `.rpm.asc` with `gpg --verify`, and use `localpkg_gpgcheck=1` or `rpm-ostree` on Atomic hosts.
 - **AppImage**: verify the detached `.sig` with `gpgv --keyring <release-keyring.gpg> <AppImage>.sig <AppImage>` and confirm the asset name in `SHA256SUMS`; use the image for your architecture and do not run an unverified AppImage.
-- **Flatpak**: verify the commit/bundle signature with `flatpak install --from`; no host engine is bundled.
+- **Flatpak**: bundles are checksummed, not GPG-signed and there is no Flathub listing; verify the SHA-256 in `SHA256SUMS` before `flatpak install --from`; no host engine is bundled.
 - **Snap**: a release `.snap` is a local bundle with no store assertion; verify its SHA-256 in `SHA256SUMS`, then install with `snap install --dangerous --classic`.
 - **AUR**: source recipes only; verify the pinned commit and SHA-256 in `PKGBUILD`/`.SRCINFO`.
 - **Nix**: builds from the flake (`nix build .#linux-defender` or the NixOS/Home Manager module); the trust boundary is the source tree, not a signed release asset.

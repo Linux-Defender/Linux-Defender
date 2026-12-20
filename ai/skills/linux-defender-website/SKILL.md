@@ -8,7 +8,7 @@ description: 'Change the Linux Defender website and blog without losing what is 
 The site is the same product as the app. A visual or copy change here must match
 the desktop UI, the repo docs and the release story, and it must not remove
 anything a reader already relies on. Read `docs/UI-INVENTORY.md` (Website
-section) and `docs/DESIGN.md` before editing.
+section) and `DESIGN.md` before editing.
 
 ## Non-negotiable rules
 

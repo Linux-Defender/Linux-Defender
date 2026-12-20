@@ -54,7 +54,7 @@ class CaptureWiringTests(unittest.TestCase):
                 self.assertIn(tool, text)
         readme = read("README.md")
         for doc in (
-            "docs/DESIGN.md", "docs/documentation/SCRIPTS.md",
+            "DESIGN.md", "docs/documentation/SCRIPTS.md",
             "docs/DOC-MAP.md", "docs/translations/README.md",
             "docs/revival/README.md", "docs/clamui-fork/STATUS.md",
             "docs/ledger/REQUESTS.md", "ai/AI-ENFORCEMENT.md",
@@ -69,7 +69,7 @@ class CaptureWiringTests(unittest.TestCase):
             "scripts/capture-browser.mjs",
         ):
             self.assertIn(rel, index)
-        self.assertIn("UI screenshots", read("docs/DESIGN.md"))
+        self.assertIn("UI screenshots", read("DESIGN.md"))
 
 
 if __name__ == "__main__":

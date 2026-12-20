@@ -2,6 +2,7 @@
 """Fail-closed guard for live workflow counts in the universal guide."""
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 import unittest
@@ -36,6 +37,31 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
     def test_workflow_counts_match_the_tree(self) -> None:
         result = self.run_checker()
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_version_surface_mismatch_fails_closed(self) -> None:
+        """Every bumped release surface is checked, not just the Cargo workspace."""
+        manifest = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
+        version = re.search(r'^version = "([^"]+)"', manifest, re.M)
+        self.assertIsNotNone(version)
+        current = version.group(1)
+        surfaces = (
+            "desktop/src-tauri/tauri.conf.json",
+            "ai/mcp/linux-defender-assist/package.json",
+            "ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json",
+            "website/src/content/latest-release.ts",
+        )
+        for rel in surfaces:
+            with self.subTest(surface=rel):
+                target = ROOT / rel
+                original = target.read_text(encoding="utf-8")
+                self.assertIn(current, original)
+                try:
+                    target.write_text(original.replace(current, "9.9.9", 1), encoding="utf-8")
+                    result = self.run_checker()
+                    self.assertNotEqual(result.returncode, 0, f"{rel} mismatch did not fail")
+                    self.assertIn("version mismatch across layers", result.stderr)
+                finally:
+                    target.write_text(original, encoding="utf-8")
 
     def test_wrong_workflow_count_fails_closed(self) -> None:
         target = ROOT / "AGENTS.md"
