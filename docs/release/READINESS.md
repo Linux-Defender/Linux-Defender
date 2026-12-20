@@ -34,8 +34,8 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   window captures plus 1280/390 harness review, site Playwright checks at
   1280/390 with no console/request errors, all 13 captures verified (1 changed:
   `audit_view`) with refreshed manifest/provenance, and full static/deep audit.
-  AppStream pins the screenshot commit in this follow-up pin commit because the
-  pin names an immutable SHA. Boundaries: no live Polkit prompt, package
+  AppStream pins screenshot commit `73c58775` in this follow-up pin commit
+  because the pin names an immutable SHA. Boundaries: no live Polkit prompt, package
   installation, service change, tray/desktop click, external submission or real
   malware sample was run.
 

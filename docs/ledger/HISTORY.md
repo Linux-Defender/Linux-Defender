@@ -34,7 +34,7 @@ website axe runs, 47-page website build/link checks, real Tauri/WebKitGTK
 window captures at 900x700 plus harness review at 1280 and 390 widths, site
 Playwright checks at 1280 and 390 with no console/request errors, all 13
 captures verified (1 changed: `audit_view`) with refreshed manifest and
-provenance, and full static/deep audit; AppStream pins the screenshot commit in
+provenance, and full static/deep audit; AppStream pins screenshot commit `73c58775` in
 the follow-up pin commit.
 
 ## 2026-12-20 Audit hierarchy, compact optional cards and folded deep results
