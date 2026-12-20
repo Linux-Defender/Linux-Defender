@@ -22,7 +22,7 @@ design guide, release notes, changelog and docs/scripts indexes. Added
 components, recorded the new page in `check-nothing-lost.py` (`scripts/nothing-lost.json`),
 added Guide index to axe and capture lists and added two Playwright flows.
 Regenerated POT/catalogs (1,996 messages; Japanese draft 1,385), docs map and
-screenshots; AppStream pin follows in the required follow-up commit. Proof:
+screenshots; AppStream pins screenshot commit `dd9fc832` in the required follow-up pin commit. Proof:
 desktop typecheck/build, 171 Bun tests, 58 desktop axe runs, 29 Playwright flows;
 website check/build, 28 axe runs, 48-page build/link checks, 4-URL Lighthouse
 assertions, rendered guide page checked light/dark without console errors;

@@ -32,8 +32,8 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   and dark without console errors; translations/POT regenerated to 1,996
   messages (Japanese draft 1,385); all 14 shipped captures refreshed and
   pixel-verified (including the new index view), manifest and provenance
-  refreshed, AppStream re-pinned in the follow-up commit; full static and deep
-  audit. Boundaries remain the documented external/manual actions; no live
+  refreshed, AppStream pinned to screenshot commit `dd9fc832` in the follow-up pin
+  commit; full static and deep audit. Boundaries remain the documented external/manual actions; no live
   Polkit prompt, package install, service change, tray/desktop click, external
   submission or real malware sample was run.
 
