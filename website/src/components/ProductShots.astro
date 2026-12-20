@@ -4,17 +4,22 @@ const shots = [
   {
     file: "main_view_with_scan_result-2026-12e.png",
     alt: "Linux Defender Overview showing protection status, scan metrics, quick actions, and the latest scan result",
-    caption: "Overview — protection, quick actions, and the latest verdict at a glance",
+    caption: "Overview — protection status, latest verdict, and quick actions at a glance",
+  },
+  {
+    file: "audit_view-2026-12e.png",
+    alt: "Linux Defender Audit view showing the protected status card, Deep scans, Essentials, Optional hardening, and Acknowledged archive",
+    caption: "Audit — status first, essentials and optional hardening, then archived acknowledgements",
+  },
+  {
+    file: "components_view-2026-12e.png",
+    alt: "Linux Defender Components view showing the detected host environment and host ClamAV tool status with setup commands",
+    caption: "Components — detected host family and package format, ClamAV tool status, and setup commands",
   },
   {
     file: "results_view-2026-12e.png",
     alt: "Linux Defender Results view showing a detected threat with quarantine and exclude actions",
     caption: "Results — a clear verdict with per-threat actions",
-  },
-  {
-    file: "audit_view-2026-12e.png",
-    alt: "Linux Defender Audit view showing protected checks and reviewable findings",
-    caption: "Audit — read-only host security checks",
   },
 ];
 ---
@@ -23,11 +28,11 @@ const shots = [
   <div class="max-w-2xl mb-8 sm:mb-12">
     <span class="eyebrow">See the workspace</span>
     <h2 id="screenshots-heading" class="mt-3 section-title">One interface, every tool</h2>
-    <p class="mt-4 lede">Reviewed captures of the real Linux Defender desktop UI — local scanning, results, and the advisory security audit.</p>
+    <p class="mt-4 lede">Reviewed captures of the real Linux Defender desktop UI — overview, audit, host components, and results.</p>
   </div>
   {/* minmax(0,1fr) lets each track shrink below the 900px intrinsic width of a
       capture; with a plain grid the images forced the page 628px wide on phones. */}
-  <div class="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-3">
+  <div class="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-2">
     {shots.map((shot) => (
       <figure class="card overflow-hidden">
         <img

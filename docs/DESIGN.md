@@ -76,10 +76,16 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   `--group-bg` track.
 - **Banners:** `.notice` / `.warning` / `.error` / `.success` use the tinted tokens
   rather than fixed hex values.
-- **Overview hero:** the only surface that tints a whole band. Protected uses an
-  `--accent-soft` wash, at-risk/unprotected/error use `--error-bg`, and
-  no-data/unknown/checking stay on plain `--surface`; the mark tile follows the
-  same level.
+- **Status cards:** the Overview protection hero, Audit status card, Statistics
+  protection card, and result hero share one compact language: a 12px radius, a 38px
+  circular mark, and state carried by border plus a low-saturation tint. Protected uses
+  `--success` with `--ok-bg`; caution (`at_risk`, `unprotected`, Audit attention) uses
+  `--warning` with `--warning-bg`; only real errors use `--danger` with `--error-bg`;
+  no-data/unknown/checking stay on plain `--surface` with a muted mark.
+- **Summary cards:** data pages (Scan, Database, Logs, Components, Quarantine, Network,
+  Profiles) start with `.summary-card`: a heading, optional context line, and three
+  `.summary-fact` tiles in one row that collapses to one column under 720px. Keep the
+  fact count at three so no tile is orphaned at tablet width.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
 
@@ -128,7 +134,7 @@ served by `bun run --cwd desktop dev`: dispatch a
 uses the harness `?threats` flag. The two social-preview PNGs are copies of
 `website/src/assets/social-preview.png` (the branded card), not upstream art.
 
-For a one-command visual review of every surface, run `./scripts/capture-all.sh` (see the development guide); it combines the native WebKitGTK window, all twelve React views, and the site in both color schemes into one output directory.
+For a one-command visual review of every surface, run `./scripts/capture-all.sh` (see the development guide); it combines the native WebKitGTK window, every React view, and the site in both color schemes into one output directory. The landing-page `ProductPreview.astro` is an illustrative app frame and must mirror the current Audit status card and Components Host environment summary rather than an older layout; `ProductShots.astro` serves the four reviewed captures including Components.
 
 `scripts/check-screenshot-branding.py` refuses any pixel change until it has
 been reviewed: every image is pinned by SHA-256 in

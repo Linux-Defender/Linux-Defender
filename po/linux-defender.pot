@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 17:02-0500\n"
+"POT-Creation-Date: 2026-12-19 19:48-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -819,37 +819,37 @@ msgstr ""
 msgid "The ClamAV daemon service is not installed."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:44
+#: crates/linux-defender-core/src/audit/services.rs:41
 msgid "Administrator authorization for changing service state is unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:50
+#: crates/linux-defender-core/src/audit/services.rs:47
 msgid "The system service manager was not found at a trusted system path."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:60
+#: crates/linux-defender-core/src/audit/services.rs:57
 msgid "The service request could not be started."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:62
+#: crates/linux-defender-core/src/audit/services.rs:59
 msgid "The service request timed out."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:67
+#: crates/linux-defender-core/src/audit/services.rs:64
 msgid ""
 "Administrator authorization for changing service state was denied or "
 "unavailable."
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:78
+#: crates/linux-defender-core/src/audit/services.rs:75
 msgid "Could not change the {service} service (exit {code})"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:87
+#: crates/linux-defender-core/src/audit/services.rs:84
 msgid "Could not change the {service} service: {detail}"
 msgstr ""
 
-#: crates/linux-defender-core/src/audit/services.rs:94
+#: crates/linux-defender-core/src/audit/services.rs:91
 msgid "The service request returned incomplete or invalid output."
 msgstr ""
 
@@ -1667,47 +1667,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:680
+#: crates/linux-defender-core/src/host.rs:677
 msgid "clamd daemon is running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:686
+#: crates/linux-defender-core/src/host.rs:683
 msgid "clamd service is installed but not active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:692
+#: crates/linux-defender-core/src/host.rs:689
 msgid "clamd is not installed"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:697
+#: crates/linux-defender-core/src/host.rs:694
 msgid "clamd daemon is not running"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1673
+#: crates/linux-defender-core/src/host.rs:1670
 msgid "Daemon not responding: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1676
+#: crates/linux-defender-core/src/host.rs:1673
 msgid "{binary} found but returned error: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1681
+#: crates/linux-defender-core/src/host.rs:1678
 msgid "{service} is active"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1684
+#: crates/linux-defender-core/src/host.rs:1681
 msgid "No virus database files found in {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1690
+#: crates/linux-defender-core/src/host.rs:1687
 msgid "Error accessing database {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1696
+#: crates/linux-defender-core/src/host.rs:1693
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr ""
 
-#: crates/linux-defender-core/src/host.rs:1706
+#: crates/linux-defender-core/src/host.rs:1703
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1827,35 +1827,35 @@ msgid ""
 "installed and try again."
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:810
+#: crates/linux-defender-core/src/platform.rs:824
 msgid "Invalid integration destination: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:814
+#: crates/linux-defender-core/src/platform.rs:828
 msgid "Integration destination escapes {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:818
+#: crates/linux-defender-core/src/platform.rs:832
 msgid "Integration destination contains a symlink: {path}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:835
+#: crates/linux-defender-core/src/platform.rs:849
 msgid "Failed to create {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:838
+#: crates/linux-defender-core/src/platform.rs:852
 msgid "Failed to write {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:841
+#: crates/linux-defender-core/src/platform.rs:855
 msgid "Failed to inspect {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:844
+#: crates/linux-defender-core/src/platform.rs:858
 msgid "Failed to set permissions on {path}: {error}"
 msgstr ""
 
-#: crates/linux-defender-core/src/platform.rs:847
+#: crates/linux-defender-core/src/platform.rs:861
 msgid "Failed to remove {path}: {error}"
 msgstr ""
 
@@ -2740,16 +2740,16 @@ msgid "Overview"
 msgstr ""
 
 #: desktop/src/App.tsx:123 desktop/src/App.tsx:1249
-#: desktop/src/pages/Scan.tsx:833 desktop/src/pages/Scan.tsx:835
+#: desktop/src/pages/Scan.tsx:834 desktop/src/pages/Scan.tsx:836
 msgid "Scan"
 msgstr ""
 
-#: desktop/src/App.tsx:125 desktop/src/pages/Database.tsx:289
+#: desktop/src/App.tsx:125 desktop/src/pages/Database.tsx:299
 #: desktop/src/pages/Preferences.tsx:38
 msgid "Database"
 msgstr ""
 
-#: desktop/src/App.tsx:127 desktop/src/pages/Logs.tsx:387
+#: desktop/src/App.tsx:127 desktop/src/pages/Logs.tsx:388
 msgid "Logs"
 msgstr ""
 
@@ -2775,7 +2775,7 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
-#: desktop/src/App.tsx:141
+#: desktop/src/App.tsx:141 desktop/src/pages/Profiles.tsx:237
 msgid "Profiles"
 msgstr ""
 
@@ -2790,7 +2790,7 @@ msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:460 desktop/src/App.tsx:475 desktop/src/App.tsx:493
-#: desktop/src/pages/Scan.tsx:595
+#: desktop/src/pages/Scan.tsx:596
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 
@@ -2821,7 +2821,7 @@ msgstr ""
 
 #: desktop/src/App.tsx:1037 desktop/src/App.tsx:1038 desktop/src/App.tsx:1040
 #: desktop/src/pages/ConfigPreferences.tsx:1202
-#: desktop/src/pages/Profiles.tsx:114 desktop/src/pages/Scan.tsx:293
+#: desktop/src/pages/Profiles.tsx:115 desktop/src/pages/Scan.tsx:294
 msgid "Saving…"
 msgstr ""
 
@@ -2886,7 +2886,7 @@ msgid "More views"
 msgstr ""
 
 #: desktop/src/App.tsx:1183 desktop/src/App.tsx:1190
-#: desktop/src/pages/Quarantine.tsx:374
+#: desktop/src/pages/Quarantine.tsx:378
 msgid "Dismiss"
 msgstr ""
 
@@ -2995,17 +2995,17 @@ msgid ""
 "it completely."
 msgstr ""
 
-#: desktop/src/App.tsx:1281 desktop/src/pages/Scan.tsx:294
+#: desktop/src/App.tsx:1281 desktop/src/pages/Scan.tsx:295
 msgid "Remember my choice"
 msgstr ""
 
 #: desktop/src/App.tsx:1282 desktop/src/App.tsx:1286
-#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:364
-#: desktop/src/pages/Database.tsx:390 desktop/src/pages/Logs.tsx:460
-#: desktop/src/pages/Network.tsx:561 desktop/src/pages/Profiles.tsx:247
-#: desktop/src/pages/Profiles.tsx:248 desktop/src/pages/Quarantine.tsx:415
-#: desktop/src/pages/Results.tsx:259 desktop/src/pages/Scan.tsx:286
-#: desktop/src/pages/Scan.tsx:933 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:393
+#: desktop/src/pages/Database.tsx:419 desktop/src/pages/Logs.tsx:471
+#: desktop/src/pages/Network.tsx:575 desktop/src/pages/Profiles.tsx:261
+#: desktop/src/pages/Profiles.tsx:262 desktop/src/pages/Quarantine.tsx:423
+#: desktop/src/pages/Results.tsx:259 desktop/src/pages/Scan.tsx:287
+#: desktop/src/pages/Scan.tsx:947 desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:814
 #: desktop/src/pages/Urlscan.tsx:402
@@ -3034,8 +3034,8 @@ msgstr ""
 
 #: desktop/src/App.tsx:1286 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:387
-#: desktop/src/pages/Scan.tsx:393 desktop/src/pages/Scan.tsx:405
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:394 desktop/src/pages/Scan.tsx:406
 #: desktop/src/pages/SettingsPreferences.tsx:575
 msgid "Close"
 msgstr ""
@@ -3070,7 +3070,7 @@ msgid "Not now"
 msgstr ""
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:811 desktop/src/pages/Components.tsx:407
+#: desktop/src/pages/Audit.tsx:814 desktop/src/pages/Components.tsx:410
 msgid "Installing…"
 msgstr ""
 
@@ -3136,8 +3136,8 @@ msgstr ""
 msgid "Could not open documentation: {error}"
 msgstr ""
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:830
-#: desktop/src/pages/Network.tsx:561
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:833
+#: desktop/src/pages/Network.tsx:575
 msgid "Open in browser"
 msgstr ""
 
@@ -3293,7 +3293,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr ""
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:192
-#: desktop/src/pages/Results.tsx:146 desktop/src/pages/Scan.tsx:815
+#: desktop/src/pages/Results.tsx:146 desktop/src/pages/Scan.tsx:816
 msgid "Scan target"
 msgstr ""
 
@@ -3315,13 +3315,13 @@ msgstr ""
 msgid "Scan progress"
 msgstr ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:891
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:905
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:891
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:905
 #: desktop/src/pages/Statistics.tsx:49
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3356,7 +3356,7 @@ msgid "Error"
 msgstr ""
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:52
-#: desktop/src/pages/Network.tsx:495 desktop/src/pages/Network.tsx:496
+#: desktop/src/pages/Network.tsx:499 desktop/src/pages/Network.tsx:500
 msgid "Retry"
 msgstr ""
 
@@ -3368,7 +3368,7 @@ msgstr ""
 msgid "Minimize"
 msgstr ""
 
-#: desktop/src/WindowControls.tsx:37 desktop/src/pages/Quarantine.tsx:400
+#: desktop/src/WindowControls.tsx:37 desktop/src/pages/Quarantine.tsx:408
 msgid "Restore"
 msgstr ""
 
@@ -3392,7 +3392,7 @@ msgstr ""
 msgid "Choose a file or folder first"
 msgstr ""
 
-#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:121
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:122
 #: desktop/src/pages/Overview.tsx:32 desktop/src/pages/Results.tsx:80
 #: desktop/src/pages/Statistics.tsx:33
 msgid "Clean"
@@ -3409,13 +3409,14 @@ msgid "Cancelled"
 msgstr ""
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
-#: desktop/src/pages/Audit.tsx:610 desktop/src/pages/Audit.tsx:738
-#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Components.tsx:329
-#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Logs.tsx:115
-#: desktop/src/pages/Logs.tsx:130 desktop/src/pages/Overview.tsx:52
+#: desktop/src/pages/Audit.tsx:610 desktop/src/pages/Audit.tsx:741
+#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Components.tsx:330
+#: desktop/src/pages/Components.tsx:332 desktop/src/pages/Database.tsx:94
+#: desktop/src/pages/Logs.tsx:116 desktop/src/pages/Logs.tsx:131
+#: desktop/src/pages/Logs.tsx:393 desktop/src/pages/Overview.tsx:52
 #: desktop/src/pages/Overview.tsx:231 desktop/src/pages/Results.tsx:73
 #: desktop/src/pages/Results.tsx:87 desktop/src/pages/Results.tsx:94
-#: desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Scan.tsx:872 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:38 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -3509,7 +3510,7 @@ msgstr ""
 msgid "Fail"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:106 desktop/src/pages/Logs.tsx:129
+#: desktop/src/pages/Audit.tsx:106 desktop/src/pages/Logs.tsx:130
 msgid "Skipped"
 msgstr ""
 
@@ -3559,33 +3560,33 @@ msgid "Portmaster authorization was not granted."
 msgstr ""
 
 #: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Audit.tsx:521
-#: desktop/src/pages/Components.tsx:262 desktop/src/pages/Components.tsx:294
+#: desktop/src/pages/Components.tsx:263 desktop/src/pages/Components.tsx:295
 msgid "Administrator authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:491 desktop/src/pages/Components.tsx:298
+#: desktop/src/pages/Audit.tsx:491 desktop/src/pages/Components.tsx:299
 msgid "The service request did not complete."
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Components.tsx:303
+#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Components.tsx:304
 msgid "Started {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:501 desktop/src/pages/Components.tsx:308
+#: desktop/src/pages/Audit.tsx:501 desktop/src/pages/Components.tsx:309
 msgid "Stopped {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:525 desktop/src/pages/Components.tsx:266
+#: desktop/src/pages/Audit.tsx:525 desktop/src/pages/Components.tsx:267
 msgid "The package install did not complete."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:272
+#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:273
 msgid "Installed {name}. Reboot to finish."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:532 desktop/src/pages/Components.tsx:273
+#: desktop/src/pages/Audit.tsx:532 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}"
 msgstr ""
 
@@ -3698,208 +3699,214 @@ msgid ""
 "longer counted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:660
+#: desktop/src/pages/Audit.tsx:662
+msgid "Optional hardening"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:663
+msgid ""
+"Optional hardening checks cover firewall, access control, updates, intrusion "
+"detection, SSH, and application firewalls. They are informational and do not "
+"affect the Protected status above."
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:666
+msgid "Learn more about optional hardening checks"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:672
 msgid "Acknowledged"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:661
+#: desktop/src/pages/Audit.tsx:673
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:666
+#: desktop/src/pages/Audit.tsx:678
 msgid "Revoking…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:666
+#: desktop/src/pages/Audit.tsx:678
 msgid "Revoke"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:673
-msgid "Optional hardening"
-msgstr ""
-
-#: desktop/src/pages/Audit.tsx:674
-msgid ""
-"Optional hardening checks are informational. They do not affect the "
-"Protected status above."
-msgstr ""
-
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:701
+#: desktop/src/pages/Audit.tsx:704
 msgid "Portmaster — not detected (optional)"
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:706
+#: desktop/src/pages/Audit.tsx:709
 msgid "Portmaster — could not probe"
 msgstr ""
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:718
+#: desktop/src/pages/Audit.tsx:721
 #: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:726
+#: desktop/src/pages/Audit.tsx:729
 msgid "No audit details were returned."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:748
+#: desktop/src/pages/Audit.tsx:751
 msgid "All interfaces"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:749
+#: desktop/src/pages/Audit.tsx:752
 msgid "IPv6"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:749
+#: desktop/src/pages/Audit.tsx:752
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:750 desktop/src/pages/Database.tsx:315
-#: desktop/src/pages/Overview.tsx:54
+#: desktop/src/pages/Audit.tsx:753 desktop/src/pages/Database.tsx:89
+#: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:344
+#: desktop/src/pages/Overview.tsx:54 desktop/src/pages/Scan.tsx:872
 msgid "Unavailable"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:754
+#: desktop/src/pages/Audit.tsx:757
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:754
+#: desktop/src/pages/Audit.tsx:757
 msgid "Snapshot limit reached"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:756
+#: desktop/src/pages/Audit.tsx:759
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:758
+#: desktop/src/pages/Audit.tsx:761
 msgid "Protocol"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:758 desktop/src/pages/Network.tsx:339
+#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:340
 msgid "Local address"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:758
+#: desktop/src/pages/Audit.tsx:761
 msgid "Port"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:758
+#: desktop/src/pages/Audit.tsx:761
 msgid "Binding"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:758 desktop/src/pages/Network.tsx:344
+#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:345
 msgid "Process"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Components.tsx:249
+#: desktop/src/pages/Audit.tsx:797 desktop/src/pages/Components.tsx:250
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:796 desktop/src/pages/Components.tsx:252
+#: desktop/src/pages/Audit.tsx:799 desktop/src/pages/Components.tsx:253
 msgid "Could not copy command: {error}"
 msgstr ""
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:812 desktop/src/pages/Components.tsx:408
+#: desktop/src/pages/Audit.tsx:815 desktop/src/pages/Components.tsx:411
 msgid "Install {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:818 desktop/src/pages/Components.tsx:416
+#: desktop/src/pages/Audit.tsx:821 desktop/src/pages/Components.tsx:419
 msgid "Start {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:823 desktop/src/pages/Components.tsx:421
+#: desktop/src/pages/Audit.tsx:826 desktop/src/pages/Components.tsx:424
 msgid "Stop {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:828
+#: desktop/src/pages/Audit.tsx:831
 msgid "Authorizing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:830
+#: desktop/src/pages/Audit.tsx:833
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:831
+#: desktop/src/pages/Audit.tsx:834
 msgid "Acknowledging…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:831
+#: desktop/src/pages/Audit.tsx:834
 msgid "Acknowledge"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:833 desktop/src/pages/Components.tsx:463
-#: desktop/src/pages/Logs.tsx:436 desktop/src/pages/Logs.tsx:461
-#: desktop/src/pages/Scan.tsx:891 desktop/src/pages/Scan.tsx:936
+#: desktop/src/pages/Audit.tsx:836 desktop/src/pages/Components.tsx:466
+#: desktop/src/pages/Logs.tsx:447 desktop/src/pages/Logs.tsx:472
+#: desktop/src/pages/Scan.tsx:905 desktop/src/pages/Scan.tsx:950
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:129
+#: desktop/src/pages/Components.tsx:130
 msgid "Virus Scanner"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:131
+#: desktop/src/pages/Components.tsx:132
 msgid "Database Updater"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:133
+#: desktop/src/pages/Components.tsx:134
 msgid "Daemon Scanner Client"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:135
+#: desktop/src/pages/Components.tsx:136
 msgid "Scanner Daemon"
 msgstr ""
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/Components.tsx:149
+#: desktop/src/pages/Components.tsx:150
 msgid "clamscan performs on-demand virus scans."
 msgstr ""
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:154
+#: desktop/src/pages/Components.tsx:155
 msgid "freshclam downloads current virus definitions."
 msgstr ""
 
 #. Translators: Keep clamdscan and clamd unchanged; they are command and service names.
-#: desktop/src/pages/Components.tsx:159
+#: desktop/src/pages/Components.tsx:160
 msgid "clamdscan uses the clamd daemon for faster scanning."
 msgstr ""
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:164
+#: desktop/src/pages/Components.tsx:165
 msgid "clamd is the ClamAV daemon for faster scans."
 msgstr ""
 
 #. Translators: Keep freshclam unchanged; it is the database-updater command name.
-#: desktop/src/pages/Components.tsx:174
+#: desktop/src/pages/Components.tsx:175
 msgid "After installation, update virus definitions with freshclam."
 msgstr ""
 
 #. Translators: Keep the embedded shell commands and service name unchanged.
-#: desktop/src/pages/Components.tsx:179
+#: desktop/src/pages/Components.tsx:180
 msgid ""
 "Enable the service for automatic updates: sudo systemctl enable clamav-"
 "freshclam; sudo systemctl start clamav-freshclam"
 msgstr ""
 
 #. Translators: Keep clamd unchanged; it is the daemon service name.
-#: desktop/src/pages/Components.tsx:184
+#: desktop/src/pages/Components.tsx:185
 msgid "Requires the clamd daemon to be running."
 msgstr ""
 
 #. Translators: Keep the embedded file path, command, and command-line options unchanged.
-#: desktop/src/pages/Components.tsx:189
+#: desktop/src/pages/Components.tsx:190
 msgid ""
 "Configuration is auto-detected in Preferences. On Fedora, Linux Defender "
 "uses /etc/clamd.d/scan.conf. If clamd is running but unavailable, verify "
@@ -3907,135 +3914,136 @@ msgid ""
 "ping 3"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:197 desktop/src/pages/Logs.tsx:109
+#: desktop/src/pages/Components.tsx:198 desktop/src/pages/Logs.tsx:110
 msgid "Running"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:197
+#: desktop/src/pages/Components.tsx:198
 #: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Installed"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:198 desktop/src/pages/Logs.tsx:111
+#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:112
 msgid "Stopped"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:113
+#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:114
 #: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Not installed"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:235
+#: desktop/src/pages/Components.tsx:236
 msgid "Could not check component status: {error}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:328 desktop/src/pages/Components.tsx:329
-#: desktop/src/pages/Components.tsx:331 desktop/src/pages/Components.tsx:344
-#: desktop/src/pages/Components.tsx:377 desktop/src/pages/Database.tsx:295
-#: desktop/src/pages/Database.tsx:319
+#: desktop/src/pages/Components.tsx:329 desktop/src/pages/Components.tsx:330
+#: desktop/src/pages/Components.tsx:332 desktop/src/pages/Components.tsx:345
+#: desktop/src/pages/Components.tsx:380 desktop/src/pages/Database.tsx:305
+#: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:322
+#: desktop/src/pages/Database.tsx:326 desktop/src/pages/Database.tsx:348
 msgid "Checking…"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:328
+#: desktop/src/pages/Components.tsx:329
 msgid "Unknown distribution"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:332
+#: desktop/src/pages/Components.tsx:333
 msgid "Available for this host"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:332
+#: desktop/src/pages/Components.tsx:333
 msgid "Manual setup only"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:338
+#: desktop/src/pages/Components.tsx:339
 msgid "ClamAV components"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:339
+#: desktop/src/pages/Components.tsx:340
 msgid ""
 "Install missing ClamAV tools, start or stop the daemon, and review setup "
 "commands for your distribution. Actions ask for administrator authorization "
 "and run only when you choose them."
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:344 desktop/src/pages/Database.tsx:295
-#: desktop/src/pages/Scan.tsx:836
+#: desktop/src/pages/Components.tsx:345 desktop/src/pages/Database.tsx:305
+#: desktop/src/pages/Scan.tsx:837
 msgid "Refresh status"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:352
-msgid "Host environment"
-msgstr ""
-
-#: desktop/src/pages/Components.tsx:353
+#: desktop/src/pages/Components.tsx:354
 msgid ""
 "ClamAV tools are detected on the host in every package format, including "
 "Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages."
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:355
+#: desktop/src/pages/Components.tsx:356
 msgid "Host family"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:356
+#: desktop/src/pages/Components.tsx:357
 msgid "Package format"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:357
+#: desktop/src/pages/Components.tsx:358
 msgid "Automatic install"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:364
+#: desktop/src/pages/Components.tsx:360
+msgid "Host environment"
+msgstr ""
+
+#: desktop/src/pages/Components.tsx:367
 msgid "Component status"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:377
+#: desktop/src/pages/Components.tsx:380
 msgid "Version unavailable"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:400
+#: desktop/src/pages/Components.tsx:403
 msgid ""
 "Automatic installation is unavailable for this host. Use the setup command "
 "in details below."
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:401
+#: desktop/src/pages/Components.tsx:404
 msgid ""
 "Automatic service control is unavailable for this host. Use the command in "
 "details below."
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:428
+#: desktop/src/pages/Components.tsx:431
 msgid "Hide details"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:428
+#: desktop/src/pages/Components.tsx:431
 msgid "Show details"
 msgstr ""
 
 #. Translators: Keep ClamAV unchanged; it is the scanner product name.
-#: desktop/src/pages/Components.tsx:435
+#: desktop/src/pages/Components.tsx:438
 msgid "ClamAV documentation"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:441
+#: desktop/src/pages/Components.tsx:444
 msgid "Suggested for the detected system:"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:444
+#: desktop/src/pages/Components.tsx:447
 msgid "Commands for supported distributions:"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:463
+#: desktop/src/pages/Components.tsx:466
 msgid "Copied: {command}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:463
+#: desktop/src/pages/Components.tsx:466
 msgid "Copy command: {command}"
 msgstr ""
 
-#: desktop/src/pages/Components.tsx:463
+#: desktop/src/pages/Components.tsx:466
 msgid "Copied"
 msgstr ""
 
@@ -4148,8 +4156,8 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:423
-#: desktop/src/pages/Profiles.tsx:101 desktop/src/pages/Profiles.tsx:108
-#: desktop/src/pages/Profiles.tsx:109 desktop/src/pages/Scan.tsx:878
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Profiles.tsx:109
+#: desktop/src/pages/Profiles.tsx:110 desktop/src/pages/Scan.tsx:892
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr ""
@@ -4672,7 +4680,7 @@ msgid "Used for monthly scans."
 msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:1177
-#: desktop/src/pages/Profiles.tsx:100 desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/Profiles.tsx:101 desktop/src/pages/Scan.tsx:891
 msgid "Scan Targets"
 msgstr ""
 
@@ -4784,448 +4792,487 @@ msgstr ""
 msgid "Discard edits and open"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:77
+#: desktop/src/pages/Database.tsx:78
 msgid "Active (PID {pid})"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:77
+#: desktop/src/pages/Database.tsx:78
 msgid "Active"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:79
+#: desktop/src/pages/Database.tsx:80
 msgid "Installed but stopped"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:81
+#: desktop/src/pages/Database.tsx:82
 msgid "No freshclam service detected; updates run manually"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:83
+#: desktop/src/pages/Database.tsx:84
 msgid "Service state could not be determined"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:88
-msgid "Database freshness information is unavailable"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:89
-msgid "No readable virus database was found"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:91
+#: desktop/src/pages/Database.tsx:91 desktop/src/pages/Database.tsx:101
 msgid "{count} day old"
 msgid_plural "{count} days old"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:93
+#: desktop/src/pages/Database.tsx:93 desktop/src/pages/Database.tsx:103
 msgid "last updated {timestamp}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:94
-msgid "freshness could not be determined"
+#: desktop/src/pages/Database.tsx:98
+msgid "Database freshness information is unavailable"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:95
-msgid "Virus database available"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:100 desktop/src/pages/Urlscan.tsx:311
-msgid "Status: {status}"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:101
-msgid "Method: {method}"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:101
-msgid "freshclam service signal accepted"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:101
-msgid "manual freshclam"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:102
-msgid "Exit code: {code}"
+#: desktop/src/pages/Database.tsx:99
+msgid "No readable virus database was found"
 msgstr ""
 
 #: desktop/src/pages/Database.tsx:104
+msgid "freshness could not be determined"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:105
+msgid "Virus database available"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:110 desktop/src/pages/Urlscan.tsx:311
+msgid "Status: {status}"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:111
+msgid "Method: {method}"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:111
+msgid "freshclam service signal accepted"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:111
+msgid "manual freshclam"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:112
+msgid "Exit code: {code}"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:114
 msgid "Database updated: {count}"
 msgid_plural "Databases updated: {count}"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:105
+#: desktop/src/pages/Database.tsx:115
 msgid "Updated: {databases}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:106
+#: desktop/src/pages/Database.tsx:116
 msgid "Already current: {databases}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:108
+#: desktop/src/pages/Database.tsx:118
 msgid "Rate limited: {database}{cooldown}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:108
+#: desktop/src/pages/Database.tsx:118
 msgid "until"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:112
+#: desktop/src/pages/Database.tsx:122
 msgid "The freshclam service replaced a database file, confirming the update."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:113
+#: desktop/src/pages/Database.tsx:123
 msgid ""
 "The service accepted the signal; it performs the update asynchronously. "
 "Check its logs for completion."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:121
+#: desktop/src/pages/Database.tsx:131
 msgid "freshclam output:"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:124
+#: desktop/src/pages/Database.tsx:134
 msgid "Error output:"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:221
+#: desktop/src/pages/Database.tsx:231
 msgid "Could not listen for update progress: {error}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:238
+#: desktop/src/pages/Database.tsx:248
 msgid ""
 "Force update requested: preserving existing databases until replacement "
 "succeeds."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:238
+#: desktop/src/pages/Database.tsx:248
 msgid "Update requested."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:245
+#: desktop/src/pages/Database.tsx:255
 msgid "Database update failed"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:246
+#: desktop/src/pages/Database.tsx:256
 msgid "Database update cancelled"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:247
+#: desktop/src/pages/Database.tsx:257
 msgid "Database update could not be confirmed"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:248
+#: desktop/src/pages/Database.tsx:258
 msgid "Update signal accepted by the freshclam service"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:249
+#: desktop/src/pages/Database.tsx:259
 msgid "Database update completed"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:249
+#: desktop/src/pages/Database.tsx:259
 msgid "Database is already up to date"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:276
+#: desktop/src/pages/Database.tsx:286
 msgid "No matching update operation could be cancelled."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:277
+#: desktop/src/pages/Database.tsx:287
 msgid "Cancellation requested; waiting for freshclam to stop."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:290
+#: desktop/src/pages/Database.tsx:300
 msgid "Update ClamAV virus definitions and inspect their current state."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:300
+#: desktop/src/pages/Database.tsx:310
 msgid "Could not read updater status: {error}"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:305 desktop/src/pages/Overview.tsx:239
-msgid "Virus definitions"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:307
+#: desktop/src/pages/Database.tsx:314
 msgid ""
 "Updates here refresh signatures through the host FreshClam service. Engine "
 "upgrades come from your distribution package manager; Linux Defender never "
 "installs or bundles the engine."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:312
-msgid "Checking freshclam…"
+#: desktop/src/pages/Database.tsx:317
+msgid "FreshClam"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:312
-msgid "No freshclam status returned"
-msgstr ""
-
-#: desktop/src/pages/Database.tsx:315 desktop/src/pages/Overview.tsx:54
+#: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:344
+#: desktop/src/pages/Overview.tsx:54 desktop/src/pages/Scan.tsx:872
 msgid "Available"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:318
+#: desktop/src/pages/Database.tsx:321 desktop/src/pages/Database.tsx:347
 msgid "Update service"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:323
+#: desktop/src/pages/Database.tsx:325 desktop/src/pages/Database.tsx:352
 msgid "Database freshness"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:330
+#: desktop/src/pages/Database.tsx:329
+msgid "Database overview"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:335 desktop/src/pages/Overview.tsx:239
+msgid "Virus definitions"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:341
+msgid "Checking freshclam…"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:341
+msgid "No freshclam status returned"
+msgstr ""
+
+#: desktop/src/pages/Database.tsx:359
 msgid "Base databases"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:331
+#: desktop/src/pages/Database.tsx:360
 msgid ""
 "Official ClamAV databases found in the configured database directory. A "
 "missing entry is downloaded by the next successful freshclam update."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:333
+#: desktop/src/pages/Database.tsx:362
 msgid "{name}: present"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:333
+#: desktop/src/pages/Database.tsx:362
 msgid "{name}: missing"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:334
+#: desktop/src/pages/Database.tsx:363
 msgid "{count} custom signature file"
 msgid_plural "{count} custom signature files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:340
+#: desktop/src/pages/Database.tsx:369
 msgid "Recognized database and signature files"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:341
+#: desktop/src/pages/Database.tsx:370
 msgid ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:343
+#: desktop/src/pages/Database.tsx:372
 msgid "Show {count} recognized file"
 msgid_plural "Show {count} recognized files"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:347
+#: desktop/src/pages/Database.tsx:376
 msgid "{count} detected"
 msgid_plural "{count} detected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Database.tsx:355 desktop/src/pages/Database.tsx:362
+#: desktop/src/pages/Database.tsx:384 desktop/src/pages/Database.tsx:391
 msgid "Update database"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:356
+#: desktop/src/pages/Database.tsx:385
 msgid ""
 "A normal update asks an active freshclam service to update when possible. A "
 "force update bypasses the service and stages replacements before promoting "
 "them, restoring prior databases if that replacement fails."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:363 desktop/src/pages/Database.tsx:391
+#: desktop/src/pages/Database.tsx:392 desktop/src/pages/Database.tsx:420
 msgid "Force update"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:367
+#: desktop/src/pages/Database.tsx:396
 msgid "Install freshclam before requesting database updates."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:368
+#: desktop/src/pages/Database.tsx:397
 msgid "Preparing the update progress listener…"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:374 desktop/src/pages/Database.tsx:377
+#: desktop/src/pages/Database.tsx:403 desktop/src/pages/Database.tsx:406
 msgid "Update log"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:382
+#: desktop/src/pages/Database.tsx:411
 msgid "No update has been requested in this session."
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:387
+#: desktop/src/pages/Database.tsx:416
 msgid "Force database update?"
 msgstr ""
 
-#: desktop/src/pages/Database.tsx:388
+#: desktop/src/pages/Database.tsx:417
 msgid ""
 "This bypasses the freshclam service and stages replacement databases. "
 "Existing definitions remain available until a replacement succeeds; they are "
 "restored if promotion fails."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:85
+#: desktop/src/pages/Logs.tsx:86
 msgid "{seconds} second"
 msgid_plural "{seconds} seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:92
+#: desktop/src/pages/Logs.tsx:93
 msgid "VIRUSTOTAL LOG"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:98 desktop/src/pages/Profiles.tsx:108
-#: desktop/src/pages/Quarantine.tsx:397
+#: desktop/src/pages/Logs.tsx:99 desktop/src/pages/Profiles.tsx:109
+#: desktop/src/pages/Quarantine.tsx:405
 msgid "Path"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:122 desktop/src/pages/Results.tsx:81
+#: desktop/src/pages/Logs.tsx:123 desktop/src/pages/Results.tsx:81
 msgid "Detected"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:123 desktop/src/pages/Results.tsx:83
+#: desktop/src/pages/Logs.tsx:124 desktop/src/pages/Results.tsx:83
 msgid "Pending"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:124 desktop/src/pages/Results.tsx:84
+#: desktop/src/pages/Logs.tsx:125 desktop/src/pages/Results.tsx:84
 msgid "Rate limited"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:125 desktop/src/pages/Results.tsx:85
+#: desktop/src/pages/Logs.tsx:126 desktop/src/pages/Results.tsx:85
 msgid "Not found"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:126 desktop/src/pages/Results.tsx:86
+#: desktop/src/pages/Logs.tsx:127 desktop/src/pages/Results.tsx:86
 msgid "File too large"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:127
+#: desktop/src/pages/Logs.tsx:128
 msgid "Success"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:128
+#: desktop/src/pages/Logs.tsx:129
 msgid "Up to date"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:181
+#: desktop/src/pages/Logs.tsx:182
 msgid "Failed to load historical logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:196
+#: desktop/src/pages/Logs.tsx:197
 msgid "Log updates are unavailable: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:209 desktop/src/pages/Logs.tsx:225
+#: desktop/src/pages/Logs.tsx:210 desktop/src/pages/Logs.tsx:226
 msgid "Unable to determine ClamAV daemon status."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:218
+#: desktop/src/pages/Logs.tsx:219
 msgid "ClamAV daemon is not running."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:221
+#: desktop/src/pages/Logs.tsx:222
 msgid "ClamAV daemon is not installed."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:252
+#: desktop/src/pages/Logs.tsx:253
 msgid "Unable to load daemon logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:297
+#: desktop/src/pages/Logs.tsx:298
 msgid "Linux Defender received an incomplete log entry."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:304
+#: desktop/src/pages/Logs.tsx:305
 msgid "Failed to load log details: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:312 desktop/src/pages/Logs.tsx:322
-#: desktop/src/pages/Logs.tsx:449
+#: desktop/src/pages/Logs.tsx:313 desktop/src/pages/Logs.tsx:323
+#: desktop/src/pages/Logs.tsx:460
 msgid "Text"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:313 desktop/src/pages/Logs.tsx:323
+#: desktop/src/pages/Logs.tsx:314 desktop/src/pages/Logs.tsx:324
 msgid "Exported selected log."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:313
+#: desktop/src/pages/Logs.tsx:314
 msgid "Exported all logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:315
+#: desktop/src/pages/Logs.tsx:316
 msgid "Failed to export logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:325
+#: desktop/src/pages/Logs.tsx:326
 msgid "Failed to export log"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:333
+#: desktop/src/pages/Logs.tsx:334
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:339
+#: desktop/src/pages/Logs.tsx:340
 msgid "Log details copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:341
+#: desktop/src/pages/Logs.tsx:342
 msgid "Failed to copy log details"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:353
+#: desktop/src/pages/Logs.tsx:354
 msgid "Daemon logs copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:355
+#: desktop/src/pages/Logs.tsx:356
 msgid "Failed to copy daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:366
+#: desktop/src/pages/Logs.tsx:367
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:372
+#: desktop/src/pages/Logs.tsx:373
 msgid "Historical logs cleared."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:375
+#: desktop/src/pages/Logs.tsx:376
 msgid "Failed to clear logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:380
+#: desktop/src/pages/Logs.tsx:381
 msgid "Select a log entry to view details."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:381
+#: desktop/src/pages/Logs.tsx:382
 msgid "Error loading daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:387
+#: desktop/src/pages/Logs.tsx:388
 msgid "Review previous scan and update operations."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:391
-msgid "Log source"
+#: desktop/src/pages/Logs.tsx:390
+msgid "History entries and the host ClamAV daemon at a glance."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Logs.tsx:413
-msgid "Historical Logs"
+#: desktop/src/pages/Logs.tsx:392
+msgid "Saved logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:408 desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:218
+#: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:238
+#: desktop/src/pages/Profiles.tsx:239
+#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:807
+msgid "Loading…"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:393 desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:457
 msgid "ClamAV Daemon"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:413
+#: desktop/src/pages/Logs.tsx:394
+msgid "Export formats"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:394
+msgid "CSV · JSON · Text"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:396
+msgid "Log overview"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:402
+msgid "Log source"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Logs.tsx:424
+msgid "Historical Logs"
+msgstr ""
+
+#: desktop/src/pages/Logs.tsx:424
 msgid "Previous scan and update operations"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:414 desktop/src/pages/Logs.tsx:448
-#: desktop/src/pages/Network.tsx:489 desktop/src/pages/Overview.tsx:151
-#: desktop/src/pages/Quarantine.tsx:389
+#: desktop/src/pages/Logs.tsx:425 desktop/src/pages/Logs.tsx:459
+#: desktop/src/pages/Network.tsx:493 desktop/src/pages/Overview.tsx:151
+#: desktop/src/pages/Quarantine.tsx:375
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:807
@@ -5233,317 +5280,319 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:415 desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:426 desktop/src/pages/Logs.tsx:449
 msgid "Export CSV"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:416 desktop/src/pages/Logs.tsx:439
+#: desktop/src/pages/Logs.tsx:427 desktop/src/pages/Logs.tsx:450
 #: desktop/src/pages/Results.tsx:278
 msgid "Export JSON"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:417 desktop/src/pages/Logs.tsx:460
-#: desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/Logs.tsx:428 desktop/src/pages/Logs.tsx:471
+#: desktop/src/pages/Scan.tsx:891
 msgid "Clear All"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:430
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:421
+#: desktop/src/pages/Logs.tsx:432
 msgid "Loading logs…"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:421
+#: desktop/src/pages/Logs.tsx:432
 msgid "No historical logs yet."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:428
+#: desktop/src/pages/Logs.tsx:439
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:429 desktop/src/pages/Network.tsx:550
+#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Network.tsx:564
 msgid "Load More"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:429
+#: desktop/src/pages/Logs.tsx:440
 msgid "Show All ({count})"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:435 desktop/src/pages/Logs.tsx:440
+#: desktop/src/pages/Logs.tsx:446 desktop/src/pages/Logs.tsx:451
 msgid "Log Details"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:437 desktop/src/pages/Logs.tsx:449
+#: desktop/src/pages/Logs.tsx:448 desktop/src/pages/Logs.tsx:460
 msgid "Export Text"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Logs.tsx:450
-#: desktop/src/pages/Results.tsx:229 desktop/src/pages/Scan.tsx:891
+#: desktop/src/pages/Logs.tsx:451 desktop/src/pages/Logs.tsx:461
+#: desktop/src/pages/Results.tsx:229 desktop/src/pages/Scan.tsx:905
 msgid "Fullscreen"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Logs.tsx:457
 msgid "Live host daemon log output."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:447
+#: desktop/src/pages/Logs.tsx:458
 msgid "Stop Live Updates"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:447
+#: desktop/src/pages/Logs.tsx:458
 msgid "Start Live Updates"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:449
+#: desktop/src/pages/Logs.tsx:460
 msgid "Exported daemon logs."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:449
+#: desktop/src/pages/Logs.tsx:460
 msgid "Failed to export daemon logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:450
+#: desktop/src/pages/Logs.tsx:461
 msgid "Daemon Logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:453
+#: desktop/src/pages/Logs.tsx:464
 msgid "Checking daemon status…"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:454
+#: desktop/src/pages/Logs.tsx:465
 msgid "Live refresh is active every 3 seconds."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:455
+#: desktop/src/pages/Logs.tsx:466
 msgid "Daemon logs will appear here after a successful read."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:460
+#: desktop/src/pages/Logs.tsx:471
 msgid "Clear All Logs?"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:460
+#: desktop/src/pages/Logs.tsx:471
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:252 desktop/src/pages/Network.tsx:508
+#: desktop/src/pages/Network.tsx:253 desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:522
 msgid "Listening and bound"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:252
+#: desktop/src/pages/Network.tsx:253
 msgid "Connection"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:258
+#: desktop/src/pages/Network.tsx:259
 msgid "Reachable from the network"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:260
+#: desktop/src/pages/Network.tsx:261
 msgid "This computer only"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:262
+#: desktop/src/pages/Network.tsx:263
 msgid "Outgoing or connected"
 msgstr ""
 
 #. Translators: Preserve the {label} placeholder. It is the translated endpoint label, such as “Local address”.
-#: desktop/src/pages/Network.tsx:285
+#: desktop/src/pages/Network.tsx:286
 msgid "Copy {label}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:290
+#: desktop/src/pages/Network.tsx:291
 msgid ""
 "VirusTotal reports are unavailable for private, special, scoped, or wildcard "
 "addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:297
+#: desktop/src/pages/Network.tsx:298
 msgid "Address copied to clipboard"
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical clipboard error.
-#: desktop/src/pages/Network.tsx:299
+#: desktop/src/pages/Network.tsx:300
 msgid "Could not copy address: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:315 desktop/src/pages/Network.tsx:553
+#: desktop/src/pages/Network.tsx:316 desktop/src/pages/Network.tsx:567
 msgid "Open VirusTotal IP report"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:320
+#: desktop/src/pages/Network.tsx:321
 msgid "No remote address observed"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:321
+#: desktop/src/pages/Network.tsx:322
 msgid "No remote address is available to copy."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:340
+#: desktop/src/pages/Network.tsx:341
 msgid "Remote address"
 msgstr ""
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:346 desktop/src/pages/Network.tsx:523
+#: desktop/src/pages/Network.tsx:347 desktop/src/pages/Network.tsx:537
 msgid "PID {pid}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:351
+#: desktop/src/pages/Network.tsx:352
 msgid "Process information unavailable"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:374
+#: desktop/src/pages/Network.tsx:375
 msgid "Unknown process"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:417
+#: desktop/src/pages/Network.tsx:418
 msgid "Could not load network connections. Try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:456
+#: desktop/src/pages/Network.tsx:460
 msgid "The VirusTotal report address was invalid."
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:465
+#: desktop/src/pages/Network.tsx:469
 msgid "Could not open VirusTotal: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:483
+#: desktop/src/pages/Network.tsx:487
 msgid "Network Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:484
+#: desktop/src/pages/Network.tsx:488
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:489
+#: desktop/src/pages/Network.tsx:493
 msgid "Refreshing…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:489 desktop/src/pages/Overview.tsx:137
-#: desktop/src/pages/Overview.tsx:218
-#: desktop/src/pages/SettingsPreferences.tsx:804
-#: desktop/src/pages/SettingsPreferences.tsx:807
-msgid "Loading…"
-msgstr ""
-
-#: desktop/src/pages/Network.tsx:494
+#: desktop/src/pages/Network.tsx:498
 msgid "Loading network connections…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:496
+#: desktop/src/pages/Network.tsx:500
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:504
+msgid "Counts cover the full snapshot; filters below narrow the list."
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:506 desktop/src/pages/Network.tsx:526
+msgid "Sockets"
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:508 desktop/src/pages/Network.tsx:523
+msgid "Connections"
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:510
+msgid "Network snapshot"
+msgstr ""
+
+#: desktop/src/pages/Network.tsx:513
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:499
+#: desktop/src/pages/Network.tsx:513
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:514
 msgid "Captured at {time}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:506
+#: desktop/src/pages/Network.tsx:520
 msgid "Network socket filter"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:507
+#: desktop/src/pages/Network.tsx:521
 msgid "All"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:509
-msgid "Connections"
-msgstr ""
-
-#: desktop/src/pages/Network.tsx:511
+#: desktop/src/pages/Network.tsx:525
 msgid "Network view"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:512
-msgid "Sockets"
-msgstr ""
-
-#: desktop/src/pages/Network.tsx:513
+#: desktop/src/pages/Network.tsx:527
 msgid "By Program"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:515
+#: desktop/src/pages/Network.tsx:529
 msgid "Search sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:515
+#: desktop/src/pages/Network.tsx:529
 msgid "Search address, port, process, or PID"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:517
+#: desktop/src/pages/Network.tsx:531
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:518
+#: desktop/src/pages/Network.tsx:532
 msgid "No socket records could be read from this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:518
+#: desktop/src/pages/Network.tsx:532
 msgid "No network sockets were found in this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:518
+#: desktop/src/pages/Network.tsx:532
 msgid "No sockets match the current filters."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:518
+#: desktop/src/pages/Network.tsx:532
 msgid "Network sockets by program"
 msgstr ""
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:529
+#: desktop/src/pages/Network.tsx:543
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Network.tsx:541
+#: desktop/src/pages/Network.tsx:555
 msgid "Network sockets"
 msgstr ""
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:544
+#: desktop/src/pages/Network.tsx:558
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:554
+#: desktop/src/pages/Network.tsx:568
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:559
+#: desktop/src/pages/Network.tsx:573
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:561
+#: desktop/src/pages/Network.tsx:575
 msgid "Opening…"
 msgstr ""
 
@@ -5600,20 +5649,20 @@ msgstr ""
 msgid "Your protection at a glance."
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:161 desktop/src/pages/Statistics.tsx:156
+#: desktop/src/pages/Overview.tsx:161 desktop/src/pages/Statistics.tsx:158
 msgid "Protection Status"
 msgstr ""
 
 #: desktop/src/pages/Overview.tsx:164 desktop/src/pages/Overview.tsx:248
-#: desktop/src/pages/Statistics.tsx:161
+#: desktop/src/pages/Statistics.tsx:160
 msgid "Last Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:174 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Overview.tsx:174 desktop/src/pages/Scan.tsx:898
 msgid "Start Scan"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:186 desktop/src/pages/Scan.tsx:891
+#: desktop/src/pages/Overview.tsx:186 desktop/src/pages/Scan.tsx:905
 #: desktop/src/pages/Statistics.tsx:147
 msgid "Latest scan"
 msgstr ""
@@ -5630,16 +5679,16 @@ msgstr ""
 msgid "Threats found"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Scan.tsx:891
+#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Scan.tsx:905
 #: desktop/src/pages/Statistics.tsx:150
 msgid "View Results"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:173
+#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:174
 msgid "Scan Statistics"
 msgstr ""
 
-#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:166
+#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Statistics.tsx:167
 msgid "All Time"
 msgstr ""
 
@@ -5675,7 +5724,7 @@ msgid "System Security Check"
 msgstr ""
 
 #: desktop/src/pages/Overview.tsx:276
-msgid "Run Lynis, chkrootkit, and rkhunter with administrator authorization"
+msgid "Review host checks and optional deep scans"
 msgstr ""
 
 #: desktop/src/pages/Overview.tsx:279
@@ -5700,7 +5749,7 @@ msgstr ""
 msgid "Behavior"
 msgstr ""
 
-#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Profiles.tsx:105
+#: desktop/src/pages/Preferences.tsx:30 desktop/src/pages/Profiles.tsx:106
 msgid "Exclusions"
 msgstr ""
 
@@ -5770,64 +5819,64 @@ msgstr ""
 msgid "Preference categories"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:58
+#: desktop/src/pages/Profiles.tsx:59
 msgid "Name must be 50 characters or less"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:58
+#: desktop/src/pages/Profiles.tsx:59
 msgid "Profile name is required"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:64 desktop/src/pages/Profiles.tsx:68
+#: desktop/src/pages/Profiles.tsx:65 desktop/src/pages/Profiles.tsx:69
 msgid "Options must be a JSON object"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:71
+#: desktop/src/pages/Profiles.tsx:72
 msgid "Options must be valid JSON"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:93
+#: desktop/src/pages/Profiles.tsx:94
 msgid "Edit Profile"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:93 desktop/src/pages/Profiles.tsx:228
+#: desktop/src/pages/Profiles.tsx:94 desktop/src/pages/Profiles.tsx:233
 msgid "New Profile"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:96
+#: desktop/src/pages/Profiles.tsx:97
 msgid "Default profile names are protected"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:97
+#: desktop/src/pages/Profiles.tsx:98
 msgid "Description"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:101 desktop/src/pages/Scan.tsx:878
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:892
 msgid "No targets added"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:105
+#: desktop/src/pages/Profiles.tsx:106
 msgid "Add Path"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:106 desktop/src/pages/Profiles.tsx:109
+#: desktop/src/pages/Profiles.tsx:107 desktop/src/pages/Profiles.tsx:110
 #: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Pattern"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:106
+#: desktop/src/pages/Profiles.tsx:107
 msgid "Add Pattern"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:107
+#: desktop/src/pages/Profiles.tsx:108
 msgid "No exclusions added"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:113
+#: desktop/src/pages/Profiles.tsx:114
 msgid "Advanced ClamAV scan options (JSON)"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:113
+#: desktop/src/pages/Profiles.tsx:114
 msgid ""
 "Supported keys: MaxFileSize, MaxScanSize, MaxRecursion, MaxFiles, DetectPUA, "
 "AlertBrokenExecutables, AlertMacros, Thorough, HeuristicAlerts, "
@@ -5836,174 +5885,190 @@ msgid ""
 "while daemon-only mode reports an error."
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:114
+#: desktop/src/pages/Profiles.tsx:115
 msgid "Save Profile"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:154
+#: desktop/src/pages/Profiles.tsx:155
 msgid "Profile saved"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:163
+#: desktop/src/pages/Profiles.tsx:164
 msgid "Profile duplicated"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:179
+#: desktop/src/pages/Profiles.tsx:180
 msgid "Profile deleted"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:193
+#: desktop/src/pages/Profiles.tsx:194
 msgid "Profile imported"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:203
+#: desktop/src/pages/Profiles.tsx:204
 msgid "Profile export did not return data"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:205 desktop/src/pages/Results.tsx:270
+#: desktop/src/pages/Profiles.tsx:206 desktop/src/pages/Results.tsx:270
 msgid "JSON Files"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:205
+#: desktop/src/pages/Profiles.tsx:206
 msgid "Profile exported"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:219
+#: desktop/src/pages/Profiles.tsx:220
 msgid "Default profiles restored"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:227 desktop/src/pages/Profiles.tsx:228
+#: desktop/src/pages/Profiles.tsx:232 desktop/src/pages/Profiles.tsx:233
 msgid "Scan Profiles"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:228
+#: desktop/src/pages/Profiles.tsx:233
 msgid "Save targets, exclusions, and scan options for reuse."
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:228
+#: desktop/src/pages/Profiles.tsx:233
 msgid "Import"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:228 desktop/src/pages/Profiles.tsx:248
+#: desktop/src/pages/Profiles.tsx:233 desktop/src/pages/Profiles.tsx:262
 msgid "Restore Defaults"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:230
+#: desktop/src/pages/Profiles.tsx:238
+msgid "Default profile"
+msgstr ""
+
+#: desktop/src/pages/Profiles.tsx:238
+msgid "None"
+msgstr ""
+
+#: desktop/src/pages/Profiles.tsx:239
+msgid "Saved targets"
+msgstr ""
+
+#: desktop/src/pages/Profiles.tsx:241
+msgid "Profile overview"
+msgstr ""
+
+#: desktop/src/pages/Profiles.tsx:244
 msgid "Loading profiles…"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:230
+#: desktop/src/pages/Profiles.tsx:244
 msgid "No profiles available"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:232 desktop/src/protection.ts:130
+#: desktop/src/pages/Profiles.tsx:246 desktop/src/protection.ts:130
 #: desktop/src/protection.ts:133
 msgid "{count} target"
 msgid_plural "{count} targets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Profiles.tsx:239
+#: desktop/src/pages/Profiles.tsx:253
 msgid "Use this profile"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:239
+#: desktop/src/pages/Profiles.tsx:253
 msgid "Edit"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:239
+#: desktop/src/pages/Profiles.tsx:253
 msgid "Duplicate"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:247
-#: desktop/src/pages/Quarantine.tsx:400 desktop/src/pages/Quarantine.tsx:415
+#: desktop/src/pages/Profiles.tsx:253 desktop/src/pages/Profiles.tsx:261
+#: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Quarantine.tsx:423
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Delete"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:243
+#: desktop/src/pages/Profiles.tsx:257
 msgid "Delete Profile"
 msgstr ""
 
 #. Translators: Preserve the {name} placeholder; it is a user-provided profile name. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Profiles.tsx:243
+#: desktop/src/pages/Profiles.tsx:257
 msgid "Delete profile '{name}'? This cannot be undone."
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:247
+#: desktop/src/pages/Profiles.tsx:261
 msgid "Deleting…"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:248
+#: desktop/src/pages/Profiles.tsx:262
 msgid "Restore Default Profiles"
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:248
+#: desktop/src/pages/Profiles.tsx:262
 msgid ""
 "Restore the built-in default profiles? Any customizations to default "
 "profiles will be reset; custom profiles are preserved."
 msgstr ""
 
-#: desktop/src/pages/Profiles.tsx:248
+#: desktop/src/pages/Profiles.tsx:262
 msgid "Restoring…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:108
+#: desktop/src/pages/Quarantine.tsx:109
 msgid "Still detected"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:110
+#: desktop/src/pages/Quarantine.tsx:111
 msgid "No longer detected"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:112
+#: desktop/src/pages/Quarantine.tsx:113
 msgid "Integrity check failed"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:114
+#: desktop/src/pages/Quarantine.tsx:115
 msgid "Rescan failed"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:170 desktop/src/pages/Quarantine.tsx:208
+#: desktop/src/pages/Quarantine.tsx:171 desktop/src/pages/Quarantine.tsx:209
 msgid "Linux Defender returned invalid quarantine data."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:178 desktop/src/pages/Quarantine.tsx:215
+#: desktop/src/pages/Quarantine.tsx:179 desktop/src/pages/Quarantine.tsx:216
 msgid "Failed to load quarantine: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:251
+#: desktop/src/pages/Quarantine.tsx:252
 msgid "Quarantine updates are unavailable: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:273
+#: desktop/src/pages/Quarantine.tsx:274
 msgid "Linux Defender returned an invalid cleanup result."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:278
+#: desktop/src/pages/Quarantine.tsx:279
 msgid "Removed {count} old quarantine entry."
 msgid_plural "Removed {count} old quarantine entries."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Quarantine.tsx:284
+#: desktop/src/pages/Quarantine.tsx:285
 msgid "No old entries found to remove."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:290
+#: desktop/src/pages/Quarantine.tsx:291
 msgid "Failed to clear old items: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:291
+#: desktop/src/pages/Quarantine.tsx:292
 msgid "Failed to clear old quarantine items: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:300
+#: desktop/src/pages/Quarantine.tsx:301
 msgid "Linux Defender returned an invalid rescan result."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:303
+#: desktop/src/pages/Quarantine.tsx:304
 msgid "{count} item is still detected."
 msgid_plural "{count} items are still detected."
 msgstr[0] ""
@@ -6011,196 +6076,208 @@ msgstr[1] ""
 
 #. Translators: Keep the whole sentence; {count} is the number of items.
 #. Translators: Keep the whole sentence; {count} is the number of items.
-#: desktop/src/pages/Quarantine.tsx:304
+#: desktop/src/pages/Quarantine.tsx:305
 msgid "{count} item is no longer detected. Consider restoring it."
 msgid_plural "{count} items are no longer detected. Consider restoring them."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Quarantine.tsx:312
+#: desktop/src/pages/Quarantine.tsx:313
 msgid "{count} item could not be rescanned."
 msgid_plural "{count} items could not be rescanned."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Quarantine.tsx:316 desktop/src/pages/Quarantine.tsx:317
+#: desktop/src/pages/Quarantine.tsx:317 desktop/src/pages/Quarantine.tsx:318
 msgid "Failed to rescan quarantined files: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:338
+#: desktop/src/pages/Quarantine.tsx:339
 msgid "Linux Defender returned an invalid quarantine result."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:342
+#: desktop/src/pages/Quarantine.tsx:343
 msgid "File restored successfully."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:342
+#: desktop/src/pages/Quarantine.tsx:343
 msgid "File deleted successfully."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:348
+#: desktop/src/pages/Quarantine.tsx:349
 msgid "File restored, but the database entry could not be removed."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:348
+#: desktop/src/pages/Quarantine.tsx:349
 msgid "File deleted, but the database entry could not be removed."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:353
+#: desktop/src/pages/Quarantine.tsx:354
 msgid "Failed to restore quarantined file ({status})."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:353
+#: desktop/src/pages/Quarantine.tsx:354
 msgid "Failed to delete quarantined file ({status})."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:357
+#: desktop/src/pages/Quarantine.tsx:358
 msgid "Failed to restore quarantined file: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:358
+#: desktop/src/pages/Quarantine.tsx:359
 msgid "Failed to delete quarantined file: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:370
+#: desktop/src/pages/Quarantine.tsx:371
 msgid "Secure storage for isolated threats."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:376
-msgid "Quarantine Storage"
-msgstr ""
-
-#: desktop/src/pages/Quarantine.tsx:378
+#: desktop/src/pages/Quarantine.tsx:381
 msgid "Total Size"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:378
+#: desktop/src/pages/Quarantine.tsx:381
 msgid "Calculating…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:379
+#: desktop/src/pages/Quarantine.tsx:383
 msgid "Items"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:380
+#: desktop/src/pages/Quarantine.tsx:385
 msgid "{filtered} of {total} item"
 msgid_plural "{filtered} of {total} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Quarantine.tsx:381
+#: desktop/src/pages/Quarantine.tsx:386
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Quarantine.tsx:386
+#: desktop/src/pages/Quarantine.tsx:388
+msgid "Search"
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:388
+msgid "Filtered"
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:388
+msgid "All items"
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:390
+msgid "Quarantine Storage"
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:395
 msgid "Quarantined Files"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:386
+#: desktop/src/pages/Quarantine.tsx:395
 msgid "Detected threats isolated from your system."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:388
+#: desktop/src/pages/Quarantine.tsx:397
 msgid "Rescanning…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:388
+#: desktop/src/pages/Quarantine.tsx:397
 msgid "Rescan"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:390 desktop/src/pages/Quarantine.tsx:415
+#: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Quarantine.tsx:423
 msgid "Clear Old Items"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:393
+#: desktop/src/pages/Quarantine.tsx:401
 msgid "Search by threat name or path"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:393
+#: desktop/src/pages/Quarantine.tsx:401
 msgid "Search by threat name or path…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:394
+#: desktop/src/pages/Quarantine.tsx:402
 msgid "Loading quarantine entries…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:394
+#: desktop/src/pages/Quarantine.tsx:402
 msgid "Unable to load quarantine entries."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:394
+#: desktop/src/pages/Quarantine.tsx:402
 msgid ""
 "No Quarantined Files. Detected threats will be isolated here for review."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:394
+#: desktop/src/pages/Quarantine.tsx:402
 msgid "No matching entries. Try a different search term."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:394
+#: desktop/src/pages/Quarantine.tsx:402
 msgid "No entries on this page."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:396 desktop/src/pages/Quarantine.tsx:410
-#: desktop/src/pages/Quarantine.tsx:414
+#: desktop/src/pages/Quarantine.tsx:404 desktop/src/pages/Quarantine.tsx:418
+#: desktop/src/pages/Quarantine.tsx:422
 msgid "Unknown Threat"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:398 desktop/src/pages/Results.tsx:249
+#: desktop/src/pages/Quarantine.tsx:406 desktop/src/pages/Results.tsx:249
 msgid "Quarantined"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:402
+#: desktop/src/pages/Quarantine.tsx:410
 msgid "You are on the first page."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:402
+#: desktop/src/pages/Quarantine.tsx:410
 msgid "Previous"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:402
+#: desktop/src/pages/Quarantine.tsx:410
 msgid "No further entries to show."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:402
+#: desktop/src/pages/Quarantine.tsx:410
 msgid "Next"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:412
 msgid "Clear Old Quarantine Items?"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:412
 msgid "Restore Quarantined File?"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:412
 msgid "Permanently Delete File?"
 msgstr ""
 
 #. Translators: Warn that old quarantine entries will be permanently deleted and cannot be recovered.
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:412
 msgid ""
 "This permanently deletes all quarantine entries older than 30 days. This "
 "cannot be undone."
 msgstr ""
 
 #. Translators: Preserve the {threat} and {path} placeholders; they are runtime threat and file-path values. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Quarantine.tsx:407
+#: desktop/src/pages/Quarantine.tsx:415
 msgid "This file was detected as '{threat}'. It will be restored to {path}."
 msgstr ""
 
 #. Translators: Preserve the {path} and {threat} placeholders; they are runtime file-path and threat values. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Quarantine.tsx:411
+#: desktop/src/pages/Quarantine.tsx:419
 msgid ""
 "The quarantined file from {path} ('{threat}') will be permanently deleted. "
 "This action cannot be undone."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:415
+#: desktop/src/pages/Quarantine.tsx:423
 msgid "Restore Anyway"
 msgstr ""
 
@@ -6400,7 +6477,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr ""
 
 #: desktop/src/pages/Results.tsx:253 desktop/src/pages/Results.tsx:254
-#: desktop/src/pages/Scan.tsx:891 desktop/src/pages/Scan.tsx:936
+#: desktop/src/pages/Scan.tsx:905 desktop/src/pages/Scan.tsx:950
 msgid "Scan details"
 msgstr ""
 
@@ -6447,7 +6524,7 @@ msgstr ""
 msgid "Copy Hash"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:278 desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/Results.tsx:278 desktop/src/pages/Scan.tsx:405
 msgid "View on VirusTotal"
 msgstr ""
 
@@ -6479,398 +6556,406 @@ msgstr ""
 msgid "Start a scan to see its results here."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:105
+#: desktop/src/pages/Scan.tsx:106
 msgid "Scan complete with warnings"
 msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:106
+#: desktop/src/pages/Scan.tsx:107
 msgid "Scan complete — no threats found"
 msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:114
+#: desktop/src/pages/Scan.tsx:115
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:125
+#: desktop/src/pages/Scan.tsx:126
 msgid "Scan cancelled — partial results are available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:130 desktop/src/pages/Scan.tsx:817
+#: desktop/src/pages/Scan.tsx:131 desktop/src/pages/Scan.tsx:818
 msgid "Scan error"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:130
+#: desktop/src/pages/Scan.tsx:131
 msgid "Unknown error"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:194 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:195 desktop/src/pages/Scan.tsx:393
 #: desktop/src/pages/Urlscan.tsx:286
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:234
+#: desktop/src/pages/Scan.tsx:235
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:266 desktop/src/pages/Scan.tsx:376
+#: desktop/src/pages/Scan.tsx:267 desktop/src/pages/Scan.tsx:377
 msgid "VirusTotal cancellation did not take effect"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:267 desktop/src/pages/Scan.tsx:377
+#: desktop/src/pages/Scan.tsx:268 desktop/src/pages/Scan.tsx:378
 msgid "Unable to cancel VirusTotal scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:270
+#: desktop/src/pages/Scan.tsx:271
 msgid "VirusTotal Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:273
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:273
+#: desktop/src/pages/Scan.tsx:274
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:276
+#: desktop/src/pages/Scan.tsx:277
 msgid "Calculating file hash…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:276
+#: desktop/src/pages/Scan.tsx:277
 msgid "Checking the VirusTotal file report…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:276
+#: desktop/src/pages/Scan.tsx:277
 msgid "Uploading file to VirusTotal…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:276
+#: desktop/src/pages/Scan.tsx:277
 msgid "VirusTotal is analyzing the file…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:277
+#: desktop/src/pages/Scan.tsx:278
 msgid "Upload progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:278 desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:279 desktop/src/pages/Scan.tsx:400
 #: desktop/src/pages/Urlscan.tsx:312 desktop/src/pages/Urlscan.tsx:342
 msgid "Open VirusTotal analysis"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:279 desktop/src/pages/Scan.tsx:400
+#: desktop/src/pages/Scan.tsx:280 desktop/src/pages/Scan.tsx:401
 #: desktop/src/pages/Urlscan.tsx:343
 msgid "Cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:283
+#: desktop/src/pages/Scan.tsx:284
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:286
 msgid "Uploading…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:286
 msgid "Upload"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Scan.tsx:290
 msgid "API key available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:290 desktop/src/pages/Scan.tsx:886
+#: desktop/src/pages/Scan.tsx:291 desktop/src/pages/Scan.tsx:900
 msgid "Scan with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/Scan.tsx:293 desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "API Key"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:293
+#: desktop/src/pages/Scan.tsx:294
 msgid "Save & Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:295
+#: desktop/src/pages/Scan.tsx:296
 msgid "Upload file manually"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:381
+#: desktop/src/pages/Scan.tsx:382
 msgid "VirusTotal Folder Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:382
+#: desktop/src/pages/Scan.tsx:383
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:383
+#: desktop/src/pages/Scan.tsx:384
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:386
+#: desktop/src/pages/Scan.tsx:387
 msgid "Preparing folder preview…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:389
+#: desktop/src/pages/Scan.tsx:390
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:390
+#: desktop/src/pages/Scan.tsx:391
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:391
+#: desktop/src/pages/Scan.tsx:392
 msgid "No readable files were found in this folder."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:394
 msgid "Upload and scan folder"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:397
 msgid "File {current} of {total}: {stage}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:397
 msgid "hashing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:397
 msgid "uploading"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:397
 msgid "analyzing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/Scan.tsx:398
 msgid "Folder scan progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:403
+#: desktop/src/pages/Scan.tsx:404
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:403
+#: desktop/src/pages/Scan.tsx:404
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:403
+#: desktop/src/pages/Scan.tsx:404
 msgid "cancelled"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:451
+#: desktop/src/pages/Scan.tsx:452
 msgid "Unable to load scan profiles"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:458
+#: desktop/src/pages/Scan.tsx:459
 msgid "Unable to check scanner status"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:506
+#: desktop/src/pages/Scan.tsx:507
 msgid "Could not save the shut-down preference: {error}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:520 desktop/src/pages/Scan.tsx:613
+#: desktop/src/pages/Scan.tsx:521 desktop/src/pages/Scan.tsx:614
 msgid "Please select a file or folder to scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:534
+#: desktop/src/pages/Scan.tsx:535
 msgid "Starting scan…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:613
+#: desktop/src/pages/Scan.tsx:614
 msgid "Quick Scan profile has no valid targets"
 msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:627 desktop/src/pages/Scan.tsx:731
-#: desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:628 desktop/src/pages/Scan.tsx:732
+#: desktop/src/pages/Scan.tsx:802
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:647
+#: desktop/src/pages/Scan.tsx:648
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Scan.tsx:662 desktop/src/pages/Scan.tsx:810
+#: desktop/src/pages/Scan.tsx:663 desktop/src/pages/Scan.tsx:811
 msgid "Only local files and folders can be scanned"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:740
+#: desktop/src/pages/Scan.tsx:741
 msgid "Unable to choose scan targets"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:749
+#: desktop/src/pages/Scan.tsx:750
 msgid "Unable to open the folder picker"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:764
+#: desktop/src/pages/Scan.tsx:765
 msgid "The scan had already finished; no cancellation was needed."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:765
+#: desktop/src/pages/Scan.tsx:766
 msgid "Cancelling scan…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:768 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Scan.tsx:769 desktop/src/pages/Urlscan.tsx:243
 #: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:784
+#: desktop/src/pages/Scan.tsx:785
 msgid "Running EICAR test…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:826
+#: desktop/src/pages/Scan.tsx:827
 msgid "Add one file to scan it with VirusTotal."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:828
+#: desktop/src/pages/Scan.tsx:829
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:830
+#: desktop/src/pages/Scan.tsx:831
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:835
+#: desktop/src/pages/Scan.tsx:836
 msgid "Backend"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:836
+#: desktop/src/pages/Scan.tsx:837
 msgid "Manage Profiles"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:841
+#: desktop/src/pages/Scan.tsx:842
 msgid "Scan type"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:859
+#: desktop/src/pages/Scan.tsx:860
 msgid "Files & Folders"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:860 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:861 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:863 desktop/src/pages/Scan.tsx:891
+#: desktop/src/pages/Scan.tsx:864 desktop/src/pages/Scan.tsx:905
 msgid "Details"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:867
+#: desktop/src/pages/Scan.tsx:868 desktop/src/pages/Scan.tsx:881
 msgid "Profile"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:873
+#: desktop/src/pages/Scan.tsx:868 desktop/src/pages/Scan.tsx:887
 msgid "No Profile (Manual)"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/Scan.tsx:871
+msgid "Virus database"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:875
+msgid "Scan overview"
+msgstr ""
+
+#: desktop/src/pages/Scan.tsx:891
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:885
+#: desktop/src/pages/Scan.tsx:899
 msgid "Run EICAR Test"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:887
+#: desktop/src/pages/Scan.tsx:901
 msgid "Scan a folder with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:912
 msgid "Shut Down When Done"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:899
+#: desktop/src/pages/Scan.tsx:913
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:904
+#: desktop/src/pages/Scan.tsx:918
 msgid "Shut down after a clean scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:905
+#: desktop/src/pages/Scan.tsx:919
 msgid "Applies to this scan and is saved for the next one."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:910
+#: desktop/src/pages/Scan.tsx:924
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:911
+#: desktop/src/pages/Scan.tsx:925
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:912
+#: desktop/src/pages/Scan.tsx:926
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:914
+#: desktop/src/pages/Scan.tsx:928
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:914
+#: desktop/src/pages/Scan.tsx:928
 msgid "The last scan did not start the shut-down countdown."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:935
 msgid "Full System Check"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:922
+#: desktop/src/pages/Scan.tsx:936
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:926
+#: desktop/src/pages/Scan.tsx:940
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:927
+#: desktop/src/pages/Scan.tsx:941
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Scan.tsx:943
 msgid "Open Security Audit"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:933
+#: desktop/src/pages/Scan.tsx:947
 msgid "Virus database is not available"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:933
+#: desktop/src/pages/Scan.tsx:947
 msgid "Update the database before starting a scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:933
+#: desktop/src/pages/Scan.tsx:947
 msgid "Open Database Updates"
 msgstr ""
 
@@ -7943,62 +8028,54 @@ msgstr ""
 msgid "Scan history and current protection posture."
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:156
-msgid "Current system security posture"
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:160
-msgid "System Status"
-msgstr ""
-
-#: desktop/src/pages/Statistics.tsx:165
+#: desktop/src/pages/Statistics.tsx:166
 msgid "Timeframe"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:166
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Statistics timeframe"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:166
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Day"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:166
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Week"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:166
+#: desktop/src/pages/Statistics.tsx:167
 msgid "Month"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:170
 msgid "Scan Activity"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:170
 msgid "Scan trends over the selected timeframe"
 msgstr ""
 
 #. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
-#: desktop/src/pages/Statistics.tsx:173
+#: desktop/src/pages/Statistics.tsx:174
 msgid "Statistics for: {range}"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:177
+#: desktop/src/pages/Statistics.tsx:178
 msgid "Aggregated metrics for the selected timeframe"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Statistics.tsx:179
 msgid "Loading statistics…"
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Statistics.tsx:179
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
 msgstr ""
 
-#: desktop/src/pages/Statistics.tsx:178
+#: desktop/src/pages/Statistics.tsx:179
 msgid ""
 "Scan history is stored locally. Native packages, the AppImage, and the Snap "
 "share the normal per-user store; Flatpak keeps a separate sandboxed store."

@@ -656,6 +656,18 @@ export default function Audit(): JSX.Element {
           {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onServiceAction={runServiceAction} />)}
         </div>
       </section>}
+      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
+            <p>{_("Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above.")}</p>
+          </div>
+          <div className="actions">
+            <HelpLink ariaLabel={_("Learn more about optional hardening checks")} onClick={() => openGuide()} />
+          </div>
+        </header>
+        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
+      </section>}
       {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">
         <summary>{_("Acknowledged")}</summary>
         <p className="notice">{_("These checks were reviewed and acknowledged. They no longer count toward the Protected status above.")}</p>
@@ -667,15 +679,6 @@ export default function Audit(): JSX.Element {
           </article>)}
         </div>
       </details>}
-      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
-        <header className="section-header">
-          <div>
-            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
-            <p>{_("Optional hardening checks are informational. They do not affect the Protected status above.")}</p>
-          </div>
-        </header>
-        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
-      </section>}
 
     </main>
   );

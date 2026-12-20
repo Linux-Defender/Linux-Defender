@@ -2,6 +2,7 @@
   "_comment": "Inventory of everything that must not disappear silently. Regenerate with --write only when the removal is intended.",
   "settings": [
     "allow_plaintext_api_key_fallback",
+    "appearance_system_accent",
     "appearance_theme",
     "audit_limited_scan",
     "clamd_conf_path",
@@ -48,7 +49,9 @@
     "virustotal_remember_no_key_action",
     "virustotal_requests_per_day",
     "virustotal_requests_per_minute",
-    "yara_rules_directory"
+    "yara_enabled",
+    "yara_rules_directory",
+    "yara_tier"
   ],
   "operations": [
     "app.credits",
@@ -58,11 +61,13 @@
     "appearance.template",
     "audit.acknowledge",
     "audit.deep",
+    "audit.install_target",
     "audit.last",
     "audit.launch",
     "audit.portmaster_authorize",
     "audit.revoke",
     "audit.run",
+    "audit.service_action",
     "audit.ufw_status",
     "components.install_commands",
     "components.status",
@@ -114,11 +119,13 @@
     "updater.status",
     "updater.update",
     "urlhaus.feed_url",
+    "urlscan.cancel",
     "urlscan.key_delete",
     "urlscan.key_save",
     "urlscan.key_status",
     "urlscan.submit",
     "virustotal.auto_hash_check",
+    "virustotal.can_scan",
     "virustotal.cancel",
     "virustotal.folder_preview",
     "virustotal.folder_scan",
@@ -126,7 +133,10 @@
     "virustotal.key_save",
     "virustotal.key_status",
     "virustotal.scan",
-    "virustotal.url_scan"
+    "virustotal.url_scan",
+    "yara.auto_update",
+    "yara.status",
+    "yara.update"
   ],
   "pages": [
     "audit",
@@ -162,11 +172,13 @@
     "profile",
     "quarantine",
     "scan",
-    "status"
+    "status",
+    "yara"
   ],
   "core_features": [
     "fuzzing",
-    "host-power-off"
+    "host-power-off",
+    "yara"
   ],
   "tauri_features": [
     "custom-protocol",
@@ -211,6 +223,7 @@
     "updater",
     "urlhaus",
     "urlscan",
-    "virustotal"
+    "virustotal",
+    "yara"
   ]
 }

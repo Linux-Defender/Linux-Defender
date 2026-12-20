@@ -151,15 +151,16 @@ export default function Statistics({ active }: { active: boolean }) {
       </div>
     </section>}
 
-    <section aria-labelledby="protection-heading">
-      <header className="section-header">
-        <div><h2 id="protection-heading">{_("Protection Status")}</h2><p>{_("Current system security posture")}</p></div>
-        <span className={`status-badge ${protection.level}`}>{protectionLabel(protection.level)}</span>
-      </header>
-      <dl className="grouped-list summary-list">
-        <div className="group-row"><dt>{_("System Status")}</dt><dd>{protectionMessage(protection.message)}</dd></div>
-        <div className="group-row"><dt>{_("Last Scan")}</dt><dd>{formatLastScan(protection)}</dd></div>
-      </dl>
+    <section className={`page-status ${protection.level === "protected" ? "protected" : protection.level === "unknown" || protection.level === "no_data" || protection.level === "checking" ? "checking" : "attention"}`} aria-labelledby="protection-heading">
+      <div className="page-status-copy">
+        <span className="page-status-mark" aria-hidden="true"><Icon name={protection.level === "protected" ? "check-circle" : protection.level === "unknown" || protection.level === "no_data" || protection.level === "checking" ? "refresh" : "warning"} /></span>
+        <div>
+          <h2 id="protection-heading">{_("Protection Status")}</h2>
+          <p>{protectionMessage(protection.message)}</p>
+          <p className="page-status-meta"><span>{_("Last Scan")}</span>: {formatLastScan(protection)}</p>
+        </div>
+      </div>
+      <span className={`status-badge ${protection.level}`}>{protectionLabel(protection.level)}</span>
     </section>
     <section aria-labelledby="timeframe-heading">
       <header className="section-header"><div><h2 id="timeframe-heading">{_("Timeframe")}</h2></div></header>

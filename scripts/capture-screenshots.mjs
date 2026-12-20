@@ -5,7 +5,7 @@
 //
 // The set had no script, so the images drifted from the UI and only a manual
 // pass fixed them. This maps each harness view to its shipped filename, keeps
-// the AppStream dimensions, and refreshes the three copies the website serves.
+// the AppStream dimensions, and refreshes the four copies the website serves.
 // It does NOT touch scripts/screenshot-manifest.json: a changed pixel must be
 // reviewed, so the manifest is refreshed deliberately after the captures.
 import { chromium } from "../website/node_modules/playwright/index.mjs";
@@ -95,10 +95,10 @@ try {
 }
 
 if (outDir === "screenshots") {
-  // The three images the landing page serves from website/public.
-  const served = ["main_view_with_scan_result", "results_view", "audit_view"];
+  // The four images the landing page serves from website/public.
+  const served = ["main_view_with_scan_result", "results_view", "components_view", "audit_view"];
   for (const name of served) {
     await copyFile(outDir + "/" + name + "-2026-12e.png", "website/public/screenshots/" + name + "-2026-12e.png");
   }
-  console.log("copied the three served screenshots");
+  console.log("copied the four served screenshots");
 }

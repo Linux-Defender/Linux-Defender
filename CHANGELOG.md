@@ -4,6 +4,20 @@
 
 ### Added
 
+- Every desktop view now shares the Audit/Components visual language. Scan,
+  Database, Logs, Components, Quarantine, Network and Profiles open with a
+  compact `.summary-card` (heading, context line and three `.summary-fact`
+  tiles), while Overview, Audit, Statistics and Results share one status-card
+  style with labeled counters and state tint. Audit keeps **Deep scans** and
+  **Essentials** high, places informational **Optional hardening** checks (with
+  their own **Learn more** link) above the bottom **Acknowledged** archive, and
+  leaves no bottom-only primary actions. The landing page's illustrative preview
+  mirrors the current Audit + Components layout, its showcase carries four
+  reviewed captures including Components, and the Audit/Settings guides, feature
+  copy, UI inventory, design notes and MDX mirrors were synced. Added two
+  Playwright organization/parity flows (27 total, 171 Bun tests), refreshed all
+  13 captures (10 changed) with reviewed manifest/provenance, and regenerated
+  catalogs to 1,877 messages (Japanese draft 1,389).
 - Audit and Components received a second clarity pass. Audit now leads with one
   `.audit-status` card carrying labeled **Issues / Warnings / Passed / Unknown**
   metrics, moves **Learn more** into the opt-in controls row, nests completed

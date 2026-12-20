@@ -273,7 +273,7 @@ export default function Overview({ active }: { active: boolean }) {
             {_("Quick Scan")}<span>{_("Fast scan of the Downloads folder for quick threat detection")}</span>
           </button>
           <button className="group-row" type="button" onClick={() => navigate("audit")}>
-            {_("System Security Check")}<span>{_("Run Lynis, chkrootkit, and rkhunter with administrator authorization")}</span>
+            {_("System Security Check")}<span>{_("Review host checks and optional deep scans")}</span>
           </button>
           <button className="group-row" type="button" onClick={() => navigate("database")}>
             {_("Update Database")}<span>{_("Keep virus definitions current")}</span>

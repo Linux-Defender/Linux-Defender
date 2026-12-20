@@ -752,3 +752,115 @@ describe("URL inspection", () => {
     await app.close();
   });
 });
+
+describe("page organization and summaries", () => {
+  test("Audit keeps deep scans and essentials above optional hardening and the acknowledged archive", async () => {
+    const app = await openApp(() => {
+      const auditCheck = (id, name, status, detail, extra = {}) => ({
+        id,
+        fingerprint: `${id}-fingerprint`,
+        acknowledged: false,
+        name,
+        status,
+        detail,
+        recommendation: status === "pass" ? null : "Review this setting.",
+        install_command: null,
+        info_url: null,
+        launch_command: null,
+        launch_label: null,
+        service_name: null,
+        install_target: null,
+        optional_missing: false,
+        essential: true,
+        listening_ports: null,
+        ...extra,
+      });
+      window.__mockOverrides = {
+        "audit.run": () => ({
+          timestamp: 1,
+          sections: [
+            { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [auditCheck("clamav", "ClamAV", "pass", "ClamAV is ready.")] },
+            { category: "firewall", title: "Firewall", icon_name: "shield", overall_status: "warning", checks: [auditCheck("ufw", "UFW", "warning", "The firewall is inactive.")] },
+            { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: "warning", checks: [auditCheck("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { service_name: "fail2ban", essential: false })] },
+            { category: "ssh_hardening", title: "SSH Security", icon_name: "shield", overall_status: "warning", checks: [auditCheck("ssh", "SSH server", "warning", "Review SSH configuration.", { essential: false })] },
+            { category: "portmaster", title: "Application Firewalls", icon_name: "shield", overall_status: "warning", checks: [auditCheck("portmaster", "Portmaster", "warning", "Acknowledged firewall finding.", { essential: false, acknowledged: true })] },
+          ],
+        }),
+      };
+    });
+    await nav(app.page, "Audit (Ctrl+7)");
+    await app.page.locator(".audit-acknowledged").waitFor();
+    const headings = await app.page.locator(".audit-page h2").allTextContents();
+    const deep = headings.indexOf("Deep scans");
+    const essentials = headings.indexOf("Essentials");
+    const hardening = headings.indexOf("Optional hardening");
+    assert.ok(deep >= 0 && essentials > deep && hardening > essentials, `audit sections out of order: ${headings.join(" > ")}`);
+    const order = await app.page.evaluate(() => {
+      const hardeningNode = document.querySelector(".audit-hardening");
+      const acknowledgedNode = document.querySelector(".audit-acknowledged");
+      return Boolean(
+        hardeningNode &&
+        acknowledgedNode &&
+        (hardeningNode.compareDocumentPosition(acknowledgedNode) & Node.DOCUMENT_POSITION_FOLLOWING)
+      );
+    });
+    assert.equal(order, true, "Acknowledged stays below Optional hardening");
+    assert.equal(await app.page.locator(".audit-hardening .audit-acknowledged").count(), 0);
+    await app.close();
+  });
+
+  test("every data page leads with the shared summary card", async () => {
+    const app = await openApp();
+
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.locator(".scan-page .summary-card").waitFor();
+    const scan = await app.page.locator(".scan-page .summary-card").innerText();
+    assert.match(scan, /Profile\s+No Profile \(Manual\)/);
+    assert.match(scan, /Targets\s+0/);
+    assert.match(scan, /Virus database\s+Available/);
+
+    await nav(app.page, "Database (Ctrl+2)");
+    await app.page.locator('.summary-card[aria-labelledby="database-summary-heading"]').waitFor();
+    const database = await app.page.locator('.summary-card[aria-labelledby="database-summary-heading"]').innerText();
+    assert.match(database, /FreshClam\s+ClamAV 1\.4\.3/);
+    assert.match(database, /Update service\s+Active \(PID 812\)/);
+    assert.match(database, /Database freshness\s+0 days old/);
+
+    await nav(app.page, "Logs (Ctrl+3)");
+    await app.page.getByText("Scan of /home/user/Downloads: 2 threats").waitFor();
+    const logs = await app.page.locator(".logs-page .summary-card").innerText();
+    assert.match(logs, /Saved logs\s+2/);
+    assert.match(logs, /ClamAV Daemon\s+Running/);
+    assert.match(logs, /Export formats\s+CSV · JSON · Text/);
+
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.getByText("Win.Test.EICAR_HDB-1").waitFor();
+    const quarantine = await app.page.locator(".quarantine-page .summary-card").innerText();
+    assert.match(quarantine, /Total Size\s+68 B/);
+    assert.match(quarantine, /Items\s+1 item/);
+    assert.match(quarantine, /Search\s+All items/);
+
+    await nav(app.page, "Network (Ctrl+8)");
+    await app.page.getByText("Captured at", { exact: false }).waitFor();
+    const network = await app.page.locator(".network-page .summary-card").innerText();
+    assert.match(network, /Sockets\s+2/);
+    assert.match(network, /Listening and bound\s+1/);
+    assert.match(network, /Connections\s+1/);
+
+    await nav(app.page, "Profiles");
+    await app.page.getByRole("button", { name: "Use this profile", exact: true }).waitFor();
+    const profiles = await app.page.locator(".profile-layout .summary-card").innerText();
+    assert.match(profiles, /Profiles\s+1/);
+    assert.match(profiles, /Default profile\s+Quick Scan/);
+    assert.match(profiles, /Saved targets\s+1/);
+
+    await nav(app.page, "Statistics (Ctrl+6)");
+    const status = app.page.locator(".statistics-page .page-status");
+    await status.waitFor();
+    const statusText = await status.innerText();
+    assert.match(statusText, /Protection Status/);
+    assert.match(statusText, /System is protected/);
+    assert.match(statusText, /Protected/);
+    await app.close();
+  });
+});

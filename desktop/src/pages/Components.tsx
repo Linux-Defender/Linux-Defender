@@ -1,6 +1,7 @@
 import { useEffect, useState, type JSX } from "react";
 
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { copyText, notify, request } from "../api";
@@ -348,15 +349,17 @@ export default function Components(): JSX.Element {
 
       {error && <p className="notice error" role="alert">{error}</p>}
 
-      <section className="card components-context" aria-labelledby="components-context-heading">
-        <h2 className="section-heading" id="components-context-heading">{_("Host environment")}</h2>
-        <p className="muted">{_("ClamAV tools are detected on the host in every package format, including Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages.")}</p>
-        <div className="components-context-facts">
-          <div className="components-context-fact"><span>{_("Host family")}</span><strong>{familyLabel}</strong></div>
-          <div className="components-context-fact"><span>{_("Package format")}</span><strong>{formatLabel}</strong></div>
-          <div className="components-context-fact"><span>{_("Automatic install")}</span><strong>{installLabel}</strong></div>
-        </div>
-      </section>
+      <SummaryCard
+        className="components-context"
+        description={_("ClamAV tools are detected on the host in every package format, including Flatpak, AppImage, Snap, DEB, RPM, AUR, and Nix packages.")}
+        facts={[
+          { label: _("Host family"), value: familyLabel },
+          { label: _("Package format"), value: formatLabel },
+          { label: _("Automatic install"), value: installLabel },
+        ]}
+        heading={_("Host environment")}
+        id="components-context-heading"
+      />
 
       <section aria-labelledby="components-status-heading">
         <header className="section-header">

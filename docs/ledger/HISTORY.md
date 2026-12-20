@@ -1,3 +1,39 @@
+## 2026-12-19 UI parity everywhere, Audit organization and site sync
+
+Audit and Components looked right while the other desktop views, the landing
+page and the guides still carried older layouts. Added shared
+`desktop/src/SummaryCard.tsx` with `.summary-card`/`.summary-facts` styling and
+used it for **Scan overview**, **Database overview**, **Log overview**,
+**Host environment**, **Quarantine Storage**, **Network snapshot** and
+**Profile overview**; moved Quarantine's Refresh action into the page header
+and made Logs load the daemon status before rendering its overview.
+Overview, Audit, Statistics and Results now share one status-card language
+(`.overview-hero`/`.audit-status`/`.page-status`/`.result-hero`: 12px radius,
+38px state mark, border plus low-saturation tint); Overview's Quick Action
+subtitle now says "Review host checks and optional deep scans". Audit keeps
+**Deep scans** and **Essentials** high, places the informational **Optional
+hardening** wrapper (with its own description and **Learn more**) above the
+bottom **Acknowledged** archive, and preserves all actions. Components keeps its
+Host environment summary and has no Audit cross-link or copy-only warning.
+Updated the visual harness Logs mocks and the a11y Network socket shape, added
+two Playwright flows for Audit section order and every data-page summary/status
+card (27 flows total), and kept the desktop suite at 171 tests. Rewrote the
+landing-page `ProductPreview.astro` mock to the current Audit + Components
+layout, extended `ProductShots.astro` to four reviewed captures (adding
+Components), updated `features.ts`, the Audit/Settings guides and their MDX
+mirrors, and synced UI inventory/design docs. Regenerated POT/catalogs to 1,877
+messages (Japanese draft 1,389) and refreshed the translation review. Recaptured
+all 13 screenshots (10 changed), reviewed every image, refreshed
+`scripts/screenshot-manifest.json`, and recorded `screenshots/verified.json`
+with `scripts/check-screenshot-freshness.py --capture --serve` (13/13 match);
+the AppStream pin is refreshed in the follow-up commit because the pin names
+the screenshot commit's immutable SHA. Proof: desktop typecheck/build, 171 Bun
+tests, 27 Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page
+website build/link checks, local visual review of all 13 captures and site
+preview light/dark, gettext and MDX mirror checks, and the full static/deep
+audit; no live Polkit prompt, package installation, service change,
+tray/desktop click, external submission or real malware sample was run.
+
 ## 2026-12-19 Audit clarity pass, Components host environment and universal service control
 
 The Audit tab still presented its overall state as a separate hero over a

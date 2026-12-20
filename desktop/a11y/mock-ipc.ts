@@ -116,8 +116,11 @@ const networkSocket = {
   protocol: "tcp",
   state: "ESTAB",
   kind: "connection",
-  local: { address: "192.168.1.20", port: 51234, virustotal_url: null },
-  remote: { address: "93.184.216.34", port: 443, virustotal_url: "https://www.virustotal.com/gui/ip-address/93.184.216.34" },
+  reachability: "connection",
+  service: "HTTPS",
+  port: 51234,
+  local: { address: "192.168.1.20", ip: "192.168.1.20", scope: null, port: 51234, virustotal_url: null },
+  remote: { address: "93.184.216.34", ip: "93.184.216.34", scope: null, port: 443, virustotal_url: "https://www.virustotal.com/gui/ip-address/93.184.216.34" },
   processes: [{ name: "firefox", pid: 4242 }],
 };
 
@@ -293,7 +296,20 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   "network.snapshot": () => ({
     status: "available",
     captured_at: iso(0),
-    sockets: [networkSocket, { ...networkSocket, state: "LISTEN", kind: "listener", remote: null, local: { address: "127.0.0.1", port: 631, virustotal_url: null }, processes: [{ name: "cupsd", pid: 701 }] }],
+    sockets: [
+      networkSocket,
+      {
+        ...networkSocket,
+        state: "LISTEN",
+        kind: "listener",
+        reachability: "local",
+        service: "IPP",
+        port: 631,
+        local: { address: "127.0.0.1", ip: "127.0.0.1", scope: null, port: 631, virustotal_url: null },
+        remote: null,
+        processes: [{ name: "cupsd", pid: 701 }],
+      },
+    ],
     unparsed_lines: 0,
     limited: false,
     message: null,

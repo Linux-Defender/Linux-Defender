@@ -3,6 +3,7 @@ import { notify, onEvent, request } from "../api";
 import { errorMessage } from "../errorMessage";
 import { isQuarantineChange } from "../quarantineEvents";
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -369,24 +370,31 @@ export default function Quarantine({ active }: { active: boolean }) {
         <h1>{_("Quarantine")}</h1>
         <p>{_("Secure storage for isolated threats.")}</p>
       </div>
-      <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/quarantine/" /></div>
+      <div className="actions">
+        <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/quarantine/" />
+        <button className="button" type="button" onClick={() => void refreshEntries(false)} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
+      </div>
     </header>
     {banner && <div ref={bannerRef} tabIndex={-1} className={`status-banner ${banner.type}`} role={banner.type === "error" ? "alert" : "status"}><span>{banner.message}</span><button className="icon-button" type="button" aria-label={_("Dismiss")} title={_("Dismiss")} onClick={() => setBanner(null)}><Icon name="close" /></button></div>}
-    <section aria-labelledby="storage-heading">
-      <header className="section-header"><div><h2 id="storage-heading">{_("Quarantine Storage")}</h2></div></header>
-      <dl className="grouped-list summary-list">
-        <div className="group-row"><dt>{_("Total Size")}</dt><dd>{data ? formatFileSize(data.totalSize) : _("Calculating…")}</dd></div>
-        <div className="group-row"><dt>{_("Items")}</dt><dd>{appliedSearch
-          ? ngettext("{filtered} of {total} item", "{filtered} of {total} items", data?.entryCount ?? 0, { filtered: data?.matchedCount ?? 0, total: data?.entryCount ?? 0 })
-          : ngettext("{count} item", "{count} items", data?.entryCount ?? 0, { count: data?.entryCount ?? 0 })}</dd></div>
-      </dl>
-    </section>
+    <SummaryCard
+      facts={[
+        { label: _("Total Size"), value: data ? formatFileSize(data.totalSize) : _("Calculating…") },
+        {
+          label: _("Items"),
+          value: appliedSearch
+            ? ngettext("{filtered} of {total} item", "{filtered} of {total} items", data?.entryCount ?? 0, { filtered: data?.matchedCount ?? 0, total: data?.entryCount ?? 0 })
+            : ngettext("{count} item", "{count} items", data?.entryCount ?? 0, { count: data?.entryCount ?? 0 }),
+        },
+        { label: _("Search"), value: appliedSearch ? _("Filtered") : _("All items") },
+      ]}
+      heading={_("Quarantine Storage")}
+      id="storage-heading"
+    />
     <section aria-labelledby="files-heading">
       <header className="section-header">
         <div><h2 id="files-heading">{_("Quarantined Files")}</h2><p>{_("Detected threats isolated from your system.")}</p></div>
         <div className="actions">
           <button className="button" type="button" onClick={() => void rescanAll()} disabled={!data?.entryCount || rescanning}>{rescanning ? _("Rescanning…") : _("Rescan")}</button>
-          <button className="button" type="button" onClick={() => void refreshEntries(false)} disabled={loading}><Icon name="refresh" />{_("Refresh")}</button>
           <button className="button" type="button" onClick={() => setConfirmation({ action: "cleanup" })} disabled={!data?.entryCount}>{_("Clear Old Items")}</button>
         </div>
       </header>

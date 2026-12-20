@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type JSX } from "rea
 
 import { copyText, networkSnapshot, notify, openExternal, type NetworkEndpoint, type NetworkReachability, type NetworkSnapshot, type NetworkSocket } from "../api";
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { _, ngettext } from "../i18n";
 import { Modal } from "../Modal";
@@ -437,6 +438,10 @@ export default function Network(): JSX.Element {
   const visibleSockets = sockets.slice(0, shown);
   const groups = useMemo(() => programGroups(visibleSockets), [visibleSockets]);
   const isUnavailable = snapshot?.status === "unavailable";
+  const snapshotSockets = snapshot?.sockets ?? [];
+  const socketTotal = snapshotSockets.length;
+  const listenerTotal = snapshotSockets.filter((socket) => socket.kind === "listener").length;
+  const connectionTotal = snapshotSockets.filter((socket) => socket.kind === "connection").length;
 
   const selectVirusTotal = (endpoint: NetworkEndpoint): void => {
     const url = virustotalUrl(endpoint);
@@ -496,6 +501,16 @@ export default function Network(): JSX.Element {
     {isUnavailable ? <section className="network-state notice warning" role="status"><span>{snapshot?.message ?? _("Network information is unavailable. Check that the system socket tool is installed and try again.")}</span><button className="button" disabled={loading} onClick={() => void refresh()} type="button">{_("Retry")}</button></section> : null}
 
     {snapshot && !isUnavailable ? <>
+      <SummaryCard
+        description={_("Counts cover the full snapshot; filters below narrow the list.")}
+        facts={[
+          { label: _("Sockets"), value: socketTotal.toLocaleString() },
+          { label: _("Listening and bound"), value: listenerTotal.toLocaleString() },
+          { label: _("Connections"), value: connectionTotal.toLocaleString() },
+        ]}
+        heading={_("Network snapshot")}
+        id="network-summary-heading"
+      />
       {(snapshot.status === "partial" || snapshot.limited) ? <p className="notice warning" role="status">{snapshot.message ?? (snapshot.limited ? _("The socket list was limited. This snapshot may be incomplete.") : _("Some socket records could not be read. This snapshot may be incomplete."))}</p> : null}
       <p className="network-capture-time muted">{_(
         // Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.

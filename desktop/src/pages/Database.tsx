@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 import { _, ngettext } from "../i18n";
 import { notify, onEvent, request } from "../api";
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { errorMessage } from "../errorMessage";
@@ -82,6 +83,15 @@ function serviceDescription(service: ServiceStatus): string {
     default:
       return _("Service state could not be determined");
   }
+}
+
+function databaseFreshnessLabel(database: DatabaseStatus | undefined): string {
+  if (!database || !database.available) return _("Unavailable");
+  if (typeof database.age_days === "number") {
+    return ngettext("{count} day old", "{count} days old", database.age_days, { count: database.age_days });
+  }
+  if (database.updated_at) return _("last updated {timestamp}", { timestamp: database.updated_at });
+  return _("Unknown");
 }
 
 function databaseDescription(database: DatabaseStatus | undefined): JSX.Element {
@@ -300,11 +310,30 @@ export default function Database({ startRequest }: DatabaseProps): JSX.Element {
       {statusError && <p className="notice error" role="alert">{_("Could not read updater status: {error}", { error: statusError })}</p>}
       {actionError && <p className="notice error" role="alert">{actionError}</p>}
 
+      <SummaryCard
+        description={_("Updates here refresh signatures through the host FreshClam service. Engine upgrades come from your distribution package manager; Linux Defender never installs or bundles the engine.")}
+        facts={[
+          {
+            label: _("FreshClam"),
+            value: status ? (status.freshclam.version_or_error || (freshclamReady ? _("Available") : _("Unavailable"))) : _("Checking…"),
+          },
+          {
+            label: _("Update service"),
+            value: status ? serviceDescription(status.service) : _("Checking…"),
+          },
+          {
+            label: _("Database freshness"),
+            value: status ? databaseFreshnessLabel(status.database) : _("Checking…"),
+          },
+        ]}
+        heading={_("Database overview")}
+        id="database-summary-heading"
+      />
+
       <section aria-labelledby="definition-status-heading">
         <header className="section-header">
           <div><h2 className="section-heading" id="definition-status-heading">{_("Virus definitions")}</h2></div>
         </header>
-        <p className="muted">{_("Updates here refresh signatures through the host FreshClam service. Engine upgrades come from your distribution package manager; Linux Defender never installs or bundles the engine.")}</p>
         <div className="grouped-list">
           <div className="group-row">
             <div className="row-copy">

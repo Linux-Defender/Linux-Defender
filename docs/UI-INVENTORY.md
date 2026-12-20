@@ -49,24 +49,26 @@ accessibility work while adopting safe upstream ideas additively.
   Keep the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
-  a separate row floating above it; keep the three values (target, files, threats) there.
+  a separate row floating above it; keep the four values (last scanned, target, files, threats) there.
   The card's only action is **View Results**; scan logs are already one click away in
   Quick Actions, so do not repeat that destination inside the card. After a restart the
   target row recovers the persisted non-identifying target count from history instead of
   claiming that no target was recorded; the in-session path remains visible until then.
-- **Scan** (`pages/Scan.tsx`): Files/Website tabs, profile select, drag-and-drop targets,
+- **Scan** (`pages/Scan.tsx`): Files/Website tabs, a **Scan overview** summary card
+  (selected profile, target count, database state), profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary above the Full system security check callout; the action
   row sits between the target list and those two cards.
-- **Database** (`pages/Database.tsx`): host FreshClam/service status, official base
+- **Database** (`pages/Database.tsx`): a **Database overview** summary card (FreshClam,
+  update service, database freshness), host FreshClam/service status, official base
   databases, custom signature providers, normal/force/cancel update and terminal log.
-- **Logs** (`pages/Logs.tsx`): Historical/ClamAV Daemon tabs, CSV/JSON/text export,
-  clear-all, live daemon refresh, fullscreen log viewport. Keep the visible note that
-  history is local to each installation format and that **Clear All** affects only that
-  installation.
+- **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
+  export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
+  daemon refresh, fullscreen log viewport. Keep the visible note that history is local to
+  each installation format and that **Clear All** affects only that installation.
 - **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
-  card (host family, installation/package format, automatic-install availability) above
-  **Component status**, per-component **Install {name}** actions for missing ClamAV
+  summary card (host family, installation/package format, automatic-install availability)
+  above **Component status**, per-component **Install {name}** actions for missing ClamAV
   tools, **Start/Stop clamd** for an installed daemon, and copyable per-distro commands
   as the manual fallback. Keep the header and per-component **Learn more** links
   (`HelpLink.tsx`) to the ClamAV manual; do not add an Audit cross-link or a copy-only
@@ -75,9 +77,11 @@ accessibility work while adopting safe upstream ideas additively.
   reports no automatic installer (for example NixOS or an unknown distribution) or no
   supported ClamAV service manager, keep the automatic action unavailable and explain
   which setup command in the row details is the manual path.
-- **Quarantine** (`pages/Quarantine.tsx`): search debounce, paging, rescan-all,
-  clear-old confirmation, restore/delete confirmation, focus-to-banner.
-- **Statistics** (`pages/Statistics.tsx`): timeframe selector, metric cards and CSS trend
+- **Quarantine** (`pages/Quarantine.tsx`): a **Quarantine Storage** summary card (total
+  size, item count, search state) with **Refresh** in the page header, search debounce,
+  paging, rescan-all, clear-old confirmation, restore/delete confirmation, focus-to-banner.
+- **Statistics** (`pages/Statistics.tsx`): a `.page-status` protection card matching the
+  Overview/Audit status language, timeframe selector, metric cards and CSS trend
   chart. This is a read-only analysis page: do not repeat the Overview Quick Actions here; the
   header and Overview remain the single place for shortcuts. In `styles.css`, `.trend-chart`
   must be a column flex container and its `[role="list"]` child a row flex container; otherwise
@@ -104,8 +108,9 @@ accessibility work while adopting safe upstream ideas additively.
   Protected/Checking/Action copy and labeled **Issues / Warnings / Passed / Unknown**
   metrics, then the Deep scans launcher card with individual **Run {tool}** buttons high
   on the page (completed deep results nest inside `.audit-deep-results` in that card),
-  then Essentials as a flat check list, the Acknowledged disclosure, and the Optional
-  hardening wrapper. Do not restore the old `.audit-hero`/`.audit-overview` blocks.
+  then Essentials as a flat check list, the Optional hardening wrapper (informational
+  checks with its own **Learn more** link), and the Acknowledged disclosure at the bottom
+  as a reviewed archive. Do not restore the old `.audit-hero`/`.audit-overview` blocks.
   Each section has a short description and **Learn more** link to its guide anchor;
   refreshing preserves completed deep-scan results, and one failing deep tool does not
   hide the others. Keep the deep launcher card and action rows spaced so they do not
@@ -113,10 +118,12 @@ accessibility work while adopting safe upstream ideas additively.
   not emit a second audit-summary toast. `.page-header > .actions` stays `flex: 0 0 auto`
   so header buttons share one row at desktop widths and stack only at the narrow media
   breakpoint.
-- **Network** (`pages/Network.tsx`): socket list with filters/search/paging and the
+- **Network** (`pages/Network.tsx`): a **Network snapshot** summary card (socket,
+  listener, and connection totals), socket list with filters/search/paging, and the
   per-IP VirusTotal report disclosure confirmation.
-- **Profiles** (`pages/Profiles.tsx`): actionable profile cards with use/edit/duplicate/
-  export/delete/import/restore-defaults.
+- **Profiles** (`pages/Profiles.tsx`): a **Profile overview** summary card (profile
+  count, default profile, saved targets) above actionable profile cards with
+  use/edit/duplicate/export/delete/import/restore-defaults.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
   actions, copy/export, fullscreen log, verdict/status badges.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
@@ -143,14 +150,15 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Shared UI components and visual language
 
-- `Icon.tsx` (34 inline SVG icons), `NumberStepper.tsx`, `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
+- `Icon.tsx` (34 inline SVG icons), `SummaryCard.tsx`, `NumberStepper.tsx`, `ScanProgressPanel.tsx`, `ScanLogViewport.tsx`,
   `ConfigurationRecovery.tsx`, `HelperTrustErrorDialog.tsx`, `UiErrorBoundary.tsx`.
 - Design tokens in `desktop/src/styles.css`: Guardian green accent/success, focus ring
   fixed to a high-contrast color, surface/group/control tokens, dark theme overrides,
   responsive breakpoints, reduced-motion.
-- Patterns: grouped-list/row/card system, status badges, notices, segmented controls,
-  tablists, switches, progress bars, terminal-style log, skeleton/empty states,
-  `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
+- Patterns: grouped-list/row/card system, `.summary-card` / `.summary-facts` data-page
+  overviews, `.page-status` protection/audit status cards, status badges, notices,
+  segmented controls, tablists, switches, progress bars, terminal-style log, skeleton/empty
+  states, `.quick-actions`, `.trend-chart`, `.overview-hero`, wrapped Preferences pill tabs.
 - All user-facing strings are gettext IDs in `po/` with translator notes for protected
   literals; eleven shipped translated locales (`po/LINGUAS` minus `po/DRAFT_LINGUAS`) plus the source-language `po/en.po` and the tracked draft `po/ja.po`. Reuse IDs, do not rename them casually.
 
@@ -185,8 +193,11 @@ accessibility work while adopting safe upstream ideas additively.
   download, guides, reference, contributing and troubleshooting.
 - Search via PageFind, sitemap/robots, reviewed screenshots pinned in
   `scripts/screenshot-manifest.json` and guarded by `check-screenshot-branding.py`;
-  three reviewed captures are generated into `website/public/screenshots/` and shown
-  with alt text and captions in `ProductShots.astro` on the landing page.
+  four reviewed captures (overview with result, audit, components, results) are generated
+  into `website/public/screenshots/` and shown with alt text and captions in
+  `ProductShots.astro` on the landing page. `ProductPreview.astro` mirrors the current
+  Audit status card and Components Host environment summary in an illustrative app frame
+  (marked as such), with the sidebar order and guide copy kept in parity.
 - Site-specific identity: `/Linux-Defender` base path, GitHub Pages deployment, own
   signing guide, no custom domain or upstream branding. Every root-relative asset URL
   inherits that base (`/Linux-Defender/scrollable-regions.js`); `check-website-a11y.py`

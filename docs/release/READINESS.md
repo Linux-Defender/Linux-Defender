@@ -8,6 +8,25 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ### Update 2026-12-19
 
+- **UI parity and organization pass:** every data page now opens with the
+  shared `SummaryCard` (Scan, Database, Logs, Components, Quarantine, Network,
+  Profiles) while Overview, Audit, Statistics and Results share one status-card
+  visual language. Audit keeps Deep scans and Essentials high, places the
+  informational **Optional hardening** group (with its own **Learn more**) above
+  the bottom **Acknowledged** archive, and leaves no bottom-only primary
+  actions. Components retains the Host environment summary with no Audit
+  cross-link or copy-only warning. The landing preview mirrors Audit +
+  Components, ProductShots serves four reviewed captures (overview with result,
+  audit, components, results), and features, guides, UI inventory, design notes
+  and MDX mirrors are synced. Proof: desktop typecheck/build, 171 Bun tests, 27
+  Playwright flows (two new organization/summary tests), 56 desktop axe runs,
+  26 website axe runs, 47-page website build/link and local visual review, all
+  13 captures recaptured (10 changed) and pixel-verified with reviewed
+  manifest/provenance, catalogs regenerated to 1,877 messages (Japanese draft
+  1,389), and the full static/deep audit; the AppStream pin is refreshed in the
+  follow-up pin commit because it names the screenshot commit's immutable SHA.
+  No live Polkit prompt, package installation, service change, tray/desktop
+  click, external submission or real malware sample was run.
 - **Audit controls, out-of-box setup and layout:** installed fail2ban,
   CrowdSec and ClamAV daemon rows offer explicit **Start**/**Stop** controls
   through `audit.service_action` with a fixed service/action allowlist and
@@ -44,7 +63,7 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   row at desktop widths. New tests enumerate all nine distro families and the
   NixOS/unknown/manual cases in `componentsView.ts`, exercise every installation
   format and precedence in Rust, and add NixOS manual and Alpine-in-Flatpak
-  OpenRC Playwright flows (25 UI flows total, 171 Bun tests); all 13 screenshots
+  OpenRC Playwright flows (27 UI flows total, 171 Bun tests); all 13 screenshots
   were recaptured and reviewed, and AppStream now pins the screenshot commit
   `628d1e7f` (the pin is a follow-up commit because it names an immutable SHA).
   No live Polkit prompt, package installation, service change, tray click,
@@ -63,14 +82,13 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   corrected. `check-workflows.py`, its 27 guard tests and the legacy path
   matrix cover every removed filter.
 - **Evidence:** workspace Rust tests with YARA, clippy `-D warnings`,
-  `cargo fmt --check`, desktop typecheck/build, 171 Bun tests, 25 UI flow
+  `cargo fmt --check`, desktop typecheck/build, 171 Bun tests, 27 UI flow
   tests (including install/start/stop, cancellation, deep-scan independence,
   refresh preservation, Learn more navigation, NixOS manual setup and
   Alpine-in-Flatpak OpenRC controls), 56 desktop axe page runs
   and 26 website runs with no violations, website build/link checks, all 13
   screenshots recaptured/reviewed with current manifest/provenance and
-  AppStream pinned to the repaired captures (`846a3ec0`, pinned in
-  `13e3b172`), 1,860-string catalogs (Japanese draft 1,391) with refreshed
+  AppStream pin refreshed in the follow-up pin commit, 1,877-string catalogs (Japanese draft 1,389) with refreshed
   POT source-line references, and the full static/deep audit with 0 failures.
   No live Polkit prompt, package installation, service lifecycle change,
   tray/desktop click, external submission or real malware sample was

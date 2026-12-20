@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { copyText, notify, onEvent, request, saveText } from "../api";
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { _, ngettext, scanStatusLabel } from "../i18n";
 import { Modal } from "../Modal";
@@ -268,12 +269,12 @@ export default function Logs({ active }: { active: boolean }) {
   }, []);
 
   useEffect(() => {
-    if (tab !== "daemon") {
-      setLive(false);
-      return;
-    }
+    if (tab !== "daemon") setLive(false);
+  }, [tab]);
+
+  useEffect(() => {
     if (active) void loadDaemonStatus();
-  }, [active, loadDaemonStatus, tab]);
+  }, [active, loadDaemonStatus]);
 
   useEffect(() => {
     if (!active || tab !== "daemon" || !live || (daemonState !== "running" && daemonState !== "stopped")) return;
@@ -385,6 +386,16 @@ export default function Logs({ active }: { active: boolean }) {
   return (
     <main className="page logs-page">
       <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review previous scan and update operations.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/history/" /></div></header>
+      <SummaryCard
+        description={_("History entries and the host ClamAV daemon at a glance.")}
+        facts={[
+          { label: _("Saved logs"), value: loading ? _("Loading…") : entries.length.toLocaleString() },
+          { label: _("ClamAV Daemon"), value: daemonState === "unknown" ? _("Unknown") : daemonStatusLabel(daemonState) },
+          { label: _("Export formats"), value: _("CSV · JSON · Text") },
+        ]}
+        heading={_("Log overview")}
+        id="logs-summary-heading"
+      />
       <div
         className="tab-list"
         role="tablist"

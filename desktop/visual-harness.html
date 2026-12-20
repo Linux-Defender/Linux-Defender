@@ -101,7 +101,12 @@
                   processes: [] }
               ],
               unparsed_lines: 0, limited: false, message: null };
-            if (a === "logs.list" || a === "logs.get" || a === "logs.daemon") return [];
+            if (a === "logs.list") return [
+              { id: "capture-scan", timestamp: "2026-11-27T08:30:00Z", type: "scan", status: "clean", summary: "Quick Scan completed: no threats found", path: "/home/kira/Downloads", duration: 1.2 },
+              { id: "capture-update", timestamp: "2026-11-26T19:10:00Z", type: "update", status: "success", summary: "Virus database updated", duration: 2.4 }
+            ];
+            if (a === "logs.get") return { id: "capture-scan", timestamp: "2026-11-27T08:30:00Z", type: "scan", status: "clean", summary: "Quick Scan completed: no threats found", path: "/home/kira/Downloads", duration: 1.2, details: "Scan finished without findings." };
+            if (a === "logs.daemon") return { content: "clamd[812]: Database loaded", success: true };
             if (a === "logs.debug_info") return {};
             if (a === "quarantine.list") return { entries: [], total_size: 0, entry_count: 0, matched_count: 0, cursor: null, next_cursor: null };
             if (a === "platform.system_info") return { installation_type: "Flatpak", distribution: "CachyOS", desktop_environment: "KDE Plasma", platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.7.6", rust_runtime: "stable", tauri_runtime: "2" };

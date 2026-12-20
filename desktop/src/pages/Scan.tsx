@@ -1,5 +1,6 @@
 import { DragEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HelpLink } from "../HelpLink";
+import { SummaryCard } from "../SummaryCard";
 import { Icon } from "../Icon";
 import { Modal } from "../Modal";
 import { _, ngettext, scanStatusLabel } from "../i18n";
@@ -861,6 +862,19 @@ export default function Scan() {
     </div>
     <div id="scan-files-panel" role="tabpanel" aria-labelledby="scan-files-tab" hidden={scanMode !== "files"}>
     {notice && <div className={`notice ${notice.kind}`} role={notice.kind === "error" ? "alert" : "status"}><strong>{notice.message}</strong>{notice.detail && <details><summary>{_("Details")}</summary><pre className="monospace">{notice.detail}</pre></details>}</div>}
+
+    <SummaryCard
+      facts={[
+        { label: _("Profile"), value: selectedProfile ? profileLabel(selectedProfile) : _("No Profile (Manual)") },
+        { label: _("Targets"), value: paths.length.toLocaleString() },
+        {
+          label: _("Virus database"),
+          value: scanner?.database_available === true ? _("Available") : scanner?.database_available === false ? _("Unavailable") : _("Unknown"),
+        },
+      ]}
+      heading={_("Scan overview")}
+      id="scan-summary-heading"
+    />
 
     <section aria-labelledby="scan-profile-title">
       <h2 id="scan-profile-title" className="section-heading">{_("Scan Profile")}</h2>

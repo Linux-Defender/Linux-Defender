@@ -53,14 +53,14 @@ export const features: Feature[] = [
     ],
   },
   {
-    title: "Security audit and updates",
+    title: "Security audit and host components",
     eyebrow: "Host status",
     blurb:
-      "Review selected security posture checks and ClamAV service/database status in one place. The audit is advisory and does not change system settings.",
+      "Review a clear audit summary with essentials first, informational hardening checks, and optional administrator-authorized deep scans. Components detects the host family and package format so ClamAV tool status and explicit setup actions work across formats.",
     bullets: [
-      "Read-only firewall and host checks",
-      "Show FreshClam service and timer state",
-      "System-managed signature update schedule",
+      "Protected status card with labeled issue, warning, pass, and unknown counts",
+      "Host family, package format, and ClamAV tool status in every format",
+      "Explicit Install, Start/Stop, and Lynis, chkrootkit, or rkhunter actions",
     ],
   },
   {
