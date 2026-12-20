@@ -120,23 +120,33 @@
                 recommendation: status === "pass" ? null : "Review this setting.",
                 install_command: null, info_url: null, launch_command: null, launch_label: null,
                 service_name: null, install_target: null, optional_missing: false,
-                essential: true, listening_ports: null, ...extra
+                essential: false, listening_ports: null, ...extra
               });
               return { timestamp: 0, sections: [
                 { category: "clamav_health", title: "ClamAV Health", icon_name: "security-high-symbolic", overall_status: "warning", checks: [
-                  check("clamav_installation", "ClamAV Installation", "pass", "Installed: ClamAV 1.5.4", { info_url: "https://docs.clamav.net/" }),
-                  check("virus_database", "Virus Database", "warning", "Database is 4 days old (built 2026-11-26)", { recommendation: "Update virus database to ensure protection", install_command: "sudo freshclam", info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" }),
-                  check("clamav_daemon", "ClamAV Daemon", "pass", "Service clamav-daemon is running", { service_name: "clamd", info_url: "https://docs.clamav.net/manual/Usage/Scanning.html#clamd" }),
-                  check("freshclam_updates", "Automatic Updates", "pass", "Freshclam service is active", { essential: false, info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" })
+                  check("clamav_installation", "ClamAV Installation", "pass", "Installed: ClamAV 1.5.4", { essential: true, info_url: "https://docs.clamav.net/" }),
+                  check("virus_database", "Virus Database", "warning", "Database is 4 days old (built 2026-11-26)", { essential: true, recommendation: "Update virus database to ensure protection", install_command: "sudo freshclam", info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" }),
+                  check("clamav_daemon", "ClamAV Daemon", "pass", "Service clamav-daemon is running", { essential: true, service_name: "clamd", info_url: "https://docs.clamav.net/manual/Usage/Scanning.html#clamd" }),
+                  check("freshclam_updates", "Automatic Updates", "pass", "Freshclam service is active", { info_url: "https://docs.clamav.net/manual/Usage/SignatureManagement.html" })
                 ]},
                 { category: "firewall", title: "Firewall", icon_name: "network-wired-symbolic", overall_status: "pass", checks: [
-                  check("firewall", "UFW", "pass", "UFW is active with a default deny policy")
+                  check("firewall", "Firewall", "pass", "UFW is active and managing the firewall.", { essential: true, info_url: "https://manpages.ubuntu.com/manpages/jammy/man8/ufw.8.html" }),
+                  check("ufw", "UFW", "pass", "UFW is active with a default deny policy")
                 ]},
-                { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "dialog-warning-symbolic", overall_status: "warning", checks: [
-                  check("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { recommendation: "Start fail2ban to protect against brute force attacks", install_command: "sudo systemctl start fail2ban", info_url: "https://github.com/fail2ban/fail2ban/wiki", service_name: "fail2ban", essential: false })
+                { category: "mac_framework", title: "Access Control", icon_name: "security-medium-symbolic", overall_status: "warning", checks: [
+                  check("selinux", "SELinux", "warning", "SELinux status could not be determined", { recommendation: "Review the mandatory access control configuration for this distribution" })
+                ]},
+                { category: "auto_updates", title: "Automatic Updates", icon_name: "software-update-available-symbolic", overall_status: "warning", checks: [
+                  check("automatic_updates", "Automatic Updates", "warning", "Could not determine automatic update status", { recommendation: "Configure automatic security updates" })
+                ]},
+                { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "dialog-warning-symbolic", overall_status: "pass", checks: [
+                  check("fail2ban", "fail2ban", "pass", "fail2ban is active and protecting services", { service_name: "fail2ban", info_url: "https://github.com/fail2ban/fail2ban/wiki" })
                 ]},
                 { category: "ssh_hardening", title: "SSH Security", icon_name: "network-server-symbolic", overall_status: "pass", checks: [
-                  check("ssh", "SSH Server", "pass", "SSH is not exposed", { essential: false })
+                  check("ssh", "SSH Server", "pass", "SSH server is not running (no remote attack surface)")
+                ]},
+                { category: "portmaster", title: "Application Firewalls", icon_name: "shield", overall_status: "skipped", checks: [
+                  check("portmaster", "Portmaster", "skipped", "Portmaster is not installed.", { optional_missing: true })
                 ]}
               ] };
             }

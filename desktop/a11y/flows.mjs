@@ -771,7 +771,7 @@ describe("page organization and summaries", () => {
         service_name: null,
         install_target: null,
         optional_missing: false,
-        essential: true,
+        essential: false,
         listening_ports: null,
         ...extra,
       });
@@ -779,11 +779,29 @@ describe("page organization and summaries", () => {
         "audit.run": () => ({
           timestamp: 1,
           sections: [
-            { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [auditCheck("clamav", "ClamAV", "pass", "ClamAV is ready.")] },
-            { category: "firewall", title: "Firewall", icon_name: "shield", overall_status: "warning", checks: [auditCheck("ufw", "UFW", "warning", "The firewall is inactive.")] },
-            { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: "warning", checks: [auditCheck("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { service_name: "fail2ban", essential: false })] },
-            { category: "ssh_hardening", title: "SSH Security", icon_name: "shield", overall_status: "warning", checks: [auditCheck("ssh", "SSH server", "warning", "Review SSH configuration.", { essential: false })] },
-            { category: "portmaster", title: "Application Firewalls", icon_name: "shield", overall_status: "warning", checks: [auditCheck("portmaster", "Portmaster", "warning", "Acknowledged firewall finding.", { essential: false, acknowledged: true })] },
+            { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [
+              auditCheck("clamav", "ClamAV", "pass", "ClamAV is ready.", { essential: true }),
+              auditCheck("freshclam", "Freshclam service", "pass", "Freshclam service is active."),
+            ] },
+            { category: "firewall", title: "Firewall", icon_name: "shield", overall_status: "warning", checks: [
+              auditCheck("ufw", "UFW", "warning", "The firewall is inactive."),
+              auditCheck("legacy-firewall", "Legacy firewall note", "warning", "Reviewed and acknowledged.", { acknowledged: true }),
+            ] },
+            { category: "mac_framework", title: "Access Control", icon_name: "shield", overall_status: "warning", checks: [
+              auditCheck("selinux", "SELinux", "warning", "SELinux status could not be determined."),
+            ] },
+            { category: "auto_updates", title: "Automatic Updates", icon_name: "shield", overall_status: "warning", checks: [
+              auditCheck("auto-updates", "Automatic Updates", "warning", "Could not determine automatic update status."),
+            ] },
+            { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: "pass", checks: [
+              auditCheck("fail2ban", "fail2ban", "pass", "fail2ban is active and protecting services", { service_name: "fail2ban" }),
+            ] },
+            { category: "ssh_hardening", title: "SSH Security", icon_name: "shield", overall_status: "pass", checks: [
+              auditCheck("ssh", "SSH server", "pass", "SSH is not exposed."),
+            ] },
+            { category: "portmaster", title: "Application Firewalls", icon_name: "shield", overall_status: "skipped", checks: [
+              auditCheck("portmaster", "Portmaster", "skipped", "Portmaster is not installed.", { optional_missing: true }),
+            ] },
           ],
         }),
       };
@@ -806,6 +824,53 @@ describe("page organization and summaries", () => {
     });
     assert.equal(order, true, "Acknowledged stays below Optional hardening");
     assert.equal(await app.page.locator(".audit-hardening .audit-acknowledged").count(), 0);
+    await app.page.locator(".audit-acknowledged summary").click();
+    await app.page.locator(".audit-acknowledged").getByText("Legacy firewall note", { exact: true }).waitFor();
+
+    const essentialsText = await app.page.locator(".audit-essentials").innerText();
+    assert.match(essentialsText, /ClamAV is ready\./);
+    assert.doesNotMatch(essentialsText, /The firewall is inactive\./);
+
+    const groups = app.page.locator(".audit-hardening .audit-group");
+    assert.equal(await groups.count(), 7, "all optional categories render as compact groups");
+    const labels = await app.page.locator(".audit-hardening .audit-group-title").allTextContents();
+    assert.deepEqual(labels, [
+      "Firewall",
+      "Access Control",
+      "Automatic Updates",
+      "ClamAV Health",
+      "Intrusion Detection",
+      "SSH Security",
+      "Portmaster — not detected (optional)",
+    ], "optional categories sort attention first, then pass, then skipped");
+    const expanded = await app.page.locator(".audit-hardening .audit-group-toggle").evaluateAll((buttons) =>
+      buttons.map((button) => button.getAttribute("aria-expanded")),
+    );
+    assert.deepEqual(expanded, ["true", "true", "true", "false", "true", "false", "false"],
+      "attention and actionable categories open by default; quiet pass and skipped categories stay collapsed");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 7,
+      "each optional category carries one compact Learn more link");
+    assert.equal(await app.page.locator("#audit-auto_updates-checks .row-title").count(), 0,
+      "a single check with the same name as its category does not repeat the title");
+    assert.match(await app.page.locator("#audit-auto_updates-checks").innerText(), /Could not determine automatic update status\./);
+
+    const sshBody = app.page.locator("#audit-ssh_hardening-checks");
+    const sshToggle = app.page.locator("#audit-ssh_hardening .audit-group-toggle");
+    assert.equal(await sshBody.isHidden(), true, "collapsed optional groups keep their body hidden");
+    await sshToggle.focus();
+    await app.page.keyboard.press("Enter");
+    assert.equal(await sshToggle.getAttribute("aria-expanded"), "true");
+    assert.equal(await sshBody.isVisible(), true);
+    await app.page.getByText("SSH is not exposed.", { exact: true }).waitFor();
+    await app.page.keyboard.press("Space");
+    assert.equal(await sshToggle.getAttribute("aria-expanded"), "false");
+    assert.equal(await sshBody.isHidden(), true);
+
+    const hideMissing = app.page.getByLabel("Hide missing optional items");
+    await hideMissing.click();
+    assert.equal(await app.page.locator("#audit-portmaster").count(), 0, "hide missing optional items hides an all-skipped category");
+    await hideMissing.click();
+    await app.page.locator("#audit-portmaster").waitFor();
     await app.close();
   });
 

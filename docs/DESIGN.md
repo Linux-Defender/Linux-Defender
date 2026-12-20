@@ -88,6 +88,14 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   fact count at three so no tile is orphaned at tablet width.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
+- **Audit optional groups:** Audit's Optional hardening categories are compact
+  `.audit-group` cards (12px radius, `--surface` fill, hairline border) sorted
+  attention-first (fail, warning, unknown, checking, pass, skipped). The heading is an
+  `h3` disclosure button with a status badge beside it, one short description, and one
+  compact `.audit-guide-link` instead of a full button per check; attention or actionable
+  categories open by default and quiet pass/skipped categories start collapsed. At narrow
+  widths the header stays a wrapping row with `flex: 0 0 auto` copy so the column
+  header rule cannot turn the copy's flex basis into empty vertical space.
 
 ## How this stays true
 

@@ -53,11 +53,14 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   per-component ClamAV manual links, with no copy-only warning and no Audit
   cross-link; all main views, including Preferences, carry **Learn more**
   guidance. Audit now places the informational **Optional hardening** group
-  (with its own **Learn more**) above the bottom **Acknowledged** archive, every
-  data page opens with a three-fact summary card (Scan, Database, Logs,
-  Components, Quarantine, Network, Profiles), Overview/Audit/Statistics/Results
-  share one status-card style, and the landing-page illustrative preview and
-  four-capture showcase match the current Audit and Components layout.
+  (with its own **Learn more**) above the bottom **Acknowledged** archive, its
+  categories render as compact expandable cards sorted attention first with one
+  header description, one compact **Learn more** and a disclosure title, and
+  **Essentials** carries its own **Learn more** anchor. Every data page opens
+  with a three-fact summary card (Scan, Database, Logs, Components, Quarantine,
+  Network, Profiles), Overview/Audit/Statistics/Results share one status-card
+  style, and the landing-page illustrative preview and four-capture showcase
+  match the current Audit and Components layout.
 - Scan actions stay in two columns until four genuinely fit at a 1280px content
   window, so labels no longer clip between 900 and 1280 pixels. The Scan tab also
   orders the actions that start a scan before the result they produce, and the
@@ -134,7 +137,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,389 of 1,877 messages) and stays out of the picker and packages until
+  draft (1,389 of 1,878 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

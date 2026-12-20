@@ -4,6 +4,22 @@
 
 ### Added
 
+- Audit's **Optional hardening** categories are now compact expandable cards
+  sorted attention first (fail, warning, unknown, checking, pass, skipped), each
+  with one header description, one compact **Learn more** link and an
+  `aria-expanded` title toggle; attention and actionable categories open by
+  default, quiet pass/skipped categories start collapsed, repeated single-check
+  titles are suppressed, and collapsed bodies stay in the DOM for
+  `aria-controls`. **Essentials** gained its own **Learn more** link and the
+  Optional hardening wrapper points at its new guide anchors. The visual
+  harness and accessibility mock now mirror the core's essential active-firewall
+  row beside the optional detail rows, the Audit guide and MDX mirror, UI
+  inventory, design notes, landing preview, showcase captions and feature copy
+  were synced, and the Audit organization Playwright flow now covers ordering,
+  default expansion, keyboard toggling, title suppression, one guide link per
+  category and the hide-missing filter. Catalogs were regenerated to 1,878
+  messages (Japanese draft 1,389 of 1,878); screenshots, manifest, provenance
+  and the AppStream pin were refreshed.
 - Every desktop view now shares the Audit/Components visual language. Scan,
   Database, Logs, Components, Quarantine, Network and Profiles open with a
   compact `.summary-card` (heading, context line and three `.summary-fact`

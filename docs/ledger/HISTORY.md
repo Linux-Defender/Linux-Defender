@@ -1,3 +1,31 @@
+## 2026-12-20 Audit optional category cards and attention-first layout
+
+The Audit tab's **Optional hardening** categories were seven full `h2` sections
+stacked one after another, each repeating a large **Learn more** button, and
+single-check categories repeated the same label in the heading and row, which
+made the page long and left a huge vertical gap at narrow widths. `Audit.tsx`
+now renders each Optional hardening category as a compact `.audit-group` card:
+an `h3` disclosure button with `aria-expanded`/`aria-controls` and a status badge
+beside the title, one description and one compact `.audit-guide-link` per group,
+attention-first ordering through `statusRank` (fail, warning, unknown, checking,
+pass, skipped), attention/actionable categories open by default and pass/skipped
+categories start collapsed while their `.audit-list` stays in the DOM with
+`hidden`; single-check categories suppress the repeated row title. `styles.css`
+gives the cards the shared 12px radius/surface/hairline language and a mobile
+wrapping header whose copy uses `flex: 0 0 auto`, so the column header rule
+cannot turn the flex basis into empty vertical space. **Essentials** gained a
+**Learn more** link (`#essentials`) and the Optional hardening wrapper points at
+`#optional-hardening`; the guide, MDX mirror, UI inventory, design notes,
+landing preview, showcase captions, feature copy, fork status and changelog were
+synced. The visual harness and accessibility mock now include the core's
+essential active-firewall row beside optional detail rows; the organization flow
+asserts seven visible groups in attention-first order, default expansion,
+keyboard toggling, hidden collapsed bodies, one compact guide link per category,
+suppressed duplicate title and hide-missing filtering. Catalogs were regenerated
+to 1,878 messages (Japanese draft 1,389 of 1,878), screenshots recaptured and
+reviewed with manifest/provenance, and AppStream re-pinned to this commit in the
+following pin commit.
+
 ## 2026-12-20 Workflow red-run triage and screenshot showcase docs sync (no user-facing change)
 
 The Actions history showed four red Consistency Audit runs on screenshot

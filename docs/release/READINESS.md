@@ -4,7 +4,38 @@ Index: [release](README.md).
 
 Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-19, for the next model)
+## Current handoff state (2026-12-20, for the next model)
+
+### Update 2026-12-20
+
+- **Audit optional category cards:** Audit's seven **Optional hardening**
+  categories render as compact expandable `.audit-group` cards sorted
+  attention first (fail, warning, unknown, checking, pass, skipped). Each header
+  has an `h3` disclosure button with `aria-expanded`/`aria-controls`, a status
+  badge beside the title, one scope description and one compact **Learn more**
+  link; attention and actionable categories open by default, quiet pass and
+  skipped categories stay collapsed with their bodies hidden in the DOM, and
+  single-check categories hide the repeated row title. Narrow headers keep a
+  wrapping row with `flex: 0 0 auto` copy so the column header rule cannot create
+  empty vertical space (the same basis was also guarded for nested deep-scan
+  results). **Essentials** gained its own **Learn more** link (`#essentials`) and
+  the Optional hardening wrapper points at `#optional-hardening`. The visual
+  harness and accessibility mock now include the core's essential
+  active-firewall row beside optional detail rows; the organization flow
+  asserts ordering, default expansion, keyboard toggling, hidden collapsed
+  bodies, one guide link per category, suppressed duplicate titles and the
+  hide-missing filter. The guide and MDX mirror, UI inventory, design notes,
+  landing preview chips/footer, showcase captions, feature copy, fork status and
+  changelog were synced. Proof: desktop typecheck/build, 171 Bun tests, 27
+  Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page website
+  build/link checks, local visual review of the app at desktop/tablet/phone
+  widths and the site in light/dark, all 13 captures recaptured (1 changed:
+  `audit_view`) and pixel-verified with reviewed manifest/provenance, catalogs
+  regenerated to 1,878 messages (Japanese draft 1,389 of 1,878), and the full
+  static/deep audit; the AppStream pin is refreshed in the follow-up pin commit
+  because it names the screenshot commit's immutable SHA. No live Polkit prompt,
+  package installation, service change, tray/desktop click, external submission
+  or real malware sample was run.
 
 ### Update 2026-12-19
 
@@ -93,9 +124,9 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Alpine-in-Flatpak OpenRC controls), 56 desktop axe page runs
   and 26 website runs with no violations, website build/link checks, all 13
   screenshots recaptured/reviewed with current manifest/provenance and
-  AppStream now pins the screenshot commit `4d38ae48` in the follow-up pin
-  commit, 1,877-string catalogs (Japanese draft 1,389) with refreshed
-  POT source-line references, and the full static/deep audit with 0 failures.
+  AppStream pin refreshed in the follow-up pin commit, 1,878-string catalogs
+  (Japanese draft 1,389 of 1,878) with refreshed POT source-line references,
+  and the full static/deep audit with 0 failures.
   No live Polkit prompt, package installation, service lifecycle change,
   tray/desktop click, external submission or real malware sample was
   exercised; those remain explicit human boundaries.

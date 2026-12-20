@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 19:48-0500\n"
+"POT-Creation-Date: 2026-12-19 23:27-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3002,7 +3002,7 @@ msgstr ""
 #: desktop/src/App.tsx:1282 desktop/src/App.tsx:1286
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:393
 #: desktop/src/pages/Database.tsx:419 desktop/src/pages/Logs.tsx:471
-#: desktop/src/pages/Network.tsx:575 desktop/src/pages/Profiles.tsx:261
+#: desktop/src/pages/Network.tsx:576 desktop/src/pages/Profiles.tsx:261
 #: desktop/src/pages/Profiles.tsx:262 desktop/src/pages/Quarantine.tsx:423
 #: desktop/src/pages/Results.tsx:259 desktop/src/pages/Scan.tsx:287
 #: desktop/src/pages/Scan.tsx:947 desktop/src/pages/SettingsPreferences.tsx:698
@@ -3070,7 +3070,7 @@ msgid "Not now"
 msgstr ""
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:814 desktop/src/pages/Components.tsx:410
+#: desktop/src/pages/Audit.tsx:856 desktop/src/pages/Components.tsx:410
 msgid "Installing…"
 msgstr ""
 
@@ -3136,8 +3136,8 @@ msgstr ""
 msgid "Could not open documentation: {error}"
 msgstr ""
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:833
-#: desktop/src/pages/Network.tsx:575
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:875
+#: desktop/src/pages/Network.tsx:576
 msgid "Open in browser"
 msgstr ""
 
@@ -3356,7 +3356,7 @@ msgid "Error"
 msgstr ""
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:52
-#: desktop/src/pages/Network.tsx:499 desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:500 desktop/src/pages/Network.tsx:501
 msgid "Retry"
 msgstr ""
 
@@ -3409,7 +3409,7 @@ msgid "Cancelled"
 msgstr ""
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
-#: desktop/src/pages/Audit.tsx:610 desktop/src/pages/Audit.tsx:741
+#: desktop/src/pages/Audit.tsx:620 desktop/src/pages/Audit.tsx:782
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Components.tsx:330
 #: desktop/src/pages/Components.tsx:332 desktop/src/pages/Database.tsx:94
 #: desktop/src/pages/Logs.tsx:116 desktop/src/pages/Logs.tsx:131
@@ -3494,7 +3494,7 @@ msgid ""
 "Optional administrator-authorized Lynis, chkrootkit, and rkhunter scans."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:662
 msgid "Checking"
 msgstr ""
 
@@ -3515,164 +3515,164 @@ msgid "Skipped"
 msgstr ""
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:289
+#: desktop/src/pages/Audit.tsx:298
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:298
+#: desktop/src/pages/Audit.tsx:307
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:299
+#: desktop/src/pages/Audit.tsx:308
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:300
+#: desktop/src/pages/Audit.tsx:309
 msgid "Security audit completed"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:339
+#: desktop/src/pages/Audit.tsx:348
 msgid "Could not receive progressive audit results: {error}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:406
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:411
 msgid "The selected application did not start"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:415
+#: desktop/src/pages/Audit.tsx:424
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:427
 msgid "Portmaster authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:420
+#: desktop/src/pages/Audit.tsx:429
 msgid "Portmaster authorization was not granted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Audit.tsx:521
+#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Audit.tsx:530
 #: desktop/src/pages/Components.tsx:263 desktop/src/pages/Components.tsx:295
 msgid "Administrator authorization was cancelled."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:491 desktop/src/pages/Components.tsx:299
+#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Components.tsx:299
 msgid "The service request did not complete."
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Components.tsx:304
+#: desktop/src/pages/Audit.tsx:505 desktop/src/pages/Components.tsx:304
 msgid "Started {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:501 desktop/src/pages/Components.tsx:309
+#: desktop/src/pages/Audit.tsx:510 desktop/src/pages/Components.tsx:309
 msgid "Stopped {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:525 desktop/src/pages/Components.tsx:267
+#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Components.tsx:267
 msgid "The package install did not complete."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:273
+#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:273
 msgid "Installed {name}. Reboot to finish."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:532 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:566
+#: desktop/src/pages/Audit.tsx:576
 msgid "Running all security scans…"
 msgstr ""
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Audit.tsx:634
+#: desktop/src/pages/Audit.tsx:578 desktop/src/pages/Audit.tsx:644
 msgid "Running {tool}…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:573
+#: desktop/src/pages/Audit.tsx:583
 msgid "Run all security scans"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:579
+#: desktop/src/pages/Audit.tsx:589
 msgid "System security audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:580
+#: desktop/src/pages/Audit.tsx:590
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
 "authorization."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:587
+#: desktop/src/pages/Audit.tsx:597
 msgid "Auditing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:587
+#: desktop/src/pages/Audit.tsx:597
 msgid "Refresh audit"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:592
+#: desktop/src/pages/Audit.tsx:602
 msgid "Hide missing optional items"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:593
+#: desktop/src/pages/Audit.tsx:603
 msgid "Include limited local malware scan"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:602 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:612 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:612
 msgid "Checking your system…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:612
 msgid "Action recommended"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid "Essential security checks are passing."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid "Running the essential security checks."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:607
+#: desktop/src/pages/Audit.tsx:617
 msgid "Issues"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:608
+#: desktop/src/pages/Audit.tsx:618
 msgid "Warnings"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:609
+#: desktop/src/pages/Audit.tsx:619
 msgid "Passed"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:617
+#: desktop/src/pages/Audit.tsx:627
 msgid "Deep scans"
 msgstr ""
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:618
+#: desktop/src/pages/Audit.tsx:628
 msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
@@ -3680,172 +3680,176 @@ msgid ""
 msgstr ""
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:624
+#: desktop/src/pages/Audit.tsx:634
 msgid "Learn more about Deep scans"
 msgstr ""
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:639
+#: desktop/src/pages/Audit.tsx:649
 msgid "Run {tool}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:654
+#: desktop/src/pages/Audit.tsx:666
 msgid "Essentials"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:654
+#: desktop/src/pages/Audit.tsx:667
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:662
+#: desktop/src/pages/Audit.tsx:670
+msgid "Learn more about Essentials"
+msgstr ""
+
+#: desktop/src/pages/Audit.tsx:680
 msgid "Optional hardening"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:663
+#: desktop/src/pages/Audit.tsx:681
 msgid ""
 "Optional hardening checks cover firewall, access control, updates, intrusion "
 "detection, SSH, and application firewalls. They are informational and do not "
-"affect the Protected status above."
+"affect the Protected status above; categories needing attention open first."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:666
+#: desktop/src/pages/Audit.tsx:684
 msgid "Learn more about optional hardening checks"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:672
+#: desktop/src/pages/Audit.tsx:690
 msgid "Acknowledged"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:673
+#: desktop/src/pages/Audit.tsx:691
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:678
+#: desktop/src/pages/Audit.tsx:696
 msgid "Revoking…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:678
+#: desktop/src/pages/Audit.tsx:696
 msgid "Revoke"
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:704
+#: desktop/src/pages/Audit.tsx:723
 msgid "Portmaster — not detected (optional)"
 msgstr ""
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:709
+#: desktop/src/pages/Audit.tsx:728
 msgid "Portmaster — could not probe"
 msgstr ""
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:721
+#: desktop/src/pages/Audit.tsx:762
 #: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:729
+#: desktop/src/pages/Audit.tsx:770
 msgid "No audit details were returned."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:751
+#: desktop/src/pages/Audit.tsx:792
 msgid "All interfaces"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:752
+#: desktop/src/pages/Audit.tsx:793
 msgid "IPv6"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:752
+#: desktop/src/pages/Audit.tsx:793
 msgid "IPv4"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:753 desktop/src/pages/Database.tsx:89
+#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Database.tsx:89
 #: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:344
 #: desktop/src/pages/Overview.tsx:54 desktop/src/pages/Scan.tsx:872
 msgid "Unavailable"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:757
+#: desktop/src/pages/Audit.tsx:798
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Audit.tsx:757
+#: desktop/src/pages/Audit.tsx:798
 msgid "Snapshot limit reached"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:759
+#: desktop/src/pages/Audit.tsx:800
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Protocol"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:340
+#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:340
 msgid "Local address"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Port"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Binding"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:345
+#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:345
 msgid "Process"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:797 desktop/src/pages/Components.tsx:250
+#: desktop/src/pages/Audit.tsx:839 desktop/src/pages/Components.tsx:250
 msgid "Command copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:799 desktop/src/pages/Components.tsx:253
+#: desktop/src/pages/Audit.tsx:841 desktop/src/pages/Components.tsx:253
 msgid "Could not copy command: {error}"
 msgstr ""
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:815 desktop/src/pages/Components.tsx:411
+#: desktop/src/pages/Audit.tsx:857 desktop/src/pages/Components.tsx:411
 msgid "Install {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:821 desktop/src/pages/Components.tsx:419
+#: desktop/src/pages/Audit.tsx:863 desktop/src/pages/Components.tsx:419
 msgid "Start {name}"
 msgstr ""
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:826 desktop/src/pages/Components.tsx:424
+#: desktop/src/pages/Audit.tsx:868 desktop/src/pages/Components.tsx:424
 msgid "Stop {name}"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:831
+#: desktop/src/pages/Audit.tsx:873
 msgid "Authorizing…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:833
+#: desktop/src/pages/Audit.tsx:875
 msgid "Learn more (opens in browser)"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:834
+#: desktop/src/pages/Audit.tsx:876
 msgid "Acknowledging…"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:834
+#: desktop/src/pages/Audit.tsx:876
 msgid "Acknowledge"
 msgstr ""
 
-#: desktop/src/pages/Audit.tsx:836 desktop/src/pages/Components.tsx:466
+#: desktop/src/pages/Audit.tsx:878 desktop/src/pages/Components.tsx:466
 #: desktop/src/pages/Logs.tsx:447 desktop/src/pages/Logs.tsx:472
 #: desktop/src/pages/Scan.tsx:905 desktop/src/pages/Scan.tsx:950
 #: desktop/src/pages/SettingsPreferences.tsx:812
@@ -5232,7 +5236,7 @@ msgstr ""
 msgid "Saved logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Network.tsx:494
 #: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:218
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:238
 #: desktop/src/pages/Profiles.tsx:239
@@ -5271,7 +5275,7 @@ msgid "Previous scan and update operations"
 msgstr ""
 
 #: desktop/src/pages/Logs.tsx:425 desktop/src/pages/Logs.tsx:459
-#: desktop/src/pages/Network.tsx:493 desktop/src/pages/Overview.tsx:151
+#: desktop/src/pages/Network.tsx:494 desktop/src/pages/Overview.tsx:151
 #: desktop/src/pages/Quarantine.tsx:375
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
@@ -5315,7 +5319,7 @@ msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Network.tsx:564
+#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Network.tsx:565
 msgid "Load More"
 msgstr ""
 
@@ -5382,8 +5386,8 @@ msgid ""
 "undone."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:253 desktop/src/pages/Network.tsx:507
-#: desktop/src/pages/Network.tsx:522
+#: desktop/src/pages/Network.tsx:253 desktop/src/pages/Network.tsx:508
+#: desktop/src/pages/Network.tsx:523
 msgid "Listening and bound"
 msgstr ""
 
@@ -5423,7 +5427,7 @@ msgstr ""
 msgid "Could not copy address: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:316 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Network.tsx:316 desktop/src/pages/Network.tsx:568
 msgid "Open VirusTotal IP report"
 msgstr ""
 
@@ -5440,7 +5444,7 @@ msgid "Remote address"
 msgstr ""
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:347 desktop/src/pages/Network.tsx:537
+#: desktop/src/pages/Network.tsx:347 desktop/src/pages/Network.tsx:538
 msgid "PID {pid}"
 msgstr ""
 
@@ -5456,143 +5460,143 @@ msgstr ""
 msgid "Could not load network connections. Try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:460
+#: desktop/src/pages/Network.tsx:461
 msgid "The VirusTotal report address was invalid."
 msgstr ""
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:469
+#: desktop/src/pages/Network.tsx:470
 msgid "Could not open VirusTotal: {error}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:487
+#: desktop/src/pages/Network.tsx:488
 msgid "Network Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:488
+#: desktop/src/pages/Network.tsx:489
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Network.tsx:494
 msgid "Refreshing…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:498
+#: desktop/src/pages/Network.tsx:499
 msgid "Loading network connections…"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:501
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:504
+#: desktop/src/pages/Network.tsx:505
 msgid "Counts cover the full snapshot; filters below narrow the list."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:506 desktop/src/pages/Network.tsx:526
+#: desktop/src/pages/Network.tsx:507 desktop/src/pages/Network.tsx:527
 msgid "Sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:508 desktop/src/pages/Network.tsx:523
+#: desktop/src/pages/Network.tsx:509 desktop/src/pages/Network.tsx:524
 msgid "Connections"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:511
 msgid "Network snapshot"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:513
+#: desktop/src/pages/Network.tsx:514
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:513
+#: desktop/src/pages/Network.tsx:514
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:514
+#: desktop/src/pages/Network.tsx:515
 msgid "Captured at {time}"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:520
+#: desktop/src/pages/Network.tsx:521
 msgid "Network socket filter"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:521
+#: desktop/src/pages/Network.tsx:522
 msgid "All"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:525
+#: desktop/src/pages/Network.tsx:526
 msgid "Network view"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:527
+#: desktop/src/pages/Network.tsx:528
 msgid "By Program"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:529
+#: desktop/src/pages/Network.tsx:530
 msgid "Search sockets"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:529
+#: desktop/src/pages/Network.tsx:530
 msgid "Search address, port, process, or PID"
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:531
+#: desktop/src/pages/Network.tsx:532
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No socket records could be read from this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No network sockets were found in this snapshot."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No sockets match the current filters."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "Network sockets by program"
 msgstr ""
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:543
+#: desktop/src/pages/Network.tsx:544
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/Network.tsx:555
+#: desktop/src/pages/Network.tsx:556
 msgid "Network sockets"
 msgstr ""
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:558
+#: desktop/src/pages/Network.tsx:559
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] ""
 msgstr[1] ""
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:568
+#: desktop/src/pages/Network.tsx:569
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:573
+#: desktop/src/pages/Network.tsx:574
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr ""
 
-#: desktop/src/pages/Network.tsx:575
+#: desktop/src/pages/Network.tsx:576
 msgid "Opening…"
 msgstr ""
 

@@ -107,7 +107,7 @@ const auditCheck = (id: string, name: string, status: string, detail: string, ex
   service_name: null,
   install_target: null,
   optional_missing: false,
-  essential: true,
+  essential: false,
   listening_ports: null,
   ...extra,
 });
@@ -285,8 +285,11 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
   "audit.run": () => ({
     timestamp: Math.floor(NOW / 1000),
     sections: [
-      { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [auditCheck("clamav-db", "Virus definitions", "pass", "Definitions are current.")] },
-      { category: "firewall", title: "Firewall", icon_name: "network", overall_status: "warning", checks: [auditCheck("ufw", "UFW", "warning", "The firewall is inactive.")] },
+      { category: "clamav_health", title: "ClamAV Health", icon_name: "shield", overall_status: "pass", checks: [auditCheck("clamav-db", "Virus definitions", "pass", "Definitions are current.", { essential: true })] },
+      { category: "firewall", title: "Firewall", icon_name: "network", overall_status: "warning", checks: [
+        auditCheck("firewall", "Firewall", "warning", "No active firewall manager was detected.", { essential: true, recommendation: "Enable UFW or Firewalld to protect the system." }),
+        auditCheck("ufw", "UFW", "warning", "The firewall is inactive."),
+      ] },
       { category: "intrusion_detection", title: "Intrusion Detection", icon_name: "warning", overall_status: "warning", checks: [auditCheck("fail2ban", "fail2ban", "warning", "fail2ban is installed but not running", { service_name: "fail2ban", essential: false })] },
     ],
   }),

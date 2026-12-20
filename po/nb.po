@@ -62,7 +62,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 19:48-0500\n"
+"POT-Creation-Date: 2026-12-19 23:27-0500\n"
 "PO-Revision-Date: 2026-10-17 12:00+0200\n"
 "Last-Translator: John Erling Blad <jeblad@gmail.com>\n"
 "Language-Team: Norwegian Bokmål\n"
@@ -3253,7 +3253,7 @@ msgstr "Husk valget mitt"
 #: desktop/src/App.tsx:1282 desktop/src/App.tsx:1286
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:393
 #: desktop/src/pages/Database.tsx:419 desktop/src/pages/Logs.tsx:471
-#: desktop/src/pages/Network.tsx:575 desktop/src/pages/Profiles.tsx:261
+#: desktop/src/pages/Network.tsx:576 desktop/src/pages/Profiles.tsx:261
 #: desktop/src/pages/Profiles.tsx:262 desktop/src/pages/Quarantine.tsx:423
 #: desktop/src/pages/Results.tsx:259 desktop/src/pages/Scan.tsx:287
 #: desktop/src/pages/Scan.tsx:947 desktop/src/pages/SettingsPreferences.tsx:698
@@ -3325,7 +3325,7 @@ msgid "Not now"
 msgstr "Ikke nå"
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:814 desktop/src/pages/Components.tsx:410
+#: desktop/src/pages/Audit.tsx:856 desktop/src/pages/Components.tsx:410
 msgid "Installing…"
 msgstr "Installerer …"
 
@@ -3396,8 +3396,8 @@ msgstr "Konfigurasjonsinnhold"
 msgid "Could not open documentation: {error}"
 msgstr "Kunne ikke åpne dokumentasjonen: {error}"
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:833
-#: desktop/src/pages/Network.tsx:575
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:875
+#: desktop/src/pages/Network.tsx:576
 msgid "Open in browser"
 msgstr "Åpne i nettleseren"
 
@@ -3637,7 +3637,7 @@ msgid "Error"
 msgstr "Feil"
 
 #: desktop/src/UiErrorBoundary.tsx:40 desktop/src/main.tsx:52
-#: desktop/src/pages/Network.tsx:499 desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:500 desktop/src/pages/Network.tsx:501
 msgid "Retry"
 msgstr "Prøv på nytt"
 
@@ -3690,7 +3690,7 @@ msgid "Cancelled"
 msgstr "Kansellert"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
-#: desktop/src/pages/Audit.tsx:610 desktop/src/pages/Audit.tsx:741
+#: desktop/src/pages/Audit.tsx:620 desktop/src/pages/Audit.tsx:782
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Components.tsx:330
 #: desktop/src/pages/Components.tsx:332 desktop/src/pages/Database.tsx:94
 #: desktop/src/pages/Logs.tsx:116 desktop/src/pages/Logs.tsx:131
@@ -3788,7 +3788,7 @@ msgid ""
 msgstr ""
 "Valgfrie administratorautoriserte Lynis-, chkrootkit- og rkhunter-skann."
 
-#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:652
+#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:662
 msgid "Checking"
 msgstr "Kontrollerer"
 
@@ -3809,100 +3809,100 @@ msgid "Skipped"
 msgstr "Hoppet over"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:289
+#: desktop/src/pages/Audit.tsx:298
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Begrenset lokal skanning: {files} filer kontrollert, {threats} trusler funnet"
 
-#: desktop/src/pages/Audit.tsx:298
+#: desktop/src/pages/Audit.tsx:307
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} sikkerhetsproblem trenger oppmerksomhet"
 msgstr[1] "{count} sikkerhetsproblemer trenger oppmerksomhet"
 
-#: desktop/src/pages/Audit.tsx:299
+#: desktop/src/pages/Audit.tsx:308
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} revisjonssjekk må gjennomgås"
 msgstr[1] "{count} revisjonssjekker må gjennomgås"
 
-#: desktop/src/pages/Audit.tsx:300
+#: desktop/src/pages/Audit.tsx:309
 msgid "Security audit completed"
 msgstr "Sikkerhetsrevisjon fullført"
 
-#: desktop/src/pages/Audit.tsx:339
+#: desktop/src/pages/Audit.tsx:348
 msgid "Could not receive progressive audit results: {error}"
 msgstr "Kunne ikke motta progressive revisjonsresultater: {error}"
 
-#: desktop/src/pages/Audit.tsx:397
+#: desktop/src/pages/Audit.tsx:406
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "Revisjonen oppga en ustøttet handling for å starte GUI."
 
-#: desktop/src/pages/Audit.tsx:402
+#: desktop/src/pages/Audit.tsx:411
 msgid "The selected application did not start"
 msgstr "Det valgte programmet startet ikke"
 
-#: desktop/src/pages/Audit.tsx:415
+#: desktop/src/pages/Audit.tsx:424
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Portmaster-autorisasjon gitt; oppdaterer revisjonen."
 
-#: desktop/src/pages/Audit.tsx:418
+#: desktop/src/pages/Audit.tsx:427
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmaster-autorisasjonen ble kansellert."
 
-#: desktop/src/pages/Audit.tsx:420
+#: desktop/src/pages/Audit.tsx:429
 msgid "Portmaster authorization was not granted."
 msgstr "Portmaster-autorisasjon ble ikke gitt."
 
-#: desktop/src/pages/Audit.tsx:487 desktop/src/pages/Audit.tsx:521
+#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Audit.tsx:530
 #: desktop/src/pages/Components.tsx:263 desktop/src/pages/Components.tsx:295
 msgid "Administrator authorization was cancelled."
 msgstr "Administratorautorisasjonen ble avbrutt."
 
-#: desktop/src/pages/Audit.tsx:491 desktop/src/pages/Components.tsx:299
+#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Components.tsx:299
 msgid "The service request did not complete."
 msgstr "Tjenesteforespørselen ble ikke fullført."
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Components.tsx:304
+#: desktop/src/pages/Audit.tsx:505 desktop/src/pages/Components.tsx:304
 msgid "Started {name}"
 msgstr "{name} startet"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:501 desktop/src/pages/Components.tsx:309
+#: desktop/src/pages/Audit.tsx:510 desktop/src/pages/Components.tsx:309
 msgid "Stopped {name}"
 msgstr "{name} stoppet"
 
-#: desktop/src/pages/Audit.tsx:525 desktop/src/pages/Components.tsx:267
+#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Components.tsx:267
 msgid "The package install did not complete."
 msgstr "Pakkeinstallasjonen ble ikke fullført."
 
-#: desktop/src/pages/Audit.tsx:531 desktop/src/pages/Components.tsx:273
+#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:273
 msgid "Installed {name}. Reboot to finish."
 msgstr "Installert: {name}. Start på nytt for å fullføre."
 
-#: desktop/src/pages/Audit.tsx:532 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}"
 msgstr "{name} installert"
 
-#: desktop/src/pages/Audit.tsx:566
+#: desktop/src/pages/Audit.tsx:576
 msgid "Running all security scans…"
 msgstr "Running all security scans…"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:568 desktop/src/pages/Audit.tsx:634
+#: desktop/src/pages/Audit.tsx:578 desktop/src/pages/Audit.tsx:644
 msgid "Running {tool}…"
 msgstr "Kjører {tool}…"
 
-#: desktop/src/pages/Audit.tsx:573
+#: desktop/src/pages/Audit.tsx:583
 msgid "Run all security scans"
 msgstr "Run all security scans"
 
-#: desktop/src/pages/Audit.tsx:579
+#: desktop/src/pages/Audit.tsx:589
 msgid "System security audit"
 msgstr "Systemsikkerhetsrevisjon"
 
-#: desktop/src/pages/Audit.tsx:580
+#: desktop/src/pages/Audit.tsx:590
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
@@ -3912,66 +3912,66 @@ msgstr ""
 "eller stopp beskyttelser. Handlinger kjøres bare når du velger dem, og ber "
 "om administratorautorisasjon."
 
-#: desktop/src/pages/Audit.tsx:587
+#: desktop/src/pages/Audit.tsx:597
 msgid "Auditing…"
 msgstr "Revisjon …"
 
-#: desktop/src/pages/Audit.tsx:587
+#: desktop/src/pages/Audit.tsx:597
 msgid "Refresh audit"
 msgstr "Oppdater revisjonen"
 
-#: desktop/src/pages/Audit.tsx:592
+#: desktop/src/pages/Audit.tsx:602
 msgid "Hide missing optional items"
 msgstr "Hide missing optional items"
 
-#: desktop/src/pages/Audit.tsx:593
+#: desktop/src/pages/Audit.tsx:603
 msgid "Include limited local malware scan"
 msgstr "Inkluder begrenset lokal malwareskanning"
 
-#: desktop/src/pages/Audit.tsx:602 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:612 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "Beskyttet"
 
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:612
 msgid "Checking your system…"
 msgstr "Checking your system…"
 
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:612
 msgid "Action recommended"
 msgstr "Action recommended"
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid "Essential security checks are passing."
 msgstr "Essential security checks are passing."
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid "Running the essential security checks."
 msgstr "Running the essential security checks."
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:613
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "One or more essential checks need your attention. Review Essentials below."
 
-#: desktop/src/pages/Audit.tsx:607
+#: desktop/src/pages/Audit.tsx:617
 msgid "Issues"
 msgstr "Issues"
 
-#: desktop/src/pages/Audit.tsx:608
+#: desktop/src/pages/Audit.tsx:618
 msgid "Warnings"
 msgstr "Warnings"
 
-#: desktop/src/pages/Audit.tsx:609
+#: desktop/src/pages/Audit.tsx:619
 msgid "Passed"
 msgstr "Passed"
 
-#: desktop/src/pages/Audit.tsx:617
+#: desktop/src/pages/Audit.tsx:627
 msgid "Deep scans"
 msgstr "Dype skanninger"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:618
+#: desktop/src/pages/Audit.tsx:628
 msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
@@ -3982,20 +3982,20 @@ msgstr ""
 "Installer-knapp i resultatet."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:624
+#: desktop/src/pages/Audit.tsx:634
 msgid "Learn more about Deep scans"
 msgstr "Lær mer om dybdeskann"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:639
+#: desktop/src/pages/Audit.tsx:649
 msgid "Run {tool}"
 msgstr "Kjør {tool}"
 
-#: desktop/src/pages/Audit.tsx:654
+#: desktop/src/pages/Audit.tsx:666
 msgid "Essentials"
 msgstr "Essentials"
 
-#: desktop/src/pages/Audit.tsx:654
+#: desktop/src/pages/Audit.tsx:667
 msgid ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
@@ -4003,26 +4003,30 @@ msgstr ""
 "These checks drive the Protected status above. Acknowledged checks are no "
 "longer counted."
 
-#: desktop/src/pages/Audit.tsx:662
+#: desktop/src/pages/Audit.tsx:670
+msgid "Learn more about Essentials"
+msgstr "Learn more about Essentials"
+
+#: desktop/src/pages/Audit.tsx:680
 msgid "Optional hardening"
 msgstr "Optional hardening"
 
-#: desktop/src/pages/Audit.tsx:663
+#: desktop/src/pages/Audit.tsx:681
 msgid ""
 "Optional hardening checks cover firewall, access control, updates, intrusion "
 "detection, SSH, and application firewalls. They are informational and do not "
-"affect the Protected status above."
-msgstr "Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above."
+"affect the Protected status above; categories needing attention open first."
+msgstr "Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention open first."
 
-#: desktop/src/pages/Audit.tsx:666
+#: desktop/src/pages/Audit.tsx:684
 msgid "Learn more about optional hardening checks"
 msgstr "Learn more about optional hardening checks"
 
-#: desktop/src/pages/Audit.tsx:672
+#: desktop/src/pages/Audit.tsx:690
 msgid "Acknowledged"
 msgstr "Acknowledged"
 
-#: desktop/src/pages/Audit.tsx:673
+#: desktop/src/pages/Audit.tsx:691
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -4030,129 +4034,129 @@ msgstr ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
 
-#: desktop/src/pages/Audit.tsx:678
+#: desktop/src/pages/Audit.tsx:696
 msgid "Revoking…"
 msgstr "Revoking…"
 
-#: desktop/src/pages/Audit.tsx:678
+#: desktop/src/pages/Audit.tsx:696
 msgid "Revoke"
 msgstr "Revoke"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:704
+#: desktop/src/pages/Audit.tsx:723
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster – ikke funnet (valgfritt)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:709
+#: desktop/src/pages/Audit.tsx:728
 msgid "Portmaster — could not probe"
 msgstr "Portmaster – kunne ikke undersøkes"
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:721
+#: desktop/src/pages/Audit.tsx:762
 #: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr "Lær mer om {section}"
 
-#: desktop/src/pages/Audit.tsx:729
+#: desktop/src/pages/Audit.tsx:770
 msgid "No audit details were returned."
 msgstr "Ingen revisjonsdetaljer ble returnert."
 
-#: desktop/src/pages/Audit.tsx:751
+#: desktop/src/pages/Audit.tsx:792
 msgid "All interfaces"
 msgstr "All interfaces"
 
-#: desktop/src/pages/Audit.tsx:752
+#: desktop/src/pages/Audit.tsx:793
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:752
+#: desktop/src/pages/Audit.tsx:793
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:753 desktop/src/pages/Database.tsx:89
+#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Database.tsx:89
 #: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:344
 #: desktop/src/pages/Overview.tsx:54 desktop/src/pages/Scan.tsx:872
 msgid "Unavailable"
 msgstr "Utilgjengelig"
 
-#: desktop/src/pages/Audit.tsx:757
+#: desktop/src/pages/Audit.tsx:798
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} listener row"
 msgstr[1] "{count} listener rows"
 
-#: desktop/src/pages/Audit.tsx:757
+#: desktop/src/pages/Audit.tsx:798
 msgid "Snapshot limit reached"
 msgstr "Snapshot limit reached"
 
-#: desktop/src/pages/Audit.tsx:759
+#: desktop/src/pages/Audit.tsx:800
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Protocol"
 msgstr "Protocol"
 
-#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:340
+#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:340
 msgid "Local address"
 msgstr "Lokal adresse"
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:761
+#: desktop/src/pages/Audit.tsx:802
 msgid "Binding"
 msgstr "Binding"
 
-#: desktop/src/pages/Audit.tsx:761 desktop/src/pages/Network.tsx:345
+#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:345
 msgid "Process"
 msgstr "Prosess"
 
-#: desktop/src/pages/Audit.tsx:797 desktop/src/pages/Components.tsx:250
+#: desktop/src/pages/Audit.tsx:839 desktop/src/pages/Components.tsx:250
 msgid "Command copied to clipboard"
 msgstr "Kommandoen er kopiert til utklippstavlen"
 
-#: desktop/src/pages/Audit.tsx:799 desktop/src/pages/Components.tsx:253
+#: desktop/src/pages/Audit.tsx:841 desktop/src/pages/Components.tsx:253
 msgid "Could not copy command: {error}"
 msgstr "Kunne ikke kopiere kommandoen: {error}"
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:815 desktop/src/pages/Components.tsx:411
+#: desktop/src/pages/Audit.tsx:857 desktop/src/pages/Components.tsx:411
 msgid "Install {name}"
 msgstr "Installer {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:821 desktop/src/pages/Components.tsx:419
+#: desktop/src/pages/Audit.tsx:863 desktop/src/pages/Components.tsx:419
 msgid "Start {name}"
 msgstr "Start {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:826 desktop/src/pages/Components.tsx:424
+#: desktop/src/pages/Audit.tsx:868 desktop/src/pages/Components.tsx:424
 msgid "Stop {name}"
 msgstr "Stopp {name}"
 
-#: desktop/src/pages/Audit.tsx:831
+#: desktop/src/pages/Audit.tsx:873
 msgid "Authorizing…"
 msgstr "Godkjenner …"
 
-#: desktop/src/pages/Audit.tsx:833
+#: desktop/src/pages/Audit.tsx:875
 msgid "Learn more (opens in browser)"
 msgstr "Learn more (opens in browser)"
 
-#: desktop/src/pages/Audit.tsx:834
+#: desktop/src/pages/Audit.tsx:876
 msgid "Acknowledging…"
 msgstr "Acknowledging…"
 
-#: desktop/src/pages/Audit.tsx:834
+#: desktop/src/pages/Audit.tsx:876
 msgid "Acknowledge"
 msgstr "Acknowledge"
 
-#: desktop/src/pages/Audit.tsx:836 desktop/src/pages/Components.tsx:466
+#: desktop/src/pages/Audit.tsx:878 desktop/src/pages/Components.tsx:466
 #: desktop/src/pages/Logs.tsx:447 desktop/src/pages/Logs.tsx:472
 #: desktop/src/pages/Scan.tsx:905 desktop/src/pages/Scan.tsx:950
 #: desktop/src/pages/SettingsPreferences.tsx:812
@@ -5631,7 +5635,7 @@ msgstr "History entries and the host ClamAV daemon at a glance."
 msgid "Saved logs"
 msgstr "Saved logs"
 
-#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Logs.tsx:392 desktop/src/pages/Network.tsx:494
 #: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Overview.tsx:218
 #: desktop/src/pages/Profiles.tsx:237 desktop/src/pages/Profiles.tsx:238
 #: desktop/src/pages/Profiles.tsx:239
@@ -5670,7 +5674,7 @@ msgid "Previous scan and update operations"
 msgstr "Tidligere skanninger og oppdateringer"
 
 #: desktop/src/pages/Logs.tsx:425 desktop/src/pages/Logs.tsx:459
-#: desktop/src/pages/Network.tsx:493 desktop/src/pages/Overview.tsx:151
+#: desktop/src/pages/Network.tsx:494 desktop/src/pages/Overview.tsx:151
 #: desktop/src/pages/Quarantine.tsx:375
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
@@ -5717,7 +5721,7 @@ msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "{shown} av {total} lastet logg vist"
 msgstr[1] "{shown} av {total} innlastede logger vist"
 
-#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Network.tsx:564
+#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Network.tsx:565
 msgid "Load More"
 msgstr "Last inn mer"
 
@@ -5784,8 +5788,8 @@ msgid ""
 "undone."
 msgstr "Dette sletter alle tidligere logger permanent. Dette kan ikke angres."
 
-#: desktop/src/pages/Network.tsx:253 desktop/src/pages/Network.tsx:507
-#: desktop/src/pages/Network.tsx:522
+#: desktop/src/pages/Network.tsx:253 desktop/src/pages/Network.tsx:508
+#: desktop/src/pages/Network.tsx:523
 msgid "Listening and bound"
 msgstr "Lytter og bundet"
 
@@ -5827,7 +5831,7 @@ msgstr "Adressen er kopiert til utklippstavlen"
 msgid "Could not copy address: {error}"
 msgstr "Kunne ikke kopiere adressen: {error}"
 
-#: desktop/src/pages/Network.tsx:316 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Network.tsx:316 desktop/src/pages/Network.tsx:568
 msgid "Open VirusTotal IP report"
 msgstr "Åpne VirusTotal IP-rapport"
 
@@ -5844,7 +5848,7 @@ msgid "Remote address"
 msgstr "Ekstern adresse"
 
 #. Translators: Preserve the {pid} placeholder. It is a numeric process ID.
-#: desktop/src/pages/Network.tsx:347 desktop/src/pages/Network.tsx:537
+#: desktop/src/pages/Network.tsx:347 desktop/src/pages/Network.tsx:538
 msgid "PID {pid}"
 msgstr "PID {pid}"
 
@@ -5860,34 +5864,34 @@ msgstr "Ukjent prosess"
 msgid "Could not load network connections. Try again."
 msgstr "Kunne ikke laste nettverkstilkoblinger. Prøv igjen."
 
-#: desktop/src/pages/Network.tsx:460
+#: desktop/src/pages/Network.tsx:461
 msgid "The VirusTotal report address was invalid."
 msgstr "VirusTotal-rapportadressen var ugyldig."
 
 #. Translators: Preserve the {error} placeholder. It is a technical browser-opening error.
-#: desktop/src/pages/Network.tsx:469
+#: desktop/src/pages/Network.tsx:470
 msgid "Could not open VirusTotal: {error}"
 msgstr "Kunne ikke åpne VirusTotal: {error}"
 
-#: desktop/src/pages/Network.tsx:487
+#: desktop/src/pages/Network.tsx:488
 msgid "Network Connections"
 msgstr "Nettverkstilkoblinger"
 
-#: desktop/src/pages/Network.tsx:488
+#: desktop/src/pages/Network.tsx:489
 msgid ""
 "View the current listening ports and socket peers from one local snapshot."
 msgstr ""
 "Se gjeldende lytteporter og sokkelmotparter i ett lokalt øyeblikksbilde."
 
-#: desktop/src/pages/Network.tsx:493
+#: desktop/src/pages/Network.tsx:494
 msgid "Refreshing…"
 msgstr "Oppdaterer …"
 
-#: desktop/src/pages/Network.tsx:498
+#: desktop/src/pages/Network.tsx:499
 msgid "Loading network connections…"
 msgstr "Laster inn nettverkstilkoblinger …"
 
-#: desktop/src/pages/Network.tsx:500
+#: desktop/src/pages/Network.tsx:501
 msgid ""
 "Network information is unavailable. Check that the system socket tool is "
 "installed and try again."
@@ -5895,63 +5899,63 @@ msgstr ""
 "Nettverksinformasjon er utilgjengelig. Sjekk at systemets sokkelverktøy er "
 "installert, og prøv igjen."
 
-#: desktop/src/pages/Network.tsx:504
+#: desktop/src/pages/Network.tsx:505
 msgid "Counts cover the full snapshot; filters below narrow the list."
 msgstr "Counts cover the full snapshot; filters below narrow the list."
 
-#: desktop/src/pages/Network.tsx:506 desktop/src/pages/Network.tsx:526
+#: desktop/src/pages/Network.tsx:507 desktop/src/pages/Network.tsx:527
 msgid "Sockets"
 msgstr "Sokler"
 
-#: desktop/src/pages/Network.tsx:508 desktop/src/pages/Network.tsx:523
+#: desktop/src/pages/Network.tsx:509 desktop/src/pages/Network.tsx:524
 msgid "Connections"
 msgstr "Tilkoblinger"
 
-#: desktop/src/pages/Network.tsx:510
+#: desktop/src/pages/Network.tsx:511
 msgid "Network snapshot"
 msgstr "Network snapshot"
 
-#: desktop/src/pages/Network.tsx:513
+#: desktop/src/pages/Network.tsx:514
 msgid "The socket list was limited. This snapshot may be incomplete."
 msgstr ""
 "Sokkellisten var begrenset. Dette øyeblikksbildet kan være ufullstendig."
 
-#: desktop/src/pages/Network.tsx:513
+#: desktop/src/pages/Network.tsx:514
 msgid "Some socket records could not be read. This snapshot may be incomplete."
 msgstr ""
 "Noen sokkeloppføringer kunne ikke leses. Dette øyeblikksbildet kan være "
 "ufullstendig."
 
 #. Translators: Preserve the {time} placeholder. It is the native UTC/ISO snapshot timestamp.
-#: desktop/src/pages/Network.tsx:514
+#: desktop/src/pages/Network.tsx:515
 msgid "Captured at {time}"
 msgstr "Fanget kl. {time}"
 
-#: desktop/src/pages/Network.tsx:520
+#: desktop/src/pages/Network.tsx:521
 msgid "Network socket filter"
 msgstr "Filter for nettverkssokler"
 
-#: desktop/src/pages/Network.tsx:521
+#: desktop/src/pages/Network.tsx:522
 msgid "All"
 msgstr "Alle"
 
-#: desktop/src/pages/Network.tsx:525
+#: desktop/src/pages/Network.tsx:526
 msgid "Network view"
 msgstr "Nettverksvisning"
 
-#: desktop/src/pages/Network.tsx:527
+#: desktop/src/pages/Network.tsx:528
 msgid "By Program"
 msgstr "Etter program"
 
-#: desktop/src/pages/Network.tsx:529
+#: desktop/src/pages/Network.tsx:530
 msgid "Search sockets"
 msgstr "Søk i nettverkssokler"
 
-#: desktop/src/pages/Network.tsx:529
+#: desktop/src/pages/Network.tsx:530
 msgid "Search address, port, process, or PID"
 msgstr "Søk etter adresse, port, prosess eller PID"
 
-#: desktop/src/pages/Network.tsx:531
+#: desktop/src/pages/Network.tsx:532
 msgid ""
 "Process ownership depends on system permissions. Unavailable process "
 "information does not mean that no process owns the socket."
@@ -5959,42 +5963,42 @@ msgstr ""
 "Prosesseierskap avhenger av systemtillatelser. Utilgjengelig "
 "prosessinformasjon betyr ikke at ingen prosess eier nettverkssokkelen."
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No socket records could be read from this snapshot."
 msgstr "Ingen sokkeloppføringer kunne leses fra dette øyeblikksbildet."
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No network sockets were found in this snapshot."
 msgstr "Ingen nettverkssokler ble funnet i dette øyeblikksbildet."
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "No sockets match the current filters."
 msgstr "Ingen nettverkssokler samsvarer med gjeldende filtre."
 
-#: desktop/src/pages/Network.tsx:532
+#: desktop/src/pages/Network.tsx:533
 msgid "Network sockets by program"
 msgstr "Nettverkssokler etter program"
 
 #. Translators: Preserve the {count} placeholder. It is a socket count.
-#: desktop/src/pages/Network.tsx:543
+#: desktop/src/pages/Network.tsx:544
 msgid "{count} socket"
 msgid_plural "{count} sockets"
 msgstr[0] "{count} sokkel"
 msgstr[1] "{count} sokler"
 
-#: desktop/src/pages/Network.tsx:555
+#: desktop/src/pages/Network.tsx:556
 msgid "Network sockets"
 msgstr "Nettverkssokler"
 
 #. Translators: Preserve the {shown} and {count} placeholders. Both are socket counts.
-#: desktop/src/pages/Network.tsx:558
+#: desktop/src/pages/Network.tsx:559
 msgid "Showing {shown} of {count} matching socket"
 msgid_plural "Showing {shown} of {count} matching sockets"
 msgstr[0] "Viser {shown} av {count} samsvarende nettverkssokkel"
 msgstr[1] "Viser {shown} av {count} samsvarende nettverkssokler"
 
 #. Translators: Preserve the {address} placeholder; it is an IP address that will be disclosed to VirusTotal through the browser.
-#: desktop/src/pages/Network.tsx:568
+#: desktop/src/pages/Network.tsx:569
 msgid ""
 "Opening this report sends the IP address {address} to VirusTotal through "
 "your browser. Do not check sensitive IP addresses."
@@ -6002,11 +6006,11 @@ msgstr ""
 "Åpning av denne rapporten sender IP-adressen {address} til VirusTotal via "
 "nettleseren din. Ikke sjekk sensitive IP-adresser."
 
-#: desktop/src/pages/Network.tsx:573
+#: desktop/src/pages/Network.tsx:574
 msgid "No port, process information, or API key is sent by Linux Defender."
 msgstr "No port, process information, or API key is sent by Linux Defender."
 
-#: desktop/src/pages/Network.tsx:575
+#: desktop/src/pages/Network.tsx:576
 msgid "Opening…"
 msgstr "Åpning…"
 
@@ -9120,6 +9124,15 @@ msgstr "Systemet er beskyttet"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#~ msgid ""
+#~ "Optional hardening checks cover firewall, access control, updates, "
+#~ "intrusion detection, SSH, and application firewalls. They are "
+#~ "informational and do not affect the Protected status above."
+#~ msgstr ""
+#~ "Optional hardening checks cover firewall, access control, updates, "
+#~ "intrusion detection, SSH, and application firewalls. They are "
+#~ "informational and do not affect the Protected status above."
 
 #~ msgid ""
 #~ "Optional hardening checks are informational. They do not affect the "
