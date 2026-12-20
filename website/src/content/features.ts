@@ -56,7 +56,7 @@ export const features: Feature[] = [
     title: "Security audit and host components",
     eyebrow: "Host status",
     blurb:
-      "Review a clear audit summary with essentials first, compact attention-first optional hardening groups, and optional administrator-authorized deep scans. Components detects the host family and package format so ClamAV tool status and explicit setup actions work across formats.",
+      "Review a clear audit summary with essentials first, compact attention-first optional hardening groups that open on demand, and optional administrator-authorized deep scans whose saved results stay folded. Components detects the host family and package format so ClamAV tool status and explicit setup actions work across formats.",
     bullets: [
       "Protected status card with labeled issue, warning, pass, and unknown counts",
       "Host family, package format, and ClamAV tool status in every format",

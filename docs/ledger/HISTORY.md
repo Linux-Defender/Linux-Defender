@@ -1,3 +1,37 @@
+## 2026-12-20 Audit hierarchy, compact optional cards and folded deep results
+
+A real Tauri/WebKitGTK capture with the user's saved deep report showed the
+actual remaining mess: Essentials and Optional hardening were still below
+expanded deep-scan Finding rows, and opening the warning Firewall category
+dumped its full child list, multiple **Learn more** buttons and a 21-row Open
+Ports table into the page. `Audit.tsx` now orders the page as status card,
+**Essentials**, **Optional hardening**, **Deep scans**, and **Acknowledged**.
+All seven optional categories start collapsed with the `h3` disclosure button
+spanning the header row (title left, status badge and chevron right); the
+scope description and compact **Learn more** link are rendered only while the
+category is open. Warning/unknown child rows inside optional categories stay
+folded until opened, while actionable Install/Start/Stop/Open/Authorize rows
+remain ready; the expanded-category set lives in page state so refresh and
+service actions do not collapse the card. Deep results moved into a
+`<details class="audit-deep-results">` summary labeled **Latest deep scan
+results** with each tool's status badge; saved results start collapsed, a fresh
+deep scan opens it, and repeated deep **Finding** rows suppress their repeated
+title and start collapsed (opening reveals recommendation, upstream **Learn
+more** and **Acknowledge**). The summary body has an explicit closed state
+(`display: none`) so WebKitGTK matches Chromium behavior. Synced the guide and
+MDX mirror, UI inventory, design notes, landing preview/showcase/features, fork
+status, release notes, changelog, visual harness deep report and gettext
+catalogs (1,880 messages; Japanese draft 1,389 of 1,880). The organization
+Playwright flow now asserts the new section order, collapsed optional
+categories and children, keyboard toggling, persistent expansion after a
+service action, folded/openable deep results, suppressed repeated titles and
+the hide-missing filter. Proof: desktop typecheck/build, 171 Bun tests, 27
+Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page website
+build/link checks, real WebKitGTK window capture at 900x700 plus harness review
+at 1280 and 390 widths, all 13 captures recaptured (1 changed: `audit_view`)
+and verified 13/13 with refreshed manifest/provenance, and full static/deep
+audit; AppStream pins the screenshot commit in the follow-up pin commit.
+
 ## 2026-12-20 Audit optional category cards and attention-first layout
 
 The Audit tab's **Optional hardening** categories were seven full `h2` sections

@@ -88,14 +88,20 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   fact count at three so no tile is orphaned at tablet width.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
-- **Audit optional groups:** Audit's Optional hardening categories are compact
-  `.audit-group` cards (12px radius, `--surface` fill, hairline border) sorted
-  attention-first (fail, warning, unknown, checking, pass, skipped). The heading is an
-  `h3` disclosure button with a status badge beside it, one short description, and one
-  compact `.audit-guide-link` instead of a full button per check; attention or actionable
-  categories open by default and quiet pass/skipped categories start collapsed. At narrow
-  widths the header stays a wrapping row with `flex: 0 0 auto` copy so the column
-  header rule cannot turn the copy's flex basis into empty vertical space.
+- **Audit optional groups and deep results:** Audit's Optional hardening categories are
+  compact `.audit-group` cards (12px radius, `--surface` fill, hairline border) sorted
+  attention-first (fail, warning, unknown, checking, pass, skipped). The `h3` disclosure
+  button spans the header row with the title left and the status badge and chevron right.
+  Every category starts collapsed: its scope description and one compact
+  `.audit-guide-link` appear only when opened, along with check rows whose warning and
+  unknown details start collapsed while actionable install/service/launch rows stay
+  ready. Expanded categories persist across refreshes. The Deep scans card sits below
+  Optional hardening and holds **Run {tool}** buttons plus a collapsed
+  `.audit-deep-results` summary (**Latest deep scan results** with per-tool status
+  badges); saved results start closed, a fresh scan opens them, and deep **Finding** rows
+  start collapsed with their repeated title suppressed. At narrow widths the optional
+  header stays a wrapping row with `flex: 0 0 auto` copy so the column header rule cannot
+  turn the copy's flex basis into empty vertical space.
 
 ## How this stays true
 

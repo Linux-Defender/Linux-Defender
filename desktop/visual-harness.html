@@ -114,6 +114,15 @@
             if (a === "config.load" || a === "config.detect" || a === "config.validate") return {};
             if (a === "urlhaus.feed_url") return {};
             if (a === "config.needs_elevation") return {};
+            if (a === "audit.last") return { timestamp: 0, sections: [
+              { category: "deep_scan_lynis", title: "Lynis Security Audit", icon_name: "search", overall_status: "pass", checks: [
+                { name: "Lynis Audit", status: "pass", detail: "Audit completed (exit code 0)", info_url: "https://cisofy.com/lynis/" }
+              ] },
+              { category: "deep_scan_rootkit", title: "Rootkit Detection", icon_name: "warning", overall_status: "fail", checks: [
+                { name: "Rootkit Scan", status: "fail", detail: "15 potential rootkits detected", recommendation: "Investigate the detected threats immediately", info_url: "https://rkhunter.sourceforge.io/" },
+                { name: "Finding", status: "fail", detail: "Warning: review the rootkit scan report", info_url: "https://rkhunter.sourceforge.io/" }
+              ] }
+            ] };
             if (a === "audit.run") {
               const check = (id, name, status, detail, extra = {}) => ({
                 id, fingerprint: id, acknowledged: false, name, status, detail,

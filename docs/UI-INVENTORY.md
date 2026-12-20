@@ -106,27 +106,36 @@ accessibility work while adopting safe upstream ideas additively.
   one right-aligned page-header action row; below it render the two opt-in toggles +
   **Learn more** in `.audit-controls`, then a `.audit-status` card with the
   Protected/Checking/Action copy and labeled **Issues / Warnings / Passed / Unknown**
-  metrics, then the Deep scans launcher card with individual **Run {tool}** buttons high
-  on the page (completed deep results nest inside `.audit-deep-results` in that card),
-  then Essentials as a flat check list with its own **Learn more** link to `#essentials`,
-  the Optional hardening wrapper (informational checks with its own **Learn more** link
-  to `#optional-hardening`) whose seven categories render as compact `.audit-group`
-  cards, and the Acknowledged disclosure at the bottom as a reviewed archive. Each
-  optional category is sorted attention first (fail, warning, unknown, checking, pass,
-  skipped), uses an `h3` disclosure button with `aria-expanded`/`aria-controls` and a
-  status badge beside the title, shows one short description and one compact
-  `.audit-guide-link` in its header, and hides the repeated `.row-title` when its single
-  check shares the category title. Attention/actionable categories open by default while
-  quiet pass and skipped categories render collapsed with their list hidden; collapsing
-  never remounts the rows. Do not restore the old `.audit-hero`/`.audit-overview` blocks.
-  Each section has a short description and **Learn more** link to its guide anchor;
-  refreshing preserves completed deep-scan results, and one failing deep tool does not
-  hide the others. Keep the deep launcher card and action rows spaced so they do not
-  look squished at narrow widths; the optional `.audit-group-header` stays a wrapping row
-  with `flex: 0 0 auto` copy at narrow widths so the column header rule cannot create
-  vertical empty space; background/auto refreshes keep their own toast and do not emit a
-  second audit-summary toast. `.page-header > .actions` stays `flex: 0 0 auto` so header
-  buttons share one row at desktop widths and stack only at the narrow media breakpoint.
+  metrics, then Essentials as a flat check list with its own **Learn more** link to
+  `#essentials`, then the Optional hardening wrapper (informational checks with its own
+  **Learn more** link to `#optional-hardening`) whose seven categories render as compact
+  `.audit-group` cards, then the Deep scans card containing individual **Run {tool}**
+  buttons and completed results inside `.audit-deep-results`, and the Acknowledged
+  disclosure at the bottom as a reviewed archive. Each optional category is sorted
+  attention first (fail, warning, unknown, checking, pass, skipped), uses an `h3`
+  disclosure button with `aria-expanded`/`aria-controls` spanning the header row (title
+  left, status badge and chevron right), and hides the repeated `.row-title` when its
+  single check shares the category title. Every optional category starts collapsed with
+  its description and compact `.audit-guide-link` withheld until opened; opening shows
+  the scope description, one compact guide link, and its check rows. Warning/unknown
+  rows inside an optional category also start collapsed so long tables (for example Open
+  Ports) do not dump into the page, while actionable Install/Start/Stop/Open/Authorize
+  rows stay open; the expanded-category set lives in page state so a refresh or service
+  action does not collapse the category, and collapsing never remounts the rows.
+  `.audit-deep-results` is a `<details>` whose summary shows **Latest deep scan results**
+  plus each tool's title and status badge; its `.audit-deep-results-body` is explicitly
+  `display: none` while closed. Saved results start collapsed, a fresh deep scan opens
+  the disclosure, and deep **Finding** rows suppress their repeated title and start
+  collapsed until opened for recommendation/Learn more/Acknowledge. Do not restore the
+  old `.audit-hero`/`.audit-overview` blocks. Each section has a short description and
+  **Learn more** link to its guide anchor; refreshing preserves completed deep-scan
+  results, and one failing deep tool does not hide the others. Keep the deep launcher
+  card and action rows spaced so they do not look squished at narrow widths; the
+  optional `.audit-group-header` stays a wrapping row with `flex: 0 0 auto` copy at
+  narrow widths so the column header rule cannot create vertical empty space;
+  background/auto refreshes keep their own toast and do not emit a second audit-summary
+  toast. `.page-header > .actions` stays `flex: 0 0 auto` so header buttons share one
+  row at desktop widths and stack only at the narrow media breakpoint.
 - **Network** (`pages/Network.tsx`): a **Network snapshot** summary card (socket,
   listener, and connection totals), socket list with filters/search/paging, and the
   per-IP VirusTotal report disclosure confirmation.

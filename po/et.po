@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-19 23:27-0500\n"
+"POT-Creation-Date: 2026-12-20 12:47-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -3276,7 +3276,7 @@ msgid "Not now"
 msgstr "Mitte praegu"
 
 #: desktop/src/App.tsx:1299 desktop/src/HelperTrustErrorDialog.tsx:48
-#: desktop/src/pages/Audit.tsx:856 desktop/src/pages/Components.tsx:410
+#: desktop/src/pages/Audit.tsx:887 desktop/src/pages/Components.tsx:410
 msgid "Installing…"
 msgstr "Paigaldamine…"
 
@@ -3346,7 +3346,7 @@ msgstr "Seadistuse sisu"
 msgid "Could not open documentation: {error}"
 msgstr "Dokumentatsiooni ei saanud avada: {error}"
 
-#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:875
+#: desktop/src/HelpLink.tsx:41 desktop/src/pages/Audit.tsx:906
 #: desktop/src/pages/Network.tsx:576
 msgid "Open in browser"
 msgstr "Ava brauseris"
@@ -3645,7 +3645,7 @@ msgid "Cancelled"
 msgstr "Katkestatud"
 
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:107
-#: desktop/src/pages/Audit.tsx:620 desktop/src/pages/Audit.tsx:782
+#: desktop/src/pages/Audit.tsx:628 desktop/src/pages/Audit.tsx:811
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Components.tsx:330
 #: desktop/src/pages/Components.tsx:332 desktop/src/pages/Database.tsx:94
 #: desktop/src/pages/Logs.tsx:116 desktop/src/pages/Logs.tsx:131
@@ -3741,7 +3741,7 @@ msgstr ""
 "Valikulised administraatori autoriseeritud Lynise, chkrootkiti ja rkhunteri "
 "skaneerimised."
 
-#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:662
+#: desktop/src/pages/Audit.tsx:102 desktop/src/pages/Audit.tsx:632
 msgid "Checking"
 msgstr "Kontrollimine"
 
@@ -3762,101 +3762,101 @@ msgid "Skipped"
 msgstr "Vahele jäetud"
 
 #. Translators: Preserve the {files} and {threats} placeholders.
-#: desktop/src/pages/Audit.tsx:298
+#: desktop/src/pages/Audit.tsx:300
 msgid "Limited local scan: {files} files checked, {threats} threats found"
 msgstr ""
 "Piiratud kohalik skaneerimine: kontrolliti {files} faili, leiti {threats} "
 "ohtu"
 
-#: desktop/src/pages/Audit.tsx:307
+#: desktop/src/pages/Audit.tsx:309
 msgid "{count} security issue needs attention"
 msgid_plural "{count} security issues need attention"
 msgstr[0] "{count} turvaprobleem vajab tähelepanu"
 msgstr[1] "{count} turvaprobleem vajab tähelepanu"
 
-#: desktop/src/pages/Audit.tsx:308
+#: desktop/src/pages/Audit.tsx:310
 msgid "{count} audit check needs review"
 msgid_plural "{count} audit checks need review"
 msgstr[0] "{count} auditi kontroll vajab ülevaatamist"
 msgstr[1] "{count} auditi kontroll vajab ülevaatamist"
 
-#: desktop/src/pages/Audit.tsx:309
+#: desktop/src/pages/Audit.tsx:311
 msgid "Security audit completed"
 msgstr "Turvaaudit lõpetatud"
 
-#: desktop/src/pages/Audit.tsx:348
+#: desktop/src/pages/Audit.tsx:350
 msgid "Could not receive progressive audit results: {error}"
 msgstr "Järkjärgulisi auditi tulemusi ei saanud vastu võtta: {error}"
 
-#: desktop/src/pages/Audit.tsx:406
+#: desktop/src/pages/Audit.tsx:410
 msgid "The audit supplied an unsupported GUI launch action."
 msgstr "Audit esitas toetamata GUI-käivitustoimingu."
 
-#: desktop/src/pages/Audit.tsx:411
+#: desktop/src/pages/Audit.tsx:415
 msgid "The selected application did not start"
 msgstr "Valitud rakendus ei käivitunud"
 
-#: desktop/src/pages/Audit.tsx:424
+#: desktop/src/pages/Audit.tsx:428
 msgid "Portmaster authorization granted; refreshing audit."
 msgstr "Portmasteri autoriseerimine antud; auditit värskendatakse."
 
-#: desktop/src/pages/Audit.tsx:427
+#: desktop/src/pages/Audit.tsx:431
 msgid "Portmaster authorization was cancelled."
 msgstr "Portmasteri autoriseerimine katkestati."
 
-#: desktop/src/pages/Audit.tsx:429
+#: desktop/src/pages/Audit.tsx:433
 msgid "Portmaster authorization was not granted."
 msgstr "Portmasteri autoriseerimist ei antud."
 
-#: desktop/src/pages/Audit.tsx:496 desktop/src/pages/Audit.tsx:530
+#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Audit.tsx:534
 #: desktop/src/pages/Components.tsx:263 desktop/src/pages/Components.tsx:295
 msgid "Administrator authorization was cancelled."
 msgstr "Administraatori autoriseerimine tühistati."
 
-#: desktop/src/pages/Audit.tsx:500 desktop/src/pages/Components.tsx:299
+#: desktop/src/pages/Audit.tsx:504 desktop/src/pages/Components.tsx:299
 msgid "The service request did not complete."
 msgstr "Teenuse taotlust ei lõpetatud."
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:505 desktop/src/pages/Components.tsx:304
+#: desktop/src/pages/Audit.tsx:509 desktop/src/pages/Components.tsx:304
 msgid "Started {name}"
 msgstr "{name} käivitatud"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:510 desktop/src/pages/Components.tsx:309
+#: desktop/src/pages/Audit.tsx:514 desktop/src/pages/Components.tsx:309
 msgid "Stopped {name}"
 msgstr "{name} peatatud"
 
-#: desktop/src/pages/Audit.tsx:534 desktop/src/pages/Components.tsx:267
+#: desktop/src/pages/Audit.tsx:538 desktop/src/pages/Components.tsx:267
 msgid "The package install did not complete."
 msgstr "Paketi paigaldus ei lõppenud."
 
-#: desktop/src/pages/Audit.tsx:540 desktop/src/pages/Components.tsx:273
+#: desktop/src/pages/Audit.tsx:544 desktop/src/pages/Components.tsx:273
 msgid "Installed {name}. Reboot to finish."
 msgstr "Installitud: {name}. Lõpetamiseks taaskäivita."
 
-#: desktop/src/pages/Audit.tsx:541 desktop/src/pages/Components.tsx:274
+#: desktop/src/pages/Audit.tsx:545 desktop/src/pages/Components.tsx:274
 msgid "Installed {name}"
 msgstr "{name} installitud"
 
-#: desktop/src/pages/Audit.tsx:576
+#: desktop/src/pages/Audit.tsx:584
 msgid "Running all security scans…"
 msgstr "Kõigi turbeskaneerimiste käivitamine…"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:578 desktop/src/pages/Audit.tsx:644
+#: desktop/src/pages/Audit.tsx:586 desktop/src/pages/Audit.tsx:679
 msgid "Running {tool}…"
 msgstr "{tool} käivitamine…"
 
-#: desktop/src/pages/Audit.tsx:583
+#: desktop/src/pages/Audit.tsx:591
 msgid "Run all security scans"
 msgstr "Käivita kõik turbeskaneerimised"
 
-#: desktop/src/pages/Audit.tsx:589
+#: desktop/src/pages/Audit.tsx:597
 msgid "System security audit"
 msgstr "Süsteemi turvaaudit"
 
-#: desktop/src/pages/Audit.tsx:590
+#: desktop/src/pages/Audit.tsx:598
 msgid ""
 "Review your security posture, install missing tools, and start or stop "
 "protections. Actions run only when you choose them and ask for administrator "
@@ -3866,67 +3866,99 @@ msgstr ""
 "peatage kaitsefunktsioonid. Toimingud käivitatakse ainult sinu valikul ja "
 "nõuavad administraatori autoriseerimist."
 
-#: desktop/src/pages/Audit.tsx:597
+#: desktop/src/pages/Audit.tsx:605
 msgid "Auditing…"
 msgstr "Auditeerimine…"
 
-#: desktop/src/pages/Audit.tsx:597
+#: desktop/src/pages/Audit.tsx:605
 msgid "Refresh audit"
 msgstr "Värskenda auditit"
 
-#: desktop/src/pages/Audit.tsx:602
+#: desktop/src/pages/Audit.tsx:610
 msgid "Hide missing optional items"
 msgstr "Peida puuduvad valikulised üksused"
 
-#: desktop/src/pages/Audit.tsx:603
+#: desktop/src/pages/Audit.tsx:611
 msgid "Include limited local malware scan"
 msgstr "Kaasa piiratud kohalik pahavara skaneerimine"
 
-#: desktop/src/pages/Audit.tsx:612 desktop/src/protection.ts:240
+#: desktop/src/pages/Audit.tsx:620 desktop/src/protection.ts:240
 msgid "Protected"
 msgstr "Kaitstud"
 
-#: desktop/src/pages/Audit.tsx:612
+#: desktop/src/pages/Audit.tsx:620
 msgid "Checking your system…"
 msgstr "Süsteemi kontrollimine…"
 
-#: desktop/src/pages/Audit.tsx:612
+#: desktop/src/pages/Audit.tsx:620
 msgid "Action recommended"
 msgstr "Soovitatav tegevus"
 
-#: desktop/src/pages/Audit.tsx:613
+#: desktop/src/pages/Audit.tsx:621
 msgid "Essential security checks are passing."
 msgstr "Põhilised turbekontrollid on läbitud."
 
-#: desktop/src/pages/Audit.tsx:613
+#: desktop/src/pages/Audit.tsx:621
 msgid "Running the essential security checks."
 msgstr "Põhiliste turbekontrollide käivitamine."
 
-#: desktop/src/pages/Audit.tsx:613
+#: desktop/src/pages/Audit.tsx:621
 msgid ""
 "One or more essential checks need your attention. Review Essentials below."
 msgstr ""
 "Üks või mitu põhikontrolli vajavad sinu tähelepanu. Vaata allpool jaotist "
 "Põhikontrollid."
 
-#: desktop/src/pages/Audit.tsx:617
+#: desktop/src/pages/Audit.tsx:625
 msgid "Issues"
 msgstr "Issues"
 
-#: desktop/src/pages/Audit.tsx:618
+#: desktop/src/pages/Audit.tsx:626
 msgid "Warnings"
 msgstr "Warnings"
 
-#: desktop/src/pages/Audit.tsx:619
+#: desktop/src/pages/Audit.tsx:627
 msgid "Passed"
 msgstr "Passed"
 
-#: desktop/src/pages/Audit.tsx:627
+#: desktop/src/pages/Audit.tsx:636
+msgid "Essentials"
+msgstr "Põhikontrollid"
+
+#: desktop/src/pages/Audit.tsx:637
+msgid ""
+"These checks drive the Protected status above. Acknowledged checks are no "
+"longer counted."
+msgstr ""
+"Need kontrollid määravad ülalpool näidatava oleku Kaitstud. Kinnitatud "
+"kontrolle enam ei arvestata."
+
+#: desktop/src/pages/Audit.tsx:640
+msgid "Learn more about Essentials"
+msgstr "Learn more about Essentials"
+
+#: desktop/src/pages/Audit.tsx:650
+msgid "Optional hardening"
+msgstr "Optional hardening"
+
+#: desktop/src/pages/Audit.tsx:651
+msgid ""
+"Optional hardening checks cover firewall, access control, updates, intrusion "
+"detection, SSH, and application firewalls. They are informational and do not "
+"affect the Protected status above; categories needing attention are listed "
+"first. Open a category to see its checks and Learn more."
+msgstr "Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more."
+
+#: desktop/src/pages/Audit.tsx:654
+msgid "Learn more about optional hardening checks"
+msgstr "Learn more about optional hardening checks"
+
+#: desktop/src/pages/Audit.tsx:662
 msgid "Deep scans"
 msgstr "Süvaskaneerimised"
 
 #. Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-#: desktop/src/pages/Audit.tsx:628
+#: desktop/src/pages/Audit.tsx:663
 msgid ""
 "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter "
 "ask for administrator authorization; missing tools show an Install button in "
@@ -3937,51 +3969,24 @@ msgstr ""
 "näitavad tulemuses nuppu Installi."
 
 #. Translators: "Deep scans" must match the section heading used elsewhere in this page.
-#: desktop/src/pages/Audit.tsx:634
+#: desktop/src/pages/Audit.tsx:669
 msgid "Learn more about Deep scans"
 msgstr "Lisateave põhjalike skaneerimiste kohta"
 
 #. Translators: Keep {tool} as the tool name; it is Lynis, chkrootkit, or rkhunter.
-#: desktop/src/pages/Audit.tsx:649
+#: desktop/src/pages/Audit.tsx:684
 msgid "Run {tool}"
 msgstr "Käivita {tool}"
 
-#: desktop/src/pages/Audit.tsx:666
-msgid "Essentials"
-msgstr "Põhikontrollid"
+#: desktop/src/pages/Audit.tsx:695
+msgid "Latest deep scan results"
+msgstr "Latest deep scan results"
 
-#: desktop/src/pages/Audit.tsx:667
-msgid ""
-"These checks drive the Protected status above. Acknowledged checks are no "
-"longer counted."
-msgstr ""
-"Need kontrollid määravad ülalpool näidatava oleku Kaitstud. Kinnitatud "
-"kontrolle enam ei arvestata."
-
-#: desktop/src/pages/Audit.tsx:670
-msgid "Learn more about Essentials"
-msgstr "Learn more about Essentials"
-
-#: desktop/src/pages/Audit.tsx:680
-msgid "Optional hardening"
-msgstr "Optional hardening"
-
-#: desktop/src/pages/Audit.tsx:681
-msgid ""
-"Optional hardening checks cover firewall, access control, updates, intrusion "
-"detection, SSH, and application firewalls. They are informational and do not "
-"affect the Protected status above; categories needing attention open first."
-msgstr "Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention open first."
-
-#: desktop/src/pages/Audit.tsx:684
-msgid "Learn more about optional hardening checks"
-msgstr "Learn more about optional hardening checks"
-
-#: desktop/src/pages/Audit.tsx:690
+#: desktop/src/pages/Audit.tsx:711
 msgid "Acknowledged"
 msgstr "Kinnitatud"
 
-#: desktop/src/pages/Audit.tsx:691
+#: desktop/src/pages/Audit.tsx:712
 msgid ""
 "These checks were reviewed and acknowledged. They no longer count toward the "
 "Protected status above."
@@ -3989,128 +3994,132 @@ msgstr ""
 "Need kontrollid vaadati üle ja kinnitati. Neid ei arvestata enam ülalpool "
 "näidatava oleku Kaitstud hulka."
 
-#: desktop/src/pages/Audit.tsx:696
+#: desktop/src/pages/Audit.tsx:717
 msgid "Revoking…"
 msgstr "Tühistamine…"
 
-#: desktop/src/pages/Audit.tsx:696
+#: desktop/src/pages/Audit.tsx:717
 msgid "Revoke"
 msgstr "Tühista"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:723
+#: desktop/src/pages/Audit.tsx:747
 msgid "Portmaster — not detected (optional)"
 msgstr "Portmaster — ei tuvastatud (valikuline)"
 
 #. Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Audit.tsx:728
+#: desktop/src/pages/Audit.tsx:752
 msgid "Portmaster — could not probe"
 msgstr "Portmaster — ei saanud kontrollida"
 
+#: desktop/src/pages/Audit.tsx:766 desktop/src/pages/Audit.tsx:917
+msgid "Finding"
+msgstr "Finding"
+
 #. Translators: Keep {section} as the section heading it names in the accessible label.
-#: desktop/src/pages/Audit.tsx:762
+#: desktop/src/pages/Audit.tsx:791
 #: desktop/src/pages/SettingsPreferences.tsx:173
 msgid "Learn more about {section}"
 msgstr "Lisateave jaotise {section} kohta"
 
-#: desktop/src/pages/Audit.tsx:770
+#: desktop/src/pages/Audit.tsx:799
 msgid "No audit details were returned."
 msgstr "Auditi üksikasju ei tagastatud."
 
-#: desktop/src/pages/Audit.tsx:792
+#: desktop/src/pages/Audit.tsx:821
 msgid "All interfaces"
 msgstr "Kõik liidesed"
 
-#: desktop/src/pages/Audit.tsx:793
+#: desktop/src/pages/Audit.tsx:822
 msgid "IPv6"
 msgstr "IPv6"
 
-#: desktop/src/pages/Audit.tsx:793
+#: desktop/src/pages/Audit.tsx:822
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:794 desktop/src/pages/Database.tsx:89
+#: desktop/src/pages/Audit.tsx:823 desktop/src/pages/Database.tsx:89
 #: desktop/src/pages/Database.tsx:318 desktop/src/pages/Database.tsx:344
 #: desktop/src/pages/Overview.tsx:54 desktop/src/pages/Scan.tsx:872
 msgid "Unavailable"
 msgstr "Pole saadaval"
 
-#: desktop/src/pages/Audit.tsx:798
+#: desktop/src/pages/Audit.tsx:827
 msgid "{count} listener row"
 msgid_plural "{count} listener rows"
 msgstr[0] "{count} kuulaja rida"
 msgstr[1] "{count} kuulaja rida"
 
-#: desktop/src/pages/Audit.tsx:798
+#: desktop/src/pages/Audit.tsx:827
 msgid "Snapshot limit reached"
 msgstr "Hetktõmmise piirang on täis"
 
-#: desktop/src/pages/Audit.tsx:800
+#: desktop/src/pages/Audit.tsx:829
 msgid ""
 "Listening sockets do not prove that a port is reachable through a firewall."
 msgstr "Kuulavad võrgupesad ei tõenda, et port on tulemüüri kaudu kättesaadav."
 
-#: desktop/src/pages/Audit.tsx:802
+#: desktop/src/pages/Audit.tsx:831
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:340
+#: desktop/src/pages/Audit.tsx:831 desktop/src/pages/Network.tsx:340
 msgid "Local address"
 msgstr "Kohalik aadress"
 
-#: desktop/src/pages/Audit.tsx:802
+#: desktop/src/pages/Audit.tsx:831
 msgid "Port"
 msgstr "Port"
 
-#: desktop/src/pages/Audit.tsx:802
+#: desktop/src/pages/Audit.tsx:831
 msgid "Binding"
 msgstr "Sidumine"
 
-#: desktop/src/pages/Audit.tsx:802 desktop/src/pages/Network.tsx:345
+#: desktop/src/pages/Audit.tsx:831 desktop/src/pages/Network.tsx:345
 msgid "Process"
 msgstr "Protsess"
 
-#: desktop/src/pages/Audit.tsx:839 desktop/src/pages/Components.tsx:250
+#: desktop/src/pages/Audit.tsx:870 desktop/src/pages/Components.tsx:250
 msgid "Command copied to clipboard"
 msgstr "Käsk kopeeriti lõikelauale"
 
-#: desktop/src/pages/Audit.tsx:841 desktop/src/pages/Components.tsx:253
+#: desktop/src/pages/Audit.tsx:872 desktop/src/pages/Components.tsx:253
 msgid "Could not copy command: {error}"
 msgstr "Käsku ei saanud kopeerida: {error}"
 
 #. Translators: Keep {name} as the tool or package name, for example fail2ban, rkhunter, or ClamAV.
 #. Translators: Keep {name} as the package or command name, for example ClamAV, freshclam, or clamdscan.
-#: desktop/src/pages/Audit.tsx:857 desktop/src/pages/Components.tsx:411
+#: desktop/src/pages/Audit.tsx:888 desktop/src/pages/Components.tsx:411
 msgid "Install {name}"
 msgstr "Installi {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:863 desktop/src/pages/Components.tsx:419
+#: desktop/src/pages/Audit.tsx:894 desktop/src/pages/Components.tsx:419
 msgid "Start {name}"
 msgstr "Käivita {name}"
 
 #. Translators: Keep {name} as the installed service name (for example fail2ban or CrowdSec).
-#: desktop/src/pages/Audit.tsx:868 desktop/src/pages/Components.tsx:424
+#: desktop/src/pages/Audit.tsx:899 desktop/src/pages/Components.tsx:424
 msgid "Stop {name}"
 msgstr "Peata {name}"
 
-#: desktop/src/pages/Audit.tsx:873
+#: desktop/src/pages/Audit.tsx:904
 msgid "Authorizing…"
 msgstr "Autoriseerimine…"
 
-#: desktop/src/pages/Audit.tsx:875
+#: desktop/src/pages/Audit.tsx:906
 msgid "Learn more (opens in browser)"
 msgstr "Lisateave (avaneb brauseris)"
 
-#: desktop/src/pages/Audit.tsx:876
+#: desktop/src/pages/Audit.tsx:907
 msgid "Acknowledging…"
 msgstr "Kinnitamine…"
 
-#: desktop/src/pages/Audit.tsx:876
+#: desktop/src/pages/Audit.tsx:907
 msgid "Acknowledge"
 msgstr "Kinnita"
 
-#: desktop/src/pages/Audit.tsx:878 desktop/src/pages/Components.tsx:466
+#: desktop/src/pages/Audit.tsx:909 desktop/src/pages/Components.tsx:466
 #: desktop/src/pages/Logs.tsx:447 desktop/src/pages/Logs.tsx:472
 #: desktop/src/pages/Scan.tsx:905 desktop/src/pages/Scan.tsx:950
 #: desktop/src/pages/SettingsPreferences.tsx:812
@@ -9100,6 +9109,17 @@ msgstr "Süsteem on kaitstud"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "Skaneerimine on pooleli — enne taaskäivitamist lõpeta see"
+
+#~ msgid ""
+#~ "Optional hardening checks cover firewall, access control, updates, "
+#~ "intrusion detection, SSH, and application firewalls. They are "
+#~ "informational and do not affect the Protected status above; categories "
+#~ "needing attention open first."
+#~ msgstr ""
+#~ "Optional hardening checks cover firewall, access control, updates, "
+#~ "intrusion detection, SSH, and application firewalls. They are "
+#~ "informational and do not affect the Protected status above; categories "
+#~ "needing attention open first."
 
 #~ msgid ""
 #~ "Optional hardening checks cover firewall, access control, updates, "

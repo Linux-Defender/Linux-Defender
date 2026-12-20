@@ -8,44 +8,46 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ### Update 2026-12-20
 
-- **Audit optional category cards:** Audit's seven **Optional hardening**
-  categories render as compact expandable `.audit-group` cards sorted
-  attention first (fail, warning, unknown, checking, pass, skipped). Each header
-  has an `h3` disclosure button with `aria-expanded`/`aria-controls`, a status
-  badge beside the title, one scope description and one compact **Learn more**
-  link; attention and actionable categories open by default, quiet pass and
-  skipped categories stay collapsed with their bodies hidden in the DOM, and
-  single-check categories hide the repeated row title. Narrow headers keep a
-  wrapping row with `flex: 0 0 auto` copy so the column header rule cannot create
-  empty vertical space (the same basis was also guarded for nested deep-scan
-  results). **Essentials** gained its own **Learn more** link (`#essentials`) and
-  the Optional hardening wrapper points at `#optional-hardening`. The visual
-  harness and accessibility mock now include the core's essential
-  active-firewall row beside optional detail rows; the organization flow
-  asserts ordering, default expansion, keyboard toggling, hidden collapsed
-  bodies, one guide link per category, suppressed duplicate titles and the
-  hide-missing filter. The guide and MDX mirror, UI inventory, design notes,
-  landing preview chips/footer, showcase captions, feature copy, fork status and
-  changelog were synced. Proof: desktop typecheck/build, 171 Bun tests, 27
-  Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page website
-  build/link checks, local visual review of the app at desktop/tablet/phone
-  widths and the site in light/dark, all 13 captures recaptured (1 changed:
-  `audit_view`) and pixel-verified with reviewed manifest/provenance, catalogs
-  regenerated to 1,878 messages (Japanese draft 1,389 of 1,878), and the full
-  static/deep audit; AppStream now pins the screenshot commit `e1e03485` in
-  this follow-up pin commit because the pin names an immutable SHA. No live Polkit prompt,
-  package installation, service change, tray/desktop click, external submission
-  or real malware sample was run.
+- **Audit hierarchy, compact optional cards and folded deep results:** Real
+  WebKitGTK inspection showed saved deep-scan findings and an expanded Firewall
+  category (including its 21-row Open Ports table) pushing Essentials and the
+  rest of Audit down, so the page still read as a long bottom-heavy stack.
+  Audit now orders **status card → Essentials → Optional hardening → Deep
+  scans → Acknowledged**. Every Optional hardening category starts collapsed
+  with the title left and status badge/chevron right, hiding its description
+  and one compact **Learn more** link until opened; warning/unknown child rows
+  also start collapsed while actionable Install/Start/Stop/Open/Authorize rows
+  stay ready, and expanded categories persist across refresh or service
+  actions. Completed deep results moved into a **Latest deep scan results**
+  `<details>` summary showing each tool's status; saved results start
+  collapsed, a fresh deep scan opens it, and repeated deep **Finding** rows
+  suppress their repeated title and start collapsed until opened. The visual
+  harness now also serves saved deep results, and the a11y organization flow
+  covers the new section order, collapsed categories and children, keyboard
+  toggling, persisted expansion, folded deep results, title suppression, one
+  guide link per open category and hide-missing filtering. Synced the Audit
+  guide and MDX mirror, UI inventory, design notes, landing preview chips/footer,
+  showcase captions, feature copy, fork status, release notes, changelog and
+  catalogs. Proof: desktop typecheck/build, 171 Bun tests, 27 Playwright flows,
+  56 desktop axe runs, 26 website axe runs, 47-page website build/link checks,
+  local real Tauri/WebKitGTK window capture plus visual harness review at
+  desktop and phone widths, all 13 captures recaptured (1 changed:
+  `audit_view`) and pixel-verified 13/13 with refreshed manifest/provenance,
+  catalogs regenerated to 1,880 messages (Japanese draft 1,389 of 1,880), and
+  full static/deep audit; AppStream now pins the screenshot commit in the
+  follow-up pin commit because the pin names an immutable SHA. Boundaries: no
+  live Polkit prompt, package installation, service change, tray/desktop click,
+  external submission or real malware sample was run.
 
 ### Update 2026-12-19
 
 - **UI parity and organization pass:** every data page now opens with the
   shared `SummaryCard` (Scan, Database, Logs, Components, Quarantine, Network,
   Profiles) while Overview, Audit, Statistics and Results share one status-card
-  visual language. Audit keeps Deep scans and Essentials high, places the
-  informational **Optional hardening** group (with its own **Learn more**) above
-  the bottom **Acknowledged** archive, and leaves no bottom-only primary
-  actions. Components retains the Host environment summary with no Audit
+  visual language. Audit leads with Essentials, then compact attention-first
+  **Optional hardening** cards, then the **Deep scans** card with folded
+  results above the bottom **Acknowledged** archive, and leaves no bottom-only
+  primary actions. Components retains the Host environment summary with no Audit
   cross-link or copy-only warning. The landing preview mirrors Audit +
   Components, ProductShots serves four reviewed captures (overview with result,
   audit, components, results), and features, guides, UI inventory, design notes
@@ -72,9 +74,10 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   trusted `pkexec` plus host package-manager plan, no shell, a 900-second
   bound, cancellation/reboot reporting, and a newly installed deep tool runs
   right after installation. Audit's header leads with **Run all security
-  scans** and **Refresh audit**; the Deep scans launcher with **Run {tool}**
-  sits near the top, not bottom; completed results survive refresh and one
-  failed tool does not hide the others; every audit section carries a
+  scans** and **Refresh audit**; the Deep scans card with **Run {tool}**
+  buttons sits below the optional hardening groups with collapsed latest
+  results; completed results survive refresh and one failed tool does not hide
+  the others; every audit section carries a
   description and **Learn more** anchor; trusted root-only executables such as
   Arch's `0700` rkhunter work while deep tools never come from `PATH`. The
   shared `HelpLink` adds matching guidance to Audit, Components (per-component
@@ -83,7 +86,7 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
 - **Audit and Components clarity pass:** Audit now leads with one
   `.audit-status` card carrying labeled **Issues**, **Warnings**, **Passed** and
   **Unknown** metrics, moves **Learn more** into the opt-in controls row, nests
-  completed deep-scan results inside the top **Deep scans** card, flattens
+  completed deep-scan results inside the **Deep scans** card, flattens
   **Essentials**, and groups informational tiers under **Optional hardening**;
   background/auto refreshes no longer fire a duplicate summary toast. Components
   adds a **Host environment** card that names the detected host family,
@@ -125,8 +128,8 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   and 26 website runs with no violations, website build/link checks, all 13
   screenshots recaptured/reviewed with current manifest/provenance and
   AppStream now pins the screenshot commit `e1e03485` in the follow-up pin
-  commit, 1,878-string catalogs
-  (Japanese draft 1,389 of 1,878) with refreshed POT source-line references,
+  commit, 1,880-string catalogs
+  (Japanese draft 1,389 of 1,880) with refreshed POT source-line references,
   and the full static/deep audit with 0 failures.
   No live Polkit prompt, package installation, service lifecycle change,
   tray/desktop click, external submission or real malware sample was

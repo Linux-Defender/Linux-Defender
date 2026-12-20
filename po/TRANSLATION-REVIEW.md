@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1878 translated messages. | 118 |
-| es | 1878 translated messages. | 119 |
-| et | 1878 translated messages. | 17 |
-| fr | 1878 translated messages. | 119 |
-| hu | 1878 translated messages. | 119 |
-| it | 1878 translated messages. | 119 |
-| ja (draft, not shipped) | 1389 translated messages, 489 untranslated messages. | n/a |
-| nb | 1878 translated messages. | 119 |
-| pt_BR | 1878 translated messages. | 119 |
-| vi | 1878 translated messages. | 126 |
-| zh_CN | 1878 translated messages. | 119 |
-| sv | 1878 translated messages. | 22 |
+| de | 1880 translated messages. | 118 |
+| es | 1880 translated messages. | 119 |
+| et | 1880 translated messages. | 17 |
+| fr | 1880 translated messages. | 119 |
+| hu | 1880 translated messages. | 119 |
+| it | 1880 translated messages. | 119 |
+| ja (draft, not shipped) | 1389 translated messages, 491 untranslated messages. | n/a |
+| nb | 1880 translated messages. | 119 |
+| pt_BR | 1880 translated messages. | 119 |
+| vi | 1880 translated messages. | 126 |
+| zh_CN | 1880 translated messages. | 119 |
+| sv | 1880 translated messages. | 22 |
 
 ## de
 
@@ -124,7 +124,7 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Could not save the shut-down preference: {error}`
 - `Learn more about optional hardening checks`
-- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention open first.`
+- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Review host checks and optional deep scans`
 - `Runs the three checks in sequence with administrator authorization.`
@@ -454,7 +454,7 @@ expected state, not a gap in a shipped language.
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
 - `Learn more about optional hardening checks`
-- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention open first.`
+- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Review host checks and optional deep scans`
 - `Runs the three checks in sequence with administrator authorization.`
@@ -470,7 +470,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1389 translated messages, 489 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1389 translated messages, 491 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

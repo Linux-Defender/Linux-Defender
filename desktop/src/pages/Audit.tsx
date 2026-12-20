@@ -239,9 +239,11 @@ export default function Audit(): JSX.Element {
   const [settingsReady, setSettingsReady] = useState(false);
   const [running, setRunning] = useState(false);
   const [deepRunning, setDeepRunning] = useState<DeepTool | "all" | null>(null);
+  const [deepResultsOpen, setDeepResultsOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [authorizationRunning, setAuthorizationRunning] = useState(false);
   const [hideMissingOptional, setHideMissingOptional] = useState(false);
+  const [openOptionalGroups, setOpenOptionalGroups] = useState<Record<string, boolean>>({});
   const [acknowledgingIds, setAcknowledgingIds] = useState<Set<string>>(new Set());
   const runSequence = useRef(0);
   // Whether the current run produced a complete report. A run that stopped
@@ -365,6 +367,7 @@ export default function Audit(): JSX.Element {
     try {
       const section = await request<AuditSection>("audit.deep", { tool });
       applySection(section);
+      setDeepResultsOpen(true);
     } catch (reason) {
       setError(errorMessage(reason));
     } finally {
@@ -383,6 +386,7 @@ export default function Audit(): JSX.Element {
         try {
           const section = await request<AuditSection>("audit.deep", { tool });
           applySection(section);
+          setDeepResultsOpen(true);
         } catch (reason) {
           // One unavailable tool must not hide the results of the other scans.
           failures.push(errorMessage(reason));
@@ -571,6 +575,10 @@ export default function Audit(): JSX.Element {
     .filter((section) => !hideMissingOptional || section.checks.some((check) => check.status !== "unknown" && check.status !== "skipped"))
     .sort((left, right) => statusRank(left.overall_status) - statusRank(right.overall_status) || categoryIndex(left.category) - categoryIndex(right.category));
 
+  const toggleOptionalGroup = (category: string): void => {
+    setOpenOptionalGroups((current) => ({ ...current, [category]: !current[category] }));
+  };
+
   const auditBusy = running || deepRunning !== null;
   const allDeepLabel = deepRunning === "all"
     ? _("Running all security scans…")
@@ -621,6 +629,33 @@ export default function Audit(): JSX.Element {
         </ul>
       </section>}
 
+      {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2><p>{categoryGuide(category).description}</p></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
+      {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-essentials-heading">{_("Essentials")}</h2>
+            <p>{_("These checks drive the Protected status above. Acknowledged checks are no longer counted.")}</p>
+          </div>
+          <div className="actions">
+            <HelpLink ariaLabel={_("Learn more about Essentials")} onClick={() => openGuide("#essentials")} />
+          </div>
+        </header>
+        <div className="grouped-list audit-list" role="list">
+          {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onServiceAction={runServiceAction} />)}
+        </div>
+      </section>}
+      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
+            <p>{_("Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.")}</p>
+          </div>
+          <div className="actions">
+            <HelpLink ariaLabel={_("Learn more about optional hardening checks")} onClick={() => openGuide("#optional-hardening")} />
+          </div>
+        </header>
+        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} collapsible expanded={Boolean(openOptionalGroups[section.category])} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} onToggleGroup={() => toggleOptionalGroup(section.category)} section={section} />)}
+      </section>}
       <section className="audit-category audit-deep-launcher" aria-labelledby="deep-scans-heading">
         <header className="section-header">
           <div>
@@ -654,38 +689,24 @@ export default function Audit(): JSX.Element {
             </button>
           ))}
         </div>
-        {deepSections.length > 0 && <div className="audit-deep-results">
-          {deepSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
-        </div>}
+        {deepSections.length > 0 && <details className="audit-deep-results" open={deepResultsOpen} onToggle={(event) => setDeepResultsOpen(event.currentTarget.open)}>
+          <summary className="audit-deep-results-summary">
+            <span className="audit-deep-results-summary-copy">
+              <span className="audit-deep-results-title">{_("Latest deep scan results")}</span>
+              <span className="audit-deep-results-tools">
+                {deepSections.map((section) => <span className="audit-deep-results-tool" key={section.category}>
+                  <AuditStatusIndicator status={section.overall_status} />
+                  <span>{section.title}</span>
+                </span>)}
+              </span>
+            </span>
+            <Icon className="audit-disclosure-icon" name="chevron-down" />
+          </summary>
+          <div className="audit-deep-results-body">
+            {deepSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} deep key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
+          </div>
+        </details>}
       </section>
-
-      {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2><p>{categoryGuide(category).description}</p></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
-      {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
-        <header className="section-header">
-          <div>
-            <h2 id="audit-essentials-heading">{_("Essentials")}</h2>
-            <p>{_("These checks drive the Protected status above. Acknowledged checks are no longer counted.")}</p>
-          </div>
-          <div className="actions">
-            <HelpLink ariaLabel={_("Learn more about Essentials")} onClick={() => openGuide("#essentials")} />
-          </div>
-        </header>
-        <div className="grouped-list audit-list" role="list">
-          {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onServiceAction={runServiceAction} />)}
-        </div>
-      </section>}
-      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
-        <header className="section-header">
-          <div>
-            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
-            <p>{_("Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention open first.")}</p>
-          </div>
-          <div className="actions">
-            <HelpLink ariaLabel={_("Learn more about optional hardening checks")} onClick={() => openGuide("#optional-hardening")} />
-          </div>
-        </header>
-        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} collapsible key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} section={section} />)}
-      </section>}
       {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">
         <summary>{_("Acknowledged")}</summary>
         <p className="notice">{_("These checks were reviewed and acknowledged. They no longer count toward the Protected status above.")}</p>
@@ -706,7 +727,7 @@ function countSummary(sections: AuditSection[]): Record<"pass" | "warning" | "fa
   return countOutstanding(sections);
 }
 
-function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceAction, onOpenGuide, authorizationRunning, acknowledgingIds, onAcknowledge, busy, collapsible = false }: {
+function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceAction, onOpenGuide, authorizationRunning, acknowledgingIds, onAcknowledge, busy, collapsible = false, deep = false, expanded = false, onToggleGroup }: {
   section: AuditSection;
   onLaunch: (command: string) => Promise<void>;
   onAuthorize: () => Promise<void>;
@@ -718,6 +739,9 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
   onAcknowledge: (check: AuditCheck) => Promise<void>;
   busy: boolean;
   collapsible?: boolean;
+  deep?: boolean;
+  expanded?: boolean;
+  onToggleGroup?: () => void;
 }): JSX.Element {
   const label = section.category === "portmaster" && section.overall_status === "skipped"
     ? _(
@@ -733,14 +757,14 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
   const headingId = `audit-${section.category}`;
   const bodyId = `${headingId}-checks`;
   const guide = categoryGuide(section.category);
-  const actionable = section.checks.some((check) => serviceActionFor(check) !== null || Boolean(check.install_target) || Boolean(check.launch_command));
-  const needsAttention = section.overall_status === "fail"
-    || section.overall_status === "warning"
-    || section.overall_status === "unknown"
-    || section.overall_status === "checking"
-    || section.checks.some((check) => !check.acknowledged && (check.status === "fail" || check.status === "warning" || check.status === "unknown" || check.status === "checking"));
-  const [open, setOpen] = useState(() => !collapsible || needsAttention || actionable);
+  // Optional categories stay compact until opened: attention status is still
+  // visible on the header badge and sorted first, without dumping every child
+  // disclosure and firewall table into the initial page. The expanded set
+  // lives in the page so a service action or refresh does not collapse it.
+  const open = !collapsible || expanded;
   const hideSingleTitle = collapsible && section.checks.length === 1 && section.checks[0].name === section.title;
+  const repeatFindingTitles = deep && section.checks.length > 0 && section.checks.every((check) => check.name === _("Finding"));
+  const showGroupDetails = !collapsible || open;
   const groupClass = collapsible ? "audit-category audit-group is-collapsible" : "audit-category";
   return <section className={groupClass} aria-labelledby={headingId}>
     <header className="section-header audit-group-header">
@@ -748,26 +772,31 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
         <div className="audit-group-titleline">
           {collapsible ? (
             <h3 className="audit-group-title" id={headingId}>
-              <button aria-controls={bodyId} aria-expanded={open} className="audit-group-toggle" onClick={() => setOpen((current) => !current)} type="button">
+              <button aria-controls={bodyId} aria-expanded={open} className="audit-group-toggle" onClick={() => onToggleGroup?.()} type="button">
                 <span>{label}</span>
-                <Icon className="audit-disclosure-icon" name="chevron-down" />
+                <span className="audit-group-toggle-end">
+                  <AuditStatusIndicator status={section.overall_status} />
+                  <Icon className="audit-disclosure-icon" name="chevron-down" />
+                </span>
               </button>
             </h3>
-          ) : <h3 className="audit-group-title" id={headingId}>{label}</h3>}
-          <AuditStatusIndicator status={section.overall_status} />
+          ) : <>
+            <h3 className="audit-group-title" id={headingId}>{label}</h3>
+            <AuditStatusIndicator status={section.overall_status} />
+          </>}
         </div>
-        <p>{guide.description}</p>
+        {showGroupDetails && <p>{guide.description}</p>}
       </div>
-      <div className="actions">
+      {showGroupDetails && <div className="actions">
         <HelpLink ariaLabel={_(
           // Translators: Keep {section} as the section heading it names in the accessible label.
           "Learn more about {section}",
           { section: label },
         )} className={collapsible ? "button audit-guide-link" : "button"} onClick={() => onOpenGuide(guide.anchor)} />
-      </div>
+      </div>}
     </header>
     <div className="grouped-list audit-list" hidden={collapsible && !open} id={bodyId} role="list">
-      {section.checks.length > 0 ? section.checks.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={busy} check={check} hideTitle={hideSingleTitle} key={`${check.name}-${index}`} onAcknowledge={onAcknowledge} onAuthorize={onAuthorize} onInstall={onInstall} onLaunch={onLaunch} onServiceAction={onServiceAction} />) : <div className="group-row muted" role="listitem">{_("No audit details were returned.")}</div>}
+      {section.checks.length > 0 ? section.checks.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={busy} check={check} collapseFinding={deep} collapseOptional={collapsible} hideTitle={hideSingleTitle || repeatFindingTitles} key={`${check.name}-${index}`} onAcknowledge={onAcknowledge} onAuthorize={onAuthorize} onInstall={onInstall} onLaunch={onLaunch} onServiceAction={onServiceAction} />) : <div className="group-row muted" role="listitem">{_("No audit details were returned.")}</div>}
     </div>
   </section>;
 }
@@ -805,7 +834,7 @@ function OpenPortsDetails({ value }: { value: unknown }): JSX.Element | null {
   </div>;
 }
 
-function CheckView({ check, onLaunch, onAuthorize, onInstall, onServiceAction, authorizationRunning, acknowledgingIds, onAcknowledge, busy, hideTitle = false }: {
+function CheckView({ check, onLaunch, onAuthorize, onInstall, onServiceAction, authorizationRunning, acknowledgingIds, onAcknowledge, busy, hideTitle = false, collapseFinding = false, collapseOptional = false }: {
   check: AuditCheck;
   onLaunch: (command: string) => Promise<void>;
   onAuthorize: () => Promise<void>;
@@ -816,6 +845,8 @@ function CheckView({ check, onLaunch, onAuthorize, onInstall, onServiceAction, a
   onAcknowledge: (check: AuditCheck) => Promise<void>;
   busy: boolean;
   hideTitle?: boolean;
+  collapseFinding?: boolean;
+  collapseOptional?: boolean;
 }): JSX.Element {
   const [actionRunning, setActionRunning] = useState(false);
   const launchChecked = async (command: string): Promise<void> => {
@@ -878,5 +909,12 @@ function CheckView({ check, onLaunch, onAuthorize, onInstall, onServiceAction, a
     {check.install_command && <div className="row"><code className="monospace path-value">{check.install_command}</code><button className="button" onClick={() => void copy()} type="button"><Icon name="copy" />{_("Copy")}</button></div>}
   </div>;
   if (!hasDetails) return <article className="group-row audit-row" role="listitem">{overview}</article>;
-  return <details className="group-row audit-row" open={(check.status !== "pass" && check.status !== "checking") || serviceAction !== null || installTarget !== null} role="listitem"><summary className="audit-summary">{overview}<Icon className="audit-disclosure-icon" name="chevron-down" /></summary>{details}</details>;
+  const actionable = serviceAction !== null || installTarget !== null || Boolean(check.launch_command);
+  const defaultOpen = actionable || (
+    !collapseOptional
+    && check.status !== "pass"
+    && check.status !== "checking"
+    && !(collapseFinding && check.name === _("Finding"))
+  );
+  return <details className="group-row audit-row" open={defaultOpen} role="listitem"><summary className="audit-summary">{overview}<Icon className="audit-disclosure-icon" name="chevron-down" /></summary>{details}</details>;
 }

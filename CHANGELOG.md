@@ -4,30 +4,37 @@
 
 ### Added
 
-- Audit's **Optional hardening** categories are now compact expandable cards
-  sorted attention first (fail, warning, unknown, checking, pass, skipped), each
-  with one header description, one compact **Learn more** link and an
-  `aria-expanded` title toggle; attention and actionable categories open by
-  default, quiet pass/skipped categories start collapsed, repeated single-check
-  titles are suppressed, and collapsed bodies stay in the DOM for
-  `aria-controls`. **Essentials** gained its own **Learn more** link and the
-  Optional hardening wrapper points at its new guide anchors. The visual
-  harness and accessibility mock now mirror the core's essential active-firewall
-  row beside the optional detail rows, the Audit guide and MDX mirror, UI
-  inventory, design notes, landing preview, showcase captions and feature copy
-  were synced, and the Audit organization Playwright flow now covers ordering,
-  default expansion, keyboard toggling, title suppression, one guide link per
-  category and the hide-missing filter. Catalogs were regenerated to 1,878
-  messages (Japanese draft 1,389 of 1,878); screenshots, manifest, provenance
-  and the AppStream pin were refreshed.
+- Audit's information hierarchy (`desktop/src/pages/Audit.tsx`) is reorganized for quick review: **Essentials**
+  now comes directly below the status card, followed by compact attention-first
+  **Optional hardening** cards, the **Deep scans** card, and the folded
+  **Acknowledged** archive. Every optional category starts collapsed with its
+  title left and status badge/chevron right, hiding its scope description and
+  one compact **Learn more** link until opened; warning and unknown child rows
+  also start folded while actionable Install/Start/Stop/Open/Authorize rows stay
+  ready, and expanded categories persist across refresh or service actions.
+  Completed deep results now sit in a `.audit-deep-results` **Latest deep scan results** disclosure
+  that starts collapsed with per-tool status badges, opens after a fresh deep
+  scan, and folds repeated **Finding** rows with their repeated title suppressed
+  so saved rootkit output cannot bury the checks. Repeated single-check titles
+  stay suppressed and collapsed bodies remain in the DOM for `aria-controls`.
+  **Essentials** keeps its **Learn more** link and the Optional hardening wrapper
+  points at `#optional-hardening`. The visual harness and accessibility mock
+  mirror the essential active-firewall row and saved deep report, the Audit
+  guide and MDX mirror, UI inventory, design notes, landing preview, showcase
+  captions and feature copy were synced, and the Audit organization Playwright
+  flow covers ordering, collapsed-by-default categories, keyboard toggling,
+  collapsed child details, folded deep results, title suppression, one guide
+  link per open category and the hide-missing filter. Catalogs were regenerated
+  and screenshots, manifest, provenance and the AppStream pin were refreshed.
 - Every desktop view now shares the Audit/Components visual language. Scan,
   Database, Logs, Components, Quarantine, Network and Profiles open with a
   compact `.summary-card` (heading, context line and three `.summary-fact`
   tiles), while Overview, Audit, Statistics and Results share one status-card
-  style with labeled counters and state tint. Audit keeps **Deep scans** and
-  **Essentials** high, places informational **Optional hardening** checks (with
-  their own **Learn more** link) above the bottom **Acknowledged** archive, and
-  leaves no bottom-only primary actions. The landing page's illustrative preview
+  style with labeled counters and state tint. Audit leads with **Essentials**,
+  then compact attention-first **Optional hardening** checks (with their own
+  **Learn more** link), then the **Deep scans** card with folded results above
+  the bottom **Acknowledged** archive, and leaves no bottom-only primary
+  actions. The landing page's illustrative preview
   mirrors the current Audit + Components layout, its showcase carries four
   reviewed captures including Components, and the Audit/Settings guides, feature
   copy, UI inventory, design notes and MDX mirrors were synced. Added two
@@ -37,7 +44,7 @@
 - Audit and Components received a second clarity pass. Audit now leads with one
   `.audit-status` card carrying labeled **Issues / Warnings / Passed / Unknown**
   metrics, moves **Learn more** into the opt-in controls row, nests completed
-  deep-scan results inside the top **Deep scans** card, flattens **Essentials**,
+  deep-scan results inside the **Deep scans** card, flattens **Essentials**,
   and groups informational tiers under **Optional hardening**; background audit
   refreshes no longer fire a duplicate summary toast. Components adds a **Host
   environment** card that names the detected host family, package format
@@ -66,7 +73,7 @@
   already wired; the cross-layer guard now keeps draft catalogs out of the
   shipped-locale lists.
 - Audit now exposes explicit **Start**/**Stop** controls for installed fail2ban and CrowdSec services. Choosing one asks for graphical administrator authorization and invokes trusted root-owned `pkexec` and `systemctl` paths directly with a fixed service/action allowlist (`fail2ban`/`crowdsec`, `start`/`stop`) and no shell; cancellation changes nothing, success reports and refreshes the audit, and the controls never run when the app opens, refreshes, minimizes, or exits. The new `audit.service_action` IPC operation is allowlisted, mocked, flow-tested, documented in the Security Audit guide, and guarded by a cross-layer contract.
-- Audit and the other main views now guide users in place. Every Audit section carries a description and a **Learn more** link to its guide anchor, the page header leads with **Run all security scans** and **Refresh audit**, and a Deep scans launcher with individual **Run {tool}** buttons sits near the top rather than at the bottom. A shared `HelpLink` component powers **Learn more** actions across Audit, Components (including per-component ClamAV manual links, with no Audit cross-link), and every top-level view including Preferences, which also offers section-level links for Appearance, Language, YARA Rules, YARA-X and System Information. Refreshing the standard audit keeps completed deep-scan results, one failed deep tool no longer hides the others, and trusted root-only executables such as Arch's `0700 root:root` rkhunter are accepted while deep tools never come from `PATH`.
+- Audit and the other main views now guide users in place. Every Audit section carries a description and a **Learn more** link to its guide anchor, the page header leads with **Run all security scans** and **Refresh audit**, and a Deep scans card with individual **Run {tool}** buttons keeps completed results folded in a **Latest deep scan results** disclosure. A shared `HelpLink` component powers **Learn more** actions across Audit, Components (including per-component ClamAV manual links, with no Audit cross-link), and every top-level view including Preferences, which also offers section-level links for Appearance, Language, YARA Rules, YARA-X and System Information. Refreshing the standard audit keeps completed deep-scan results, one failed deep tool no longer hides the others, and trusted root-only executables such as Arch's `0700 root:root` rkhunter are accepted while deep tools never come from `PATH`.
 - Audit and Components now let you set up missing security tools without leaving the app. Missing ClamAV components, the ClamAV daemon, fail2ban and the optional deep-scan tools show an **Install {name}** button that asks for administrator authorization and runs the allowlisted package-manager plan from `crates/linux-defender-core/src/audit/packages.rs` through trusted `pkexec` (no shell, 900-second bound); Fedora Atomic reports that a reboot is required and the row refreshes afterward. Installed ClamAV daemon rows can be started or stopped with **Start clamd**/**Stop clamd** through the expanded `audit.service_action` allowlist (`fail2ban`, `crowdsec`, `clamd`), and a newly installed deep-scan tool runs right after installation. Components no longer shows a copy-only warning or an **Open Security Audit** cross-link; copyable commands remain as a manual fallback. The ClamAV daemon status resolves the installed unit (`clamav-daemon`, `clamd@scan`, or `clamd`) instead of assuming Debian's name. Audit's launcher and action rows are spaced and wrap on narrow windows so the layout stays readable. The new `audit.install_target` IPC operation is allowlisted, mocked, flow-tested, documented and guarded by a cross-layer contract.
 - Statistics dates and counts follow the selected language, so Japanese and
   Chinese read `2026/02/03` instead of a locale-guessed order.
@@ -121,7 +128,7 @@
 
 - The 0.8.0 release-notes draft and readiness handoff now match the shipped app:
   they describe the **Install {name}** setup actions, **Start**/**Stop clamd**
-  controls, the top-of-page Deep scans launcher and the removed Components
+  controls, the Deep scans card with folded results and the removed Components
   Audit cross-link, and `check-stale-phrases.py` rejects the removed **Open
   Security Audit** claims, old bottom-launcher wording and hard-coded UI-flow
   count. The package workflow route comments and regenerated POT/catalog
