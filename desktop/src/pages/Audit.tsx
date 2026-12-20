@@ -51,13 +51,17 @@ function installName(target: string, fallback: string): string {
 
 function categoryTitle(category: (typeof CATEGORY_ORDER)[number]): string {
   switch (category) {
-    case "clamav_health": return _("ClamAV Health");
-    case "firewall": return _("Firewall");
+    case "clamav_health":
+      return _(
+        // Translators: Keep ClamAV unchanged; it is the scanner product name.
+        "ClamAV Updates & Schedules",
+      );
+    case "firewall": return _("Firewall Details");
     case "mac_framework": return _("Access Control");
     case "auto_updates": return _("Automatic Updates");
     case "intrusion_detection": return _("Intrusion Detection");
     case "ssh_hardening": return _("SSH Security");
-    case "portmaster": return _("Portmaster");
+    case "portmaster": return _("Application Firewalls");
   }
 }
 
@@ -66,11 +70,11 @@ function categoryGuide(category: string): { anchor: string; description: string 
   switch (category) {
     case "clamav_health":
       return { anchor: "#clamav-health", description: _(
-        // Translators: Keep ClamAV unchanged; it is the scanner product name.
-        "Checks the ClamAV scanner, virus database, daemon, and update service.",
+        // Translators: Keep ClamAV and Freshclam unchanged; they are product and service names.
+        "Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.",
       ) };
     case "firewall":
-      return { anchor: "#firewall-inventory", description: _("Reviews firewall managers, kernel rules, listening ports, and firewall interfaces.") };
+      return { anchor: "#firewall-inventory", description: _("Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.") };
     case "mac_framework":
       return { anchor: "#access-control", description: _(
         // Translators: Keep AppArmor and SELinux unchanged; they are security module names.
@@ -629,40 +633,13 @@ export default function Audit(): JSX.Element {
         </ul>
       </section>}
 
-      {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2><p>{categoryGuide(category).description}</p></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
-      {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
-        <header className="section-header">
-          <div>
-            <h2 id="audit-essentials-heading">{_("Essentials")}</h2>
-            <p>{_("These checks drive the Protected status above. Acknowledged checks are no longer counted.")}</p>
-          </div>
-          <div className="actions">
-            <HelpLink ariaLabel={_("Learn more about Essentials")} onClick={() => openGuide("#essentials")} />
-          </div>
-        </header>
-        <div className="grouped-list audit-list" role="list">
-          {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onServiceAction={runServiceAction} />)}
-        </div>
-      </section>}
-      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
-        <header className="section-header">
-          <div>
-            <h2 id="audit-hardening-heading">{_("Optional hardening")}</h2>
-            <p>{_("Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.")}</p>
-          </div>
-          <div className="actions">
-            <HelpLink ariaLabel={_("Learn more about optional hardening checks")} onClick={() => openGuide("#optional-hardening")} />
-          </div>
-        </header>
-        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} collapsible expanded={Boolean(openOptionalGroups[section.category])} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} onToggleGroup={() => toggleOptionalGroup(section.category)} section={section} />)}
-      </section>}
       <section className="audit-category audit-deep-launcher" aria-labelledby="deep-scans-heading">
         <header className="section-header">
           <div>
             <h2 id="deep-scans-heading">{_("Deep scans")}</h2>
             <p>{_(
-              // Translators: Keep Lynis, chkrootkit, and rkhunter unchanged; they are tool names.
-              "Run all security scans or start one tool. Lynis, chkrootkit, and rkhunter ask for administrator authorization; missing tools show an Install button in their result.",
+              // Translators: Keep Lynis, chkrootkit, rkhunter, and the Run all security scans action label consistent with their translations.
+              "Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.",
             )}</p>
           </div>
           <div className="actions">
@@ -697,6 +674,7 @@ export default function Audit(): JSX.Element {
                 {deepSections.map((section) => <span className="audit-deep-results-tool" key={section.category}>
                   <AuditStatusIndicator status={section.overall_status} />
                   <span>{section.title}</span>
+                  <span aria-hidden="true" className={`audit-deep-results-status ${section.overall_status}`}>{statusLabel(section.overall_status)}</span>
                 </span>)}
               </span>
             </span>
@@ -707,6 +685,39 @@ export default function Audit(): JSX.Element {
           </div>
         </details>}
       </section>
+      {running && CATEGORY_ORDER.filter((category) => !sections.some((section) => section.category === category)).map((category) => <section className="audit-category" aria-labelledby={`audit-${category}`} key={category}><header className="section-header"><div><h2 id={`audit-${category}`}>{categoryTitle(category)}</h2><p>{categoryGuide(category).description}</p></div><AuditStatusIndicator status="checking" /></header><div className="grouped-list"><div className="group-row muted">{_("Checking")}</div></div></section>)}
+      {essentials.length > 0 && <section className="audit-category audit-essentials" aria-labelledby="audit-essentials-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-essentials-heading">{_("Essentials")}</h2>
+            <p>{_(
+              // Translators: Keep ClamAV unchanged; it is the scanner product name.
+              "These checks decide the Protected status above: ClamAV installation, virus database, ClamAV daemon, and the active firewall manager. Acknowledged warnings are no longer counted.",
+            )}</p>
+          </div>
+          <div className="actions">
+            <HelpLink ariaLabel={_("Learn more about Essentials")} onClick={() => openGuide("#essentials")} />
+          </div>
+        </header>
+        <div className="grouped-list audit-list" role="list">
+          {essentials.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} check={check} key={`essential-${check.name}-${index}`} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onServiceAction={runServiceAction} />)}
+        </div>
+      </section>}
+      {visibleTierSections.length > 0 && <section className="audit-category audit-hardening" aria-labelledby="audit-hardening-heading">
+        <header className="section-header">
+          <div>
+            <h2 id="audit-hardening-heading">{_("Hardening checks")}</h2>
+            <p>{_(
+              // Translators: Keep ClamAV and SSH unchanged; they are product and protocol names.
+              "Recommended checks beyond Essentials: firewall details, access control, automatic updates, ClamAV updates and schedules, intrusion detection, SSH security, and application firewalls. They never change the Protected status above; categories needing attention are listed first. Each category keeps its description and Learn more link visible and opens to show its checks.",
+            )}</p>
+          </div>
+          <div className="actions">
+            <HelpLink ariaLabel={_("Learn more about hardening checks")} onClick={() => openGuide("#hardening-checks")} />
+          </div>
+        </header>
+        {visibleTierSections.map((section) => <SectionView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={auditBusy} collapsible expanded={Boolean(openOptionalGroups[section.category])} key={section.category} onAcknowledge={acknowledgeCheck} onAuthorize={authorizePortmaster} onInstall={installCheck} onLaunch={launch} onOpenGuide={openGuide} onServiceAction={runServiceAction} onToggleGroup={() => toggleOptionalGroup(section.category)} section={section} />)}
+      </section>}
       {acknowledged.length > 0 && <details className="audit-optional audit-acknowledged">
         <summary>{_("Acknowledged")}</summary>
         <p className="notice">{_("These checks were reviewed and acknowledged. They no longer count toward the Protected status above.")}</p>
@@ -743,28 +754,16 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
   expanded?: boolean;
   onToggleGroup?: () => void;
 }): JSX.Element {
-  const label = section.category === "portmaster" && section.overall_status === "skipped"
-    ? _(
-      // Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-      "Portmaster — not detected (optional)",
-    )
-    : section.category === "portmaster" && section.overall_status === "unknown"
-      ? _(
-        // Translators: Portmaster is a product name. The em dash separates the two clauses; use your language's usual dash and spacing.
-        "Portmaster — could not probe",
-      )
-      : section.title;
+  const label = collapsible ? categoryTitle(section.category as (typeof CATEGORY_ORDER)[number]) : section.title;
   const headingId = `audit-${section.category}`;
   const bodyId = `${headingId}-checks`;
   const guide = categoryGuide(section.category);
-  // Optional categories stay compact until opened: attention status is still
-  // visible on the header badge and sorted first, without dumping every child
-  // disclosure and firewall table into the initial page. The expanded set
-  // lives in the page so a service action or refresh does not collapse it.
+  // Hardening categories stay compact until opened, but keep their scope and
+  // Learn more link visible so collapsing never hides what the category means.
+  // The expanded set lives in the page so service actions and refreshes keep it.
   const open = !collapsible || expanded;
   const hideSingleTitle = collapsible && section.checks.length === 1 && section.checks[0].name === section.title;
   const repeatFindingTitles = deep && section.checks.length > 0 && section.checks.every((check) => check.name === _("Finding"));
-  const showGroupDetails = !collapsible || open;
   const groupClass = collapsible ? "audit-category audit-group is-collapsible" : "audit-category";
   return <section className={groupClass} aria-labelledby={headingId}>
     <header className="section-header audit-group-header">
@@ -776,6 +775,7 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
                 <span>{label}</span>
                 <span className="audit-group-toggle-end">
                   <AuditStatusIndicator status={section.overall_status} />
+                  <span aria-hidden="true" className={`audit-group-status ${section.overall_status}`}>{statusLabel(section.overall_status)}</span>
                   <Icon className="audit-disclosure-icon" name="chevron-down" />
                 </span>
               </button>
@@ -783,17 +783,19 @@ function SectionView({ section, onLaunch, onAuthorize, onInstall, onServiceActio
           ) : <>
             <h3 className="audit-group-title" id={headingId}>{label}</h3>
             <AuditStatusIndicator status={section.overall_status} />
+            <span aria-hidden="true" className={`audit-group-status ${section.overall_status}`}>{statusLabel(section.overall_status)}</span>
           </>}
         </div>
-        {showGroupDetails && <p>{guide.description}</p>}
+        <p className="audit-group-description">{guide.description}</p>
+        <span className="audit-group-count">{ngettext("{count} check", "{count} checks", section.checks.length, { count: section.checks.length })}</span>
       </div>
-      {showGroupDetails && <div className="actions">
+      <div className="actions">
         <HelpLink ariaLabel={_(
           // Translators: Keep {section} as the section heading it names in the accessible label.
           "Learn more about {section}",
           { section: label },
         )} className={collapsible ? "button audit-guide-link" : "button"} onClick={() => onOpenGuide(guide.anchor)} />
-      </div>}
+      </div>
     </header>
     <div className="grouped-list audit-list" hidden={collapsible && !open} id={bodyId} role="list">
       {section.checks.length > 0 ? section.checks.map((check, index) => <CheckView acknowledgingIds={acknowledgingIds} authorizationRunning={authorizationRunning} busy={busy} check={check} collapseFinding={deep} collapseOptional={collapsible} hideTitle={hideSingleTitle || repeatFindingTitles} key={`${check.name}-${index}`} onAcknowledge={onAcknowledge} onAuthorize={onAuthorize} onInstall={onInstall} onLaunch={onLaunch} onServiceAction={onServiceAction} />) : <div className="group-row muted" role="listitem">{_("No audit details were returned.")}</div>}

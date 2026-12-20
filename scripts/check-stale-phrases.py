@@ -175,9 +175,10 @@ STALE = {
     "Open Security Audit shortcut": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
     "and **Open Security Audit**)": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
     "per-component ClamAV manual links and an **Open Security Audit**": "Components has no Audit cross-link; setup actions replace the copy-only guidance",
-    "deep scans sit in a dedicated bottom section": "the Deep scans card sits below Optional hardening with folded results",
-    "Deep scans launcher near the top": "the Deep scans card sits below Optional hardening with folded results",
-    "attention and actionable categories open by default": "every optional category starts collapsed; attention is only sorted first",
+    "deep scans sit in a dedicated bottom section": "the Deep scans card sits directly below the status card with folded results",
+    "Deep scans card sits below Optional hardening": "Deep scans sits directly below the status card, before Essentials",
+    "description and compact **Learn more** link withheld until opened": "collapsed hardening categories keep their description, count, status and guide link visible",
+    "attention and actionable categories open by default": "every hardening category starts collapsed; attention is only sorted first",
     "20 UI flow tests": "do not hard-code the UI flow count; 27 flows now pass",
 }
 

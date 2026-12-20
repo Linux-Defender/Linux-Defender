@@ -757,7 +757,7 @@ describe("URL inspection", () => {
 });
 
 describe("page organization and summaries", () => {
-  test("Audit puts essentials and optional hardening above collapsed deep results and the acknowledged archive", async () => {
+  test("Audit puts deep scans and essentials above visible-description hardening groups and the acknowledged archive", async () => {
     const app = await openApp(() => {
       const auditCheck = (id, name, status, detail, extra = {}) => ({
         id,
@@ -825,22 +825,23 @@ describe("page organization and summaries", () => {
     await app.page.locator(".audit-acknowledged").waitFor();
     const headings = await app.page.locator(".audit-page h2").allTextContents();
     const essentials = headings.indexOf("Essentials");
-    const hardening = headings.indexOf("Optional hardening");
+    const hardening = headings.indexOf("Hardening checks");
     const deep = headings.indexOf("Deep scans");
-    assert.ok(essentials >= 0 && hardening > essentials && deep > hardening,
+    assert.ok(deep >= 0 && essentials > deep && hardening > essentials,
       `audit sections out of order: ${headings.join(" > ")}`);
     const order = await app.page.evaluate(() => {
       const nodes = [
+        document.querySelector(".audit-status"),
+        document.querySelector(".audit-deep-launcher"),
         document.querySelector(".audit-essentials"),
         document.querySelector(".audit-hardening"),
-        document.querySelector(".audit-deep-launcher"),
         document.querySelector(".audit-acknowledged"),
       ];
       return nodes.every(Boolean) && nodes.slice(1).every((node, index) =>
         Boolean(nodes[index].compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING),
       );
     });
-    assert.equal(order, true, "checks come before Deep scans, and Acknowledged stays last");
+    assert.equal(order, true, "status, Deep scans, Essentials, hardening groups, and Acknowledged stay in order");
     assert.equal(await app.page.locator(".audit-hardening .audit-acknowledged").count(), 0);
     await app.page.locator(".audit-acknowledged summary").click();
     await app.page.locator(".audit-acknowledged").getByText("Legacy firewall note", { exact: true }).waitFor();
@@ -851,33 +852,49 @@ describe("page organization and summaries", () => {
 
     const groups = app.page.locator(".audit-hardening .audit-group");
     assert.equal(await groups.count(), 7, "all optional categories render as compact groups");
-    const labels = await app.page.locator(".audit-hardening .audit-group-title").allTextContents();
+    const labels = await app.page.locator(".audit-hardening .audit-group-toggle > span:first-child").allTextContents();
     assert.deepEqual(labels, [
-      "Firewall",
+      "Firewall Details",
       "Access Control",
       "Automatic Updates",
-      "ClamAV Health",
+      "ClamAV Updates & Schedules",
       "Intrusion Detection",
       "SSH Security",
-      "Portmaster — not detected (optional)",
-    ], "optional categories sort attention first, then pass, then skipped");
+      "Application Firewalls",
+    ], "hardening categories sort attention first, then pass, then skipped");
     const expanded = await app.page.locator(".audit-hardening .audit-group-toggle").evaluateAll((buttons) =>
       buttons.map((button) => button.getAttribute("aria-expanded")),
     );
     assert.deepEqual(expanded, ["false", "false", "false", "false", "false", "false", "false"],
-      "optional categories stay compact until opened, with attention rows sorted first");
-    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 0,
-      "collapsed categories keep their description and Learn more quiet");
-    assert.equal(await app.page.locator(".audit-hardening .audit-group-header p").count(), 0,
-      "collapsed categories hide their description until opened");
+      "hardening categories stay compact until opened, with attention rows sorted first");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 7,
+      "every collapsed category keeps its compact Learn more link visible");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header p").count(), 7,
+      "every collapsed category keeps its scope description visible");
+    const descriptions = await app.page.locator(".audit-hardening .audit-group-description").allTextContents();
+    assert.equal(descriptions.length, 7);
+    assert.ok(descriptions.every((text) => text.trim().length > 0));
+    assert.match(descriptions[0], /Reviews firewall managers/);
+    assert.deepEqual(
+      await app.page.locator(".audit-hardening .audit-group-status").allTextContents(),
+      ["Warning", "Warning", "Warning", "Pass", "Pass", "Pass", "Skipped"],
+      "collapsed categories show a readable status alongside the icon",
+    );
+    assert.deepEqual(
+      await app.page.locator(".audit-hardening .audit-group-count").allTextContents(),
+      ["1 check", "1 check", "1 check", "1 check", "1 check", "1 check", "1 check"],
+      "collapsed categories say how many checks they hold",
+    );
+    assert.match(descriptions[3], /Freshclam automatic-update service and scheduled-scan readiness/);
+    assert.match(descriptions[0], /beyond the active-manager row in Essentials/);
 
     const firewallToggle = app.page.locator("#audit-firewall .audit-group-toggle");
     await firewallToggle.click();
     assert.equal(await firewallToggle.getAttribute("aria-expanded"), "true");
-    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 1,
-      "expanding a category reveals its compact Learn more link");
-    assert.equal(await app.page.locator(".audit-hardening .audit-group-header p").count(), 1,
-      "open categories explain their scope");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 7,
+      "expanding a category keeps its compact Learn more link visible");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header p").count(), 7,
+      "open categories keep explaining their scope");
     const firewallRow = app.page.locator("#audit-firewall-checks .audit-row").first();
     assert.equal(await firewallRow.getAttribute("open"), null, "optional warning details start collapsed");
     await firewallRow.locator("summary").click();
@@ -898,8 +915,8 @@ describe("page organization and summaries", () => {
     assert.equal(await sshToggle.getAttribute("aria-expanded"), "true");
     assert.equal(await sshBody.isVisible(), true);
     await app.page.getByText("SSH is not exposed.", { exact: true }).waitFor();
-    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 1,
-      "expanding a category reveals its compact Learn more link");
+    assert.equal(await app.page.locator(".audit-hardening .audit-group-header .audit-guide-link").count(), 7,
+      "category Learn more links stay visible after keyboard toggling");
     await app.page.keyboard.press("Space");
     assert.equal(await sshToggle.getAttribute("aria-expanded"), "false");
     assert.equal(await sshBody.isHidden(), true);
@@ -911,6 +928,8 @@ describe("page organization and summaries", () => {
     assert.match(deepSummary, /Latest deep scan results/);
     assert.match(deepSummary, /Lynis Security Audit/);
     assert.match(deepSummary, /Rootkit Detection/);
+    assert.match(deepSummary, /Pass/);
+    assert.match(deepSummary, /Warning/);
     await app.page.locator(".audit-deep-results-summary").click();
     assert.notEqual(await deepResults.getAttribute("open"), null, "the deep results disclosure opens on demand");
     assert.equal(await app.page.locator(".audit-deep-results-body").isVisible(), true);

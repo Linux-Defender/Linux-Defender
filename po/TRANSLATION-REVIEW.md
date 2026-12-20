@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1880 translated messages. | 118 |
-| es | 1880 translated messages. | 119 |
-| et | 1880 translated messages. | 17 |
-| fr | 1880 translated messages. | 119 |
-| hu | 1880 translated messages. | 119 |
-| it | 1880 translated messages. | 119 |
-| ja (draft, not shipped) | 1389 translated messages, 491 untranslated messages. | n/a |
-| nb | 1880 translated messages. | 119 |
-| pt_BR | 1880 translated messages. | 119 |
-| vi | 1880 translated messages. | 126 |
-| zh_CN | 1880 translated messages. | 119 |
-| sv | 1880 translated messages. | 22 |
+| de | 1880 translated messages. | 119 |
+| es | 1880 translated messages. | 120 |
+| et | 1880 translated messages. | 19 |
+| fr | 1880 translated messages. | 120 |
+| hu | 1880 translated messages. | 120 |
+| it | 1880 translated messages. | 120 |
+| ja (draft, not shipped) | 1385 translated messages, 495 untranslated messages. | n/a |
+| nb | 1880 translated messages. | 120 |
+| pt_BR | 1880 translated messages. | 120 |
+| vi | 1880 translated messages. | 127 |
+| zh_CN | 1880 translated messages. | 120 |
+| sv | 1880 translated messages. | 24 |
 
 ## de
 
@@ -69,7 +69,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 78 more
+- … 79 more
 
 ## es
 
@@ -113,7 +113,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## et
 
@@ -123,10 +123,12 @@ expected state, not a gap in a shipped language.
 - `Automatic installation is unavailable for this host. Use the setup command in details below.`
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Could not save the shut-down preference: {error}`
-- `Learn more about optional hardening checks`
-- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.`
+- `Learn more about hardening checks`
+- `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Review host checks and optional deep scans`
+- `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
+- `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
 - `Runs the three checks in sequence with administrator authorization.`
 - `Takes several minutes; the results stay in Security Audit.`
 - `The last scan did not start the shut-down countdown.`
@@ -177,7 +179,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## hu
 
@@ -221,7 +223,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## it
 
@@ -265,7 +267,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## nb
 
@@ -309,7 +311,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## pt_BR
 
@@ -353,7 +355,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## vi
 
@@ -397,7 +399,7 @@ expected state, not a gap in a shipped language.
 - `Failed to create {path}: {error}`
 - `Failed to inspect {path}: {error}`
 - `Failed to remove {path}: {error}`
-- … 86 more
+- … 87 more
 
 ## zh_CN
 
@@ -441,7 +443,7 @@ expected state, not a gap in a shipped language.
 - `Install net-tools so chkrootkit can inspect network state`
 - `Install rkhunter for rootkit detection`
 - `Integration destination contains a symlink: {path}`
-- … 79 more
+- … 80 more
 
 ## sv
 
@@ -453,10 +455,12 @@ expected state, not a gap in a shipped language.
 - `Automatic service control is unavailable for this host. Use the command in details below.`
 - `Could not save the shut-down preference: {error}`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- `Learn more about optional hardening checks`
-- `Optional hardening checks cover firewall, access control, updates, intrusion detection, SSH, and application firewalls. They are informational and do not affect the Protected status above; categories needing attention are listed first. Open a category to see its checks and Learn more.`
+- `Learn more about hardening checks`
+- `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
 - `Power the computer off after a scan that finds nothing, so an unattended scan does not leave it running all night.`
 - `Review host checks and optional deep scans`
+- `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
+- `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
 - `Runs the three checks in sequence with administrator authorization.`
 - `Still loading configuration files. Try Save & Apply again in a moment.`
 - `Takes several minutes; the results stay in Security Audit.`
@@ -470,7 +474,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1389 translated messages, 491 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1385 translated messages, 495 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

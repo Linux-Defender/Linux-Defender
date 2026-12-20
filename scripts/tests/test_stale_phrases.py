@@ -60,7 +60,8 @@ class StalePhraseTests(TestCase):
             "Open Security Audit shortcut",
             "and **Open Security Audit**)",
             "deep scans sit in a dedicated bottom section",
-            "Deep scans launcher near the top",
+            "Deep scans card sits below Optional hardening",
+            "description and compact **Learn more** link withheld until opened",
             "attention and actionable categories open by default",
             "20 UI flow tests",
         ):

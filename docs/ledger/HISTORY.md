@@ -1,3 +1,42 @@
+## 2026-12-20 Audit top Deep scans, Hardening checks and always-visible guidance
+
+The user's screenshot still showed the deep-scan launcher low on the page and
+felt the previous collapse pass had removed descriptions while keeping the
+"Optional hardening" name unexplained. A second pass verified the core
+classification in `crates/linux-defender-core/src/audit.rs` and
+`audit/firewall.rs`: only ClamAV installation, virus database, ClamAV daemon and
+the active firewall manager are Essentials and decide Protected status; Freshclam
+updates, scheduled scans, firewall details, access control, automatic updates,
+intrusion detection, SSH security and application firewalls are recommended
+hardening checks; deep scans are optional administrator-authorized tools.
+`desktop/src/pages/Audit.tsx` now orders status card -> **Deep scans** ->
+**Essentials** -> **Hardening checks** -> **Acknowledged**, renames the group
+from Optional hardening to Hardening checks with explicit "recommended, never
+changes Protected status" wording, uses stable category names (Firewall
+Details, Access Control, Automatic Updates, ClamAV Updates & Schedules,
+Intrusion Detection, SSH Security, Application Firewalls), and keeps every
+collapsed card's scope description, readable status label, check count and
+compact **Learn more** link visible. Deep result summaries show per-tool status
+labels and the expanded results body is bounded with internal scroll. Fixed a
+long-standing responsive header bug in `desktop/src/styles.css` where the
+16rem flex basis became a 256px-tall title block under the stacked mobile
+`.section-header` layout, leaving a large blank gap on every narrow-width
+section before the new card descriptions; `.section-header > div` now resets to
+`flex: 0 0 auto` at the narrow breakpoint. Synced the Audit guide and MDX
+mirror, landing preview/showcase/features, UI inventory, design notes, release
+notes, fork status, changelog, stale-phrase guards and gettext catalogs (1,880
+messages; Japanese draft 1,385 of 1,880). The organization Playwright flow now
+asserts the top Deep scans order, stable category labels, always-visible
+descriptions/counts/status labels/guide links, collapsed child rows, keyboard
+toggling, folded deep results and the hide-missing filter. Proof: desktop
+typecheck/build, 171 Bun tests, 27 Playwright flows, 56 desktop axe runs, 26
+website axe runs, 47-page website build/link checks, real Tauri/WebKitGTK
+window captures at 900x700 plus harness review at 1280 and 390 widths, site
+Playwright checks at 1280 and 390 with no console/request errors, all 13
+captures verified (1 changed: `audit_view`) with refreshed manifest and
+provenance, and full static/deep audit; AppStream pins the screenshot commit in
+the follow-up pin commit.
+
 ## 2026-12-20 Audit hierarchy, compact optional cards and folded deep results
 
 A real Tauri/WebKitGTK capture with the user's saved deep report showed the

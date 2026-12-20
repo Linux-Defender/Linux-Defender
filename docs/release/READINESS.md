@@ -6,6 +6,39 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-20, for the next model)
 
+### Update 2026-12-20 (later pass)
+
+- **Audit top Deep scans, Hardening checks clarity and visible category guidance:**
+  A follow-up after the user's screenshot showed the page still read as a
+  bottom-heavy stack and category guidance was hidden until expansion. Verified
+  the core classification: only ClamAV installation, virus database, ClamAV
+  daemon and the active firewall manager are Essentials and decide Protected
+  status; Freshclam updates, scheduled scans, firewall details, access control,
+  automatic updates, intrusion detection, SSH security and application firewalls
+  are recommended hardening checks; deep scans are optional authorized tools.
+  Audit now orders **status card → Deep scans → Essentials → Hardening checks →
+  Acknowledged**, renames Optional hardening to **Hardening checks** with
+  explicit recommended-not-optional-to-ignore copy, uses stable category names
+  (**Firewall Details**, **Access Control**, **Automatic Updates**, **ClamAV
+  Updates & Schedules**, **Intrusion Detection**, **SSH Security**,
+  **Application Firewalls**), and keeps every collapsed card's description,
+  readable status, check count and compact **Learn more** link visible. Deep
+  result summaries show per-tool status labels and the expanded body scrolls
+  inside a bounded panel. Fixed the mobile `.section-header` flex-basis bug that
+  turned the title block into a 256px-tall blank gap above descriptions. Synced
+  the Audit guide/MDX mirror, landing preview/showcase/features, UI inventory,
+  design notes, fork status, release notes, changelog, stale-phrase guards and
+  catalogs to 1,880 messages (Japanese draft 1,385 of 1,880). Proof: desktop
+  typecheck/build, 171 Bun tests, 27 Playwright flows, 56 desktop axe runs, 26
+  website axe runs, 47-page website build/link checks, real Tauri/WebKitGTK
+  window captures plus 1280/390 harness review, site Playwright checks at
+  1280/390 with no console/request errors, all 13 captures verified (1 changed:
+  `audit_view`) with refreshed manifest/provenance, and full static/deep audit.
+  AppStream pins the screenshot commit in this follow-up pin commit because the
+  pin names an immutable SHA. Boundaries: no live Polkit prompt, package
+  installation, service change, tray/desktop click, external submission or real
+  malware sample was run.
+
 ### Update 2026-12-20
 
 - **Audit hierarchy, compact optional cards and folded deep results:** Real

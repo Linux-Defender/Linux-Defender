@@ -95,47 +95,59 @@ accessibility work while adopting safe upstream ideas additively.
   limited to 20 files and 100 MB, never uploads contents) and the opt-in bounded local audit scan
   (`audit_limited_scan`, non-recursive over `/etc`, `/home`, `/tmp`) must stay default-off,
   visible in Preferences/Audit, and documented in the site reference.
-- **Audit** (`pages/Audit.tsx`): seven check categories, deep scans (Lynis, chkrootkit,
-  rkhunter), issue/warning/pass summary, Protected/Action status, Essentials and
-  Acknowledged groups, hide-missing-optional toggle, Open Ports detail table,
-  authorize/launch/GitHub actions, **Install {name}** for missing allowlisted tools, and
-  explicit **Start/Stop** controls for installed fail2ban, CrowdSec, and ClamAV daemon
-  services (fixed allowlist, authorized through pkexec; `audit.service_action` accepts
-  only `start`/`stop`, and `audit.install_target` only fixed target keys; nothing is
-  automatic on app open/exit). Keep **Run all security scans** and **Refresh audit** in
-  one right-aligned page-header action row; below it render the two opt-in toggles +
-  **Learn more** in `.audit-controls`, then a `.audit-status` card with the
-  Protected/Checking/Action copy and labeled **Issues / Warnings / Passed / Unknown**
-  metrics, then Essentials as a flat check list with its own **Learn more** link to
-  `#essentials`, then the Optional hardening wrapper (informational checks with its own
-  **Learn more** link to `#optional-hardening`) whose seven categories render as compact
-  `.audit-group` cards, then the Deep scans card containing individual **Run {tool}**
-  buttons and completed results inside `.audit-deep-results`, and the Acknowledged
-  disclosure at the bottom as a reviewed archive. Each optional category is sorted
-  attention first (fail, warning, unknown, checking, pass, skipped), uses an `h3`
-  disclosure button with `aria-expanded`/`aria-controls` spanning the header row (title
-  left, status badge and chevron right), and hides the repeated `.row-title` when its
-  single check shares the category title. Every optional category starts collapsed with
-  its description and compact `.audit-guide-link` withheld until opened; opening shows
-  the scope description, one compact guide link, and its check rows. Warning/unknown
-  rows inside an optional category also start collapsed so long tables (for example Open
-  Ports) do not dump into the page, while actionable Install/Start/Stop/Open/Authorize
-  rows stay open; the expanded-category set lives in page state so a refresh or service
-  action does not collapse the category, and collapsing never remounts the rows.
-  `.audit-deep-results` is a `<details>` whose summary shows **Latest deep scan results**
-  plus each tool's title and status badge; its `.audit-deep-results-body` is explicitly
-  `display: none` while closed. Saved results start collapsed, a fresh deep scan opens
-  the disclosure, and deep **Finding** rows suppress their repeated title and start
-  collapsed until opened for recommendation/Learn more/Acknowledge. Do not restore the
-  old `.audit-hero`/`.audit-overview` blocks. Each section has a short description and
-  **Learn more** link to its guide anchor; refreshing preserves completed deep-scan
-  results, and one failing deep tool does not hide the others. Keep the deep launcher
-  card and action rows spaced so they do not look squished at narrow widths; the
-  optional `.audit-group-header` stays a wrapping row with `flex: 0 0 auto` copy at
-  narrow widths so the column header rule cannot create vertical empty space;
-  background/auto refreshes keep their own toast and do not emit a second audit-summary
-  toast. `.page-header > .actions` stays `flex: 0 0 auto` so header buttons share one
-  row at desktop widths and stack only at the narrow media breakpoint.
+- **Audit** (`pages/Audit.tsx`): seven hardening categories, deep scans (Lynis,
+  chkrootkit, rkhunter), issue/warning/pass summary, Protected/Action status,
+  Essentials and Acknowledged groups, hide-missing-optional toggle, Open Ports
+  detail table, authorize/launch/GitHub actions, **Install {name}** for missing
+  allowlisted tools, and explicit **Start/Stop** controls for installed fail2ban,
+  CrowdSec, and ClamAV daemon services (fixed allowlist, authorized through
+  pkexec; `audit.service_action` accepts only `start`/`stop`, and
+  `audit.install_target` only fixed target keys; nothing is automatic on app
+  open/exit). Keep **Run all security scans** and **Refresh audit** in one
+  right-aligned page-header action row; below it render the two opt-in toggles +
+  **Learn more** in `.audit-controls`, then the `.audit-status` card with the
+  Protected/Checking/Action copy and labeled **Issues / Warnings / Passed /
+  Unknown** metrics, then the **Deep scans** card directly below the status card
+  with individual **Run {tool}** buttons and completed results inside
+  `.audit-deep-results`. Next comes Essentials as a flat check list with its own
+  **Learn more** link to `#essentials` and a description naming the four checks
+  that decide Protected status (ClamAV installation, virus database, ClamAV
+  daemon, active firewall manager). Then the **Hardening checks** wrapper
+  (recommended checks beyond Essentials, with its own **Learn more** link to
+  `#hardening-checks`) renders seven compact `.audit-group` cards, and the
+  Acknowledged disclosure closes the page as a reviewed archive. Hardening
+  checks are recommendations outside the Protected score, not optional-to-ignore
+  requirements; category labels are stable and specific: **Firewall Details**,
+  **Access Control**, **Automatic Updates**, **ClamAV Updates & Schedules**,
+  **Intrusion Detection**, **SSH Security**, and **Application Firewalls**.
+  Categories sort attention first (fail, warning, unknown, checking, pass,
+  skipped), use an `h3` disclosure button with `aria-expanded`/`aria-controls`
+  spanning the header row (title left, status badge, readable status label, and
+  chevron right), and hide the repeated `.row-title` when its single check shares
+  the category title. Every category starts collapsed but keeps its scope
+  description, check count, readable status, and compact `.audit-guide-link`
+  visible; opening reveals its check rows. Warning/unknown rows inside a
+  category also start collapsed so long tables (for example Open Ports) do not
+  dump into the page, while actionable Install/Start/Stop/Open/Authorize rows
+  stay open; the expanded-category set lives in page state so a refresh or
+  service action does not collapse the category, and collapsing never remounts
+  the rows. `.audit-deep-results` is a `<details>` whose summary shows
+  **Latest deep scan results** plus each tool's title, status badge, and status
+  label; its `.audit-deep-results-body` is explicitly `display: none` while
+  closed and bounded/scrollable when open so long results never bury checks.
+  Saved results start collapsed, a fresh deep scan opens the disclosure, and
+  deep **Finding** rows suppress their repeated title and start collapsed until
+  opened for recommendation/Learn more/Acknowledge. Do not restore the old
+  `.audit-hero`/`.audit-overview` blocks. Each section has a short description
+  and **Learn more** link to its guide anchor; refreshing preserves completed
+  deep-scan results, and one failing deep tool does not hide the others. Keep
+  the deep launcher card and action rows spaced so they do not look squished at
+  narrow widths; the hardening `.audit-group-header` stays a wrapping row with
+  `flex: 0 0 auto` copy at narrow widths so the column header rule cannot create
+  vertical empty space; background/auto refreshes keep their own toast and do
+  not emit a second audit-summary toast. `.page-header > .actions` stays
+  `flex: 0 0 auto` so header buttons share one row at desktop widths and stack
+  only at the narrow media breakpoint.
 - **Network** (`pages/Network.tsx`): a **Network snapshot** summary card (socket,
   listener, and connection totals), socket list with filters/search/paging, and the
   per-IP VirusTotal report disclosure confirmation.

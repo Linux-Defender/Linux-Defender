@@ -32,27 +32,36 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   says **Automatic (system language)**.
 - Audit runs on open and leads with **Run all security scans** and **Refresh
   audit**; every section carries a plain-language description and a guide
-  anchor, the Deep scans card with **Run {tool}** sits below the optional
-  hardening groups, completed results stay folded in a **Latest deep scan
-  results** disclosure across refresh (a fresh scan opens it), and one failed
-  tool does not hide the others. Installed fail2ban, CrowdSec and ClamAV daemon
-  rows offer explicit, authorized **Start**/**Stop** controls without ever
-  changing services on app open or exit. Missing allowlisted ClamAV components,
-  fail2ban and deep-scan tools show **Install {name}**, which asks for graphical
-  administrator authorization, runs the fixed package-manager plan through
-  trusted `pkexec` with no shell, reports cancellation or the Fedora Atomic
-  reboot requirement, and runs a newly installed deep tool immediately.
+  anchor. The **Deep scans** card sits directly below the status card with
+  individual **Run {tool}** buttons; completed results stay folded in a **Latest
+  deep scan results** disclosure with readable per-tool status labels across
+  refresh (a fresh scan opens it, the open panel is bounded and scrolls
+  internally, and one failed tool does not hide the others). Installed
+  fail2ban, CrowdSec and ClamAV daemon rows offer explicit, authorized
+  **Start**/**Stop** controls without ever changing services on app open or
+  exit. Missing allowlisted ClamAV components, fail2ban and deep-scan tools show
+  **Install {name}**, which asks for graphical administrator authorization,
+  runs the fixed package-manager plan through trusted `pkexec` with no shell,
+  reports cancellation or the Fedora Atomic reboot requirement, and runs a
+  newly installed deep tool immediately.
   Audit presents one status card with labeled **Issues / Warnings / Passed /
-  Unknown** counts, then **Essentials** directly below it, compact **Optional
-  hardening** categories, the **Deep scans** card, and the folded **Acknowledged**
-  archive at the bottom. Optional categories are sorted attention first but all
-  start collapsed (title left, status badge and chevron right); opening one
-  shows its scope description, one compact **Learn more** link, and compact check
-  rows whose warning or unknown details stay folded while actionable Install or
+  Unknown** counts, then **Deep scans**, then **Essentials** directly below it
+  (ClamAV installation, virus database age, ClamAV daemon, and the active
+  firewall manager — the checks that decide Protected status), then **Hardening
+  checks** as compact categories, and the folded **Acknowledged** archive at
+  the bottom. Hardening categories are Firewall Details, Access Control,
+  Automatic Updates, ClamAV Updates & Schedules, Intrusion Detection, SSH
+  Security, and Application Firewalls. They are recommended checks beyond
+  Essentials — not optional-to-ignore requirements — and never change the
+  Protected status. Categories sort attention first and all start collapsed
+  with title left and status badge, readable status label, and chevron right,
+  while their scope description, check count, compact **Learn more** link, and
+  status stay visible even when collapsed; opening shows compact check rows
+  whose warning or unknown details stay folded while actionable Install or
   Start/Stop rows stay ready, and expanded categories stay open across a
-  refresh. **Essentials** carries its own **Learn more** anchor. Components shows
-  a **Host environment** card naming the detected host family, package format
-  (Flatpak, AppImage, Snap, DEB, RPM, AUR, Nix, source or native) and
+  refresh. **Essentials** carries its own **Learn more** anchor. Components
+  shows a **Host environment** card naming the detected host family, package
+  format (Flatpak, AppImage, Snap, DEB, RPM, AUR, Nix, source or native) and
   automatic-install availability, and disables automatic actions with manual
   guidance when the host has no installer or supported service manager; ClamAV
   daemon control follows systemd, OpenRC or runit. Components has guides for
@@ -139,7 +148,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,389 of 1,880 messages) and stays out of the picker and packages until
+  draft (1,385 of 1,880 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,

@@ -88,20 +88,31 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   fact count at three so no tile is orphaned at tablet width.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
-- **Audit optional groups and deep results:** Audit's Optional hardening categories are
-  compact `.audit-group` cards (12px radius, `--surface` fill, hairline border) sorted
-  attention-first (fail, warning, unknown, checking, pass, skipped). The `h3` disclosure
-  button spans the header row with the title left and the status badge and chevron right.
-  Every category starts collapsed: its scope description and one compact
-  `.audit-guide-link` appear only when opened, along with check rows whose warning and
-  unknown details start collapsed while actionable install/service/launch rows stay
-  ready. Expanded categories persist across refreshes. The Deep scans card sits below
-  Optional hardening and holds **Run {tool}** buttons plus a collapsed
-  `.audit-deep-results` summary (**Latest deep scan results** with per-tool status
-  badges); saved results start closed, a fresh scan opens them, and deep **Finding** rows
-  start collapsed with their repeated title suppressed. At narrow widths the optional
-  header stays a wrapping row with `flex: 0 0 auto` copy so the column header rule cannot
-  turn the copy's flex basis into empty vertical space.
+- **Audit hardening groups and deep results:** Audit uses **Deep scans**,
+  **Essentials**, **Hardening checks**, and **Acknowledged** in that order below
+  the status card. Deep scans sits directly below the status card at the top:
+  **Run {tool}** buttons plus a collapsed `.audit-deep-results` summary
+  (**Latest deep scan results** with per-tool status badges and status labels);
+  saved results start closed, a fresh scan opens them, and the open body is
+  bounded (`max-block-size: min(420px, 55vh)`) with internal scroll so long
+  output never buries checks. Deep **Finding** rows start collapsed with their
+  repeated title suppressed. Essentials is the flat list of the four checks
+  that decide Protected status (ClamAV installation, virus database, ClamAV
+  daemon, active firewall manager). **Hardening checks** are recommended checks
+  beyond Essentials, not optional-to-ignore requirements, and never change
+  Protected status. Its seven categories are compact `.audit-group` cards (12px
+  radius, `--surface` fill, hairline border) sorted attention-first (fail,
+  warning, unknown, checking, pass, skipped): Firewall Details, Access Control,
+  Automatic Updates, ClamAV Updates & Schedules, Intrusion Detection, SSH
+  Security, and Application Firewalls. The `h3` disclosure button spans the
+  header row with the title left and the status badge, readable status label,
+  and chevron right. Every category starts collapsed but keeps its scope
+  description, check count, readable status, and one compact `.audit-guide-link`
+  visible; opening reveals check rows whose warning and unknown details start
+  collapsed while actionable install/service/launch rows stay ready. Expanded
+  categories persist across refreshes. At narrow widths the `.audit-group-header`
+  stays a wrapping row with `flex: 0 0 auto` copy so the column header rule
+  cannot turn the copy's flex basis into empty vertical space.
 
 ## How this stays true
 

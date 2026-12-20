@@ -4,6 +4,28 @@
 
 ### Added
 
+- Audit's hierarchy was refined again after the top-level review: **Deep scans**
+  now sits directly below the status card, followed by **Essentials**, compact
+  **Hardening checks** categories, and the **Acknowledged** archive. The
+  misleading **Optional hardening** heading became **Hardening checks** with a
+  clear note that these are recommended checks beyond Essentials, not
+  optional-to-ignore requirements, and never change Protected status. Category
+  names are stable and specific — **Firewall Details**, **Access Control**,
+  **Automatic Updates**, **ClamAV Updates & Schedules**, **Intrusion Detection**,
+  **SSH Security**, **Application Firewalls** — and every collapsed category
+  keeps its scope description, readable status label, check count, and compact
+  **Learn more** link visible instead of hiding guidance until expanded.
+  Deep-result summaries now show readable per-tool status labels and the open
+  results panel is bounded with internal scroll so long rootkit findings never
+  bury checks again. Essentials now spells out the four checks that decide
+  Protected status (ClamAV installation, virus database, ClamAV daemon, active
+  firewall manager). Synced the guide/MDX mirror, UI inventory, design notes,
+  website preview/showcase/features, release notes, fork status, catalogs,
+  screenshot/manifest/provenance, and AppStream pin; the Playwright organization
+  flow asserts the new order, stable labels, always-visible category
+  descriptions/status/counts/guide links, keyboard toggling, collapsed child
+  rows, and folded deep results. Added stale-phrase guards against the old
+  bottom Deep scans order and hidden category descriptions.
 - Audit's information hierarchy (`desktop/src/pages/Audit.tsx`) is reorganized for quick review: **Essentials**
   now comes directly below the status card, followed by compact attention-first
   **Optional hardening** cards, the **Deep scans** card, and the folded
