@@ -23,7 +23,7 @@ asserts seven visible groups in attention-first order, default expansion,
 keyboard toggling, hidden collapsed bodies, one compact guide link per category,
 suppressed duplicate title and hide-missing filtering. Catalogs were regenerated
 to 1,878 messages (Japanese draft 1,389 of 1,878), screenshots recaptured and
-reviewed with manifest/provenance, and AppStream re-pinned to this commit in the
+reviewed with manifest/provenance, and AppStream re-pinned to `e1e03485` in the
 following pin commit.
 
 ## 2026-12-20 Workflow red-run triage and screenshot showcase docs sync (no user-facing change)

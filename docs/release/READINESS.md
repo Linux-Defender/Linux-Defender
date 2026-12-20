@@ -32,8 +32,8 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   widths and the site in light/dark, all 13 captures recaptured (1 changed:
   `audit_view`) and pixel-verified with reviewed manifest/provenance, catalogs
   regenerated to 1,878 messages (Japanese draft 1,389 of 1,878), and the full
-  static/deep audit; the AppStream pin is refreshed in the follow-up pin commit
-  because it names the screenshot commit's immutable SHA. No live Polkit prompt,
+  static/deep audit; AppStream now pins the screenshot commit `e1e03485` in
+  this follow-up pin commit because the pin names an immutable SHA. No live Polkit prompt,
   package installation, service change, tray/desktop click, external submission
   or real malware sample was run.
 
@@ -54,9 +54,9 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   26 website axe runs, 47-page website build/link and local visual review, all
   13 captures recaptured (10 changed) and pixel-verified with reviewed
   manifest/provenance, catalogs regenerated to 1,877 messages (Japanese draft
-  1,389), and the full static/deep audit; AppStream now pins the screenshot
-  commit `4d38ae48` in this follow-up pin commit because the pin names an
-  immutable SHA.
+  1,389), and the full static/deep audit; AppStream pinned the then-reviewed
+  screenshot commit `4d38ae48` in the following commit (later superseded by the
+  Audit optional category cards pass above).
   No live Polkit prompt, package installation, service change, tray/desktop
   click, external submission or real malware sample was run. Follow-up: the
   pin commit's CI exposed a cancelled-scan CLI test startup race; both tests
@@ -124,7 +124,8 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Alpine-in-Flatpak OpenRC controls), 56 desktop axe page runs
   and 26 website runs with no violations, website build/link checks, all 13
   screenshots recaptured/reviewed with current manifest/provenance and
-  AppStream pin refreshed in the follow-up pin commit, 1,878-string catalogs
+  AppStream now pins the screenshot commit `e1e03485` in the follow-up pin
+  commit, 1,878-string catalogs
   (Japanese draft 1,389 of 1,878) with refreshed POT source-line references,
   and the full static/deep audit with 0 failures.
   No live Polkit prompt, package installation, service lifecycle change,
