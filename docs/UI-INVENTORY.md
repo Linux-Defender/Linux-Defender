@@ -148,6 +148,10 @@ accessibility work while adopting safe upstream ideas additively.
   not emit a second audit-summary toast. `.page-header > .actions` stays
   `flex: 0 0 auto` so header buttons share one row at desktop widths and stack
   only at the narrow media breakpoint.
+  `scripts/check-audit-hierarchy.py` statically enforces this top-level order,
+  the stable labels and the always-visible category header guidance, with
+  mutation tests in `scripts/tests/test_audit_hierarchy.py`; the Playwright
+  organization flow proves the rendered result.
 - **Network** (`pages/Network.tsx`): a **Network snapshot** summary card (socket,
   listener, and connection totals), socket list with filters/search/paging, and the
   per-IP VirusTotal report disclosure confirmation.

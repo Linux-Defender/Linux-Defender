@@ -1,3 +1,46 @@
+## 2026-12-20 Upstream 94b0014e translation test hardening and Audit hierarchy guard
+
+Reviewed ClamUI commit `94b0014ec92cc32d094827ea7b22d3ca65b3353b` (upstream #669),
+the single test-only commit after the previously reviewed `da7d8854`. It
+replaces loose inline edits in the draft-catalog translation tests with an
+anchored helper that rewrites the real database-age "Up to date" plural entry,
+asserts wrong placeholders pass only because fuzzy entries never compile, and
+covers a blank line after flags. The helper and the three affected tests were
+adapted to this repository's Swedish draft fixtures in
+`scripts/tests/check-translations.test.ts` rather than copied wholesale, since
+our shipped/draft layout and helper names differ. Advanced `parity-lock.json`
+to `94b0014e` with `reviewedAt` 2026-12-20 and synced the fork status, parity
+matrix current row and pin references, signing guide plus MDX mirror, 0.8.0
+notes, readiness report and changelog. No product code, catalogs, UI, packaging
+or site fingerprint changed.
+
+Added a fast static regression guard, `scripts/check-audit-hierarchy.py`, with
+nine negative tests in `scripts/tests/test_audit_hierarchy.py`, wired into
+`scripts/check-all.sh`: it fails if Audit's status card -> Deep scans ->
+Essentials -> Hardening checks -> Acknowledged order moves, a stable hardening
+category label disappears, the required hierarchy copy is missing, or a
+collapsed category's description, check count, readable status label or compact
+Learn more link is removed from the header or made conditional on expansion.
+This complements the Playwright organization flow so the Deep scans position
+and always-visible guidance cannot silently regress before a browser runs.
+Also fixed a stale first-run instruction in `website/src/content/docs/docs/installation.md`
+and its non-built `website/mdx-reference/installation.mdx` mirror: it said the
+Components page only copies commands and "never installs or starts anything",
+contradicting the shipped explicit **Install {name}** and **Start/Stop clamd**
+actions. The checklist now describes the administrator-authorized actions plus
+the copyable manual fallback, `scripts/check-host-tool-guidance.py` verifies
+both files, and `scripts/check-stale-phrases.py` plus its tests deny the old
+sentence so it cannot return.
+
+Proof: `bun test scripts/tests/check-translations.test.ts` (17 pass), the new
+guard (OK) and its 9 mutation tests, `check-parity-matrix.py`,
+`check-upstream-freshness.py` zero drift, `check-all.sh` (`CHECK OK`) and
+`audit-consistency.sh` (`AUDIT OK`), desktop 171 Bun tests/56 axe runs/27
+Playwright flows, Rust fmt/clippy and workspace tests, the 47-page website
+build with 26 axe runs, Lighthouse on 4 production URLs and an 8-page
+production browser audit at 1280/390, CLI status/history/EICAR detection,
+and unchanged screenshot freshness/branding.
+
 ## 2026-12-20 Audit top Deep scans, Hardening checks and always-visible guidance
 
 The user's screenshot still showed the deep-scan launcher low on the page and

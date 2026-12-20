@@ -9,6 +9,8 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "desktop/src/pages/Components.tsx"
 SITE = ROOT / "website/src/content/docs/docs/reference/scan-backends.md"
 AUDIT_GUIDE = ROOT / "website/src/content/docs/docs/guides/security-audit.md"
+INSTALL_GUIDE = ROOT / "website/src/content/docs/docs/installation.md"
+INSTALL_MIRROR = ROOT / "website/mdx-reference/installation.mdx"
 MATRIX = ROOT / "docs/clamui-fork/PARITY-MATRIX.md"
 POT = ROOT / "po/linux-defender.pot"
 
@@ -74,6 +76,13 @@ def main() -> int:
             failures.append(f"website audit guide lost automatic-setup guidance: {token}")
     if "copy-only" in guide or "never installs packages" in guide:
         failures.append("website audit guide still claims setup is copy-only")
+    for path, label in ((INSTALL_GUIDE, "installation guide"), (INSTALL_MIRROR, "installation MDX mirror")):
+        install = read(path)
+        for token in ("Install {name}", "Start/Stop clamd", "administrator authorization", "never installs or starts anything on app open or exit"):
+            if token not in install:
+                failures.append(f"website {label} lost current Components setup guidance: {token}")
+        if "The page never installs or starts anything" in install:
+            failures.append(f"website {label} still claims the Components page is copy-only")
     pot = read(POT)
     for token in ("Install {name}", "Installed {name}", "Installed {name}. Reboot to finish.", "Administrator authorization for installing packages is unavailable."):
         if token not in pot:

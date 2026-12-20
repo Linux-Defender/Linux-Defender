@@ -361,6 +361,13 @@
 
 ### Documentation
 
+- The installation guide and its non-built MDX mirror no longer claim that
+  **Components** only copies commands and "never installs or starts anything";
+  the first-run checklist now names the explicit administrator-authorized
+  **Install {name}** and **Start/Stop clamd** actions with the copyable
+  per-distribution command as the fallback, matching the Security Audit and
+  Settings guides. `check-host-tool-guidance.py` checks both files for that
+  wording, and the stale-phrase guard rejects the old claim.
 - The translation catalogs, generated `po/TRANSLATION-REVIEW.md`, `docs/translations/README.md`, release readiness, 0.8.0 notes, changelog, parity matrix and `docs/clamui-fork/STATUS.md` are synchronized at 1,849 messages per shipped catalog (Japanese remains a 1,395/1,849 draft), 36 workflows and the closing-pass dispositions; the parity matrix and status now record every closed deferral separately from deliberate non-ports and manual/account boundaries.
 - Every documentation index can now reach every other one it should: the ledger was a dead end that could only find the revival, and nothing linked the assistant hub at all. A label that pointed at nothing was fixed, and `check-doc-ownership.py` fails when a route disappears.
 - The upstream link check no longer reports a burst of connection failures as dead links: when nearly every unverified URL fails in transit while the network probes answer, it defers instead of claiming a fact nobody established. A genuinely dead link still fails.
@@ -383,6 +390,19 @@
 
 ### Guards
 
+- Audit's top-level order and visible category guidance now have a fast
+  static guard, `scripts/check-audit-hierarchy.py` (with nine mutation tests in
+  `scripts/tests/test_audit_hierarchy.py`, wired into `check-all.sh`): it fails
+  if status, Deep scans, Essentials, Hardening checks or Acknowledged move, if a
+  stable category label or the recommended-not-optional wording disappears, or
+  if a collapsed category's description, check count, readable status or compact
+  Learn more link leaves the header or becomes conditional on expansion.
+- Reviewed ClamUI's test-only commit `94b0014e` (upstream #669), which anchors
+  the draft-catalog "Up to date" plural tests to the real database-age entry and
+  proves wrong placeholders pass only for fuzzy entries; adapted the helper and
+  three tests to this repository's Swedish draft fixtures, advanced the
+  `parity-lock.json` pin (reviewed 2026-12-20), and synced the parity matrix,
+  fork status, signing guide/MDX mirror, release notes and readiness; zero drift.
 - Frontend compatibility is guarded against APIs the Ubuntu 22.04 packaging baseline cannot rely on: `scripts/check-frontend-guards.py` rejects `Promise.withResolvers`, `Object.groupBy`, `Map.groupBy`, `Array.fromAsync` and the ES2023 array/toWellFormed methods, ignoring comments, and `scripts/tests/test_frontend_guards.py` adds a failing fixture for `Promise.withResolvers`.
 - The AppImage GUI working-directory fix is guarded in `scripts/check-source-invariants.py`: `common.rs` must keep `appimage_gui_cwd` and `restore_appimage_gui_cwd`, and `runtime.rs` must call `restore_appimage_gui_cwd()` after `builder.build(tauri_context)` and before `app.run(...)`; the `crates/linux-defender-core/src/common.rs` test `appimage_gui_returns_to_the_bundled_usr_directory` covers bundled versus unrelated executables.
 - The notification plugin's startup permission probe is guarded in `scripts/check-source-invariants.py`: `capabilities/main.json` must retain `notification:allow-is-permission-granted` while `runtime.rs` registers `tauri_plugin_notification::init()`, and `desktop/tests/bootDiagnostics.test.ts` requires the rejection reason in the boot event trail so a future startup rejection cannot go back to an opaque headline.

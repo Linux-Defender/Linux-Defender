@@ -64,6 +64,7 @@ class StalePhraseTests(TestCase):
             "description and compact **Learn more** link withheld until opened",
             "attention and actionable categories open by default",
             "20 UI flow tests",
+            "The page never installs or starts anything",
         ):
             self.assertIn(phrase, checker.STALE)
 

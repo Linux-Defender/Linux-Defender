@@ -88,6 +88,16 @@ describe("check-translations.sh", () => {
       text.replace(/(msgid_plural "[^\n]*"\n)msgstr\[0\] "[^\n]*"\nmsgstr\[1\] "[^\n]*"\n/, `$1msgstr[0] "${first}"\nmsgstr[1] "${second}"\n`));
   }
 
+  // Rewrites the Swedish "Up to date" plural whatever its current
+  // translation, so these tests do not depend on Weblate progress.
+  function setUpToDate(dir: string, flags: string, first: string, second: string, after = ""): void {
+    edit(dir, "po/sv.po", (text) =>
+      text.replace(
+        /\n(msgid "Up to date \(\{days\} day old[^\n]*"\nmsgid_plural "[^\n]*"\n)msgstr\[0\] "[^\n]*"\nmsgstr\[1\] "[^\n]*"\n/,
+        `\n${flags}$1msgstr[0] "${first}"\nmsgstr[1] "${second}"\n${after}`,
+      ));
+  }
+
   function run(dir: string): { code: number; output: string } {
     const result = Bun.spawnSync(["bash", join(dir, "scripts/check-translations.sh")], { cwd: dir, stdout: "pipe", stderr: "pipe" });
     return { code: result.exitCode, output: `${result.stdout.toString()}${result.stderr.toString()}` };
@@ -128,9 +138,8 @@ describe("check-translations.sh", () => {
   test("accepts a fuzzy entry in a draft", () => {
     const dir = copyProject();
     makeDraft(dir);
-    edit(dir, "po/sv.po", (text) =>
-      text.replace(/\n(msgid_plural "[^\n]*"\n)msgstr\[0\] "[^\n]*"\nmsgstr\[1\] "[^\n]*"\n/, '\n$1msgstr[0] "Aktuell ({days} dag gammal, byggd {date})"\nmsgstr[1] "Aktuell ({days} dagar gammal, byggd {date})"\n')
-        .replace(/(\nmsgid "Up to date \(\{days\} day old)/, "\n#, fuzzy$1"));
+    // Wrong placeholders pass only because compiling skips fuzzy entries.
+    setUpToDate(dir, "#, fuzzy\n", "Aktuell ({dagar} dag gammal, byggd {datum})", "Aktuell ({dagar} dagar gammal, byggd {datum})");
     const result = run(dir);
     expect(result.output).toContain("All translation checks passed.");
     expect(result.code).toBe(0);
@@ -139,7 +148,7 @@ describe("check-translations.sh", () => {
   test("rejects a draft plural continued after a blank line", () => {
     const dir = copyProject();
     makeDraft(dir);
-    edit(dir, "po/sv.po", (text) => text.replace(/(msgid_plural "[^\n]*"\n)msgstr\[0\] "[^\n]*"\nmsgstr\[1\] "[^\n]*"\n/, '$1msgstr[0] ""\nmsgstr[1] ""\n\n"Aktuell ({days} dagar gammal, byggd {date})"\n'));
+    setUpToDate(dir, "", "", "", '\n"Aktuell ({days} dagar gammal, byggd {date})"\n');
     const result = run(dir);
     expect(result.code).toBe(1);
     expect(result.output).toContain("fills 1 of 2 forms");
@@ -148,9 +157,7 @@ describe("check-translations.sh", () => {
   test("accepts a fuzzy draft entry with a blank line after its flags", () => {
     const dir = copyProject();
     makeDraft(dir);
-    edit(dir, "po/sv.po", (text) =>
-      text.replace(/\n(msgid_plural "[^\n]*"\n)msgstr\[0\] "[^\n]*"\nmsgstr\[1\] "[^\n]*"\n/, '\n$1msgstr[0] ""\nmsgstr[1] "Aktuell ({days} dagar gammal, byggd {date})"\n')
-        .replace(/(\nmsgid "Up to date \(\{days\} day old)/, "\n#, fuzzy\n$1"));
+    setUpToDate(dir, "#, fuzzy\n\n", "", "Aktuell ({days} dagar gammal, byggd {date})");
     const result = run(dir);
     expect(result.output).toContain("All translation checks passed.");
     expect(result.code).toBe(0);

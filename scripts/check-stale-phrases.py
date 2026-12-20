@@ -180,6 +180,7 @@ STALE = {
     "description and compact **Learn more** link withheld until opened": "collapsed hardening categories keep their description, count, status and guide link visible",
     "attention and actionable categories open by default": "every hardening category starts collapsed; attention is only sorted first",
     "20 UI flow tests": "do not hard-code the UI flow count; 27 flows now pass",
+    "The page never installs or starts anything": "Components offers explicit Install {name} and Start/Stop clamd actions with administrator authorization, plus the manual fallback command",
 }
 
 

@@ -170,6 +170,14 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   unfiltered `zizmor.yml` pull_request trigger remains not adopted; this
   repository keeps its explicit path filter with `.github/actions/**` and
   `.github/zizmor.yml` backed by real files.
+- ClamUI's pin advanced again from `da7d8854` to `94b0014e` (reviewed 2026-12-20)
+  for a test-only hardening change (#669) that pins the draft-catalog "Up to date"
+  plural tests to the real entry; the equivalent helper is adapted to this
+  repository's Swedish draft fixtures and `check-upstream-freshness.py` reports
+  zero drift. A new static gate, `scripts/check-audit-hierarchy.py` with
+  mutation tests, now keeps Audit's status → Deep scans → Essentials →
+  Hardening checks → Acknowledged order and the always-visible category
+  description/status/count/Learn more header from silently regressing.
 - ClamUI's pin then advanced from `2825b071` to `da7d8854` (reviewed 2026-12-19)
   for the translation-only Estonian Weblate refresh (#667); the 26 refreshed
   entries, including corrected singular/plural database-age strings, are synced

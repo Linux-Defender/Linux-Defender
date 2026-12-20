@@ -2,9 +2,52 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-20, for the next model)
+
+### Update 2026-12-20 (upstream review and Audit guard)
+
+- **Upstream review `94b0014e`:** Reviewed ClamUI commit
+  `94b0014ec92cc32d094827ea7b22d3ca65b3353b` (upstream #669), a test-only change
+  that anchors the draft-catalog "Up to date" plural fixtures to the real
+  database-age entry and proves wrong placeholders pass only when fuzzy entries
+  are skipped. Adapted the helper and three tests to this repository's Swedish
+  draft fixtures in `scripts/tests/check-translations.test.ts`; no product code,
+  catalogs, UI, packaging or site fingerprints changed. `parity-lock.json`,
+  fork status, parity matrix, signing guide/MDX mirror, release notes, changelog
+  and ledger now record the 2026-12-20 pin; `check-upstream-freshness.py` reports
+  zero drift.
+- **Audit hierarchy guard:** Added `scripts/check-audit-hierarchy.py` and
+  `scripts/tests/test_audit_hierarchy.py` (9 mutation cases) to `check-all.sh`.
+  The fast static gate fails if Audit's status card → Deep scans → Essentials →
+  Hardening checks → Acknowledged order changes, a stable category label moves,
+  the Hardening checks wording disappears, or a collapsed category's
+  description, check count, readable status or compact Learn more link leaves
+  the always-visible header or becomes conditional on expansion. The existing
+  Playwright organization flow still proves the rendered result.
+- **Website setup-copy repair:** `website/src/content/docs/docs/installation.md`
+  and `website/mdx-reference/installation.mdx` still said Components only copies
+  commands and "never installs or starts anything". Both now describe the
+  explicit administrator-authorized **Install {name}** and **Start/Stop clamd**
+  actions with the manual command as fallback; `check-host-tool-guidance.py`
+  checks both files and the stale-phrase guard plus test deny the old claim.
+- **Verification:** `bun test scripts/tests/check-translations.test.ts` (17
+  pass), `python3 scripts/tests/test_audit_hierarchy.py` (9 pass),
+  `python3 scripts/check-audit-hierarchy.py`, `check-parity-matrix.py`,
+  `check-upstream-freshness.py` zero drift, `SKIP_GIT_SYNC=1 bash
+  scripts/check-all.sh` (`CHECK OK`), and `SKIP_GIT_SYNC=1 bash
+  scripts/audit-consistency.sh` (`AUDIT OK`). Also exercised on this exact
+  source: desktop typecheck/build with 171 Bun tests, 56 axe page runs and 27
+  Playwright flows; Rust fmt, clippy with YARA and the workspace test suite
+  (380 core tests, 71 Tauri tests, all integration suites); 47-page website
+  typecheck/build/link checks, 26 axe runs, Lighthouse on 4 production URLs,
+  and a production Playwright audit of 8 pages at 1280/390 with the fixed
+  installation copy, blog widgets, images and no unexpected console/request
+  errors; CLI `status --json`, `history --json` and a temporary EICAR scan
+  detected by the host daemon; screenshot freshness 13 shipped images and
+  branding 18 reviewed assets unchanged. Boundaries remain the documented
+  external/manual actions.
 
 ### Update 2026-12-20 (later pass)
 

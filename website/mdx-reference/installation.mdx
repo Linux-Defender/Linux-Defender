@@ -139,12 +139,12 @@ File-manager integrations ship in two format-correct variants: native packages u
 ## First-run checklist
 
 1. Install the host engine from the commands above (`clamscan` and `freshclam`; add `clamd`/`clamdscan` only for daemon scans).
-2. Open **Components** in Linux Defender, expand the missing component, and copy the command for your distribution. The page never installs or starts anything.
+2. Open **Components** in Linux Defender to review host tool status. Missing allowlisted components show **Install {name}** and an installed daemon shows **Start/Stop clamd**; both ask for administrator authorization when you choose them and run only then. The exact manual command for your distribution stays visible as a fallback, and unsupported or NixOS hosts keep the copyable command as the manual path. Linux Defender never installs or starts anything on app open or exit.
 3. Update definitions with `freshclam` or the service your distribution provides, then check **Database** for the database date.
 4. Run **Quick Scan** on the home folder. EICAR is available from **Scan** when you want a harmless detection test.
 5. Set exclusions or a schedule only after the first clean scan. See [Scheduled scans](/Linux-Defender/docs/guides/scheduling/) and [Settings](/Linux-Defender/docs/guides/settings/).
 
-If the engine or database is unavailable, **Overview → Protection checks** shows a **Set up** shortcut that opens the same component guidance.
+If the engine or database is unavailable, **Overview → Protection checks** shows a **Set up** shortcut that opens the Components setup actions and manual guidance.
 
 ## Build and run from source (all distributions)
 
