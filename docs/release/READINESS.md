@@ -34,8 +34,8 @@ Date: 2026-12-19. Scope: the whole Linux Defender workspace — Rust core, Tauri
   desktop and phone widths, all 13 captures recaptured (1 changed:
   `audit_view`) and pixel-verified 13/13 with refreshed manifest/provenance,
   catalogs regenerated to 1,880 messages (Japanese draft 1,389 of 1,880), and
-  full static/deep audit; AppStream now pins the screenshot commit in the
-  follow-up pin commit because the pin names an immutable SHA. Boundaries: no
+  full static/deep audit; AppStream now pins the screenshot commit `ff6207df` in
+  this follow-up pin commit because the pin names an immutable SHA. Boundaries: no
   live Polkit prompt, package installation, service change, tray/desktop click,
   external submission or real malware sample was run.
 

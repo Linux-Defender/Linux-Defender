@@ -30,7 +30,7 @@ Playwright flows, 56 desktop axe runs, 26 website axe runs, 47-page website
 build/link checks, real WebKitGTK window capture at 900x700 plus harness review
 at 1280 and 390 widths, all 13 captures recaptured (1 changed: `audit_view`)
 and verified 13/13 with refreshed manifest/provenance, and full static/deep
-audit; AppStream pins the screenshot commit in the follow-up pin commit.
+audit; AppStream pins screenshot commit `ff6207df` in this follow-up pin commit.
 
 ## 2026-12-20 Audit optional category cards and attention-first layout
 
