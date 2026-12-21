@@ -1,3 +1,28 @@
+## 2026-12-21 Upstream ClamUI f5d25729 review (tray #668, cargo-mutants #670)
+
+Reviewed the two ClamUI commits after `94b0014ec92cc32d094827ea7b22d3ca65b3353b` in full and advanced the
+reviewed pin in `parity-lock.json` to `f5d25729d1d110cbbcffc2bf3bfa9c0dbdae1a4f` (reviewed 2026-12-21).
+`890e8747ec862631c1b12d44cbf8242717d0c726` (upstream #670) moves upstream's cargo-mutants workflow from
+`ubuntu-22.04` to `ubuntu-24.04` because its prebuilt binary needs glibc 2.39;
+**not ported**, since this repository has no cargo-mutants workflow and keeps
+upstream contributor-only CI policies as documented non-goals. `f5d25729`
+(upstream #668) fixes the tray showing Warning after an unconfirmed freshclam
+service request on a current database by carrying `service_database_current` in
+the update result and treating confirmed/current service-signal results as
+Protected while unknown-age unconfirmed requests keep the current status. Linux
+Defender had already implemented this behavior in the same pass:
+`crates/linux-defender-core/src/updater.rs` emits `service_database_current`,
+`ServiceUpdateOutcome` distinguishes confirmed/current/stale/unknown,
+`crates/linux-defender-core/src/host.rs` treats future database timestamps as
+unknown through `database_age_days`, and `desktop/src-tauri/src/tray.rs` restores
+`settled_status` for unknown-age requests. Added the upstream
+serialization-contract test `update_status_serializes_as_snake_case_for_the_tray`
+to `updater.rs`. Synced `docs/clamui-fork/PARITY-MATRIX.md`,
+`docs/clamui-fork/STATUS.md`, the signing guide and MDX mirror, release notes,
+readiness, `CHANGELOG.md` and the request ledger; `check-upstream-freshness.py`
+reports zero drift and `check-parity-matrix.py` passes. Proof: targeted core
+tests and the full static/deep audit rerun on the final commit.
+
 ## 2026-12-21 Final UI, core, packaging, documentation and guard pass
 
 Tightened the last gaps before the 0.8.0 audit. **On this page** is now truthful:

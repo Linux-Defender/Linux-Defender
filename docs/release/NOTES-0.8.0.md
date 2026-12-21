@@ -228,6 +228,12 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   repository keeps its explicit path filter with `.github/actions/**` and
   `.github/zizmor.yml` backed by real files.
 - ClamUI's pin advanced again from `da7d8854` to `94b0014e` (reviewed 2026-12-20)
+- ClamUI's pin advanced from `94b0014e` to `f5d25729` (reviewed 2026-12-21)
+  after reviewing upstream #670 (cargo-mutants runs on Ubuntu 24.04; contributor
+  CI policy, not ported) and #668 (keep the tray Protected after an unconfirmed
+  freshclam service request on a current database; already covered by this
+  release's `service_database_current`/`ServiceUpdateOutcome`/tray work, with
+  the upstream serialization-contract test added).
   for a test-only hardening change (#669) that pins the draft-catalog "Up to date"
   plural tests to the real entry; the equivalent helper is adapted to this
   repository's Swedish draft fixtures and `check-upstream-freshness.py` reports

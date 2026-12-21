@@ -51,6 +51,19 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   a reviewed refresh while its pin target is the most recent screenshot commit
   before HEAD, rejecting a second refresh or later unrelated push without the
   pin).
+- **Upstream review `f5d25729` (2026-12-21):** Reviewed both ClamUI commits
+  after `94b0014ec92cc32d094827ea7b22d3ca65b3353b`: `890e8747ec862631c1b12d44cbf8242717d0c726` (upstream #670) moves its cargo-mutants job
+  to Ubuntu 24.04 (contributor-only CI policy, not ported; this repository has
+  no mutants workflow) and `f5d25729d1d110cbbcffc2bf3bfa9c0dbdae1a4f` (upstream #668) keeps the tray
+  Protected after an unconfirmed freshclam service request on a current
+  database. Linux Defender already carried that behavior in `updater.rs`
+  (`service_database_current`, `ServiceUpdateOutcome`), `host.rs` (future
+  timestamps unknown via `database_age_days`) and `tray.rs` (`update_outcome`,
+  `settled_status`); added the upstream serialization-contract test
+  `update_status_serializes_as_snake_case_for_the_tray`, advanced
+  `parity-lock.json` with `reviewedAt` 2026-12-21, and synced the parity matrix,
+  status, signing guide/MDX mirror, release notes and ledger.
+  `check-upstream-freshness.py` reports zero drift.
 - **Screenshots and verification:** the 13 UI captures were recaptured from the
   visual harness after the bar became truthful (5 visibly changed, all reviewed),
   website-public copies and the reviewed manifest/provenance were refreshed in

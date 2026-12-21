@@ -3,8 +3,8 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "94b0014ec92cc32d094827ea7b22d3ca65b3353b",
-      "reviewedAt": "2026-12-20",
+      "commit": "f5d25729d1d110cbbcffc2bf3bfa9c0dbdae1a4f",
+      "reviewedAt": "2026-12-21",
       "release": {
         "tag": "v0.6.2",
         "digest": "9550d97f0cee2a6f992d6f54936a4738eb404f58bc3cba803344689d90dadee4",

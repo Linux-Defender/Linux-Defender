@@ -1918,6 +1918,22 @@ mod tests {
     }
 
     #[test]
+    fn update_status_serializes_as_snake_case_for_the_tray() {
+        for (status, expected) in [
+            (UpdateStatus::Success, "success"),
+            (UpdateStatus::UpToDate, "up_to_date"),
+            (UpdateStatus::Warning, "warning"),
+            (UpdateStatus::Error, "error"),
+            (UpdateStatus::Cancelled, "cancelled"),
+        ] {
+            assert_eq!(
+                serde_json::to_value(status).unwrap(),
+                serde_json::json!(expected)
+            );
+        }
+    }
+
+    #[test]
     fn service_confirmation_requires_a_changed_marker_and_honours_cancel() {
         let cancelled = AtomicBool::new(false);
         let unchanged = confirm_service_update_with(
