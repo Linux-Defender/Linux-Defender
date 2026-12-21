@@ -206,7 +206,9 @@
   mutation tests guard these rules, and new Playwright flows cover Quick Scan
   focus, Overview fit at 1120×760, narrow alignment/rail behavior, and overflow
   at 1120×760 through 360×480; docs, site guides, UI inventory and design notes
-  match.
+  match. Recorded the earlier `docs/DESIGN.md` → `DESIGN.md` root move in
+  `docs/ledger/REMOVALS.md` so the removal registry passes locally as well as in
+  shallow CI checkouts.
 - The 0.8.0 release-notes draft and readiness handoff now match the shipped app:
   they describe the **Install {name}** setup actions, **Start**/**Stop clamd**
   controls, the Deep scans card with folded results and the removed Components

@@ -24,7 +24,10 @@ Scan reveal), `scripts/check-scan-layout.py` (overview placement and reveal),
 grid), all with mutation tests; Playwright added Quick Scan focus, Overview fit,
 narrow alignment/active-rail-flow, and six-width overflow checks (33 flows total).
 Screenshots recaptured and verified, manifest/provenance refreshed; AppStream
-re-pinned in the follow-up pin commit (one screenshot commit per push). Boundaries:
+re-pinned in the follow-up pin commit (one screenshot commit per push). The clean
+tree run also exposed the earlier `docs/DESIGN.md` → `DESIGN.md` root move was
+missing from `docs/ledger/REMOVALS.md`; recorded it there so local and shallow-CI
+removal checks agree. Boundaries:
 no live privileged/Polkit action, package install, service change, desktop
 pointer/tray click, external submission, or real malware sample was run.
 
