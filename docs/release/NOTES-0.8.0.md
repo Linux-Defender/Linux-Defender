@@ -26,25 +26,29 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   section jumps, all 13 Preferences categories grouped as in Preferences, and
   every website guide, reference, and contributing page in docs sidebar order.
   Each data page keeps its header, cards, and order and adds a compact **On this
-  page** bar with wrapping section chips plus a **Guide index** route; choosing a
+  page** bar with a single sideways-scrollable chip lane (edge-faded when more
+  chips are off-screen) plus a **Guide index** route; choosing a
   chip scrolls to that section and focuses it. Preferences selects the matching
   resolving guide for each category and adds a **Guide index** route. The
   published `guides/guide-index.md` page documents the map, and
   `scripts/check-guide-index.py` with mutation tests plus Playwright flows guard
   the layout and links.
-- The app opens at a comfortable 1120×760 first-run window (minimum 360×480)
-  and remembers later size changes. Overview fits protection status, Latest
-  scan, Scan Statistics, Protection checks, and Quick Actions at that default
-  size. On narrow windows the sidebar remains one horizontally scrollable rail
-  with the active view kept in view, the duplicate shell title collapses, and
-  the **On this page** bar keeps its label and **Guide index** button together
-  while its section chips wrap below. The Guide index search toolbar is visible
-  above a balanced Start here grid, and **Scan overview** sits directly under
-  the Files/Website tabs. A finished scan switches to Files & Folders, scrolls
-  **Latest scan** into view and focuses it while keeping it in its accepted spot
-  above the shutdown and Full System Security Check cards. `guides/guide-index.md`,
-  `guides/scanning.md`, `guides/overview.md`, getting-started, keyboard-shortcuts,
-  UI inventory and design notes document the same behavior.
+- The app opens at a comfortable 1084×700 first-run window (minimum 360×480)
+  and remembers later size changes; a legacy saved window that did not exceed
+  the new default is migrated once. Overview's compact spacing fits protection
+  status, Scan Statistics, Protection checks, and Quick Actions at that default
+  size, with **Latest scan** joining them when history exists. On narrow windows
+  the sidebar remains one horizontally scrollable rail with the active view kept
+  in view, the duplicate shell title collapses, and the **On this page** bar
+  stays one thin row with its label, a sideways-scrollable edge-faded chip lane, and
+  **Guide index** fixed at the ends. The Guide index search toolbar is visible
+  above a balanced Start here grid, and **Scan overview** sits directly below
+  **On this page** and above the **Files & Folders** / **Website URL** tabs. A
+  finished scan switches to Files & Folders, scrolls **Latest scan** into view
+  and focuses it while keeping it in its accepted spot above the shutdown and
+  Full System Security Check cards. `guides/guide-index.md`, `guides/scanning.md`,
+  `guides/overview.md`, getting-started, keyboard-shortcuts, UI inventory and
+  design notes document the same behavior.
 - Network shows real sockets: listener/connection cards, service names beside
   well-known ports, reachability pills that pair colour with words, VirusTotal
   and open/copy actions, and filters that match service and port.

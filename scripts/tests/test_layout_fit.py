@@ -122,10 +122,28 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("narrow sidebar")
 
-    def test_a_narrow_section_index_without_its_head_row_is_rejected(self) -> None:
+    def test_a_wrapping_section_index_is_rejected(self) -> None:
         self.rewrite(
-            "  .section-index-head {\n    display: flex;",
-            "  .section-index-head {\n    display: block;",
+            "  flex-wrap: nowrap;\n  grid-column: 2;",
+            "  flex-wrap: wrap;\n  grid-column: 2;",
+        )
+        self.assert_rejected("one horizontally scrollable row")
+
+    def test_a_scrollable_lane_without_its_edge_fade_is_rejected(self) -> None:
+        self.rewrite(
+            """.section-index-links.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+}
+""",
+            "",
+        )
+        self.assert_rejected("fade its clipped edge")
+
+    def test_a_narrow_section_index_without_its_single_row_head_is_rejected(self) -> None:
+        self.rewrite(
+            "  .section-index-head { display: contents; }\n  .section-index-label { grid-column: 1;",
+            "  .section-index-head { display: flex; }\n  .section-index-label { grid-column: 1;",
         )
         self.assert_rejected("narrow On this page")
 

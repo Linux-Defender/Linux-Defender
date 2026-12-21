@@ -1891,10 +1891,24 @@ button.log-row:hover:not(:disabled),
 .quick-actions > button { display: grid; gap: 2px; }
 .quick-actions span { color: var(--muted); font-weight: 400; }
 
-/* The default 1120x760 window shows the hero, latest scan (when present),
-   statistics, protection checks and Quick Actions together on a fresh
-   overview; the compact bottom gutter keeps that last row above the fold. */
-.overview-page { padding-bottom: 14px; }
+/* The default 1084x700 window shows the hero, statistics, protection checks
+   and Quick Actions together on a fresh overview. These compact overview-only
+   values keep the last quick action above the fold without changing the look
+   of the other pages. */
+.overview-page { padding-top: 12px; padding-bottom: 10px; }
+.overview-page .page-header { margin-bottom: 8px; }
+.overview-page .section-index { margin-bottom: 8px; }
+.overview-page .section-header { margin-bottom: 8px; }
+.overview-page .overview-hero { gap: 10px 16px; margin-bottom: 10px; padding: 10px 14px; }
+.overview-page .overview-hero-mark { inline-size: 34px; block-size: 34px; flex-basis: 34px; }
+.overview-page .overview-hero-mark .ui-icon { inline-size: 20px; block-size: 20px; }
+.overview-page .metric-card { min-height: 0; gap: 1px; padding: 8px 10px; }
+.overview-page .metric-card > strong { font-size: 19px; }
+.overview-page .overview-columns { gap: 10px; }
+.overview-page .overview-checks .group-row { min-height: 46px; padding: 6px 10px; }
+.overview-page .overview-check-mark { inline-size: 28px; block-size: 28px; flex-basis: 28px; }
+.overview-page .quick-actions { gap: 8px; margin-bottom: 0; }
+.overview-page .quick-actions > button { min-height: 0; gap: 0; padding: 7px 9px; line-height: 1.25; }
 
 .overview-hero {
   display: flex;
@@ -2207,8 +2221,9 @@ button.log-row:hover:not(:disabled),
 .section-index-all { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 8px; border-color: var(--accent-line); background: var(--accent-soft); color: var(--fg); font-size: 12px; font-weight: 700; }
 
 /* Additive discoverability: compact in-page contents and the book-style index.
-   The bar is a three-column grid on wide windows (label, wrapping chips, Guide
-   index) so the Guide index button never wraps alone onto an extra line. */
+   The bar is always one three-column row (label, horizontally scrollable chips,
+   Guide index). At narrower windows the chips scroll inside their lane instead
+   of wrapping onto a second row that makes the bar look thick. */
 .section-index {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -2240,14 +2255,32 @@ button.log-row:hover:not(:disabled),
 .section-index-label .ui-icon { inline-size: 15px; block-size: 15px; flex-basis: 15px; }
 .section-index-links {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   grid-column: 2;
   grid-row: 1;
   gap: 3px;
   min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.section-index-links::-webkit-scrollbar { display: none; }
+.section-index-links.can-scroll-left {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px);
+  mask-image: linear-gradient(to right, transparent, #000 14px);
+}
+.section-index-links.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+}
+.section-index-links.can-scroll-left.can-scroll-right {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 14px), transparent);
 }
 .section-index-link {
   display: inline-flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 4px;
   min-height: 26px;
@@ -2260,9 +2293,11 @@ button.log-row:hover:not(:disabled),
   font-weight: 500;
   line-height: 1.25;
   text-align: start;
-  white-space: normal;
-  overflow-wrap: break-word;
+  white-space: nowrap;
 }
+/* The scroll container clips vertical outlines; draw chip focus rings inside
+   the chip so keyboard focus stays visible without adding bar height. */
+.section-index-links .section-index-link:focus-visible { outline-offset: -2px; }
 .section-index-link:hover:not(:disabled) { border-color: var(--accent-line); background: var(--hover-bg); }
 .section-index-link.section-index-all {
   grid-column: 3;
@@ -2796,21 +2831,14 @@ button.log-row:hover:not(:disabled),
   .app-shell:not(.preferences-shell) .header-actions { width: auto; flex: 1 1 auto; justify-content: flex-start; }
 
   .section-index {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 8px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 4px 6px;
+    padding: 4px 6px;
   }
-  .section-index-head {
-    display: flex;
-    grid-column: 1 / -1;
-    grid-row: 1;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 8px;
-    min-width: 0;
-  }
-  .section-index-label { grid-column: auto; grid-row: auto; }
-  .section-index-links { grid-column: 1 / -1; grid-row: 2; }
-  .section-index-link.section-index-all { grid-column: auto; grid-row: auto; }
+  .section-index-head { display: contents; }
+  .section-index-label { grid-column: 1; grid-row: 1; }
+  .section-index-links { grid-column: 2; grid-row: 1; }
+  .section-index-link.section-index-all { grid-column: 3; grid-row: 1; padding: 2px 6px; }
 
   .guide-index-quick-grid { grid-template-columns: minmax(0, 1fr); }
   .page { padding: 14px 12px 20px; }

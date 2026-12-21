@@ -11,10 +11,16 @@ use serde::{Deserialize, Serialize};
 use std::{fs, io::ErrorKind, path::Path, sync::Mutex};
 
 const FILE_NAME: &str = "window_state.json";
-/// Size of a first start, in logical pixels.
-pub(crate) const DEFAULT_SIZE: (f64, f64) = (1120.0, 760.0);
+/// Size of a first start, in logical pixels. This matches the reference
+/// desktop window where the Scan overview, one-row On this page bar and tabs
+/// are comfortably readable without becoming tall or narrow.
+pub(crate) const DEFAULT_SIZE: (f64, f64) = (1084.0, 700.0);
 /// Upper bound for a stored side, so a corrupt file cannot request a huge surface.
 const MAX_SIDE: f64 = 16_384.0;
+/// Current state format. Revision 2 marks that the saved size has been
+/// reviewed against the current default window; older files are migrated once
+/// when they do not already exceed the comfortable default.
+const STATE_REVISION: u32 = 2;
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub(crate) struct WindowState {
@@ -24,6 +30,24 @@ pub(crate) struct WindowState {
     pub(crate) height: f64,
     #[serde(default)]
     pub(crate) maximized: bool,
+}
+
+#[derive(Deserialize)]
+struct StoredWindowState {
+    width: f64,
+    height: f64,
+    #[serde(default)]
+    maximized: bool,
+    #[serde(default)]
+    revision: u32,
+}
+
+#[derive(Serialize)]
+struct SavedWindowState {
+    width: f64,
+    height: f64,
+    maximized: bool,
+    revision: u32,
 }
 
 impl Default for WindowState {
@@ -60,14 +84,36 @@ pub(crate) fn load(dir: &Path, min: (f64, f64)) -> Result<WindowState, String> {
         Err(error) if error.kind() == ErrorKind::NotFound => return Ok(WindowState::default()),
         Err(error) => return Err(format!("failed to read the window state: {error}")),
     };
-    serde_json::from_slice::<WindowState>(&bytes)
-        .ok()
-        .and_then(|state| state.sanitized(min))
-        .ok_or_else(|| "the stored window state is invalid".to_owned())
+    let stored = serde_json::from_slice::<StoredWindowState>(&bytes)
+        .map_err(|_| "the stored window state is invalid".to_owned())?;
+    let state = WindowState {
+        width: stored.width,
+        height: stored.height,
+        maximized: stored.maximized,
+    }
+    .sanitized(min)
+    .ok_or_else(|| "the stored window state is invalid".to_owned())?;
+    if stored.revision < STATE_REVISION
+        && state.width <= DEFAULT_SIZE.0
+        && state.height <= DEFAULT_SIZE.1
+    {
+        return Ok(WindowState {
+            width: DEFAULT_SIZE.0,
+            height: DEFAULT_SIZE.1,
+            maximized: state.maximized,
+        });
+    }
+    Ok(state)
 }
 
 fn save(dir: &Path, state: &WindowState) -> Result<(), String> {
-    let bytes = serde_json::to_vec_pretty(state).map_err(|error| error.to_string())?;
+    let bytes = serde_json::to_vec_pretty(&SavedWindowState {
+        width: state.width,
+        height: state.height,
+        maximized: state.maximized,
+        revision: STATE_REVISION,
+    })
+    .map_err(|error| error.to_string())?;
     atomic_write(&dir.join(FILE_NAME), &bytes, 0o600)
 }
 
@@ -184,7 +230,7 @@ mod tests {
 
     #[test]
     fn a_first_start_opens_a_comfortable_desktop_window() {
-        assert_eq!(DEFAULT_SIZE, (1120.0, 760.0));
+        assert_eq!(DEFAULT_SIZE, (1084.0, 700.0));
         assert!(
             DEFAULT_SIZE.0 >= 1024.0,
             "default width must fit the full page and sidebar"
@@ -202,6 +248,65 @@ mod tests {
             width: 1280.0,
             height: 860.0,
             maximized: true,
+        };
+        save(temp.path(), &state).unwrap();
+        assert_eq!(load(temp.path(), MIN).unwrap(), state);
+    }
+
+    #[test]
+    fn a_legacy_default_or_narrow_window_is_migrated() {
+        let temp = TempDir::new().unwrap();
+        for size in [(900.0, 700.0), (1046.0, 700.0)] {
+            fs::write(
+                temp.path().join(FILE_NAME),
+                format!(
+                    r#"{{"width": {}, "height": {}, "maximized": false}}"#,
+                    size.0, size.1
+                ),
+            )
+            .unwrap();
+            assert_eq!(load(temp.path(), MIN).unwrap(), WindowState::default());
+        }
+        fs::write(
+            temp.path().join(FILE_NAME),
+            r#"{"width": 900, "height": 700, "maximized": true}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            load(temp.path(), MIN).unwrap(),
+            WindowState {
+                width: DEFAULT_SIZE.0,
+                height: DEFAULT_SIZE.1,
+                maximized: true,
+            }
+        );
+    }
+
+    #[test]
+    fn a_legacy_larger_custom_size_is_preserved() {
+        let temp = TempDir::new().unwrap();
+        fs::write(
+            temp.path().join(FILE_NAME),
+            r#"{"width": 1280, "height": 860, "maximized": false}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            load(temp.path(), MIN).unwrap(),
+            WindowState {
+                width: 1280.0,
+                height: 860.0,
+                maximized: false,
+            }
+        );
+    }
+
+    #[test]
+    fn a_current_revision_small_size_is_restored() {
+        let temp = TempDir::new().unwrap();
+        let state = WindowState {
+            width: 900.0,
+            height: 680.0,
+            maximized: false,
         };
         save(temp.path(), &state).unwrap();
         assert_eq!(load(temp.path(), MIN).unwrap(), state);

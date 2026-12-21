@@ -3,7 +3,7 @@ title: Start on the overview
 description: Read protection posture, totals, and readiness checks without over-trusting them.
 ---
 
-**Overview** is the view Linux Defender opens on, and `Ctrl+0` returns to it. It answers three questions: is protection current, what has been scanned so far, and is the scanner ready. Nothing on it changes settings or starts work on its own. At the default 1120×760 window, protection status, **Latest scan** when history exists, **Scan Statistics**, **Protection checks**, and **Quick actions** fit on the page together; smaller windows scroll and the **On this page** bar jumps straight to each block.
+**Overview** is the view Linux Defender opens on, and `Ctrl+0` returns to it. It answers three questions: is protection current, what has been scanned so far, and is the scanner ready. Nothing on it changes settings or starts work on its own. At the default 1084×700 window, protection status, **Scan Statistics**, **Protection checks**, and **Quick actions** fit on the page together; a **Latest scan** card joins them when history exists, smaller windows scroll, and the **On this page** bar jumps straight to each block.
 
 ## What the page contains
 

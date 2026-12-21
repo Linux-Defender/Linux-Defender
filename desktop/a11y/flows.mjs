@@ -62,6 +62,13 @@ async function startScan(page) {
 describe("scan", () => {
   test("a finished scan shows its outcome and the threat on the Results page", async () => {
     const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    const order = await app.page.evaluate(() => {
+      const summary = document.querySelector("#scan-summary-heading").closest("section");
+      const tabs = document.querySelector(".scan-mode-tabs");
+      return { summaryTop: summary.getBoundingClientRect().top, tabsTop: tabs.getBoundingClientRect().top };
+    });
+    assert.ok(order.summaryTop < order.tabsTop, "Scan overview sits above the Files & Folders / Website URL tabs");
     await startScan(app.page);
     await app.page.locator("#latest-scan-title").waitFor();
     await app.page.waitForFunction(() => document.activeElement?.classList.contains("scan-result-summary"));
@@ -1034,8 +1041,8 @@ describe("page organization and summaries", () => {
     await app.close();
   });
 
-  test("Overview fits all five sections in the default 1120x760 window", async () => {
-    const app = await openApp(undefined, undefined, { viewport: { width: 1120, height: 760 } });
+  test("Overview fits its primary sections in the default 1084x700 window", async () => {
+    const app = await openApp(undefined, undefined, { viewport: { width: 1084, height: 700 } });
     await app.page.locator(".overview-columns .overview-check").first().waitFor();
     await app.page.locator(".overview-columns .quick-actions button").first().waitFor();
     const layout = await app.page.evaluate(() => {
@@ -1121,6 +1128,8 @@ describe("responsive layout", () => {
       const chips = [...bar.querySelectorAll(".section-index-links .section-index-link")].map((el) => el.getBoundingClientRect());
       const header = document.querySelector(".headerbar").getBoundingClientRect();
       const actions = document.querySelector(".header-actions").getBoundingClientRect();
+      const links = bar.querySelector(".section-index-links");
+      const linksRect = links.getBoundingClientRect();
       return {
         sidebarRows: new Set(items.map((rect) => Math.round(rect.top))).size,
         sidebarHeight: sidebar.getBoundingClientRect().height,
@@ -1129,10 +1138,12 @@ describe("responsive layout", () => {
         headerHeight: header.height,
         actionsHeight: actions.height,
         headerOverflow: header.right > window.innerWidth + 1,
-        bar: { left: barRect.left, right: barRect.right },
+        bar: { left: barRect.left, right: barRect.right, top: barRect.top, bottom: barRect.bottom },
+        barHeight: barRect.height,
         labelTop: label.top,
         guideTop: guide.top,
         guide: { left: guide.left, right: guide.right },
+        links: { left: linksRect.left, right: linksRect.right, scrollWidth: links.scrollWidth, clientWidth: links.clientWidth },
         chips: chips.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
         pageOverflow: document.querySelector(".page-scroll").scrollWidth - document.querySelector(".page-scroll").clientWidth,
       };
@@ -1146,10 +1157,15 @@ describe("responsive layout", () => {
     assert.ok(Math.abs(layout.labelTop - layout.guideTop) <= 2, "Guide index stays in the On this page label row");
     assert.ok(layout.guide.left >= layout.bar.left - 1 && layout.guide.right <= layout.bar.right + 1,
       "Guide index stays inside the On this page bar");
-    assert.ok(layout.chips.every((chip) => chip.left >= layout.bar.left - 1 && chip.right <= layout.bar.right + 1),
-      "every On this page chip fits inside the bar");
-    assert.ok(layout.chips.every((chip) => chip.top >= layout.labelTop + 20),
-      "section chips wrap below the label and Guide index row");
+    assert.ok(layout.barHeight <= 42, `On this page stays a thin single row at 521px (${layout.barHeight}px)`);
+    assert.ok(layout.links.left >= layout.bar.left - 1 && layout.links.right <= layout.bar.right + 1,
+      "the chip lane stays inside the On this page bar");
+    assert.ok(layout.links.scrollWidth > layout.links.clientWidth,
+      "the narrow chip lane scrolls sideways instead of wrapping to a thicker row");
+    assert.equal(new Set(layout.chips.map((chip) => Math.round(chip.top))).size, 1,
+      "section chips share one row beside the label and Guide index");
+    assert.ok(layout.chips.every((chip) => chip.top >= layout.bar.top - 1 && chip.bottom <= layout.bar.bottom + 1),
+      "every chip stays vertically inside the one-row bar");
     assert.equal(layout.pageOverflow, 0);
 
     await app.page.getByRole("navigation", { name: "On this page" })
@@ -1175,6 +1191,7 @@ describe("responsive layout", () => {
   test("every supported width keeps pages and controls inside the window", async () => {
     const app = await openApp();
     const sizes = [
+      [1084, 700],
       [1120, 760],
       [900, 700],
       [768, 700],
@@ -1201,13 +1218,17 @@ describe("responsive layout", () => {
           const scroller = document.querySelector(".page-scroll");
           const header = document.querySelector(".headerbar").getBoundingClientRect();
           const actions = document.querySelector(".header-actions")?.getBoundingClientRect();
-          const bar = document.querySelector("section.content-page:not([hidden]) .section-index")?.getBoundingClientRect();
+          const bar = document.querySelector("section.content-page:not([hidden]) .section-index");
+          const barRect = bar?.getBoundingClientRect();
+          const chips = bar ? [...bar.querySelectorAll(".section-index-links .section-index-link")].map((el) => Math.round(el.getBoundingClientRect().top)) : [];
           return {
             docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
             pageOverflow: scroller.scrollWidth - scroller.clientWidth,
             headerOverflow: header.left < -1 || header.right > window.innerWidth + 1,
             actionsOverflow: actions ? actions.left < -1 || actions.right > window.innerWidth + 1 : false,
-            barOverflow: bar ? bar.left < -1 || bar.right > window.innerWidth + 1 : false,
+            barOverflow: barRect ? barRect.left < -1 || barRect.right > window.innerWidth + 1 : false,
+            barHeight: barRect?.height ?? 0,
+            chipRows: new Set(chips).size,
           };
         });
         assert.equal(metrics.docOverflow, 0, `${width}x${height} ${destination}: document overflows sideways`);
@@ -1215,6 +1236,10 @@ describe("responsive layout", () => {
         assert.equal(metrics.headerOverflow, false, `${width}x${height} ${destination}: header leaves the window`);
         assert.equal(metrics.actionsOverflow, false, `${width}x${height} ${destination}: header actions leave the window`);
         assert.equal(metrics.barOverflow, false, `${width}x${height} ${destination}: On this page bar leaves the window`);
+        if (metrics.barHeight > 0) {
+          assert.ok(metrics.barHeight <= 42, `${width}x${height} ${destination}: On this page bar grows thick (${metrics.barHeight}px)`);
+          assert.ok(metrics.chipRows <= 1, `${width}x${height} ${destination}: On this page chips wrap into multiple rows`);
+        }
       }
     }
     await app.close();

@@ -121,8 +121,26 @@ def main() -> int:
     if any("margin-inline-start: auto" in block for block in guide_rules):
         failures.append("the Guide index button still floats right with margin-inline-start: auto")
 
-    # 6. Narrow windows: one scrollable sidebar rail, a two-row On this page
-    #    bar with label + Guide index together, and no duplicate shell title.
+    # 5b. The chip lane never wraps into a thicker bar; off-screen chips scroll
+    #     horizontally inside their lane while the label and Guide index stay put.
+    chip_rules = rules(styles, ".section-index-links")
+    if not any("flex-wrap: nowrap" in block and "overflow-x: auto" in block for block in chip_rules):
+        failures.append(
+            "the On this page chips must stay on one horizontally scrollable row instead of wrapping thicker"
+        )
+    chip_link_rules = rules(styles, ".section-index-link")
+    if not any("flex: 0 0 auto" in block and "white-space: nowrap" in block for block in chip_link_rules):
+        failures.append(
+            "On this page chips must keep their natural width and wrap internally instead of shrinking"
+        )
+    fade_rules = rules(styles, ".section-index-links.can-scroll-right")
+    if not any("mask-image" in block and "linear-gradient" in block for block in fade_rules):
+        failures.append(
+            "the On this page chip lane must fade its clipped edge when more chips are off-screen"
+        )
+
+    # 6. Narrow windows: one scrollable sidebar rail, the same one-row On this
+    #    page bar, and no duplicate shell title.
     narrow = media_bodies(styles, "max-width: 720px")
     if not any(
         any("flex-direction: row" in block and "overflow-x: auto" in block for block in rules(body, ".sidebar"))
@@ -130,15 +148,20 @@ def main() -> int:
     ):
         failures.append("the narrow sidebar must be one horizontally scrollable row instead of clipped stacked strips")
     if not any(
+        any("display: contents" in block for block in rules(body, ".section-index-head"))
+        for body in narrow
+    ):
+        failures.append("the narrow On this page bar must keep .section-index-head in the same single row")
+    if any(
         any("display: flex" in block for block in rules(body, ".section-index-head"))
         for body in narrow
     ):
-        failures.append("the narrow On this page bar must keep .section-index-head as one row")
+        failures.append("the narrow On this page bar must not stack .section-index-head above the chips")
     if not any(
-        any("grid-column: 1 / -1" in block for block in rules(body, ".section-index-links"))
+        any("grid-column: 2" in block and "grid-row: 1" in block for block in rules(body, ".section-index-links"))
         for body in narrow
     ):
-        failures.append("the narrow On this page chips must span the bar below the label row")
+        failures.append("the narrow On this page chips must stay in the middle lane of the single row")
     if not any(
         any("display: none" in block for block in rules(body, ".app-shell:not(.preferences-shell) .headerbar > .header-title"))
         for body in narrow

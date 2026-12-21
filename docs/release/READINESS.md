@@ -6,27 +6,35 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-20, for the next model)
 
-### Update 2026-12-20 (responsive rail, scan focus and default-window fit)
+### Update 2026-12-20 (window size, one-row contents bar and Scan tab order)
 
-- **Responsive shell and discoverability:** `.section-index` now groups the
-  **On this page** label and **Guide index** button in `.section-index-head` so
-  the button never floats alone; narrow windows use one horizontally scrollable
-  sidebar rail that scrolls the active view into view, hide the duplicate shell
-  title on data pages, and keep every page/control inside the window. The Guide
-  index search toolbar sits above a balanced 2×2 **Start here** grid that steps
-  to four columns at 1100px. The default first-run window is 1120×760, where
-  Overview fits its hero, Latest scan, Scan Statistics, Protection checks and
-  Quick Actions without scrolling.
-- **Scan flow:** **Scan overview** sits directly below the Files/Website tabs;
-  **Latest scan** keeps its accepted position above shutdown and Full System
-  Security Check, and a finished scan (including header Quick Scan from another
-  view) switches to Files & Folders, scrolls it into view and focuses it.
+- **Responsive shell and discoverability:** `.section-index` is always one thin
+  three-column row — **On this page** label, a single horizontally scrollable
+  chip lane with internal focus rings and a soft edge fade while more chips are
+  off-screen, and **Guide index** — so chips never wrap into a thicker second
+  row at any width. Narrow windows keep the one-row bar,
+  use one horizontally scrollable sidebar rail that scrolls the active view into
+  view, and hide the duplicate shell title on data pages. The Guide index search
+  toolbar sits above a balanced 2×2 **Start here** grid that steps to four
+  columns at 1100px.
+- **Window size and Overview fit:** the default first-run window is 1084×700
+  (matching the reference desktop capture), with a one-time migration for legacy
+  saved windows that did not exceed it; larger custom sizes and later resizes are
+  preserved. Overview's compact spacing keeps its hero, four Scan Statistics
+  cards, Protection checks and Quick Actions above the fold at that size.
+- **Scan flow:** **Scan overview** sits directly below **On this page** and above
+  the **Files & Folders** / **Website URL** tabs; **Latest scan** keeps its
+  accepted position above shutdown and Full System Security Check, and a finished
+  scan (including header Quick Scan from another view) switches to Files &
+  Folders, scrolls it into view and focuses it.
 - **Verification:** desktop typecheck/build, 171 Bun tests, 33 Playwright flows
-  (Quick Scan focus, Overview fit at 1120×760, narrow rail/Guide index alignment,
-  and overflow at 1120×760, 900×700, 768×700, 521×789, 390×844, 360×480),
-  desktop/website axe, website build/a11y/Lighthouse, recaptured reviewed
-  screenshots and AppStream pin in the follow-up commit, catalogs/doc map
-  regenerated, full static/deep audit. Boundaries remain the documented
+  (Quick Scan focus, Overview fit at 1084×700, one-row scrollable On this page chip
+  lane at narrow widths, narrow rail/Guide index alignment, and overflow at
+  1084×700, 1120×760, 900×700, 768×700, 521×789, 390×844, 360×480), Rust
+  workspace tests including 12 window-state tests (default size and legacy
+  migration), desktop/website axe, website build/a11y/Lighthouse, recaptured
+  reviewed screenshots and AppStream pin in the follow-up commit, catalogs/doc
+  map regenerated, full static/deep audit. Boundaries remain the documented
   external/manual actions; no live Polkit prompt, package install, service change,
   tray/desktop click, external submission or real malware sample was run.
 

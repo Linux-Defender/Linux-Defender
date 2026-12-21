@@ -91,11 +91,13 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   Preferences with the open-book icon; existing labels, order and sizing do not
   change. Each data page keeps its header and content order, then shows a quiet
   `.section-index` bar (`On this page`) below the header with outline chips for
-  its real anchors and one accent-soft **Guide index** chip. On wide windows the
-  bar is one three-column grid row: label, chips, then Guide index. Under 720px
-  the label and Guide index share a first row inside `.section-index-head` and the
-  chips move to a full-width second row, so the Guide index button never floats
-  alone or turns the bar into three rows; the sidebar becomes one horizontally
+  its real anchors and one accent-soft **Guide index** chip. At every width the
+  bar is one three-column grid row: label, a single-row horizontally scrollable
+  chip lane with a soft edge fade while more chips are off-screen, then Guide
+  index. Off-screen chips scroll sideways inside that lane instead of wrapping
+  onto a second row that makes the bar look thick, and chips
+  draw their focus ring inside so the lane can stay compact. Under 720px the same
+  single row is kept with tighter gaps; the sidebar becomes one horizontally
   scrollable rail in its original order and keeps the active view scrolled into
   view. The duplicate shell title is hidden at that width on non-Preferences
   pages, while Preferences keeps its Back and Save header. The Guide index page
@@ -105,24 +107,28 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   cards in website sidebar order. It shows one count line and an empty-search
   notice instead of rendering nothing. All strings wrap with `overflow-wrap:
   break-word`, never split user words with `anywhere`.
-- **Scan overview and result focus:** Scan keeps its existing order below the
-  Files/Website tabs, with the **Scan overview** summary directly under the tabs
-  before any notice, profile, or target controls. The action row stays between
-  targets and **Latest scan**, and **Latest scan** stays above the shutdown and
-  Full System Security Check cards. Starting Quick Scan from the header (or a
+- **Scan overview and result focus:** **Scan overview** sits directly under
+  **On this page** and above the **Files & Folders** / **Website URL** tabs, so
+  the tab values sit beneath the overview like they do in other views, before any
+  notice, profile, or target controls. The action row stays between targets and
+  **Latest scan**, and **Latest scan** stays above the shutdown and Full System
+  Security Check cards. Starting Quick Scan from the header (or a
   profile, dropped target, or overview shortcut) selects Files & Folders so no
   result is hidden under the Website tab. A finished scan scrolls the
   **Latest scan** card into view once and moves focus to it, with an
   `.scan-result-summary:focus` outline; users can still tab through the action
   row above it.
-- **Responsive shell and default window:** the first-run window is 1120×760
-  logical pixels (minimum 360×480) and remembers its later size and maximized
-  state. At that default size Overview fits its hero, Latest scan (when history
-  exists), four Scan Statistics cards, Protection checks, and Quick Actions
-  without vertical scrolling; smaller windows scroll normally and keep the
-  compact **On this page** bar, one-row sidebar rail, and page width inside the
-  window. At 900×700 the statistics cards still form two balanced rows, and the
-  Start here cards stay two by two until four fit at 1100px.
+- **Responsive shell and default window:** the first-run window is 1084×700
+  logical pixels (minimum 360×480), matching the reference desktop capture, and
+  remembers its later size and maximized state. A legacy pre-0.8 stored window
+  that did not exceed these dimensions is migrated to the new default once;
+  larger custom sizes and later resizes are preserved. At the default size
+  Overview fits its hero, four Scan Statistics cards, Protection checks, and
+  Quick Actions without vertical scrolling; a Latest scan card adds its usual
+  section when history exists and the page scrolls normally. Smaller windows
+  keep the one-row **On this page** bar, one-row sidebar rail, and page width
+  inside the window. At 900×700 the statistics cards still form two balanced
+  rows, and the Start here cards stay two by two until four fit at 1100px.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
 - **Audit hardening groups and deep results:** Audit uses **Deep scans**,
@@ -207,8 +213,9 @@ after inspecting the regenerated images.
 Additional layout guards: `scripts/check-guide-index.py`,
 `scripts/check-scan-layout.py`, and `scripts/check-layout-fit.py` (with
 mutation tests under `scripts/tests/`) statically guard the Guide index head
-row, Scan overview placement, Latest scan focus/scroll reveal, narrow sidebar
-rail, start-up window size, and Start here grid. `desktop/a11y/flows.mjs`
-exercises Quick Scan focus, Overview fit at 1120×760, narrow rail/Guide index
-alignment, and overflow at 1120×760, 900×700, 768×700, 521×789, 390×844, and
-360×480 widths.
+row, Scan overview placement above the mode tabs, Latest scan focus/scroll
+reveal, single-row horizontally scrollable On this page chips with edge fade, narrow sidebar
+rail, start-up window size and migration, and Start here grid.
+`desktop/a11y/flows.mjs` exercises Quick Scan focus, Overview fit at 1084×700,
+narrow rail/Guide index alignment, and overflow at 1084×700, 1120×760, 900×700,
+768×700, 521×789, 390×844, and 360×480 widths.

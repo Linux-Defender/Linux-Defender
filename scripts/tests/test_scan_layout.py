@@ -95,7 +95,20 @@ class ScanLayout(unittest.TestCase):
             return text.replace(anchor, notice + "\n" + anchor, 1)
 
         self.rewrite(change)
-        self.assert_rejected("Scan overview must sit directly under the tabs")
+        self.assert_rejected("Scan overview must sit directly under On this page")
+
+    def test_scan_overview_below_the_tabs_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            summary = re.search(r'    <SummaryCard\n.*?\n    />\n', text, re.S)
+            assert summary, "the Scan overview card is gone"
+            block = summary.group(0)
+            text = text.replace(block, "", 1)
+            anchor = '    <div id="scan-files-panel"'
+            assert anchor in text
+            return text.replace(anchor, block + anchor, 1)
+
+        self.rewrite(change)
+        self.assert_rejected("above the Files & Folders")
 
     def test_latest_scan_that_does_not_scroll_into_view_is_rejected(self) -> None:
         def change(text: str) -> str:

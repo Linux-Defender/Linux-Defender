@@ -1,3 +1,35 @@
+## 2026-12-20 Window size, one-row On this page bar and Scan tab order (refinement)
+
+Built on the response/scan pass above after reviewing the desktop-size captures.
+The **On this page** bar is now a single thin three-column row at every width:
+the label and accent-soft **Guide index** button stay fixed at the ends, while
+the section chips form one horizontally scrollable lane with internal focus
+rings and a soft edge fade while more chips are off-screen instead of wrapping
+onto a second row that made the bar thick at 900px and narrower widths. The sidebar rail, hidden narrow shell title and grouped
+`.section-index-head` remain. **Scan overview** moved above the mode tabs,
+directly under **On this page**, so **Files & Folders** / **Website URL** sit
+beneath the overview like tab values in other views, before notice/profile/
+targets. The default first-run window is now the reference 1084×700 (minimum
+360×480); `window_state.rs` records a format revision and migrates legacy files
+that did not exceed the new default once, preserving maximized state, larger
+custom sizes and all later resizes. Overview-only compact spacing fits its
+hero, four Scan Statistics cards, Protection checks and Quick Actions at
+1084×700; Latest scan joins in its usual place when history exists. Synced
+`DESIGN.md`, `docs/UI-INVENTORY.md`, release readiness/notes, fork status,
+website guide-index/scanning/overview/getting-started/keyboard-shortcuts,
+changelog and guards. `scripts/check-scan-layout.py` now requires Scan overview
+above the tab list; `scripts/check-layout-fit.py` requires the non-wrapping
+scrollable edge-faded chip lane and single-row narrow head, with matching
+mutation tests.
+Playwright flows assert Scan overview above the tabs, Overview fit and single-row
+bar at 1084×700, the scrollable thin bar at 521px, and overflow across 1084×700
+through 360×480. References reset to 1084×700 across docs/tests; screenshots
+recaptured and verified, manifest/provenance refreshed, AppStream re-pinned in
+the follow-up pin commit (one screenshot commit per push). Boundaries remain
+the documented external/manual actions: no live privileged/Polkit action,
+package install, service change, desktop pointer/tray click, external
+submission, or real malware sample was run.
+
 ## 2026-12-20 Responsive rail, On this page alignment, Scan focus and default-window fit
 
 Tightened the responsive shell without removing or reordering anything. The

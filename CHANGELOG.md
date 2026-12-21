@@ -8,8 +8,8 @@
   above Preferences, with search across views, sections, all 13 Preferences
   categories and every website guide/reference page in docs sidebar order, plus
   four Start here cards, a balanced three-fact summary card, and direct section jumps. Every data view now shows a compact
-  **On this page** bar below its header with wrapping section chips and a
-  **Guide index** route; `App.tsx` scrolls to and focuses the requested section
+  **On this page** bar below its header with one-row sideways-scrollable,
+  edge-faded section chips and a **Guide index** route; `App.tsx` scrolls to and focuses the requested section
   after the page mounts. Preferences adds a **Guide index** route and selects a
   matching resolving **Learn more** guide for every category. Existing sidebar
   positions, page headers, card order and look remain unchanged. Added a
@@ -191,21 +191,24 @@
 ### Changed
 
 - The responsive shell and scan flow were tightened without removing or reordering
-  existing destinations: `.section-index` now keeps its label and **Guide index**
-  button together in `.section-index-head` so the button never floats onto its own
-  row, narrow windows use one horizontally scrollable sidebar rail that scrolls
-  its active view into view and hide the duplicate shell title, the default
-  first-run window is 1120×760, Overview fits its five blocks at that size, and
-  the Guide index toolbar sits above a balanced Start here grid that steps to four
-  columns only at 1100px. **Scan overview** stays directly below
-  the Files/Website tabs, and a finished scan (including header Quick Scan from
-  another view) switches to Files & Folders, scrolls **Latest scan** into view,
-  and focuses it while keeping it in its accepted place above the shutdown and
-  Full system security check cards. `scripts/check-guide-index.py`,
+  existing destinations: the **On this page** bar stays one thin three-column row
+  at every width (label, a single horizontally scrollable edge-faded chip lane,
+  **Guide index**), so chips no longer wrap into a thicker second row; narrow windows use
+  one horizontally scrollable sidebar rail that scrolls its active view into view
+  and hide the duplicate shell title. The default first-run window is 1084×700
+  with a one-time migration for legacy saved windows that did not exceed it, and
+  Overview's compact spacing fits its hero, statistics, protection checks and
+  Quick Actions at that size. **Scan overview** now sits directly below **On this
+  page** and above the **Files & Folders** / **Website URL** tabs, while a
+  finished scan (including header Quick Scan from another view) switches to Files
+  & Folders, scrolls **Latest scan** into view, and focuses it while keeping it in
+  its accepted place above the shutdown and Full system security check cards. The
+  Guide index toolbar sits above a balanced Start here grid that steps to four
+  columns only at 1100px. `scripts/check-guide-index.py`,
   `scripts/check-scan-layout.py`, `scripts/check-layout-fit.py` and their
-  mutation tests guard these rules, and new Playwright flows cover Quick Scan
-  focus, Overview fit at 1120×760, narrow alignment/rail behavior, and overflow
-  at 1120×760 through 360×480; docs, site guides, UI inventory and design notes
+  mutation tests guard these rules, and Playwright flows cover Quick Scan focus,
+  Overview fit at 1084×700, narrow alignment/rail behavior, and overflow at
+  1084×700 through 360×480; docs, site guides, UI inventory and design notes
   match. Recorded the earlier `docs/DESIGN.md` → `DESIGN.md` root move in
   `docs/ledger/REMOVALS.md` so the removal registry passes locally as well as in
   shallow CI checkouts.

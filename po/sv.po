@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 20:44-0500\n"
+"POT-Creation-Date: 2026-12-20 22:42-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -3008,7 +3008,7 @@ msgstr "Profiler"
 msgid "Results"
 msgstr "Resultat"
 
-#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:17
+#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:39
 #: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
 msgid "Guide index"
 msgstr "Guide index"
@@ -3626,15 +3626,15 @@ msgstr ""
 msgid "Cancel All"
 msgstr "Avbryt alla"
 
-#: desktop/src/SectionIndex.tsx:13 desktop/src/SectionIndex.tsx:15
+#: desktop/src/SectionIndex.tsx:35 desktop/src/SectionIndex.tsx:37
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:16 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:38 desktop/src/pages/Preferences.tsx:231
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
-#: desktop/src/SectionIndex.tsx:23
+#: desktop/src/SectionIndex.tsx:45
 msgid "Jump to {section}"
 msgstr "Jump to {section}"
 
@@ -3705,7 +3705,7 @@ msgstr "Skyddskontroller"
 msgid "Quick Actions"
 msgstr "Snabbåtgärder"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:896
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:871
 msgid "Scan overview"
 msgstr "Scan overview"
 
@@ -4232,7 +4232,7 @@ msgstr "Avbruten"
 #: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Overview.tsx:53
 #: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:74
 #: desktop/src/pages/Results.tsx:88 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Scan.tsx:893 desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Scan.tsx:868 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -4621,7 +4621,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:90
 #: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:868
 msgid "Unavailable"
 msgstr "Inte tillgänglig"
 
@@ -5892,7 +5892,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:868
 msgid "Available"
 msgstr "Tillgänglig"
 
@@ -7901,29 +7901,29 @@ msgstr "Bakände"
 msgid "Manage Profiles"
 msgstr "Hantera profiler"
 
-#: desktop/src/pages/Scan.tsx:865
-msgid "Scan type"
-msgstr "Skanningstyp"
-
-#: desktop/src/pages/Scan.tsx:883
-msgid "Files & Folders"
-msgstr "Filer & kataloger"
-
-#: desktop/src/pages/Scan.tsx:884 desktop/src/pages/Urlscan.tsx:327
-msgid "Website URL"
-msgstr "Webbplats-URL"
-
-#: desktop/src/pages/Scan.tsx:889 desktop/src/pages/Scan.tsx:903
+#: desktop/src/pages/Scan.tsx:864 desktop/src/pages/Scan.tsx:903
 msgid "Profile"
 msgstr "Profil"
 
-#: desktop/src/pages/Scan.tsx:889 desktop/src/pages/Scan.tsx:909
+#: desktop/src/pages/Scan.tsx:864 desktop/src/pages/Scan.tsx:909
 msgid "No Profile (Manual)"
 msgstr "Ingen profil (manuellt)"
 
-#: desktop/src/pages/Scan.tsx:892
+#: desktop/src/pages/Scan.tsx:867
 msgid "Virus database"
 msgstr "Virus database"
+
+#: desktop/src/pages/Scan.tsx:877
+msgid "Scan type"
+msgstr "Skanningstyp"
+
+#: desktop/src/pages/Scan.tsx:895
+msgid "Files & Folders"
+msgstr "Filer & kataloger"
+
+#: desktop/src/pages/Scan.tsx:896 desktop/src/pages/Urlscan.tsx:327
+msgid "Website URL"
+msgstr "Webbplats-URL"
 
 #: desktop/src/pages/Scan.tsx:899 desktop/src/pages/Scan.tsx:927
 msgid "Details"

@@ -47,22 +47,27 @@ def main() -> int:
                 f"reference cards; found {' -> '.join(order)}"
             )
 
-    # The summary belongs directly under the tabs, before any transient notice
-    # or the profile/target controls, so Scan overview is visible immediately.
+    # The summary belongs directly under On this page, above the mode tabs, so
+    # Files & Folders / Website URL live beneath Scan overview like the other
+    # tab values, and before any transient notice or profile/target controls.
     reading = {
+        "the On this page bar": page.find('<SectionIndex page="scan" />'),
         "the Scan overview card": page.find('id="scan-summary-heading"'),
+        "the Scan type tab list": page.find('className="tab-list scan-mode-tabs"'),
+        "the Files & Folders tab": page.find('id="scan-files-tab"'),
         "the status notice": page.find("{notice && <div"),
         "the profile section": page.find('id="scan-profile-title"'),
         "the target section": page.find('id="scan-targets-title"'),
     }
     missing_reading = [label for label, index in reading.items() if index < 0]
     if missing_reading:
-        failures.append(f"missing from the Files panel: {', '.join(missing_reading)}")
+        failures.append(f"missing from the Scan page: {', '.join(missing_reading)}")
     elif list(reading.values()) != sorted(reading.values()):
         order = sorted(reading, key=reading.get)
         failures.append(
-            "Scan overview must sit directly under the tabs, above the status notice, "
-            f"profile and targets; found {' -> '.join(order)}"
+            "Scan overview must sit directly under On this page, above the Files & Folders "
+            "and Website URL tabs and then the status notice, profile and targets; "
+            f"found {' -> '.join(order)}"
         )
 
     # A completed (or Quick) scan focuses and reveals Latest scan once, without
@@ -132,7 +137,7 @@ def main() -> int:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Scan layout OK: overview first, actions, result focus/reveal, reference cards; every action is labelled")
+    print("Scan layout OK: overview above tabs, actions, result focus/reveal, reference cards; every action is labelled")
     return 0
 
 

@@ -859,6 +859,18 @@ export default function Scan({ active = true }: { active?: boolean }) {
       <div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => void refreshStatus()} disabled={scanning}>{_("Refresh status")}</button><button className="button" onClick={() => navigate("profiles")}>{_("Manage Profiles")}</button></div>
     </header>
       <SectionIndex page="scan" />
+    <SummaryCard
+      facts={[
+        { label: _("Profile"), value: selectedProfile ? profileLabel(selectedProfile) : _("No Profile (Manual)") },
+        { label: _("Targets"), value: paths.length.toLocaleString() },
+        {
+          label: _("Virus database"),
+          value: scanner?.database_available === true ? _("Available") : scanner?.database_available === false ? _("Unavailable") : _("Unknown"),
+        },
+      ]}
+      heading={_("Scan overview")}
+      id="scan-summary-heading"
+    />
     <div
       className="tab-list scan-mode-tabs"
       role="tablist"
@@ -884,18 +896,6 @@ export default function Scan({ active = true }: { active?: boolean }) {
       <button type="button" role="tab" id="scan-website-tab" tabIndex={scanMode === "website" ? 0 : -1} aria-controls="scan-website-panel" aria-selected={scanMode === "website"} disabled={scanning} onClick={() => setScanMode("website")}>{_("Website URL")}</button>
     </div>
     <div id="scan-files-panel" role="tabpanel" aria-labelledby="scan-files-tab" hidden={scanMode !== "files"}>
-    <SummaryCard
-      facts={[
-        { label: _("Profile"), value: selectedProfile ? profileLabel(selectedProfile) : _("No Profile (Manual)") },
-        { label: _("Targets"), value: paths.length.toLocaleString() },
-        {
-          label: _("Virus database"),
-          value: scanner?.database_available === true ? _("Available") : scanner?.database_available === false ? _("Unavailable") : _("Unknown"),
-        },
-      ]}
-      heading={_("Scan overview")}
-      id="scan-summary-heading"
-    />
     {notice && <div className={`notice ${notice.kind}`} role={notice.kind === "error" ? "alert" : "status"}><strong>{notice.message}</strong>{notice.detail && <details><summary>{_("Details")}</summary><pre className="monospace">{notice.detail}</pre></details>}</div>}
 
     <section aria-labelledby="scan-profile-title">

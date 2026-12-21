@@ -7,7 +7,7 @@ description: Select targets, interpret results, and test detection safely.
 
 In **Scan**, use **Scan File or Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Scan System (Quick Scan)** in the header (or a Quick Scan shortcut) to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
 
-**Scan overview** sits directly below the **Files** and **Website** tabs, before any notice, profile, or target controls. Choosing Quick Scan from another view switches to **Files & Folders** so the result is never hidden under the Website tab.
+**Scan overview** sits directly below **On this page** and above the **Files & Folders** / **Website URL** tabs, before any notice, profile, or target controls, so the tab values sit under the overview like they do in other views. Choosing Quick Scan from another view switches to **Files & Folders** so the result is never hidden under the Website tab.
 
 For one-off integrations, launch with paths:
 

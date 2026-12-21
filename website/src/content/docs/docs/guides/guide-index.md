@@ -20,7 +20,7 @@ Use the search field to filter views, sections, preference categories, and guide
 
 ## Layout on different window sizes
 
-The same destinations and section order stay in place at every supported window size. **Start here** stays a balanced two-by-two grid on ordinary windows, becomes four across when the window is 1100px wide or more, and stacks in one column on narrow windows. The **On this page** bar keeps its label and **Guide index** button together on the first row, with the section chips wrapping as one full-width row below them on narrow windows, so the button never floats alone or adds an extra row. At 720px and narrower the sidebar remains one horizontally scrollable rail in its original order, and opening a view scrolls its active item into view.
+The same destinations and section order stay in place at every supported window size. **Start here** stays a balanced two-by-two grid on ordinary windows, becomes four across when the window is 1100px wide or more, and stacks in one column on narrow windows. The **On this page** bar stays one thin row everywhere: the label and **Guide index** button keep their ends fixed while the section chips form a single horizontally scrollable lane (with a soft edge fade when more chips are off-screen) between them instead of wrapping a thicker second row. At 720px and narrower the sidebar remains one horizontally scrollable rail in its original order, and opening a view scrolls its active item into view.
 
 ## Jump within a page
 

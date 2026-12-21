@@ -27,8 +27,11 @@ accessibility work while adopting safe upstream ideas additively.
   a wrapped row that overlaps the page header at narrow window widths. Under 720px the
   duplicate shell title is hidden on non-Preferences pages so the actions row stays
   readable; Preferences keeps its Back/Preferences/Save header.
-- Window: first run opens at 1120×760 logical pixels (minimum 360×480), and
-  `window_state.rs` restores the later normal size and maximized state.
+- Window: first run opens at 1084×700 logical pixels (minimum 360×480), and
+  `window_state.rs` restores the later normal size and maximized state. A legacy
+  saved state without the current revision that did not exceed 1084×700 is
+  migrated to the new default once; larger custom sizes and current revisions are
+  preserved.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
   statistics, audit, network) plus a sidebar footer for Results, Profiles,
   **Guide index** and Preferences (also reachable from the application menu):
@@ -56,8 +59,9 @@ accessibility work while adopting safe upstream ideas additively.
   quick actions and Latest scan card. The four Scan Statistics cards use
   `.statistics-grid-four`: two balanced rows at 900×700 and four across when there is room,
   so a single orphan card can never sit alone on its own row. At the default
-  1120×760 window the hero, Latest scan (when present), statistics, protection checks,
-  and quick actions all fit above the bottom edge; smaller windows scroll.
+  1084×700 window the hero, statistics, protection checks, and quick actions fit
+  above the bottom edge; a Latest scan card adds its section when history exists,
+  and smaller windows scroll.
   Keep the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
@@ -66,9 +70,10 @@ accessibility work while adopting safe upstream ideas additively.
   Quick Actions, so do not repeat that destination inside the card. After a restart the
   target row recovers the persisted non-identifying target count from history instead of
   claiming that no target was recorded; the in-session path remains visible until then.
-- **Scan** (`pages/Scan.tsx`): Files/Website tabs, a **Scan overview** summary card
-  (selected profile, target count, database state) directly below the tabs before any
-  notice, profile, or target controls, then profile select, drag-and-drop targets,
+- **Scan** (`pages/Scan.tsx`): a **Scan overview** summary card (selected profile,
+  target count, database state) directly below **On this page** and above the
+  **Files & Folders** / **Website URL** tabs, before any notice, profile, or target
+  controls; the tabs sit beneath the overview, then profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
   Keep the Latest scan summary above the shutdown and Full system security check callouts;
   the action row sits between the target list and those cards. Starting Quick Scan (or a
@@ -186,8 +191,10 @@ accessibility work while adopting safe upstream ideas additively.
   below every data page's header (Overview, Scan, Database, Logs, Components,
   Quarantine, Statistics, Audit, Network, Profiles, Results) with jump buttons
   for its real section anchors plus a **Guide index** route; its label and Guide
-  index button share `.section-index-head` so the Guide index chip never floats
-  alone, and under 720px the chips wrap as one full-width row below them.
+  index button share `.section-index-head` around a single-row horizontally
+  scrollable chip lane with a soft edge fade while more chips are off-screen, so
+  the Guide index chip never floats alone and the bar never grows a thicker
+  second row; the same one-row layout holds under 720px.
   `App.tsx` resolves `args.section` links after the page mounts, scrolls to the
   target and focuses it for keyboard users. Page contents and existing card order/layout must not
   move when this bar is present. Every Preferences category keeps its own

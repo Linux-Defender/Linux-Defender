@@ -285,7 +285,8 @@ def check(root: Path = ROOT) -> list[str]:
         failures.append("SectionIndex guide-index button lost its unique accessible name")
     head_open = section_index.find('<div className="section-index-head">')
     head_close = section_index.find("</div>", head_open) if head_open >= 0 else -1
-    links_open = section_index.find('<div className="section-index-links">')
+    links_match = re.search(r'<div className="section-index-links"[^>]*>', section_index)
+    links_open = links_match.start() if links_match else -1
     label_pos = section_index.find('className="section-index-label"')
     guide_pos = section_index.find('className="section-index-link section-index-all"')
     if not (0 <= head_open < label_pos < head_close):
