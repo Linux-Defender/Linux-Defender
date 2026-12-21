@@ -25,7 +25,11 @@ Playwright flows assert Scan overview above the tabs, Overview fit and single-ro
 bar at 1084×700, the scrollable thin bar at 521px, and overflow across 1084×700
 through 360×480. References reset to 1084×700 across docs/tests; screenshots
 recaptured and verified, manifest/provenance refreshed, AppStream re-pinned in
-the follow-up pin commit (one screenshot commit per push). Boundaries remain
+the follow-up pin commit (one screenshot commit per push). `scripts/check-screenshot-branding.py`
+now accepts that reviewed refresh commit while the AppStream pin is still a
+strict ancestor of HEAD, so full-history CI no longer fails before the pin
+commit; unreviewed edits and non-ancestor pins still fail closed, with mutation
+tests for both paths. Boundaries remain
 the documented external/manual actions: no live privileged/Polkit action,
 package install, service change, desktop pointer/tray click, external
 submission, or real malware sample was run.

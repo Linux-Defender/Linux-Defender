@@ -90,6 +90,10 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append("AppStream metadata has no screenshots")
         manifest_path = root / "scripts/screenshot-manifest.json"
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))["images"] if manifest_path.exists() else {}
+        head = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=False,
+        ).stdout.strip() if (root / ".git").exists() else ""
         for url in images:
             match = re.search(r"/Linux-Defender/([0-9a-f]+)/screenshots/", url)
             if not match or len(match.group(1)) != 40:
@@ -97,9 +101,10 @@ def check(root: Path = ROOT) -> list[str]:
                 continue
             if not (root / ".git").exists():
                 continue  # unit-test fixture without repository history
+            pin = match.group(1)
             rel = f"screenshots/{url.split('/screenshots/', 1)[1]}"
             blob = subprocess.run(
-                ["git", "-C", str(root), "cat-file", "blob", f"{match.group(1)}:{rel}"],
+                ["git", "-C", str(root), "cat-file", "blob", f"{pin}:{rel}"],
                 capture_output=True, check=False,
             )
             if blob.returncode != 0:
@@ -109,11 +114,11 @@ def check(root: Path = ROOT) -> list[str]:
                 ).stdout.strip() == "true"
                 if not shallow:
                     pin_exists = subprocess.run(
-                        ["git", "-C", str(root), "cat-file", "-e", match.group(1) + "^{commit}"],
+                        ["git", "-C", str(root), "cat-file", "-e", pin + "^{commit}"],
                         capture_output=True, check=False,
                     ).returncode == 0
                     if not pin_exists:
-                        failures.append(f"AppStream pin is not a commit: {match.group(1)}")
+                        failures.append(f"AppStream pin is not a commit: {pin}")
                     else:
                         failures.append(f"AppStream screenshot blob missing at pinned commit: {rel}")
                     continue
@@ -127,7 +132,24 @@ def check(root: Path = ROOT) -> list[str]:
             elif rel not in manifest:
                 failures.append(f"AppStream screenshot is not in the reviewed manifest: {rel}")
             elif hashlib.sha256(blob.stdout).hexdigest() != manifest[rel]:
-                failures.append(f"AppStream screenshot is stale at pinned commit: {rel}")
+                # A reviewed screenshot refresh and the AppStream re-pin are two
+                # pushes by design (one commit per push), so the refresh commit
+                # legitimately reaches CI before its pin commit. Accept only when
+                # the current local image matches the reviewed manifest and the
+                # stale pin is a strict ancestor of HEAD; an unreviewed edit or a
+                # pin from another line of history still fails closed.
+                local = root / rel
+                pending_pin = (
+                    pin != head
+                    and local.is_file()
+                    and hashlib.sha256(local.read_bytes()).hexdigest() == manifest[rel]
+                    and subprocess.run(
+                        ["git", "-C", str(root), "merge-base", "--is-ancestor", pin, "HEAD"],
+                        capture_output=True, check=False,
+                    ).returncode == 0
+                )
+                if not pending_pin:
+                    failures.append(f"AppStream screenshot is stale at pinned commit: {rel}")
 
     return failures
 

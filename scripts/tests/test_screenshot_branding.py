@@ -67,6 +67,107 @@ class ScreenshotBrandingTests(unittest.TestCase):
         failures = guard.check(root)
         self.assertTrue(any("byte-identical" in f for f in failures))
 
+    def test_reviewed_refresh_before_followup_pin_passes(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        pin = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
+        )
+        subprocess.run(["git", "-C", str(root), "add", "data"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "pin"], check=True,
+        )
+        # Next push refreshes one reviewed screenshot and its manifest while the
+        # AppStream URL still points at the strict ancestor pin.
+        (root / "screenshots/main_view.png").write_bytes(b"reviewed refresh")
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/main_view.png"] = guard.digest(
+            root / "screenshots/main_view.png"
+        )
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "refresh"], check=True,
+        )
+        original_which = guard.shutil.which
+        guard.shutil.which = lambda _program: None
+        try:
+            self.assertEqual(guard.check(root), [])
+        finally:
+            guard.shutil.which = original_which
+
+    def test_unreviewed_refresh_before_followup_pin_fails(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        pin = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
+        )
+        (root / "screenshots/main_view.png").write_bytes(b"unreviewed refresh")
+        failures = guard.check(root)
+        self.assertTrue(any("changed; review the branding" in f for f in failures), failures)
+
+    def test_non_ancestor_pin_still_fails_when_local_image_is_reviewed(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        pin = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        tree = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", f"{pin}^{{tree}}"], text=True
+        ).strip()
+        other = subprocess.check_output(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit-tree", tree, "-m", "unrelated"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{other}/screenshots/main_view.png</image></component>"
+        )
+        (root / "screenshots/main_view.png").write_bytes(b"reviewed refresh")
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/main_view.png"] = guard.digest(
+            root / "screenshots/main_view.png"
+        )
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "refresh"], check=True,
+        )
+        failures = guard.check(root)
+        self.assertTrue(any("stale at pinned commit" in f for f in failures), failures)
+
     def test_stale_appstream_pin_fails_closed(self) -> None:
         import subprocess
         root = self.fixture()

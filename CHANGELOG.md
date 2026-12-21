@@ -19,7 +19,10 @@
   groups/paths/titles/anchors, section anchors, Preferences guide URLs and all
   wired routes; new Playwright flows cover search, section jump/focus,
   Preferences deep links and compact bars. Updated unit/in-page screenshot
-  captures and provenance.
+  captures and provenance. `scripts/check-screenshot-branding.py` accepts a
+  reviewed refresh commit only while its stale AppStream pin is a strict
+  ancestor awaiting the follow-up pin commit, so full-history CI stays green on
+  the first push without weakening unreviewed-image or non-ancestor checks.
 - Release publishing now has one canonical operator guide at the repository root:
   `RELEASING.md` documents the exact version bump surfaces, the signed-tag
   workflow, the `GITHUB_TOKEN` rule that requires explicit Release dispatch

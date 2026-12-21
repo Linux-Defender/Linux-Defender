@@ -34,7 +34,9 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   workspace tests including 12 window-state tests (default size and legacy
   migration), desktop/website axe, website build/a11y/Lighthouse, recaptured
   reviewed screenshots and AppStream pin in the follow-up commit, catalogs/doc
-  map regenerated, full static/deep audit. Boundaries remain the documented
+  map regenerated, full static/deep audit. The screenshot branding guard accepts
+  that reviewed refresh commit while the pin is still a strict ancestor awaiting
+  the follow-up commit, and rejects unreviewed edits or non-ancestor pins. Boundaries remain the documented
   external/manual actions; no live Polkit prompt, package install, service change,
   tray/desktop click, external submission or real malware sample was run.
 
