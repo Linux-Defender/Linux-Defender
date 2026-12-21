@@ -53,8 +53,9 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   pin).
 - **Screenshots and verification:** the 13 UI captures were recaptured from the
   visual harness after the bar became truthful (5 visibly changed, all reviewed),
-  website-public copies and the reviewed manifest/provenance were refreshed, and
-  AppStream is re-pinned to the screenshot commit in the follow-up pin commit.
+  website-public copies and the reviewed manifest/provenance were refreshed in
+  `5e9bf099`, and AppStream is re-pinned to that screenshot commit in the
+  follow-up pin commit.
   Proof on this tree: `cargo fmt --check --all`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and
   `cargo test -p linux-defender-core --features yara --locked`; desktop

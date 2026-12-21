@@ -52,8 +52,8 @@ About shortcuts and EICAR's rule-match count; `check-cross-layer.py` adds the
 Catalogs were regenerated to 2,006 messages (Japanese draft 1,385 of 2,006) and
 `docs/translations/README.md` updated. The 13 UI captures were recaptured from
 the harness (5 visibly changed, all reviewed), website-public copies, the
-reviewed manifest and provenance were refreshed, and AppStream is re-pinned in
-the follow-up pin commit. Proof: Rust fmt/clippy/workspace tests,
+reviewed manifest and provenance were refreshed in `5e9bf099`, and AppStream is
+re-pinned in the follow-up pin commit. Proof: Rust fmt/clippy/workspace tests,
 desktop typecheck/build, 178 Bun tests, 58 desktop axe runs, 36 Playwright flows,
 website check/build (48 pages), 34 axe runs and 4-URL Lighthouse; full
 static/deep audit and documentation regen. Boundaries remain the documented
