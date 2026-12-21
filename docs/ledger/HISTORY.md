@@ -43,8 +43,8 @@ the compact selector's measurement, visible options and accessible name, with
 All 14 shipped 900×700 captures were recaptured from the live harness; five
 changed (`audit_view`, `config_view`, `history_view`, `profile_management`,
 `scan_view`) and were reviewed, then `scripts/screenshot-manifest.json` and
-`screenshots/verified.json` were refreshed and AppStream re-pinned in the
-follow-up pin commit. Synced `DESIGN.md`, `docs/UI-INVENTORY.md`,
+`screenshots/verified.json` were refreshed in `84ed9f00` and AppStream is pinned
+to that screenshot commit in this follow-up pin commit. Synced `DESIGN.md`, `docs/UI-INVENTORY.md`,
 `docs/release/NOTES-0.8.0.md`, `docs/release/READINESS.md`,
 `docs/clamui-fork/STATUS.md`, `docs/documentation/SCRIPTS.md`, the published
 guide-index/keyboard-shortcuts/getting-started pages, `CHANGELOG.md`, both

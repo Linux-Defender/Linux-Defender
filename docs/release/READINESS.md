@@ -40,8 +40,8 @@ Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri
   guide-index, keyboard-shortcuts, and getting-started pages. Recaptured all 14
   shipped 900×700 captures; five changed (audit, config, history, profile
   management, scan) and were reviewed; `scripts/screenshot-manifest.json` and
-  `screenshots/verified.json` are refreshed and AppStream is re-pinned in the
-  follow-up pin commit.
+  `screenshots/verified.json` are refreshed in `84ed9f00`, and AppStream is
+  pinned to that screenshot commit in this follow-up pin commit.
 - **Verification and boundaries:** desktop typecheck/build, 182 Bun tests, 42
   Playwright flows, 58 desktop axe runs; real Tauri/WebKitGTK default window
   captures at 1084×700, 800×700 and 721×700 plus 360×480; website check/build

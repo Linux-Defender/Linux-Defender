@@ -326,8 +326,8 @@
   the chooser, wrapping rows, compact picker, compact header, and Overview list
   fail-closed. Docs, DESIGN, UI inventory, release notes, website guides and
   screenshots were synced; five of fourteen 900×700 captures changed and were
-  reviewed, with the manifest/provenance refreshed and AppStream re-pinned in
-  the follow-up pin commit.
+  reviewed, with the manifest/provenance refreshed in `84ed9f00` and AppStream
+  pinned to that screenshot commit in the follow-up pin commit.
 - Scan checks for a missing ClamAV scanner before starting. When the host lacks
   the required `clamscan` or `clamdscan`, `desktop/src/scannerTool.ts` selects
   that component's install hint and `Scan.tsx` shows a warning banner with a
