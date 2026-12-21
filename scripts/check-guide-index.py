@@ -347,9 +347,15 @@ def check(root: Path = ROOT) -> list[str]:
         ("visibleSections = present === null ? []", "render no section chip until the page confirms it exists"),
         ("{visibleSections.map((section) => (", "render only sections present on the current page"),
         ("root.querySelector", "verify each indexed section anchor exists on the page"),
+        ('className="section-index-chip-track"', "keep the chip track measurable while compact"),
+        ('className="section-index-select"', "render one compact selector when the chips do not fit"),
+        ("track.getBoundingClientRect().width > lane.getBoundingClientRect().width + 0.05", "measure chip overflow in subpixels before clipping"),
+        ("{visibleSections.map((section) => <option key={section.id} value={section.id}>{section.label}</option>)}", "list every visible section in the compact selector"),
     ):
         if needle not in section_index:
             failures.append(f"SectionIndex must {description}")
+    if section_index.count('aria-label={_("On this page")}') < 2:
+        failures.append("SectionIndex must label the compact section selector with the On this page name")
     for needle, description in (
         ('notify(_("This section is not available on the current page."), "info")',
          "show a visible notice when a section target is missing"),

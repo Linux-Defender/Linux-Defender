@@ -92,6 +92,52 @@ class GuideIndexTests(TestCase):
         failures = checker.check(root)
         self.assertTrue(any("keep the Guide index button aligned" in item for item in failures), failures)
 
+    def test_missing_compact_section_selector_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        source = source.replace('className="section-index-select"', 'className="section-index-choice"', 1)
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("render one compact selector" in item for item in failures), failures)
+
+    def test_missing_compact_overflow_measurement_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        source = source.replace(
+            "track.getBoundingClientRect().width > lane.getBoundingClientRect().width + 0.05",
+            "track.scrollWidth > 0",
+            1,
+        )
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("measure chip overflow in subpixels" in item for item in failures), failures)
+
+    def test_compact_selector_missing_visible_sections_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        source = source.replace(
+            "{visibleSections.map((section) => <option key={section.id} value={section.id}>{section.label}</option>)}",
+            "{sections.map((section) => <option key={section.id} value={section.id}>{section.label}</option>)}",
+            1,
+        )
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("list every visible section" in item for item in failures), failures)
+
+    def test_compact_selector_without_accessible_name_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        needle = '            className="section-index-select"\n            aria-label={_("On this page")}'
+        assert needle in source
+        source = source.replace(needle, '            className="section-index-select"', 1)
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("label the compact section selector" in item for item in failures), failures)
+
     def test_missing_latest_scan_reveal_fails(self) -> None:
         root = self.fixture()
         page = root / "desktop/src/pages/Scan.tsx"

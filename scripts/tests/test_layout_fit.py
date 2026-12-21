@@ -58,8 +58,8 @@ class LayoutFit(unittest.TestCase):
 
     def test_a_nowrap_category_is_rejected(self) -> None:
         self.rewrite(
-            ".preferences-group { flex: 0 1 auto; flex-wrap: wrap; min-width: 0; max-width: 100%; }",
-            ".preferences-group { flex: 0 0 auto; flex-wrap: nowrap; }",
+            ".preferences-group {\n  display: flex;\n  flex-wrap: wrap;",
+            ".preferences-group {\n  display: flex;\n  flex-wrap: nowrap;",
         )
         self.assert_rejected("clipped")
 
@@ -122,23 +122,150 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("narrow sidebar")
 
-    def test_a_wrapping_section_index_is_rejected(self) -> None:
+    def test_a_wrapping_chip_track_is_rejected(self) -> None:
         self.rewrite(
-            "  flex-wrap: nowrap;\n  grid-column: 2;",
-            "  flex-wrap: wrap;\n  grid-column: 2;",
+            "  flex: 0 0 auto;\n  flex-wrap: nowrap;\n  align-items: center;\n  gap: 3px;\n  inline-size: max-content;",
+            "  flex: 0 0 auto;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: 3px;\n  inline-size: max-content;",
         )
-        self.assert_rejected("one horizontally scrollable row")
+        self.assert_rejected("natural max-content width")
 
-    def test_a_scrollable_lane_without_its_edge_fade_is_rejected(self) -> None:
+    def test_a_compact_bar_without_hidden_track_is_rejected(self) -> None:
         self.rewrite(
-            """.section-index-links.can-scroll-right {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 14px), transparent);
+            """.section-index.compact .section-index-chip-track {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 """,
             "",
         )
-        self.assert_rejected("fade its clipped edge")
+        self.assert_rejected("hide the overflowing chip track")
+
+    def test_a_shrinking_label_track_is_rejected(self) -> None:
+        self.rewrite(
+            ".section-index {\n  display: grid;\n  grid-template-columns: max-content minmax(0, 1fr) max-content;",
+            ".section-index {\n  display: grid;\n  grid-template-columns: auto minmax(0, 1fr) auto;",
+        )
+        self.assert_rejected("max-content label / section chooser / Guide index grid")
+
+    def test_a_compact_selector_without_its_custom_box_is_rejected(self) -> None:
+        self.rewrite(
+            "  block-size: 26px;\n  min-height: 26px;\n  padding: 2px 26px 2px 8px;\n  appearance: none;\n  -webkit-appearance: none;",
+            "  block-size: 26px;\n  min-height: 26px;\n  padding: 2px 26px 2px 8px;",
+        )
+        self.assert_rejected("compact section selector")
+
+    def test_an_unclipped_measurement_lane_is_rejected(self) -> None:
+        self.rewrite(
+            """.section-index-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+""",
+            """.section-index-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+""",
+        )
+        self.assert_rejected("section chooser lane")
+
+    def test_a_wide_guide_index_label_left_on_phones_is_rejected(self) -> None:
+        self.rewrite(
+            "  .section-index-link.section-index-all { gap: 0; padding: 2px 6px; font-size: 0; }\n",
+            "",
+        )
+        self.assert_rejected("narrow Guide index button")
+
+    def test_a_collapsing_scan_profile_field_is_rejected(self) -> None:
+        self.rewrite(
+            "  flex: 1 1 22rem;\n  min-width: 0;\n  max-inline-size: 34rem;",
+            "  flex: 0 0 auto;\n  min-width: 0;\n  max-inline-size: 34rem;",
+        )
+        self.assert_rejected("Scan Profile field")
+
+    def test_preference_rows_that_stop_wrapping_are_rejected(self) -> None:
+        self.rewrite(
+            ".preference-row,\n.setting-row { align-items: flex-start; flex-wrap: wrap; }",
+            ".preference-row,\n.setting-row { align-items: flex-start; }",
+        )
+        self.assert_rejected("preference rows must wrap")
+
+    def test_a_wide_preferences_category_grid_is_rejected(self) -> None:
+        self.rewrite(
+            "@media (max-width: 900px) {\n  .preferences-navigation { display: block; }",
+            "@media (max-width: 720px) {\n  .preferences-navigation { display: block; }",
+        )
+        self.assert_rejected("replace the wrapped category grid")
+
+    def test_result_rows_that_stop_wrapping_are_rejected(self) -> None:
+        self.rewrite(
+            ".result-threat-row { align-items: flex-start; flex-wrap: wrap; }",
+            ".result-threat-row { align-items: flex-start; }",
+        )
+        self.assert_rejected("result threat rows must wrap")
+
+    def test_overview_latest_threats_as_two_columns_are_rejected(self) -> None:
+        self.rewrite(
+            ".overview-latest .summary-list {\n  grid-template-columns: minmax(0, 1fr);",
+            ".overview-latest .summary-list {\n  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));",
+        )
+        self.assert_rejected("latest scan threats")
+
+    def test_two_column_scan_actions_in_the_sidebar_sliver_are_rejected(self) -> None:
+        self.rewrite("@media (min-width: 740px) {", "@media (min-width: 600px) {")
+        self.assert_rejected("two-column scan actions")
+
+    def test_a_compact_header_without_icon_only_folder_is_rejected(self) -> None:
+        self.rewrite(
+            "  .app-shell:not(.preferences-shell) .header-actions .header-action-label-scan { display: none; }\n  .app-shell:not(.preferences-shell) .header-actions .header-action-label-long { display: none; }\n",
+            "  .app-shell:not(.preferences-shell) .header-actions .header-action-label-long { display: none; }\n",
+        )
+        self.assert_rejected("compact header must collapse")
+
+    def test_a_native_titlebar_header_without_title_ellipsis_is_rejected(self) -> None:
+        self.rewrite(
+            """/* Data pages put the page name directly in .header-title (no h1 child).
+   Ellipsize it instead of letting a narrow native-titlebar header paint the
+   text underneath the action buttons. */
+.app-shell:not(.preferences-shell) .headerbar > .header-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+""",
+            "",
+        )
+        self.assert_rejected("native-titlebar header page title")
+
+    def test_a_mid_width_folder_label_left_visible_is_rejected(self) -> None:
+        self.rewrite(
+            """@media (min-width: 721px) and (max-width: 820px) {
+  .app-shell:not(.preferences-shell) .header-actions .header-action-label-scan { display: none; }
+}
+""",
+            "",
+        )
+        self.assert_rejected("folder action label must collapse")
+
+    def test_a_compact_header_without_short_quick_scan_label_is_rejected(self) -> None:
+        self.rewrite(
+            "  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short { display: inline; }\n",
+            "",
+        )
+        self.assert_rejected("compact header must show")
 
     def test_a_narrow_section_index_without_its_single_row_head_is_rejected(self) -> None:
         self.rewrite(

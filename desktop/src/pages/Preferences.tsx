@@ -211,6 +211,21 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
     <main className="preferences-page" aria-label={_("Preferences")}>
       <div className="preferences-layout">
         <nav className="preferences-navigation" aria-label={_("Preference categories")}>
+          <select
+            className="preferences-category-select"
+            aria-label={_("Preference categories")}
+            value={selected}
+            onChange={(event) => {
+              const item = NAVIGATION.find((entry) => entry.id === event.target.value);
+              if (item) selectPage(item);
+            }}
+          >
+            {PREFERENCE_GROUPS.map((group) => (
+              <optgroup key={group.id} label={group.label()}>
+                {group.items.map((item) => <option key={item.id} value={item.id}>{item.label()}</option>)}
+              </optgroup>
+            ))}
+          </select>
           {PREFERENCE_GROUPS.map((group) => (
             <div className="preferences-group" key={group.id} role="group" aria-label={group.label()}>
               <span className="preferences-group-label">{group.label()}</span>

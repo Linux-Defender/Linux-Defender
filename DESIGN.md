@@ -92,15 +92,19 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   change. Each data page keeps its header and content order, then shows a quiet
   `.section-index` bar (`On this page`) below the header with outline chips for
   its real anchors and one accent-soft **Guide index** chip. At every width the
-  bar is one three-column grid row: label, a single-row horizontally scrollable
-  chip lane with a soft edge fade while more chips are off-screen, then Guide
-  index. Off-screen chips scroll sideways inside that lane instead of wrapping
-  onto a second row that makes the bar look thick, and chips
-  draw their focus ring inside so the lane can stay compact. Under 720px the same
-  single row is kept with tighter gaps; the sidebar becomes one horizontally
-  scrollable rail in its original order and keeps the active view scrolled into
-  view. The duplicate shell title is hidden at that width on non-Preferences
-  pages, while Preferences keeps its Back and Save header. The Guide index page
+  bar is one three-column grid row: label, a section chooser, then Guide
+  index. The section chooser shows all chips only when every visible chip fits
+  completely at its natural width; otherwise it becomes a compact select
+  labeled **On this page** listing the visible sections, so no chip is clipped,
+  faded, or hidden behind the fixed ends and the bar never wraps or scrolls
+  sideways. Chips draw their focus ring inside, and the label and Guide index
+  tracks keep `max-content` width so neither can be squeezed. Under 720px the
+  same single row is kept with tighter gaps; at 440px and narrower **Guide
+  index** collapses to its open-book icon while keeping its accessible name;
+  the sidebar becomes one horizontally scrollable rail in its original order
+  and keeps the active view scrolled into view. The duplicate shell title is
+  hidden at that width on non-Preferences pages, while Preferences keeps its
+  Back and Save header. The Guide index page
   uses the shared page header, a three-fact summary card, a search/status toolbar
   directly below the summary, a balanced two-by-two Start here grid (four across
   at 1100px and wider), view cards in sidebar order with section chips, and docs
@@ -138,8 +142,22 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   Quick Actions without vertical scrolling; a Latest scan card adds its usual
   section when history exists and the page scrolls normally. Smaller windows
   keep the one-row **On this page** bar, one-row sidebar rail, and page width
-  inside the window. At 900×700 the statistics cards still form two balanced
-  rows, and the Start here cards stay two by two until four fit at 1100px.
+  inside the window. Controls wrap by content width, not just the sidebar
+  breakpoint: preference rows, Scan Profile fields, result threat rows, and
+  config/integration paths move wide selects, inputs, and action groups onto
+  their own row before they crush the copy; the Scan Profile select stays
+  full-width and ellipsized; Scan actions use one column except 600–720px and
+  740px and wider, and four columns at 1280px and wider; Preferences replaces
+  its wrapped category strip with one compact category select at 900px or
+  narrower; Overview's Latest scan threats are one vertical wrapped list
+  rather than side-by-side columns; and the header at 600px or narrower keeps
+  every action reachable with an icon-only folder button, a short **Quick Scan**
+  label, and 30px window controls. With the native system titlebar (the default
+  desktop titlebar) the header shares its row with the full sidebar, so its
+  page title ellipsizes rather than paint under the actions and the folder
+  action collapses to its icon at 721–820px; the Preferences Back/title/Save
+  header stays on one row from 360px up. At 900×700 the statistics cards still form two
+  balanced rows, and the Start here cards stay two by two until four fit at 1100px.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.
 - **Audit hardening groups and deep results:** Audit uses **Deep scans**,
@@ -225,10 +243,14 @@ Additional layout guards: `scripts/check-guide-index.py`,
 `scripts/check-scan-layout.py`, and `scripts/check-layout-fit.py` (with
 mutation tests under `scripts/tests/`) statically guard the Guide index head
 row, Scan overview placement above the mode tabs, Latest scan focus/scroll
-reveal, single-row horizontally scrollable On this page chips with edge fade, narrow sidebar
-rail, start-up window size and migration, and Start here grid.
-`desktop/a11y/flows.mjs` exercises at the 1084×700 default Quick Scan focus,
-Overview fit, conditional section chips, Scan/Logs tab jumps, Preferences focus,
-About shortcuts, EICAR isolation, Database current-service wording, narrow
-rail/Guide index alignment, and overflow across every sidebar destination at
-1084×700, 1120×760, 900×700, 768×700, 521×789, 390×844, and 360×480 widths.
+reveal, the fitting/compact On this page chooser, Scan Profile and preference
+wrapping, the compact Preferences category picker, compact and native-titlebar
+header rules, Overview Latest scan list, narrow sidebar rail, start-up window
+size and migration, and Start here grid. `desktop/a11y/flows.mjs` exercises at
+the 1084×700 default Quick Scan focus, Overview fit, conditional section chips,
+Scan/Logs tab jumps, Preferences focus, About shortcuts, EICAR isolation,
+Database current-service wording, narrow rail/Guide index alignment, native
+system-titlebar header geometry at intermediate widths, and
+overflow/overlap/truncation checks across every sidebar destination at fifteen
+supported window sizes from 360×480 to 1440×900, including compact-header and
+target-width assertions.

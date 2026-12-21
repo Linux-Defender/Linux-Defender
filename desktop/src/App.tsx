@@ -1141,6 +1141,8 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
                 aria-haspopup="menu"
                 aria-expanded={openMenu === "targets"}
                 aria-controls={openMenu === "targets" ? "scan-targets-menu" : undefined}
+                aria-label={_("Scan File or Folder")}
+                title={_("Scan File or Folder")}
                 onClick={() => openMenu === "targets" ? setOpenMenu(null) : openMenuWithFocus("targets")}
                 onKeyDown={(event) => {
                   if (event.key === "ArrowDown") {
@@ -1151,7 +1153,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
                 disabled={scanJobId !== null}
               >
                 <Icon name="folder" className="header-action-icon" />
-                {_("Scan File or Folder")}
+                <span className="header-action-label header-action-label-scan">{_("Scan File or Folder")}</span>
               </button>
               {openMenu === "targets" ? (
                 <div
@@ -1177,9 +1179,10 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
                 </div>
               ) : null}
             </div>
-            <button className="button primary" type="button" onClick={quickScan} disabled={scanJobId !== null}>
+            <button className="button primary" type="button" aria-label={_("Scan System (Quick Scan)")} title={_("Scan System (Quick Scan)")} onClick={quickScan} disabled={scanJobId !== null}>
               <Icon name="system" className="header-action-icon" />
-              {_("Scan System (Quick Scan)")}
+              <span className="header-action-label header-action-label-long">{_("Scan System (Quick Scan)")}</span>
+              <span className="header-action-label header-action-label-short">{_("Quick Scan")}</span>
             </button>
             <button className="button icon-button" type="button" onClick={openAbout} aria-label={_("About")} title={_("About")}>
               <Icon name="audit" className="header-action-icon" />

@@ -399,8 +399,16 @@ function operation(payload: Payload): { action: string; args: Record<string, unk
 
 export function mockInvoke(command: string, payload?: Payload): unknown {
   switch (command) {
-    case "startup_state":
+    case "startup_state": {
+      const override = window.__mockOverrides?.startup_state;
+      if (typeof override === "function") {
+        const result = (override as (payload: Payload) => unknown)(payload);
+        if (result !== undefined) return result;
+      } else if (override !== undefined) {
+        return override;
+      }
       return startupState;
+    }
     case "frontend_ready":
     case "frontend_report":
       return null;

@@ -33,8 +33,8 @@
   above Preferences, with search across views, sections, all 13 Preferences
   categories and every website guide/reference page in docs sidebar order, plus
   four Start here cards, a balanced three-fact summary card, and direct section jumps. Every data view now shows a compact
-  **On this page** bar below its header with one-row sideways-scrollable,
-  edge-faded section chips and a **Guide index** route; `App.tsx` scrolls to and focuses the requested section
+  **On this page** bar below its header with one-row section chips that fit
+  naturally or collapse to a compact **On this page** selector, plus a **Guide index** route; `App.tsx` scrolls to and focuses the requested section
   after the page mounts. Preferences adds a **Guide index** route and selects a
   matching resolving **Learn more** guide for every category. Existing sidebar
   positions, page headers, card order and look remain unchanged. Added a
@@ -220,8 +220,8 @@
 
 - The responsive shell and scan flow were tightened without removing or reordering
   existing destinations: the **On this page** bar stays one thin three-column row
-  at every width (label, a single horizontally scrollable edge-faded chip lane,
-  **Guide index**), so chips no longer wrap into a thicker second row; narrow windows use
+  at every width (label, fitting chips or a compact section selector, and
+  **Guide index**), so chips no longer clip or wrap into a thicker second row; narrow windows use
   one horizontally scrollable sidebar rail that scrolls its active view into view
   and hide the duplicate shell title. The default first-run window is 1084×700
   with a one-time migration for legacy saved windows that did not exceed it, and
@@ -301,6 +301,33 @@
 
 ### Fixed
 
+- Every manageable window size now keeps the interface inside its bounds.
+  `desktop/src/SectionIndex.tsx` measures the natural-width chip track and
+  switches the **On this page** lane to an accessible compact `<select>` whenever
+  the visible section chips do not fit completely, so the bar stays one thin row
+  with a fixed label and **Guide index** button instead of clipping chips; the
+  Guide index button collapses to its icon at 440px and narrower.
+  `desktop/src/styles.css` wraps Scan Profile fields, preference rows, result
+  threat rows, and config/integration paths by content width so selects and
+  actions never crush descriptions; Preferences uses one compact category select
+  at 900px or narrower; Scan actions stay single-column except 600–720px and
+  ≥740px (four columns at ≥1280px); Overview's Latest scan threats render as one
+  vertical wrapped list; and the ≤600px header keeps every action reachable with
+  an icon-only folder button, a short **Quick Scan** label, and 30px window
+  controls. The native system-titlebar header now ellipsizes its page title
+  instead of painting it under the actions and collapses the folder action to
+  its icon at 721–820px where the header shares its row with the full sidebar.
+  Five Playwright responsive flows replace the old overflow-only checks, sweep
+  all 13 destinations across fifteen widths from 360×480 to 1440×900 for
+  overflow, overlap, clipped chips, collapsed selects and unreachable controls,
+  and verify the native-titlebar header title/actions and Preferences header
+  stay clear at intermediate widths (42 flows total). `scripts/check-layout-fit.py` (29
+  mutation tests) and `scripts/check-guide-index.py` (18 mutation tests) guard
+  the chooser, wrapping rows, compact picker, compact header, and Overview list
+  fail-closed. Docs, DESIGN, UI inventory, release notes, website guides and
+  screenshots were synced; five of fourteen 900×700 captures changed and were
+  reviewed, with the manifest/provenance refreshed and AppStream re-pinned in
+  the follow-up pin commit.
 - Scan checks for a missing ClamAV scanner before starting. When the host lacks
   the required `clamscan` or `clamdscan`, `desktop/src/scannerTool.ts` selects
   that component's install hint and `Scan.tsx` shows a warning banner with a

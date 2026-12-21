@@ -26,9 +26,11 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   section jumps, all 13 Preferences categories grouped as in Preferences, and
   every website guide, reference, and contributing page in docs sidebar order.
   Each data page keeps its header, cards, and order and adds a compact **On this
-  page** bar with a single sideways-scrollable chip lane (edge-faded when more
-  chips are off-screen) plus a **Guide index** route; choosing a
-  chip scrolls to that section and focuses it. Preferences selects the matching
+  page** bar with a **Guide index** route. Its visible section chips appear when
+  every chip fits at natural width; otherwise the bar switches to a compact
+  **On this page** select listing those sections, so nothing is clipped or
+  hidden behind the fixed label and Guide index ends. Choosing a chip or option
+  scrolls to that section and focuses it. Preferences selects the matching
   resolving guide for each category and adds a **Guide index** route. The
   published `guides/guide-index.md` page documents the map, and
   `scripts/check-guide-index.py` with mutation tests plus Playwright flows guard
@@ -52,8 +54,18 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   size, with **Latest scan** joining them when history exists. On narrow windows
   the sidebar remains one horizontally scrollable rail with the active view kept
   in view, the duplicate shell title collapses, and the **On this page** bar
-  stays one thin row with its label, a sideways-scrollable edge-faded chip lane, and
-  **Guide index** fixed at the ends. The Guide index search toolbar is visible
+  stays one thin row with its label, a fitting section chooser or compact
+  **On this page** select, and **Guide index** fixed at the ends (icon-only at
+  440px and narrower). Wide controls wrap by content width: preferences, Scan
+  Profile fields, result rows and config/integration paths stack their controls
+  below the copy, Scan actions stay single-column except 600–720px and 740px+
+  (four columns at 1280px+), Preferences uses one compact category select at
+  900px or narrower, Overview's Latest scan threats form one vertical wrapped
+  list, and the compact header at 600px or narrower keeps the folder icon, a
+  short **Quick Scan** label, and compact window controls; with the default
+  native system titlebar the page title ellipsizes and the folder action stays
+  icon-only at 721–820px beside the full sidebar, so title and actions never
+  overlap. The Guide index search toolbar is visible
   above a balanced Start here grid, and **Scan overview** sits directly below
   **On this page** and above the **Files & Folders** / **Website URL** tabs. A
   finished scan switches to Files & Folders, scrolls **Latest scan** into view

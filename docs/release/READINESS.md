@@ -2,9 +2,54 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
 ## Current handoff state (2026-12-21, for the next model)
+
+### Update 2026-12-21 (responsive layout pass: compact On this page chooser and wrapping controls)
+
+- **No clipped bars or crushed controls:** `desktop/src/SectionIndex.tsx` keeps
+  the **On this page** bar to one thin row at every supported width, measures
+  the natural-width chip track in subpixels, and switches to an accessible
+  compact `<select>` listing the visible sections whenever the chips do not fit
+  completely; the label and **Guide index** tracks stay `max-content`, the
+  hidden chip track is clipped without painting outside the bar, and the Guide
+  index button collapses to its icon at 440px and narrower. `desktop/src/styles.css`
+  now wraps Scan Profile fields, preference rows, result threat rows, and
+  config/integration paths by content width so selects and actions never crush
+  copy; the Preferences category grid becomes one compact category select at
+  900px or narrower; Scan actions stay single-column except 600–720px and
+  ≥740px (four columns at ≥1280px); Overview's Latest scan threats are one
+  vertical wrapped list; and the ≤600px header keeps every action reachable with
+  an icon-only folder button, short **Quick Scan** label, and 30px window
+  controls. Real WebKitGTK capture also caught the default native system
+  titlebar header squeezing the page title under the action buttons at
+  721–820px; the page title now ellipsizes, the folder action collapses to its
+  icon there, and the Preferences Back/title/Save header stays clear down to
+  360px. `desktop/a11y/flows.mjs` adds five responsive regression flows
+  (including all 13 destinations across fifteen widths from 360×480 to
+  1440×900 with no overflow, overlap, clipped chip, collapsed select, or
+  unreachable control, plus native-titlebar header and Preferences geometry)
+  replacing the old overflow-only checks; 42 flows pass.
+  `scripts/check-layout-fit.py` (29 mutation tests) and
+  `scripts/check-guide-index.py` (18 mutation tests) now fail closed on any
+  regression of these invariants.
+- **Website, docs and screenshots:** synced `DESIGN.md`, `docs/UI-INVENTORY.md`,
+  `docs/release/NOTES-0.8.0.md`, this report, `docs/clamui-fork/STATUS.md`,
+  `docs/ledger/{REQUESTS,HISTORY}.md`, `CHANGELOG.md`, and the published
+  guide-index, keyboard-shortcuts, and getting-started pages. Recaptured all 14
+  shipped 900×700 captures; five changed (audit, config, history, profile
+  management, scan) and were reviewed; `scripts/screenshot-manifest.json` and
+  `screenshots/verified.json` are refreshed and AppStream is re-pinned in the
+  follow-up pin commit.
+- **Verification and boundaries:** desktop typecheck/build, 182 Bun tests, 42
+  Playwright flows, 58 desktop axe runs; real Tauri/WebKitGTK default window
+  captures at 1084×700, 800×700 and 721×700 plus 360×480; website check/build
+  (48 pages), 34 axe runs, 4-URL Lighthouse; Python guard suites including 29
+  layout-fit and 18 guide-index mutation tests; Rust workspace suites and the
+  full static/deep audit. Boundaries remain external/manual actions: no live Polkit prompt,
+  package install, service change, desktop pointer/tray click, external
+  submission, store upload, or real malware sample was run.
 
 ### Update 2026-12-21 (truthful On this page, EICAR isolation, core hardening and full regen)
 
@@ -110,10 +155,10 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
 ### Update 2026-12-20 (window size, one-row contents bar and Scan tab order)
 
 - **Responsive shell and discoverability:** `.section-index` is always one thin
-  three-column row — **On this page** label, a single horizontally scrollable
-  chip lane with internal focus rings and a soft edge fade while more chips are
-  off-screen, and **Guide index** — so chips never wrap into a thicker second
-  row at any width. Narrow windows keep the one-row bar,
+  three-column row — **On this page** label, a section chooser, and **Guide
+  index** — so the bar never wraps into a thicker second row at any width. (The
+  2026-12-21 responsive pass replaced the older horizontally scrolling chip lane
+  with the fitting-chips-or-compact-select chooser described above.) Narrow windows keep the one-row bar,
   use one horizontally scrollable sidebar rail that scrolls the active view into
   view, and hide the duplicate shell title on data pages. The Guide index search
   toolbar sits above a balanced 2×2 **Start here** grid that steps to four

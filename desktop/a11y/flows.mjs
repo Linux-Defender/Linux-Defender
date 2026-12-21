@@ -1255,23 +1255,40 @@ describe("guide index and in-page contents", () => {
 });
 
 describe("responsive layout", () => {
-  test("a narrow window keeps one sidebar rail and aligns the On this page bar", async () => {
+  test("a narrow window keeps one sidebar rail and turns On this page into a fitting selector", async () => {
     const app = await openApp(undefined, undefined, { viewport: { width: 521, height: 789 } });
+    await app.page.waitForFunction(() => {
+      const bar = document.querySelector('section.content-page[data-page="overview"] .section-index');
+      const track = bar?.querySelector(".section-index-chip-track");
+      const lane = bar?.querySelector(".section-index-links");
+      if (!bar || !track || !lane) return false;
+      if (track.querySelectorAll(".section-index-link").length === 0) return false;
+      if (bar.classList.contains("compact")) {
+        const select = bar.querySelector(".section-index-select");
+        return !!select && getComputedStyle(track).visibility === "hidden" && select.getBoundingClientRect().width > 0;
+      }
+      return getComputedStyle(track).visibility === "visible" && track.getBoundingClientRect().width <= lane.getBoundingClientRect().width + 0.05;
+    });
     const layout = await app.page.evaluate(() => {
+      const rect = (el) => el.getBoundingClientRect();
       const sidebar = document.querySelector(".sidebar");
-      const items = [...sidebar.querySelectorAll(".navigation-item")].map((el) => el.getBoundingClientRect());
+      const items = [...sidebar.querySelectorAll(".navigation-item")].map(rect);
       const bar = document.querySelector(".section-index");
-      const barRect = bar.getBoundingClientRect();
-      const label = bar.querySelector(".section-index-label").getBoundingClientRect();
-      const guide = bar.querySelector(".section-index-all").getBoundingClientRect();
-      const chips = [...bar.querySelectorAll(".section-index-links .section-index-link")].map((el) => el.getBoundingClientRect());
-      const header = document.querySelector(".headerbar").getBoundingClientRect();
-      const actions = document.querySelector(".header-actions").getBoundingClientRect();
+      const barRect = rect(bar);
+      const label = bar.querySelector(".section-index-label");
+      const labelRect = rect(label);
+      const guide = bar.querySelector(".section-index-all");
+      const guideRect = rect(guide);
       const links = bar.querySelector(".section-index-links");
-      const linksRect = links.getBoundingClientRect();
+      const linksRect = rect(links);
+      const select = bar.querySelector(".section-index-select");
+      const track = bar.querySelector(".section-index-chip-track");
+      const chips = [...bar.querySelectorAll(".section-index-chip-track .section-index-link")];
+      const header = rect(document.querySelector(".headerbar"));
+      const actions = rect(document.querySelector(".header-actions"));
       return {
-        sidebarRows: new Set(items.map((rect) => Math.round(rect.top))).size,
-        sidebarHeight: sidebar.getBoundingClientRect().height,
+        sidebarRows: new Set(items.map((item) => Math.round(item.top))).size,
+        sidebarHeight: rect(sidebar).height,
         sidebarScrollWidth: sidebar.scrollWidth,
         sidebarClientWidth: sidebar.clientWidth,
         headerHeight: header.height,
@@ -1279,11 +1296,23 @@ describe("responsive layout", () => {
         headerOverflow: header.right > window.innerWidth + 1,
         bar: { left: barRect.left, right: barRect.right, top: barRect.top, bottom: barRect.bottom },
         barHeight: barRect.height,
-        labelTop: label.top,
-        guideTop: guide.top,
-        guide: { left: guide.left, right: guide.right },
-        links: { left: linksRect.left, right: linksRect.right, scrollWidth: links.scrollWidth, clientWidth: links.clientWidth },
-        chips: chips.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
+        compact: bar.classList.contains("compact"),
+        labelText: label.textContent.trim(),
+        labelClip: label.scrollWidth > label.clientWidth + 1,
+        labelTop: labelRect.top,
+        labelRight: labelRect.right,
+        guideTop: guideRect.top,
+        guide: { left: guideRect.left, right: guideRect.right },
+        links: { left: linksRect.left, right: linksRect.right },
+        selectVisible: !!select && getComputedStyle(select).display !== "none" && rect(select).width > 0,
+        selectWidth: select ? rect(select).width : 0,
+        selectText: select?.options[select.selectedIndex]?.text ?? "",
+        selectValue: select?.value ?? "",
+        selectLeft: select ? rect(select).left : 0,
+        selectRight: select ? rect(select).right : 0,
+        optionLabels: select ? [...select.options].map((option) => option.textContent) : [],
+        visibleChipCount: chips.filter((chip) => getComputedStyle(chip).visibility !== "hidden").length,
+        trackVisible: track ? getComputedStyle(track).visibility !== "hidden" : false,
         pageOverflow: document.querySelector(".page-scroll").scrollWidth - document.querySelector(".page-scroll").clientWidth,
       };
     });
@@ -1291,21 +1320,72 @@ describe("responsive layout", () => {
     assert.ok(layout.sidebarHeight <= 50, `narrow sidebar is compact (${layout.sidebarHeight}px)`);
     assert.ok(layout.sidebarScrollWidth > layout.sidebarClientWidth, "narrow sidebar scrolls sideways instead of clipping rows");
     assert.ok(layout.actionsHeight <= 40, `header actions fit one row at 521px (${layout.actionsHeight}px)`);
-    assert.ok(layout.headerHeight <= 96, `header stays compact at 521px (${layout.headerHeight}px)`);
+    assert.ok(layout.headerHeight <= 64, `header stays compact at 521px (${layout.headerHeight}px)`);
     assert.equal(layout.headerOverflow, false);
     assert.ok(Math.abs(layout.labelTop - layout.guideTop) <= 2, "Guide index stays in the On this page label row");
+    assert.equal(layout.labelText, "On this page");
+    assert.equal(layout.labelClip, false, "the On this page label is never clipped");
     assert.ok(layout.guide.left >= layout.bar.left - 1 && layout.guide.right <= layout.bar.right + 1,
       "Guide index stays inside the On this page bar");
     assert.ok(layout.barHeight <= 42, `On this page stays a thin single row at 521px (${layout.barHeight}px)`);
     assert.ok(layout.links.left >= layout.bar.left - 1 && layout.links.right <= layout.bar.right + 1,
-      "the chip lane stays inside the On this page bar");
-    assert.ok(layout.links.scrollWidth > layout.links.clientWidth,
-      "the narrow chip lane scrolls sideways instead of wrapping to a thicker row");
-    assert.equal(new Set(layout.chips.map((chip) => Math.round(chip.top))).size, 1,
-      "section chips share one row beside the label and Guide index");
-    assert.ok(layout.chips.every((chip) => chip.top >= layout.bar.top - 1 && chip.bottom <= layout.bar.bottom + 1),
-      "every chip stays vertically inside the one-row bar");
+      "the section chooser lane stays inside the On this page bar");
+    assert.ok(layout.labelRight <= layout.links.left + 1, "the label never overlaps the section chooser");
+    assert.ok(layout.links.right <= layout.guide.left + 1, "the section chooser never overlaps Guide index");
+    assert.equal(layout.compact, true, "narrow Overview uses the compact section selector when chips do not fit");
+    assert.equal(layout.selectVisible, true, "the compact section selector is visible");
+    assert.ok(layout.selectWidth >= 80, `the compact selector stays readable (${layout.selectWidth}px)`);
+    assert.equal(layout.trackVisible, false, "the overflowing chip track is hidden instead of clipped");
+    assert.equal(layout.visibleChipCount, 0, "no clipped chips remain visible beside the selector");
+    assert.ok(layout.selectLeft >= layout.links.left - 1 && layout.selectRight <= layout.links.right + 1,
+      "the compact selector stays inside its lane");
+    assert.ok(layout.optionLabels.includes("Quick Actions"), "the compact selector lists the page's visible sections");
+    assert.ok(layout.optionLabels.length >= 4, "all visible sections are options, not a clipped subset");
     assert.equal(layout.pageOverflow, 0);
+
+    const chooser = app.page.getByRole("combobox", { name: "On this page", exact: true });
+    await chooser.selectOption({ label: "Quick Actions" });
+    await app.page.waitForFunction(() => document.activeElement?.id === "overview-actions-heading");
+
+    await app.page.setViewportSize({ width: 1084, height: 700 });
+    await app.page.waitForFunction(() => {
+      const bar = document.querySelector('section.content-page[data-page="overview"] .section-index');
+      const track = bar?.querySelector(".section-index-chip-track");
+      const lane = bar?.querySelector(".section-index-links");
+      return !!bar && !bar.classList.contains("compact") && !!track && !!lane
+        && track.querySelectorAll(".section-index-link").length > 0
+        && getComputedStyle(track).visibility === "visible" && track.getBoundingClientRect().width <= lane.getBoundingClientRect().width + 0.05;
+    });
+    const restored = await app.page.evaluate(() => {
+      const bar = document.querySelector(".section-index");
+      return {
+        compact: bar.classList.contains("compact"),
+        selectCount: bar.querySelectorAll(".section-index-select").length,
+        trackVisible: getComputedStyle(bar.querySelector(".section-index-chip-track")).visibility !== "hidden",
+        chipLabels: [...bar.querySelectorAll(".section-index-chip-track .section-index-link")].map((chip) => chip.textContent),
+        chipsInside: [...bar.querySelectorAll(".section-index-chip-track .section-index-link")].every((chip) => {
+          const chipRect = chip.getBoundingClientRect();
+          const lane = bar.querySelector(".section-index-links").getBoundingClientRect();
+          return chipRect.left >= lane.left - 0.5 && chipRect.right <= lane.right + 0.5 && chip.scrollWidth <= chip.clientWidth + 1;
+        }),
+      };
+    });
+    assert.equal(restored.compact, false, "widening restores the chip row instead of leaving the selector behind");
+    assert.equal(restored.selectCount, 0);
+    assert.equal(restored.trackVisible, true);
+    assert.ok(restored.chipLabels.includes("Quick Actions"));
+    assert.equal(restored.chipsInside, true, "restored chips fit without clipping");
+
+    await app.page.setViewportSize({ width: 521, height: 789 });
+    await app.page.waitForFunction(() => {
+      const bar = document.querySelector('section.content-page[data-page="overview"] .section-index');
+      const track = bar?.querySelector(".section-index-chip-track");
+      const select = bar?.querySelector(".section-index-select");
+      return !!bar?.classList.contains("compact") && !!track && !!select
+        && track.querySelectorAll(".section-index-link").length > 0
+        && getComputedStyle(track).visibility === "hidden" && select.getBoundingClientRect().width > 0;
+    });
+    assert.equal(await app.page.getByRole("combobox", { name: "On this page", exact: true }).isVisible(), true);
 
     await app.page.getByRole("navigation", { name: "On this page" })
       .getByRole("button", { name: "Open the guide index", exact: true }).click();
@@ -1327,64 +1407,553 @@ describe("responsive layout", () => {
     await app.close();
   });
 
-  test("every supported width keeps pages and controls inside the window", async () => {
+  test("every supported width keeps pages, bars, selects and controls inside the window", async () => {
     const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
     const sizes = [
+      [1440, 900],
+      [1280, 800],
       [1084, 700],
-      [1120, 760],
       [900, 700],
+      [820, 700],
       [768, 700],
+      [740, 700],
+      [721, 700],
+      [720, 700],
+      [600, 700],
       [521, 789],
+      [440, 700],
       [390, 844],
       [360, 480],
+      [1084, 480],
     ];
     const destinations = [
-      "Overview (Ctrl+0)",
-      "Scan (Ctrl+1)",
-      "Database (Ctrl+2)",
-      "Logs (Ctrl+3)",
-      "Components (Ctrl+4)",
-      "Quarantine (Ctrl+5)",
-      "Statistics (Ctrl+6)",
-      "Audit (Ctrl+7)",
-      "Network (Ctrl+8)",
-      "Results",
-      "Profiles",
-      "Guide index",
-      "Preferences",
+      ["overview", "Overview (Ctrl+0)"],
+      ["scan", "Scan (Ctrl+1)"],
+      ["database", "Database (Ctrl+2)"],
+      ["logs", "Logs (Ctrl+3)"],
+      ["components", "Components (Ctrl+4)"],
+      ["quarantine", "Quarantine (Ctrl+5)"],
+      ["statistics", "Statistics (Ctrl+6)"],
+      ["audit", "Audit (Ctrl+7)"],
+      ["network", "Network (Ctrl+8)"],
+      ["results", "Results"],
+      ["profiles", "Profiles"],
+      ["index", "Guide index"],
+      ["preferences", "Preferences"],
     ];
     for (const [width, height] of sizes) {
       await app.page.setViewportSize({ width, height });
-      for (const destination of destinations) {
+      for (const [pageId, destination] of destinations) {
         await nav(app.page, destination);
-        await app.page.locator("section.content-page:not([hidden])").waitFor();
+        await app.page.locator(`section.content-page[data-page="${pageId}"]:not([hidden])`).waitFor();
+        await app.page.waitForFunction((id) => {
+          const root = document.querySelector(`section.content-page[data-page="${id}"]`);
+          const bar = root?.querySelector(".section-index");
+          if (!bar) return true;
+          const track = bar.querySelector(".section-index-chip-track");
+          const lane = bar.querySelector(".section-index-links");
+          if (!track || !lane) return true;
+          if (track.querySelectorAll(".section-index-link").length === 0) return false;
+          if (bar.classList.contains("compact")) {
+            const select = bar.querySelector(".section-index-select");
+            return !!select && getComputedStyle(track).visibility === "hidden" && select.getBoundingClientRect().width > 0;
+          }
+          return getComputedStyle(track).visibility === "visible" && track.getBoundingClientRect().width <= lane.getBoundingClientRect().width + 0.05;
+        }, pageId);
         const metrics = await app.page.evaluate(() => {
+          const root = document.querySelector("section.content-page:not([hidden])");
+          const rect = (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }; };
+          const visible = (el) => {
+            if (!el || el.closest("details:not([open])")) return false;
+            const cs = getComputedStyle(el); const r = el.getBoundingClientRect();
+            return cs.display !== "none" && cs.visibility !== "hidden" && r.width > 0.5 && r.height > 0.5;
+          };
+          const measureText = (text, cs) => {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            return ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+          };
           const scroller = document.querySelector(".page-scroll");
           const header = document.querySelector(".headerbar").getBoundingClientRect();
           const actions = document.querySelector(".header-actions")?.getBoundingClientRect();
-          const bar = document.querySelector("section.content-page:not([hidden]) .section-index");
-          const barRect = bar?.getBoundingClientRect();
-          const chips = bar ? [...bar.querySelectorAll(".section-index-links .section-index-link")].map((el) => Math.round(el.getBoundingClientRect().top)) : [];
+          const controlsRow = [...document.querySelectorAll(".headerbar .window-control")].map(rect);
+          const bar = root.querySelector(".section-index");
+          let barInfo = null;
+          if (bar) {
+            const compact = bar.classList.contains("compact");
+            const barRect = rect(bar);
+            const label = bar.querySelector(".section-index-label");
+            const guide = bar.querySelector(".section-index-all");
+            const links = bar.querySelector(".section-index-links");
+            const track = bar.querySelector(".section-index-chip-track");
+            const select = bar.querySelector(".section-index-select");
+            const labelRect = rect(label);
+            const guideRect = rect(guide);
+            const linksRect = rect(links);
+            const chips = compact ? [] : [...track.querySelectorAll(".section-index-link")].filter(visible);
+            let selectInfo = null;
+            if (select && visible(select)) {
+              const cs = getComputedStyle(select);
+              const text = select.options[select.selectedIndex]?.text ?? "";
+              selectInfo = {
+                width: rect(select).width,
+                needed: measureText(text, cs),
+                options: select.options.length,
+                value: select.value,
+                left: rect(select).left,
+                right: rect(select).right,
+              };
+            }
+            barInfo = {
+              compact,
+              height: barRect.height,
+              labelClip: label.scrollWidth > label.clientWidth + 1,
+              labelInside: labelRect.left >= barRect.left - 1 && labelRect.right <= barRect.right + 1,
+              guideInside: guideRect.left >= barRect.left - 1 && guideRect.right <= barRect.right + 1,
+              labelLaneOverlap: labelRect.right > linksRect.left + 1,
+              laneGuideOverlap: linksRect.right > guideRect.left + 1,
+              selectInfo,
+              visibleChipCount: [...track.querySelectorAll(".section-index-link")].filter(visible).length,
+              chipOverflow: chips.some((chip) => chip.scrollWidth > chip.clientWidth + 1),
+              chipOutside: chips.some((chip) => {
+                const chipRect = rect(chip);
+                return chipRect.left < linksRect.left - 0.5 || chipRect.right > linksRect.right + 0.5;
+              }),
+              trackWidth: rect(track).width,
+              laneWidth: linksRect.width,
+              linksInside: linksRect.left >= barRect.left - 1 && linksRect.right <= barRect.right + 1,
+              linksLeft: linksRect.left,
+              linksRight: linksRect.right,
+            };
+          }
+          const controls = [...root.querySelectorAll("button, select, input, textarea, a[href], summary, [role=\"button\"], [role=\"tab\"]")]
+            .filter((el) => visible(el) && !el.closest(".section-index"));
+          const controlProblems = [];
+          const overlapProblems = [];
+          const labelOf = (el) => `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}${el.className && typeof el.className === "string" ? `.${el.className.split(/\s+/)[0]}` : ""}["${(el.innerText || el.getAttribute("aria-label") || el.getAttribute("name") || "").trim().replace(/\s+/g, " ").slice(0, 30)}"]`;
+          for (const el of controls) {
+            const r = rect(el);
+            if (r.left < -1 || r.right > window.innerWidth + 1) controlProblems.push(`off-screen ${labelOf(el)} ${Math.round(r.left)}..${Math.round(r.right)}`);
+            if (!(el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) && (r.width < 22 || r.height < 20)) {
+              controlProblems.push(`tiny ${labelOf(el)} ${Math.round(r.width)}x${Math.round(r.height)}`);
+            }
+            let parent = el.parentElement;
+            while (parent && parent !== document.documentElement) {
+              if (!parent.closest(".section-index") && !parent.closest(".sidebar")) {
+                const style = getComputedStyle(parent);
+                if (/(hidden|clip)/.test(style.overflowX)) {
+                  const pr = rect(parent);
+                  if (r.left < pr.left - 1 || r.right > pr.right + 1) {
+                    controlProblems.push(`clipped ${labelOf(el)} by ${labelOf(parent)}`);
+                    break;
+                  }
+                }
+              }
+              parent = parent.parentElement;
+            }
+          }
+          for (let i = 0; i < controls.length; i += 1) {
+            for (let j = i + 1; j < controls.length; j += 1) {
+              const a = controls[i];
+              const b = controls[j];
+              if (a.contains(b) || b.contains(a)) continue;
+              if (a.closest(".sidebar") || b.closest(".sidebar")) continue;
+              const ar = rect(a);
+              const br = rect(b);
+              const width = Math.min(ar.right, br.right) - Math.max(ar.left, br.left);
+              const height = Math.min(ar.bottom, br.bottom) - Math.max(ar.top, br.top);
+              if (width > 0 && height > 0 && width * height > 4 && width * height > 0.08 * Math.min(ar.width * ar.height, br.width * br.height)) {
+                overlapProblems.push(`${labelOf(a)} overlaps ${labelOf(b)}`);
+              }
+            }
+          }
+          const selects = [...root.querySelectorAll("select")].filter(visible).map((select) => {
+            const cs = getComputedStyle(select);
+            const text = select.options[select.selectedIndex]?.text ?? "";
+            return { width: rect(select).width, needed: measureText(text, cs), text };
+          });
+          const scanActionClips = [...root.querySelectorAll(".scan-action > span")]
+            .filter(visible)
+            .filter((span) => span.scrollWidth > span.clientWidth + 1)
+            .map((span) => `${span.innerText}: ${span.scrollWidth}/${span.clientWidth}`);
+          const categorySelect = root.querySelector(".preferences-category-select");
+          const categoryButtons = [...root.querySelectorAll(".preferences-navigation button")].filter(visible);
+          const prefNav = root.querySelector(".preferences-navigation") ? {
+            selectVisible: !!categorySelect && visible(categorySelect),
+            buttonCount: categoryButtons.length,
+          } : null;
           return {
             docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
             pageOverflow: scroller.scrollWidth - scroller.clientWidth,
             headerOverflow: header.left < -1 || header.right > window.innerWidth + 1,
+            headerHeight: header.height,
             actionsOverflow: actions ? actions.left < -1 || actions.right > window.innerWidth + 1 : false,
-            barOverflow: barRect ? barRect.left < -1 || barRect.right > window.innerWidth + 1 : false,
-            barHeight: barRect?.height ?? 0,
-            chipRows: new Set(chips).size,
+            controlsOverflow: controlsRow.some((control) => control.left < -1 || control.right > window.innerWidth + 1),
+            barOverflow: barInfo ? !barInfo.linksInside : false,
+            bar: barInfo,
+            selects,
+            scanActionClips,
+            controlProblems,
+            overlapProblems,
+            prefNav,
           };
         });
-        assert.equal(metrics.docOverflow, 0, `${width}x${height} ${destination}: document overflows sideways`);
-        assert.equal(metrics.pageOverflow, 0, `${width}x${height} ${destination}: page content overflows sideways`);
-        assert.equal(metrics.headerOverflow, false, `${width}x${height} ${destination}: header leaves the window`);
-        assert.equal(metrics.actionsOverflow, false, `${width}x${height} ${destination}: header actions leave the window`);
-        assert.equal(metrics.barOverflow, false, `${width}x${height} ${destination}: On this page bar leaves the window`);
-        if (metrics.barHeight > 0) {
-          assert.ok(metrics.barHeight <= 42, `${width}x${height} ${destination}: On this page bar grows thick (${metrics.barHeight}px)`);
-          assert.ok(metrics.chipRows <= 1, `${width}x${height} ${destination}: On this page chips wrap into multiple rows`);
+        const label = `${width}x${height} ${destination}`;
+        assert.equal(metrics.docOverflow, 0, `${label}: document overflows sideways`);
+        assert.equal(metrics.pageOverflow, 0, `${label}: page content overflows sideways`);
+        assert.equal(metrics.headerOverflow, false, `${label}: header leaves the window`);
+        assert.equal(metrics.actionsOverflow, false, `${label}: header actions leave the window`);
+        assert.equal(metrics.controlsOverflow, false, `${label}: window controls leave the window`);
+        assert.ok(metrics.headerHeight <= 64, `${label}: header grows thick (${metrics.headerHeight}px)`);
+        assert.deepEqual(metrics.controlProblems, [], `${label}: a visible control is clipped or collapsed`);
+        assert.deepEqual(metrics.overlapProblems, [], `${label}: visible controls overlap`);
+        assert.deepEqual(metrics.scanActionClips, [], `${label}: a scan action label is clipped`);
+        assert.equal(metrics.barOverflow, false, `${label}: On this page bar leaves the window`);
+        if (metrics.bar) {
+          const bar = metrics.bar;
+          assert.ok(bar.height <= 42, `${label}: On this page bar grows thick (${bar.height}px)`);
+          assert.equal(bar.labelClip, false, `${label}: On this page label is clipped`);
+          assert.equal(bar.labelInside, true, `${label}: On this page label leaves its bar`);
+          assert.equal(bar.guideInside, true, `${label}: Guide index leaves its bar`);
+          assert.equal(bar.labelLaneOverlap, false, `${label}: On this page label overlaps the section chooser`);
+          assert.equal(bar.laneGuideOverlap, false, `${label}: section chooser overlaps Guide index`);
+          assert.equal(bar.linksInside, true, `${label}: section chooser lane leaves its bar`);
+          assert.equal(bar.chipOverflow, false, `${label}: a section chip clips its own text`);
+          assert.equal(bar.chipOutside, false, `${label}: a section chip is clipped outside its lane`);
+          if (bar.compact) {
+            assert.ok(bar.selectInfo, `${label}: compact bar has no visible selector`);
+            assert.ok(bar.selectInfo.options >= 1, `${label}: compact selector has no section options`);
+            assert.ok(bar.selectInfo.value, `${label}: compact selector has no selected section`);
+            assert.ok(bar.selectInfo.width >= 80, `${label}: compact selector is too narrow (${bar.selectInfo.width}px)`);
+            assert.ok(bar.selectInfo.needed <= bar.selectInfo.width + 1,
+              `${label}: compact selector clips "${bar.selectInfo.value}" (${Math.round(bar.selectInfo.needed)} > ${Math.round(bar.selectInfo.width)})`);
+            assert.ok(bar.selectInfo.left >= bar.linksLeft - 1 && bar.selectInfo.right <= bar.linksRight + 1,
+              `${label}: compact selector leaves its lane`);
+            assert.equal(bar.visibleChipCount, 0, `${label}: clipped chips stay visible in compact mode`);
+          } else {
+            assert.ok(bar.trackWidth <= bar.laneWidth + 1, `${label}: chip track exceeds its lane`);
+            assert.ok(bar.laneWidth > 0, `${label}: chip lane collapses`);
+          }
+        }
+        for (const select of metrics.selects) {
+          assert.ok(select.width >= 110, `${label}: select is collapsed (${Math.round(select.width)}px for "${select.text}")`);
+          assert.ok(select.needed <= select.width + 1,
+            `${label}: select clips its text "${select.text}" (${Math.round(select.needed)} > ${Math.round(select.width)})`);
+        }
+        if (metrics.prefNav) {
+          if (width <= 900) {
+            assert.equal(metrics.prefNav.selectVisible, true, `${label}: narrow Preferences hides its compact category picker`);
+            assert.equal(metrics.prefNav.buttonCount, 0, `${label}: narrow Preferences keeps the tall category grid beside the picker`);
+          } else {
+            assert.equal(metrics.prefNav.selectVisible, false, `${label}: wide Preferences shows the compact category picker`);
+            assert.ok(metrics.prefNav.buttonCount >= 10, `${label}: wide Preferences lost its category tabs`);
+          }
         }
       }
+    }
+    await app.close();
+  });
+
+  test("scan profile, scan actions, latest scan list, and preference controls stay readable at every width", async () => {
+    const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    const widths = [
+      [1440, 900],
+      [1280, 800],
+      [1084, 700],
+      [900, 700],
+      [820, 700],
+      [768, 700],
+      [740, 700],
+      [721, 700],
+      [720, 700],
+      [600, 700],
+      [521, 789],
+      [440, 700],
+      [390, 844],
+      [360, 480],
+    ];
+    for (const [width, height] of widths) {
+      const label = `${width}x${height}`;
+      await app.page.setViewportSize({ width, height });
+      await nav(app.page, "Scan (Ctrl+1)");
+      await app.page.locator('section.content-page[data-page="scan"]:not([hidden]) .scan-profile-row').waitFor();
+      const scan = await app.page.evaluate(() => {
+        const root = document.querySelector("section.content-page:not([hidden])");
+        const rect = (el) => el.getBoundingClientRect();
+        const select = root.querySelector(".scan-profile-row select");
+        const copy = root.querySelector(".scan-profile-row .row-copy");
+        const field = root.querySelector(".scan-profile-row .field");
+        const sr = rect(select);
+        const cr = copy && rect(copy);
+        const cs = getComputedStyle(select);
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const text = select.options[select.selectedIndex]?.text ?? "";
+        const needed = ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+        const overlaps = !!copy && cr.width > 0.5 && (
+          sr.left < cr.right - 1 && sr.right > cr.left + 1 && sr.top < cr.bottom - 1 && sr.bottom > cr.top + 1
+        );
+        const page = document.querySelector(".page-scroll");
+        return {
+          selectWidth: sr.width,
+          needed,
+          text,
+          overlaps,
+          fieldWidth: rect(field).width,
+          overflow: page.scrollWidth - page.clientWidth,
+        };
+      });
+      assert.ok(scan.selectWidth >= 140, `${label}: Scan Profile select collapsed (${Math.round(scan.selectWidth)}px)`);
+      assert.ok(scan.needed <= scan.selectWidth + 1,
+        `${label}: Scan Profile select clips "${scan.text}" (${Math.round(scan.needed)} > ${Math.round(scan.selectWidth)})`);
+      assert.equal(scan.overlaps, false, `${label}: Scan Profile select overlaps its description`);
+      assert.equal(scan.overflow, 0, `${label}: Scan page overflows sideways`);
+
+      await nav(app.page, "Overview (Ctrl+0)");
+      await app.page.locator('section.content-page[data-page="overview"]:not([hidden]) .overview-latest .summary-list').waitFor();
+      const overview = await app.page.evaluate(() => {
+        const list = document.querySelector(".overview-latest .summary-list");
+        const listRect = list.getBoundingClientRect();
+        const items = [...list.querySelectorAll(":scope > li")].map((item) => {
+          const r = item.getBoundingClientRect();
+          const name = item.querySelector("strong")?.getBoundingClientRect();
+          const path = item.querySelector(".path-value")?.getBoundingClientRect();
+          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, nameBottom: name?.bottom ?? 0, pathTop: path?.top ?? 0 };
+        });
+        return {
+          count: items.length,
+          stacked: items.every((item, index) => index === 0 || item.top >= items[index - 1].bottom - 1),
+          inside: items.every((item) => item.left >= listRect.left - 1 && item.right <= listRect.right + 1),
+          pathBelowName: items.every((item) => item.pathTop >= item.nameBottom - 1),
+          overflow: list.scrollWidth - list.clientWidth,
+        };
+      });
+      assert.ok(overview.count >= 2, `${label}: latest scan lists both detected threats`);
+      assert.equal(overview.stacked, true, `${label}: latest scan threats stack vertically instead of sharing columns`);
+      assert.equal(overview.inside, true, `${label}: a latest scan threat leaves its list box`);
+      assert.equal(overview.pathBelowName, true, `${label}: latest scan threat path collides with the threat name`);
+      assert.equal(overview.overflow, 0, `${label}: latest scan threat list overflows sideways`);
+
+      await nav(app.page, "Preferences");
+      await app.page.locator("section.content-page[data-page=\"preferences\"]:not([hidden])").waitFor();
+      const compact = await app.page.locator(".preferences-category-select").isVisible();
+      const chooseCategory = async (name) => {
+        if (compact) await app.page.locator(".preferences-category-select").selectOption({ label: name });
+        else await app.page.locator(".preferences-navigation button", { hasText: name }).first().click();
+      };
+      await chooseCategory("YARA-X");
+      const yara = await app.page.evaluate(() => {
+        const root = document.querySelector("section.content-page:not([hidden])");
+        const select = [...root.querySelectorAll(".settings-preferences select")].find((el) => {
+          const r = el.getBoundingClientRect();
+          return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
+        });
+        if (!select) return null;
+        const r = select.getBoundingClientRect();
+        const cs = getComputedStyle(select);
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const text = select.options[select.selectedIndex]?.text ?? "";
+        return { width: r.width, needed: ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), text };
+      });
+      assert.ok(yara, `${label}: YARA-X Rule Package select is missing`);
+      assert.ok(yara.width >= 110, `${label}: YARA-X Rule Package select collapsed (${Math.round(yara.width)}px)`);
+      assert.ok(yara.needed <= yara.width + 1, `${label}: YARA-X Rule Package select clips its text`);
+      await chooseCategory("Debug");
+      const debug = await app.page.evaluate(() => {
+        const root = document.querySelector("section.content-page:not([hidden])");
+        const select = [...root.querySelectorAll(".settings-preferences select")].find((el) => {
+          const r = el.getBoundingClientRect();
+          return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
+        });
+        if (!select) return null;
+        const r = select.getBoundingClientRect();
+        const cs = getComputedStyle(select);
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const text = select.options[select.selectedIndex]?.text ?? "";
+        return { width: r.width, needed: ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight), text };
+      });
+      assert.ok(debug, `${label}: Debug Log Level select is missing`);
+      assert.ok(debug.width >= 110, `${label}: Debug Log Level select collapsed (${Math.round(debug.width)}px)`);
+      assert.ok(debug.needed <= debug.width + 1, `${label}: Debug Log Level select clips its text`);
+    }
+    await app.close();
+  });
+
+  test("compact header keeps every action and window control reachable at 360px", async () => {
+    const app = await openApp(undefined, undefined, { viewport: { width: 360, height: 480 } });
+    const header = await app.page.evaluate(() => {
+      const rect = (el) => el.getBoundingClientRect();
+      const bar = rect(document.querySelector(".headerbar"));
+      const actions = rect(document.querySelector(".header-actions"));
+      const controls = rect(document.querySelector(".window-controls"));
+      const buttons = [...document.querySelectorAll(".header-actions button")].map((button) => ({
+        label: button.getAttribute("aria-label") || button.innerText.trim(),
+        visibleText: button.innerText.trim(),
+        left: rect(button).left,
+        right: rect(button).right,
+        top: rect(button).top,
+        bottom: rect(button).bottom,
+      }));
+      return {
+        bar: { left: bar.left, right: bar.right, height: bar.height },
+        actionsHeight: actions.height,
+        controls: { left: controls.left, right: controls.right, top: controls.top, bottom: controls.bottom },
+        buttons,
+        windowControlCount: document.querySelectorAll(".window-control").length,
+      };
+    });
+    assert.ok(header.bar.height <= 64, `compact header is one row (${header.bar.height}px)`);
+    assert.ok(header.actionsHeight <= 40, `compact header actions share one row (${header.actionsHeight}px)`);
+    assert.ok(header.controls.left >= 0 && header.controls.right <= 360, "window controls stay inside the narrow header");
+    assert.equal(header.windowControlCount, 3);
+    const labels = header.buttons.map((button) => button.label);
+    assert.ok(labels.includes("Scan File or Folder"), "the folder action keeps its full accessible name");
+    assert.ok(labels.includes("Scan System (Quick Scan)"), "Quick Scan keeps its full accessible name");
+    assert.ok(labels.includes("About") && labels.includes("Menu"));
+    assert.ok(header.buttons.some((button) => button.visibleText === "Quick Scan"), "the compact Quick Scan label is visible");
+    assert.ok(header.buttons.every((button) => button.top >= -1 && button.bottom <= header.bar.height + 1),
+      "every header action stays inside the compact header row");
+    for (const button of header.buttons) {
+      assert.ok(button.left >= 0 && button.right <= 360, `${button.label} leaves the narrow window`);
+      assert.ok(button.right <= header.controls.left + 1, `${button.label} overlaps the window controls`);
+    }
+    await app.page.getByRole("button", { name: "Scan File or Folder", exact: true }).click();
+    await app.page.getByRole("menuitem", { name: "Scan Files", exact: true }).waitFor();
+    await app.page.keyboard.press("Escape");
+    assert.equal(await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).count(), 1);
+    await app.close();
+  });
+
+  test("the native system-titlebar header keeps its page title and actions clear at every width", async () => {
+    // The default desktop titlebar is the system one: the header shares its row
+    // with the full-width sidebar, so its available width is narrower than the
+    // window and used to clip the page name underneath the action buttons.
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        startup_state: () => ({
+          paths: [],
+          virustotal: false,
+          tray_available: true,
+          version: "0.6.1",
+          active_jobs: [],
+          system_titlebar: true,
+          system_titlebar_default: true,
+          accent: "#e93a9a",
+          appearance_system_accent: false,
+        }),
+      };
+    });
+    const destinations = [
+      ["Overview (Ctrl+0)", "Overview"],
+      ["Scan (Ctrl+1)", "Scan"],
+      ["Database (Ctrl+2)", "Database"],
+      ["Logs (Ctrl+3)", "Logs"],
+      ["Components (Ctrl+4)", "Components"],
+      ["Quarantine (Ctrl+5)", "Quarantine"],
+      ["Statistics (Ctrl+6)", "Statistics"],
+      ["Audit (Ctrl+7)", "Audit"],
+      ["Network (Ctrl+8)", "Network"],
+      ["Results", "Results"],
+      ["Profiles", "Profiles"],
+      ["Guide index", "Guide index"],
+    ];
+    for (const width of [601, 720, 721, 740, 768, 800, 820, 821, 900, 1084]) {
+      await app.page.setViewportSize({ width, height: 700 });
+      for (const [button, titleText] of destinations) {
+        await nav(app.page, button);
+        await app.page.locator("section.content-page:not([hidden])").waitFor();
+        const state = await app.page.evaluate(() => {
+          const bar = document.querySelector(".headerbar");
+          const title = bar?.querySelector(":scope > .header-title");
+          const actions = bar?.querySelector(".header-actions");
+          const folder = actions?.querySelector("button[aria-label='Scan File or Folder']");
+          const folderLabel = folder?.querySelector(".header-action-label-scan");
+          const rect = (el) => el.getBoundingClientRect();
+          return {
+            bar: { left: rect(bar).left, right: rect(bar).right, height: rect(bar).height },
+            titleDisplay: title ? getComputedStyle(title).display : "none",
+            titleText: title?.textContent?.trim() ?? "",
+            titleLeft: title ? rect(title).left : 0,
+            titleRight: title ? rect(title).right : 0,
+            titleOverflow: title ? title.scrollWidth - title.clientWidth : 0,
+            actionsLeft: actions ? rect(actions).left : 0,
+            actionsRight: actions ? rect(actions).right : 0,
+            actionsTop: actions ? rect(actions).top : 0,
+            actionsBottom: actions ? rect(actions).bottom : 0,
+            folderLabelDisplay: folderLabel ? getComputedStyle(folderLabel).display : "none",
+            folderAccessible: folder?.getAttribute("aria-label") ?? "",
+            windowControls: document.querySelectorAll(".window-control").length,
+            buttons: [...(actions?.querySelectorAll("button") ?? [])].map((button) => {
+              const box = rect(button);
+              return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
+            }),
+          };
+        });
+        const label = `${width}px ${titleText}`;
+        assert.ok(state.bar.height <= 64, `${label}: header grew taller than one row (${state.bar.height}px)`);
+        assert.equal(state.windowControls, 0, `${label}: native titlebar must not draw custom window controls`);
+        assert.equal(state.folderAccessible, "Scan File or Folder", `${label}: folder action keeps its accessible name`);
+        assert.ok(state.actionsLeft >= 0 && state.actionsRight <= width, `${label}: actions leave the window`);
+        assert.ok(state.actionsTop >= 0 && state.actionsBottom <= state.bar.height + 1, `${label}: actions leave the header`);
+        for (const button of state.buttons) {
+          assert.ok(button.left >= 0 && button.right <= width, `${label}: a header button leaves the window`);
+        }
+        if (width <= 720) {
+          assert.equal(state.titleDisplay, "none", `${label}: narrow header hides the duplicate shell title`);
+        } else {
+          assert.notEqual(state.titleDisplay, "none", `${label}: intermediate widths keep the page title`);
+          assert.equal(state.titleText, titleText, `${label}: wrong page title`);
+          assert.ok(state.titleOverflow <= 0.5, `${label}: page title is clipped or ellipsized`);
+          assert.ok(state.titleRight <= state.actionsLeft - 1, `${label}: page title runs under the header actions`);
+        }
+        if (width >= 721 && width <= 820) {
+          assert.equal(state.folderLabelDisplay, "none", `${label}: folder label collapses to its icon at tablet width`);
+        } else if (width > 600 && (width > 820 || width <= 720)) {
+          assert.notEqual(state.folderLabelDisplay, "none", `${label}: folder label returns at wide widths`);
+        }
+      }
+    }
+    for (const width of [360, 600, 721, 900]) {
+      await app.page.setViewportSize({ width, height: 700 });
+      await nav(app.page, "Preferences");
+      await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
+      const prefs = await app.page.evaluate(() => {
+        const bar = document.querySelector(".headerbar");
+        const title = bar.querySelector(".header-title");
+        const back = title.querySelector(".back-button");
+        const heading = title.querySelector("h1");
+        const save = title.querySelector(".preferences-save-button");
+        const rect = (el) => el.getBoundingClientRect();
+        return {
+          left: rect(bar).left,
+          right: rect(bar).right,
+          height: rect(bar).height,
+          items: [back, heading, save].map((el) => ({ left: rect(el).left, right: rect(el).right, top: rect(el).top, bottom: rect(el).bottom })),
+          titleOverflow: heading.scrollWidth - heading.clientWidth,
+        };
+      });
+      assert.ok(prefs.height <= 64, `${width}px Preferences header is one row`);
+      for (const item of prefs.items) {
+        assert.ok(item.left >= prefs.left && item.right <= prefs.right, `${width}px Preferences header item leaves the header`);
+        assert.ok(item.top >= 0 && item.bottom <= prefs.height + 1, `${width}px Preferences header item leaves the header`);
+      }
+      assert.ok(prefs.items[0].right <= prefs.items[1].left + 1, `${width}px Back overlaps the Preferences title`);
+      assert.ok(prefs.items[1].right <= prefs.items[2].left + 1, `${width}px Preferences title overlaps Save`);
+      assert.ok(prefs.titleOverflow <= 0.5, `${width}px Preferences title is clipped`);
+      await app.page.getByRole("button", { name: "Back", exact: true }).click();
+      await app.page.locator("section.content-page:not([hidden])").waitFor();
     }
     await app.close();
   });

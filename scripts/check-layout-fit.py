@@ -31,10 +31,48 @@ def declarations(styles: str, selector: str) -> str:
     return "\n".join(rules(styles, selector))
 
 
+def list_declarations(styles: str, selector: str) -> str:
+    """Declarations from selector lists such as ``.a,\n.b { ... }``."""
+    found: list[str] = []
+    for match in re.finditer(r"([^{}]+)\{([^{}]*)\}", styles):
+        selectors = [part.strip() for part in match.group(1).split(",")]
+        if selector in selectors:
+            found.append(match.group(2))
+    return "\n".join(found)
+
+
+def base_styles(styles: str) -> str:
+    """The stylesheet with every @media block removed, leaving base rules."""
+    chunks: list[str] = []
+    index = 0
+    while index < len(styles):
+        if styles.startswith("@media", index):
+            brace = styles.find("{", index)
+            if brace == -1:
+                break
+            depth = 0
+            cursor = brace
+            while cursor < len(styles):
+                if styles[cursor] == "{":
+                    depth += 1
+                elif styles[cursor] == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                cursor += 1
+            index = cursor + 1
+        else:
+            chunks.append(styles[index])
+            index += 1
+    return "".join(chunks)
+
+
 def media_bodies(styles: str, query: str) -> list[str]:
     """Every body of an @media block matching a literal query fragment."""
     bodies: list[str] = []
-    pattern = re.compile(r"@media\s*\(\s*" + re.escape(query) + r"\s*\)\s*\{")
+    pattern = re.compile(
+        r"@media\s*\(\s*" + re.escape(query) + r"\s*\)(?:\s+and\s*\([^)]*\))*\s*\{"
+    )
     for match in pattern.finditer(styles):
         depth = 1
         index = match.end()
@@ -106,13 +144,21 @@ def main() -> int:
         if height < 24:
             failures.append(f".label-inline is {height}px tall, below the 24px target")
 
-    # 5. The compact On this page bar keeps label, chips and Guide index in
-    #    one grid row; the Guide index button must not float onto its own row.
+    # 5. The compact On this page bar keeps label, section chooser and Guide
+    #    index in one grid row; the outer tracks are max-content so neither the
+    #    label nor Guide index can be shrunk or clipped by long chips.
+    expected_index_grid = "grid-template-columns: max-content minmax(0, 1fr) max-content"
     index_grid = rules(styles, ".section-index")
-    if not any("display: grid" in block and "grid-template-columns: auto minmax(0, 1fr) auto" in block for block in index_grid):
+    if not any("display: grid" in block and expected_index_grid in block for block in index_grid):
         failures.append(
-            ".section-index is not the compact label / chips / Guide index grid, so the Guide index button can float onto its own row"
+            ".section-index is not the compact max-content label / section chooser / Guide index grid, so the label or Guide index can be clipped"
         )
+    narrow_bodies = media_bodies(styles, "max-width: 720px")
+    if not any(
+        any(expected_index_grid in block for block in rules(body, ".section-index"))
+        for body in narrow_bodies
+    ):
+        failures.append("the narrow On this page bar no longer keeps max-content label and Guide index tracks")
     if "display: contents" not in declarations(styles, ".section-index-head"):
         failures.append(".section-index-head must group the label and Guide index button")
     guide_rules = rules(styles, ".section-index-link.section-index-all")
@@ -120,24 +166,134 @@ def main() -> int:
         failures.append("the Guide index button no longer shares the first row of the On this page bar")
     if any("margin-inline-start: auto" in block for block in guide_rules):
         failures.append("the Guide index button still floats right with margin-inline-start: auto")
+    if "white-space: nowrap" not in declarations(styles, ".section-index-label"):
+        failures.append(".section-index-label must never wrap or clip its text")
 
-    # 5b. The chip lane never wraps into a thicker bar; off-screen chips scroll
-    #     horizontally inside their lane while the label and Guide index stay put.
-    chip_rules = rules(styles, ".section-index-links")
-    if not any("flex-wrap: nowrap" in block and "overflow-x: auto" in block for block in chip_rules):
+    # 5b. Chips either fit completely or give way to one compact selector; they
+    #     are never clipped behind the label or Guide index.
+    links_rules = rules(styles, ".section-index-links")
+    if not any("overflow: hidden" in block and "min-width: 0" in block for block in links_rules):
+        failures.append("the section chooser lane must clip its hidden measurement track and allow shrinking")
+    track_rules = rules(styles, ".section-index-chip-track")
+    if not any(
+        "flex: 0 0 auto" in block
+        and "flex-wrap: nowrap" in block
+        and "inline-size: max-content" in block
+        for block in track_rules
+    ):
         failures.append(
-            "the On this page chips must stay on one horizontally scrollable row instead of wrapping thicker"
+            "the On this page chip track must keep its natural max-content width in one non-shrinking row"
+        )
+    compact_track = rules(styles, ".section-index.compact .section-index-chip-track")
+    if not any("position: absolute" in block and "visibility: hidden" in block for block in compact_track):
+        failures.append("the compact On this page bar must hide the overflowing chip track instead of clipping it")
+    select_text = "\n".join(rules(styles, ".section-index-select"))
+    if not (
+        "inline-size: 100%" in select_text
+        and "min-inline-size: 0" in select_text
+        and "max-inline-size: 100%" in select_text
+        and "appearance: none" in select_text
+        and "-webkit-appearance: none" in select_text
+        and "text-overflow: ellipsis" in select_text
+    ):
+        failures.append(
+            "the compact section selector must fit its lane with a custom-painted, ellipsized select"
         )
     chip_link_rules = rules(styles, ".section-index-link")
     if not any("flex: 0 0 auto" in block and "white-space: nowrap" in block for block in chip_link_rules):
         failures.append(
             "On this page chips must keep their natural width and wrap internally instead of shrinking"
         )
-    fade_rules = rules(styles, ".section-index-links.can-scroll-right")
-    if not any("mask-image" in block and "linear-gradient" in block for block in fade_rules):
+    narrow_guide = [
+        rule
+        for body in media_bodies(styles, "max-width: 440px")
+        for rule in rules(body, ".section-index-link.section-index-all")
+    ]
+    if not any("font-size: 0" in block for block in narrow_guide):
+        failures.append("the narrow Guide index button must collapse to its icon so the section selector keeps room")
+
+    # 5c. Content-level controls wrap from the available content width instead
+    #     of the 720px sidebar breakpoint, so 721-900px cannot crush them.
+    if "flex-wrap: wrap" not in declarations(styles, ".scan-profile-row"):
+        failures.append("the Scan Profile row must allow its description to wrap below the control")
+    profile_field = rules(styles, ".scan-profile-row > .field")
+    if not any("flex: 1 1 22rem" in block and "max-inline-size: 34rem" in block for block in profile_field):
+        failures.append("the Scan Profile field must reserve a readable flex basis before its select collapses")
+    profile_select = "\n".join(rules(styles, ".scan-profile-row > .field > select"))
+    if not (
+        "width: 100%" in profile_select
+        and "min-width: 0" in profile_select
+        and "appearance: none" in profile_select
+        and "-webkit-appearance: none" in profile_select
+        and "text-overflow: ellipsis" in profile_select
+    ):
+        failures.append("the Scan Profile select must fill a non-shrinking, custom-painted box with ellipsis")
+    base = base_styles(styles)
+    if "flex-wrap: wrap" not in list_declarations(base, ".preference-row"):
+        failures.append("preference rows must wrap wide controls below their copy at narrow content widths")
+    if ".preference-row > .field-control:has(select, textarea" not in styles or "flex: 1 1 15rem" not in styles:
+        failures.append("preference select and field controls must reserve a flex basis and wrap below copy")
+    compact_pref = [
+        rule
+        for body in media_bodies(styles, "max-width: 900px")
+        for rule in rules(body, ".preferences-category-select")
+    ]
+    hidden_groups = [
+        rule
+        for body in media_bodies(styles, "max-width: 900px")
+        for rule in rules(body, ".preferences-navigation .preferences-group")
+    ]
+    if not any("display: block" in block for block in compact_pref) or not any("display: none" in block for block in hidden_groups):
         failures.append(
-            "the On this page chip lane must fade its clipped edge when more chips are off-screen"
+            "at 900px or narrower Preferences must replace the wrapped category grid with one compact selector"
         )
+    if "flex-wrap: wrap" not in declarations(styles, ".result-threat-row"):
+        failures.append("result threat rows must wrap their actions below the threat copy before the name is crushed")
+    overview_list = rules(styles, ".overview-latest .summary-list")
+    if not any("grid-template-columns: minmax(0, 1fr)" in block for block in overview_list):
+        failures.append("latest scan threats must be one vertical wrapped list, not the two-column summary grid")
+    for row_selector in (".config-path-row", ".integration-row"):
+        if "flex-wrap: wrap" not in list_declarations(base, row_selector):
+            failures.append(f"{row_selector} must wrap its actions below a long path at narrow content widths")
+    two_col = [
+        rule
+        for body in media_bodies(styles, "min-width: 740px")
+        for rule in rules(body, ".scan-actions")
+    ]
+    if not any("repeat(2, minmax(0, 1fr))" in block for block in two_col):
+        failures.append(
+            "two-column scan actions must start at 740px, not inside the 721-739px sidebar sliver where labels clip"
+        )
+    compact_header = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions .header-action-label-scan")
+    ]
+    if not any("display: none" in block for block in compact_header):
+        failures.append("compact header must collapse the folder label to its icon at 600px or narrower")
+    short_header = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions .header-action-label-short")
+    ]
+    if not any("display: inline" in block for block in short_header):
+        failures.append("compact header must show the short Quick Scan label at 600px or narrower")
+    native_title = rules(styles, ".app-shell:not(.preferences-shell) .headerbar > .header-title")
+    if not any(
+        "display: block" in block
+        and "overflow: hidden" in block
+        and "text-overflow: ellipsis" in block
+        and "white-space: nowrap" in block
+        for block in native_title
+    ):
+        failures.append("the native-titlebar header page title must ellipsize instead of painting under the action buttons")
+    mid_header = [
+        rule
+        for body in media_bodies(styles, "min-width: 721px")
+        for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions .header-action-label-scan")
+    ]
+    if not any("display: none" in block for block in mid_header):
+        failures.append("the folder action label must collapse to its icon around 721-820px beside the native titlebar sidebar")
 
     # 6. Narrow windows: one scrollable sidebar rail, the same one-row On this
     #    page bar, and no duplicate shell title.
@@ -186,7 +342,7 @@ def main() -> int:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable, section index and narrow rail stay compact")
+    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable, section index/section selectors/scan controls and narrow rail stay compact")
     return 0
 
 

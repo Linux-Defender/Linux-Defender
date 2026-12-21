@@ -15,6 +15,7 @@ deleting it; adding the new thing beside the old one is preferred to replacing.
 | --- | --- | --- |
 | `docs/revival/FINAL-REPORT.md` | moved | The release record became [`docs/release/READINESS.md`](../release/READINESS.md); the dated history lives in [`HISTORY.md`](HISTORY.md). |
 | `docs/DESIGN.md` | moved | The visual design guide now lives at the repository root as [`DESIGN.md`](../../DESIGN.md), beside `RELEASING.md` and `README.md`. |
+| `docs/revival/CHAT-AND-PROJECT-AUDIT.md` | moved | The dated history was renamed to [`docs/ledger/HISTORY.md`](HISTORY.md); record it explicitly so later growth of the history cannot hide the move when rename detection stops pairing the two paths. |
 | `sys` | sanitized | The original 5.4 MB personal screenshot (0.7.6 preparation) was restored at the maintainer's request, then replaced with a 562-byte PostScript notice so the path survives without personal data. It is Keep-protected; the original exists only in old history (`93bad2e4`). |
 
 `.github/workflows/.gitkeep` was removed in the same cleanup and has been

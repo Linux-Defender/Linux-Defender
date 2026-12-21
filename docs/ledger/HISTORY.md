@@ -1,3 +1,63 @@
+## 2026-12-21 Responsive layout pass across every manageable window size
+
+Closed the remaining scaling defects with real geometry checks and visual
+review. `desktop/src/SectionIndex.tsx` now keeps its chip track at natural
+`max-content` width (`flex: 0 0 auto`), measures it against the middle lane with
+subpixel `getBoundingClientRect` widths, and switches the **On this page** bar
+to an accessible ellipsized compact `<select>` listing the visible sections
+whenever the chips do not fit completely; the hidden measurement track is
+positioned inside a clipped lane, the label and **Guide index** tracks stay
+`max-content` and never shrink, and the Guide index button collapses to its
+icon with its accessible name at 440px and narrower. `desktop/src/styles.css`
+wraps Scan Profile fields, preference rows, result threat rows and
+config/integration paths by content width instead of the 720px sidebar
+breakpoint; Scan Profile selects fill a readable ellipsized box; Scan actions
+stay one column except 600–720px and ≥740px (four columns at ≥1280px);
+`desktop/src/pages/Preferences.tsx` adds a compact category select at 900px or
+narrower; Overview's Latest scan threats are one vertical wrapped list; and the
+≤600px header keeps every action and window control reachable with an icon-only
+folder button, short **Quick Scan** label, and 30px window controls. A real
+WebKitGTK capture at 721×700 then exposed the default native system-titlebar
+header squeezing and painting the page title under the action buttons; the
+page title now ellipsizes cleanly and the folder action collapses to its
+icon-only 44px button (keeping its accessible name) at 721–820px, with a
+Playwright flow covering all destinations and Preferences header geometry in
+that titlebar mode.
+
+`desktop/a11y/flows.mjs` replaces the old overflow-only checks with five
+responsive regression flows: narrow one-rail/compact-selector behavior, a sweep
+of all 13 destinations across fifteen widths (1440×900, 1280×800, 1084×700,
+900×700, 820×700, 768×700, 740×700, 721×700, 720×700, 600×700, 521×789,
+440×700, 390×844, 360×480, 1084×480) checking overflow, header height,
+control bounds/overlaps, select text fit, scan-action clipping and bar
+constraints, a Scan Profile/actions/latest-scan/preference control flow, and a
+compact-header reachability flow at 360px. `scripts/check-layout-fit.py` now
+guards the fitting/compact chooser, max-content ends, hidden track, compact
+ellipsized selector, scan profile and preference wrapping, 900px category
+picker, result wrapping, Overview vertical list, 740px two-column step,
+compact/native-titlebar header rules, with 29 mutation tests;
+`scripts/check-guide-index.py` guards
+the compact selector's measurement, visible options and accessible name, with
+18 mutation tests.
+
+All 14 shipped 900×700 captures were recaptured from the live harness; five
+changed (`audit_view`, `config_view`, `history_view`, `profile_management`,
+`scan_view`) and were reviewed, then `scripts/screenshot-manifest.json` and
+`screenshots/verified.json` were refreshed and AppStream re-pinned in the
+follow-up pin commit. Synced `DESIGN.md`, `docs/UI-INVENTORY.md`,
+`docs/release/NOTES-0.8.0.md`, `docs/release/READINESS.md`,
+`docs/clamui-fork/STATUS.md`, `docs/documentation/SCRIPTS.md`, the published
+guide-index/keyboard-shortcuts/getting-started pages, `CHANGELOG.md`, both
+ledgers, and `docs/ledger/REMOVALS.md` (explicitly recording the earlier rename
+of `docs/revival/CHAT-AND-PROJECT-AUDIT.md` to `docs/ledger/HISTORY.md` after
+its growth defeated rename pairing). Proof: desktop typecheck/build, 182 Bun tests, 42 Playwright flows,
+58 desktop axe runs, a 30-size browser layout audit, real Tauri/WebKitGTK
+captures at 1084×700, 800×700, 721×700 and 360×480, website check/build (48
+pages) / 34 axe runs / 4-URL Lighthouse, Rust fmt/clippy/workspace/YARA tests,
+and the full static/deep audit; boundaries remain the documented external/manual
+actions (no live Polkit action, package install, service change, desktop/tray
+click, external submission, store upload or real malware sample).
+
 ## 2026-12-21 Open issue closeout and upstream ClamUI 5d45dd29 review (#671 missing scanner)
 
 Closed the three open issues and the red scheduled/dispatched runs behind them
