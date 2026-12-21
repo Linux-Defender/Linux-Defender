@@ -6,6 +6,30 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-20, for the next model)
 
+### Update 2026-12-20 (responsive rail, scan focus and default-window fit)
+
+- **Responsive shell and discoverability:** `.section-index` now groups the
+  **On this page** label and **Guide index** button in `.section-index-head` so
+  the button never floats alone; narrow windows use one horizontally scrollable
+  sidebar rail that scrolls the active view into view, hide the duplicate shell
+  title on data pages, and keep every page/control inside the window. The Guide
+  index search toolbar sits above a balanced 2×2 **Start here** grid that steps
+  to four columns at 1100px. The default first-run window is 1120×760, where
+  Overview fits its hero, Latest scan, Scan Statistics, Protection checks and
+  Quick Actions without scrolling.
+- **Scan flow:** **Scan overview** sits directly below the Files/Website tabs;
+  **Latest scan** keeps its accepted position above shutdown and Full System
+  Security Check, and a finished scan (including header Quick Scan from another
+  view) switches to Files & Folders, scrolls it into view and focuses it.
+- **Verification:** desktop typecheck/build, 171 Bun tests, 33 Playwright flows
+  (Quick Scan focus, Overview fit at 1120×760, narrow rail/Guide index alignment,
+  and overflow at 1120×760, 900×700, 768×700, 521×789, 390×844, 360×480),
+  desktop/website axe, website build/a11y/Lighthouse, recaptured reviewed
+  screenshots and AppStream pin in the follow-up commit, catalogs/doc map
+  regenerated, full static/deep audit. Boundaries remain the documented
+  external/manual actions; no live Polkit prompt, package install, service change,
+  tray/desktop click, external submission or real malware sample was run.
+
 ### Update 2026-12-20 (book-style Guide index and in-page contents)
 
 - **Additive discoverability:** Added **Guide index** to the sidebar footer

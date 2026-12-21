@@ -1,3 +1,33 @@
+## 2026-12-20 Responsive rail, On this page alignment, Scan focus and default-window fit
+
+Tightened the responsive shell without removing or reordering anything. The
+**On this page** bar now shares one grid row (label, chips, accent-soft **Guide
+index**) on wide windows, and under 720px groups label plus Guide index in
+`.section-index-head` with the chips on a full-width second row so the button
+never floats alone or makes a third row at 521px. The sidebar becomes one
+horizontally scrollable rail in its original order, `App.tsx` scrolls the active
+item into view on page changes, and the duplicate shell title is hidden on narrow
+non-Preferences pages; Preferences keeps its Back/Save header. **Scan overview**
+now sits directly below the Files/Website tabs before notice/profile/target
+controls, while **Latest scan** keeps its accepted place below the action row and
+above the shutdown and Full system security check cards. Starting Quick Scan from
+the header on another view switches to Files & Folders, and a finished scan
+scrolls **Latest scan** into view once and focuses it. The Guide index search
+toolbar moved above **Start here**, whose cards stay 2×2 until four fit at 1100px.
+The default first-run window is now 1120×760, where Overview fits hero, Latest
+scan, Scan Statistics, Protection checks, and Quick Actions without scrolling.
+Synced `DESIGN.md`, `docs/UI-INVENTORY.md`, release readiness/notes, fork status,
+the website guide-index/scanning/overview/getting-started/keyboard-shortcuts
+guides and the changelog. Guards: `scripts/check-guide-index.py` (head row and
+Scan reveal), `scripts/check-scan-layout.py` (overview placement and reveal),
+`scripts/check-layout-fit.py` (grid, narrow rail, header, window, Start here
+grid), all with mutation tests; Playwright added Quick Scan focus, Overview fit,
+narrow alignment/active-rail-flow, and six-width overflow checks (33 flows total).
+Screenshots recaptured and verified, manifest/provenance refreshed; AppStream
+re-pinned in the follow-up pin commit (one screenshot commit per push). Boundaries:
+no live privileged/Polkit action, package install, service change, desktop
+pointer/tray click, external submission, or real malware sample was run.
+
 ## 2026-12-20 Book-style Guide index and per-page contents
 
 Added an additive **Guide index** page in the sidebar footer directly above

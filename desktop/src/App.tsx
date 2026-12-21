@@ -361,6 +361,22 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
   }, [activePage]);
 
 
+  // Narrow windows turn the sidebar into one horizontally scrollable rail.
+  // When navigation comes from inside the page (On this page, Guide index, or
+  // a shortcut), scroll the rail so the active view stays reachable without
+  // moving the page or changing the sidebar's order.
+  useEffect(() => {
+    if (typeof window === "undefined" || !window.matchMedia("(max-width: 720px)").matches) return;
+    const sidebar = document.querySelector<HTMLElement>(".app-shell .sidebar");
+    const active = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!sidebar || !active) return;
+    const rail = sidebar.getBoundingClientRect();
+    const item = active.getBoundingClientRect();
+    const margin = 8;
+    if (item.left < rail.left) sidebar.scrollLeft -= rail.left - item.left + margin;
+    else if (item.right > rail.right) sidebar.scrollLeft += item.right - rail.right + margin;
+  }, [activePage]);
+
   // Section links from the page contents and the Guide index scroll to the
   // target once the page has mounted, and focus it for keyboard users. Some
   // targets (for example Audit's hardening section) render after the page's

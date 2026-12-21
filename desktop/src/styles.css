@@ -914,6 +914,9 @@ p.success,
   padding: 12px;
 }
 
+.scan-result-summary { scroll-margin-block: 12px; }
+.scan-result-summary:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+
 .scan-results-summary {
   min-width: 0;
   max-width: 100%;
@@ -1888,6 +1891,11 @@ button.log-row:hover:not(:disabled),
 .quick-actions > button { display: grid; gap: 2px; }
 .quick-actions span { color: var(--muted); font-weight: 400; }
 
+/* The default 1120x760 window shows the hero, latest scan (when present),
+   statistics, protection checks and Quick Actions together on a fresh
+   overview; the compact bottom gutter keeps that last row above the fold. */
+.overview-page { padding-bottom: 14px; }
+
 .overview-hero {
   display: flex;
   align-items: center;
@@ -2199,55 +2207,78 @@ button.log-row:hover:not(:disabled),
 .section-index-all { display: inline-flex; align-items: center; gap: 5px; min-height: 28px; padding: 3px 8px; border-color: var(--accent-line); background: var(--accent-soft); color: var(--fg); font-size: 12px; font-weight: 700; }
 
 /* Additive discoverability: compact in-page contents and the book-style index.
-   Existing content and its order stay untouched. */
+   The bar is a three-column grid on wide windows (label, wrapping chips, Guide
+   index) so the Guide index button never wraps alone onto an extra line. */
 .section-index {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 6px 10px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
   min-width: 0;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius-group);
-  padding: 7px 9px;
+  padding: 5px 8px;
   background: var(--group-bg);
 }
+.section-index-head { display: contents; }
 .section-index-label {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 28px;
+  gap: 5px;
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  min-height: 26px;
   color: var(--muted);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .section-index-label .ui-icon { inline-size: 15px; block-size: 15px; flex-basis: 15px; }
-.section-index-links { display: flex; flex: 1 1 260px; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.section-index-links {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  grid-row: 1;
+  gap: 3px;
+  min-width: 0;
+}
 .section-index-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 28px;
+  gap: 4px;
+  min-height: 26px;
   max-width: 100%;
-  padding: 3px 8px;
+  padding: 2px 7px;
   border-color: var(--border);
   background: var(--surface);
   color: var(--fg);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
+  line-height: 1.25;
   text-align: start;
   white-space: normal;
   overflow-wrap: break-word;
 }
 .section-index-link:hover:not(:disabled) { border-color: var(--accent-line); background: var(--hover-bg); }
-.section-index-link.section-index-all { margin-inline-start: auto; font-weight: 700; }
+.section-index-link.section-index-all {
+  grid-column: 3;
+  grid-row: 1;
+  margin: 0;
+  min-height: 26px;
+  padding: 2px 7px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
 .section-index-link .ui-icon { inline-size: 14px; block-size: 14px; flex-basis: 14px; }
 
 .guide-index-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 0 0 12px; }
 .guide-index-search { flex: 1 1 280px; max-width: 480px; }
-.guide-index-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.guide-index-quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 1100px) { .guide-index-quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .guide-index-quick-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 1px solid var(--border); border-radius: var(--radius-control); padding: 10px; background: var(--group-bg); }
 .guide-index-quick-card h3 { margin: 0; font-size: 14px; }
 .guide-index-quick-card p { margin: 0; color: var(--muted); font-size: 12px; }
@@ -2729,21 +2760,59 @@ button.log-row:hover:not(:disabled),
   .headerbar { align-items: flex-start; flex-wrap: wrap; min-height: var(--header-height); }
   .header-actions { width: 100%; justify-content: flex-start; }
 
+  .brand { display: none; }
+  /* One horizontally scrollable view rail keeps narrow windows compact and
+     lets the active view scroll into sight instead of showing clipped rows. */
   .sidebar {
-    display: block;
-    overflow: visible;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    overflow-y: hidden;
     padding: 4px 8px;
     border-right: 0;
     border-bottom: 1px solid var(--border);
+    scrollbar-width: thin;
+    overscroll-behavior-inline: contain;
   }
-
-  .brand { display: none; }
   .navigation,
-  .sidebar-footer { display: flex; overflow-x: auto; padding: 0; }
-  .sidebar-footer { margin: 2px 0 0; }
+  .sidebar-footer {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+  .sidebar-footer { padding-left: 4px; border-left: 1px solid var(--border); }
   .navigation-item { flex: 0 0 auto; }
   .main-content { min-height: 0; }
 
+  /* The page itself already announces the active view in its h1. Hiding the
+     duplicate shell title gives the header actions one row at narrow widths;
+     Preferences keeps its Back/title/Save header. */
+  .app-shell:not(.preferences-shell) .headerbar > .header-title { display: none; }
+  .app-shell:not(.preferences-shell) .header-actions { width: auto; flex: 1 1 auto; justify-content: flex-start; }
+
+  .section-index {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+  }
+  .section-index-head {
+    display: flex;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 8px;
+    min-width: 0;
+  }
+  .section-index-label { grid-column: auto; grid-row: auto; }
+  .section-index-links { grid-column: 1 / -1; grid-row: 2; }
+  .section-index-link.section-index-all { grid-column: auto; grid-row: auto; }
+
+  .guide-index-quick-grid { grid-template-columns: minmax(0, 1fr); }
   .page { padding: 14px 12px 20px; }
   .preferences-page { padding: 14px 12px 20px; }
   .page-header,

@@ -11,7 +11,12 @@ export function SectionIndex({ page }: { page: IndexedPage }): JSX.Element {
   const sections = pageSections(page);
   return (
     <nav className="section-index" aria-label={_("On this page")}>
-      <span className="section-index-label"><Icon name="book" />{_("On this page")}</span>
+      <div className="section-index-head">
+        <span className="section-index-label"><Icon name="book" />{_("On this page")}</span>
+        <button aria-label={_("Open the guide index")} className="section-index-link section-index-all" type="button" onClick={() => navigate("index")}>
+          <Icon name="book" />{_("Guide index")}
+        </button>
+      </div>
       <div className="section-index-links">
         {sections.map((section) => (
           <button
@@ -22,9 +27,6 @@ export function SectionIndex({ page }: { page: IndexedPage }): JSX.Element {
             onClick={() => navigate(page, { section: section.id })}
           >{section.label}</button>
         ))}
-        <button aria-label={_("Open the guide index")} className="section-index-link section-index-all" type="button" onClick={() => navigate("index")}>
-          <Icon name="book" />{_("Guide index")}
-        </button>
       </div>
     </nav>
   );

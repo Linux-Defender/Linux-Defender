@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 18:44-0500\n"
+"POT-Creation-Date: 2026-12-20 20:44-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -2965,8 +2965,8 @@ msgstr "Abrir"
 msgid "Overview"
 msgstr "Visão geral"
 
-#: desktop/src/App.tsx:125 desktop/src/App.tsx:1319 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:835 desktop/src/pages/Scan.tsx:837
+#: desktop/src/App.tsx:125 desktop/src/App.tsx:1335 desktop/src/appIndex.ts:90
+#: desktop/src/pages/Scan.tsx:856 desktop/src/pages/Scan.tsx:858
 msgid "Scan"
 msgstr "Verificação"
 
@@ -2981,7 +2981,7 @@ msgid "Logs"
 msgstr "Registros"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:116
+#: desktop/src/pages/Index.tsx:137
 msgid "Components"
 msgstr "Componentes"
 
@@ -2998,8 +2998,8 @@ msgstr "Auditoria"
 msgid "Network"
 msgstr "Rede"
 
-#: desktop/src/App.tsx:141 desktop/src/App.tsx:1102 desktop/src/App.tsx:1201
-#: desktop/src/App.tsx:1321 desktop/src/appIndex.ts:100
+#: desktop/src/App.tsx:141 desktop/src/App.tsx:1118 desktop/src/App.tsx:1217
+#: desktop/src/App.tsx:1337 desktop/src/appIndex.ts:100
 #: desktop/src/pages/Preferences.tsx:211
 msgid "Preferences"
 msgstr "Preferências"
@@ -3014,7 +3014,7 @@ msgstr "Perfis"
 msgid "Results"
 msgstr "Resultados"
 
-#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:26
+#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:17
 #: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
 msgid "Guide index"
 msgstr "Guide index"
@@ -3024,111 +3024,111 @@ msgid "Could not open link"
 msgstr "Não foi possível abrir o link"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:530 desktop/src/App.tsx:545 desktop/src/App.tsx:563
-#: desktop/src/pages/Scan.tsx:597
+#: desktop/src/App.tsx:546 desktop/src/App.tsx:561 desktop/src/App.tsx:579
+#: desktop/src/pages/Scan.tsx:599
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Verificação em andamento — aguarde seu término antes de alterar os destinos"
 
-#: desktop/src/App.tsx:609
+#: desktop/src/App.tsx:625
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "A instalação do auxiliar com privilégios retornou um status inválido."
 
-#: desktop/src/App.tsx:616
+#: desktop/src/App.tsx:632
 msgid "The privileged helper was installed successfully."
 msgstr "O auxiliar com privilégios foi instalado com sucesso."
 
-#: desktop/src/App.tsx:618
+#: desktop/src/App.tsx:634
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr ""
 "O auxiliar com privilégios ainda não está disponível. Tente novamente ou "
 "instale-o manualmente."
 
-#: desktop/src/App.tsx:971
+#: desktop/src/App.tsx:987
 msgid "The privileged-helper status returned an invalid response."
 msgstr "O status do auxiliar com privilégios retornou uma resposta inválida."
 
-#: desktop/src/App.tsx:1093
+#: desktop/src/App.tsx:1109
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:1100
+#: desktop/src/App.tsx:1116
 msgid "Back"
 msgstr "Voltar"
 
-#: desktop/src/App.tsx:1107 desktop/src/App.tsx:1108 desktop/src/App.tsx:1110
+#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124 desktop/src/App.tsx:1126
 #: desktop/src/pages/ConfigPreferences.tsx:1202
 #: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:295
 msgid "Saving…"
 msgstr "Salvando…"
 
-#: desktop/src/App.tsx:1107 desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
 msgid "Save every pending change"
 msgstr "Save every pending change"
 
-#: desktop/src/App.tsx:1107 desktop/src/App.tsx:1108
+#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1110 desktop/src/pages/Preferences.tsx:60
+#: desktop/src/App.tsx:1126 desktop/src/pages/Preferences.tsx:60
 msgid "Save"
 msgstr "Salvar"
 
-#: desktop/src/App.tsx:1133
+#: desktop/src/App.tsx:1149
 msgid "Scan File or Folder"
 msgstr "Verificar arquivo ou pasta"
 
-#: desktop/src/App.tsx:1140
+#: desktop/src/App.tsx:1156
 msgid "Choose scan targets"
 msgstr "Escolha os alvos da verificação"
 
-#: desktop/src/App.tsx:1150
+#: desktop/src/App.tsx:1166
 msgid "Scan Files"
 msgstr "Verificar arquivos"
 
-#: desktop/src/App.tsx:1154
+#: desktop/src/App.tsx:1170
 msgid "Scan Folders"
 msgstr "Verificar pastas"
 
-#: desktop/src/App.tsx:1161
+#: desktop/src/App.tsx:1177
 msgid "Scan System (Quick Scan)"
 msgstr "Verificar sistema (verificação rápida)"
 
-#: desktop/src/App.tsx:1163
+#: desktop/src/App.tsx:1179
 msgid "About"
 msgstr "Sobre"
 
-#: desktop/src/App.tsx:1171 desktop/src/App.tsx:1172
+#: desktop/src/App.tsx:1187 desktop/src/App.tsx:1188
 msgid "Menu"
 msgstr "Menu"
 
-#: desktop/src/App.tsx:1191
+#: desktop/src/App.tsx:1207
 msgid "Application menu"
 msgstr "Menu do aplicativo"
 
-#: desktop/src/App.tsx:1214
+#: desktop/src/App.tsx:1230
 msgid "Main navigation"
 msgstr "Navegação principal"
 
-#: desktop/src/App.tsx:1215
+#: desktop/src/App.tsx:1231
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1219
+#: desktop/src/App.tsx:1235
 msgid "Views"
 msgstr "Visualizações"
 
-#: desktop/src/App.tsx:1236
+#: desktop/src/App.tsx:1252
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1253 desktop/src/App.tsx:1260
+#: desktop/src/App.tsx:1269 desktop/src/App.tsx:1276
 #: desktop/src/pages/Quarantine.tsx:380
 msgid "Dismiss"
 msgstr "Dispensar"
 
-#: desktop/src/App.tsx:1257
+#: desktop/src/App.tsx:1273
 msgid ""
 "The privileged helper cannot be installed automatically on this system. "
 "Database, Scanner and On-Access settings need it; everything else works "
@@ -3138,52 +3138,52 @@ msgstr ""
 "sistema. As opções Banco de dados, Verificador e Proteção em tempo real "
 "precisam dele; tudo o mais funciona sem ele."
 
-#: desktop/src/App.tsx:1258
+#: desktop/src/App.tsx:1274
 msgid "See per-distribution instructions"
 msgstr "Ver instruções por distribuição"
 
-#: desktop/src/App.tsx:1287
+#: desktop/src/App.tsx:1303
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1288
+#: desktop/src/App.tsx:1304
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1290
+#: desktop/src/App.tsx:1306
 msgid "Version"
 msgstr "Versão"
 
-#: desktop/src/App.tsx:1291 desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/App.tsx:1307 desktop/src/pages/SettingsPreferences.tsx:489
 #: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Language"
 msgstr "Idioma"
 
-#: desktop/src/App.tsx:1292
+#: desktop/src/App.tsx:1308
 msgid "License"
 msgstr "Licença"
 
-#: desktop/src/App.tsx:1297
+#: desktop/src/App.tsx:1313
 msgid "Engine"
 msgstr "Motor"
 
-#: desktop/src/App.tsx:1300
+#: desktop/src/App.tsx:1316
 msgid "Host ClamAV, never bundled"
 msgstr "ClamAV do sistema, nunca incluído"
 
-#: desktop/src/App.tsx:1303
+#: desktop/src/App.tsx:1319
 msgid "Runtime"
 msgstr "Ambiente de execução"
 
-#: desktop/src/App.tsx:1306
+#: desktop/src/App.tsx:1322
 msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
 msgstr "GTK 3 + WebKitGTK 4.1 ou o conjunto de ferramentas do sistema"
 
-#: desktop/src/App.tsx:1309
+#: desktop/src/App.tsx:1325
 msgid "Formats"
 msgstr "Formatos"
 
-#: desktop/src/App.tsx:1314
+#: desktop/src/App.tsx:1330
 msgid ""
 "This window is the same app whether it came from a distribution package, "
 "Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
@@ -3194,47 +3194,47 @@ msgstr ""
 "muda. Apenas as configurações protegidas do ClamAV do sistema precisam do "
 "auxiliar privilegiado."
 
-#: desktop/src/App.tsx:1314
+#: desktop/src/App.tsx:1330
 msgid "Install the helper from Preferences"
 msgstr "Instalar o auxiliar em Preferências"
 
-#: desktop/src/App.tsx:1316 desktop/src/appIndex.ts:145
+#: desktop/src/App.tsx:1332 desktop/src/appIndex.ts:145
 msgid "Keyboard shortcuts"
 msgstr "Atalhos de teclado"
 
-#: desktop/src/App.tsx:1326
+#: desktop/src/App.tsx:1342
 msgid "Project website"
 msgstr "Site do projeto"
 
-#: desktop/src/App.tsx:1327 desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/App.tsx:1343 desktop/src/pages/ConfigPreferences.tsx:1108
 msgid "Documentation"
 msgstr "Documentação"
 
-#: desktop/src/App.tsx:1328
+#: desktop/src/App.tsx:1344
 msgid "Issue tracker"
 msgstr "Rastreador de problemas"
 
-#: desktop/src/App.tsx:1330
+#: desktop/src/App.tsx:1346
 msgid "Could not load contributor credits: {error}"
 msgstr "Não foi possível carregar os créditos dos colaboradores: {error}"
 
-#: desktop/src/App.tsx:1335
+#: desktop/src/App.tsx:1351
 msgid "Contributors"
 msgstr "Colaboradores"
 
-#: desktop/src/App.tsx:1344
+#: desktop/src/App.tsx:1360
 msgid "Translator credits"
 msgstr "Créditos dos tradutores"
 
-#: desktop/src/App.tsx:1347
+#: desktop/src/App.tsx:1363
 msgid "Loading contributor credits…"
 msgstr "Carregando créditos dos colaboradores…"
 
-#: desktop/src/App.tsx:1349
+#: desktop/src/App.tsx:1365
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1350
+#: desktop/src/App.tsx:1366
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -3242,46 +3242,46 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1351 desktop/src/pages/Scan.tsx:296
+#: desktop/src/App.tsx:1367 desktop/src/pages/Scan.tsx:296
 msgid "Remember my choice"
 msgstr "Lembre-se da minha escolha"
 
-#: desktop/src/App.tsx:1352 desktop/src/App.tsx:1356
+#: desktop/src/App.tsx:1368 desktop/src/App.tsx:1372
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:395
 #: desktop/src/pages/Database.tsx:421 desktop/src/pages/Logs.tsx:473
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:425
 #: desktop/src/pages/Results.tsx:261 desktop/src/pages/Scan.tsx:288
-#: desktop/src/pages/Scan.tsx:949 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/Scan.tsx:969 desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:814
 #: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: desktop/src/App.tsx:1352 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1368 desktop/src/pages/SettingsPreferences.tsx:183
 msgid "Minimize to tray"
 msgstr "Minimizar para bandeja"
 
-#: desktop/src/App.tsx:1354
+#: desktop/src/App.tsx:1370
 msgid "Scan in Progress"
 msgstr "Verificação em andamento"
 
-#: desktop/src/App.tsx:1355
+#: desktop/src/App.tsx:1371
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr ""
 "Uma verificação ainda está em execução. Cancelá-la pode deixar resultados "
 "parciais."
 
-#: desktop/src/App.tsx:1356
+#: desktop/src/App.tsx:1372
 msgid "Keep Scanning"
 msgstr "Continuar verificando"
 
-#: desktop/src/App.tsx:1356
+#: desktop/src/App.tsx:1372
 msgid "Cancel Scan and Close"
 msgstr "Cancelar verificação e fechar"
 
-#: desktop/src/App.tsx:1356 desktop/src/ConfigurationRecovery.tsx:95
+#: desktop/src/App.tsx:1372 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:389
 #: desktop/src/pages/Scan.tsx:395 desktop/src/pages/Scan.tsx:407
@@ -3289,11 +3289,11 @@ msgstr "Cancelar verificação e fechar"
 msgid "Close"
 msgstr "Fechar"
 
-#: desktop/src/App.tsx:1358
+#: desktop/src/App.tsx:1374
 msgid "Install Privileged Helper"
 msgstr "Instalar auxiliar com privilégios"
 
-#: desktop/src/App.tsx:1359
+#: desktop/src/App.tsx:1375
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3301,12 +3301,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1361 desktop/src/HelperTrustErrorDialog.tsx:73
+#: desktop/src/App.tsx:1377 desktop/src/HelperTrustErrorDialog.tsx:73
 msgid "Installing the helper requires administrator authorization."
 msgstr "A instalação do auxiliar requer autorização de administrador."
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1362
+#: desktop/src/App.tsx:1378
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -3314,28 +3314,28 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1367 desktop/src/HelperTrustErrorDialog.tsx:99
+#: desktop/src/App.tsx:1383 desktop/src/HelperTrustErrorDialog.tsx:99
 msgid "Installing privileged helper…"
 msgstr "Instalando auxiliar com privilégios…"
 
-#: desktop/src/App.tsx:1369
+#: desktop/src/App.tsx:1385
 msgid "Not now"
 msgstr "Agora não"
 
-#: desktop/src/App.tsx:1369 desktop/src/HelperTrustErrorDialog.tsx:48
+#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:48
 #: desktop/src/pages/Audit.tsx:891 desktop/src/pages/Components.tsx:412
 msgid "Installing…"
 msgstr "Instalando…"
 
-#: desktop/src/App.tsx:1369 desktop/src/HelperTrustErrorDialog.tsx:50
+#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:50
 msgid "Try Again"
 msgstr "Tentar novamente"
 
-#: desktop/src/App.tsx:1369 desktop/src/HelperTrustErrorDialog.tsx:46
+#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:46
 msgid "Install Helper"
 msgstr "Instalar auxiliar"
 
-#: desktop/src/App.tsx:1369 desktop/src/pages/Index.tsx:123
+#: desktop/src/App.tsx:1385 desktop/src/pages/Index.tsx:144
 msgid "Open Preferences"
 msgstr "Abrir preferências"
 
@@ -3575,7 +3575,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Destino {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:147 desktop/src/pages/Scan.tsx:817
+#: desktop/src/pages/Results.tsx:147 desktop/src/pages/Scan.tsx:822
 msgid "Scan target"
 msgstr "Alvo da verificação"
 
@@ -3597,13 +3597,13 @@ msgstr "Aguardando dados da verificação…"
 msgid "Scan progress"
 msgstr "Progresso da verificação"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:907
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:927
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} arquivo verificado"
 msgstr[1] "{count} arquivos verificados"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:907
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:927
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3633,17 +3633,17 @@ msgstr ""
 msgid "Cancel All"
 msgstr "Cancelar tudo"
 
-#: desktop/src/SectionIndex.tsx:13 desktop/src/SectionIndex.tsx:14
+#: desktop/src/SectionIndex.tsx:13 desktop/src/SectionIndex.tsx:15
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:18
-msgid "Jump to {section}"
-msgstr "Jump to {section}"
-
-#: desktop/src/SectionIndex.tsx:25 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:16 desktop/src/pages/Preferences.tsx:231
 msgid "Open the guide index"
 msgstr "Open the guide index"
+
+#: desktop/src/SectionIndex.tsx:23
+msgid "Jump to {section}"
+msgstr "Jump to {section}"
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
 #: desktop/src/pages/Overview.tsx:35 desktop/src/pages/Results.tsx:83
@@ -3695,7 +3695,7 @@ msgstr "Status da proteção"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:907 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "Verificação mais recente"
 
@@ -3712,20 +3712,20 @@ msgstr "Verificações de proteção"
 msgid "Quick Actions"
 msgstr "Ações rápidas"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:877
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:896
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1177
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:913
 msgid "Scan Targets"
 msgstr "Alvos de varredura"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:914
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:934
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:937
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:957
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -3921,7 +3921,7 @@ msgstr ""
 "Configure app behavior, ClamAV options, online checks, YARA rules, and "
 "diagnostics."
 
-#: desktop/src/appIndex.ts:112 desktop/src/pages/Index.tsx:93
+#: desktop/src/appIndex.ts:112 desktop/src/pages/Index.tsx:114
 msgid "Start here"
 msgstr "Start here"
 
@@ -4238,7 +4238,7 @@ msgstr "Cancelado"
 #: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Overview.tsx:53
 #: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:74
 #: desktop/src/pages/Results.tsx:88 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Scan.tsx:874 desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Scan.tsx:893 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -4630,7 +4630,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:90
 #: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:874
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:893
 msgid "Unavailable"
 msgstr "Indisponível"
 
@@ -4712,7 +4712,7 @@ msgstr "Acknowledge"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:449 desktop/src/pages/Logs.tsx:474
-#: desktop/src/pages/Scan.tsx:907 desktop/src/pages/Scan.tsx:952
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:972
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr "Copiar"
@@ -4842,7 +4842,7 @@ msgstr ""
 "autorização de administrador e são executadas somente quando você escolhe."
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:306
-#: desktop/src/pages/Scan.tsx:838
+#: desktop/src/pages/Scan.tsx:859
 msgid "Refresh status"
 msgstr "Atualizar status"
 
@@ -5033,7 +5033,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:361
 #: desktop/src/pages/ConfigPreferences.tsx:423
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:894
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:914
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr "Remover"
@@ -5904,7 +5904,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:874
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:893
 msgid "Available"
 msgstr "Disponível"
 
@@ -6052,87 +6052,89 @@ msgstr "Docs"
 msgid "Index overview"
 msgstr "Index overview"
 
-#: desktop/src/pages/Index.tsx:96
-msgid "Run your first scan"
-msgstr "Run your first scan"
-
-#: desktop/src/pages/Index.tsx:97
-msgid ""
-"Choose files or folders, pick a profile, test detection safely, or inspect a "
-"website URL."
-msgstr ""
-"Choose files or folders, pick a profile, test detection safely, or inspect a "
-"website URL."
-
-#: desktop/src/pages/Index.tsx:99
-msgid "Open Scan"
-msgstr "Open Scan"
-
-#: desktop/src/pages/Index.tsx:100
-msgid "Scanning guide"
-msgstr "Scanning guide"
-
-#: desktop/src/pages/Index.tsx:104
-msgid "Review findings"
-msgstr "Review findings"
-
-#: desktop/src/pages/Index.tsx:105
-msgid ""
-"Open detections, VirusTotal reports, and quarantined files from one place."
-msgstr ""
-"Open detections, VirusTotal reports, and quarantined files from one place."
-
-#: desktop/src/pages/Index.tsx:107
-msgid "Open Results"
-msgstr "Open Results"
-
-#: desktop/src/pages/Index.tsx:112
-msgid "Check system security"
-msgstr "Check system security"
-
-#: desktop/src/pages/Index.tsx:113
-msgid ""
-"Start with Essentials and Deep scans in Audit, then review hardening "
-"guidance and component setup."
-msgstr ""
-"Start with Essentials and Deep scans in Audit, then review hardening "
-"guidance and component setup."
-
-#: desktop/src/pages/Index.tsx:115
-msgid "Open Audit"
-msgstr "Open Audit"
-
-#: desktop/src/pages/Index.tsx:120
-msgid "Tune settings and guides"
-msgstr "Tune settings and guides"
-
-#: desktop/src/pages/Index.tsx:121
-msgid ""
-"Open Preferences for appearance, scanning, YARA rules, online checks, and "
-"diagnostics, or read the settings guide."
-msgstr "Open Preferences for appearance, scanning, YARA rules, online checks, and diagnostics, or read the settings guide."
-
-#: desktop/src/pages/Index.tsx:124
-msgid "Settings guide"
-msgstr "Settings guide"
-
-#: desktop/src/pages/Index.tsx:132
+#: desktop/src/pages/Index.tsx:94
 msgid "Search the guide index"
 msgstr "Search the guide index"
 
-#: desktop/src/pages/Index.tsx:137
+#: desktop/src/pages/Index.tsx:99
 msgid "Search views, sections, preferences, and guides"
 msgstr "Search views, sections, preferences, and guides"
 
-#: desktop/src/pages/Index.tsx:142
+#: desktop/src/pages/Index.tsx:104
 msgid "Showing {views} views, {sections} sections, and {guides} guides"
 msgstr "Showing {views} views, {sections} sections, and {guides} guides"
 
-#: desktop/src/pages/Index.tsx:147
+#: desktop/src/pages/Index.tsx:109
 msgid "{count} view and guide entry"
 msgid_plural "{count} view and guide entries"
 msgstr[0] "{count} view and guide entry"
 msgstr[1] "{count} view and guide entries"
+
+#: desktop/src/pages/Index.tsx:117
+msgid "Run your first scan"
+msgstr "Run your first scan"
+
+#: desktop/src/pages/Index.tsx:118
+msgid ""
+"Choose files or folders, pick a profile, test detection safely, or inspect a "
+"website URL."
+msgstr ""
+"Choose files or folders, pick a profile, test detection safely, or inspect a "
+"website URL."
+
+#: desktop/src/pages/Index.tsx:120
+msgid "Open Scan"
+msgstr "Open Scan"
+
+#: desktop/src/pages/Index.tsx:121
+msgid "Scanning guide"
+msgstr "Scanning guide"
+
+#: desktop/src/pages/Index.tsx:125
+msgid "Review findings"
+msgstr "Review findings"
+
+#: desktop/src/pages/Index.tsx:126
+msgid ""
+"Open detections, VirusTotal reports, and quarantined files from one place."
+msgstr ""
+"Open detections, VirusTotal reports, and quarantined files from one place."
+
+#: desktop/src/pages/Index.tsx:128
+msgid "Open Results"
+msgstr "Open Results"
+
+#: desktop/src/pages/Index.tsx:133
+msgid "Check system security"
+msgstr "Check system security"
+
+#: desktop/src/pages/Index.tsx:134
+msgid ""
+"Start with Essentials and Deep scans in Audit, then review hardening "
+"guidance and component setup."
+msgstr ""
+"Start with Essentials and Deep scans in Audit, then review hardening "
+"guidance and component setup."
+
+#: desktop/src/pages/Index.tsx:136
+msgid "Open Audit"
+msgstr "Open Audit"
+
+#: desktop/src/pages/Index.tsx:141
+msgid "Tune settings and guides"
+msgstr "Tune settings and guides"
+
+#: desktop/src/pages/Index.tsx:142
+msgid ""
+"Open Preferences for appearance, scanning, YARA rules, online checks, and "
+"diagnostics, or read the settings guide."
+msgstr ""
+"Open Preferences for appearance, scanning, YARA rules, online checks, and "
+"diagnostics, or read the settings guide."
+
+#: desktop/src/pages/Index.tsx:145
+msgid "Settings guide"
+msgstr "Settings guide"
 
 #: desktop/src/pages/Index.tsx:152
 msgid "No matches. Try a different word or clear the search."
@@ -6367,7 +6369,7 @@ msgid "Export JSON"
 msgstr "Exportar JSON"
 
 #: desktop/src/pages/Logs.tsx:430 desktop/src/pages/Logs.tsx:473
-#: desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Scan.tsx:913
 msgid "Clear All"
 msgstr "Limpar tudo"
 
@@ -6408,7 +6410,7 @@ msgid "Export Text"
 msgstr "Exportar texto"
 
 #: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:463
-#: desktop/src/pages/Results.tsx:230 desktop/src/pages/Scan.tsx:907
+#: desktop/src/pages/Results.tsx:230 desktop/src/pages/Scan.tsx:927
 msgid "Fullscreen"
 msgstr "Tela cheia"
 
@@ -6742,7 +6744,7 @@ msgstr "Sua proteção em um relance."
 msgid "Last Scan"
 msgstr "Última verificação"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:900
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:920
 msgid "Start Scan"
 msgstr "Iniciar verificação"
 
@@ -6758,7 +6760,7 @@ msgstr "Arquivos verificados"
 msgid "Threats found"
 msgstr "Ameaças encontradas"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:907
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:927
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "Ver resultados"
@@ -6919,7 +6921,7 @@ msgstr "Os nomes dos perfis padrão são protegidos"
 msgid "Description"
 msgstr "Descrição"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:894
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:914
 msgid "No targets added"
 msgstr "Nenhuma meta adicionada"
 
@@ -7548,7 +7550,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr "Arquivos inacessíveis adicionais não são exibidos nesta visualização."
 
 #: desktop/src/pages/Results.tsx:255 desktop/src/pages/Results.tsx:256
-#: desktop/src/pages/Scan.tsx:907 desktop/src/pages/Scan.tsx:952
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:972
 msgid "Scan details"
 msgstr "Detalhes da verificação"
 
@@ -7642,7 +7644,7 @@ msgstr[1] "Verificação concluída — {count} ameaças detectadas"
 msgid "Scan cancelled — partial results are available"
 msgstr "Verificação cancelada — resultados parciais estão disponíveis"
 
-#: desktop/src/pages/Scan.tsx:132 desktop/src/pages/Scan.tsx:819
+#: desktop/src/pages/Scan.tsx:132 desktop/src/pages/Scan.tsx:824
 msgid "Scan error"
 msgstr "Erro de verificação"
 
@@ -7729,7 +7731,7 @@ msgstr "Enviar"
 msgid "API key available"
 msgstr "Chave de API disponível"
 
-#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/Scan.tsx:922
 msgid "Scan with VirusTotal"
 msgstr "Verificar com o VirusTotal"
 
@@ -7828,38 +7830,38 @@ msgstr[1] "{count} detections reported"
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:453
+#: desktop/src/pages/Scan.tsx:455
 msgid "Unable to load scan profiles"
 msgstr "Não foi possível carregar os perfis de verificação"
 
-#: desktop/src/pages/Scan.tsx:460
+#: desktop/src/pages/Scan.tsx:462
 msgid "Unable to check scanner status"
 msgstr "Não foi possível verificar o status do mecanismo de verificação"
 
-#: desktop/src/pages/Scan.tsx:508
+#: desktop/src/pages/Scan.tsx:510
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:522 desktop/src/pages/Scan.tsx:615
+#: desktop/src/pages/Scan.tsx:524 desktop/src/pages/Scan.tsx:618
 msgid "Please select a file or folder to scan"
 msgstr "Selecione um arquivo ou uma pasta para verificar"
 
-#: desktop/src/pages/Scan.tsx:536
+#: desktop/src/pages/Scan.tsx:538
 msgid "Starting scan…"
 msgstr "Iniciando verificação…"
 
-#: desktop/src/pages/Scan.tsx:615
+#: desktop/src/pages/Scan.tsx:618
 msgid "Quick Scan profile has no valid targets"
 msgstr "O perfil Verificação rápida não tem destinos válidos"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:629 desktop/src/pages/Scan.tsx:733
-#: desktop/src/pages/Scan.tsx:803
+#: desktop/src/pages/Scan.tsx:632 desktop/src/pages/Scan.tsx:738
+#: desktop/src/pages/Scan.tsx:808
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr ""
 "Verificação em andamento — aguarde a conclusão antes de adicionar destinos"
 
-#: desktop/src/pages/Scan.tsx:649
+#: desktop/src/pages/Scan.tsx:653
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
@@ -7868,99 +7870,99 @@ msgstr[0] ""
 msgstr[1] ""
 "O VirusTotal verifica um arquivo por vez; {count} seleções foram ignoradas."
 
-#: desktop/src/pages/Scan.tsx:664 desktop/src/pages/Scan.tsx:812
+#: desktop/src/pages/Scan.tsx:668 desktop/src/pages/Scan.tsx:817
 msgid "Only local files and folders can be scanned"
 msgstr "Só é possível verificar arquivos e pastas locais"
 
-#: desktop/src/pages/Scan.tsx:742
+#: desktop/src/pages/Scan.tsx:747
 msgid "Unable to choose scan targets"
 msgstr "Não foi possível selecionar os destinos da verificação"
 
-#: desktop/src/pages/Scan.tsx:751
+#: desktop/src/pages/Scan.tsx:756
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:766
+#: desktop/src/pages/Scan.tsx:771
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:767
+#: desktop/src/pages/Scan.tsx:772
 msgid "Cancelling scan…"
 msgstr "Cancelando verificação…"
 
-#: desktop/src/pages/Scan.tsx:770 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Scan.tsx:775 desktop/src/pages/Urlscan.tsx:243
 #: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr "Não foi possível cancelar a verificação"
 
-#: desktop/src/pages/Scan.tsx:786
+#: desktop/src/pages/Scan.tsx:791
 msgid "Running EICAR test…"
 msgstr "Executando o teste EICAR…"
 
-#: desktop/src/pages/Scan.tsx:828
+#: desktop/src/pages/Scan.tsx:849
 msgid "Add one file to scan it with VirusTotal."
 msgstr "Adicione um arquivo para verificá-lo com o VirusTotal."
 
-#: desktop/src/pages/Scan.tsx:830
+#: desktop/src/pages/Scan.tsx:851
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "O VirusTotal verifica arquivos, não pastas. Escolha um arquivo para usá-lo."
 
-#: desktop/src/pages/Scan.tsx:832
+#: desktop/src/pages/Scan.tsx:853
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "O VirusTotal verifica um arquivo por vez. Remova os outros alvos para usá-lo."
 
-#: desktop/src/pages/Scan.tsx:837
+#: desktop/src/pages/Scan.tsx:858
 msgid "Backend"
 msgstr "Backend"
 
-#: desktop/src/pages/Scan.tsx:838
+#: desktop/src/pages/Scan.tsx:859
 msgid "Manage Profiles"
 msgstr "Gerenciar perfis"
 
-#: desktop/src/pages/Scan.tsx:844
+#: desktop/src/pages/Scan.tsx:865
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:862
+#: desktop/src/pages/Scan.tsx:883
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:863 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:884 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:866 desktop/src/pages/Scan.tsx:907
-msgid "Details"
-msgstr "Detalhes"
-
-#: desktop/src/pages/Scan.tsx:870 desktop/src/pages/Scan.tsx:883
+#: desktop/src/pages/Scan.tsx:889 desktop/src/pages/Scan.tsx:903
 msgid "Profile"
 msgstr "Perfil"
 
-#: desktop/src/pages/Scan.tsx:870 desktop/src/pages/Scan.tsx:889
+#: desktop/src/pages/Scan.tsx:889 desktop/src/pages/Scan.tsx:909
 msgid "No Profile (Manual)"
 msgstr "Nenhum perfil (manual)"
 
-#: desktop/src/pages/Scan.tsx:873
+#: desktop/src/pages/Scan.tsx:892
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Scan.tsx:899 desktop/src/pages/Scan.tsx:927
+msgid "Details"
+msgstr "Detalhes"
+
+#: desktop/src/pages/Scan.tsx:913
 msgid "Drop local files or folders here, or add them below."
 msgstr "Solte arquivos ou pastas locais aqui ou adicione-os abaixo."
 
-#: desktop/src/pages/Scan.tsx:901
+#: desktop/src/pages/Scan.tsx:921
 msgid "Run EICAR Test"
 msgstr "Executar teste EICAR"
 
-#: desktop/src/pages/Scan.tsx:903
+#: desktop/src/pages/Scan.tsx:923
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:915
+#: desktop/src/pages/Scan.tsx:935
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -7968,15 +7970,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:940
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:941
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:926
+#: desktop/src/pages/Scan.tsx:946
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -7984,49 +7986,49 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:927
+#: desktop/src/pages/Scan.tsx:947
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:928
+#: desktop/src/pages/Scan.tsx:948
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Scan.tsx:950
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Scan.tsx:950
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:938
+#: desktop/src/pages/Scan.tsx:958
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:942
+#: desktop/src/pages/Scan.tsx:962
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:943
+#: desktop/src/pages/Scan.tsx:963
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:945
+#: desktop/src/pages/Scan.tsx:965
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:949
+#: desktop/src/pages/Scan.tsx:969
 msgid "Virus database is not available"
 msgstr "O banco de dados de vírus não está disponível"
 
-#: desktop/src/pages/Scan.tsx:949
+#: desktop/src/pages/Scan.tsx:969
 msgid "Update the database before starting a scan."
 msgstr "Atualize o banco de dados antes de iniciar uma verificação."
 
-#: desktop/src/pages/Scan.tsx:949
+#: desktop/src/pages/Scan.tsx:969
 msgid "Open Database Updates"
 msgstr "Abrir atualizações do banco de dados"
 

@@ -23,6 +23,6 @@ Shortcuts are handled by the desktop frontend and work in every window and on ev
 | `Escape` | Close the open menu or dialog |
 | `Arrow Down` / `Home` / `End` | Move through an open menu |
 
-The sidebar footer also offers **Results**, **Profiles**, and **Preferences**. The header has a direct **About** button; the application menu keeps Preferences and Quit. `Ctrl+Q` never skips the close confirmation: an active scan first shows the scan-close dialog.
+The sidebar footer also offers **Results**, **Profiles**, **Guide index**, and **Preferences**. Every data view adds an **On this page** bar with section jump buttons and the same **Guide index** route. The header has a direct **About** button; the application menu keeps Preferences and Quit. `Ctrl+Q` never skips the close confirmation: an active scan first shows the scan-close dialog.
 
 If a shortcut appears not to work, check that focus is not inside a text field and that no dialog is open. On Wayland, keyboard shortcuts belong to the focused window; click the Linux Defender window first.

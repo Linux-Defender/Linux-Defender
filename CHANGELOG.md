@@ -190,6 +190,23 @@
 
 ### Changed
 
+- The responsive shell and scan flow were tightened without removing or reordering
+  existing destinations: `.section-index` now keeps its label and **Guide index**
+  button together in `.section-index-head` so the button never floats onto its own
+  row, narrow windows use one horizontally scrollable sidebar rail that scrolls
+  its active view into view and hide the duplicate shell title, the default
+  first-run window is 1120×760, Overview fits its five blocks at that size, and
+  the Guide index toolbar sits above a balanced Start here grid that steps to four
+  columns only at 1100px. **Scan overview** stays directly below
+  the Files/Website tabs, and a finished scan (including header Quick Scan from
+  another view) switches to Files & Folders, scrolls **Latest scan** into view,
+  and focuses it while keeping it in its accepted place above the shutdown and
+  Full system security check cards. `scripts/check-guide-index.py`,
+  `scripts/check-scan-layout.py`, `scripts/check-layout-fit.py` and their
+  mutation tests guard these rules, and new Playwright flows cover Quick Scan
+  focus, Overview fit at 1120×760, narrow alignment/rail behavior, and overflow
+  at 1120×760 through 360×480; docs, site guides, UI inventory and design notes
+  match.
 - The 0.8.0 release-notes draft and readiness handoff now match the shipped app:
   they describe the **Install {name}** setup actions, **Start**/**Stop clamd**
   controls, the Deep scans card with folded results and the removed Components

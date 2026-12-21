@@ -5,7 +5,9 @@ description: Select targets, interpret results, and test detection safely.
 
 ## Start a scan
 
-In **Scan**, choose **File** or **Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Quick Scan** there to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
+In **Scan**, use **Scan File or Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Scan System (Quick Scan)** in the header (or a Quick Scan shortcut) to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
+
+**Scan overview** sits directly below the **Files** and **Website** tabs, before any notice, profile, or target controls. Choosing Quick Scan from another view switches to **Files & Folders** so the result is never hidden under the Website tab.
 
 For one-off integrations, launch with paths:
 
@@ -28,6 +30,8 @@ The source build now ships the canonical `linux-defender` command, and the pre-r
 **Quick Scan** targets `~/Downloads`. **Full Scan** targets `/` and excludes `/proc`, `/sys`, `/dev`, `/run`, `/tmp`, `/var/cache`, and `/var/tmp`. **Home Folder** targets `~` and excludes `~/.cache` and `~/.local/share/Trash`.
 
 ## Results and detections
+
+**Latest scan** stays below the scan action row and above the shutdown and **Full system security check** cards. When a scan finishes, Linux Defender scrolls the **Latest scan** card into view and moves keyboard focus there; **On this page** can return to it at any time.
 
 Linux Defender displays clean, infected, error, or cancelled results with a file path and ClamAV detection name. If optional YARA-X is enabled, matches appear after ClamAV with a **Rule match (YARA)** badge and a `YARA.<rule>` name; treat them as indicators that need review, not confirmed malware, and check them individually before quarantining. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/). A cancelled scan keeps the partial result collected before cancellation. Severity badges are guidance derived from detection names, not proof of actual malware behavior. Treat critical/high detections urgently; for uncertain, low, or heuristic detections, quarantine first and investigate.
 

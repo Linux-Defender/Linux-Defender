@@ -101,6 +101,41 @@ class LayoutFit(unittest.TestCase):
         self.rewrite("  min-height: 24px;\n  padding-inline: 2px;\n", "  min-height: 19px;\n  padding-inline: 2px;\n")
         self.assert_rejected("below the 24px target")
 
+    def test_a_floating_guide_index_button_is_rejected(self) -> None:
+        self.rewrite(
+            "  grid-column: 3;\n  grid-row: 1;\n  margin: 0;\n",
+            "  grid-column: auto;\n  grid-row: 1;\n  margin-inline-start: auto;\n",
+        )
+        self.assert_rejected("Guide index")
+
+    def test_a_two_row_narrow_sidebar_is_rejected(self) -> None:
+        self.rewrite(
+            """  .sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;""",
+            """  .sidebar {
+    display: block;
+    overflow: visible;""",
+        )
+        self.assert_rejected("narrow sidebar")
+
+    def test_a_narrow_section_index_without_its_head_row_is_rejected(self) -> None:
+        self.rewrite(
+            "  .section-index-head {\n    display: flex;",
+            "  .section-index-head {\n    display: block;",
+        )
+        self.assert_rejected("narrow On this page")
+
+    def test_a_start_here_grid_that_can_orphan_is_rejected(self) -> None:
+        self.rewrite(
+            ".guide-index-quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }",
+            ".guide-index-quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }",
+        )
+        self.assert_rejected("Start here grid")
+
 
 if __name__ == "__main__":
     unittest.main()

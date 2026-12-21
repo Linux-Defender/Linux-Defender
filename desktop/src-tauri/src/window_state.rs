@@ -12,7 +12,7 @@ use std::{fs, io::ErrorKind, path::Path, sync::Mutex};
 
 const FILE_NAME: &str = "window_state.json";
 /// Size of a first start, in logical pixels.
-pub(crate) const DEFAULT_SIZE: (f64, f64) = (900.0, 700.0);
+pub(crate) const DEFAULT_SIZE: (f64, f64) = (1120.0, 760.0);
 /// Upper bound for a stored side, so a corrupt file cannot request a huge surface.
 const MAX_SIDE: f64 = 16_384.0;
 
@@ -180,6 +180,19 @@ mod tests {
     fn a_first_start_uses_the_default_size() {
         let temp = TempDir::new().unwrap();
         assert_eq!(load(temp.path(), MIN).unwrap(), WindowState::default());
+    }
+
+    #[test]
+    fn a_first_start_opens_a_comfortable_desktop_window() {
+        assert_eq!(DEFAULT_SIZE, (1120.0, 760.0));
+        assert!(
+            DEFAULT_SIZE.0 >= 1024.0,
+            "default width must fit the full page and sidebar"
+        );
+        assert!(
+            DEFAULT_SIZE.1 >= 700.0,
+            "default height must clear the page header and overview"
+        );
     }
 
     #[test]

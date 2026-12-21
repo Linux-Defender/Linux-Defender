@@ -9,7 +9,7 @@ Linux Defender keeps every existing view in its original sidebar position and ad
 
 **Guide index** sits in the sidebar footer directly above **Preferences**. The same destination is available from the compact **On this page** bar at the top of every data view and from the Preferences help row.
 
-The index has four parts:
+The search and result-count toolbar sits directly below the index summary, above **Start here**, so filtering stays visible before the longer lists. The index has four parts:
 
 1. **Start here** cards for a first scan, reviewing findings, checking system security, and tuning settings with direct guide links.
 2. **App views** in sidebar order. Each card opens the view and lists its sections as direct jump links.
@@ -17,6 +17,10 @@ The index has four parts:
 4. **Documentation and guides** grouped exactly as the documentation sidebar, with every guide, reference, and contributing page opening in your browser.
 
 Use the search field to filter views, sections, preference categories, and guides by any word. Clearing the field restores the full index.
+
+## Layout on different window sizes
+
+The same destinations and section order stay in place at every supported window size. **Start here** stays a balanced two-by-two grid on ordinary windows, becomes four across when the window is 1100px wide or more, and stacks in one column on narrow windows. The **On this page** bar keeps its label and **Guide index** button together on the first row, with the section chips wrapping as one full-width row below them on narrow windows, so the button never floats alone or adds an extra row. At 720px and narrower the sidebar remains one horizontally scrollable rail in its original order, and opening a view scrolls its active item into view.
 
 ## Jump within a page
 
@@ -30,4 +34,4 @@ Each Preferences category now selects its matching **Learn more** destination in
 
 ## What stays the same
 
-The Guide index is additive. Sidebar item order, page headers, cards, and lower sections keep their existing layout and behaviour. Keyboard shortcuts and the About dialog are unchanged. The index does not send anything externally; it only opens documentation pages in your default browser when you choose them.
+The Guide index is additive. Sidebar item order, page headers, cards, and lower sections keep their existing order and behaviour; responsive rules only adapt how those same items wrap or scroll in narrower windows. Keyboard shortcuts and the About dialog are unchanged. The index does not send anything externally; it only opens documentation pages in your default browser when you choose them.

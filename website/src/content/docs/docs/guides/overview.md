@@ -3,12 +3,13 @@ title: Start on the overview
 description: Read protection posture, totals, and readiness checks without over-trusting them.
 ---
 
-**Overview** is the view Linux Defender opens on, and `Ctrl+0` returns to it. It answers three questions: is protection current, what has been scanned so far, and is the scanner ready. Nothing on it changes settings or starts work on its own.
+**Overview** is the view Linux Defender opens on, and `Ctrl+0` returns to it. It answers three questions: is protection current, what has been scanned so far, and is the scanner ready. Nothing on it changes settings or starts work on its own. At the default 1120×760 window, protection status, **Latest scan** when history exists, **Scan Statistics**, **Protection checks**, and **Quick actions** fit on the page together; smaller windows scroll and the **On this page** bar jumps straight to each block.
 
 ## What the page contains
 
 - **Protection status:** the same status that [Statistics](/Linux-Defender/docs/guides/statistics/) shows, with the last scan time and how long ago it ran.
 - **Totals:** all-time scans, files checked, threats detected, and clean scans. These are lifetime counters, not a session summary, and they do not reset when you change the Statistics timeframe.
+- **Latest scan:** when scan history exists, the most recent result with its target, file count, threats, and **View Results** action. The card stays visible only for the current history and refreshes when a scan finishes.
 - **Protection checks:** the scanner engine and database availability reported by the native runtime, the last scan, and how many files are held in quarantine.
 - **Quick actions:** shortcuts into Quick Scan, the [System Security Check](/Linux-Defender/docs/guides/security-audit/), Database, Logs, and Quarantine. The security check opens the Audit view; it does not start a scan by itself.
 

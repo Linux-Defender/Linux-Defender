@@ -150,6 +150,8 @@ def check(root: Path = ROOT) -> list[str]:
     index_source = read(root / "desktop/src/appIndex.ts")
     page_source = read(root / "desktop/src/pages/Index.tsx")
     preferences = read(root / "desktop/src/pages/Preferences.tsx")
+    section_index = read(root / "desktop/src/SectionIndex.tsx")
+    scan_page = read(root / "desktop/src/pages/Scan.tsx")
 
     ids = page_ids(root)
     primary, more = sidebar_order(app)
@@ -279,8 +281,46 @@ def check(root: Path = ROOT) -> list[str]:
             failures.append(f"pages/Index.tsx no longer uses {needle}")
     if 'navigate("index")' not in preferences or 'aria-label={_("Open the guide index")}' not in preferences:
         failures.append("Preferences no longer offers the Guide index route")
-    if 'aria-label={_("Open the guide index")}' not in read(root / "desktop/src/SectionIndex.tsx"):
+    if 'aria-label={_("Open the guide index")}' not in section_index:
         failures.append("SectionIndex guide-index button lost its unique accessible name")
+    head_open = section_index.find('<div className="section-index-head">')
+    head_close = section_index.find("</div>", head_open) if head_open >= 0 else -1
+    links_open = section_index.find('<div className="section-index-links">')
+    label_pos = section_index.find('className="section-index-label"')
+    guide_pos = section_index.find('className="section-index-link section-index-all"')
+    if not (0 <= head_open < label_pos < head_close):
+        failures.append(
+            "SectionIndex must group the On this page label and Guide index button in .section-index-head"
+        )
+    if not (0 <= head_open < guide_pos < head_close < links_open):
+        failures.append(
+            "SectionIndex must keep the Guide index button aligned in .section-index-head, outside .section-index-links"
+        )
+    # A finished scan (and Quick Scan from the header) must bring Latest scan
+    # into view and focus it without moving the card from its accepted place.
+    for needle, description in (
+        ("export default function Scan({ active = true }", "accept the active page state"),
+        ("revealedResultRef.current === result", "reveal each new result once"),
+        ("target.focus({ preventScroll: true })", "focus the Latest scan card"),
+        ('target.scrollIntoView({ block: "center" })', "scroll the Latest scan card into view"),
+        ("ref={latestScanRef}", "bind the Latest scan card to the reveal ref"),
+        ("tabIndex={-1}", "make the Latest scan card programmatically focusable"),
+    ):
+        if needle not in scan_page:
+            failures.append(f"Scan.tsx must {description} after a scan finishes")
+    if scan_page.count('setScanMode("files")') < 4:
+        failures.append(
+            "Scan.tsx must switch to Files & Folders for profile starts, opened targets, dropped targets, and the tab"
+        )
+    # Narrow windows use one horizontally scrollable sidebar row; the active
+    # view must scroll into sight when navigation comes from inside the page.
+    for needle, description in (
+        ('window.matchMedia("(max-width: 720px)")', "detect the narrow sidebar layout"),
+        ('[aria-current="page"]', "find the active sidebar item"),
+        ("sidebar.scrollLeft", "scroll the narrow sidebar rail to the active item"),
+    ):
+        if needle not in app:
+            failures.append(f"App.tsx must {description}")
 
     return failures
 

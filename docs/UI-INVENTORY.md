@@ -24,13 +24,20 @@ accessibility work while adopting safe upstream ideas additively.
 - Header actions: Scan File or Folder split menu, Scan System (Quick Scan), direct About button, application
   menu (Preferences / Quit): `App.tsx` header section. Keep `.header-title` at `flex: 1 1 auto` and
   `.header-actions` at `flex: 0 0 auto` in `styles.css`: a 100%-width title squeezes the actions into
-  a wrapped row that overlaps the page header at narrow window widths.
+  a wrapped row that overlaps the page header at narrow window widths. Under 720px the
+  duplicate shell title is hidden on non-Preferences pages so the actions row stays
+  readable; Preferences keeps its Back/Preferences/Save header.
+- Window: first run opens at 1120×760 logical pixels (minimum 360×480), and
+  `window_state.rs` restores the later normal size and maximized state.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
   statistics, audit, network) plus a sidebar footer for Results, Profiles,
   **Guide index** and Preferences (also reachable from the application menu):
   `App.tsx`, `desktop/src/pageId.ts`. Keep every existing item in its original
   position and look; the 35th inline SVG icon is the open-book glyph used for
-  Guide index and the compact in-page contents bar.
+  Guide index and the compact in-page contents bar. At 720px and narrower the
+  sidebar stays one horizontally scrollable rail in the same order (no wrapped
+  two-row pills, no clipped overflow); `App.tsx` scrolls the active item into
+  view when the page changes.
 - Keyboard navigation: Ctrl+0..8, Ctrl+S/U/,/Q, Arrow/Home/End in menus and tablists,
   Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`.
   The canonical user-facing list lives in the website keyboard-shortcuts reference. The About dialog also lists every shortcut in-app; keep both in sync.
@@ -47,8 +54,10 @@ accessibility work while adopting safe upstream ideas additively.
 
 - **Overview** (`pages/Overview.tsx`): protection hero, metric cards, protection checks,
   quick actions and Latest scan card. The four Scan Statistics cards use
-  `.statistics-grid-four`: two balanced rows at the default 900×700 window and four across
-  only when there is room, so a single orphan card can never sit alone on its own row.
+  `.statistics-grid-four`: two balanced rows at 900×700 and four across when there is room,
+  so a single orphan card can never sit alone on its own row. At the default
+  1120×760 window the hero, Latest scan (when present), statistics, protection checks,
+  and quick actions all fit above the bottom edge; smaller windows scroll.
   Keep the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
@@ -58,10 +67,13 @@ accessibility work while adopting safe upstream ideas additively.
   target row recovers the persisted non-identifying target count from history instead of
   claiming that no target was recorded; the in-session path remains visible until then.
 - **Scan** (`pages/Scan.tsx`): Files/Website tabs, a **Scan overview** summary card
-  (selected profile, target count, database state), profile select, drag-and-drop targets,
+  (selected profile, target count, database state) directly below the tabs before any
+  notice, profile, or target controls, then profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
-  Keep the Latest scan summary above the Full system security check callout; the action
-  row sits between the target list and those two cards.
+  Keep the Latest scan summary above the shutdown and Full system security check callouts;
+  the action row sits between the target list and those cards. Starting Quick Scan (or a
+  profile, dropped target, or overview shortcut) selects Files & Folders, and a finished
+  scan scrolls the Latest scan card into view once and focuses it without moving it.
 - **Database** (`pages/Database.tsx`): a **Database overview** summary card (FreshClam,
   update service, database freshness), host FreshClam/service status, official base
   databases, custom signature providers, normal/force/cancel update and terminal log.
@@ -165,16 +177,19 @@ accessibility work while adopting safe upstream ideas additively.
   actions, copy/export, fullscreen log, verdict/status badges.
 - **Guide index** (`pages/Index.tsx`, `desktop/src/appIndex.ts`,
   `desktop/src/SectionIndex.tsx`): an additive book-style table of contents in
-  the sidebar footer directly above Preferences. It has four Start here cards in a two-by-two grid,
-  a three-fact summary card, search across views/sections/preferences/docs, App views in sidebar order
-  with direct section buttons, all 13 Preferences categories grouped as in
-  Preferences, and every website guide/reference/contributing page in docs
-  sidebar order. `SectionIndex.tsx` renders one compact **On this page** bar
+  the sidebar footer directly above Preferences. It has a three-fact summary card,
+  a search/status toolbar directly below it, four Start here cards in a two-by-two
+  grid (four across at 1100px and wider, one column under 720px), search across
+  views/sections/preferences/docs, App views in sidebar order with direct section
+  buttons, all 13 Preferences categories grouped as in Preferences, and every
+  website guide/reference/contributing page in docs sidebar order. `SectionIndex.tsx` renders one compact **On this page** bar
   below every data page's header (Overview, Scan, Database, Logs, Components,
   Quarantine, Statistics, Audit, Network, Profiles, Results) with jump buttons
-  for its real section anchors plus a **Guide index** route; `App.tsx` resolves
-  `args.section` links after the page mounts, scrolls to the target and focuses
-  it for keyboard users. Page contents and existing card order/layout must not
+  for its real section anchors plus a **Guide index** route; its label and Guide
+  index button share `.section-index-head` so the Guide index chip never floats
+  alone, and under 720px the chips wrap as one full-width row below them.
+  `App.tsx` resolves `args.section` links after the page mounts, scrolls to the
+  target and focuses it for keyboard users. Page contents and existing card order/layout must not
   move when this bar is present. Every Preferences category keeps its own
   resolving guide URL in `PREFERENCE_GROUPS`, and the help row adds a unique
   **Guide index** route beside the contextual **Learn more** link.

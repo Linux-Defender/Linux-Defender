@@ -64,6 +64,43 @@ class GuideIndexTests(TestCase):
         failures = checker.check(root)
         self.assertTrue(any("missing docs page" in item for item in failures), failures)
 
+    def test_missing_section_index_head_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        source = source.replace('className="section-index-head"', 'className="section-index-meta"')
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("group the On this page label" in item for item in failures), failures)
+
+    def test_guide_index_button_moved_back_into_links_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        button = """        <button aria-label={_("Open the guide index")} className="section-index-link section-index-all" type="button" onClick={() => navigate("index")}>
+          <Icon name="book" />{_("Guide index")}
+        </button>
+"""
+        self.assertIn(button, source)
+        source = source.replace(button, "", 1)
+        source = source.replace(
+            '      <div className="section-index-links">\n',
+            '      <div className="section-index-links">\n' + button,
+            1,
+        )
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("keep the Guide index button aligned" in item for item in failures), failures)
+
+    def test_missing_latest_scan_reveal_fails(self) -> None:
+        root = self.fixture()
+        page = root / "desktop/src/pages/Scan.tsx"
+        source = page.read_text(encoding="utf-8")
+        source = source.replace('target.scrollIntoView({ block: "center" })', 'target.scrollIntoView({ block: "start" })', 1)
+        page.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("scroll the Latest scan card into view" in item for item in failures), failures)
+
     def test_missing_preference_guide_fails(self) -> None:
         root = self.fixture()
         prefs = root / "desktop/src/pages/Preferences.tsx"

@@ -409,7 +409,7 @@ function VirusTotalFolderDialog({ path, onClose }: { path: string; onClose: () =
   </Modal>;
 }
 
-export default function Scan() {
+export default function Scan({ active = true }: { active?: boolean }) {
   const [scanMode, setScanMode] = useState<"files" | "website">("files");
   useEffect(() => {
     const onNavigate = (event: Event): void => {
@@ -430,6 +430,8 @@ export default function Scan() {
   const [progress, setProgress] = useState<ScanProgress>({});
   const [liveThreats, setLiveThreats] = useState<Threat[]>([]);
   const [result, setResult] = useState<ScanResult | null>(null);
+  const latestScanRef = useRef<HTMLElement | null>(null);
+  const revealedResultRef = useRef<ScanResult | null>(null);
   const [notice, setNotice] = useState<StatusNotice | null>(null);
   const [missingDatabase, setMissingDatabase] = useState(false);
   const [vtPath, setVtPath] = useState<string | null>(null);
@@ -611,6 +613,7 @@ export default function Scan() {
     setProfileId(profile.id);
     replacePaths(profile.targets);
     if (pending.start) {
+      setScanMode("files");
       if (profile.targets.length > 0) startAfterTargets.current = true;
       else setNotice({ kind: "warning", message: profile.name === "Quick Scan" ? _("Quick Scan profile has no valid targets") : _("Please select a file or folder to scan") });
     }
@@ -642,6 +645,7 @@ export default function Scan() {
         ? payload.paths.filter((path): path is string => typeof path === "string").map(localPath).filter((path): path is string => path !== null)
         : [];
       if (requested.length === 0) return;
+      setScanMode("files");
       if (typeof payload?.profile_id === "string") setProfileId(payload.profile_id);
       replacePaths(requested);
       if (payload?.virustotal === true) {
@@ -664,6 +668,7 @@ export default function Scan() {
         setNotice({ kind: "error", message: _("Only local files and folders can be scanned") });
         return;
       }
+      setScanMode("files");
       addPaths(requested);
     };
     const pageSelected = (event: Event) => {
@@ -823,6 +828,22 @@ export default function Scan() {
   const detailChunks = useMemo<readonly string[]>(() => result ? scanLogChunks(result) : [], [result]);
   const resultStatus = result?.status === "infected" ? "warning" : result?.status === "error" ? "error" : result?.status === "clean" ? "success" : "";
 
+  // A finished scan (including Quick Scan from the header) brings the Latest
+  // scan card into view and gives it keyboard focus, once per result. The
+  // card keeps its existing place below the actions and above the after-scan
+  // cards; this only saves hunting for it below the fold.
+  useEffect(() => {
+    if (!result || !active || revealedResultRef.current === result) return;
+    const frame = window.requestAnimationFrame(() => {
+      const target = latestScanRef.current;
+      if (!target) return;
+      revealedResultRef.current = result;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [active, result]);
+
   const virusTotal = virusTotalActionState(paths, vtTarget, scanning);
   const virusTotalHint = virusTotal.hint === "empty"
     ? _("Add one file to scan it with VirusTotal.")
@@ -863,8 +884,6 @@ export default function Scan() {
       <button type="button" role="tab" id="scan-website-tab" tabIndex={scanMode === "website" ? 0 : -1} aria-controls="scan-website-panel" aria-selected={scanMode === "website"} disabled={scanning} onClick={() => setScanMode("website")}>{_("Website URL")}</button>
     </div>
     <div id="scan-files-panel" role="tabpanel" aria-labelledby="scan-files-tab" hidden={scanMode !== "files"}>
-    {notice && <div className={`notice ${notice.kind}`} role={notice.kind === "error" ? "alert" : "status"}><strong>{notice.message}</strong>{notice.detail && <details><summary>{_("Details")}</summary><pre className="monospace">{notice.detail}</pre></details>}</div>}
-
     <SummaryCard
       facts={[
         { label: _("Profile"), value: selectedProfile ? profileLabel(selectedProfile) : _("No Profile (Manual)") },
@@ -877,6 +896,7 @@ export default function Scan() {
       heading={_("Scan overview")}
       id="scan-summary-heading"
     />
+    {notice && <div className={`notice ${notice.kind}`} role={notice.kind === "error" ? "alert" : "status"}><strong>{notice.message}</strong>{notice.detail && <details><summary>{_("Details")}</summary><pre className="monospace">{notice.detail}</pre></details>}</div>}
 
     <section aria-labelledby="scan-profile-title">
       <h2 id="scan-profile-title" className="section-heading">{_("Scan Profile")}</h2>
@@ -904,7 +924,7 @@ export default function Scan() {
       {virusTotalHint && <p id="virustotal-hint" className="scan-actions-hint">{virusTotalHint}</p>}
     </div>
 
-    {result && <><section className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span></div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
+    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span></div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
 
     <div className="scan-after-grid">
       <section className="preference-section scan-after-card" aria-labelledby="scan-after-title">

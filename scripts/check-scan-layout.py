@@ -4,8 +4,10 @@
 The Scan tab once put four 32px icon-only buttons at the very bottom, below two
 reference cards, with the latest result under all of it. Nothing caught it
 because nothing stated the expectation. This gate states it: inside the Files
-panel the action row must come first, the result must follow it, and both must
-stay above the reference cards; every scan action must carry visible text.
+panel the Scan overview card comes first, the action row precedes the result,
+and both stay above the reference cards; every scan action must carry visible
+text. A finished scan must also focus and scroll the Latest scan card into view
+without moving it from that accepted place.
 """
 from __future__ import annotations
 
@@ -44,6 +46,41 @@ def main() -> int:
                 "the Scan tab must read actions, then the latest result, then the "
                 f"reference cards; found {' -> '.join(order)}"
             )
+
+    # The summary belongs directly under the tabs, before any transient notice
+    # or the profile/target controls, so Scan overview is visible immediately.
+    reading = {
+        "the Scan overview card": page.find('id="scan-summary-heading"'),
+        "the status notice": page.find("{notice && <div"),
+        "the profile section": page.find('id="scan-profile-title"'),
+        "the target section": page.find('id="scan-targets-title"'),
+    }
+    missing_reading = [label for label, index in reading.items() if index < 0]
+    if missing_reading:
+        failures.append(f"missing from the Files panel: {', '.join(missing_reading)}")
+    elif list(reading.values()) != sorted(reading.values()):
+        order = sorted(reading, key=reading.get)
+        failures.append(
+            "Scan overview must sit directly under the tabs, above the status notice, "
+            f"profile and targets; found {' -> '.join(order)}"
+        )
+
+    # A completed (or Quick) scan focuses and reveals Latest scan once, without
+    # moving the card out of its accepted place below the action row.
+    for needle, description in (
+        ("export default function Scan({ active = true }", "accept the active page state"),
+        ("const latestScanRef", "bind a ref to the Latest scan card"),
+        ("revealedResultRef.current === result", "reveal each new result once"),
+        ('ref={latestScanRef} tabIndex={-1}', "make the Latest scan card focusable"),
+        ("target.focus({ preventScroll: true })", "focus the Latest scan card"),
+        ('target.scrollIntoView({ block: "center" })', "scroll the Latest scan card into view"),
+    ):
+        if needle not in page:
+            failures.append(f"Scan.tsx must {description} after a scan finishes")
+    if page.count('setScanMode("files")') < 4:
+        failures.append(
+            "Scan.tsx must switch to Files & Folders for profile starts, opened targets, dropped targets, and the tab"
+        )
 
     # A row of nameless glyphs is not an interface. Every action needs text.
     actions = re.search(
@@ -95,7 +132,7 @@ def main() -> int:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Scan layout OK: actions, then result, then reference cards; every action is labelled")
+    print("Scan layout OK: overview first, actions, result focus/reveal, reference cards; every action is labelled")
     return 0
 
 

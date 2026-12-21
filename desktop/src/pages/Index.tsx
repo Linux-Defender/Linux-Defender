@@ -89,6 +89,27 @@ export default function Index(): JSX.Element {
         id="guide-index-summary-heading"
       />
 
+      <div className="guide-index-toolbar">
+        <label className="search-field guide-index-search">
+          <span className="sr-only">{_("Search the guide index")}</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.currentTarget.value)}
+            placeholder={_("Search views, sections, preferences, and guides")}
+          />
+        </label>
+        <span className="muted" role="status">
+          {normalized
+            ? _("Showing {views} views, {sections} sections, and {guides} guides", {
+              views: visibleViews.length,
+              sections: visibleSectionCount,
+              guides: visibleDocumentCount,
+            })
+            : ngettext("{count} view and guide entry", "{count} view and guide entries", visibleViews.length + sectionTotal + documentTotal, { count: visibleViews.length + sectionTotal + documentTotal })}
+        </span>
+      </div>
+
       <section className="card guide-index-quick" aria-labelledby="guide-index-quick-heading">
         <h2 className="section-heading" id="guide-index-quick-heading">{_("Start here")}</h2>
         <div className="guide-index-quick-grid">
@@ -126,27 +147,6 @@ export default function Index(): JSX.Element {
           </article>
         </div>
       </section>
-
-      <div className="guide-index-toolbar">
-        <label className="search-field guide-index-search">
-          <span className="sr-only">{_("Search the guide index")}</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            placeholder={_("Search views, sections, preferences, and guides")}
-          />
-        </label>
-        <span className="muted" role="status">
-          {normalized
-            ? _("Showing {views} views, {sections} sections, and {guides} guides", {
-              views: visibleViews.length,
-              sections: visibleSectionCount,
-              guides: visibleDocumentCount,
-            })
-            : ngettext("{count} view and guide entry", "{count} view and guide entries", visibleViews.length + sectionTotal + documentTotal, { count: visibleViews.length + sectionTotal + documentTotal })}
-        </span>
-      </div>
 
       {normalized && visibleViews.length === 0 && visibleDocs.length === 0
         ? <p className="card empty-state guide-index-empty">{_("No matches. Try a different word or clear the search.")}</p>

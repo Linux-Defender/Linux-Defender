@@ -66,8 +66,8 @@ class ScanLayout(unittest.TestCase):
             block = cards.group(0)
             text = text.replace(block, "", 1)
             return text.replace(
-                '    {result && <><section className="scan-result-summary',
-                block + '    {result && <><section className="scan-result-summary',
+                '    {result && <><section ref={latestScanRef}',
+                block + '    {result && <><section ref={latestScanRef}',
                 1,
             )
 
@@ -85,6 +85,38 @@ class ScanLayout(unittest.TestCase):
 
         self.rewrite(change)
         self.assert_rejected("must read actions, then the latest result")
+
+    def test_scan_overview_below_a_notice_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            notice = next(line for line in text.splitlines() if line.strip().startswith("{notice && <div"))
+            text = text.replace(notice + "\n", "", 1)
+            anchor = '    <SummaryCard\n'
+            assert anchor in text
+            return text.replace(anchor, notice + "\n" + anchor, 1)
+
+        self.rewrite(change)
+        self.assert_rejected("Scan overview must sit directly under the tabs")
+
+    def test_latest_scan_that_does_not_scroll_into_view_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            return text.replace('target.scrollIntoView({ block: "center" })', 'target.scrollIntoView({ block: "start" })', 1)
+
+        self.rewrite(change)
+        self.assert_rejected("scroll the Latest scan card into view")
+
+    def test_latest_scan_that_cannot_receive_focus_is_rejected(self) -> None:
+        def change(text: str) -> str:
+            return text.replace("ref={latestScanRef} tabIndex={-1}", "ref={latestScanRef}", 1)
+
+        self.rewrite(change)
+        self.assert_rejected("make the Latest scan card focusable")
+
+    def test_quick_scan_staying_on_website_tab_is_rejected(self) -> None:
+        def remove_one(text: str) -> str:
+            return text.replace('      setScanMode("files");\n', "", 1)
+
+        self.rewrite(remove_one)
+        self.assert_rejected("switch to Files & Folders")
 
     def test_an_icon_only_button_is_rejected(self) -> None:
         def change(text: str) -> str:

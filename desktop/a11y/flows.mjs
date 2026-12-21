@@ -30,8 +30,8 @@ after(async () => {
  * Open the app. `overrides` runs in the page before the app starts and may set
  * window.__mockOverrides; native failures are thrown as strings, like Tauri does.
  */
-async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)" } = {}) {
-  const context = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1100, height: 760 } });
+async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport = { width: 1100, height: 760 } } = {}) {
+  const context = await browser.newContext({ reducedMotion: "reduce", viewport });
   const page = await context.newPage();
   const consoleText = [];
   const pageErrors = [];
@@ -64,6 +64,7 @@ describe("scan", () => {
     const app = await openApp();
     await startScan(app.page);
     await app.page.locator("#latest-scan-title").waitFor();
+    await app.page.waitForFunction(() => document.activeElement?.classList.contains("scan-result-summary"));
     assert.equal(await app.page.locator("#scan-files-panel > .notice").innerText(), "Scan complete — 2 threats detected");
     const summary = await app.page.locator(".scan-result-summary").innerText();
     assert.match(summary, /1280 files scanned/);
@@ -72,6 +73,34 @@ describe("scan", () => {
     assert.deepEqual(scan.paths, ["/home/user/Downloads"]);
     await app.page.getByRole("button", { name: "View Results" }).click();
     await app.page.locator(".results-page").getByText("Win.Test.EICAR_HDB-1").first().waitFor();
+    await app.close();
+  });
+
+  test("Quick Scan from the header switches to files and reveals and focuses Latest scan", async () => {
+    const app = await openApp(undefined, undefined, { viewport: { width: 521, height: 789 } });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL", exact: true }).click();
+    await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    await app.page.waitForFunction(() => document.activeElement?.classList.contains("scan-result-summary"));
+    const state = await app.page.evaluate(() => {
+      const card = document.querySelector(".scan-result-summary");
+      const rect = card.getBoundingClientRect();
+      return {
+        filesTab: document.querySelector("#scan-files-tab")?.getAttribute("aria-selected"),
+        panelHidden: document.querySelector("#scan-files-panel")?.hidden,
+        text: card.innerText,
+        top: rect.top,
+        bottom: rect.bottom,
+        viewportHeight: window.innerHeight,
+      };
+    });
+    assert.equal(state.filesTab, "true", "Quick Scan returns to the Files & Folders panel");
+    assert.equal(state.panelHidden, false);
+    assert.match(state.text, /Latest scan/);
+    assert.match(state.text, /1280 files scanned/);
+    assert.ok(state.top >= 0 && state.bottom <= state.viewportHeight,
+      `Latest scan must be visible after Quick Scan (${state.top}..${state.bottom} in ${state.viewportHeight})`);
     await app.close();
   });
 
@@ -1004,6 +1033,35 @@ describe("page organization and summaries", () => {
     assert.match(statusText, /Protected/);
     await app.close();
   });
+
+  test("Overview fits all five sections in the default 1120x760 window", async () => {
+    const app = await openApp(undefined, undefined, { viewport: { width: 1120, height: 760 } });
+    await app.page.locator(".overview-columns .overview-check").first().waitFor();
+    await app.page.locator(".overview-columns .quick-actions button").first().waitFor();
+    const layout = await app.page.evaluate(() => {
+      const scroller = document.querySelector(".page-scroll");
+      const columns = document.querySelector(".overview-columns").getBoundingClientRect();
+      const bar = document.querySelector(".section-index").getBoundingClientRect();
+      const label = document.querySelector(".section-index-label").getBoundingClientRect();
+      const guide = document.querySelector(".section-index-all").getBoundingClientRect();
+      return {
+        scrollHeight: scroller.scrollHeight,
+        clientHeight: scroller.clientHeight,
+        columnsBottom: columns.bottom,
+        viewportHeight: window.innerHeight,
+        barHeight: bar.height,
+        labelTop: label.top,
+        guideTop: guide.top,
+      };
+    });
+    assert.ok(layout.scrollHeight <= layout.clientHeight,
+      `Overview must not need vertical scrolling at the default window (${layout.scrollHeight} > ${layout.clientHeight})`);
+    assert.ok(layout.columnsBottom <= layout.viewportHeight,
+      `Quick Actions and Protection checks must fit above the fold (${layout.columnsBottom} > ${layout.viewportHeight})`);
+    assert.ok(layout.barHeight <= 40, `On this page fits one row at the default window (${layout.barHeight}px)`);
+    assert.ok(Math.abs(layout.labelTop - layout.guideTop) <= 2, "Guide index aligns with the On this page label");
+    await app.close();
+  });
 });
 
 
@@ -1046,6 +1104,119 @@ describe("guide index and in-page contents", () => {
     await app.page.locator('section.content-page[data-page="audit"]:not([hidden])').waitFor();
     await app.page.getByRole("navigation", { name: "On this page" }).getByRole("button", { name: "Jump to Deep scans", exact: true }).click();
     await app.page.waitForFunction(() => document.activeElement?.id === "deep-scans-heading");
+    await app.close();
+  });
+});
+
+describe("responsive layout", () => {
+  test("a narrow window keeps one sidebar rail and aligns the On this page bar", async () => {
+    const app = await openApp(undefined, undefined, { viewport: { width: 521, height: 789 } });
+    const layout = await app.page.evaluate(() => {
+      const sidebar = document.querySelector(".sidebar");
+      const items = [...sidebar.querySelectorAll(".navigation-item")].map((el) => el.getBoundingClientRect());
+      const bar = document.querySelector(".section-index");
+      const barRect = bar.getBoundingClientRect();
+      const label = bar.querySelector(".section-index-label").getBoundingClientRect();
+      const guide = bar.querySelector(".section-index-all").getBoundingClientRect();
+      const chips = [...bar.querySelectorAll(".section-index-links .section-index-link")].map((el) => el.getBoundingClientRect());
+      const header = document.querySelector(".headerbar").getBoundingClientRect();
+      const actions = document.querySelector(".header-actions").getBoundingClientRect();
+      return {
+        sidebarRows: new Set(items.map((rect) => Math.round(rect.top))).size,
+        sidebarHeight: sidebar.getBoundingClientRect().height,
+        sidebarScrollWidth: sidebar.scrollWidth,
+        sidebarClientWidth: sidebar.clientWidth,
+        headerHeight: header.height,
+        actionsHeight: actions.height,
+        headerOverflow: header.right > window.innerWidth + 1,
+        bar: { left: barRect.left, right: barRect.right },
+        labelTop: label.top,
+        guideTop: guide.top,
+        guide: { left: guide.left, right: guide.right },
+        chips: chips.map((rect) => ({ left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom })),
+        pageOverflow: document.querySelector(".page-scroll").scrollWidth - document.querySelector(".page-scroll").clientWidth,
+      };
+    });
+    assert.equal(layout.sidebarRows, 1, "all sidebar items share one horizontal row");
+    assert.ok(layout.sidebarHeight <= 50, `narrow sidebar is compact (${layout.sidebarHeight}px)`);
+    assert.ok(layout.sidebarScrollWidth > layout.sidebarClientWidth, "narrow sidebar scrolls sideways instead of clipping rows");
+    assert.ok(layout.actionsHeight <= 40, `header actions fit one row at 521px (${layout.actionsHeight}px)`);
+    assert.ok(layout.headerHeight <= 96, `header stays compact at 521px (${layout.headerHeight}px)`);
+    assert.equal(layout.headerOverflow, false);
+    assert.ok(Math.abs(layout.labelTop - layout.guideTop) <= 2, "Guide index stays in the On this page label row");
+    assert.ok(layout.guide.left >= layout.bar.left - 1 && layout.guide.right <= layout.bar.right + 1,
+      "Guide index stays inside the On this page bar");
+    assert.ok(layout.chips.every((chip) => chip.left >= layout.bar.left - 1 && chip.right <= layout.bar.right + 1),
+      "every On this page chip fits inside the bar");
+    assert.ok(layout.chips.every((chip) => chip.top >= layout.labelTop + 20),
+      "section chips wrap below the label and Guide index row");
+    assert.equal(layout.pageOverflow, 0);
+
+    await app.page.getByRole("navigation", { name: "On this page" })
+      .getByRole("button", { name: "Open the guide index", exact: true }).click();
+    await app.page.locator("#guide-index-title").waitFor();
+    const rail = await app.page.evaluate(() => {
+      const sidebar = document.querySelector(".sidebar");
+      const active = sidebar.querySelector('[aria-current="page"]');
+      const railRect = sidebar.getBoundingClientRect();
+      const activeRect = active.getBoundingClientRect();
+      return {
+        active: active.innerText,
+        scrollLeft: sidebar.scrollLeft,
+        visible: activeRect.left >= railRect.left - 1 && activeRect.right <= railRect.right + 1,
+      };
+    });
+    assert.match(rail.active, /Guide index/);
+    assert.ok(rail.scrollLeft > 0, "the narrow sidebar scrolls toward Guide index");
+    assert.equal(rail.visible, true, "the active Guide index item is visible in the narrow rail");
+    await app.close();
+  });
+
+  test("every supported width keeps pages and controls inside the window", async () => {
+    const app = await openApp();
+    const sizes = [
+      [1120, 760],
+      [900, 700],
+      [768, 700],
+      [521, 789],
+      [390, 844],
+      [360, 480],
+    ];
+    const destinations = [
+      "Overview (Ctrl+0)",
+      "Scan (Ctrl+1)",
+      "Database (Ctrl+2)",
+      "Components (Ctrl+4)",
+      "Statistics (Ctrl+6)",
+      "Audit (Ctrl+7)",
+      "Network (Ctrl+8)",
+      "Guide index",
+    ];
+    for (const [width, height] of sizes) {
+      await app.page.setViewportSize({ width, height });
+      for (const destination of destinations) {
+        await nav(app.page, destination);
+        await app.page.locator("section.content-page:not([hidden])").waitFor();
+        const metrics = await app.page.evaluate(() => {
+          const scroller = document.querySelector(".page-scroll");
+          const header = document.querySelector(".headerbar").getBoundingClientRect();
+          const actions = document.querySelector(".header-actions")?.getBoundingClientRect();
+          const bar = document.querySelector("section.content-page:not([hidden]) .section-index")?.getBoundingClientRect();
+          return {
+            docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            pageOverflow: scroller.scrollWidth - scroller.clientWidth,
+            headerOverflow: header.left < -1 || header.right > window.innerWidth + 1,
+            actionsOverflow: actions ? actions.left < -1 || actions.right > window.innerWidth + 1 : false,
+            barOverflow: bar ? bar.left < -1 || bar.right > window.innerWidth + 1 : false,
+          };
+        });
+        assert.equal(metrics.docOverflow, 0, `${width}x${height} ${destination}: document overflows sideways`);
+        assert.equal(metrics.pageOverflow, 0, `${width}x${height} ${destination}: page content overflows sideways`);
+        assert.equal(metrics.headerOverflow, false, `${width}x${height} ${destination}: header leaves the window`);
+        assert.equal(metrics.actionsOverflow, false, `${width}x${height} ${destination}: header actions leave the window`);
+        assert.equal(metrics.barOverflow, false, `${width}x${height} ${destination}: On this page bar leaves the window`);
+      }
+    }
     await app.close();
   });
 });

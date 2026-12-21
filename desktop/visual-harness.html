@@ -21,7 +21,7 @@
             if (a === "settings.get") return {};
             if (a === "privileged.status") return { installed: true, installable: false, needs_onboarding: false, version: "0.7.6", state: "installed", detail: null };
             if (a === "profiles.list") return { profiles: [{
-              id: "quick", name: "Quick Scan", targets: [], exclusions: { paths: [], patterns: [] },
+              id: "quick", name: "Quick Scan", targets: ["/home/kira/Downloads"], exclusions: { paths: [], patterns: [] },
               is_default: true, description: "Fast scan of the Downloads folder for quick threat detection", options: {}
             }] };
             if (a === "logs.statistics") {
@@ -45,6 +45,16 @@
                 }
               };
             }
+            if (a === "scanner.scan") return {
+              status: "clean", path: "/home/kira/Downloads", scanned_files: 1280,
+              scanned_dirs: 24, infected_count: 0, threat_details: [],
+              skipped_files: [], skipped_count: 0
+            };
+            if (a === "scanner.eicar") return {
+              status: "infected", path: "eicar.com", scanned_files: 1,
+              infected_count: 1, threat_details: [{ file_path: "eicar.com", threat_name: "Win.Test.EICAR_HDB-1", category: "test", severity: "low" }],
+              skipped_files: [], skipped_count: 0
+            };
             if (a === "scanner.status") return {
               available: true, backend: "clamscan", active_backend: "clamscan",
               configured_backend: "auto", database_available: true,

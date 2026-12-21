@@ -32,6 +32,19 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   published `guides/guide-index.md` page documents the map, and
   `scripts/check-guide-index.py` with mutation tests plus Playwright flows guard
   the layout and links.
+- The app opens at a comfortable 1120×760 first-run window (minimum 360×480)
+  and remembers later size changes. Overview fits protection status, Latest
+  scan, Scan Statistics, Protection checks, and Quick Actions at that default
+  size. On narrow windows the sidebar remains one horizontally scrollable rail
+  with the active view kept in view, the duplicate shell title collapses, and
+  the **On this page** bar keeps its label and **Guide index** button together
+  while its section chips wrap below. The Guide index search toolbar is visible
+  above a balanced Start here grid, and **Scan overview** sits directly under
+  the Files/Website tabs. A finished scan switches to Files & Folders, scrolls
+  **Latest scan** into view and focuses it while keeping it in its accepted spot
+  above the shutdown and Full System Security Check cards. `guides/guide-index.md`,
+  `guides/scanning.md`, `guides/overview.md`, getting-started, keyboard-shortcuts,
+  UI inventory and design notes document the same behavior.
 - Network shows real sockets: listener/connection cards, service names beside
   well-known ports, reachability pills that pair colour with words, VirusTotal
   and open/copy actions, and filters that match service and port.

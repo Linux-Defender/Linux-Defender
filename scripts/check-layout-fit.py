@@ -31,6 +31,24 @@ def declarations(styles: str, selector: str) -> str:
     return "\n".join(rules(styles, selector))
 
 
+def media_bodies(styles: str, query: str) -> list[str]:
+    """Every body of an @media block matching a literal query fragment."""
+    bodies: list[str] = []
+    pattern = re.compile(r"@media\s*\(\s*" + re.escape(query) + r"\s*\)\s*\{")
+    for match in pattern.finditer(styles):
+        depth = 1
+        index = match.end()
+        while index < len(styles) and depth:
+            if styles[index] == "{":
+                depth += 1
+            elif styles[index] == "}":
+                depth -= 1
+            index += 1
+        if depth == 0:
+            bodies.append(styles[match.end() : index - 1])
+    return bodies
+
+
 def main() -> int:
     failures: list[str] = []
 
@@ -88,13 +106,64 @@ def main() -> int:
         if height < 24:
             failures.append(f".label-inline is {height}px tall, below the 24px target")
 
+    # 5. The compact On this page bar keeps label, chips and Guide index in
+    #    one grid row; the Guide index button must not float onto its own row.
+    index_grid = rules(styles, ".section-index")
+    if not any("display: grid" in block and "grid-template-columns: auto minmax(0, 1fr) auto" in block for block in index_grid):
+        failures.append(
+            ".section-index is not the compact label / chips / Guide index grid, so the Guide index button can float onto its own row"
+        )
+    if "display: contents" not in declarations(styles, ".section-index-head"):
+        failures.append(".section-index-head must group the label and Guide index button")
+    guide_rules = rules(styles, ".section-index-link.section-index-all")
+    if not any("grid-column: 3" in block for block in guide_rules):
+        failures.append("the Guide index button no longer shares the first row of the On this page bar")
+    if any("margin-inline-start: auto" in block for block in guide_rules):
+        failures.append("the Guide index button still floats right with margin-inline-start: auto")
+
+    # 6. Narrow windows: one scrollable sidebar rail, a two-row On this page
+    #    bar with label + Guide index together, and no duplicate shell title.
+    narrow = media_bodies(styles, "max-width: 720px")
+    if not any(
+        any("flex-direction: row" in block and "overflow-x: auto" in block for block in rules(body, ".sidebar"))
+        for body in narrow
+    ):
+        failures.append("the narrow sidebar must be one horizontally scrollable row instead of clipped stacked strips")
+    if not any(
+        any("display: flex" in block for block in rules(body, ".section-index-head"))
+        for body in narrow
+    ):
+        failures.append("the narrow On this page bar must keep .section-index-head as one row")
+    if not any(
+        any("grid-column: 1 / -1" in block for block in rules(body, ".section-index-links"))
+        for body in narrow
+    ):
+        failures.append("the narrow On this page chips must span the bar below the label row")
+    if not any(
+        any("display: none" in block for block in rules(body, ".app-shell:not(.preferences-shell) .headerbar > .header-title"))
+        for body in narrow
+    ):
+        failures.append("the narrow header must hide the duplicate shell title on non-Preferences pages")
+
+    # 7. Guide index Start here cards: balanced 2x2, four across only with room.
+    quick_grid = rules(styles, ".guide-index-quick-grid")
+    if not any("repeat(2, minmax(0, 1fr))" in block for block in quick_grid):
+        failures.append("the Guide index Start here grid must stay a balanced two-column grid")
+    wide_quick = [
+        rule
+        for body in media_bodies(styles, "min-width: 1100px")
+        for rule in rules(body, ".guide-index-quick-grid")
+    ]
+    if not any("repeat(4, minmax(0, 1fr))" in block for block in wide_quick):
+        failures.append("the Guide index Start here grid no longer steps to four columns at 1100px")
+
     if failures:
         print("The layout no longer fits the window:", file=sys.stderr)
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable")
+    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable, section index and narrow rail stay compact")
     return 0
 
 
