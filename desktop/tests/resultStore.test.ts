@@ -41,6 +41,15 @@ describe("result store", () => {
     expect((trimmed as { threat_details_truncated?: boolean }).threat_details_truncated).toBe(true);
   });
 
+  test("transient results reach a lazy page without being persisted", () => {
+    const storage = fakeStorage(4096);
+    const store = createResultStore(() => storage);
+    store.rememberTransient("scan", { stdout: "self-test", self_test: true });
+    expect(store.recall("scan", isResult)).toEqual({ stdout: "self-test", self_test: true });
+    expect(storage.getItem("linux-defender-last-scan-result")).toBeNull();
+    expect(createResultStore(() => storage).recall("scan", isResult)).toBeNull();
+  });
+
   test("falls back to trimmed storage when memory is empty", () => {
     const storage = fakeStorage(4096);
     createResultStore(() => storage).remember("virustotal", { stdout: "ok" });

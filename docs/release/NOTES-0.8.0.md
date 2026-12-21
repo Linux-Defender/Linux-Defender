@@ -33,6 +33,18 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   published `guides/guide-index.md` page documents the map, and
   `scripts/check-guide-index.py` with mutation tests plus Playwright flows guard
   the layout and links.
+- **On this page** lists only sections that exist in the current page, hiding
+  conditional Latest scan, Results and Acknowledged chips until their content
+  appears, with a visible notice if a target is missing. Section chips switch
+  Logs to the matching tab, keep Website URL for the shared Scan overview and
+  switch to Files & Folders for panel sections, and focus the selected
+  Preferences category with a visible outline. The About dialog lists `Escape`
+  and tab-strip arrow keys. Run EICAR Test results are marked **EICAR
+  self-test**, never enter history, statistics, persisted results or YARA rule
+  counts, and offer no quarantine/exclude actions. The Database page explains an
+  already-current freshclam service update, future database timestamps report
+  unknown age, and Auto's clamscan fallback no longer shows the daemon
+  connection error as a failure.
 - The app opens at a comfortable 1084×700 first-run window (minimum 360×480)
   and remembers later size changes; a legacy saved window that did not exceed
   the new default is migrated once. Overview's compact spacing fits protection
@@ -46,7 +58,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   **On this page** and above the **Files & Folders** / **Website URL** tabs. A
   finished scan switches to Files & Folders, scrolls **Latest scan** into view
   and focuses it while keeping it in its accepted spot above the shutdown and
-  Full System Security Check cards. `guides/guide-index.md`, `guides/scanning.md`,
+  Full System Check cards. `guides/guide-index.md`, `guides/scanning.md`,
   `guides/overview.md`, getting-started, keyboard-shortcuts, UI inventory and
   design notes document the same behavior.
 - Network shows real sockets: listener/connection cards, service names beside
@@ -171,6 +183,18 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   build provenance; the root [RELEASING.md](../../RELEASING.md) guide and
   signer pointer replace duplicated release instructions.
 
+- Snap builds download pinned Rustup 1.29.4 and Bun 1.3.14 archives for
+  amd64/arm64 with SHA-256 verification and the `rust-toolchain.toml` channel
+  instead of piping remote installer scripts. Debian helper installation
+  exports the pinned GnuPG key into the temporary keyring, checks the host
+  `dpkg-sig` binary and reports clear `gnupg`/`dpkg-sig` prerequisites (declared
+  by the native DEB and documented for Flatpak, AppImage and Snap); quarantine
+  markers bind to the directory's device and inode so a copied marker cannot
+  prove a missing payload is gone. Packaging, RSS, built-link, screenshot
+  branding, stale-phrase, Guide index, cross-layer and repository-consistency
+  guards gained matching mutation tests. The 13 UI captures were recaptured and
+  reviewed (5 visibly changed) with refreshed manifest/provenance and website
+  copies, and AppStream re-pinned in the follow-up commit.
 - Optional YARA-X second engine: **Preferences → YARA-X** enables a YARA Forge
   rule package (`core`, `extended`, or `full`) after a published SHA-256
   checksum verifies the download, updates weekly, and runs after ClamAV on
@@ -181,7 +205,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,385 of 1,880 messages) and stays out of the picker and packages until
+  draft (1,385 of 2,006 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
@@ -215,6 +239,13 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   for the translation-only Estonian Weblate refresh (#667); the 26 refreshed
   entries, including corrected singular/plural database-age strings, are synced
   into `po/et.po` and `check-upstream-freshness.py` reports zero drift.
+- Website scanning, getting-started, guide-index, keyboard-shortcuts and
+  installation docs match the app's EICAR self-test, **Shut Down When Done** /
+  **Full System Check** labels, section-jump behavior and non-DEB helper
+  prerequisites. The RSS feed reader page `/blog/feed/` carries its own canonical
+  URL and **Read the post** CTA, the AppImage install summary names both native
+  architectures, and website axe coverage includes the blog index, feed reader
+  and a published post.
 - Upstream Freshness covers app releases (tag plus a digest of notes and assets),
   the ClamUI docs pages and sitemap, the ClamAV site and the ClamAV engine
   release, not only repository heads. A clean run closes the review issue.

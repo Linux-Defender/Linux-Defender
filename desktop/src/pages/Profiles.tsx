@@ -243,7 +243,7 @@ export default function Profiles() {
       heading={_("Profile overview")}
       id="profiles-summary-heading"
     />
-    {loading ? <p className="empty-state">{_("Loading profiles…")}</p> : profiles.length === 0 ? <div className="empty-state"><p>{_("No profiles available")}</p></div> : <div className="profile-list grouped-list" id="profiles-list">{profiles.map((profile) => {
+    {loading ? <p className="empty-state" id="profiles-list">{_("Loading profiles…")}</p> : profiles.length === 0 ? <div className="empty-state" id="profiles-list"><p>{_("No profiles available")}</p></div> : <div className="profile-list grouped-list" id="profiles-list">{profiles.map((profile) => {
       const profileNameId = `profile-name-${profile.id}`;
       const targetCount = ngettext("{count} target", "{count} targets", profile.targets.length, { count: profile.targets.length });
       return <article className="profile-card" key={profile.id} aria-labelledby={profileNameId}>

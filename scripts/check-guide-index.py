@@ -152,6 +152,8 @@ def check(root: Path = ROOT) -> list[str]:
     preferences = read(root / "desktop/src/pages/Preferences.tsx")
     section_index = read(root / "desktop/src/SectionIndex.tsx")
     scan_page = read(root / "desktop/src/pages/Scan.tsx")
+    logs_page = read(root / "desktop/src/pages/Logs.tsx")
+    results_page = read(root / "desktop/src/pages/Results.tsx")
 
     ids = page_ids(root)
     primary, more = sidebar_order(app)
@@ -313,6 +315,50 @@ def check(root: Path = ROOT) -> list[str]:
         failures.append(
             "Scan.tsx must switch to Files & Folders for profile starts, opened targets, dropped targets, and the tab"
         )
+    for needle, description in (
+        ('if (detail.args.section !== "scan-summary-heading") setScanMode("files");',
+         "keep Website URL selected for the shared Scan overview section chip"),
+        ('hidden={tab !== "history"}', "keep the Logs history panel mounted and hidden"),
+        ('hidden={tab !== "daemon"}', "keep the Logs daemon panel mounted and hidden"),
+        ('section === "daemon-heading"', "switch Logs to the daemon tab from the section chip"),
+        ('id={selected}', "give the selected Preferences category a focus target"),
+        ("const ruleMatches = selfTest ? 0 : threats.length - clamavThreats.length;",
+         "never count an EICAR self-test as a YARA rule match"),
+    ):
+        source = {"Scan.tsx": scan_page, "Logs.tsx": logs_page, "Results.tsx": results_page}.get(
+            {"keep Website URL selected for the shared Scan overview section chip": "Scan.tsx",
+             "keep the Logs history panel mounted and hidden": "Logs.tsx",
+             "keep the Logs daemon panel mounted and hidden": "Logs.tsx",
+             "switch Logs to the daemon tab from the section chip": "Logs.tsx",
+             "give the selected Preferences category a focus target": "Preferences.tsx",
+             "never count an EICAR self-test as a YARA rule match": "Results.tsx"}[description]
+        )
+        if source is None:
+            source = {"keep Website URL selected for the shared Scan overview section chip": scan_page,
+                      "keep the Logs history panel mounted and hidden": logs_page,
+                      "keep the Logs daemon panel mounted and hidden": logs_page,
+                      "switch Logs to the daemon tab from the section chip": logs_page,
+                      "give the selected Preferences category a focus target": preferences,
+                      "never count an EICAR self-test as a YARA rule match": results_page}[description]
+        if needle not in source:
+            failures.append(f"{description}: {needle}")
+    for needle, description in (
+        ("MutationObserver", "watch the current page for conditional sections"),
+        ("visibleSections = present === null ? []", "render no section chip until the page confirms it exists"),
+        ("{visibleSections.map((section) => (", "render only sections present on the current page"),
+        ("root.querySelector", "verify each indexed section anchor exists on the page"),
+    ):
+        if needle not in section_index:
+            failures.append(f"SectionIndex must {description}")
+    for needle, description in (
+        ('notify(_("This section is not available on the current page."), "info")',
+         "show a visible notice when a section target is missing"),
+        ('attributeFilter: ["hidden", "open", "id"]', "recheck section targets when a page changes visibility or ids"),
+        ('_("Close the open menu or dialog")', "list Escape in the About dialog"),
+        ('_("Move between tabs in a tab strip")', "list tab-strip arrow keys in the About dialog"),
+    ):
+        if needle not in app:
+            failures.append(f"App.tsx must {description}")
     # Narrow windows use one horizontally scrollable sidebar row; the active
     # view must scroll into sight when navigation comes from inside the page.
     for needle, description in (

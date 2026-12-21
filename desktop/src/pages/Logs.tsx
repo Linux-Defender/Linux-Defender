@@ -147,6 +147,18 @@ function HistoryLogStatusIndicator({ status }: { status: string }) {
 
 export default function Logs({ active }: { active: boolean }) {
   const [tab, setTab] = useState<"history" | "daemon">("history");
+  useEffect(() => {
+    const onNavigate = (event: Event): void => {
+      if (!(event instanceof CustomEvent)) return;
+      const detail = event.detail as { page?: unknown; args?: { section?: unknown } };
+      if (detail?.page !== "logs") return;
+      const section = detail.args?.section;
+      if (section === "daemon-heading") setTab("daemon");
+      else if (section === "history-heading" || section === "details-heading") setTab("history");
+    };
+    window.addEventListener("linux-defender-navigate", onNavigate);
+    return () => window.removeEventListener("linux-defender-navigate", onNavigate);
+  }, []);
   const [entries, setEntries] = useState<LogEntry[]>([]);
   const [selected, setSelected] = useState<LogEntry | null>(null);
   // Bumped on every selection change so a late answer or error is only
@@ -421,7 +433,7 @@ export default function Logs({ active }: { active: boolean }) {
         <button className="button" id="daemon-tab" type="button" role="tab" aria-controls="daemon-panel" tabIndex={tab === "daemon" ? 0 : -1} aria-selected={tab === "daemon"} onClick={() => setTab("daemon")}>{_("ClamAV Daemon")}</button>
       </div>
 
-      {tab === "history" ? <div id="history-panel" role="tabpanel" aria-labelledby="history-tab">
+      <div id="history-panel" role="tabpanel" aria-labelledby="history-tab" hidden={tab !== "history"}>
         <section aria-labelledby="history-heading">
           <header className="section-header"><div><h2 className="section-heading" id="history-heading">{_("Historical Logs")}</h2><p>{_("Previous scan and update operations")}</p></div><div className="actions logs-history-actions">
             <button className="button icon-button" type="button" title={_("Refresh")} aria-label={_("Refresh")} onClick={() => void refreshEntries()} disabled={loading}><Icon name="refresh" /></button>
@@ -454,7 +466,8 @@ export default function Logs({ active }: { active: boolean }) {
           </div></header>
           <div className="grouped-list log-details"><pre className="log-output">{detail}</pre></div>
         </section>
-      </div> : <div id="daemon-panel" role="tabpanel" aria-labelledby="daemon-tab">
+      </div>
+      <div id="daemon-panel" role="tabpanel" aria-labelledby="daemon-tab" hidden={tab !== "daemon"}>
         <section aria-labelledby="daemon-heading">
           <header className="section-header"><div><h2 className="section-heading" id="daemon-heading">{_("ClamAV Daemon")}</h2><p>{_("Live host daemon log output.")}</p></div><div className="actions">
             <button className="button" type="button" onClick={() => setLive((enabled) => !enabled)} aria-pressed={live} disabled={!daemonLiveAvailable}>{live ? _("Stop Live Updates") : _("Start Live Updates")}</button>
@@ -468,7 +481,7 @@ export default function Logs({ active }: { active: boolean }) {
             {daemonContent || daemonError ? <pre className={`log-output ${daemonError ? "error-output" : ""}`}>{daemonDisplay}</pre> : <p className="empty-state">{_("Daemon logs will appear here after a successful read.")}</p>}
           </div>
         </section>
-      </div>}
+      </div>
 
       {clearConfirming && <Modal title={_("Clear All Logs?")} onClose={() => setClearConfirming(false)}><p>{_("This will permanently delete all historical logs. This action cannot be undone.")}</p><div className="button-row"><button className="button" type="button" onClick={() => setClearConfirming(false)}>{_("Cancel")}</button><button type="button" className="button destructive" onClick={() => void clearLogs()}>{_("Clear All")}</button></div></Modal>}
       {fullscreen && <Modal title={fullscreen.title} onClose={() => setFullscreen(null)} className="fullscreen-log"><pre className="log-output">{fullscreen.content}</pre><div className="button-row"><button className="button" type="button" onClick={() => void copyFullscreen()}><Icon name="copy" />{_("Copy")}</button></div></Modal>}

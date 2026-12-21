@@ -82,6 +82,11 @@ export function createResultStore(storage: () => StorageLike | null) {
       memory.set(kind, value);
       persist(kind, value);
     },
+    /** Keep a one-off result for the lazily mounted Results page this session
+     * without persisting it across reloads (used by the EICAR self-test). */
+    rememberTransient(kind: ResultKind, value: unknown): void {
+      memory.set(kind, value);
+    },
     recall<T>(kind: ResultKind, guard: (value: unknown) => value is T): T | null {
       const live = memory.get(kind);
       if (guard(live)) return live;

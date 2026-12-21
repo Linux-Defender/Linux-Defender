@@ -4,6 +4,31 @@
 
 ### Added
 
+- **On this page** now lists only sections that actually exist on the current
+  page: `desktop/src/SectionIndex.tsx` watches the mounted page with a
+  `MutationObserver`, hides conditional chips such as **Latest scan**, Results and
+  Acknowledged until their content renders, and re-measures the one-row lane when
+  chips appear; `App.tsx` marks a missing target with a visible notice and
+  focuses the fallback, while the About dialog lists `Escape` and tab-strip arrow
+  keys. `desktop/src/pages/Logs.tsx` keeps both tab panels mounted and switches
+  tabs for section jumps, `Scan.tsx` keeps Website URL selected for the shared
+  overview and switches to Files & Folders for panel sections, and
+  `Preferences.tsx` gives the selected category a focus target; focused tabindex
+  targets show a visible outline. The Database page explains an already-current
+  service update, and Preferences summarizes Auto falling back to clamscan
+  through `desktop/src/scannerSummary.ts` instead of showing the daemon
+  connection error as a failure. The 13 UI captures were recaptured after the
+  bar became truthful (5 visibly changed, all reviewed), website-public copies,
+  the reviewed manifest and provenance were refreshed, and AppStream is re-pinned
+  in the follow-up pin commit.
+- The built-in **EICAR self-test** is isolated from real scan results. The core
+  `scanner.rs` marks its result `self_test`, skips history persistence, tray
+  shutdown and `scan-complete` events, and `Scan.tsx`/`Results.tsx` label it
+  **EICAR self-test** with no quarantine or exclude actions. `resultStore.ts`
+  gains a memory-only `rememberTransient` slot so the lazily mounted Results page
+  receives the self-test in the current session without persisting it; the
+  self-test is also never counted as a YARA rule match.
+
 - Added an additive book-style **Guide index** to the sidebar footer directly
   above Preferences, with search across views, sections, all 13 Preferences
   categories and every website guide/reference page in docs sidebar order, plus
@@ -205,7 +230,7 @@
   page** and above the **Files & Folders** / **Website URL** tabs, while a
   finished scan (including header Quick Scan from another view) switches to Files
   & Folders, scrolls **Latest scan** into view, and focuses it while keeping it in
-  its accepted place above the shutdown and Full system security check cards. The
+  its accepted place above the shutdown and Full System Check cards. The
   Guide index toolbar sits above a balanced Start here grid that steps to four
   columns only at 1100px. `scripts/check-guide-index.py`,
   `scripts/check-scan-layout.py`, `scripts/check-layout-fit.py` and their
@@ -275,6 +300,28 @@
 - The upstream freshness gate no longer reports a GitHub rate limit as a broken skill source. Its `default_branch` lookup was the one anonymous API call without the authenticated-client fallback that the parity pins already used, so a throttled address looked like a fetch error three times over. It now asks `gh` and only raises when both fail.
 
 ### Fixed
+
+- Quarantine deletion no longer trusts a copied directory marker. A v2 marker in
+  `quarantine.rs` binds the random id to the quarantine directory's device and
+  inode (`DirectoryIdentity`), so a replacement or unmounted root, a copied
+  marker, or a legacy plain-UUID marker keeps the entry instead of treating a
+  missing payload as proof it was deleted; `tests/quarantine.rs` covers the
+  copied-marker and legacy-marker cases.
+- A freshclam service update now distinguishes a confirmed replacement, an
+  already-current database and an unconfirmed request. `updater.rs` adds
+  `service_database_current` and `ServiceUpdateOutcome` so a current database
+  (three days old or newer) stays protected and the Database page says protection
+  stayed up to date instead of warning, while a stale or unknown database keeps
+  the conservative warning or prior status; `host.rs` reports a future database
+  timestamp as unknown age (`database_age_days`), and `desktop/src-tauri/src/tray.rs`
+  restores its settled status when an unconfirmed request proves nothing.
+- Debian helper installation works with modern GnuPG. `privileged.rs` exports the
+  pinned key `F0325E26C3FD0BD872B623D7507AED3D98148CD6` into the temporary
+  keyring instead of copying `pubring.gpg`, checks for a root-owned executable
+  `/usr/bin/dpkg-sig`, and reports clear `dpkg-sig`/GnuPG errors; the DEB declares
+  `dpkg-sig` and `gnupg` in `debian/DEBIAN/control`, and installation docs explain
+  the host prerequisites for non-DEB formats. `check-packaging-consistency.py`
+  rejects the old keyring assumption and unpinned bootstrap shapes.
 
 - The two cancelled-scan CLI tests no longer race process startup. Their fake
   scanner now writes an isolated marker file and `wait_for_scanner_start` in
@@ -428,6 +475,16 @@
 
 ### Documentation
 
+- Website scanning, getting-started, guide-index and keyboard-shortcuts docs now
+  match the app: EICAR is a temporary self-test that stays out of history and
+  offers no quarantine/exclude actions, the Scan page's labels are **Shut Down
+  When Done** and **Full System Check**, and the On this page/Guide index/About
+  keyboard behavior is described accurately. The RSS feed reader page appears at
+  `/blog/feed/` (with `/blog/feed/` canonical and **Read the post** links), the
+  AppImage install summary matches the x86_64/aarch64 native builds, and
+  `po/linux-defender.pot` plus all 12 catalogs were regenerated to 2,006
+  messages (Japanese draft 1,385).
+
 - The installation guide and its non-built MDX mirror no longer claim that
   **Components** only copies commands and "never installs or starts anything";
   the first-run checklist now names the explicit administrator-authorized
@@ -446,6 +503,14 @@
 
 ### Packaging
 
+- Snap builds no longer pipe remote installer scripts: `snap/snapcraft.yaml`
+  downloads pinned Rustup 1.29.4 and Bun 1.3.14 archives for amd64/arm64,
+  verifies each with SHA-256, installs the `rust-toolchain.toml` channel, and
+  uses trap-cleaned temporary directories (`unzip` is already in
+  `build-packages`). `check-packaging-consistency.py` and its tests reject
+  installer pipes, floating URLs, missing checksums and missing Debian bootstrap
+  dependencies.
+
 - The CI package artifacts from run `50429187808` (`004fc098`) were inspected beyond the build logs: the Flatpak bundle was installed user-scoped, launched live through all pages and Preferences tabs, quick-scanned two Downloads files clean, registered its tray StatusNotifierItem and was uninstalled; the DEB was extracted and its CLI `--help`/`status --json` run; the RPM helper was extracted (helper, Polkit policy and license; unprivileged invocation correctly refuses `PKEXEC_UID validation failed`); the Snap squashfs metadata, desktop entry, AppStream metadata, integrations and launcher were inspected (no snapd/core22 runtime on this host, so it was not launched); and `appimage/build-appimage.sh`'s AppImage yielded the GUI cwd failure fixed above. The host lacks `dpkg`/`rpm`/`snapcraft`, and real installers, live accounts and malware were not exercised.
 - The upstream `packages.yml` gating workflow is ported. It runs on pull requests and pushes to `main`, compares the changed files (or the PR base/head), fails closed on API errors, truncated lists, force-pushes or empty/diverged comparisons, and calls only the affected reusable format workflows unless the `build-packages` label is present. The five build workflows keep `workflow_call`, `workflow_dispatch` and the Flatpak/Snap `v*` tag triggers; `check-workflows.py`, its regression tests, the README badge and the watcher docs are updated for all 36 workflows.
 - The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
@@ -456,6 +521,18 @@
 - The download page and the install tabs count the release as six app packages plus a Fedora/RHEL helper package, and the illustrative home-page preview shows the same navigation the desktop app has.
 
 ### Guards
+
+- Guards were tightened for the new boundaries: `check-rss-feed.py` checks the
+  feed reader `blog/feed/index.html` canonical link, `check-built-links.py` checks
+  the **Read the post** CTA, `check-screenshot-branding.py` accepts the AppStream
+  pin exemption only for the exact one-push reviewed screenshot-refresh sequence
+  and rejects stale pins after any unrelated follow-up, `check-stale-phrases.py`
+  denies the retired EICAR/full-check labels, `check-guide-index.py` guards
+  conditional chips, Logs/Scan/Preferences navigation, About shortcuts and
+  EICAR's rule-match count, and `check-cross-layer.py` enforces the new
+  `eicar-self-test` contract. `website/scripts/axe.mjs` now covers the blog
+  index, feed reader and a published post, with a justified `giscus-widget`
+  loading-placeholder contrast exemption.
 
 - Audit's top-level order and visible category guidance now have a fast
   static guard, `scripts/check-audit-hierarchy.py` (with nine mutation tests in

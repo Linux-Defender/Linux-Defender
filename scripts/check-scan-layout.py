@@ -82,9 +82,17 @@ def main() -> int:
     ):
         if needle not in page:
             failures.append(f"Scan.tsx must {description} after a scan finishes")
-    if page.count('setScanMode("files")') < 4:
+    required_switches = (
+        ('if (pending.start) {\n      setScanMode("files");', "profile starts"),
+        ('setScanMode("files");\n      if (typeof payload?.profile_id === "string")', "opened targets"),
+        ('setScanMode("files");\n      addPaths(requested);', "dropped targets"),
+        ('onClick={() => setScanMode("files")}', "the Files & Folders tab"),
+    )
+    missing_switches = [label for needle, label in required_switches if needle not in page]
+    if missing_switches:
         failures.append(
-            "Scan.tsx must switch to Files & Folders for profile starts, opened targets, dropped targets, and the tab"
+            "Scan.tsx must switch to Files & Folders for profile starts, opened targets, dropped targets, and the tab; missing "
+            + ", ".join(missing_switches)
         )
 
     # A row of nameless glyphs is not an interface. Every action needs text.

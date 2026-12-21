@@ -108,10 +108,20 @@ for candidate in /usr/bin/gpg2 /usr/bin/gpg; do
     break
   fi
 done
-[ -n "$gpg" ] || exit 5
+if [ -z "$gpg" ]; then
+  printf 'linux-defender: installing the Debian helper requires GnuPG on the host. Install the gnupg package and try again.\n' >&2
+  exit 5
+fi
+if [ ! -f /usr/bin/dpkg-sig ] || [ -L /usr/bin/dpkg-sig ] || [ ! -x /usr/bin/dpkg-sig ] || [ "$(/usr/bin/stat -c %u -- /usr/bin/dpkg-sig)" != 0 ]; then
+  printf 'linux-defender: installing the Debian helper requires dpkg-sig on the host. Install the dpkg-sig package and try again.\n' >&2
+  exit 5
+fi
 "$gpg" --batch --no-options --homedir "$gnupg" --import "$key" || exit 5
 keyring=$stage/trusted.gpg
-/usr/bin/cp -- "$gnupg/pubring.gpg" "$keyring" || exit 5
+# GnuPG 2.1+ uses pubring.kbx, so export the pinned public key explicitly
+# into the legacy-compatible keyring file dpkg-sig verifies against.
+"$gpg" --batch --no-options --homedir "$gnupg" --output "$keyring" --export F0325E26C3FD0BD872B623D7507AED3D98148CD6 || exit 5
+[ -s "$keyring" ] || exit 5
 sig=$(/usr/bin/dpkg-sig --verify --keyring "$keyring" "$target") || exit 5
 printf '%s\n' "$sig" | /usr/bin/grep -q '^GOODSIG _gpgbuilder F0325E26C3FD0BD872B623D7507AED3D98148CD6 ' || exit 5
 set +e
@@ -179,7 +189,10 @@ for candidate in /usr/bin/gpg2 /usr/bin/gpg; do
     break
   fi
 done
-[ -n "$gpg" ] || exit 6
+if [ -z "$gpg" ]; then
+  printf 'linux-defender: installing the RPM helper requires GnuPG on the host. Install the gnupg package and try again.\n' >&2
+  exit 6
+fi
 key_listing=$("$gpg" --batch --no-options --homedir "$gnupg" --with-colons --import-options show-only --dry-run --import "$key") || exit 6
 key_count=0
 primary_fingerprint=
@@ -3355,6 +3368,47 @@ pub fn dispatch(ctx: &Context, action: &str, _args: Value) -> AppResult<Value> {
             serde_json::to_value(status).map_err(|error| error.to_string())
         }
         _ => Err(format!("unknown privileged action: {action}")),
+    }
+}
+
+#[cfg(test)]
+mod debian_bootstrap_tests {
+    use super::*;
+
+    #[test]
+    fn debian_bootstrap_exports_pinned_keyring_for_modern_gnupg() {
+        assert!(!FIRST_INSTALL_SCRIPT.contains("pubring.gpg"));
+        assert!(FIRST_INSTALL_SCRIPT
+            .contains("--output \"$keyring\" --export F0325E26C3FD0BD872B623D7507AED3D98148CD6"));
+        assert!(FIRST_INSTALL_SCRIPT.contains("dpkg-sig on the host"));
+        assert!(FIRST_INSTALL_SCRIPT.contains("GnuPG on the host"));
+        let syntax = Command::new("/bin/sh")
+            .args(["-n", "-c", FIRST_INSTALL_SCRIPT])
+            .status()
+            .expect("run POSIX shell syntax check");
+        assert!(
+            syntax.success(),
+            "Debian bootstrap script must stay valid POSIX shell"
+        );
+    }
+
+    #[test]
+    fn debian_bootstrap_rejects_invalid_arguments_before_root_work() {
+        let status = Command::new("/bin/sh")
+            .args([
+                "-c",
+                FIRST_INSTALL_SCRIPT,
+                "linux-defender-deb-bootstrap-test",
+            ])
+            .arg("/tmp/untrusted-helper.deb")
+            .arg("1")
+            .arg("0".repeat(64))
+            .arg("1")
+            .arg("amd64")
+            .env("PKEXEC_UID", "0")
+            .status()
+            .expect("run Debian bootstrap argument gate");
+        assert_eq!(status.code(), Some(2));
     }
 }
 

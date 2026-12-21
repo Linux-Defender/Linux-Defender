@@ -13,7 +13,7 @@ import { ScanLogViewport } from "../ScanLogViewport";
 import { errorMessage } from "../errorMessage";
 
 type Threat = { file_path: string; threat_name: string; category?: string; severity?: string; engine?: string };
-type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; per_target_results?: ScanResult[] };
+type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type VTDetection = { engine_name: string; category: string; result?: string | null };
 type VTResult = { status: string; file_path: string; sha256?: string; detections?: number; total_engines?: number; detection_details?: VTDetection[]; scan_date?: string; permalink?: string; error_message?: string; duration?: number };
 type Confirmation = { kind: "single"; threat: Threat } | { kind: "all"; threats: Threat[] } | null;
@@ -108,7 +108,8 @@ function statusIconFor(status: string): "check-circle" | "warning" | "audit" | "
   return "minus-circle";
 }
 
-function resultHeroTitle(status: string): string {
+function resultHeroTitle(status: string, selfTest = false): string {
+  if (selfTest) return _("EICAR self-test");
   if (status === "clean") return _("No threats found");
   if (status === "infected") return _("Threats detected");
   if (status === "error") return _("Scan failed");
@@ -116,7 +117,8 @@ function resultHeroTitle(status: string): string {
   return _("Scan result");
 }
 
-function resultHeroDetail(status: string): string {
+function resultHeroDetail(status: string, selfTest = false): string {
+  if (selfTest) return _("The temporary EICAR test file was detected as expected. It is not a real threat, is not saved to history, and cannot be quarantined.");
   if (status === "clean") return _("ClamAV checked the selected targets and found nothing to report.");
   if (status === "infected") return _("Review the detections below and choose what to quarantine or exclude.");
   if (status === "error") return _("Open Scan Details for the exact host error. No verdict should be inferred from a failed scan.");
@@ -133,10 +135,11 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
   const outputCache = useRef<{ result: ScanResult; output: string } | null>(null);
+  const selfTest = result.self_test === true;
   const threats = result.threat_details ?? [];
   // YARA-X rule matches need a review first, so "Quarantine All" leaves them out.
-  const clamavThreats = threats.filter((threat) => threat.engine !== "yara");
-  const ruleMatches = threats.length - clamavThreats.length;
+  const clamavThreats = selfTest ? [] : threats.filter((threat) => threat.engine !== "yara");
+  const ruleMatches = selfTest ? 0 : threats.length - clamavThreats.length;
   const visibleThreats = threats.slice(0, shown);
   const logChunks = useMemo(() => scanLogChunks(result), [result]);
   const status = result.status === "infected" ? "warning" : result.status === "clean" ? "success" : result.status === "error" ? "error" : "";
@@ -218,13 +221,13 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
       <div className={`result-hero ${status}`} role="status">
         <Icon name={statusIconFor(result.status)} />
         <div>
-          <strong>{resultHeroTitle(result.status)}</strong>
-          <p>{resultHeroDetail(result.status)}</p>
+          <strong>{resultHeroTitle(result.status, selfTest)}</strong>
+          <p>{resultHeroDetail(result.status, selfTest)}</p>
           {result.path ? <code className="path-value">{result.path}</code> : null}
         </div>
       </div>
       <div className="scan-result-toolbar">
-        <div className="row"><h2 id="scan-results-title" className="row-title">{_("Scan Results")}</h2><span className={`status-badge ${status}`}>{scanStatusLabel(result.status)}</span></div>
+        <div className="row"><h2 id="scan-results-title" className="row-title">{_("Scan Results")}</h2><span className={`status-badge ${status}`}>{scanStatusLabel(result.status)}</span>{selfTest && <span className="status-badge">{_("EICAR self-test")}</span>}</div>
         <div className="actions">
           <button className="button" onClick={handleCopyOrExport}><Icon name="copy" />{_("Copy or Export")}</button>
           {logChunks.length > 0 && <button className="button" onClick={() => setFullscreen(true)}><Icon name="expand" />{_("Fullscreen")}</button>}
@@ -248,7 +251,7 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
       const key = `${threat.file_path}-${index}`;
       const moved = quarantined.has(threat.file_path);
       const excluded = quarantined.has(`excluded:${threat.file_path}`);
-      return <article className="group-row result-threat-row" key={key}><div className="row-copy"><div className="row"><strong>{threat.threat_name}</strong>{threat.engine === "yara" && <span className="status-badge">{_("Rule match (YARA)")}</span>}<span className={`status-badge ${threat.severity === "critical" || threat.severity === "high" ? "error" : "warning"}`}>{threatLabel(threat.severity, threat.category)}</span></div><code className="path-value">{threat.file_path}</code></div><div className="actions"><button className="button primary" onClick={() => setConfirmation({ kind: "single", threat })} disabled={busy || moved}>{moved ? _("Quarantined") : _("Quarantine")}</button><button className="button" onClick={() => void exclude(threat)} disabled={busy || excluded}>{excluded ? _("Excluded") : _("Exclude")}</button><button className="button" onClick={() => void copyText(threat.file_path).catch((reason: unknown) => setError(errorMessage(reason)))}><Icon name="copy" />{_("Copy Path")}</button></div></article>;
+      return <article className="group-row result-threat-row" key={key}><div className="row-copy"><div className="row"><strong>{threat.threat_name}</strong>{threat.engine === "yara" && <span className="status-badge">{_("Rule match (YARA)")}</span>}<span className={`status-badge ${threat.severity === "critical" || threat.severity === "high" ? "error" : "warning"}`}>{threatLabel(threat.severity, threat.category)}</span></div><code className="path-value">{threat.file_path}</code></div><div className="actions">{!selfTest && <><button className="button primary" onClick={() => setConfirmation({ kind: "single", threat })} disabled={busy || moved}>{moved ? _("Quarantined") : _("Quarantine")}</button><button className="button" onClick={() => void exclude(threat)} disabled={busy || excluded}>{excluded ? _("Excluded") : _("Exclude")}</button></>}<button className="button" onClick={() => void copyText(threat.file_path).catch((reason: unknown) => setError(errorMessage(reason)))}><Icon name="copy" />{_("Copy Path")}</button></div></article>;
     })}{shown < threats.length && <button className="button" onClick={() => setShown((current) => current + PAGE_SIZE)}>{_("Show {count} more", { count: Math.min(PAGE_SIZE, threats.length - shown) })}</button>}</div></section>}
 
     {(result.skipped_files?.length ?? 0) > 0 && <details className="grouped-list"><summary>{_("Files Not Accessible")}</summary>{result.skipped_files!.slice(0, 100).map((path) => <div className="group-row" key={path}><code className="path-value">{path}</code></div>)}{result.skipped_files!.length > 100 && <p className="muted">{_("Additional inaccessible files are omitted from this view.")}</p>}</details>}

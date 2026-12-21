@@ -84,7 +84,12 @@ class ScreenshotBrandingTests(unittest.TestCase):
             "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
             f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
         )
-        subprocess.run(["git", "-C", str(root), "add", "data"], check=True)
+        # The pin commit records provenance metadata under screenshots/ too;
+        # that must not be mistaken for a new PNG state by the refresh guard.
+        (root / "screenshots/verified.json").write_text(
+            json.dumps({"ui_commit": pin}) + "\n"
+        )
+        subprocess.run(["git", "-C", str(root), "add", "data", "screenshots/verified.json"], check=True)
         subprocess.run(
             ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
              "commit", "-qm", "pin"], check=True,
@@ -106,6 +111,100 @@ class ScreenshotBrandingTests(unittest.TestCase):
         guard.shutil.which = lambda _program: None
         try:
             self.assertEqual(guard.check(root), [])
+        finally:
+            guard.shutil.which = original_which
+
+    def test_reviewed_refresh_after_an_unrelated_commit_passes(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        pin = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
+        )
+        subprocess.run(["git", "-C", str(root), "add", "data"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "pin"], check=True,
+        )
+        (root / "unrelated.txt").write_text("docs-only follow-up\n")
+        subprocess.run(["git", "-C", str(root), "add", "unrelated.txt"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "unrelated"], check=True,
+        )
+        (root / "screenshots/main_view.png").write_bytes(b"reviewed refresh")
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/main_view.png"] = guard.digest(
+            root / "screenshots/main_view.png"
+        )
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "refresh"], check=True,
+        )
+        original_which = guard.shutil.which
+        guard.shutil.which = lambda _program: None
+        try:
+            self.assertEqual(guard.check(root), [])
+        finally:
+            guard.shutil.which = original_which
+
+    def test_appstream_pin_exemption_lasts_only_one_push(self) -> None:
+        import subprocess
+        root = self.fixture()
+        subprocess.run(["git", "init", "-q", str(root)], check=True)
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "images"], check=True,
+        )
+        pin = subprocess.check_output(
+            ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (root / "data").mkdir()
+        (root / "data/io.github.linuxdefender.linuxdefender.metainfo.xml").write_text(
+            "<component><image>https://raw.githubusercontent.com/Linux-Defender/"
+            f"Linux-Defender/{pin}/screenshots/main_view.png</image></component>"
+        )
+        subprocess.run(["git", "-C", str(root), "add", "data"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "pin"], check=True,
+        )
+        (root / "screenshots/main_view.png").write_bytes(b"reviewed refresh")
+        manifest = json.loads((root / "scripts/screenshot-manifest.json").read_text())
+        manifest["images"]["screenshots/main_view.png"] = guard.digest(
+            root / "screenshots/main_view.png"
+        )
+        (root / "scripts/screenshot-manifest.json").write_text(json.dumps(manifest))
+        subprocess.run(["git", "-C", str(root), "add", "screenshots", "scripts"], check=True)
+        subprocess.run(
+            ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+             "commit", "-qm", "refresh"], check=True,
+        )
+        original_which = guard.shutil.which
+        guard.shutil.which = lambda _program: None
+        try:
+            self.assertEqual(guard.check(root), [])
+            (root / "unrelated.txt").write_text("follow-up push\n")
+            subprocess.run(["git", "-C", str(root), "add", "unrelated.txt"], check=True)
+            subprocess.run(
+                ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@e",
+                 "commit", "-qm", "followup"], check=True,
+            )
+            failures = guard.check(root)
+            self.assertTrue(any("stale at pinned commit" in f for f in failures), failures)
         finally:
             guard.shutil.which = original_which
 

@@ -332,8 +332,13 @@ VM test; `nix/README.md` has the module option reference and the test host.
 | Nix and NixOS | Version-matched helper installed by `nix/package.nix`; polkit policy from the same derivation |
 
 Everything except protected host ClamAV settings works without it. Atomic and
-Flatpak hosts must not use the source installer against `/usr`. After
-installing, click **Save** in Preferences to retry pending changes.
+Flatpak hosts must not use the source installer against `/usr`. On Debian-family
+hosts, the in-app helper installer needs host `gnupg` and `dpkg-sig`; the native
+DEB declares both as dependencies, while Flatpak, AppImage, and Snap users on
+those hosts should install them first (`sudo apt install gnupg dpkg-sig`).
+Fedora-family automatic installation needs host `gnupg` plus the system
+`dnf`/`rpm-ostree` and `rpm`/`rpmkeys` tools. After installing, click **Save** in
+Preferences to retry pending changes.
 
 Before installing any release asset, first verify `SHA256SUMS`, then verify
 signed packages with the project's checked-in public key: `dpkg-sig --verify

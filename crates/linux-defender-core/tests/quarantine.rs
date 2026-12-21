@@ -168,6 +168,67 @@ fn a_delete_keeps_the_entry_when_an_unmounted_root_leaves_an_empty_directory() {
 }
 
 #[test]
+fn a_delete_keeps_the_entry_when_a_copied_marker_is_in_a_second_directory() {
+    let test = TestContext::new();
+    let source = test.root.path().join("still-on-original-volume.bin");
+    fs::write(&source, b"payload").unwrap();
+    let quarantined = quarantine(&test.context, &source);
+    assert_eq!(quarantined["status"], "success", "{quarantined}");
+    let id = quarantined["entry"]["id"].as_i64().unwrap();
+    let payload = PathBuf::from(quarantined["entry"]["quarantine_path"].as_str().unwrap());
+
+    // Simulate the original quarantine volume being unmounted with the payload
+    // still on it, while its marker was copied into a replacement root.
+    let detached = test.root.path().join("detached-original-volume");
+    fs::rename(test.quarantine_dir(), &detached).unwrap();
+    fs::create_dir(test.quarantine_dir()).unwrap();
+    fs::copy(
+        detached.join(".linux-defender-directory-id"),
+        test.quarantine_dir().join(".linux-defender-directory-id"),
+    )
+    .unwrap();
+
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_ne!(
+        deleted["status"], "success",
+        "a copied marker must not prove the original payload is gone: {deleted}"
+    );
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
+    assert_eq!(
+        fs::read(detached.join(payload.file_name().unwrap())).unwrap(),
+        b"payload"
+    );
+}
+
+#[test]
+fn a_delete_keeps_the_entry_when_the_marker_is_a_plain_legacy_uuid() {
+    let test = TestContext::new();
+    let source = test.root.path().join("downgraded-marker.bin");
+    fs::write(&source, b"payload").unwrap();
+    let quarantined = quarantine(&test.context, &source);
+    let id = quarantined["entry"]["id"].as_i64().unwrap();
+    let payload = PathBuf::from(quarantined["entry"]["quarantine_path"].as_str().unwrap());
+    let marker = test.quarantine_dir().join(".linux-defender-directory-id");
+    let current = fs::read_to_string(&marker).unwrap();
+    let uuid = current.split_whitespace().nth(1).unwrap().to_owned();
+    assert!(uuid::Uuid::try_parse(&uuid).is_ok());
+    fs::remove_file(payload).unwrap();
+    // A pre-v2 marker has no directory identity, so it cannot prove the
+    // missing payload is gone either.
+    fs::write(&marker, uuid).unwrap();
+
+    let deleted = dispatch(&test.context, "delete", json!({"id": id})).unwrap();
+    assert_ne!(deleted["status"], "success", "{deleted}");
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
+}
+
+#[test]
 fn a_delete_keeps_a_legacy_entry_without_a_directory_identity() {
     let test = TestContext::new();
     let source = test.root.path().join("legacy-missing.bin");

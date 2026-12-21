@@ -62,6 +62,7 @@ type UpdateResult = {
   up_to_date_databases: string[];
   rate_limited_databases: Record<string, string | null>;
   service_confirmed?: boolean;
+  service_database_current?: boolean;
 };
 
 type DatabaseProps = {
@@ -121,7 +122,9 @@ function formatResultSummary(result: UpdateResult): string {
   if (result.update_method === "service_signal" && result.status === "success") {
     lines.push(result.service_confirmed
       ? _("The freshclam service replaced a database file, confirming the update.")
-      : _("The service accepted the signal; it performs the update asynchronously. Check its logs for completion."));
+      : result.service_database_current
+        ? _("The database was already current; the service accepted the update request and protection stayed up to date.")
+        : _("The service accepted the signal; it performs the update asynchronously. Check its logs for completion."));
   }
   if (result.error_message) lines.push(_("Error: {error}", { error: result.error_message }));
   return lines.join("\n");

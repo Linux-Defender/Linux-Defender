@@ -418,7 +418,7 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["hidden", "open"],
+        attributeFilter: ["hidden", "open", "id"],
       });
     }
     const tick = (): void => {
@@ -427,6 +427,11 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
         frame = window.requestAnimationFrame(tick);
       } else {
         finish();
+        // Never fail silently: a missing conditional section could otherwise
+        // leave focus on the chip and the page apparently unresponsive.
+        const fallback = document.querySelector<HTMLElement>(selector);
+        fallback?.focus();
+        notify(_("This section is not available on the current page."), "info");
       }
     };
     frame = window.requestAnimationFrame(tick);
@@ -1336,6 +1341,8 @@ export default function App({ initialSystemTitlebar = null }: { initialSystemTit
             <li><kbd>Ctrl+U</kbd> {_("Update Database")}</li>
             <li><kbd>Ctrl+,</kbd> {_("Preferences")}</li>
             <li><kbd>Ctrl+Q</kbd> {_("Quit")}</li>
+            <li><kbd>Escape</kbd> {_("Close the open menu or dialog")}</li>
+            <li><kbd>Arrow keys</kbd> {_("Move between tabs in a tab strip")}</li>
           </ul>
         </section>
         <div className="about-links">

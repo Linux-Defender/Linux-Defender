@@ -35,6 +35,9 @@ const pages = [
   "/docs/reference/configuration/",
   "/docs/reference/changelog/",
   "/docs/contributing/architecture/",
+  "/blog/",
+  "/blog/feed/",
+  "/blog/2026-12-06-linux-defender-0-7-6/",
   "/404.html",
 ];
 const themes = ["light", "dark"];

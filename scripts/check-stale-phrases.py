@@ -179,11 +179,18 @@ STALE = {
     "Deep scans card sits below Optional hardening": "Deep scans sits directly below the status card, before Essentials",
     "description and compact **Learn more** link withheld until opened": "collapsed hardening categories keep their description, count, status and guide link visible",
     "attention and actionable categories open by default": "every hardening category starts collapsed; attention is only sorted first",
-    "20 UI flow tests": "do not hard-code the UI flow count; 27 flows now pass",
+    "20 UI flow tests": "do not hard-code the UI flow count; the Playwright suite covers every flow",
     "The page never installs or starts anything": "Components offers explicit Install {name} and Start/Stop clamd actions with administrator authorization, plus the manual fallback command",
     "ClamTk data migration remains incomplete": "ClamUI data migrates automatically; ClamTk data is not imported automatically",
     "Importing ClamTk preferences, history, schedules, and quarantine is": "state that ClamTk data is not imported automatically and requires a manual backup/reconfigure",
     "Sway behavior still needs a real desktop validation pass": "Sway wiring is checked and an initial pass is recorded; pointer interaction is a documented human boundary",
+    "Full system security check": "the Scan card is named Full System Check",
+    "Full System Security Check": "the Scan card is named Full System Check",
+    "Under **After the Scan**": "the Scan card is named Shut Down When Done",
+    "choose **Copy or Export** to place the displayed details": "the Scan details dialog button is Copy",
+    "between **Copy or Export** and **Close**": "the Scan details dialog button is Copy",
+    "delete or quarantine the resulting EICAR item": "the EICAR self-test file is temporary and its result offers no quarantine action",
+    "or a Quick Scan shortcut": "Scan uses the header Scan System (Quick Scan) button or the Quick Scan profile",
 }
 
 

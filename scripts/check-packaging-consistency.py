@@ -266,6 +266,44 @@ def read(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
 
 
+def verify_helper_bootstrap_inputs(failures: list[str]) -> None:
+    """The in-app helper installers and Snap build must not require unpinned tools.
+
+    Modern GnuPG writes pubring.kbx, so the Debian root bootstrap must export
+    the pinned key explicitly; the native package declares its verifier tools.
+    Snap builds verify their Rustup/Bun downloads instead of piping scripts.
+    """
+    privileged = read(ROOT / "crates/linux-defender-core/src/privileged.rs")
+    script = privileged.split("const FIRST_INSTALL_SCRIPT", 1)[-1].split(
+        "const FIRST_RPM_INSTALL_SCRIPT", 1
+    )[0]
+    if "pubring.gpg" in script:
+        failures.append("Debian helper bootstrap still assumes legacy GnuPG pubring.gpg")
+    if '--output "$keyring" --export F0325E26C3FD0BD872B623D7507AED3D98148CD6' not in script:
+        failures.append("Debian helper bootstrap does not export the pinned keyring")
+    if "dpkg-sig on the host" not in script or "GnuPG on the host" not in script:
+        failures.append("Debian helper bootstrap lacks actionable missing-tool errors")
+    control = read(ROOT / "debian/DEBIAN/control")
+    depends = re.search(r"^Depends:\s*(.+)$", control, re.M)
+    declared = {item.strip().split()[0] for item in depends.group(1).split(",")} if depends else set()
+    for tool in ("dpkg-sig", "gnupg"):
+        if tool not in declared:
+            failures.append(f"debian/DEBIAN/control must declare {tool} for in-app helper verification")
+    snap = read(ROOT / "snap/snapcraft.yaml")
+    if re.search(r"curl[^\n|]*\|\s*(?:sh|bash)", snap):
+        failures.append("snap/snapcraft.yaml pipes an unpinned installer script to a shell")
+    for token in (
+        "https://static.rust-lang.org/rustup/archive/1.29.4/${rustup_arch}/rustup-init",
+        "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-${bun_arch}.zip",
+        "rustup_sha256=",
+        "bun_sha256=",
+        "sha256sum -c -",
+        "rust-toolchain.toml",
+    ):
+        if token not in snap:
+            failures.append(f"snap/snapcraft.yaml misses pinned build input: {token}")
+
+
 def main() -> int:
     failures: list[str] = []
     tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True)
@@ -408,6 +446,7 @@ def main() -> int:
     verify_aur_draft_locale_exclusion(failures)
     verify_flatpak_sources(failures)
     verify_flatpak_fontconfig(failures)
+    verify_helper_bootstrap_inputs(failures)
     verify_aur_tarball_hash(failures)
 
     if failures:

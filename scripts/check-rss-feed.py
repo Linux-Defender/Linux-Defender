@@ -42,8 +42,18 @@ def check_subscription_routes() -> list[str]:
             problems.append(
                 str(page.relative_to(site)) + " links the raw feed without offering " + reader
             )
-    if not (site / "blog" / "feed" / "index.html").is_file():
+    feed_page = site / "blog" / "feed" / "index.html"
+    if not feed_page.is_file():
         problems.append("blog/feed/index.html is missing although the site links it")
+    else:
+        html = feed_page.read_text(encoding="utf-8", errors="ignore")
+        expected = reader
+        canonical = (
+            f'rel="canonical" href="{expected}"' in html
+            or f'href="{expected}" rel="canonical"' in html
+        )
+        if not canonical:
+            problems.append(f"blog/feed/index.html canonical link must be {expected}")
     return problems
 
 

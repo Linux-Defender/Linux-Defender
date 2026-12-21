@@ -24,7 +24,31 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 const DB_MODE: u32 = 0o600;
 const QUARANTINE_DIR_MODE: u32 = 0o700;
 const DIRECTORY_ID_MARKER: &str = ".linux-defender-directory-id";
+const DIRECTORY_MARKER_VERSION: &str = "v2";
 const QUARANTINE_FILE_MODE: u32 = 0o400;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct DirectoryIdentity {
+    device: u64,
+    inode: u64,
+}
+
+fn parse_directory_marker(value: &str) -> Option<(String, DirectoryIdentity)> {
+    let mut parts = value.split_whitespace();
+    if parts.next()? != DIRECTORY_MARKER_VERSION {
+        return None;
+    }
+    let id = parts.next()?;
+    if uuid::Uuid::try_parse(id).is_err() {
+        return None;
+    }
+    let device = parts.next()?.parse().ok()?;
+    let inode = parts.next()?.parse().ok()?;
+    if parts.next().is_some() {
+        return None;
+    }
+    Some((id.to_owned(), DirectoryIdentity { device, inode }))
+}
 const BUFFER_SIZE: usize = 64 * 1024;
 const SPACE_RESERVE: u64 = 10 * 1024 * 1024;
 const CLEANUP_INTERVAL: Duration = Duration::from_secs(24 * 60 * 60);
@@ -1093,40 +1117,94 @@ impl QuarantineManager {
         parent.directory.sync_all()
     }
 
-    /// True when the quarantine folder exists and the payload inside it does not.
+    /// The folder's own identity, written into its marker when a payload is
+    /// quarantined.
     ///
-    /// Deleting an entry is only safe under those conditions; a missing folder
-    /// is indistinguishable from an unmounted one.
-    /// The folder's own identity, written when a payload is quarantined.
-    ///
-    /// Inode and device numbers change when a volume is mounted or unmounted,
-    /// but the marker travels with the folder's contents: an empty directory
-    /// put back at the same path has no marker, or a different one.
-    fn ensure_directory_id(&self) -> io::Result<String> {
+    /// A bare random id is not enough on its own: copying the marker to a
+    /// replacement folder would copy the id too. The marker therefore binds
+    /// that id to this directory's device and inode. A copied marker, an empty
+    /// stand-in after an unmount, or a folder from before this format keeps
+    /// the entry instead of treating the missing payload as proof it is gone.
+    fn directory_identity(&self) -> io::Result<DirectoryIdentity> {
+        let canonical = self.quarantine_dir.canonicalize()?;
+        let directory = open_path(
+            &canonical,
+            libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW,
+            0,
+        )?;
+        let metadata = directory.metadata()?;
+        Ok(DirectoryIdentity {
+            device: metadata.dev(),
+            inode: metadata.ino(),
+        })
+    }
+
+    fn read_directory_marker(&self) -> io::Result<String> {
         let path = self.quarantine_dir.join(DIRECTORY_ID_MARKER);
-        match fs::read_to_string(&path) {
-            Ok(value) if uuid::Uuid::try_parse(value.trim()).is_ok() => {
-                return Ok(value.trim().to_owned())
+        let mut file = open_path(
+            &path,
+            libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK,
+            0,
+        )?;
+        let metadata = file.metadata()?;
+        if !metadata.is_file() {
+            return Err(io::Error::other(
+                "Quarantine directory marker is not a regular file",
+            ));
+        }
+        let mut value = String::new();
+        file.read_to_string(&mut value)?;
+        Ok(value)
+    }
+
+    fn write_directory_marker(&self, value: &str) -> io::Result<()> {
+        let path = self.quarantine_dir.join(DIRECTORY_ID_MARKER);
+        let mut options = OpenOptions::new();
+        options
+            .write(true)
+            .create(true)
+            .truncate(true)
+            .mode(DB_MODE)
+            .custom_flags(libc::O_NOFOLLOW);
+        let mut file = options.open(&path)?;
+        file.write_all(value.as_bytes())?;
+        file.sync_all()?;
+        fchmod(file.as_raw_fd(), DB_MODE)
+    }
+
+    fn ensure_directory_id(&self) -> io::Result<String> {
+        let identity = self.directory_identity()?;
+        match self.read_directory_marker() {
+            Ok(value) => {
+                if let Some((id, stored)) = parse_directory_marker(&value) {
+                    if stored == identity {
+                        return Ok(id);
+                    }
+                }
             }
-            Ok(_) => {}
             Err(error) if error.kind() == io::ErrorKind::NotFound => {}
             Err(error) => return Err(error),
         }
         let id = uuid::Uuid::new_v4().to_string();
-        fs::write(&path, &id)?;
+        self.write_directory_marker(&format!(
+            "{DIRECTORY_MARKER_VERSION} {id} {} {}",
+            identity.device, identity.inode
+        ))?;
         self.harden_quarantine_dir()?;
         Ok(id)
     }
 
     fn current_directory_id(&self) -> Option<String> {
-        let value = fs::read_to_string(self.quarantine_dir.join(DIRECTORY_ID_MARKER)).ok()?;
-        let id = value.trim();
-        uuid::Uuid::try_parse(id).ok().map(|_| id.to_owned())
+        let identity = self.directory_identity().ok()?;
+        let value = self.read_directory_marker().ok()?;
+        let (id, stored) = parse_directory_marker(&value)?;
+        (stored == identity).then_some(id)
     }
 
     /// Whether a missing payload may drop the record: only when the folder that
     /// holds it is the same one the payload was quarantined into. A missing
-    /// folder, or an empty stand-in after an unmount, keeps the entry.
+    /// folder, a copied marker, or an empty stand-in after an unmount keeps
+    /// the entry.
     fn payload_gone_from_verified_root(&self, id: i64, payload: &Path) -> bool {
         let stored = self.connection().ok().and_then(|connection| {
             connection

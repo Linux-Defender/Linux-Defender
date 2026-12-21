@@ -417,6 +417,45 @@ fn scanner_process_fixture_drains_stderr_and_keeps_found_output() {
 }
 
 #[test]
+fn eicar_self_test_is_marked_and_stays_out_of_history_and_events() {
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let bin = temp.path().join("bin");
+    fs::create_dir_all(&bin).expect("bin directory");
+    let executable = bin.join("clamscan");
+    fs::write(
+        &executable,
+        "#!/bin/sh\nfor argument in \"$@\"; do [ \"$argument\" = \"--version\" ] && { printf 'ClamAV fixture\\n'; exit 0; }; done\nfor last; do :; done\nprintf '%s: Eicar-Test-Signature FOUND\\n' \"$last\"\nprintf 'Scanned files: 1\\nInfected files: 1\\n'\nexit 1\n",
+    )
+    .expect("eicar fixture scanner");
+    fs::set_permissions(&executable, fs::Permissions::from_mode(0o700)).expect("fixture mode");
+    let events = Arc::new(Mutex::new(Vec::<Event>::new()));
+    let captured = Arc::clone(&events);
+    let context = context.with_emitter(move |event| {
+        captured.lock().expect("event lock").push(event);
+    });
+    let _path = prepend_fixture_path(&bin);
+
+    let result = scanner::dispatch(
+        &context,
+        "eicar",
+        json!({"id": "eicar-self-test", "backend_override": "clamscan"}),
+    )
+    .expect("eicar result");
+    assert_eq!(result["self_test"], true);
+    assert_eq!(result["status"], "infected");
+    assert_eq!(result["infected_count"], 1);
+    assert!(events
+        .lock()
+        .expect("event lock")
+        .iter()
+        .all(|event| event.event != "scan-complete"));
+    let listed = linux_defender_core::logs::dispatch(&context, "list", json!({"limit": 10}))
+        .expect("history list");
+    assert!(listed.as_array().is_some_and(Vec::is_empty));
+}
+
+#[test]
 fn hard_warnings_keep_exit_two_scans_in_error() {
     let result = linux_defender_core::scan_parser::interpret_clamscan(
         "/scan",

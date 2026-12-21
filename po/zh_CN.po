@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-20 22:42-0500\n"
+"POT-Creation-Date: 2026-12-21 02:42-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1114,7 +1114,7 @@ msgstr[0] "已扫描 {count} 个文件，用时 {duration:.1f} 秒"
 
 #: crates/linux-defender-core/src/cli.rs:934
 #: crates/linux-defender-core/src/cli.rs:2352
-#: crates/linux-defender-core/src/scanner.rs:3240
+#: crates/linux-defender-core/src/scanner.rs:3252
 msgid "Scan cancelled by user"
 msgstr "用户已取消扫描"
 
@@ -1278,8 +1278,8 @@ msgid "unknown quarantine action"
 msgstr "unknown quarantine action"
 
 #: crates/linux-defender-core/src/cli.rs:1306
-#: crates/linux-defender-core/src/quarantine.rs:546
-#: crates/linux-defender-core/src/quarantine.rs:583
+#: crates/linux-defender-core/src/quarantine.rs:570
+#: crates/linux-defender-core/src/quarantine.rs:607
 msgid "Quarantine entry not found: {id}"
 msgstr "未找到隔离条目：{id}"
 
@@ -1721,31 +1721,31 @@ msgstr "clamd is not installed"
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1670
+#: crates/linux-defender-core/src/host.rs:1676
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1673
+#: crates/linux-defender-core/src/host.rs:1679
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1678
+#: crates/linux-defender-core/src/host.rs:1684
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1681
+#: crates/linux-defender-core/src/host.rs:1687
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1693
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1693
+#: crates/linux-defender-core/src/host.rs:1699
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1703
+#: crates/linux-defender-core/src/host.rs:1709
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1891,55 +1891,55 @@ msgid "Failed to remove {path}: {error}"
 msgstr "Failed to remove {path}: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1255
+#: crates/linux-defender-core/src/privileged.rs:1268
 msgid "Authorization was cancelled while {operation}."
 msgstr "{operation}时，授权被取消。"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1261
+#: crates/linux-defender-core/src/privileged.rs:1274
 msgid "The privileged helper is unavailable while {operation}."
 msgstr "{operation}时，特权助手不可用。"
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1267
+#: crates/linux-defender-core/src/privileged.rs:1280
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr "{operation}时，特权助手拒绝了 PKEXEC_UID。"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1273
+#: crates/linux-defender-core/src/privileged.rs:1286
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr "{operation}时，特权助手报告协议不匹配。"
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1279
+#: crates/linux-defender-core/src/privileged.rs:1292
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr "{operation}时，特权助手执行失败（退出码 {code}）：{detail}。"
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1287
+#: crates/linux-defender-core/src/privileged.rs:1300
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr "{operation}时，特权助手执行失败（退出码 {code}）。"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1294
+#: crates/linux-defender-core/src/privileged.rs:1307
 msgid "The privileged helper was terminated while {operation}."
 msgstr "{operation}时，特权助手被终止。"
 
-#: crates/linux-defender-core/src/privileged.rs:1357
+#: crates/linux-defender-core/src/privileged.rs:1370
 msgid "Applying configuration"
 msgstr "应用配置"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1359
+#: crates/linux-defender-core/src/privileged.rs:1372
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr "{message} 此前可能已有替换操作成功。"
 
-#: crates/linux-defender-core/src/privileged.rs:1601
+#: crates/linux-defender-core/src/privileged.rs:1614
 msgid "Reading configuration"
 msgstr "读取配置"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3348
+#: crates/linux-defender-core/src/privileged.rs:3361
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr "特权助手安装失败。请重试或手动安装。"
@@ -2064,18 +2064,18 @@ msgstr "{kind} 路径格式无效：{path}"
 msgid "Could not generate unique name for '{name}'"
 msgstr "无法为“{name}”生成唯一名称"
 
-#: crates/linux-defender-core/src/quarantine.rs:498
+#: crates/linux-defender-core/src/quarantine.rs:522
 msgid "Quarantine metadata was written but could not be read"
 msgstr "隔离区元数据已写入，但无法读取"
 
-#: crates/linux-defender-core/src/quarantine.rs:520
+#: crates/linux-defender-core/src/quarantine.rs:544
 msgid ""
 "Failed to record quarantine entry in database. File has been restored to "
 "original location."
 msgstr "无法将隔离记录写入数据库。文件已还原至原始位置。"
 
 #. Translators: Preserve `{error}` as a localized failure description and `{path}` as a user-provided file path.
-#: crates/linux-defender-core/src/quarantine.rs:523
+#: crates/linux-defender-core/src/quarantine.rs:547
 msgid ""
 "Failed to record quarantine entry in database. Rollback also failed: "
 "{error}. File may be orphaned at: {path}"
@@ -2083,7 +2083,7 @@ msgstr ""
 "无法将隔离记录写入数据库。回滚也失败：{error}。文件可能遗留在以下位置且无对应"
 "记录：{path}"
 
-#: crates/linux-defender-core/src/quarantine.rs:571
+#: crates/linux-defender-core/src/quarantine.rs:595
 msgid ""
 "File restored successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2091,7 +2091,7 @@ msgstr ""
 "文件已成功还原，但无法删除数据库记录。清理记录前，该文件可能仍会显示在列表"
 "中。"
 
-#: crates/linux-defender-core/src/quarantine.rs:609
+#: crates/linux-defender-core/src/quarantine.rs:633
 msgid ""
 "File deleted successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2100,20 +2100,20 @@ msgstr ""
 "中。"
 
 #. Translators: Preserve `{path}` as a user-provided file path and `{error}` as the filesystem diagnostic.
-#: crates/linux-defender-core/src/quarantine.rs:1743
+#: crates/linux-defender-core/src/quarantine.rs:1821
 msgid "Cannot quarantine {path}: {error}"
 msgstr "无法隔离 {path}：{error}"
 
 #. Translators: The em dash separates the integrity failure from its consequence.
-#: crates/linux-defender-core/src/quarantine.rs:1761
+#: crates/linux-defender-core/src/quarantine.rs:1839
 msgid "File hash mismatch — file may be corrupted"
 msgstr "文件哈希值不匹配 — 文件可能已损坏"
 
-#: crates/linux-defender-core/src/scanner.rs:557
+#: crates/linux-defender-core/src/scanner.rs:562
 msgid "No ClamAV database files were found in standard host locations"
 msgstr "未在宿主机的标准位置找到 ClamAV 数据库文件"
 
-#: crates/linux-defender-core/src/scanner.rs:663
+#: crates/linux-defender-core/src/scanner.rs:668
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
@@ -2122,7 +2122,7 @@ msgstr ""
 "the scan backend preference to automatic or clamscan."
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:3247
+#: crates/linux-defender-core/src/scanner.rs:3259
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2131,33 +2131,33 @@ msgstr ""
 "ClamAV 无法读取病毒数据库。请检查数据库文件是否存在以及您是否有读取权限（例如"
 "通过 'clamav' 组），或改用 ClamAV 守护进程后端。"
 
-#: crates/linux-defender-core/src/scanner.rs:3260
+#: crates/linux-defender-core/src/scanner.rs:3272
 msgid "No files could be scanned"
 msgstr "未能扫描任何文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3266
+#: crates/linux-defender-core/src/scanner.rs:3278
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "扫描目标不存在或包含无效的 NUL 字节"
 
-#: crates/linux-defender-core/src/scanner.rs:3273
+#: crates/linux-defender-core/src/scanner.rs:3285
 msgid "Scan target is not a regular file or directory"
 msgstr "扫描目标不是普通文件或目录"
 
-#: crates/linux-defender-core/src/scanner.rs:3282
+#: crates/linux-defender-core/src/scanner.rs:3294
 msgid "Threats were detected, but details are unavailable."
 msgstr "检测到威胁，但无法提供详细信息。"
 
-#: crates/linux-defender-core/src/scanner.rs:3294
+#: crates/linux-defender-core/src/scanner.rs:3306
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "无法访问 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3307
+#: crates/linux-defender-core/src/scanner.rs:3319
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "无法读取 {count} 个文件"
 
-#: crates/linux-defender-core/src/scanner.rs:3326
+#: crates/linux-defender-core/src/scanner.rs:3338
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2322,12 +2322,12 @@ msgstr "跳过扫描：当前使用电池供电（电量 {percent:.0f}%）"
 msgid "Skipping scan: running on battery power"
 msgstr "跳过扫描：当前使用电池供电"
 
-#: crates/linux-defender-core/src/updater.rs:216
-#: crates/linux-defender-core/src/updater.rs:274
+#: crates/linux-defender-core/src/updater.rs:223
+#: crates/linux-defender-core/src/updater.rs:281
 msgid "Update cancelled by user"
 msgstr "用户已取消更新"
 
-#: crates/linux-defender-core/src/updater.rs:221
+#: crates/linux-defender-core/src/updater.rs:228
 msgctxt "updater-custom-database-failure"
 msgid ""
 "Custom database {file} from {host} failed to update. Later custom databases "
@@ -2336,19 +2336,19 @@ msgstr ""
 "Custom database {file} from {host} failed to update. Later custom databases "
 "may not have been attempted."
 
-#: crates/linux-defender-core/src/updater.rs:230
+#: crates/linux-defender-core/src/updater.rs:237
 msgid ""
 "Update process output did not close after cleanup; result cannot be "
 "classified."
 msgstr "清理后，更新进程的输出流仍未关闭；无法判定结果类型。"
 
-#: crates/linux-defender-core/src/updater.rs:233
+#: crates/linux-defender-core/src/updater.rs:240
 msgid ""
 "Authentication cancelled. Database update requires administrator privileges."
 msgstr ""
 "Authentication cancelled. Database update requires administrator privileges."
 
-#: crates/linux-defender-core/src/updater.rs:236
+#: crates/linux-defender-core/src/updater.rs:243
 msgid ""
 "No graphical polkit authentication agent is available. Install or start "
 "polkit-gnome, polkit-kde-agent-1, mate-polkit, xfce-polkit, or lxpolkit, "
@@ -2357,16 +2357,16 @@ msgstr ""
 "没有可用的图形化 polkit 认证代理。请安装或启动 polkit-gnome、polkit-kde-"
 "agent-1、mate-polkit、xfce-polkit 或 lxpolkit，然后重试更新。"
 
-#: crates/linux-defender-core/src/updater.rs:239
+#: crates/linux-defender-core/src/updater.rs:246
 msgid "Authorization failed. You are not authorized to update the database."
 msgstr "验证失败。您没有更新数据库的权限。"
 
-#: crates/linux-defender-core/src/updater.rs:242
+#: crates/linux-defender-core/src/updater.rs:249
 msgid "Update rate limited by mirror. Please wait a few minutes and try again."
 msgstr ""
 "Update rate limited by mirror. Please wait a few minutes and try again."
 
-#: crates/linux-defender-core/src/updater.rs:245
+#: crates/linux-defender-core/src/updater.rs:252
 msgid ""
 "Update blocked by CDN. This may be due to rate limiting. Please wait and try "
 "again later."
@@ -2374,96 +2374,96 @@ msgstr ""
 "Update blocked by CDN. This may be due to rate limiting. Please wait and try "
 "again later."
 
-#: crates/linux-defender-core/src/updater.rs:248
+#: crates/linux-defender-core/src/updater.rs:255
 msgid "ClamAV mirror is currently unavailable. Please try again later."
 msgstr "ClamAV mirror is currently unavailable. Please try again later."
 
-#: crates/linux-defender-core/src/updater.rs:251
+#: crates/linux-defender-core/src/updater.rs:258
 msgid "SSL/TLS certificate error. The mirror may have configuration issues."
 msgstr "SSL/TLS 证书错误，镜像服务器可能存在配置问题。"
 
-#: crates/linux-defender-core/src/updater.rs:254
+#: crates/linux-defender-core/src/updater.rs:261
 msgid "Connection timed out. Please check your network connection."
 msgstr "连接超时。请检查网络连接。"
 
-#: crates/linux-defender-core/src/updater.rs:257
+#: crates/linux-defender-core/src/updater.rs:264
 msgid "Authorization failed. Please try again and enter your password."
 msgstr "验证失败。请重新输入密码后再试。"
 
-#: crates/linux-defender-core/src/updater.rs:260
+#: crates/linux-defender-core/src/updater.rs:267
 msgid "Database is locked. Another freshclam instance may be running."
 msgstr "数据库已锁定。另一个 freshclam 实例可能在运行。"
 
-#: crates/linux-defender-core/src/updater.rs:263
+#: crates/linux-defender-core/src/updater.rs:270
 msgid ""
 "Permission denied. You may need elevated privileges to update the database."
 msgstr ""
 "Permission denied. You may need elevated privileges to update the database."
 
-#: crates/linux-defender-core/src/updater.rs:266
+#: crates/linux-defender-core/src/updater.rs:273
 msgid "Connection error. Please check your network connection."
 msgstr "连接出错。请检查网络连接。"
 
-#: crates/linux-defender-core/src/updater.rs:269
+#: crates/linux-defender-core/src/updater.rs:276
 msgid "DNS resolution failed. Please check your network settings."
 msgstr "DNS 解析出错。请检查网络连接。"
 
-#: crates/linux-defender-core/src/updater.rs:272
+#: crates/linux-defender-core/src/updater.rs:279
 msgid "Update failed with an unknown error. Check the logs for details."
 msgstr "更新失败，出现未知错误。详情请查看日志。"
 
 #. Translators: Keep `freshclam` unchanged.
-#: crates/linux-defender-core/src/updater.rs:821
+#: crates/linux-defender-core/src/updater.rs:851
 msgid "Could not find the running freshclam service"
 msgstr "找不到正在运行的 freshclam 服务"
 
 #. Translators: Keep `freshclam` unchanged; preserve `{unit}` as the systemd service name.
-#: crates/linux-defender-core/src/updater.rs:838
-#: crates/linux-defender-core/src/updater.rs:866
+#: crates/linux-defender-core/src/updater.rs:868
+#: crates/linux-defender-core/src/updater.rs:896
 msgid "Restart requested for the freshclam service ({unit})"
 msgstr "已请求重启 freshclam 服务（{unit}）"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
-#: crates/linux-defender-core/src/updater.rs:1198
-#: crates/linux-defender-core/src/updater.rs:1495
+#: crates/linux-defender-core/src/updater.rs:1228
+#: crates/linux-defender-core/src/updater.rs:1525
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 
-#: crates/linux-defender-core/src/updater.rs:1229
+#: crates/linux-defender-core/src/updater.rs:1259
 msgid "Update timed out after {minutes} minute without output"
 msgid_plural "Update timed out after {minutes} minutes without output"
 msgstr[0] "Update timed out after {minutes} minute without output"
 
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
 #. Translators: The em dash separates the completion state from the count; preserve `{count}`.
-#: crates/linux-defender-core/src/updater.rs:1368
+#: crates/linux-defender-core/src/updater.rs:1398
 msgid "Database update completed — {count} database updated"
 msgid_plural "Database update completed — {count} databases updated"
 msgstr[0] "数据库更新已完成 — 已更新 {count} 个数据库"
 
-#: crates/linux-defender-core/src/updater.rs:1378
+#: crates/linux-defender-core/src/updater.rs:1408
 msgid "Database update was requested but could not be confirmed"
 msgstr "已请求数据库更新，但无法确认"
 
 #. Translators: The em dash separates the completion state from the result.
-#: crates/linux-defender-core/src/updater.rs:1382
+#: crates/linux-defender-core/src/updater.rs:1412
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1457
+#: crates/linux-defender-core/src/updater.rs:1487
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
-#: crates/linux-defender-core/src/updater.rs:1540
+#: crates/linux-defender-core/src/updater.rs:1579
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
 msgstr "freshclam 服务已接受更新请求，但未出现更新的数据库。请查看服务日志。"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1549
+#: crates/linux-defender-core/src/updater.rs:1593
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2802,18 +2802,18 @@ msgstr "打开"
 msgid "Overview"
 msgstr "概览"
 
-#: desktop/src/App.tsx:125 desktop/src/App.tsx:1335 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:856 desktop/src/pages/Scan.tsx:858
+#: desktop/src/App.tsx:125 desktop/src/App.tsx:1340 desktop/src/appIndex.ts:90
+#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:892
 msgid "Scan"
 msgstr "扫描"
 
 #: desktop/src/App.tsx:127 desktop/src/appIndex.ts:91
-#: desktop/src/pages/Database.tsx:300 desktop/src/pages/Preferences.tsx:39
+#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:39
 msgid "Database"
 msgstr "数据库"
 
 #: desktop/src/App.tsx:129 desktop/src/appIndex.ts:92
-#: desktop/src/pages/Logs.tsx:389
+#: desktop/src/pages/Logs.tsx:401
 msgid "Logs"
 msgstr "日志"
 
@@ -2835,8 +2835,8 @@ msgstr "审计"
 msgid "Network"
 msgstr "网络"
 
-#: desktop/src/App.tsx:141 desktop/src/App.tsx:1118 desktop/src/App.tsx:1217
-#: desktop/src/App.tsx:1337 desktop/src/appIndex.ts:100
+#: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1222
+#: desktop/src/App.tsx:1342 desktop/src/appIndex.ts:100
 #: desktop/src/pages/Preferences.tsx:211
 msgid "Preferences"
 msgstr "首选项"
@@ -2847,122 +2847,126 @@ msgid "Profiles"
 msgstr "配置方案"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:98
-#: desktop/src/pages/Results.tsx:350 desktop/src/pages/Results.tsx:351
+#: desktop/src/pages/Results.tsx:353 desktop/src/pages/Results.tsx:354
 msgid "Results"
 msgstr "结果"
 
-#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:39
+#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:77
 #: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
 msgid "Guide index"
 msgstr "Guide index"
 
-#: desktop/src/App.tsx:320 desktop/src/pages/ConfigPreferences.tsx:679
+#: desktop/src/App.tsx:320 desktop/src/pages/ConfigPreferences.tsx:680
 msgid "Could not open link"
 msgstr "无法打开链接"
 
+#: desktop/src/App.tsx:434
+msgid "This section is not available on the current page."
+msgstr "This section is not available on the current page."
+
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/App.tsx:546 desktop/src/App.tsx:561 desktop/src/App.tsx:579
-#: desktop/src/pages/Scan.tsx:599
+#: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
+#: desktop/src/pages/Scan.tsx:633
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "正在扫描——请等待扫描完成后再更改扫描目标"
 
-#: desktop/src/App.tsx:625
+#: desktop/src/App.tsx:630
 msgid "The privileged-helper installation returned an invalid status."
 msgstr "安装特权辅助程序时返回了无效状态。"
 
-#: desktop/src/App.tsx:632
+#: desktop/src/App.tsx:637
 msgid "The privileged helper was installed successfully."
 msgstr "特权辅助程序已成功安装。"
 
-#: desktop/src/App.tsx:634
+#: desktop/src/App.tsx:639
 msgid ""
 "The privileged helper is still unavailable. Try again or install it manually."
 msgstr "特权辅助程序仍不可用。请重试或手动安装。"
 
-#: desktop/src/App.tsx:987
+#: desktop/src/App.tsx:992
 msgid "The privileged-helper status returned an invalid response."
 msgstr "查询特权辅助程序状态时返回了无效响应。"
 
-#: desktop/src/App.tsx:1109
+#: desktop/src/App.tsx:1114
 msgid "Skip to main content"
 msgstr "Skip to main content"
 
-#: desktop/src/App.tsx:1116
+#: desktop/src/App.tsx:1121
 msgid "Back"
 msgstr "返回"
 
-#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124 desktop/src/App.tsx:1126
-#: desktop/src/pages/ConfigPreferences.tsx:1202
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:295
+#: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
+#: desktop/src/pages/ConfigPreferences.tsx:1198
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:308
 msgid "Saving…"
 msgstr "正在保存…"
 
-#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
+#: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129
 msgid "Save every pending change"
 msgstr "Save every pending change"
 
-#: desktop/src/App.tsx:1123 desktop/src/App.tsx:1124
+#: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1126 desktop/src/pages/Preferences.tsx:60
+#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:60
 msgid "Save"
 msgstr "保存"
 
-#: desktop/src/App.tsx:1149
+#: desktop/src/App.tsx:1154
 msgid "Scan File or Folder"
 msgstr "扫描文件或文件夹"
 
-#: desktop/src/App.tsx:1156
+#: desktop/src/App.tsx:1161
 msgid "Choose scan targets"
 msgstr "选择扫描目标"
 
-#: desktop/src/App.tsx:1166
+#: desktop/src/App.tsx:1171
 msgid "Scan Files"
 msgstr "扫描文件"
 
-#: desktop/src/App.tsx:1170
+#: desktop/src/App.tsx:1175
 msgid "Scan Folders"
 msgstr "扫描文件夹"
 
-#: desktop/src/App.tsx:1177
+#: desktop/src/App.tsx:1182
 msgid "Scan System (Quick Scan)"
 msgstr "扫描系统（快速扫描）"
 
-#: desktop/src/App.tsx:1179
+#: desktop/src/App.tsx:1184
 msgid "About"
 msgstr "关于"
 
-#: desktop/src/App.tsx:1187 desktop/src/App.tsx:1188
+#: desktop/src/App.tsx:1192 desktop/src/App.tsx:1193
 msgid "Menu"
 msgstr "菜单"
 
-#: desktop/src/App.tsx:1207
+#: desktop/src/App.tsx:1212
 msgid "Application menu"
 msgstr "应用程序菜单"
 
-#: desktop/src/App.tsx:1230
+#: desktop/src/App.tsx:1235
 msgid "Main navigation"
 msgstr "主导航"
 
-#: desktop/src/App.tsx:1231
+#: desktop/src/App.tsx:1236
 msgid "Linux Defender"
 msgstr "Linux Defender"
 
-#: desktop/src/App.tsx:1235
+#: desktop/src/App.tsx:1240
 msgid "Views"
 msgstr "视图"
 
-#: desktop/src/App.tsx:1252
+#: desktop/src/App.tsx:1257
 msgid "More views"
 msgstr "More views"
 
-#: desktop/src/App.tsx:1269 desktop/src/App.tsx:1276
+#: desktop/src/App.tsx:1274 desktop/src/App.tsx:1281
 #: desktop/src/pages/Quarantine.tsx:380
 msgid "Dismiss"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1273
+#: desktop/src/App.tsx:1278
 msgid ""
 "The privileged helper cannot be installed automatically on this system. "
 "Database, Scanner and On-Access settings need it; everything else works "
@@ -2971,52 +2975,52 @@ msgstr ""
 "此系统无法自动安装特权助手。数据库、扫描器和实时防护设置需要它；其他功能无需"
 "它也能正常使用。"
 
-#: desktop/src/App.tsx:1274
+#: desktop/src/App.tsx:1279
 msgid "See per-distribution instructions"
 msgstr "查看各发行版的安装说明"
 
-#: desktop/src/App.tsx:1303
+#: desktop/src/App.tsx:1308
 msgid "About Linux Defender"
 msgstr "About Linux Defender"
 
-#: desktop/src/App.tsx:1304
+#: desktop/src/App.tsx:1309
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 
-#: desktop/src/App.tsx:1306
+#: desktop/src/App.tsx:1311
 msgid "Version"
 msgstr "版本"
 
-#: desktop/src/App.tsx:1307 desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/App.tsx:1312 desktop/src/pages/SettingsPreferences.tsx:489
 #: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Language"
 msgstr "语言"
 
-#: desktop/src/App.tsx:1308
+#: desktop/src/App.tsx:1313
 msgid "License"
 msgstr "许可证"
 
-#: desktop/src/App.tsx:1313
+#: desktop/src/App.tsx:1318
 msgid "Engine"
 msgstr "引擎"
 
-#: desktop/src/App.tsx:1316
+#: desktop/src/App.tsx:1321
 msgid "Host ClamAV, never bundled"
 msgstr "主机的 ClamAV，从不捆绑"
 
-#: desktop/src/App.tsx:1319
+#: desktop/src/App.tsx:1324
 msgid "Runtime"
 msgstr "运行时"
 
-#: desktop/src/App.tsx:1322
+#: desktop/src/App.tsx:1327
 msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
 msgstr "GTK 3 + WebKitGTK 4.1 或系统自带的工具包"
 
-#: desktop/src/App.tsx:1325
+#: desktop/src/App.tsx:1330
 msgid "Formats"
 msgstr "格式"
 
-#: desktop/src/App.tsx:1330
+#: desktop/src/App.tsx:1335
 msgid ""
 "This window is the same app whether it came from a distribution package, "
 "Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
@@ -3025,47 +3029,55 @@ msgstr ""
 "无论来自发行版软件包、Flatpak、Snap、AUR 配方还是 Nix flake，这个窗口都是同一"
 "个应用；只是打包方式不同。只有受保护的主机 ClamAV 设置需要特权助手。"
 
-#: desktop/src/App.tsx:1330
+#: desktop/src/App.tsx:1335
 msgid "Install the helper from Preferences"
 msgstr "在偏好设置中安装助手"
 
-#: desktop/src/App.tsx:1332 desktop/src/appIndex.ts:145
+#: desktop/src/App.tsx:1337 desktop/src/appIndex.ts:145
 msgid "Keyboard shortcuts"
 msgstr "键盘快捷键"
 
-#: desktop/src/App.tsx:1342
+#: desktop/src/App.tsx:1344
+msgid "Close the open menu or dialog"
+msgstr "Close the open menu or dialog"
+
+#: desktop/src/App.tsx:1345
+msgid "Move between tabs in a tab strip"
+msgstr "Move between tabs in a tab strip"
+
+#: desktop/src/App.tsx:1349
 msgid "Project website"
 msgstr "项目网站"
 
-#: desktop/src/App.tsx:1343 desktop/src/pages/ConfigPreferences.tsx:1108
+#: desktop/src/App.tsx:1350 desktop/src/pages/ConfigPreferences.tsx:1104
 msgid "Documentation"
 msgstr "文档"
 
-#: desktop/src/App.tsx:1344
+#: desktop/src/App.tsx:1351
 msgid "Issue tracker"
 msgstr "问题跟踪器"
 
-#: desktop/src/App.tsx:1346
+#: desktop/src/App.tsx:1353
 msgid "Could not load contributor credits: {error}"
 msgstr "无法加载贡献者鸣谢：{error}"
 
-#: desktop/src/App.tsx:1351
+#: desktop/src/App.tsx:1358
 msgid "Contributors"
 msgstr "贡献者"
 
-#: desktop/src/App.tsx:1360
+#: desktop/src/App.tsx:1367
 msgid "Translator credits"
 msgstr "翻译者鸣谢"
 
-#: desktop/src/App.tsx:1363
+#: desktop/src/App.tsx:1370
 msgid "Loading contributor credits…"
 msgstr "正在加载贡献者鸣谢…"
 
-#: desktop/src/App.tsx:1365
+#: desktop/src/App.tsx:1372
 msgid "Close Linux Defender?"
 msgstr "Close Linux Defender?"
 
-#: desktop/src/App.tsx:1366
+#: desktop/src/App.tsx:1373
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
@@ -3073,56 +3085,57 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1367 desktop/src/pages/Scan.tsx:296
+#: desktop/src/App.tsx:1374 desktop/src/pages/Scan.tsx:309
 msgid "Remember my choice"
 msgstr "记住我的选择"
 
-#: desktop/src/App.tsx:1368 desktop/src/App.tsx:1372
-#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:395
-#: desktop/src/pages/Database.tsx:421 desktop/src/pages/Logs.tsx:473
+#: desktop/src/App.tsx:1375 desktop/src/App.tsx:1379
+#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:398
+#: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:486
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:425
-#: desktop/src/pages/Results.tsx:261 desktop/src/pages/Scan.tsx:288
-#: desktop/src/pages/Scan.tsx:969 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/Results.tsx:264 desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:814
 #: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr "取消"
 
-#: desktop/src/App.tsx:1368 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1375 desktop/src/pages/SettingsPreferences.tsx:183
 msgid "Minimize to tray"
 msgstr "最小化到系统托盘"
 
-#: desktop/src/App.tsx:1370
+#: desktop/src/App.tsx:1377
 msgid "Scan in Progress"
 msgstr "正在扫描"
 
-#: desktop/src/App.tsx:1371
+#: desktop/src/App.tsx:1378
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "扫描仍在进行。取消扫描可能会导致结果不完整。"
 
-#: desktop/src/App.tsx:1372
+#: desktop/src/App.tsx:1379
 msgid "Keep Scanning"
 msgstr "继续扫描"
 
-#: desktop/src/App.tsx:1372
+#: desktop/src/App.tsx:1379
 msgid "Cancel Scan and Close"
 msgstr "取消扫描并关闭"
 
-#: desktop/src/App.tsx:1372 desktop/src/ConfigurationRecovery.tsx:95
+#: desktop/src/App.tsx:1379 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:389
-#: desktop/src/pages/Scan.tsx:395 desktop/src/pages/Scan.tsx:407
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:402
+#: desktop/src/pages/Scan.tsx:408 desktop/src/pages/Scan.tsx:420
 #: desktop/src/pages/SettingsPreferences.tsx:575
 msgid "Close"
 msgstr "关闭"
 
-#: desktop/src/App.tsx:1374
+#: desktop/src/App.tsx:1381
 msgid "Install Privileged Helper"
 msgstr "安装特权辅助程序"
 
-#: desktop/src/App.tsx:1375
+#: desktop/src/App.tsx:1382
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3130,12 +3143,12 @@ msgstr ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
 
-#: desktop/src/App.tsx:1377 desktop/src/HelperTrustErrorDialog.tsx:73
+#: desktop/src/App.tsx:1384 desktop/src/HelperTrustErrorDialog.tsx:73
 msgid "Installing the helper requires administrator authorization."
 msgstr "安装该辅助程序需要管理员授权。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1378
+#: desktop/src/App.tsx:1385
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
@@ -3143,28 +3156,28 @@ msgstr ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 
-#: desktop/src/App.tsx:1383 desktop/src/HelperTrustErrorDialog.tsx:99
+#: desktop/src/App.tsx:1390 desktop/src/HelperTrustErrorDialog.tsx:99
 msgid "Installing privileged helper…"
 msgstr "正在安装特权辅助程序…"
 
-#: desktop/src/App.tsx:1385
+#: desktop/src/App.tsx:1392
 msgid "Not now"
 msgstr "暂不"
 
-#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:48
+#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:48
 #: desktop/src/pages/Audit.tsx:891 desktop/src/pages/Components.tsx:412
 msgid "Installing…"
 msgstr "正在安装…"
 
-#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:50
+#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:50
 msgid "Try Again"
 msgstr "重试"
 
-#: desktop/src/App.tsx:1385 desktop/src/HelperTrustErrorDialog.tsx:46
+#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:46
 msgid "Install Helper"
 msgstr "安装辅助程序"
 
-#: desktop/src/App.tsx:1385 desktop/src/pages/Index.tsx:144
+#: desktop/src/App.tsx:1392 desktop/src/pages/Index.tsx:144
 msgid "Open Preferences"
 msgstr "打开首选项"
 
@@ -3195,8 +3208,8 @@ msgstr "配置路径已复制到剪贴板"
 msgid "Could not copy configuration path."
 msgstr "无法复制配置路径。"
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:251
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Results.tsx:283
 msgid "Copy Path"
 msgstr "复制路径"
 
@@ -3323,7 +3336,7 @@ msgid ""
 msgstr "请勿更改未知可执行文件的权限以绕过此检查。"
 
 #: desktop/src/HelperTrustErrorDialog.tsx:95 desktop/src/UiErrorBoundary.tsx:36
-#: desktop/src/pages/ConfigPreferences.tsx:1213
+#: desktop/src/pages/ConfigPreferences.tsx:1209
 msgid "Technical details"
 msgstr "技术详情"
 
@@ -3333,7 +3346,7 @@ msgstr "打开修复说明"
 
 #. Translators: This button opens the failed native configuration snapshot.
 #: desktop/src/HelperTrustErrorDialog.tsx:103
-#: desktop/src/pages/ConfigPreferences.tsx:1217
+#: desktop/src/pages/ConfigPreferences.tsx:1213
 msgid "See Configuration"
 msgstr "查看配置"
 
@@ -3388,7 +3401,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "目标 {index}/{count}：{path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:147 desktop/src/pages/Scan.tsx:822
+#: desktop/src/pages/Results.tsx:150 desktop/src/pages/Scan.tsx:856
 msgid "Scan target"
 msgstr "扫描目标"
 
@@ -3409,12 +3422,12 @@ msgstr "正在等待扫描数据…"
 msgid "Scan progress"
 msgstr "扫描进度"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:927
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:961
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "已扫描 {count} 个文件"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:927
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:961
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3428,7 +3441,7 @@ msgstr "正在检查 YARA 规则：{done}/{total} 个文件"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "文件估计是近似值；进度为不定的。"
 
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:251
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:254
 msgid "Rule match (YARA)"
 msgstr "规则匹配（YARA）"
 
@@ -3441,15 +3454,15 @@ msgstr "实时进度已禁用。扫描完成后仍可查看结果。"
 msgid "Cancel All"
 msgstr "全部取消"
 
-#: desktop/src/SectionIndex.tsx:35 desktop/src/SectionIndex.tsx:37
+#: desktop/src/SectionIndex.tsx:73 desktop/src/SectionIndex.tsx:75
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:38 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:76 desktop/src/pages/Preferences.tsx:231
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
-#: desktop/src/SectionIndex.tsx:45
+#: desktop/src/SectionIndex.tsx:83
 msgid "Jump to {section}"
 msgstr "Jump to {section}"
 
@@ -3503,7 +3516,7 @@ msgstr "防护状态"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "最近一次扫描"
 
@@ -3520,58 +3533,58 @@ msgstr "防护检查"
 msgid "Quick Actions"
 msgstr "快捷操作"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:871
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:905
 msgid "Scan overview"
 msgstr "Scan overview"
 
-#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1177
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:913
+#: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:947
 msgid "Scan Targets"
 msgstr "扫描目标"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:934
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:968
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:957
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:991
 msgid "Full System Check"
 msgstr "Full System Check"
 
-#: desktop/src/appIndex.ts:27 desktop/src/pages/Database.tsx:331
+#: desktop/src/appIndex.ts:27 desktop/src/pages/Database.tsx:334
 msgid "Database overview"
 msgstr "Database overview"
 
-#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:337
+#: desktop/src/appIndex.ts:28 desktop/src/pages/Database.tsx:340
 #: desktop/src/pages/Overview.tsx:241
 msgid "Virus definitions"
 msgstr "病毒定义"
 
-#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:386
-#: desktop/src/pages/Database.tsx:393
+#: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:389
+#: desktop/src/pages/Database.tsx:396
 msgid "Update database"
 msgstr "更新病毒库"
 
-#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:405
-#: desktop/src/pages/Database.tsx:408
+#: desktop/src/appIndex.ts:30 desktop/src/pages/Database.tsx:408
+#: desktop/src/pages/Database.tsx:411
 msgid "Update log"
 msgstr "更新日志"
 
-#: desktop/src/appIndex.ts:33 desktop/src/pages/Logs.tsx:398
+#: desktop/src/appIndex.ts:33 desktop/src/pages/Logs.tsx:410
 msgid "Log overview"
 msgstr "Log overview"
 
-#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:420
-#: desktop/src/pages/Logs.tsx:426
+#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:432
+#: desktop/src/pages/Logs.tsx:438
 msgid "Historical Logs"
 msgstr "历史日志"
 
-#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:448
-#: desktop/src/pages/Logs.tsx:453
+#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:460
+#: desktop/src/pages/Logs.tsx:465
 msgid "Log Details"
 msgstr "日志详情"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:395
-#: desktop/src/pages/Logs.tsx:421 desktop/src/pages/Logs.tsx:459
+#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:407
+#: desktop/src/pages/Logs.tsx:433 desktop/src/pages/Logs.tsx:472
 msgid "ClamAV Daemon"
 msgstr "ClamAV 守护进程"
 
@@ -3627,19 +3640,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:227
+#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:230
 msgid "Scan Results"
 msgstr "扫描结果"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:246
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:249
 msgid "Detected Threats"
 msgstr "检测到的威胁"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:280
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:283
 msgid "VirusTotal Results"
 msgstr "VirusTotal 检测结果"
 
-#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:283
+#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:286
 msgid "Detection Details"
 msgstr "检测详情"
 
@@ -4041,12 +4054,12 @@ msgstr "已取消"
 #: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:112
 #: desktop/src/pages/Audit.tsx:634 desktop/src/pages/Audit.tsx:815
 #: desktop/src/pages/Components.tsx:202 desktop/src/pages/Components.tsx:331
-#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:95
+#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:96
 #: desktop/src/pages/Logs.tsx:117 desktop/src/pages/Logs.tsx:132
-#: desktop/src/pages/Logs.tsx:395 desktop/src/pages/Overview.tsx:53
+#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Overview.tsx:53
 #: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:74
 #: desktop/src/pages/Results.tsx:88 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Scan.tsx:868 desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Scan.tsx:902 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -4417,9 +4430,9 @@ msgstr "IPv6"
 msgid "IPv4"
 msgstr "IPv4"
 
-#: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:90
-#: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:868
+#: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
+#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:902
 msgid "Unavailable"
 msgstr "不可用"
 
@@ -4499,8 +4512,8 @@ msgid "Acknowledge"
 msgstr "Acknowledge"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
-#: desktop/src/pages/Logs.tsx:449 desktop/src/pages/Logs.tsx:474
-#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:972
+#: desktop/src/pages/Logs.tsx:461 desktop/src/pages/Logs.tsx:487
+#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:1006
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr "复制"
@@ -4597,9 +4610,9 @@ msgstr "无法检查组件状态：{error}"
 
 #: desktop/src/pages/Components.tsx:330 desktop/src/pages/Components.tsx:331
 #: desktop/src/pages/Components.tsx:333 desktop/src/pages/Components.tsx:346
-#: desktop/src/pages/Components.tsx:382 desktop/src/pages/Database.tsx:306
-#: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:324
-#: desktop/src/pages/Database.tsx:328 desktop/src/pages/Database.tsx:350
+#: desktop/src/pages/Components.tsx:382 desktop/src/pages/Database.tsx:309
+#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:327
+#: desktop/src/pages/Database.tsx:331 desktop/src/pages/Database.tsx:353
 msgid "Checking…"
 msgstr "正在检查…"
 
@@ -4628,8 +4641,8 @@ msgstr ""
 "安装缺失的 ClamAV 工具，启动或停止守护进程，并查看适用于您发行版的设置命令。"
 "操作会请求管理员授权，且仅在您选择时运行。"
 
-#: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:306
-#: desktop/src/pages/Scan.tsx:859
+#: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
+#: desktop/src/pages/Scan.tsx:893
 msgid "Refresh status"
 msgstr "刷新状态"
 
@@ -4706,76 +4719,76 @@ msgstr "Copy command: {command}"
 msgid "Copied"
 msgstr "已复制"
 
-#: desktop/src/pages/ConfigPreferences.tsx:88
+#: desktop/src/pages/ConfigPreferences.tsx:89
 msgid "Monday"
 msgstr "星期一"
 
-#: desktop/src/pages/ConfigPreferences.tsx:89
+#: desktop/src/pages/ConfigPreferences.tsx:90
 msgid "Tuesday"
 msgstr "星期二"
 
-#: desktop/src/pages/ConfigPreferences.tsx:90
+#: desktop/src/pages/ConfigPreferences.tsx:91
 msgid "Wednesday"
 msgstr "星期三"
 
-#: desktop/src/pages/ConfigPreferences.tsx:91
+#: desktop/src/pages/ConfigPreferences.tsx:92
 msgid "Thursday"
 msgstr "星期四"
 
-#: desktop/src/pages/ConfigPreferences.tsx:92
+#: desktop/src/pages/ConfigPreferences.tsx:93
 msgid "Friday"
 msgstr "星期五"
 
-#: desktop/src/pages/ConfigPreferences.tsx:93
+#: desktop/src/pages/ConfigPreferences.tsx:94
 msgid "Saturday"
 msgstr "星期六"
 
-#: desktop/src/pages/ConfigPreferences.tsx:94
+#: desktop/src/pages/ConfigPreferences.tsx:95
 msgid "Sunday"
 msgstr "星期日"
 
-#: desktop/src/pages/ConfigPreferences.tsx:97
+#: desktop/src/pages/ConfigPreferences.tsx:98
 msgid "Hourly"
 msgstr "每小时"
 
-#: desktop/src/pages/ConfigPreferences.tsx:98
+#: desktop/src/pages/ConfigPreferences.tsx:99
 msgid "Daily"
 msgstr "每天"
 
-#: desktop/src/pages/ConfigPreferences.tsx:99
+#: desktop/src/pages/ConfigPreferences.tsx:100
 msgid "Weekly"
 msgstr "每周"
 
-#: desktop/src/pages/ConfigPreferences.tsx:100
+#: desktop/src/pages/ConfigPreferences.tsx:101
 msgid "Monthly"
 msgstr "每月"
 
-#: desktop/src/pages/ConfigPreferences.tsx:120
+#: desktop/src/pages/ConfigPreferences.tsx:121
 msgid "URLhaus feed (malware URL blocklist)"
 msgstr "URLhaus feed（恶意软件 URL 阻止列表）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:233
+#: desktop/src/pages/ConfigPreferences.tsx:234
 msgid "No configuration file selected"
 msgstr "未选择配置文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:240
+#: desktop/src/pages/ConfigPreferences.tsx:241
 msgid "The file is not currently readable."
 msgstr "目前无法读取此文件。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:243
+#: desktop/src/pages/ConfigPreferences.tsx:244
 msgid "Detect"
 msgstr "检测"
 
-#: desktop/src/pages/ConfigPreferences.tsx:244
+#: desktop/src/pages/ConfigPreferences.tsx:245
 msgid "Browse"
 msgstr "浏览"
 
-#: desktop/src/pages/ConfigPreferences.tsx:245
+#: desktop/src/pages/ConfigPreferences.tsx:246
 msgid "Authorize read"
 msgstr "授权读取"
 
 #. Translators: Save & Apply and Authorize read are button labels; use their translations.
-#: desktop/src/pages/ConfigPreferences.tsx:248
+#: desktop/src/pages/ConfigPreferences.tsx:249
 msgid ""
 "Selecting a file keeps the path in this pending proposal. Save & Apply "
 "persists it only after the complete proposal is valid. Authorization is "
@@ -4784,65 +4797,65 @@ msgstr ""
 "选择文件后，路径会暂存于当前待应用的配置方案中。只有整个方案通过验证后，“保存"
 "并应用”才会保存该路径。仅当您主动选择“授权读取”时，才会请求授权。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:342
-#: desktop/src/pages/ConfigPreferences.tsx:405
+#: desktop/src/pages/ConfigPreferences.tsx:343
+#: desktop/src/pages/ConfigPreferences.tsx:406
 #: desktop/src/pages/SettingsPreferences.tsx:646
 msgid "Add"
 msgstr "添加"
 
-#: desktop/src/pages/ConfigPreferences.tsx:359
-#: desktop/src/pages/ConfigPreferences.tsx:421
+#: desktop/src/pages/ConfigPreferences.tsx:360
+#: desktop/src/pages/ConfigPreferences.tsx:422
 msgid "Move {item} up"
 msgstr "Move {item} up"
 
-#: desktop/src/pages/ConfigPreferences.tsx:359
-#: desktop/src/pages/ConfigPreferences.tsx:421
+#: desktop/src/pages/ConfigPreferences.tsx:360
+#: desktop/src/pages/ConfigPreferences.tsx:422
 msgid "Move up"
 msgstr "Move up"
 
-#: desktop/src/pages/ConfigPreferences.tsx:360
-#: desktop/src/pages/ConfigPreferences.tsx:422
+#: desktop/src/pages/ConfigPreferences.tsx:361
+#: desktop/src/pages/ConfigPreferences.tsx:423
 msgid "Move {item} down"
 msgstr "Move {item} down"
 
-#: desktop/src/pages/ConfigPreferences.tsx:360
-#: desktop/src/pages/ConfigPreferences.tsx:422
+#: desktop/src/pages/ConfigPreferences.tsx:361
+#: desktop/src/pages/ConfigPreferences.tsx:423
 msgid "Move down"
 msgstr "Move down"
 
-#: desktop/src/pages/ConfigPreferences.tsx:361
-#: desktop/src/pages/ConfigPreferences.tsx:423
+#: desktop/src/pages/ConfigPreferences.tsx:362
+#: desktop/src/pages/ConfigPreferences.tsx:424
 msgid "Remove {item}"
 msgstr "Remove {item}"
 
-#: desktop/src/pages/ConfigPreferences.tsx:361
-#: desktop/src/pages/ConfigPreferences.tsx:423
+#: desktop/src/pages/ConfigPreferences.tsx:362
+#: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:914
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:948
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr "移除"
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:391
+#: desktop/src/pages/ConfigPreferences.tsx:392
 msgid "Enter an http, https, ftp, ftps, or file URL."
 msgstr "请输入 http、https、ftp、ftps 或 file 协议的链接。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:403
+#: desktop/src/pages/ConfigPreferences.tsx:404
 msgid "Add URLs"
 msgstr "添加链接"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:544
+#: desktop/src/pages/ConfigPreferences.tsx:545
 msgid "Configuration file selection is pending Save & Apply."
 msgstr "所选配置文件将在点击“保存并应用”后生效。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:567
-#: desktop/src/pages/ConfigPreferences.tsx:575
+#: desktop/src/pages/ConfigPreferences.tsx:568
+#: desktop/src/pages/ConfigPreferences.tsx:576
 msgid "No configuration file was found."
 msgstr "未找到配置文件。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:580
+#: desktop/src/pages/ConfigPreferences.tsx:581
 msgid ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
@@ -4850,11 +4863,11 @@ msgstr ""
 "Detected {path}, but it cannot be read yet. Use Authorize read to edit it as "
 "this user."
 
-#: desktop/src/pages/ConfigPreferences.tsx:592
+#: desktop/src/pages/ConfigPreferences.tsx:593
 msgid "Select a .conf configuration file."
 msgstr "请选择一个 .conf 配置文件。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:626
+#: desktop/src/pages/ConfigPreferences.tsx:627
 msgid ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
@@ -4862,109 +4875,93 @@ msgstr ""
 "Configuration authorized. Your unsaved changes were kept; use Save & Apply "
 "to persist them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:672
+#: desktop/src/pages/ConfigPreferences.tsx:673
 msgid "URLhaus feed added to the draft. Save & Apply to write it."
 msgstr "URLhaus feed added to the draft. Save & Apply to write it."
 
-#: desktop/src/pages/ConfigPreferences.tsx:696
+#: desktop/src/pages/ConfigPreferences.tsx:697
 msgid "Scan backend saved."
 msgstr "扫描后端设置已保存。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:707
+#: desktop/src/pages/ConfigPreferences.tsx:708
 msgid ""
 "This host builds its ClamAV configuration from configuration.nix; change the "
 "value there and rebuild."
 msgstr ""
 "此主机根据 configuration.nix 生成 ClamAV 配置；请在那里修改值并重新构建。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:712
+#: desktop/src/pages/ConfigPreferences.tsx:713
 msgid "Still loading configuration files. Try Save & Apply again in a moment."
 msgstr "Still loading configuration files. Try Save & Apply again in a moment."
 
-#: desktop/src/pages/ConfigPreferences.tsx:746
-#: desktop/src/pages/ConfigPreferences.tsx:753
+#: desktop/src/pages/ConfigPreferences.tsx:747
+#: desktop/src/pages/ConfigPreferences.tsx:754
 msgid "Choose a configuration file before applying its changes."
 msgstr "请先选择配置文件，再应用更改。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:766
+#: desktop/src/pages/ConfigPreferences.tsx:767
 msgid ""
 "On-Access scanning requires an excluded username, UID, or root user to "
 "prevent scan loops."
 msgstr ""
 "访问时扫描需要指定要排除的用户名、UID 或 root 用户，以防止扫描陷入循环。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:774
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:775
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "No changes to apply."
 msgstr "没有需要应用的更改。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:790
-#: desktop/src/pages/ConfigPreferences.tsx:966
+#: desktop/src/pages/ConfigPreferences.tsx:791
+#: desktop/src/pages/ConfigPreferences.tsx:962
 msgid "Configuration validation failed."
 msgstr "配置验证失败。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
+#: desktop/src/pages/ConfigPreferences.tsx:868
 msgid "Configuration saved and applied."
 msgstr "配置已保存并应用。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:867
-#: desktop/src/pages/ConfigPreferences.tsx:897
+#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:898
 msgid "Some changes could not be applied."
 msgstr "部分更改未能应用。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:868
+#: desktop/src/pages/ConfigPreferences.tsx:869
 msgid "Saved groups"
 msgstr "已保存的组"
 
-#: desktop/src/pages/ConfigPreferences.tsx:906
-msgid "Checking scanner status…"
-msgstr "正在检查扫描器状态…"
-
-#: desktop/src/pages/ConfigPreferences.tsx:908
-msgid "Daemon connected"
-msgstr "已连接到守护进程"
-
-#: desktop/src/pages/ConfigPreferences.tsx:909
-msgid "Scanner available"
-msgstr "扫描器可用"
-
-#: desktop/src/pages/ConfigPreferences.tsx:909
-msgid "Scanner unavailable"
-msgstr "扫描器不可用"
-
-#: desktop/src/pages/ConfigPreferences.tsx:919
+#: desktop/src/pages/ConfigPreferences.tsx:915
 msgid "Scan PE Files"
 msgstr "扫描 PE 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:920
+#: desktop/src/pages/ConfigPreferences.tsx:916
 msgid "Scan ELF Files"
 msgstr "扫描 ELF 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:921
+#: desktop/src/pages/ConfigPreferences.tsx:917
 msgid "Scan OLE2 Files"
 msgstr "扫描 OLE2 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:922
+#: desktop/src/pages/ConfigPreferences.tsx:918
 msgid "Scan PDF Files"
 msgstr "扫描 PDF 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:923
+#: desktop/src/pages/ConfigPreferences.tsx:919
 msgid "Scan HTML Files"
 msgstr "扫描 HTML 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:924
+#: desktop/src/pages/ConfigPreferences.tsx:920
 msgid "Scan Archive Files"
 msgstr "扫描归档文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:987
+#: desktop/src/pages/ConfigPreferences.tsx:983
 msgid "Changes saved."
 msgstr "Changes saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1042
+#: desktop/src/pages/ConfigPreferences.tsx:1038
 msgid "This host builds the ClamAV configuration from configuration.nix"
 msgstr "此主机根据 configuration.nix 生成 ClamAV 配置"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1043
+#: desktop/src/pages/ConfigPreferences.tsx:1039
 msgid ""
 "The files below come from the Nix store, so the next build would undo an "
 "edit made here. Change the matching option and rebuild instead."
@@ -4972,7 +4969,7 @@ msgstr ""
 "以下文件来自 Nix 存储，下次构建会撤销在此所做的修改。请改为修改对应的选项并重"
 "新构建。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1044
+#: desktop/src/pages/ConfigPreferences.tsx:1040
 msgid ""
 "Mail scanning: services.clamav.clamscan. Scanner and daemon: "
 "services.clamav.daemon. Signature updates: services.clamav.updater."
@@ -4980,79 +4977,79 @@ msgstr ""
 "邮件扫描：services.clamav.clamscan。扫描器与守护进程："
 "services.clamav.daemon。签名更新：services.clamav.updater。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1045
+#: desktop/src/pages/ConfigPreferences.tsx:1041
 msgid ""
 "Changes staged in this session are not written to the configuration files."
 msgstr "本次会话中暂存的更改不会写入配置文件。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1049
+#: desktop/src/pages/ConfigPreferences.tsx:1045
 #: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Database Updates"
 msgstr "病毒库更新"
 
 #. Translators: Keep freshclam.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1050
+#: desktop/src/pages/ConfigPreferences.tsx:1046
 msgid "freshclam.conf"
 msgstr "freshclam.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1054
+#: desktop/src/pages/ConfigPreferences.tsx:1050
 msgid "Paths"
 msgstr "路径"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1055
+#: desktop/src/pages/ConfigPreferences.tsx:1051
 msgid "Database Directory"
 msgstr "病毒库目录"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1056
+#: desktop/src/pages/ConfigPreferences.tsx:1052
 msgid "Update Log File"
 msgstr "更新日志文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1057
+#: desktop/src/pages/ConfigPreferences.tsx:1053
 msgid "PID File"
 msgstr "PID 文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1058
+#: desktop/src/pages/ConfigPreferences.tsx:1054
 msgid "Notify ClamD Config"
 msgstr "通知 ClamD 时使用的配置文件"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1059
+#: desktop/src/pages/ConfigPreferences.tsx:1055
 msgid "Log timestamps"
 msgstr "记录日志时间戳"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1060
+#: desktop/src/pages/ConfigPreferences.tsx:1056
 msgid "Verbose logging"
 msgstr "记录详细日志"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1061
+#: desktop/src/pages/ConfigPreferences.tsx:1057
 msgid "Syslog logging"
 msgstr "记录到系统日志"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1063
+#: desktop/src/pages/ConfigPreferences.tsx:1059
 msgid "Update Behavior"
 msgstr "更新行为"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1064
+#: desktop/src/pages/ConfigPreferences.tsx:1060
 msgid "Checks per day"
 msgstr "每日检查次数"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1064
+#: desktop/src/pages/ConfigPreferences.tsx:1060
 msgid "0 disables automatic checks."
 msgstr "设为 0 可禁用自动检查。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1065
+#: desktop/src/pages/ConfigPreferences.tsx:1061
 msgid "Database Mirror"
 msgstr "病毒库镜像服务器"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1067
+#: desktop/src/pages/ConfigPreferences.tsx:1063
 msgid "Custom Signature Databases"
 msgstr "自定义特征库"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1069
+#: desktop/src/pages/ConfigPreferences.tsx:1065
 msgid "Suggested"
 msgstr "推荐"
 
 #. Translators: Keep the button labels Suggested and Save & Apply translated, and keep RFXN and InterServer unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1070
+#: desktop/src/pages/ConfigPreferences.tsx:1066
 msgid ""
 "Suggested reveals the RFXN and InterServer entries already in this draft. "
 "Remove any entry you do not want, then use Save & Apply to write the draft."
@@ -5061,7 +5058,7 @@ msgstr ""
 "Remove any entry you do not want, then use Save & Apply to write the draft."
 
 #. Translators: Keep the URI schemes unchanged.
-#: desktop/src/pages/ConfigPreferences.tsx:1074
+#: desktop/src/pages/ConfigPreferences.tsx:1070
 msgid ""
 "Supported URL schemes: http, https, ftp, ftps, and file. Paste each provider "
 "URL as a separate entry."
@@ -5069,24 +5066,24 @@ msgstr ""
 "支持的网址协议：http、https、ftp、ftps 和 file。请将提供商的每个网址粘贴为单"
 "独的条目。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1079
+#: desktop/src/pages/ConfigPreferences.tsx:1075
 msgid "Signature Providers"
 msgstr "特征库提供商"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1080
+#: desktop/src/pages/ConfigPreferences.tsx:1076
 msgid "Registration is required; URLs include your personal API key."
 msgstr "需要注册；网址中包含您的个人 API 密钥。"
 
+#: desktop/src/pages/ConfigPreferences.tsx:1076
 #: desktop/src/pages/ConfigPreferences.tsx:1080
-#: desktop/src/pages/ConfigPreferences.tsx:1084
-#: desktop/src/pages/ConfigPreferences.tsx:1085
-#: desktop/src/pages/ConfigPreferences.tsx:1086
-#: desktop/src/pages/ConfigPreferences.tsx:1087
+#: desktop/src/pages/ConfigPreferences.tsx:1081
+#: desktop/src/pages/ConfigPreferences.tsx:1082
+#: desktop/src/pages/ConfigPreferences.tsx:1083
 msgid "Open provider"
 msgstr "访问提供商网站"
 
 #. Translators: Keep fangfrisch and clamav-unofficial-sigs unchanged; they are tool names.
-#: desktop/src/pages/ConfigPreferences.tsx:1081
+#: desktop/src/pages/ConfigPreferences.tsx:1077
 msgid ""
 "Use fangfrisch or clamav-unofficial-sigs; it is not a direct custom URL "
 "provider."
@@ -5094,7 +5091,7 @@ msgstr ""
 "请使用 fangfrisch 或 clamav-unofficial-sigs；此提供商不提供可直接添加的自定义"
 "网址。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1085
+#: desktop/src/pages/ConfigPreferences.tsx:1081
 msgid ""
 "Free Linux malware and web-shell hash and heuristic signatures from Linux "
 "Malware Detect."
@@ -5102,150 +5099,150 @@ msgstr ""
 "来自 Linux Malware Detect 的免费 Linux 恶意软件和 Web Shell 哈希及启发式特"
 "征。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1086
+#: desktop/src/pages/ConfigPreferences.tsx:1082
 msgid "Community hash, web-shell, and general malware signature databases."
 msgstr "社区提供的哈希、网页后门和通用恶意软件特征库。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1087
+#: desktop/src/pages/ConfigPreferences.tsx:1083
 msgid ""
 "Free malware URL blocklist, enabled by default. Added to Custom Signature "
 "Databases automatically."
 msgstr "免费恶意软件 URL 阻止列表，默认启用。自动添加到自定义签名数据库。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1089
+#: desktop/src/pages/ConfigPreferences.tsx:1085
 msgid "Proxy Settings"
 msgstr "代理设置"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1090
+#: desktop/src/pages/ConfigPreferences.tsx:1086
 msgid "Proxy Server"
 msgstr "代理服务器"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1091
+#: desktop/src/pages/ConfigPreferences.tsx:1087
 msgid "Proxy Port"
 msgstr "代理端口"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1091
+#: desktop/src/pages/ConfigPreferences.tsx:1087
 msgid "0 disables the proxy port."
 msgstr "设为 0 可禁用代理端口。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1092
+#: desktop/src/pages/ConfigPreferences.tsx:1088
 msgid "Proxy Username"
 msgstr "代理用户名"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1093
+#: desktop/src/pages/ConfigPreferences.tsx:1089
 msgid "Proxy Password"
 msgstr "代理密码"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1098
+#: desktop/src/pages/ConfigPreferences.tsx:1094
 msgid "Scanner Settings"
 msgstr "扫描器设置"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1100
+#: desktop/src/pages/ConfigPreferences.tsx:1096
 msgid "Scan Backend"
 msgstr "扫描后端"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1100
+#: desktop/src/pages/ConfigPreferences.tsx:1096
 msgid "Auto (prefer daemon)"
 msgstr "自动（优先使用守护进程）"
 
 #. Translators: Keep clamd unchanged; it is the daemon command and service name.
-#: desktop/src/pages/ConfigPreferences.tsx:1100
+#: desktop/src/pages/ConfigPreferences.tsx:1096
 msgid "ClamAV Daemon (clamd)"
 msgstr "ClamAV 守护进程（clamd）"
 
 #. Translators: Keep clamscan unchanged; it is the scanner command name.
-#: desktop/src/pages/ConfigPreferences.tsx:1103
+#: desktop/src/pages/ConfigPreferences.tsx:1099
 msgid "Standalone Scanner (clamscan)"
 msgstr "独立扫描器（clamscan）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1107
+#: desktop/src/pages/ConfigPreferences.tsx:1103
 msgid "Daemon Status"
 msgstr "守护进程状态"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1107
+#: desktop/src/pages/ConfigPreferences.tsx:1103
 msgid "Refresh Status"
 msgstr "刷新状态"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1110
-#: desktop/src/pages/ConfigPreferences.tsx:1131
+#: desktop/src/pages/ConfigPreferences.tsx:1106
+#: desktop/src/pages/ConfigPreferences.tsx:1127
 msgid "clamd.conf"
 msgstr "clamd.conf"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1114
+#: desktop/src/pages/ConfigPreferences.tsx:1110
 msgid "File Type Scanning"
 msgstr "文件类型扫描"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1117
+#: desktop/src/pages/ConfigPreferences.tsx:1113
 msgid "Performance and Limits"
 msgstr "性能与限制"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1118
-#: desktop/src/pages/ConfigPreferences.tsx:1157
+#: desktop/src/pages/ConfigPreferences.tsx:1114
+#: desktop/src/pages/ConfigPreferences.tsx:1153
 msgid "Max File Size (MB)"
 msgstr "最大文件大小（兆字节）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1118
-#: desktop/src/pages/ConfigPreferences.tsx:1119
-#: desktop/src/pages/ConfigPreferences.tsx:1121
-#: desktop/src/pages/ConfigPreferences.tsx:1157
+#: desktop/src/pages/ConfigPreferences.tsx:1114
+#: desktop/src/pages/ConfigPreferences.tsx:1115
+#: desktop/src/pages/ConfigPreferences.tsx:1117
+#: desktop/src/pages/ConfigPreferences.tsx:1153
 msgid "0 means unlimited."
 msgstr "0 表示无限制。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1119
+#: desktop/src/pages/ConfigPreferences.tsx:1115
 msgid "Max Scan Size (MB)"
 msgstr "最大扫描大小（兆字节）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1120
+#: desktop/src/pages/ConfigPreferences.tsx:1116
 msgid "Max Archive Recursion"
 msgstr "压缩包最大递归深度"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1121
+#: desktop/src/pages/ConfigPreferences.tsx:1117
 msgid "Max Files in Archive"
 msgstr "压缩包内最大文件数"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1123
+#: desktop/src/pages/ConfigPreferences.tsx:1119
 msgid "Logging"
 msgstr "日志"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1124
+#: desktop/src/pages/ConfigPreferences.tsx:1120
 msgid "Log File Path"
 msgstr "日志文件路径"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1125
+#: desktop/src/pages/ConfigPreferences.tsx:1121
 msgid "Verbose Logging"
 msgstr "详细日志"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1125
+#: desktop/src/pages/ConfigPreferences.tsx:1121
 msgid "Syslog Logging"
 msgstr "系统日志记录"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1130
+#: desktop/src/pages/ConfigPreferences.tsx:1126
 msgid "On-Access Scanning"
 msgstr "访问时扫描"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1135
+#: desktop/src/pages/ConfigPreferences.tsx:1131
 msgid "Monitored Paths"
 msgstr "监控路径"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1136
+#: desktop/src/pages/ConfigPreferences.tsx:1132
 msgid "Include Paths"
 msgstr "包含路径"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1137
+#: desktop/src/pages/ConfigPreferences.tsx:1133
 msgid "Exclude Paths"
 msgstr "排除路径"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1140
+#: desktop/src/pages/ConfigPreferences.tsx:1136
 msgid "Behavior Settings"
 msgstr "行为设置"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1141
+#: desktop/src/pages/ConfigPreferences.tsx:1137
 msgid "Prevention Mode"
 msgstr "防护模式"
 
 #. Translators: Keep fanotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1141
+#: desktop/src/pages/ConfigPreferences.tsx:1137
 msgid ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
@@ -5253,31 +5250,31 @@ msgstr ""
 "Block access to infected files instead of only reporting them. Denies file "
 "opens via fanotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1145
+#: desktop/src/pages/ConfigPreferences.tsx:1141
 msgid "Extra Scanning"
 msgstr "附加扫描"
 
 #. Translators: Keep inotify unchanged; it is a Linux kernel API name.
-#: desktop/src/pages/ConfigPreferences.tsx:1145
+#: desktop/src/pages/ConfigPreferences.tsx:1141
 msgid ""
 "Also scan newly created or moved files in monitored directories via inotify."
 msgstr ""
 "Also scan newly created or moved files in monitored directories via inotify."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1145
 msgid "Deny on Error"
 msgstr "出错时拒绝访问"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1149
+#: desktop/src/pages/ConfigPreferences.tsx:1145
 msgid "Block file access if scanning fails or encounters an error."
 msgstr "如果扫描失败或遇到错误，则阻止文件访问。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1146
 msgid "Disable DDD"
 msgstr "禁用 DDD"
 
 #. Translators: Keep DDD and inotify unchanged; they are ClamAV and Linux kernel terms.
-#: desktop/src/pages/ConfigPreferences.tsx:1150
+#: desktop/src/pages/ConfigPreferences.tsx:1146
 msgid ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
@@ -5285,31 +5282,31 @@ msgstr ""
 "Disable Dynamic Directory Determination for recursive subdirectory tracking. "
 "Useful if large directory trees hit inotify watch limits."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1155
+#: desktop/src/pages/ConfigPreferences.tsx:1151
 msgid "Performance Settings"
 msgstr "性能设置"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1156
+#: desktop/src/pages/ConfigPreferences.tsx:1152
 msgid "Max Threads"
 msgstr "最大线程数"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1158
+#: desktop/src/pages/ConfigPreferences.tsx:1154
 msgid "Curl Timeout (seconds)"
 msgstr "Curl 超时（秒）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1158
+#: desktop/src/pages/ConfigPreferences.tsx:1154
 msgid "0 disables the timeout."
 msgstr "设为 0 可禁用超时。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1159
+#: desktop/src/pages/ConfigPreferences.tsx:1155
 msgid "Retry Attempts"
 msgstr "重试次数"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1161
+#: desktop/src/pages/ConfigPreferences.tsx:1157
 msgid "Scan Loop Prevention"
 msgstr "防止循环扫描"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1162
+#: desktop/src/pages/ConfigPreferences.tsx:1158
 msgid ""
 "At least one loop-prevention exclusion is required. Exclude the clamav "
 "service account, its UID, or root to prevent recursive scans."
@@ -5317,87 +5314,87 @@ msgstr ""
 "必须至少设置一项用于防止循环扫描的排除规则。请排除 clamav 服务账户、其 UID "
 "或 root 用户，以防止递归扫描。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1163
+#: desktop/src/pages/ConfigPreferences.tsx:1159
 msgid "Exclude Username"
 msgstr "排除的用户名"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1164
+#: desktop/src/pages/ConfigPreferences.tsx:1160
 msgid "Exclude User ID"
 msgstr "排除的用户编号"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1165
+#: desktop/src/pages/ConfigPreferences.tsx:1161
 msgid "Exclude Root User"
 msgstr "排除超级用户"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1170
+#: desktop/src/pages/ConfigPreferences.tsx:1166
 msgid "Scheduled Scans"
 msgstr "计划扫描"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1171
+#: desktop/src/pages/ConfigPreferences.tsx:1167
 msgid "Schedule"
 msgstr "计划"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1172
+#: desktop/src/pages/ConfigPreferences.tsx:1168
 msgid "Enable Scheduled Scans"
 msgstr "启用计划扫描"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1173
+#: desktop/src/pages/ConfigPreferences.tsx:1169
 msgid "Scan Frequency"
 msgstr "扫描频率"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1174
+#: desktop/src/pages/ConfigPreferences.tsx:1170
 msgid "Scan Time (24-hour)"
 msgstr "扫描时间（24 小时制）"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1175
+#: desktop/src/pages/ConfigPreferences.tsx:1171
 msgid "Day of Week"
 msgstr "每周扫描日"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1175
+#: desktop/src/pages/ConfigPreferences.tsx:1171
 msgid "Used for weekly scans."
 msgstr "用于每周扫描。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1176
+#: desktop/src/pages/ConfigPreferences.tsx:1172
 msgid "Day of Month"
 msgstr "每月扫描日"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1176
+#: desktop/src/pages/ConfigPreferences.tsx:1172
 msgid "Used for monthly scans."
 msgstr "用于每月扫描。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1178
+#: desktop/src/pages/ConfigPreferences.tsx:1174
 msgid ""
 "No targets are configured. The scheduled scan will use your home directory "
 "without saving it as an explicit target."
 msgstr ""
 "尚未配置扫描目标。计划扫描将使用您的主目录，但不会将其保存为显式指定的目标。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1179
+#: desktop/src/pages/ConfigPreferences.tsx:1175
 #: desktop/src/pages/SettingsPreferences.tsx:672
 msgid "Skip on Battery"
 msgstr "使用电池时跳过"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1179
+#: desktop/src/pages/ConfigPreferences.tsx:1175
 msgid "Do not start scheduled scans while on battery power."
 msgstr "使用电池供电时，不启动计划扫描。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1180
+#: desktop/src/pages/ConfigPreferences.tsx:1176
 msgid "Auto-Quarantine"
 msgstr "自动隔离"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1180
+#: desktop/src/pages/ConfigPreferences.tsx:1176
 msgid "Automatically quarantine threats found by scheduled scans."
 msgstr "自动隔离计划扫描发现的威胁。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1182
+#: desktop/src/pages/ConfigPreferences.tsx:1178
 msgid "After a Scan"
 msgstr "扫描之后"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1184
+#: desktop/src/pages/ConfigPreferences.tsx:1180
 msgid "Shut Down After a Scheduled Scan"
 msgstr "计划扫描后关机"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1184
+#: desktop/src/pages/ConfigPreferences.tsx:1180
 msgid ""
 "When a scheduled scan finishes and finds no threats, a one-minute countdown "
 "offers to power the machine off and can be cancelled. Cancelled, failed, and "
@@ -5406,33 +5403,33 @@ msgstr ""
 "当计划扫描完成且未发现威胁时，一分钟倒计时会提示关机，并可以取消。已取消、失"
 "败和未完成的扫描，以及发现威胁的扫描，绝不会关机。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1185
+#: desktop/src/pages/ConfigPreferences.tsx:1181
 msgid "Also After Manual Scans"
 msgstr "手动扫描后也执行"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1185
+#: desktop/src/pages/ConfigPreferences.tsx:1181
 msgid ""
 "Apply the same countdown to scans you start from the app, not only scheduled "
 "ones."
 msgstr "同样应用于你在应用中启动的扫描，而不只是计划扫描。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1187
+#: desktop/src/pages/ConfigPreferences.tsx:1183
 msgid ""
 "These values are applied with the rest of the configuration. The Scan screen "
 "has the same switch and saves it immediately."
 msgstr "这些值随其余配置一起应用。扫描界面有相同的开关，并会立即保存。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1192
-#: desktop/src/pages/ConfigPreferences.tsx:1202
+#: desktop/src/pages/ConfigPreferences.tsx:1188
+#: desktop/src/pages/ConfigPreferences.tsx:1198
 msgid "Save & Apply"
 msgstr "保存并应用"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1193
+#: desktop/src/pages/ConfigPreferences.tsx:1189
 msgid "Apply Configuration"
 msgstr "应用配置"
 
 #. Translators: Save & Apply is a button label; use its translation.
-#: desktop/src/pages/ConfigPreferences.tsx:1194
+#: desktop/src/pages/ConfigPreferences.tsx:1190
 msgid ""
 "All edited forms are captured at the moment you click Save & Apply. Every "
 "configured file is validated before any write or authorization request."
@@ -5441,7 +5438,7 @@ msgstr ""
 "之前，会先验证所有已配置的文件。"
 
 #. Translators: Keep clamd.conf unchanged; it is a configuration file name.
-#: desktop/src/pages/ConfigPreferences.tsx:1198
+#: desktop/src/pages/ConfigPreferences.tsx:1194
 msgid ""
 "Scanner and On-Access changes share one clamd.conf proposal; neither form "
 "can overwrite the other's detached changes."
@@ -5449,23 +5446,23 @@ msgstr ""
 "扫描器和访问时扫描的更改会合并为同一份 clamd.conf 修改方案；两个表单都无法覆"
 "盖对方单独保留的更改。"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1204
+#: desktop/src/pages/ConfigPreferences.tsx:1200
 msgid "Loading configuration files…"
 msgstr "Loading configuration files…"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1206
+#: desktop/src/pages/ConfigPreferences.tsx:1202
 msgid "Unsaved edits in this session."
 msgstr "Unsaved edits in this session."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1207
+#: desktop/src/pages/ConfigPreferences.tsx:1203
 msgid "Everything is saved."
 msgstr "Everything is saved."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1227
+#: desktop/src/pages/ConfigPreferences.tsx:1223
 msgid "Keep your unsaved edits?"
 msgstr "Keep your unsaved edits?"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1230
+#: desktop/src/pages/ConfigPreferences.tsx:1226
 msgid ""
 "This configuration file has unsaved edits. Opening another file would "
 "discard them. Keep your edits and use Save & Apply first, or open the other "
@@ -5475,173 +5472,181 @@ msgstr ""
 "discard them. Keep your edits and use Save & Apply first, or open the other "
 "file and lose them."
 
-#: desktop/src/pages/ConfigPreferences.tsx:1232
+#: desktop/src/pages/ConfigPreferences.tsx:1228
 msgid "Keep edits"
 msgstr "Keep edits"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1237
+#: desktop/src/pages/ConfigPreferences.tsx:1233
 msgid "Discard edits and open"
 msgstr "Discard edits and open"
 
-#: desktop/src/pages/Database.tsx:79
+#: desktop/src/pages/Database.tsx:80
 msgid "Active (PID {pid})"
 msgstr "运行中（进程号 {pid}）"
 
-#: desktop/src/pages/Database.tsx:79
+#: desktop/src/pages/Database.tsx:80
 msgid "Active"
 msgstr "运行中"
 
-#: desktop/src/pages/Database.tsx:81
+#: desktop/src/pages/Database.tsx:82
 msgid "Installed but stopped"
 msgstr "已安装但未运行"
 
-#: desktop/src/pages/Database.tsx:83
+#: desktop/src/pages/Database.tsx:84
 msgid "No freshclam service detected; updates run manually"
 msgstr "未检测到 freshclam 服务；需手动更新"
 
-#: desktop/src/pages/Database.tsx:85
+#: desktop/src/pages/Database.tsx:86
 msgid "Service state could not be determined"
 msgstr "无法确定服务状态"
 
-#: desktop/src/pages/Database.tsx:92 desktop/src/pages/Database.tsx:102
+#: desktop/src/pages/Database.tsx:93 desktop/src/pages/Database.tsx:103
 msgid "{count} day old"
 msgid_plural "{count} days old"
 msgstr[0] "距今 {count} 天"
 
-#: desktop/src/pages/Database.tsx:94 desktop/src/pages/Database.tsx:104
+#: desktop/src/pages/Database.tsx:95 desktop/src/pages/Database.tsx:105
 msgid "last updated {timestamp}"
 msgstr "上次更新于 {timestamp}"
 
-#: desktop/src/pages/Database.tsx:99
+#: desktop/src/pages/Database.tsx:100
 msgid "Database freshness information is unavailable"
 msgstr "无法获取数据库的更新状态"
 
-#: desktop/src/pages/Database.tsx:100
+#: desktop/src/pages/Database.tsx:101
 msgid "No readable virus database was found"
 msgstr "未找到可读取的病毒数据库"
 
-#: desktop/src/pages/Database.tsx:105
+#: desktop/src/pages/Database.tsx:106
 msgid "freshness could not be determined"
 msgstr "无法确定时效性"
 
-#: desktop/src/pages/Database.tsx:106
+#: desktop/src/pages/Database.tsx:107
 msgid "Virus database available"
 msgstr "病毒数据库可用"
 
-#: desktop/src/pages/Database.tsx:111 desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:311
 msgid "Status: {status}"
 msgstr "状态：{status}"
 
-#: desktop/src/pages/Database.tsx:112
+#: desktop/src/pages/Database.tsx:113
 msgid "Method: {method}"
 msgstr "方式：{method}"
 
-#: desktop/src/pages/Database.tsx:112
+#: desktop/src/pages/Database.tsx:113
 msgid "freshclam service signal accepted"
 msgstr "freshclam 服务已接受信号"
 
-#: desktop/src/pages/Database.tsx:112
+#: desktop/src/pages/Database.tsx:113
 msgid "manual freshclam"
 msgstr "手动运行 freshclam"
 
-#: desktop/src/pages/Database.tsx:113
+#: desktop/src/pages/Database.tsx:114
 msgid "Exit code: {code}"
 msgstr "退出码：{code}"
 
-#: desktop/src/pages/Database.tsx:115
+#: desktop/src/pages/Database.tsx:116
 msgid "Database updated: {count}"
 msgid_plural "Databases updated: {count}"
 msgstr[0] "已更新 {count} 个数据库"
 
-#: desktop/src/pages/Database.tsx:116
+#: desktop/src/pages/Database.tsx:117
 msgid "Updated: {databases}"
 msgstr "已更新：{databases}"
 
-#: desktop/src/pages/Database.tsx:117
+#: desktop/src/pages/Database.tsx:118
 msgid "Already current: {databases}"
 msgstr "已是最新：{databases}"
 
-#: desktop/src/pages/Database.tsx:119
+#: desktop/src/pages/Database.tsx:120
 msgid "Rate limited: {database}{cooldown}"
 msgstr "受速率限制：{database}{cooldown}"
 
-#: desktop/src/pages/Database.tsx:119
+#: desktop/src/pages/Database.tsx:120
 msgid "until"
 msgstr "直至"
 
-#: desktop/src/pages/Database.tsx:123
+#: desktop/src/pages/Database.tsx:124
 msgid "The freshclam service replaced a database file, confirming the update."
 msgstr "freshclam 服务已替换数据库文件，确认更新成功。"
 
-#: desktop/src/pages/Database.tsx:124
+#: desktop/src/pages/Database.tsx:126
+msgid ""
+"The database was already current; the service accepted the update request "
+"and protection stayed up to date."
+msgstr ""
+"The database was already current; the service accepted the update request "
+"and protection stayed up to date."
+
+#: desktop/src/pages/Database.tsx:127
 msgid ""
 "The service accepted the signal; it performs the update asynchronously. "
 "Check its logs for completion."
 msgstr "服务已接受信号，将异步执行更新。请查看服务日志以确认更新是否完成。"
 
-#: desktop/src/pages/Database.tsx:132
+#: desktop/src/pages/Database.tsx:135
 msgid "freshclam output:"
 msgstr "freshclam 输出："
 
-#: desktop/src/pages/Database.tsx:135
+#: desktop/src/pages/Database.tsx:138
 msgid "Error output:"
 msgstr "错误输出："
 
-#: desktop/src/pages/Database.tsx:232
+#: desktop/src/pages/Database.tsx:235
 msgid "Could not listen for update progress: {error}"
 msgstr "无法监听更新进度：{error}"
 
-#: desktop/src/pages/Database.tsx:249
+#: desktop/src/pages/Database.tsx:252
 msgid ""
 "Force update requested: preserving existing databases until replacement "
 "succeeds."
 msgstr "已请求强制更新：在替换成功前保留现有病毒库。"
 
-#: desktop/src/pages/Database.tsx:249
+#: desktop/src/pages/Database.tsx:252
 msgid "Update requested."
 msgstr "已请求更新。"
 
-#: desktop/src/pages/Database.tsx:256
+#: desktop/src/pages/Database.tsx:259
 msgid "Database update failed"
 msgstr "数据库更新失败"
 
-#: desktop/src/pages/Database.tsx:257
+#: desktop/src/pages/Database.tsx:260
 msgid "Database update cancelled"
 msgstr "数据库更新已取消"
 
-#: desktop/src/pages/Database.tsx:258
+#: desktop/src/pages/Database.tsx:261
 msgid "Database update could not be confirmed"
 msgstr "无法确认数据库更新"
 
-#: desktop/src/pages/Database.tsx:259
+#: desktop/src/pages/Database.tsx:262
 msgid "Update signal accepted by the freshclam service"
 msgstr "freshclam 服务已接受更新信号"
 
-#: desktop/src/pages/Database.tsx:260
+#: desktop/src/pages/Database.tsx:263
 msgid "Database update completed"
 msgstr "数据库更新已完成"
 
-#: desktop/src/pages/Database.tsx:260
+#: desktop/src/pages/Database.tsx:263
 msgid "Database is already up to date"
 msgstr "数据库已是最新"
 
-#: desktop/src/pages/Database.tsx:287
+#: desktop/src/pages/Database.tsx:290
 msgid "No matching update operation could be cancelled."
 msgstr "未找到可取消的匹配更新操作。"
 
-#: desktop/src/pages/Database.tsx:288
+#: desktop/src/pages/Database.tsx:291
 msgid "Cancellation requested; waiting for freshclam to stop."
 msgstr "已请求取消，正在等待 freshclam 停止。"
 
-#: desktop/src/pages/Database.tsx:301
+#: desktop/src/pages/Database.tsx:304
 msgid "Update ClamAV virus definitions and inspect their current state."
 msgstr "更新 ClamAV 病毒定义并查看其当前状态。"
 
-#: desktop/src/pages/Database.tsx:312
+#: desktop/src/pages/Database.tsx:315
 msgid "Could not read updater status: {error}"
 msgstr "无法读取更新程序状态：{error}"
 
-#: desktop/src/pages/Database.tsx:316
+#: desktop/src/pages/Database.tsx:319
 msgid ""
 "Updates here refresh signatures through the host FreshClam service. Engine "
 "upgrades come from your distribution package manager; Linux Defender never "
@@ -5651,36 +5656,36 @@ msgstr ""
 "upgrades come from your distribution package manager; Linux Defender never "
 "installs or bundles the engine."
 
-#: desktop/src/pages/Database.tsx:319
+#: desktop/src/pages/Database.tsx:322
 msgid "FreshClam"
 msgstr "FreshClam"
 
-#: desktop/src/pages/Database.tsx:320 desktop/src/pages/Database.tsx:346
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:868
+#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:902
 msgid "Available"
 msgstr "可用"
 
-#: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
+#: desktop/src/pages/Database.tsx:326 desktop/src/pages/Database.tsx:352
 msgid "Update service"
 msgstr "更新服务"
 
-#: desktop/src/pages/Database.tsx:327 desktop/src/pages/Database.tsx:354
+#: desktop/src/pages/Database.tsx:330 desktop/src/pages/Database.tsx:357
 msgid "Database freshness"
 msgstr "病毒库时效性"
 
-#: desktop/src/pages/Database.tsx:343
+#: desktop/src/pages/Database.tsx:346
 msgid "Checking freshclam…"
 msgstr "正在检查 freshclam…"
 
-#: desktop/src/pages/Database.tsx:343
+#: desktop/src/pages/Database.tsx:346
 msgid "No freshclam status returned"
 msgstr "未返回 freshclam 状态"
 
-#: desktop/src/pages/Database.tsx:361
+#: desktop/src/pages/Database.tsx:364
 msgid "Base databases"
 msgstr "基础数据库"
 
-#: desktop/src/pages/Database.tsx:362
+#: desktop/src/pages/Database.tsx:365
 msgid ""
 "Official ClamAV databases found in the configured database directory. A "
 "missing entry is downloaded by the next successful freshclam update."
@@ -5688,24 +5693,24 @@ msgstr ""
 "在配置的数据库目录中找到的官方 ClamAV 数据库。缺少的条目会在下次成功运行 "
 "freshclam 更新时下载。"
 
-#: desktop/src/pages/Database.tsx:364
+#: desktop/src/pages/Database.tsx:367
 msgid "{name}: present"
 msgstr "{name}: present"
 
-#: desktop/src/pages/Database.tsx:364
+#: desktop/src/pages/Database.tsx:367
 msgid "{name}: missing"
 msgstr "{name}: missing"
 
-#: desktop/src/pages/Database.tsx:365
+#: desktop/src/pages/Database.tsx:368
 msgid "{count} custom signature file"
 msgid_plural "{count} custom signature files"
 msgstr[0] "{count} 个自定义特征文件"
 
-#: desktop/src/pages/Database.tsx:371
+#: desktop/src/pages/Database.tsx:374
 msgid "Recognized database and signature files"
 msgstr "Recognized database and signature files"
 
-#: desktop/src/pages/Database.tsx:372
+#: desktop/src/pages/Database.tsx:375
 msgid ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
@@ -5713,17 +5718,17 @@ msgstr ""
 "Files detected in the configured ClamAV database directory. This list does "
 "not confirm which files the active scanner loaded."
 
-#: desktop/src/pages/Database.tsx:374
+#: desktop/src/pages/Database.tsx:377
 msgid "Show {count} recognized file"
 msgid_plural "Show {count} recognized files"
 msgstr[0] "Show {count} recognized file"
 
-#: desktop/src/pages/Database.tsx:378
+#: desktop/src/pages/Database.tsx:381
 msgid "{count} detected"
 msgid_plural "{count} detected"
 msgstr[0] "{count} detected"
 
-#: desktop/src/pages/Database.tsx:387
+#: desktop/src/pages/Database.tsx:390
 msgid ""
 "A normal update asks an active freshclam service to update when possible. A "
 "force update bypasses the service and stages replacements before promoting "
@@ -5732,27 +5737,27 @@ msgstr ""
 "常规更新会请求正在运行的 freshclam 服务在条件允许时进行更新。强制更新会绕过该"
 "服务，先暂存替换用的病毒库，再正式启用；若替换失败，则恢复原有病毒库。"
 
-#: desktop/src/pages/Database.tsx:394 desktop/src/pages/Database.tsx:422
+#: desktop/src/pages/Database.tsx:397 desktop/src/pages/Database.tsx:425
 msgid "Force update"
 msgstr "强制更新"
 
-#: desktop/src/pages/Database.tsx:398
+#: desktop/src/pages/Database.tsx:401
 msgid "Install freshclam before requesting database updates."
 msgstr "请先安装 freshclam，再请求更新病毒库。"
 
-#: desktop/src/pages/Database.tsx:399
+#: desktop/src/pages/Database.tsx:402
 msgid "Preparing the update progress listener…"
 msgstr "正在准备更新进度监听器…"
 
-#: desktop/src/pages/Database.tsx:413
+#: desktop/src/pages/Database.tsx:416
 msgid "No update has been requested in this session."
 msgstr "本次会话中尚未请求更新。"
 
-#: desktop/src/pages/Database.tsx:418
+#: desktop/src/pages/Database.tsx:421
 msgid "Force database update?"
 msgstr "强制更新病毒库？"
 
-#: desktop/src/pages/Database.tsx:419
+#: desktop/src/pages/Database.tsx:422
 msgid ""
 "This bypasses the freshclam service and stages replacement databases. "
 "Existing definitions remain available until a replacement succeeds; they are "
@@ -5956,115 +5961,115 @@ msgstr "成功"
 msgid "Up to date"
 msgstr "已是最新"
 
-#: desktop/src/pages/Logs.tsx:183
+#: desktop/src/pages/Logs.tsx:195
 msgid "Failed to load historical logs: {error}"
 msgstr "加载历史日志失败：{error}"
 
-#: desktop/src/pages/Logs.tsx:198
+#: desktop/src/pages/Logs.tsx:210
 msgid "Log updates are unavailable: {error}"
 msgstr "无法获取日志更新：{error}"
 
-#: desktop/src/pages/Logs.tsx:211 desktop/src/pages/Logs.tsx:227
+#: desktop/src/pages/Logs.tsx:223 desktop/src/pages/Logs.tsx:239
 msgid "Unable to determine ClamAV daemon status."
 msgstr "无法确定 ClamAV 守护进程的状态。"
 
-#: desktop/src/pages/Logs.tsx:220
+#: desktop/src/pages/Logs.tsx:232
 msgid "ClamAV daemon is not running."
 msgstr "ClamAV 守护进程未运行。"
 
-#: desktop/src/pages/Logs.tsx:223
+#: desktop/src/pages/Logs.tsx:235
 msgid "ClamAV daemon is not installed."
 msgstr "未安装 ClamAV 守护进程。"
 
-#: desktop/src/pages/Logs.tsx:254
+#: desktop/src/pages/Logs.tsx:266
 msgid "Unable to load daemon logs."
 msgstr "无法加载守护进程日志。"
 
-#: desktop/src/pages/Logs.tsx:299
+#: desktop/src/pages/Logs.tsx:311
 msgid "Linux Defender received an incomplete log entry."
 msgstr "Linux Defender received an incomplete log entry."
 
-#: desktop/src/pages/Logs.tsx:306
+#: desktop/src/pages/Logs.tsx:318
 msgid "Failed to load log details: {error}"
 msgstr "加载日志详情失败：{error}"
 
-#: desktop/src/pages/Logs.tsx:314 desktop/src/pages/Logs.tsx:324
-#: desktop/src/pages/Logs.tsx:462
+#: desktop/src/pages/Logs.tsx:326 desktop/src/pages/Logs.tsx:336
+#: desktop/src/pages/Logs.tsx:475
 msgid "Text"
 msgstr "文本"
 
-#: desktop/src/pages/Logs.tsx:315 desktop/src/pages/Logs.tsx:325
+#: desktop/src/pages/Logs.tsx:327 desktop/src/pages/Logs.tsx:337
 msgid "Exported selected log."
 msgstr "已导出所选日志。"
 
-#: desktop/src/pages/Logs.tsx:315
+#: desktop/src/pages/Logs.tsx:327
 msgid "Exported all logs."
 msgstr "已导出所有日志。"
 
-#: desktop/src/pages/Logs.tsx:317
+#: desktop/src/pages/Logs.tsx:329
 msgid "Failed to export logs"
 msgstr "导出日志失败"
 
-#: desktop/src/pages/Logs.tsx:327
+#: desktop/src/pages/Logs.tsx:339
 msgid "Failed to export log"
 msgstr "导出日志失败"
 
-#: desktop/src/pages/Logs.tsx:335
+#: desktop/src/pages/Logs.tsx:347
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
 msgstr "日志详情内容过多，无法复制到剪贴板。请改为选择导出位置。"
 
-#: desktop/src/pages/Logs.tsx:341
+#: desktop/src/pages/Logs.tsx:353
 msgid "Log details copied to clipboard"
 msgstr "日志详情已复制到剪贴板"
 
-#: desktop/src/pages/Logs.tsx:343
+#: desktop/src/pages/Logs.tsx:355
 msgid "Failed to copy log details"
 msgstr "复制日志详情失败"
 
-#: desktop/src/pages/Logs.tsx:355
+#: desktop/src/pages/Logs.tsx:367
 msgid "Daemon logs copied to clipboard"
 msgstr "守护进程日志已复制到剪贴板"
 
-#: desktop/src/pages/Logs.tsx:357
+#: desktop/src/pages/Logs.tsx:369
 msgid "Failed to copy daemon logs"
 msgstr "复制守护进程日志失败"
 
-#: desktop/src/pages/Logs.tsx:368
+#: desktop/src/pages/Logs.tsx:380
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] "历史日志已清除，但有 {count} 项清理操作失败。"
 
-#: desktop/src/pages/Logs.tsx:374
+#: desktop/src/pages/Logs.tsx:386
 msgid "Historical logs cleared."
 msgstr "历史日志已清除。"
 
-#: desktop/src/pages/Logs.tsx:377
+#: desktop/src/pages/Logs.tsx:389
 msgid "Failed to clear logs: {error}"
 msgstr "清除日志失败：{error}"
 
-#: desktop/src/pages/Logs.tsx:382
+#: desktop/src/pages/Logs.tsx:394
 msgid "Select a log entry to view details."
 msgstr "请选择一条日志以查看详情。"
 
-#: desktop/src/pages/Logs.tsx:383
+#: desktop/src/pages/Logs.tsx:395
 msgid "Error loading daemon logs"
 msgstr "加载守护进程日志时出错"
 
-#: desktop/src/pages/Logs.tsx:389
+#: desktop/src/pages/Logs.tsx:401
 msgid "Review previous scan and update operations."
 msgstr "查看以往的扫描和更新操作。"
 
-#: desktop/src/pages/Logs.tsx:392
+#: desktop/src/pages/Logs.tsx:404
 msgid "History entries and the host ClamAV daemon at a glance."
 msgstr "History entries and the host ClamAV daemon at a glance."
 
-#: desktop/src/pages/Logs.tsx:394
+#: desktop/src/pages/Logs.tsx:406
 msgid "Saved logs"
 msgstr "Saved logs"
 
-#: desktop/src/pages/Logs.tsx:394 desktop/src/pages/Network.tsx:495
+#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Network.tsx:495
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
@@ -6073,23 +6078,23 @@ msgstr "Saved logs"
 msgid "Loading…"
 msgstr "正在加载…"
 
-#: desktop/src/pages/Logs.tsx:396
+#: desktop/src/pages/Logs.tsx:408
 msgid "Export formats"
 msgstr "Export formats"
 
-#: desktop/src/pages/Logs.tsx:396
+#: desktop/src/pages/Logs.tsx:408
 msgid "CSV · JSON · Text"
 msgstr "CSV · JSON · Text"
 
-#: desktop/src/pages/Logs.tsx:404
+#: desktop/src/pages/Logs.tsx:416
 msgid "Log source"
 msgstr "日志来源"
 
-#: desktop/src/pages/Logs.tsx:426
+#: desktop/src/pages/Logs.tsx:438
 msgid "Previous scan and update operations"
 msgstr "以往的扫描和更新操作"
 
-#: desktop/src/pages/Logs.tsx:427 desktop/src/pages/Logs.tsx:461
+#: desktop/src/pages/Logs.tsx:439 desktop/src/pages/Logs.tsx:474
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:376
 #: desktop/src/pages/SettingsPreferences.tsx:698
@@ -6099,21 +6104,21 @@ msgstr "以往的扫描和更新操作"
 msgid "Refresh"
 msgstr "刷新"
 
-#: desktop/src/pages/Logs.tsx:428 desktop/src/pages/Logs.tsx:451
+#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Logs.tsx:463
 msgid "Export CSV"
 msgstr "导出 CSV"
 
-#: desktop/src/pages/Logs.tsx:429 desktop/src/pages/Logs.tsx:452
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Logs.tsx:441 desktop/src/pages/Logs.tsx:464
+#: desktop/src/pages/Results.tsx:283
 msgid "Export JSON"
 msgstr "导出 JSON"
 
-#: desktop/src/pages/Logs.tsx:430 desktop/src/pages/Logs.tsx:473
-#: desktop/src/pages/Scan.tsx:913
+#: desktop/src/pages/Logs.tsx:442 desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Scan.tsx:947
 msgid "Clear All"
 msgstr "全部清除"
 
-#: desktop/src/pages/Logs.tsx:432
+#: desktop/src/pages/Logs.tsx:444
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
@@ -6123,77 +6128,77 @@ msgstr ""
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 
-#: desktop/src/pages/Logs.tsx:434
+#: desktop/src/pages/Logs.tsx:446
 msgid "Loading logs…"
 msgstr "正在加载日志…"
 
-#: desktop/src/pages/Logs.tsx:434
+#: desktop/src/pages/Logs.tsx:446
 msgid "No historical logs yet."
 msgstr "暂无历史日志。"
 
-#: desktop/src/pages/Logs.tsx:441
+#: desktop/src/pages/Logs.tsx:453
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "已加载 {total} 条日志，当前显示 {shown} 条"
 
-#: desktop/src/pages/Logs.tsx:442 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Logs.tsx:454 desktop/src/pages/Network.tsx:567
 msgid "Load More"
 msgstr "加载更多"
 
-#: desktop/src/pages/Logs.tsx:442
+#: desktop/src/pages/Logs.tsx:454
 msgid "Show All ({count})"
 msgstr "显示全部（{count}）"
 
-#: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:462
+#: desktop/src/pages/Logs.tsx:462 desktop/src/pages/Logs.tsx:475
 msgid "Export Text"
 msgstr "导出文本"
 
-#: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:463
-#: desktop/src/pages/Results.tsx:230 desktop/src/pages/Scan.tsx:927
+#: desktop/src/pages/Logs.tsx:465 desktop/src/pages/Logs.tsx:476
+#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:961
 msgid "Fullscreen"
 msgstr "全屏"
 
-#: desktop/src/pages/Logs.tsx:459
+#: desktop/src/pages/Logs.tsx:472
 msgid "Live host daemon log output."
 msgstr "宿主机守护进程的实时日志输出。"
 
-#: desktop/src/pages/Logs.tsx:460
+#: desktop/src/pages/Logs.tsx:473
 msgid "Stop Live Updates"
 msgstr "停止实时更新"
 
-#: desktop/src/pages/Logs.tsx:460
+#: desktop/src/pages/Logs.tsx:473
 msgid "Start Live Updates"
 msgstr "启动实时更新"
 
-#: desktop/src/pages/Logs.tsx:462
+#: desktop/src/pages/Logs.tsx:475
 msgid "Exported daemon logs."
 msgstr "守护进程日志已导出。"
 
-#: desktop/src/pages/Logs.tsx:462
+#: desktop/src/pages/Logs.tsx:475
 msgid "Failed to export daemon logs"
 msgstr "导出守护进程日志失败"
 
-#: desktop/src/pages/Logs.tsx:463
+#: desktop/src/pages/Logs.tsx:476
 msgid "Daemon Logs"
 msgstr "守护进程日志"
 
-#: desktop/src/pages/Logs.tsx:466
+#: desktop/src/pages/Logs.tsx:479
 msgid "Checking daemon status…"
 msgstr "正在检查守护进程状态…"
 
-#: desktop/src/pages/Logs.tsx:467
+#: desktop/src/pages/Logs.tsx:480
 msgid "Live refresh is active every 3 seconds."
 msgstr "已启用实时刷新，每 3 秒刷新一次。"
 
-#: desktop/src/pages/Logs.tsx:468
+#: desktop/src/pages/Logs.tsx:481
 msgid "Daemon logs will appear here after a successful read."
 msgstr "成功读取后，守护进程日志将显示在此处。"
 
-#: desktop/src/pages/Logs.tsx:473
+#: desktop/src/pages/Logs.tsx:486
 msgid "Clear All Logs?"
 msgstr "清除所有日志？"
 
-#: desktop/src/pages/Logs.tsx:473
+#: desktop/src/pages/Logs.tsx:486
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -6470,23 +6475,23 @@ msgstr "一览您的防护状态。"
 msgid "Last Scan"
 msgstr "上次扫描"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:954
 msgid "Start Scan"
 msgstr "开始扫描"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:283
 msgid "Last scanned"
 msgstr "上次扫描时间"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:235
+#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:238
 msgid "Files scanned"
 msgstr "已扫描文件数"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:237
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:240
 msgid "Threats found"
 msgstr "发现的威胁"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:927
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:961
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "查看结果"
@@ -6645,7 +6650,7 @@ msgstr "默认配置文件的名称受保护"
 msgid "Description"
 msgstr "描述"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:914
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:948
 msgid "No targets added"
 msgstr "未添加目标"
 
@@ -6708,7 +6713,7 @@ msgstr "配置方案已导入"
 msgid "Profile export did not return data"
 msgstr "导出配置方案时未返回数据"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:272
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:275
 msgid "JSON Files"
 msgstr "JSON 文件"
 
@@ -7004,7 +7009,7 @@ msgstr "此页没有条目。"
 msgid "Unknown Threat"
 msgstr "未知威胁"
 
-#: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:254
 msgid "Quarantined"
 msgstr "已隔离"
 
@@ -7141,35 +7146,48 @@ msgstr "恶意"
 msgid "Suspicious"
 msgstr "可疑"
 
-#: desktop/src/pages/Results.tsx:112
+#: desktop/src/pages/Results.tsx:112 desktop/src/pages/Results.tsx:230
+#: desktop/src/pages/Scan.tsx:961
+msgid "EICAR self-test"
+msgstr "EICAR self-test"
+
+#: desktop/src/pages/Results.tsx:113
 msgid "No threats found"
 msgstr "No threats found"
 
-#: desktop/src/pages/Results.tsx:113
+#: desktop/src/pages/Results.tsx:114
 msgid "Threats detected"
 msgstr "Threats detected"
 
-#: desktop/src/pages/Results.tsx:114
+#: desktop/src/pages/Results.tsx:115
 msgid "Scan failed"
 msgstr "Scan failed"
 
-#: desktop/src/pages/Results.tsx:115
+#: desktop/src/pages/Results.tsx:116
 msgid "Scan stopped"
 msgstr "Scan stopped"
 
-#: desktop/src/pages/Results.tsx:116
+#: desktop/src/pages/Results.tsx:117
 msgid "Scan result"
 msgstr "Scan result"
 
-#: desktop/src/pages/Results.tsx:120
+#: desktop/src/pages/Results.tsx:121
+msgid ""
+"The temporary EICAR test file was detected as expected. It is not a real "
+"threat, is not saved to history, and cannot be quarantined."
+msgstr ""
+"The temporary EICAR test file was detected as expected. It is not a real "
+"threat, is not saved to history, and cannot be quarantined."
+
+#: desktop/src/pages/Results.tsx:122
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr "ClamAV checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:121
+#: desktop/src/pages/Results.tsx:123
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:122
+#: desktop/src/pages/Results.tsx:124
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7177,45 +7195,45 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:123
+#: desktop/src/pages/Results.tsx:125
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:124
+#: desktop/src/pages/Results.tsx:126
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:153
+#: desktop/src/pages/Results.tsx:156
 msgid "No scan output is available"
 msgstr "无可用的扫描输出"
 
-#: desktop/src/pages/Results.tsx:155
+#: desktop/src/pages/Results.tsx:158
 msgid "Text Files"
 msgstr "文本文件"
 
-#: desktop/src/pages/Results.tsx:217
+#: desktop/src/pages/Results.tsx:220
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:229 desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:232 desktop/src/pages/Results.tsx:296
 msgid "Copy or Export"
 msgstr "复制或导出"
 
-#: desktop/src/pages/Results.tsx:231
+#: desktop/src/pages/Results.tsx:234
 msgid "Quarantine All"
 msgstr "全部隔离"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:239
 msgid "Directories"
 msgstr "目录"
 
-#: desktop/src/pages/Results.tsx:238
+#: desktop/src/pages/Results.tsx:241
 msgid "Not accessible"
 msgstr "无法访问"
 
-#: desktop/src/pages/Results.tsx:246
+#: desktop/src/pages/Results.tsx:249
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7228,228 +7246,237 @@ msgstr[0] ""
 "{count} 个文件匹配了 YARA 规则。规则匹配只是迹象，并非已确认的恶意软件，可能"
 "是误报。请在隔离前逐一检查这些文件；“全部隔离”不会包含它们。"
 
-#: desktop/src/pages/Results.tsx:246
+#: desktop/src/pages/Results.tsx:249
 msgid "Large result set: displaying threats in batches."
 msgstr "结果较多，正在分批显示威胁。"
 
-#: desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Results.tsx:254
 msgid "Excluded"
 msgstr "已排除"
 
-#: desktop/src/pages/Results.tsx:251
+#: desktop/src/pages/Results.tsx:254
 msgid "Exclude"
 msgstr "排除"
 
-#: desktop/src/pages/Results.tsx:252 desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:255 desktop/src/pages/Results.tsx:286
 msgid "Show {count} more"
 msgstr "再显示 {count} 项"
 
-#: desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Results.tsx:257
 msgid "Files Not Accessible"
 msgstr "无法访问的文件"
 
-#: desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Results.tsx:257
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "其他无法访问的文件未在此视图中显示。"
 
-#: desktop/src/pages/Results.tsx:255 desktop/src/pages/Results.tsx:256
-#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:972
+#: desktop/src/pages/Results.tsx:258 desktop/src/pages/Results.tsx:259
+#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:1006
 msgid "Scan details"
 msgstr "扫描详情"
 
-#: desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Results.tsx:260
 msgid "Quarantine File"
 msgstr "隔离文件"
 
-#: desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Results.tsx:260
 msgid "Quarantine All Threats"
 msgstr "隔离所有威胁"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Results.tsx:260
 msgid "Move '{path}' to quarantine?"
 msgstr "将“{path}”移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:261
+#: desktop/src/pages/Results.tsx:264
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "将检测到的 {count} 个文件移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:261
+#: desktop/src/pages/Results.tsx:264
 msgid "This removes each original file from its current location."
 msgstr "此操作会将每个原始文件从当前位置移除。"
 
-#: desktop/src/pages/Results.tsx:261
+#: desktop/src/pages/Results.tsx:264
 msgid "Quarantining…"
 msgstr "正在隔离…"
 
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Results.tsx:283
 msgid "Detections"
 msgstr "检出数"
 
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Results.tsx:283
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
-#: desktop/src/pages/Results.tsx:280
+#: desktop/src/pages/Results.tsx:283
 msgid "Copy Hash"
 msgstr "复制哈希值"
 
-#: desktop/src/pages/Results.tsx:280 desktop/src/pages/Scan.tsx:406
+#: desktop/src/pages/Results.tsx:283 desktop/src/pages/Scan.tsx:419
 msgid "View on VirusTotal"
 msgstr "在 VirusTotal 上查看"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:286
 msgid "Large result set: displaying detections in batches."
 msgstr "结果较多，正在分批显示检测结果。"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:286
 msgid "No result"
 msgstr "无结果"
 
-#: desktop/src/pages/Results.tsx:351
+#: desktop/src/pages/Results.tsx:354
 msgid "Review scan findings and take action on detected threats."
 msgstr "查看扫描结果，并处理检测到的威胁。"
 
-#: desktop/src/pages/Results.tsx:351
+#: desktop/src/pages/Results.tsx:354
 msgid "Back to Scan"
 msgstr "返回扫描"
 
-#: desktop/src/pages/Results.tsx:353
+#: desktop/src/pages/Results.tsx:356
 msgid "No results yet"
 msgstr "暂无结果"
 
-#: desktop/src/pages/Results.tsx:353
+#: desktop/src/pages/Results.tsx:356
 msgid "Start a scan to see its results here."
 msgstr "开始扫描后即可在此查看结果。"
 
-#: desktop/src/pages/Scan.tsx:107
+#. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
+#: desktop/src/pages/Scan.tsx:105
+msgid "EICAR self-test complete — test file detected as expected"
+msgstr "EICAR self-test complete — test file detected as expected"
+
+#: desktop/src/pages/Scan.tsx:112
+msgid "EICAR self-test finished without detecting the test file"
+msgstr "EICAR self-test finished without detecting the test file"
+
+#: desktop/src/pages/Scan.tsx:120
 msgid "Scan complete with warnings"
 msgstr "扫描完成，但有警告"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:108
+#: desktop/src/pages/Scan.tsx:121
 msgid "Scan complete — no threats found"
 msgstr "扫描完成——未发现威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:116
+#: desktop/src/pages/Scan.tsx:129
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "扫描完成——检测到 {count} 个威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:127
+#: desktop/src/pages/Scan.tsx:140
 msgid "Scan cancelled — partial results are available"
 msgstr "扫描已取消——可查看部分结果"
 
-#: desktop/src/pages/Scan.tsx:132 desktop/src/pages/Scan.tsx:824
+#: desktop/src/pages/Scan.tsx:145 desktop/src/pages/Scan.tsx:858
 msgid "Scan error"
 msgstr "扫描出错"
 
-#: desktop/src/pages/Scan.tsx:132
+#: desktop/src/pages/Scan.tsx:145
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: desktop/src/pages/Scan.tsx:196 desktop/src/pages/Scan.tsx:394
+#: desktop/src/pages/Scan.tsx:209 desktop/src/pages/Scan.tsx:407
 #: desktop/src/pages/Urlscan.tsx:286
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:236
+#: desktop/src/pages/Scan.tsx:249
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr "API 密钥必须由 64 个十六进制字符组成"
 
-#: desktop/src/pages/Scan.tsx:268 desktop/src/pages/Scan.tsx:378
+#: desktop/src/pages/Scan.tsx:281 desktop/src/pages/Scan.tsx:391
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:269 desktop/src/pages/Scan.tsx:379
+#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:272
+#: desktop/src/pages/Scan.tsx:285
 msgid "VirusTotal Scan"
 msgstr "VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:274
+#: desktop/src/pages/Scan.tsx:287
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender 会先在 VirusTotal 上检查文件哈希。"
 
-#: desktop/src/pages/Scan.tsx:275
+#: desktop/src/pages/Scan.tsx:288
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal 不认识此文件。要上传吗？"
 
-#: desktop/src/pages/Scan.tsx:278
+#: desktop/src/pages/Scan.tsx:291
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:278
+#: desktop/src/pages/Scan.tsx:291
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:278
+#: desktop/src/pages/Scan.tsx:291
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:278
+#: desktop/src/pages/Scan.tsx:291
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:279
+#: desktop/src/pages/Scan.tsx:292
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:280 desktop/src/pages/Scan.tsx:401
+#: desktop/src/pages/Scan.tsx:293 desktop/src/pages/Scan.tsx:414
 #: desktop/src/pages/Urlscan.tsx:312 desktop/src/pages/Urlscan.tsx:342
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:281 desktop/src/pages/Scan.tsx:402
+#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
 #: desktop/src/pages/Urlscan.tsx:343
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:298
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal 可能会与其付费客户共享上传的文件。"
 
-#: desktop/src/pages/Scan.tsx:287
+#: desktop/src/pages/Scan.tsx:300
 msgid "Uploading…"
 msgstr "正在上传…"
 
-#: desktop/src/pages/Scan.tsx:287
+#: desktop/src/pages/Scan.tsx:300
 msgid "Upload"
 msgstr "上传"
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:304
 msgid "API key available"
 msgstr "API 密钥可用"
 
-#: desktop/src/pages/Scan.tsx:292 desktop/src/pages/Scan.tsx:922
+#: desktop/src/pages/Scan.tsx:305 desktop/src/pages/Scan.tsx:956
 msgid "Scan with VirusTotal"
 msgstr "使用 VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/Scan.tsx:307 desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "API Key"
 msgstr "API 密钥"
 
-#: desktop/src/pages/Scan.tsx:295
+#: desktop/src/pages/Scan.tsx:308
 msgid "Save & Scan"
 msgstr "保存并扫描"
 
-#: desktop/src/pages/Scan.tsx:297
+#: desktop/src/pages/Scan.tsx:310
 msgid "Upload file manually"
 msgstr "手动上传文件"
 
-#: desktop/src/pages/Scan.tsx:383
+#: desktop/src/pages/Scan.tsx:396
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:384
+#: desktop/src/pages/Scan.tsx:397
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -7459,7 +7486,7 @@ msgstr ""
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 
-#: desktop/src/pages/Scan.tsx:385
+#: desktop/src/pages/Scan.tsx:398
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
@@ -7467,189 +7494,189 @@ msgstr ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:388
+#: desktop/src/pages/Scan.tsx:401
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:391
+#: desktop/src/pages/Scan.tsx:404
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:405
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:406
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:395
+#: desktop/src/pages/Scan.tsx:408
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:411
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:411
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:411
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:411
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:412
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:418
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:418
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:418
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:455
+#: desktop/src/pages/Scan.tsx:480
 msgid "Unable to load scan profiles"
 msgstr "无法加载扫描配置文件"
 
-#: desktop/src/pages/Scan.tsx:462
+#: desktop/src/pages/Scan.tsx:487
 msgid "Unable to check scanner status"
 msgstr "无法检查扫描器状态"
 
-#: desktop/src/pages/Scan.tsx:510
+#: desktop/src/pages/Scan.tsx:544
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:524 desktop/src/pages/Scan.tsx:618
+#: desktop/src/pages/Scan.tsx:558 desktop/src/pages/Scan.tsx:652
 msgid "Please select a file or folder to scan"
 msgstr "请选择要扫描的文件或文件夹"
 
-#: desktop/src/pages/Scan.tsx:538
+#: desktop/src/pages/Scan.tsx:572
 msgid "Starting scan…"
 msgstr "正在启动扫描…"
 
-#: desktop/src/pages/Scan.tsx:618
+#: desktop/src/pages/Scan.tsx:652
 msgid "Quick Scan profile has no valid targets"
 msgstr "“快速扫描”配置文件中没有有效的扫描目标"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:632 desktop/src/pages/Scan.tsx:738
-#: desktop/src/pages/Scan.tsx:808
+#: desktop/src/pages/Scan.tsx:666 desktop/src/pages/Scan.tsx:772
+#: desktop/src/pages/Scan.tsx:842
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "正在扫描——请等待扫描完成后再添加目标"
 
-#: desktop/src/pages/Scan.tsx:653
+#: desktop/src/pages/Scan.tsx:687
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal 每次只能扫描一个文件；已忽略 {count} 个选中项。"
 
-#: desktop/src/pages/Scan.tsx:668 desktop/src/pages/Scan.tsx:817
+#: desktop/src/pages/Scan.tsx:702 desktop/src/pages/Scan.tsx:851
 msgid "Only local files and folders can be scanned"
 msgstr "只能扫描本地文件和文件夹"
 
-#: desktop/src/pages/Scan.tsx:747
+#: desktop/src/pages/Scan.tsx:781
 msgid "Unable to choose scan targets"
 msgstr "无法选择扫描目标"
 
-#: desktop/src/pages/Scan.tsx:756
+#: desktop/src/pages/Scan.tsx:790
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:771
+#: desktop/src/pages/Scan.tsx:805
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:772
+#: desktop/src/pages/Scan.tsx:806
 msgid "Cancelling scan…"
 msgstr "正在取消扫描…"
 
-#: desktop/src/pages/Scan.tsx:775 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Scan.tsx:809 desktop/src/pages/Urlscan.tsx:243
 #: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr "无法取消扫描"
 
-#: desktop/src/pages/Scan.tsx:791
+#: desktop/src/pages/Scan.tsx:825
 msgid "Running EICAR test…"
 msgstr "正在运行 EICAR 测试…"
 
-#: desktop/src/pages/Scan.tsx:849
+#: desktop/src/pages/Scan.tsx:883
 msgid "Add one file to scan it with VirusTotal."
 msgstr "添加一个文件以使用 VirusTotal 扫描。"
 
-#: desktop/src/pages/Scan.tsx:851
+#: desktop/src/pages/Scan.tsx:885
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr "VirusTotal 只扫描文件，不扫描文件夹。请选择一个文件后再使用。"
 
-#: desktop/src/pages/Scan.tsx:853
+#: desktop/src/pages/Scan.tsx:887
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr "VirusTotal 一次只扫描一个文件。请移除其他目标后再使用。"
 
-#: desktop/src/pages/Scan.tsx:858
+#: desktop/src/pages/Scan.tsx:892
 msgid "Backend"
 msgstr "后端"
 
-#: desktop/src/pages/Scan.tsx:859
+#: desktop/src/pages/Scan.tsx:893
 msgid "Manage Profiles"
 msgstr "管理配置文件"
 
-#: desktop/src/pages/Scan.tsx:864 desktop/src/pages/Scan.tsx:903
+#: desktop/src/pages/Scan.tsx:898 desktop/src/pages/Scan.tsx:937
 msgid "Profile"
 msgstr "配置文件"
 
-#: desktop/src/pages/Scan.tsx:864 desktop/src/pages/Scan.tsx:909
+#: desktop/src/pages/Scan.tsx:898 desktop/src/pages/Scan.tsx:943
 msgid "No Profile (Manual)"
 msgstr "无配置文件（手动）"
 
-#: desktop/src/pages/Scan.tsx:867
+#: desktop/src/pages/Scan.tsx:901
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:877
+#: desktop/src/pages/Scan.tsx:911
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:895
+#: desktop/src/pages/Scan.tsx:929
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:896 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:899 desktop/src/pages/Scan.tsx:927
+#: desktop/src/pages/Scan.tsx:933 desktop/src/pages/Scan.tsx:961
 msgid "Details"
 msgstr "详情"
 
-#: desktop/src/pages/Scan.tsx:913
+#: desktop/src/pages/Scan.tsx:947
 msgid "Drop local files or folders here, or add them below."
 msgstr "将本地文件或文件夹拖放到此处，或在下方添加。"
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:955
 msgid "Run EICAR Test"
 msgstr "运行 EICAR 测试"
 
-#: desktop/src/pages/Scan.tsx:923
+#: desktop/src/pages/Scan.tsx:957
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:935
+#: desktop/src/pages/Scan.tsx:969
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -7657,15 +7684,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:940
+#: desktop/src/pages/Scan.tsx:974
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:941
+#: desktop/src/pages/Scan.tsx:975
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:946
+#: desktop/src/pages/Scan.tsx:980
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -7673,49 +7700,49 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:947
+#: desktop/src/pages/Scan.tsx:981
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:948
+#: desktop/src/pages/Scan.tsx:982
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:950
+#: desktop/src/pages/Scan.tsx:984
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:950
+#: desktop/src/pages/Scan.tsx:984
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:958
+#: desktop/src/pages/Scan.tsx:992
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:962
+#: desktop/src/pages/Scan.tsx:996
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:963
+#: desktop/src/pages/Scan.tsx:997
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:965
+#: desktop/src/pages/Scan.tsx:999
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:969
+#: desktop/src/pages/Scan.tsx:1003
 msgid "Virus database is not available"
 msgstr "病毒库不可用"
 
-#: desktop/src/pages/Scan.tsx:969
+#: desktop/src/pages/Scan.tsx:1003
 msgid "Update the database before starting a scan."
 msgstr "开始扫描前请先更新病毒库。"
 
-#: desktop/src/pages/Scan.tsx:969
+#: desktop/src/pages/Scan.tsx:1003
 msgid "Open Database Updates"
 msgstr "打开病毒库更新页面"
 
@@ -9382,6 +9409,30 @@ msgstr "系统已受到保护"
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
+
+#: desktop/src/scannerSummary.ts:20
+msgid "Checking scanner status…"
+msgstr "正在检查扫描器状态…"
+
+#: desktop/src/scannerSummary.ts:21
+msgid "Daemon connected"
+msgstr "已连接到守护进程"
+
+#: desktop/src/scannerSummary.ts:24
+msgid "Using clamscan because the daemon is unavailable"
+msgstr "Using clamscan because the daemon is unavailable"
+
+#: desktop/src/scannerSummary.ts:25
+msgid "Using clamscan"
+msgstr "Using clamscan"
+
+#: desktop/src/scannerSummary.ts:29
+msgid "Scanner available"
+msgstr "扫描器可用"
+
+#: desktop/src/scannerSummary.ts:29
+msgid "Scanner unavailable"
+msgstr "扫描器不可用"
 
 #~ msgid "App sections"
 #~ msgstr "App sections"

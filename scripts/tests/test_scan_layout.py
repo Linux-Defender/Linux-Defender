@@ -126,7 +126,9 @@ class ScanLayout(unittest.TestCase):
 
     def test_quick_scan_staying_on_website_tab_is_rejected(self) -> None:
         def remove_one(text: str) -> str:
-            return text.replace('      setScanMode("files");\n', "", 1)
+            needle = 'if (pending.start) {\n      setScanMode("files");'
+            self.assertIn(needle, text)
+            return text.replace(needle, "if (pending.start) {", 1)
 
         self.rewrite(remove_one)
         self.assert_rejected("switch to Files & Folders")

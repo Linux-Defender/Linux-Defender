@@ -35,6 +35,7 @@ pub struct TrayController {
     worker: Mutex<Option<TrayWorker>>,
     profiles: Mutex<Vec<Value>>,
     status: Mutex<TrayStatus>,
+    settled_status: Mutex<TrayStatus>,
 }
 
 struct TrayWorker {
@@ -75,6 +76,7 @@ impl TrayController {
             worker: Mutex::new(None),
             profiles: Mutex::new(Vec::new()),
             status: Mutex::new(TrayStatus::Protected),
+            settled_status: Mutex::new(TrayStatus::Protected),
         });
         let (sender, receiver) = mpsc::channel();
         let availability_flag = controller.available.clone();
@@ -206,23 +208,32 @@ impl TrayController {
                 Some("cancelled") | Some("error") | None => Some(TrayStatus::Warning),
                 Some(_) => Some(TrayStatus::Warning),
             },
-            "update-complete" => {
-                let result = data.get("result").unwrap_or(data);
-                match (
-                    result.get("status").and_then(Value::as_str),
-                    result.get("update_method").and_then(Value::as_str),
-                ) {
-                    (Some("success") | Some("up_to_date"), Some("service_signal")) => {
-                        Some(TrayStatus::Warning)
-                    }
-                    (Some("success") | Some("up_to_date"), _) => Some(TrayStatus::Protected),
-                    (Some("error") | Some("cancelled") | None, _) => Some(TrayStatus::Warning),
-                    _ => Some(TrayStatus::Warning),
+            "update-complete" => match update_outcome(data) {
+                Some(status) => Some(status),
+                None => {
+                    // An unconfirmed service request on a database of unknown
+                    // age proves nothing either way. Restore the verdict that
+                    // was showing before the update started instead of leaving
+                    // the tray stuck on "Updating".
+                    let current = *self.status.lock().expect("tray status poisoned");
+                    (current == TrayStatus::Updating).then(|| {
+                        *self
+                            .settled_status
+                            .lock()
+                            .expect("tray settled status poisoned")
+                    })
                 }
-            }
+            },
             _ => None,
         };
         if let Some(status) = status {
+            if !status.is_busy() {
+                let mut settled = self
+                    .settled_status
+                    .lock()
+                    .expect("tray settled status poisoned");
+                *settled = status;
+            }
             let mut current = self.status.lock().expect("tray status poisoned");
             if *current == status {
                 return;
@@ -325,6 +336,26 @@ impl NativeTray {
             event["profile_id"] = Value::String(id.to_owned());
         }
         event
+    }
+}
+
+/// `None` keeps the current status: an unconfirmed service request on a
+/// database of unknown age says nothing about protection. A stale database
+/// that the service leaves unchanged arrives as "warning".
+fn update_outcome(data: &Value) -> Option<TrayStatus> {
+    let result = data.get("result").unwrap_or(data);
+    let flag = |key| result.get(key).and_then(Value::as_bool).unwrap_or(false);
+    match result.get("status").and_then(Value::as_str) {
+        Some("success") | Some("up_to_date") => {
+            let service_request =
+                result.get("update_method").and_then(Value::as_str) == Some("service_signal");
+            if service_request && !flag("service_confirmed") && !flag("service_database_current") {
+                None
+            } else {
+                Some(TrayStatus::Protected)
+            }
+        }
+        _ => Some(TrayStatus::Warning),
     }
 }
 
@@ -576,11 +607,17 @@ mod tests {
     }
 
     fn controller(status: TrayStatus, profiles: Vec<Value>) -> TrayController {
+        let settled = if status.is_busy() {
+            TrayStatus::Protected
+        } else {
+            status
+        };
         TrayController {
             available: Arc::new(AtomicBool::new(true)),
             worker: Mutex::new(None),
             profiles: Mutex::new(profiles),
             status: Mutex::new(status),
+            settled_status: Mutex::new(settled),
         }
     }
 
@@ -826,10 +863,28 @@ mod tests {
                 json!({"result": {"status": "cancelled"}}),
                 TrayStatus::Warning,
             ),
-            // A service signal means the daemon refreshed in the background; the
-            // app cannot certify the result, so it must not show "protected".
             (
-                json!({"result": {"status": "success", "update_method": "service_signal"}}),
+                json!({"result": {
+                    "status": "success",
+                    "update_method": "service_signal",
+                    "service_confirmed": true,
+                }}),
+                TrayStatus::Protected,
+            ),
+            (
+                json!({"result": {
+                    "status": "success",
+                    "update_method": "service_signal",
+                    "service_database_current": true,
+                }}),
+                TrayStatus::Protected,
+            ),
+            (
+                json!({"result": {
+                    "status": "warning",
+                    "update_method": "service_signal",
+                    "service_confirmed": false,
+                }}),
                 TrayStatus::Warning,
             ),
             (json!({}), TrayStatus::Warning),
@@ -842,6 +897,49 @@ mod tests {
                 expected,
                 "{data}"
             );
+        }
+    }
+
+    #[test]
+    fn an_unconfirmed_service_request_on_a_current_database_is_protected() {
+        for status in ["success", "up_to_date"] {
+            let controller = controller(TrayStatus::Warning, Vec::new());
+            controller.apply_event("update-progress", &json!({}));
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                TrayStatus::Updating
+            );
+            controller.apply_event(
+                "update-complete",
+                &json!({"result": {
+                    "status": status,
+                    "update_method": "service_signal",
+                    "service_database_current": true,
+                }}),
+            );
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                TrayStatus::Protected,
+                "{status}"
+            );
+        }
+    }
+
+    #[test]
+    fn an_unconfirmed_service_request_of_unknown_age_keeps_the_status() {
+        let unknown = json!({"result": {
+            "status": "success",
+            "update_method": "service_signal",
+        }});
+        for kept in [TrayStatus::Warning, TrayStatus::Protected] {
+            let controller = controller(kept, Vec::new());
+            controller.apply_event("update-progress", &json!({}));
+            assert_eq!(
+                *controller.status.lock().expect("status"),
+                TrayStatus::Updating
+            );
+            controller.apply_event("update-complete", &unknown);
+            assert_eq!(*controller.status.lock().expect("status"), kept);
         }
     }
 

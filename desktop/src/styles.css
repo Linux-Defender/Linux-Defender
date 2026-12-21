@@ -915,6 +915,7 @@ p.success,
 }
 
 .scan-result-summary { scroll-margin-block: 12px; }
+.content-page [tabindex="-1"]:focus,
 .scan-result-summary:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .scan-results-summary {
@@ -1847,7 +1848,7 @@ button.log-row:hover:not(:disabled),
 }
 
 /* A four-card metric set must never leave one card stranded on its own row at
-   the default 900x700 window; use two balanced rows until four truly fit. */
+   the default 1084x700 window; use two balanced rows until four truly fit. */
 .statistics-grid-four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }

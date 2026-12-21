@@ -20,7 +20,7 @@ import { ScanProgressPanel, type ScanProgress, type Threat } from "../ScanProgre
 import { errorMessage } from "../errorMessage";
 
 type Profile = { id: string; name: string; targets: string[]; exclusions: { paths?: string[]; patterns?: string[] }; is_default: boolean; description: string; options: Record<string, unknown> };
-type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; per_target_results?: ScanResult[] };
+type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type ScannerStatus = { available?: boolean; backend?: string; active_backend?: string; database_available?: boolean; database_error?: string; error?: string };
 type StatusNotice = { kind: "success" | "warning" | "error" | "info"; message: string; detail?: string };
 type EventRecord = Record<string, unknown>;
@@ -99,6 +99,19 @@ function localPath(value: string): string | null {
 }
 
 function resultNotice(result: ScanResult): StatusNotice {
+  if (result.self_test) {
+    if (result.status === "infected") return {
+      kind: "success",
+      message: _(
+        // Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
+        "EICAR self-test complete — test file detected as expected",
+      ),
+    };
+    if (result.status === "clean") return {
+      kind: "warning",
+      message: _("EICAR self-test finished without detecting the test file"),
+    };
+  }
   const reportedCount = result.infected_count ?? result.threat_details?.length ?? 0;
   const count = result.status === "infected" ? Math.max(reportedCount, 1) : reportedCount;
   if (result.status === "clean") return {
@@ -414,8 +427,20 @@ export default function Scan({ active = true }: { active?: boolean }) {
   useEffect(() => {
     const onNavigate = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
-      const detail = event.detail as { page?: unknown; args?: { website?: unknown } };
-      if (detail?.page === "scan") setScanMode(detail.args?.website === true ? "website" : "files");
+      const detail = event.detail as { page?: unknown; args?: { website?: unknown; section?: unknown } };
+      if (detail?.page !== "scan") return;
+      if (detail.args?.website === true) {
+        setScanMode("website");
+        return;
+      }
+      if (typeof detail.args?.section === "string") {
+        // The summary is shared above both tabs; every other Scan section lives
+        // in the Files & Folders panel. Leave Website URL selected for a summary
+        // jump instead of force-switching tabs on any section click.
+        if (detail.args.section !== "scan-summary-heading") setScanMode("files");
+        return;
+      }
+      setScanMode("files");
     };
     window.addEventListener("linux-defender-navigate", onNavigate);
     return () => window.removeEventListener("linux-defender-navigate", onNavigate);
@@ -476,15 +501,24 @@ export default function Scan({ active = true }: { active?: boolean }) {
     const settled = scanResult.status === "clean" || scanResult.status === "infected";
     const threats = scanResult.infected_count ?? scanResult.threat_details?.length ?? 0;
     setShutdownOutcome(!shutdownAfterScan ? null : settled && threats === 0 ? "powered_off" : "stayed_awake");
-    resultStore.remember("scan", scanResult);
-    // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
-    // enabled it and configured a key, and caps the file count and size. Never
-    // let a third-party check break the local scan result.
-    if (paths.length > 0) {
-      void request("virustotal.auto_hash_check", { paths }).catch(() => undefined);
+    // EICAR self-tests stay out of history, statistics and the latest-scan
+    // cards so a harmless test file never looks like a real detection (#543).
+    if (!scanResult.self_test) {
+      resultStore.remember("scan", scanResult);
+      // Opt-in, hash-only VirusTotal follow-up. The core refuses unless the user
+      // enabled it and configured a key, and caps the file count and size. Never
+      // let a third-party check break the local scan result.
+      if (paths.length > 0) {
+        void request("virustotal.auto_hash_check", { paths }).catch(() => undefined);
+      }
+    } else {
+      // The Results page is lazily mounted and reads the last result on mount.
+      // Keep the self-test available in memory for this session only, never in
+      // persisted result storage or scan history.
+      resultStore.rememberTransient("scan", scanResult);
     }
     if (completedId) window.dispatchEvent(new CustomEvent("linux-defender-scan-state", { detail: { id: completedId, active: false } }));
-    window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: scanResult }));
+    if (!scanResult.self_test) window.dispatchEvent(new CustomEvent("linux-defender-scan-result", { detail: scanResult }));
   }, [paths]);
 
   const [showLiveProgress, setShowLiveProgress] = useState(true);
@@ -924,7 +958,7 @@ export default function Scan({ active = true }: { active?: boolean }) {
       {virusTotalHint && <p id="virustotal-hint" className="scan-actions-hint">{virusTotalHint}</p>}
     </div>
 
-    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span></div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
+    {result && <><section ref={latestScanRef} tabIndex={-1} className="scan-result-summary grouped-list" aria-labelledby="latest-scan-title"><div className="group-row"><div className="row-copy"><div className="row"><strong id="latest-scan-title">{_("Latest scan")}</strong><span className={`status-badge ${resultStatus}`}>{scanStatusLabel(result.status)}</span>{result.self_test && <span className="status-badge">{_("EICAR self-test")}</span>}</div><p className="row-description inline-metadata"><span className="metadata-item">{ngettext("{count} file scanned", "{count} files scanned", result.scanned_files ?? 0, { count: result.scanned_files ?? 0 })}</span><span className="metadata-item">{ngettext("{count} threat", "{count} threats", result.infected_count ?? result.threat_details?.length ?? 0, { count: result.infected_count ?? result.threat_details?.length ?? 0 })}</span></p></div><div className="actions"><button className="button" onClick={() => navigate("results", { result })}>{_("View Results")}</button></div></div></section>{detailChunks.length > 0 && <details className="scan-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Details")}</summary>{detailsOpen && <><div className="actions"><button className="button" onClick={() => void copyDetails(result)}><Icon name="copy" />{_("Copy")}</button><button className="button" onClick={() => setFullscreenDetails(true)}><Icon name="expand" />{_("Fullscreen")}</button></div><ScanLogViewport chunks={detailChunks} label={_("Scan details")} /></>}</details>}</>}
 
     <div className="scan-after-grid">
       <section className="preference-section scan-after-card" aria-labelledby="scan-after-title">

@@ -24,7 +24,7 @@ sudo freshclam
 2. Click **Start Scan**.
 3. Review the result. Exit code/result `0` is clean, `1` means a detection, and `2` is an error.
 
-Use the built-in **EICAR Test** once after installation to confirm detection. EICAR is a harmless industry-standard test pattern, not malware.
+Use the built-in **Run EICAR Test** button once after installation to confirm detection. The temporary self-test file is removed afterward, its result is marked **EICAR self-test**, and it is not saved to scan history or statistics. EICAR is a harmless industry-standard test pattern, not malware.
 
 ## 4. If a threat is found
 

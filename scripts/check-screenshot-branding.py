@@ -136,17 +136,30 @@ def check(root: Path = ROOT) -> list[str]:
                 # pushes by design (one commit per push), so the refresh commit
                 # legitimately reaches CI before its pin commit. Accept only when
                 # the current local image matches the reviewed manifest and the
-                # stale pin is a strict ancestor of HEAD; an unreviewed edit or a
-                # pin from another line of history still fails closed.
+                # stale pin is the most recent screenshot commit before HEAD;
+                # an unreviewed edit, a second refresh without pinning, or a
+                # pin from another line of history still fails closed. Unrelated
+                # commits between the previous pin and a later refresh do not
+                # break the transition because they did not move any screenshot.
                 local = root / rel
+                changed = subprocess.run(
+                    ["git", "-C", str(root), "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
+                    capture_output=True, text=True, check=False,
+                ).stdout.splitlines()
+                previous_screenshot = subprocess.run(
+                    ["git", "-C", str(root), "log", "-1", "--format=%H", "HEAD^",
+                     "--", ":(glob)screenshots/*.png", "scripts/screenshot-manifest.json"],
+                    capture_output=True, text=True, check=False,
+                ).stdout.strip()
                 pending_pin = (
                     pin != head
+                    and pin == previous_screenshot
                     and local.is_file()
                     and hashlib.sha256(local.read_bytes()).hexdigest() == manifest[rel]
-                    and subprocess.run(
-                        ["git", "-C", str(root), "merge-base", "--is-ancestor", pin, "HEAD"],
-                        capture_output=True, check=False,
-                    ).returncode == 0
+                    and any(
+                        path == "scripts/screenshot-manifest.json" or path.startswith("screenshots/")
+                        for path in changed
+                    )
                 )
                 if not pending_pin:
                     failures.append(f"AppStream screenshot is stale at pinned commit: {rel}")

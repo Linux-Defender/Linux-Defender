@@ -123,13 +123,49 @@ parts:
       craftctl set version="$version"
     override-build: |
       set -eu
+      case "$(dpkg --print-architecture)" in
+        amd64)
+          rustup_arch=x86_64-unknown-linux-gnu
+          rustup_sha256=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
+          bun_arch=x64
+          bun_sha256=951ee2aee855f08595aeec6225226a298d3fea83a3dcd6465c09cbccdf7e848f
+          ;;
+        arm64)
+          rustup_arch=aarch64-unknown-linux-gnu
+          rustup_sha256=62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125
+          bun_arch=aarch64
+          bun_sha256=a27ffb63a8310375836e0d6f668ae17fa8d8d18b88c37c821c65331973a19a3b
+          ;;
+        *)
+          echo "unsupported snap build architecture: $(dpkg --print-architecture)" >&2
+          exit 1
+          ;;
+      esac
+      rust_toolchain="$(sed -n 's/^channel[[:space:]]*=[[:space:]]*"\(.*\)"/\1/p' rust-toolchain.toml | head -n 1)"
+      [ -n "$rust_toolchain" ] || { echo "rust-toolchain.toml has no pinned channel" >&2; exit 1; }
       export RUSTUP_HOME="$CRAFT_PART_BUILD/.rustup" CARGO_HOME="$CRAFT_PART_BUILD/.cargo"
+      export RUSTUP_TOOLCHAIN="$rust_toolchain"
       if [ ! -x "$CARGO_HOME/bin/cargo" ]; then
-        curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable --no-modify-path
+        tmp="$(mktemp -d)"
+        trap 'rm -rf -- "$tmp"' EXIT HUP INT TERM
+        curl -fsSL "https://static.rust-lang.org/rustup/archive/1.29.4/${rustup_arch}/rustup-init" -o "$tmp/rustup-init"
+        printf '%s  %s\n' "$rustup_sha256" "$tmp/rustup-init" | sha256sum -c -
+        chmod 0755 "$tmp/rustup-init"
+        "$tmp/rustup-init" -y --profile minimal --default-toolchain "$rust_toolchain" --no-modify-path
+        rm -rf -- "$tmp"
+        trap - EXIT HUP INT TERM
       fi
       export BUN_INSTALL="$CRAFT_PART_BUILD/.bun"
       if [ ! -x "$BUN_INSTALL/bin/bun" ]; then
-        curl -fsSL https://bun.sh/install | bash -s "bun-v1.3.14"
+        tmp="$(mktemp -d)"
+        trap 'rm -rf -- "$tmp"' EXIT HUP INT TERM
+        curl -fsSL "https://github.com/oven-sh/bun/releases/download/bun-v1.3.14/bun-linux-${bun_arch}.zip" -o "$tmp/bun.zip"
+        printf '%s  %s\n' "$bun_sha256" "$tmp/bun.zip" | sha256sum -c -
+        unzip -q "$tmp/bun.zip" -d "$tmp"
+        mkdir -p "$BUN_INSTALL/bin"
+        install -m 0755 "$tmp/bun-linux-${bun_arch}/bun" "$BUN_INSTALL/bin/bun"
+        rm -rf -- "$tmp"
+        trap - EXIT HUP INT TERM
       fi
       export PATH="$CARGO_HOME/bin:$BUN_INSTALL/bin:$PATH"
 

@@ -98,6 +98,17 @@ class RepoConsistencyWorkflowCountTests(unittest.TestCase):
         finally:
             target.write_text(original, encoding="utf-8")
 
+    def test_unclassified_service_update_fails_closed(self) -> None:
+        target = ROOT / "desktop/src/pages/Database.tsx"
+        original = target.read_text(encoding="utf-8")
+        try:
+            target.write_text(original.replace("service_database_current", "service_unknown"), encoding="utf-8")
+            result = self.run_checker()
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("already-current service update", result.stderr)
+        finally:
+            target.write_text(original, encoding="utf-8")
+
     def test_expected_workflow_removal_fails_closed(self) -> None:
         """A workflow dropped from the additive-only inventory must fail."""
         target = ROOT / ".github/workflows/sign-release-tag.yml"

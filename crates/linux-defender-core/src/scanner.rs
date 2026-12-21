@@ -193,6 +193,11 @@ struct ScanRequest {
     /// Per-run shutdown consent from the scan screen; `None` follows settings.
     #[serde(default)]
     shutdown_after: Option<bool>,
+    /// Internal-only marker for the built-in EICAR self-test. Never accepted from
+    /// wire input, and excluded from history, statistics, notifications and
+    /// shutdown so a harmless test file can never look like a real detection.
+    #[serde(skip)]
+    self_test: bool,
 }
 
 fn default_recursive() -> bool {
@@ -715,21 +720,27 @@ fn scan(ctx: &Context, request: ScanRequest) -> AppResult<Value> {
             break;
         }
     }
-    let aggregate = aggregate_result(&id, results, started.elapsed(), request.scheduled);
-    // History persistence is best-effort: a full log directory or disk failure
-    // must never erase a completed scan verdict from the caller.
-    if let Err(error) = save_result(ctx, &id, &aggregate, request.scheduled) {
-        let _ = crate::logs::write_debug(
-            ctx,
-            "WARNING",
-            "scanner",
-            &format!("scan result could not be saved to history: {error}"),
-        );
+    let mut aggregate = aggregate_result(&id, results, started.elapsed(), request.scheduled);
+    if request.self_test {
+        aggregate["self_test"] = Value::Bool(true);
+    } else {
+        // History persistence is best-effort: a full log directory or disk
+        // failure must never erase a completed scan verdict from the caller.
+        if let Err(error) = save_result(ctx, &id, &aggregate, request.scheduled) {
+            let _ = crate::logs::write_debug(
+                ctx,
+                "WARNING",
+                "scanner",
+                &format!("scan result could not be saved to history: {error}"),
+            );
+        }
     }
     let value = serde_json::to_value(&aggregate).map_err(|error| error.to_string())?;
-    // Only after the verdict is safely recorded, so a power-off can never lose it.
-    crate::shutdown::after_scan(ctx, &aggregate, request.shutdown_after);
-    ctx.emit("scan-complete", json!({"id": id, "result": value}));
+    if !request.self_test {
+        // Only after the verdict is safely recorded, so a power-off can never lose it.
+        crate::shutdown::after_scan(ctx, &aggregate, request.shutdown_after);
+        ctx.emit("scan-complete", json!({"id": id, "result": value}));
+    }
     Ok(value)
 }
 
@@ -782,6 +793,7 @@ fn eicar(ctx: &Context, args: Value) -> AppResult<Value> {
                 exclusions: None,
                 scheduled: false,
                 shutdown_after: None,
+                self_test: true,
             },
         )
     })();
@@ -3841,6 +3853,7 @@ mod tests {
             exclusions: None,
             scheduled: false,
             shutdown_after: None,
+            self_test: false,
         };
 
         let (_, options) = merged_scan_plan(&ctx, &request).expect("load profile scan plan");

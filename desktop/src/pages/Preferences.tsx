@@ -226,7 +226,7 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
             </div>
           ))}
         </nav>
-        <section className="preferences-content">
+        <section className="preferences-content" id={selected}>
           <div className="preferences-help-row">
             <button aria-label={_("Open the guide index")} className="button section-index-all" type="button" onClick={() => navigate("index")}><Icon name="book" />{_("Guide index")}</button>
             <HelpLink href={selectedItem?.guide ?? "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/"} />

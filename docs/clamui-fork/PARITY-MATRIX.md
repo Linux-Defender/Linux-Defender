@@ -638,12 +638,15 @@ Ports table and the docs explain the UI and its limits. The website publishes th
 manifest-reviewed Linux Defender captures with alt text on the landing page, replacing
 the earlier text-only preview while keeping the labelled ProductPreview illustration.
 
-## Packaging reproducibility residual (2026-11-28)
+## Packaging reproducibility residual (2026-12-21)
 
-`snap/snapcraft.yaml` still installs the floating `stable` Rust toolchain; DEB,
+`snap/snapcraft.yaml` now downloads pinned Rustup 1.29.4 and Bun 1.3.14 archives
+with per-architecture SHA-256 checks into the build instead of piping remote
+installer scripts, and installs the exact `rust-toolchain.toml` channel. DEB,
 RPM and AppImage derive `SOURCE_DATE_EPOCH` and the Debian builders verify ELF
-architecture. Snap reproducibility depends on Snapcraft's externally managed
-build baseline; this is an upstream build-environment boundary, not a missing app fix.
+architecture. Snap reproducibility still depends on Snapcraft's externally
+managed build baseline; that build-environment boundary is documented rather
+than claimed as byte-for-byte reproducible.
 
 ## ClamUI issue #375 (2026-11-28 review)
 

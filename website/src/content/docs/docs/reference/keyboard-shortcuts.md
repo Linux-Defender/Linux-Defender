@@ -3,7 +3,7 @@ title: Keyboard shortcuts
 description: Every keyboard shortcut in the Linux Defender desktop app, with focus and modal rules.
 ---
 
-Shortcuts are handled by the desktop frontend and work in every window and on every distribution. They are disabled while a modal dialog is open, while you are typing in an input, and for repeated key-down events. The full list is also available in the app under **About → Keyboard shortcuts**.
+Shortcuts are handled by the desktop frontend and work in every window and on every distribution. They are disabled while a modal dialog is open, while you are typing in an input, and for repeated key-down events. The navigation shortcuts, `Escape`, and the tab-strip arrow keys are also listed in the app under **About → Keyboard shortcuts**.
 
 | Shortcut | Action |
 | --- | --- |
@@ -22,7 +22,9 @@ Shortcuts are handled by the desktop frontend and work in every window and on ev
 | `Ctrl+Q` | Request quit (the close prompt still appears) |
 | `Escape` | Close the open menu or dialog |
 | `Arrow Down` / `Home` / `End` | Move through an open menu |
+| `Arrow Left` / `Arrow Right` / `Home` / `End` | Move between tabs in the focused tab strip (Scan type or Logs view) |
+| `Tab` / `Shift+Tab` | Move through controls; modal dialogs keep focus inside the dialog |
 
-The sidebar footer also offers **Results**, **Profiles**, **Guide index**, and **Preferences**. Every data view adds a one-row **On this page** bar with sideways-scrollable, edge-faded section jump buttons and the same **Guide index** route. The header has a direct **About** button; the application menu keeps Preferences and Quit. `Ctrl+Q` never skips the close confirmation: an active scan first shows the scan-close dialog.
+The sidebar footer also offers **Results**, **Profiles**, **Guide index**, and **Preferences**. Every data view adds a one-row **On this page** bar with sideways-scrollable, edge-faded section jump buttons and the same **Guide index** route. Section chips appear only for sections present on the current page, so conditional blocks never show dead links; choosing a Logs section chip switches to the matching Logs tab. The header has a direct **About** button; the application menu keeps Preferences and Quit. `Ctrl+Q` never skips the close confirmation: an active scan first shows the scan-close dialog.
 
 If a shortcut appears not to work, check that focus is not inside a text field and that no dialog is open. On Wayland, keyboard shortcuts belong to the focused window; click the Linux Defender window first.

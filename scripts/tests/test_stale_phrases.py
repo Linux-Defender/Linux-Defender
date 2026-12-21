@@ -68,6 +68,13 @@ class StalePhraseTests(TestCase):
             "ClamTk data migration remains incomplete",
             "Importing ClamTk preferences, history, schedules, and quarantine is",
             "Sway behavior still needs a real desktop validation pass",
+            "Full system security check",
+            "Full System Security Check",
+            "Under **After the Scan**",
+            "choose **Copy or Export** to place the displayed details",
+            "between **Copy or Export** and **Close**",
+            "delete or quarantine the resulting EICAR item",
+            "or a Quick Scan shortcut",
         ):
             self.assertIn(phrase, checker.STALE)
 

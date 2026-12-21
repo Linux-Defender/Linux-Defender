@@ -4,6 +4,69 @@ Index: [release](README.md).
 
 Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
+## Current handoff state (2026-12-21, for the next model)
+
+### Update 2026-12-21 (truthful On this page, EICAR isolation, core hardening and full regen)
+
+- **Truthful in-page contents and navigation:** `desktop/src/SectionIndex.tsx`
+  watches the mounted page with a `MutationObserver` and renders only anchors that
+  exist, hiding conditional Latest scan, Results and Acknowledged chips until
+  their content appears and re-measuring the one-row lane; `App.tsx` focuses the
+  fallback and shows **This section is not available on the current page.** when
+  a target is missing, and lists `Escape` and tab-strip arrow keys in About.
+  Logs keeps both tab panels mounted with `hidden` and switches tabs for section
+  jumps; Scan keeps Website URL selected for the shared overview and switches to
+  Files & Folders for panel sections; Preferences gives the selected category a
+  focus target, with a visible focus outline for tabindex targets. Database
+  explains an already-current freshclam service update, and Preferences uses
+  `scannerSummary.ts` so Auto's clamscan fallback no longer displays the daemon
+  connection error as a failure.
+- **EICAR self-test isolation:** `scanner.rs` marks `self_test`, skips history
+  persistence, shutdown and `scan-complete`; Scan and Results label it **EICAR
+  self-test** with no quarantine/exclude actions and never count it as a YARA
+  rule match; `resultStore.ts` adds memory-only `rememberTransient` so the lazy
+  Results page still receives it without persistence.
+- **Core and packaging hardening:** quarantine v2 markers bind the id to the
+  directory's device/inode (`DirectoryIdentity`) so copied/legacy markers keep
+  entries; freshclam service updates distinguish confirmed, current, stale and
+  unknown age (`service_database_current`, `ServiceUpdateOutcome`) with the tray
+  restoring its settled status and future database timestamps treated as unknown
+  (`database_age_days`); Debian helper bootstrap exports the pinned key instead of
+  copying `pubring.gpg`, verifies root-owned `/usr/bin/dpkg-sig` and reports
+  `gnupg`/`dpkg-sig` prerequisites (declared in `debian/DEBIAN/control` and
+  documented for non-DEB formats); Snap builds fetch pinned Rustup 1.29.4 and Bun
+  1.3.14 archives with per-architecture SHA-256 checks and the
+  `rust-toolchain.toml` channel instead of remote installer pipes.
+- **Website, docs and catalogs:** scanning/getting-started/guide-index/
+  keyboard-shortcuts/installation guides match EICAR, **Shut Down When Done**,
+  **Full System Check**, section jumps and non-DEB helper prerequisites; the
+  `/blog/feed/` reader has its canonical URL and **Read the post** CTA; the
+  AppImage summary names both native architectures; website axe covers the blog
+  index, feed reader and a published post (34 runs) with a justified giscus
+  loading-placeholder exemption. POT and all 12 catalogs were regenerated to
+  2,006 messages (Japanese draft 1,385 of 2,006), and `docs/translations/README.md`
+  was updated. Guards tightened with mutation tests for RSS canonical, built-link
+  CTA, stale labels, Guide index navigation/conditional chips, cross-layer
+  `eicar-self-test`, repository consistency, and screenshot branding (accepting
+  a reviewed refresh while its pin target is the most recent screenshot commit
+  before HEAD, rejecting a second refresh or later unrelated push without the
+  pin).
+- **Screenshots and verification:** the 13 UI captures were recaptured from the
+  visual harness after the bar became truthful (5 visibly changed, all reviewed),
+  website-public copies and the reviewed manifest/provenance were refreshed, and
+  AppStream is re-pinned to the screenshot commit in the follow-up pin commit.
+  Proof on this tree: `cargo fmt --check --all`, `cargo clippy --workspace
+  --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and
+  `cargo test -p linux-defender-core --features yara --locked`; desktop
+  typecheck/build, 178 Bun tests, 58 desktop axe runs, 36 Playwright flows;
+  website check/build (48 pages), 34 axe runs, 4-URL Lighthouse, built-link/RSS
+  checks; 641 Python guard tests, 17 Bun translation tests and 36 parsed
+  workflows; `update-all.sh --check`, `check-all.sh`, `audit-consistency.sh` and
+  the full/deep audit. Boundaries remain the documented external/manual actions:
+  no live privileged/Polkit action, package install, service change, desktop
+  pointer/tray click, external submission, store upload or real malware sample
+  was run.
+
 ## Current handoff state (2026-12-20, for the next model)
 
 ### Update 2026-12-20 (window size, one-row contents bar and Scan tab order)
@@ -24,7 +87,7 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   cards, Protection checks and Quick Actions above the fold at that size.
 - **Scan flow:** **Scan overview** sits directly below **On this page** and above
   the **Files & Folders** / **Website URL** tabs; **Latest scan** keeps its
-  accepted position above shutdown and Full System Security Check, and a finished
+  accepted position above shutdown and Full System Check, and a finished
   scan (including header Quick Scan from another view) switches to Files &
   Folders, scrolls it into view and focuses it.
 - **Verification:** desktop typecheck/build, 171 Bun tests, 33 Playwright flows

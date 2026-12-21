@@ -13,6 +13,7 @@ import { _ } from "../i18n";
 import { addNewestFirst, moveEntry, parseListDraft } from "../pathList";
 import { partitionByElevation, pendingProposals } from "../savePlan";
 import { errorMessage } from "../errorMessage";
+import { scannerSummaryText } from "../scannerSummary";
 
 type ConfigKind = "freshclam" | "clamd";
 type ConfigValues = Record<string, string[]>;
@@ -902,12 +903,7 @@ const ConfigPreferences = forwardRef<ConfigPreferencesHandle, { section: string 
     }
   }, [clamd, clearRecovery, configLoadCount, freshclam, helperFailed, schedule, scheduleBaseline]);
 
-  const scannerSummary = useMemo(() => {
-    if (!scanner) return _("Checking scanner status…");
-    return scanner.daemon_status.connected
-      ? _("Daemon connected")
-      : scanner.daemon_status.message || (scanner.available ? _("Scanner available") : _("Scanner unavailable"));
-  }, [scanner]);
+  const scannerSummary = useMemo(() => scannerSummaryText(scanner, _), [scanner]);
 
   const freshclamValues = freshclam?.values ?? EMPTY_VALUES;
   const clamdValues = clamd?.values ?? EMPTY_VALUES;

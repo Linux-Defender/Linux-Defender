@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 1996 translated messages. | 152 |
-| es | 1996 translated messages. | 153 |
-| et | 1996 translated messages. | 52 |
-| fr | 1996 translated messages. | 153 |
-| hu | 1996 translated messages. | 153 |
-| it | 1996 translated messages. | 153 |
-| ja (draft, not shipped) | 1385 translated messages, 611 untranslated messages. | n/a |
-| nb | 1996 translated messages. | 153 |
-| pt_BR | 1996 translated messages. | 153 |
-| vi | 1996 translated messages. | 160 |
-| zh_CN | 1996 translated messages. | 153 |
-| sv | 1996 translated messages. | 57 |
+| de | 2006 translated messages. | 156 |
+| es | 2006 translated messages. | 157 |
+| et | 2006 translated messages. | 56 |
+| fr | 2006 translated messages. | 157 |
+| hu | 2006 translated messages. | 157 |
+| it | 2006 translated messages. | 157 |
+| ja (draft, not shipped) | 1385 translated messages, 621 untranslated messages. | n/a |
+| nb | 2006 translated messages. | 157 |
+| pt_BR | 2006 translated messages. | 157 |
+| vi | 2006 translated messages. | 164 |
+| zh_CN | 2006 translated messages. | 157 |
+| sv | 2006 translated messages. | 61 |
 
 ## de
 
@@ -69,7 +69,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 112 more
+- … 116 more
 
 ## es
 
@@ -113,7 +113,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## et
 
@@ -136,6 +136,7 @@ expected state, not a gap in a shipped language.
 - `Inspect listening sockets and connections, filter them, or group them by program.`
 - `Inspect scan and update records, daemon output, and exports.`
 - `Learn more about hardening checks`
+- `Move between tabs in a tab strip`
 - `No matches. Try a different word or clear the search.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
@@ -156,8 +157,7 @@ expected state, not a gap in a shipped language.
 - `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
 - `Runs the three checks in sequence with administrator authorization.`
 - `Search views, sections, preferences, and guides`
-- `Select targets, choose a profile, run a scan, test detection, or inspect a website URL.`
-- … 12 more
+- … 16 more
 
 ## fr
 
@@ -201,7 +201,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## hu
 
@@ -245,7 +245,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## it
 
@@ -289,7 +289,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## nb
 
@@ -333,7 +333,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## pt_BR
 
@@ -377,7 +377,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## vi
 
@@ -421,7 +421,7 @@ expected state, not a gap in a shipped language.
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- … 120 more
+- … 124 more
 
 ## zh_CN
 
@@ -465,7 +465,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 113 more
+- … 117 more
 
 ## sv
 
@@ -490,6 +490,7 @@ expected state, not a gap in a shipped language.
 - `Inspect listening sockets and connections, filter them, or group them by program.`
 - `Inspect scan and update records, daemon output, and exports.`
 - `Learn more about hardening checks`
+- `Move between tabs in a tab strip`
 - `No matches. Try a different word or clear the search.`
 - `One starting point for every Linux desktop and package format.`
 - `Optional administrator-authorized scans. Run Lynis, chkrootkit, or rkhunter individually, or use the Run all security scans action in the page header. Each tool asks for administrator authorization; missing tools show an Install button in their result.`
@@ -508,12 +509,11 @@ expected state, not a gap in a shipped language.
 - `Review, restore, or permanently delete detected files.`
 - `Reviews firewall managers, kernel rules, listening ports, and firewall interfaces beyond the active-manager row in Essentials.`
 - `Reviews the Freshclam automatic-update service and scheduled-scan readiness outside Essentials.`
-- `Runs the three checks in sequence with administrator authorization.`
-- … 17 more
+- … 21 more
 
 ## Draft catalogs
 
-- `ja` — 1385 translated messages, 611 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1385 translated messages, 621 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

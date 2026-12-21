@@ -25,7 +25,7 @@ accessibility work while adopting safe upstream ideas additively.
   menu (Preferences / Quit): `App.tsx` header section. Keep `.header-title` at `flex: 1 1 auto` and
   `.header-actions` at `flex: 0 0 auto` in `styles.css`: a 100%-width title squeezes the actions into
   a wrapped row that overlaps the page header at narrow window widths. Under 720px the
-  duplicate shell title is hidden on non-Preferences pages so the actions row stays
+  duplicate shell title is hidden on non-Preferences pages (data views and Guide index) so the actions row stays
   readable; Preferences keeps its Back/Preferences/Save header.
 - Window: first run opens at 1084×700 logical pixels (minimum 360×480), and
   `window_state.rs` restores the later normal size and maximized state. A legacy
@@ -42,7 +42,16 @@ accessibility work while adopting safe upstream ideas additively.
   two-row pills, no clipped overflow); `App.tsx` scrolls the active item into
   view when the page changes.
 - Keyboard navigation: Ctrl+0..8, Ctrl+S/U/,/Q, Arrow/Home/End in menus and tablists,
-  Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`.
+  Escape for dialogs: `App.tsx`, `pages/Scan.tsx`, `pages/Logs.tsx`. The About
+  dialog lists the navigation keys plus Escape and tab-strip arrows.
+- In-page contents: every data page keeps a one-row **On this page** bar whose
+  section chips appear only when the target section exists (MutationObserver-
+  refreshed as data loads), share one horizontally scrollable edge-faded lane,
+  and focus a visible-outlined target; a missing target shows a visible notice.
+  Logs keeps both tab panels mounted (inactive panel `hidden`) so section jumps
+  switch to the ClamAV Daemon or Historical Logs tab; Scan chips preserve
+  Website URL for the shared overview and switch to Files & Folders for panel
+  sections; Preferences category panels carry the category id as a focus target.
   The canonical user-facing list lives in the website keyboard-shortcuts reference. The About dialog also lists every shortcut in-app; keep both in sync.
 - Custom events that must survive rewrites: `linux-defender-event`,
   `linux-defender-navigate`, `-page-selected`, `-notify`, `-scan-state`, `-scan-result`,
@@ -75,17 +84,29 @@ accessibility work while adopting safe upstream ideas additively.
   **Files & Folders** / **Website URL** tabs, before any notice, profile, or target
   controls; the tabs sit beneath the overview, then profile select, drag-and-drop targets,
   progress panel, EICAR self-test, VirusTotal file/folder dialogs, system-check callout.
-  Keep the Latest scan summary above the shutdown and Full system security check callouts;
+  Keep the Latest scan summary above the shutdown and Full System Check cards;
   the action row sits between the target list and those cards. Starting Quick Scan (or a
   profile, dropped target, or overview shortcut) selects Files & Folders, and a finished
   scan scrolls the Latest scan card into view once and focuses it without moving it.
+  A Run EICAR Test result carries `self_test`, shows an **EICAR self-test** badge
+  in Latest scan and Results, offers no quarantine or exclude actions, is never
+  written to scan history, statistics, events or persisted result storage, and
+  reaches the lazily mounted Results page through the in-memory
+  `resultStore.rememberTransient` slot only for the current session. Conditional Latest scan section
+  chips appear after a scan result exists.
 - **Database** (`pages/Database.tsx`): a **Database overview** summary card (FreshClam,
   update service, database freshness), host FreshClam/service status, official base
   databases, custom signature providers, normal/force/cancel update and terminal log.
+  Service-signal results distinguish confirmed replacement, an already-current
+  database (`service_database_current`), and an unconfirmed request awaiting service
+  logs; the tray restores its settled status when an unconfirmed result on unknown
+  database age proves nothing either way.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
   export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
-  daemon refresh, fullscreen log viewport. Keep the visible note that history is local to
-  each installation format and that **Clear All** affects only that installation.
+  daemon refresh, fullscreen log viewport. Both tab panels stay mounted with the inactive
+  one `hidden` so On this page section jumps select the matching tab. Keep the visible note
+  that history is local to each installation format and that **Clear All** affects only
+  that installation.
 - **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
   summary card (host family, installation/package format, automatic-install availability)
   above **Component status**, per-component **Install {name}** actions for missing ClamAV
@@ -179,7 +200,10 @@ accessibility work while adopting safe upstream ideas additively.
   count, default profile, saved targets) above actionable profile cards with
   use/edit/duplicate/export/delete/import/restore-defaults.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
-  actions, copy/export, fullscreen log, verdict/status badges.
+  actions, copy/export, fullscreen log, verdict/status badges. EICAR self-test
+  results show the **EICAR self-test** title/detail badge, hide all quarantine and
+  exclude actions, and arrive through the in-memory `resultStore.ts` transient slot
+  even when the page mounts lazily; they are never persisted to session storage.
 - **Guide index** (`pages/Index.tsx`, `desktop/src/appIndex.ts`,
   `desktop/src/SectionIndex.tsx`): an additive book-style table of contents in
   the sidebar footer directly above Preferences. It has a three-fact summary card,
@@ -209,7 +233,9 @@ accessibility work while adopting safe upstream ideas additively.
   sync with the sidebar footer.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
   `ConfigPreferences.tsx`): 13 categories including the optional YARA-X page;
-  deep-link `args.section`; optimistic per-key
+  deep-link `args.section`; selecting a category from the Guide index or a section
+  jump updates the selected category and focuses its panel (the panel carries the
+  category id as its focus target); optimistic per-key
   settings autosave with rollback; staged config validation, on-access loop prevention,
   manual configuration recovery, durable path tracking and explicit Save & Apply. A
   header **Save** button is available (disabled while clean); the Save category has a separate **Save & Apply** button, and switching

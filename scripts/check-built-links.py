@@ -101,9 +101,9 @@ def check_feed_page(site: Path, pages: dict[Path, PageParser]) -> list[str]:
     feed = site / "blog" / "rss.xml"
     items = feed.read_text(encoding="utf-8", errors="ignore").count("<item>") if feed.is_file() else 0
     problems: list[str] = []
-    if items and text.count("Read the release notes") != items:
+    if items and text.count("Read the post") != items:
         problems.append(
-            "blog/feed/index.html: lists " + str(text.count("Read the release notes"))
+            "blog/feed/index.html: lists " + str(text.count("Read the post"))
             + " post(s) while the feed carries " + str(items),
         )
     for required, reason in (

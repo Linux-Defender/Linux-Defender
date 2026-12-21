@@ -1,3 +1,66 @@
+## 2026-12-21 Final UI, core, packaging, documentation and guard pass
+
+Tightened the last gaps before the 0.8.0 audit. **On this page** is now truthful:
+`desktop/src/SectionIndex.tsx` watches the mounted page with a `MutationObserver`
+and renders only anchors that exist, hiding conditional Latest scan/Results/
+Acknowledged chips until their content appears and re-measuring the one-row lane;
+`App.tsx` shows a visible notice and focuses the fallback when a target is absent,
+and lists `Escape` and tab-strip arrow keys in About. `desktop/src/pages/Logs.tsx`
+keeps both panels mounted with `hidden` so section chips select the matching tab,
+`Scan.tsx` preserves Website URL for the shared overview and switches to Files &
+Folders for panel sections, `Preferences.tsx` makes the selected category a focus
+target, `.content-page [tabindex="-1"]:focus` draws a visible outline, and the
+About shortcuts match the keyboard reference. `Database.tsx` explains an
+already-current service update, and `ConfigPreferences.tsx` uses
+`scannerSummary.ts` so Auto's clamscan fallback no longer shows the daemon
+connection error as a failure.
+
+The built-in EICAR self-test is marked and isolated: `scanner.rs` sets
+`self_test`, skips history persistence, shutdown and `scan-complete`, and the UI
+shows an **EICAR self-test** badge with no quarantine/exclude actions; Results
+never counts it as a YARA rule match. `resultStore.ts` adds memory-only
+`rememberTransient` so the lazily mounted Results page still receives it without
+persisting it; `tests/resultStore.test.ts` and the Playwright EICAR flow prove it.
+Quarantine markers in `quarantine.rs` moved to v2 with a `DirectoryIdentity`
+binding id, device and inode so a copied/legacy marker cannot prove a missing
+payload is gone (`tests/quarantine.rs`). Updater `service_database_current` and
+`ServiceUpdateOutcome` distinguish confirmed/current/stale/unknown service
+results; `database_age_days` in `host.rs` treats future timestamps as unknown,
+and `tray.rs` restores its settled status for an unconfirmed unknown-age request
+(`updater.rs`/`tray.rs` unit tests). `privileged.rs` exports the pinned Debian
+key instead of copying `pubring.gpg`, checks `/usr/bin/dpkg-sig`, and reports
+GnuPG/dpkg-sig requirements, declared in `debian/DEBIAN/control` and documented
+for non-DEB installs; `check-packaging-consistency.py` plus Rust tests pin it.
+Snap builds in `snap/snapcraft.yaml` now fetch pinned Rustup 1.29.4 and Bun
+1.3.14 archives with per-architecture SHA-256 checks and the
+`rust-toolchain.toml` channel; the packaging guard and tests reject installer
+pipes, floating URLs and missing checksums.
+
+Website docs were corrected for EICAR (temporary self-test, no quarantine/
+exclude, not saved), the **Shut Down When Done** / **Full System Check** labels,
+scan/guide-index/About behavior and non-DEB helper prerequisites. The blog feed
+reader at `/blog/feed/` now has its own canonical URL and **Read the post** CTA,
+with `check-rss-feed.py`, `check-built-links.py` and `check-provider-loss`
+tests guarding both; `website/scripts/axe.mjs` covers the blog index, feed reader
+and a published post with a justified `giscus-widget` loading-placeholder
+exemption; `InstallTabs.astro` matches the native AppImage architectures.
+`check-screenshot-branding.py` now accepts only the exact one-push reviewed
+screenshot-refresh transition before the AppStream re-pin, with mutation tests;
+`check-guide-index.py` guards conditional chips, Logs/Scan/Preferences jumps,
+About shortcuts and EICAR's rule-match count; `check-cross-layer.py` adds the
+`eicar-self-test` contract; `check-stale-phrases.py` denies the retired labels.
+Catalogs were regenerated to 2,006 messages (Japanese draft 1,385 of 2,006) and
+`docs/translations/README.md` updated. The 13 UI captures were recaptured from
+the harness (5 visibly changed, all reviewed), website-public copies, the
+reviewed manifest and provenance were refreshed, and AppStream is re-pinned in
+the follow-up pin commit. Proof: Rust fmt/clippy/workspace tests,
+desktop typecheck/build, 178 Bun tests, 58 desktop axe runs, 36 Playwright flows,
+website check/build (48 pages), 34 axe runs and 4-URL Lighthouse; full
+static/deep audit and documentation regen. Boundaries remain the documented
+external/manual actions: no live privileged/Polkit action, package install,
+service change, desktop pointer/tray click, external submission, store upload or
+real malware sample was run.
+
 ## 2026-12-20 Window size, one-row On this page bar and Scan tab order (refinement)
 
 Built on the response/scan pass above after reviewing the desktop-size captures.

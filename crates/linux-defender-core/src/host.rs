@@ -921,6 +921,12 @@ fn parse_database_timestamp(timestamp: &str) -> AppResult<Option<u64>> {
         .map_err(|error| format!("Invalid database timestamp {timestamp}: {error}"))
 }
 
+/// Age in whole days, or unknown when the timestamp is in the future (a clock
+/// skew must not make an old database look current).
+fn database_age_days(now: i64, modified: i64) -> Option<u64> {
+    (now >= modified).then(|| ((now - modified) as f64 / 86_400.0).floor() as u64)
+}
+
 pub fn database_status(config_path: Option<&str>) -> Value {
     let probe = database_available(config_path, true);
     let inventory = probe
@@ -997,7 +1003,7 @@ pub fn database_status(config_path: Option<&str>) -> Value {
                 .duration_since(std::time::UNIX_EPOCH)
                 .map(|duration| duration.as_secs() as i64)
                 .unwrap_or(timestamp);
-            let age_days = ((now - timestamp).max(0) as f64 / 86_400.0).floor() as u64;
+            let age_days = database_age_days(now, timestamp);
             let updated_at = jiff::Timestamp::from_second(timestamp)
                 .ok()
                 .map(|time| time.to_string());
@@ -2258,6 +2264,19 @@ mod tests {
         assert_eq!(inventory.files, 6_000);
         assert!(inventory.latest_modified_unix.is_some());
     }
+    #[test]
+    fn database_age_is_unknown_for_future_timestamps() {
+        assert_eq!(
+            super::database_age_days(1_700_000_000, 1_700_000_000),
+            Some(0)
+        );
+        assert_eq!(
+            super::database_age_days(1_700_000_000 + 86_400, 1_700_000_000),
+            Some(1)
+        );
+        assert_eq!(super::database_age_days(1_700_000_000, 1_700_000_001), None);
+    }
+
     #[test]
     fn host_command_does_not_wait_for_descendant_holding_pipes() {
         let started = Instant::now();

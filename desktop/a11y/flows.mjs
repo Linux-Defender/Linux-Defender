@@ -30,7 +30,7 @@ after(async () => {
  * Open the app. `overrides` runs in the page before the app starts and may set
  * window.__mockOverrides; native failures are thrown as strings, like Tauri does.
  */
-async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport = { width: 1100, height: 760 } } = {}) {
+async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport = { width: 1084, height: 700 } } = {}) {
   const context = await browser.newContext({ reducedMotion: "reduce", viewport });
   const page = await context.newPage();
   const consoleText = [];
@@ -80,6 +80,23 @@ describe("scan", () => {
     assert.deepEqual(scan.paths, ["/home/user/Downloads"]);
     await app.page.getByRole("button", { name: "View Results" }).click();
     await app.page.locator(".results-page").getByText("Win.Test.EICAR_HDB-1").first().waitFor();
+    await app.close();
+  });
+
+  test("EICAR self-test is marked as a test and offers no quarantine actions", async () => {
+    const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Run EICAR Test", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+    assert.match(await app.page.locator("#scan-files-panel > .notice").innerText(), /EICAR self-test complete/);
+    assert.match(await app.page.locator(".scan-result-summary").innerText(), /EICAR self-test/);
+    await app.page.getByRole("button", { name: "View Results", exact: true }).click();
+    await app.page.locator(".results-page").getByText("Eicar-Test-Signature").first().waitFor();
+    assert.match(await app.page.locator(".result-hero").innerText(), /not saved to history/);
+    assert.equal(await app.page.getByText(/matched a YARA rule/).count(), 0);
+    assert.equal(await app.page.getByRole("button", { name: "Quarantine All", exact: true }).count(), 0);
+    assert.equal(await app.page.getByRole("button", { name: "Quarantine", exact: true }).count(), 0);
+    assert.equal(await app.page.getByRole("button", { name: "Exclude", exact: true }).count(), 0);
     await app.close();
   });
 
@@ -1097,6 +1114,49 @@ describe("guide index and in-page contents", () => {
     await app.page.locator('article[aria-labelledby="guide-index-view-preferences"]').getByRole("button", { name: "Scheduled", exact: true }).click();
     await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
     await app.page.locator('.preferences-navigation button[aria-current="page"]', { hasText: "Scheduled" }).waitFor();
+    await app.page.waitForFunction(() => document.activeElement?.id === "scheduled");
+    await app.close();
+  });
+
+  test("section chips track conditional content and switch to the right tab", async () => {
+    const app = await openApp();
+    await nav(app.page, "Scan (Ctrl+1)");
+    const contents = app.page.getByRole("navigation", { name: "On this page" });
+    await contents.getByRole("button", { name: "Jump to Scan overview", exact: true }).waitFor();
+    assert.equal(await contents.getByRole("button", { name: "Jump to Latest scan", exact: true }).count(), 0,
+      "Latest scan chip stays hidden before any scan result exists");
+
+    await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
+    await contents.getByRole("button", { name: "Jump to Latest scan", exact: true }).waitFor({ timeout: 15_000 });
+    await app.page.getByRole("tab", { name: "Website URL", exact: true }).click();
+    await contents.getByRole("button", { name: "Jump to Scan overview", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "scan-summary-heading");
+    assert.equal(await app.page.getByRole("tab", { name: "Website URL", exact: true }).getAttribute("aria-selected"), "true",
+      "the shared Scan overview chip keeps Website URL selected");
+    await contents.getByRole("button", { name: "Jump to Scan Targets", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "scan-targets-title");
+    assert.equal(await app.page.evaluate(() => document.querySelector("#scan-files-panel")?.hidden), false,
+      "a Scan Targets chip switches back to Files & Folders");
+
+    await nav(app.page, "Logs (Ctrl+3)");
+    const logsContents = app.page.getByRole("navigation", { name: "On this page" });
+    await logsContents.getByRole("button", { name: "Jump to ClamAV Daemon", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "daemon-heading");
+    assert.equal(await app.page.evaluate(() => document.querySelector("#daemon-panel")?.hidden), false,
+      "the ClamAV Daemon chip selects the daemon tab");
+    await logsContents.getByRole("button", { name: "Jump to Historical Logs", exact: true }).click();
+    await app.page.waitForFunction(() => document.activeElement?.id === "history-heading");
+    assert.equal(await app.page.evaluate(() => document.querySelector("#history-panel")?.hidden), false,
+      "the Historical Logs chip selects the history tab");
+    await app.close();
+  });
+
+  test("About lists Escape and tab-strip keyboard shortcuts", async () => {
+    const app = await openApp();
+    await app.page.getByRole("button", { name: "About", exact: true }).click();
+    const shortcuts = await app.page.locator(".about-shortcut-list").innerText();
+    assert.match(shortcuts, /Escape/);
+    assert.match(shortcuts, /Arrow keys/);
     await app.close();
   });
 
@@ -1203,11 +1263,16 @@ describe("responsive layout", () => {
       "Overview (Ctrl+0)",
       "Scan (Ctrl+1)",
       "Database (Ctrl+2)",
+      "Logs (Ctrl+3)",
       "Components (Ctrl+4)",
+      "Quarantine (Ctrl+5)",
       "Statistics (Ctrl+6)",
       "Audit (Ctrl+7)",
       "Network (Ctrl+8)",
+      "Results",
+      "Profiles",
       "Guide index",
+      "Preferences",
     ];
     for (const [width, height] of sizes) {
       await app.page.setViewportSize({ width, height });

@@ -5,7 +5,7 @@ description: Select targets, interpret results, and test detection safely.
 
 ## Start a scan
 
-In **Scan**, use **Scan File or Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Scan System (Quick Scan)** in the header (or a Quick Scan shortcut) to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
+In **Scan**, use **Scan File or Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Scan System (Quick Scan)** in the header to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
 
 **Scan overview** sits directly below **On this page** and above the **Files & Folders** / **Website URL** tabs, before any notice, profile, or target controls, so the tab values sit under the overview like they do in other views. Choosing Quick Scan from another view switches to **Files & Folders** so the result is never hidden under the Website tab.
 
@@ -31,21 +31,21 @@ The source build now ships the canonical `linux-defender` command, and the pre-r
 
 ## Results and detections
 
-**Latest scan** stays below the scan action row and above the shutdown and **Full system security check** cards. When a scan finishes, Linux Defender scrolls the **Latest scan** card into view and moves keyboard focus there; **On this page** can return to it at any time.
+**Latest scan** stays below the scan action row and above the **Shut Down When Done** and **Full System Check** cards. When a scan finishes, Linux Defender scrolls the **Latest scan** card into view and moves keyboard focus there; **On this page** can return to it at any time.
 
 Linux Defender displays clean, infected, error, or cancelled results with a file path and ClamAV detection name. If optional YARA-X is enabled, matches appear after ClamAV with a **Rule match (YARA)** badge and a `YARA.<rule>` name; treat them as indicators that need review, not confirmed malware, and check them individually before quarantining. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/). A cancelled scan keeps the partial result collected before cancellation. Severity badges are guidance derived from detection names, not proof of actual malware behavior. Treat critical/high detections urgently; for uncertain, low, or heuristic detections, quarantine first and investigate.
 
 **Quarantine** moves the file to owner-only storage, hashes it with SHA-256, and verifies that hash when restoring. It is safer than deleting immediately. See [quarantine](/Linux-Defender/docs/guides/quarantine/).
 
-Open **Fullscreen** for an expanded result view. In the **Scan details** dialog, choose **Copy or Export** to place the displayed details on the clipboard.
+Open **Fullscreen** for an expanded result view. In the **Scan details** dialog, choose **Copy** to place the displayed details on the clipboard.
 
-The **Scan details** dialog keeps focus inside it: use `Tab` and `Shift+Tab` to move between **Copy or Export** and **Close**. `Escape` closes it and returns focus to its **Fullscreen** opener.
+The **Scan details** dialog keeps focus inside it: use `Tab` and `Shift+Tab` to move between **Copy** and **Close**. `Escape` closes it and returns focus to its **Fullscreen** opener.
 
 When notifications are enabled and permitted by the desktop, a completed scan sends a native notification. Use its **Open** action to return to the scan results.
 
 ## Shut down when an unattended scan finishes
 
-Under **After the Scan**, tick **Shut down the computer if this scan finds nothing** before starting a long scan, or turn on `shutdown_after_scan` for scheduled scans. When the scan finishes normally with no threats, Linux Defender asks the desktop's logind service to power off after a one-minute countdown that you can cancel, and the result is saved first. A scan that is cancelled, errors, or finds anything keeps the machine on so you can review it; a desktop that would require a password reports that instead of waiting. `shutdown_dry_run` rehearses the whole countdown without powering off.
+In the **Shut Down When Done** card, turn on **Shut down after a clean scan** before starting a long scan, or turn on `shutdown_after_scan` for scheduled scans. When the scan finishes normally with no threats, Linux Defender asks the desktop's logind service to power off after a one-minute countdown that you can cancel, and the result is saved first. A scan that is cancelled, errors, or finds anything keeps the machine on so you can review it; a desktop that would require a password reports that instead of waiting. `shutdown_dry_run` rehearses the whole countdown without powering off.
 
 ## Optional online reputation checks
 
@@ -55,7 +55,7 @@ VirusTotal also supports file lookups and uploads, including a bounded, user-con
 
 ## Test with EICAR
 
-Use the built-in **EICAR Test** button after installation. It creates a harmless, standard detection test; delete or quarantine the resulting EICAR item when finished. Do not test with real malware.
+Use the built-in **Run EICAR Test** button after installation. It creates a temporary harmless, standard detection test, scans it, and removes the temporary file afterward. The result is marked **EICAR self-test** in **Latest scan** and in the unsaved **Results** view: it is not written to scan history or statistics and offers no quarantine or exclude actions. If the test file is not detected, the result says so plainly. Do not test with real malware.
 
 ## Removable and network storage
 

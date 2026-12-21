@@ -83,6 +83,10 @@ pub struct UpdateResult {
     /// request. Without it, a service update is only requested.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub service_confirmed: bool,
+    /// The database was readable and no older than three days when the service
+    /// was asked to update, so an unconfirmed request still leaves it protected.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub service_database_current: bool,
 }
 
 impl UpdateResult {
@@ -100,6 +104,7 @@ impl UpdateResult {
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
             service_confirmed: false,
+            service_database_current: false,
         }
     }
 
@@ -116,6 +121,7 @@ impl UpdateResult {
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
             service_confirmed: false,
+            service_database_current: false,
         }
     }
 
@@ -135,6 +141,7 @@ impl UpdateResult {
             up_to_date_databases: Vec::new(),
             rate_limited_databases: BTreeMap::new(),
             service_confirmed: false,
+            service_database_current: false,
         }
     }
 }
@@ -625,6 +632,7 @@ pub fn interpret_result(stdout: String, stderr: String, exit_code: i32) -> Updat
         up_to_date_databases,
         rate_limited_databases,
         service_confirmed: false,
+        service_database_current: false,
     }
 }
 
@@ -788,6 +796,28 @@ fn confirm_service_update(before: Option<&str>, cancelled: &AtomicBool) -> bool 
         Duration::from_secs(1),
         database_marker,
     )
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum ServiceUpdateOutcome {
+    Confirmed,
+    Current,
+    Stale,
+    Unknown,
+}
+
+/// Classifies a freshclam service request after the database-change wait.
+/// A current database can stay protected without a confirmed refresh; a stale
+/// database that did not change warns; unknown age proves nothing either way.
+fn service_update_outcome(confirmed: bool, age_days: Option<u64>) -> ServiceUpdateOutcome {
+    if confirmed {
+        return ServiceUpdateOutcome::Confirmed;
+    }
+    match age_days {
+        Some(days) if days <= 3 => ServiceUpdateOutcome::Current,
+        Some(_) => ServiceUpdateOutcome::Stale,
+        None => ServiceUpdateOutcome::Unknown,
+    }
 }
 
 /// The active freshclam unit, resolved right before the restart is requested.
@@ -1528,20 +1558,34 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
                                 up_to_date_databases: Vec::new(),
                                 rate_limited_databases: BTreeMap::new(),
                                 service_confirmed: false,
+                                service_database_current: false,
                             };
-                            if confirm_service_update(before.as_deref(), &job.cancelled) {
-                                result.service_confirmed = true;
-                            } else {
-                                let age = database_status(None)
+                            let confirmed =
+                                confirm_service_update(before.as_deref(), &job.cancelled);
+                            let age_days = (!confirmed).then(|| {
+                                database_status(None)
                                     .get("age_days")
-                                    .and_then(Value::as_u64);
-                                if age.is_none_or(|days| days > 3) {
+                                    .and_then(Value::as_u64)
+                            });
+                            match service_update_outcome(confirmed, age_days.flatten()) {
+                                ServiceUpdateOutcome::Confirmed => {
+                                    result.service_confirmed = true;
+                                }
+                                ServiceUpdateOutcome::Current => {
+                                    result.service_database_current = true;
+                                }
+                                ServiceUpdateOutcome::Stale => {
                                     result.status = UpdateStatus::Warning;
                                     result.error_message = Some(crate::i18n::translate(
                                         ctx,
                                         "The freshclam service accepted the update request, but no newer database appeared. Check the service log.",
                                     ));
                                 }
+                                // An unreadable database or one with a future
+                                // timestamp proves nothing either way; keep the
+                                // unconfirmed success and let the tray keep its
+                                // current status.
+                                ServiceUpdateOutcome::Unknown => {}
                             }
                             result
                         }
@@ -1714,8 +1758,9 @@ mod tests {
 
     use super::{
         confirm_service_update_with, database_in, failed_custom_database, parse_output,
-        pipe_output, redact_result, run_update_command, use_service_for_update, UpdateOutputBuffer,
-        UpdateResult, UpdateStatus,
+        pipe_output, redact_result, run_update_command, service_update_outcome,
+        use_service_for_update, ServiceUpdateOutcome, UpdateOutputBuffer, UpdateResult,
+        UpdateStatus,
     };
     use crate::{Context, Paths};
     use std::io::Cursor;
@@ -1833,6 +1878,43 @@ mod tests {
         result.stderr = line;
         redact_result(&mut result);
         assert!(!result.stderr.contains(secret));
+    }
+
+    #[test]
+    fn service_update_outcome_distinguishes_current_stale_and_unknown_database() {
+        assert_eq!(
+            service_update_outcome(true, None),
+            ServiceUpdateOutcome::Confirmed
+        );
+        assert_eq!(
+            service_update_outcome(true, Some(30)),
+            ServiceUpdateOutcome::Confirmed
+        );
+        assert_eq!(
+            service_update_outcome(false, Some(0)),
+            ServiceUpdateOutcome::Current
+        );
+        assert_eq!(
+            service_update_outcome(false, Some(3)),
+            ServiceUpdateOutcome::Current
+        );
+        assert_eq!(
+            service_update_outcome(false, Some(4)),
+            ServiceUpdateOutcome::Stale
+        );
+        assert_eq!(
+            service_update_outcome(false, None),
+            ServiceUpdateOutcome::Unknown
+        );
+
+        let mut result =
+            super::interpret_result("daily.cvd is up-to-date\n".to_owned(), String::new(), 0);
+        assert!(!result.service_database_current);
+        let value = serde_json::to_value(&result).unwrap();
+        assert!(value.get("service_database_current").is_none());
+        result.service_database_current = true;
+        let value = serde_json::to_value(&result).unwrap();
+        assert_eq!(value["service_database_current"], serde_json::json!(true));
     }
 
     #[test]

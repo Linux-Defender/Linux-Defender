@@ -1,4 +1,4 @@
-import { useEffect, useRef, type JSX } from "react";
+import { useEffect, useMemo, useRef, useState, type JSX } from "react";
 
 import { navigate } from "./api";
 import { pageSections, type IndexedPage } from "./appIndex";
@@ -8,8 +8,46 @@ import { _ } from "./i18n";
 /** Compact in-page contents plus an always-available route to the full index.
  * It is additive: existing page content keeps its position and appearance. */
 export function SectionIndex({ page }: { page: IndexedPage }): JSX.Element {
-  const sections = pageSections(page);
+  const sections = useMemo(() => pageSections(page), [page]);
+  const [present, setPresent] = useState<Set<string> | null>(null);
   const linksRef = useRef<HTMLDivElement>(null);
+  // Only list sections that actually exist on the current page. Conditional
+  // sections (Latest scan before any scan, Results panels before a result,
+  // Acknowledged checks before any acknowledgement) would otherwise be dead
+  // links that scroll nowhere; the bar stays truthful as data loads.
+  useEffect(() => {
+    const escape = (value: string) => typeof CSS !== "undefined" && typeof CSS.escape === "function"
+      ? CSS.escape(value)
+      : value.replace(/[^a-zA-Z0-9_-]/g, "\\$&");
+    const root = document.querySelector<HTMLElement>(`section.content-page[data-page="${page}"]`);
+    if (!root) {
+      setPresent(null);
+      return;
+    }
+    const update = () => {
+      if (!root.isConnected) return;
+      const next = new Set(
+        sections
+          .filter((section) => root.querySelector(`#${escape(section.id)}`) !== null)
+          .map((section) => section.id),
+      );
+      setPresent((current) => {
+        if (current && current.size === next.size && [...next].every((id) => current.has(id))) return current;
+        return next;
+      });
+    };
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(root, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden", "open", "id"],
+    });
+    return () => observer.disconnect();
+  }, [page, sections]);
+  const visibleSections = present === null ? [] : sections.filter((section) => present.has(section.id));
+  const visibleKey = visibleSections.map((section) => section.id).join("|");
   useEffect(() => {
     const el = linksRef.current;
     if (!el) return;
@@ -30,7 +68,7 @@ export function SectionIndex({ page }: { page: IndexedPage }): JSX.Element {
       window.removeEventListener("resize", update);
       observer?.disconnect();
     };
-  }, [page]);
+  }, [page, visibleKey]);
   return (
     <nav className="section-index" aria-label={_("On this page")}>
       <div className="section-index-head">
@@ -40,7 +78,7 @@ export function SectionIndex({ page }: { page: IndexedPage }): JSX.Element {
         </button>
       </div>
       <div className="section-index-links" ref={linksRef}>
-        {sections.map((section) => (
+        {visibleSections.map((section) => (
           <button
             aria-label={_("Jump to {section}", { section: section.label })}
             className="section-index-link"

@@ -111,13 +111,24 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   **On this page** and above the **Files & Folders** / **Website URL** tabs, so
   the tab values sit beneath the overview like they do in other views, before any
   notice, profile, or target controls. The action row stays between targets and
-  **Latest scan**, and **Latest scan** stays above the shutdown and Full System
-  Security Check cards. Starting Quick Scan from the header (or a
+  **Latest scan**, and **Latest scan** stays above the **Shut Down When Done**
+  and **Full System Check** cards. Starting Quick Scan from the header (or a
   profile, dropped target, or overview shortcut) selects Files & Folders so no
-  result is hidden under the Website tab. A finished scan scrolls the
+  result is hidden under the Website tab; choosing a section chip leaves
+  Website URL selected for the shared Scan overview and switches to Files &
+  Folders for sections inside that panel. A finished scan scrolls the
   **Latest scan** card into view once and moves focus to it, with an
   `.scan-result-summary:focus` outline; users can still tab through the action
-  row above it.
+  row above it. **On this page** lists only sections that exist in the current
+  page (conditional Latest scan, Results and Acknowledged chips appear as data
+  arrives), Logs section chips switch to the matching tab, Preferences category
+  ids are focus targets, every focused tabindex target shows a visible outline,
+  and a missing section gives a visible notice instead of failing silently.
+  `Run EICAR Test` results are marked **EICAR self-test**, stay out of history,
+  statistics and persisted result storage, offer no quarantine or exclude
+  actions, and are handed to the lazily mounted Results page through a transient
+  in-memory result slot for the current session. The About dialog lists
+  `Escape` and tab-strip arrow keys.
 - **Responsive shell and default window:** the first-run window is 1084×700
   logical pixels (minimum 360×480), matching the reference desktop capture, and
   remembers its later size and maximized state. A legacy pre-0.8 stored window
@@ -216,6 +227,8 @@ mutation tests under `scripts/tests/`) statically guard the Guide index head
 row, Scan overview placement above the mode tabs, Latest scan focus/scroll
 reveal, single-row horizontally scrollable On this page chips with edge fade, narrow sidebar
 rail, start-up window size and migration, and Start here grid.
-`desktop/a11y/flows.mjs` exercises Quick Scan focus, Overview fit at 1084×700,
-narrow rail/Guide index alignment, and overflow at 1084×700, 1120×760, 900×700,
-768×700, 521×789, 390×844, and 360×480 widths.
+`desktop/a11y/flows.mjs` exercises at the 1084×700 default Quick Scan focus,
+Overview fit, conditional section chips, Scan/Logs tab jumps, Preferences focus,
+About shortcuts, EICAR isolation, Database current-service wording, narrow
+rail/Guide index alignment, and overflow across every sidebar destination at
+1084×700, 1120×760, 900×700, 768×700, 521×789, 390×844, and 360×480 widths.

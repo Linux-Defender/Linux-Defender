@@ -278,6 +278,14 @@ def main() -> int:
             failures.append("the freshclam restart must use --no-block so it does not wait on the unit")
         if "service_confirmed" not in updater:
             failures.append("a freshclam service update must still confirm the database changed")
+        if "service_database_current" not in updater:
+            failures.append("a freshclam service update must report an already-current database")
+        tray = read("desktop/src-tauri/src/tray.rs")
+        if "fn update_outcome(" not in tray or "service_database_current" not in tray:
+            failures.append("the tray must classify confirmed, current and unconfirmed service updates")
+        database_ui = read("desktop/src/pages/Database.tsx")
+        if "service_database_current" not in database_ui:
+            failures.append("the Database page must explain an already-current service update")
 
     # Quitting must never silently cancel a running scan. The window close and
     # the in-app Quit ask first; tray Quit used to call force_exit directly and

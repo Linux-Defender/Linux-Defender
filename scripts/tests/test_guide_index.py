@@ -101,6 +101,72 @@ class GuideIndexTests(TestCase):
         failures = checker.check(root)
         self.assertTrue(any("scroll the Latest scan card into view" in item for item in failures), failures)
 
+    def test_rendering_absent_section_chips_fails(self) -> None:
+        root = self.fixture()
+        bar = root / "desktop/src/SectionIndex.tsx"
+        source = bar.read_text(encoding="utf-8")
+        source = source.replace("{visibleSections.map((section) => (", "{sections.map((section) => (", 1)
+        bar.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("render only sections present" in item for item in failures), failures)
+
+    def test_unmounting_logs_tabs_fails(self) -> None:
+        root = self.fixture()
+        logs = root / "desktop/src/pages/Logs.tsx"
+        source = logs.read_text(encoding="utf-8")
+        source = source.replace(' hidden={tab !== "daemon"}', "", 1)
+        logs.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("Logs daemon panel mounted" in item for item in failures), failures)
+
+    def test_scan_section_jump_that_always_switches_tabs_fails(self) -> None:
+        root = self.fixture()
+        scan = root / "desktop/src/pages/Scan.tsx"
+        source = scan.read_text(encoding="utf-8")
+        source = source.replace(
+            'if (detail.args.section !== "scan-summary-heading") setScanMode("files");',
+            'setScanMode("files");',
+            1,
+        )
+        scan.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("keep Website URL selected" in item for item in failures), failures)
+
+    def test_missing_preferences_focus_target_fails(self) -> None:
+        root = self.fixture()
+        prefs = root / "desktop/src/pages/Preferences.tsx"
+        source = prefs.read_text(encoding="utf-8")
+        source = source.replace(' id={selected}', "", 1)
+        prefs.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("Preferences category a focus target" in item for item in failures), failures)
+
+    def test_eicar_counted_as_yara_match_fails(self) -> None:
+        root = self.fixture()
+        results = root / "desktop/src/pages/Results.tsx"
+        source = results.read_text(encoding="utf-8")
+        source = source.replace(
+            "const ruleMatches = selfTest ? 0 : threats.length - clamavThreats.length;",
+            "const ruleMatches = threats.length - clamavThreats.length;",
+            1,
+        )
+        results.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("EICAR self-test as a YARA" in item for item in failures), failures)
+
+    def test_silent_missing_section_fails(self) -> None:
+        root = self.fixture()
+        app = root / "desktop/src/App.tsx"
+        source = app.read_text(encoding="utf-8")
+        source = source.replace(
+            'notify(_("This section is not available on the current page."), "info")',
+            'notify(_("Missing"), "info")',
+            1,
+        )
+        app.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("visible notice when a section target is missing" in item for item in failures), failures)
+
     def test_missing_preference_guide_fails(self) -> None:
         root = self.fixture()
         prefs = root / "desktop/src/pages/Preferences.tsx"

@@ -3,5 +3,10 @@
     "rule": "label-content-name-mismatch",
     "selector": "data-open-modal",
     "reason": "Starlight's own search button. Its visible text is the label plus the Ctrl K hint, which aria-keyshortcuts already announces; the accessible name starts with the visible label."
+  },
+  {
+    "rule": "color-contrast",
+    "selector": "giscus-widget",
+    "reason": "giscus owns the cross-origin comments iframe; its transient 'Loading comments...' placeholder (gsc-loading-text color-fg-muted) fails dark-mode contrast inside the embed and is replaced once GitHub Discussions responds. The site cannot restyle cross-origin iframe content."
   }
 ]

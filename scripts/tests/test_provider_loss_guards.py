@@ -56,6 +56,22 @@ class SubscriptionRouteTests(unittest.TestCase):
 
 
 
+    def test_guard_rejects_a_reader_page_canonical_drift(self) -> None:
+        feed = load("check_rss_feed", ROOT / "scripts/check-rss-feed.py")
+        with tempfile.TemporaryDirectory() as tmp:
+            site = Path(tmp)
+            reader = site / "blog" / "feed" / "index.html"
+            reader.parent.mkdir(parents=True)
+            reader.write_text(
+                '<link rel="canonical" href="https://linux-defender.github.io/'
+                'Linux-Defender/blog/">',
+                encoding="utf-8",
+            )
+            feed.FEED = site / "blog" / "rss.xml"
+            problems = feed.check_subscription_routes()
+            self.assertTrue(any("canonical" in p for p in problems), problems)
+
+
 class LocaleEnumerationTests(unittest.TestCase):
     """A newly shipped catalog must never hide behind "ten" in the docs.
 

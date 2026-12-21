@@ -714,6 +714,26 @@
           "Install {name}"
         ]
       }
+    },
+    {
+      "id": "eicar-self-test",
+      "why": "The built-in EICAR self-test must be marked in core and UI, kept out of persisted history/results, and documented on the site and inventory.",
+      "layers": {
+        "core": [
+          "self_test"
+        ],
+        "frontend": [
+          "self_test",
+          "rememberTransient"
+        ],
+        "site": [
+          "EICAR self-test"
+        ],
+        "docs": [
+          "self_test",
+          "rememberTransient"
+        ]
+      }
     }
   ]
 }
