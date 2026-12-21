@@ -328,6 +328,44 @@ describe("database update", () => {
   });
 });
 
+describe("scanner preferences summary", () => {
+  test("Auto fallback hides the clamd error while an explicit daemon choice keeps it", async () => {
+    const app = await openApp(() => {
+      const error = "ERROR: Could not connect to clamd on LocalSocket /run/clamav/clamd.ctl";
+      window.__mockOverrides = {
+        "scanner.status": () => (window.__configuredDaemon
+          ? {
+              available: false,
+              backend: "unavailable",
+              active_backend: "unavailable",
+              configured_backend: "daemon",
+              database_available: true,
+              daemon_status: { available: false, connected: false, clamdscan_available: true, message: error },
+            }
+          : {
+              available: true,
+              backend: "clamscan",
+              active_backend: "clamscan",
+              configured_backend: "auto",
+              database_available: true,
+              daemon_status: { available: false, connected: false, clamdscan_available: true, message: error },
+            }),
+      };
+    });
+    const { page } = app;
+    await nav(page, "Preferences");
+    const categories = page.getByRole("navigation", { name: "Preference categories" });
+    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    const row = page.locator(".setting-row").filter({ hasText: "Daemon Status" });
+    await row.getByText("Using clamscan because the daemon is unavailable", { exact: true }).waitFor();
+    assert.equal((await row.innerText()).includes("Could not connect to clamd"), false);
+    await page.evaluate(() => { window.__configuredDaemon = true; });
+    await page.getByRole("button", { name: "Refresh Status", exact: true }).click();
+    await row.getByText("ERROR: Could not connect to clamd on LocalSocket /run/clamav/clamd.ctl", { exact: true }).waitFor();
+    await app.close();
+  });
+});
+
 describe("preferences flush", () => {
   async function editMirror(page, value) {
     const categories = page.getByRole("navigation", { name: "Preference categories" });

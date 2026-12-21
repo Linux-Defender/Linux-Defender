@@ -269,7 +269,11 @@ accessibility work while adopting safe upstream ideas additively.
   **YARA-X** manages the optional second engine: enable/disable, Core/Extended/Full
   package choice, status/skipped-rule count, **Update Rules Now**, engine version,
   license/YARA Forge links, and the clear rule-match/manual-review warning; local
-  YARA Rules stay a separate category.
+  YARA Rules stay a separate category. In **Scanner**, **Daemon Status** uses
+  `scannerSummaryText` to say **Daemon connected**, **Using clamscan because the
+  daemon is unavailable** for Auto's fallback, or **Using clamscan** when that
+  backend was chosen explicitly; the clamd connection error appears only for an
+  explicit daemon choice or when clamscan cannot take over.
 
 ## Shared UI components and visual language
 

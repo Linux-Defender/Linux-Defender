@@ -6,6 +6,29 @@ Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-21, for the next model)
 
+### Update 2026-12-21 (upstream ClamUI 30dadbfd #673 review)
+
+- **Reviewed drift:** the one commit after `5d45dd29`,
+  `30dadbfd93e50f714d6cf3cc3383ed44c3fb33f7` (upstream #673), hides the clamd
+  connection error in Preferences when Auto falls back to clamscan or clamscan
+  was explicitly chosen. This tree already implemented the behavior in
+  `desktop/src/scannerSummary.ts` (`scannerSummaryText`), rendered it in
+  `ConfigPreferences.tsx`, and covered the six cases in
+  `desktop/tests/scannerSummary.test.ts`; the upstream fallback string was
+  already present in the 2,006-message catalogs. Added a Playwright Preferences
+  → Scanner flow that checks Auto's fallback summary hides the clamd error and
+  an explicit daemon refresh shows it; 43 flows pass.
+- **Synced records:** advanced `parity-lock.json` (reviewed 2026-12-21) and
+  updated `docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/STATUS.md`,
+  contributing/signing and settings guides with their MDX mirrors,
+  `docs/UI-INVENTORY.md`, `docs/release/NOTES-0.8.0.md`, `CHANGELOG.md` and
+  both ledgers. Verification on this tree: desktop typecheck/build, Bun tests,
+  43 Playwright flows, 58 desktop axe runs, website check/build (48 pages),
+  `check-upstream-freshness.py` zero drift, parity-matrix guard, translation
+  checks, and the full static/pre-push audit. Boundaries remain external/manual
+  actions: no live Polkit prompt, package install, service change, desktop
+  click, external submission or malware sample was run.
+
 ### Update 2026-12-21 (responsive layout pass: compact On this page chooser and wrapping controls)
 
 - **No clipped bars or crushed controls:** `desktop/src/SectionIndex.tsx` keeps
@@ -30,7 +53,8 @@ Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri
   (including all 13 destinations across fifteen widths from 360×480 to
   1440×900 with no overflow, overlap, clipped chip, collapsed select, or
   unreachable control, plus native-titlebar header and Preferences geometry)
-  replacing the old overflow-only checks; 42 flows pass.
+  replacing the old overflow-only checks; 42 flows passed then and 43 flows
+  pass with the later Preferences scanner summary flow.
   `scripts/check-layout-fit.py` (29 mutation tests) and
   `scripts/check-guide-index.py` (18 mutation tests) now fail closed on any
   regression of these invariants.

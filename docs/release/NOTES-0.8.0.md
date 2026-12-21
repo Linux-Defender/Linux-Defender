@@ -248,6 +248,15 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - ClamUI's pin advanced from `f5d25729` to `5d45dd29` (reviewed 2026-12-21)
   after porting upstream #671's missing-scanner guidance (issue #544); the
   `clamui-changelog` site fingerprint was refreshed for the new changelog entry.
+- ClamUI's pin advanced from `5d45dd29` to `30dadbfd` (reviewed 2026-12-21)
+  after reviewing upstream #673, which stops Preferences showing the clamd
+  connection error when Auto falls back to clamscan or clamscan was explicitly
+  chosen. This tree already shipped `scannerSummary.ts` with six unit cases and
+  the translated fallback string; added a Playwright Preferences flow covering
+  Auto fallback and the explicit daemon error (43 flows total), kept the
+  distinct explicit **Using clamscan** wording, and synced the parity
+  matrix/status, settings and signing guides with MDX mirrors, UI inventory,
+  release readiness and ledgers.
   after reviewing upstream #670 (cargo-mutants runs on Ubuntu 24.04; contributor
   CI policy, not ported) and #668 (keep the tray Protected after an unconfirmed
   freshclam service request on a current database; already covered by this

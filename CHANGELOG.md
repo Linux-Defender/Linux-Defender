@@ -4,6 +4,15 @@
 
 ### Added
 
+- ClamUI parity review advanced to `30dadbfd` (#673): Preferences no longer
+  shows the clamd connection error when Auto falls back to clamscan or clamscan
+  was explicitly chosen. This repository already shipped the `scannerSummaryText`
+  behavior in `desktop/src/scannerSummary.ts` with six
+  `desktop/tests/scannerSummary.test.ts` cases and the translated strings; a new
+  Playwright Preferences flow pins both the Auto fallback summary and the
+  explicit daemon error (43 flows total), and `parity-lock.json`, the parity
+  matrix, status, signing guide/MDX mirror, UI inventory, settings guide/MDX
+  mirror and release/ledger records are synced.
 - **On this page** now lists only sections that actually exist on the current
   page: `desktop/src/SectionIndex.tsx` watches the mounted page with a
   `MutationObserver`, hides conditional chips such as **Latest scan**, Results and

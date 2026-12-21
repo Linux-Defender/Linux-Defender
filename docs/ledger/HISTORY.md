@@ -1,3 +1,35 @@
+## 2026-12-21 Upstream ClamUI 30dadbfd review (#673 clamscan summary)
+
+Reviewed the one commit after `5d45dd29`,
+`30dadbfd93e50f714d6cf3cc3383ed44c3fb33f7` (upstream #673, "fix(preferences):
+do not show the clamd error when clamscan takes over"), in full. Its behavior was
+already implemented here before the upstream merge:
+`desktop/src/scannerSummary.ts` (`scannerSummaryText`) returns `Using clamscan
+because the daemon is unavailable` when Auto falls back, `Using clamscan` when
+clamscan was explicitly configured, and preserves the real daemon error only
+when the daemon was requested or clamscan cannot take over;
+`desktop/src/pages/ConfigPreferences.tsx` renders this in **Daemon Status**;
+`desktop/tests/scannerSummary.test.ts` covered the six cases, and the
+upstream-added string was already present in all shipped catalogs (2,006
+messages), so no catalog change was needed. Kept the explicit-clamscan wording
+distinct (`Using clamscan` instead of upstream's `Scanner available`), which the
+earlier test pins as clearer. Added a Playwright flow in
+`desktop/a11y/flows.mjs` that opens Preferences -> Scanner and verifies the Auto
+fallback summary hides the clamd error, then refreshes with an explicit daemon
+configuration and verifies the error appears (43 flows total). Advanced
+`parity-lock.json` to `30dadbfd` (reviewed 2026-12-21), synced
+`docs/clamui-fork/PARITY-MATRIX.md`, `docs/clamui-fork/STATUS.md`,
+`website/src/content/docs/docs/contributing/signing.md`,
+`website/mdx-reference/contributing_signing.mdx`,
+`website/src/content/docs/docs/guides/settings.md`,
+`website/mdx-reference/guides_settings.mdx`, `docs/UI-INVENTORY.md`,
+`docs/release/NOTES-0.8.0.md`, `docs/release/READINESS.md`, `CHANGELOG.md` and
+the request ledger. Proof: desktop typecheck/build, Bun suite, 43 Playwright
+flows, 58 desktop axe runs, website check/build (48 pages),
+`check-upstream-freshness.py` zero drift, parity-matrix guard, translations and
+the full static/pre-push audit; no live privileged action, package install,
+service change, desktop click, external submission or malware sample was run.
+
 ## 2026-12-21 Responsive layout pass across every manageable window size
 
 Closed the remaining scaling defects with real geometry checks and visual
