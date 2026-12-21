@@ -10,7 +10,11 @@ Only entries that resolve are listed. Earlier drafts named
 `linx-systems/clamui-website`, `linx-systems/lenspect`,
 `ClamAV-Petit/ClamTk`, and `linx-systems/clamui-related`; none of those GitHub
 repositories exist (HTTP 404). They were corrected from the authoritative
-upstream README, the published reviews, and GitHub's repository API.
+upstream README, the published reviews, and GitHub's repository API. Deleted
+attack-lure repositories reviewed in the parity matrix (such as
+`TraderOutfit/Maxsecure-Antivirus-2026`, now HTTP 404) are intentionally kept
+there as plain identifiers without dead URLs and are not added to this
+link-checked inventory.
 
 | Project | URL | Status | Role in the revival |
 | --- | --- | --- | --- |

@@ -332,6 +332,33 @@ def main() -> int:
         text = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
         if "Fail on unresolved" not in text or "exit 1" not in text:
             failures.append(f"{name}: drift reporter does not fail the run after opening an issue")
+
+    # The dead-link issue must close itself on the next clean run; a failure-only
+    # reporter leaves the tracker open after the link has already been repaired.
+    doc_links_path = ROOT / ".github/workflows/doc-links.yml"
+    if not doc_links_path.is_file():
+        failures.append("doc-links.yml: missing; dead documentation links have no weekly check")
+    else:
+        try:
+            doc_links = yaml.safe_load(doc_links_path.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as exc:
+            failures.append(f"doc-links.yml: invalid YAML: {exc}")
+            doc_links = {}
+        jobs = doc_links.get("jobs") if isinstance(doc_links, dict) else {}
+        job = jobs.get("check") if isinstance(jobs, dict) else {}
+        steps = job.get("steps") if isinstance(job, dict) else []
+        steps = steps if isinstance(steps, list) else []
+        closes_when_clean = any(
+            isinstance(step, dict)
+            and "gh issue close" in str(step.get("run", ""))
+            and str(step.get("if", "")).strip() == "success()"
+            for step in steps
+        )
+        if not closes_when_clean:
+            failures.append(
+                "doc-links.yml: dead-link issue must close automatically on a clean run "
+                "(if: success() with gh issue close)"
+            )
     flatpak = (ROOT / ".github/workflows/build-flatpak.yml").read_text(encoding="utf-8")
     for line in flatpak.splitlines():
         stripped = line.strip()

@@ -64,6 +64,28 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   `parity-lock.json` with `reviewedAt` 2026-12-21, and synced the parity matrix,
   status, signing guide/MDX mirror, release notes and ledger.
   `check-upstream-freshness.py` reports zero drift.
+- **Open issue closeout and upstream review `5d45dd29` (2026-12-21):** Ported
+  ClamUI #671 (`5d45dd29643b61501b05a334ae7fdb20d9476bf2`, issue #544) so the
+  Scan page checks for a missing `clamscan`/`clamdscan` before starting, shows
+  the component's install hint with a **Components** link, and disables Start
+  Scan and Run EICAR Test; added `scannerTool.ts` unit tests and three
+  Playwright flows. Removed the dead Maxsecure-Antivirus-2026 URL from the
+  parity matrix while preserving its disposition, added a 404 link-check
+  regression test, and made the Doc Links workflow close its issue on a clean
+  run with a workflow guard and mutation test. Advanced the ClamUI pin and the
+  `clamui-changelog` site fingerprint (zero drift); synced scanning guide,
+  UI inventory, signing guide/MDX mirror, release notes and ledger. EICAR also
+  checks scanner status before creating its test file. The 14 shipped UI
+  captures were recaptured from the visual harness (no pixel changes) and
+  `screenshots/verified.json` was refreshed in this commit; AppStream remains
+  pinned to `5e9bf099` because the reviewed image bytes are unchanged.
+  Regenerated catalogs/POT remain at 2,006 messages (Japanese draft 1,385) and
+  the docs map covers 225 documents. Proof on this tree: desktop 182 Bun tests,
+  39 Playwright flows, 58 axe runs; website production build (48 pages),
+  34 axe runs and 4-URL Lighthouse; 30 workflow-trigger and 11 external-link
+  guard tests; `update-all.sh --check`, `check-all.sh`, full audit and deep
+  audit; every push workflow green plus dispatched Doc Links, Upstream
+  Freshness and Main Health closing issues #69/#70/#71.
 - **Screenshots and verification:** the 13 UI captures were recaptured from the
   visual harness after the bar became truthful (5 visibly changed, all reviewed),
   website-public copies and the reviewed manifest/provenance were refreshed in
@@ -72,11 +94,13 @@ Date: 2026-12-20. Scope: the whole Linux Defender workspace — Rust core, Tauri
   Proof on this tree: `cargo fmt --check --all`, `cargo clippy --workspace
   --all-targets --locked -- -D warnings`, `cargo test --workspace --locked` and
   `cargo test -p linux-defender-core --features yara --locked`; desktop
-  typecheck/build, 178 Bun tests, 58 desktop axe runs, 36 Playwright flows;
+  typecheck/build, 182 Bun tests, 58 desktop axe runs, 39 Playwright flows;
   website check/build (48 pages), 34 axe runs, 4-URL Lighthouse, built-link/RSS
-  checks; 641 Python guard tests, 17 Bun translation tests and 36 parsed
-  workflows; `update-all.sh --check`, `check-all.sh`, `audit-consistency.sh` and
-  the full/deep audit. Boundaries remain the documented external/manual actions:
+  checks; Python guard suites (including 30 workflow-trigger and 11
+  external-link tests), 17 Bun translation tests and 36 parsed workflows;
+  `update-all.sh --check`, `check-all.sh`, `audit-consistency.sh` and the
+  full/deep audit. The 14 shipped captures were recaptured for this pass with
+  no pixel changes and a refreshed `screenshots/verified.json`. Boundaries remain the documented external/manual actions:
   no live privileged/Polkit action, package install, service change, desktop
   pointer/tray click, external submission, store upload or real malware sample
   was run.

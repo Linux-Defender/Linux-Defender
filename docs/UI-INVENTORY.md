@@ -93,7 +93,9 @@ accessibility work while adopting safe upstream ideas additively.
   written to scan history, statistics, events or persisted result storage, and
   reaches the lazily mounted Results page through the in-memory
   `resultStore.rememberTransient` slot only for the current session. Conditional Latest scan section
-  chips appear after a scan result exists.
+  chips appear after a scan result exists. When the host scanner is missing, a warning banner
+  shows the missing component's install hint with a **Components** link, and Start Scan and Run
+  EICAR Test stay disabled until **Refresh status** finds the scanner.
 - **Database** (`pages/Database.tsx`): a **Database overview** summary card (FreshClam,
   update service, database freshness), host FreshClam/service status, official base
   databases, custom signature providers, normal/force/cancel update and terminal log.

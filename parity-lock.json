@@ -3,7 +3,7 @@
   "sources": {
     "clamui": {
       "source": "linx-systems/clamui",
-      "commit": "f5d25729d1d110cbbcffc2bf3bfa9c0dbdae1a4f",
+      "commit": "5d45dd29643b61501b05a334ae7fdb20d9476bf2",
       "reviewedAt": "2026-12-21",
       "release": {
         "tag": "v0.6.2",
@@ -131,8 +131,8 @@
       "id": "clamui-changelog",
       "kind": "page",
       "url": "https://clamui.com/docs/reference/changelog/",
-      "sha256": "810b202dd7dcdfb988a4a02157c0ce703d4e6029fa989c0fd6e73e8648ea93a0",
-      "reviewedAt": "2026-12-18",
+      "sha256": "b91b5e3dcd3f31278db5c452ededff4537f179c10d922e043b6693d8566fc9ec",
+      "reviewedAt": "2026-12-21",
       "note": "Upstream changelog."
     },
     {

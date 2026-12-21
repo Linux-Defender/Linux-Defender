@@ -1,3 +1,47 @@
+## 2026-12-21 Open issue closeout and upstream ClamUI 5d45dd29 review (#671 missing scanner)
+
+Closed the three open issues and the red scheduled/dispatched runs behind them
+without dismissing any item. **#69 upstream drift:** reviewed the one ClamUI
+commit after `f5d25729`, `5d45dd29643b61501b05a334ae7fdb20d9476bf2` (upstream
+#671, issue #544), which makes the Scan page explain a missing ClamAV scanner
+and refuse to start instead of failing with `No such file or directory (os error
+2)`. Ported the behavior to `desktop/src/scannerTool.ts` and
+`desktop/src/pages/Scan.tsx`: status is checked on mount and again before scans,
+the warning banner shows the component's install hint with a **Components**
+link, and **Start Scan** / **Run EICAR Test** stay disabled while the needed
+`clamscan` or `clamdscan` is missing. Run EICAR Test also performs the status
+check before creating the self-test file, closing the race before the first
+status response and the failed-component-lookup case. Added
+`desktop/tests/scannerTool.test.ts` and three Playwright flows covering the
+missing banner/disabled actions, quick-scan pre-check, component lookup failure
+and EICAR refusal, plus the scan-guide, UI-inventory and doc updates. Advanced
+`parity-lock.json` to `5d45dd29` and refreshed the `clamui-changelog` site
+fingerprint (its new #544 bullet had changed) so `check-upstream-freshness.py`
+reports zero drift. **#70 dead external link:** removed the now-404
+`TraderOutfit/Maxsecure-Antivirus-2026` URL from `PARITY-MATRIX.md` while
+keeping its malware-lure disposition as a plain identifier; noted the deleted
+lure in the canonical `docs/upstream/REPOSITORIES.md` inventory; added a
+generic-404 regression test to `scripts/tests/test_external_links.py`. The
+`Doc Links` workflow had no clean-run close step (unlike Upstream Freshness), so
+`doc-links.yml` now closes **Dead external documentation links** once both link
+checks pass; `scripts/check-workflows.py` guards that step and
+`test_workflow_triggers.py` proves it rejects a failure-only workflow. **#71
+red runs:** the only red runs were the Doc Links and Upstream Freshness
+scheduled/dispatched failures caused by #70/#69; after this fix both workflows
+are re-run on the pushed tip and Main Health closes the tracker once every
+workflow's latest run is green. The 14 shipped UI captures were recaptured with
+`check-screenshot-freshness.py --capture --serve`; no pixel changed, so
+`scripts/screenshot-manifest.json` and the AppStream pin stay unchanged and
+`screenshots/verified.json` records the new UI content digest. Proof: targeted
+desktop scanner-tool tests and typecheck, desktop 182 Bun tests / 39 Playwright
+flows / 58 axe runs, website check/build (48 pages) / 34 axe runs / 4-URL
+Lighthouse, Rust fmt/clippy/workspace tests, the Python guard suites,
+`update-all.sh --check`, `check-all.sh`, `audit-consistency.sh`, `deep-audit.sh`,
+and green runs of all push-triggered workflows plus dispatched Doc Links,
+Upstream Freshness and Main Health on the final tip. `parity-lock.json` and the
+touched documentation were regenerated/resynced (catalogs remain 2,006 messages
+with Japanese draft 1,385; docs map 225 documents).
+
 ## 2026-12-21 Upstream ClamUI f5d25729 review (tray #668, cargo-mutants #670)
 
 Reviewed the two ClamUI commits after `94b0014ec92cc32d094827ea7b22d3ca65b3353b` in full and advanced the

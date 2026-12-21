@@ -153,6 +153,18 @@ class ExternalLinkTests(unittest.TestCase):
         finally:
             module.urllib.request.urlopen = original
 
+    def test_deleted_repository_404_is_dead(self):
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 404, "Not Found", {}, io.BytesIO(b""))
+
+        original = module.urllib.request.urlopen
+        module.urllib.request.urlopen = fake_urlopen
+        try:
+            status, detail = module.check("https://github.com/TraderOutfit/Maxsecure-Antivirus-2026")[1:]
+            self.assertEqual((status, detail), ("dead", "404"))
+        finally:
+            module.urllib.request.urlopen = original
+
 
 class BuiltSiteGateTests(unittest.TestCase):
     def test_page_without_links_fails_closed(self):

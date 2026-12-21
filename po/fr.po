@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 02:42-0500\n"
+"POT-Creation-Date: 2026-12-21 12:44-0500\n"
 "PO-Revision-Date: 2026-06-30 13:00+0200\n"
 "Last-Translator: Robin GUY <contact@robinguy.fr>\n"
 "Language-Team: French\n"
@@ -2997,7 +2997,7 @@ msgid "Overview"
 msgstr "Aperçu"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1340 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:890 desktop/src/pages/Scan.tsx:892
+#: desktop/src/pages/Scan.tsx:917 desktop/src/pages/Scan.tsx:919
 msgid "Scan"
 msgstr "Analyse"
 
@@ -3012,7 +3012,7 @@ msgid "Logs"
 msgstr "Journaux"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:137
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:961
 msgid "Components"
 msgstr "Composants"
 
@@ -3060,7 +3060,7 @@ msgstr "This section is not available on the current page."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:633
+#: desktop/src/pages/Scan.tsx:652
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Analyse en cours — attendez qu’elle soit terminée avant de modifier les "
@@ -3296,7 +3296,7 @@ msgstr "Se souvenir de mon choix"
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:425
 #: desktop/src/pages/Results.tsx:264 desktop/src/pages/Scan.tsx:301
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1031
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:814
@@ -3622,7 +3622,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Cible {index}/{count} : {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:150 desktop/src/pages/Scan.tsx:856
+#: desktop/src/pages/Results.tsx:150 desktop/src/pages/Scan.tsx:883
 msgid "Scan target"
 msgstr "Cible d’analyse"
 
@@ -3644,13 +3644,13 @@ msgstr "En attente des données d’analyse…"
 msgid "Scan progress"
 msgstr "Progression de l’analyse"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:961
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:989
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} fichier analysé"
 msgstr[1] "{count} fichiers analysés"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:961
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:989
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3743,7 +3743,7 @@ msgstr "État de la protection"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "Dernière analyse"
 
@@ -3760,20 +3760,20 @@ msgstr "Contrôles de protection"
 msgid "Quick Actions"
 msgstr "Actions rapides"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:905
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:932
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:947
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:975
 msgid "Scan Targets"
 msgstr "Cibles de l'analyse"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:968
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:996
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:991
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1019
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -4288,7 +4288,7 @@ msgstr "Annulé"
 #: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Overview.tsx:53
 #: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:74
 #: desktop/src/pages/Results.tsx:88 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Scan.tsx:902 desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Scan.tsx:929 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -4681,7 +4681,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:929
 msgid "Unavailable"
 msgstr "Indisponible"
 
@@ -4763,7 +4763,7 @@ msgstr "Acknowledge"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:461 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:1006
+#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Scan.tsx:1034
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr "Copier"
@@ -4895,7 +4895,7 @@ msgstr ""
 "lorsque vous les choisissez."
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Scan.tsx:920
 msgid "Refresh status"
 msgstr "Actualiser l’état"
 
@@ -5086,7 +5086,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:948
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:976
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr "Supprimer"
@@ -5961,7 +5961,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:902
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:929
 msgid "Available"
 msgstr "Disponible"
 
@@ -6432,7 +6432,7 @@ msgid "Export JSON"
 msgstr "Exporter en JSON"
 
 #: desktop/src/pages/Logs.tsx:442 desktop/src/pages/Logs.tsx:486
-#: desktop/src/pages/Scan.tsx:947
+#: desktop/src/pages/Scan.tsx:975
 msgid "Clear All"
 msgstr "Tout effacer"
 
@@ -6473,7 +6473,7 @@ msgid "Export Text"
 msgstr "Exporter au format texte"
 
 #: desktop/src/pages/Logs.tsx:465 desktop/src/pages/Logs.tsx:476
-#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:989
 msgid "Fullscreen"
 msgstr "Plein écran"
 
@@ -6813,7 +6813,7 @@ msgstr "Votre protection en un coup d'œil."
 msgid "Last Scan"
 msgstr "Dernière analyse"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:954
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:982
 msgid "Start Scan"
 msgstr "Lancer l’analyse"
 
@@ -6829,7 +6829,7 @@ msgstr "Fichiers analysés"
 msgid "Threats found"
 msgstr "Menaces détectées"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:989
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "Afficher les résultats"
@@ -6991,7 +6991,7 @@ msgstr "Les noms de profils par défaut sont protégés"
 msgid "Description"
 msgstr "Description"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:948
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:976
 msgid "No targets added"
 msgstr "Aucune cible n'a été ajoutée"
 
@@ -7505,7 +7505,7 @@ msgid "Suspicious"
 msgstr "Suspect"
 
 #: desktop/src/pages/Results.tsx:112 desktop/src/pages/Results.tsx:230
-#: desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Scan.tsx:989
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
 
@@ -7636,7 +7636,7 @@ msgid "Additional inaccessible files are omitted from this view."
 msgstr "D’autres fichiers inaccessibles ne sont pas affichés dans cette vue."
 
 #: desktop/src/pages/Results.tsx:258 desktop/src/pages/Results.tsx:259
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:1006
+#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Scan.tsx:1034
 msgid "Scan details"
 msgstr "Détails de l’analyse"
 
@@ -7738,7 +7738,7 @@ msgstr[1] "Analyse terminée — {count} menaces détectées"
 msgid "Scan cancelled — partial results are available"
 msgstr "Analyse annulée — des résultats partiels sont disponibles"
 
-#: desktop/src/pages/Scan.tsx:145 desktop/src/pages/Scan.tsx:858
+#: desktop/src/pages/Scan.tsx:145 desktop/src/pages/Scan.tsx:885
 msgid "Scan error"
 msgstr "Erreur d’analyse"
 
@@ -7824,7 +7824,7 @@ msgstr "Téléverser"
 msgid "API key available"
 msgstr "Clé API disponible"
 
-#: desktop/src/pages/Scan.tsx:305 desktop/src/pages/Scan.tsx:956
+#: desktop/src/pages/Scan.tsx:305 desktop/src/pages/Scan.tsx:984
 msgid "Scan with VirusTotal"
 msgstr "Analyser avec VirusTotal"
 
@@ -7923,38 +7923,38 @@ msgstr[1] "{count} detections reported"
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:480
+#: desktop/src/pages/Scan.tsx:482
 msgid "Unable to load scan profiles"
 msgstr "Impossible de charger les profils d’analyse"
 
-#: desktop/src/pages/Scan.tsx:487
+#: desktop/src/pages/Scan.tsx:496
 msgid "Unable to check scanner status"
 msgstr "Impossible de vérifier l’état du moteur d’analyse"
 
-#: desktop/src/pages/Scan.tsx:544
+#: desktop/src/pages/Scan.tsx:554
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:558 desktop/src/pages/Scan.tsx:652
+#: desktop/src/pages/Scan.tsx:568 desktop/src/pages/Scan.tsx:671
 msgid "Please select a file or folder to scan"
 msgstr "Veuillez sélectionner un fichier ou un dossier à analyser"
 
-#: desktop/src/pages/Scan.tsx:572
+#: desktop/src/pages/Scan.tsx:591
 msgid "Starting scan…"
 msgstr "Démarrage de l’analyse…"
 
-#: desktop/src/pages/Scan.tsx:652
+#: desktop/src/pages/Scan.tsx:671
 msgid "Quick Scan profile has no valid targets"
 msgstr "Le profil « Analyse rapide » ne contient aucune cible valide"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:666 desktop/src/pages/Scan.tsx:772
-#: desktop/src/pages/Scan.tsx:842
+#: desktop/src/pages/Scan.tsx:685 desktop/src/pages/Scan.tsx:791
+#: desktop/src/pages/Scan.tsx:869
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr ""
 "Analyse en cours — attendez qu’elle se termine avant d’ajouter des cibles"
 
-#: desktop/src/pages/Scan.tsx:687
+#: desktop/src/pages/Scan.tsx:706
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
@@ -7964,102 +7964,106 @@ msgstr[1] ""
 "VirusTotal analyse un fichier à la fois ; {count} sélections ont été "
 "ignorées."
 
-#: desktop/src/pages/Scan.tsx:702 desktop/src/pages/Scan.tsx:851
+#: desktop/src/pages/Scan.tsx:721 desktop/src/pages/Scan.tsx:878
 msgid "Only local files and folders can be scanned"
 msgstr "Seuls les fichiers et dossiers locaux peuvent être analysés"
 
-#: desktop/src/pages/Scan.tsx:781
+#: desktop/src/pages/Scan.tsx:800
 msgid "Unable to choose scan targets"
 msgstr "Impossible de sélectionner les cibles de l’analyse"
 
-#: desktop/src/pages/Scan.tsx:790
+#: desktop/src/pages/Scan.tsx:809
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:805
+#: desktop/src/pages/Scan.tsx:824
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:806
+#: desktop/src/pages/Scan.tsx:825
 msgid "Cancelling scan…"
 msgstr "Annulation de l’analyse…"
 
-#: desktop/src/pages/Scan.tsx:809 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Scan.tsx:828 desktop/src/pages/Urlscan.tsx:243
 #: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr "Impossible d’annuler l’analyse"
 
-#: desktop/src/pages/Scan.tsx:825
+#: desktop/src/pages/Scan.tsx:852
 msgid "Running EICAR test…"
 msgstr "Exécution du test EICAR…"
 
-#: desktop/src/pages/Scan.tsx:883
+#: desktop/src/pages/Scan.tsx:910
 msgid "Add one file to scan it with VirusTotal."
 msgstr "Ajoutez un fichier pour l'analyser avec VirusTotal."
 
-#: desktop/src/pages/Scan.tsx:885
+#: desktop/src/pages/Scan.tsx:912
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "VirusTotal analyse des fichiers, pas des dossiers. Choisissez un fichier "
 "pour l'utiliser."
 
-#: desktop/src/pages/Scan.tsx:887
+#: desktop/src/pages/Scan.tsx:914
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "VirusTotal analyse un fichier à la fois. Retirez les autres cibles pour "
 "l'utiliser."
 
-#: desktop/src/pages/Scan.tsx:892
+#: desktop/src/pages/Scan.tsx:919
 msgid "Backend"
 msgstr "Moteur"
 
-#: desktop/src/pages/Scan.tsx:893
+#: desktop/src/pages/Scan.tsx:920
 msgid "Manage Profiles"
 msgstr "Gérer les profils"
 
-#: desktop/src/pages/Scan.tsx:898 desktop/src/pages/Scan.tsx:937
+#: desktop/src/pages/Scan.tsx:925 desktop/src/pages/Scan.tsx:965
 msgid "Profile"
 msgstr "Profil"
 
-#: desktop/src/pages/Scan.tsx:898 desktop/src/pages/Scan.tsx:943
+#: desktop/src/pages/Scan.tsx:925 desktop/src/pages/Scan.tsx:971
 msgid "No Profile (Manual)"
 msgstr "Aucun profil (manuel)"
 
-#: desktop/src/pages/Scan.tsx:901
+#: desktop/src/pages/Scan.tsx:928
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:911
+#: desktop/src/pages/Scan.tsx:938
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Scan.tsx:956
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:957 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:933 desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Scan.tsx:960 desktop/src/pages/Scan.tsx:989
 msgid "Details"
 msgstr "Détails"
 
-#: desktop/src/pages/Scan.tsx:947
+#: desktop/src/pages/Scan.tsx:961 desktop/src/scannerSummary.ts:29
+msgid "Scanner unavailable"
+msgstr "Moteur d’analyse indisponible"
+
+#: desktop/src/pages/Scan.tsx:975
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 "Déposez des fichiers ou dossiers locaux ici, ou ajoutez-les ci-dessous."
 
-#: desktop/src/pages/Scan.tsx:955
+#: desktop/src/pages/Scan.tsx:983
 msgid "Run EICAR Test"
 msgstr "Exécuter le test EICAR"
 
-#: desktop/src/pages/Scan.tsx:957
+#: desktop/src/pages/Scan.tsx:985
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:969
+#: desktop/src/pages/Scan.tsx:997
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -8067,15 +8071,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:974
+#: desktop/src/pages/Scan.tsx:1002
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:975
+#: desktop/src/pages/Scan.tsx:1003
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:980
+#: desktop/src/pages/Scan.tsx:1008
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -8083,49 +8087,49 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:981
+#: desktop/src/pages/Scan.tsx:1009
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:982
+#: desktop/src/pages/Scan.tsx:1010
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:1012
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:1012
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:992
+#: desktop/src/pages/Scan.tsx:1020
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:996
+#: desktop/src/pages/Scan.tsx:1024
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:997
+#: desktop/src/pages/Scan.tsx:1025
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:999
+#: desktop/src/pages/Scan.tsx:1027
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1031
 msgid "Virus database is not available"
 msgstr "La base de données virale n’est pas disponible"
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1031
 msgid "Update the database before starting a scan."
 msgstr "Mettez à jour la base de données avant de lancer une analyse."
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1031
 msgid "Open Database Updates"
 msgstr "Ouvrir les mises à jour de la base de données"
 
@@ -9891,10 +9895,6 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "Moteur d’analyse disponible"
-
-#: desktop/src/scannerSummary.ts:29
-msgid "Scanner unavailable"
-msgstr "Moteur d’analyse indisponible"
 
 #~ msgid "App sections"
 #~ msgstr "App sections"

@@ -1,8 +1,9 @@
 name: Doc Links
 
 # Weekly check for dead external links across every tracked Markdown/MDX file.
-# Opens or refreshes an issue when a link dies. Code examples and imported skill
-# payloads are excluded; bot-blocked hosts (403) are skipped.
+# Opens or refreshes an issue when a link dies and closes it once the links are
+# healthy again. Code examples and imported skill payloads are excluded;
+# bot-blocked hosts (403) are skipped.
 on:
   schedule:
     - cron: "29 5 * * 1"
@@ -70,3 +71,20 @@ jobs:
           else
             gh issue create --repo "$REPO" --title "$title" --body "$body" >/dev/null
           fi
+
+      - name: Close the issue once links are healthy
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          title="Dead external documentation links"
+          gh api "repos/$REPO/issues?state=open&per_page=100" \
+            --jq ".[] | select(.title == \"$title\" and .pull_request == null) | .number" \
+          | while read -r number; do
+              [ -n "$number" ] || continue
+              gh issue close "$number" --repo "$REPO" \
+                --comment "All external documentation links resolve again; the Doc Links run is clean: $RUN_URL"
+            done

@@ -7,6 +7,8 @@ description: Select targets, interpret results, and test detection safely.
 
 In **Scan**, use **Scan File or Folder** in the header to add a target, select a saved profile, or drag local targets into the window. Choose **Scan System (Quick Scan)** in the header to scan `~/Downloads`; the application menu contains the window's common actions. Folders scan recursively. Invalid, missing, inaccessible, or protected targets are rejected before the scan begins.
 
+Before starting a scan, Linux Defender checks the host scanner. If the required ClamAV command (`clamscan`, or `clamdscan` for a daemon-only setup) is missing, the Scan page explains how to install it, links to **Components**, and disables **Start Scan** and **Run EICAR Test** until the scanner is available instead of failing with “No such file or directory (os error 2)”. Choose **Refresh status** after installing it.
+
 **Scan overview** sits directly below **On this page** and above the **Files & Folders** / **Website URL** tabs, before any notice, profile, or target controls, so the tab values sit under the overview like they do in other views. Choosing Quick Scan from another view switches to **Files & Folders** so the result is never hidden under the Website tab.
 
 For one-off integrations, launch with paths:

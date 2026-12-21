@@ -657,6 +657,11 @@ p.helper-install-error {
 .helper-notice { align-items: flex-start; }
 .helper-notice a { color: var(--accent); }
 
+.notice.scanner-missing { align-items: flex-start; flex-wrap: wrap; }
+.scanner-missing > div { flex: 1 1 16rem; min-width: 0; }
+.scanner-missing p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: break-word; word-break: break-word; user-select: text; }
+.scanner-missing .button { flex: none; }
+
 .label-inline {
   display: inline-flex;
   align-items: center;

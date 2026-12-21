@@ -301,6 +301,22 @@
 
 ### Fixed
 
+- Scan checks for a missing ClamAV scanner before starting. When the host lacks
+  the required `clamscan` or `clamdscan`, `desktop/src/scannerTool.ts` selects
+  that component's install hint and `Scan.tsx` shows a warning banner with a
+  **Components** link, disabling **Start Scan** and **Run EICAR Test** instead
+  of failing with `No such file or directory (os error 2)`. Quick scans and
+  shortcuts check first too, Run EICAR Test checks status before creating its
+  test file, and a failed component lookup refuses to start; added unit tests
+  and three Playwright flows. The website scanning guide and UI inventory match;
+  all 14 shipped captures were recaptured with no pixel changes and
+  `screenshots/verified.json` was refreshed in the same commit. (Upstream
+  ClamUI #671, pin `5d45dd29`.)
+- The weekly Doc Links workflow now closes its **Dead external documentation
+  links** issue once every link passes, matching Upstream Freshness; the
+  removed Maxsecure-Antivirus-2026 URL is kept as historical text without a
+  dead link, and `scripts/check-workflows.py` plus a mutation test guard the
+  clean-run close step.
 - Quarantine deletion no longer trusts a copied directory marker. A v2 marker in
   `quarantine.rs` binds the random id to the quarantine directory's device and
   inode (`DirectoryIdentity`), so a replacement or unmounted root, a copied

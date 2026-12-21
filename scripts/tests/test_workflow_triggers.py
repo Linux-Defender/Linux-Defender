@@ -417,6 +417,18 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("upstream-freshness.yml", result.stderr)
 
 
+    def test_doc_links_must_close_issue_when_green(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/doc-links.yml"
+        text = path.read_text(encoding="utf-8")
+        self.assertIn("      - name: Close the issue once links are healthy\n", text)
+        self.assertIn("        if: success()\n", text)
+        text = text.replace("        if: success()\n", "        if: failure()\n", 1)
+        path.write_text(text, encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("doc-links.yml: dead-link issue must close automatically", result.stderr)
+
     def test_dead_path_filter_is_rejected(self) -> None:
         root = self.fixture()
         path = root / ".github/workflows/nix.yml"

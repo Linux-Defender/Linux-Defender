@@ -120,6 +120,10 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   windows.
 - Cancelling an update kills the whole process group without needing `procps`,
   and clamd/freshclam detection reads `/proc` for the same reason.
+- Scan checks for a missing ClamAV scanner before starting: when the required
+  `clamscan` or `clamdscan` is absent, the page shows the component's install
+  hint with a **Components** link and disables **Start Scan** and **Run EICAR
+  Test** instead of failing with "No such file or directory (os error 2)."
 - The Quit confirmation matches its documentation, quitting from the tray during
   a scan asks first, and the shut-down-when-done preference is reachable from the
   Scan screen. On/off preferences use the same switch style, failed requests show
@@ -229,6 +233,9 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   `.github/zizmor.yml` backed by real files.
 - ClamUI's pin advanced again from `da7d8854` to `94b0014e` (reviewed 2026-12-20)
 - ClamUI's pin advanced from `94b0014e` to `f5d25729` (reviewed 2026-12-21)
+- ClamUI's pin advanced from `f5d25729` to `5d45dd29` (reviewed 2026-12-21)
+  after porting upstream #671's missing-scanner guidance (issue #544); the
+  `clamui-changelog` site fingerprint was refreshed for the new changelog entry.
   after reviewing upstream #670 (cargo-mutants runs on Ubuntu 24.04; contributor
   CI policy, not ported) and #668 (keep the tray Protected after an unconfirmed
   freshclam service request on a current database; already covered by this
