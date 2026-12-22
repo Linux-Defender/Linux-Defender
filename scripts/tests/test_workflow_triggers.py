@@ -93,6 +93,42 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertIn("sign-release-tag.yml", result.stderr)
         self.assertIn("re-checks its own local tag after creating it", result.stderr)
 
+    def test_signer_comparing_tag_object_to_commit_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        old = '          test "$fetched" = "$tag_object"\n'
+        self.assertIn(old, text)
+        path.write_text(
+            text.replace(old, '          test "$fetched" = "$COMMIT"\n', 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("compares annotated tag object SHA with commit SHA", result.stderr)
+
+    def test_signer_missing_peeled_commit_check_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        old = (
+            '          test "$(git -C "$checkout" rev-parse '
+            '"refs/tags/v$VERSION^{commit}")" = "$COMMIT"\n'
+        )
+        self.assertIn(old, text)
+        path.write_text(
+            text.replace(
+                old,
+                '          test "$(git -C "$checkout" rev-parse '
+                '"refs/tags/v$VERSION")" = "$COMMIT"\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing annotated-tag verification", result.stderr)
+
     def test_missing_deploy_workflow_fails_closed(self) -> None:
         root = self.fixture()
         (root / ".github/workflows/deploy-website.yml").unlink()

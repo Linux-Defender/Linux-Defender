@@ -119,10 +119,15 @@ jobs:
           # and self-verifying.
           git push origin "refs/tags/v$VERSION" || echo "origin push failed; the token push below is authoritative" >&2
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/v$VERSION"
-          # Prove the remote holds exactly the signed object this run created.
-          fetched="$(git ls-remote --tags origin "refs/tags/v$VERSION" | cut -f1)"
-          test "$fetched" = "$(git rev-parse "refs/tags/v$VERSION")"
-          test "$fetched" = "$COMMIT"
+          # Prove the remote holds exactly the signed tag object this run
+          # created. An annotated tag has its own object SHA and points at the
+          # commit; ls-remote lists both that object and the peeled `^{}` line,
+          # so select the exact ref name rather than comparing both lines.
+          tag_object="$(git rev-parse "refs/tags/v$VERSION")"
+          tag_target="$(git rev-parse "refs/tags/v$VERSION^{commit}")"
+          test "$tag_target" = "$COMMIT"
+          fetched="$(git ls-remote --tags origin "refs/tags/v$VERSION" | awk -v ref="refs/tags/v$VERSION" '$2 == ref {print $1}')"
+          test "$fetched" = "$tag_object"
           # Prove the fetched object carries a good signature from the release key.
           # --no-tags keeps this clone from pulling every other tag, and the
           # explicit refspec still brings the tag object itself, so the
@@ -131,5 +136,6 @@ jobs:
           checkout="$(mktemp -d "$RUNNER_TEMP/verified-tag.XXXXXXXX")"
           git clone --quiet --no-checkout --no-tags --filter=blob:none origin "$checkout"
           git -C "$checkout" fetch --quiet origin "refs/tags/v$VERSION:refs/tags/v$VERSION"
-          test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION")" = "$COMMIT"
+          test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION")" = "$tag_object"
+          test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION^{commit}")" = "$COMMIT"
           git -C "$checkout" tag -v "v$VERSION"

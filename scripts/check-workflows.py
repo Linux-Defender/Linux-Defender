@@ -329,6 +329,23 @@ def main() -> int:
                 "sign-release-tag.yml: re-checks its own local tag after creating it "
                 "(the signer always fails after signing)"
             )
+        if 'test "$fetched" = "$COMMIT"' in after:
+            failures.append(
+                "sign-release-tag.yml: compares annotated tag object SHA with commit SHA"
+            )
+        for requirement in (
+            'tag_object="$(git rev-parse "refs/tags/v$VERSION")"',
+            'tag_target="$(git rev-parse "refs/tags/v$VERSION^{commit}")"',
+            'test "$tag_target" = "$COMMIT"',
+            'test "$fetched" = "$tag_object"',
+            'test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION")" = "$tag_object"',
+            'test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION^{commit}")" = "$COMMIT"',
+        ):
+            if requirement not in after:
+                failures.append(
+                    "sign-release-tag.yml: missing annotated-tag verification: "
+                    + requirement
+                )
 
     import re as _re
     for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
