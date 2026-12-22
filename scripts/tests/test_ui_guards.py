@@ -5,10 +5,13 @@ reject a copy with the protected behavior removed.
 """
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import re
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,6 +27,7 @@ def load(name: str, path: Path):
 
 boot = load("check_boot_diagnostics", ROOT / "scripts/check-boot-diagnostics.py")
 a11y = load("check_website_a11y", ROOT / "scripts/check-website-a11y.py")
+blog_widgets = load("check_blog_widgets", ROOT / "scripts/check-blog-widgets.py")
 
 BOOT_FILES = (
     "desktop/index.html",
@@ -151,6 +155,32 @@ class UIGuardTests(unittest.TestCase):
         base.write_text(base.read_text(encoding="utf-8") + "\n// syncSearchLabel\n")
         failures = a11y.check(root)
         self.assertTrue(any("Base.astro duplicates" in failure for failure in failures))
+
+
+class BlogWidgetGuardTests(unittest.TestCase):
+    """Numbered blog pagination pages are listings, not posts, and carry no widgets."""
+
+    def test_numbered_pagination_is_not_treated_as_a_post(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dist = Path(tmp) / "dist"
+            post = dist / "blog/2026-12-22-linux-defender-0-8-0/index.html"
+            post.parent.mkdir(parents=True)
+            post.write_text(
+                '<share-button></share-button><giscus-widget></giscus-widget>',
+                encoding="utf-8",
+            )
+            pagination = dist / "blog/2/index.html"
+            pagination.parent.mkdir(parents=True)
+            pagination.write_text("listing only", encoding="utf-8")
+            docs = dist / "docs/index.html"
+            docs.parent.mkdir(parents=True)
+            docs.write_text("docs page", encoding="utf-8")
+            with (
+                unittest.mock.patch.object(blog_widgets, "DIST", dist),
+                contextlib.redirect_stdout(io.StringIO()),
+                contextlib.redirect_stderr(io.StringIO()),
+            ):
+                self.assertEqual(blog_widgets.main(), 0)
 
 
 class LatestScanOverviewTests(unittest.TestCase):

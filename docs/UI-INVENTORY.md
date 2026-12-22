@@ -317,7 +317,7 @@ accessibility work while adopting safe upstream ideas additively.
 - Shared external links live in `links.ts` (`REPORT_ISSUE_URL`, `DISCUSSIONS_URL`,
   `REPOSITORY_URL`) and drive the desktop **Report issue** button, hero action, and
   docs header actions; the docs header also carries an explicit **Home** link back to
-  `${base}/`. All five blog posts carry local SVG `cover` frontmatter rendered by
+  `${base}/`. Every blog post carries local SVG `cover` frontmatter rendered by
   `LatestPosts.astro`; `TerminalDemo.astro` ends with the blinking `.term-caret`
   (disabled under reduced motion). `features.ts` includes the three upstream-parity
   cards (scan profiles/entry points, history and statistics, host-aware preferences).

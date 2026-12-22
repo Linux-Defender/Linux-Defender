@@ -6,6 +6,27 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (0.8.0 release blog post restored with guard)
+
+- Added the missing release post at
+  `website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md` with the
+  local SVG cover `website/src/assets/blog/linux-defender-0-8-0.svg`, linked it
+  first from `website/src/content/docs/docs/reference/release-notes.mdx`, and
+  pointed website Lighthouse/axe coverage at the newest post.
+- `scripts/check-blog-discussions.py` now reads the current `Cargo.toml`
+  version and fails closed unless a post titled `Linux Defender <version>
+  released` exists, links the GitHub release and release-notes page, has an
+  existing local SVG cover, and is listed on the release-notes page. The blog
+  guard suite has 21 passing tests including three new mutations.
+  `scripts/check-blog-widgets.py` now excludes numbered blog pagination
+  (`/blog/2/`) from post checks, with a regression test in
+  `scripts/tests/test_ui_guards.py` (17 tests).
+- Proof: website build 50 pages with built-link validation, RSS feed 6 items,
+  blog widgets 6 posts/32 docs clean, `bun run check`, website axe 34 runs,
+  blog/discussions/release-copy/website-version/doc/site-link guards, and the
+  full static/deep audit on the final tree. `v0.8.0` remains at `997b2625`;
+  the signed tag and published release were not modified.
+
 ### Update 2026-12-22 (issue #72: verified idempotent signer re-run)
 
 - Issue [#72](https://github.com/Linux-Defender/Linux-Defender/issues/72)
@@ -194,7 +215,7 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
   (#606); NixOS host tools now resolve through `/run/current-system/sw/bin` and
   `/run/wrappers/bin` (upstream #561/#564) with 371 passing core lib tests.
 - **Site parity:** shared Report issue links in desktop/mobile/docs headers,
-  docs Home link, local SVG covers for all five blog posts, three upstream
+  docs Home link, local SVG covers for every blog post, three upstream
   feature cards, and a blinking reduced-motion-safe terminal caret, guarded by
   16 UI guard tests. Website check/build/a11y/axe/Lighthouse and local light/dark
   desktop/mobile review passed.

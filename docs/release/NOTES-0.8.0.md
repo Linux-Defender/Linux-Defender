@@ -246,8 +246,8 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
 ## Documentation
 
 - The website now shares Report issue links across desktop, mobile, hero and
-  docs headers, adds a docs Home link, renders local SVG covers on all five blog
-  posts, carries the three upstream feature-parity cards, and ends the terminal
+  docs headers, adds a docs Home link, renders local SVG covers on every blog
+  post, carries the three upstream feature-parity cards, and ends the terminal
   demo with a blinking caret that respects reduced motion.
 - ClamUI's pin advanced to `2825b071` after reviewing `6d2b8200` action bumps
   (CI-only), `f7a2c7d7` language-list docs (not adopted: Japanese remains a

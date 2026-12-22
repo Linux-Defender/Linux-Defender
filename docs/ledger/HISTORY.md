@@ -1,3 +1,38 @@
+## 2026-12-22 Missing 0.8.0 release blog post restored and guarded
+
+The 0.8.0 release was published with a 20-asset GitHub release and updated
+version surfaces, but the website blog stopped at 0.7.6: there was no
+`Linux Defender 0.8.0 released` post, the release-notes page listed only the
+0.7.6 and 0.7.5 posts, and the existing release-post pairing test only checked
+posts that already existed. That let the latest release ship without its
+release story on the blog.
+
+Added `website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md` with
+the local SVG cover `website/src/assets/blog/linux-defender-0-8-0.svg`, linked
+it first on `website/src/content/docs/docs/reference/release-notes.mdx`, and
+pointed website Lighthouse/axe coverage at the newest post. The post covers the
+ten host families, Audit/Components flow, Guide index and On this page,
+EICAR/quarantine/diagnostics, optional YARA-X, release engineering and upgrade
+and verification instructions, with the store boundaries kept explicit.
+
+`scripts/check-blog-discussions.py` now reads the current `Cargo.toml` version
+and fails closed unless a post titled `Linux Defender <version> released`
+links the GitHub release and the release-notes page, carries an existing local
+SVG cover, and is listed on the release-notes page. Three mutation tests cover
+a missing post, a missing notes-page link and a missing cover (21 tests total).
+The sixth post also exposed that `scripts/check-blog-widgets.py` treated the
+numbered `/blog/2/` pagination page as a post; the checker now excludes numeric
+pagination and `scripts/tests/test_ui_guards.py` has a regression test.
+`RELEASE_NOTES.md`, `docs/release/NOTES-0.8.0.md`, `READINESS.md`,
+`UI-INVENTORY.md`, `STATUS.md` and the 0.8.0 changelog wording now say every
+blog post carries a local SVG cover.
+
+Proof: website build 50 pages with built-link validation, RSS feed 6 items,
+blog widgets 6 posts/32 docs clean, `bun run check`, website axe 34 runs,
+blog/discussions/release-copy/website-version/doc/site-link guards, and the
+full static/deep audit. `v0.8.0` remains at `997b2625`; the signed tag and
+published release were not modified.
+
 ## 2026-12-22 Idempotent signed-tag rerun clears failed signer issue #72
 
 Issue #72 (`Failed runs on main`) listed failed `Sign Release Tag` run

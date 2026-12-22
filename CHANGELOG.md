@@ -4,6 +4,20 @@
 
 ### Fixed
 
+- Restored the missing 0.8.0 release story on the website: added
+  `website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md` with the
+  local SVG cover `website/src/assets/blog/linux-defender-0-8-0.svg`, linked it
+  first from the release-notes page, updated the public blog-count wording, and
+  pointed website Lighthouse/axe coverage at the newest post.
+  `scripts/check-blog-discussions.py` now fails closed when the current
+  `Cargo.toml` version has no release post, GitHub-release link, release-notes
+  link, existing local SVG cover, or release-notes-page link (21 tests including
+  three mutations). `scripts/check-blog-widgets.py` now excludes numbered blog
+  pagination from post checks, with a regression test in
+  `scripts/tests/test_ui_guards.py` (17 tests). Proof: website build 50 pages,
+  built links, RSS 6 items, blog widgets 6 posts/32 docs clean, `bun run check`,
+  website axe 34 runs, and the full static/deep audit. `v0.8.0` remains at
+  `997b2625`.
 - Fixed the two red push checks on `b1382079` (`Dependency Audit` run
   `51175854191` and `OSV Scan` run `51175854129`): `website/bun.lock` carried
   `domutils@3.2.2` transitively through `astro › svgo@4.1.0 › css-select@6.0.0`,
@@ -59,7 +73,7 @@
   keeps earlier configured quarantine roots manageable through v2 directory
   identity. The landing site gained shared Report issue links (desktop, mobile,
   hero and docs headers), an explicit docs Home link, local SVG covers on all
-  five blog posts, three upstream-parity feature cards, and a blinking
+  every blog post, three upstream-parity feature cards, and a blinking
   reduced-motion-safe terminal caret.
 - The first-run window is restored to the original comfortable **900×700**
   (minimum 360×480) in `desktop/src-tauri/src/window_state.rs`, state revision
