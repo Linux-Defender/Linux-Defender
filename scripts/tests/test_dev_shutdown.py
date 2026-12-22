@@ -8,6 +8,7 @@ stop signal into one SIGINT for that session, drains it, and exits 0.
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import signal
@@ -80,15 +81,11 @@ def pid_gone(pid: int, timeout: float = 2.0) -> bool:
 def kill_group(pid: int | None) -> None:
     if pid is None:
         return
-    try:
+    with contextlib.suppress(OSError):
         os.killpg(pid, signal.SIGKILL)
-    except ProcessLookupError:
-        pass
-    except PermissionError:
-        try:
-            os.kill(pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
+        return
+    with contextlib.suppress(OSError):
+        os.kill(pid, signal.SIGKILL)
 
 
 class TauriGracefulTest(unittest.TestCase):
