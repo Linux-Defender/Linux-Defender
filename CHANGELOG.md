@@ -4,6 +4,19 @@
 
 ### Added
 
+- The first-run window is restored to the original comfortable **900×700**
+  (minimum 360×480) in `desktop/src-tauri/src/window_state.rs`, state revision
+  3: older saved windows no larger than the largest former default (1120×760)
+  migrate once to 900×700 while keeping their maximized state, and larger custom
+  sizes or current-revision resizes are preserved. `desktop/a11y/flows.mjs` now
+  runs every flow at the real 900×700 default viewport, drives either On this
+  page chips or the compact selector and either Preferences category buttons or
+  the compact picker, and checks Overview at the default (hero and Scan
+  Statistics above the fold) plus full fit at 1084×700. Synced design, UI
+  inventory, release notes/readiness, scripting docs, website guides, status and
+  ledgers; `scripts/check-layout-fit.py` now fails closed on the default window,
+  revision, migration bound and maximized-flag preservation (34 guard tests), and
+  the shipped 900×700 captures already match the restored default.
 - ClamUI parity review advanced to `30dadbfd` (#673): Preferences no longer
   shows the clamd connection error when Auto falls back to clamscan or clamscan
   was explicitly chosen. This repository already shipped the `scannerSummaryText`

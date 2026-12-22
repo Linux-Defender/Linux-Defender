@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STYLES = ROOT / "desktop/src/styles.css"
+WINDOW_STATE = ROOT / "desktop/src-tauri/src/window_state.rs"
 
 
 def rules(styles: str, selector: str) -> list[str]:
@@ -336,13 +337,55 @@ def main() -> int:
     if not any("repeat(4, minmax(0, 1fr))" in block for block in wide_quick):
         failures.append("the Guide index Start here grid no longer steps to four columns at 1100px")
 
+    # 8. The restored default window and its one-time legacy migration must not
+    #    silently drift back to the oversized 1084x700 default or lose the
+    #    previous-default migration and maximized-state preservation.
+    if "default 1084x700" in styles:
+        failures.append("a stale 1084x700 default window comment remains in the stylesheet")
+    if "default 900x700" not in styles:
+        failures.append("the stylesheet lost its default 900x700 window note")
+    if not WINDOW_STATE.exists():
+        failures.append(f"{WINDOW_STATE.relative_to(ROOT)} is missing")
+    else:
+        window = WINDOW_STATE.read_text(encoding="utf-8")
+        expected = (
+            (
+                "pub(crate) const DEFAULT_SIZE: (f64, f64) = (900.0, 700.0);",
+                "the restored 900x700 default window is missing",
+            ),
+            (
+                "const LEGACY_MIGRATION_MAX: (f64, f64) = (1120.0, 760.0);",
+                "the legacy migration bound for former defaults (1120x760) is missing",
+            ),
+            (
+                "const STATE_REVISION: u32 = 3;",
+                "the current-state revision is not 3",
+            ),
+        )
+        for snippet, message in expected:
+            if snippet not in window:
+                failures.append(message)
+        marker = "if stored.revision < STATE_REVISION"
+        start = window.find(marker)
+        migration = window[start : start + 360] if start != -1 else ""
+        for snippet, message in (
+            (marker, "legacy saved states are no longer migrated by revision"),
+            ("state.width <= LEGACY_MIGRATION_MAX.0", "legacy width migration must use the former-default bound"),
+            ("state.height <= LEGACY_MIGRATION_MAX.1", "legacy height migration must use the former-default bound"),
+            ("width: DEFAULT_SIZE.0", "legacy migration must open at the restored default width"),
+            ("height: DEFAULT_SIZE.1", "legacy migration must open at the restored default height"),
+            ("maximized: state.maximized", "legacy migration must preserve the maximized flag"),
+        ):
+            if snippet not in migration:
+                failures.append(message)
+
     if failures:
         print("The layout no longer fits the window:", file=sys.stderr)
         for failure in failures:
             print(f"  {failure}", file=sys.stderr)
         return 1
 
-    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable, section index/section selectors/scan controls and narrow rail stay compact")
+    print("Layout OK: categories wrap, actions distribute, card pairs match, labels are tappable, section index/section selectors/scan controls, default 900x700 window and migration stay intact")
     return 0
 
 

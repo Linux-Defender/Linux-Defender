@@ -27,10 +27,11 @@ accessibility work while adopting safe upstream ideas additively.
   a wrapped row that overlaps the page header at narrow window widths. Under 720px the
   duplicate shell title is hidden on non-Preferences pages (data views and Guide index) so the actions row stays
   readable; Preferences keeps its Back/Preferences/Save header.
-- Window: first run opens at 1084×700 logical pixels (minimum 360×480), and
-  `window_state.rs` restores the later normal size and maximized state. A legacy
-  saved state without the current revision that did not exceed 1084×700 is
-  migrated to the new default once; larger custom sizes and current revisions are
+- Window: first run opens at the restored **900×700** logical pixels
+  (minimum 360×480), and `window_state.rs` restores the later normal size and
+  maximized state. Saved states older than revision 3 that do not exceed the
+  largest former default (1120×760) are migrated to 900×700 once with the
+  maximized flag preserved; larger custom sizes and current-revision resizes are
   preserved.
 - Sidebar page list (overview, scan, database, logs, components, quarantine,
   statistics, audit, network) plus a sidebar footer for Results, Profiles,
@@ -72,9 +73,10 @@ accessibility work while adopting safe upstream ideas additively.
   quick actions and Latest scan card. The four Scan Statistics cards use
   `.statistics-grid-four`: two balanced rows at 900×700 and four across when there is room,
   so a single orphan card can never sit alone on its own row. At the default
-  1084×700 window the hero, statistics, protection checks, and quick actions fit
-  above the bottom edge; a Latest scan card adds its section when history exists,
-  and smaller windows scroll.
+  900×700 window the hero and Scan Statistics fit above the bottom edge; on a
+  wider 1084×700 window the compact spacing also fits protection checks and
+  quick actions above the bottom edge. A Latest scan card adds its section when
+  history exists, and smaller windows scroll.
   Keep the Linux Defender-specific **Quick Actions** section (Quick Scan, System Security
   Check, Update Database, View Scan Logs, Quarantine). Do not remove or replace it.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as

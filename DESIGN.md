@@ -133,14 +133,16 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   actions, and are handed to the lazily mounted Results page through a transient
   in-memory result slot for the current session. The About dialog lists
   `Escape` and tab-strip arrow keys.
-- **Responsive shell and default window:** the first-run window is 1084×700
-  logical pixels (minimum 360×480), matching the reference desktop capture, and
-  remembers its later size and maximized state. A legacy pre-0.8 stored window
-  that did not exceed these dimensions is migrated to the new default once;
-  larger custom sizes and later resizes are preserved. At the default size
-  Overview fits its hero, four Scan Statistics cards, Protection checks, and
-  Quick Actions without vertical scrolling; a Latest scan card adds its usual
-  section when history exists and the page scrolls normally. Smaller windows
+- **Responsive shell and default window:** the first-run window is the restored
+  **900×700** logical pixels (minimum 360×480), matching the original comfortable
+  desktop window and reviewed 900×700 captures, and remembers its later size and
+  maximized state. Older saved windows at or below the largest former default
+  (1120×760) are migrated to the restored default once with the maximized flag
+  preserved; larger custom sizes and later resizes are preserved. At the default
+  900×700 size Overview keeps its hero and four Scan Statistics cards above the
+  fold; on a wider 1084×700 window the compact spacing fits Protection checks
+  and Quick Actions without vertical scrolling. A Latest scan card adds its
+  usual section when history exists and the page scrolls normally. Smaller windows
   keep the one-row **On this page** bar, one-row sidebar rail, and page width
   inside the window. Controls wrap by content width, not just the sidebar
   breakpoint: preference rows, Scan Profile fields, result threat rows, and
@@ -247,7 +249,9 @@ reveal, the fitting/compact On this page chooser, Scan Profile and preference
 wrapping, the compact Preferences category picker, compact and native-titlebar
 header rules, Overview Latest scan list, narrow sidebar rail, start-up window
 size and migration, and Start here grid. `desktop/a11y/flows.mjs` exercises at
-the 1084×700 default Quick Scan focus, Overview fit, conditional section chips,
+the 900×700 default Quick Scan focus, Overview fit at 900×700 and 1084×700,
+conditional section chips or compact selector, Preferences category picker or
+buttons,
 Scan/Logs tab jumps, Preferences focus, About shortcuts, EICAR isolation,
 Database current-service wording, narrow rail/Guide index alignment, native
 system-titlebar header geometry at intermediate widths, and

@@ -1,3 +1,32 @@
+## 2026-12-21 Restore the 900×700 default window
+
+The first-run window returned to the original comfortable 900×700 logical
+pixels (minimum 360×480) in `desktop/src-tauri/src/window_state.rs`, matching
+the original default and the reviewed 900×700 captures. `STATE_REVISION` is now
+3: saved states older than revision 3 that do not exceed the largest former
+default (1120×760) open once at the restored 900×700 default with their
+maximized flag preserved, while larger custom sizes and current-revision
+resizes stay as saved. The Rust unit tests cover the new default, the old
+1084×700 and 1120×760 defaults, a larger-in-one-dimension custom size, larger
+custom windows, bounds, invalid files and current-revision smaller resizes.
+`desktop/a11y/flows.mjs` now uses the real 900×700 default viewport for every
+flow, with helpers that drive either the On this page chips or the compact
+selector and either Preferences category buttons or the compact category
+picker; the Overview flow verifies protection status and Scan Statistics stay
+above the fold at 900×700 and all sections still fit at 1084×700. Synced
+`desktop/src/styles.css` comments, `DESIGN.md`, `docs/UI-INVENTORY.md`,
+`docs/release/{NOTES-0.8.0,READINESS}.md`, `docs/documentation/SCRIPTS.md`,
+`website/src/content/docs/docs/{getting-started.md,guides/overview.md}`,
+`CHANGELOG.md`, `docs/clamui-fork/STATUS.md` and the request ledger. The 14
+shipped 900×700 screenshots did not change; only the visual-source digest in
+`screenshots/verified.json` was refreshed after the comment-only CSS update.
+Proof: 13 Rust window-state tests, desktop typecheck/build, 182 Bun tests, 58
+desktop axe runs, 43 Playwright flows at the new default, 34 layout-fit guard
+tests, website check/build (48 pages) and 34 axe runs, a real
+Tauri/WebKitGTK first-run capture at 900×700 (empty isolated config), the
+screenshot recapture (14 images unchanged), and the full static/pre-push/deep
+audit.
+
 ## 2026-12-21 Upstream ClamUI 30dadbfd review (#673 clamscan summary)
 
 Reviewed the one commit after `5d45dd29`,

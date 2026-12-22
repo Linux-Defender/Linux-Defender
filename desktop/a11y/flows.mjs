@@ -30,7 +30,7 @@ after(async () => {
  * Open the app. `overrides` runs in the page before the app starts and may set
  * window.__mockOverrides; native failures are thrown as strings, like Tauri does.
  */
-async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport = { width: 1084, height: 700 } } = {}) {
+async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport = { width: 900, height: 700 } } = {}) {
   const context = await browser.newContext({ reducedMotion: "reduce", viewport });
   const page = await context.newPage();
   const consoleText = [];
@@ -52,6 +52,46 @@ async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport =
 
 // Sidebar entries only: the header's scan button is also named "Scan" in a narrow window.
 const nav = (page, name) => page.locator(".sidebar").getByRole("button", { name, exact: true }).click();
+
+// Preferences swaps its category buttons for one compact picker at 900px or
+// narrower; drive whichever control is visible so flows cover both layouts.
+async function choosePreferencesCategory(page, name) {
+  const select = page.locator(".preferences-category-select");
+  if (await select.isVisible()) {
+    await select.selectOption({ label: name });
+    return;
+  }
+  await page.getByRole("navigation", { name: "Preference categories" })
+    .getByRole("button", { name, exact: true }).click();
+}
+
+// The On this page bar shows chips when they all fit and otherwise a compact
+// selector listing the same visible sections. Flows use whichever is shown.
+async function waitForSection(page, label) {
+  await page.waitForFunction((name) => {
+    const bar = document.querySelector("section.content-page:not([hidden]) .section-index")
+      ?? document.querySelector(".section-index:not([hidden])");
+    if (!bar) return false;
+    if (bar.classList.contains("compact")) {
+      const select = bar.querySelector(".section-index-select");
+      return !!select && [...select.options].some((option) => option.textContent?.trim() === name);
+    }
+    return [...bar.querySelectorAll(".section-index-chip-track .section-index-link")]
+      .some((chip) => chip.textContent?.trim() === name && getComputedStyle(chip).visibility !== "hidden");
+  }, label, { timeout: 15_000 });
+}
+
+async function jumpToSection(page, label) {
+  await waitForSection(page, label);
+  const bar = page.locator("section.content-page:not([hidden]) .section-index");
+  const compact = await bar.evaluate((element) => element.classList.contains("compact"));
+  if (compact) {
+    await bar.locator(".section-index-select").selectOption({ label });
+  } else {
+    await bar.locator(".section-index-chip-track")
+      .getByRole("button", { name: `Jump to ${label}`, exact: true }).click();
+  }
+}
 
 async function startScan(page) {
   await nav(page, "Scan (Ctrl+1)");
@@ -354,8 +394,7 @@ describe("scanner preferences summary", () => {
     });
     const { page } = app;
     await nav(page, "Preferences");
-    const categories = page.getByRole("navigation", { name: "Preference categories" });
-    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    await choosePreferencesCategory(page, "Scanner");
     const row = page.locator(".setting-row").filter({ hasText: "Daemon Status" });
     await row.getByText("Using clamscan because the daemon is unavailable", { exact: true }).waitFor();
     assert.equal((await row.innerText()).includes("Could not connect to clamd"), false);
@@ -368,18 +407,16 @@ describe("scanner preferences summary", () => {
 
 describe("preferences flush", () => {
   async function editMirror(page, value) {
-    const categories = page.getByRole("navigation", { name: "Preference categories" });
-    await categories.getByRole("button", { name: "Database", exact: true }).click();
+    await choosePreferencesCategory(page, "Database");
     await page.getByLabel("Database Mirror").fill(value);
-    return categories;
   }
   const appliedConfigs = async (app) => (await app.calls("config.apply")).map((call) => call.configs.map((config) => [config.kind, config.values.DatabaseMirror?.[0]]));
 
   test("leaving a section saves directly writable files at once", async () => {
     const app = await openApp();
     await nav(app.page, "Preferences");
-    const categories = await editMirror(app.page, "mirror.example");
-    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    await editMirror(app.page, "mirror.example");
+    await choosePreferencesCategory(app.page, "Scanner");
     await app.page.locator(".toast.success").getByText("Changes saved.", { exact: true }).waitFor();
     assert.deepEqual(await appliedConfigs(app), [[["freshclam", "mirror.example"]]]);
     await app.close();
@@ -390,12 +427,12 @@ describe("preferences flush", () => {
       window.__mockOverrides = { "config.needs_elevation": () => ({ needs_elevation: true }) };
     });
     await nav(app.page, "Preferences");
-    const categories = await editMirror(app.page, "mirror.example");
-    await categories.getByRole("button", { name: "Scanner", exact: true }).click();
+    await editMirror(app.page, "mirror.example");
+    await choosePreferencesCategory(app.page, "Scanner");
     await app.page.waitForFunction(() => window.__ipcCalls.some((call) => call.action === "config.needs_elevation"));
     await app.page.waitForTimeout(300);
     assert.deepEqual(await appliedConfigs(app), [], "leaving the section must not ask for authorization");
-    await categories.getByRole("button", { name: "Save", exact: true }).click();
+    await choosePreferencesCategory(app.page, "Save");
     await app.page.getByRole("button", { name: "Save & Apply", exact: true }).click();
     await app.page.locator(".toast.success").getByText("Configuration saved and applied.", { exact: true }).waitFor();
     assert.deepEqual(await appliedConfigs(app), [[["freshclam", "mirror.example"]]]);
@@ -419,8 +456,8 @@ describe("preferences flush", () => {
       };
     });
     await nav(app.page, "Preferences");
-    const categories = await editMirror(app.page, "mirror.example");
-    await categories.getByRole("button", { name: "Save", exact: true }).click();
+    await editMirror(app.page, "mirror.example");
+    await choosePreferencesCategory(app.page, "Save");
     await app.page.getByRole("button", { name: "Save & Apply", exact: true }).click();
     await app.page.getByText("Some changes could not be applied.").first().waitFor();
     assert.equal(await app.page.locator(".toast.success").getByText("Configuration saved and applied.", { exact: true }).count(), 0);
@@ -446,7 +483,7 @@ describe("VirusTotal key", () => {
       };
     });
     await nav(app.page, "Preferences");
-    await app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "VirusTotal", exact: true }).click();
+    await choosePreferencesCategory(app.page, "VirusTotal");
     const input = app.page.getByLabel(/^API Key/);
     await input.fill(KEY);
     await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
@@ -475,7 +512,7 @@ describe("VirusTotal key", () => {
       window.__mockOverrides = { "virustotal.key_save": () => { throw `keyring refused ${key}`; } };
     }, KEY);
     await nav(app.page, "Preferences");
-    await app.page.getByRole("navigation", { name: "Preference categories" }).getByRole("button", { name: "VirusTotal", exact: true }).click();
+    await choosePreferencesCategory(app.page, "VirusTotal");
     await app.page.getByLabel(/^API Key/).fill(KEY);
     await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
     await app.page.locator(".toast.error").getByText("Unable to save the API key").waitFor();
@@ -1175,32 +1212,60 @@ describe("page organization and summaries", () => {
     await app.close();
   });
 
-  test("Overview fits its primary sections in the default 1084x700 window", async () => {
-    const app = await openApp(undefined, undefined, { viewport: { width: 1084, height: 700 } });
+  test("Overview fits the default 900x700 window and all sections fit at 1084x700", async () => {
+    const app = await openApp();
     await app.page.locator(".overview-columns .overview-check").first().waitFor();
     await app.page.locator(".overview-columns .quick-actions button").first().waitFor();
-    const layout = await app.page.evaluate(() => {
+    const defaultLayout = await app.page.evaluate(() => {
       const scroller = document.querySelector(".page-scroll");
-      const columns = document.querySelector(".overview-columns").getBoundingClientRect();
+      const hero = document.querySelector(".overview-hero").getBoundingClientRect();
+      const stats = document.querySelector(".overview-page .statistics-grid").getBoundingClientRect();
       const bar = document.querySelector(".section-index").getBoundingClientRect();
       const label = document.querySelector(".section-index-label").getBoundingClientRect();
       const guide = document.querySelector(".section-index-all").getBoundingClientRect();
+      return {
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        overflow: scroller.scrollWidth - scroller.clientWidth,
+        heroBottom: hero.bottom,
+        statsBottom: stats.bottom,
+        barHeight: bar.height,
+        labelTop: label.top,
+        guideTop: guide.top,
+      };
+    });
+    assert.equal(defaultLayout.viewportWidth, 900);
+    assert.equal(defaultLayout.viewportHeight, 700);
+    assert.equal(defaultLayout.overflow, 0, "default 900x700 Overview must not overflow sideways");
+    assert.ok(defaultLayout.heroBottom <= defaultLayout.viewportHeight,
+      `protection status stays above the fold at the default window (${defaultLayout.heroBottom})`);
+    assert.ok(defaultLayout.statsBottom <= defaultLayout.viewportHeight,
+      `Scan Statistics stays above the fold at the default window (${defaultLayout.statsBottom})`);
+    assert.ok(defaultLayout.barHeight <= 40, `On this page fits one row at the default window (${defaultLayout.barHeight}px)`);
+    assert.ok(Math.abs(defaultLayout.labelTop - defaultLayout.guideTop) <= 2, "Guide index aligns with the On this page label");
+
+    await app.page.setViewportSize({ width: 1084, height: 700 });
+    await app.page.waitForFunction(() => {
+      const scroller = document.querySelector(".page-scroll");
+      return scroller.scrollHeight <= scroller.clientHeight;
+    }, undefined, { timeout: 5000 });
+    const wideLayout = await app.page.evaluate(() => {
+      const scroller = document.querySelector(".page-scroll");
+      const columns = document.querySelector(".overview-columns").getBoundingClientRect();
+      const bar = document.querySelector(".section-index").getBoundingClientRect();
       return {
         scrollHeight: scroller.scrollHeight,
         clientHeight: scroller.clientHeight,
         columnsBottom: columns.bottom,
         viewportHeight: window.innerHeight,
         barHeight: bar.height,
-        labelTop: label.top,
-        guideTop: guide.top,
       };
     });
-    assert.ok(layout.scrollHeight <= layout.clientHeight,
-      `Overview must not need vertical scrolling at the default window (${layout.scrollHeight} > ${layout.clientHeight})`);
-    assert.ok(layout.columnsBottom <= layout.viewportHeight,
-      `Quick Actions and Protection checks must fit above the fold (${layout.columnsBottom} > ${layout.viewportHeight})`);
-    assert.ok(layout.barHeight <= 40, `On this page fits one row at the default window (${layout.barHeight}px)`);
-    assert.ok(Math.abs(layout.labelTop - layout.guideTop) <= 2, "Guide index aligns with the On this page label");
+    assert.ok(wideLayout.scrollHeight <= wideLayout.clientHeight,
+      `Overview must not need vertical scrolling at 1084x700 (${wideLayout.scrollHeight} > ${wideLayout.clientHeight})`);
+    assert.ok(wideLayout.columnsBottom <= wideLayout.viewportHeight,
+      `Quick Actions and Protection checks must fit above the fold at 1084x700 (${wideLayout.columnsBottom} > ${wideLayout.viewportHeight})`);
+    assert.ok(wideLayout.barHeight <= 40, `On this page fits one row at 1084x700 (${wideLayout.barHeight}px)`);
     await app.close();
   });
 });
@@ -1230,7 +1295,14 @@ describe("guide index and in-page contents", () => {
     await nav(app.page, "Guide index");
     await app.page.locator('article[aria-labelledby="guide-index-view-preferences"]').getByRole("button", { name: "Scheduled", exact: true }).click();
     await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
-    await app.page.locator('.preferences-navigation button[aria-current="page"]', { hasText: "Scheduled" }).waitFor();
+    await app.page.waitForFunction(() => {
+      const select = document.querySelector(".preferences-category-select");
+      if (select && getComputedStyle(select).display !== "none") {
+        return select.value === "scheduled" && select.options[select.selectedIndex]?.textContent?.trim() === "Scheduled";
+      }
+      const active = document.querySelector('.preferences-navigation button[aria-current="page"]');
+      return !!active && /Scheduled/.test(active.textContent ?? "");
+    });
     await app.page.waitForFunction(() => document.activeElement?.id === "scheduled");
     await app.close();
   });
@@ -1238,30 +1310,29 @@ describe("guide index and in-page contents", () => {
   test("section chips track conditional content and switch to the right tab", async () => {
     const app = await openApp();
     await nav(app.page, "Scan (Ctrl+1)");
-    const contents = app.page.getByRole("navigation", { name: "On this page" });
-    await contents.getByRole("button", { name: "Jump to Scan overview", exact: true }).waitFor();
-    assert.equal(await contents.getByRole("button", { name: "Jump to Latest scan", exact: true }).count(), 0,
+    await app.page.getByRole("navigation", { name: "On this page" })
+      .getByRole("button", { name: "Jump to Scan overview", exact: true }).waitFor({ state: "attached" });
+    assert.equal(await app.page.getByRole("button", { name: "Jump to Latest scan", exact: true }).count(), 0,
       "Latest scan chip stays hidden before any scan result exists");
 
     await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
-    await contents.getByRole("button", { name: "Jump to Latest scan", exact: true }).waitFor({ timeout: 15_000 });
+    await waitForSection(app.page, "Latest scan");
     await app.page.getByRole("tab", { name: "Website URL", exact: true }).click();
-    await contents.getByRole("button", { name: "Jump to Scan overview", exact: true }).click();
+    await jumpToSection(app.page, "Scan overview");
     await app.page.waitForFunction(() => document.activeElement?.id === "scan-summary-heading");
     assert.equal(await app.page.getByRole("tab", { name: "Website URL", exact: true }).getAttribute("aria-selected"), "true",
       "the shared Scan overview chip keeps Website URL selected");
-    await contents.getByRole("button", { name: "Jump to Scan Targets", exact: true }).click();
+    await jumpToSection(app.page, "Scan Targets");
     await app.page.waitForFunction(() => document.activeElement?.id === "scan-targets-title");
     assert.equal(await app.page.evaluate(() => document.querySelector("#scan-files-panel")?.hidden), false,
       "a Scan Targets chip switches back to Files & Folders");
 
     await nav(app.page, "Logs (Ctrl+3)");
-    const logsContents = app.page.getByRole("navigation", { name: "On this page" });
-    await logsContents.getByRole("button", { name: "Jump to ClamAV Daemon", exact: true }).click();
+    await jumpToSection(app.page, "ClamAV Daemon");
     await app.page.waitForFunction(() => document.activeElement?.id === "daemon-heading");
     assert.equal(await app.page.evaluate(() => document.querySelector("#daemon-panel")?.hidden), false,
       "the ClamAV Daemon chip selects the daemon tab");
-    await logsContents.getByRole("button", { name: "Jump to Historical Logs", exact: true }).click();
+    await jumpToSection(app.page, "Historical Logs");
     await app.page.waitForFunction(() => document.activeElement?.id === "history-heading");
     assert.equal(await app.page.evaluate(() => document.querySelector("#history-panel")?.hidden), false,
       "the Historical Logs chip selects the history tab");
@@ -1279,14 +1350,14 @@ describe("guide index and in-page contents", () => {
 
   test("every page exposes compact in-page contents and the Guide index link", async () => {
     const app = await openApp();
-    const contents = app.page.getByRole("navigation", { name: "On this page" });
-    await contents.getByRole("button", { name: "Jump to Quick Actions", exact: true }).click();
+    await jumpToSection(app.page, "Quick Actions");
     await app.page.waitForFunction(() => document.activeElement?.id === "overview-actions-heading");
-    await contents.getByRole("button", { name: "Open the guide index", exact: true }).click();
+    await app.page.getByRole("navigation", { name: "On this page" })
+      .getByRole("button", { name: "Open the guide index", exact: true }).click();
     await app.page.locator("#guide-index-title").waitFor();
     await app.page.getByRole("button", { name: "Open Audit", exact: true }).click();
     await app.page.locator('section.content-page[data-page="audit"]:not([hidden])').waitFor();
-    await app.page.getByRole("navigation", { name: "On this page" }).getByRole("button", { name: "Jump to Deep scans", exact: true }).click();
+    await jumpToSection(app.page, "Deep scans");
     await app.page.waitForFunction(() => document.activeElement?.id === "deep-scans-heading");
     await app.close();
   });

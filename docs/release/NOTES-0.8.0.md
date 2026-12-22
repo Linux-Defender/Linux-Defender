@@ -47,11 +47,13 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   already-current freshclam service update, future database timestamps report
   unknown age, and Auto's clamscan fallback no longer shows the daemon
   connection error as a failure.
-- The app opens at a comfortable 1084×700 first-run window (minimum 360×480)
-  and remembers later size changes; a legacy saved window that did not exceed
-  the new default is migrated once. Overview's compact spacing fits protection
-  status, Scan Statistics, Protection checks, and Quick Actions at that default
-  size, with **Latest scan** joining them when history exists. On narrow windows
+- The app opens at the restored **900×700** first-run window (minimum 360×480)
+  and remembers later size changes; an older saved window at or below the
+  largest former default (1120×760) is migrated once to 900×700 with its
+  maximized flag preserved, while larger custom windows stay as saved. Overview
+  keeps protection status and Scan Statistics above the fold at the default
+  size; on a wider 1084×700 window compact spacing also fits Protection checks
+  and Quick Actions, with **Latest scan** joining them when history exists. On narrow windows
   the sidebar remains one horizontally scrollable rail with the active view kept
   in view, the duplicate shell title collapses, and the **On this page** bar
   stays one thin row with its label, a fitting section chooser or compact

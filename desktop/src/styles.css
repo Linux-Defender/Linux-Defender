@@ -1901,7 +1901,7 @@ button.log-row:hover:not(:disabled),
 }
 
 /* A four-card metric set must never leave one card stranded on its own row at
-   the default 1084x700 window; use two balanced rows until four truly fit. */
+   the default 900x700 window; use two balanced rows until four truly fit. */
 .statistics-grid-four {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -1945,10 +1945,11 @@ button.log-row:hover:not(:disabled),
 .quick-actions > button { display: grid; gap: 2px; }
 .quick-actions span { color: var(--muted); font-weight: 400; }
 
-/* The default 1084x700 window shows the hero, statistics, protection checks
-   and Quick Actions together on a fresh overview. These compact overview-only
-   values keep the last quick action above the fold without changing the look
-   of the other pages. */
+/* The default 900x700 window keeps the hero and Scan Statistics above the
+   fold, and a wider 1084x700 window shows the hero, statistics, protection
+   checks and Quick Actions together on a fresh overview. These compact
+   overview-only values preserve that fit without changing the look of the
+   other pages. */
 .overview-page { padding-top: 12px; padding-bottom: 10px; }
 .overview-page .page-header { margin-bottom: 8px; }
 .overview-page .section-index { margin-bottom: 8px; }

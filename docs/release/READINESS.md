@@ -6,6 +6,40 @@ Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-21, for the next model)
 
+### Update 2026-12-21 (restored 900×700 default window)
+
+- **Window default restored:** `desktop/src-tauri/src/window_state.rs` now opens
+  at the original comfortable **900×700** (minimum 360×480), matching the
+  provided second reference screenshot and the shipped 900×700 captures.
+  `STATE_REVISION` is 3 with `LEGACY_MIGRATION_MAX` 1120×760: saved states older
+  than revision 3 at or below the largest former default open once at 900×700
+  preserving the maximized flag, while larger custom sizes and revision-3
+  resizes stay as saved. Window-state unit tests now cover the restored default,
+  old 1084×700 and 1120×760 defaults, larger-in-one-dimension custom sizes,
+  larger custom windows, bounds, invalid files and current-revision smaller
+  resizes; all 13 pass.
+- **Default-viewport flows:** `desktop/a11y/flows.mjs` runs every flow at the
+  real 900×700 default, uses helpers that drive either On this page chips or
+  the compact selector and either Preferences category buttons or the compact
+  category select, and checks Overview at both 900×700 (hero and Scan Statistics
+  above the fold, no sideways overflow) and 1084×700 (all primary sections fit).
+  All 43 Playwright flows pass.
+- **Synced records:** updated `desktop/src/styles.css` comments, `DESIGN.md`,
+  `docs/UI-INVENTORY.md`, `docs/release/NOTES-0.8.0.md`,
+  `docs/documentation/SCRIPTS.md`, website getting-started and overview guides,
+  `CHANGELOG.md`, `docs/clamui-fork/STATUS.md` and both ledgers. The 14 shipped
+  900×700 captures are unchanged; `screenshots/verified.json` was refreshed for
+  the comment-only CSS change, so the reviewed screenshot manifest and AppStream
+  pin stay at `84ed9f00`.
+- **Verification:** Rust window-state tests 13/13; desktop typecheck/build, 182
+  Bun tests, 58 desktop axe runs, 43 Playwright flows at 900×700; layout-fit
+  guard 34 tests; website check/build (48 pages), 34 website axe runs; fresh
+  isolated-config real Tauri/WebKitGTK first-run capture measured 900×700; the
+  screenshot freshness recapture matched all 14 images; full static/pre-push/deep
+  audit and release readiness. Boundaries remain external/manual actions: no
+  live Polkit prompt, package install, service change, desktop pointer/tray
+  click, external submission, store upload or real malware sample was run.
+
 ### Update 2026-12-21 (upstream ClamUI 30dadbfd #673 review)
 
 - **Reviewed drift:** the one commit after `5d45dd29`,

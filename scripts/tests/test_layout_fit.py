@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 GATE = ROOT / "scripts/check-layout-fit.py"
 STYLES = ROOT / "desktop/src/styles.css"
+WINDOW_STATE = ROOT / "desktop/src-tauri/src/window_state.rs"
 
 
 class LayoutFit(unittest.TestCase):
@@ -25,6 +26,9 @@ class LayoutFit(unittest.TestCase):
         self.tree = Path(self.tmp.name)
         (self.tree / "desktop/src").mkdir(parents=True)
         shutil.copy(STYLES, self.tree / STYLES.relative_to(ROOT))
+        self.window_state = self.tree / WINDOW_STATE.relative_to(ROOT)
+        self.window_state.parent.mkdir(parents=True)
+        shutil.copy(WINDOW_STATE, self.window_state)
         staged = self.tree / "scripts/check-layout-fit.py"
         staged.parent.mkdir(parents=True)
         staged.write_text(GATE.read_text(encoding="utf-8"), encoding="utf-8")
@@ -39,6 +43,13 @@ class LayoutFit(unittest.TestCase):
         after = before.replace(old, new, 1)
         self.assertNotEqual(before, after, "the test's own edit did not apply")
         self.styles.write_text(after, encoding="utf-8")
+
+    def rewrite_window(self, old: str, new: str) -> None:
+        before = self.window_state.read_text(encoding="utf-8")
+        self.assertIn(old, before, "the test's own window-state anchor is gone")
+        after = before.replace(old, new, 1)
+        self.assertNotEqual(before, after, "the test's own window-state edit did not apply")
+        self.window_state.write_text(after, encoding="utf-8")
 
     def run_gate(self) -> subprocess.CompletedProcess:
         return subprocess.run(
@@ -273,6 +284,49 @@ class LayoutFit(unittest.TestCase):
             "  .section-index-head { display: flex; }\n  .section-index-label { grid-column: 1;",
         )
         self.assert_rejected("narrow On this page")
+
+    def test_an_oversized_old_default_window_is_rejected(self) -> None:
+        self.rewrite_window(
+            "pub(crate) const DEFAULT_SIZE: (f64, f64) = (900.0, 700.0);",
+            "pub(crate) const DEFAULT_SIZE: (f64, f64) = (1084.0, 700.0);",
+        )
+        self.assert_rejected("restored 900x700 default window")
+
+    def test_a_reverted_legacy_migration_bound_is_rejected(self) -> None:
+        self.rewrite_window(
+            "const LEGACY_MIGRATION_MAX: (f64, f64) = (1120.0, 760.0);",
+            "const LEGACY_MIGRATION_MAX: (f64, f64) = (1084.0, 700.0);",
+        )
+        self.assert_rejected("legacy migration bound")
+
+    def test_a_reverted_state_revision_is_rejected(self) -> None:
+        self.rewrite_window(
+            "const STATE_REVISION: u32 = 3;",
+            "const STATE_REVISION: u32 = 2;",
+        )
+        self.assert_rejected("current-state revision")
+
+    def test_a_migration_that_drops_maximized_is_rejected(self) -> None:
+        self.rewrite_window(
+            """        return Ok(WindowState {
+            width: DEFAULT_SIZE.0,
+            height: DEFAULT_SIZE.1,
+            maximized: state.maximized,
+        });""",
+            """        return Ok(WindowState {
+            width: DEFAULT_SIZE.0,
+            height: DEFAULT_SIZE.1,
+            maximized: false,
+        });""",
+        )
+        self.assert_rejected("preserve the maximized flag")
+
+    def test_a_stale_1084_style_comment_is_rejected(self) -> None:
+        self.rewrite(
+            "the default 900x700 window",
+            "the default 1084x700 window",
+        )
+        self.assert_rejected("stale 1084x700")
 
     def test_a_start_here_grid_that_can_orphan_is_rejected(self) -> None:
         self.rewrite(

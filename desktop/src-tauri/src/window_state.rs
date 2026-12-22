@@ -11,16 +11,19 @@ use serde::{Deserialize, Serialize};
 use std::{fs, io::ErrorKind, path::Path, sync::Mutex};
 
 const FILE_NAME: &str = "window_state.json";
-/// Size of a first start, in logical pixels. This matches the reference
-/// desktop window where the Scan overview, one-row On this page bar and tabs
-/// are comfortably readable without becoming tall or narrow.
-pub(crate) const DEFAULT_SIZE: (f64, f64) = (1084.0, 700.0);
+/// Size of a first start, in logical pixels. This restores the original
+/// comfortable desktop window: the full sidebar and page remain readable
+/// without the extra width that made the default feel oversized.
+pub(crate) const DEFAULT_SIZE: (f64, f64) = (900.0, 700.0);
+/// Largest former default window. Saved sizes at or below this are migrated
+/// once to the restored default; larger custom windows are preserved.
+const LEGACY_MIGRATION_MAX: (f64, f64) = (1120.0, 760.0);
 /// Upper bound for a stored side, so a corrupt file cannot request a huge surface.
 const MAX_SIDE: f64 = 16_384.0;
-/// Current state format. Revision 2 marks that the saved size has been
-/// reviewed against the current default window; older files are migrated once
-/// when they do not already exceed the comfortable default.
-const STATE_REVISION: u32 = 2;
+/// Current state format. Revision 3 marks that the saved size has been
+/// reviewed against the restored default window; older files are migrated once
+/// when they do not already exceed the largest former default.
+const STATE_REVISION: u32 = 3;
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub(crate) struct WindowState {
@@ -94,8 +97,8 @@ pub(crate) fn load(dir: &Path, min: (f64, f64)) -> Result<WindowState, String> {
     .sanitized(min)
     .ok_or_else(|| "the stored window state is invalid".to_owned())?;
     if stored.revision < STATE_REVISION
-        && state.width <= DEFAULT_SIZE.0
-        && state.height <= DEFAULT_SIZE.1
+        && state.width <= LEGACY_MIGRATION_MAX.0
+        && state.height <= LEGACY_MIGRATION_MAX.1
     {
         return Ok(WindowState {
             width: DEFAULT_SIZE.0,
@@ -229,11 +232,11 @@ mod tests {
     }
 
     #[test]
-    fn a_first_start_opens_a_comfortable_desktop_window() {
-        assert_eq!(DEFAULT_SIZE, (1084.0, 700.0));
+    fn a_first_start_opens_the_restored_comfortable_desktop_window() {
+        assert_eq!(DEFAULT_SIZE, (900.0, 700.0));
         assert!(
-            DEFAULT_SIZE.0 >= 1024.0,
-            "default width must fit the full page and sidebar"
+            DEFAULT_SIZE.0 >= 900.0,
+            "default width must fit the sidebar and a comfortable content column"
         );
         assert!(
             DEFAULT_SIZE.1 >= 700.0,
@@ -256,12 +259,17 @@ mod tests {
     #[test]
     fn a_legacy_default_or_narrow_window_is_migrated() {
         let temp = TempDir::new().unwrap();
-        for size in [(900.0, 700.0), (1046.0, 700.0)] {
+        for (size, revision) in [
+            ((900.0, 700.0), 0),
+            ((1046.0, 700.0), 0),
+            ((1084.0, 700.0), 2),
+            ((1120.0, 760.0), 0),
+        ] {
             fs::write(
                 temp.path().join(FILE_NAME),
                 format!(
-                    r#"{{"width": {}, "height": {}, "maximized": false}}"#,
-                    size.0, size.1
+                    r#"{{"width": {}, "height": {}, "maximized": false, "revision": {}}}"#,
+                    size.0, size.1, revision
                 ),
             )
             .unwrap();
@@ -269,7 +277,7 @@ mod tests {
         }
         fs::write(
             temp.path().join(FILE_NAME),
-            r#"{"width": 900, "height": 700, "maximized": true}"#,
+            r#"{"width": 900, "height": 700, "maximized": true, "revision": 2}"#,
         )
         .unwrap();
         assert_eq!(
@@ -278,6 +286,24 @@ mod tests {
                 width: DEFAULT_SIZE.0,
                 height: DEFAULT_SIZE.1,
                 maximized: true,
+            }
+        );
+    }
+
+    #[test]
+    fn a_legacy_size_larger_in_one_dimension_is_preserved() {
+        let temp = TempDir::new().unwrap();
+        fs::write(
+            temp.path().join(FILE_NAME),
+            r#"{"width": 1200, "height": 700, "maximized": false, "revision": 2}"#,
+        )
+        .unwrap();
+        assert_eq!(
+            load(temp.path(), MIN).unwrap(),
+            WindowState {
+                width: 1200.0,
+                height: 700.0,
+                maximized: false,
             }
         );
     }
@@ -304,8 +330,8 @@ mod tests {
     fn a_current_revision_small_size_is_restored() {
         let temp = TempDir::new().unwrap();
         let state = WindowState {
-            width: 900.0,
-            height: 680.0,
+            width: 640.0,
+            height: 560.0,
             maximized: false,
         };
         save(temp.path(), &state).unwrap();
