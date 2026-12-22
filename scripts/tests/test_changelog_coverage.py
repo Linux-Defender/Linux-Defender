@@ -8,6 +8,7 @@ a case that fails for an unrelated reason cannot read as a caught defect.
 from __future__ import annotations
 
 import importlib.util
+import re
 import subprocess
 import sys
 import tempfile
@@ -38,6 +39,13 @@ class ChangelogCoverage(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
+
+    def with_unreleased(self, body: str) -> str:
+        match = re.search(r"^## \[Unreleased\].*$", self.changelog, re.MULTILINE)
+        self.assertIsNotNone(match)
+        following = re.search(r"^## \[", self.changelog[match.end():], re.MULTILINE)
+        end = match.end() + following.start() if following else len(self.changelog)
+        return self.changelog[:match.end()] + "\n" + body.strip() + "\n\n" + self.changelog[end:]
 
     def run_gate(self, history: str, changelog: str) -> subprocess.CompletedProcess:
         (self.dir / "docs/ledger").mkdir(parents=True, exist_ok=True)
@@ -88,30 +96,42 @@ class ChangelogCoverage(unittest.TestCase):
         result = self.run_gate(self.history, "")
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
 
+    def test_a_closed_release_may_leave_unreleased_empty(self) -> None:
+        result = self.run_gate(self.history, self.with_unreleased(""))
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("OK", result.stdout)
+
+    def test_unstructured_unreleased_prose_still_fails(self) -> None:
+        result = self.run_gate(
+            self.history, self.with_unreleased("No unreleased changes yet.")
+        )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("no ### section headings", result.stderr)
+        self.assertIn("no bullets", result.stderr)
+
     def test_duplicate_unreleased_headings_fail(self) -> None:
-        broken = self.changelog.replace("### Changed", "### Added", 1)
+        broken = self.with_unreleased(
+            "### Added\n\n- A first unique guard bullet.\n\n"
+            "### Added\n\n- A second unique guard bullet.\n\n### Fixed\n\n- A third unique guard bullet."
+        )
         result = self.run_gate(self.history, broken)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("repeats the ### Added heading", result.stderr)
 
     def test_duplicate_bullets_in_unreleased_fail(self) -> None:
-        broken = self.changelog.replace(
-            "### Changed\n\n",
+        broken = self.with_unreleased(
             "### Changed\n\n- A repeated test bullet for the shape guard.\n"
-            "- A repeated test bullet for the shape guard.\n",
-            1,
+            "- A repeated test bullet for the shape guard."
         )
         result = self.run_gate(self.history, broken)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
         self.assertIn("repeats a bullet", result.stderr)
 
     def test_duplicate_opening_sentences_fail(self) -> None:
-        broken = self.changelog.replace(
-            "### Changed\n\n",
+        broken = self.with_unreleased(
             "### Changed\n\n"
             "- A repeated test opening sentence for the shape guard. First detail.\n"
-            "- A repeated test opening sentence for the shape guard. Second detail.\n",
-            1,
+            "- A repeated test opening sentence for the shape guard. Second detail."
         )
         result = self.run_gate(self.history, broken)
         self.assertEqual(result.returncode, 1, result.stdout + result.stderr)

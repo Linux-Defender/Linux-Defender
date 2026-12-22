@@ -7,9 +7,9 @@ a person rather than a forgotten chore.
 
 | Channel | What exists in the repo | What is missing | Proof it is ready |
 | --- | --- | --- | --- |
-| AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; `check-packaging-consistency.py` pins both recipes to the `v0.7.6` tag commit and verifies the source tarball SHA-256 |
+| AUR | `aur/PKGBUILD` + `.SRCINFO`, helper package, pinned source commit and SHA-256 | An AUR account and the `ssh://aur@aur.archlinux.org/linux-defender.git` push | `Build AUR` green; after the release exists, `pin-aur-release.py vX.Y.Z` pins both recipes to the released tag commit and `check-packaging-consistency.py` verifies the source tarball SHA-256 |
 | Flathub | `flathub/` manifest, `bun-sources.json`, `cargo-sources.json`, metainfo, screenshots | A Flathub submission PR and the app-id grant | `Build Flatpak` green; `appstreamcli validate --no-net` passes; sources regenerated from the locks |
-| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets from the next release onward |
+| Snap | `snap/snapcraft.yaml` | A Snap Store account, name registration and upload | `Build Snap` green on amd64 and arm64; the release workflow attaches both snap assets (`v0.8.0` includes both classic Snaps) |
 
 ## AUR
 

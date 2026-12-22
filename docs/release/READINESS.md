@@ -6,6 +6,46 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (0.8.0 release preparation)
+
+- **Version surfaces:** bumped every release surface from `0.7.6` to `0.8.0`:
+  `Cargo.toml`, `desktop/src-tauri/Cargo.toml`, `Cargo.lock` workspace packages,
+  `desktop/src-tauri/tauri.conf.json`, `desktop/package.json`,
+  `ai/mcp/linux-defender-assist/package.json`,
+  `ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
+  `data/io.github.linuxdefender.linuxdefender.metainfo.xml` (new top 0.8.0
+  release entry, older releases preserved), `flathub/RELEASE_NOTES.md`,
+  `aur/PKGBUILD`, `aur/linux-defender-privileged-helper/PKGBUILD`,
+  both regenerated AUR `.SRCINFO` files, `website/src/content/latest-release.ts`,
+  `website/src/layouts/Base.astro` (`softwareVersion`), `fuzz/Cargo.lock`, and
+  the desktop visual harness/a11y mocks. The AUR `_commit`/checksum stay at the
+  old published pin until the release exists and step 4 re-pins them.
+- **Release copy:** `RELEASE_NOTES.md` now leads `# Linux Defender 0.8.0`, says
+  `` `v0.8.0` is the latest published release `` once, and describes the full
+  20-asset set; `CHANGELOG.md` closes `[0.8.0] - 2026-12-22` with an empty
+  `[Unreleased]` for the next cycle; release notes draft status, AppStream,
+  Flatpak notes, README/SECURITY, site docs and package READMEs carry the
+  current 0.8.0/20-asset claims without rewriting historical records.
+- **Generated sync:** regenerated both `.SRCINFO` files with `makepkg
+  --printsrcinfo`; regenerated POT/catalogs and translation review (2,018
+  messages; Japanese draft 1,385), DOC-MAP (225 documents), desktop/website
+  builds and the 14-capture screenshot manifest remained current.
+- **Guard fix:** `check-changelog-coverage.py` now accepts the release commit's
+  empty `[Unreleased]` next-cycle section while still rejecting a non-empty
+  section with no headings or bullets; `test_changelog_coverage.py` has 13
+  passing cases including both new shapes.
+- **Proof so far on this tree:** `check-repo-consistency.py`,
+  `check-website-version.py`, `check-release-copy.py`,
+  `check-stale-phrases.py`, `check-packaging-consistency.py` (7 formats),
+  `test_mdx_reference.py` (3), `check-translations` (2,018 strings; ja
+  1,385/2,018), `appstreamcli validate --no-net`, desktop typecheck/build and
+  187 Bun tests, website check/build (48 pages) and built-link validation.
+  On the pushed release-prep commit the procedure still requires all push
+  workflows green, `release-readiness.py --check-ci` printing
+  `READY: no tag created.`, and `deep-audit.sh --no-report` to pass before the
+  signed tag and release dispatch. No tag or GitHub release exists yet;
+  `v0.7.6` remains the latest published release until that human release step.
+
 ### Update 2026-12-22 (Preferences category tabs stay open)
 
 - **Window size:** the current default stays **900×700 logical pixels**

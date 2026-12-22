@@ -815,7 +815,7 @@ describe("automatic setup actions", () => {
         "components.install_commands": () => ({ distro: "nixos", automatic_install: false, commands: {} }),
         "platform.system_info": () => ({
           installation_type: "Nix Package", distribution: "NixOS", desktop_environment: "KDE Plasma",
-          platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.7.6",
+          platform: "linux", architecture: "x86_64", is_flatpak: false, app_version: "0.8.0",
           rust_runtime: "stable", tauri_runtime: "2",
         }),
       };
@@ -856,7 +856,7 @@ describe("automatic setup actions", () => {
         }),
         "platform.system_info": () => ({
           installation_type: "Flatpak", distribution: "Alpine Linux", desktop_environment: "Plasma",
-          platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.7.6",
+          platform: "linux", architecture: "x86_64", is_flatpak: true, app_version: "0.8.0",
           rust_runtime: "stable", tauri_runtime: "2",
         }),
         "audit.install_target": (args) => {

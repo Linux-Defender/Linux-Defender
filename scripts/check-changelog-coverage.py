@@ -59,6 +59,11 @@ def unreleased_problems(changelog: str) -> list[str]:
         return ["CHANGELOG.md has no [Unreleased] section"]
     following = NEXT_VERSION.search(changelog, match.end())
     body = changelog[match.end(): following.start() if following else len(changelog)]
+    # A release commit closes the old section into its version and leaves an
+    # empty [Unreleased] for the next cycle (RELEASING.md step 0). Emptiness is
+    # the only non-structured shape allowed; half-written notes still fail.
+    if not body.strip():
+        return []
     headings = [h.strip() for h in SECTION.findall(body)]
     problems: list[str] = []
     if not headings:

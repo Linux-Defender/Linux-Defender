@@ -1,9 +1,8 @@
-# Linux Defender 0.8.0 — draft
+# Linux Defender 0.8.0 — release notes source
 
-Draft notes for the next release. **Not published:** the version files and the
-tag stay at 0.7.6 until the maintainer cuts 0.8.0. Copy this into
-`RELEASE_NOTES.md` at that point, after re-reading `CHANGELOG.md` for anything
-that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
+Source notes for the 0.8.0 release. The canonical release body is
+[RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
+re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Host support
 
@@ -233,7 +232,7 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   licenses and manual review.
 - Statistics dates and counts follow the selected language, and the language
   picker still offers the eleven complete catalogs. Japanese is tracked as a
-  draft (1,385 of 2,006 messages) and stays out of the picker and packages until
+  draft (1,385 of 2,018 messages) and stays out of the picker and packages until
   it is complete.
 - Dependencies were refreshed from upstream's reviewed set: `icu_casemap` 2.4,
   `rusqlite` 0.44, Vite 8.4.4, Tauri CLI 2.13.1, Astro 7.5.2, Playwright 1.66,
@@ -306,12 +305,13 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - Release copy, FAQ, installation, signing, troubleshooting, desktop-integration,
   history, the blog, README and CONTRIBUTING agree on Snap as a release asset
   from the current workflow onward (no store listing), Nix and the helper-only
-  RPM, and the reviewed ClamUI pin. The Unreleased changelog has one section set
-  and no duplicate fixes, and guards block the old claims and structures.
+  RPM, and the reviewed ClamUI pin. The 0.8.0 changelog section has one section
+  set and no duplicate fixes, and guards block the old claims and structures.
 
-## Release status at draft time
+## Release status
 
-`v0.7.6` is still the latest published release. Flatpak has no Flathub listing,
-this release attaches the classic Snap packages (with no Snap Store publication
-yet), the AUR recipes are not submitted, and host ClamAV and FreshClam remain
-required. Re-run `scripts/release-readiness.py` before tagging.
+The 0.8.0 release commit prepares the 20-asset GitHub release set (including
+both native AppImage architectures and classic Snap packages). Flatpak has no
+Flathub listing, there is no Snap Store publication, the AUR recipes are not
+submitted, and host ClamAV and FreshClam remain required. Re-run
+`scripts/release-readiness.py --check-ci` on the release commit before tagging.

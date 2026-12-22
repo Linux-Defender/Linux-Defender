@@ -83,22 +83,22 @@ fails if one changes without review.
 
 ## Development status
 
-**0.7.6 is the latest published release** (Rust core, Tauri desktop runtime,
-React/TypeScript UI). The [`v0.7.6` release](https://github.com/Linux-Defender/Linux-Defender/releases)
+**0.8.0 is the latest published release** (Rust core, Tauri desktop runtime,
+React/TypeScript UI). The [`v0.8.0` release](https://github.com/Linux-Defender/Linux-Defender/releases)
 attaches:
 
-- signed Debian app and helper packages, and signed RPM helper packages
-- a signed x86_64 AppImage with a detached signature and zsync metadata
+- signed amd64 and arm64 Debian app and helper packages, and signed x86_64/aarch64 RPM helper packages
+- signed x86_64 and aarch64 AppImages with detached signatures and zsync metadata
 - x86_64 and aarch64 Flatpak bundles
+- classic amd64 and arm64 Snap packages
 - a CycloneDX SBOM and `SHA256SUMS`
 
 Release and distribution boundaries:
 
-- The AppImage matrix builds native x86_64 and aarch64 images; `v0.7.6`
-  published x86_64 and the aarch64 asset attaches to releases cut from the
-  current workflow.
-- Snap bundles build for x86_64 and aarch64 and attach to releases cut from the
-  current workflow (`v0.7.6` predates them), with no Snap Store listing. AUR
+- The AppImage matrix builds native x86_64 and aarch64 images; both are
+  attached to `v0.8.0`.
+- Snap bundles build for amd64 and arm64 and are attached to `v0.8.0`, with no
+  Snap Store listing. AUR
   recipes remain unsubmitted, and no Flathub listing exists yet. The
   [release checklist](RELEASING.md#live-verification-boundaries) names these
   external-account steps.

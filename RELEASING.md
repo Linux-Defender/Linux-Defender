@@ -20,8 +20,8 @@ its own.
 ## What ships
 
 The current release workflow builds one release draft on a signed `vX.Y.Z` tag.
-Releases cut from this workflow attach **20 assets** (the published `v0.7.6`
-predates both the aarch64 AppImage and Snap, and has 15):
+Releases cut from this workflow attach **20 assets** (the earlier `v0.7.6`
+release predates both the aarch64 AppImage and Snap, and has 15):
 
 | Group | Count | Assets |
 | --- | --- | --- |

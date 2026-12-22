@@ -121,6 +121,18 @@
     </keywords>
 
     <releases>
+        <release version="0.8.0" date="2026-12-22">
+            <description>
+                <p>Linux Defender 0.8.0 brings native NixOS support, a book-style Guide index, reorganized Audit and Components views, optional YARA-X scanning, a restored 900x700 default window, and a 20-asset release set with both AppImage architectures and classic Snaps.</p>
+                <ul>
+                    <li>NixOS hosts find ClamAV in the current generation and resolve host tools through the system profile and wrappers.</li>
+                    <li>The Guide index and On this page navigation map every app view, Preferences category, and website guide.</li>
+                    <li>Audit and Components explain each check, offer guided installation and service controls, and support ten ClamAV host families.</li>
+                    <li>Optional YARA-X scanning verifies YARA Forge packages before use, and scheduled scans remain ClamAV-only.</li>
+                    <li>Preferences keeps all 13 category tabs visible at every width; the default window is 900x700.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.7.6" date="2026-12-06">
             <description>
                 <p>Linux Defender 0.7.6 describes socket reachability, makes the project blog and its feed easy to find, and hardens the tag signer and the documentation guards.</p>

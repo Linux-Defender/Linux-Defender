@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-22
+
 ### Added
 
 - Logs live daemon refresh now shows a localized one-second **Refresh in N s**
@@ -339,6 +341,10 @@
 
 ### Fixed
 
+- Closing the 0.8.0 release can again leave an empty `[Unreleased]` section:
+  `scripts/check-changelog-coverage.py` accepts the release commit's empty
+  section as the next-cycle placeholder, while a non-empty section with no
+  `###` headings or bullets still fails; two negative tests cover both shapes.
 - Preferences now keeps all thirteen wrapped category tabs open at every
   supported width, including the restored 900×700 default window, instead of
   replacing them with a compact category dropdown. Removed the category select
@@ -373,7 +379,7 @@
   all 13 destinations across fifteen widths from 360×480 to 1440×900 for
   overflow, overlap, clipped chips, collapsed selects and unreachable controls,
   and verify the native-titlebar header title/actions and Preferences header
-  stay clear at intermediate widths (42 flows total). `scripts/check-layout-fit.py` (29
+  stay clear at intermediate widths (46 flows total). `scripts/check-layout-fit.py` (36
   mutation tests) and `scripts/check-guide-index.py` (18 mutation tests) guard
   the chooser, wrapping rows, always-open Preferences category tabs, compact
   header, and Overview list fail-closed. Docs, DESIGN, UI inventory, release notes, website guides and
@@ -494,9 +500,10 @@
   and `check-dead-files.py` no longer accepts a bare `import sys` as proof that a
   file named `sys` is alive.
 - Release status is described honestly across every surface: `v0.7.6` has the
-  15 verified assets and no Snap asset, releases cut from the current release
-  workflow attach both classic Snap packages (no Snap Store publication), and
-  `SECURITY.md` no longer denies the published release or shipped packages. The
+  15 verified assets and no Snap asset, while `v0.8.0` ships the full 20-asset
+  set including both AppImage architectures and both classic Snap packages (no
+  Snap Store publication), and `SECURITY.md` no longer denies the published
+  release or shipped packages. The
   generated blog author page is linked, `DOC-MAP.md` groups release and ledger
   records by owner, stale revival/giscus claims are corrected, and
   `check-stale-phrases.py` guards them.
@@ -616,11 +623,11 @@
 
 - The CI package artifacts from run `50429187808` (`004fc098`) were inspected beyond the build logs: the Flatpak bundle was installed user-scoped, launched live through all pages and Preferences tabs, quick-scanned two Downloads files clean, registered its tray StatusNotifierItem and was uninstalled; the DEB was extracted and its CLI `--help`/`status --json` run; the RPM helper was extracted (helper, Polkit policy and license; unprivileged invocation correctly refuses `PKEXEC_UID validation failed`); the Snap squashfs metadata, desktop entry, AppStream metadata, integrations and launcher were inspected (no snapd/core22 runtime on this host, so it was not launched); and `appimage/build-appimage.sh`'s AppImage yielded the GUI cwd failure fixed above. The host lacks `dpkg`/`rpm`/`snapcraft`, and real installers, live accounts and malware were not exercised.
 - The upstream `packages.yml` gating workflow is ported. It runs on pull requests and pushes to `main`, compares the changed files (or the PR base/head), fails closed on API errors, truncated lists, force-pushes or empty/diverged comparisons, and calls only the affected reusable format workflows unless the `build-packages` label is present. The five build workflows keep `workflow_call`, `workflow_dispatch` and the Flatpak/Snap `v*` tag triggers; `check-workflows.py`, its regression tests, the README badge and the watcher docs are updated for all 36 workflows.
-- The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. The `v0.7.6` release remains x86_64; the aarch64 asset ships with the next release.
+- The AppImage workflow builds native x86_64 and aarch64 images in one matrix, verifies the runner architecture, pins the type 2 runtime, and extracts each output before importing the signing key. `v0.7.6` published x86_64; `v0.8.0` ships both architectures.
 - The AppImage build script selects the host architecture, rejects unsupported ones, and accepts a pinned `APPIMAGE_RUNTIME`; release downloads merge both per-architecture artifacts.
 - The shared AppStream metadata lists the 0.7.5 notes under 0.7.5 instead of repeating them as a second 0.7.6 release, so software centers show one entry per version.
 - The site and README describe what the release ships: Flatpak is installed from the checksummed GitHub bundle because no Flathub listing exists, the install chips no longer duplicate an unpublished channel, and the integration manager is described as available in every packaged build rather than Flatpak only.
-- The Snap build ships x86_64 and aarch64 bundles as release assets from the next tag. It retries once after an Ubuntu mirror fault and resets snapcraft's provider between attempts, because a failed apt install left the base marked "not setup" and the second attempt died in seconds instead of reinstalling.
+- The Snap build ships amd64 and arm64 bundles as release assets; `v0.8.0` attaches both. It retries once after an Ubuntu mirror fault and resets snapcraft's provider between attempts, because a failed apt install left the base marked "not setup" and the second attempt died in seconds instead of reinstalling.
 - The download page and the install tabs count the release as six app packages plus a Fedora/RHEL helper package, and the illustrative home-page preview shows the same navigation the desktop app has.
 
 ### Guards
