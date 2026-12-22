@@ -58,6 +58,11 @@ If the window still opens blank, the native runtime writes one warning to the de
 
 The debug line distinguishes three cases: `setup unfinished` means Tauri native setup did not complete; `UI thread blocked` means the GTK loop stopped responding; `page never mounted` means the window exists but React did not report readiness. For a persistent blank window, start the app with `WEBKIT_INSPECTOR_HTTP_SERVER=127.0.0.1:9222` and run `python3 scripts/inspect-blank-window.py` to read the WebKit console and DOM. The inspector can itself freeze startup on some systems; remove the variable before a normal launch and include the inspector output in the report.
 
+## Stopping a development session prints code 143 or a beforeDevCommand error
+
+`./scripts/local-run.sh` and `bun run --cwd desktop tauri dev` both invoke `scripts/tauri-graceful.sh` through the `tauri` package script. For `dev`, the wrapper starts the Tauri CLI in its own session and turns the terminal interrupt (SIGINT), `SIGTERM`, or `SIGHUP` into one `SIGINT` for that session, waits for Vite, cargo/rustc and the app to drain, then exits `0`. Stopping a build or the running window no longer prints Bun's `script "dev" exited with code 143` or Tauri's `The "beforeDevCommand" terminated with a non-zero status code`.
+
+A second interrupt escalates to `SIGTERM`, and a third to `SIGKILL`, for a wedged build. A real dev failure still exits non-zero, so scripts and CI do not hide errors. If a stop ever leaves port 1420 busy, run `./scripts/local-run.sh`, which frees only this repository's stale Vite process before starting. Bypassing the package script with a direct Tauri CLI invocation can still print the old shutdown messages.
 
 ## ClamAV daemon uses high CPU or memory
 

@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # Hash of every tracked file in the vendored glib crate (sorted path + content).
 # Any change to the reviewed upstream tree must be deliberate and refresh this.
-VENDORED_GLIB_HASH = "da550349cdb9cb7ece3942c9f31aba7ec4af1b5e5d968ed8ba6b92cf9011e6f8"
+VENDORED_GLIB_HASH = "15aaa6110a293a37a73ca6201fc75204b406838becd9712890592f92d2ff2dec"
 
 
 def read(rel: str) -> str:
@@ -59,8 +59,27 @@ def main() -> int:
     for script in ("dev", "check", "build", "tauri"):
         if script not in scripts:
             failures.append(f"desktop/package.json missing script: {script}")
+    if "tauri-graceful.sh" not in str(scripts.get("tauri", "")):
+        failures.append(
+            "desktop/package.json `tauri` script must run scripts/tauri-graceful.sh so dev stops cleanly"
+        )
     if not (ROOT / "desktop/bun.lock").exists():
         failures.append("desktop/bun.lock missing (frozen install cannot run)")
+
+    # Ctrl+C/SIGTERM during `tauri dev` must stop one isolated session with
+    # SIGINT and exit 0; otherwise Bun prints `script "dev" exited with code
+    # 143` and Tauri reports beforeDevCommand terminated with a non-zero code.
+    graceful = read("scripts/tauri-graceful.sh")
+    if not graceful:
+        failures.append("scripts/tauri-graceful.sh is missing")
+    for marker in (
+        "setsid bun",
+        "trap forward_stop INT TERM HUP",
+        'kill -INT -- "-$child"',
+        'exec bun "$TAURI_JS" "$@"',
+    ):
+        if marker not in graceful:
+            failures.append(f"scripts/tauri-graceful.sh lost graceful dev marker: {marker}")
 
     # The canonical one-command local flow must stay intact in local-run.sh.
     runner = read("scripts/local-run.sh")
@@ -81,6 +100,12 @@ def main() -> int:
     source = (vendored / "src/collections/ptr_slice.rs").read_text(errors="replace") if (vendored / "src/collections/ptr_slice.rs").exists() else ""
     if "ptr::read" not in source:
         failures.append("vendored glib PtrSlice soundness fix (ptr::read) is missing")
+    glib_lib = read("vendor/glib-0.18.5/src/lib.rs")
+    for lint in ("mismatched_lifetime_syntaxes", "unused_parens"):
+        if f"#![allow({lint})]" not in glib_lib:
+            failures.append(
+                f"vendored glib crate root no longer suppresses the {lint} warning"
+            )
     tracked = subprocess.run(
         ["git", "ls-files", "vendor/glib-0.18.5"],
         cwd=ROOT,
@@ -113,7 +138,7 @@ def main() -> int:
             print(f"  {f}", file=sys.stderr)
         print(f"{len(failures)} build wiring failure(s)", file=sys.stderr)
         return 1
-    print("Build wiring OK: tauri dev -> Vite 1420 -> frontend dist; vendored glib patch present")
+    print("Build wiring OK: tauri dev -> Vite 1420 -> frontend dist; graceful stop; vendored glib patch warning-free")
     return 0
 
 

@@ -10,6 +10,17 @@
   tag object SHA with the commit SHA. `scripts/check-workflows.py` rejects the
   mixed comparison and `scripts/tests/test_workflow_triggers.py` covers the
   annotated-tag mutation.
+- `tauri dev` now shuts down cleanly through `scripts/tauri-graceful.sh` (wired
+  in `desktop/package.json`), and `cargo check`/`tauri dev` emit zero vendored
+  `glib` warnings: the wrapper isolates the dev session so Ctrl+C/SIGTERM/SIGHUP
+  becomes one SIGINT and exits 0 instead of Bun's `script "dev" exited with
+  code 143` or Tauri's non-zero `beforeDevCommand`, while real failures stay
+  non-zero (a second Ctrl+C escalates to SIGTERM, a third to SIGKILL); targeted
+  crate-root lint allows in `vendor/glib-0.18.5/src/lib.rs` replace the 34
+  warnings without touching the soundness patch. `scripts/check-build-wiring.py`
+  now guards the wrapper markers, package-script wiring, glib tree hash and both
+  lint attributes, and `scripts/tests/test_dev_shutdown.py` covers signal
+  forwarding, zero/non-zero exits and pass-through commands.
 
 ## [0.8.0] - 2026-12-22
 

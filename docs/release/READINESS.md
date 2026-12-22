@@ -6,6 +6,25 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (post-release dev shutdown clean; vendored glib warnings silenced)
+
+- `tauri dev` now launches through `scripts/tauri-graceful.sh` from
+  `desktop/package.json`. A terminal interrupt (SIGINT), SIGTERM or SIGHUP becomes one SIGINT for
+  the isolated dev session; the wrapper drains Vite/cargo/app and exits 0 with
+  no Bun `script "dev" exited with code 143` or Tauri non-zero
+  `beforeDevCommand` error. Real failures stay non-zero; repeat signals
+  escalate to SIGTERM then SIGKILL. Non-dev Tauri commands pass through.
+- The pinned `vendor/glib-0.18.5` tree now suppresses the two newer-Rust style
+  lints at its crate root (`mismatched_lifetime_syntaxes`, `unused_parens`),
+  removing the 34 warnings while keeping the RUSTSEC-2024-0429 soundness patch
+  and reviewed tree hash current. `scripts/check-build-wiring.py` fails closed
+  on the wrapper wiring, glib hash or missing lint attributes, and the new
+  `scripts/tests/test_dev_shutdown.py` is wired into `scripts/check-all.sh`.
+- Proof: `cargo check` clean, real Tauri dev stop returned 0 with no leftover
+  processes or busy port 1420, the new tests/documentation sync pass, and the
+  full static/deep audit is rerun on the final tree. `v0.8.0` stays published
+  at `997b2625`; this post-release fix is recorded under `[Unreleased]`.
+
 ### Update 2026-12-22 (0.8.0 published and verified)
 
 - **Signed tag:** `v0.8.0` is an annotated signed tag with object

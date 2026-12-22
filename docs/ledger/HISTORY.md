@@ -1,3 +1,27 @@
+## 2026-12-22 Graceful dev stop and warning-free vendored glib
+
+`tauri dev` stopped noisily when the outer Bun process received SIGTERM: Bun
+printed `script "dev" exited with code 143` and Tauri reported `The
+"beforeDevCommand" terminated with a non-zero status code.`, and `cargo check`
+printed 34 vendored `glib` style warnings. Added `scripts/tauri-graceful.sh`
+and wired `desktop/package.json` to it: `dev` runs the Tauri CLI in its own
+session, traps INT/TERM/HUP and forwards one SIGINT to the whole session,
+drains Vite/cargo/app, exits 0 for an intentional stop and preserves real
+failure codes; a second signal escalates to SIGTERM and a third to SIGKILL,
+while non-dev commands pass through unchanged. Added crate-root
+`#![allow(mismatched_lifetime_syntaxes)]` and `#![allow(unused_parens)]` to
+`vendor/glib-0.18.5/src/lib.rs`; refreshed the reviewed glib tree hash in
+`scripts/check-build-wiring.py` and made it require the wrapper markers, the
+package script wiring, and both lint attributes. Added
+`scripts/tests/test_dev_shutdown.py` (4 tests: wiring, signal forwarding for
+SIGTERM/SIGINT/SIGHUP, nonzero real failure, non-dev pass-through) and wired it
+into `scripts/check-all.sh`. Updated `docs/documentation/SCRIPTS.md`, the
+development and troubleshooting guides with the MDX mirror, and release/ledger
+records; `CHANGELOG.md` records the fix under `[Unreleased]`. Real dev run over
+`bun run --cwd desktop tauri dev` plus SIGTERM returned 0 with no warning/error
+lines, no leftover app/Vite/Tauri/rustc processes, and port 1420 free; the
+signed `v0.8.0` tag was not modified.
+
 ## 2026-12-22 Signer verifies annotated tag object and peeled commit (fix after v0.8.0 tag)
 
 `Sign Release Tag` run `51040778006` on `997b2625` signed and pushed the valid

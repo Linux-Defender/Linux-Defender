@@ -10,6 +10,7 @@ application runtime dependencies.
 - `scripts/audit-consistency.sh` — full audit: builds, tests, clippy, static checks, git/CI sync (pre-push runs it).
 - `scripts/update-all.sh` — single regeneration entry point for POT, catalogs, translation review, doc map, and (with `--full`) locked packaging sources; verifies with `check-all.sh`.
 - `scripts/local-run.sh` — canonical local command: sync deps and start Tauri from any directory, free stale port 1420, `--pull` for the one merged command (fast-forward pull then dev run), `--verify` for all builds/tests/formats/gates, `--audit` for deep audit.
+- `scripts/tauri-graceful.sh` — runs the Tauri CLI through `desktop/package.json`; for `dev` it starts the CLI in its own session, converts the terminal interrupt (SIGINT), SIGTERM or SIGHUP into one SIGINT for that session, drains Vite/cargo/app, and exits 0 so Bun no longer prints `script "dev" exited with code 143` or Tauri reports a non-zero beforeDevCommand. Non-dev commands pass through unchanged.
 - `scripts/merge-catalogs.py` — regenerate POT, merge it into every active gettext catalog, and give only *newly added* messages the documented English fallback; existing translations, deliberately empty pending entries, plural forms and obsolete `#~` history are never rewritten.
 - `scripts/generate-doc-map.py` — regenerate `docs/DOC-MAP.md`.
 - `scripts/generate-translation-review.py` — regenerate `po/TRANSLATION-REVIEW.md`; draft locales (`po/DRAFT_LINGUAS`) are labelled and excluded from the candidate review.
@@ -81,7 +82,7 @@ application runtime dependencies.
 - `scripts/check-credential-sealing.py` — every stored credential (VirusTotal, urlscan, URLhaus, Portmaster) is sealed with AES-256-GCM under an HKDF-SHA256 key derived from the machine id and authenticated per account before it can reach `settings.json`; it fails when the write path stops sealing, when a secret key is added without being sealed, when the read path stops opening, when an unsealable value would fall through to plaintext, when the reviewed construction or random-nonce source changes, or when the docs stop saying the fallback is sealed.
 - `scripts/check-frontend-guards.py` — no view maps over a value whose parent is guarded but whose own field is not (`x?.y.map` guards `x`, never `y`); this is the shape that produced ten identical 12KB screenshots of a blank window. Static arrays are allowlisted explicitly rather than by pattern. It also rejects post-ES2022 runtime built-ins (`Promise.withResolvers`, `Object.groupBy`, `Map.groupBy`, `Array.fromAsync`, `.toSorted`/`.toReversed`/`.toSpliced`/`.isWellFormed`/`.toWellFormed`) that older WebKitGTK 4.1 baselines such as Ubuntu 22.04 do not provide; `scripts/tests/test_frontend_guards.py` includes a failing fixture for that rule.
 - `scripts/check-boot-diagnostics.py` — pre-React placeholder, CSP-safe boot script, host-aware log path, and blank-window probe.
-- `scripts/check-build-wiring.py` — `tauri dev` → Vite → `dist`, vendored glib patch.
+- `scripts/check-build-wiring.py` — `tauri dev` → Vite → `dist`, graceful-stop wrapper, and the warning-free vendored glib patch (hash + crate-root lint attributes).
 - `scripts/check-url-list-layout.py` — full-width provider URL rows with wrapped URLs and unsqueezed Remove buttons.
 - `scripts/check-metric-grid-layout.py` — Overview and Statistics start on matching all-time totals, and the Overview four-card grid stays balanced until four columns fit.
 - `scripts/tests/test_metric_grid_layout.py` — negative tests proving the metric-grid guard fails closed when the balanced columns or the Overview class disappear.
@@ -173,6 +174,7 @@ application runtime dependencies.
 - `scripts/install-nemo-actions.sh` (host-side installer from this checkout), `scripts/linux-defender-scan-nautilus.sh`, `scripts/linux-defender-virustotal-nautilus.sh` — file-manager helpers.
 - `scripts/install-dev-integrations.sh` — user-level installer/remover for all eight file-manager actions when running the app from a source checkout (`--manager`, `--remove`); no root or `pkexec`.
 - `scripts/tests/test_dev_integrations.py` — regression tests for the source-checkout installer (all eight assets, local binary path, no privilege escalation).
+- `scripts/tests/test_dev_shutdown.py` — regression tests for the graceful Tauri dev wrapper: package wiring, SIGTERM/SIGINT/SIGHUP forwarding as SIGINT, zero exit on intentional stop, nonzero exit on real failure, pass-through for non-dev commands, and vendored-glib warning suppression markers.
 - `scripts/tests/test_adaptive_checks.py` — regression tests for the opt-in hash-only VirusTotal and bounded audit checks.
 - `scripts/tests/test_fleet3_fixes.py` — regression tests for the fleet wave 3 host-read, daemon-log, scheduler and path guards.
 

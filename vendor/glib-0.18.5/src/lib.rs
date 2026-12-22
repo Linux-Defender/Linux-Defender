@@ -3,6 +3,11 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 #![allow(clippy::missing_safety_doc)]
 #![allow(renamed_and_removed_lints)]
+// Linux Defender: this pinned EOL 0.18.5 tree is required by the GTK3/Tauri
+// stack. Newer Rust toolchains flag these two upstream style lints; keep
+// `cargo check` and `tauri dev` warning-free without rewriting vendored source.
+#![allow(mismatched_lifetime_syntaxes)]
+#![allow(unused_parens)]
 #![doc = include_str!("../README.md")]
 
 pub use bitflags;

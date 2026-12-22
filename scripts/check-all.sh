@@ -115,8 +115,9 @@ python3 scripts/tests/test_frontend_guards.py >/dev/null || fail "frontend guard
 python3 scripts/check-format-coverage.py || fail "seven-format documentation coverage"
 python3 scripts/tests/test_format_coverage.py >/dev/null || fail "format coverage guard tests"
 
-step "Dev/build wiring (tauri dev -> Vite -> dist, vendored glib patch)"
+step "Dev/build wiring (tauri dev -> Vite -> dist, graceful stop, vendored glib patch)"
 python3 scripts/check-build-wiring.py || fail "build wiring"
+python3 scripts/tests/test_dev_shutdown.py >/dev/null || fail "graceful dev shutdown tests"
 python3 scripts/check-release-profile.py || fail "release profile"
 python3 scripts/tests/test_release_profile.py >/dev/null || fail "release profile guard tests"
 python3 scripts/check-url-list-layout.py || fail "custom URL list layout"
