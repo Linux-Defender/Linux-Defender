@@ -14,9 +14,9 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
   900px/720px group-hiding rules; all 13 wrapped category tabs stay open at
   every supported width in `Preferences.tsx`/`styles.css`.
 - **Proof:** reliable guards now fail closed on any category dropdown or hidden
-  groups (`check-layout-fit.py`, 35 mutation tests); Playwright flows assert 13
-  visible category buttons and zero category selects at all 15 widths (46
-  flows), 58 axe runs, desktop typecheck/build, and the 14-capture screenshot
+  groups (`check-layout-fit.py`, 36 mutation tests, including any `<select>` inside
+  the category navigation); Playwright flows assert 13 visible category buttons
+  and zero category selects at all 15 widths (46 flows), 58 axe runs, desktop typecheck/build, and the 14-capture screenshot
   recapture matched pixel-for-pixel with `screenshots/verified.json` refreshed
   for the new UI digest. Docs, guides, release notes and ledgers synced.
 

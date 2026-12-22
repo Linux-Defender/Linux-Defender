@@ -1724,11 +1724,14 @@ describe("responsive layout", () => {
             .filter(visible)
             .filter((span) => span.scrollWidth > span.clientWidth + 1)
             .map((span) => `${span.innerText}: ${span.scrollWidth}/${span.clientWidth}`);
-          const categoryButtons = [...root.querySelectorAll(".preferences-navigation button")].filter(visible);
-          const prefNav = root.querySelector(".preferences-navigation") ? {
-            selectCount: root.querySelectorAll(".preferences-category-select").length,
+          const prefNavigation = root.querySelector(".preferences-navigation");
+          const categoryButtons = prefNavigation
+            ? [...prefNavigation.querySelectorAll("button")].filter(visible)
+            : [];
+          const prefNav = prefNavigation ? {
+            selectCount: prefNavigation.querySelectorAll("select").length,
             buttonCount: categoryButtons.length,
-            navHeight: root.querySelector(".preferences-navigation").getBoundingClientRect().height,
+            navHeight: prefNavigation.getBoundingClientRect().height,
           } : null;
           return {
             docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -1884,7 +1887,7 @@ describe("responsive layout", () => {
 
       await nav(app.page, "Preferences");
       await app.page.locator("section.content-page[data-page=\"preferences\"]:not([hidden])").waitFor();
-      assert.equal(await app.page.locator(".preferences-category-select").count(), 0,
+      assert.equal(await app.page.locator(".preferences-navigation select, .preferences-category-select").count(), 0,
         `${label}: Preferences rendered a compact category dropdown`);
       const chooseCategory = async (name) => {
         await app.page.locator(".preferences-navigation button", { hasText: name }).first().click();

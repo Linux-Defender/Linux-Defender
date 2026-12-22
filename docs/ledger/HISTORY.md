@@ -10,8 +10,10 @@ and all 13 visible category tabs at all 15 tested sizes; 46 flows pass. The
 desktop typecheck/build, 58 axe runs, and screenshot freshness recapture pass
 with all 14 captures pixel-identical (only `screenshots/verified.json` changes
 for the new source digest). `scripts/check-layout-fit.py` now rejects any
-category dropdown class or hidden preference groups, with 35 passing mutation
-tests in `scripts/tests/test_layout_fit.py`. Docs, guides, release notes,
+category dropdown class, any `<select>` inside `.preferences-navigation`, or hidden
+preference groups, with 36 passing mutation tests in `scripts/tests/test_layout_fit.py`.
+The follow-up removed the unused selector variable flagged by CodeQL and made the
+responsive flow count any select inside the navigation strip. Docs, guides, release notes,
 changelog, UI inventory, fork status and ledgers were synced.
 
 ## 2026-12-22 ClamUI tracker sweep, site parity, freshness and NixOS paths

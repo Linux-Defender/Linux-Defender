@@ -231,6 +231,13 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("no compact category dropdown")
 
+    def test_any_select_inside_the_preferences_navigation_is_rejected(self) -> None:
+        self.rewrite_preferences(
+            '<nav className="preferences-navigation" aria-label={_("Preference categories")}>',
+            '<nav className="preferences-navigation" aria-label={_("Preference categories")}>\n          <select aria-label="Preference categories" />',
+        )
+        self.assert_rejected("category navigation must render wrapped tabs")
+
     def test_hiding_preferences_groups_at_narrow_widths_is_rejected(self) -> None:
         self.rewrite(
             "@media (max-width: 720px) {\n",

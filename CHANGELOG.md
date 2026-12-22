@@ -343,9 +343,10 @@
   supported width, including the restored 900×700 default window, instead of
   replacing them with a compact category dropdown. Removed the category select
   from `Preferences.tsx` and its 900px/720px hiding rules from `styles.css`;
-  `scripts/check-layout-fit.py` and its mutation tests (35 total) fail closed if
-  the dropdown returns or category groups are hidden, and the Playwright
-  responsive sweep asserts all 13 tabs stay visible across every window size.
+  `scripts/check-layout-fit.py` and its mutation tests (36 total) fail closed if
+  any select returns inside the category navigation, a dropdown class returns,
+  or category groups are hidden, and the Playwright responsive sweep asserts all
+  13 tabs stay visible across every window size.
   Screenshots remain pixel-identical and `screenshots/verified.json` records the
   new UI digest.
 - Fixed the NixOS audit/firewall and forced-update path gap tracked by upstream

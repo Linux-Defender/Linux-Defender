@@ -239,6 +239,14 @@ def main() -> int:
         failures.append(
             "Preferences must keep its wrapped category tabs visible at every width; no compact category dropdown"
         )
+    nav_start = preferences_source.find('<nav className="preferences-navigation"')
+    nav_end = preferences_source.find("</nav>", nav_start) if nav_start >= 0 else -1
+    if nav_start < 0 or nav_end < 0:
+        failures.append("Preferences must keep the .preferences-navigation category tab strip")
+    elif re.search(r"<select\b", preferences_source[nav_start:nav_end]):
+        failures.append(
+            "Preferences category navigation must render wrapped tabs, not a dropdown"
+        )
     hidden_groups = [
         rule
         for width in ("max-width: 900px", "max-width: 720px")
