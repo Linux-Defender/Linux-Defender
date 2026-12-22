@@ -1,3 +1,50 @@
+## 2026-12-22 Signer verifies annotated tag object and peeled commit (fix after v0.8.0 tag)
+
+`Sign Release Tag` run `51040778006` on `997b2625` signed and pushed the valid
+`v0.8.0` tag, then exited red because its post-push check compared the remote
+annotated tag object SHA with the commit SHA. `.github/workflows/sign-release-tag.yml`
+now reads the local annotated tag object and its peeled `^{commit}` separately,
+selects the exact remote ref with `awk`, and checks both the fetched tag object
+and the peeled commit before `git tag -v`. `scripts/check-workflows.py` rejects
+the tag-object/commit confusion and a missing peeled check, and
+`scripts/tests/test_workflow_triggers.py` covers both mutations (33 tests
+pass). Fixed in `095e1dd0`; `v0.8.0` stayed at `997b2625` and was not moved or
+deleted. All push workflows on the fix commit are green, the full pre-push
+audit passed, and `CHANGELOG.md` records the post-release fix under
+`[Unreleased]`.
+
+## 2026-12-22 0.8.0 release published, verified and AUR re-pinned (release bookkeeping)
+
+The signed tag `v0.8.0` (annotated tag object `820c3a8be04a988ad70bf47c0ffac36700308af6`)
+points at `997b26255d43452fc50d9f84e54cc3a8fefcb9a5` and verifies against the
+checked-in `signing-key.asc` with fingerprint
+`F0325E26C3FD0BD872B623D7507AED3D98148CD6`. `Release` run `51040953401`
+completed success and attached exactly 20 non-zero assets to the draft: 4 DEB,
+4 RPM with `.asc`, 6 AppImage/`.sig`/`.zsync`, 2 Flatpak, 2 Snap, the CycloneDX
+SBOM and `SHA256SUMS`. Before publishing, `sha256sum -c SHA256SUMS` passed
+19/19; GPG verification passed for both AppImage `.sig` files, both RPM `.asc`
+files and the embedded `_gpgbuilder` signatures in all four DEBs; DEB control
+metadata reported Package/Version 0.8.0/Architecture, Flatpak refs named both
+architectures, SBOM JSON parsed, `gh attestation verify` returned success for a
+DEB and an AppImage, and the draft body matched `RELEASE_NOTES.md` without its
+title. Published with `gh release edit v0.8.0 --draft=false --latest`; the API
+and `gh release view` report not a draft, latest `v0.8.0`, 20 assets, published
+`2026-12-22T11:21:44Z`.
+
+AUR commit `18e11b9d` re-pinned both recipes and regenerated `.SRCINFO` files
+to the tag commit archive (`abecb3e1e4abb031dcd7acfd1fdf01fd7e1165f81120091c4e815c458cae23e8`);
+`scripts/check-packaging-consistency.py` passed all 7 formats and all push
+workflows on the AUR commit were green. `Deploy website` run `51053658186` on
+`095e1dd0` rebuilt the Pages site so its build-time latest-release lookup
+changed from `v0.7.6` to `v0.8.0`; live home/download/installation/signing
+pages show 0.8.0 and the header link is `v0.8.0`. `RELEASING.md` now records
+this post-publish dispatch, `scripts/check-root-release-docs.py` requires it,
+and `scripts/tests/test_root_release_docs.py` fails if it is removed. Release
+records, notes status, README links and `docs/README.md` now describe the
+published release; `CHANGELOG.md` records the post-release signer fix under
+`[Unreleased]`. Store uploads (Flathub/Snap/AUR) and all live desktop, Polkit,
+install, service and malware boundaries remain external and were not performed.
+
 ## 2026-12-22 Preferences keeps wrapped category tabs open at every width
 
 The restored 900×700 default window stays unchanged. `desktop/src/pages/Preferences.tsx`

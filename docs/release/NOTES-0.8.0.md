@@ -310,8 +310,10 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
 
 ## Release status
 
-The 0.8.0 release commit prepares the 20-asset GitHub release set (including
-both native AppImage architectures and classic Snap packages). Flatpak has no
-Flathub listing, there is no Snap Store publication, the AUR recipes are not
-submitted, and host ClamAV and FreshClam remain required. Re-run
-`scripts/release-readiness.py --check-ci` on the release commit before tagging.
+The 0.8.0 release is published as a 20-asset GitHub release (including both
+native AppImage architectures and classic Snap packages), attached to the
+signed `v0.8.0` tag at commit `997b2625`. Flatpak has no Flathub listing,
+there is no Snap Store publication, the AUR recipes are pinned to the released
+tag but remain unsubmitted, and host ClamAV and FreshClam remain required.
+The operator record and verification proof are in
+[READINESS.md](READINESS.md) and [REQUESTS.md](../ledger/REQUESTS.md).

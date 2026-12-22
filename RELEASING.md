@@ -245,6 +245,13 @@ Then verify the live surfaces:
 - The deployed website shows `DOCUMENTED_VERSION` (`X.Y.Z`) and its install
   commands; the `Deploy website` workflow on the release commit is green and the
   live page matches (bump the site constant in the release commit, not after).
+- After publishing, dispatch `gh workflow run deploy-website.yml --ref main` and
+  wait for green. The site header resolves the latest GitHub release at build
+  time, so the release-prep deploy (built while `vX.Y.Z` was still a draft)
+  still names the previous tag until this rebuild; confirm the live header link
+  points at `vX.Y.Z`. A `release`-triggered Pages deploy failed earlier with an
+  Azure `BlobNotFound` from deploy-pages, so this explicit dispatch is the
+  reliable post-publish step.
 - The tag signature verifies against `signing-key.asc` and the release notes
   are the text from `RELEASE_NOTES.md`.
 - Run the website's IndexNow helper if present and configured

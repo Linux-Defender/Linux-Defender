@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Signed-tag verification now checks the annotated tag object and its peeled
+  commit separately in `.github/workflows/sign-release-tag.yml` after the first
+  successful `v0.8.0` signer run pushed a valid tag but exited red comparing the
+  tag object SHA with the commit SHA. `scripts/check-workflows.py` rejects the
+  mixed comparison and `scripts/tests/test_workflow_triggers.py` covers the
+  annotated-tag mutation.
+
 ## [0.8.0] - 2026-12-22
 
 ### Added

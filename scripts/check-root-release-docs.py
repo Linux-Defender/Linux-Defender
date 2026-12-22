@@ -60,6 +60,7 @@ def check(root: Path) -> list[str]:
         "`GITHUB_TOKEN`",
         "gh workflow run sign-release-tag.yml",
         "gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z",
+        "gh workflow run deploy-website.yml",
         "scripts/release-readiness.py --check-ci",
         "scripts/pin-aur-release.py vX.Y.Z",
         "docs/release/STORES.md",

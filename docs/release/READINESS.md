@@ -6,13 +6,58 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
-### Update 2026-12-22 (0.8.0 signer self-check fixed)
+### Update 2026-12-22 (0.8.0 published and verified)
+
+- **Signed tag:** `v0.8.0` is an annotated signed tag with object
+  `820c3a8be04a988ad70bf47c0ffac36700308af6` at commit
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`. `Sign Release Tag` run
+  `51040778006` created and pushed it after signing and verifying in the runner;
+  it then exited red on its own post-push check (see the signer hardening
+  below), so the tag was never moved or recreated. `git tag -v v0.8.0` against
+  the checked-in `signing-key.asc` reports a good signature from
+  `F0325E26C3FD0BD872B623D7507AED3D98148CD6`.
+- **20-asset draft and publish:** `Release` run `51040953401` completed success
+  and created the draft from that tagged commit. The draft held exactly 20
+  non-zero assets (4 DEB, 4 RPM/`.asc`, 6 AppImage/`.sig`/`.zsync`, 2 Flatpak,
+  2 Snap, SBOM, `SHA256SUMS`). Verification before publishing passed:
+  `sha256sum -c SHA256SUMS` 19/19; detached GPG signatures on both AppImages
+  and both RPM helper packages; embedded `_gpgbuilder` signatures on all four
+  DEBs plus control metadata (Package/Version/Architecture) at 0.8.0; Flatpak
+  refs at `app/io.github.linuxdefender.linuxdefender/{x86_64,aarch64}/master`;
+  CycloneDX SBOM parsed as valid JSON with components; `gh attestation verify`
+  returned success for the DEB and AppImage; the release body matched
+  `RELEASE_NOTES.md` with the title line stripped. Published with
+  `gh release edit v0.8.0 --draft=false --latest`; the GitHub API
+  `/releases/latest` reports `v0.8.0`, `draft: false`, `prerelease: false`,
+  20 assets, published `2026-12-22T11:21:44Z`, and the release body keeps the
+  single `v0.8.0 is the latest published release` sentence.
+- **AUR and live surfaces:** commit `18e11b9d` re-pinned both AUR recipes and
+  regenerated `.SRCINFO` files to tag commit `997b2625` (archive SHA-256
+  `abecb3e1e4abb031dcd7acfd1fdf01fd7e1165f81120091c4e815c458cae23e8`);
+  `check-packaging-consistency.py` reports 7 formats OK. `Deploy website` run
+  `51053658186` (workflow dispatch on `095e1dd0`) succeeded; the live home,
+  download, installation and signing pages show 0.8.0 and the header's
+  latest-release link now points at `releases/tag/v0.8.0` (the earlier
+  release-prep deploy had cached the pre-publish `v0.7.6` tag; `RELEASING.md`
+  step 4 now records the post-publish dispatch and
+  `check-root-release-docs.py` guards it). Store channels remain unpublished
+  (no Flathub listing, no Snap Store publication, AUR recipes unsubmitted).
+- **Signer hardening:** commit `095e1dd0` checks the annotated tag object and
+  its peeled commit separately in `.github/workflows/sign-release-tag.yml`,
+  adds the mutation guard in `scripts/check-workflows.py` and
+  `scripts/tests/test_workflow_triggers.py`, and is included in
+  `CHANGELOG.md` under `[Unreleased]`. `v0.8.0` still points at `997b2625`;
+  no tag was moved or deleted. All push workflows on `095e1dd0` are green and
+  the full pre-push audit passed.
+
+### Update 2026-12-22 (0.8.0 signer self-check fixed; superseded by the publication update above)
 
 - The first `Sign Release Tag` dispatch on release-prep commit `0fa2ea31`
   (`51031006852`) imported the release key, signed and verified the tag in the
   runner, then failed in `Create and push the signed tag` because the step
-  re-checked `refs/tags/v$VERSION` locally *after* `git tag -s`; the tag was
-  never pushed and no remote `v0.8.0` tag or GitHub release exists.
+  re-checked `refs/tags/v$VERSION` locally *after* `git tag -s`; at that point
+  the tag had never been pushed and no remote `v0.8.0` tag or GitHub release
+  existed.
 - `.github/workflows/sign-release-tag.yml` now performs the local and remote
   absence checks before creating the tag; `scripts/check-workflows.py` rejects
   the self-check-after-signing order and `scripts/tests/test_workflow_triggers.py`

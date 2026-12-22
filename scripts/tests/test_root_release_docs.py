@@ -70,6 +70,16 @@ class RootReleaseDocsTests(unittest.TestCase):
         failures = checker.check(root)
         self.assertTrue(any("`GITHUB_TOKEN`" in f for f in failures), failures)
 
+    def test_post_publish_website_redispatch_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "gh workflow run deploy-website.yml"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "rebuild the site somehow", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("gh workflow run deploy-website.yml" in f for f in failures), failures)
+
     def test_old_design_path_fails(self) -> None:
         root = self.fixture()
         path = root / "website/README.md"

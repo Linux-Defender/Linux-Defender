@@ -199,7 +199,7 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 - [Upstream research](docs/upstream/README.md) — [repository inventory](docs/upstream/REPOSITORIES.md), [ClamUI changelog](docs/upstream/CHANGELOG.md), [freshness pin policy](docs/upstream/FRESHNESS.md), and [Lenspect review](docs/upstream/LENSPECT.md).
 - [Fork status](docs/clamui-fork/STATUS.md), [parity matrix](docs/clamui-fork/PARITY-MATRIX.md), and [rebrand audit](docs/clamui-fork/REBRAND.md) — what was ported, deferred, or superseded.
 - [Revival decisions](docs/revival/README.md) and the [request ledger](docs/ledger/REQUESTS.md) — every ask, the file that carries it, the check that proves it, and what is still open.
-- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.0 notes draft](docs/release/NOTES-0.8.0.md), and [store submission guide](docs/release/STORES.md).
+- [Final revival and release-readiness report](docs/release/READINESS.md), [0.8.0 release notes](docs/release/NOTES-0.8.0.md), and [store submission guide](docs/release/STORES.md).
 - [Security policy](SECURITY.md) — private reporting and the retained upstream notices.
 
 ## One product, one choice made for you
