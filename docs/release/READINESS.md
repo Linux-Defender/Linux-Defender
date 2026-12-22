@@ -38,9 +38,14 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
   on `b1382079`: `Dependency Audit` (`51175854191`) and `OSV Scan`
   (`51175854129`) found `domutils@3.2.2` advisories in `website/bun.lock`.
   Those are fixed by the `css-select@7.0.0` / `domutils@4.1.2` overrides and
-  regenerated website lockfile in this same commit; local `bun audit` and pinned
-  OSV-Scanner 2.7.1 report no findings, so the next `Main Health` sweep closes
-  #72. Full details are in `docs/ledger/HISTORY.md` and `docs/ledger/REQUESTS.md`.
+  regenerated website lockfile in `f9a57d01`; local `bun audit` and pinned
+  OSV-Scanner 2.7.1 report no findings, and all push workflows on `f9a57d01`
+  passed. `Main Health` run
+  [`51183942336`](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51183942336)
+  on `f9a57d01` then closed [issue #72](https://github.com/Linux-Defender/Linux-Defender/issues/72)
+  as completed on 2026-12-22T22:15:37Z, so the post-push dispatch and
+  `Main Health` closure are recorded in `docs/ledger/HISTORY.md` and
+  `docs/ledger/REQUESTS.md`. `v0.8.0` remains at `997b2625`.
 
 ### Update 2026-12-22 (post-release dev shutdown clean; vendored glib warnings silenced)
 

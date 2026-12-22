@@ -39,8 +39,10 @@ The website overrides now select `css-select@7.0.0` and `domutils@4.1.2`, and
 `website/bun.lock` was regenerated with the compatible `domhandler@6`,
 `dom-serializer@3` and `domelementtype@3` chain. `bun audit` is clean in
 website, desktop and MCP assist, pinned OSV-Scanner 2.7.1 prints `No issues
-found` with exit 0, `bun run check`/`bun run build`/built-link validation pass,
-and the next `Main Health` sweep closes issue #72.
+found` with exit 0, `bun run check`/`bun run build`/built-link validation pass.
+All 12 push workflows on `f9a57d01` then completed green, and `Main Health` run
+`51183942336` on `f9a57d01` closed issue #72 as completed on
+2026-12-22T22:15:37Z. `v0.8.0` remained at `997b2625`.
 
 ## 2026-12-22 Cloud Actions gate tolerates truncated API responses
 
