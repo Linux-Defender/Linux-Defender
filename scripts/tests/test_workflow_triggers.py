@@ -129,6 +129,39 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("missing annotated-tag verification", result.stderr)
 
+    def test_signer_secret_steps_must_skip_existing_tag(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        condition = "        if: steps.validate.outputs.tag_exists != 'true'\n"
+        self.assertEqual(text.count(condition), 3)
+        path.write_text(text.replace(condition, ""), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("secret signing steps must skip when tag_exists is true", result.stderr)
+
+    def test_signer_existing_tag_signature_check_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        old = '          git -C "$checkout" tag -v "v$VERSION"\n'
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, '          true\n'), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing existing signed tag signature verification", result.stderr)
+
+    def test_signer_clone_must_use_resolved_origin_url(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        old = 'git clone --quiet --no-checkout --no-tags --filter=blob:none "$remote_url" "$checkout"'
+        self.assertEqual(text.count(old), 2)
+        path.write_text(text.replace(old, old.replace('"$remote_url"', "origin")), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("git clone treats origin as a path, not a remote alias", result.stderr)
+
     def test_missing_deploy_workflow_fails_closed(self) -> None:
         root = self.fixture()
         (root / ".github/workflows/deploy-website.yml").unlink()

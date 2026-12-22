@@ -6,6 +6,32 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (issue #72: verified idempotent signer re-run)
+
+- Issue [#72](https://github.com/Linux-Defender/Linux-Defender/issues/72)
+  (`Failed runs on main`) listed failed `Sign Release Tag` run `51040778006` on
+  `997b2625`: attempt 1 signed and pushed the valid `v0.8.0` tag, then attempt 2
+  failed validation because `tag already exists`. The historical red run did not
+  mean the tag or release was invalid, and the immutable tag was not moved.
+- `.github/workflows/sign-release-tag.yml` now has an explicit idempotent
+  existing-tag path: if `refs/tags/vX.Y.Z` already exists on `origin`, it
+  requires the tag to peel to the requested commit on `main`, fetches the tag
+  into a clean clone, checks the remote tag object and peeled commit, imports
+  `signing-key.asc`, runs `git tag -v`, and skips all secret import, signing and
+  push steps. New tags still require both local and remote absence and
+  `origin/main` at the requested commit. The verification clone now resolves
+  `git remote get-url origin` instead of passing `origin` as a path.
+- Guards: `scripts/check-workflows.py` requires the `tag_exists` branches,
+  conditional existing-tag verification, secret-step conditions, resolved
+  clone URL and both object/peeled checks; `scripts/tests/test_workflow_triggers.py`
+  has 36 passing tests including mutations for removing secret conditions,
+  dropping signature verification and reverting the clone URL.
+- Proof: extracted `validate` and `Verify existing signed tag` steps passed
+  against a clean `997b2625` clone with the real `v0.8.0` tag (and failed on the
+  wrong commit), `check-workflows.py` is green, and the post-push dispatch and
+  `Main Health` closure are recorded in `docs/ledger/HISTORY.md` and
+  `docs/ledger/REQUESTS.md`. `v0.8.0` remains at `997b2625`.
+
 ### Update 2026-12-22 (post-release dev shutdown clean; vendored glib warnings silenced)
 
 - `tauri dev` now launches through `scripts/tauri-graceful.sh` from

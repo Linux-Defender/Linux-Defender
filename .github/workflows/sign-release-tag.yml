@@ -32,6 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Validate the requested tag
+        id: validate
         env:
           VERSION: ${{ inputs.version }}
           COMMIT: ${{ inputs.commit }}
@@ -40,15 +41,51 @@ jobs:
           [[ "$VERSION" =~ ^0\.[0-9]+\.[0-9]+$ ]] || { echo "invalid version" >&2; exit 1; }
           [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "invalid commit" >&2; exit 1; }
           test "$(git rev-parse HEAD)" = "$COMMIT"
-          test "$(git rev-parse origin/main)" = "$COMMIT"
           test "$(git show HEAD:Cargo.toml | sed -n "s/^version = \"\\(.*\\)\"/\\1/p" | head -1)" = "$VERSION"
           test "$(git show HEAD:RELEASE_NOTES.md | grep -c "\`v$VERSION\` is the latest published release")" -eq 1
-          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
+          tag_ref="refs/tags/v$VERSION"
+          remote_tag="$(git ls-remote --tags origin "$tag_ref")"
+          if [ -n "$remote_tag" ]; then
+            # A re-run after the release tag was already signed and published is
+            # an idempotent verification, never a second signing attempt.
+            git fetch --quiet origin "+$tag_ref:$tag_ref"
+            test "$(git rev-parse "$tag_ref^{commit}")" = "$COMMIT"
+            git merge-base --is-ancestor "$COMMIT" origin/main
+            echo "tag_exists=true" >> "$GITHUB_OUTPUT"
+            echo "v$VERSION already exists on origin for $COMMIT; verifying it instead of signing."
+          else
+            if git rev-parse -q --verify "$tag_ref" >/dev/null; then
+              echo "local tag exists but remote tag is missing" >&2
+              exit 1
+            fi
+            test "$(git rev-parse origin/main)" = "$COMMIT"
+            echo "tag_exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify existing signed tag
+        if: steps.validate.outputs.tag_exists == 'true'
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+        run: |
+          set -euo pipefail
+          tag_ref="refs/tags/v$VERSION"
+          tag_object="$(git ls-remote --tags origin "$tag_ref" | awk -v ref="$tag_ref" '$2 == ref {print $1}')"
+          test -n "$tag_object"
+          checkout="$(mktemp -d "$RUNNER_TEMP/verified-existing-tag.XXXXXXXX")"
+          remote_url="$(git remote get-url origin)"
+          git clone --quiet --no-checkout --no-tags --filter=blob:none "$remote_url" "$checkout"
+          git -C "$checkout" fetch --quiet origin "$tag_ref:$tag_ref"
+          test "$(git -C "$checkout" rev-parse "$tag_ref")" = "$tag_object"
+          test "$(git -C "$checkout" rev-parse "$tag_ref^{commit}")" = "$COMMIT"
+          gpg --batch --import signing-key.asc
+          git -C "$checkout" tag -v "v$VERSION"
 
       # The action configures git and caches the passphrase; the explicit steps
       # below prove the key decrypts and can sign before a tag exists, so a wrong
       # passphrase fails here instead of at `git tag -s`.
       - name: Import the release key
+        if: steps.validate.outputs.tag_exists != 'true'
         uses: crazy-max/ghaction-import-gpg@a5df6135843fedd691afbe38f541d68ee155b7fb # v7
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
@@ -64,6 +101,7 @@ jobs:
       # run proves the secret decrypts and signs before any tag exists. Every
       # removed line is here, only the fingerprint became an env var.
       - name: Import the release key with the secret (proof it decrypts)
+        if: steps.validate.outputs.tag_exists != 'true'
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -92,6 +130,7 @@ jobs:
           gpg --batch --verify /tmp/import-proof.sig RELEASE_NOTES.md
 
       - name: Create and push the signed tag
+        if: steps.validate.outputs.tag_exists != 'true'
         env:
           VERSION: ${{ inputs.version }}
           GH_TOKEN: ${{ github.token }}
@@ -134,7 +173,8 @@ jobs:
           # verification below can only be about the tag this run created.
           # (`git fetch --no-tags origin refs/tags/vX` writes no tag at all.)
           checkout="$(mktemp -d "$RUNNER_TEMP/verified-tag.XXXXXXXX")"
-          git clone --quiet --no-checkout --no-tags --filter=blob:none origin "$checkout"
+          remote_url="$(git remote get-url origin)"
+          git clone --quiet --no-checkout --no-tags --filter=blob:none "$remote_url" "$checkout"
           git -C "$checkout" fetch --quiet origin "refs/tags/v$VERSION:refs/tags/v$VERSION"
           test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION")" = "$tag_object"
           test "$(git -C "$checkout" rev-parse "refs/tags/v$VERSION^{commit}")" = "$COMMIT"

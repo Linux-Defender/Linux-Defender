@@ -16,8 +16,10 @@ Non-negotiables even before reading it:
   locally push a release tag; fix mistakes with a new patch version.
 - Never ask for or print the signing passphrase. `sign-release-tag.yml` signs
   from repository secrets; the version must match `Cargo.toml` and the
-  `RELEASE_NOTES.md` headline/latest-published sentence, and neither tag may
-  already exist locally or remotely.
+  `RELEASE_NOTES.md` headline/latest-published sentence. A new tag is created
+  only when it is absent locally and remotely; if the exact tag already exists
+  on `origin` for the requested commit on `main`, the signer re-verifies its
+  annotated signature and skips signing instead of failing.
 - The signer pushes with `GITHUB_TOKEN`, so dispatch `release.yml` explicitly
   against the signed tag when no run exists. Do not publish a draft until all
   20 expected assets, checksums, signatures, and attestations are verified.

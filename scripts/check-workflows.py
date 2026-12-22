@@ -346,6 +346,95 @@ def main() -> int:
                     "sign-release-tag.yml: missing annotated-tag verification: "
                     + requirement
                 )
+        if (
+            'remote_url="$(git remote get-url origin)"' not in after
+            or 'git clone --quiet --no-checkout --no-tags --filter=blob:none "$remote_url" "$checkout"'
+            not in after
+        ):
+            failures.append(
+                "sign-release-tag.yml: verification clone must use the resolved origin URL"
+            )
+    if (
+        'git clone --quiet --no-checkout --no-tags --filter=blob:none origin "$checkout"'
+        in signer
+    ):
+        failures.append(
+            "sign-release-tag.yml: git clone treats origin as a path, not a remote alias"
+        )
+
+    try:
+        signer_doc = yaml.load(signer, Loader=UniqueKeyLoader) or {}
+    except yaml.YAMLError:
+        failures.append("sign-release-tag.yml: invalid YAML")
+        signer_doc = {}
+    sign_jobs = signer_doc.get("jobs") if isinstance(signer_doc, dict) else {}
+    sign_job = (sign_jobs or {}).get("sign") if isinstance(sign_jobs, dict) else {}
+    sign_steps = sign_job.get("steps") if isinstance(sign_job, dict) else []
+    sign_steps = sign_steps if isinstance(sign_steps, list) else []
+    validate_step = next(
+        (step for step in sign_steps if isinstance(step, dict) and step.get("id") == "validate"),
+        None,
+    )
+    if not isinstance(validate_step, dict):
+        failures.append("sign-release-tag.yml: missing id: validate step for idempotent rerun")
+    else:
+        validate_script = str(validate_step.get("run", ""))
+        for marker, description in (
+            ('remote_tag="$(git ls-remote --tags origin "$tag_ref")"', "remote existing-tag probe"),
+            ('echo "tag_exists=true" >> "$GITHUB_OUTPUT"', "tag_exists=true result"),
+            ('echo "tag_exists=false" >> "$GITHUB_OUTPUT"', "tag_exists=false result"),
+            ('git merge-base --is-ancestor "$COMMIT" origin/main', "ancestor check for existing tag"),
+            ('test "$(git rev-parse origin/main)" = "$COMMIT"', "main-tip check for new tag"),
+        ):
+            if marker not in validate_script:
+                failures.append("sign-release-tag.yml: missing " + description)
+    existing_step = next(
+        (
+            step
+            for step in sign_steps
+            if isinstance(step, dict) and step.get("name") == "Verify existing signed tag"
+        ),
+        None,
+    )
+    if not isinstance(existing_step, dict):
+        failures.append("sign-release-tag.yml: missing existing signed tag verification step")
+    else:
+        if existing_step.get("if") != "steps.validate.outputs.tag_exists == 'true'":
+            failures.append(
+                "sign-release-tag.yml: existing signed tag verification must be conditional on tag_exists"
+            )
+        existing_script = str(existing_step.get("run", ""))
+        for marker, description in (
+            (
+                'test "$(git -C "$checkout" rev-parse "$tag_ref^{commit}")" = "$COMMIT"',
+                "existing signed tag peeled commit check",
+            ),
+            ("gpg --batch --import signing-key.asc", "existing signed tag public key import"),
+            ('git -C "$checkout" tag -v "v$VERSION"', "existing signed tag signature verification"),
+            ('remote_url="$(git remote get-url origin)"', "existing signed tag clone remote URL"),
+            (
+                'git clone --quiet --no-checkout --no-tags --filter=blob:none "$remote_url" "$checkout"',
+                "existing signed tag clone from the resolved remote",
+            ),
+        ):
+            if marker not in existing_script:
+                failures.append("sign-release-tag.yml: missing " + description)
+    secret_steps = [
+        step
+        for step in sign_steps
+        if isinstance(step, dict)
+        and (
+            "secrets.GPG_PRIVATE_KEY" in str(step)
+            or "secrets.GPG_PASSPHRASE" in str(step)
+        )
+    ]
+    if not secret_steps:
+        failures.append("sign-release-tag.yml: release-key secret steps disappeared")
+    for step in secret_steps:
+        if step.get("if") != "steps.validate.outputs.tag_exists != 'true'":
+            failures.append(
+                "sign-release-tag.yml: secret signing steps must skip when tag_exists is true"
+            )
 
     import re as _re
     for path in sorted((ROOT / ".github/workflows").glob("*.yml")):

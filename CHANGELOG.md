@@ -4,6 +4,18 @@
 
 ### Fixed
 
+- `Sign Release Tag` can now be re-run safely after a release is published:
+  when `refs/tags/vX.Y.Z` already exists on `origin`, it confirms the tag peels
+  to the requested commit on `main`, verifies the remote annotated tag object
+  and signature in a clean clone with the checked-in release key, and skips all
+  secret import, signing and push steps. A new tag still goes through the
+  original fail-closed creation path. The verification clone now uses the
+  resolved `origin` URL instead of treating `origin` as a filesystem path.
+  `scripts/check-workflows.py` guards the `tag_exists` branch, secret-step
+  conditions and clone URL, and `scripts/tests/test_workflow_triggers.py` has
+  36 passing tests including the new mutations. This clears the historical red
+  signer run behind [issue #72](https://github.com/Linux-Defender/Linux-Defender/issues/72)
+  without moving, deleting or re-signing `v0.8.0`.
 - Signed-tag verification now checks the annotated tag object and its peeled
   commit separately in `.github/workflows/sign-release-tag.yml` after the first
   successful `v0.8.0` signer run pushed a valid tag but exited red comparing the

@@ -1,3 +1,32 @@
+## 2026-12-22 Idempotent signed-tag rerun clears failed signer issue #72
+
+Issue #72 (`Failed runs on main`) listed failed `Sign Release Tag` run
+`51040778006` at commit `997b2625`. Attempt 1 had signed and pushed the valid
+immutable `v0.8.0` tag; the rerun attempt then failed in validation because the
+tag already existed, leaving a permanent red run that `Main Health` kept
+reporting even though the tag and 20-asset release were valid.
+
+`.github/workflows/sign-release-tag.yml` now handles an existing remote tag as
+an explicit idempotent verification path (`tag_exists=true`): it checks the tag
+peels to the requested commit on `main`, fetches it into a clean clone, verifies
+the remote tag object and peeled commit, imports `signing-key.asc`, and runs
+`git tag -v`; the secret import, signing and push steps are all conditioned to
+skip when the tag exists. Creating a new tag still requires both local and
+remote absence plus `origin/main` equal to the requested commit. While testing
+the path locally, the existing clone command was found to pass `origin` as a
+filesystem path, which would have failed at `git clone`; both clone sites now
+use `git remote get-url origin`.
+
+`scripts/check-workflows.py` guards the `tag_exists` branches, conditional
+existing-tag verification, secret-step conditions, resolved clone URL and
+object/peeled checks. `scripts/tests/test_workflow_triggers.py` has 36 passing
+tests, including three new mutations for removing secret-step conditions,
+dropping signature verification and reverting the clone URL. Local extraction
+of the validate and existing-tag steps passed against a clean `997b2625` clone
+with the real tag and failed on a wrong commit. The redispatch and issue
+closure are recorded in `docs/ledger/REQUESTS.md`; `v0.8.0` stayed at
+`997b2625` with tag object `820c3a8be04a988ad70bf47c0ffac36700308af6`.
+
 ## 2026-12-22 Cloud Actions gate tolerates truncated API responses
 
 Two `deep-audit.sh` runs failed on `check-cloud-actions.py` with

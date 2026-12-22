@@ -123,8 +123,18 @@ Never create, push, force-update, or delete a release tag locally. The tag
 signer workflow imports the release key from repository secrets, proves the
 key decrypts and signs, validates the requested version against the workspace
 manifest and `RELEASE_NOTES.md`, checks that neither the local nor remote tag
-exists, creates the signed tag at the exact full SHA, pushes it twice
-(origin/token), and clones the remote tag back to verify its signature.
+exists before creating a new tag, creates the signed tag at the exact full SHA,
+pushes it twice (origin/token), and clones the remote tag back to verify its
+signature.
+
+If `refs/tags/vX.Y.Z` already exists on `origin`, the signer uses an idempotent
+verification path instead of signing again: it requires the tag to peel to the
+requested commit on `main`, checks the remote annotated tag object and peeled
+commit in a clean clone, imports the checked-in public key, verifies
+`git tag -v`, and skips every secret import, signing and push step. This makes
+re-running a historical red signer after publication safe while never moving,
+deleting or re-signing the tag. A tag that exists locally but not remotely, or
+points anywhere else, still fails closed.
 
 ```bash
 gh workflow run sign-release-tag.yml \
