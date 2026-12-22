@@ -27,6 +27,21 @@ with the real tag and failed on a wrong commit. The redispatch and issue
 closure are recorded in `docs/ledger/REQUESTS.md`; `v0.8.0` stayed at
 `997b2625` with tag object `820c3a8be04a988ad70bf47c0ffac36700308af6`.
 
+Post-push `Sign Release Tag` run `51175941144` on `b1382079` confirmed the fix
+in CI: `Validate the requested tag` and `Verify existing signed tag` passed, the
+three secret/signing/push steps were skipped, and the run completed green in 8
+seconds without changing the tag. `Main Health` run `51176046203` then dropped
+the stale signer row, but the same push had two independent failures:
+`Dependency Audit` (`51175854191`) failed `bun audit` and `OSV Scan`
+(`51175854129`) failed on six GHSA advisories for `domutils@3.2.2` in
+`website/bun.lock` (transitive through `astro › svgo@4.1.0 › css-select@6.0.0`).
+The website overrides now select `css-select@7.0.0` and `domutils@4.1.2`, and
+`website/bun.lock` was regenerated with the compatible `domhandler@6`,
+`dom-serializer@3` and `domelementtype@3` chain. `bun audit` is clean in
+website, desktop and MCP assist, pinned OSV-Scanner 2.7.1 prints `No issues
+found` with exit 0, `bun run check`/`bun run build`/built-link validation pass,
+and the next `Main Health` sweep closes issue #72.
+
 ## 2026-12-22 Cloud Actions gate tolerates truncated API responses
 
 Two `deep-audit.sh` runs failed on `check-cloud-actions.py` with

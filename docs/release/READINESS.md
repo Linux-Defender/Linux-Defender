@@ -28,9 +28,19 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
   dropping signature verification and reverting the clone URL.
 - Proof: extracted `validate` and `Verify existing signed tag` steps passed
   against a clean `997b2625` clone with the real `v0.8.0` tag (and failed on the
-  wrong commit), `check-workflows.py` is green, and the post-push dispatch and
-  `Main Health` closure are recorded in `docs/ledger/HISTORY.md` and
-  `docs/ledger/REQUESTS.md`. `v0.8.0` remains at `997b2625`.
+  wrong commit). Post-push `Sign Release Tag` run
+  [`51175941144`](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51175941144)
+  on `b1382079` passed both verification steps, skipped all three secret/signing/push
+  steps, and completed green in 8s; `v0.8.0` remained at `997b2625`.
+  `Main Health` run
+  [`51176046203`](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51176046203)
+  then dropped the stale signer row but refreshed issue #72 for two push failures
+  on `b1382079`: `Dependency Audit` (`51175854191`) and `OSV Scan`
+  (`51175854129`) found `domutils@3.2.2` advisories in `website/bun.lock`.
+  Those are fixed by the `css-select@7.0.0` / `domutils@4.1.2` overrides and
+  regenerated website lockfile in this same commit; local `bun audit` and pinned
+  OSV-Scanner 2.7.1 report no findings, so the next `Main Health` sweep closes
+  #72. Full details are in `docs/ledger/HISTORY.md` and `docs/ledger/REQUESTS.md`.
 
 ### Update 2026-12-22 (post-release dev shutdown clean; vendored glib warnings silenced)
 

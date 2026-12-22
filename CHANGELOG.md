@@ -4,6 +4,15 @@
 
 ### Fixed
 
+- Fixed the two red push checks on `b1382079` (`Dependency Audit` run
+  `51175854191` and `OSV Scan` run `51175854129`): `website/bun.lock` carried
+  `domutils@3.2.2` transitively through `astro › svgo@4.1.0 › css-select@6.0.0`,
+  which now has six GHSA advisories fixed in `domutils@4.1.0`. The website
+  overrides now select `css-select@7.0.0` and `domutils@4.1.2` (with the
+  compatible `domhandler@6`/`dom-serializer@3`/`domelementtype@3` chain) and
+  `website/bun.lock` was regenerated. `bun audit` reports zero vulnerabilities
+  in website, desktop and MCP assist; pinned OSV-Scanner 2.7.1 reports `No
+  issues found`; `bun run check`, `bun run build` and built-link validation pass.
 - `Sign Release Tag` can now be re-run safely after a release is published:
   when `refs/tags/vX.Y.Z` already exists on `origin`, it confirms the tag peels
   to the requested commit on `main`, verifies the remote annotated tag object
