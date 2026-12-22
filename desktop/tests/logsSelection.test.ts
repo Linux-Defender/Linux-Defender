@@ -35,3 +35,25 @@ describe("log selection", () => {
     expect(source).toMatch(/aria-current=\{selected\?\.id === entry\.id \? "true" : undefined\}/);
   });
 });
+
+
+describe("daemon live refresh countdown", () => {
+  test("shows a one-second countdown and refreshes at the three-second boundary", () => {
+    expect(source).toContain("const LIVE_REFRESH_SECONDS = 3;");
+    const effect = source.slice(source.indexOf("if (!active || tab !== \"daemon\""), source.indexOf("// Clicking the selected row"));
+    expect(effect).toContain("let remaining = LIVE_REFRESH_SECONDS;");
+    expect(effect).toContain("window.setInterval(() => {");
+    expect(effect).toContain("}, 1000);");
+    expect(effect).toContain("remaining -= 1;");
+    expect(effect).toContain("if (remaining <= 0)");
+    expect(effect).toContain("void refreshDaemon();");
+    expect(effect).not.toContain("3000");
+  });
+
+  test("renders the countdown as a quiet timer beside the status, not a notice block", () => {
+    expect(source).toContain('role="timer"');
+    expect(source).toContain('aria-live="off"');
+    expect(source).toContain('_("Refresh in {seconds} s", { seconds: liveCountdown })');
+    expect(source).not.toContain("Live refresh is active every 3 seconds.");
+  });
+});

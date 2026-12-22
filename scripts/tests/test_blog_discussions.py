@@ -322,8 +322,14 @@ class DiscussionTests(TestCase):
         """The blog is not the only way in; the header and the landing page agree."""
         icons = checker.ROOT / "website/src/components/StarlightSocialIcons.astro"
         source = icons.read_text(encoding="utf-8")
-        self.assertIn("/discussions", source)
-        self.assertIn("/issues/new/choose", source)
+        links = (checker.ROOT / "website/src/content/links.ts").read_text(encoding="utf-8")
+        # The shared link module keeps header, hero, and integration docs from
+        # drifting to different URLs, so the guard follows the constants instead
+        # of demanding literal URLs in each component.
+        self.assertIn("DISCUSSIONS_URL", source)
+        self.assertIn("REPORT_ISSUE_URL", source)
+        self.assertIn("/discussions", links)
+        self.assertIn("/issues/new/choose", links)
         landing = checker.ROOT / "website/src/content/docs/docs/index.md"
         text = landing.read_text(encoding="utf-8")
         # The landing page must name the doors a reader actually has. The header

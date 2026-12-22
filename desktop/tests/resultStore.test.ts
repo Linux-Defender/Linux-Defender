@@ -41,6 +41,15 @@ describe("result store", () => {
     expect((trimmed as { threat_details_truncated?: boolean }).threat_details_truncated).toBe(true);
   });
 
+  test("caps large exclusion-rule arrays so reloads survive quota limits", () => {
+    const trimmed = trimmedForStorage({
+      status: "clean",
+      excluded_rules: Array.from({ length: 1_000 }, (_, index) => ({ rule: `rule-${index}`, kind: "directory", count: 1 })),
+    }) as { excluded_rules: unknown[]; excluded_rules_truncated?: boolean };
+    expect(trimmed.excluded_rules.length).toBeLessThan(500);
+    expect(trimmed.excluded_rules_truncated).toBe(true);
+  });
+
   test("transient results reach a lazy page without being persisted", () => {
     const storage = fakeStorage(4096);
     const store = createResultStore(() => storage);

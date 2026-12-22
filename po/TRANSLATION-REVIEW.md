@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2006 translated messages. | 156 |
-| es | 2006 translated messages. | 157 |
-| et | 2006 translated messages. | 56 |
-| fr | 2006 translated messages. | 157 |
-| hu | 2006 translated messages. | 157 |
-| it | 2006 translated messages. | 157 |
-| ja (draft, not shipped) | 1385 translated messages, 621 untranslated messages. | n/a |
-| nb | 2006 translated messages. | 157 |
-| pt_BR | 2006 translated messages. | 157 |
-| vi | 2006 translated messages. | 164 |
-| zh_CN | 2006 translated messages. | 157 |
-| sv | 2006 translated messages. | 61 |
+| de | 2018 translated messages. | 155 |
+| es | 2018 translated messages. | 156 |
+| et | 2018 translated messages. | 56 |
+| fr | 2018 translated messages. | 156 |
+| hu | 2018 translated messages. | 156 |
+| it | 2018 translated messages. | 156 |
+| ja (draft, not shipped) | 1385 translated messages, 633 untranslated messages. | n/a |
+| nb | 2018 translated messages. | 156 |
+| pt_BR | 2018 translated messages. | 156 |
+| vi | 2018 translated messages. | 163 |
+| zh_CN | 2018 translated messages. | 156 |
+| sv | 2018 translated messages. | 61 |
 
 ## de
 
@@ -69,7 +69,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 116 more
+- … 115 more
 
 ## es
 
@@ -113,7 +113,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## et
 
@@ -201,7 +201,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## hu
 
@@ -245,7 +245,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## it
 
@@ -289,7 +289,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## nb
 
@@ -333,7 +333,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## pt_BR
 
@@ -377,7 +377,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## vi
 
@@ -421,7 +421,7 @@ expected state, not a gap in a shipped language.
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- … 124 more
+- … 123 more
 
 ## zh_CN
 
@@ -465,7 +465,7 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 117 more
+- … 116 more
 
 ## sv
 
@@ -513,7 +513,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1385 translated messages, 621 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1385 translated messages, 633 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

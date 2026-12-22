@@ -2,7 +2,38 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-21. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+
+## Current handoff state (2026-12-22, for the next model)
+
+### Update 2026-12-22 (ClamUI tracker sweep, site parity and NixOS host paths)
+
+- **Upstream coverage:** reviewed all 32 open ClamUI issues and open PR #672 at
+  pinned `30dadbfd` plus the saved 671-issue/410-PR history; every item is
+  dispositioned in `docs/clamui-fork/PARITY-MATRIX.md`. `parity-lock.json` now
+  pins `clamui-issues`, `clamui-pulls` and `clamui-blog` reviewed 2026-12-22;
+  `scripts/check-upstream-freshness.py` reports zero drift and its 26 tests pass.
+- **Ported/verified work:** daemon **Refresh in N s** countdown (PR #672),
+  excluded-rule and skipped-symlink diagnostics (#541/#605), quarantine cleanup
+  preview with backend count/size/cutoff (#542), trusted v2 quarantine directory
+  identity (#535/#649), EICAR isolation (#543), YARA-X (#655), database fallback
+  (#606); NixOS host tools now resolve through `/run/current-system/sw/bin` and
+  `/run/wrappers/bin` (upstream #561/#564) with 371 passing core lib tests.
+- **Site parity:** shared Report issue links in desktop/mobile/docs headers,
+  docs Home link, local SVG covers for all five blog posts, three upstream
+  feature cards, and a blinking reduced-motion-safe terminal caret, guarded by
+  16 UI guard tests. Website check/build/a11y/axe/Lighthouse and local light/dark
+  desktop/mobile review passed.
+- **Synced records:** UI inventory, design notes, scanning/quarantine/history
+  guides + MDX mirrors, Nix README, catalogs (2,018 messages; Japanese draft
+  1,385/2,018), status/ledgers, changelog and release notes. Proof on the final
+  tree: 46 Playwright flows, 58 desktop axe runs, desktop typecheck/build, Bun
+  tests, core/workspace Rust tests, freshness parity guards, translation/POT
+  checks, full static/deep audit and post-push workflow verification. Boundaries
+  remain external/manual actions (live Polkit, installs, service changes,
+  desktop pointer/tray, external submissions, store uploads, malware samples);
+  upstream-only Nixpkgs submission (#652), Polish catalog (#600) and COSMIC/NixOS
+  auto-upgrade audit enhancement (#277) are documented non-local boundaries.
 
 ## Current handoff state (2026-12-21, for the next model)
 

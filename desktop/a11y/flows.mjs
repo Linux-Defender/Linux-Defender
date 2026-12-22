@@ -329,6 +329,50 @@ describe("quarantine", () => {
     await app.close();
   });
 
+  test("cleanup shows the backend preview and stays disabled when nothing is old enough", async () => {
+    const app = await openApp();
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.getByRole("button", { name: "Clear Old Items", exact: true }).click();
+    const dialog = app.page.getByRole("dialog", { name: "Clear Old Quarantine Items?" });
+    await dialog.getByText("No quarantine entries are older than 30 days. Nothing will be deleted.", { exact: true }).waitFor();
+    assert.equal(await dialog.getByRole("button", { name: "Clear Old Items", exact: true }).isDisabled(), true);
+    assert.deepEqual(await app.calls("quarantine.cleanup_preview"), [{ days: 30 }]);
+    assert.deepEqual(await app.calls("quarantine.cleanup"), []);
+    await dialog.getByRole("button", { name: "Cancel", exact: true }).click();
+    await app.close();
+  });
+
+  test("cleanup asks before deleting every old entry reported by the preview", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "quarantine.cleanup_preview": () => ({ days: 30, count: 2, total_size: 42, cutoff: "2026-11-21T00:00:00Z" }),
+        "quarantine.cleanup": () => ({ removed: 2 }),
+      };
+    });
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.getByRole("button", { name: "Clear Old Items", exact: true }).click();
+    const dialog = app.page.getByRole("dialog", { name: "Clear Old Quarantine Items?" });
+    await dialog.getByText(/This permanently deletes 2 quarantine entries older than 30 days/).waitFor();
+    assert.deepEqual(await app.calls("quarantine.cleanup"), []);
+    await dialog.getByRole("button", { name: "Clear Old Items", exact: true }).click();
+    await app.page.locator(".toast.success").waitFor();
+    assert.deepEqual(await app.calls("quarantine.cleanup"), [{ days: 30 }]);
+    await app.close();
+  });
+
+  test("a failed cleanup preview blocks deletion and shows its reason", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "quarantine.cleanup_preview": () => { throw "the quarantine database is busy"; } };
+    });
+    await nav(app.page, "Quarantine (Ctrl+5)");
+    await app.page.getByRole("button", { name: "Clear Old Items", exact: true }).click();
+    const dialog = app.page.getByRole("dialog", { name: "Clear Old Quarantine Items?" });
+    await dialog.getByText("Failed to check old quarantine entries: the quarantine database is busy", { exact: true }).waitFor();
+    assert.equal(await dialog.getByRole("button", { name: "Clear Old Items", exact: true }).isDisabled(), true);
+    assert.deepEqual(await app.calls("quarantine.cleanup"), []);
+    await app.close();
+  });
+
   test("a failed delete keeps the entry and shows the runtime's reason", async () => {
     const app = await openApp(() => {
       window.__mockOverrides = { "quarantine.delete": () => { throw "the quarantined payload failed its integrity check"; } };

@@ -2,6 +2,7 @@
 import ProductPreview from "./ProductPreview.astro";
 import TerminalDemo from "./TerminalDemo.astro";
 import { DOCUMENTED_VERSION } from "../content/latest-release";
+import { REPORT_ISSUE_URL } from "../content/links";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 // The badge states the release this build documents, never the GitHub API's
 // idea of "latest": after a tag is created but before the draft is published the
@@ -107,7 +108,7 @@ const starUrl = `${repo}/stargazers`;
         ))}
       </ul>
       <p class="mt-4 text-xs text-white/50">
-        <a class="text-guard-sage hover:text-white" href="https://github.com/Linux-Defender/Linux-Defender/issues/new/choose" rel="noopener">Report an issue</a> or read the
+        <a class="text-guard-sage hover:text-white" href={REPORT_ISSUE_URL} rel="noopener">Report an issue</a> or read the
         <a class="text-guard-sage hover:text-white" href={`${base}/docs/`}>documentation</a>.
       </p>
     </div>

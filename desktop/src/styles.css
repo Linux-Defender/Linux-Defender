@@ -3902,3 +3902,14 @@ pre.notice {
   .section-index { gap: 4px 4px; padding: 4px 5px; }
   .section-index-link.section-index-all { gap: 0; padding: 2px 6px; font-size: 0; }
 }
+
+
+/* Daemon live refresh countdown: right-aligned beside the daemon status, with
+   tabular digits so the label does not shift on each tick (upstream #672). */
+.daemon-countdown {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import urllib.error
 from pathlib import Path
 from unittest import TestCase, main, mock
@@ -70,7 +71,7 @@ class ExitStatusTests(TestCase):
 
     def report(self, drift=0, errors=0):
         return {
-            "counts": {"skill": drift, "repository": 0, "release": 0, "site": 0},
+            "counts": {"skill": drift, "repository": 0, "release": 0, "site": 0, "tracker": 0},
             "drift": [{"kind": "skill", "skill": "demo", "source": "o/r", "skillPath": "SKILL.md",
                        "expected": "a", "actual": "b", "url": "https://example.com"}] * drift,
             "errors": ["boom"] * errors,
@@ -190,10 +191,53 @@ class SurfaceFreshnessTests(TestCase):
             checker.surface_fingerprint({"kind": "feed", "url": "https://example.com/"})
 
 
+class TrackerFreshnessTests(TestCase):
+    """New or edited upstream issues/PRs are a review task, not silent drift."""
+
+    def test_issues_endpoint_excludes_pull_requests(self) -> None:
+        with mock.patch.object(checker, "github_json", return_value=[
+            {"number": 1, "title": "Issue", "body": "body", "state": "open"},
+            {"number": 2, "title": "PR", "state": "open", "pull_request": {}},
+        ]):
+            items = checker.tracker_items("o/r", "issues")
+        self.assertEqual([item["number"] for item in items], [1])
+
+    def test_pull_request_head_commit_changes_the_snapshot(self) -> None:
+        first = [{"number": 672, "title": "PR", "head": "a" * 40, "updatedAt": "2026-12-21T00:00:00Z"}]
+        second = [{"number": 672, "title": "PR", "head": "b" * 40, "updatedAt": "2026-12-22T00:00:00Z"}]
+        tracker = {"id": "pulls", "source": "o/r", "kind": "pulls",
+                   "count": 1, "sha256": checker.tracker_fingerprint(first)}
+        with mock.patch.object(checker, "tracker_items", return_value=first):
+            self.assertEqual(checker.check_tracker(tracker), (None, None))
+        with mock.patch.object(checker, "tracker_items", return_value=second):
+            entry, error = checker.check_tracker(tracker)
+        self.assertIsNone(error)
+        self.assertEqual(entry["kind"], "tracker")
+        self.assertEqual(entry["currentCount"], 1)
+
+    def test_a_tracker_without_a_pin_is_an_error(self) -> None:
+        entry, error = checker.check_tracker({"id": "issues", "source": "o/r", "kind": "issues"})
+        self.assertIsNone(entry)
+        self.assertIn("lost its tracker sha256", error)
+
+
+class FreshnessWorkflowTests(TestCase):
+    def test_workflow_surfaces_tracker_counts_and_names(self) -> None:
+        workflow = (checker.ROOT / ".github/workflows/upstream-freshness.yml").read_text(encoding="utf-8")
+        self.assertIn("TRACKER_COUNT", workflow)
+        self.assertIn("TRACKER_NAMES", workflow)
+        self.assertIn("Open issues and pull requests", workflow)
+        lock = json.loads((checker.ROOT / "parity-lock.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(t.get("id") == "clamui-issues" for t in lock.get("trackers", [])))
+        self.assertTrue(any(t.get("id") == "clamui-pulls" for t in lock.get("trackers", [])))
+        self.assertTrue(any(s.get("id") == "clamui-blog" for s in lock.get("surfaces", [])))
+
+
+
 class IssueRenderTests(TestCase):
     def report(self):
         return {
-            "counts": {"skill": 1, "repository": 1, "release": 1, "site": 1},
+            "counts": {"skill": 1, "repository": 1, "release": 1, "site": 1, "tracker": 1},
             "drift": [
                 {"kind": "skill", "skill": "demo", "source": "o/r", "skillPath": "SKILL.md",
                  "expected": "a", "actual": "b", "url": "https://example.com/skill"},
@@ -204,6 +248,10 @@ class IssueRenderTests(TestCase):
                  "url": "https://example.com/release"},
                 {"kind": "site", "id": "clamui-docs", "url": "https://example.com/docs",
                  "expected": "a" * 64, "actual": "b" * 64},
+                {"kind": "tracker", "id": "clamui-issues", "source": "o/r",
+                 "trackerKind": "issues", "reviewedCount": 1, "currentCount": 2,
+                 "reviewedDigest": "a" * 64, "currentDigest": "b" * 64,
+                 "url": "https://example.com/issues"},
             ],
             "errors": ["one fetch failed"],
         }
@@ -211,15 +259,16 @@ class IssueRenderTests(TestCase):
     def test_every_surface_has_its_own_section_and_instructions(self) -> None:
         title, body = checker.render_issue(self.report(), "https://example.com/run")
         self.assertEqual(title, "Upstream freshness review needed")
-        for heading in ("Imported skills", "Repository heads", "Releases", "Sites and docs", "Fetch errors"):
+        for heading in ("Imported skills", "Repository heads", "Releases", "Sites and docs", "Open issues and pull requests", "Fetch errors"):
             self.assertIn(f"## {heading}", body)
         self.assertIn("release.digest", body)
         self.assertIn("surface `sha256`", body)
+        self.assertIn("tracker `sha256`", body)
         self.assertIn("closes this", body)
 
     def test_a_skills_only_report_keeps_the_specific_title(self) -> None:
         report = self.report()
-        report["counts"] = {"skill": 1, "repository": 0, "release": 0, "site": 0}
+        report["counts"] = {"skill": 1, "repository": 0, "release": 0, "site": 0, "tracker": 0}
         report["drift"] = report["drift"][:1]
         report["errors"] = []
         title, _ = checker.render_issue(report, "")

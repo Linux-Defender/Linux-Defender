@@ -4,6 +4,10 @@ description: "When a virus scanner on a Linux desktop is worth it, when it is no
 date: 2026-12-11T16:00:00-05:00
 authors:
   - linuxdefender
+
+cover:
+  alt: "Layered Linux protection cards with a scanner shield, updates, firewall, and backups"
+  image: ../../../assets/blog/linux-antivirus.svg
 excerpt: "Linux is not immune, but it is not the target either. Here is an honest answer: what a scanner like ClamAV genuinely catches on a desktop, the protections that matter more, and the one file type where scanning is not optional."
 tags:
   - clamav

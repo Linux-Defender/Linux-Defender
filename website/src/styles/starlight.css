@@ -129,3 +129,13 @@ footer a {
 :root[data-theme="light"] [data-close-modal]:hover {
   color: var(--sl-color-accent);
 }
+
+
+/* Blog cover art: keep the plugin's aspect ratio, frame it like a site card,
+   and avoid a hard edge on the light paper theme. */
+.sl-blog-cover img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.75rem;
+}

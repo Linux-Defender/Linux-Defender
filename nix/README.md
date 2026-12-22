@@ -29,7 +29,10 @@ nix build .#linux-defender
 `programs.linux-defender.enable` installs the package, ships the polkit policy,
 and links the helper into the fixed path the app runs
 (`/usr/bin/linux-defender-apply-preferences`), the same path every other format
-installs. Nothing is copied out of the store.
+installs. Nothing is copied out of the store. Host tools are also resolved from
+the current generation in `/run/current-system/sw/bin` and the setuid wrapper
+directory `/run/wrappers/bin` (for example `pkexec`), so database updates and
+the security audit no longer assume every tool lives in `/usr/bin`.
 
 `programs.linux-defender.clamav` (default `true`) turns on
 `services.clamav.daemon` and `services.clamav.updater`. Set it to `false` when

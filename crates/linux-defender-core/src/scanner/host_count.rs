@@ -1,5 +1,6 @@
 //! Host-side, bounded target inspection for Flatpak scans.
 
+use std::collections::BTreeMap;
 use std::ffi::OsString;
 use std::io::{self, Read};
 use std::os::fd::AsRawFd;
@@ -57,6 +58,150 @@ pub(super) fn count(
     let mut command = find_command(&path)?;
     command.args(find_expression(&path, recursive, exclusions, "1"));
     run_count(&mut command, cancelled, TARGET_TIMEOUT)
+}
+
+#[derive(Default)]
+pub(super) struct HostSkips {
+    pub excluded_directories: BTreeMap<usize, u64>,
+    pub excluded_patterns: BTreeMap<usize, u64>,
+    pub symlink_files: u64,
+    pub symlink_directories: u64,
+}
+
+/// Reports paths that host traversal/ClamAV will not scan: excluded directory
+/// and file matches plus file/directory symlinks. Runs a bounded host `find`
+/// that emits only small markers, so names never enter the sandbox.
+pub(super) fn skips(
+    path: &Path,
+    recursive: bool,
+    exclusions: &Exclusions,
+    cancelled: &AtomicBool,
+) -> AppResult<HostSkips> {
+    let path = host_path(path)?;
+    let mut command = find_command(&path)?;
+    command.args(skip_expression(&path, recursive, exclusions));
+    let mut result = HostSkips::default();
+    let mut pending = Vec::new();
+    run_stream(&mut command, cancelled, TARGET_TIMEOUT, &mut |bytes| {
+        pending.extend_from_slice(bytes);
+        while let Some(index) = pending.iter().position(|byte| *byte == 0) {
+            let record: Vec<u8> = pending.drain(..=index).collect();
+            parse_skip_record(&record[..record.len() - 1], &mut result)?;
+        }
+        Ok(())
+    })?;
+    if !pending.is_empty() {
+        return Err("Malformed host skip output".into());
+    }
+    Ok(result)
+}
+
+fn skip_expression(path: &Path, recursive: bool, exclusions: &Exclusions) -> Vec<String> {
+    let mut args = vec![
+        "-regextype".into(),
+        "posix-extended".into(),
+        "-maxdepth".into(),
+        if recursive { "15" } else { "1" }.into(),
+    ];
+    let mut first = true;
+    if !exclusions.directories.is_empty() {
+        args.extend(["(".into(), "-type".into(), "d".into(), "(".into()]);
+        for (index, directory) in exclusions.directories.iter().enumerate() {
+            if index != 0 {
+                args.push("-o".into());
+            }
+            args.extend([
+                "-regex".into(),
+                format!(
+                    ".*({}).*",
+                    directory_regex(directory, path).to_string_lossy()
+                ),
+                "-printf".into(),
+                format!("D{index}\\0"),
+            ]);
+        }
+        args.extend([")".into(), "-prune".into(), ")".into()]);
+        first = false;
+    }
+    if !exclusions.patterns.is_empty() {
+        if !first {
+            args.push("-o".into());
+        }
+        args.extend(["(".into(), "-type".into(), "f".into(), "(".into()]);
+        for (index, pattern) in exclusions.patterns.iter().enumerate() {
+            if index != 0 {
+                args.push("-o".into());
+            }
+            args.extend([
+                "-regex".into(),
+                format!(".*({}).*", file_pattern_regex(pattern)),
+                "-printf".into(),
+                format!("F{index}\\0"),
+            ]);
+        }
+        args.extend([")".into(), ")".into()]);
+        first = false;
+    }
+    // File symlinks: -xtype follows the link just for classification. Skip if
+    // the link name/path matches an excluded pattern, mirroring walk_targets.
+    if !first {
+        args.push("-o".into());
+    }
+    args.extend(["-type".into(), "l".into(), "-xtype".into(), "f".into()]);
+    for pattern in &exclusions.patterns {
+        args.extend([
+            "!".into(),
+            "-regex".into(),
+            format!(".*({}).*", file_pattern_regex(pattern)),
+        ]);
+    }
+    args.extend(["-printf".into(), "Sf\\0".into()]);
+    // Directory symlinks.
+    args.push("-o".into());
+    args.extend(["-type".into(), "l".into(), "-xtype".into(), "d".into()]);
+    for directory in &exclusions.directories {
+        args.extend([
+            "!".into(),
+            "-regex".into(),
+            format!(
+                ".*({}).*",
+                directory_regex(directory, path).to_string_lossy()
+            ),
+        ]);
+    }
+    args.extend(["-printf".into(), "Sd\\0".into()]);
+    args
+}
+
+fn parse_skip_record(record: &[u8], result: &mut HostSkips) -> AppResult<()> {
+    match record {
+        b"" => Ok(()),
+        b"Sf" => {
+            result.symlink_files = result.symlink_files.saturating_add(1);
+            Ok(())
+        }
+        b"Sd" => {
+            result.symlink_directories = result.symlink_directories.saturating_add(1);
+            Ok(())
+        }
+        _ if record.len() > 1 && record[0] == b'D' => {
+            let index = std::str::from_utf8(&record[1..])
+                .ok()
+                .and_then(|value| value.parse::<usize>().ok())
+                .ok_or_else(|| "Malformed host skip output".to_owned())?;
+            *result.excluded_directories.entry(index).or_default() += 1;
+            Ok(())
+        }
+        _ if record.len() > 1 && record[0] == b'F' => {
+            let index = std::str::from_utf8(&record[1..])
+                .ok()
+                .and_then(|value| value.parse::<usize>().ok())
+                .ok_or_else(|| "Malformed host skip output".to_owned())?;
+            *result.excluded_patterns.entry(index).or_default() += 1;
+            Ok(())
+        }
+        _ => Err("Malformed host skip output".into()),
+    }
 }
 
 #[derive(Default)]
@@ -557,5 +702,29 @@ mod tests {
         assert!(paths.stream_paths.is_empty());
         assert!(paths.file_paths.contains(&odd));
         assert!(paths.file_paths.contains(&root.join("plain")));
+    }
+    #[test]
+    fn host_skips_report_rules_and_symlinks() {
+        let fixture = tempfile::tempdir().unwrap();
+        let root = fixture.path().join("root");
+        fs::create_dir_all(root.join("skipdir")).unwrap();
+        fs::create_dir_all(root.join("keepdir")).unwrap();
+        fs::write(root.join("plain"), b"").unwrap();
+        fs::write(root.join("skip.tmp"), b"").unwrap();
+        fs::write(root.join("skipdir/inside"), b"").unwrap();
+        symlink(root.join("plain"), root.join("file-link")).unwrap();
+        symlink(root.join("keepdir"), root.join("dir-link")).unwrap();
+        let exclusions = Exclusions {
+            directories: vec!["skipdir".into()],
+            directory_labels: vec!["skipdir".into()],
+            patterns: vec!["*.tmp".into()],
+            pattern_labels: vec!["*.tmp".into()],
+            ..Exclusions::default()
+        };
+        let skips = skips(&root, true, &exclusions, &AtomicBool::new(false)).unwrap();
+        assert_eq!(skips.excluded_directories.get(&0), Some(&1));
+        assert_eq!(skips.excluded_patterns.get(&0), Some(&1));
+        assert_eq!(skips.symlink_files, 1);
+        assert_eq!(skips.symlink_directories, 1);
     }
 }

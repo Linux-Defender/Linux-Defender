@@ -19,14 +19,14 @@ export const features: Feature[] = [
     ],
   },
   {
-    title: "Multiple signatures and local YARA",
+    title: "Multiple signatures, local YARA, and YARA-X",
     eyebrow: "Configured rules",
     blurb:
-      "ClamAV can load compatible signature files from its configured database directory. Linux Defender shows the files it detects and can pass selected local YARA rules alongside that system database for standalone scans.",
+      "ClamAV can load compatible signature files from its configured database directory. Linux Defender shows the files it detects, passes selected local YARA rules alongside that system database, and offers an optional YARA-X engine with verified YARA Forge packages.",
     bullets: [
       "Show recognized host database files",
       "Run local YARA rules with clamscan",
-      "Third-party feed installation and updates are still a separate task",
+      "Optional YARA-X engine with SHA-256-verified packages",
     ],
   },
   {
@@ -61,6 +61,39 @@ export const features: Feature[] = [
       "Protected status card with labeled issue, warning, pass, and unknown counts",
       "Host family, package format, and ClamAV tool status in every format",
       "Explicit Install, Start/Stop, and Lynis, chkrootkit, or rkhunter actions",
+    ],
+  },
+  {
+    title: "Scan profiles and entry points",
+    eyebrow: "Reusable",
+    blurb:
+      "Save the folders, files, and exclusions you scan most, then launch them from the app, supported file-manager actions, or opt-in scans of newly attached removable media.",
+    bullets: [
+      "Targets and exclusion rules saved per profile",
+      "Nautilus, Nemo, Dolphin, and Thunar entry points where supported",
+      "Opt-in device auto-scan for removable media",
+    ],
+  },
+  {
+    title: "History and scan statistics",
+    eyebrow: "Visibility",
+    blurb:
+      "Review paginated scan history with the full operation output, export logs as CSV, JSON, or text, and follow protection status and detections over time in Statistics.",
+    bullets: [
+      "Paginated history with detailed operation output",
+      "CSV, JSON, and text log export",
+      "Protection trends and threat category breakdown",
+    ],
+  },
+  {
+    title: "Host-aware preferences",
+    eyebrow: "Configured safely",
+    blurb:
+      "Inspect and edit ClamAV, FreshClam, and on-access settings through a guarded preferences UI: user settings autosave per key, while protected host files stay pending for one authorized privileged apply.",
+    bullets: [
+      "Detects host ClamAV configuration paths",
+      "Optional authorized helper for protected files",
+      "Declarative read-only configuration views on NixOS",
     ],
   },
   {

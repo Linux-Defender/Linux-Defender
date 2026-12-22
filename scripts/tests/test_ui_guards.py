@@ -6,6 +6,7 @@ reject a copy with the protected behavior removed.
 from __future__ import annotations
 
 import importlib.util
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -164,6 +165,69 @@ class LatestScanOverviewTests(unittest.TestCase):
         self.assertIn('dd.path-fallback { color: var(--muted)', css)
         pot = (ROOT / "po/linux-defender.pot").read_text(encoding="utf-8")
         self.assertIn('msgid "No target recorded"', pot)
+
+
+class WebsiteParityTests(unittest.TestCase):
+    """The upstream site parity additions stay shared and covered."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.root = ROOT / "website"
+        cls.blog = cls.root / "src/content/docs/blog"
+
+    def test_shared_links_drive_every_report_issue_action(self) -> None:
+        links = (self.root / "src/content/links.ts").read_text(encoding="utf-8")
+        self.assertIn("https://github.com/Linux-Defender/Linux-Defender/issues/new/choose", links)
+        self.assertIn("export const REPORT_ISSUE_URL", links)
+        for path in (
+            "src/components/Nav.astro",
+            "src/components/Hero.astro",
+            "src/components/StarlightSocialIcons.astro",
+        ):
+            text = (self.root / path).read_text(encoding="utf-8")
+            self.assertIn("REPORT_ISSUE_URL", text, path)
+        nav = (self.root / "src/components/Nav.astro").read_text(encoding="utf-8")
+        self.assertIn("Report issue", nav)
+        social = (self.root / "src/components/StarlightSocialIcons.astro").read_text(encoding="utf-8")
+        self.assertIn("href={`${base}/`}", social, "docs header must link back to the landing page")
+
+    def test_every_blog_post_has_an_existing_cover(self) -> None:
+        posts = sorted(self.blog.glob("*.md"))
+        self.assertGreaterEqual(len(posts), 5)
+        for post in posts:
+            text = post.read_text(encoding="utf-8")
+            self.assertIn("cover:", text, post.name)
+            self.assertRegex(text, r"cover:\s*\n\s*alt:", post.name)
+            match = re.search(r"image:\s*(\.\./\.\./\.\./assets/blog/[^\s]+)", text)
+            self.assertIsNotNone(match, post.name)
+            assert match is not None
+            self.assertTrue((self.blog / match.group(1)).is_file(), f"{post.name}: {match.group(1)}")
+        latest = (self.root / "src/components/LatestPosts.astro").read_text(encoding="utf-8")
+        self.assertIn("coverAlt", latest)
+        self.assertIn("<Image", latest)
+
+    def test_terminal_caret_blinks_and_respects_reduced_motion(self) -> None:
+        demo = (self.root / "src/components/TerminalDemo.astro").read_text(encoding="utf-8")
+        css = (self.root / "src/styles/global.css").read_text(encoding="utf-8")
+        self.assertIn("term-caret", demo)
+        self.assertIn('aria-hidden="true"', demo)
+        self.assertIn("caret-blink 1.1s steps(1) infinite", css)
+        self.assertIn(".term-caret", css)
+        self.assertRegex(
+            css,
+            r"@media \(prefers-reduced-motion: reduce\)\s*\{\s*\.term-caret\s*\{\s*animation: none !important;\s*opacity: 1 !important;",
+            "the caret must be visible but static under reduced motion",
+        )
+
+    def test_upstream_parity_feature_cards_remain(self) -> None:
+        features = (self.root / "src/content/features.ts").read_text(encoding="utf-8")
+        for title in (
+            "Scan profiles and entry points",
+            "History and scan statistics",
+            "Host-aware preferences",
+            "Multiple signatures, local YARA, and YARA-X",
+        ):
+            self.assertIn(title, features)
 
 
 if __name__ == "__main__":

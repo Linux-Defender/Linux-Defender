@@ -56,9 +56,28 @@ const O_NOFOLLOW: i32 = 0o400000;
 const O_DIRECTORY: i32 = 0o200000;
 const O_NONBLOCK: i32 = 0o4000;
 static UNIQUE_COUNTER: AtomicU64 = AtomicU64::new(0);
-const GETENT_CANDIDATES: [&str; 2] = ["/usr/bin/getent", "/bin/getent"];
-static GPG_CANDIDATES: [&str; 2] = ["/usr/bin/gpg2", "/usr/bin/gpg"];
-const HOST_STAT: &str = "/usr/bin/stat";
+const GETENT_CANDIDATES: [&str; 3] = [
+    "/usr/bin/getent",
+    "/bin/getent",
+    "/run/current-system/sw/bin/getent",
+];
+static GPG_CANDIDATES: [&str; 4] = [
+    "/usr/bin/gpg2",
+    "/usr/bin/gpg",
+    "/run/current-system/sw/bin/gpg2",
+    "/run/current-system/sw/bin/gpg",
+];
+const HOST_STAT_CANDIDATES: [&str; 3] = [
+    "/usr/bin/stat",
+    "/bin/stat",
+    "/run/current-system/sw/bin/stat",
+];
+const PKEXEC_CANDIDATES: [&str; 4] = [
+    "/usr/bin/pkexec",
+    "/bin/pkexec",
+    "/run/current-system/sw/bin/pkexec",
+    "/run/wrappers/bin/pkexec",
+];
 // argument-only POSIX shell transaction runs under pkexec using trusted host
 // tools. It never evaluates user data and copies through GNU dd with
 // O_NOFOLLOW before apt receives a root-owned package path.
@@ -335,14 +354,19 @@ fn host_metadata_is_trusted(metadata: &[u8], executable: bool) -> bool {
 // Host tools may be root-provided symlinks, so inspect the resolved executable.
 // Its fixed format makes any extra or malformed host output fail closed.
 pub(crate) fn trusted_host_program(path: &str, executable: bool, flatpak: bool) -> bool {
-    host_command_in_environment(
-        HOST_STAT,
-        &["--dereference", "--format=%f:%u", "--", path],
-        flatpak,
-    )
-    .is_ok_and(|output| {
-        output.status.success() && host_metadata_is_trusted(&output.stdout, executable)
-    })
+    for stat in HOST_STAT_CANDIDATES {
+        let Ok(output) = host_command_in_environment(
+            stat,
+            &["--dereference", "--format=%f:%u", "--", path],
+            flatpak,
+        ) else {
+            continue;
+        };
+        if output.status.success() {
+            return host_metadata_is_trusted(&output.stdout, executable);
+        }
+    }
+    false
 }
 
 fn trusted_tool_in_environment<'a>(candidates: &'a [&'a str], flatpak: bool) -> AppResult<&'a str> {
@@ -1192,17 +1216,26 @@ pub fn stage_config(bytes: &[u8], destination: &Path) -> AppResult<StagedConfig>
     })
 }
 
-fn helper_command(helper: &Path) -> Command {
-    if flatpak() {
+fn pkexec_command(flatpak: bool) -> AppResult<Command> {
+    let pkexec = PKEXEC_CANDIDATES
+        .iter()
+        .copied()
+        .find(|path| trusted_host_program(path, true, flatpak))
+        .ok_or_else(|| "no trusted pkexec launcher is available on this host".to_owned())?;
+    let command = if flatpak {
         let mut command = Command::new("flatpak-spawn");
-        command.args(["--host", "/usr/bin/pkexec"]);
-        command.arg(helper);
+        command.args(["--host", pkexec]);
         command
     } else {
-        let mut command = Command::new("/usr/bin/pkexec");
-        command.arg(helper);
-        command
-    }
+        Command::new(pkexec)
+    };
+    Ok(command)
+}
+
+fn helper_command(helper: &Path) -> AppResult<Command> {
+    let mut command = pkexec_command(flatpak())?;
+    command.arg(helper);
+    Ok(command)
 }
 
 fn host_command(program: &str, args: &[&str]) -> AppResult<std::process::Output> {
@@ -1351,7 +1384,7 @@ pub fn write_staged_configs(
             preflight_staged(config, uid, &root)?;
         }
         let helper = trusted_helper_path()?;
-        let mut command = helper_command(&helper);
+        let mut command = helper_command(&helper)?;
         command.arg(format!("--protocol={PROTOCOL_VERSION}"));
         for config in configs {
             command.arg(&config.staged_source).arg(&config.destination);
@@ -1601,7 +1634,7 @@ fn bounded_child_output(
 pub fn read_config(ctx: &Context, path: &Path) -> AppResult<Vec<u8>> {
     let path = validate_destination(path)?;
     let helper = trusted_helper_path()?;
-    let mut command = helper_command(&helper);
+    let mut command = helper_command(&helper)?;
     command
         .arg(format!("--protocol={PROTOCOL_VERSION}"))
         .arg("--read-config")
@@ -1723,7 +1756,11 @@ fn atomic_replace(source: File, destination: &Path) -> AppResult<()> {
             .sync_all()
             .map_err(|error| format!("cannot sync replacement: {error}"))?;
         if let Some((uid, gid, mode)) = metadata {
-            let chown = canonical_local_tool(&["/usr/bin/chown", "/bin/chown"])?;
+            let chown = canonical_local_tool(&[
+                "/usr/bin/chown",
+                "/bin/chown",
+                "/run/current-system/sw/bin/chown",
+            ])?;
             let ownership = format!("{uid}:{gid}");
             let output = Command::new(chown)
                 .arg(ownership)
@@ -1824,9 +1861,13 @@ fn read_allowlisted_config(path: &Path) -> AppResult<Vec<u8>> {
 }
 
 fn service_path() -> Option<&'static str> {
-    ["/usr/bin/systemctl", "/bin/systemctl"]
-        .into_iter()
-        .find(|path| root_owned_regular(Path::new(path), true))
+    [
+        "/usr/bin/systemctl",
+        "/bin/systemctl",
+        "/run/current-system/sw/bin/systemctl",
+    ]
+    .into_iter()
+    .find(|path| root_owned_regular(Path::new(path), true))
 }
 
 fn restart_services(destinations: &[PathBuf]) -> AppResult<()> {
@@ -1921,7 +1962,14 @@ fn hex_digest(value: &str) -> bool {
 
 fn sha256_file(path: &Path) -> AppResult<String> {
     let flatpak = flatpak();
-    let tool = trusted_tool_in_environment(&["/usr/bin/sha256sum", "/bin/sha256sum"], flatpak)?;
+    let tool = trusted_tool_in_environment(
+        &[
+            "/usr/bin/sha256sum",
+            "/bin/sha256sum",
+            "/run/current-system/sw/bin/sha256sum",
+        ],
+        flatpak,
+    )?;
     let output = command_in_environment(tool, flatpak)
         .arg(path)
         .output()
@@ -2197,8 +2245,22 @@ fn signed_members_match(signature: &str, members: &BTreeMap<String, Vec<u8>>) ->
         .ok_or_else(|| "helper signature lacks signed members".to_owned())?
         + 1;
     let flatpak = flatpak();
-    let md5 = trusted_tool_in_environment(&["/usr/bin/md5sum", "/bin/md5sum"], flatpak)?;
-    let sha1 = trusted_tool_in_environment(&["/usr/bin/sha1sum", "/bin/sha1sum"], flatpak)?;
+    let md5 = trusted_tool_in_environment(
+        &[
+            "/usr/bin/md5sum",
+            "/bin/md5sum",
+            "/run/current-system/sw/bin/md5sum",
+        ],
+        flatpak,
+    )?;
+    let sha1 = trusted_tool_in_environment(
+        &[
+            "/usr/bin/sha1sum",
+            "/bin/sha1sum",
+            "/run/current-system/sw/bin/sha1sum",
+        ],
+        flatpak,
+    )?;
     let mut signed = BTreeSet::new();
     for line in &lines[start..] {
         let fields: Vec<_> = line.split_whitespace().collect();
@@ -3188,20 +3250,14 @@ fn release_asset(backend: HelperBackend) -> AppResult<HelperAsset> {
     result
 }
 
-fn first_install_command(backend: HelperBackend) -> Command {
-    let mut command = if flatpak() {
-        let mut command = Command::new("flatpak-spawn");
-        command.args(["--host", "/usr/bin/pkexec"]);
-        command
-    } else {
-        Command::new("/usr/bin/pkexec")
-    };
+fn first_install_command(backend: HelperBackend) -> AppResult<Command> {
+    let mut command = pkexec_command(flatpak())?;
     let script = match backend {
         HelperBackend::Debian => FIRST_INSTALL_SCRIPT,
         HelperBackend::FedoraDnf | HelperBackend::FedoraAtomic => FIRST_RPM_INSTALL_SCRIPT,
     };
     command.args(["/bin/sh", "-c", script, "linux-defender-first-install"]);
-    command
+    Ok(command)
 }
 
 fn download_verified_asset(
@@ -3248,13 +3304,7 @@ fn install_matching_helper() -> AppResult<PrivilegedHelperStatus> {
             .map(|parent| parent.join("linux-defender-apply-preferences"));
         if let Some(source) = source {
             if source.is_file() {
-                let mut command = if flatpak() {
-                    let mut command = Command::new("flatpak-spawn");
-                    command.args(["--host", "/usr/bin/pkexec"]);
-                    command
-                } else {
-                    Command::new("/usr/bin/pkexec")
-                };
+                let mut command = pkexec_command(flatpak())?;
                 command
                     .env("SIGNING_KEY", include_str!("../../../signing-key.asc"))
                     .arg(&executable)
@@ -3317,7 +3367,7 @@ fn install_matching_helper() -> AppResult<PrivilegedHelperStatus> {
         // first-install and version-mismatch package upgrade therefore uses
         // the same fixed, authenticated bootstrap rather than inventing an
         // incompatible helper subprotocol.
-        let mut command = first_install_command(backend);
+        let mut command = first_install_command(backend)?;
         command
             .arg(&package)
             .arg(asset.size.to_string())

@@ -64,6 +64,12 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
 
 ## Components
 
+- **Website parity surfaces:** all external product links live in
+  `website/src/content/links.ts` so the app/site/docs Report issue action uses
+  one URL. The docs header carries an explicit Home link to `${base}/`. Blog
+  posts use local 1200×400 SVG covers rendered by `LatestPosts.astro`, and the
+  landing terminal demo ends in a size-matched `.term-caret` that blinks in the
+  Guardian green and becomes a visible static caret under reduced motion.
 - **Brand mark:** shield glyph in `--accent` on an `--accent-soft` tile with an
   `--accent-line` border. The sidebar brand renders it from `Icon name="shield"`; the
   site and packages use `icons/io.github.linuxdefender.linuxdefender.svg`.

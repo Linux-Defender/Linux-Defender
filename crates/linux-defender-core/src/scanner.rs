@@ -111,6 +111,15 @@ pub struct ScanProgress {
     pub yara_files_total: Option<u64>,
 }
 
+/// One enabled exclusion rule that skipped paths during a scan. `kind` is
+/// `directory` for directory exclusions or `pattern`/`file` for pattern rules.
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+pub struct ExcludedRule {
+    pub rule: String,
+    pub kind: String,
+    pub count: u64,
+}
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct ScanResult {
     pub status: ScanStatus,
@@ -126,6 +135,16 @@ pub struct ScanResult {
     pub threat_details: Vec<ThreatDetail>,
     pub skipped_files: Vec<String>,
     pub skipped_count: u64,
+    /// Paths matched by enabled exclusion rules and therefore not scanned.
+    #[serde(default)]
+    pub excluded_count: u64,
+    #[serde(default)]
+    pub excluded_rules: Vec<ExcludedRule>,
+    /// File and directory symlinks skipped by traversal and ClamAV's default
+    /// non-following behavior. Enabling a follow-symlinks profile option
+    /// removes the corresponding count.
+    #[serde(default)]
+    pub skipped_symlink_count: u64,
     pub warning_message: Option<String>,
     pub nonfatal_warnings: Vec<String>,
     pub backend: String,
@@ -148,6 +167,9 @@ impl ScanResult {
             threat_details: Vec::new(),
             skipped_files: Vec::new(),
             skipped_count: 0,
+            excluded_count: 0,
+            excluded_rules: Vec::new(),
+            skipped_symlink_count: 0,
             warning_message: None,
             nonfatal_warnings: Vec::new(),
             backend: backend.into(),
@@ -169,6 +191,9 @@ impl ScanResult {
             threat_details: Vec::new(),
             skipped_files: Vec::new(),
             skipped_count: 0,
+            excluded_count: 0,
+            excluded_rules: Vec::new(),
+            skipped_symlink_count: 0,
             warning_message: None,
             nonfatal_warnings: Vec::new(),
             backend: backend.into(),
@@ -207,7 +232,11 @@ fn default_recursive() -> bool {
 #[derive(Default)]
 struct Exclusions {
     directories: Vec<String>,
+    /// Original, user-facing rule labels parallel to `directories`.
+    directory_labels: Vec<String>,
     patterns: Vec<String>,
+    /// Original, user-facing rule labels parallel to `patterns`.
+    pattern_labels: Vec<String>,
     yara_rules: Vec<PathBuf>,
 }
 
@@ -251,6 +280,31 @@ impl ScanOptions {
 }
 
 #[derive(Default)]
+struct SkipStats {
+    excluded_count: u64,
+    excluded_by_rule: BTreeMap<(String, String), u64>,
+    symlink_files: u64,
+    symlink_directories: u64,
+}
+
+impl SkipStats {
+    fn record_exclusion(&mut self, rule: &str, kind: &str) {
+        self.record_exclusion_count(rule, kind, 1);
+    }
+
+    fn record_exclusion_count(&mut self, rule: &str, kind: &str, count: u64) {
+        if count == 0 {
+            return;
+        }
+        self.excluded_count = self.excluded_count.saturating_add(count);
+        *self
+            .excluded_by_rule
+            .entry((rule.to_owned(), kind.to_owned()))
+            .or_default() += count;
+    }
+}
+
+#[derive(Default)]
 struct TargetCount {
     files: u64,
     directories: u64,
@@ -259,6 +313,7 @@ struct TargetCount {
     /// descriptor; they are scanned in a separate `--stream` phase.
     stream_paths: Vec<PathBuf>,
     fuse: FuseDetector,
+    skips: SkipStats,
 }
 
 const FUSE_SUPER_MAGIC: u64 = 0x6573_5546;
@@ -370,6 +425,9 @@ impl DaemonResultAccumulator {
                 threat_details: Vec::new(),
                 skipped_files: Vec::new(),
                 skipped_count: 0,
+                excluded_count: 0,
+                excluded_rules: Vec::new(),
+                skipped_symlink_count: 0,
                 warning_message: None,
                 nonfatal_warnings: Vec::new(),
                 backend: "daemon".into(),
@@ -869,22 +927,38 @@ fn scan_target(
             // the sandbox view would hand clamd runtime files that do not match
             // what the user selected.
             match host_count::collect(&path, recursive, exclusions, &job.cancelled) {
-                Ok(collected) => TargetCount {
-                    files: (collected.file_paths.len() + collected.stream_paths.len()) as u64,
-                    file_paths: collected.file_paths,
-                    stream_paths: collected.stream_paths,
-                    ..TargetCount::default()
-                },
+                Ok(collected) => {
+                    let mut count = TargetCount {
+                        files: (collected.file_paths.len() + collected.stream_paths.len()) as u64,
+                        file_paths: collected.file_paths,
+                        stream_paths: collected.stream_paths,
+                        ..TargetCount::default()
+                    };
+                    if let Ok(skips) =
+                        host_count::skips(&path, recursive, exclusions, &job.cancelled)
+                    {
+                        apply_host_skips(&mut count, skips, exclusions);
+                    }
+                    count
+                }
                 Err(error) => return ScanResult::error(raw_path, error, backend),
             }
         } else {
             // Standalone scans only use this count for progress. A host-side
             // enumeration failure must not turn a valid scan into an error.
             match host_count::count(&path, recursive, exclusions, &job.cancelled) {
-                Ok(files) => TargetCount {
-                    files,
-                    ..TargetCount::default()
-                },
+                Ok(files) => {
+                    let mut count = TargetCount {
+                        files,
+                        ..TargetCount::default()
+                    };
+                    if let Ok(skips) =
+                        host_count::skips(&path, recursive, exclusions, &job.cancelled)
+                    {
+                        apply_host_skips(&mut count, skips, exclusions);
+                    }
+                    count
+                }
                 Err(_) => TargetCount::default(),
             }
         }
@@ -900,7 +974,7 @@ fn scan_target(
 
     if backend == "daemon" {
         if count.files == 0 {
-            return ScanResult {
+            let mut result = ScanResult {
                 status: ScanStatus::Clean,
                 path: raw_path.into(),
                 stdout: String::new(),
@@ -914,12 +988,17 @@ fn scan_target(
                 threat_details: Vec::new(),
                 skipped_files: Vec::new(),
                 skipped_count: 0,
+                excluded_count: 0,
+                excluded_rules: Vec::new(),
+                skipped_symlink_count: 0,
                 warning_message: None,
                 nonfatal_warnings: Vec::new(),
                 backend: backend.into(),
             };
+            apply_skip_summary(&mut result, &count, options);
+            return result;
         }
-        return scan_daemon_target(
+        let mut result = scan_daemon_target(
             Arc::new(ctx.clone()),
             job,
             raw_path,
@@ -931,6 +1010,8 @@ fn scan_target(
                 overall_files,
             },
         );
+        apply_skip_summary(&mut result, &count, options);
+        return result;
     }
 
     let command = "clamscan".to_owned();
@@ -958,7 +1039,9 @@ fn scan_target(
         Ok(output) => output,
         Err(error) => return ScanResult::error(raw_path, error, backend),
     };
-    finalize_clamscan(raw_path, output, progress.files_scanned)
+    let mut result = finalize_clamscan(raw_path, output, progress.files_scanned);
+    apply_skip_summary(&mut result, &count, options);
+    result
 }
 
 /// How often the YARA-X pass reports progress without a new match.
@@ -1411,6 +1494,9 @@ fn run_daemon_stdin_file(
                 threat_details: Vec::new(),
                 skipped_files: Vec::new(),
                 skipped_count: 0,
+                excluded_count: 0,
+                excluded_rules: Vec::new(),
+                skipped_symlink_count: 0,
                 warning_message: Some(format!("Skipped unreadable scan input: {error}")),
                 nonfatal_warnings: Vec::new(),
                 backend: "daemon".into(),
@@ -1640,6 +1726,9 @@ fn oversized_stream_result(
         threat_details: Vec::new(),
         skipped_files: vec![wire_path.into()],
         skipped_count: 1,
+        excluded_count: 0,
+        excluded_rules: Vec::new(),
+        skipped_symlink_count: 0,
         warning_message: None,
         nonfatal_warnings: vec![message],
         backend: "daemon".into(),
@@ -2493,29 +2582,37 @@ fn append_exclusions(into: &mut Exclusions, value: &Value) {
                 continue;
             }
             match (record.get("type").and_then(Value::as_str), pattern) {
-                (Some("directory"), Some(pattern)) => into.directories.push(expand_home(pattern)),
-                (_, Some(pattern)) => into.patterns.push(expand_home(pattern)),
+                (Some("directory"), Some(pattern)) => {
+                    into.directories.push(expand_home(pattern));
+                    into.directory_labels.push(pattern.to_owned());
+                }
+                (_, Some(pattern)) => {
+                    into.patterns.push(expand_home(pattern));
+                    into.pattern_labels.push(pattern.to_owned());
+                }
                 _ => {}
             }
         }
     }
     if let Some(paths) = value.get("paths").and_then(Value::as_array) {
-        into.directories.extend(
-            paths
-                .iter()
-                .filter_map(Value::as_str)
-                .filter(|value| !value.is_empty())
-                .map(expand_home),
-        );
+        for pattern in paths
+            .iter()
+            .filter_map(Value::as_str)
+            .filter(|value| !value.is_empty())
+        {
+            into.directories.push(expand_home(pattern));
+            into.directory_labels.push(pattern.to_owned());
+        }
     }
     if let Some(patterns) = value.get("patterns").and_then(Value::as_array) {
-        into.patterns.extend(
-            patterns
-                .iter()
-                .filter_map(Value::as_str)
-                .filter(|value| !value.is_empty())
-                .map(expand_home),
-        );
+        for pattern in patterns
+            .iter()
+            .filter_map(Value::as_str)
+            .filter(|value| !value.is_empty())
+        {
+            into.patterns.push(expand_home(pattern));
+            into.pattern_labels.push(pattern.to_owned());
+        }
     }
 }
 
@@ -2531,10 +2628,22 @@ fn count_targets(
         .and_then(|name| name.to_str())
         .unwrap_or_default();
     if path.is_file() {
-        if is_excluded(path, name, &exclusions.directories)
-            || is_excluded(path, name, &exclusions.patterns)
+        if let Some(rule) = matching_exclusion(
+            path,
+            name,
+            &exclusions.directories,
+            &exclusions.directory_labels,
+        ) {
+            let mut count = TargetCount::default();
+            count.skips.record_exclusion(rule, "directory");
+            return Ok(count);
+        }
+        if let Some(rule) =
+            matching_exclusion(path, name, &exclusions.patterns, &exclusions.pattern_labels)
         {
-            return Ok(TargetCount::default());
+            let mut count = TargetCount::default();
+            count.skips.record_exclusion(rule, "pattern");
+            return Ok(count);
         }
         let mut count = TargetCount {
             files: 1,
@@ -2552,8 +2661,15 @@ fn count_targets(
     if !path.is_dir() {
         return Err("Scan target is not a regular file or directory".into());
     }
-    if is_excluded(path, name, &exclusions.directories) {
-        return Ok(TargetCount::default());
+    if let Some(rule) = matching_exclusion(
+        path,
+        name,
+        &exclusions.directories,
+        &exclusions.directory_labels,
+    ) {
+        let mut count = TargetCount::default();
+        count.skips.record_exclusion(rule, "directory");
+        return Ok(count);
     }
     let mut count = TargetCount::default();
     walk_targets(
@@ -2603,7 +2719,13 @@ fn walk_targets(
             Err(_) => continue,
         };
         if kind.is_dir() {
-            if is_excluded(&entry_path, &name, &exclusions.directories) {
+            if let Some(rule) = matching_exclusion(
+                &entry_path,
+                &name,
+                &exclusions.directories,
+                &exclusions.directory_labels,
+            ) {
+                count.skips.record_exclusion(rule, "directory");
                 continue;
             }
             count.directories += 1;
@@ -2618,7 +2740,16 @@ fn walk_targets(
                     recursive,
                 );
             }
-        } else if kind.is_file() && !is_excluded(&entry_path, &name, &exclusions.patterns) {
+        } else if kind.is_file() {
+            if let Some(rule) = matching_exclusion(
+                &entry_path,
+                &name,
+                &exclusions.patterns,
+                &exclusions.pattern_labels,
+            ) {
+                count.skips.record_exclusion(rule, "pattern");
+                continue;
+            }
             count.files += 1;
             if matches!(mode, TraversalMode::CollectPaths) {
                 if on_fuse {
@@ -2627,21 +2758,154 @@ fn walk_targets(
                     count.file_paths.push(entry_path);
                 }
             }
+        } else if kind.is_symlink() {
+            // clamscan reports symbolic links but does not follow them unless a
+            // profile opts in. Record them so a zero-file result is not read as
+            // complete coverage (upstream #605).
+            let target_kind = fs::metadata(&entry_path).ok();
+            if target_kind.as_ref().is_some_and(|meta| meta.is_file()) {
+                if matching_exclusion(
+                    &entry_path,
+                    &name,
+                    &exclusions.patterns,
+                    &exclusions.pattern_labels,
+                )
+                .is_none()
+                {
+                    count.skips.symlink_files += 1;
+                }
+            } else if target_kind.as_ref().is_some_and(|meta| meta.is_dir())
+                && matching_exclusion(
+                    &entry_path,
+                    &name,
+                    &exclusions.directories,
+                    &exclusions.directory_labels,
+                )
+                .is_none()
+            {
+                count.skips.symlink_directories += 1;
+            }
         }
     }
     Ok(())
 }
 
-fn is_excluded(path: &Path, name: &str, exclusions: &[String]) -> bool {
+fn pattern_matches(path: &Path, name: &str, pattern: &str) -> bool {
     let full = path.to_string_lossy();
-    exclusions.iter().any(|pattern| {
-        let expanded = expand_home(pattern);
-        if expanded.starts_with('/') {
-            full == expanded || full.starts_with(&(expanded.trim_end_matches('/').to_owned() + "/"))
-        } else {
-            glob_matches(name, &expanded) || glob_matches(&full, &expanded)
-        }
+    let expanded = expand_home(pattern);
+    if expanded.starts_with('/') {
+        full == expanded || full.starts_with(&(expanded.trim_end_matches('/').to_owned() + "/"))
+    } else {
+        glob_matches(name, &expanded) || glob_matches(&full, &expanded)
+    }
+}
+
+fn matching_exclusion<'a>(
+    path: &Path,
+    name: &str,
+    exclusions: &'a [String],
+    labels: &'a [String],
+) -> Option<&'a str> {
+    exclusions.iter().enumerate().find_map(|(index, pattern)| {
+        pattern_matches(path, name, pattern).then(|| {
+            labels
+                .get(index)
+                .map(String::as_str)
+                .unwrap_or(pattern.as_str())
+        })
     })
+}
+
+fn add_excluded_rule(rules: &mut Vec<ExcludedRule>, rule: &str, kind: &str, count: u64) {
+    if count == 0 {
+        return;
+    }
+    if let Some(existing) = rules
+        .iter_mut()
+        .find(|entry| entry.rule == rule && entry.kind == kind)
+    {
+        existing.count = existing.count.saturating_add(count);
+    } else {
+        rules.push(ExcludedRule {
+            rule: rule.to_owned(),
+            kind: kind.to_owned(),
+            count,
+        });
+    }
+}
+
+fn apply_host_skips(
+    count: &mut TargetCount,
+    skips: host_count::HostSkips,
+    exclusions: &Exclusions,
+) {
+    for (index, amount) in skips.excluded_directories {
+        if let Some(rule) = exclusions
+            .directory_labels
+            .get(index)
+            .or_else(|| exclusions.directories.get(index))
+        {
+            count
+                .skips
+                .record_exclusion_count(rule, "directory", amount);
+        }
+    }
+    for (index, amount) in skips.excluded_patterns {
+        if let Some(rule) = exclusions
+            .pattern_labels
+            .get(index)
+            .or_else(|| exclusions.patterns.get(index))
+        {
+            count.skips.record_exclusion_count(rule, "pattern", amount);
+        }
+    }
+    count.skips.symlink_files = count
+        .skips
+        .symlink_files
+        .saturating_add(skips.symlink_files);
+    count.skips.symlink_directories = count
+        .skips
+        .symlink_directories
+        .saturating_add(skips.symlink_directories);
+}
+
+fn apply_skip_summary(result: &mut ScanResult, count: &TargetCount, options: &ScanOptions) {
+    result.excluded_count = result
+        .excluded_count
+        .saturating_add(count.skips.excluded_count);
+    for ((rule, kind), amount) in &count.skips.excluded_by_rule {
+        add_excluded_rule(&mut result.excluded_rules, rule, kind, *amount);
+    }
+    if !options.follow_file_symlinks.unwrap_or(false) {
+        result.skipped_symlink_count = result
+            .skipped_symlink_count
+            .saturating_add(count.skips.symlink_files);
+    }
+    if !options.follow_directory_symlinks.unwrap_or(false) {
+        result.skipped_symlink_count = result
+            .skipped_symlink_count
+            .saturating_add(count.skips.symlink_directories);
+    }
+    result.excluded_rules.sort_by(|left, right| {
+        left.rule
+            .cmp(&right.rule)
+            .then_with(|| left.kind.cmp(&right.kind))
+    });
+}
+
+fn merged_excluded_rules<'a>(results: impl Iterator<Item = &'a ScanResult>) -> Vec<ExcludedRule> {
+    let mut rules = Vec::new();
+    for result in results {
+        for entry in &result.excluded_rules {
+            add_excluded_rule(&mut rules, &entry.rule, &entry.kind, entry.count);
+        }
+    }
+    rules.sort_by(|left, right| {
+        left.rule
+            .cmp(&right.rule)
+            .then_with(|| left.kind.cmp(&right.kind))
+    });
+    rules
 }
 
 fn display_stdout(output: &CapturedOutput) -> String {
@@ -3000,6 +3264,15 @@ fn aggregate_result(
         .first()
         .map(|result| result.path.clone())
         .unwrap_or_default();
+    let excluded_count = results
+        .iter()
+        .map(|result| result.excluded_count)
+        .sum::<u64>();
+    let skipped_symlink_count = results
+        .iter()
+        .map(|result| result.skipped_symlink_count)
+        .sum::<u64>();
+    let excluded_rules = merged_excluded_rules(results.iter());
     json!({
         "id": id,
         "timestamp": crate::common::now_iso(),
@@ -3017,6 +3290,9 @@ fn aggregate_result(
         "errors": errors,
         "skipped_files": results.iter().flat_map(|result| result.skipped_files.clone()).collect::<Vec<_>>(),
         "skipped_count": results.iter().map(|result| result.skipped_count).sum::<u64>(),
+        "excluded_count": excluded_count,
+        "excluded_rules": excluded_rules,
+        "skipped_symlink_count": skipped_symlink_count,
         "warning_message": results.iter()
             .filter(|result| result.status == ScanStatus::Infected && result.threat_details.is_empty())
             .find_map(|result| result.warning_message.as_ref())
@@ -4644,5 +4920,122 @@ mod tests {
         let shards = shard_paths(&empty, 8);
         assert_eq!(shards.len(), 1);
         assert!(shards[0].is_empty());
+    }
+    #[test]
+    fn count_targets_reports_exclusions_by_rule_and_skipped_symlinks() {
+        let root = tempfile::tempdir().expect("scan workspace");
+        fs::write(root.path().join("plain.txt"), "clean").expect("plain file");
+        fs::write(root.path().join("skip.tmp"), "clean").expect("pattern file");
+        fs::create_dir(root.path().join("build")).expect("excluded directory");
+        fs::write(root.path().join("build/inside.txt"), "clean").expect("excluded file");
+        fs::create_dir(root.path().join("node_modules")).expect("second excluded directory");
+        fs::write(root.path().join("node_modules/pkg.js"), "clean").expect("excluded module");
+        std::os::unix::fs::symlink(root.path().join("plain.txt"), root.path().join("alias.txt"))
+            .expect("file symlink");
+        std::os::unix::fs::symlink(root.path().join("build"), root.path().join("build-alias"))
+            .expect("directory symlink");
+        let exclusions = Exclusions {
+            directories: vec!["build".into(), "node_modules".into()],
+            directory_labels: vec!["build".into(), "node_modules".into()],
+            patterns: vec!["*.tmp".into()],
+            pattern_labels: vec!["*.tmp".into()],
+            ..Exclusions::default()
+        };
+        let count = count_targets(
+            root.path(),
+            &exclusions,
+            &AtomicBool::new(false),
+            TraversalMode::CollectPaths,
+            true,
+        )
+        .expect("count targets");
+
+        assert_eq!(count.files, 1, "only the plain file is scanned");
+        assert_eq!(count.skips.excluded_count, 3);
+        assert_eq!(
+            count.skips.excluded_by_rule[&("build".into(), "directory".into())],
+            1
+        );
+        assert_eq!(
+            count.skips.excluded_by_rule[&("node_modules".into(), "directory".into())],
+            1
+        );
+        assert_eq!(
+            count.skips.excluded_by_rule[&("*.tmp".into(), "pattern".into())],
+            1
+        );
+        assert_eq!(count.skips.symlink_files, 1);
+        assert_eq!(count.skips.symlink_directories, 1);
+
+        let mut result = ScanResult::error("/tmp", "placeholder", "clamscan");
+        apply_skip_summary(&mut result, &count, &ScanOptions::default());
+        assert_eq!(result.excluded_count, 3);
+        assert_eq!(result.skipped_symlink_count, 2);
+        assert_eq!(
+            result.excluded_rules,
+            vec![
+                ExcludedRule {
+                    rule: "*.tmp".into(),
+                    kind: "pattern".into(),
+                    count: 1
+                },
+                ExcludedRule {
+                    rule: "build".into(),
+                    kind: "directory".into(),
+                    count: 1
+                },
+                ExcludedRule {
+                    rule: "node_modules".into(),
+                    kind: "directory".into(),
+                    count: 1
+                },
+            ]
+        );
+
+        let mut following = ScanResult::error("/tmp", "placeholder", "clamscan");
+        let options = ScanOptions {
+            follow_file_symlinks: Some(true),
+            follow_directory_symlinks: Some(true),
+            ..ScanOptions::default()
+        };
+        apply_skip_summary(&mut following, &count, &options);
+        assert_eq!(following.skipped_symlink_count, 0);
+    }
+
+    #[test]
+    fn aggregate_merges_exclusion_rules_and_symlink_counts() {
+        let mut first = ScanResult::error("/a", "placeholder", "clamscan");
+        first.excluded_count = 2;
+        first.excluded_rules = vec![ExcludedRule {
+            rule: "build".into(),
+            kind: "directory".into(),
+            count: 2,
+        }];
+        first.skipped_symlink_count = 1;
+        let mut second = ScanResult::error("/b", "placeholder", "clamscan");
+        second.excluded_count = 1;
+        second.excluded_rules = vec![
+            ExcludedRule {
+                rule: "build".into(),
+                kind: "directory".into(),
+                count: 1,
+            },
+            ExcludedRule {
+                rule: "*.tmp".into(),
+                kind: "pattern".into(),
+                count: 1,
+            },
+        ];
+        second.skipped_symlink_count = 2;
+        let aggregate = aggregate_result("id", vec![first, second], Duration::ZERO, false);
+        assert_eq!(aggregate["excluded_count"], 3);
+        assert_eq!(aggregate["skipped_symlink_count"], 3);
+        assert_eq!(
+            aggregate["excluded_rules"],
+            json!([
+                {"rule": "*.tmp", "kind": "pattern", "count": 1},
+                {"rule": "build", "kind": "directory", "count": 3}
+            ])
+        );
     }
 }

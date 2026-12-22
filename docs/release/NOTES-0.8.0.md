@@ -17,9 +17,19 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 - NixOS hosts are supported natively: ClamAV is found in the current generation,
   the helper is refused because the NixOS module ships it, and configuration
   links into the store are accepted only while every path stays root-owned.
+  Host tools such as stat, readlink, pkexec, firewall probes and database-update
+  helpers also resolve through `/run/current-system/sw/bin` and
+  `/run/wrappers/bin`, so NixOS no longer assumes every system tool is in
+  `/usr/bin`.
 
 ## App
 
+- **Tracker parity:** Logs live refresh shows a one-second countdown beside the
+  daemon status; scan diagnostics explain skipped excluded paths/rules and
+  skipped symlinks; Quarantine previews every old entry before **Clear Old
+  Items** and keeps earlier configured directory roots manageable with v2
+  directory identity. Every open ClamUI issue and PR reviewed on 2026-12-22 is
+  dispositioned in the parity matrix.
 - **Guide index** sits in the sidebar footer directly above Preferences without
   moving any existing item. It provides a searchable book-style table of
   contents: four Start here cards, a three-fact summary card, every app view in sidebar order with direct
@@ -236,6 +246,10 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
 
 ## Documentation
 
+- The website now shares Report issue links across desktop, mobile, hero and
+  docs headers, adds a docs Home link, renders local SVG covers on all five blog
+  posts, carries the three upstream feature-parity cards, and ends the terminal
+  demo with a blinking caret that respects reduced motion.
 - ClamUI's pin advanced to `2825b071` after reviewing `6d2b8200` action bumps
   (CI-only), `f7a2c7d7` language-list docs (not adopted: Japanese remains a
   draft and Estonian ships), `614330a9` VirusTotal single-file gating (ported)

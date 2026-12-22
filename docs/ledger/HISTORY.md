@@ -1,3 +1,49 @@
+## 2026-12-22 ClamUI tracker sweep, site parity, freshness and NixOS paths
+
+Completed the full upstream ClamUI tracker review at pinned `30dadbfd`:
+all 32 open issues and the single open PR #672 are dispositioned in a dated
+`PARITY-MATRIX.md` table, with the saved 671-issue/410-PR history rechecked
+against the earlier sweeps; no closed item is unaccounted for. `parity-lock.json`
+gained the `clamui-issues`/`clamui-pulls` tracker fingerprints (32 and 1) and
+the `clamui-blog` surface, reviewed `2026-12-22`, and
+`scripts/check-upstream-freshness.py` now fails closed when open issues, pull
+request heads or the upstream blog page change; `scripts/tests/test_upstream_freshness.py`
+has 26 passing tests including shape, head-commit and missing-pin failures.
+
+Implemented the applicable upstream work additively:
+`desktop/src/pages/Logs.tsx` shows a one-second localized daemon refresh
+countdown (`LIVE_REFRESH_SECONDS = 3`, `desktop/tests/logsSelection.test.ts`)
+from open PR #672; scan core (`crates/linux-defender-core/src/scanner.rs`,
+`scanner/host_count.rs`) reports excluded-rule and skipped-symlink diagnostics
+(#541/#605) through `desktop/src/pages/Results.tsx` and
+`desktop/tests/scanVisibility.test.ts`; `crates/linux-defender-core/src/quarantine.rs`
+adds trusted v2 directory identity plus backend cleanup preview/confirmation
+(#535/#542/#649) with integration/Playwright flows and frontend loading/error
+states. The website matches ClamUI's current site surface: shared
+`website/src/content/links.ts` drives Report issue buttons in `Nav.astro`,
+`Hero.astro` and `StarlightSocialIcons.astro`; the docs header has a Home link;
+`website/src/content/features.ts` carries the three upstream-parity cards;
+`website/src/components/LatestPosts.astro` renders local SVG covers on all five
+blog posts; `website/src/components/TerminalDemo.astro` and
+`website/src/styles/global.css` add a blinking reduced-motion-safe `.term-caret`.
+`scripts/tests/test_ui_guards.py` gained four website parity tests (16 total).
+
+Fixed the NixOS host-path gap from upstream #561/#564: `host.rs`,
+`audit/firewall.rs` and `privileged.rs` now resolve fixed host tools through
+`/run/current-system/sw/bin` and `/run/wrappers/bin` (stat, readlink, pkexec,
+ufw, getent, gpg, systemctl, chown, digest tools) while keeping root-owner,
+non-writable and executable checks; core lib tests are 371 passing and the Nix
+README/installation guide describe the paths. Updated `docs/clamui-fork/STATUS.md`,
+`docs/UI-INVENTORY.md`, website guides and MDX mirrors (scanning, quarantine,
+history), `nix/README.md`, release readiness/notes, changelog and request ledger;
+re-ran translation/POT checks (2,018 messages, Japanese draft 1,385), desktop
+46-flow Playwright suite, 58-run desktop axe, website checks/build/a11y/axe,
+freshness zero-drift, and full static/deep audits. Boundaries: no live
+Polkit/install/service/desktop click/external submission/malware sample;
+upstream-only #277 COSMIC Files/NixOS auto-upgrade enhancement, #600 Polish
+catalog, and #652 nixpkgs submission remain explicitly dispositioned non-local
+boundaries.
+
 ## 2026-12-21 Restore the 900×700 default window
 
 The first-run window returned to the original comfortable 900×700 logical

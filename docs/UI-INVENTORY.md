@@ -111,7 +111,8 @@ accessibility work while adopting safe upstream ideas additively.
   database age proves nothing either way.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
   export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
-  daemon refresh, fullscreen log viewport. Both tab panels stay mounted with the inactive
+  daemon refresh with a localized one-second **Refresh in N s** countdown next to daemon
+  status, fullscreen log viewport. Both tab panels stay mounted with the inactive
   one `hidden` so On this page section jumps select the matching tab. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
   that installation.
@@ -128,7 +129,10 @@ accessibility work while adopting safe upstream ideas additively.
   which setup command in the row details is the manual path.
 - **Quarantine** (`pages/Quarantine.tsx`): a **Quarantine Storage** summary card (total
   size, item count, search state) with **Refresh** in the page header, search debounce,
-  paging, rescan-all, clear-old confirmation, restore/delete confirmation, focus-to-banner.
+  paging, rescan-all, restore/delete confirmation, focus-to-banner, and a backend
+  **Clean up old items** preview (count, size, cutoff) whose confirmation stays disabled
+  until removable entries exist and blocks deletion if the preview fails. v2 directory
+  identity keeps earlier configured quarantine roots manageable and rejects copied markers.
 - **Statistics** (`pages/Statistics.tsx`): a `.page-status` protection card matching the
   Overview/Audit status language, timeframe selector, metric cards and CSS trend
   chart. This is a read-only analysis page: do not repeat the Overview Quick Actions here; the
@@ -208,7 +212,9 @@ accessibility work while adopting safe upstream ideas additively.
   count, default profile, saved targets) above actionable profile cards with
   use/edit/duplicate/export/delete/import/restore-defaults.
 - **Results** (`pages/Results.tsx`): scan and VirusTotal panels, quarantine/exclude
-  actions, copy/export, fullscreen log, verdict/status badges. EICAR self-test
+  actions, copy/export, fullscreen log, verdict/status badges, and scan diagnostics
+  metrics naming skipped excluded paths, the matched exclusion rules in a disclosure,
+  and skipped symlinks when no follow option is enabled. EICAR self-test
   results show the **EICAR self-test** title/detail badge, hide all quarantine and
   exclude actions, and arrive through the in-memory `resultStore.ts` transient slot
   even when the page mounts lazily; they are never persisted to session storage.
@@ -308,6 +314,13 @@ accessibility work while adopting safe upstream ideas additively.
   `ProductPreview.astro`, `ProductShots.astro`, `ProtectionStates.astro`, `LatestPosts.astro`,
   `TerminalDemo.astro`, `ValuePillars.astro`, `FeatureRow.astro`, `WhyLinuxAV.astro`,
   `InstallTabs.astro`, `Footer.astro`, `ThemeToggle.astro`, `StarlightSocialIcons.astro`.
+- Shared external links live in `links.ts` (`REPORT_ISSUE_URL`, `DISCUSSIONS_URL`,
+  `REPOSITORY_URL`) and drive the desktop **Report issue** button, hero action, and
+  docs header actions; the docs header also carries an explicit **Home** link back to
+  `${base}/`. All five blog posts carry local SVG `cover` frontmatter rendered by
+  `LatestPosts.astro`; `TerminalDemo.astro` ends with the blinking `.term-caret`
+  (disabled under reduced motion). `features.ts` includes the three upstream-parity
+  cards (scan profiles/entry points, history and statistics, host-aware preferences).
 - Blog-only components, wired through the Starlight `MarkdownContent` override
   (`astro.config.mjs` -> `StarlightMarkdownContent.astro` -> `starlight-blog`):
   `ShareButton.astro` (system sheet or copy-the-link) and `Comments.astro` (giscus,

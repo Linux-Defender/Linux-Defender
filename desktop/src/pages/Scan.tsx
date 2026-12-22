@@ -21,7 +21,8 @@ import { ScanProgressPanel, type ScanProgress, type Threat } from "../ScanProgre
 import { errorMessage } from "../errorMessage";
 
 type Profile = { id: string; name: string; targets: string[]; exclusions: { paths?: string[]; patterns?: string[] }; is_default: boolean; description: string; options: Record<string, unknown> };
-type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
+type ExcludedRule = { rule: string; kind: string; count: number };
+type ScanResult = { status: string; path?: string; stdout?: string; stderr?: string; exit_code?: number; scanned_files?: number; scanned_dirs?: number; infected_count?: number; infected_files?: string[]; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type StatusNotice = { kind: "success" | "warning" | "error" | "info"; message: string; detail?: string };
 type EventRecord = Record<string, unknown>;
 type ProgressEvent = ScanProgress & { id: string };

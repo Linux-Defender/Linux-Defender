@@ -76,6 +76,9 @@ const scanResult = {
   threat_details: threats,
   skipped_files: [],
   skipped_count: 0,
+  excluded_count: 0,
+  excluded_rules: [],
+  skipped_symlink_count: 0,
 };
 
 const logEntries = [
@@ -239,6 +242,9 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     threat_details: [{ file_path: "/home/user/.local/share/linux-defender/.linux-defender-eicar-test", threat_name: "Eicar-Test-Signature", category: "Test", severity: "low", engine: "clamav" }],
     skipped_files: [],
     skipped_count: 0,
+    excluded_count: 0,
+    excluded_rules: [],
+    skipped_symlink_count: 0,
     self_test: true,
   }),
   "profiles.list": () => ({ profiles: [profile] }),
@@ -351,6 +357,8 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     result_url: "https://urlscan.io/result/urlscan-1/",
   }),
   "urlscan.cancel": () => ({ cancelled: true }),
+  "quarantine.cleanup_preview": () => ({ days: 30, count: 0, total_size: 0, cutoff: iso(0) }),
+  "quarantine.cleanup": () => ({ removed: 0 }),
   "quarantine.restore": () => ({ status: "success" }),
   "quarantine.delete": () => ({ status: "success" }),
   "updater.update": () => ({

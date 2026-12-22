@@ -4,6 +4,17 @@
 
 ### Added
 
+- Logs live daemon refresh now shows a localized one-second **Refresh in N s**
+  countdown beside the daemon status (ported additively from open ClamUI PR
+  #672) with countdown unit tests and Playwright coverage. Scan results now
+  report skipped excluded paths, the matched exclusion rules, and skipped
+  symlinks when no follow option is enabled; Quarantine's **Clear Old Items**
+  loads a backend preview of all removable entries before confirmation and
+  keeps earlier configured quarantine roots manageable through v2 directory
+  identity. The landing site gained shared Report issue links (desktop, mobile,
+  hero and docs headers), an explicit docs Home link, local SVG covers on all
+  five blog posts, three upstream-parity feature cards, and a blinking
+  reduced-motion-safe terminal caret.
 - The first-run window is restored to the original comfortable **900×700**
   (minimum 360×480) in `desktop/src-tauri/src/window_state.rs`, state revision
   3: older saved windows no larger than the largest former default (1120×760)
@@ -240,6 +251,11 @@
 
 ### Changed
 
+- Host tool resolution now includes NixOS `/run/current-system/sw/bin` and
+  `/run/wrappers/bin` fallbacks for trusted host stat/readlink/pkexec, firewall
+  probes, database updates and helper client tools; `nix/README.md` and the
+  installation guide describe the paths and the Nix package/VM test contract is
+  unchanged.
 - The responsive shell and scan flow were tightened without removing or reordering
   existing destinations: the **On this page** bar stays one thin three-column row
   at every width (label, fitting chips or a compact section selector, and
@@ -323,6 +339,9 @@
 
 ### Fixed
 
+- Fixed the NixOS audit/firewall and forced-update path gap tracked by upstream
+  #561/#564 by resolving fixed host tools from the current NixOS generation and
+  wrapper directories while keeping owner, mode and executable trust checks.
 - Every manageable window size now keeps the interface inside its bounds.
   `desktop/src/SectionIndex.tsx` measures the natural-width chip track and
   switches the **On this page** lane to an accessible compact `<select>` whenever
@@ -540,6 +559,12 @@
 
 ### Documentation
 
+- Updated `docs/clamui-fork/PARITY-MATRIX.md` with a dated disposition for
+  every one of the 32 open ClamUI issues and PR #672 (plus the saved
+  671-issue/410-PR history), and updated `docs/clamui-fork/STATUS.md`,
+  `docs/UI-INVENTORY.md`, `docs/upstream/FRESHNESS.md`,
+  `docs/documentation/WATCHERS.md`, `CHANGELOG.md`, release notes/readiness and
+  both ledgers to match the 2026-12-22 review.
 - Website scanning, getting-started, guide-index and keyboard-shortcuts docs now
   match the app: EICAR is a temporary self-test that stays out of history and
   offers no quarantine/exclude actions, the Scan page's labels are **Shut Down
@@ -589,6 +614,12 @@
 
 ### Guards
 
+- `scripts/check-upstream-freshness.py` now watches ClamUI open issues and
+  pull requests (including PR head commits) and the upstream blog surface, with
+  26 tests covering issue/PR endpoint separation, head changes, malformed tracer
+  data and missing pins; `scripts/tests/test_ui_guards.py` gained four fail-closed
+  website parity tests (shared Report issue links, blog covers, blinking caret
+  and upstream feature cards), 16 tests total.
 - Guards were tightened for the new boundaries: `check-rss-feed.py` checks the
   feed reader `blog/feed/index.html` canonical link, `check-built-links.py` checks
   the **Read the post** CTA, `check-screenshot-branding.py` accepts the AppStream
@@ -653,6 +684,13 @@
 
 ### Upstream parity
 
+- Reviewed ClamUI `30dadbfd` and every open tracker item on 2026-12-22:
+  excluded/skipped scan diagnostics (#541/#605), quarantine cleanup preview and
+  trusted directory identity (#535/#542/#649), EICAR isolation (#543), YARA-X
+  (#655), database fallback (#606), missing-scanner guidance, and the open PR
+  #672 refresh countdown are covered or ported; deliberate/upstream-only items
+  (#11/#207/#233/#252/#416/#600/#652/#277 COSMIC/auto-upgrade scope) are recorded
+  with reasons in the parity matrix.
 - Reviewed ClamUI from `c30cff73` through `2825b071` (2026-12-18): Dependabot action bumps (`6d2b8200`), language-list docs (`f7a2c7d7`), the VirusTotal single-file guard (`614330a9`) and the optional YARA-X second engine (`2825b071`). Ported the VirusTotal guard through `virustotal.can_scan` with the `desktop/src/virusTotalTarget.ts` state helper, Scan page hints, mocks, tests and translated strings. Ported YARA-X as an opt-in `yara` feature across the core, Tauri allowlist, Preferences (**YARA-X**), scan progress, results review, CLI, packaging tests and the [YARA guide](https://linux-defender.github.io/Linux-Defender/docs/guides/yara/), with 35 upstream-translated strings carried into the shipped catalogs and Japanese draft, and an Estonian completion for the new entries because upstream's Estonian catalog is still a draft. Kept this product's language state (Japanese is a 1,395/1,849 draft and Estonian ships), so upstream's language-list docs are not adopted. Reviewed the six changed upstream site pages and refreshed their fingerprints in `parity-lock.json`; `check-upstream-freshness.py` reports zero drift.
 - Reviewed ClamUI's three new CI-only commits after `4be06d1c` and advanced `parity-lock.json` to `c30cff73` (2026-12-18); no app, catalog, packaging or website code changed upstream. Upstream's unfiltered `zizmor.yml` pull_request trigger was reviewed but not adopted: this repository keeps its explicit workflow/actions/dependabot/zizmor path filter, with every listed path backed by a real file and guarded by `check-workflows.py`. Upstream's CODEOWNERS, harden-runner egress audit, cargo-mutants and PR title/DCO gates are CI policy specific to its contributor flow and are recorded in `PARITY-MATRIX.md` rather than copied. `check-upstream-freshness.py` reports zero drift.
 - Starting minimised no longer reports a page that never mounted. The main window is hidden before the page mounts, WebKitGTK may not run scripts in an unmapped window, and the ten-second watchdog therefore warned on every tray start - a warning that is always wrong trains people to ignore the one that matters. It waits for the window to be on screen (re-armed by `show_window`, one at a time), writes an INFO line with the milestone timeline if it stays hidden, and warns only about a page that stayed blank while visible; `hidden_start_explains` covers the hidden-on-purpose case.
@@ -685,6 +723,12 @@
 
 ### Website
 
+- Added five reviewed 1200×400 local SVG blog covers and wired them through
+  `LatestPosts.astro`; added `links.ts` shared Report issue URLs to desktop,
+  mobile, hero and docs headers, a docs Home link, and the blinking terminal
+  caret with reduced-motion handling. `website/src/content/features.ts` now
+  carries the upstream-parity scan profiles, history/statistics and host-aware
+  preferences cards; website check/build/a11y/axe verification passes.
 - The blog is reachable from the primary navigation and an RSS shortcut, the home page lists the latest posts, the documentation landing page links the archive and the feed, and every documentation page advertises the RSS feed for browsers and feed readers.
 
 ### Guards
@@ -705,6 +749,10 @@
 
 ### Translations
 
+- Regenerated the catalog source to 2,018 messages and completed all 14 new
+  strings (including the daemon refresh countdown) in the 12 shipped locales;
+  Japanese remains the reviewed draft at 1,385 of 2,018; all catalogs pass
+  `msgfmt -c` and `scripts/check-translations.sh`.
 - Added Swedish (`sv`) with 1,675 translated messages and synced every catalog to the regenerated template, including the tray, Network and window controls strings.
 
 ## [0.7.4] - 2026-12-06

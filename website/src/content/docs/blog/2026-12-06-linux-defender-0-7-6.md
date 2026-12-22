@@ -4,6 +4,10 @@ description: "Socket reachability, a findable blog and feed, and a tag signer th
 date: 2026-12-06T17:30:00-05:00
 authors:
   - linuxdefender
+
+cover:
+  alt: "Network sockets with reachability labels beside an RSS feed mark for Linux Defender 0.7.6"
+  image: ../../../assets/blog/linux-defender-0-7-6.svg
 excerpt: "0.7.6 answers the question a socket list should answer first: is this thing reachable from the network or only from this computer? It also puts the blog where people look for it, names well-known services, and hardens the release signing path."
 tags:
   - release

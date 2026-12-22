@@ -532,6 +532,55 @@ fn directly_selected_daemon_file_respects_pattern_exclusions() {
 }
 
 #[test]
+fn daemon_results_report_excluded_paths_and_skipped_symlinks() {
+    let _environment = environment_lock();
+    let (temp, context) = fixture_context();
+    let target = temp.path().join("scan");
+    fs::create_dir_all(target.join("build")).expect("excluded directory");
+    fs::create_dir_all(target.join("node_modules")).expect("excluded module");
+    fs::write(target.join("clean.txt"), b"clean").expect("clean file");
+    fs::write(target.join("skip.tmp"), b"clean").expect("pattern file");
+    fs::write(target.join("build/inside.txt"), b"INFECTED").expect("excluded file");
+    fs::write(target.join("node_modules/pkg.js"), b"INFECTED").expect("excluded module");
+    symlink(target.join("clean.txt"), target.join("alias.txt")).expect("file symlink");
+    let symlinks_only = temp.path().join("links-only");
+    fs::create_dir_all(&symlinks_only).expect("symlink folder");
+    symlink(target.join("clean.txt"), symlinks_only.join("alias.txt")).expect("folder symlink");
+    context
+        .update_settings(json!({"scan_backend": "daemon"}))
+        .expect("settings");
+    let _path = install_daemon_fixture(&temp);
+
+    let result = scanner::dispatch(
+        &context,
+        "scan",
+        json!({
+            "paths": [target],
+            "exclusions": [{"type": "pattern", "pattern": "*.tmp", "enabled": true}],
+        }),
+    )
+    .expect("daemon scan result");
+    assert_eq!(result["status"], "clean");
+    assert_eq!(result["scanned_files"], 1);
+    assert_eq!(result["excluded_count"], 3);
+    assert_eq!(result["skipped_symlink_count"], 1);
+    assert_eq!(
+        result["excluded_rules"],
+        json!([
+            {"rule": "*.tmp", "kind": "pattern", "count": 1},
+            {"rule": "build", "kind": "directory", "count": 1},
+            {"rule": "node_modules", "kind": "directory", "count": 1}
+        ])
+    );
+
+    let links_only = scanner::dispatch(&context, "scan", json!({"paths": [symlinks_only]}))
+        .expect("symlink-only scan");
+    assert_eq!(links_only["status"], "clean");
+    assert_eq!(links_only["scanned_files"], 0);
+    assert_eq!(links_only["skipped_symlink_count"], 1);
+}
+
+#[test]
 fn daemon_long_paths_preserve_detections_and_progress_across_batch_and_stdin() {
     let _environment = environment_lock();
     let (temp, context) = fixture_context();

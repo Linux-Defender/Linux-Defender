@@ -2,7 +2,7 @@ name: Upstream Freshness
 
 # Watches every reviewed upstream surface, not just one repository: imported
 # skills, repository heads, releases (tag, notes and assets) and the project
-# sites/docs. Runs weekly and on demand; opens one review issue when anything
+# sites/docs, and open upstream issues/pull requests. Runs weekly and on demand; opens one review issue when anything
 # drifts and closes it again once the pins are refreshed and the run is clean.
 # It never auto-merges upstream code: review provenance and license first.
 on:
@@ -52,7 +52,7 @@ jobs:
               )
           print(f"drift_count={len(data.get('drift', []))}")
           print(f"error_count={len(data.get('errors', []))}")
-          for kind in ("skill", "repository", "release", "site"):
+          for kind in ("skill", "repository", "release", "site", "tracker"):
               print(f"{kind}_count={counts.get(kind, 0)}")
               print(f"{kind}_names={', '.join(sorted(names.get(kind, set())))}")
           PY
@@ -69,6 +69,8 @@ jobs:
           REPO_NAMES: ${{ steps.drift.outputs.repository_names }}
           RELEASE_NAMES: ${{ steps.drift.outputs.release_names }}
           SITE_NAMES: ${{ steps.drift.outputs.site_names }}
+          TRACKER_COUNT: ${{ steps.drift.outputs.tracker_count }}
+          TRACKER_NAMES: ${{ steps.drift.outputs.tracker_names }}
         run: |
           {
             echo "## Upstream freshness"
@@ -79,6 +81,7 @@ jobs:
             echo "| Repository heads | $REPOS | ${REPO_NAMES:-none} |"
             echo "| Releases (app assets and notes) | $RELEASES | ${RELEASE_NAMES:-none} |"
             echo "| Sites and docs | $SITES | ${SITE_NAMES:-none} |"
+            echo "| Open issues and pull requests | $TRACKER_COUNT | ${TRACKER_NAMES:-none} |"
             echo ""
             echo "- Fetch errors: $ERRORS"
             echo "- A clean run closes the open review issue automatically."

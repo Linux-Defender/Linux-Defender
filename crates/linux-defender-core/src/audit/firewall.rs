@@ -13,7 +13,29 @@ use std::time::Duration;
 const PROBE_TIMEOUT: Duration = Duration::from_secs(2);
 const AUTH_TIMEOUT: Duration = Duration::from_secs(120);
 const PROBE_OUTPUT_LIMIT: usize = 256 * 1024;
-const UFW_PATHS: [&str; 3] = ["/usr/sbin/ufw", "/usr/bin/ufw", "/sbin/ufw"];
+const UFW_PATHS: [&str; 5] = [
+    "/usr/sbin/ufw",
+    "/usr/bin/ufw",
+    "/sbin/ufw",
+    "/run/current-system/sw/bin/ufw",
+    "/run/wrappers/bin/ufw",
+];
+const PKEXEC_PATHS: [&str; 4] = [
+    "/usr/bin/pkexec",
+    "/bin/pkexec",
+    "/run/current-system/sw/bin/pkexec",
+    "/run/wrappers/bin/pkexec",
+];
+const HOST_STAT_PATHS: [&str; 3] = [
+    "/usr/bin/stat",
+    "/bin/stat",
+    "/run/current-system/sw/bin/stat",
+];
+const HOST_READLINK_PATHS: [&str; 3] = [
+    "/usr/bin/readlink",
+    "/bin/readlink",
+    "/run/current-system/sw/bin/readlink",
+];
 const VERIFIED_UFW_FILE: &str = "audit_ufw_status.json";
 
 /// Id of the row that shows the saved result of the last UFW check with
@@ -203,6 +225,13 @@ fn probe(program: &str, args: &[&str]) -> LimitedCommandOutput {
     run_limited_command(program, args, PROBE_TIMEOUT, PROBE_OUTPUT_LIMIT)
 }
 
+fn probe_host_tool(candidates: &[&str], args: &[&str]) -> Option<LimitedCommandOutput> {
+    candidates
+        .iter()
+        .map(|candidate| probe(candidate, args))
+        .find(usable)
+}
+
 fn trusted_ufw_path() -> Option<&'static str> {
     UFW_PATHS
         .into_iter()
@@ -214,10 +243,7 @@ fn trusted_host_executable(path: &str) -> bool {
         path,
         |path| {
             let path = path.to_str()?;
-            let output = probe("/usr/bin/stat", &["--format=%u:%f", "--", path]);
-            if !usable(&output) {
-                return None;
-            }
+            let output = probe_host_tool(&HOST_STAT_PATHS, &["--format=%u:%f", "--", path])?;
             let (uid, mode) = output.stdout.trim().split_once(':')?;
             Some((
                 uid.parse::<u32>().ok()?,
@@ -226,10 +252,7 @@ fn trusted_host_executable(path: &str) -> bool {
         },
         |path| {
             let path = path.to_str()?;
-            let output = probe("/usr/bin/readlink", &["--", path]);
-            if !usable(&output) {
-                return None;
-            }
+            let output = probe_host_tool(&HOST_READLINK_PATHS, &["--", path])?;
             Some(output.stdout.strip_suffix('\n')?.to_owned())
         },
     )
@@ -306,15 +329,18 @@ pub(super) fn request_ufw_status(ctx: &Context) -> crate::AppResult<Value> {
         // Translators: UFW is the name of the firewall application.
         return Err(tr(ctx, "UFW was not found at a trusted system path."));
     };
-    if !trusted_host_executable("/usr/bin/pkexec") {
+    let Some(pkexec) = PKEXEC_PATHS
+        .into_iter()
+        .find(|candidate| trusted_host_executable(candidate))
+    else {
         return Err(tr(
             ctx,
             // Translators: UFW is the name of the firewall application.
             "Administrator authorization for the UFW status check was denied or unavailable.",
         ));
-    }
+    };
     let output = run_limited_command(
-        "/usr/bin/pkexec",
+        pkexec,
         &["--disable-internal-agent", path, "status", "verbose"],
         AUTH_TIMEOUT,
         PROBE_OUTPUT_LIMIT,

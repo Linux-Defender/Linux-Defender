@@ -31,8 +31,10 @@ type QuarantineList = {
 type QuarantineResult = { status: string; errorMessage?: string };
 type RescanEntry = { status: string; detail: string };
 type RescanReport = { results: { id: number; status: string; detail: string }[]; detected: number; clean: number; errors: number };
+type CleanupPreview = { days: number; count: number; totalSize: number; cutoff: string };
 
 const PAGE_SIZE = 20;
+const CLEANUP_DAYS = 30;
 
 function fieldValue(object: object, snake: string, camel: string): unknown {
   if (Object.prototype.hasOwnProperty.call(object, snake)) return Reflect.get(object, snake);
@@ -98,6 +100,16 @@ function parseRescanReport(value: unknown): RescanReport | null {
   return { results, detected, clean, errors };
 }
 
+function parseCleanupPreview(value: unknown): CleanupPreview | null {
+  if (!value || typeof value !== "object") return null;
+  const days = fieldValue(value, "days", "days");
+  const count = fieldValue(value, "count", "count");
+  const totalSize = fieldValue(value, "total_size", "totalSize");
+  const cutoff = fieldValue(value, "cutoff", "cutoff");
+  if (typeof days !== "number" || typeof count !== "number" || typeof totalSize !== "number" || typeof cutoff !== "string") return null;
+  return { days, count, totalSize, cutoff };
+}
+
 function rescanStatusKind(status: string): string {
   if (status === "clean") return "success";
   if (status === "detected" || status === "integrity_failed" || status === "error") return "error";
@@ -138,6 +150,9 @@ export default function Quarantine({ active }: { active: boolean }) {
   const [banner, setBanner] = useState<{ message: string; type: "success" | "warning" | "error" } | null>(null);
   const [acting, setActing] = useState(false);
   const [confirmation, setConfirmation] = useState<{ action: "restore" | "delete" | "cleanup"; entry?: QuarantineEntry } | null>(null);
+  const [cleanupPreview, setCleanupPreview] = useState<CleanupPreview | null>(null);
+  const [loadingCleanup, setLoadingCleanup] = useState(false);
+  const [cleanupPreviewError, setCleanupPreviewError] = useState<string | null>(null);
   const [rescan, setRescan] = useState<Record<number, RescanEntry>>({});
   const [rescanning, setRescanning] = useState(false);
   const activeRef = useRef(active);
@@ -269,9 +284,37 @@ export default function Quarantine({ active }: { active: boolean }) {
     return () => window.clearTimeout(timer);
   }, [invalidateView, requestEntriesRefresh, search]);
 
+  useEffect(() => {
+    if (confirmation?.action !== "cleanup") {
+      setCleanupPreview(null);
+      setCleanupPreviewError(null);
+      setLoadingCleanup(false);
+      return;
+    }
+    let cancelled = false;
+    setCleanupPreview(null);
+    setCleanupPreviewError(null);
+    setLoadingCleanup(true);
+    void request<unknown>("quarantine.cleanup_preview", { days: CLEANUP_DAYS })
+      .then((response) => {
+        if (cancelled) return;
+        const preview = parseCleanupPreview(response);
+        if (!preview) throw new Error(_("Linux Defender returned an invalid cleanup preview."));
+        setCleanupPreview(preview);
+      })
+      .catch((reason: unknown) => {
+        if (cancelled) return;
+        setCleanupPreviewError(_("Failed to check old quarantine entries: {error}", { error: errorMessage(reason) }));
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingCleanup(false);
+      });
+    return () => { cancelled = true; };
+  }, [confirmation?.action]);
+
   const cleanupOld = async () => {
     try {
-      const result = await request<unknown>("quarantine.cleanup", { days: 30 });
+      const result = await request<unknown>("quarantine.cleanup", { days: CLEANUP_DAYS });
       if (!result || typeof result !== "object" || typeof fieldValue(result, "removed", "removed") !== "number") throw new Error(_("Linux Defender returned an invalid cleanup result."));
       const removed = fieldValue(result, "removed", "removed");
       if (typeof removed !== "number") return;
@@ -411,10 +454,19 @@ export default function Quarantine({ active }: { active: boolean }) {
       </article>)}</div>}
       {!loading && data && (cursorHistory.length > 1 || data.nextCursor) && <div className="pagination-actions"><button className="button" type="button" title={cursorHistory.length < 2 ? _("You are on the first page.") : undefined} aria-disabled={cursorHistory.length < 2 || undefined} onClick={showPreviousPage} disabled={cursorHistory.length < 2}>{_("Previous")}</button><button className="button" type="button" title={data.nextCursor ? undefined : _("No further entries to show.")} onClick={showNextPage} disabled={!data.nextCursor}>{_("Next")}</button></div>}
     </section>
-    {confirmation && <Modal title={confirmation.action === "cleanup" ? _("Clear Old Quarantine Items?") : confirmation.action === "restore" ? _("Restore Quarantined File?") : _("Permanently Delete File?")} busy={acting} onClose={() => setConfirmation(null)}><p>{confirmation.action === "cleanup" ? _(
-      // Translators: Warn that old quarantine entries will be permanently deleted and cannot be recovered.
-      "This permanently deletes all quarantine entries older than 30 days. This cannot be undone."
-    ) : confirmation.action === "restore" ? _(
+    {confirmation && <Modal title={confirmation.action === "cleanup" ? _("Clear Old Quarantine Items?") : confirmation.action === "restore" ? _("Restore Quarantined File?") : _("Permanently Delete File?")} busy={acting} onClose={() => setConfirmation(null)}><p>{confirmation.action === "cleanup" ? (loadingCleanup ? _("Checking how many old quarantine entries will be removed…") : cleanupPreviewError ? cleanupPreviewError : cleanupPreview ? (cleanupPreview.count === 0 ? ngettext(
+      // Translators: Keep {days} as the number of days and mention that nothing will be deleted.
+      "No quarantine entries are older than {days} day. Nothing will be deleted.",
+      "No quarantine entries are older than {days} days. Nothing will be deleted.",
+      cleanupPreview.days,
+      { days: cleanupPreview.days },
+    ) : ngettext(
+      // Translators: Warn that old quarantine entries will be permanently deleted; keep {count}, {days}, and {cutoff} placeholders.
+      "This permanently deletes {count} quarantine entry older than {days} days (detected before {cutoff}). This cannot be undone.",
+      "This permanently deletes {count} quarantine entries older than {days} days (detected before {cutoff}). This cannot be undone.",
+      cleanupPreview.count,
+      { count: cleanupPreview.count, days: cleanupPreview.days, cutoff: Number.isNaN(new Date(cleanupPreview.cutoff).getTime()) ? cleanupPreview.cutoff : new Date(cleanupPreview.cutoff).toLocaleString() },
+    )) : _("Checking old quarantine entries…")) : confirmation.action === "restore" ? _(
       // Translators: Preserve the {threat} and {path} placeholders; they are runtime threat and file-path values. Use quotation marks appropriate for your language.
       "This file was detected as '{threat}'. It will be restored to {path}.",
       { threat: confirmation.entry?.threatName || _("Unknown Threat"), path: confirmation.entry?.originalPath ?? "" },
@@ -422,6 +474,6 @@ export default function Quarantine({ active }: { active: boolean }) {
       // Translators: Preserve the {path} and {threat} placeholders; they are runtime file-path and threat values. Use quotation marks appropriate for your language.
       "The quarantined file from {path} ('{threat}') will be permanently deleted. This action cannot be undone.",
       { path: confirmation.entry?.originalPath ?? "", threat: confirmation.entry?.threatName || _("Unknown Threat") },
-    )}</p><div className="button-row"><button type="button" disabled={acting} onClick={() => setConfirmation(null)}>{_("Cancel")}</button><button type="button" disabled={acting} className="destructive" onClick={() => void actOnEntry()}>{confirmation.action === "cleanup" ? _("Clear Old Items") : confirmation.action === "restore" ? _("Restore Anyway") : _("Delete")}</button></div></Modal>}
+    )}</p><div className="button-row"><button type="button" disabled={acting} onClick={() => setConfirmation(null)}>{_("Cancel")}</button><button type="button" disabled={acting || (confirmation.action === "cleanup" && (loadingCleanup || !cleanupPreview || cleanupPreview.count === 0 || cleanupPreviewError !== null))} className="destructive" onClick={() => void actOnEntry()}>{confirmation.action === "cleanup" ? _("Clear Old Items") : confirmation.action === "restore" ? _("Restore Anyway") : _("Delete")}</button></div></Modal>}
   </main>;
 }

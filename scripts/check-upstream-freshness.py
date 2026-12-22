@@ -7,7 +7,9 @@ Three different things can change upstream, and each needs its own review:
 * a reviewed repository head, release (tag, notes and assets) or documentation
   page (pinned in ``parity-lock.json``);
 * an extra runtime release, such as the host ClamAV engine, that is not a
-  parity source but still changes what the product must support.
+  parity source but still changes what the product must support;
+* the open issue and pull-request tracker of a watched repository, so new
+  upstream work is never missed between default-branch reviews.
 
 Drift is reported, never auto-merged. The weekly Upstream Freshness workflow
 turns the report into one issue and fails the run until the change is reviewed.
@@ -331,6 +333,107 @@ def check_extra_release(release: dict[str, Any]) -> tuple[dict[str, str] | None,
     return check_release(release_id, source, pin)
 
 
+def github_paginated(path: str) -> list[dict[str, Any]]:
+    """Fetch every page of a GitHub list endpoint, bounded to avoid abuse."""
+    items: list[dict[str, Any]] = []
+    separator = "&" if "?" in path else "?"
+    for page in range(1, 11):
+        data = github_json(f"{path}{separator}page={page}")
+        if not isinstance(data, list):
+            raise RuntimeError(f"GitHub list response for {path} is not an array")
+        items.extend(item for item in data if isinstance(item, dict))
+        if len(data) < 100:
+            break
+    return items
+
+
+def tracker_items(source: str, tracker_kind: str) -> list[dict[str, Any]]:
+    """Return normalized open issues or pull requests, newest activity first."""
+    if tracker_kind == "issues":
+        raw = github_paginated(
+            f"repos/{source}/issues?state=open&per_page=100&sort=updated&direction=desc"
+        )
+        return [
+            {
+                "number": int(item.get("number") or 0),
+                "title": str(item.get("title") or ""),
+                "body": str(item.get("body") or ""),
+                "state": str(item.get("state") or ""),
+                "labels": sorted(
+                    str(label.get("name") or "")
+                    for label in item.get("labels") or []
+                    if isinstance(label, dict)
+                ),
+                "author": str((item.get("user") or {}).get("login") or ""),
+                "updatedAt": str(item.get("updated_at") or ""),
+            }
+            for item in raw
+            if "pull_request" not in item
+        ]
+    if tracker_kind == "pulls":
+        raw = github_paginated(
+            f"repos/{source}/pulls?state=open&per_page=100&sort=updated&direction=desc"
+        )
+        return [
+            {
+                "number": int(item.get("number") or 0),
+                "title": str(item.get("title") or ""),
+                "body": str(item.get("body") or ""),
+                "state": str(item.get("state") or ""),
+                "draft": bool(item.get("draft")),
+                "head": str((item.get("head") or {}).get("sha") or ""),
+                "base": str((item.get("base") or {}).get("ref") or ""),
+                "labels": sorted(
+                    str(label.get("name") or "")
+                    for label in item.get("labels") or []
+                    if isinstance(label, dict)
+                ),
+                "author": str((item.get("user") or {}).get("login") or ""),
+                "updatedAt": str(item.get("updated_at") or ""),
+            }
+            for item in raw
+        ]
+    raise ValueError(f"unknown tracker kind {tracker_kind!r}")
+
+
+def tracker_fingerprint(items: list[dict[str, Any]]) -> str:
+    """Hash the complete reviewed open-work snapshot deterministically."""
+    canonical = sorted(items, key=lambda item: int(item.get("number") or 0))
+    return hashlib.sha256(
+        json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+
+
+def check_tracker(tracker: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    tracker_id = str(tracker.get("id") or "unnamed")
+    source = tracker.get("source")
+    tracker_kind = tracker.get("kind")
+    expected = tracker.get("sha256")
+    if not isinstance(source, str) or tracker_kind not in ("issues", "pulls"):
+        return None, f"{tracker_id}: parity-lock.json lost its tracker source or kind"
+    if not isinstance(expected, str) or not expected:
+        return None, f"{tracker_id}: parity-lock.json lost its tracker sha256"
+    try:
+        items = tracker_items(source, tracker_kind)
+        current = tracker_fingerprint(items)
+        if current != expected:
+            path = "issues" if tracker_kind == "issues" else "pulls"
+            return {
+                "kind": "tracker",
+                "id": tracker_id,
+                "source": source,
+                "trackerKind": tracker_kind,
+                "reviewedCount": int(tracker.get("count") or 0),
+                "currentCount": len(items),
+                "reviewedDigest": expected,
+                "currentDigest": current,
+                "url": f"https://github.com/{source}/{path}",
+            }, None
+        return None, None
+    except Exception as exc:
+        return None, f"{tracker_id}: {type(exc).__name__}: {exc}"
+
+
 def collect() -> dict[str, Any]:
     lock = json.loads(LOCK.read_text(encoding="utf-8"))["skills"]
     drift: list[dict[str, str]] = []
@@ -399,7 +502,17 @@ def collect() -> dict[str, Any]:
         if error:
             errors.append(error)
 
-    counts = {kind: 0 for kind in ("skill", "repository", "release", "site")}
+    for tracker in parity.get("trackers", []):
+        if not isinstance(tracker, dict):
+            errors.append("tracker entry is not an object")
+            continue
+        entry, error = check_tracker(tracker)
+        if entry:
+            drift.append(entry)
+        if error:
+            errors.append(error)
+
+    counts = {kind: 0 for kind in ("skill", "repository", "release", "site", "tracker")}
     for entry in drift:
         counts[entry["kind"]] += 1
     return {"drift": drift, "errors": errors, "counts": counts}
@@ -411,10 +524,11 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
     repos = int(counts.get("repository", 0))
     releases = int(counts.get("release", 0))
     sites = int(counts.get("site", 0))
+    trackers = int(counts.get("tracker", 0))
     errors = report.get("errors") or []
-    if skills and not (repos or releases or sites):
+    if skills and not (repos or releases or sites or trackers):
         title = "Upstream skill freshness review needed"
-    elif not skills and (repos or releases or sites):
+    elif not skills and (repos or releases or sites or trackers):
         title = "Upstream parity review needed"
     else:
         title = "Upstream freshness review needed"
@@ -429,6 +543,7 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
         f"- Repository heads: **{repos}**",
         f"- Releases (app assets and notes): **{releases}**",
         f"- Sites and docs: **{sites}**",
+        f"- Open issues and pull requests: **{trackers}**",
         f"- Fetch errors: **{len(errors)}**",
         f"- Run: {run_url}",
         "",
@@ -439,6 +554,7 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
         "repository": "Repository heads",
         "release": "Releases",
         "site": "Sites and docs",
+        "tracker": "Open issues and pull requests",
     }
     for kind, heading in sections.items():
         entries = [entry for entry in report.get("drift", []) if entry.get("kind") == kind]
@@ -459,9 +575,15 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
                 lines.append(f"  reviewed tag `{entry['reviewedTag'] or 'none'}`, current tag `{entry['currentTag'] or 'none'}`")
                 lines.append(f"  notes/assets digest changed: `{str(entry['currentDigest'])[:16]}…`")
                 lines.append(f"  {entry['url']}")
-            else:
+            elif kind == "site":
                 lines.append(f"- **{entry['id']}** — {entry['url']}")
                 lines.append(f"  fingerprint `{entry['actual'][:16]}…`")
+            else:
+                lines.append(f"- **{entry['id']}** — {entry['url']}")
+                lines.append(
+                    f"  reviewed {entry.get('reviewedCount', 0)} open, current {entry.get('currentCount', 0)} open"
+                )
+                lines.append(f"  snapshot `{str(entry.get('currentDigest', ''))[:16]}…`")
         lines.append("")
 
     if errors:
@@ -482,6 +604,9 @@ def render_issue(report: dict[str, Any], run_url: str) -> tuple[str, str]:
         "  `release.reviewedAt`.",
         "- **Site/docs:** read the changed page(s), port what applies, then refresh",
         "  the surface `sha256` and `reviewedAt`.",
+        "- **Open issues and pull requests:** review every new, edited or closed",
+        "  item and any new commits on open pull requests, port what applies, then",
+        "  refresh the tracker `sha256`, `count` and `reviewedAt`.",
         "",
         "Never auto-merge unreviewed upstream content. A clean run closes this",
         "issue automatically.",

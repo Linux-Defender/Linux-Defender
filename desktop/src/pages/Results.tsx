@@ -13,7 +13,8 @@ import { ScanLogViewport } from "../ScanLogViewport";
 import { errorMessage } from "../errorMessage";
 
 type Threat = { file_path: string; threat_name: string; category?: string; severity?: string; engine?: string };
-type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
+type ExcludedRule = { rule: string; kind: string; count: number };
+type ScanResult = { id?: string; status: string; path?: string; stdout?: string; stderr?: string; scanned_files?: number; scanned_dirs?: number; infected_count?: number; threat_details?: Threat[]; skipped_files?: string[]; skipped_count?: number; excluded_count?: number; excluded_rules?: ExcludedRule[]; skipped_symlink_count?: number; warning_message?: string; nonfatal_warnings?: string[]; error_message?: string | null; self_test?: boolean; per_target_results?: ScanResult[] };
 type VTDetection = { engine_name: string; category: string; result?: string | null };
 type VTResult = { status: string; file_path: string; sha256?: string; detections?: number; total_engines?: number; detection_details?: VTDetection[]; scan_date?: string; permalink?: string; error_message?: string; duration?: number };
 type Confirmation = { kind: "single"; threat: Threat } | { kind: "all"; threats: Threat[] } | null;
@@ -33,6 +34,7 @@ function isScanResult(value: unknown): value is ScanResult {
     && typeof record.status === "string"
     && (!("threat_details" in record) || Array.isArray(record.threat_details))
     && (!("skipped_files" in record) || Array.isArray(record.skipped_files))
+    && (!("excluded_rules" in record) || Array.isArray(record.excluded_rules))
     && (!("nonfatal_warnings" in record) || Array.isArray(record.nonfatal_warnings))
     && (!("per_target_results" in record) || Array.isArray(record.per_target_results));
 }
@@ -239,7 +241,11 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
         <div><dt>{_("Directories")}</dt><dd>{(result.scanned_dirs ?? 0).toLocaleString()}</dd></div>
         <div><dt>{_("Threats found")}</dt><dd className={(result.infected_count ?? threats.length) > 0 ? "danger" : undefined}>{(result.infected_count ?? threats.length).toLocaleString()}</dd></div>
         {(result.skipped_count ?? 0) > 0 && <div><dt>{_("Not accessible")}</dt><dd>{result.skipped_count}</dd></div>}
+        {(result.excluded_count ?? 0) > 0 && <div><dt>{_("Excluded by rules")}</dt><dd>{(result.excluded_count ?? 0).toLocaleString()}</dd></div>}
+        {(result.skipped_symlink_count ?? 0) > 0 && <div><dt>{_("Skipped symlinks")}</dt><dd>{(result.skipped_symlink_count ?? 0).toLocaleString()}</dd></div>}
       </dl>
+      {(result.excluded_count ?? 0) > 0 && <p className="notice warning">{ngettext("{count} path was excluded by scan rules and was not scanned. Review Scan exclusions in Preferences to include it next time.", "{count} paths were excluded by scan rules and were not scanned. Review Scan exclusions in Preferences to include them next time.", result.excluded_count ?? 0, { count: result.excluded_count ?? 0 })}</p>}
+      {(result.skipped_symlink_count ?? 0) > 0 && <p className="notice warning">{ngettext("{count} symbolic link was skipped and not scanned. Enable Follow file symlinks or Follow directory symlinks in a scan profile only when you trust the link target.", "{count} symbolic links were skipped and not scanned. Enable Follow file symlinks or Follow directory symlinks in a scan profile only when you trust the link target.", result.skipped_symlink_count ?? 0, { count: result.skipped_symlink_count ?? 0 })}</p>}
       {result.warning_message && <p className="notice warning">{result.warning_message}</p>}
       {result.nonfatal_warnings?.map((warning, index) => <p className="notice warning" key={`${warning}-${index}`}>{warning}</p>)}
       {result.error_message && <p className="notice error">{result.error_message}</p>}
@@ -255,6 +261,7 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
     })}{shown < threats.length && <button className="button" onClick={() => setShown((current) => current + PAGE_SIZE)}>{_("Show {count} more", { count: Math.min(PAGE_SIZE, threats.length - shown) })}</button>}</div></section>}
 
     {(result.skipped_files?.length ?? 0) > 0 && <details className="grouped-list"><summary>{_("Files Not Accessible")}</summary>{result.skipped_files!.slice(0, 100).map((path) => <div className="group-row" key={path}><code className="path-value">{path}</code></div>)}{result.skipped_files!.length > 100 && <p className="muted">{_("Additional inaccessible files are omitted from this view.")}</p>}</details>}
+    {(result.excluded_rules?.length ?? 0) > 0 && <details className="grouped-list"><summary>{_("Excluded paths by rule")}</summary>{result.excluded_rules!.map((entry) => <div className="group-row" key={`${entry.kind}-${entry.rule}`}><code className="path-value">{entry.rule}</code><span className="muted">{entry.kind === "directory" ? _("directory") : _("pattern")}</span><span className="status-badge">{entry.count.toLocaleString()}</span></div>)}</details>}
     {logChunks.length > 0 && <details className="scan-log-details" onToggle={(event) => setDetailsOpen(event.currentTarget.open)}><summary>{_("Scan details")}</summary>{detailsOpen && <ScanLogViewport chunks={logChunks} label={_("Scan details")} />}</details>}
     {fullscreen && <FullscreenOutput title={_("Scan details")} chunks={logChunks} onCopyOrExport={copyOrExport} onClose={() => setFullscreen(false)} />}
     {confirmation && <Modal title={confirmation.kind === "single" ? _("Quarantine File") : _("Quarantine All Threats")} onClose={() => setConfirmation(null)}><p>{confirmation.kind === "single" ? _(

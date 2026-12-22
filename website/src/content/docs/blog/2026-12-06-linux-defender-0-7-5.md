@@ -6,6 +6,10 @@ description: "Tray activity, grouped network sockets, optional in-window title b
 date: 2026-12-06T14:23:48-05:00
 authors:
   - linuxdefender
+
+cover:
+  alt: "Linux Defender 0.7.5 shield beside a tray status chip and terminal"
+  image: ../../../assets/blog/linux-defender-0-7-5.svg
 excerpt: "0.7.5 brings the ClamUI parity work into the signed release: a busy tray, per-program network sockets, optional window controls, a clamd descriptor retry, and a complete Swedish catalog."
 tags:
   - release

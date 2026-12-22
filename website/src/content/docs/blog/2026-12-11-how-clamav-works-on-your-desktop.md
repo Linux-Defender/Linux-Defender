@@ -4,6 +4,10 @@ description: "The parts of ClamAV, where its virus database lives, how updates a
 date: 2026-12-11T16:10:00-05:00
 authors:
   - linuxdefender
+
+cover:
+  alt: "ClamAV pipeline: freshclam updates the database, clamscan and clamdscan scan, then return a verdict"
+  image: ../../../assets/blog/clamav-components.svg
 excerpt: "ClamAV is not one program but a small toolkit. This walks through its parts, its database, updates, and access-based scanning, and shows where Linux Defender sits on top of them."
 tags:
   - clamav

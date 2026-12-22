@@ -166,6 +166,14 @@
       "sha256": "3323ae3f105baac0c5a26d9036ee807440258b6e7142b041b00bf1e874b17496",
       "reviewedAt": "2026-12-17",
       "note": "Host engine project site and current stable version."
+    },
+    {
+      "id": "clamui-blog",
+      "kind": "page",
+      "url": "https://clamui.com/blog/",
+      "sha256": "f5d23bfaed243132e8527f2d19f4abb6153e146081822cf9d6e8bd5d2674cd57",
+      "reviewedAt": "2026-12-22",
+      "note": "Upstream blog index: post cards, covers, excerpts and navigation."
     }
   ],
   "releases": [
@@ -178,6 +186,26 @@
         "reviewedAt": "2026-12-17"
       },
       "note": "Host ClamAV engine release; not vendored, but the supported engine version and assets matter."
+    }
+  ],
+  "trackers": [
+    {
+      "id": "clamui-issues",
+      "source": "linx-systems/clamui",
+      "kind": "issues",
+      "count": 32,
+      "sha256": "d28188406be99a0da97e048cdb7e0050016bfc96ef0ce0623bba0957f7363038",
+      "reviewedAt": "2026-12-22",
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md."
+    },
+    {
+      "id": "clamui-pulls",
+      "source": "linx-systems/clamui",
+      "kind": "pulls",
+      "count": 1,
+      "sha256": "f700895b71ab7f58b18b4aa90d3ba972057ce4ed421fd03a7be9ae8a3e7bc428",
+      "reviewedAt": "2026-12-22",
+      "note": "Open pull requests including body and head commit. PR #672 is ported as the daemon refresh countdown."
     }
   ]
 }

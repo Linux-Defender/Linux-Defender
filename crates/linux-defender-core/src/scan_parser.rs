@@ -546,6 +546,9 @@ fn interpret(scan: ScanEvidence<'_>) -> ScanResult {
         threat_details,
         skipped_files: evidence.skipped_files,
         skipped_count,
+        excluded_count: 0,
+        excluded_rules: Vec::new(),
+        skipped_symlink_count: 0,
         warning_message,
         nonfatal_warnings: evidence.nonfatal_warnings,
         backend: match backend {

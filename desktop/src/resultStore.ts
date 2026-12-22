@@ -35,7 +35,7 @@ export function trimmedForStorage(value: unknown, limit: number = STORED_OUTPUT_
     const output = trimmed[field];
     if (typeof output === "string") trimmed[field] = tail(output, limit);
   }
-  for (const field of ["threat_details", "skipped_files", "nonfatal_warnings", "infected_files", "targets"]) {
+  for (const field of ["threat_details", "skipped_files", "excluded_rules", "nonfatal_warnings", "infected_files", "targets"]) {
     const entries = trimmed[field];
     if (Array.isArray(entries) && entries.length > STORED_ARRAY_LIMIT) {
       trimmed[field] = capArray(entries);

@@ -15,9 +15,7 @@ Use **Rescan** on a quarantined item to check it in place. Linux Defender first 
 - **Known false positive:** restore only after checking its source and identity. Restoration verifies the stored SHA-256 and refuses to overwrite an existing destination file.
 - **Confirmed malware:** delete it permanently.
 
-**Delete** and **Clear Old Items** cannot be undone. Clear Old Items deletes items
-older than 30 days; the app asks for confirmation first, while
-`linux-defender quarantine delete` does not. Quarantine is isolation, not a backup.
+**Delete** and **Clear Old Items** cannot be undone. **Clear Old Items** first loads a backend preview of every removable entry older than 30 days (count, total size, and cutoff date); the confirmation stays disabled when nothing is old enough or the preview fails. The app asks for confirmation before deleting the previewed entries, while `linux-defender quarantine delete` does not. Quarantine is isolation, not a backup.
 
 YARA-X **Rule match (YARA)** entries are indicators that may be false positives, not confirmed malware. **Quarantine All**, device auto-quarantine, and `linux-defender scan --quarantine` leave them in place; use the entry's own **Quarantine** button after checking the file. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/).
 
@@ -41,7 +39,7 @@ For Flatpak they are under:
 ~/.var/app/io.github.linuxdefender.linuxdefender/data/linux-defender/quarantine.db
 ```
 
-`quarantine_directory` can move newly quarantined files, but the SQLite metadata database remains in the standard data directory. Changing it does not relocate existing items. Manual changes bypass integrity and database checks; use them only for recovery after backing up the database.
+`quarantine_directory` can move newly quarantined files, but the SQLite metadata database remains in the standard data directory. Changing it does not relocate existing items. Linux Defender records the trusted directory identity and keeps earlier configured roots manageable, so entries in the previous directory can still be listed, restored, or deleted; verify a moved directory's marker before copying or moving payloads manually. Manual changes bypass integrity and database checks; use them only for recovery after backing up the database.
 
 ## CLI
 

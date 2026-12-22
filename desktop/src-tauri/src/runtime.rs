@@ -90,6 +90,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "profiles.restore_defaults",
     "profiles.update",
     "quarantine.cleanup",
+    "quarantine.cleanup_preview",
     "quarantine.delete",
     "quarantine.list",
     "quarantine.quarantine",

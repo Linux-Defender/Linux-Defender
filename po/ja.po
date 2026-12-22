@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 12:44-0500\n"
+"POT-Creation-Date: 2026-12-21 21:03-0500\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: WhiteRaven777 <WhiteRaven777@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
@@ -1137,7 +1137,7 @@ msgstr[0] "{count} ファイルを {duration:.1f} 秒でスキャンしました
 
 #: crates/linux-defender-core/src/cli.rs:934
 #: crates/linux-defender-core/src/cli.rs:2352
-#: crates/linux-defender-core/src/scanner.rs:3252
+#: crates/linux-defender-core/src/scanner.rs:3528
 msgid "Scan cancelled by user"
 msgstr "ユーザーがスキャンをキャンセルしました"
 
@@ -1301,8 +1301,8 @@ msgid "unknown quarantine action"
 msgstr ""
 
 #: crates/linux-defender-core/src/cli.rs:1306
-#: crates/linux-defender-core/src/quarantine.rs:570
-#: crates/linux-defender-core/src/quarantine.rs:607
+#: crates/linux-defender-core/src/quarantine.rs:590
+#: crates/linux-defender-core/src/quarantine.rs:628
 msgid "Quarantine entry not found: {id}"
 msgstr "隔離項目が見つかりません: {id}"
 
@@ -2094,11 +2094,11 @@ msgstr "{kind} のパス形式が無効です: {path}"
 msgid "Could not generate unique name for '{name}'"
 msgstr "「{name}」と重複しない名前を生成できませんでした"
 
-#: crates/linux-defender-core/src/quarantine.rs:522
+#: crates/linux-defender-core/src/quarantine.rs:541
 msgid "Quarantine metadata was written but could not be read"
 msgstr "隔離情報を書き込みましたが、読み取れませんでした"
 
-#: crates/linux-defender-core/src/quarantine.rs:544
+#: crates/linux-defender-core/src/quarantine.rs:564
 msgid ""
 "Failed to record quarantine entry in database. File has been restored to "
 "original location."
@@ -2107,7 +2107,7 @@ msgstr ""
 "た。"
 
 #. Translators: Preserve `{error}` as a localized failure description and `{path}` as a user-provided file path.
-#: crates/linux-defender-core/src/quarantine.rs:547
+#: crates/linux-defender-core/src/quarantine.rs:567
 msgid ""
 "Failed to record quarantine entry in database. Rollback also failed: "
 "{error}. File may be orphaned at: {path}"
@@ -2115,7 +2115,7 @@ msgstr ""
 "隔離情報の記録と復元に失敗したため（{error}）、ファイルが {path} に残っている"
 "可能性があります"
 
-#: crates/linux-defender-core/src/quarantine.rs:595
+#: crates/linux-defender-core/src/quarantine.rs:616
 msgid ""
 "File restored successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2123,7 +2123,7 @@ msgstr ""
 "ファイルを復元しましたが、データベースの記録を削除できませんでした。整理する"
 "まで一覧に残る場合があります。"
 
-#: crates/linux-defender-core/src/quarantine.rs:633
+#: crates/linux-defender-core/src/quarantine.rs:657
 msgid ""
 "File deleted successfully, but the database entry could not be removed. It "
 "may still appear in the list until cleaned up."
@@ -2132,27 +2132,27 @@ msgstr ""
 "まで一覧に残る場合があります。"
 
 #. Translators: Preserve `{path}` as a user-provided file path and `{error}` as the filesystem diagnostic.
-#: crates/linux-defender-core/src/quarantine.rs:1821
+#: crates/linux-defender-core/src/quarantine.rs:2003
 msgid "Cannot quarantine {path}: {error}"
 msgstr "{path} を隔離できません: {error}"
 
 #. Translators: The em dash separates the integrity failure from its consequence.
-#: crates/linux-defender-core/src/quarantine.rs:1839
+#: crates/linux-defender-core/src/quarantine.rs:2021
 msgid "File hash mismatch — file may be corrupted"
 msgstr "ハッシュが一致しないため、ファイルが破損している可能性があります"
 
-#: crates/linux-defender-core/src/scanner.rs:562
+#: crates/linux-defender-core/src/scanner.rs:620
 msgid "No ClamAV database files were found in standard host locations"
 msgstr "ホストの標準の場所に ClamAV データベースがありません"
 
-#: crates/linux-defender-core/src/scanner.rs:668
+#: crates/linux-defender-core/src/scanner.rs:726
 msgid ""
 "This profile includes scan options that require standalone clamscan. Change "
 "the scan backend preference to automatic or clamscan."
 msgstr ""
 
 #. Translators: Keep the Linux group name 'clamav' unchanged.
-#: crates/linux-defender-core/src/scanner.rs:3259
+#: crates/linux-defender-core/src/scanner.rs:3535
 msgid ""
 "ClamAV could not read its virus database. Check that the database files "
 "exist and that you have read access (for example, through the 'clamav' "
@@ -2162,33 +2162,33 @@ msgstr ""
 "（「clamav」グループへの所属など）を確認するか、ClamAV デーモンを使用してくだ"
 "さい。"
 
-#: crates/linux-defender-core/src/scanner.rs:3272
+#: crates/linux-defender-core/src/scanner.rs:3548
 msgid "No files could be scanned"
 msgstr "ファイルを 1 件もスキャンできませんでした"
 
-#: crates/linux-defender-core/src/scanner.rs:3278
+#: crates/linux-defender-core/src/scanner.rs:3554
 msgid "Scan target does not exist or contains an invalid NUL byte"
 msgstr "スキャン対象が存在しないか、無効な NUL バイトを含んでいます"
 
-#: crates/linux-defender-core/src/scanner.rs:3285
+#: crates/linux-defender-core/src/scanner.rs:3561
 msgid "Scan target is not a regular file or directory"
 msgstr "スキャン対象が通常ファイルでもディレクトリでもありません"
 
-#: crates/linux-defender-core/src/scanner.rs:3294
+#: crates/linux-defender-core/src/scanner.rs:3570
 msgid "Threats were detected, but details are unavailable."
 msgstr "脅威を検出しましたが、詳細は不明です。"
 
-#: crates/linux-defender-core/src/scanner.rs:3306
+#: crates/linux-defender-core/src/scanner.rs:3582
 msgid "{count} file could not be accessed"
 msgid_plural "{count} files could not be accessed"
 msgstr[0] "{count} 件のファイルにアクセスできませんでした"
 
-#: crates/linux-defender-core/src/scanner.rs:3319
+#: crates/linux-defender-core/src/scanner.rs:3595
 msgid "{count} file could not be read"
 msgid_plural "{count} files could not be read"
 msgstr[0] "{count} 件のファイルを読み取れませんでした"
 
-#: crates/linux-defender-core/src/scanner.rs:3338
+#: crates/linux-defender-core/src/scanner.rs:3614
 msgid ""
 "{count} non-fatal warning during scan; some files may have been only "
 "partially scanned"
@@ -2772,51 +2772,51 @@ msgstr "デバイスをスキャン中"
 msgid "Device Scan Complete"
 msgstr "デバイススキャン完了"
 
-#: desktop/src-tauri/src/runtime.rs:569
+#: desktop/src-tauri/src/runtime.rs:570
 msgid "Quick Scan"
 msgstr "クイックスキャン"
 
-#: desktop/src-tauri/src/runtime.rs:570
+#: desktop/src-tauri/src/runtime.rs:571
 msgid "Full Scan"
 msgstr "フルスキャン"
 
-#: desktop/src-tauri/src/runtime.rs:571
+#: desktop/src-tauri/src/runtime.rs:572
 msgid "Home Folder"
 msgstr "ホームフォルダー"
 
-#: desktop/src-tauri/src/runtime.rs:572
+#: desktop/src-tauri/src/runtime.rs:573
 msgid "Update Database"
 msgstr "データベースを更新"
 
-#: desktop/src-tauri/src/runtime.rs:573
+#: desktop/src-tauri/src/runtime.rs:574
 msgid "Scan Profile"
 msgstr "スキャンプロファイル"
 
-#: desktop/src-tauri/src/runtime.rs:574
+#: desktop/src-tauri/src/runtime.rs:575
 msgid "Quit"
 msgstr "終了"
 
-#: desktop/src-tauri/src/runtime.rs:575
+#: desktop/src-tauri/src/runtime.rs:576
 msgid "Scanning…"
 msgstr "スキャン中…"
 
-#: desktop/src-tauri/src/runtime.rs:576
+#: desktop/src-tauri/src/runtime.rs:577
 msgid "Updating…"
 msgstr "更新中…"
 
-#: desktop/src-tauri/src/runtime.rs:995
+#: desktop/src-tauri/src/runtime.rs:996
 msgid "Add Folders"
 msgstr "フォルダーを追加"
 
-#: desktop/src-tauri/src/runtime.rs:997
+#: desktop/src-tauri/src/runtime.rs:998
 msgid "Add Files"
 msgstr "ファイルを追加"
 
-#: desktop/src-tauri/src/runtime.rs:1082
+#: desktop/src-tauri/src/runtime.rs:1083
 msgid "Export"
 msgstr "エクスポート"
 
-#: desktop/src-tauri/src/runtime.rs:1344
+#: desktop/src-tauri/src/runtime.rs:1345
 msgid "Open"
 msgstr "開く"
 
@@ -2825,8 +2825,8 @@ msgstr "開く"
 msgid "Overview"
 msgstr "概要"
 
-#: desktop/src/App.tsx:125 desktop/src/App.tsx:1340 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:917 desktop/src/pages/Scan.tsx:919
+#: desktop/src/App.tsx:125 desktop/src/App.tsx:1343 desktop/src/appIndex.ts:90
+#: desktop/src/pages/Scan.tsx:918 desktop/src/pages/Scan.tsx:920
 msgid "Scan"
 msgstr "スキャン"
 
@@ -2836,12 +2836,12 @@ msgid "Database"
 msgstr "データベース"
 
 #: desktop/src/App.tsx:129 desktop/src/appIndex.ts:92
-#: desktop/src/pages/Logs.tsx:401
+#: desktop/src/pages/Logs.tsx:412
 msgid "Logs"
 msgstr "ログ"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:962
 msgid "Components"
 msgstr "コンポーネント"
 
@@ -2858,8 +2858,8 @@ msgstr "監査"
 msgid "Network"
 msgstr "ネットワーク"
 
-#: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1222
-#: desktop/src/App.tsx:1342 desktop/src/appIndex.ts:100
+#: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1225
+#: desktop/src/App.tsx:1345 desktop/src/appIndex.ts:100
 #: desktop/src/pages/Preferences.tsx:211
 msgid "Preferences"
 msgstr "設定"
@@ -2870,12 +2870,12 @@ msgid "Profiles"
 msgstr "プロファイル"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:98
-#: desktop/src/pages/Results.tsx:353 desktop/src/pages/Results.tsx:354
+#: desktop/src/pages/Results.tsx:360 desktop/src/pages/Results.tsx:361
 msgid "Results"
 msgstr "結果"
 
-#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:77
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:246
 msgid "Guide index"
 msgstr ""
 
@@ -2889,7 +2889,7 @@ msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:652
+#: desktop/src/pages/Scan.tsx:653
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "スキャン完了後に対象を変更してください"
 
@@ -2922,7 +2922,7 @@ msgstr "戻る"
 
 #: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
 #: desktop/src/pages/ConfigPreferences.tsx:1198
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:309
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -2938,184 +2938,184 @@ msgstr ""
 msgid "Save"
 msgstr "保存"
 
-#: desktop/src/App.tsx:1154
+#: desktop/src/App.tsx:1144 desktop/src/App.tsx:1145 desktop/src/App.tsx:1156
 msgid "Scan File or Folder"
 msgstr "ファイルまたはフォルダーをスキャン"
 
-#: desktop/src/App.tsx:1161
+#: desktop/src/App.tsx:1163
 msgid "Choose scan targets"
 msgstr "スキャン対象を選択"
 
-#: desktop/src/App.tsx:1171
+#: desktop/src/App.tsx:1173
 msgid "Scan Files"
 msgstr "ファイルをスキャン"
 
-#: desktop/src/App.tsx:1175
+#: desktop/src/App.tsx:1177
 msgid "Scan Folders"
 msgstr "フォルダーをスキャン"
 
-#: desktop/src/App.tsx:1182
+#: desktop/src/App.tsx:1182 desktop/src/App.tsx:1184
 msgid "Scan System (Quick Scan)"
 msgstr "システムをスキャン（クイックスキャン）"
 
-#: desktop/src/App.tsx:1184
+#: desktop/src/App.tsx:1187
 msgid "About"
 msgstr "このアプリについて"
 
-#: desktop/src/App.tsx:1192 desktop/src/App.tsx:1193
+#: desktop/src/App.tsx:1195 desktop/src/App.tsx:1196
 msgid "Menu"
 msgstr "メニュー"
 
-#: desktop/src/App.tsx:1212
+#: desktop/src/App.tsx:1215
 msgid "Application menu"
 msgstr ""
 
-#: desktop/src/App.tsx:1235
+#: desktop/src/App.tsx:1238
 msgid "Main navigation"
 msgstr "メインナビゲーション"
 
-#: desktop/src/App.tsx:1236
+#: desktop/src/App.tsx:1239
 msgid "Linux Defender"
 msgstr ""
 
-#: desktop/src/App.tsx:1240
+#: desktop/src/App.tsx:1243
 msgid "Views"
 msgstr "表示"
 
-#: desktop/src/App.tsx:1257
+#: desktop/src/App.tsx:1260
 msgid "More views"
 msgstr ""
 
-#: desktop/src/App.tsx:1274 desktop/src/App.tsx:1281
-#: desktop/src/pages/Quarantine.tsx:380
+#: desktop/src/App.tsx:1277 desktop/src/App.tsx:1284
+#: desktop/src/pages/Quarantine.tsx:423
 msgid "Dismiss"
 msgstr "閉じる"
 
-#: desktop/src/App.tsx:1278
+#: desktop/src/App.tsx:1281
 msgid ""
 "The privileged helper cannot be installed automatically on this system. "
 "Database, Scanner and On-Access settings need it; everything else works "
 "without it."
 msgstr ""
 
-#: desktop/src/App.tsx:1279
+#: desktop/src/App.tsx:1282
 msgid "See per-distribution instructions"
 msgstr ""
 
-#: desktop/src/App.tsx:1308
+#: desktop/src/App.tsx:1311
 msgid "About Linux Defender"
 msgstr "Linux Defender について"
 
-#: desktop/src/App.tsx:1309
+#: desktop/src/App.tsx:1312
 msgid "An on-demand Linux security scanner using your system's ClamAV tools."
 msgstr ""
 
-#: desktop/src/App.tsx:1311
+#: desktop/src/App.tsx:1314
 msgid "Version"
 msgstr "バージョン"
 
-#: desktop/src/App.tsx:1312 desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:489
 #: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Language"
 msgstr "言語"
 
-#: desktop/src/App.tsx:1313
+#: desktop/src/App.tsx:1316
 msgid "License"
 msgstr "ライセンス"
 
-#: desktop/src/App.tsx:1318
+#: desktop/src/App.tsx:1321
 msgid "Engine"
 msgstr ""
 
-#: desktop/src/App.tsx:1321
+#: desktop/src/App.tsx:1324
 msgid "Host ClamAV, never bundled"
 msgstr ""
 
-#: desktop/src/App.tsx:1324
+#: desktop/src/App.tsx:1327
 msgid "Runtime"
 msgstr ""
 
-#: desktop/src/App.tsx:1327
+#: desktop/src/App.tsx:1330
 msgid "GTK 3 + WebKitGTK 4.1, or the host toolkit"
 msgstr ""
 
-#: desktop/src/App.tsx:1330
+#: desktop/src/App.tsx:1333
 msgid "Formats"
 msgstr ""
 
-#: desktop/src/App.tsx:1335
+#: desktop/src/App.tsx:1338
 msgid ""
 "This window is the same app whether it came from a distribution package, "
 "Flatpak, Snap, the AUR recipes or the Nix flake; only the packager differs. "
 "Only protected host ClamAV settings need the privileged helper."
 msgstr ""
 
-#: desktop/src/App.tsx:1335
+#: desktop/src/App.tsx:1338
 msgid "Install the helper from Preferences"
 msgstr ""
 
-#: desktop/src/App.tsx:1337 desktop/src/appIndex.ts:145
+#: desktop/src/App.tsx:1340 desktop/src/appIndex.ts:145
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: desktop/src/App.tsx:1344
+#: desktop/src/App.tsx:1347
 msgid "Close the open menu or dialog"
 msgstr ""
 
-#: desktop/src/App.tsx:1345
+#: desktop/src/App.tsx:1348
 msgid "Move between tabs in a tab strip"
 msgstr ""
 
-#: desktop/src/App.tsx:1349
+#: desktop/src/App.tsx:1352
 msgid "Project website"
 msgstr "プロジェクトのウェブサイト"
 
-#: desktop/src/App.tsx:1350 desktop/src/pages/ConfigPreferences.tsx:1104
+#: desktop/src/App.tsx:1353 desktop/src/pages/ConfigPreferences.tsx:1104
 msgid "Documentation"
 msgstr "ドキュメント"
 
-#: desktop/src/App.tsx:1351
+#: desktop/src/App.tsx:1354
 msgid "Issue tracker"
 msgstr "課題管理"
 
-#: desktop/src/App.tsx:1353
+#: desktop/src/App.tsx:1356
 msgid "Could not load contributor credits: {error}"
 msgstr "貢献者一覧を読み込めませんでした: {error}"
 
-#: desktop/src/App.tsx:1358
+#: desktop/src/App.tsx:1361
 msgid "Contributors"
 msgstr "貢献者"
 
-#: desktop/src/App.tsx:1367
+#: desktop/src/App.tsx:1370
 msgid "Translator credits"
 msgstr "翻訳者"
 
-#: desktop/src/App.tsx:1370
+#: desktop/src/App.tsx:1373
 msgid "Loading contributor credits…"
 msgstr "貢献者一覧を読み込み中…"
 
-#: desktop/src/App.tsx:1372
+#: desktop/src/App.tsx:1375
 msgid "Close Linux Defender?"
 msgstr "Linux Defender を閉じますか？"
 
-#: desktop/src/App.tsx:1373
+#: desktop/src/App.tsx:1376
 msgid ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 msgstr ""
 "Linux Defender をシステムトレイに残すか、完全に終了するか選択してください。"
 
-#: desktop/src/App.tsx:1374 desktop/src/pages/Scan.tsx:309
+#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:310
 msgid "Remember my choice"
 msgstr "選択を記憶する"
 
-#: desktop/src/App.tsx:1375 desktop/src/App.tsx:1379
+#: desktop/src/App.tsx:1378 desktop/src/App.tsx:1382
 #: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Database.tsx:398
-#: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
-#: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:425
-#: desktop/src/pages/Results.tsx:264 desktop/src/pages/Scan.tsx:301
-#: desktop/src/pages/Scan.tsx:1031
+#: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
+#: desktop/src/pages/Results.tsx:271 desktop/src/pages/Scan.tsx:302
+#: desktop/src/pages/Scan.tsx:1032
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:814
@@ -3123,39 +3123,39 @@ msgstr "選択を記憶する"
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: desktop/src/App.tsx:1375 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:183
 msgid "Minimize to tray"
 msgstr "トレイに最小化"
 
-#: desktop/src/App.tsx:1377
+#: desktop/src/App.tsx:1380
 msgid "Scan in Progress"
 msgstr "スキャン中"
 
-#: desktop/src/App.tsx:1378
+#: desktop/src/App.tsx:1381
 msgid "A scan is still running. Cancelling it may leave partial results."
 msgstr "スキャン中です。キャンセルすると結果が不完全になる場合があります。"
 
-#: desktop/src/App.tsx:1379
+#: desktop/src/App.tsx:1382
 msgid "Keep Scanning"
 msgstr "スキャンを続ける"
 
-#: desktop/src/App.tsx:1379
+#: desktop/src/App.tsx:1382
 msgid "Cancel Scan and Close"
 msgstr "スキャンをキャンセルして閉じる"
 
-#: desktop/src/App.tsx:1379 desktop/src/ConfigurationRecovery.tsx:95
+#: desktop/src/App.tsx:1382 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:402
-#: desktop/src/pages/Scan.tsx:408 desktop/src/pages/Scan.tsx:420
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
+#: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
 #: desktop/src/pages/SettingsPreferences.tsx:575
 msgid "Close"
 msgstr "閉じる"
 
-#: desktop/src/App.tsx:1381
+#: desktop/src/App.tsx:1384
 msgid "Install Privileged Helper"
 msgstr "特権ヘルパーをインストール"
 
-#: desktop/src/App.tsx:1382
+#: desktop/src/App.tsx:1385
 msgid ""
 "Linux Defender needs its matching privileged helper to save system "
 "configuration."
@@ -3163,39 +3163,39 @@ msgstr ""
 "システム設定の保存には、この Linux Defender に対応する特権ヘルパーが必要で"
 "す。"
 
-#: desktop/src/App.tsx:1384 desktop/src/HelperTrustErrorDialog.tsx:73
+#: desktop/src/App.tsx:1387 desktop/src/HelperTrustErrorDialog.tsx:73
 msgid "Installing the helper requires administrator authorization."
 msgstr "ヘルパーのインストールには管理者認証が必要です。"
 
 #. Translators: Keep Fedora and DNF unchanged; DNF is Fedora's package manager.
-#: desktop/src/App.tsx:1385
+#: desktop/src/App.tsx:1388
 msgid ""
 "On Fedora with DNF, installation also adds the signing key used by this "
 "build to the system RPM keyring."
 msgstr ""
 
-#: desktop/src/App.tsx:1390 desktop/src/HelperTrustErrorDialog.tsx:99
+#: desktop/src/App.tsx:1393 desktop/src/HelperTrustErrorDialog.tsx:99
 msgid "Installing privileged helper…"
 msgstr "特権ヘルパーをインストール中…"
 
-#: desktop/src/App.tsx:1392
+#: desktop/src/App.tsx:1395
 msgid "Not now"
 msgstr "今はしない"
 
-#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:48
+#: desktop/src/App.tsx:1395 desktop/src/HelperTrustErrorDialog.tsx:48
 #: desktop/src/pages/Audit.tsx:891 desktop/src/pages/Components.tsx:412
 msgid "Installing…"
 msgstr "インストール中…"
 
-#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:50
+#: desktop/src/App.tsx:1395 desktop/src/HelperTrustErrorDialog.tsx:50
 msgid "Try Again"
 msgstr "再試行"
 
-#: desktop/src/App.tsx:1392 desktop/src/HelperTrustErrorDialog.tsx:46
+#: desktop/src/App.tsx:1395 desktop/src/HelperTrustErrorDialog.tsx:46
 msgid "Install Helper"
 msgstr "ヘルパーをインストール"
 
-#: desktop/src/App.tsx:1392 desktop/src/pages/Index.tsx:144
+#: desktop/src/App.tsx:1395 desktop/src/pages/Index.tsx:144
 msgid "Open Preferences"
 msgstr ""
 
@@ -3227,8 +3227,8 @@ msgstr "設定パスをクリップボードにコピーしました"
 msgid "Could not copy configuration path."
 msgstr "設定パスをコピーできませんでした。"
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:254
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:290
 msgid "Copy Path"
 msgstr "パスをコピー"
 
@@ -3419,7 +3419,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "対象 {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:150 desktop/src/pages/Scan.tsx:883
+#: desktop/src/pages/Results.tsx:152 desktop/src/pages/Scan.tsx:884
 msgid "Scan target"
 msgstr "スキャン対象"
 
@@ -3440,12 +3440,12 @@ msgstr "スキャン情報を待機中…"
 msgid "Scan progress"
 msgstr "スキャンの進行状況"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:989
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} 件のファイルをスキャンしました"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:989
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3459,7 +3459,7 @@ msgstr "YARA ルールを確認中: {total} 件中 {done} 件のファイル"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "ファイル数は概算のため、進捗率は不明です。"
 
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:254
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:260
 msgid "Rule match (YARA)"
 msgstr "ルール一致 (YARA)"
 
@@ -3472,20 +3472,21 @@ msgstr "進捗のリアルタイム表示は無効です。完了後に結果を
 msgid "Cancel All"
 msgstr "すべてキャンセル"
 
-#: desktop/src/SectionIndex.tsx:73 desktop/src/SectionIndex.tsx:75
+#: desktop/src/SectionIndex.tsx:92 desktop/src/SectionIndex.tsx:94
+#: desktop/src/SectionIndex.tsx:114
 msgid "On this page"
 msgstr ""
 
-#: desktop/src/SectionIndex.tsx:76 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:246
 msgid "Open the guide index"
 msgstr ""
 
-#: desktop/src/SectionIndex.tsx:83
+#: desktop/src/SectionIndex.tsx:103
 msgid "Jump to {section}"
 msgstr ""
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
-#: desktop/src/pages/Overview.tsx:35 desktop/src/pages/Results.tsx:83
+#: desktop/src/pages/Overview.tsx:35 desktop/src/pages/Results.tsx:85
 #: desktop/src/pages/Statistics.tsx:36 desktop/src/protection.ts:244
 msgid "Error"
 msgstr "エラー"
@@ -3503,7 +3504,7 @@ msgstr ""
 msgid "Minimize"
 msgstr "最小化"
 
-#: desktop/src/WindowControls.tsx:37 desktop/src/pages/Quarantine.tsx:410
+#: desktop/src/WindowControls.tsx:37 desktop/src/pages/Quarantine.tsx:453
 msgid "Restore"
 msgstr "元に戻す"
 
@@ -3534,7 +3535,7 @@ msgstr "保護状態"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "最新のスキャン"
 
@@ -3551,20 +3552,20 @@ msgstr ""
 msgid "Quick Actions"
 msgstr "クイック操作"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:932
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:933
 msgid "Scan overview"
 msgstr ""
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:975
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:976
 msgid "Scan Targets"
 msgstr "スキャン対象"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:996
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:997
 msgid "Shut Down When Done"
 msgstr ""
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1019
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1020
 msgid "Full System Check"
 msgstr ""
 
@@ -3587,22 +3588,22 @@ msgstr "データベースを更新"
 msgid "Update log"
 msgstr "更新ログ"
 
-#: desktop/src/appIndex.ts:33 desktop/src/pages/Logs.tsx:410
+#: desktop/src/appIndex.ts:33 desktop/src/pages/Logs.tsx:421
 msgid "Log overview"
 msgstr ""
 
-#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:432
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:443
+#: desktop/src/pages/Logs.tsx:449
 msgid "Historical Logs"
 msgstr "過去のログ"
 
-#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:460
-#: desktop/src/pages/Logs.tsx:465
+#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:471
+#: desktop/src/pages/Logs.tsx:476
 msgid "Log Details"
 msgstr "ログの詳細"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:407
-#: desktop/src/pages/Logs.tsx:433 desktop/src/pages/Logs.tsx:472
+#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:418
+#: desktop/src/pages/Logs.tsx:444 desktop/src/pages/Logs.tsx:483
 msgid "ClamAV Daemon"
 msgstr "ClamAV デーモン"
 
@@ -3614,11 +3615,11 @@ msgstr ""
 msgid "Component status"
 msgstr ""
 
-#: desktop/src/appIndex.ts:43 desktop/src/pages/Quarantine.tsx:392
+#: desktop/src/appIndex.ts:43 desktop/src/pages/Quarantine.tsx:435
 msgid "Quarantine Storage"
 msgstr "隔離領域"
 
-#: desktop/src/appIndex.ts:44 desktop/src/pages/Quarantine.tsx:397
+#: desktop/src/appIndex.ts:44 desktop/src/pages/Quarantine.tsx:440
 msgid "Quarantined Files"
 msgstr "隔離ファイル"
 
@@ -3658,19 +3659,19 @@ msgstr ""
 msgid "Filters and sockets"
 msgstr ""
 
-#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:230
+#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:232
 msgid "Scan Results"
 msgstr ""
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:249
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:255
 msgid "Detected Threats"
 msgstr "検出した脅威"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:283
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:290
 msgid "VirusTotal Results"
 msgstr "VirusTotal の結果"
 
-#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:286
+#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:293
 msgid "Detection Details"
 msgstr "検出の詳細"
 
@@ -4024,8 +4025,8 @@ msgstr ""
 msgid "Report vulnerabilities privately and use Linux Defender securely."
 msgstr ""
 
-#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:123
-#: desktop/src/pages/Overview.tsx:33 desktop/src/pages/Results.tsx:81
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:124
+#: desktop/src/pages/Overview.tsx:33 desktop/src/pages/Results.tsx:83
 #: desktop/src/pages/Statistics.tsx:34
 msgid "Clean"
 msgstr "脅威なし"
@@ -4044,11 +4045,11 @@ msgstr "キャンセル済み"
 #: desktop/src/pages/Audit.tsx:634 desktop/src/pages/Audit.tsx:815
 #: desktop/src/pages/Components.tsx:202 desktop/src/pages/Components.tsx:331
 #: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:96
-#: desktop/src/pages/Logs.tsx:117 desktop/src/pages/Logs.tsx:132
-#: desktop/src/pages/Logs.tsx:407 desktop/src/pages/Overview.tsx:53
-#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:74
-#: desktop/src/pages/Results.tsx:88 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Scan.tsx:929 desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/Logs.tsx:118 desktop/src/pages/Logs.tsx:133
+#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Overview.tsx:53
+#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:76
+#: desktop/src/pages/Results.tsx:90 desktop/src/pages/Results.tsx:97
+#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/SettingsPreferences.tsx:788
 #: desktop/src/pages/SettingsPreferences.tsx:812
 #: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
 #: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
@@ -4153,7 +4154,7 @@ msgstr "警告"
 msgid "Fail"
 msgstr "不合格"
 
-#: desktop/src/pages/Audit.tsx:111 desktop/src/pages/Logs.tsx:131
+#: desktop/src/pages/Audit.tsx:111 desktop/src/pages/Logs.tsx:132
 msgid "Skipped"
 msgstr "スキップ済み"
 
@@ -4406,7 +4407,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
 msgid "Unavailable"
 msgstr "利用不可"
 
@@ -4485,8 +4486,8 @@ msgid "Acknowledge"
 msgstr "確認する"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
-#: desktop/src/pages/Logs.tsx:461 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Scan.tsx:1034
+#: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
+#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
 #: desktop/src/pages/SettingsPreferences.tsx:812
 msgid "Copy"
 msgstr "コピー"
@@ -4558,7 +4559,7 @@ msgstr ""
 "す。clamd が起動中でも利用できない場合はソケットの権限を確認し、次を実行して"
 "ください: clamdscan --config-file=/etc/clamd.d/scan.conf --ping 3"
 
-#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:111
+#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:112
 msgid "Running"
 msgstr "実行中"
 
@@ -4567,11 +4568,11 @@ msgstr "実行中"
 msgid "Installed"
 msgstr "インストール済み"
 
-#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:113
+#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:114
 msgid "Stopped"
 msgstr "停止中"
 
-#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:115
+#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
 #: desktop/src/pages/SettingsPreferences.tsx:568
 msgid "Not installed"
 msgstr "未インストール"
@@ -4615,7 +4616,7 @@ msgstr ""
 "し、選択した場合にのみ実行されます。"
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:921
 msgid "Refresh status"
 msgstr "状態を更新"
 
@@ -4796,7 +4797,7 @@ msgstr ""
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
 #: desktop/src/pages/SettingsPreferences.tsx:572
 msgid "Remove"
 msgstr "削除"
@@ -5602,7 +5603,7 @@ msgid "FreshClam"
 msgstr ""
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
 msgid "Available"
 msgstr "利用可能"
 
@@ -5842,158 +5843,158 @@ msgstr ""
 msgid "Open guide"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:87
+#: desktop/src/pages/Logs.tsx:88
 msgid "{seconds} second"
 msgid_plural "{seconds} seconds"
 msgstr[0] "{seconds} 秒"
 
-#: desktop/src/pages/Logs.tsx:94
+#: desktop/src/pages/Logs.tsx:95
 msgid "VIRUSTOTAL LOG"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:100 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Quarantine.tsx:407
+#: desktop/src/pages/Logs.tsx:101 desktop/src/pages/Profiles.tsx:110
+#: desktop/src/pages/Quarantine.tsx:450
 msgid "Path"
 msgstr "パス"
 
-#: desktop/src/pages/Logs.tsx:124 desktop/src/pages/Results.tsx:82
+#: desktop/src/pages/Logs.tsx:125 desktop/src/pages/Results.tsx:84
 msgid "Detected"
 msgstr "検出"
 
-#: desktop/src/pages/Logs.tsx:125 desktop/src/pages/Results.tsx:84
+#: desktop/src/pages/Logs.tsx:126 desktop/src/pages/Results.tsx:86
 msgid "Pending"
 msgstr "保留中"
 
-#: desktop/src/pages/Logs.tsx:126 desktop/src/pages/Results.tsx:85
+#: desktop/src/pages/Logs.tsx:127 desktop/src/pages/Results.tsx:87
 msgid "Rate limited"
 msgstr "リクエスト制限中"
 
-#: desktop/src/pages/Logs.tsx:127 desktop/src/pages/Results.tsx:86
+#: desktop/src/pages/Logs.tsx:128 desktop/src/pages/Results.tsx:88
 msgid "Not found"
 msgstr "見つかりません"
 
-#: desktop/src/pages/Logs.tsx:128 desktop/src/pages/Results.tsx:87
+#: desktop/src/pages/Logs.tsx:129 desktop/src/pages/Results.tsx:89
 msgid "File too large"
 msgstr "ファイルが大きすぎます"
 
-#: desktop/src/pages/Logs.tsx:129
+#: desktop/src/pages/Logs.tsx:130
 msgid "Success"
 msgstr "成功"
 
-#: desktop/src/pages/Logs.tsx:130
+#: desktop/src/pages/Logs.tsx:131
 msgid "Up to date"
 msgstr "最新"
 
-#: desktop/src/pages/Logs.tsx:195
+#: desktop/src/pages/Logs.tsx:197
 msgid "Failed to load historical logs: {error}"
 msgstr "過去のログを読み込めませんでした: {error}"
 
-#: desktop/src/pages/Logs.tsx:210
+#: desktop/src/pages/Logs.tsx:212
 msgid "Log updates are unavailable: {error}"
 msgstr "ログを更新できません: {error}"
 
-#: desktop/src/pages/Logs.tsx:223 desktop/src/pages/Logs.tsx:239
+#: desktop/src/pages/Logs.tsx:225 desktop/src/pages/Logs.tsx:241
 msgid "Unable to determine ClamAV daemon status."
 msgstr "ClamAV デーモンの状態を確認できません。"
 
-#: desktop/src/pages/Logs.tsx:232
+#: desktop/src/pages/Logs.tsx:234
 msgid "ClamAV daemon is not running."
 msgstr "ClamAV デーモンが起動していません。"
 
-#: desktop/src/pages/Logs.tsx:235
+#: desktop/src/pages/Logs.tsx:237
 msgid "ClamAV daemon is not installed."
 msgstr "ClamAV デーモンがインストールされていません。"
 
-#: desktop/src/pages/Logs.tsx:266
+#: desktop/src/pages/Logs.tsx:268
 msgid "Unable to load daemon logs."
 msgstr "デーモンのログを読み込めません。"
 
-#: desktop/src/pages/Logs.tsx:311
+#: desktop/src/pages/Logs.tsx:322
 msgid "Linux Defender received an incomplete log entry."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:318
+#: desktop/src/pages/Logs.tsx:329
 msgid "Failed to load log details: {error}"
 msgstr "ログの詳細を読み込めませんでした: {error}"
 
-#: desktop/src/pages/Logs.tsx:326 desktop/src/pages/Logs.tsx:336
-#: desktop/src/pages/Logs.tsx:475
+#: desktop/src/pages/Logs.tsx:337 desktop/src/pages/Logs.tsx:347
+#: desktop/src/pages/Logs.tsx:486
 msgid "Text"
 msgstr "テキスト"
 
-#: desktop/src/pages/Logs.tsx:327 desktop/src/pages/Logs.tsx:337
+#: desktop/src/pages/Logs.tsx:338 desktop/src/pages/Logs.tsx:348
 msgid "Exported selected log."
 msgstr "選択したログをエクスポートしました。"
 
-#: desktop/src/pages/Logs.tsx:327
+#: desktop/src/pages/Logs.tsx:338
 msgid "Exported all logs."
 msgstr "すべてのログをエクスポートしました。"
 
-#: desktop/src/pages/Logs.tsx:329
+#: desktop/src/pages/Logs.tsx:340
 msgid "Failed to export logs"
 msgstr "ログの一括エクスポートに失敗しました"
 
-#: desktop/src/pages/Logs.tsx:339
+#: desktop/src/pages/Logs.tsx:350
 msgid "Failed to export log"
 msgstr "ログのエクスポートに失敗しました"
 
-#: desktop/src/pages/Logs.tsx:347
+#: desktop/src/pages/Logs.tsx:358
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
 msgstr ""
 "ログの詳細が大きすぎてコピーできません。エクスポート先を選択してください。"
 
-#: desktop/src/pages/Logs.tsx:353
+#: desktop/src/pages/Logs.tsx:364
 msgid "Log details copied to clipboard"
 msgstr "ログの詳細をクリップボードにコピーしました"
 
-#: desktop/src/pages/Logs.tsx:355
+#: desktop/src/pages/Logs.tsx:366
 msgid "Failed to copy log details"
 msgstr "ログの詳細をコピーできませんでした"
 
-#: desktop/src/pages/Logs.tsx:367
+#: desktop/src/pages/Logs.tsx:378
 msgid "Daemon logs copied to clipboard"
 msgstr "デーモンのログをクリップボードにコピーしました"
 
-#: desktop/src/pages/Logs.tsx:369
+#: desktop/src/pages/Logs.tsx:380
 msgid "Failed to copy daemon logs"
 msgstr "デーモンのログをコピーできませんでした"
 
-#: desktop/src/pages/Logs.tsx:380
+#: desktop/src/pages/Logs.tsx:391
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] "過去のログを消去しましたが、後処理が {count} 件失敗しました。"
 
-#: desktop/src/pages/Logs.tsx:386
+#: desktop/src/pages/Logs.tsx:397
 msgid "Historical logs cleared."
 msgstr "過去のログを消去しました。"
 
-#: desktop/src/pages/Logs.tsx:389
+#: desktop/src/pages/Logs.tsx:400
 msgid "Failed to clear logs: {error}"
 msgstr "ログを消去できませんでした: {error}"
 
-#: desktop/src/pages/Logs.tsx:394
+#: desktop/src/pages/Logs.tsx:405
 msgid "Select a log entry to view details."
 msgstr "ログを選択すると詳細が表示されます。"
 
-#: desktop/src/pages/Logs.tsx:395
+#: desktop/src/pages/Logs.tsx:406
 msgid "Error loading daemon logs"
 msgstr "デーモンのログの読み込みエラー"
 
-#: desktop/src/pages/Logs.tsx:401
+#: desktop/src/pages/Logs.tsx:412
 msgid "Review previous scan and update operations."
 msgstr "過去のスキャンと更新を確認できます。"
 
-#: desktop/src/pages/Logs.tsx:404
+#: desktop/src/pages/Logs.tsx:415
 msgid "History entries and the host ClamAV daemon at a glance."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:406
+#: desktop/src/pages/Logs.tsx:417
 msgid "Saved logs"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:406 desktop/src/pages/Network.tsx:495
+#: desktop/src/pages/Logs.tsx:417 desktop/src/pages/Network.tsx:495
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
@@ -6002,25 +6003,25 @@ msgstr ""
 msgid "Loading…"
 msgstr "読み込み中…"
 
-#: desktop/src/pages/Logs.tsx:408
+#: desktop/src/pages/Logs.tsx:419
 msgid "Export formats"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:408
+#: desktop/src/pages/Logs.tsx:419
 msgid "CSV · JSON · Text"
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:416
+#: desktop/src/pages/Logs.tsx:427
 msgid "Log source"
 msgstr "ログの取得元"
 
-#: desktop/src/pages/Logs.tsx:438
+#: desktop/src/pages/Logs.tsx:449
 msgid "Previous scan and update operations"
 msgstr "スキャンと更新の履歴"
 
-#: desktop/src/pages/Logs.tsx:439 desktop/src/pages/Logs.tsx:474
+#: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
-#: desktop/src/pages/Quarantine.tsx:376
+#: desktop/src/pages/Quarantine.tsx:419
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 #: desktop/src/pages/SettingsPreferences.tsx:807
@@ -6028,98 +6029,98 @@ msgstr "スキャンと更新の履歴"
 msgid "Refresh"
 msgstr "更新"
 
-#: desktop/src/pages/Logs.tsx:440 desktop/src/pages/Logs.tsx:463
+#: desktop/src/pages/Logs.tsx:451 desktop/src/pages/Logs.tsx:474
 msgid "Export CSV"
 msgstr "CSV をエクスポート"
 
-#: desktop/src/pages/Logs.tsx:441 desktop/src/pages/Logs.tsx:464
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Logs.tsx:452 desktop/src/pages/Logs.tsx:475
+#: desktop/src/pages/Results.tsx:290
 msgid "Export JSON"
 msgstr "JSON をエクスポート"
 
-#: desktop/src/pages/Logs.tsx:442 desktop/src/pages/Logs.tsx:486
-#: desktop/src/pages/Scan.tsx:975
+#: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:496
+#: desktop/src/pages/Scan.tsx:976
 msgid "Clear All"
 msgstr "すべて消去"
 
-#: desktop/src/pages/Logs.tsx:444
+#: desktop/src/pages/Logs.tsx:455
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 msgstr ""
 
-#: desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Logs.tsx:457
 msgid "Loading logs…"
 msgstr "ログを読み込み中…"
 
-#: desktop/src/pages/Logs.tsx:446
+#: desktop/src/pages/Logs.tsx:457
 msgid "No historical logs yet."
 msgstr "過去のログはまだありません。"
 
-#: desktop/src/pages/Logs.tsx:453
+#: desktop/src/pages/Logs.tsx:464
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "読み込み済みのログ {total} 件中 {shown} 件を表示"
 
-#: desktop/src/pages/Logs.tsx:454 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Logs.tsx:465 desktop/src/pages/Network.tsx:567
 msgid "Load More"
 msgstr "さらに読み込む"
 
-#: desktop/src/pages/Logs.tsx:454
+#: desktop/src/pages/Logs.tsx:465
 msgid "Show All ({count})"
 msgstr "すべて表示（{count} 件）"
 
-#: desktop/src/pages/Logs.tsx:462 desktop/src/pages/Logs.tsx:475
+#: desktop/src/pages/Logs.tsx:473 desktop/src/pages/Logs.tsx:486
 msgid "Export Text"
 msgstr "テキストをエクスポート"
 
-#: desktop/src/pages/Logs.tsx:465 desktop/src/pages/Logs.tsx:476
-#: desktop/src/pages/Results.tsx:233 desktop/src/pages/Scan.tsx:989
+#: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
+#: desktop/src/pages/Results.tsx:235 desktop/src/pages/Scan.tsx:990
 msgid "Fullscreen"
 msgstr "全画面表示"
 
-#: desktop/src/pages/Logs.tsx:472
+#: desktop/src/pages/Logs.tsx:483
 msgid "Live host daemon log output."
 msgstr "ホストのデーモンログをリアルタイムで表示します。"
 
-#: desktop/src/pages/Logs.tsx:473
+#: desktop/src/pages/Logs.tsx:484
 msgid "Stop Live Updates"
 msgstr "自動更新を停止"
 
-#: desktop/src/pages/Logs.tsx:473
+#: desktop/src/pages/Logs.tsx:484
 msgid "Start Live Updates"
 msgstr "自動更新を開始"
 
-#: desktop/src/pages/Logs.tsx:475
+#: desktop/src/pages/Logs.tsx:486
 msgid "Exported daemon logs."
 msgstr "デーモンのログをエクスポートしました。"
 
-#: desktop/src/pages/Logs.tsx:475
+#: desktop/src/pages/Logs.tsx:486
 msgid "Failed to export daemon logs"
 msgstr "デーモンのログをエクスポートできませんでした"
 
-#: desktop/src/pages/Logs.tsx:476
+#: desktop/src/pages/Logs.tsx:487
 msgid "Daemon Logs"
 msgstr "デーモンのログ"
 
-#: desktop/src/pages/Logs.tsx:479
+#: desktop/src/pages/Logs.tsx:490
 msgid "Checking daemon status…"
 msgstr "デーモンの状態を確認中…"
 
-#: desktop/src/pages/Logs.tsx:480
-msgid "Live refresh is active every 3 seconds."
-msgstr "3 秒ごとに自動更新しています。"
+#: desktop/src/pages/Logs.tsx:490
+msgid "Refresh in {seconds} s"
+msgstr "{seconds} 秒後に更新"
 
-#: desktop/src/pages/Logs.tsx:481
+#: desktop/src/pages/Logs.tsx:491
 msgid "Daemon logs will appear here after a successful read."
 msgstr "デーモンのログを読み込むとここに表示されます。"
 
-#: desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:496
 msgid "Clear All Logs?"
 msgstr "すべてのログを消去しますか？"
 
-#: desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:496
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -6395,23 +6396,23 @@ msgstr ""
 msgid "Last Scan"
 msgstr "最終スキャン"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:982
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:983
 msgid "Start Scan"
 msgstr "スキャンを開始"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:290
 msgid "Last scanned"
 msgstr "最終スキャン"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:238
+#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:240
 msgid "Files scanned"
 msgstr "スキャン済みファイル"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:240
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:242
 msgid "Threats found"
 msgstr "検出した脅威"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:989
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:990
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "結果を表示"
@@ -6534,7 +6535,7 @@ msgstr "設定を保存できませんでした: {error}"
 msgid "Loading preferences…"
 msgstr "設定を読み込み中…"
 
-#: desktop/src/pages/Preferences.tsx:213
+#: desktop/src/pages/Preferences.tsx:213 desktop/src/pages/Preferences.tsx:216
 msgid "Preference categories"
 msgstr "設定カテゴリー"
 
@@ -6570,7 +6571,7 @@ msgstr "既定のプロファイル名は変更できません"
 msgid "Description"
 msgstr "説明"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:977
 msgid "No targets added"
 msgstr "対象がありません"
 
@@ -6628,7 +6629,7 @@ msgstr "プロファイルをインポートしました"
 msgid "Profile export did not return data"
 msgstr "エクスポートするプロファイルのデータを取得できませんでした"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:275
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:282
 msgid "JSON Files"
 msgstr "JSON ファイル"
 
@@ -6691,7 +6692,7 @@ msgid "Duplicate"
 msgstr "複製"
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
-#: desktop/src/pages/Quarantine.tsx:410 desktop/src/pages/Quarantine.tsx:425
+#: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Delete"
@@ -6726,250 +6727,277 @@ msgstr ""
 msgid "Restoring…"
 msgstr "復元中…"
 
-#: desktop/src/pages/Quarantine.tsx:110
+#: desktop/src/pages/Quarantine.tsx:122
 msgid "Still detected"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:112
+#: desktop/src/pages/Quarantine.tsx:124
 msgid "No longer detected"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:114
+#: desktop/src/pages/Quarantine.tsx:126
 msgid "Integrity check failed"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:116
+#: desktop/src/pages/Quarantine.tsx:128
 msgid "Rescan failed"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:172 desktop/src/pages/Quarantine.tsx:210
+#: desktop/src/pages/Quarantine.tsx:187 desktop/src/pages/Quarantine.tsx:225
 msgid "Linux Defender returned invalid quarantine data."
 msgstr "Linux Defender が返した隔離データが無効です。"
 
-#: desktop/src/pages/Quarantine.tsx:180 desktop/src/pages/Quarantine.tsx:217
+#: desktop/src/pages/Quarantine.tsx:195 desktop/src/pages/Quarantine.tsx:232
 msgid "Failed to load quarantine: {error}"
 msgstr "隔離情報を読み込めませんでした: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:253
+#: desktop/src/pages/Quarantine.tsx:268
 msgid "Quarantine updates are unavailable: {error}"
 msgstr "隔離情報を更新できません: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:275
+#: desktop/src/pages/Quarantine.tsx:302
+msgid "Linux Defender returned an invalid cleanup preview."
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:307
+msgid "Failed to check old quarantine entries: {error}"
+msgstr ""
+
+#: desktop/src/pages/Quarantine.tsx:318
 msgid "Linux Defender returned an invalid cleanup result."
 msgstr "Linux Defender が返した整理結果が無効です。"
 
-#: desktop/src/pages/Quarantine.tsx:280
+#: desktop/src/pages/Quarantine.tsx:323
 msgid "Removed {count} old quarantine entry."
 msgid_plural "Removed {count} old quarantine entries."
 msgstr[0] "古い隔離項目を {count} 件削除しました。"
 
-#: desktop/src/pages/Quarantine.tsx:286
+#: desktop/src/pages/Quarantine.tsx:329
 msgid "No old entries found to remove."
 msgstr "削除対象の古い項目はありません。"
 
-#: desktop/src/pages/Quarantine.tsx:292
+#: desktop/src/pages/Quarantine.tsx:335
 msgid "Failed to clear old items: {error}"
 msgstr "古い項目を消去できませんでした: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:293
+#: desktop/src/pages/Quarantine.tsx:336
 msgid "Failed to clear old quarantine items: {error}"
 msgstr "古い隔離項目を消去できませんでした: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:302
+#: desktop/src/pages/Quarantine.tsx:345
 msgid "Linux Defender returned an invalid rescan result."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:305
+#: desktop/src/pages/Quarantine.tsx:348
 msgid "{count} item is still detected."
 msgid_plural "{count} items are still detected."
 msgstr[0] ""
 
 #. Translators: Keep the whole sentence; {count} is the number of items.
 #. Translators: Keep the whole sentence; {count} is the number of items.
-#: desktop/src/pages/Quarantine.tsx:306
+#: desktop/src/pages/Quarantine.tsx:349
 msgid "{count} item is no longer detected. Consider restoring it."
 msgid_plural "{count} items are no longer detected. Consider restoring them."
 msgstr[0] ""
 
-#: desktop/src/pages/Quarantine.tsx:314
+#: desktop/src/pages/Quarantine.tsx:357
 msgid "{count} item could not be rescanned."
 msgid_plural "{count} items could not be rescanned."
 msgstr[0] ""
 
-#: desktop/src/pages/Quarantine.tsx:318 desktop/src/pages/Quarantine.tsx:319
+#: desktop/src/pages/Quarantine.tsx:361 desktop/src/pages/Quarantine.tsx:362
 msgid "Failed to rescan quarantined files: {error}"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:340
+#: desktop/src/pages/Quarantine.tsx:383
 msgid "Linux Defender returned an invalid quarantine result."
 msgstr "Linux Defender が返した隔離結果が無効です。"
 
-#: desktop/src/pages/Quarantine.tsx:344
+#: desktop/src/pages/Quarantine.tsx:387
 msgid "File restored successfully."
 msgstr "ファイルを復元しました。"
 
-#: desktop/src/pages/Quarantine.tsx:344
+#: desktop/src/pages/Quarantine.tsx:387
 msgid "File deleted successfully."
 msgstr "ファイルを削除しました。"
 
-#: desktop/src/pages/Quarantine.tsx:350
+#: desktop/src/pages/Quarantine.tsx:393
 msgid "File restored, but the database entry could not be removed."
 msgstr "ファイルを復元しましたが、データベースの記録を削除できませんでした。"
 
-#: desktop/src/pages/Quarantine.tsx:350
+#: desktop/src/pages/Quarantine.tsx:393
 msgid "File deleted, but the database entry could not be removed."
 msgstr "ファイルを削除しましたが、データベースの記録を削除できませんでした。"
 
-#: desktop/src/pages/Quarantine.tsx:355
+#: desktop/src/pages/Quarantine.tsx:398
 msgid "Failed to restore quarantined file ({status})."
 msgstr "隔離ファイルを復元できませんでした（{status}）。"
 
-#: desktop/src/pages/Quarantine.tsx:355
+#: desktop/src/pages/Quarantine.tsx:398
 msgid "Failed to delete quarantined file ({status})."
 msgstr "隔離ファイルを削除できませんでした（{status}）。"
 
-#: desktop/src/pages/Quarantine.tsx:359
+#: desktop/src/pages/Quarantine.tsx:402
 msgid "Failed to restore quarantined file: {error}"
 msgstr "隔離ファイルを復元できませんでした: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:360
+#: desktop/src/pages/Quarantine.tsx:403
 msgid "Failed to delete quarantined file: {error}"
 msgstr "隔離ファイルを削除できませんでした: {error}"
 
-#: desktop/src/pages/Quarantine.tsx:372
+#: desktop/src/pages/Quarantine.tsx:415
 msgid "Secure storage for isolated threats."
 msgstr "隔離した脅威を安全に保管します。"
 
-#: desktop/src/pages/Quarantine.tsx:383
+#: desktop/src/pages/Quarantine.tsx:426
 msgid "Total Size"
 msgstr "合計サイズ"
 
-#: desktop/src/pages/Quarantine.tsx:383
+#: desktop/src/pages/Quarantine.tsx:426
 msgid "Calculating…"
 msgstr "計算中…"
 
-#: desktop/src/pages/Quarantine.tsx:385
+#: desktop/src/pages/Quarantine.tsx:428
 msgid "Items"
 msgstr "項目"
 
-#: desktop/src/pages/Quarantine.tsx:387
+#: desktop/src/pages/Quarantine.tsx:430
 msgid "{filtered} of {total} item"
 msgid_plural "{filtered} of {total} items"
 msgstr[0] "全 {total} 件中 {filtered} 件"
 
-#: desktop/src/pages/Quarantine.tsx:388
+#: desktop/src/pages/Quarantine.tsx:431
 msgid "{count} item"
 msgid_plural "{count} items"
 msgstr[0] "{count} 件"
 
-#: desktop/src/pages/Quarantine.tsx:390
+#: desktop/src/pages/Quarantine.tsx:433
 msgid "Search"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:390
+#: desktop/src/pages/Quarantine.tsx:433
 msgid "Filtered"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:390
+#: desktop/src/pages/Quarantine.tsx:433
 msgid "All items"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:397
+#: desktop/src/pages/Quarantine.tsx:440
 msgid "Detected threats isolated from your system."
 msgstr "システムから隔離した脅威です。"
 
-#: desktop/src/pages/Quarantine.tsx:399
+#: desktop/src/pages/Quarantine.tsx:442
 msgid "Rescanning…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:399
+#: desktop/src/pages/Quarantine.tsx:442
 msgid "Rescan"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:400 desktop/src/pages/Quarantine.tsx:425
+#: desktop/src/pages/Quarantine.tsx:443 desktop/src/pages/Quarantine.tsx:477
 msgid "Clear Old Items"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:403
+#: desktop/src/pages/Quarantine.tsx:446
 msgid "Search by threat name or path"
 msgstr "脅威名またはパスで検索"
 
-#: desktop/src/pages/Quarantine.tsx:403
+#: desktop/src/pages/Quarantine.tsx:446
 msgid "Search by threat name or path…"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:447
 msgid "Loading quarantine entries…"
 msgstr "隔離項目を読み込み中…"
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:447
 msgid "Unable to load quarantine entries."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:447
 msgid ""
 "No Quarantined Files. Detected threats will be isolated here for review."
 msgstr "隔離ファイルはありません。検出して隔離した脅威はここで確認できます。"
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:447
 msgid "No matching entries. Try a different search term."
 msgstr "一致する項目がありません。別の語句で検索してください。"
 
-#: desktop/src/pages/Quarantine.tsx:404
+#: desktop/src/pages/Quarantine.tsx:447
 msgid "No entries on this page."
 msgstr "このページに項目はありません。"
 
-#: desktop/src/pages/Quarantine.tsx:406 desktop/src/pages/Quarantine.tsx:420
-#: desktop/src/pages/Quarantine.tsx:424
+#: desktop/src/pages/Quarantine.tsx:449 desktop/src/pages/Quarantine.tsx:472
+#: desktop/src/pages/Quarantine.tsx:476
 msgid "Unknown Threat"
 msgstr "不明な脅威"
 
-#: desktop/src/pages/Quarantine.tsx:408 desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:260
 msgid "Quarantined"
 msgstr "隔離済み"
 
-#: desktop/src/pages/Quarantine.tsx:412
+#: desktop/src/pages/Quarantine.tsx:455
 msgid "You are on the first page."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:412
+#: desktop/src/pages/Quarantine.tsx:455
 msgid "Previous"
 msgstr "前へ"
 
-#: desktop/src/pages/Quarantine.tsx:412
+#: desktop/src/pages/Quarantine.tsx:455
 msgid "No further entries to show."
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:412
+#: desktop/src/pages/Quarantine.tsx:455
 msgid "Next"
 msgstr "次へ"
 
-#: desktop/src/pages/Quarantine.tsx:414
+#: desktop/src/pages/Quarantine.tsx:457
 msgid "Clear Old Quarantine Items?"
 msgstr ""
 
-#: desktop/src/pages/Quarantine.tsx:414
+#: desktop/src/pages/Quarantine.tsx:457
 msgid "Restore Quarantined File?"
 msgstr "隔離ファイルを復元しますか？"
 
-#: desktop/src/pages/Quarantine.tsx:414
+#: desktop/src/pages/Quarantine.tsx:457
 msgid "Permanently Delete File?"
 msgstr "ファイルを完全に削除しますか？"
 
-#. Translators: Warn that old quarantine entries will be permanently deleted and cannot be recovered.
-#: desktop/src/pages/Quarantine.tsx:414
+#: desktop/src/pages/Quarantine.tsx:457
+msgid "Checking how many old quarantine entries will be removed…"
+msgstr ""
+
+#. Translators: Keep {days} as the number of days and mention that nothing will be deleted.
+#: desktop/src/pages/Quarantine.tsx:457
 msgid ""
-"This permanently deletes all quarantine entries older than 30 days. This "
-"cannot be undone."
+"No quarantine entries are older than {days} day. Nothing will be deleted."
+msgid_plural ""
+"No quarantine entries are older than {days} days. Nothing will be deleted."
+msgstr[0] ""
+
+#. Translators: Warn that old quarantine entries will be permanently deleted; keep {count}, {days}, and {cutoff} placeholders.
+#: desktop/src/pages/Quarantine.tsx:463
+msgid ""
+"This permanently deletes {count} quarantine entry older than {days} days "
+"(detected before {cutoff}). This cannot be undone."
+msgid_plural ""
+"This permanently deletes {count} quarantine entries older than {days} days "
+"(detected before {cutoff}). This cannot be undone."
+msgstr[0] ""
+
+#: desktop/src/pages/Quarantine.tsx:469
+msgid "Checking old quarantine entries…"
 msgstr ""
 
 #. Translators: Preserve the {threat} and {path} placeholders; they are runtime threat and file-path values. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Quarantine.tsx:417
+#: desktop/src/pages/Quarantine.tsx:469
 msgid "This file was detected as '{threat}'. It will be restored to {path}."
 msgstr "「{threat}」として検出したファイルを {path} に復元します。"
 
 #. Translators: Preserve the {path} and {threat} placeholders; they are runtime file-path and threat values. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Quarantine.tsx:421
+#: desktop/src/pages/Quarantine.tsx:473
 msgid ""
 "The quarantined file from {path} ('{threat}') will be permanently deleted. "
 "This action cannot be undone."
@@ -6977,173 +7005,201 @@ msgstr ""
 "{path} から隔離したファイル（「{threat}」）を完全に削除します。この操作は取り"
 "消せません。"
 
-#: desktop/src/pages/Quarantine.tsx:425
+#: desktop/src/pages/Quarantine.tsx:477
 msgid "Restore Anyway"
 msgstr "それでも復元"
 
-#: desktop/src/pages/Results.tsx:56
+#: desktop/src/pages/Results.tsx:58
 msgid "Critical"
 msgstr "緊急"
 
-#: desktop/src/pages/Results.tsx:57
+#: desktop/src/pages/Results.tsx:59
 msgid "High"
 msgstr "高"
 
-#: desktop/src/pages/Results.tsx:58
+#: desktop/src/pages/Results.tsx:60
 msgid "Medium"
 msgstr "中"
 
-#: desktop/src/pages/Results.tsx:59
+#: desktop/src/pages/Results.tsx:61
 msgid "Low"
 msgstr "低"
 
-#: desktop/src/pages/Results.tsx:60
+#: desktop/src/pages/Results.tsx:62
 msgid "Ransomware"
 msgstr "ランサムウェア"
 
-#: desktop/src/pages/Results.tsx:61
+#: desktop/src/pages/Results.tsx:63
 msgid "Rootkit"
 msgstr "ルートキット"
 
-#: desktop/src/pages/Results.tsx:62
+#: desktop/src/pages/Results.tsx:64
 msgid "Trojan"
 msgstr "トロイの木馬"
 
-#: desktop/src/pages/Results.tsx:63
+#: desktop/src/pages/Results.tsx:65
 msgid "Worm"
 msgstr "ワーム"
 
-#: desktop/src/pages/Results.tsx:64
+#: desktop/src/pages/Results.tsx:66
 msgid "Backdoor"
 msgstr "バックドア"
 
-#: desktop/src/pages/Results.tsx:65
+#: desktop/src/pages/Results.tsx:67
 msgid "Exploit"
 msgstr "エクスプロイト"
 
-#: desktop/src/pages/Results.tsx:66
+#: desktop/src/pages/Results.tsx:68
 msgid "Adware"
 msgstr "アドウェア"
 
-#: desktop/src/pages/Results.tsx:67
+#: desktop/src/pages/Results.tsx:69
 msgid "Spyware"
 msgstr "スパイウェア"
 
-#: desktop/src/pages/Results.tsx:68
+#: desktop/src/pages/Results.tsx:70
 msgid "Test"
 msgstr "テスト"
 
-#: desktop/src/pages/Results.tsx:69
+#: desktop/src/pages/Results.tsx:71
 msgid "Macro"
 msgstr "マクロ"
 
-#: desktop/src/pages/Results.tsx:70
+#: desktop/src/pages/Results.tsx:72
 msgid "Phishing"
 msgstr "フィッシング"
 
-#: desktop/src/pages/Results.tsx:71
+#: desktop/src/pages/Results.tsx:73
 msgid "Heuristic"
 msgstr "ヒューリスティック"
 
-#: desktop/src/pages/Results.tsx:72
+#: desktop/src/pages/Results.tsx:74
 msgid "PUA"
 msgstr "PUA"
 
-#: desktop/src/pages/Results.tsx:73
+#: desktop/src/pages/Results.tsx:75
 msgid "Virus"
 msgstr "ウイルス"
 
-#: desktop/src/pages/Results.tsx:93
+#: desktop/src/pages/Results.tsx:95
 msgid "Malicious"
 msgstr "悪意あり"
 
-#: desktop/src/pages/Results.tsx:94
+#: desktop/src/pages/Results.tsx:96
 msgid "Suspicious"
 msgstr "疑わしい"
 
-#: desktop/src/pages/Results.tsx:112 desktop/src/pages/Results.tsx:230
-#: desktop/src/pages/Scan.tsx:989
+#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:232
+#: desktop/src/pages/Scan.tsx:990
 msgid "EICAR self-test"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:113
+#: desktop/src/pages/Results.tsx:115
 msgid "No threats found"
 msgstr "脅威は見つかりませんでした"
 
-#: desktop/src/pages/Results.tsx:114
+#: desktop/src/pages/Results.tsx:116
 msgid "Threats detected"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:115
+#: desktop/src/pages/Results.tsx:117
 msgid "Scan failed"
 msgstr "スキャン失敗"
 
-#: desktop/src/pages/Results.tsx:116
+#: desktop/src/pages/Results.tsx:118
 msgid "Scan stopped"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:117
+#: desktop/src/pages/Results.tsx:119
 msgid "Scan result"
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:121
+#: desktop/src/pages/Results.tsx:123
 msgid ""
 "The temporary EICAR test file was detected as expected. It is not a real "
 "threat, is not saved to history, and cannot be quarantined."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:122
+#: desktop/src/pages/Results.tsx:124
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:123
+#: desktop/src/pages/Results.tsx:125
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:124
+#: desktop/src/pages/Results.tsx:126
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:125
+#: desktop/src/pages/Results.tsx:127
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:126
+#: desktop/src/pages/Results.tsx:128
 msgid "Review the details below."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:156
+#: desktop/src/pages/Results.tsx:158
 msgid "No scan output is available"
 msgstr "スキャンの出力がありません"
 
-#: desktop/src/pages/Results.tsx:158
+#: desktop/src/pages/Results.tsx:160
 msgid "Text Files"
 msgstr "テキストファイル"
 
-#: desktop/src/pages/Results.tsx:220
+#: desktop/src/pages/Results.tsx:222
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 
-#: desktop/src/pages/Results.tsx:232 desktop/src/pages/Results.tsx:296
+#: desktop/src/pages/Results.tsx:234 desktop/src/pages/Results.tsx:303
 msgid "Copy or Export"
 msgstr "コピーまたはエクスポート"
 
-#: desktop/src/pages/Results.tsx:234
+#: desktop/src/pages/Results.tsx:236
 msgid "Quarantine All"
 msgstr "すべて隔離"
 
-#: desktop/src/pages/Results.tsx:239
+#: desktop/src/pages/Results.tsx:241
 msgid "Directories"
 msgstr "ディレクトリ"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:243
 msgid "Not accessible"
 msgstr "アクセス不可"
 
-#: desktop/src/pages/Results.tsx:249
+#: desktop/src/pages/Results.tsx:244
+msgid "Excluded by rules"
+msgstr ""
+
+#: desktop/src/pages/Results.tsx:245
+msgid "Skipped symlinks"
+msgstr ""
+
+#: desktop/src/pages/Results.tsx:247
+msgid ""
+"{count} path was excluded by scan rules and was not scanned. Review Scan "
+"exclusions in Preferences to include it next time."
+msgid_plural ""
+"{count} paths were excluded by scan rules and were not scanned. Review Scan "
+"exclusions in Preferences to include them next time."
+msgstr[0] ""
+
+#: desktop/src/pages/Results.tsx:248
+msgid ""
+"{count} symbolic link was skipped and not scanned. Enable Follow file "
+"symlinks or Follow directory symlinks in a scan profile only when you trust "
+"the link target."
+msgid_plural ""
+"{count} symbolic links were skipped and not scanned. Enable Follow file "
+"symlinks or Follow directory symlinks in a scan profile only when you trust "
+"the link target."
+msgstr[0] ""
+
+#: desktop/src/pages/Results.tsx:255
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7157,336 +7213,348 @@ msgstr[0] ""
 "り、確認済みのマルウェアではなく、誤検知の可能性があります。隔離する前に各"
 "ファイルを確認してください。「すべて隔離」ではこれらのファイルは対象外です。"
 
-#: desktop/src/pages/Results.tsx:249
+#: desktop/src/pages/Results.tsx:255
 msgid "Large result set: displaying threats in batches."
 msgstr "件数が多いため、脅威を分けて表示しています。"
 
-#: desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Results.tsx:260
 msgid "Excluded"
 msgstr "除外済み"
 
-#: desktop/src/pages/Results.tsx:254
+#: desktop/src/pages/Results.tsx:260
 msgid "Exclude"
 msgstr "除外"
 
-#: desktop/src/pages/Results.tsx:255 desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Results.tsx:261 desktop/src/pages/Results.tsx:293
 msgid "Show {count} more"
 msgstr "さらに {count} 件表示"
 
-#: desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Results.tsx:263
 msgid "Files Not Accessible"
 msgstr "アクセスできないファイル"
 
-#: desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Results.tsx:263
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "アクセスできない残りのファイルは省略しています。"
 
-#: desktop/src/pages/Results.tsx:258 desktop/src/pages/Results.tsx:259
-#: desktop/src/pages/Scan.tsx:989 desktop/src/pages/Scan.tsx:1034
+#: desktop/src/pages/Results.tsx:264
+msgid "Excluded paths by rule"
+msgstr ""
+
+#: desktop/src/pages/Results.tsx:264
+msgid "directory"
+msgstr ""
+
+#: desktop/src/pages/Results.tsx:264
+msgid "pattern"
+msgstr ""
+
+#: desktop/src/pages/Results.tsx:265 desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
 msgid "Scan details"
 msgstr "スキャンの詳細"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:267
 msgid "Quarantine File"
 msgstr "ファイルを隔離"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:267
 msgid "Quarantine All Threats"
 msgstr "すべての脅威を隔離"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:267
 msgid "Move '{path}' to quarantine?"
 msgstr "「{path}」を隔離しますか？"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:271
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "検出したファイル {count} 件を隔離しますか？"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:271
 msgid "This removes each original file from its current location."
 msgstr "各ファイルは元の場所から削除されます。"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:271
 msgid "Quarantining…"
 msgstr "隔離中…"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:290
 msgid "Detections"
 msgstr "検出数"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:290
 msgid "Copy JSON"
 msgstr "JSON をコピー"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:290
 msgid "Copy Hash"
 msgstr "ハッシュをコピー"
 
-#: desktop/src/pages/Results.tsx:283 desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Scan.tsx:420
 msgid "View on VirusTotal"
 msgstr "VirusTotal で見る"
 
-#: desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Results.tsx:293
 msgid "Large result set: displaying detections in batches."
 msgstr "件数が多いため、検出結果を分けて表示しています。"
 
-#: desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Results.tsx:293
 msgid "No result"
 msgstr "結果なし"
 
-#: desktop/src/pages/Results.tsx:354
+#: desktop/src/pages/Results.tsx:361
 msgid "Review scan findings and take action on detected threats."
 msgstr "スキャン結果を確認し、検出した脅威に対処できます。"
 
-#: desktop/src/pages/Results.tsx:354
+#: desktop/src/pages/Results.tsx:361
 msgid "Back to Scan"
 msgstr "スキャンに戻る"
 
-#: desktop/src/pages/Results.tsx:356
+#: desktop/src/pages/Results.tsx:363
 msgid "No results yet"
 msgstr "まだ結果がありません"
 
-#: desktop/src/pages/Results.tsx:356
+#: desktop/src/pages/Results.tsx:363
 msgid "Start a scan to see its results here."
 msgstr "スキャンを開始すると、ここに結果が表示されます。"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:105
+#: desktop/src/pages/Scan.tsx:106
 msgid "EICAR self-test complete — test file detected as expected"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:112
+#: desktop/src/pages/Scan.tsx:113
 msgid "EICAR self-test finished without detecting the test file"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:120
+#: desktop/src/pages/Scan.tsx:121
 msgid "Scan complete with warnings"
 msgstr "スキャン完了（警告あり）"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:121
+#: desktop/src/pages/Scan.tsx:122
 msgid "Scan complete — no threats found"
 msgstr "スキャン完了 — 脅威なし"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:129
+#: desktop/src/pages/Scan.tsx:130
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "スキャン完了 — 脅威を {count} 件検出"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:140
+#: desktop/src/pages/Scan.tsx:141
 msgid "Scan cancelled — partial results are available"
 msgstr "スキャンをキャンセルしました（途中までの結果を確認できます）"
 
-#: desktop/src/pages/Scan.tsx:145 desktop/src/pages/Scan.tsx:885
+#: desktop/src/pages/Scan.tsx:146 desktop/src/pages/Scan.tsx:886
 msgid "Scan error"
 msgstr "スキャンエラー"
 
-#: desktop/src/pages/Scan.tsx:145
+#: desktop/src/pages/Scan.tsx:146
 msgid "Unknown error"
 msgstr "不明なエラー"
 
-#: desktop/src/pages/Scan.tsx:209 desktop/src/pages/Scan.tsx:407
+#: desktop/src/pages/Scan.tsx:210 desktop/src/pages/Scan.tsx:408
 #: desktop/src/pages/Urlscan.tsx:286
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:249
+#: desktop/src/pages/Scan.tsx:250
 msgid "API key must contain exactly 64 hexadecimal characters"
 msgstr "API キーは 64 桁の 16 進数で指定してください"
 
-#: desktop/src/pages/Scan.tsx:281 desktop/src/pages/Scan.tsx:391
+#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
 msgid "VirusTotal cancellation did not take effect"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
 msgid "Unable to cancel VirusTotal scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:285
+#: desktop/src/pages/Scan.tsx:286
 msgid "VirusTotal Scan"
 msgstr "VirusTotal スキャン"
 
-#: desktop/src/pages/Scan.tsx:287
+#: desktop/src/pages/Scan.tsx:288
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "まずファイルのハッシュを VirusTotal に照会します。"
 
-#: desktop/src/pages/Scan.tsx:288
+#: desktop/src/pages/Scan.tsx:289
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal に未登録のファイルです。アップロードしますか？"
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:292
 msgid "Calculating file hash…"
 msgstr "ファイルのハッシュを計算中…"
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:292
 msgid "Checking the VirusTotal file report…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:292
 msgid "Uploading file to VirusTotal…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:291
+#: desktop/src/pages/Scan.tsx:292
 msgid "VirusTotal is analyzing the file…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Upload progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:293 desktop/src/pages/Scan.tsx:414
+#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
 #: desktop/src/pages/Urlscan.tsx:312 desktop/src/pages/Urlscan.tsx:342
 msgid "Open VirusTotal analysis"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
+#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
 #: desktop/src/pages/Urlscan.tsx:343
 msgid "Cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:298
+#: desktop/src/pages/Scan.tsx:299
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr ""
 "VirusTotal はアップロードされたファイルを有料会員と共有する場合があります。"
 
-#: desktop/src/pages/Scan.tsx:300
+#: desktop/src/pages/Scan.tsx:301
 msgid "Uploading…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:300
+#: desktop/src/pages/Scan.tsx:301
 msgid "Upload"
 msgstr "アップロード"
 
-#: desktop/src/pages/Scan.tsx:304
+#: desktop/src/pages/Scan.tsx:305
 msgid "API key available"
 msgstr "API キーを利用できます"
 
-#: desktop/src/pages/Scan.tsx:305 desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:306 desktop/src/pages/Scan.tsx:985
 msgid "Scan with VirusTotal"
 msgstr "VirusTotal でスキャン"
 
-#: desktop/src/pages/Scan.tsx:307 desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "API Key"
 msgstr "API キー"
 
-#: desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Scan.tsx:309
 msgid "Save & Scan"
 msgstr "保存してスキャン"
 
-#: desktop/src/pages/Scan.tsx:310
+#: desktop/src/pages/Scan.tsx:311
 msgid "Upload file manually"
 msgstr "手動でファイルをアップロード"
 
-#: desktop/src/pages/Scan.tsx:396
+#: desktop/src/pages/Scan.tsx:397
 msgid "VirusTotal Folder Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/Scan.tsx:398
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:399
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:401
+#: desktop/src/pages/Scan.tsx:402
 msgid "Preparing folder preview…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/Scan.tsx:405
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:406
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:406
+#: desktop/src/pages/Scan.tsx:407
 msgid "No readable files were found in this folder."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:408
+#: desktop/src/pages/Scan.tsx:409
 msgid "Upload and scan folder"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:411
+#: desktop/src/pages/Scan.tsx:412
 msgid "File {current} of {total}: {stage}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:411
+#: desktop/src/pages/Scan.tsx:412
 msgid "hashing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:411
+#: desktop/src/pages/Scan.tsx:412
 msgid "uploading"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:411
+#: desktop/src/pages/Scan.tsx:412
 msgid "analyzing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "Folder scan progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:418
+#: desktop/src/pages/Scan.tsx:419
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:418
+#: desktop/src/pages/Scan.tsx:419
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:418
+#: desktop/src/pages/Scan.tsx:419
 msgid "cancelled"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:482
+#: desktop/src/pages/Scan.tsx:483
 msgid "Unable to load scan profiles"
 msgstr "スキャンプロファイルを読み込めません"
 
-#: desktop/src/pages/Scan.tsx:496
+#: desktop/src/pages/Scan.tsx:497
 msgid "Unable to check scanner status"
 msgstr "スキャナーの状態を確認できません"
 
-#: desktop/src/pages/Scan.tsx:554
+#: desktop/src/pages/Scan.tsx:555
 msgid "Could not save the shut-down preference: {error}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:568 desktop/src/pages/Scan.tsx:671
+#: desktop/src/pages/Scan.tsx:569 desktop/src/pages/Scan.tsx:672
 msgid "Please select a file or folder to scan"
 msgstr "スキャンするファイルかフォルダーを選択してください"
 
-#: desktop/src/pages/Scan.tsx:591
+#: desktop/src/pages/Scan.tsx:592
 msgid "Starting scan…"
 msgstr "スキャンを開始中…"
 
-#: desktop/src/pages/Scan.tsx:671
+#: desktop/src/pages/Scan.tsx:672
 msgid "Quick Scan profile has no valid targets"
 msgstr "クイックスキャンに有効な対象がありません"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:685 desktop/src/pages/Scan.tsx:791
-#: desktop/src/pages/Scan.tsx:869
+#: desktop/src/pages/Scan.tsx:686 desktop/src/pages/Scan.tsx:792
+#: desktop/src/pages/Scan.tsx:870
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "スキャン完了後に対象を追加してください"
 
-#: desktop/src/pages/Scan.tsx:706
+#: desktop/src/pages/Scan.tsx:707
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
@@ -7494,168 +7562,168 @@ msgstr[0] ""
 "VirusTotal は 1 回に 1 ファイルのみスキャンできます。選択した {count} 件を無"
 "視しました。"
 
-#: desktop/src/pages/Scan.tsx:721 desktop/src/pages/Scan.tsx:878
+#: desktop/src/pages/Scan.tsx:722 desktop/src/pages/Scan.tsx:879
 msgid "Only local files and folders can be scanned"
 msgstr "スキャンできるのはローカルのファイルとフォルダーのみです"
 
-#: desktop/src/pages/Scan.tsx:800
+#: desktop/src/pages/Scan.tsx:801
 msgid "Unable to choose scan targets"
 msgstr "スキャン対象を選択できません"
 
-#: desktop/src/pages/Scan.tsx:809
+#: desktop/src/pages/Scan.tsx:810
 msgid "Unable to open the folder picker"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:824
+#: desktop/src/pages/Scan.tsx:825
 msgid "The scan had already finished; no cancellation was needed."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:825
+#: desktop/src/pages/Scan.tsx:826
 msgid "Cancelling scan…"
 msgstr "スキャンをキャンセル中…"
 
-#: desktop/src/pages/Scan.tsx:828 desktop/src/pages/Urlscan.tsx:243
+#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:243
 #: desktop/src/pages/Urlscan.tsx:245
 msgid "Unable to cancel scan"
 msgstr "スキャンをキャンセルできません"
 
-#: desktop/src/pages/Scan.tsx:852
+#: desktop/src/pages/Scan.tsx:853
 msgid "Running EICAR test…"
 msgstr "EICAR テストを実行中…"
 
-#: desktop/src/pages/Scan.tsx:910
+#: desktop/src/pages/Scan.tsx:911
 msgid "Add one file to scan it with VirusTotal."
 msgstr "VirusTotal でスキャンするファイルを 1 つ追加してください。"
 
-#: desktop/src/pages/Scan.tsx:912
+#: desktop/src/pages/Scan.tsx:913
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "VirusTotal はフォルダーではなくファイルをスキャンします。使用するにはファイル"
 "を 1 つ選択してください。"
 
-#: desktop/src/pages/Scan.tsx:914
+#: desktop/src/pages/Scan.tsx:915
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "VirusTotal は一度に 1 つのファイルだけをスキャンします。使用するには他の対象"
 "を削除してください。"
 
-#: desktop/src/pages/Scan.tsx:919
+#: desktop/src/pages/Scan.tsx:920
 msgid "Backend"
 msgstr "スキャン方式"
 
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:921
 msgid "Manage Profiles"
 msgstr "プロファイルを管理"
 
-#: desktop/src/pages/Scan.tsx:925 desktop/src/pages/Scan.tsx:965
+#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:966
 msgid "Profile"
 msgstr "プロファイル"
 
-#: desktop/src/pages/Scan.tsx:925 desktop/src/pages/Scan.tsx:971
+#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:972
 msgid "No Profile (Manual)"
 msgstr "プロファイルなし（手動）"
 
-#: desktop/src/pages/Scan.tsx:928
+#: desktop/src/pages/Scan.tsx:929
 msgid "Virus database"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:938
+#: desktop/src/pages/Scan.tsx:939
 msgid "Scan type"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:956
+#: desktop/src/pages/Scan.tsx:957
 msgid "Files & Folders"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:957 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:327
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:960 desktop/src/pages/Scan.tsx:989
+#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:990
 msgid "Details"
 msgstr "詳細"
 
-#: desktop/src/pages/Scan.tsx:961 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:962 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "スキャナーを利用できません"
 
-#: desktop/src/pages/Scan.tsx:975
+#: desktop/src/pages/Scan.tsx:976
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 "ローカルのファイルやフォルダーをここにドロップするか、下から追加してくださ"
 "い。"
 
-#: desktop/src/pages/Scan.tsx:983
+#: desktop/src/pages/Scan.tsx:984
 msgid "Run EICAR Test"
 msgstr "EICAR テストを実行"
 
-#: desktop/src/pages/Scan.tsx:985
+#: desktop/src/pages/Scan.tsx:986
 msgid "Scan a folder with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:997
+#: desktop/src/pages/Scan.tsx:998
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1002
+#: desktop/src/pages/Scan.tsx:1003
 msgid "Shut down after a clean scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1004
 msgid "Applies to this scan and is saved for the next one."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1008
+#: desktop/src/pages/Scan.tsx:1009
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1009
+#: desktop/src/pages/Scan.tsx:1010
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1010
+#: desktop/src/pages/Scan.tsx:1011
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1012
+#: desktop/src/pages/Scan.tsx:1013
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1012
+#: desktop/src/pages/Scan.tsx:1013
 msgid "The last scan did not start the shut-down countdown."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1020
+#: desktop/src/pages/Scan.tsx:1021
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1024
+#: desktop/src/pages/Scan.tsx:1025
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1025
+#: desktop/src/pages/Scan.tsx:1026
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1027
+#: desktop/src/pages/Scan.tsx:1028
 msgid "Open Security Audit"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1031
+#: desktop/src/pages/Scan.tsx:1032
 msgid "Virus database is not available"
 msgstr "ウイルスデータベースを利用できません"
 
-#: desktop/src/pages/Scan.tsx:1031
+#: desktop/src/pages/Scan.tsx:1032
 msgid "Update the database before starting a scan."
 msgstr "スキャン前にデータベースを更新してください。"
 
-#: desktop/src/pages/Scan.tsx:1031
+#: desktop/src/pages/Scan.tsx:1032
 msgid "Open Database Updates"
 msgstr "データベース更新を開く"
 
@@ -9304,6 +9372,9 @@ msgstr ""
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "スキャナーを利用できます"
+
+#~ msgid "Live refresh is active every 3 seconds."
+#~ msgstr "3 秒ごとに自動更新しています。"
 
 #~ msgid "ClamAV Health"
 #~ msgstr "ClamAV の状態"

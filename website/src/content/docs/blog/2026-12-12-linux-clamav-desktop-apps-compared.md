@@ -4,6 +4,10 @@ description: "An honest look at the graphical front ends for ClamAV in late 2026
 date: 2026-12-12T04:30:00-05:00
 authors:
   - linuxdefender
+
+cover:
+  alt: "Comparison cards for Linux Defender, ClamUI, ClamTk, and ClamAV-GUI"
+  image: ../../../assets/blog/clamav-gui-comparison.svg
 excerpt: "ClamTk is no longer maintained and several projects have stepped in. Here is what each Linux GUI for ClamAV offers today, including this one, and which one fits which desktop."
 tags:
   - clamav

@@ -93,6 +93,8 @@ pub struct QuarantineEntry {
     pub file_size: u64,
     pub file_hash: String,
     pub original_permissions: u32,
+    /// Marker identity of the quarantine root that stored this payload.
+    directory_id: Option<String>,
 }
 
 impl QuarantineEntry {
@@ -365,6 +367,10 @@ impl QuarantineManager {
              );
              CREATE INDEX IF NOT EXISTS idx_quarantine_detection_date ON quarantine(detection_date);
              CREATE INDEX IF NOT EXISTS idx_quarantine_original_path ON quarantine(original_path);
+             CREATE TABLE IF NOT EXISTS quarantine_roots (
+                 path BLOB PRIMARY KEY,
+                 directory_id TEXT NOT NULL
+             );
              CREATE TABLE IF NOT EXISTS quarantine_pending (
                  quarantine_path TEXT PRIMARY KEY,
                  original_path TEXT NOT NULL,
@@ -393,6 +399,7 @@ impl QuarantineManager {
             }
         }
         migration.commit().map_err(|error| error.to_string())?;
+        self.register_known_roots(&mut connection)?;
 
         let mut has_permissions = false;
         let mut has_state = false;
@@ -505,6 +512,18 @@ impl QuarantineManager {
                 ],
             ).map_err(|error| error.to_string())?;
             let id = transaction.last_insert_rowid();
+            if let Some(directory_id) = &moved.directory_id {
+                let root = self
+                    .quarantine_dir
+                    .canonicalize()
+                    .unwrap_or_else(|_| self.quarantine_dir.clone());
+                transaction
+                    .execute(
+                        "INSERT OR IGNORE INTO quarantine_roots (path, directory_id) VALUES (?1, ?2)",
+                        params![root.as_os_str().as_bytes(), directory_id],
+                    )
+                    .map_err(|error| error.to_string())?;
+            }
             transaction
                 .execute(
                     "DELETE FROM quarantine_pending WHERE quarantine_path = ?1",
@@ -532,6 +551,7 @@ impl QuarantineManager {
                     &source_path,
                     moved.original_permissions,
                     &moved.file_hash,
+                    moved.directory_id.as_deref(),
                 );
                 let message = match rollback {
                     Ok(()) => {
@@ -575,7 +595,7 @@ impl QuarantineManager {
             Err(error) => return OperationResult::failure(Status::DatabaseError, error),
         };
         let payload = entry.quarantine_path.as_path();
-        if let Err(error) = self.validate_quarantine_path(&payload) {
+        if let Err(error) = self.validate_quarantine_path(&payload, entry.directory_id.as_deref()) {
             return OperationResult::with_entry(Status::Error, entry, error.to_string());
         }
         if let Err(error) = self.restore_payload(
@@ -583,6 +603,7 @@ impl QuarantineManager {
             &entry.original_path.as_path(),
             entry.original_permissions,
             &entry.file_hash,
+            entry.directory_id.as_deref(),
         ) {
             let status = restore_error_status(&error);
             return OperationResult::with_entry(status, entry, restore_error_message(ctx, &error));
@@ -611,7 +632,10 @@ impl QuarantineManager {
             }
             Err(error) => return OperationResult::failure(Status::DatabaseError, error),
         };
-        if let Err(error) = self.delete_payload(&entry.quarantine_path.as_path()) {
+        if let Err(error) = self.delete_payload(
+            &entry.quarantine_path.as_path(),
+            entry.directory_id.as_deref(),
+        ) {
             // A crash between restore and DB removal leaves metadata behind
             // with no payload. Treat that as a successful delete so the user
             // can clear the stale entry instead of being stuck forever.
@@ -639,7 +663,7 @@ impl QuarantineManager {
         self.maybe_cleanup_orphans();
         let connection = self.connection()?;
         let mut statement = connection.prepare(
-            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions FROM quarantine ORDER BY detection_date DESC",
+            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id FROM quarantine ORDER BY detection_date DESC",
         ).map_err(|error| error.to_string())?;
         let rows = statement
             .query_map([], entry_from_row)
@@ -672,7 +696,9 @@ impl QuarantineManager {
                 continue;
             }
             let payload = entry.quarantine_path.as_path();
-            if let Err(error) = self.validate_quarantine_path(&payload) {
+            if let Err(error) =
+                self.validate_quarantine_path(&payload, entry.directory_id.as_deref())
+            {
                 errors += 1;
                 results.push(serde_json::json!({
                     "id": entry.id,
@@ -798,7 +824,7 @@ impl QuarantineManager {
             match &cursor.after {
                 Some(after) => {
                     let mut statement = transaction.prepare(
-                        "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions
+                        "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id
                          FROM quarantine
                          WHERE id <= ?1 AND (detection_date < ?2 OR (detection_date = ?2 AND id < ?3))
                          ORDER BY detection_date DESC, id DESC
@@ -818,7 +844,7 @@ impl QuarantineManager {
                 }
                 None => {
                     let mut statement = transaction.prepare(
-                        "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions
+                        "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id
                          FROM quarantine
                          WHERE id <= ?1
                          ORDER BY detection_date DESC, id DESC
@@ -839,7 +865,7 @@ impl QuarantineManager {
             let mut entries = Vec::with_capacity(request.limit + 1);
             let mut matched_count = 0_u64;
             let mut statement = transaction.prepare(
-                "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions
+                "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id
                  FROM quarantine
                  WHERE id <= ?1
                  ORDER BY detection_date DESC, id DESC",
@@ -909,7 +935,7 @@ impl QuarantineManager {
     fn get_entry(&self, id: i64) -> AppResult<Option<QuarantineEntry>> {
         let connection = self.connection()?;
         let mut statement = connection.prepare(
-            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions FROM quarantine WHERE id = ?1",
+            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id FROM quarantine WHERE id = ?1",
         ).map_err(|error| error.to_string())?;
         match statement.query_row([id], entry_from_row) {
             Ok(entry) => Ok(Some(entry)),
@@ -928,7 +954,7 @@ impl QuarantineManager {
 
     fn reconcile_pending(&self, connection: &mut Connection) -> AppResult<()> {
         let mut statement = connection.prepare(
-            "SELECT quarantine_path, original_path, threat_name, file_size, file_hash, original_permissions FROM quarantine_pending",
+            "SELECT quarantine_path, original_path, threat_name, file_size, file_hash, original_permissions, directory_id FROM quarantine_pending",
         ).map_err(|error| error.to_string())?;
         let pending = statement
             .query_map([], |row| {
@@ -939,18 +965,21 @@ impl QuarantineManager {
                     row.get::<_, i64>(3)?,
                     row.get::<_, String>(4)?,
                     row.get::<_, i64>(5)?,
+                    row.get::<_, Option<String>>(6)?,
                 ))
             })
             .map_err(|error| error.to_string())?
             .collect::<Result<Vec<_>, _>>()
             .map_err(|error| error.to_string())?;
         drop(statement);
-        for (payload, original, threat, size, hash, permissions) in pending {
+        for (payload, original, threat, size, hash, permissions, directory_id) in pending {
             if !matches!(fs::symlink_metadata(original.as_path()), Err(error) if error.kind() == io::ErrorKind::NotFound)
             {
                 continue;
             }
-            if self.validate_quarantine_path(&payload.as_path()).is_err()
+            if self
+                .validate_quarantine_path(&payload.as_path(), None)
+                .is_err()
                 || verify_hash(&payload.as_path(), &hash).is_err()
             {
                 continue;
@@ -959,8 +988,8 @@ impl QuarantineManager {
                 .unchecked_transaction()
                 .map_err(|error| error.to_string())?;
             transaction.execute(
-                "INSERT OR IGNORE INTO quarantine (original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
-                params![&original.0, &payload.0, threat, now_iso(), size, hash, permissions],
+                "INSERT OR IGNORE INTO quarantine (original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
+                params![&original.0, &payload.0, threat, now_iso(), size, hash, permissions, &directory_id],
             ).map_err(|error| error.to_string())?;
             transaction
                 .execute(
@@ -1054,8 +1083,9 @@ impl QuarantineManager {
         destination: &Path,
         permissions: u32,
         expected_hash: &str,
+        directory_id: Option<&str>,
     ) -> Result<(), io::Error> {
-        self.validate_quarantine_path(payload)?;
+        self.validate_quarantine_path(payload, directory_id)?;
         let destination = absolute_without_following(destination);
         validate_restore_path(&destination)?;
         let payload_parent = pin_parent(payload)?;
@@ -1098,8 +1128,8 @@ impl QuarantineManager {
         payload_parent.directory.sync_all()
     }
 
-    fn delete_payload(&self, payload: &Path) -> Result<(), io::Error> {
-        self.validate_quarantine_path(payload)?;
+    fn delete_payload(&self, payload: &Path, directory_id: Option<&str>) -> Result<(), io::Error> {
+        self.validate_quarantine_path(payload, directory_id)?;
         let parent = pin_parent(payload)?;
         let file = open_at(
             parent.directory.as_raw_fd(),
@@ -1126,35 +1156,11 @@ impl QuarantineManager {
     /// stand-in after an unmount, or a folder from before this format keeps
     /// the entry instead of treating the missing payload as proof it is gone.
     fn directory_identity(&self) -> io::Result<DirectoryIdentity> {
-        let canonical = self.quarantine_dir.canonicalize()?;
-        let directory = open_path(
-            &canonical,
-            libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW,
-            0,
-        )?;
-        let metadata = directory.metadata()?;
-        Ok(DirectoryIdentity {
-            device: metadata.dev(),
-            inode: metadata.ino(),
-        })
+        directory_identity_at(&self.quarantine_dir)
     }
 
     fn read_directory_marker(&self) -> io::Result<String> {
-        let path = self.quarantine_dir.join(DIRECTORY_ID_MARKER);
-        let mut file = open_path(
-            &path,
-            libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK,
-            0,
-        )?;
-        let metadata = file.metadata()?;
-        if !metadata.is_file() {
-            return Err(io::Error::other(
-                "Quarantine directory marker is not a regular file",
-            ));
-        }
-        let mut value = String::new();
-        file.read_to_string(&mut value)?;
-        Ok(value)
+        read_directory_marker_at(&self.quarantine_dir)
     }
 
     fn write_directory_marker(&self, value: &str) -> io::Result<()> {
@@ -1194,11 +1200,81 @@ impl QuarantineManager {
         Ok(id)
     }
 
-    fn current_directory_id(&self) -> Option<String> {
-        let identity = self.directory_identity().ok()?;
-        let value = self.read_directory_marker().ok()?;
-        let (id, stored) = parse_directory_marker(&value)?;
-        (stored == identity).then_some(id)
+    /// Backfill the trusted-root table from entries created before the table
+    /// existed. A root is only recorded when it is inside this data directory
+    /// and its current marker still proves the stored directory identity.
+    fn register_known_roots(&self, connection: &mut Connection) -> AppResult<()> {
+        let Some(data_root) = self
+            .db_path
+            .parent()
+            .and_then(|path| path.canonicalize().ok())
+        else {
+            return Ok(());
+        };
+        let mut statement = connection
+            .prepare(
+                "SELECT quarantine_path, directory_id FROM quarantine WHERE directory_id IS NOT NULL
+                 UNION SELECT quarantine_path, directory_id FROM quarantine_pending WHERE directory_id IS NOT NULL",
+            )
+            .map_err(|error| error.to_string())?;
+        let candidates = statement
+            .query_map([], |row| {
+                Ok((RawPath(value_bytes(row, 0)?), row.get::<_, String>(1)?))
+            })
+            .map_err(|error| error.to_string())?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(|error| error.to_string())?;
+        drop(statement);
+        for (payload, directory_id) in candidates {
+            let Some(root) = payload.as_path().parent().map(Path::to_path_buf) else {
+                continue;
+            };
+            let Ok(canonical_root) = root.canonicalize() else {
+                continue;
+            };
+            if canonical_root == data_root
+                || !canonical_root.starts_with(&data_root)
+                || current_directory_id_at(&canonical_root).as_deref()
+                    != Some(directory_id.as_str())
+            {
+                continue;
+            }
+            connection
+                .execute(
+                    "INSERT OR IGNORE INTO quarantine_roots (path, directory_id) VALUES (?1, ?2)",
+                    params![canonical_root.as_os_str().as_bytes(), directory_id],
+                )
+                .map_err(|error| error.to_string())?;
+        }
+        Ok(())
+    }
+
+    fn trusted_root_contains(
+        &self,
+        data_root: &Path,
+        directory_id: &str,
+        candidate: &Path,
+    ) -> io::Result<bool> {
+        let connection = self.connection().map_err(io::Error::other)?;
+        let mut statement = connection
+            .prepare("SELECT path FROM quarantine_roots WHERE directory_id = ?1")
+            .map_err(io::Error::other)?;
+        let roots = statement
+            .query_map([directory_id], |row| value_bytes(row, 0))
+            .map_err(io::Error::other)?
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(io::Error::other)?;
+        Ok(roots.into_iter().any(|bytes| {
+            let root = PathBuf::from(OsString::from_vec(bytes));
+            let Ok(canonical_root) = root.canonicalize() else {
+                return false;
+            };
+            canonical_root != data_root
+                && canonical_root.starts_with(data_root)
+                && candidate.starts_with(&canonical_root)
+                && candidate != canonical_root
+                && current_directory_id_at(&canonical_root).as_deref() == Some(directory_id)
+        }))
     }
 
     /// Whether a missing payload may drop the record: only when the folder that
@@ -1219,25 +1295,56 @@ impl QuarantineManager {
         let Some(stored) = stored else {
             return false;
         };
-        self.quarantine_dir.is_dir()
-            && self.current_directory_id().as_deref() == Some(stored.as_str())
+        let Some(data_root) = self
+            .db_path
+            .parent()
+            .and_then(|path| path.canonicalize().ok())
+        else {
+            return false;
+        };
+        let Some(root) = payload.parent().and_then(|path| path.canonicalize().ok()) else {
+            return false;
+        };
+        root != data_root
+            && root.starts_with(&data_root)
+            && current_directory_id_at(&root).as_deref() == Some(stored.as_str())
             && !payload.exists()
     }
 
-    fn validate_quarantine_path(&self, payload: &Path) -> Result<(), io::Error> {
-        let root = self.quarantine_dir.canonicalize()?;
+    fn validate_quarantine_path(
+        &self,
+        payload: &Path,
+        directory_id: Option<&str>,
+    ) -> Result<(), io::Error> {
+        let data_root = self
+            .db_path
+            .parent()
+            .ok_or_else(|| io::Error::other("quarantine database has no parent"))?
+            .canonicalize()?;
         let candidate = payload.canonicalize()?;
-        if candidate.starts_with(&root) {
-            Ok(())
-        } else {
-            Err(io::Error::new(
+        if candidate == data_root || !candidate.starts_with(&data_root) {
+            return Err(io::Error::new(
                 io::ErrorKind::PermissionDenied,
                 "Path is not inside quarantine directory",
-            ))
+            ));
         }
+        if let Ok(current) = self.quarantine_dir.canonicalize() {
+            if candidate != current && candidate.starts_with(&current) {
+                return Ok(());
+            }
+        }
+        if let Some(directory_id) = directory_id {
+            if self.trusted_root_contains(&data_root, directory_id, &candidate)? {
+                return Ok(());
+            }
+        }
+        Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "Path is not inside quarantine directory",
+        ))
     }
 
-    fn cleanup_old(&self, days: i64) -> AppResult<u64> {
+    fn old_entries(&self, days: i64) -> AppResult<(Vec<QuarantineEntry>, u64)> {
         // A crafted i64 must never wrap the day multiplier into a tiny value
         // and make the cutoff delete nearly the whole quarantine.
         let seconds = (days.max(0) as u64).saturating_mul(86_400);
@@ -1247,7 +1354,7 @@ impl QuarantineManager {
         // no offset, and string comparison against a UTC cutoff is wrong by
         // the zone offset (and refuses to account for DST at all).
         let mut statement = connection.prepare(
-            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions FROM quarantine ORDER BY detection_date ASC",
+            "SELECT id, original_path, quarantine_path, threat_name, detection_date, file_size, file_hash, original_permissions, directory_id FROM quarantine ORDER BY detection_date ASC",
         ).map_err(|error| error.to_string())?;
         let rows = statement
             .query_map([], entry_from_row)
@@ -1257,18 +1364,45 @@ impl QuarantineManager {
             .map_err(|error| error.to_string())?;
         drop(statement);
         drop(connection);
-        let mut removed = 0;
+        let mut old = Vec::new();
         for entry in entries {
             // An unplaceable reading (a local time the zone skipped or repeated)
             // is never treated as old, so cleanup cannot delete a fresh entry.
             let Some(detected) = detection_epoch(&entry.detection_date) else {
                 continue;
             };
-            if detected < 0 || detected as u64 >= cutoff {
-                continue;
+            if detected >= 0 && (detected as u64) < cutoff {
+                old.push(entry);
             }
+        }
+        Ok((old, cutoff))
+    }
+
+    fn cleanup_preview(&self, days: i64) -> AppResult<Value> {
+        let (entries, cutoff) = self.old_entries(days)?;
+        let total_size = entries.iter().map(|entry| entry.file_size).sum::<u64>();
+        let cutoff_text = i64::try_from(cutoff)
+            .ok()
+            .and_then(|value| jiff::Timestamp::from_second(value).ok())
+            .map(|timestamp| timestamp.to_string())
+            .unwrap_or_default();
+        Ok(json!({
+            "days": days,
+            "count": entries.len() as u64,
+            "total_size": total_size,
+            "cutoff": cutoff_text,
+        }))
+    }
+
+    fn cleanup_old(&self, days: i64) -> AppResult<u64> {
+        let (entries, _) = self.old_entries(days)?;
+        let mut removed = 0;
+        for entry in entries {
             if self
-                .delete_payload(&entry.quarantine_path.as_path())
+                .delete_payload(
+                    &entry.quarantine_path.as_path(),
+                    entry.directory_id.as_deref(),
+                )
                 .is_ok()
                 && self.remove_entry(entry.id)?
             {
@@ -1363,6 +1497,13 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             }
             Ok(json!({"removed": manager.cleanup_old(days)?}))
         }
+        "cleanup_preview" => {
+            let days = args.get("days").and_then(Value::as_i64).unwrap_or(30);
+            if days < 0 {
+                return Err("quarantine.cleanup_preview days must be non-negative".into());
+            }
+            manager.cleanup_preview(days)
+        }
         _ => Err(format!("Unknown quarantine action: {action}")),
     }
 }
@@ -1455,7 +1596,48 @@ fn entry_from_row(row: &Row<'_>) -> rusqlite::Result<QuarantineEntry> {
         file_size: row.get::<_, i64>(5)?.max(0) as u64,
         file_hash: row.get(6)?,
         original_permissions: (row.get::<_, Option<i64>>(7)?.unwrap_or(0o644) as u32) & 0o777,
+        directory_id: row.get(8)?,
     })
+}
+
+fn directory_identity_at(path: &Path) -> io::Result<DirectoryIdentity> {
+    let canonical = path.canonicalize()?;
+    let directory = open_path(
+        &canonical,
+        libc::O_RDONLY | libc::O_DIRECTORY | libc::O_NOFOLLOW,
+        0,
+    )?;
+    let metadata = directory.metadata()?;
+    Ok(DirectoryIdentity {
+        device: metadata.dev(),
+        inode: metadata.ino(),
+    })
+}
+
+fn read_directory_marker_at(path: &Path) -> io::Result<String> {
+    let canonical = path.canonicalize()?;
+    let marker = canonical.join(DIRECTORY_ID_MARKER);
+    let mut file = open_path(
+        &marker,
+        libc::O_RDONLY | libc::O_NOFOLLOW | libc::O_NONBLOCK,
+        0,
+    )?;
+    let metadata = file.metadata()?;
+    if !metadata.is_file() {
+        return Err(io::Error::other(
+            "Quarantine directory marker is not a regular file",
+        ));
+    }
+    let mut value = String::new();
+    file.read_to_string(&mut value)?;
+    Ok(value)
+}
+
+fn current_directory_id_at(path: &Path) -> Option<String> {
+    let identity = directory_identity_at(path).ok()?;
+    let value = read_directory_marker_at(path).ok()?;
+    let (id, stored) = parse_directory_marker(&value)?;
+    (stored == identity).then_some(id)
 }
 
 fn value_bytes(row: &Row<'_>, index: usize) -> rusqlite::Result<Vec<u8>> {

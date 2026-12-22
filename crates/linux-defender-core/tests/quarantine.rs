@@ -257,6 +257,87 @@ fn a_delete_keeps_a_legacy_entry_without_a_directory_identity() {
 }
 
 #[test]
+fn changing_quarantine_directory_keeps_previous_entries_manageable() {
+    let test = TestContext::new();
+    let first = test.root.path().join("first.bin");
+    let second = test.root.path().join("second.bin");
+    let third = test.root.path().join("third.bin");
+    fs::write(&first, b"first payload").unwrap();
+    fs::write(&second, b"second payload").unwrap();
+    fs::write(&third, b"third payload").unwrap();
+    let first_entry = quarantine(&test.context, &first);
+    let second_entry = quarantine(&test.context, &second);
+    assert_eq!(first_entry["status"], "success");
+    assert_eq!(second_entry["status"], "success");
+    let first_id = first_entry["entry"]["id"].as_i64().unwrap();
+    let second_id = second_entry["entry"]["id"].as_i64().unwrap();
+    let old_payload = PathBuf::from(second_entry["entry"]["quarantine_path"].as_str().unwrap());
+    assert_eq!(old_payload.parent().unwrap(), test.quarantine_dir());
+
+    let moved_root = test.data_dir().join("quarantine-moved");
+    test.context
+        .update_settings(json!({"quarantine_directory": moved_root.to_string_lossy()}))
+        .unwrap();
+
+    let restored = dispatch(&test.context, "restore", json!({"id": first_id})).unwrap();
+    assert_eq!(restored["status"], "success", "{restored}");
+    assert_eq!(fs::read(&first).unwrap(), b"first payload");
+
+    let deleted = dispatch(&test.context, "delete", json!({"id": second_id})).unwrap();
+    assert_eq!(deleted["status"], "success", "{deleted}");
+    assert!(!old_payload.exists());
+
+    // New payloads go to the new root while the old directory remains accepted.
+    let third_entry = quarantine(&test.context, &third);
+    assert_eq!(third_entry["status"], "success", "{third_entry}");
+    let new_payload = PathBuf::from(third_entry["entry"]["quarantine_path"].as_str().unwrap());
+    assert!(new_payload.starts_with(&moved_root));
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
+}
+
+#[test]
+fn cleanup_preview_reports_count_size_and_cutoff_before_deleting() {
+    let test = TestContext::new();
+    let old = test.root.path().join("old.bin");
+    let recent = test.root.path().join("recent.bin");
+    fs::write(&old, b"old payload").unwrap();
+    fs::write(&recent, b"recent payload").unwrap();
+    let old_entry = quarantine(&test.context, &old);
+    let recent_entry = quarantine(&test.context, &recent);
+    assert_eq!(old_entry["status"], "success");
+    assert_eq!(recent_entry["status"], "success");
+    let old_id = old_entry["entry"]["id"].as_i64().unwrap();
+    let connection = Connection::open(test.data_dir().join("quarantine.db")).unwrap();
+    connection
+        .execute(
+            "UPDATE quarantine SET detection_date = ?1 WHERE id = ?2",
+            params!["2020-01-01T00:00:00Z", old_id],
+        )
+        .unwrap();
+    drop(connection);
+
+    let preview = dispatch(&test.context, "cleanup_preview", json!({"days": 30})).unwrap();
+    assert_eq!(preview["days"], 30);
+    assert_eq!(preview["count"], 1);
+    assert_eq!(preview["total_size"], "old payload".len() as u64);
+    assert!(preview["cutoff"]
+        .as_str()
+        .is_some_and(|value| !value.is_empty()));
+
+    let cleaned = dispatch(&test.context, "cleanup", json!({"days": 30})).unwrap();
+    assert_eq!(cleaned["removed"], 1);
+    let after = dispatch(&test.context, "cleanup_preview", json!({"days": 30})).unwrap();
+    assert_eq!(after["count"], 0);
+    assert_eq!(
+        dispatch(&test.context, "statistics", json!({})).unwrap()["entry_count"],
+        1
+    );
+}
+
+#[test]
 fn quarantines_and_restores_with_hash_permissions_and_secure_payload_modes() {
     let test = TestContext::new();
     let source = test.root.path().join("infected.bin");

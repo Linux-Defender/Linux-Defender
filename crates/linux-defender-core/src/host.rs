@@ -179,13 +179,16 @@ pub fn trusted_host_binary(binary: &str) -> Option<String> {
         .find(|candidate| crate::privileged::trusted_host_program(candidate, true, is_flatpak()))
 }
 
-/// Fixed system locations used when `which` is unavailable (minimal images).
-fn fallback_binary_paths(binary: &str) -> [String; 4] {
+/// Fixed system locations used when `which` is unavailable (minimal images)
+/// and when NixOS keeps its system tools outside `/usr`.
+fn fallback_binary_paths(binary: &str) -> [String; 6] {
     [
         format!("/usr/sbin/{binary}"),
         format!("/sbin/{binary}"),
         format!("/usr/bin/{binary}"),
         format!("/bin/{binary}"),
+        format!("/run/current-system/sw/bin/{binary}"),
+        format!("/run/wrappers/bin/{binary}"),
     ]
 }
 
@@ -1862,12 +1865,14 @@ mod tests {
     use std::time::{Duration, UNIX_EPOCH};
 
     #[test]
-    fn fallback_binary_paths_include_system_and_usr_bin() {
+    fn fallback_binary_paths_include_system_usr_bin_and_nixos() {
         let paths = fallback_binary_paths("getenforce");
         assert_eq!(paths[0], "/usr/sbin/getenforce");
         assert_eq!(paths[1], "/sbin/getenforce");
         assert_eq!(paths[2], "/usr/bin/getenforce");
         assert_eq!(paths[3], "/bin/getenforce");
+        assert_eq!(paths[4], "/run/current-system/sw/bin/getenforce");
+        assert_eq!(paths[5], "/run/wrappers/bin/getenforce");
         // The fallback is reachable regardless of whether `which` exists:
         // which_host_binary returns None on spawn failure instead of
         // short-circuiting host_binary.
