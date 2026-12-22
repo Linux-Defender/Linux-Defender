@@ -308,6 +308,28 @@ def main() -> int:
     if "preflight" not in release_needs:
         failures.append("release.yml: release must need preflight")
 
+    # The signer creates the local tag, verifies it, and then pushes it. A
+    # local existence check after `git tag -s` always fails (the first 0.8.0
+    # signer dispatch did), so require both existence checks before signing.
+    signer = (ROOT / ".github/workflows/sign-release-tag.yml").read_text(encoding="utf-8")
+    sign_marker = 'git tag -s "v$VERSION"'
+    sign_at = signer.find(sign_marker)
+    if sign_at == -1 or 'git tag -v "v$VERSION"' not in signer:
+        failures.append("sign-release-tag.yml: missing signed tag creation/verification")
+    else:
+        before, after = signer[:sign_at], signer[sign_at:]
+        local_check = 'git rev-parse -q --verify "refs/tags/v$VERSION"'
+        remote_check = 'test -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")"'
+        if local_check not in before:
+            failures.append("sign-release-tag.yml: local tag existence must be checked before signing")
+        if remote_check not in before:
+            failures.append("sign-release-tag.yml: remote tag existence must be checked before signing")
+        if local_check in after:
+            failures.append(
+                "sign-release-tag.yml: re-checks its own local tag after creating it "
+                "(the signer always fails after signing)"
+            )
+
     import re as _re
     for path in sorted((ROOT / ".github/workflows").glob("*.yml")):
         text = path.read_text(encoding="utf-8")

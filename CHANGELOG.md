@@ -632,6 +632,13 @@
 
 ### Guards
 
+- The signed-tag signer no longer rejects the local tag it just created: the
+  first 0.8.0 signer dispatch signed and verified `v0.8.0` in the runner, then
+  failed at a duplicate local-tag check before pushing, so no remote tag
+  existed. The local and remote absence checks now run before `git tag -s`,
+  and `scripts/check-workflows.py` plus a regression test in
+  `scripts/tests/test_workflow_triggers.py` fail if the self-check moves back
+  after signing.
 - `scripts/check-upstream-freshness.py` now watches ClamUI open issues and
   pull requests (including PR head commits) and the upstream blog surface, with
   26 tests covering issue/PR endpoint separation, head changes, malformed tracer

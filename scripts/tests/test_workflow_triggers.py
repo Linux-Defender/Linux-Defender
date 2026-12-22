@@ -73,6 +73,26 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Workflows OK", result.stdout)
 
+    def test_signer_self_check_after_creating_its_tag_fails_closed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/sign-release-tag.yml"
+        text = path.read_text(encoding="utf-8")
+        marker = '          git tag -s "v$VERSION" -m "Linux Defender $VERSION"\n'
+        self.assertIn(marker, text)
+        path.write_text(
+            text.replace(
+                marker,
+                marker
+                + '          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi\n',
+                1,
+            ),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("sign-release-tag.yml", result.stderr)
+        self.assertIn("re-checks its own local tag after creating it", result.stderr)
+
     def test_missing_deploy_workflow_fails_closed(self) -> None:
         root = self.fixture()
         (root / ".github/workflows/deploy-website.yml").unlink()

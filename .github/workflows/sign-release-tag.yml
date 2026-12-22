@@ -101,15 +101,16 @@ jobs:
           git config user.name "Linux Defender Release Signing"
           git config user.email "Shivelydanie777@gmail.com"
           git config user.signingkey F0325E26C3FD0BD872B623D7507AED3D98148CD6
-          git tag -s "v$VERSION" -m "Linux Defender $VERSION"
-          git tag -v "v$VERSION"
-          # Every fact the validation step established is re-proved here, so a
-          # rerun cannot sign a tag for a commit that moved after validation.
+          # Every fact the validation step established is re-proved before the
+          # tag is created, so a rerun cannot sign a tag for a commit that moved
+          # after validation.
           test "$(git rev-parse HEAD)" = "$COMMIT"
           test "$(git rev-parse origin/main)" = "$COMMIT"
           if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then echo "tag already exists" >&2; exit 1; fi
           # The remote must not hold this tag either before it is created.
           test -z "$(git ls-remote --tags origin "refs/tags/v$VERSION")"
+          git tag -s "v$VERSION" -m "Linux Defender $VERSION"
+          git tag -v "v$VERSION"
           # Both original pushes are kept, as separate statements so neither
           # can absorb the other's URL. `origin` is the remote everyone else
           # fetches; the explicit token URL still works when the checkout has no

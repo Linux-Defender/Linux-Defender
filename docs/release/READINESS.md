@@ -6,6 +6,21 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (0.8.0 signer self-check fixed)
+
+- The first `Sign Release Tag` dispatch on release-prep commit `0fa2ea31`
+  (`51031006852`) imported the release key, signed and verified the tag in the
+  runner, then failed in `Create and push the signed tag` because the step
+  re-checked `refs/tags/v$VERSION` locally *after* `git tag -s`; the tag was
+  never pushed and no remote `v0.8.0` tag or GitHub release exists.
+- `.github/workflows/sign-release-tag.yml` now performs the local and remote
+  absence checks before creating the tag; `scripts/check-workflows.py` rejects
+  the self-check-after-signing order and `scripts/tests/test_workflow_triggers.py`
+  has a regression case. Proof: `scripts/check-workflows.py`,
+  `scripts/tests/test_workflow_triggers.py`, `scripts/tests/test_repo_consistency.py`
+  and full pre-push audit on this fix commit; all CI runs on this commit must be
+  green before redispatching the signer.
+
 ### Update 2026-12-22 (0.8.0 release preparation)
 
 - **Version surfaces:** bumped every release surface from `0.7.6` to `0.8.0`:
