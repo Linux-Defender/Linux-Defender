@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 21:03-0500\n"
+"POT-Creation-Date: 2026-12-21 23:45-0500\n"
 "PO-Revision-Date: 2026-08-09 00:00-0300\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Brazilian Portuguese <pt_BR@li.org>\n"
@@ -429,21 +429,21 @@ msgid "Investigate the detected threats immediately"
 msgstr "Investigue as ameaças detectadas imediatamente"
 
 #: crates/linux-defender-core/src/audit.rs:2147
-#: crates/linux-defender-core/src/audit/firewall.rs:900
+#: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
 msgstr "Firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:92
+#: crates/linux-defender-core/src/audit/firewall.rs:114
 msgid "UFW Firewall (last administrator check)"
 msgstr "Firewall UFW (última verificação com acesso de administrador)"
 
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
-#: crates/linux-defender-core/src/audit/firewall.rs:101
+#: crates/linux-defender-core/src/audit/firewall.rs:123
 msgid "Last check with administrator access on {date}: {result}"
 msgstr "Última verificação com acesso de administrador em {date}: {result}"
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:110
+#: crates/linux-defender-core/src/audit/firewall.rs:132
 msgid ""
 "This saved result does not count toward the current status until UFW is "
 "checked again with administrator access."
@@ -451,11 +451,11 @@ msgstr ""
 "Este resultado salvo não conta para o status atual até que o UFW seja "
 "verificado novamente com acesso de administrador."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:188
+#: crates/linux-defender-core/src/audit/firewall.rs:210
 msgid "Firewall manager overlap"
 msgstr "Conflito entre gerenciadores de firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:189
+#: crates/linux-defender-core/src/audit/firewall.rs:211
 msgid ""
 "UFW is active while Firewalld owns its D-Bus name; their rule interaction "
 "was not evaluated."
@@ -463,13 +463,13 @@ msgstr ""
 "O UFW está ativo enquanto o Firewalld possui seu nome no D-Bus; a interação "
 "entre suas regras não foi avaliada."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:307
+#: crates/linux-defender-core/src/audit/firewall.rs:330
 msgid "UFW was not found at a trusted system path."
 msgstr "O UFW não foi encontrado em um caminho de sistema confiável."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:310
-#: crates/linux-defender-core/src/audit/firewall.rs:344
+#: crates/linux-defender-core/src/audit/firewall.rs:336
+#: crates/linux-defender-core/src/audit/firewall.rs:370
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
@@ -477,22 +477,22 @@ msgstr ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:332
+#: crates/linux-defender-core/src/audit/firewall.rs:358
 msgid "The UFW status check timed out."
 msgstr "A verificação de status do UFW expirou."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:335
-#: crates/linux-defender-core/src/audit/firewall.rs:365
+#: crates/linux-defender-core/src/audit/firewall.rs:361
+#: crates/linux-defender-core/src/audit/firewall.rs:391
 msgid "The UFW status check returned incomplete or invalid output."
 msgstr ""
 "A verificação de status do UFW retornou uma saída incompleta ou inválida."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:353
+#: crates/linux-defender-core/src/audit/firewall.rs:379
 msgid "The UFW status check failed."
 msgstr "The UFW status check failed."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:491
+#: crates/linux-defender-core/src/audit/firewall.rs:517
 msgid ""
 "UFW is active; the default incoming policy is deny. Listed rules may allow "
 "exceptions."
@@ -500,7 +500,7 @@ msgstr ""
 "O UFW está ativo; a política padrão de entrada é negar. As regras listadas "
 "podem permitir exceções."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:498
+#: crates/linux-defender-core/src/audit/firewall.rs:524
 msgid ""
 "UFW is active; the default incoming policy is reject. Listed rules may allow "
 "exceptions."
@@ -508,25 +508,25 @@ msgstr ""
 "O UFW está ativo; a política padrão de entrada é rejeitar. As regras "
 "listadas podem permitir exceções."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:505
+#: crates/linux-defender-core/src/audit/firewall.rs:531
 msgid "UFW is active; the default incoming policy is deny."
 msgstr "O UFW está ativo; a política padrão de entrada é negar."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:509
+#: crates/linux-defender-core/src/audit/firewall.rs:535
 msgid "UFW is active; the default incoming policy is reject."
 msgstr "O UFW está ativo; a política padrão de entrada é rejeitar."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:513
+#: crates/linux-defender-core/src/audit/firewall.rs:539
 msgid "UFW is active, but the default incoming policy allows traffic."
 msgstr "O UFW está ativo, mas sua política padrão de entrada permite tráfego."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:520
+#: crates/linux-defender-core/src/audit/firewall.rs:546
 msgid "UFW is active, but its default incoming policy could not be verified."
 msgstr ""
 "O UFW está ativo, mas não foi possível verificar sua política padrão de "
 "entrada."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:524
+#: crates/linux-defender-core/src/audit/firewall.rs:550
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
@@ -534,11 +534,11 @@ msgstr ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:528
+#: crates/linux-defender-core/src/audit/firewall.rs:554
 msgid "UFW reports inactive."
 msgstr "O UFW informa estar inativo."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:529
+#: crates/linux-defender-core/src/audit/firewall.rs:555
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
@@ -546,19 +546,19 @@ msgstr ""
 "O UFW está ativo, mas não foi possível verificar sua política padrão de "
 "entrada."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:533
+#: crates/linux-defender-core/src/audit/firewall.rs:559
 msgid "UFW status could not be inspected safely."
 msgstr "Não foi possível inspecionar com segurança o status do UFW."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:545
+#: crates/linux-defender-core/src/audit/firewall.rs:571
 msgid "UFW Firewall"
 msgstr "Firewall UFW"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:550
+#: crates/linux-defender-core/src/audit/firewall.rs:576
 msgid "Check UFW with administrator access"
 msgstr "Verifique o UFW com acesso de administrador"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:552
+#: crates/linux-defender-core/src/audit/firewall.rs:578
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
@@ -566,11 +566,11 @@ msgstr ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:590
+#: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "Firewalld"
 msgstr "Firewalld"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:592
+#: crates/linux-defender-core/src/audit/firewall.rs:618
 msgid ""
 "Firewalld owns its D-Bus name; readiness and firewall policy were not "
 "queried."
@@ -578,7 +578,7 @@ msgstr ""
 "O Firewalld possui seu nome no D-Bus; sua prontidão e política de firewall "
 "não foram consultadas."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:596
+#: crates/linux-defender-core/src/audit/firewall.rs:622
 msgid ""
 "No Firewalld D-Bus owner was observed; this does not establish kernel "
 "firewall policy."
@@ -586,7 +586,7 @@ msgstr ""
 "Nenhum proprietário do Firewalld no D-Bus foi observado; isso não determina "
 "a política de firewall do kernel."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:600
+#: crates/linux-defender-core/src/audit/firewall.rs:626
 msgid ""
 "Firewalld ownership could not be verified; readiness and firewall policy "
 "were not queried."
@@ -594,23 +594,23 @@ msgstr ""
 "Não foi possível verificar a propriedade do Firewalld; sua prontidão e "
 "política de firewall não foram consultadas."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:615
+#: crates/linux-defender-core/src/audit/firewall.rs:641
 msgid "firewall-cmd"
 msgstr "firewall-cmd"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:621
+#: crates/linux-defender-core/src/audit/firewall.rs:647
 msgid "firewall-cmd is installed; it was not executed."
 msgstr "O firewall-cmd está instalado; ele não foi executado."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:628
+#: crates/linux-defender-core/src/audit/firewall.rs:654
 msgid "firewall-cmd could not be confirmed without executing it."
 msgstr "Não foi possível confirmar o firewall-cmd sem executá-lo."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:766
+#: crates/linux-defender-core/src/audit/firewall.rs:792
 msgid "nftables (native rules)"
 msgstr "nftables (regras nativas)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:768
+#: crates/linux-defender-core/src/audit/firewall.rs:794
 msgid ""
 "nftables has restrictive default input policies for IPv4 and IPv6; "
 "individual rules may allow exceptions."
@@ -618,7 +618,7 @@ msgstr ""
 "O nftables possui políticas padrão de entrada restritivas para IPv4 e IPv6; "
 "regras individuais podem permitir exceções."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:772
+#: crates/linux-defender-core/src/audit/firewall.rs:798
 msgid ""
 "nftables reports a permissive default input policy; remaining coverage may "
 "be incomplete"
@@ -626,18 +626,18 @@ msgstr ""
 "O nftables informa uma política padrão de entrada permissiva; a cobertura "
 "restante pode estar incompleta"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:776
+#: crates/linux-defender-core/src/audit/firewall.rs:802
 msgid ""
 "nftables input policy coverage could not be verified for both IPv4 and IPv6"
 msgstr ""
 "Não foi possível verificar a cobertura da política de entrada do nftables "
 "para IPv4 e IPv6"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:836
+#: crates/linux-defender-core/src/audit/firewall.rs:862
 msgid "iptables (IPv4)"
 msgstr "iptables (IPv4)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:838
+#: crates/linux-defender-core/src/audit/firewall.rs:864
 msgid ""
 "iptables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -645,19 +645,19 @@ msgstr ""
 "O iptables possui uma política padrão INPUT restritiva; regras individuais "
 "podem permitir exceções."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:842
+#: crates/linux-defender-core/src/audit/firewall.rs:868
 msgid "iptables has a permissive INPUT default policy"
 msgstr "O iptables possui uma política padrão INPUT permissiva"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:843
+#: crates/linux-defender-core/src/audit/firewall.rs:869
 msgid "iptables INPUT policy could not be verified"
 msgstr "Não foi possível verificar a política INPUT do iptables"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:849
+#: crates/linux-defender-core/src/audit/firewall.rs:875
 msgid "iptables (IPv6)"
 msgstr "iptables (IPv6)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:851
+#: crates/linux-defender-core/src/audit/firewall.rs:877
 msgid ""
 "ip6tables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -665,15 +665,15 @@ msgstr ""
 "O ip6tables possui uma política padrão INPUT restritiva; regras individuais "
 "podem permitir exceções."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:855
+#: crates/linux-defender-core/src/audit/firewall.rs:881
 msgid "ip6tables has a permissive INPUT default policy"
 msgstr "O ip6tables possui uma política padrão INPUT permissiva"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:856
+#: crates/linux-defender-core/src/audit/firewall.rs:882
 msgid "ip6tables INPUT policy could not be verified"
 msgstr "Não foi possível verificar a política INPUT do ip6tables"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:903
+#: crates/linux-defender-core/src/audit/firewall.rs:929
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
@@ -681,31 +681,31 @@ msgstr ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:908
+#: crates/linux-defender-core/src/audit/firewall.rs:934
 msgid "Firewalld is active and managing the firewall."
 msgstr "Firewalld está ativo e gerenciando o firewall."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:913
+#: crates/linux-defender-core/src/audit/firewall.rs:939
 msgid "No active firewall manager was detected."
 msgstr "Nenhum gerenciador de firewall ativo foi detectado."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:917
+#: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Enable UFW or Firewalld to protect the system."
 msgstr "Ative UFW ou Firewalld para proteger o sistema."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:920
+#: crates/linux-defender-core/src/audit/firewall.rs:946
 msgid "The active firewall manager could not be verified."
 msgstr "Não foi possível verificar o gerenciador de firewall ativo."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:936
+#: crates/linux-defender-core/src/audit/firewall.rs:962
 msgid "Gufw"
 msgstr "Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:942
+#: crates/linux-defender-core/src/audit/firewall.rs:968
 msgid "Gufw is available."
 msgstr "O Gufw está disponível."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:945
+#: crates/linux-defender-core/src/audit/firewall.rs:971
 msgid ""
 "Gufw was not confirmed; this optional inventory does not affect firewall "
 "policy analysis."
@@ -713,19 +713,19 @@ msgstr ""
 "O Gufw não foi confirmado; este inventário opcional não afeta a análise da "
 "política de firewall."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:953
+#: crates/linux-defender-core/src/audit/firewall.rs:979
 msgid "Open Gufw"
 msgstr "Abrir Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:959
+#: crates/linux-defender-core/src/audit/firewall.rs:985
 msgid "Firewall Config"
 msgstr "Configuração do firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:965
+#: crates/linux-defender-core/src/audit/firewall.rs:991
 msgid "Firewall Config is available."
 msgstr "A Configuração do firewall está disponível."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:968
+#: crates/linux-defender-core/src/audit/firewall.rs:994
 msgid ""
 "Firewall Config was not confirmed; this optional inventory does not affect "
 "firewall policy analysis."
@@ -733,21 +733,21 @@ msgstr ""
 "A Configuração do firewall não foi confirmada; este inventário opcional não "
 "afeta a análise da política de firewall."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:976
+#: crates/linux-defender-core/src/audit/firewall.rs:1002
 msgid "Open Firewall Config"
 msgstr "Abrir Configuração do firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1014
+#: crates/linux-defender-core/src/audit/firewall.rs:1040
 msgid "Plasma Firewall"
 msgstr "Firewall do Plasma"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1020
+#: crates/linux-defender-core/src/audit/firewall.rs:1046
 msgid "Plasma Firewall is installed; it manages an existing firewall backend."
 msgstr ""
 "O Firewall do Plasma está instalado; ele gerencia uma infraestrutura de "
 "firewall existente."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1030
+#: crates/linux-defender-core/src/audit/firewall.rs:1056
 msgid "Plasma Firewall was not confirmed; it is only a management module."
 msgstr ""
 "O Firewall do Plasma não foi confirmado; ele é apenas um módulo de "
@@ -1793,47 +1793,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr "translator-credits"
 
-#: crates/linux-defender-core/src/host.rs:677
+#: crates/linux-defender-core/src/host.rs:680
 msgid "clamd daemon is running"
 msgstr "clamd daemon is running"
 
-#: crates/linux-defender-core/src/host.rs:683
+#: crates/linux-defender-core/src/host.rs:686
 msgid "clamd service is installed but not active"
 msgstr "clamd service is installed but not active"
 
-#: crates/linux-defender-core/src/host.rs:689
+#: crates/linux-defender-core/src/host.rs:692
 msgid "clamd is not installed"
 msgstr "clamd is not installed"
 
-#: crates/linux-defender-core/src/host.rs:694
+#: crates/linux-defender-core/src/host.rs:697
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1676
+#: crates/linux-defender-core/src/host.rs:1679
 msgid "Daemon not responding: {error}"
 msgstr "Daemon não responde: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1679
+#: crates/linux-defender-core/src/host.rs:1682
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} encontrado, mas retornou erro: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1684
+#: crates/linux-defender-core/src/host.rs:1687
 msgid "{service} is active"
 msgstr "{service} está ativo"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1690
 msgid "No virus database files found in {path}"
 msgstr "Nenhum arquivo de banco de dados de vírus encontrado em {path}"
 
-#: crates/linux-defender-core/src/host.rs:1693
+#: crates/linux-defender-core/src/host.rs:1696
 msgid "Error accessing database {path}: {error}"
 msgstr "Erro ao acessar o banco de dados {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1699
+#: crates/linux-defender-core/src/host.rs:1702
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} não está instalado. Instale-o com: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1709
+#: crates/linux-defender-core/src/host.rs:1712
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1997,60 +1997,60 @@ msgid "Failed to remove {path}: {error}"
 msgstr "Failed to remove {path}: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1268
+#: crates/linux-defender-core/src/privileged.rs:1301
 msgid "Authorization was cancelled while {operation}."
 msgstr "A autorização foi cancelada durante {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1274
+#: crates/linux-defender-core/src/privileged.rs:1307
 msgid "The privileged helper is unavailable while {operation}."
 msgstr "O auxiliar com privilégios não está disponível durante {operation}."
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1280
+#: crates/linux-defender-core/src/privileged.rs:1313
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr "O auxiliar com privilégios rejeitou PKEXEC_UID durante {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1286
+#: crates/linux-defender-core/src/privileged.rs:1319
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr ""
 "O auxiliar com privilégios relatou uma incompatibilidade de protocolo "
 "durante {operation}."
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1292
+#: crates/linux-defender-core/src/privileged.rs:1325
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 "O auxiliar com privilégios falhou durante {operation} (saída {code}): "
 "{detail}."
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1300
+#: crates/linux-defender-core/src/privileged.rs:1333
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr "O auxiliar com privilégios falhou durante {operation} (saída {code})."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1307
+#: crates/linux-defender-core/src/privileged.rs:1340
 msgid "The privileged helper was terminated while {operation}."
 msgstr "O auxiliar com privilégios foi encerrado durante {operation}."
 
-#: crates/linux-defender-core/src/privileged.rs:1370
+#: crates/linux-defender-core/src/privileged.rs:1403
 msgid "Applying configuration"
 msgstr "Aplicando configuração"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1372
+#: crates/linux-defender-core/src/privileged.rs:1405
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr ""
 "{message} Uma ou mais substituições anteriores podem ter sido bem-sucedidas."
 
-#: crates/linux-defender-core/src/privileged.rs:1614
+#: crates/linux-defender-core/src/privileged.rs:1647
 msgid "Reading configuration"
 msgstr "Lendo configuração"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3361
+#: crates/linux-defender-core/src/privileged.rs:3411
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -3015,7 +3015,7 @@ msgid "Results"
 msgstr "Resultados"
 
 #: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:246
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
 msgid "Guide index"
 msgstr "Guide index"
 
@@ -3651,7 +3651,7 @@ msgstr "Cancelar tudo"
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:246
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:231
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
@@ -6891,7 +6891,7 @@ msgstr "Não foi possível salvar a preferência: {error}"
 msgid "Loading preferences…"
 msgstr "Carregando preferências…"
 
-#: desktop/src/pages/Preferences.tsx:213 desktop/src/pages/Preferences.tsx:216
+#: desktop/src/pages/Preferences.tsx:213
 msgid "Preference categories"
 msgstr "Categorias de preferências"
 
@@ -7347,8 +7347,10 @@ msgid ""
 "No quarantine entries are older than {days} day. Nothing will be deleted."
 msgid_plural ""
 "No quarantine entries are older than {days} days. Nothing will be deleted."
-msgstr[0] "Nenhuma entrada de quarentena tem mais de {days} dia. Nada será excluído."
-msgstr[1] "Nenhuma entrada de quarentena tem mais de {days} dias. Nada será excluído."
+msgstr[0] ""
+"Nenhuma entrada de quarentena tem mais de {days} dia. Nada será excluído."
+msgstr[1] ""
+"Nenhuma entrada de quarentena tem mais de {days} dias. Nada será excluído."
 
 #. Translators: Warn that old quarantine entries will be permanently deleted; keep {count}, {days}, and {cutoff} placeholders.
 #: desktop/src/pages/Quarantine.tsx:463
@@ -7358,8 +7360,12 @@ msgid ""
 msgid_plural ""
 "This permanently deletes {count} quarantine entries older than {days} days "
 "(detected before {cutoff}). This cannot be undone."
-msgstr[0] "Isso excluirá permanentemente {count} entrada de quarentena com mais de {days} dias (detectada antes de {cutoff}). Esta ação não pode ser desfeita."
-msgstr[1] "Isso excluirá permanentemente {count} entradas de quarentena com mais de {days} dias (detectadas antes de {cutoff}). Esta ação não pode ser desfeita."
+msgstr[0] ""
+"Isso excluirá permanentemente {count} entrada de quarentena com mais de "
+"{days} dias (detectada antes de {cutoff}). Esta ação não pode ser desfeita."
+msgstr[1] ""
+"Isso excluirá permanentemente {count} entradas de quarentena com mais de "
+"{days} dias (detectadas antes de {cutoff}). Esta ação não pode ser desfeita."
 
 #: desktop/src/pages/Quarantine.tsx:469
 msgid "Checking old quarantine entries…"
@@ -7566,8 +7572,14 @@ msgid ""
 msgid_plural ""
 "{count} paths were excluded by scan rules and were not scanned. Review Scan "
 "exclusions in Preferences to include them next time."
-msgstr[0] "{count} caminho foi excluído pelas regras de verificação e não foi verificado. Revise as exclusões de verificação nas Preferências para incluí-lo na próxima vez."
-msgstr[1] "{count} caminhos foram excluídos pelas regras de verificação e não foram verificados. Revise as exclusões de verificação nas Preferências para incluí-los na próxima vez."
+msgstr[0] ""
+"{count} caminho foi excluído pelas regras de verificação e não foi "
+"verificado. Revise as exclusões de verificação nas Preferências para incluí-"
+"lo na próxima vez."
+msgstr[1] ""
+"{count} caminhos foram excluídos pelas regras de verificação e não foram "
+"verificados. Revise as exclusões de verificação nas Preferências para incluí-"
+"los na próxima vez."
 
 #: desktop/src/pages/Results.tsx:248
 msgid ""
@@ -7578,8 +7590,14 @@ msgid_plural ""
 "{count} symbolic links were skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
 "the link target."
-msgstr[0] "{count} link simbólico foi ignorado e não verificado. Ative o acompanhamento de links simbólicos de arquivos ou diretórios em um perfil de verificação somente quando confiar no destino do link."
-msgstr[1] "{count} links simbólicos foram ignorados e não verificados. Ative o acompanhamento de links simbólicos de arquivos ou diretórios em um perfil de verificação somente quando confiar no destino do link."
+msgstr[0] ""
+"{count} link simbólico foi ignorado e não verificado. Ative o acompanhamento "
+"de links simbólicos de arquivos ou diretórios em um perfil de verificação "
+"somente quando confiar no destino do link."
+msgstr[1] ""
+"{count} links simbólicos foram ignorados e não verificados. Ative o "
+"acompanhamento de links simbólicos de arquivos ou diretórios em um perfil de "
+"verificação somente quando confiar no destino do link."
 
 #: desktop/src/pages/Results.tsx:255
 msgid ""

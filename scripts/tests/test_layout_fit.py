@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 GATE = ROOT / "scripts/check-layout-fit.py"
 STYLES = ROOT / "desktop/src/styles.css"
+PREFERENCES = ROOT / "desktop/src/pages/Preferences.tsx"
 WINDOW_STATE = ROOT / "desktop/src-tauri/src/window_state.rs"
 
 
@@ -26,6 +27,9 @@ class LayoutFit(unittest.TestCase):
         self.tree = Path(self.tmp.name)
         (self.tree / "desktop/src").mkdir(parents=True)
         shutil.copy(STYLES, self.tree / STYLES.relative_to(ROOT))
+        self.preferences = self.tree / PREFERENCES.relative_to(ROOT)
+        self.preferences.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(PREFERENCES, self.preferences)
         self.window_state = self.tree / WINDOW_STATE.relative_to(ROOT)
         self.window_state.parent.mkdir(parents=True)
         shutil.copy(WINDOW_STATE, self.window_state)
@@ -43,6 +47,13 @@ class LayoutFit(unittest.TestCase):
         after = before.replace(old, new, 1)
         self.assertNotEqual(before, after, "the test's own edit did not apply")
         self.styles.write_text(after, encoding="utf-8")
+
+    def rewrite_preferences(self, old: str, new: str) -> None:
+        before = self.preferences.read_text(encoding="utf-8")
+        self.assertIn(old, before, "the test's own preferences anchor is gone")
+        after = before.replace(old, new, 1)
+        self.assertNotEqual(before, after, "the test's own preferences edit did not apply")
+        self.preferences.write_text(after, encoding="utf-8")
 
     def rewrite_window(self, old: str, new: str) -> None:
         before = self.window_state.read_text(encoding="utf-8")
@@ -213,12 +224,19 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("preference rows must wrap")
 
-    def test_a_wide_preferences_category_grid_is_rejected(self) -> None:
-        self.rewrite(
-            "@media (max-width: 900px) {\n  .preferences-navigation { display: block; }",
-            "@media (max-width: 720px) {\n  .preferences-navigation { display: block; }",
+    def test_a_preferences_category_dropdown_is_rejected(self) -> None:
+        self.rewrite_preferences(
+            '<nav className="preferences-navigation"',
+            '<select className="preferences-category-select" aria-label="Preference categories" />\n        <nav className="preferences-navigation"',
         )
-        self.assert_rejected("replace the wrapped category grid")
+        self.assert_rejected("no compact category dropdown")
+
+    def test_hiding_preferences_groups_at_narrow_widths_is_rejected(self) -> None:
+        self.rewrite(
+            "@media (max-width: 720px) {\n",
+            "@media (max-width: 720px) {\n  .preferences-navigation .preferences-group { display: none; }\n",
+        )
+        self.assert_rejected("Preferences category groups must stay visible")
 
     def test_result_rows_that_stop_wrapping_are_rejected(self) -> None:
         self.rewrite(

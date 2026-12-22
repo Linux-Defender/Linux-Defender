@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.7.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 21:03-0500\n"
+"POT-Creation-Date: 2026-12-21 23:45-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -428,21 +428,21 @@ msgid "Investigate the detected threats immediately"
 msgstr "Undersök de upptäckta hoten omedelbart"
 
 #: crates/linux-defender-core/src/audit.rs:2147
-#: crates/linux-defender-core/src/audit/firewall.rs:900
+#: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
 msgstr "Brandvägg"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:92
+#: crates/linux-defender-core/src/audit/firewall.rs:114
 msgid "UFW Firewall (last administrator check)"
 msgstr "UFW-brandvägg (senaste kontrollen med administratörsrättigheter)"
 
 #. Translators: {date} is a date and time, {result} the earlier UFW result sentence.
-#: crates/linux-defender-core/src/audit/firewall.rs:101
+#: crates/linux-defender-core/src/audit/firewall.rs:123
 msgid "Last check with administrator access on {date}: {result}"
 msgstr "Senaste kontrollen med administratörsrättigheter {date}: {result}"
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:110
+#: crates/linux-defender-core/src/audit/firewall.rs:132
 msgid ""
 "This saved result does not count toward the current status until UFW is "
 "checked again with administrator access."
@@ -450,11 +450,11 @@ msgstr ""
 "Det här sparade resultatet räknas inte in i aktuell status förrän UFW "
 "kontrolleras igen med administratörsrättigheter."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:188
+#: crates/linux-defender-core/src/audit/firewall.rs:210
 msgid "Firewall manager overlap"
 msgstr "Överlappande brandväggshanterare"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:189
+#: crates/linux-defender-core/src/audit/firewall.rs:211
 msgid ""
 "UFW is active while Firewalld owns its D-Bus name; their rule interaction "
 "was not evaluated."
@@ -462,13 +462,13 @@ msgstr ""
 "UFW är aktivt samtidigt som Firewalld äger sitt D-Bus-namn. Samspelet mellan "
 "deras regler har inte kontrollerats."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:307
+#: crates/linux-defender-core/src/audit/firewall.rs:330
 msgid "UFW was not found at a trusted system path."
 msgstr "UFW hittades inte på någon betrodd systemsökväg."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:310
-#: crates/linux-defender-core/src/audit/firewall.rs:344
+#: crates/linux-defender-core/src/audit/firewall.rs:336
+#: crates/linux-defender-core/src/audit/firewall.rs:370
 msgid ""
 "Administrator authorization for the UFW status check was denied or "
 "unavailable."
@@ -476,21 +476,21 @@ msgstr ""
 "Administratörsbehörighet för att kontrollera UFW-status nekades eller var "
 "inte tillgänglig."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:332
+#: crates/linux-defender-core/src/audit/firewall.rs:358
 msgid "The UFW status check timed out."
 msgstr "Tidsgränsen för UFW-statuskontrollen överskreds."
 
 #. Translators: UFW is the name of the firewall application.
-#: crates/linux-defender-core/src/audit/firewall.rs:335
-#: crates/linux-defender-core/src/audit/firewall.rs:365
+#: crates/linux-defender-core/src/audit/firewall.rs:361
+#: crates/linux-defender-core/src/audit/firewall.rs:391
 msgid "The UFW status check returned incomplete or invalid output."
 msgstr "UFW-statuskontrollen gav ofullständiga eller ogiltiga resultat."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:353
+#: crates/linux-defender-core/src/audit/firewall.rs:379
 msgid "The UFW status check failed."
 msgstr "UFW-statuskontrollen misslyckades."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:491
+#: crates/linux-defender-core/src/audit/firewall.rs:517
 msgid ""
 "UFW is active; the default incoming policy is deny. Listed rules may allow "
 "exceptions."
@@ -498,7 +498,7 @@ msgstr ""
 "UFW är aktivt; standardregeln för inkommande trafik nekar den. Listade "
 "regler kan tillåta undantag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:498
+#: crates/linux-defender-core/src/audit/firewall.rs:524
 msgid ""
 "UFW is active; the default incoming policy is reject. Listed rules may allow "
 "exceptions."
@@ -506,26 +506,26 @@ msgstr ""
 "UFW är aktivt; standardregeln för inkommande trafik avvisar den. Listade "
 "regler kan tillåta undantag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:505
+#: crates/linux-defender-core/src/audit/firewall.rs:531
 msgid "UFW is active; the default incoming policy is deny."
 msgstr "UFW är aktivt; standardregeln för inkommande trafik nekar den."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:509
+#: crates/linux-defender-core/src/audit/firewall.rs:535
 msgid "UFW is active; the default incoming policy is reject."
 msgstr "UFW är aktivt; standardregeln för inkommande trafik avvisar den."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:513
+#: crates/linux-defender-core/src/audit/firewall.rs:539
 msgid "UFW is active, but the default incoming policy allows traffic."
 msgstr ""
 "UFW är aktivt, men standardregeln för inkommande trafik tillåter trafik."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:520
+#: crates/linux-defender-core/src/audit/firewall.rs:546
 msgid "UFW is active, but its default incoming policy could not be verified."
 msgstr ""
 "UFW är aktivt, men standardregeln för inkommande trafik kunde inte "
 "verifieras."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:524
+#: crates/linux-defender-core/src/audit/firewall.rs:550
 msgid ""
 "UFW is inactive, but another firewall manager is active and protecting the "
 "system."
@@ -533,11 +533,11 @@ msgstr ""
 "UFW är inaktivt, men en annan brandväggshanterare är aktiv och skyddar "
 "systemet."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:528
+#: crates/linux-defender-core/src/audit/firewall.rs:554
 msgid "UFW reports inactive."
 msgstr "UFW rapporterar att det är inaktivt."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:529
+#: crates/linux-defender-core/src/audit/firewall.rs:555
 msgid ""
 "UFW's service is active, but its default firewall policy could not be "
 "verified without administrator access."
@@ -545,19 +545,19 @@ msgstr ""
 "UFW-tjänsten är aktiv, men dess standardpolicy för brandväggen kunde inte "
 "verifieras utan administratörsbehörighet."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:533
+#: crates/linux-defender-core/src/audit/firewall.rs:559
 msgid "UFW status could not be inspected safely."
 msgstr "Det gick inte att kontrollera UFW-status på ett säkert sätt."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:545
+#: crates/linux-defender-core/src/audit/firewall.rs:571
 msgid "UFW Firewall"
 msgstr "UFW-brandvägg"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:550
+#: crates/linux-defender-core/src/audit/firewall.rs:576
 msgid "Check UFW with administrator access"
 msgstr "Kontrollera UFW med administratörsbehörighet"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:552
+#: crates/linux-defender-core/src/audit/firewall.rs:578
 msgid ""
 "Administrator access may be required to read UFW status. This check does not "
 "change firewall settings."
@@ -565,11 +565,11 @@ msgstr ""
 "Det kan krävas administratörsbehörighet för att läsa UFW-status. Kontrollen "
 "ändrar inte brandväggens inställningar."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:590
+#: crates/linux-defender-core/src/audit/firewall.rs:616
 msgid "Firewalld"
 msgstr "firewalld"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:592
+#: crates/linux-defender-core/src/audit/firewall.rs:618
 msgid ""
 "Firewalld owns its D-Bus name; readiness and firewall policy were not "
 "queried."
@@ -577,7 +577,7 @@ msgstr ""
 "Firewalld äger sitt D-Bus-namn. Beredskapen och brandväggspolicyn har inte "
 "kontrollerats."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:596
+#: crates/linux-defender-core/src/audit/firewall.rs:622
 msgid ""
 "No Firewalld D-Bus owner was observed; this does not establish kernel "
 "firewall policy."
@@ -585,7 +585,7 @@ msgstr ""
 "Ingen ägare till Firewallds D-Bus-namn upptäcktes. Det fastställer inte "
 "brandväggspolicyn i kärnan."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:600
+#: crates/linux-defender-core/src/audit/firewall.rs:626
 msgid ""
 "Firewalld ownership could not be verified; readiness and firewall policy "
 "were not queried."
@@ -593,23 +593,23 @@ msgstr ""
 "Det gick inte att verifiera ägarskapet för Firewalld. Beredskapen och "
 "brandväggspolicyn har inte kontrollerats."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:615
+#: crates/linux-defender-core/src/audit/firewall.rs:641
 msgid "firewall-cmd"
 msgstr "firewall-cmd"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:621
+#: crates/linux-defender-core/src/audit/firewall.rs:647
 msgid "firewall-cmd is installed; it was not executed."
 msgstr "firewall-cmd är installerat; kommandot kördes inte."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:628
+#: crates/linux-defender-core/src/audit/firewall.rs:654
 msgid "firewall-cmd could not be confirmed without executing it."
 msgstr "Det gick inte att bekräfta att firewall-cmd finns utan att köra det."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:766
+#: crates/linux-defender-core/src/audit/firewall.rs:792
 msgid "nftables (native rules)"
 msgstr "nftables (inbyggda regler)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:768
+#: crates/linux-defender-core/src/audit/firewall.rs:794
 msgid ""
 "nftables has restrictive default input policies for IPv4 and IPv6; "
 "individual rules may allow exceptions."
@@ -617,7 +617,7 @@ msgstr ""
 "nftables har begränsande standardpolicyer för inkommande IPv4- och IPv6-"
 "trafik. Enskilda regler kan tillåta undantag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:772
+#: crates/linux-defender-core/src/audit/firewall.rs:798
 msgid ""
 "nftables reports a permissive default input policy; remaining coverage may "
 "be incomplete"
@@ -625,18 +625,18 @@ msgstr ""
 "nftables rapporterar en tillåtande standardpolicy för inkommande trafik; "
 "övrig täckning kan vara ofullständig"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:776
+#: crates/linux-defender-core/src/audit/firewall.rs:802
 msgid ""
 "nftables input policy coverage could not be verified for both IPv4 and IPv6"
 msgstr ""
 "Det gick inte att verifiera om nftables reglerar inkommande trafik för både "
 "IPv4 och IPv6"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:836
+#: crates/linux-defender-core/src/audit/firewall.rs:862
 msgid "iptables (IPv4)"
 msgstr "iptables (IPv4)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:838
+#: crates/linux-defender-core/src/audit/firewall.rs:864
 msgid ""
 "iptables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -644,19 +644,19 @@ msgstr ""
 "iptables har en begränsande standardpolicy för INPUT; enskilda regler kan "
 "tillåta undantag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:842
+#: crates/linux-defender-core/src/audit/firewall.rs:868
 msgid "iptables has a permissive INPUT default policy"
 msgstr "iptables har en tillåtande standardpolicy för INPUT"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:843
+#: crates/linux-defender-core/src/audit/firewall.rs:869
 msgid "iptables INPUT policy could not be verified"
 msgstr "Det gick inte att verifiera iptables standardpolicy för INPUT"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:849
+#: crates/linux-defender-core/src/audit/firewall.rs:875
 msgid "iptables (IPv6)"
 msgstr "iptables (IPv6)"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:851
+#: crates/linux-defender-core/src/audit/firewall.rs:877
 msgid ""
 "ip6tables has a restrictive INPUT default policy; individual rules may allow "
 "exceptions."
@@ -664,15 +664,15 @@ msgstr ""
 "ip6tables har en begränsande standardpolicy för INPUT; enskilda regler kan "
 "tillåta undantag."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:855
+#: crates/linux-defender-core/src/audit/firewall.rs:881
 msgid "ip6tables has a permissive INPUT default policy"
 msgstr "ip6tables har en tillåtande standardpolicy för INPUT"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:856
+#: crates/linux-defender-core/src/audit/firewall.rs:882
 msgid "ip6tables INPUT policy could not be verified"
 msgstr "Det gick inte att verifiera ip6tables standardpolicy för INPUT"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:903
+#: crates/linux-defender-core/src/audit/firewall.rs:929
 msgid ""
 "UFW and Firewalld are both active; review which one is meant to control your "
 "firewall rules."
@@ -680,31 +680,31 @@ msgstr ""
 "UFW och Firewalld är båda aktiva. Kontrollera vilken av dem som ska hantera "
 "brandväggsreglerna."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:908
+#: crates/linux-defender-core/src/audit/firewall.rs:934
 msgid "Firewalld is active and managing the firewall."
 msgstr "Firewalld är aktivt och hanterar brandväggen."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:913
+#: crates/linux-defender-core/src/audit/firewall.rs:939
 msgid "No active firewall manager was detected."
 msgstr "Ingen aktiv brandväggshanterare upptäcktes."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:917
+#: crates/linux-defender-core/src/audit/firewall.rs:943
 msgid "Enable UFW or Firewalld to protect the system."
 msgstr "Aktivera UFW eller Firewalld för att skydda systemet."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:920
+#: crates/linux-defender-core/src/audit/firewall.rs:946
 msgid "The active firewall manager could not be verified."
 msgstr "Det gick inte att verifiera vilken brandväggshanterare som är aktiv."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:936
+#: crates/linux-defender-core/src/audit/firewall.rs:962
 msgid "Gufw"
 msgstr "Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:942
+#: crates/linux-defender-core/src/audit/firewall.rs:968
 msgid "Gufw is available."
 msgstr "Gufw är tillgängligt."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:945
+#: crates/linux-defender-core/src/audit/firewall.rs:971
 msgid ""
 "Gufw was not confirmed; this optional inventory does not affect firewall "
 "policy analysis."
@@ -712,19 +712,19 @@ msgstr ""
 "Gufw kunde inte bekräftas. Den här valfria inventeringen påverkar inte "
 "analysen av brandväggspolicyn."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:953
+#: crates/linux-defender-core/src/audit/firewall.rs:979
 msgid "Open Gufw"
 msgstr "Öppna Gufw"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:959
+#: crates/linux-defender-core/src/audit/firewall.rs:985
 msgid "Firewall Config"
 msgstr "Brandväggskonfiguration"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:965
+#: crates/linux-defender-core/src/audit/firewall.rs:991
 msgid "Firewall Config is available."
 msgstr "Firewall Config är tillgängligt."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:968
+#: crates/linux-defender-core/src/audit/firewall.rs:994
 msgid ""
 "Firewall Config was not confirmed; this optional inventory does not affect "
 "firewall policy analysis."
@@ -732,20 +732,20 @@ msgstr ""
 "Firewall Config kunde inte bekräftas. Den här valfria inventeringen påverkar "
 "inte analysen av brandväggspolicyn."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:976
+#: crates/linux-defender-core/src/audit/firewall.rs:1002
 msgid "Open Firewall Config"
 msgstr "Öppna Firewall Config"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1014
+#: crates/linux-defender-core/src/audit/firewall.rs:1040
 msgid "Plasma Firewall"
 msgstr "Plasma Firewall"
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1020
+#: crates/linux-defender-core/src/audit/firewall.rs:1046
 msgid "Plasma Firewall is installed; it manages an existing firewall backend."
 msgstr ""
 "Plasma Firewall är installerat och hanterar en befintlig brandväggsbackend."
 
-#: crates/linux-defender-core/src/audit/firewall.rs:1030
+#: crates/linux-defender-core/src/audit/firewall.rs:1056
 msgid "Plasma Firewall was not confirmed; it is only a management module."
 msgstr ""
 "Plasma Firewall kunde inte bekräftas; det är endast en hanteringsmodul."
@@ -1787,47 +1787,47 @@ msgstr ""
 msgid "translator-credits"
 msgstr "Svenska översättare"
 
-#: crates/linux-defender-core/src/host.rs:677
+#: crates/linux-defender-core/src/host.rs:680
 msgid "clamd daemon is running"
 msgstr "clamd-demon körs"
 
-#: crates/linux-defender-core/src/host.rs:683
+#: crates/linux-defender-core/src/host.rs:686
 msgid "clamd service is installed but not active"
 msgstr "clamd-tjänsten är installerad men inte aktiv"
 
-#: crates/linux-defender-core/src/host.rs:689
+#: crates/linux-defender-core/src/host.rs:692
 msgid "clamd is not installed"
 msgstr "clamd är inte installerat"
 
-#: crates/linux-defender-core/src/host.rs:694
+#: crates/linux-defender-core/src/host.rs:697
 msgid "clamd daemon is not running"
 msgstr "clamd-daemon körs inte"
 
-#: crates/linux-defender-core/src/host.rs:1676
+#: crates/linux-defender-core/src/host.rs:1679
 msgid "Daemon not responding: {error}"
 msgstr "Bakgrundstjänsten svarar inte: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1679
+#: crates/linux-defender-core/src/host.rs:1682
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} hittades men returnerade ett fel: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1684
+#: crates/linux-defender-core/src/host.rs:1687
 msgid "{service} is active"
 msgstr "{service} är aktiv"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1690
 msgid "No virus database files found in {path}"
 msgstr "Inga virusdatabasfiler hittades i {path}"
 
-#: crates/linux-defender-core/src/host.rs:1693
+#: crates/linux-defender-core/src/host.rs:1696
 msgid "Error accessing database {path}: {error}"
 msgstr "Fel vid åtkomst till databasen {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1699
+#: crates/linux-defender-core/src/host.rs:1702
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} är inte installerat. Installera det med: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1709
+#: crates/linux-defender-core/src/host.rs:1712
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1989,63 +1989,63 @@ msgid "Failed to remove {path}: {error}"
 msgstr "Misslyckades att ta bort {path}: {error}"
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1268
+#: crates/linux-defender-core/src/privileged.rs:1301
 msgid "Authorization was cancelled while {operation}."
 msgstr "Behörighetsbegäran avbröts under {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1274
+#: crates/linux-defender-core/src/privileged.rs:1307
 msgid "The privileged helper is unavailable while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet är inte tillgängligt under {operation}."
 
 #. Translators: PKEXEC_UID is a technical environment-variable name; keep it unchanged.
-#: crates/linux-defender-core/src/privileged.rs:1280
+#: crates/linux-defender-core/src/privileged.rs:1313
 msgid "The privileged helper rejected PKEXEC_UID while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet avvisade PKEXEC_UID under {operation}."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1286
+#: crates/linux-defender-core/src/privileged.rs:1319
 msgid "The privileged helper reported a protocol mismatch while {operation}."
 msgstr ""
 "Det privilegierade hjälpprogrammet rapporterade att protokollet inte stämmer "
 "under {operation}."
 
 #. Translators: keep {operation}, numeric {code}, and sanitized diagnostic {detail}.
-#: crates/linux-defender-core/src/privileged.rs:1292
+#: crates/linux-defender-core/src/privileged.rs:1325
 msgid "The privileged helper failed while {operation} (exit {code}): {detail}."
 msgstr ""
 "Det privilegierade hjälpprogrammet misslyckades under {operation} "
 "(avslutningskod {code}): {detail}."
 
 #. Translators: keep the {operation} and numeric {code} placeholders.
-#: crates/linux-defender-core/src/privileged.rs:1300
+#: crates/linux-defender-core/src/privileged.rs:1333
 msgid "The privileged helper failed while {operation} (exit {code})."
 msgstr ""
 "Det privilegierade hjälpprogrammet misslyckades under {operation} "
 "(avslutningskod {code})."
 
 #. Translators: keep the {operation} placeholder; it is a localized operation name.
-#: crates/linux-defender-core/src/privileged.rs:1307
+#: crates/linux-defender-core/src/privileged.rs:1340
 msgid "The privileged helper was terminated while {operation}."
 msgstr "Det privilegierade hjälpprogrammet avslutades under {operation}."
 
-#: crates/linux-defender-core/src/privileged.rs:1370
+#: crates/linux-defender-core/src/privileged.rs:1403
 msgid "Applying configuration"
 msgstr "Tillämpar konfiguration"
 
 #. Translators: keep {message}; it is the complete preceding helper error.
-#: crates/linux-defender-core/src/privileged.rs:1372
+#: crates/linux-defender-core/src/privileged.rs:1405
 msgid "{message} One or more earlier replacements may have succeeded."
 msgstr "{message} En eller flera tidigare ersättningar kan ha lyckats."
 
-#: crates/linux-defender-core/src/privileged.rs:1614
+#: crates/linux-defender-core/src/privileged.rs:1647
 msgid "Reading configuration"
 msgstr "Läser konfiguration"
 
 #. Translators: "privileged-helper" identifies the Linux Defender helper component.
-#: crates/linux-defender-core/src/privileged.rs:3361
+#: crates/linux-defender-core/src/privileged.rs:3411
 msgid ""
 "The privileged-helper installation failed. Try again or install it manually."
 msgstr ""
@@ -3009,7 +3009,7 @@ msgid "Results"
 msgstr "Resultat"
 
 #: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:246
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
 msgid "Guide index"
 msgstr "Guide index"
 
@@ -3644,7 +3644,7 @@ msgstr "Avbryt alla"
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:246
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:231
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
@@ -6876,7 +6876,7 @@ msgstr "Det gick inte att spara inställningen: {error}"
 msgid "Loading preferences…"
 msgstr "Läser in inställningar…"
 
-#: desktop/src/pages/Preferences.tsx:213 desktop/src/pages/Preferences.tsx:216
+#: desktop/src/pages/Preferences.tsx:213
 msgid "Preference categories"
 msgstr "Inställningskategorier"
 
@@ -7328,8 +7328,10 @@ msgid ""
 "No quarantine entries are older than {days} day. Nothing will be deleted."
 msgid_plural ""
 "No quarantine entries are older than {days} days. Nothing will be deleted."
-msgstr[0] "Inga karantänposter är äldre än {days} dag. Ingenting kommer att raderas."
-msgstr[1] "Inga karantänposter är äldre än {days} dagar. Ingenting kommer att raderas."
+msgstr[0] ""
+"Inga karantänposter är äldre än {days} dag. Ingenting kommer att raderas."
+msgstr[1] ""
+"Inga karantänposter är äldre än {days} dagar. Ingenting kommer att raderas."
 
 #. Translators: Warn that old quarantine entries will be permanently deleted; keep {count}, {days}, and {cutoff} placeholders.
 #: desktop/src/pages/Quarantine.tsx:463
@@ -7339,8 +7341,12 @@ msgid ""
 msgid_plural ""
 "This permanently deletes {count} quarantine entries older than {days} days "
 "(detected before {cutoff}). This cannot be undone."
-msgstr[0] "Detta tar permanent bort {count} karantänpost som är äldre än {days} dagar (upptäckt före {cutoff}). Detta kan inte ångras."
-msgstr[1] "Detta tar permanent bort {count} karantänposter som är äldre än {days} dagar (upptäckta före {cutoff}). Detta kan inte ångras."
+msgstr[0] ""
+"Detta tar permanent bort {count} karantänpost som är äldre än {days} dagar "
+"(upptäckt före {cutoff}). Detta kan inte ångras."
+msgstr[1] ""
+"Detta tar permanent bort {count} karantänposter som är äldre än {days} dagar "
+"(upptäckta före {cutoff}). Detta kan inte ångras."
 
 #: desktop/src/pages/Quarantine.tsx:469
 msgid "Checking old quarantine entries…"
@@ -7550,8 +7556,12 @@ msgid ""
 msgid_plural ""
 "{count} paths were excluded by scan rules and were not scanned. Review Scan "
 "exclusions in Preferences to include them next time."
-msgstr[0] "{count} sökväg utelämnades av skanningsregler och skannades inte. Granska skanningsundantag i Inställningar för att inkludera den nästa gång."
-msgstr[1] "{count} sökvägar utelämnades av skanningsregler och skannades inte. Granska skanningsundantag i Inställningar för att inkludera dem nästa gång."
+msgstr[0] ""
+"{count} sökväg utelämnades av skanningsregler och skannades inte. Granska "
+"skanningsundantag i Inställningar för att inkludera den nästa gång."
+msgstr[1] ""
+"{count} sökvägar utelämnades av skanningsregler och skannades inte. Granska "
+"skanningsundantag i Inställningar för att inkludera dem nästa gång."
 
 #: desktop/src/pages/Results.tsx:248
 msgid ""
@@ -7562,8 +7572,14 @@ msgid_plural ""
 "{count} symbolic links were skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
 "the link target."
-msgstr[0] "{count} symbolisk länk hoppades över och skannades inte. Aktivera följning av symboliska fil- eller kataloglänkar i en skanningsprofil endast när du litar på länkmålet."
-msgstr[1] "{count} symboliska länkar hoppades över och skannades inte. Aktivera följning av symboliska fil- eller kataloglänkar i en skanningsprofil endast när du litar på länkmålet."
+msgstr[0] ""
+"{count} symbolisk länk hoppades över och skannades inte. Aktivera följning "
+"av symboliska fil- eller kataloglänkar i en skanningsprofil endast när du "
+"litar på länkmålet."
+msgstr[1] ""
+"{count} symboliska länkar hoppades över och skannades inte. Aktivera "
+"följning av symboliska fil- eller kataloglänkar i en skanningsprofil endast "
+"när du litar på länkmålet."
 
 #: desktop/src/pages/Results.tsx:255
 msgid ""

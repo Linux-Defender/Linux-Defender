@@ -2233,8 +2233,9 @@ button.log-row:hover:not(:disabled),
   gap: 16px;
 }
 
-/* ClamUI-style wrapped category tabs above the content; all twelve stay
-   visible without a nested sidebar, while every Linux Defender section remains. */
+/* ClamUI-style wrapped category tabs above the content; all thirteen stay
+   visible without a nested sidebar or a compact dropdown, while every Linux
+   Defender section remains reachable at every supported window width. */
 .preferences-navigation {
   display: flex;
   flex-wrap: wrap;
@@ -2245,18 +2246,7 @@ button.log-row:hover:not(:disabled),
   background: var(--group-bg);
 }
 
-.preferences-category-select {
-  display: none;
-  inline-size: 100%;
-  min-inline-size: 0;
-  max-inline-size: 100%;
-  block-size: 36px;
-  min-height: 36px;
-  padding: 6px 30px 6px 10px;
-  font-weight: 600;
-}
-
-/* Categories read as labelled rows so a dozen tabs stay scannable. */
+/* Categories read as labelled rows so thirteen tabs stay scannable. */
 .preferences-group {
   display: flex;
   flex-wrap: wrap;
@@ -2879,12 +2869,6 @@ button.log-row:hover:not(:disabled),
   .profile-action-secondary > .profile-action-label { display: none; }
 }
 
-@media (max-width: 900px) {
-  .preferences-navigation { display: block; }
-  .preferences-category-select { display: block; }
-  .preferences-navigation .preferences-group { display: none; }
-}
-
 @media (max-width: 720px) {
   html,
   body,
@@ -2963,13 +2947,10 @@ button.log-row:hover:not(:disabled),
   .preferences-layout { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .preferences-navigation {
     position: static;
-    display: block;
     max-height: none;
     overflow: visible;
     padding: 4px;
   }
-  .preferences-category-select { display: block; }
-  .preferences-navigation .preferences-group { display: none; }
 
   .group-row,
   .preference-row,

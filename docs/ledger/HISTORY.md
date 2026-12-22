@@ -1,3 +1,19 @@
+## 2026-12-22 Preferences keeps wrapped category tabs open at every width
+
+The restored 900×700 default window stays unchanged. `desktop/src/pages/Preferences.tsx`
+no longer renders the compact `preferences-category-select` dropdown, and
+`desktop/src/styles.css` removed its rules plus the 900px/720px breakpoints that
+hid `.preferences-group`; the wrapped group strip is now the only Preferences
+navigation at every supported size, matching the open-tabs look. `desktop/a11y/flows.mjs`
+drives the visible category buttons directly and asserts zero category selects
+and all 13 visible category tabs at all 15 tested sizes; 46 flows pass. The
+desktop typecheck/build, 58 axe runs, and screenshot freshness recapture pass
+with all 14 captures pixel-identical (only `screenshots/verified.json` changes
+for the new source digest). `scripts/check-layout-fit.py` now rejects any
+category dropdown class or hidden preference groups, with 35 passing mutation
+tests in `scripts/tests/test_layout_fit.py`. Docs, guides, release notes,
+changelog, UI inventory, fork status and ledgers were synced.
+
 ## 2026-12-22 ClamUI tracker sweep, site parity, freshness and NixOS paths
 
 Completed the full upstream ClamUI tracker review at pinned `30dadbfd`:

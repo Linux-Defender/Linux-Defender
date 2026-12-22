@@ -21,8 +21,8 @@
   migrate once to 900×700 while keeping their maximized state, and larger custom
   sizes or current-revision resizes are preserved. `desktop/a11y/flows.mjs` now
   runs every flow at the real 900×700 default viewport, drives either On this
-  page chips or the compact selector and either Preferences category buttons or
-  the compact picker, and checks Overview at the default (hero and Scan
+  page chips or the compact selector, keeps the Preferences category tabs open
+  at every width, and checks Overview at the default (hero and Scan
   Statistics above the fold) plus full fit at 1084×700. Synced design, UI
   inventory, release notes/readiness, scripting docs, website guides, status and
   ledgers; `scripts/check-layout-fit.py` now fails closed on the default window,
@@ -339,6 +339,15 @@
 
 ### Fixed
 
+- Preferences now keeps all thirteen wrapped category tabs open at every
+  supported width, including the restored 900×700 default window, instead of
+  replacing them with a compact category dropdown. Removed the category select
+  from `Preferences.tsx` and its 900px/720px hiding rules from `styles.css`;
+  `scripts/check-layout-fit.py` and its mutation tests (35 total) fail closed if
+  the dropdown returns or category groups are hidden, and the Playwright
+  responsive sweep asserts all 13 tabs stay visible across every window size.
+  Screenshots remain pixel-identical and `screenshots/verified.json` records the
+  new UI digest.
 - Fixed the NixOS audit/firewall and forced-update path gap tracked by upstream
   #561/#564 by resolving fixed host tools from the current NixOS generation and
   wrapper directories while keeping owner, mode and executable trust checks.
@@ -350,8 +359,9 @@
   Guide index button collapses to its icon at 440px and narrower.
   `desktop/src/styles.css` wraps Scan Profile fields, preference rows, result
   threat rows, and config/integration paths by content width so selects and
-  actions never crush descriptions; Preferences uses one compact category select
-  at 900px or narrower; Scan actions stay single-column except 600–720px and
+  actions never crush descriptions; Preferences keeps all thirteen wrapped
+  category tabs open at every width instead of a compact category select; Scan
+  actions stay single-column except 600–720px and
   ≥740px (four columns at ≥1280px); Overview's Latest scan threats render as one
   vertical wrapped list; and the ≤600px header keeps every action reachable with
   an icon-only folder button, a short **Quick Scan** label, and 30px window
@@ -364,8 +374,8 @@
   and verify the native-titlebar header title/actions and Preferences header
   stay clear at intermediate widths (42 flows total). `scripts/check-layout-fit.py` (29
   mutation tests) and `scripts/check-guide-index.py` (18 mutation tests) guard
-  the chooser, wrapping rows, compact picker, compact header, and Overview list
-  fail-closed. Docs, DESIGN, UI inventory, release notes, website guides and
+  the chooser, wrapping rows, always-open Preferences category tabs, compact
+  header, and Overview list fail-closed. Docs, DESIGN, UI inventory, release notes, website guides and
   screenshots were synced; five of fourteen 900×700 captures changed and were
   reviewed, with the manifest/provenance refreshed in `84ed9f00` and AppStream
   pinned to that screenshot commit in the follow-up pin commit.

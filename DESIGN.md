@@ -155,9 +155,9 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   config/integration paths move wide selects, inputs, and action groups onto
   their own row before they crush the copy; the Scan Profile select stays
   full-width and ellipsized; Scan actions use one column except 600–720px and
-  740px and wider, and four columns at 1280px and wider; Preferences replaces
-  its wrapped category strip with one compact category select at 900px or
-  narrower; Overview's Latest scan threats are one vertical wrapped list
+  740px and wider, and four columns at 1280px and wider; Preferences keeps its
+  wrapped category tabs open at every width instead of replacing them with a
+  compact category select; Overview's Latest scan threats are one vertical wrapped list
   rather than side-by-side columns; and the header at 600px or narrower keeps
   every action reachable with an icon-only folder button, a short **Quick Scan**
   label, and 30px window controls. With the native system titlebar (the default
@@ -252,11 +252,11 @@ Additional layout guards: `scripts/check-guide-index.py`,
 mutation tests under `scripts/tests/`) statically guard the Guide index head
 row, Scan overview placement above the mode tabs, Latest scan focus/scroll
 reveal, the fitting/compact On this page chooser, Scan Profile and preference
-wrapping, the compact Preferences category picker, compact and native-titlebar
-header rules, Overview Latest scan list, narrow sidebar rail, start-up window
-size and migration, and Start here grid. `desktop/a11y/flows.mjs` exercises at
+wrapping, the always-visible Preferences category tabs (no compact category
+dropdown), compact and native-titlebar header rules, Overview Latest scan list,
+narrow sidebar rail, start-up window size and migration, and Start here grid. `desktop/a11y/flows.mjs` exercises at
 the 900×700 default Quick Scan focus, Overview fit at 900×700 and 1084×700,
-conditional section chips or compact selector, Preferences category picker or
+conditional section chips or compact selector, always-open Preferences category
 buttons,
 Scan/Logs tab jumps, Preferences focus, About shortcuts, EICAR isolation,
 Database current-service wording, narrow rail/Guide index alignment, native

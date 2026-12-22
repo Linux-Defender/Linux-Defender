@@ -53,14 +53,9 @@ async function openApp(overrides, arg, { ready = "Overview (Ctrl+0)", viewport =
 // Sidebar entries only: the header's scan button is also named "Scan" in a narrow window.
 const nav = (page, name) => page.locator(".sidebar").getByRole("button", { name, exact: true }).click();
 
-// Preferences swaps its category buttons for one compact picker at 900px or
-// narrower; drive whichever control is visible so flows cover both layouts.
+// Preferences always keeps its wrapped category tabs open; there is no
+// compact category dropdown to drive.
 async function choosePreferencesCategory(page, name) {
-  const select = page.locator(".preferences-category-select");
-  if (await select.isVisible()) {
-    await select.selectOption({ label: name });
-    return;
-  }
   await page.getByRole("navigation", { name: "Preference categories" })
     .getByRole("button", { name, exact: true }).click();
 }
@@ -1340,10 +1335,6 @@ describe("guide index and in-page contents", () => {
     await app.page.locator('article[aria-labelledby="guide-index-view-preferences"]').getByRole("button", { name: "Scheduled", exact: true }).click();
     await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
     await app.page.waitForFunction(() => {
-      const select = document.querySelector(".preferences-category-select");
-      if (select && getComputedStyle(select).display !== "none") {
-        return select.value === "scheduled" && select.options[select.selectedIndex]?.textContent?.trim() === "Scheduled";
-      }
       const active = document.querySelector('.preferences-navigation button[aria-current="page"]');
       return !!active && /Scheduled/.test(active.textContent ?? "");
     });
@@ -1736,8 +1727,9 @@ describe("responsive layout", () => {
           const categorySelect = root.querySelector(".preferences-category-select");
           const categoryButtons = [...root.querySelectorAll(".preferences-navigation button")].filter(visible);
           const prefNav = root.querySelector(".preferences-navigation") ? {
-            selectVisible: !!categorySelect && visible(categorySelect),
+            selectCount: root.querySelectorAll(".preferences-category-select").length,
             buttonCount: categoryButtons.length,
+            navHeight: root.querySelector(".preferences-navigation").getBoundingClientRect().height,
           } : null;
           return {
             docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -1798,13 +1790,9 @@ describe("responsive layout", () => {
             `${label}: select clips its text "${select.text}" (${Math.round(select.needed)} > ${Math.round(select.width)})`);
         }
         if (metrics.prefNav) {
-          if (width <= 900) {
-            assert.equal(metrics.prefNav.selectVisible, true, `${label}: narrow Preferences hides its compact category picker`);
-            assert.equal(metrics.prefNav.buttonCount, 0, `${label}: narrow Preferences keeps the tall category grid beside the picker`);
-          } else {
-            assert.equal(metrics.prefNav.selectVisible, false, `${label}: wide Preferences shows the compact category picker`);
-            assert.ok(metrics.prefNav.buttonCount >= 10, `${label}: wide Preferences lost its category tabs`);
-          }
+          assert.equal(metrics.prefNav.selectCount, 0, `${label}: Preferences must not render a compact category dropdown`);
+          assert.equal(metrics.prefNav.buttonCount, 13, `${label}: Preferences must keep all 13 category tabs open at every width`);
+          assert.ok(metrics.prefNav.navHeight > 0, `${label}: Preferences category navigation collapsed`);
         }
       }
     }
@@ -1897,10 +1885,10 @@ describe("responsive layout", () => {
 
       await nav(app.page, "Preferences");
       await app.page.locator("section.content-page[data-page=\"preferences\"]:not([hidden])").waitFor();
-      const compact = await app.page.locator(".preferences-category-select").isVisible();
+      assert.equal(await app.page.locator(".preferences-category-select").count(), 0,
+        `${label}: Preferences rendered a compact category dropdown`);
       const chooseCategory = async (name) => {
-        if (compact) await app.page.locator(".preferences-category-select").selectOption({ label: name });
-        else await app.page.locator(".preferences-navigation button", { hasText: name }).first().click();
+        await app.page.locator(".preferences-navigation button", { hasText: name }).first().click();
       };
       await chooseCategory("YARA-X");
       const yara = await app.page.evaluate(() => {

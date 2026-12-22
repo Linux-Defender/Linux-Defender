@@ -234,20 +234,27 @@ def main() -> int:
         failures.append("preference rows must wrap wide controls below their copy at narrow content widths")
     if ".preference-row > .field-control:has(select, textarea" not in styles or "flex: 1 1 15rem" not in styles:
         failures.append("preference select and field controls must reserve a flex basis and wrap below copy")
-    compact_pref = [
-        rule
-        for body in media_bodies(styles, "max-width: 900px")
-        for rule in rules(body, ".preferences-category-select")
-    ]
+    preferences_source = (ROOT / "desktop/src/pages/Preferences.tsx").read_text(encoding="utf-8")
+    if "preferences-category-select" in styles or "preferences-category-select" in preferences_source:
+        failures.append(
+            "Preferences must keep its wrapped category tabs visible at every width; no compact category dropdown"
+        )
     hidden_groups = [
         rule
-        for body in media_bodies(styles, "max-width: 900px")
+        for width in ("max-width: 900px", "max-width: 720px")
+        for body in media_bodies(styles, width)
         for rule in rules(body, ".preferences-navigation .preferences-group")
     ]
-    if not any("display: block" in block for block in compact_pref) or not any("display: none" in block for block in hidden_groups):
+    if any("display: none" in block for block in hidden_groups):
         failures.append(
-            "at 900px or narrower Preferences must replace the wrapped category grid with one compact selector"
+            "Preferences category groups must stay visible instead of being hidden by a responsive breakpoint"
         )
+    nav_base = base_styles(styles)
+    if not any(
+        "display: flex" in block and "flex-wrap: wrap" in block
+        for block in rules(nav_base, ".preferences-navigation")
+    ):
+        failures.append("Preferences category navigation must remain a wrapped flexible strip at every width")
     if "flex-wrap: wrap" not in declarations(styles, ".result-threat-row"):
         failures.append("result threat rows must wrap their actions below the threat copy before the name is crushed")
     overview_list = rules(styles, ".overview-latest .summary-list")

@@ -233,9 +233,9 @@ accessibility work while adopting safe upstream ideas additively.
   that shows chips only when they all fit, otherwise rendering a compact
   ellipsized select labeled **On this page**, so the Guide index chip never
   floats alone, no chip is clipped, and the bar never grows a thicker second row
-  or scrolls sideways; the same one-row layout holds under 720px. At 900px or
-  narrower Preferences replaces its category grid with one compact category
-  select; preference rows, Scan Profile fields, result threat rows and
+  or scrolls sideways; the same one-row layout holds under 720px. Preferences
+  keeps all thirteen wrapped category tabs visible at every width (no compact
+  category select); preference rows, Scan Profile fields, result threat rows and
   config/integration paths wrap controls below copy; the header at 600px or
   narrower keeps the folder action icon-only, shows the short **Quick Scan**
   label, and uses 30px window controls; in the default native system-titlebar

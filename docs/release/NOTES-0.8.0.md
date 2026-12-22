@@ -71,9 +71,9 @@ that landed later. Readiness proof stays in [READINESS.md](READINESS.md).
   440px and narrower). Wide controls wrap by content width: preferences, Scan
   Profile fields, result rows and config/integration paths stack their controls
   below the copy, Scan actions stay single-column except 600–720px and 740px+
-  (four columns at 1280px+), Preferences uses one compact category select at
-  900px or narrower, Overview's Latest scan threats form one vertical wrapped
-  list, and the compact header at 600px or narrower keeps the folder icon, a
+  (four columns at 1280px+), Preferences keeps its wrapped category tabs open
+  at every width instead of a compact category select, Overview's Latest scan
+  threats form one vertical wrapped list, and the compact header at 600px or narrower keeps the folder icon, a
   short **Quick Scan** label, and compact window controls; with the default
   native system titlebar the page title ellipsizes and the folder action stays
   icon-only at 721–820px beside the full sidebar, so title and actions never

@@ -6,6 +6,20 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (Preferences category tabs stay open)
+
+- **Window size:** the current default stays **900×700 logical pixels**
+  (minimum 360×480) in `desktop/src-tauri/src/window_state.rs`.
+- **Preferences navigation:** removed the compact category select and its
+  900px/720px group-hiding rules; all 13 wrapped category tabs stay open at
+  every supported width in `Preferences.tsx`/`styles.css`.
+- **Proof:** reliable guards now fail closed on any category dropdown or hidden
+  groups (`check-layout-fit.py`, 35 mutation tests); Playwright flows assert 13
+  visible category buttons and zero category selects at all 15 widths (46
+  flows), 58 axe runs, desktop typecheck/build, and the 14-capture screenshot
+  recapture matched pixel-for-pixel with `screenshots/verified.json` refreshed
+  for the new UI digest. Docs, guides, release notes and ledgers synced.
+
 ### Update 2026-12-22 (ClamUI tracker sweep, site parity and NixOS host paths)
 
 - **Upstream coverage:** reviewed all 32 open ClamUI issues and open PR #672 at
