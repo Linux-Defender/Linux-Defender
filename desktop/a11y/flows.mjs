@@ -1724,7 +1724,6 @@ describe("responsive layout", () => {
             .filter(visible)
             .filter((span) => span.scrollWidth > span.clientWidth + 1)
             .map((span) => `${span.innerText}: ${span.scrollWidth}/${span.clientWidth}`);
-          const categorySelect = root.querySelector(".preferences-category-select");
           const categoryButtons = [...root.querySelectorAll(".preferences-navigation button")].filter(visible);
           const prefNav = root.querySelector(".preferences-navigation") ? {
             selectCount: root.querySelectorAll(".preferences-category-select").length,
