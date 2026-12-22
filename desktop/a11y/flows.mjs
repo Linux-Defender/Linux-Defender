@@ -1354,9 +1354,9 @@ describe("guide index and in-page contents", () => {
   test("section chips track conditional content and switch to the right tab", async () => {
     const app = await openApp();
     await nav(app.page, "Scan (Ctrl+1)");
-    await app.page.getByRole("navigation", { name: "On this page" })
-      .getByRole("button", { name: "Jump to Scan overview", exact: true }).waitFor({ state: "attached" });
-    assert.equal(await app.page.getByRole("button", { name: "Jump to Latest scan", exact: true }).count(), 0,
+    await waitForSection(app.page, "Scan overview");
+    const scanBar = app.page.locator('section.content-page[data-page="scan"] .section-index');
+    assert.equal(await scanBar.getByText("Latest scan", { exact: true }).count(), 0,
       "Latest scan chip stays hidden before any scan result exists");
 
     await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
