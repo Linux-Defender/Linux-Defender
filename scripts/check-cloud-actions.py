@@ -14,6 +14,7 @@ because "green" means every workflow reached success and nothing was dropped.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import subprocess
@@ -33,6 +34,15 @@ PAGE_SIZE = 100
 # Longer than any legitimate run in this repository takes, so a run this old is
 # a stall rather than a slow job.
 STALE_AFTER = timedelta(hours=4)
+# GitHub occasionally truncates a large API body mid-transfer; that is an
+# unreachable response, not a red workflow, so it takes the same loud deferral.
+API_DEFERRAL_ERRORS = (
+    urllib.error.URLError,
+    http.client.HTTPException,
+    TimeoutError,
+    OSError,
+    json.JSONDecodeError,
+)
 
 
 def git(*args: str) -> str | None:
@@ -196,7 +206,7 @@ def main() -> int:
         return 1
     try:
         runs = latest_runs(repository())
-    except (urllib.error.URLError, TimeoutError, OSError) as error:
+    except API_DEFERRAL_ERRORS as error:
         print(f"Cloud actions deferred: cannot reach the GitHub API ({error})", file=sys.stderr)
         return 0
     failures: list[str] = []

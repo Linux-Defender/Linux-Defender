@@ -9,7 +9,7 @@ Use these terms exactly so every assistant and human means the same thing.
 - **Full audit:** `bash scripts/audit-consistency.sh` — adds builds, tests, clippy, git/CI sync and external links.
 - **Regeneration:** `./scripts/update-all.sh` (`--check` verifies only, `--full` refreshes locked packaging sources).
 - **Deep audit:** `./scripts/deep-audit.sh` — the exhaustive review: regenerated-artifact checks, every gate, parity/signature/image guards, CI status, and the 23-domain agent-fleet brief (`--quick` static-only, `--fleet` brief only).
-- **Cloud gate:** `python3 scripts/check-cloud-actions.py` — proves every workflow that runs on every push to `main` is green on the tip commit. Local gates only read files, so this is the only check that proves the *pushed* commit is green; it reports "deferred" instead of failing when the API is unreachable, and fails on any queued, cancelled, skipped, or failed run.
+- **Cloud gate:** `python3 scripts/check-cloud-actions.py` — proves every workflow that runs on every push to `main` is green on the tip commit. Local gates only read files, so this is the only check that proves the *pushed* commit is green; it reports "deferred" instead of failing when the API is unreachable or returns a truncated/malformed response, and fails on any queued, cancelled, skipped, or failed run.
 
 ## Records: who owns which fact
 

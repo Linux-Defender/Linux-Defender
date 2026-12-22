@@ -7,11 +7,13 @@ same behaviour the real workflows use.
 """
 from __future__ import annotations
 
+import contextlib
 import importlib.util
+import io
 import sys
 import tempfile
-import unittest
 from pathlib import Path
+from unittest import TestCase, main, mock
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -22,7 +24,7 @@ sys.modules[SPEC.name] = guard
 SPEC.loader.exec_module(guard)
 
 
-class CloudActionsTriggerTest(unittest.TestCase):
+class CloudActionsTriggerTest(TestCase):
     def workflow(self, body: str) -> Path:
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
@@ -102,5 +104,26 @@ class CloudActionsTriggerTest(unittest.TestCase):
                 self.assertIsInstance(guarded, bool, path.name)
 
 
+class CloudActionsNetworkTest(TestCase):
+    """A truncated or malformed API body must defer, not crash the audit."""
+
+    def test_truncated_or_malformed_response_defers(self) -> None:
+        errors = (
+            guard.http.client.IncompleteRead(b"partial"),
+            guard.json.JSONDecodeError("Expecting value", "", 0),
+        )
+        for error in errors:
+            with self.subTest(error=type(error).__name__):
+                stderr = io.StringIO()
+                with (
+                    mock.patch.object(guard, "git", return_value="a" * 40),
+                    mock.patch.object(guard, "repository", return_value="Linux-Defender/Linux-Defender"),
+                    mock.patch.object(guard, "latest_runs", side_effect=error),
+                    contextlib.redirect_stderr(stderr),
+                ):
+                    self.assertEqual(guard.main(), 0)
+                self.assertIn("Cloud actions deferred", stderr.getvalue())
+
+
 if __name__ == "__main__":
-    unittest.main(verbosity=2)
+    main(verbosity=2)

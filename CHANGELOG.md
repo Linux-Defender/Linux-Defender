@@ -10,6 +10,7 @@
   tag object SHA with the commit SHA. `scripts/check-workflows.py` rejects the
   mixed comparison and `scripts/tests/test_workflow_triggers.py` covers the
   annotated-tag mutation.
+- The cloud Actions gate now treats a truncated or malformed GitHub API response (`IncompleteRead`/`JSONDecodeError`) as a loud deferral instead of crashing a local `deep-audit.sh` run; `scripts/tests/test_cloud_actions.py` pins both cases.
 - `tauri dev` now shuts down cleanly through `scripts/tauri-graceful.sh` (wired
   in `desktop/package.json`), and `cargo check`/`tauri dev` emit zero vendored
   `glib` warnings: the wrapper isolates the dev session so Ctrl+C/SIGTERM/SIGHUP

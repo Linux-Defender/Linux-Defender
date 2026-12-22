@@ -1,3 +1,15 @@
+## 2026-12-22 Cloud Actions gate tolerates truncated API responses
+
+Two `deep-audit.sh` runs failed on `check-cloud-actions.py` with
+`http.client.IncompleteRead: IncompleteRead(1342274 bytes read, 23575 more
+expected)` even though every workflow on the tip was green. The gate caught
+`URLError`/timeout/`OSError` as a loud deferral but not `http.client.HTTPException`
+(which includes `IncompleteRead`) or `json.JSONDecodeError`. `scripts/check-cloud-actions.py`
+now lists those in `API_DEFERRAL_ERRORS`, and
+`scripts/tests/test_cloud_actions.py::CloudActionsNetworkTest` pins both
+truncated and malformed responses as return-0 deferrals. Documentation, the
+changelog, and this ledger were updated; 15 cloud-action tests pass.
+
 ## 2026-12-22 Graceful dev stop and warning-free vendored glib
 
 `tauri dev` stopped noisily when the outer Bun process received SIGTERM: Bun
@@ -13,8 +25,9 @@ while non-dev commands pass through unchanged. Added crate-root
 `vendor/glib-0.18.5/src/lib.rs`; refreshed the reviewed glib tree hash in
 `scripts/check-build-wiring.py` and made it require the wrapper markers, the
 package script wiring, and both lint attributes. Added
-`scripts/tests/test_dev_shutdown.py` (4 tests: wiring, signal forwarding for
-SIGTERM/SIGINT/SIGHUP, nonzero real failure, non-dev pass-through) and wired it
+`scripts/tests/test_dev_shutdown.py` (5 tests: wiring, signal forwarding for
+SIGTERM/SIGINT/SIGHUP, second-signal SIGTERM escalation, nonzero real failure,
+non-dev pass-through) and wired it
 into `scripts/check-all.sh`. Updated `docs/documentation/SCRIPTS.md`, the
 development and troubleshooting guides with the MDX mirror, and release/ledger
 records; `CHANGELOG.md` records the fix under `[Unreleased]`. Real dev run over
