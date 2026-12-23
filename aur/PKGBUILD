@@ -33,9 +33,9 @@ optdepends=(
   'nautilus: Nautilus scripts'
   'dolphin: KDE service menus'
 )
-_commit=997b26255d43452fc50d9f84e54cc3a8fefcb9a5
+_commit=4a78a388efd872336adc3f7595d2200785bfd3d3
 source=("$pkgname-$pkgver-$_commit.tar.gz::https://github.com/Linux-Defender/Linux-Defender/archive/$_commit.tar.gz")
-sha256sums=('abecb3e1e4abb031dcd7acfd1fdf01fd7e1165f81120091c4e815c458cae23e8')
+sha256sums=('707435fcad7fae22cfa4d7d911007c1365b7745869b9d3bd2fc9265abc139f15')
 
 build() {
   cd "$srcdir/Linux-Defender-$_commit"
