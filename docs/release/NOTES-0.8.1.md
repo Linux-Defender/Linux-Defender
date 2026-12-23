@@ -43,6 +43,12 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
   All 12 shipped catalogs now carry 2,044 messages (Japanese draft
   1,386/2,044).
 
+- **Logs countdown guard (ClamUI PR #672 follow-up):** the daemon live-refresh
+  **Refresh in N s** countdown appears only while a daemon refresh is
+  scheduled, matching merged upstream commit `99984e98` (PR head `e495050f`);
+  a Bun source-contract regression test guards the timer and availability
+  condition.
+
 ## Store channels
 
 Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR

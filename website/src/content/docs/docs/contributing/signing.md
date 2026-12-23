@@ -35,7 +35,7 @@ Follow the canonical [release procedure](https://github.com/Linux-Defender/Linux
 for the complete ordered checklist; do not use `--create-tag` for an official
 release, because the signed tag must be created by the CI signer workflow.
 Upstream release versions are reviewed manually (latest reviewed: ClamUI
-`v0.6.2`, with `main` pinned at `30dadbfd` as recorded in `parity-lock.json`);
+`v0.6.2`, with `main` pinned at `99984e98` as recorded in `parity-lock.json`);
 the weekly `Upstream Freshness` workflow watches pinned repository heads,
 release tags plus notes and asset digests, the ClamUI/ClamAV sites and docs,
 and imported skills, and never auto-merges upstream content.

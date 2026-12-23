@@ -23,6 +23,10 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.8.1-x86_64.AppIma
   its banner after all threats are quarantined or excluded, and Components
   shows the installed `clamd --version`. All 12 shipped catalogs now carry
   2,044 messages (Japanese remains the documented draft at 1,386/2,044).
+- **Logs countdown guard from ClamUI PR #672.** The live daemon **Refresh in
+  N s** countdown now appears only while a daemon refresh is scheduled,
+  matching the merged upstream commit `99984e98`; a Bun source-contract test
+  covers the timer and the availability guard.
 
 ## Upgrading
 

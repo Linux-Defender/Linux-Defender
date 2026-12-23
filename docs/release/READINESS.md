@@ -6,6 +6,43 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (ClamUI PR #672 merged, final countdown guard and pin refresh)
+
+- The manual Upstream Freshness run on `b5695e18`
+  ([run 51290039782](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51290039782))
+  failed because the default-branch head moved and the open `clamui-pulls`
+  tracker digest changed: PR #672 gained commit
+  `e495050fc6cd1a080d15e43e8308a233f5ef97a3` (`fix(logs): hide the refresh
+  countdown when no refresh is scheduled`) and then merged upstream as squash
+  commit `99984e98eccf59c74d1cb88587b87651ca6118ab`. The PR tracker is now
+  empty (count 0); the 32 open issues were unchanged. Issue
+  [#73](https://github.com/Linux-Defender/Linux-Defender/issues/73) records the
+  drift and closes when the post-change run is clean.
+- Reviewed all four PR #672 commits and the final merged diff (`Logs.tsx`,
+  `styles.css`, `po/clamui.pot` and all 14 ClamUI catalogs). The final
+  `Logs.tsx` matches the local countdown plus `daemonLiveAvailable`
+  (`running`/`stopped`) guard, so **Refresh in N s** stays hidden when no
+  refresh is scheduled; `desktop/tests/logsSelection.test.ts` adds the
+  source-contract regression test (189 Bun tests pass, desktop typecheck/build
+  pass). Re-captured all 14 shipped UI screenshots against the visual harness:
+  every capture matches within tolerance, the reviewed screenshot manifest and
+  AppStream pin are unchanged, branding passes for 19 reviewed assets, and
+  `screenshots/verified.json` carries the new visual-source digest.
+- Advanced `parity-lock.json` ClamUI head to
+  `99984e98eccf59c74d1cb88587b87651ca6118ab` and refreshed `clamui-pulls` to
+  count 0 / digest
+  `4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945` (reviewed
+  2026-12-23); the 32-issue fingerprint is unchanged. Synced `PARITY-MATRIX.md`,
+  `STATUS.md`, `CHANGELOG.md`, `RELEASE_NOTES.md`, `docs/release/NOTES-0.8.1.md`,
+  the UI inventory, the website history guide with its MDX mirror, and the
+  signing guide with its MDX mirror. Upstream Freshness is re-run after this
+  change to verify zero drift and close issue #73.
+- Live boundary unchanged: no live privileged/Polkit action, real package
+  install, service change, desktop pointer/tray click, external submission,
+  store upload or real malware sample was run. `v0.8.0` remains immutable at
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; 0.8.1 remains untagged and
+  unpublished.
+
 ### Update 2026-12-23 (release-story helper guidance, stale live-doc fixes and log review)
 
 - Added exact privileged-helper semantics to `RELEASE_NOTES.md`,

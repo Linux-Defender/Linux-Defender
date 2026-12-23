@@ -41,7 +41,7 @@ The missing 0.8.0 release post is restored with its local SVG cover and linked f
 
 ### Audit, log and Results polish from upstream ClamUI #545/#546
 
-Audit and deep-scan titles, host clamd/database details, Debug runtime fallbacks and updater freshclam status now reach the catalogs and render localized. Stored scan history relocalizes summaries, details, counts and threat names after a language change while legacy entries stay intact. Statistics warns instead of reporting Protected after an infected latest scan, Results updates its banner once every threat is quarantined or excluded, and Components shows the installed `clamd --version`. A fail-closed `scripts/check-gettext-sources.py` guard keeps extraction honest, and all 12 shipped catalogs now carry 2,044 messages (Japanese draft 1,386/2,044).
+Audit and deep-scan titles, host clamd/database details, Debug runtime fallbacks and updater freshclam status now reach the catalogs and render localized. Stored scan history relocalizes summaries, details, counts and threat names after a language change while legacy entries stay intact. Statistics warns instead of reporting Protected after an infected latest scan, Results updates its banner once every threat is quarantined or excluded, and Components shows the installed `clamd --version`. A fail-closed `scripts/check-gettext-sources.py` guard keeps extraction honest, and all 12 shipped catalogs now carry 2,044 messages (Japanese draft 1,386/2,044). The Logs daemon live-refresh countdown is also now hidden whenever no daemon refresh is scheduled, matching merged ClamUI PR #672 (`99984e98`), with a Bun source-contract regression test.
 
 ## Upgrading
 

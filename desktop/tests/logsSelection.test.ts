@@ -56,4 +56,9 @@ describe("daemon live refresh countdown", () => {
     expect(source).toContain('_("Refresh in {seconds} s", { seconds: liveCountdown })');
     expect(source).not.toContain("Live refresh is active every 3 seconds.");
   });
+
+  test("hides the countdown when no daemon refresh is scheduled", () => {
+    expect(source).toContain("const daemonLiveAvailable = daemonState === \"running\" || daemonState === \"stopped\";");
+    expect(source).toContain("{live && daemonLiveAvailable && <span className=\"daemon-countdown\"");
+  });
 });

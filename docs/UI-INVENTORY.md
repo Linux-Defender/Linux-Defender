@@ -112,7 +112,7 @@ accessibility work while adopting safe upstream ideas additively.
 - **Logs** (`pages/Logs.tsx`): a **Log overview** summary card (saved logs, ClamAV daemon,
   export formats), Historical/ClamAV Daemon tabs, CSV/JSON/text export, clear-all, live
   daemon refresh with a localized one-second **Refresh in N s** countdown next to daemon
-  status, fullscreen log viewport. Both tab panels stay mounted with the inactive
+  status whenever a refresh is scheduled (hidden otherwise), fullscreen log viewport. Both tab panels stay mounted with the inactive
   one `hidden` so On this page section jumps select the matching tab. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
   that installation.

@@ -1,3 +1,43 @@
+## 2026-12-23 ClamUI PR #672 merged, final countdown guard and pin refresh
+
+The manual Upstream Freshness run on `b5695e18`
+([run 51290039782](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51290039782))
+failed on repository and pull-request tracker drift: PR #672 gained final
+commit `e495050fc6cd1a080d15e43e8308a233f5ef97a3`
+(`fix(logs): hide the refresh countdown when no refresh is scheduled`) and then
+merged upstream as default-branch squash commit
+`99984e98eccf59c74d1cb88587b87651ca6118ab` (`feat(logs): show a refresh
+countdown next to the daemon status (#672)`). The PR tracker changed from one
+open PR to zero (empty-list digest
+`4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945`), while the
+32 open issues were unchanged. Issue
+[#73](https://github.com/Linux-Defender/Linux-Defender/issues/73) records the
+drift.
+
+Reviewed all four PR #672 commits (`28923959` countdown feature, `e211d97a` POT
+refresh, `14bb1648` master merge and `e495050f` final countdown guard) and the
+final merged diff (`desktop/src/pages/Logs.tsx`, `desktop/src/styles.css`,
+`po/clamui.pot` and all 14 ClamUI catalogs). The final `Logs.tsx` matches the
+local countdown plus `daemonLiveAvailable` condition, so
+`desktop/src/pages/Logs.tsx` gates the daemon countdown on
+`daemonLiveAvailable` (`daemonState === "running" || daemonState === "stopped"`)
+and **Refresh in N s** hides when no daemon refresh is scheduled;
+`desktop/tests/logsSelection.test.ts` adds a third source-contract test for that
+guard (189 Bun tests pass). Re-captured the shipped UI from the visual harness:
+all 14 captures match the live UI within the pixel tolerance (no manifest or
+AppStream pin change needed), `screenshots/verified.json` records the new
+visual-source digest `sha256:3b855f7747928f8af0671f1f2911da7e0afde2894606aaa62b9b394ec6db7dd8`,
+and `check-screenshot-branding.py` passes (19 reviewed assets). Advanced the
+`parity-lock.json` ClamUI head pin to
+`99984e98`, refreshed `clamui-pulls` to count 0 / reviewed 2026-12-23, and
+synced the parity matrix/status, UI inventory, history guide and MDX mirror,
+signing guide and MDX mirror, release notes, 0.8.1 notes/blog post, changelog,
+readiness and ledgers. This pass re-runs Upstream Freshness to verify zero
+drift and close issue #73; the live boundary is unchanged (no live
+privileged/Polkit action, package install, service change, desktop pointer/tray
+click, external submission, store upload or malware sample), `v0.8.0` remains
+immutable at `997b2625`, and 0.8.1 remains untagged and unpublished.
+
 ## 2026-12-23 Release-story helper guidance, live-doc corrections and log review
 
 Re-read the release notes, blog template, all four release posts, the install,
