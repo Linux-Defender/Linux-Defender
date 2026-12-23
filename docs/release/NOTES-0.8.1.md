@@ -1,0 +1,54 @@
+# Linux Defender 0.8.1 — release notes source
+
+Source notes for the 0.8.1 patch release. The canonical release body is
+[RELEASE_NOTES.md](../../RELEASE_NOTES.md), prepared from this draft after
+re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md).
+
+## Patch scope
+
+- **Flatpak autostart:** autostart argument vectors are quoted per argument, so
+  `flatpak`, `run` and the application id reach GIO as three arguments instead
+  of one invalid executable name. AppImage paths stay one quoted argument, and
+  empty/control-character arguments are rejected. The 0.8.0 Flatpak bundle is
+  immutable; install 0.8.1 before toggling launch-at-login again, or keep a
+  manually repaired valid entry.
+- **Development shutdown and warnings:** `tauri dev` uses the graceful wrapper
+  that turns a stop signal into one clean SIGINT, exits 0 on an intentional
+  stop, and keeps real failures non-zero. The vendored glib crate root carries
+  targeted lint allows, removing 34 warnings while keeping its soundness patch.
+- **Release blog and guard:** the restored 0.8.0 post keeps its local SVG cover
+  and featured pinning. `docs/release/BLOG-POST-TEMPLATE.md` and
+  `scripts/check-release-blog.py` require a template-compliant, featured post
+  for the current version, ordered first on the release-notes page, and the
+  Release workflow preflight blocks on that guard before builds or a draft.
+- **Signer and CI hardening:** an existing signed tag on `origin` is verified
+  in a clean clone with the checked-in key and skipped rather than re-signed or
+  rejected; the annotated tag object and peeled commit are checked separately.
+  The cloud Actions gate treats truncated Actions API responses as a loud
+  deferral, and the website lockfile pins fixed `css-select` and `domutils`
+  packages.
+- **Release set:** 0.8.1 keeps the 20-asset release set and 20-asset release
+  workflow: four DEB app/helper packages, four RPM/`.asc` helper packages, six
+  AppImage/`.sig`/`.zsync` files, two Flatpak bundles, two classic Snap packages,
+  the CycloneDX SBOM and `SHA256SUMS`.
+
+## Store channels
+
+Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR
+recipes remain source recipes awaiting a maintainer account and submission. The
+AUR recipes carry the 0.8.1 package version during preparation and are re-pinned
+to the signed tag archive by `scripts/pin-aur-release.py v0.8.1` only after the
+release exists. Nix continues to build from the flake at the repository root
+rather than a signed release asset. The Flatpak bundles and classic Snap
+packages are built and verified by CI and checksummed but not GPG-signed by the
+release key.
+
+## Release boundary
+
+Preparing the 0.8.1 release commit does not create or move a tag, publish a
+release, or modify `v0.8.0`. The signed tag is created through the release
+signer workflow by the maintainer, then the Release workflow builds and the
+maintainer verifies the draft before publication. Live Polkit prompts, package
+installation, host service changes, desktop/tray pointer clicks, external
+submissions and real malware samples remain manual boundaries documented in
+[RELEASING.md](../../RELEASING.md#live-verification-boundaries).

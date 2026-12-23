@@ -121,6 +121,17 @@
     </keywords>
 
     <releases>
+        <release version="0.8.1" date="2026-12-22">
+            <description>
+                <p>Linux Defender 0.8.1 is a patch release that fixes Flatpak launch-at-login, cleans up development shutdown and vendored glib warnings, restores and guards the release blog story, and hardens release signing and dependency pins.</p>
+                <ul>
+                    <li>Flatpak launch-at-login writes each flatpak run argument separately, so GIO accepts the autostart entry.</li>
+                    <li>tauri dev stops cleanly with zero vendored glib warnings.</li>
+                    <li>Release posts follow a checked template, are pinned as featured, and are required by the Release preflight.</li>
+                    <li>The release signer verifies and safely skips an already-published signed tag, and website dependency advisories are cleared.</li>
+                </ul>
+            </description>
+        </release>
         <release version="0.8.0" date="2026-12-22">
             <description>
                 <p>Linux Defender 0.8.0 brings native NixOS support, a book-style Guide index, reorganized Audit and Components views, optional YARA-X scanning, a restored 900x700 default window, and a 20-asset release set with both AppImage architectures and classic Snaps.</p>

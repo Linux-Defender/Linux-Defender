@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-22
+
 ### Fixed
 
 - Fixed Flatpak **Launch at login** writing an unlaunchable autostart entry: the freedesktop `Exec` line quoted the whole `flatpak run io.github.linuxdefender.linuxdefender` string as one executable instead of quoting each argument separately. `crates/linux-defender-core/src/autostart.rs` now builds an argument vector and quotes each entry, keeps AppImage paths (including spaces and `%`) as one argument, and rejects empty/control-character arguments; ten unit tests pin the Flatpak, AppImage, native, quoting and symlink cases. The existing 0.8.0 Flatpak bundle still carries the old writer, so its already-generated entry must be repaired or regenerated from a build containing this fix.
@@ -60,6 +62,21 @@
   now guards the wrapper markers, package-script wiring, glib tree hash and both
   lint attributes, and `scripts/tests/test_dev_shutdown.py` covers signal
   forwarding, zero/non-zero exits and pass-through commands.
+
+### Changed
+
+- Prepared the 0.8.1 patch release across every live version surface, website
+  docs/MDX mirrors, AppStream, changelog, release notes, AUR metadata, release
+  blog post and local SVG cover. Release guards now require the current
+  `docs/release/NOTES-<version>.md` draft and the 20-asset record in every
+  release draft, scan all draft notes for self-version reference drift, and
+  keep the release-notes page ordered with the current post first. The release
+  notes keep all seven formats explicit, including Nix source builds and
+  CI-built Flatpak/Snap bundles. External documentation link checking now skips
+  only the current workspace version's unpublished GitHub release tag so the
+  required release blog post can be prepared before the signed tag exists;
+  older dead release tags still fail, with regression tests. The release-prep
+  commit creates no tag and does not publish or modify `v0.8.0`.
 
 ## [0.8.0] - 2026-12-22
 

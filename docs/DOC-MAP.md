@@ -172,6 +172,7 @@ forgotten or orphaned.
 - [website/src/content/docs/blog/2026-12-11-how-clamav-works-on-your-desktop](../website/src/content/docs/blog/2026-12-11-how-clamav-works-on-your-desktop.md)
 - [website/src/content/docs/blog/2026-12-12-linux-clamav-desktop-apps-compared](../website/src/content/docs/blog/2026-12-12-linux-clamav-desktop-apps-compared.md)
 - [website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0](../website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md)
+- [website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1](../website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md)
 - [website/src/content/docs/docs/contributing/architecture](../website/src/content/docs/docs/contributing/architecture.md)
 - [website/src/content/docs/docs/contributing/code-of-conduct](../website/src/content/docs/docs/contributing/code-of-conduct.md)
 - [website/src/content/docs/docs/contributing/development](../website/src/content/docs/docs/contributing/development.md)
@@ -241,10 +242,11 @@ forgotten or orphaned.
 - [docs/ledger/SESSION-LOSS-LOG](ledger/SESSION-LOSS-LOG.md)
 - [docs/ledger/SOURCE-CONSOLIDATION](ledger/SOURCE-CONSOLIDATION.md)
 
-## Release records: readiness, 0.8.0 notes and store submission
+## Release records: readiness, release notes and store submission
 
 - [docs/release/BLOG-POST-TEMPLATE](release/BLOG-POST-TEMPLATE.md)
 - [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
+- [docs/release/NOTES-0.8.1](release/NOTES-0.8.1.md)
 - [docs/release/READINESS](release/READINESS.md)
 - [docs/release/README](release/README.md)
 - [docs/release/STORES](release/STORES.md)

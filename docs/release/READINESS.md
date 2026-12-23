@@ -6,6 +6,54 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (0.8.1 release preparation — no tag created)
+
+- Prepared the small 0.8.1 patch release on top of the signed `v0.8.0`,
+  without creating a tag, dispatching a release, or modifying `v0.8.0`
+  (`997b26255d43452fc50d9f84e54cc3a8fefcb9a5`, tag object
+  `820c3a8be04a988ad70bf47c0ffac36700308af6`).
+- Bumped every live version surface to 0.8.1: workspace and Tauri Cargo
+  manifests, `Cargo.lock`, `fuzz/Cargo.lock`, `tauri.conf.json`,
+  `desktop/package.json`, MCP assist package, enforcement plugin, website
+  `latest-release.ts` and `Base.astro`, both AUR `PKGBUILD` files with
+  regenerated `.SRCINFO` files. Added `docs/release/NOTES-0.8.1.md`, rewrote
+  `RELEASE_NOTES.md` and Flatpak notes for 0.8.1, prepended the 0.8.1 AppStream
+  entry, closed `[0.8.1] - 2026-12-22` in `CHANGELOG.md` with an empty
+  `[Unreleased]`, added the template-compliant featured release post
+  `website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md` with local
+  SVG cover, and listed it first on the release-notes page. Synced current
+  README/SECURITY/docs/website guides and MDX mirrors; historical 0.8.0 records
+  remain intact.
+- Hardened release guards: `check-release-copy.py` scans all
+  `docs/release/NOTES-*.md` drafts, `check-root-release-docs.py` requires the
+  current `NOTES-<version>.md` draft and its 20-asset record and rejects stale
+  17-asset wording in any draft, with added mutation tests (8 release-copy and
+  12 root-release-doc tests pass). Regenerated POT (2,018 messages, 0.8.1
+  header), merged catalogs with zero message changes, regenerated the doc map
+  (229 docs), and updated the scripts/release docs. Rephrased the release post's
+  terminal-interrupt sentence so the app-controls guard does not mistake a
+  terminal interrupt for an unbound app shortcut.
+- AUR recipes carry `pkgver=0.8.1` during preparation; their source commit and
+  checksum remain at signed `v0.8.0` until the post-release
+  `scripts/pin-aur-release.py v0.8.1` step. Store channels remain unsubmitted.
+- Proof on the preparation tree: workspace `cargo test --workspace --locked`
+  passes, desktop typecheck/build passes with 187 Bun tests, website
+  check/build passes (51 pages) with built-link validation, 34 axe runs and
+  4-URL Lighthouse assertions, headless CLI reports `linux-defender 0.8.1` with
+  working `status`, `history` and `yara status`, release-blog/version/copy/
+  root-doc/repo-consistency/packaging guards pass, POT/catalog/translation-review/
+  doc-map freshness passes, and all static `check-all.sh` checks pass; only the
+  expected clean-tree repository-state check remains before the release-prep
+  commit. The full pre-push audit caught that the rewritten `RELEASE_NOTES.md`
+  had dropped the Nix and CI-built Flatpak/Snap distinction; restored both in
+  `RELEASE_NOTES.md` and `NOTES-0.8.1.md`, `check-format-coverage.py` now passes
+  all seven formats, and the release-prep commit was amended before push.
+  `check-external-links.py` also now skips only the current workspace version's
+  unpublished GitHub release tag (older missing tags still fail) with two new
+  regression tests, so the required release post links its tag before the tag
+  exists. Pushed-commit workflows, `release-readiness.py --check-ci` and
+  post-push audits are next; no 0.8.1 release exists yet.
+
 ### Update 2026-12-22 (Flatpak launch-at-login Exec repaired)
 
 - Found a real post-release defect on the installed 0.8.0 Flatpak: Preferences

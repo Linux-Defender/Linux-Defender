@@ -124,6 +124,35 @@ class ExternalLinkTests(unittest.TestCase):
         finally:
             module.urllib.request.urlopen = original
 
+    def test_unpublished_current_release_tag_is_skipped(self):
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 404, "Not Found", {}, io.BytesIO(b""))
+
+        original = module.urllib.request.urlopen
+        module.urllib.request.urlopen = fake_urlopen
+        try:
+            version = module.current_version()
+            self.assertIsNotNone(version)
+            url = f"https://github.com/Linux-Defender/Linux-Defender/releases/tag/v{version}"
+            status, detail = module.check(url)[1:]
+            self.assertEqual(status, "skip")
+            self.assertIn("not published yet", detail)
+        finally:
+            module.urllib.request.urlopen = original
+
+    def test_other_missing_release_tag_is_still_dead(self):
+        def fake_urlopen(_req, timeout=25):
+            raise urllib.error.HTTPError("u", 404, "Not Found", {}, io.BytesIO(b""))
+
+        original = module.urllib.request.urlopen
+        module.urllib.request.urlopen = fake_urlopen
+        try:
+            url = "https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.0.0"
+            status, detail = module.check(url)[1:]
+            self.assertEqual((status, detail), ("dead", "404"))
+        finally:
+            module.urllib.request.urlopen = original
+
     def test_registry_verification_maps_bot_blocked_pages(self):
         self.assertEqual(
             module.registry_verification("https://crates.io/crates/pretty_assertions"),

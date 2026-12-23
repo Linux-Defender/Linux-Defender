@@ -23,7 +23,7 @@ AREA_GROUPS = {
     "UI-INVENTORY.md": "Repo documentation (root)",
     "upstream": "External research: upstream and related projects",
     "revival": "Our decisions and evidence: revival records",
-    "release": "Release records: readiness, 0.8.0 notes and store submission",
+    "release": "Release records: readiness, release notes and store submission",
     "ledger": "Work evidence: requests, dated history and losses",
     "clamui-fork": "ClamUI fork relationship and porting status",
     "documentation": "Contributor operations: scripts and automation",

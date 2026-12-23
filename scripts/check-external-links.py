@@ -8,9 +8,12 @@ they are upstream-owned and hash-locked. Transport errors are retried and then r
 transient 5xx/429 outages are retried three times before being skipped, while
 403/404/410 fail - a link to a challenge page or nowhere is not usable, with two
 proven exceptions that re-check the target instead of trusting the code: package
-registries by their API, and X/Twitter profiles with a browser user agent. An
-environment with no outbound HTTPS defers explicitly and exits clean, while a
-reachable network still fails on dead links or on an all-skipped pass. Kept
+registries by their API, and X/Twitter profiles with a browser user agent. The
+current workspace version's release tag may be unpublished while its required
+release blog post is being prepared, so that exact 404 is skipped until the tag
+exists; other missing release tags still fail. An environment with no outbound
+HTTPS defers explicitly and exits clean, while a reachable network still fails
+on dead links or on an all-skipped pass. Kept
 separate from check-all.sh because it performs network requests;
 audit-consistency.sh and a weekly CI job run it.
 """
@@ -35,6 +38,18 @@ WORKFLOW_URL_RE = re.compile(
 BLOB_URL_RE = re.compile(
     r"github\.com/[^/]+/[^/]+/blob/main/(.+?)(?:#.*)?$"
 )
+CURRENT_RELEASE_RE = re.compile(
+    r"^https://github\.com/Linux-Defender/Linux-Defender/releases/tag/v(\d+\.\d+\.\d+)$"
+)
+
+
+def current_version() -> str | None:
+    """Return the workspace version whose release tag may still be unpublished."""
+    manifest = ROOT / "Cargo.toml"
+    if not manifest.is_file():
+        return None
+    match = re.search(r'^version\s*=\s*"([^"]+)"', manifest.read_text(encoding="utf-8"), re.M)
+    return match.group(1) if match else None
 
 PROBE_URL = "https://api.github.com/zen"
 PROBE_ATTEMPTS = 2
@@ -147,6 +162,17 @@ def check(url: str) -> tuple[str, str, str]:
             blob = BLOB_URL_RE.search(url)
             if exc.code == 404 and blob and (ROOT / blob.group(1)).exists():
                 return (url, "skip", "file exists locally; not yet published")
+            current_release = CURRENT_RELEASE_RE.search(url)
+            if (
+                exc.code == 404
+                and current_release
+                and current_release.group(1) == current_version()
+            ):
+                return (
+                    url,
+                    "skip",
+                    "current release tag is not published yet; the release post links it before tagging",
+                )
             if exc.code in {429, 500, 502, 503, 504}:
                 if attempt < 2:
                     time.sleep(1 + attempt)  # transient upstream outage, retry

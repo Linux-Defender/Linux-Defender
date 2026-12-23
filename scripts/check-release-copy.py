@@ -63,7 +63,7 @@ STORE_CLAIMS = [
 ]
 
 RELEASE_NOTES = ROOT / "RELEASE_NOTES.md"
-NOTES_DRAFT = Path("docs/release/NOTES-0.8.0.md")
+NOTES_DIR = Path("docs/release")
 SELF_REFERENCES = [
     r"latest published release,\s*following\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
     r"on top of (?:the )?signed\s+`?v?([0-9]+\.[0-9]+\.[0-9]+)`?",
@@ -78,7 +78,10 @@ def negated(text: str, start: int) -> bool:
 
 def release_notes_problems() -> list[str]:
     problems: list[str] = []
-    notes_files = [RELEASE_NOTES, ROOT / NOTES_DRAFT]
+    notes_files = [RELEASE_NOTES]
+    notes_dir = ROOT / NOTES_DIR
+    if notes_dir.is_dir():
+        notes_files.extend(sorted(notes_dir.glob("NOTES-*.md")))
     for path in notes_files:
         if not path.is_file():
             continue

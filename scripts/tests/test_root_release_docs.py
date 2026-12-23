@@ -23,6 +23,8 @@ COPY = (
     "AGENTS.md",
     "docs/README.md",
     "docs/release/READINESS.md",
+    "Cargo.toml",
+    "docs/release/NOTES-0.8.1.md",
     "docs/release/NOTES-0.8.0.md",
     "ai/skills/linux-defender-release/SKILL.md",
     "website/README.md",
@@ -127,6 +129,26 @@ class RootReleaseDocsTests(unittest.TestCase):
         self.assertTrue(
             any("RELEASING.md lost required release procedure text" in f for f in failures)
             and any(marker in f for f in failures),
+            failures,
+        )
+
+    def test_missing_current_release_notes_draft_fails(self) -> None:
+        root = self.fixture()
+        (root / "docs/release/NOTES-0.8.1.md").unlink()
+        failures = checker.check(root)
+        self.assertTrue(
+            any("current release notes draft is missing: docs/release/NOTES-0.8.1.md" in f for f in failures),
+            failures,
+        )
+
+    def test_current_release_notes_draft_must_keep_20_asset_record(self) -> None:
+        root = self.fixture()
+        path = root / "docs/release/NOTES-0.8.1.md"
+        text = path.read_text(encoding="utf-8").replace("20-asset", "release")
+        path.write_text(text, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("does not record the 20-asset release set" in f for f in failures),
             failures,
         )
 

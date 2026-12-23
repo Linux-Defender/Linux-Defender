@@ -3,7 +3,7 @@ title: Linux Defender documentation
 description: Task-focused help for Linux Defender and its host ClamAV installation.
 ---
 
-Linux Defender is a Linux desktop interface for [ClamAV](https://www.clamav.net/). It does not ship ClamAV or its virus database: install host `clamscan` and `freshclam`. Daemon scans additionally need host `clamd` and `clamdscan`. Version 0.8.0 is the latest published release, with signed native and AppImage assets for x86_64 and aarch64, x86_64/aarch64 Flatpak bundles, and classic Snap packages. Read the [release notes](/Linux-Defender/docs/reference/release-notes/).
+Linux Defender is a Linux desktop interface for [ClamAV](https://www.clamav.net/). It does not ship ClamAV or its virus database: install host `clamscan` and `freshclam`. Daemon scans additionally need host `clamd` and `clamdscan`. Version 0.8.1 is the latest published release, with signed native and AppImage assets for x86_64 and aarch64, x86_64/aarch64 Flatpak bundles, and classic Snap packages. Read the [release notes](/Linux-Defender/docs/reference/release-notes/).
 
 ## Start here
 

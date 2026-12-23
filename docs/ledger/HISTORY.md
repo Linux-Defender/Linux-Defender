@@ -1,3 +1,59 @@
+## 2026-12-22 0.8.1 release preparation (no tag or publication)
+
+After the post-release fixes, prepared 0.8.1 as a small patch release without
+creating a tag or publishing anything. Bumped every live version surface from
+0.8.0 to 0.8.1: `Cargo.toml`, `desktop/src-tauri/Cargo.toml`,
+`desktop/src-tauri/tauri.conf.json`, `desktop/package.json`,
+`ai/mcp/linux-defender-assist/package.json`,
+`ai/plugins/linux-defender-enforcement/.claude-plugin/plugin.json`,
+`website/src/content/latest-release.ts`, `website/src/layouts/Base.astro`,
+both AUR `PKGBUILD` files and regenerated `.SRCINFO` files, plus the workspace
+entries in `Cargo.lock` and `fuzz/Cargo.lock`. Added the live 0.8.1 release
+notes, Flatpak notes, `docs/release/NOTES-0.8.1.md` draft, AppStream 0.8.1
+release entry, the closed `[0.8.1] - 2026-12-22` changelog section and an empty
+`[Unreleased]`, and a template-compliant featured release post with a local SVG
+cover listed first on the release-notes page. Updated all current
+documentation, website guides and MDX mirrors to 0.8.1; historical 0.8.0 release
+records were kept.
+
+Hardened the release guards and tests: `scripts/check-release-copy.py` scans
+every `docs/release/NOTES-*.md` draft as well as `RELEASE_NOTES.md`;
+`scripts/check-root-release-docs.py` derives the current version from
+`Cargo.toml`, requires the matching draft and its 20-asset record, and rejects
+stale 17-asset wording in any draft; `scripts/tests/test_release_copy.py` (8
+tests) and `scripts/tests/test_root_release_docs.py` (12 tests) cover the new
+failures. Regenerated the POT with the 0.8.1 project header (2,018 messages),
+merged catalogs with zero message changes, refreshed the doc map (229 docs),
+and updated the scripts and release documentation. Rephrased the release post's
+terminal-interrupt sentence to avoid the app-controls documentation shortcut
+guard mistaking a terminal interrupt for an unbound app shortcut.
+
+AUR recipes carry `pkgver=0.8.1` for preparation while their `_commit` and
+checksum stay at the immutable signed `v0.8.0` until
+`scripts/pin-aur-release.py v0.8.1` runs after 0.8.1 exists. `v0.8.0` remains at
+`997b26255d43452fc50d9f84e54cc3a8fefcb9a5` with tag object
+`820c3a8be04a988ad70bf47c0ffac36700308af6`; 0.8.1 is not tagged or published.
+Proof before the release-prep commit: workspace `cargo test --workspace
+--locked`, desktop typecheck/build and 187 Bun tests, website check/build
+(51 pages), built-link validation, 34 axe runs and 4-URL Lighthouse assertions,
+headless CLI `--version` (`linux-defender 0.8.1`) plus `status`, `history` and
+`yara status`, release-blog/version/copy/root-doc/repo-consistency/packaging
+guards, POT/catalog/translation-review/doc-map freshness, and all static
+`check-all.sh` checks (only the expected clean-tree repository-state check
+remained before commit). The full pre-push audit then caught that the rewritten
+release notes had dropped the Nix and CI-built Flatpak/Snap distinction required
+by `check-format-coverage.py`; restored both in `RELEASE_NOTES.md` and
+`NOTES-0.8.1.md`, `check-format-coverage.py` passes all seven formats, and the
+release-prep commit was amended (still one commit) before push. The audit's
+advisory external-link pass also flagged the pre-release blog link to
+`releases/tag/v0.8.1`; `check-external-links.py` now skips only the current
+workspace version's unpublished release tag (older missing tags stay dead) with
+two new regression tests in `test_external_links.py`, so a release post can
+link its tag before the signer creates it. Push workflows,
+`release-readiness.py --check-ci` and post-push audits remain for the pushed
+commit; live Polkit, installs, service changes, desktop clicks, external
+submissions and malware samples remain human boundaries.
+
 ## 2026-12-22 Release blog template, preflight guard and featured pinning
 
 The 0.8.0 post had been restored, but release posts were still only loosely

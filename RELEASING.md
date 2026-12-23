@@ -5,7 +5,7 @@
 This is the canonical, operator-facing release procedure. It owns the order of
 operations and the checks a maintainer runs; the dated proof that the current
 tree is ready lives in [docs/release/READINESS.md](docs/release/READINESS.md),
-the next release prose lives in [docs/release/NOTES-0.8.0.md](docs/release/NOTES-0.8.0.md),
+the next release prose lives in [docs/release/NOTES-0.8.1.md](docs/release/NOTES-0.8.1.md),
 and store publishing lives in [docs/release/STORES.md](docs/release/STORES.md).
 Release blog posts follow the [release blog post template](docs/release/BLOG-POST-TEMPLATE.md).
 The assistant skill at
@@ -45,7 +45,7 @@ signing key is `signing-key.asc`; the published fingerprint is
 ## 0. Prepare the release commit
 
 Start from a clean `main` that is not behind `origin/main`. Use the
-[0.8.0 notes draft](docs/release/NOTES-0.8.0.md) and the `[Unreleased]` section
+[0.8.1 notes draft](docs/release/NOTES-0.8.1.md) and the `[Unreleased]` section
 of [CHANGELOG.md](CHANGELOG.md) as source material; re-read merged changes
 rather than assuming the draft is current.
 
@@ -79,7 +79,7 @@ rather than assuming the draft is current.
    `website/src/content/docs/blog/YYYY-MM-DD-linux-defender-X-Y-Z.md` and its
    local SVG cover `website/src/assets/blog/linux-defender-X-Y-Z.svg` from the
    [release blog post template](docs/release/BLOG-POST-TEMPLATE.md). Match the
-   0.7.5, 0.7.6 and 0.8.0 posts: the exact `Linux Defender X.Y.Z released`
+   0.7.5, 0.7.6, 0.8.0 and 0.8.1 posts: the exact `Linux Defender X.Y.Z released`
    title, `featured: true` pinning, release/notes/download intro links,
    `## What changed` with at least one `###` subsection, `## Upgrading`, and
    `## Verify before you install` with `SHA256SUMS`, the release fingerprint

@@ -17,7 +17,7 @@ For one-off integrations, launch with paths:
 linux-defender /path/to/file /path/to/folder
 ```
 
-The source build now ships the canonical `linux-defender` command, and the pre-rename `clamui-scheduled-scan` and `clamui-apply-preferences` commands remain accepted as compatibility aliases. The `v0.8.0` GitHub release publishes x86_64/aarch64 Flatpak bundles and classic amd64/arm64 Snap packages; no Flathub or Snap Store listing exists. Headless use is available through `linux-defender scan`; run `linux-defender scan --help` for the current options. Its standard ClamAV exit codes are `0` clean, `1` infected, `2` error, and `130` cancelled. Most Linux Defender subcommands accept `--json` for scripts.
+The source build now ships the canonical `linux-defender` command, and the pre-rename `clamui-scheduled-scan` and `clamui-apply-preferences` commands remain accepted as compatibility aliases. The `v0.8.1` GitHub release publishes x86_64/aarch64 Flatpak bundles and classic amd64/arm64 Snap packages; no Flathub or Snap Store listing exists. Headless use is available through `linux-defender scan`; run `linux-defender scan --help` for the current options. Its standard ClamAV exit codes are `0` clean, `1` infected, `2` error, and `130` cancelled. Most Linux Defender subcommands accept `--json` for scripts.
 
 ## Select the right scan
 

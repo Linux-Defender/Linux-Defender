@@ -111,10 +111,30 @@ class ReleaseCopyTests(TestCase):
             self.assertIn("NOTES-0.8.0.md", err)
             self.assertIn("references its own version 0.8.0", err)
 
+    def test_all_release_note_drafts_cannot_reference_their_own_version(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "docs/release").mkdir(parents=True)
+            (root / "docs/release/NOTES-0.8.0.md").write_text(
+                "# Linux Defender 0.8.0 — historical\n\nPrepared from 0.8.0.\n",
+                encoding="utf-8",
+            )
+            (root / "docs/release/NOTES-0.8.1.md").write_text(
+                "# Linux Defender 0.8.1 — draft\n\nBuilt on top of 0.8.1.\n",
+                encoding="utf-8",
+            )
+            (root / "RELEASE_NOTES.md").write_text("# Linux Defender 0.8.1\n", encoding="utf-8")
+            code, err = self.run_main(root, search=[])
+            self.assertEqual(code, 1)
+            self.assertIn("NOTES-0.8.1.md", err)
+            self.assertIn("references its own version 0.8.1", err)
+            self.assertNotIn("NOTES-0.8.0.md", err)
+
     def test_production_release_copy_includes_all_surfaces(self) -> None:
         for surface in ("SECURITY.md", "CHANGELOG.md", "RELEASE_NOTES.md", "CONTRIBUTING.md"):
             self.assertIn(checker.ROOT / surface, checker.SEARCH)
-        self.assertTrue((checker.ROOT / "docs/release/NOTES-0.8.0.md").is_file())
+        for draft in ("NOTES-0.8.1.md", "NOTES-0.8.0.md"):
+            self.assertTrue((checker.ROOT / "docs/release" / draft).is_file())
 
 
 class ProductionReleaseCopyTests(TestCase):

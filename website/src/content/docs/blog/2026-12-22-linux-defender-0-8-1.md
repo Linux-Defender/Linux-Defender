@@ -1,0 +1,50 @@
+---
+title: "Linux Defender 0.8.1 released"
+description: "A focused patch release: working Flatpak launch-at-login, quiet development shutdown, a guarded release blog, and hardened signing and dependency checks."
+# The local release-preparation date for the 0.8.1 patch.
+date: 2026-12-22T21:50:00-05:00
+authors:
+  - linuxdefender
+featured: true
+
+cover:
+  alt: "Linux Defender 0.8.1 shield beside Flatpak autostart, release blog guard and clean dev shutdown cards"
+  image: ../../../assets/blog/linux-defender-0-8-1.svg
+excerpt: "0.8.1 fixes Flatpak launch-at-login, makes tauri dev stop quietly, restores and guards the 0.8.0 release story, and hardens the release signer and website dependency pins."
+tags:
+  - release
+  - security
+  - desktop
+---
+
+Linux Defender 0.8.1 is available from the [GitHub release](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.1). Every artifact is built from the signed tag by GitHub Actions and carries the release signing key's detached signatures where the format supports them.
+
+The full release notes, including every asset and the checksum, are on the [release notes page](/Linux-Defender/docs/reference/release-notes/). Download and verify from the [release page](/Linux-Defender/docs/download/).
+
+## What changed
+
+### Flatpak launch-at-login actually launches
+
+The 0.8.0 Flatpak wrote `Exec="flatpak run io.github.linuxdefender.linuxdefender"` as a single quoted argument. Freedesktop and GIO treat that as one executable name, so the autostart entry was rejected and login could skip Linux Defender. In 0.8.1 the autostart writer builds an argument vector and quotes `flatpak`, `run` and the application id separately; AppImage paths remain one quoted argument, and empty or control-character arguments are rejected. If you already repaired your local 0.8.0 autostart entry, that valid entry continues to work after upgrading. Install the 0.8.1 Flatpak before toggling launch-at-login again, because the 0.8.0 bundle is immutable.
+
+### Development shutdown and warnings are clean
+
+`tauri dev` now launches through `scripts/tauri-graceful.sh`. A terminal interrupt (SIGINT), SIGTERM or SIGHUP becomes one SIGINT for the isolated session and exits 0 instead of showing Bun `script "dev" exited with code 143` or a failed `beforeDevCommand`; real failures remain non-zero and repeated interrupts escalate safely. The vendored glib patch now has crate-root lint allows for two newer-Rust lints, removing the 34 warnings while keeping its RUSTSEC-2024-0429 soundness fix.
+
+### The release story and future release stories are guarded
+
+The missing 0.8.0 release post is restored with its local SVG cover and linked first on the release notes page. Release posts now follow one template, are pinned as featured, and are checked by `scripts/check-release-blog.py` for the current version, cover, tags, intro links, section order, verification copy and release-notes ordering. The guard runs in `check-all.sh`, release readiness and the Release workflow preflight before any package build or draft.
+
+### Release signing, dependencies and CI are hardened
+
+`Sign Release Tag` can now be re-run after a release exists: an existing signed tag on `origin` is checked against its peeled commit and verified in a clean clone with the checked-in release key, then secret import, signing and pushing are skipped instead of failing. The signer compares the annotated tag object and peeled commit separately. The website lockfile pins `css-select@7.0.0` and `domutils@4.1.2` to clear the `domutils@3.2.2` advisories, and the cloud Actions gate reports truncated or malformed GitHub API responses as a loud deferral instead of crashing.
+
+## Upgrading
+
+Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the classic Snap packages are attached to the release. Existing 0.7.x and 0.8.0 settings, scan history, quarantine and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
+
+Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted. The Flatpak bundles and classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover both AppImages and the RPM helper packages, and DEB packages carry their package signatures.
+
+## Verify before you install
+
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. If you find a problem, open an issue with the version, distribution and relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).

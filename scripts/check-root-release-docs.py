@@ -10,6 +10,7 @@ stale 17-asset count from returning.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -90,11 +91,26 @@ def check(root: Path) -> list[str]:
     if "17 assets" in skill or "17-asset" in skill:
         failures.append("release skill still names the stale 17-asset count")
 
-    notes = read("docs/release/NOTES-0.8.0.md")
-    if "20-asset" not in notes:
-        failures.append("0.8.0 notes draft no longer records the 20-asset release set")
-    if "17-asset" in notes or "17 assets" in notes:
-        failures.append("0.8.0 notes draft still names the stale 17-asset count")
+    manifest = read("Cargo.toml")
+    version_match = re.search(r'^version\s*=\s*"([^"]+)"', manifest, re.M)
+    if not version_match:
+        failures.append("Cargo.toml has no workspace version for the current release notes draft")
+    else:
+        current_notes_rel = f"docs/release/NOTES-{version_match.group(1)}.md"
+        current_notes = read(current_notes_rel)
+        if not current_notes:
+            failures.append(f"current release notes draft is missing: {current_notes_rel}")
+        elif "20-asset" not in current_notes:
+            failures.append(f"{current_notes_rel} does not record the 20-asset release set")
+
+    notes_dir = root / "docs/release"
+    if notes_dir.is_dir():
+        for notes_path in sorted(notes_dir.glob("NOTES-*.md")):
+            notes_text = notes_path.read_text(encoding="utf-8", errors="replace")
+            if "17-asset" in notes_text or "17 assets" in notes_text:
+                failures.append(
+                    f"{notes_path.relative_to(root)} still names the stale 17-asset count"
+                )
 
     readiness = read("docs/release/READINESS.md")
     if "RELEASING.md#live-verification-boundaries" not in readiness:
