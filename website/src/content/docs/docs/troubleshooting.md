@@ -69,6 +69,8 @@ The daemon backend needs host `clamd` and `clamdscan`, a running daemon, and a s
 
 Check the daemon on Debian-family hosts with `sudo systemctl status clamav-daemon`, start it with `sudo systemctl enable --now clamav-daemon`, and confirm the client with `clamdscan --version`.
 
+On Fedora/RHEL hosts the service is usually `clamd@scan` and the configuration is `/etc/clamd.d/scan.conf`. If `systemctl status clamd@scan` reports `start-limit-hit`, inspect `journalctl -u clamd@scan -n 50`, reset the failed state with `sudo systemctl reset-failed clamd@scan`, and check the configured socket mode/group plus SELinux denials (`sudo ausearch -m avc -ts recent` or the audit log) before starting it again. An SELinux denial or a bad host configuration can stop every restart attempt; Linux Defender reports the host service state and does not change SELinux policy or unit files on its own. The daemon is optional: **Auto** falls back to `clamscan` when it is unavailable, and scheduled scans run with the configured backend. Flatpak builds call the host service through `flatpak-spawn --host`.
+
 Daemon scans use a protected transport for long paths. A name containing a newline or carriage return is sent through `clamdscan` stdin instead of the newline-delimited file list, so one unusual name does not abort the rest of the scan. Unix file names cannot contain NUL bytes.
 
 ## A scan says no virus database was found

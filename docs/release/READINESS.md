@@ -6,6 +6,47 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (ClamUI issue #674 review, Fedora daemon troubleshooting and tracker refresh)
+
+- The manual Upstream Freshness run on `bf1d354a`
+  ([run 51427112711](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51427112711))
+  was queued while local `check-upstream-freshness.py` reported one drift:
+  `clamui-issues` moved 32 → 33 because
+  [linx-systems/clamui#674](https://github.com/linx-systems/clamui/issues/674)
+  (`How to fix Scanner Daemon (clamd) on Fedora?`) opened on 2026-12-23. The
+  queued run was cancelled after confirming the drift so it could not fail on
+  stale code; repository head `99984e98`, release `v0.6.2`, site, blog and the
+  empty PR tracker were unchanged.
+- Reviewed the issue body and all three screenshots: ClamUI 0.6.2 Flatpak on
+  Fedora 45 KDE, host ClamAV 1.4.7 installed, `clamd@scan` in
+  `start-limit-hit`, and questions about whether the daemon is needed and
+  whether SELinux is involved. No upstream code commit or PR exists; this is a
+  host ClamAV service/SELinux support question. Linux Defender already detects
+  Fedora's `clamd@scan`/`/etc/clamd.d/scan.conf`, uses host ClamAV under Flatpak
+  via `flatpak-spawn --host`, and keeps **Auto**/`clamscan` working without the
+  daemon. Added Fedora daemon recovery (`systemctl reset-failed clamd@scan`,
+  `journalctl -u clamd@scan`, socket mode/group and SELinux audit check) and
+  optional-daemon/scheduled-scan guidance to
+  `website/src/content/docs/docs/troubleshooting.md` and
+  `website/src/content/docs/docs/guides/faq.md` plus both `mdx-reference`
+  mirrors.
+- Refreshed `parity-lock.json` `clamui-issues` to count 33, digest
+  `9cfacc778639b58b63e5b97f12b22eafde4f2d125ec99494cef9f78e9c3d8300`, reviewed
+  2026-12-23, and synced `PARITY-MATRIX.md`, `STATUS.md`, `CHANGELOG.md` and the
+  ledgers. No application, catalog, packaging, screenshot or source pin changed.
+- Proof before signing: local `check-upstream-freshness.py` zero drift,
+  `test_mdx_reference.py`, website check/build and built-link checks, all static
+  checks/full audit, and every workflow dispatched/run on the final tip green
+  (including manual Desktop Accessibility, Validate Website and Upstream
+  Freshness) plus the deep audit and `release-readiness.py --check-ci` output
+  `READY: no tag created.`. The final commit is re-verified before the signed-tag
+  workflow runs for `v0.8.1`.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run. `v0.8.0` remains immutable at
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; `v0.8.1` remains untagged and
+  unpublished.
+
 ### Update 2026-12-23 (Desktop Accessibility 740px Preferences select and 360px Preferences header fixes)
 
 - The manual Desktop Accessibility run on `1d8ce814`

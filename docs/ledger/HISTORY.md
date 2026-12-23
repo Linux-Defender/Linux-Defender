@@ -1,3 +1,35 @@
+## 2026-12-23 ClamUI issue #674 review, Fedora daemon guidance and tracker refresh
+
+The manual Upstream Freshness workflow on `bf1d354a`
+([run 51427112711](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51427112711))
+was queued while the local `check-upstream-freshness.py` reported one drift:
+`clamui-issues` moved from 32 to 33 open issues because
+[linx-systems/clamui#674](https://github.com/linx-systems/clamui/issues/674)
+(`How to fix Scanner Daemon (clamd) on Fedora?`) opened on 2026-12-23. The
+repository head `99984e98`, release `v0.6.2`, site, blog and zero-PR tracker were
+unchanged. The queued run was cancelled because the drift was already known and
+fixed in the next commit.
+
+Reviewed the issue body and all three screenshots: ClamUI 0.6.2 Flatpak on
+Fedora 45 KDE, host ClamAV 1.4.7 installed, `clamd@scan` failing with
+`start-limit-hit`, and the reporter asking whether the daemon is necessary and
+whether SELinux is involved. No upstream code commit or pull request fixes it;
+it is a host ClamAV service/SELinux support question. Linux Defender already
+detects Fedora's `clamd@scan`/`/etc/clamd.d/scan.conf`, uses host ClamAV under
+Flatpak through `flatpak-spawn --host`, and keeps **Auto**/`clamscan` working
+when the daemon is unavailable. Added Fedora `clamd@scan` recovery,
+`systemctl reset-failed`/journal/SELinux-denial checks and optional-daemon
+guidance to `website/src/content/docs/docs/troubleshooting.md` and
+`website/src/content/docs/docs/guides/faq.md` plus their `mdx-reference`
+mirrors. Refreshed `parity-lock.json` `clamui-issues` to count 33, digest
+`9cfacc778639b58b63e5b97f12b22eafde4f2d125ec99494cef9f78e9c3d8300`, reviewed
+2026-12-23; synced parity matrix/status, readiness, changelog and ledgers. No
+application, catalog, packaging, screenshot or source pin changed. The final
+commit must pass the MDX/website/docs/full static and deep checks plus every
+workflow run on its tip before `v0.8.1` is signed; live host SELinux/systemd
+repairs remain human boundaries, `v0.8.0` remains immutable at `997b2625`,
+and 0.8.1 remains untagged and unpublished.
+
 ## 2026-12-23 Desktop Accessibility 740px Preferences select and 360px Preferences header follow-up
 
 The manual Desktop Accessibility run on `1d8ce814`

@@ -59,6 +59,8 @@ Yes, especially for heuristic, packed, administrative, and potentially unwanted 
 
 They can be CPU- and disk-intensive. A running daemon avoids reloading definitions and is best for recurring scans. Prefer targeted schedules and narrow, justified exclusions; do not reduce protection or set unlimited archive limits merely for speed.
 
+`clamd` is optional. **Auto** falls back to `clamscan` when the daemon is unavailable, and scheduled scans run with the configured backend. On Fedora, the daemon unit is usually `clamd@scan` and its configuration is `/etc/clamd.d/scan.conf`; a `start-limit-hit` failure or SELinux denial is a host service issue, covered in [troubleshooting](/Linux-Defender/docs/troubleshooting/).
+
 ## Is quarantine safe?
 
 See [quarantine](/Linux-Defender/docs/guides/quarantine/) for how payloads are stored and restored.
