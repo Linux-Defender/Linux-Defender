@@ -4,15 +4,15 @@
 
 ### Fixed
 
+- Release blog posts now follow one checked template and a release cannot build a draft without one: `docs/release/BLOG-POST-TEMPLATE.md` defines the shared frontmatter, release/notes/download intro links, `What changed` -> `Upgrading` -> `Verify before you install` order, verification copy and `featured: true` pinning. The 0.7.5, 0.7.6 and 0.8.0 posts were aligned to it (0.7.5 gained the verification section, 0.7.6 gained Upgrading and the security/verify wording, and all three are pinned in the blog's Featured posts group). `scripts/check-release-blog.py` fails closed on missing current-version posts, duplicate versions, template drift, cover/tag/link drift and release-notes ordering; it is wired into `scripts/check-all.sh`, `scripts/release-readiness.py` and the Release workflow preflight (checkout plus blocking validation before package builds or the draft), guarded by `scripts/check-workflows.py` and covered by 22 new release-blog tests plus workflow/root-release mutations.
 - Restored the missing 0.8.0 release story on the website: added
   `website/src/content/docs/blog/2026-12-22-linux-defender-0-8-0.md` with the
   local SVG cover `website/src/assets/blog/linux-defender-0-8-0.svg`, linked it
   first from the release-notes page, updated the public blog-count wording, and
   pointed website Lighthouse/axe coverage at the newest post.
-  `scripts/check-blog-discussions.py` now fails closed when the current
-  `Cargo.toml` version has no release post, GitHub-release link, release-notes
-  link, existing local SVG cover, or release-notes-page link (21 tests including
-  three mutations). `scripts/check-blog-widgets.py` now excludes numbered blog
+  The release-post checks first added to `scripts/check-blog-discussions.py`
+  now live in `scripts/check-release-blog.py` (expanded above with 22 tests).
+  `scripts/check-blog-widgets.py` now excludes numbered blog
   pagination from post checks, with a regression test in
   `scripts/tests/test_ui_guards.py` (17 tests). Proof: website build 50 pages,
   built links, RSS 6 items, blog widgets 6 posts/32 docs clean, `bun run check`,

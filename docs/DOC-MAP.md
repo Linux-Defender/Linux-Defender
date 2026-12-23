@@ -243,6 +243,7 @@ forgotten or orphaned.
 
 ## Release records: readiness, 0.8.0 notes and store submission
 
+- [docs/release/BLOG-POST-TEMPLATE](release/BLOG-POST-TEMPLATE.md)
 - [docs/release/NOTES-0.8.0](release/NOTES-0.8.0.md)
 - [docs/release/READINESS](release/READINESS.md)
 - [docs/release/README](release/README.md)

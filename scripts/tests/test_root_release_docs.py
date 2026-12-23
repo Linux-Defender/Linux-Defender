@@ -102,6 +102,34 @@ class RootReleaseDocsTests(unittest.TestCase):
         failures = checker.check(root)
         self.assertTrue(any("canonical live-verification boundaries" in f for f in failures), failures)
 
+    def test_release_blog_procedure_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "docs/release/BLOG-POST-TEMPLATE.md"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "some blog template"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("RELEASING.md lost required release procedure text" in f for f in failures)
+            and any(marker in f for f in failures),
+            failures,
+        )
+
+    def test_release_blog_guard_step_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "scripts/check-release-blog.py"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "a manual blog check"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("RELEASING.md lost required release procedure text" in f for f in failures)
+            and any(marker in f for f in failures),
+            failures,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -125,6 +125,18 @@ def main() -> int:
     else:
         notes.append(consistency.stdout.strip())
 
+    release_blog = subprocess.run(
+        [sys.executable, "scripts/check-release-blog.py"], cwd=ROOT, capture_output=True, text=True
+    )
+    if release_blog.returncode != 0:
+        problems.append(
+            "release blog post template/current-version check failed:\n"
+            + release_blog.stdout
+            + release_blog.stderr
+        )
+    else:
+        notes.append(release_blog.stdout.strip())
+
     version = re.search(r'^version\s*=\s*"([^"]+)"', read_text(ROOT / "Cargo.toml"), re.M)
     if not version:
         problems.append("cannot read workspace version")

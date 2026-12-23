@@ -290,6 +290,8 @@ python3 scripts/tests/test_release_copy.py >/dev/null || fail "release copy guar
 python3 scripts/check-semantic-colors.py || fail "caution states must not use error colours"
 python3 scripts/check-rss-feed.py
 python3 scripts/check-blog-widgets.py
+python3 scripts/check-release-blog.py || fail "release blog posts drifted from the release template"
+python3 scripts/tests/test_release_blog.py >/dev/null || fail "release blog guard tests"
 python3 scripts/check-blog-discussions.py || fail "a blog post has no documented discussion thread"
 python3 scripts/tests/test_blog_discussions.py >/dev/null || fail "blog discussion guard tests"
 python3 scripts/check-site-security-headers.py || fail "RSS feed"

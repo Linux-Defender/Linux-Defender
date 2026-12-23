@@ -6,6 +6,35 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (release blog template, preflight guard and featured pinning)
+
+- `docs/release/BLOG-POST-TEMPLATE.md` now owns the release-post shape used by
+  the 0.7.5, 0.7.6 and 0.8.0 posts: exact title, dated slug, local SVG cover,
+  `featured: true` (pinned in the blog's Featured posts group), release/notes/
+  download intro links, `What changed` -> `Upgrading` -> `Verify before you
+  install` and the checksum/fingerprint/security block. 0.7.5 and 0.7.6 gained
+  only the missing sections/verification wording; their historical content was
+  kept, and all three posts now carry `featured: true`.
+- `scripts/check-release-blog.py` replaces the release-post subset that lived
+  in `scripts/check-blog-discussions.py`. It fails closed when the current
+  `Cargo.toml` version lacks a post, a version is duplicated, a release post
+  drifts from the template (frontmatter, cover, tags, intro links, section order
+  or verification copy), the release-notes page misses or misorders a post, or
+  the template loses a required marker. It runs in `scripts/check-all.sh`,
+  `scripts/release-readiness.py` and the Release workflow preflight, which now
+  checks out the tagged tree and blocks on the guard before any package build or
+  draft. `scripts/check-workflows.py` fails closed if that checkout/blocking
+  step is removed, and `scripts/tests/test_release_blog.py` (22 tests),
+  `scripts/tests/test_workflow_triggers.py` (39 tests) and
+  `scripts/tests/test_root_release_docs.py` (10 tests) pin those failures.
+- `RELEASING.md` has a release-blog step and live-surface check; the docs index,
+  scripts index, website development guide, release-notes page and docs skill
+  point at the template and guard. Proof: release guard, workflow/root-release
+  guards and tests, Python import/scripts-index/dead-file/doc-link guards,
+  regenerated `docs/DOC-MAP.md`, website build/a11y/widget/discussion/RSS
+  checks, and the full static/deep audit on the final tree. `v0.8.0` remains at
+  `997b2625`; no tag or published release was modified.
+
 ### Update 2026-12-22 (0.8.0 release blog post restored with guard)
 
 - Added the missing release post at

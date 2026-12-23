@@ -3,7 +3,9 @@
 **Where this sits:** [docs](../README.md) › release · [project README](../../README.md)
 
 This folder owns what is ready to ship and what the next release says:
-the [readiness report](READINESS.md), the [0.8.0 release notes](NOTES-0.8.0.md) and the [store submission record](STORES.md).
+the [readiness report](READINESS.md), the [0.8.0 release notes](NOTES-0.8.0.md),
+the [release blog post template](BLOG-POST-TEMPLATE.md) and the
+[store submission record](STORES.md).
 It is not the revival decision - that lives with the dead line it came from -
 and it does not own the changelog or the tag.
 
@@ -24,6 +26,7 @@ and it does not own the changelog or the tag.
 | --- | --- |
 | [READINESS.md](READINESS.md) | What is ready to ship, which commands prove it, and what still needs a human? |
 | [NOTES-0.8.0.md](NOTES-0.8.0.md) | What does the 0.8.0 release say, and which store channels remain unpublished? |
+| [BLOG-POST-TEMPLATE.md](BLOG-POST-TEMPLATE.md) | What shape must every release blog post follow, and how is it guarded? |
 | [STORES.md](STORES.md) | How do the AUR, Flathub and Snap channels get published, and what is waiting on a human? |
 
 ## Adding a record

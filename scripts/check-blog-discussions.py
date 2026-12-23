@@ -26,8 +26,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BLOG = ROOT / "website" / "src" / "content" / "docs" / "blog"
 DOC = ROOT / "docs" / "documentation" / "BLOG-COMMENTS.md"
 ROUTE = ROOT / "website" / "src" / "components" / "StarlightMarkdownContent.astro"
-VERSION_FILE = ROOT / "Cargo.toml"
-RELEASE_NOTES_PAGE = ROOT / "website" / "src" / "content" / "docs" / "docs" / "reference" / "release-notes.mdx"
 SITE = "https://linux-defender.github.io/Linux-Defender"
 REPO = "Linux-Defender/Linux-Defender"
 TERM_PREFIX = "Linux Defender blog: "
@@ -115,59 +113,6 @@ def check(posts_list: list[dict[str, str]], body: str) -> list[str]:
         problems.append("StarlightMarkdownContent.astro no longer derives the term from the route id")
     if "{title}" not in body or "{blog_url}" not in body:
         problems.append("the discussion body must interpolate {title} and {blog_url}")
-    return problems
-
-
-def release_post_problems(posts_list: list[dict[str, str]]) -> list[str]:
-    """The current release must have a real post, cover and notes link.
-
-    A release is not finished when the GitHub release exists and the blog still
-    stops at the previous version. Read the version from Cargo.toml so a future
-    bump fails closed until its release post exists, links the release and the
-    notes page, and carries an existing local SVG cover.
-    """
-    problems: list[str] = []
-    try:
-        manifest = VERSION_FILE.read_text(encoding="utf-8")
-    except OSError:
-        return ["Cargo.toml is unreadable; cannot verify the latest release post"]
-    match = re.search(r'^version = "([^"]+)"', manifest, re.M)
-    if not match:
-        return ["Cargo.toml has no version; cannot verify the latest release post"]
-    version = match.group(1)
-    expected_title = f"Linux Defender {version} released"
-    matches = [post for post in posts_list if post["title"] == expected_title]
-    if not matches:
-        return [
-            f'no release blog post for the current version {version}: '
-            f'expected a post titled "{expected_title}"'
-        ]
-    post = matches[-1]
-    post_path = BLOG / f'{post["slug"]}.md'
-    try:
-        text = post_path.read_text(encoding="utf-8")
-    except OSError:
-        return [f'{post["slug"]} cannot be read']
-    if f"releases/tag/v{version}" not in text:
-        problems.append(f'{post["slug"]} does not link the v{version} GitHub release')
-    if "/Linux-Defender/docs/reference/release-notes/" not in text:
-        problems.append(f'{post["slug"]} never links the release notes page')
-    cover = re.search(r"image:\s*(\.\./\.\./\.\./assets/blog/[^\s]+)", text)
-    if not cover:
-        problems.append(f'{post["slug"]} has no local blog cover image')
-    else:
-        cover_path = (BLOG / cover.group(1)).resolve()
-        if not cover_path.is_file():
-            problems.append(f'{post["slug"]} cover image {cover.group(1)} is missing')
-        elif cover_path.suffix != ".svg":
-            problems.append(f'{post["slug"]} cover must be a local SVG')
-    try:
-        notes = RELEASE_NOTES_PAGE.read_text(encoding="utf-8")
-    except OSError:
-        problems.append("website/src/content/docs/docs/reference/release-notes.mdx is missing")
-    else:
-        if f'/Linux-Defender/blog/{post["slug"]}' not in notes:
-            problems.append(f'{post["slug"]} is missing from the release-notes page')
     return problems
 
 
@@ -385,7 +330,6 @@ def main() -> int:
     posts_list = posts()
     problems = check(posts_list, body)
     problems.extend(title_source_problems())
-    problems.extend(release_post_problems(posts_list))
     if problems:
         print("Blog discussion problems:", file=sys.stderr)
         for problem in problems:

@@ -190,6 +190,8 @@ Do not use `-g` or bulk-install an upstream repository. Imported payloads belong
 
 ### Blog comments and the website security headers
 
+Every `Linux Defender X.Y.Z released` post follows the [release blog post template](https://github.com/Linux-Defender/Linux-Defender/blob/main/docs/release/BLOG-POST-TEMPLATE.md) and the shape of the existing release posts: a dated slug, a local SVG cover, release/notes/download intro links, `What changed`, `Upgrading` and `Verify before you install` sections, and `featured: true` so release posts stay pinned in the blog's Featured posts group. `scripts/check-release-blog.py` fails closed when the current version has no post, when any release post drifts, or when the release-notes page is missing or misorders it; the same guard runs in `check-all.sh`, `release-readiness.py` and the Release workflow preflight before package builds or a draft release.
+
 Blog posts carry a share control and a comment section; docs pages have neither, and `scripts/check-blog-widgets.py` fails if that flips either way. Comments are stored as
 GitHub Discussions through [giscus](https://giscus.app), which needs the giscus GitHub App
 installed on this repository - without it the widget renders an installation notice, so

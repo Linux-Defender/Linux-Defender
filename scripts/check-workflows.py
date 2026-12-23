@@ -307,6 +307,50 @@ def main() -> int:
     release_needs = [release_needs] if isinstance(release_needs, str) else (release_needs or [])
     if "preflight" not in release_needs:
         failures.append("release.yml: release must need preflight")
+    # Preflight must run the release-blog guard on the tagged tree before any
+    # package job or draft begins, and the step must be blocking.
+    preflight_steps = (
+        preflight.get("steps", []) if isinstance(preflight, dict) else []
+    )
+    if not isinstance(preflight_steps, list):
+        preflight_steps = []
+    checkout_index = next(
+        (
+            index
+            for index, step in enumerate(preflight_steps)
+            if isinstance(step, dict)
+            and str(step.get("uses", "")).startswith("actions/checkout@")
+        ),
+        -1,
+    )
+    blog_index = next(
+        (
+            index
+            for index, step in enumerate(preflight_steps)
+            if isinstance(step, dict)
+            and "scripts/check-release-blog.py" in str(step.get("run", ""))
+        ),
+        -1,
+    )
+    if checkout_index == -1:
+        failures.append(
+            "release.yml: preflight must checkout the tagged tree before release blog validation"
+        )
+    if blog_index == -1:
+        failures.append(
+            "release.yml: preflight must run scripts/check-release-blog.py before builds/draft"
+        )
+    else:
+        if checkout_index != -1 and blog_index < checkout_index:
+            failures.append(
+                "release.yml: preflight must checkout before running scripts/check-release-blog.py"
+            )
+        blog_step = preflight_steps[blog_index]
+        blog_run = str(blog_step.get("run", ""))
+        if "||" in blog_run or blog_step.get("continue-on-error") is True:
+            failures.append(
+                "release.yml: release blog validation step must be blocking (no ||, no continue-on-error)"
+            )
 
     # The signer creates the local tag, verifies it, and then pushes it. A
     # local existence check after `git tag -s` always fails (the first 0.8.0

@@ -1,3 +1,34 @@
+## 2026-12-22 Release blog template, preflight guard and featured pinning
+
+The 0.8.0 post had been restored, but release posts were still only loosely
+guarded: there was no template for the next release, the Release workflow did
+not require a post, and the release posts were not pinned. The 0.7.5, 0.7.6 and
+0.8.0 posts also differed in structure.
+
+Added `docs/release/BLOG-POST-TEMPLATE.md` with the common frontmatter, intro
+links, `What changed` -> `Upgrading` -> `Verify before you install` order,
+checksum/fingerprint/security copy and `featured: true` pinning. Aligned the
+three release posts to it additively (0.7.5 gained `## Verify before you
+install`, 0.7.6 gained `## Upgrading` and the shared security sentence) and
+pinned all three in the blog's Featured posts group. The release-notes page and
+website development guide now name the template.
+
+Moved the release-post checks out of `scripts/check-blog-discussions.py` into
+`scripts/check-release-blog.py`, which validates the current Cargo version,
+duplicate versions, template markers, dated slug, cover/alt/SVG, tags, intro
+links, section order/subsection, verification copy, `featured: true` pinning,
+and release-notes presence/order. Wired it into `scripts/check-all.sh`,
+`scripts/release-readiness.py` and the Release workflow preflight (checkout plus
+a blocking validation step before any package build or draft).
+`scripts/check-workflows.py` guards that preflight wiring, and tests cover the
+mutations. Updated `RELEASING.md` with the release-blog step and live-surface
+check, plus the scripts index, docs index, readiness report, request ledger and
+changelog. Proof: `test_release_blog.py` 22 tests, migrated
+`test_blog_discussions.py` 17 tests, `test_workflow_triggers.py` 39 tests,
+`test_root_release_docs.py` 10 tests, all guards, regenerated doc map, website
+build/a11y/widget/RSS/feed checks and full static/deep audit. `v0.8.0` remains
+at `997b2625`; no tag or release was moved.
+
 ## 2026-12-22 Missing 0.8.0 release blog post restored and guarded
 
 The 0.8.0 release was published with a 20-asset GitHub release and updated

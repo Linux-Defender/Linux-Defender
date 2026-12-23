@@ -6,6 +6,7 @@ description: "Tray activity, grouped network sockets, optional in-window title b
 date: 2026-12-06T14:23:48-05:00
 authors:
   - linuxdefender
+featured: true
 
 cover:
   alt: "Linux Defender 0.7.5 shield beside a tray status chip and terminal"
@@ -50,5 +51,9 @@ Swedish joins the other nine catalogs at 1,675 translated messages, including th
 ## Upgrading
 
 Signed packages, the AppImage, and the Flatpak bundles are attached to the release. Existing 0.7.x settings, scan history, quarantine, and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
+
+## Verify before you install
+
+Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The Flatpak bundles are checksummed but not GPG-signed; the detached AppImage signature covers the AppImage asset.
 
 If you find a problem, open an issue with the version, distribution, and the relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).

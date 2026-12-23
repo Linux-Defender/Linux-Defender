@@ -5,6 +5,7 @@ description: "Ten host families, attention-first Audit, a searchable Guide index
 date: 2026-12-22T06:21:44-05:00
 authors:
   - linuxdefender
+featured: true
 
 cover:
   alt: "Linux Defender 0.8.0 shield beside Audit, Guide index, YARA-X and release-asset cards"

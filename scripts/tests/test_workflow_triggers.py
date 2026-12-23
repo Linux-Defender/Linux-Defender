@@ -678,5 +678,48 @@ class WorkflowTriggerGuardTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("missing preflight job", result.stderr)
 
+    def test_release_preflight_blog_guard_cannot_be_removed(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        step = (
+            "      - name: Validate release blog post\n"
+            "        run: python3 scripts/check-release-blog.py\n"
+        )
+        self.assertIn(step, text)
+        path.write_text(text.replace(step, "", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("preflight must run scripts/check-release-blog.py", result.stderr)
+
+    def test_release_preflight_blog_guard_must_be_blocking(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        old = "        run: python3 scripts/check-release-blog.py\n"
+        self.assertIn(old, text)
+        path.write_text(
+            text.replace(old, "        run: python3 scripts/check-release-blog.py || true\n", 1),
+            encoding="utf-8",
+        )
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("release blog validation step must be blocking", result.stderr)
+
+    def test_release_preflight_blog_guard_requires_checkout(self) -> None:
+        root = self.fixture()
+        path = root / ".github/workflows/release.yml"
+        text = path.read_text(encoding="utf-8")
+        checkout = (
+            "        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n"
+            "        with:\n"
+            "          persist-credentials: false\n"
+        )
+        self.assertIn(checkout, text)
+        path.write_text(text.replace(checkout, "", 1), encoding="utf-8")
+        result = run(root)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("preflight must checkout", result.stderr)
+
 if __name__ == "__main__":
     unittest.main()

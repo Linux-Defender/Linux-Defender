@@ -62,17 +62,6 @@ class DiscussionTests(TestCase):
         self.doc.parent.mkdir(parents=True)
         self.route = self.root / "website/src/components/StarlightMarkdownContent.astro"
         self.route.parent.mkdir(parents=True)
-        self.version = self.root / "Cargo.toml"
-        self.version.write_text('[workspace]\nversion = "0.7.6"\n', encoding="utf-8")
-        self.notes = self.root / "website/src/content/docs/docs/reference/release-notes.mdx"
-        self.notes.parent.mkdir(parents=True)
-        self.notes.write_text(
-            "- [Linux Defender 0.7.6 released](/Linux-Defender/blog/2026-12-06-linux-defender-0-7-6)\n",
-            encoding="utf-8",
-        )
-        self.cover = self.root / "website/src/assets/blog/test.svg"
-        self.cover.parent.mkdir(parents=True)
-        self.cover.write_text("<svg xmlns=\"http://www.w3.org/2000/svg\"/>\n", encoding="utf-8")
         self.write_post("2026-12-06-linux-defender-0-7-6", POST)
         self.doc.write_text(DOC, encoding="utf-8")
         self.route.write_text(ROUTE, encoding="utf-8")
@@ -89,8 +78,6 @@ class DiscussionTests(TestCase):
             mock.patch.object(checker, "BLOG", self.blog),
             mock.patch.object(checker, "DOC", self.doc),
             mock.patch.object(checker, "ROUTE", self.route),
-            mock.patch.object(checker, "VERSION_FILE", self.version),
-            mock.patch.object(checker, "RELEASE_NOTES_PAGE", self.notes),
             mock.patch("sys.argv", ["check-blog-discussions.py"]),
             contextlib.redirect_stdout(io.StringIO()),
             contextlib.redirect_stderr(err),
@@ -101,24 +88,6 @@ class DiscussionTests(TestCase):
     def test_a_consistent_post_passes(self) -> None:
         code, err = self.run_guard()
         self.assertEqual(code, 0, err)
-
-    def test_missing_current_release_post_fails(self) -> None:
-        self.version.write_text('[workspace]\nversion = "0.8.0"\n', encoding="utf-8")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("no release blog post for the current version 0.8.0", err)
-
-    def test_release_post_missing_from_notes_page_fails(self) -> None:
-        self.notes.write_text("- [Some other link](/Linux-Defender/blog/)\n", encoding="utf-8")
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("is missing from the release-notes page", err)
-
-    def test_release_post_cover_must_exist(self) -> None:
-        self.cover.unlink()
-        code, err = self.run_guard()
-        self.assertEqual(code, 1)
-        self.assertIn("cover image", err)
 
     def test_the_term_is_derived_from_the_route(self) -> None:
         with mock.patch.object(checker, "BLOG", self.blog):
@@ -233,26 +202,6 @@ class DiscussionTests(TestCase):
         ):
             self.assertEqual(checker.sync(posts, "b", "c", apply=False), 1)
         self.assertIn("cannot bind", err.getvalue())
-
-    def test_a_release_post_and_the_release_notes_link_each_other(self) -> None:
-        """Both ways or neither: a release post without the notes is a dead end.
-
-        RELEASE_NOTES.md is one canonical document rendered on the site and
-        attached to the GitHub release. A release post that only links the
-        binary download hides the written record, and a notes page that only
-        lists assets hides the blog.
-        """
-        blog = checker.ROOT / "website/src/content/docs/blog"
-        notes = checker.ROOT / "website/src/content/docs/docs/reference/release-notes.mdx"
-        notes_text = notes.read_text(encoding="utf-8")
-        posts = sorted(blog.glob("*.md"))
-        release_posts = [p for p in posts if " released" in p.read_text(encoding="utf-8").split("\n")[1]]
-        self.assertTrue(release_posts, "no release post found; the pairing check would pass vacuously")
-        for post in release_posts:
-            text = post.read_text(encoding="utf-8")
-            self.assertIn("/Linux-Defender/docs/reference/release-notes/", text, f"{post.name} never links the release notes")
-            self.assertIn(f"/Linux-Defender/blog/{post.stem}", notes_text, f"{post.name} is missing from the release notes page")
-        self.assertIn("/Linux-Defender/blog/", notes_text)
 
     def test_the_maintainer_policy_is_readable_and_honoured(self) -> None:
         """The tab was cleared on purpose; a maintenance run must not refill it."""

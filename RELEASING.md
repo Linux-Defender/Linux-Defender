@@ -7,6 +7,7 @@ operations and the checks a maintainer runs; the dated proof that the current
 tree is ready lives in [docs/release/READINESS.md](docs/release/READINESS.md),
 the next release prose lives in [docs/release/NOTES-0.8.0.md](docs/release/NOTES-0.8.0.md),
 and store publishing lives in [docs/release/STORES.md](docs/release/STORES.md).
+Release blog posts follow the [release blog post template](docs/release/BLOG-POST-TEMPLATE.md).
 The assistant skill at
 [ai/skills/linux-defender-release/SKILL.md](ai/skills/linux-defender-release/SKILL.md)
 is a pointer to this file, not a second procedure.
@@ -62,7 +63,7 @@ rather than assuming the draft is current.
    - `flathub/RELEASE_NOTES.md` (`# Linux Defender X.Y.Z release description`)
    - `aur/PKGBUILD` and `aur/linux-defender-privileged-helper/PKGBUILD`
      (`pkgver`, and `_commit` only if the AUR pin is being prepared; the
-     checksum is re-pinned after the release exists in step 6), then regenerate
+     checksum is re-pinned after the release exists in section 4), then regenerate
      both `.SRCINFO` files with `makepkg --printsrcinfo` rather than editing
      them by hand
    - `website/src/content/latest-release.ts` (`DOCUMENTED_VERSION`)
@@ -74,26 +75,39 @@ rather than assuming the draft is current.
    `` `vX.Y.Z` is the latest published release `` exactly once. The tag signer
    and release workflow both fail closed if either is missing. Never mention
    the same version as an earlier release.
-3. **Close the changelog.** Move the `[Unreleased]` entries under
+3. **Publish the release blog post.** Write
+   `website/src/content/docs/blog/YYYY-MM-DD-linux-defender-X-Y-Z.md` and its
+   local SVG cover `website/src/assets/blog/linux-defender-X-Y-Z.svg` from the
+   [release blog post template](docs/release/BLOG-POST-TEMPLATE.md). Match the
+   0.7.5, 0.7.6 and 0.8.0 posts: the exact `Linux Defender X.Y.Z released`
+   title, `featured: true` pinning, release/notes/download intro links,
+   `## What changed` with at least one `###` subsection, `## Upgrading`, and
+   `## Verify before you install` with `SHA256SUMS`, the release fingerprint
+   and the security link. List the new post first on
+   `website/src/content/docs/docs/reference/release-notes.mdx`.
+   `scripts/check-release-blog.py` enforces the template and current version;
+   it runs in `check-all.sh`, `release-readiness.py`, and the Release
+   workflow's preflight before any package build or draft release.
+4. **Close the changelog.** Move the `[Unreleased]` entries under
    `## [X.Y.Z] - YYYY-MM-DD`, leave an empty `## [Unreleased]` section for the
    next cycle, and keep the provenance/coverage checks green. Update the
    website release notes, docs, and package READMEs only where their live
    status claims change; do not rewrite historical records.
-4. **Regenerate and sync.** Run `bash scripts/update-all.sh` to regenerate the
+5. **Regenerate and sync.** Run `bash scripts/update-all.sh` to regenerate the
    POT/catalogs, translation review and doc map (its final verification runs
    `check-all.sh`, which needs a clean committed tree; if you run it before
    committing, run it again after committing). Refresh screenshots only when
    visual sources changed (the screenshot digest and the capture commit must
    stay in sync); `update-all.sh --full` refreshes locked packaging sources when
    dependencies changed.
-5. **Check upstream pins before cutting.** Run
+6. **Check upstream pins before cutting.** Run
    `python3 scripts/check-upstream-freshness.py`. A pin is **never refreshed
    just to make the checker green**: read every commit between the recorded pin
    and the reported head, port what applies, and record the reviewed range in
    the parity matrix, status, and history as described in
    [docs/upstream/FRESHNESS.md](docs/upstream/FRESHNESS.md). Zero drift is a
    release precondition; an unreviewed bump would silently drop upstream work.
-6. **Commit, push and run the gates on the exact commit.** The
+7. **Commit, push and run the gates on the exact commit.** The
    `check-all.sh` freshness gate requires a clean committed tree, and
    `release-readiness.py` requires the commit to equal `origin/main`; do not
    expect either to pass while release edits are uncommitted. Commit the
@@ -255,6 +269,10 @@ Then verify the live surfaces:
 - The deployed website shows `DOCUMENTED_VERSION` (`X.Y.Z`) and its install
   commands; the `Deploy website` workflow on the release commit is green and the
   live page matches (bump the site constant in the release commit, not after).
+- The release blog post is live at
+  `/blog/YYYY-MM-DD-linux-defender-X-Y-Z/` with its local cover, is linked
+  first on `/docs/reference/release-notes/`, appears in the blog's Featured
+  posts group and RSS feed, and carries the same version as the release.
 - After publishing, dispatch `gh workflow run deploy-website.yml --ref main` and
   wait for green. The site header resolves the latest GitHub release at build
   time, so the release-prep deploy (built while `vX.Y.Z` was still a draft)
