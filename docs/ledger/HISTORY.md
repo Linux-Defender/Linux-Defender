@@ -1,3 +1,19 @@
+## 2026-12-23 Fix README Release badge to show the latest successful dispatch
+
+The README `Release` badge pointed at the bare `release.yml/badge.svg` URL,
+which GitHub resolves from the last default-branch run; the retired old
+`main`-push run `46063912546` left it red even though the canonical release
+dispatch runs succeeded. Updated the badge to
+`actions/workflows/release.yml/badge.svg?event=workflow_dispatch`: the live
+badge endpoint now reports `Release - passing` from the successful `v0.8.1`
+dispatch, while the link still opens the Release workflow. Added a
+`check-root-release-docs.py` assertion and mutation test so the event filter
+cannot be dropped again. Verified the root release docs guard and its 17
+tests, `check-badges.py`, static checks, and the live badge title. Boundary
+unchanged: no live privileged/Polkit action, real package install, service
+change, desktop pointer/tray click, external submission, store upload or real
+malware sample was run.
+
 ## 2026-12-23 Publish 0.8.1, verify 20 assets, re-pin AUR and deploy website
 
 The signed tag `v0.8.1` was created by successful `sign-release-tag.yml` run

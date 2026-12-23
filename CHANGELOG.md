@@ -102,6 +102,11 @@
   action, real package install, service change, desktop pointer/tray click,
   external submission, store upload or real malware sample was run.
 
+- The README Release badge now uses `?event=workflow_dispatch`, so it reports
+  the latest successful manual release dispatch (`v0.8.1`) instead of the
+  retired `main`-push failure; `scripts/check-root-release-docs.py` and a new
+  mutation test guard the query from reverting.
+
 ## [0.8.0] - 2026-12-22
 
 ### Added

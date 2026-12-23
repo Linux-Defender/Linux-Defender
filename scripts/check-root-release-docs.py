@@ -6,7 +6,8 @@ the visual identity at the repository root (like README/CONTRIBUTING). This
 guard keeps both reachable from README, keeps every human-only boundary row
 present, keeps the signer's explicit Release dispatch (a GITHUB_TOKEN tag push
 does not trigger workflows), and rejects the old `docs/DESIGN.md` path or the
-stale 17-asset count from returning.
+stale 17-asset count from returning, and keeps the Release README badge on the
+workflow_dispatch event instead of the retired main-push failure.
 """
 from __future__ import annotations
 
@@ -43,6 +44,11 @@ def check(root: Path) -> list[str]:
         read(rel)
 
     readme = read("README.md")
+    release_badge = "actions/workflows/release.yml/badge.svg?event=workflow_dispatch"
+    if release_badge not in readme:
+        failures.append(
+            "README.md Release badge must filter event=workflow_dispatch so it shows the latest manual release run"
+        )
     for rel in ("RELEASING.md", "DESIGN.md"):
         if rel not in readme:
             failures.append(f"README.md does not link to {rel}")

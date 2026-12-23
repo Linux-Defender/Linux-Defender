@@ -90,6 +90,16 @@ class RootReleaseDocsTests(unittest.TestCase):
         failures = checker.check(root)
         self.assertTrue(any("docs/DESIGN.md" in f for f in failures), failures)
 
+    def test_release_badge_must_use_workflow_dispatch_event(self) -> None:
+        root = self.fixture()
+        path = root / "README.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "actions/workflows/release.yml/badge.svg?event=workflow_dispatch"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "actions/workflows/release.yml/badge.svg", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("Release badge must filter event=workflow_dispatch" in f for f in failures), failures)
+
     def test_wrong_packaging_check_interpreter_fails(self) -> None:
         root = self.fixture()
         path = root / "RELEASING.md"

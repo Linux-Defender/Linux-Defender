@@ -39,7 +39,7 @@ A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React
 [![Dependency Review](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-review.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/dependency-review.yml)
 [![Proof HTML](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/proof-html.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/proof-html.yml)
 [![Sign Release Tag](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/sign-release-tag.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/sign-release-tag.yml)
-[![Release](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/release.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/release.yml)
+[![Release](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/release.yml/badge.svg?event=workflow_dispatch)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/release.yml)
 [![Auto Assign](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/auto-assign.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/auto-assign.yml)
 [![REUSE](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/reuse.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/reuse.yml)
 [![Secret Scan](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/secret-scan.yml)

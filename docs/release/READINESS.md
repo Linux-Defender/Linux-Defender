@@ -45,6 +45,10 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
   scripts/check-packaging-consistency.py` and valid `gh release view` fields
   with `/releases/latest` confirmation; `scripts/check-root-release-docs.py`
   and two new mutation tests guard both corrections.
+- The README `Release` badge now uses `?event=workflow_dispatch` and reports
+  `Release - passing` from the successful `v0.8.1` dispatch instead of the
+  retired main-push failure; `scripts/check-root-release-docs.py` and its new
+  mutation test guard the query.
 - Boundary unchanged: no live privileged/Polkit action, real package install,
   service change, desktop pointer/tray click, external submission, store upload
   or real malware sample was run. `v0.8.0` remains immutable at
