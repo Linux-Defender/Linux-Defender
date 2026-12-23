@@ -50,12 +50,13 @@ def decode_string(value: str) -> str:
         elif nxt == "u" and i + 2 < len(value) and value[i + 2] == "{":
             end = value.find("}", i + 3)
             if end != -1:
-                try:
-                    out.append(chr(int(value[i + 3 : end], 16)))
-                    i = end + 1
-                    continue
-                except ValueError:
-                    pass
+                digits = value[i + 3 : end]
+                if re.fullmatch(r"[0-9A-Fa-f]{1,6}", digits):
+                    codepoint = int(digits, 16)
+                    if codepoint <= 0x10FFFF:
+                        out.append(chr(codepoint))
+                        i = end + 1
+                        continue
             out.append(nxt)
             i += 2
         else:
