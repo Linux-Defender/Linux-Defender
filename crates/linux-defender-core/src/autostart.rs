@@ -62,23 +62,36 @@ pub(crate) fn entry_path() -> AppResult<PathBuf> {
     Ok(configuration_dir()?.join("autostart").join(FILE_NAME))
 }
 
-fn launch_command() -> AppResult<String> {
-    if is_flatpak() {
-        return Ok(format!("flatpak run {FLATPAK_APP_ID}"));
+fn launch_args_for(
+    flatpak: bool,
+    appimage: Option<&Path>,
+    executable: Option<&Path>,
+) -> AppResult<Vec<String>> {
+    if flatpak {
+        return Ok(vec![
+            "flatpak".to_owned(),
+            "run".to_owned(),
+            FLATPAK_APP_ID.to_owned(),
+        ]);
     }
-    let executable = std::env::var_os("APPIMAGE")
-        .map(PathBuf::from)
+    let executable = appimage
         .filter(|path| path.is_absolute())
-        .or_else(|| std::env::current_exe().ok())
+        .or(executable)
         .ok_or_else(|| "The application executable could not be located.".to_owned())?;
-    Ok(executable.to_string_lossy().into_owned())
+    Ok(vec![executable.to_string_lossy().into_owned()])
 }
 
-fn valid_command(command: &str) -> AppResult<()> {
-    if command.is_empty() {
+fn launch_args() -> AppResult<Vec<String>> {
+    let appimage = std::env::var_os("APPIMAGE").map(PathBuf::from);
+    let executable = std::env::current_exe().ok();
+    launch_args_for(is_flatpak(), appimage.as_deref(), executable.as_deref())
+}
+
+fn valid_arg(argument: &str) -> AppResult<()> {
+    if argument.is_empty() {
         return Err("The login launch command is empty.".to_owned());
     }
-    if command.contains(['\n', '\r', '\0']) {
+    if argument.contains(['\n', '\r', '\0']) {
         return Err(
             "The login launch command contains an unsupported control character.".to_owned(),
         );
@@ -86,10 +99,10 @@ fn valid_command(command: &str) -> AppResult<()> {
     Ok(())
 }
 
-fn quote_exec(command: &str) -> String {
-    let mut quoted = String::with_capacity(command.len() + 2);
+fn quote_exec(argument: &str) -> String {
+    let mut quoted = String::with_capacity(argument.len() + 2);
     quoted.push('"');
-    for character in command.chars() {
+    for character in argument.chars() {
         match character {
             '\\' | '"' | '`' | '$' => {
                 quoted.push('\\');
@@ -103,15 +116,26 @@ fn quote_exec(command: &str) -> String {
     quoted
 }
 
-fn desktop_entry(command: &str) -> String {
+fn format_exec(arguments: &[String]) -> AppResult<String> {
+    if arguments.is_empty() {
+        return Err("The login launch command is empty.".to_owned());
+    }
+    let mut parts = Vec::with_capacity(arguments.len());
+    for argument in arguments {
+        valid_arg(argument)?;
+        parts.push(quote_exec(argument));
+    }
+    Ok(parts.join(" "))
+}
+
+fn desktop_entry(exec: &str) -> String {
     format!(
-        "[Desktop Entry]\nType=Application\nName=Linux Defender\nComment={COMMENT}\nExec={}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
-        quote_exec(command)
+        "[Desktop Entry]\nType=Application\nName=Linux Defender\nComment={COMMENT}\nExec={exec}\nTerminal=false\nX-GNOME-Autostart-enabled=true\n"
     )
 }
 
-fn write_entry(path: &Path, command: &str) -> AppResult<()> {
-    valid_command(command)?;
+fn write_entry(path: &Path, arguments: &[String]) -> AppResult<()> {
+    let exec = format_exec(arguments)?;
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent).map_err(|error| {
             format!(
@@ -120,7 +144,7 @@ fn write_entry(path: &Path, command: &str) -> AppResult<()> {
             )
         })?;
     }
-    let entry = desktop_entry(command);
+    let entry = desktop_entry(&exec);
     // A stale symlink at the destination would redirect the write; removing it
     // first keeps every entry a regular file owned by this user.
     if let Ok(metadata) = fs::symlink_metadata(path) {
@@ -166,9 +190,9 @@ fn remove_entry(path: &Path) -> AppResult<()> {
     }
 }
 
-fn apply_at(path: &Path, enabled: bool, command: &str) -> AppResult<()> {
+fn apply_at(path: &Path, enabled: bool, arguments: &[String]) -> AppResult<()> {
     if enabled {
-        write_entry(path, command)
+        write_entry(path, arguments)
     } else {
         remove_entry(path)
     }
@@ -178,9 +202,9 @@ fn apply_at(path: &Path, enabled: bool, command: &str) -> AppResult<()> {
 pub(crate) fn apply(enabled: bool) -> AppResult<()> {
     let path = entry_path()?;
     if enabled {
-        apply_at(&path, true, &launch_command()?)
+        apply_at(&path, true, &launch_args()?)
     } else {
-        apply_at(&path, false, "")
+        apply_at(&path, false, &[])
     }
 }
 
@@ -188,6 +212,10 @@ pub(crate) fn apply(enabled: bool) -> AppResult<()> {
 mod tests {
     use super::*;
     use tempfile::tempdir;
+
+    fn single(value: &str) -> Vec<String> {
+        vec![value.to_owned()]
+    }
 
     #[test]
     fn quotes_reserved_exec_characters_once() {
@@ -198,10 +226,61 @@ mod tests {
     }
 
     #[test]
+    fn flatpak_uses_three_arguments_not_one_quoted_command() {
+        let arguments = launch_args_for(true, None, None).expect("flatpak arguments");
+        assert_eq!(
+            arguments,
+            vec!["flatpak", "run", "io.github.linuxdefender.linuxdefender"]
+        );
+        let exec = format_exec(&arguments).expect("format");
+        assert_eq!(
+            exec,
+            "\"flatpak\" \"run\" \"io.github.linuxdefender.linuxdefender\""
+        );
+        let entry = desktop_entry(&exec);
+        assert!(
+            entry.contains("Exec=\"flatpak\" \"run\" \"io.github.linuxdefender.linuxdefender\"\n")
+        );
+        assert!(!entry.contains("Exec=\"flatpak run "));
+    }
+
+    #[test]
+    fn appimage_uses_the_image_path_as_one_argument() {
+        let image = Path::new("/home/user/My 100% App.AppImage");
+        let arguments = launch_args_for(
+            false,
+            Some(image),
+            Some(Path::new("/usr/bin/linux-defender")),
+        )
+        .expect("appimage arguments");
+        assert_eq!(arguments, vec!["/home/user/My 100% App.AppImage"]);
+        let exec = format_exec(&arguments).expect("format");
+        assert_eq!(exec, "\"/home/user/My 100%% App.AppImage\"");
+    }
+
+    #[test]
+    fn native_uses_the_current_executable() {
+        let arguments = launch_args_for(false, None, Some(Path::new("/usr/bin/linux-defender")))
+            .expect("native arguments");
+        assert_eq!(arguments, vec!["/usr/bin/linux-defender"]);
+    }
+
+    #[test]
+    fn ignores_a_relative_appimage_path() {
+        let arguments = launch_args_for(
+            false,
+            Some(Path::new("relative.AppImage")),
+            Some(Path::new("/usr/bin/linux-defender")),
+        )
+        .expect("native fallback");
+        assert_eq!(arguments, vec!["/usr/bin/linux-defender"]);
+    }
+
+    #[test]
     fn writes_a_complete_desktop_entry() {
         let directory = tempdir().expect("temp directory");
         let path = directory.path().join("autostart/linux-defender.desktop");
-        write_entry(&path, "/usr/bin/linux-defender").expect("write");
+        write_entry(&path, &single("/usr/bin/linux-defender")).expect("write");
         let text = fs::read_to_string(&path).expect("read");
         assert!(text.starts_with("[Desktop Entry]\nType=Application\n"));
         assert!(text.contains("Name=Linux Defender\n"));
@@ -215,32 +294,33 @@ mod tests {
     fn enabling_and_disabling_is_idempotent() {
         let directory = tempdir().expect("temp directory");
         let path = directory.path().join("autostart/linux-defender.desktop");
-        apply_at(&path, true, "/usr/bin/linux-defender").expect("enable");
+        apply_at(&path, true, &single("/usr/bin/linux-defender")).expect("enable");
         assert!(path.is_file());
-        apply_at(&path, true, "/usr/bin/linux-defender").expect("enable again");
+        apply_at(&path, true, &single("/usr/bin/linux-defender")).expect("enable again");
         assert!(path.is_file());
-        apply_at(&path, false, "").expect("disable");
+        apply_at(&path, false, &[]).expect("disable");
         assert!(!path.exists());
-        apply_at(&path, false, "").expect("disable again");
+        apply_at(&path, false, &[]).expect("disable again");
     }
 
     #[test]
     fn rewrites_the_command_in_place() {
         let directory = tempdir().expect("temp directory");
         let path = directory.path().join("linux-defender.desktop");
-        apply_at(&path, true, "/old/linux-defender").expect("old");
-        apply_at(&path, true, "/new/linux-defender").expect("new");
+        apply_at(&path, true, &single("/old/linux-defender")).expect("old");
+        apply_at(&path, true, &single("/new/linux-defender")).expect("new");
         let text = fs::read_to_string(&path).expect("read");
         assert!(text.contains("/new/linux-defender"));
         assert!(!text.contains("/old/linux-defender"));
     }
 
     #[test]
-    fn rejects_control_characters_and_empty_commands() {
+    fn rejects_control_characters_and_empty_arguments() {
         let directory = tempdir().expect("temp directory");
         let path = directory.path().join("linux-defender.desktop");
-        assert!(apply_at(&path, true, "first\n[Desktop Action]").is_err());
-        assert!(apply_at(&path, true, "").is_err());
+        assert!(apply_at(&path, true, &single("first\n[Desktop Action]")).is_err());
+        assert!(apply_at(&path, true, &[]).is_err());
+        assert!(apply_at(&path, true, &["flatpak".to_owned(), "bad\0arg".to_owned()]).is_err());
         assert!(!path.exists());
     }
 
@@ -251,7 +331,7 @@ mod tests {
         fs::write(&target, b"do not touch").expect("target");
         let path = directory.path().join("linux-defender.desktop");
         std::os::unix::fs::symlink(&target, &path).expect("symlink");
-        write_entry(&path, "/usr/bin/linux-defender").expect("write");
+        write_entry(&path, &single("/usr/bin/linux-defender")).expect("write");
         assert!(!fs::symlink_metadata(&path)
             .expect("metadata")
             .file_type()

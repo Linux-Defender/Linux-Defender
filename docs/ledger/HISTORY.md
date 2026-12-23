@@ -3001,3 +3001,24 @@ while the language picker said "Automatic (System)" for the same
 follow-the-system idea. The theme label now reuses the existing translated
 "Automatic (System)" string, so no catalog changed, and the language restart
 hint wraps cleanly beside its button.
+
+## 2026-12-22 Flatpak launch-at-login Exec repaired
+
+The installed 0.8.0 Flatpak had `launch_at_login: true` and `start_minimized:
+true`, and its generated `~/.config/autostart/linux-defender.desktop` carried
+`Exec="flatpak run io.github.linuxdefender.linuxdefender"`. Freedesktop treats
+that as one executable name, so GIO could not construct a launchable
+`DesktopAppInfo` and login would silently skip the app. The AppImage/native
+path was fine, but the Flatpak branch had no test.
+
+`autostart.rs` now builds an argument vector (`flatpak`, `run`, the app id),
+quotes every argument separately, and formats them as
+`Exec="flatpak" "run" "io.github.linuxdefender.linuxdefender"`; AppImage paths
+remain one quoted argument with `%` doubled. New unit tests cover the Flatpak
+argv and entry, AppImage/native selection, relative-`APPIMAGE` fallback,
+control-character rejection and idempotent/symlink handling (10 autostart tests
+pass). The local user autostart entry was repaired to the same valid form and
+validated with GIO (`get_commandline()` returns the three arguments) and
+`desktop-file-validate`. Because `v0.8.0` is immutable, the published Flatpak
+bundle still contains the old writer; do not toggle **Launch at login** in that
+bundle until installing a build with this fix, or keep the repaired entry as-is.

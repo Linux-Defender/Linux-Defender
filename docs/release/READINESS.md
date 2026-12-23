@@ -6,6 +6,24 @@ Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-22, for the next model)
 
+### Update 2026-12-22 (Flatpak launch-at-login Exec repaired)
+
+- Found a real post-release defect on the installed 0.8.0 Flatpak: Preferences
+  had `launch_at_login: true` and `start_minimized: true`, but the generated
+  `~/.config/autostart/linux-defender.desktop` used
+  `Exec="flatpak run io.github.linuxdefender.linuxdefender"`, which freedesktop
+  parses as one executable name; GIO rejected the file and login would skip it.
+- `crates/linux-defender-core/src/autostart.rs` now constructs the Flatpak
+  argv as `flatpak`, `run`, and the app id and quotes each argument separately;
+  AppImage paths stay one quoted argument. Added unit tests for the Flatpak
+  argv/entry, AppImage/native/relative-APPIMAGE selection, argument rejection
+  and existing symlink/idempotence cases (10 tests pass). Repaired the local
+  user autostart entry to the valid form and confirmed GIO parses the three
+  arguments and `desktop-file-validate` passes. The immutable 0.8.0 Flatpak
+  bundle still has the old writer; this fix is on `main` for the next build,
+  and the current installed copy needs the repaired entry left in place (do not
+  toggle the setting in 0.8.0 until then). `v0.8.0` remains at `997b2625`.
+
 ### Update 2026-12-22 (release blog template, preflight guard and featured pinning)
 
 - `docs/release/BLOG-POST-TEMPLATE.md` now owns the release-post shape used by
