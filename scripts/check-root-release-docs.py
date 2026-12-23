@@ -65,6 +65,8 @@ def check(root: Path) -> list[str]:
         "scripts/release-readiness.py --check-ci",
         "scripts/check-release-blog.py",
         "scripts/pin-aur-release.py vX.Y.Z",
+        "python3 scripts/check-packaging-consistency.py",
+        "releases/latest",
         "docs/release/BLOG-POST-TEMPLATE.md",
         "format and privileged-helper guidance",
         "live verification boundary",
@@ -75,6 +77,18 @@ def check(root: Path) -> list[str]:
     for phrase in required_releasing:
         if phrase not in releasing:
             failures.append(f"RELEASING.md lost required release procedure text: {phrase}")
+    for bad, message in (
+        (
+            "bash scripts/check-packaging-consistency.py",
+            "RELEASING.md runs the Python packaging check with bash instead of python3",
+        ),
+        (
+            "--json tagName,isDraft,isLatest",
+            "RELEASING.md requests the invalid gh release view field isLatest",
+        ),
+    ):
+        if bad in releasing:
+            failures.append(message)
     for label in BOUNDARY_ROWS:
         if f"| {label} |" not in releasing:
             failures.append(f"RELEASING.md is missing human-only boundary row: {label}")

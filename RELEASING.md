@@ -241,8 +241,10 @@ Only after every check passes, publish:
 
 ```bash
 gh release edit vX.Y.Z --draft=false --latest
-gh release view vX.Y.Z --json tagName,isDraft,isLatest,assets,publishedAt \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["tagName"], "draft:", d["isDraft"], "latest:", d["isLatest"], "assets:", len(d["assets"]))'
+gh release view vX.Y.Z --json tagName,isDraft,isPrerelease,assets,publishedAt \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["tagName"], "draft:", d["isDraft"], "prerelease:", d["isPrerelease"], "assets:", len(d["assets"]))'
+gh api repos/Linux-Defender/Linux-Defender/releases/latest \
+  --jq '[.tag_name, "draft:", .draft, "prerelease:", .prerelease, "assets:", (.assets | length)] | @tsv'
 ```
 
 If something is wrong after publishing, do **not** move or delete the tag:
@@ -255,7 +257,7 @@ Only after the release exists can the GitHub tree archive checksum be computed:
 
 ```bash
 python3 scripts/pin-aur-release.py vX.Y.Z
-bash scripts/check-packaging-consistency.py
+python3 scripts/check-packaging-consistency.py
 ```
 
 This updates both AUR `PKGBUILD`s, `pkgver`, `_commit`, source URL, checksum,

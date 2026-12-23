@@ -90,6 +90,26 @@ class RootReleaseDocsTests(unittest.TestCase):
         failures = checker.check(root)
         self.assertTrue(any("docs/DESIGN.md" in f for f in failures), failures)
 
+    def test_wrong_packaging_check_interpreter_fails(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "python3 scripts/check-packaging-consistency.py"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "bash scripts/check-packaging-consistency.py", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("runs the Python packaging check with bash" in f for f in failures), failures)
+
+    def test_invalid_gh_release_latest_field_fails(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASING.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "--json tagName,isDraft,isPrerelease,assets,publishedAt"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "--json tagName,isDraft,isLatest,assets,publishedAt", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(any("invalid gh release view field isLatest" in f for f in failures), failures)
+
     def test_stale_seventeen_asset_count_fails(self) -> None:
         root = self.fixture()
         path = root / "docs/release/NOTES-0.8.0.md"

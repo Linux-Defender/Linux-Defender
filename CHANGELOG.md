@@ -83,6 +83,25 @@
   older dead release tags still fail, with regression tests. The release-prep
   commit creates no tag and does not publish or modify `v0.8.0`.
 
+- Published `v0.8.1` as the latest GitHub release: `sign-release-tag.yml` run
+  `51436477783` signed annotated tag object `c08dbcf9a645b1e50590c3999616b210d347c20b`
+  at commit `4a78a388efd872336adc3f7595d2200785bfd3d3`, and `release.yml` run
+  `51436579750` built the 20-asset set and published it at
+  `2026-12-23T21:18:27Z`. Verification passed exact asset names/sizes,
+  `SHA256SUMS` 19/19, detached GPG signatures for both AppImages and both RPM
+  helper packages, embedded DEB signatures and metadata, the CycloneDX SBOM,
+  build-provenance attestations for all 20 assets, and the release body against
+  `RELEASE_NOTES.md`. The AUR recipes were re-pinned in commit `19cbca3e` to
+  archive SHA-256 `707435fcad7fae22cfa4d7d911007c1365b7745869b9d3bd2fc9265abc139f15`
+  (`python3 scripts/check-packaging-consistency.py` OK across seven formats),
+  and `deploy-website.yml` run `51442341736` deployed the site with verified
+  live `v0.8.1` pages, blog post, release link and RSS feed. `RELEASING.md` now
+  uses the working `python3 scripts/check-packaging-consistency.py` command and
+  valid `gh release view` fields (guarded by `scripts/check-root-release-docs.py`).
+  External store channels remain unsubmitted, and no live privileged/Polkit
+  action, real package install, service change, desktop pointer/tray click,
+  external submission, store upload or real malware sample was run.
+
 ## [0.8.0] - 2026-12-22
 
 ### Added

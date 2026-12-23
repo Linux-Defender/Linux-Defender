@@ -33,7 +33,7 @@ revival record: see [`../revival/clamtk/`](../revival/clamtk/README.md), not thi
 1. Record what upstream **does**, with a date and a link; never restate what we
    do here — link to `../revival/` instead.
 2. Every repository added here also gets a row in
-   [REPOSITORIES.md](REPOSITORIES.md); `bash scripts/check-upstream-urls.py`
+   [REPOSITORIES.md](REPOSITORIES.md); `python3 scripts/check-upstream-urls.py`
    proves each URL still resolves.
 3. Never copy GPL or non-free code from these projects; the review notes record
    only behavior.

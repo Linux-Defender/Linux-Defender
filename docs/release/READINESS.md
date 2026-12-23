@@ -6,6 +6,51 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (0.8.1 published, 20 assets verified, AUR re-pinned and website deployed)
+
+- `sign-release-tag.yml` run
+  [51436477783](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51436477783)
+  created the signed tag `v0.8.1`: annotated tag object
+  `c08dbcf9a645b1e50590c3999616b210d347c20b`, peeled commit
+  `4a78a388efd872336adc3f7595d2200785bfd3d3`, `git tag -v v0.8.1` good against
+  fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. The tag-triggered
+  `release.yml` run
+  [51436579750](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51436579750)
+  completed successfully and published
+  [v0.8.1](https://github.com/Linux-Defender/Linux-Defender/releases/tag/v0.8.1)
+  at `2026-12-23T21:18:27Z`. `gh release view v0.8.1` and the GitHub API
+  `/releases/latest` both confirm `v0.8.1`, draft false, prerelease false and
+  exactly 20 non-zero assets.
+- Pre-publish verification passed exact asset names and sizes, `sha256sum -c
+  SHA256SUMS` 19/19, detached GPG signatures for both AppImages and both RPM
+  helper `.asc` files, embedded `_gpgbuilder` signatures and member checks plus
+  control metadata for all four DEBs, CycloneDX SBOM JSON (758 components),
+  `gh attestation verify` for all 20 assets, and release body equality with
+  `RELEASE_NOTES.md` minus the title. No nonexistent store listing is claimed.
+- AUR re-pin commit
+  [19cbca3e](https://github.com/Linux-Defender/Linux-Defender/commit/19cbca3e269490b5a7aab7d3ed04a9f8e55445d2)
+  (`chore(aur): pin 0.8.1 source archive`) pins both recipes to tag commit
+  `4a78a388` and the archive SHA-256
+  `707435fcad7fae22cfa4d7d911007c1365b7745869b9d3bd2fc9265abc139f15`;
+  `python3 scripts/check-packaging-consistency.py` reports seven formats
+  version-matched, rebranded and wired. Push workflows on `19cbca3e` completed
+  green, and the manual post-publish `deploy-website.yml` run
+  [51442341736](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51442341736)
+  succeeded.
+- Live site checks at `2026-12-23T21:32Z` returned HTTP 200 and verified the
+  home, installation, download, FAQ, signing, release blog post, blog index and
+  RSS feed: the header release link is `v0.8.1`, the docs say 0.8.1 is the
+  latest published release with 20 assets, and the 0.8.1 post is first in the
+  blog index and RSS. `RELEASING.md` was corrected to use `python3
+  scripts/check-packaging-consistency.py` and valid `gh release view` fields
+  with `/releases/latest` confirmation; `scripts/check-root-release-docs.py`
+  and two new mutation tests guard both corrections.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run. `v0.8.0` remains immutable at
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; external store submissions remain
+  unsubmitted human actions.
+
 ### Update 2026-12-23 (ClamUI issue #674 review, Fedora daemon troubleshooting and tracker refresh)
 
 - The manual Upstream Freshness run on `bf1d354a`
