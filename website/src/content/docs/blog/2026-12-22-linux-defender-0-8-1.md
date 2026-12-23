@@ -45,7 +45,7 @@ Audit and deep-scan titles, host clamd/database details, Debug runtime fallbacks
 
 ### Layout stays readable under fallback fonts
 
-Minimal Linux images and CI runners can fall back from Cantarell to DejaVu Sans, whose wider text metrics exposed three responsive bugs. The wide Scan action row now wraps the long folder label inside equal-height buttons instead of clipping it, the 360px header keeps the folder icon, short **Quick Scan** label, About/Menu and window controls on one row, and the native-titlebar folder label collapses through 880px so the widest page titles stay whole. A Playwright fallback-font flow and expanded layout-fit guard mutations pin all three.
+Minimal Linux images and CI runners can fall back from Cantarell to DejaVu Sans, whose wider text metrics exposed five responsive bugs. The wide Scan action row now wraps the long folder label inside equal-height buttons instead of clipping it, the 360px header keeps the folder icon, short **Quick Scan** label, About/Menu and window controls on one row, preference field controls keep an 18rem flex basis so the theme select and longer translations fit at 740px, the compact Preferences Back/title/Save header stays on one row with 32px controls at 360px, and the native-titlebar folder label collapses through 880px so the widest page titles stay whole. A Playwright fallback-font flow and expanded layout-fit guard mutations pin all five.
 
 ## Upgrading
 

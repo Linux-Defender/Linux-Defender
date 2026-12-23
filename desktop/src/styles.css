@@ -1241,10 +1241,12 @@ details.audit-row > .audit-details {
   max-width: min(100%, 520px);
 }
 /* A select, text field, textarea or multi-button control gets its own line
-   below the copy when the row cannot hold both at a readable width. */
+   below the copy when the row cannot hold both at a readable width. The
+   18rem basis wraps the theme select at 740px with DejaVu Sans fallback
+   metrics instead of leaving it 10px short of "Automatic (system theme)". */
 .preference-row > .field-control:has(select, textarea, input:not([type="checkbox"]):not([type="radio"]), .button-row),
 .setting-row > .field-control:has(select, textarea, input:not([type="checkbox"]):not([type="radio"]), .button-row) {
-  flex: 1 1 15rem;
+  flex: 1 1 18rem;
   max-width: min(100%, 26rem);
 }
 .preference-row > .field-control select,
@@ -3860,15 +3862,14 @@ pre.notice {
 
 @media (max-width: 600px) {
   .window-control { inline-size: 30px; }
-  .app-shell:not(.preferences-shell) .headerbar {
+  .app-shell .headerbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 4px;
     padding: 4px 6px;
   }
-  .app-shell:not(.preferences-shell) .client-decorations .headerbar,
-  .app-shell:not(.preferences-shell).client-decorations .headerbar { padding-inline-end: 6px; }
+  .app-shell.client-decorations .headerbar { padding-inline-end: 6px; }
   .app-shell:not(.preferences-shell) .header-actions {
     grid-column: 1;
     grid-row: 1;
@@ -3878,7 +3879,7 @@ pre.notice {
     width: auto;
     justify-content: flex-start;
   }
-  .app-shell:not(.preferences-shell) .headerbar > .window-controls {
+  .app-shell .headerbar > .window-controls {
     grid-column: 2;
     grid-row: 1;
     align-self: center;
@@ -3897,6 +3898,19 @@ pre.notice {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+  /* Preferences keeps its Back/Preferences/Save title in the same single row
+     as the window controls; tighter gaps and padding keep the DejaVu Sans
+     fallback title and buttons readable at 360px. */
+  .preferences-shell .header-title {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 4px;
+    min-width: 0;
+  }
+  .preferences-shell .header-title .button {
+    min-height: 32px;
+    padding: 5px 6px;
   }
 }
 

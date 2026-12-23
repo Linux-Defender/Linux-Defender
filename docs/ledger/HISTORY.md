@@ -1,3 +1,43 @@
+## 2026-12-23 Desktop Accessibility 740px Preferences select and 360px Preferences header follow-up
+
+The manual Desktop Accessibility run on `1d8ce814`
+([run 51338556730](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51338556730),
+2026-12-23) failed 1/48: `740x700 Preferences: select clips its text
+"Automatic (system theme)" (226 > 216)` while the local Cantarell run passed
+48/48. Injecting DejaVu Sans locally reproduced it. `desktop/src/styles.css`
+now gives preference field controls an 18rem flex basis (capped at
+min(100%, 26rem)), so the theme select fits all active translations at 740px
+and leaves more room at the default 900×700 window.
+
+The next local DejaVu sweep caught a second failure at 360×480:
+`Preferences: header grows thick (77px)`. The Preferences shell header was not
+included in the ≤600px compact header grid; it now shares one grid row with
+the window controls, keeps `.preferences-shell .header-title` in column 1 row 1
+with `min-width: 0`, and sizes its buttons at 32px with 5px/6px padding.
+
+`desktop/a11y/flows.mjs` now injects DejaVu Sans in both width sweeps; the
+responsive sweep clicks every Preferences category and checks every visible
+select at every supported width for clipping (`needed > width + 1` or
+`< 110px`). Added mutants to `scripts/tests/test_layout_fit.py` that reject a
+shrunk preference basis and a compact header that wraps or drops the
+Preferences controls; 44 layout-fit tests (49 with wrapping) and both guards
+pass, along with desktop typecheck/build, 189 Bun tests, all 48 Playwright
+flows and 58 axe runs. Recaptured all 14 shipped captures, reviewed the wider
+`config_view-2026-12e.png` theme select, updated
+`scripts/screenshot-manifest.json` and `screenshots/verified.json`; the
+AppStream pin is refreshed in the immediately following commit so the pin
+names the commit that contains the reviewed screenshot. Synced `DESIGN.md`,
+`docs/UI-INVENTORY.md`, `docs/documentation/SCRIPTS.md`,
+`website/src/content/docs/docs/guides/guide-index.md`, `CHANGELOG.md`,
+`RELEASE_NOTES.md`, `docs/release/NOTES-0.8.1.md`, `flathub/RELEASE_NOTES.md`,
+`website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md`,
+`docs/release/READINESS.md` and the ledgers. Full static/deep checks and all
+workflows on the final pushed commit must pass before `v0.8.1` is signed; the
+live boundary is unchanged (no live privileged/Polkit action, package install,
+service change, desktop pointer/tray click, external submission, store upload
+or malware sample), `v0.8.0` remains immutable at `997b2625`, and 0.8.1
+remains untagged and unpublished.
+
 ## 2026-12-23 Desktop Accessibility fallback-font CI failure, layout fix and guards
 
 The scheduled Desktop Accessibility run on `02fdb0db`

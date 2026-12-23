@@ -6,6 +6,41 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (Desktop Accessibility 740px Preferences select and 360px Preferences header fixes)
+
+- The manual Desktop Accessibility run on `1d8ce814`
+  ([run 51338556730](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51338556730))
+  failed 1/48: at 740×700 the Preferences theme select clipped
+  `Automatic (system theme)` (`226 > 216` under DejaVu Sans). Reproduced locally
+  with the injected fallback face and fixed by raising the preference
+  field-control flex basis from 15rem to 18rem (still capped at 26rem/100%).
+- The next local DejaVu sweep caught a second defect: at 360×480 the
+  Preferences header grew to 77px because the Preferences shell header was not
+  part of the ≤600px compact grid. Added a compact `.app-shell .headerbar` grid
+  row so `.preferences-shell .header-title` (Back/Preferences/Save) shares its
+  row with the window controls and uses 32px buttons with 5px/6px padding.
+- `desktop/a11y/flows.mjs` now injects DejaVu Sans in both width sweeps and the
+  responsive sweep clicks every Preferences category and verifies every visible
+  select at every width for clipping (`needed > width + 1` or `< 110px`). All
+  48 Playwright flows and all 58 desktop axe runs pass locally; 44
+  `test_layout_fit.py` tests (49 with `test_wrapping.py`), both layout/wrapping
+  guards, desktop typecheck/build and 189 Bun tests pass. The reviewed
+  `screenshots/config_view-2026-12e.png` capture was refreshed (the wider theme
+  select now has room for every translated option), its manifest hash was
+  updated and `screenshots/verified.json` carries the new UI digest; the
+  AppStream pin follows in a separate commit because it must name the commit
+  containing the reviewed image.
+- Local proof before the push: `bun run check`, `bun run build`, 189 Bun tests,
+  all 48 Playwright flows under both Cantarell and injected DejaVu Sans, 58
+  accessibility axe runs, layout/wrapping guards and 49 tests, plus full
+  `check-all.sh`/deep audit and every workflow on the final pushed commit. Only
+  then may the signed-tag workflow run for `v0.8.1`.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run. `v0.8.0` remains immutable at
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; `v0.8.1` remains untagged and
+  unpublished.
+
 ### Update 2026-12-23 (Desktop Accessibility fallback-font CI fix and layout guards)
 
 - The scheduled Desktop Accessibility run on `02fdb0db`

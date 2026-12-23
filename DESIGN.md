@@ -167,8 +167,10 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   default desktop titlebar) the header shares its row with the full sidebar, so
   its page title ellipsizes rather than paint under the actions and the folder
   action collapses to its icon at 721–880px so the widest page title stays
-  whole with the fallback font; the Preferences Back/title/Save header stays
-  on one row from 360px up. At 900×700 the statistics cards still form two
+  whole with the fallback font; preference field controls keep an 18rem flex
+  basis so selects and longer translations stay unclipped at 740px, and the
+  Preferences Back/title/Save header stays on one row from 360px up with 32px
+  controls in the ≤600px compact grid. At 900×700 the statistics cards still form two
   balanced rows, and the Start here cards stay two by two until four fit at 1100px.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.

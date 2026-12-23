@@ -244,7 +244,15 @@ def main() -> int:
     base = base_styles(styles)
     if "flex-wrap: wrap" not in list_declarations(base, ".preference-row"):
         failures.append("preference rows must wrap wide controls below their copy at narrow content widths")
-    if ".preference-row > .field-control:has(select, textarea" not in styles or "flex: 1 1 15rem" not in styles:
+    preference_control = re.search(
+        r"\.preference-row\s*>\s*\.field-control:has\(select[^{]*\{([^{}]*)\}", styles, re.S
+    )
+    if (
+        not preference_control
+        or "flex: 1 1 18rem" not in preference_control.group(1)
+        or "max-width: min(100%, 26rem)" not in preference_control.group(1)
+        or ".setting-row > .field-control:has(select" not in preference_control.group(0)
+    ):
         failures.append("preference select and field controls must reserve a flex basis and wrap below copy")
     preferences_source = (ROOT / "desktop/src/pages/Preferences.tsx").read_text(encoding="utf-8")
     if "preferences-category-select" in styles or "preferences-category-select" in preferences_source:
@@ -321,6 +329,47 @@ def main() -> int:
     ):
         failures.append(
             "compact header must show the short Quick Scan label at 600px or narrower, ellipsized if a translation is longer"
+        )
+    compact_shell = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".app-shell .headerbar")
+    ]
+    if not any(
+        "display: grid" in block
+        and "grid-template-columns: minmax(0, 1fr) auto" in block
+        and "gap: 4px" in block
+        for block in compact_shell
+    ):
+        failures.append(
+            "compact header must keep shell title/actions and window controls on one grid row at 600px or narrower"
+        )
+    compact_preferences = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".preferences-shell .header-title")
+    ]
+    if not any(
+        "grid-column: 1" in block
+        and "grid-row: 1" in block
+        and "gap: 4px" in block
+        and "min-width: 0" in block
+        for block in compact_preferences
+    ):
+        failures.append(
+            "compact Preferences header must keep Back/Preferences/Save in the window-controls row at 600px or narrower"
+        )
+    compact_preferences_buttons = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".preferences-shell .header-title .button")
+    ]
+    if not any(
+        "min-height: 32px" in block and "padding: 5px 6px" in block
+        for block in compact_preferences_buttons
+    ):
+        failures.append(
+            "compact Preferences header buttons must stay readable beside the window controls at 600px or narrower"
         )
     native_title = rules(styles, ".app-shell:not(.preferences-shell) .headerbar > .header-title")
     if not any(

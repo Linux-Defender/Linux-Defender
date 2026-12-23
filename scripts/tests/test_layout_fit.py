@@ -256,6 +256,13 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("preference rows must wrap")
 
+    def test_a_shrinking_preference_select_basis_is_rejected(self) -> None:
+        self.rewrite(
+            "  flex: 1 1 18rem;\n  max-width: min(100%, 26rem);",
+            "  flex: 1 1 15rem;\n  max-width: min(100%, 26rem);",
+        )
+        self.assert_rejected("preference select and field controls must reserve a flex basis")
+
     def test_a_preferences_category_dropdown_is_rejected(self) -> None:
         self.rewrite_preferences(
             '<nav className="preferences-navigation"',
@@ -384,6 +391,32 @@ class LayoutFit(unittest.TestCase):
 """,
         )
         self.assert_rejected("compact header must show")
+
+    def test_a_compact_header_that_wraps_preferences_controls_is_rejected(self) -> None:
+        self.rewrite(
+            """  .app-shell .headerbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;""",
+            """  .app-shell:not(.preferences-shell) .headerbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;""",
+        )
+        self.assert_rejected("compact header must keep shell title/actions")
+
+    def test_a_compact_preferences_header_that_drops_its_row_is_rejected(self) -> None:
+        self.rewrite(
+            """  .preferences-shell .header-title {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 4px;
+    min-width: 0;
+  }""",
+            """  .preferences-shell .header-title {
+    gap: 4px;
+    min-width: 0;
+  }""",
+        )
+        self.assert_rejected("compact Preferences header must keep")
 
     def test_a_narrow_section_index_without_its_single_row_head_is_rejected(self) -> None:
         self.rewrite(

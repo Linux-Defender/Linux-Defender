@@ -243,7 +243,9 @@ accessibility work while adopting safe upstream ideas additively.
   native system-titlebar mode the page title ellipsizes and the folder action
   collapses to its icon at 721–880px beside the full sidebar so the widest
   title fits under the fallback font, while the Preferences Back/title/Save
-  header stays on one row down to 360px; wide four-column Scan actions wrap a
+  header stays on one row down to 360px with 32px controls in the ≤600px
+  compact grid, preference field controls keep an 18rem flex basis so selects
+  and longer translations stay unclipped, and wide four-column Scan actions wrap a
   long label inside equal-height buttons instead of clipping it, and Overview's
   Latest scan threats render as one vertical wrapped list.
   `App.tsx` resolves `args.section` links after the page mounts, scrolls to the

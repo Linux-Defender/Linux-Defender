@@ -1726,6 +1726,10 @@ describe("responsive layout", () => {
 
   test("every supported width keeps pages, bars, selects and controls inside the window", async () => {
     const app = await openApp();
+    // Match the minimal CI desktop, which lacks Cantarell and renders with
+    // DejaVu Sans. Running this width sweep under those metrics keeps a local
+    // pass from hiding a fallback-font clip in any page control.
+    await app.page.addStyleTag({ content: '*, *::before, *::after { font-family: "DejaVu Sans", "Liberation Sans", sans-serif !important; }' });
     await nav(app.page, "Scan (Ctrl+1)");
     await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
     await app.page.locator("#latest-scan-title").waitFor();
@@ -1970,12 +1974,43 @@ describe("responsive layout", () => {
           assert.ok(metrics.prefNav.navHeight > 0, `${label}: Preferences category navigation collapsed`);
         }
       }
+      // Each Preferences category can expose different selects; sweep all of
+      // them at every width so a fallback-font clip is not hidden in another tab.
+      await nav(app.page, "Preferences");
+      await app.page.locator('section.content-page[data-page="preferences"]:not([hidden])').waitFor();
+      const categoryCount = await app.page.locator(".preferences-navigation button").count();
+      for (let category = 0; category < categoryCount; category += 1) {
+        await app.page.locator(".preferences-navigation button").nth(category).click();
+        const clipping = await app.page.evaluate(() => {
+          const root = document.querySelector('section.content-page[data-page="preferences"]:not([hidden])');
+          const measureText = (text, cs) => {
+            const canvas = document.createElement("canvas");
+            const ctx = canvas.getContext("2d");
+            ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            return ctx.measureText(text).width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+          };
+          return [...root.querySelectorAll("select")].filter((select) => {
+            const r = select.getBoundingClientRect();
+            return getComputedStyle(select).display !== "none" && r.width > 0 && r.height > 0;
+          }).map((select) => {
+            const r = select.getBoundingClientRect();
+            const cs = getComputedStyle(select);
+            const text = select.options[select.selectedIndex]?.text ?? "";
+            return { width: r.width, needed: measureText(text, cs), text };
+          }).filter((select) => select.width < 110 || select.needed > select.width + 1)
+            .map((select) => `${select.text}: ${Math.round(select.needed)} > ${Math.round(select.width)}`);
+        });
+        assert.deepEqual(clipping, [], `${width}x${height} Preferences category ${category + 1}: select clips its text`);
+      }
     }
     await app.close();
   });
 
   test("scan profile, scan actions, latest scan list, and preference controls stay readable at every width", async () => {
     const app = await openApp();
+    // Keep this width sweep on the same fallback metrics as CI so a local
+    // Cantarell install cannot hide a clipped preference select.
+    await app.page.addStyleTag({ content: '*, *::before, *::after { font-family: "DejaVu Sans", "Liberation Sans", sans-serif !important; }' });
     await nav(app.page, "Scan (Ctrl+1)");
     await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
     await app.page.locator("#latest-scan-title").waitFor();

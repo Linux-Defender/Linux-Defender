@@ -32,8 +32,11 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.8.1-x86_64.AppIma
   wraps the long folder label inside equal-height buttons instead of clipping
   it, the 360px header keeps every action and window control on one row, and
   the native-titlebar folder action collapses through 880px so the widest page
-  titles stay whole. A Playwright fallback-font regression flow and expanded
-  layout-fit mutation tests guard all three.
+  titles stay whole. Preference field controls keep an 18rem flex basis so the
+  theme select and longer translations fit at 740px, and the compact
+  Preferences Back/title/Save header stays on one row at 360px with 32px
+  controls. A Playwright fallback-font regression flow and expanded layout-fit
+  mutation tests guard all five behaviors.
 
 ## Upgrading
 

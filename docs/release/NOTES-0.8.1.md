@@ -52,12 +52,16 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
 - **Responsive fallback-font layout:** minimal Linux and CI systems without
   Cantarell fall back to DejaVu Sans, whose wider metrics clipped the long Scan
   action label at 1280/1440px, wrapped the 360px compact header onto two rows,
-  and squeezed the native-titlebar title at 821px. Four-column Scan actions now
-  wrap the label inside equal-height buttons, the compact header keeps its
-  folder icon, short **Quick Scan** label, About/Menu and window controls on
-  one non-wrapping row, and the native-titlebar folder action collapses to its
+  squeezed the native-titlebar title at 821px, clipped the Preferences theme
+  select at 740px, and pushed the Preferences Back/title/Save header to 77px
+  at 360px. Four-column Scan actions now wrap the label inside equal-height
+  buttons, the compact header keeps its folder icon, short **Quick Scan**
+  label, About/Menu and window controls on one non-wrapping row, preference
+  field controls keep an 18rem flex basis so selects and longer translations
+  fit at 740px, the compact Preferences header stays on one row with 32px
+  controls at 360px, and the native-titlebar folder action collapses to its
   icon through 880px. A fallback-font Playwright flow plus layout-fit guards
-  and mutation tests pin all three.
+  and mutation tests pin all five.
 
 ## Store channels
 
