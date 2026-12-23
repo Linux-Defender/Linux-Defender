@@ -40,7 +40,7 @@ ClamWin is often mentioned too, but it runs on Windows only.
 
 | App | Status | Toolkit | License | How to install |
 | --- | --- | --- | --- | --- |
-| Linux Defender | Active | Rust, Tauri, React | MIT | `.deb`, `.rpm` helper, AppImage, Flatpak bundle, Snap recipe, AUR recipe |
+| Linux Defender | Active | Rust, Tauri, React | MIT | `.deb`, `.rpm` helper, AppImage, Flatpak bundle, Snap release package, AUR recipe |
 | ClamUI | Active | Rust, Tauri, React | MIT | Flathub, AppImage, `.deb`, Arch `extra` |
 | ClamTk | Unmaintained since March 2024 | Perl, GTK3 | GPL or Artistic | Distribution repositories; Flathub package archived |
 | ClamAV-GUI | Active | C++, Qt6 | GPL-3.0 | AUR, or build from source |
@@ -49,7 +49,7 @@ ClamWin is often mentioned too, but it runs on Windows only.
 | ArsenTech ClamAV GUI | Active | Rust, Tauri, React | GPL-3.0 | AppImage, `.deb`, `.rpm` |
 | KlamAV-Py | Active, very new | Python, PySide6 | GPL-3.0 | AppImage, `.deb`, AUR |
 
-Linux Defender's release assets are built and verified by CI. It is not published on Flathub, the Snap Store, or the AUR yet; Flatpak bundles and classic Snap packages ship as GitHub release assets (releases cut from the current workflow attach the Snap packages; `v0.7.6` predates them), while the store and AUR recipes remain separate. Its Flatpak bundles and Snap packages are checksummed, not GPG-signed.
+Linux Defender's release assets are built and verified by CI. It is not published on Flathub, the Snap Store, or the AUR yet; the current release attaches Flatpak bundles and classic Snap packages as GitHub release assets (`v0.7.6` predates the Snap packages), while the store and AUR recipes remain separate. Its Flatpak bundles and Snap packages are checksummed, not GPG-signed. Flatpak and AppImage release assets do not include a separately packaged privileged helper; protected host ClamAV settings need the version-matched helper through explicit Polkit authorization, while the rest of the app works without it.
 
 ## Features
 
@@ -75,7 +75,7 @@ Linux Defender's release assets are built and verified by CI. It is not publishe
 
 It would be odd to write this page and then pretend otherwise:
 
-- **It is young.** Linux Defender is a fork at 0.7.6. ClamUI has years of use behind it.
+- **It is young.** Linux Defender is a fork at 0.8.1. ClamUI has years of use behind it.
 - **It is not on a store.** No Flathub, Snap Store, or AUR publication, so there is no automatic update path for most people yet.
 - **It changes the engine less.** Scheduled scans, on-access scanning, and signature updates are reported from the host ClamAV rather than configured through the app, on purpose: the system, not the desktop app, owns those.
 
@@ -105,4 +105,4 @@ A comparison page ages faster than anything else on a site. Two things keep this
 - ClamUI: [repository](https://github.com/linx-systems/clamui)
 - Linux Defender: [repository](https://github.com/Linux-Defender/Linux-Defender) and [documentation](/Linux-Defender/docs/)
 
-All checked on 12 December 2026.
+All checked on 12 December 2026; Linux Defender status and release assets refreshed on 23 December 2026.

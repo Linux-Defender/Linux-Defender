@@ -6,6 +6,56 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (release-story helper guidance, stale live-doc fixes and log review)
+
+- Added exact privileged-helper semantics to `RELEASE_NOTES.md`,
+  `docs/release/NOTES-0.8.1.md`, `flathub/RELEASE_NOTES.md`,
+  `docs/release/BLOG-POST-TEMPLATE.md`, `RELEASING.md`, the four release blog
+  posts, the website install/download/FAQ/troubleshooting guides and their MDX
+  mirrors, and the AppImage/Flatpak/Snap READMEs: Flatpak and AppImage release
+  assets do not include a separately packaged helper; Flatpak stays sandboxed
+  and installs only the matching signed host helper package through an explicit
+  Polkit-authorized host action on supported Debian/Fedora hosts; AppImage and
+  classic Snap bundle the matching helper executable for explicit host
+  installation; every other feature works without it; nothing installs or
+  starts when the app opens or exits. Added the live-verification boundary to
+  the same release and user-facing surfaces.
+- Corrected stale live docs: `InstallTabs.astro` aarch64 next-release AppImage
+  note and Snap `Preview` badge, `appimage/README.md` old next-release wording,
+  `development.md` old AppImage update-feed claim, the comparison blog's
+  `0.7.6` fork claim and `SOURCE-CONSOLIDATION.md`'s `v0.7.6` latest-release
+  record. Historical records remain intact.
+- Hardened guards with negative tests: `check-release-blog.py` requires the
+  helper paragraph under `Upgrading` and the boundary under `Verify before you
+  install` (25 tests); `check-install-guidance.py` requires helper/no-auto-start
+  and boundary copy across guides, format READMEs and install cards;
+  `check-root-release-docs.py` requires the same in the current notes draft and
+  `RELEASE_NOTES.md` (14 tests); `check-stale-phrases.py` denies the corrected
+  next-release AppImage and 0.7.6-fork/latest claims; surface-format-parity
+  tests cover both AppImage architectures and the helper boundary (10 tests).
+- Local log review: native/AppImage history has 254 JSON entries and Flatpak
+  history 37, all parseable; error-key entries are historical cancelled scans,
+  non-regular-file VirusTotal input, an invalid API key and freshclam already
+  running. Native debug log has three 2026-11-29/30 startup-watchdog warnings and
+  old 2026-11 errors; Flatpak journal has benign `appmenu-gtk-module` and
+  `atk-bridge` environment warnings, no crash. Installed local Flatpak and
+  AppImage both report `linux-defender 0.8.0`; no 0.8.1 package is installed.
+  No live privileged/Polkit action, package install, service change, desktop
+  click, external submission, store upload or malware sample was run.
+- `v0.8.0` remains immutable at `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`
+  (tag object `820c3a8be04a988ad70bf47c0ffac36700308af6`); 0.8.1 remains
+  untagged and unpublished.
+- Re-verified this pass: workspace `cargo test --workspace --locked`, clippy
+  with `-D warnings`, and `cargo fmt --all -- --check`; desktop `check`, 188
+  Bun tests and build; desktop axe 58 runs and 47 Playwright flows; website
+  `check`, 51-page build with built-link validation, 34 axe runs and 4-URL
+  Lighthouse; screenshot freshness/branding, POT/catalog/translation-review,
+  doc-map and doc-index freshness; release-blog, install-guidance,
+  root-release-docs, stale-phrase, release-copy, format-coverage and
+  changelog-coverage guards plus their regression tests; `update-all.sh
+  --check` passes every static check up to the expected dirty-tree freshness
+  gate, which is re-run on the clean pushed commit.
+
 ### Update 2026-12-23 (upstream ClamUI #545/#546 refinement)
 
 - Rechecked upstream ClamUI at the unchanged pinned head `30dadbfd` (32 open

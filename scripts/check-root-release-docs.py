@@ -39,7 +39,7 @@ def check(root: Path) -> list[str]:
             return ""
         return path.read_text(encoding="utf-8", errors="replace")
 
-    for rel in ("README.md", "RELEASING.md", "DESIGN.md", "AGENTS.md"):
+    for rel in ("README.md", "RELEASING.md", "DESIGN.md", "AGENTS.md", "RELEASE_NOTES.md"):
         read(rel)
 
     readme = read("README.md")
@@ -49,7 +49,7 @@ def check(root: Path) -> list[str]:
         if f"]({rel})" not in readme:
             failures.append(f"README.md does not use a markdown link to {rel}")
 
-    releasing = read("RELEASING.md")
+    releasing = " ".join(read("RELEASING.md").split())
     required_releasing = (
         "## Live verification boundaries",
         "20 assets",
@@ -66,6 +66,8 @@ def check(root: Path) -> list[str]:
         "scripts/check-release-blog.py",
         "scripts/pin-aur-release.py vX.Y.Z",
         "docs/release/BLOG-POST-TEMPLATE.md",
+        "format and privileged-helper guidance",
+        "live verification boundary",
         "docs/release/STORES.md",
         "docs/upstream/FRESHNESS.md",
         "docs/release/READINESS.md#human-only-boundaries",
@@ -102,6 +104,19 @@ def check(root: Path) -> list[str]:
             failures.append(f"current release notes draft is missing: {current_notes_rel}")
         elif "20-asset" not in current_notes:
             failures.append(f"{current_notes_rel} does not record the 20-asset release set")
+        if "privileged helper" not in current_notes or "Release automation does not run live privileged/Polkit actions" not in current_notes:
+            failures.append(
+                f"{current_notes_rel} misses privileged-helper or live-verification boundary guidance"
+            )
+
+    release_notes = read("RELEASE_NOTES.md")
+    if (
+        "privileged helper" not in release_notes
+        or "Release automation does not run live privileged/Polkit actions" not in release_notes
+    ):
+        failures.append(
+            "RELEASE_NOTES.md misses privileged-helper or live-verification boundary guidance"
+        )
 
     notes_dir = root / "docs/release"
     if notes_dir.is_dir():

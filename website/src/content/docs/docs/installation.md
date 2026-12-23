@@ -318,11 +318,20 @@ VM test; `nix/README.md` has the module option reference and the test host.
 | --- | --- |
 | Native DEB | Version- and architecture-matched `.deb` installed as a pair |
 | Fedora/RHEL RPM | Signed helper-only RPM; GUI comes from Flatpak/AppImage |
-| Flatpak, AppImage, AUR, source | No packaged helper; source builds may offer the in-app installer |
-| Snap | Version-matched helper; classic confinement |
+| Flatpak, AppImage, AUR, source | No separately packaged helper in the Flatpak/AppImage assets. Flatpak installs only the matching signed host helper package through an explicit Polkit-authorized host action on supported Debian/Fedora hosts; AppImage and source builds bundle the matching helper executable for explicit host installation; AUR ships a separate helper recipe |
+| Snap | Bundles the matching helper executable for explicit host installation with `sudo linux-defender install-privileged-helper` or the matching helper package; classic confinement |
 | Nix and NixOS | Version-matched helper installed by `nix/package.nix`; polkit policy from the same derivation |
 
-Everything except protected host ClamAV settings works without it. Atomic and
+Flatpak and AppImage release assets do not include a separately packaged
+privileged helper. Flatpak stays sandboxed and never writes host files
+directly: on supported Debian/Fedora hosts it can install the matching signed
+helper package only through an explicit graphical Polkit-authorized host
+action, and manual host installation works too. AppImage and Snap bundle the
+matching helper executable for explicit host installation, but no separate
+helper package is attached for those formats. Everything except protected host
+ClamAV settings works without the helper; protected host configuration stays
+blocked until the version- and architecture-matched helper is installed.
+Nothing installs or starts when the app opens or exits. Atomic and
 Flatpak hosts must not use the source installer against `/usr`. On Debian-family
 hosts, the in-app helper installer needs host `gnupg` and `dpkg-sig`; the native
 DEB declares both as dependencies, while Flatpak, AppImage, and Snap users on
@@ -339,6 +348,11 @@ signed packages with the project's checked-in public key: `dpkg-sig --verify
 <AppImage>.sig <AppImage>` before executing the AppImage. Flatpak bundles are
 checksum-verified and installed with Flatpak; they are not GPG-signed release
 assets. Use the release page's `SHA256SUMS` and signatures for the published set.
+
+Release automation does not run live privileged/Polkit actions, install
+packages, change host services, click desktop pointer/tray UI, submit
+externally, upload to stores, or run real malware samples; those remain
+documented manual verification steps in [RELEASING.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/RELEASING.md#live-verification-boundaries).
 
 ## Remove Linux Defender
 

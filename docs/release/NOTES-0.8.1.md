@@ -54,6 +54,17 @@ rather than a signed release asset. The Flatpak bundles and classic Snap
 packages are built and verified by CI and checksummed but not GPG-signed by the
 release key.
 
+## Format and helper guidance
+
+For current releases, Flatpak and AppImage release assets do not include a
+separately packaged privileged helper. Protected host ClamAV settings need the
+version- and architecture-matched helper with explicit graphical Polkit
+authorization; Flatpak stays sandboxed and can install that signed helper
+package only through an explicit authorized host action on supported
+Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching
+helper executable for explicit host installation. Every other feature works
+without the helper, and nothing installs or starts when the app opens or exits.
+
 ## Release boundary
 
 Preparing the 0.8.1 release commit does not create or move a tag, publish a
@@ -63,3 +74,8 @@ maintainer verifies the draft before publication. Live Polkit prompts, package
 installation, host service changes, desktop/tray pointer clicks, external
 submissions and real malware samples remain manual boundaries documented in
 [RELEASING.md](../../RELEASING.md#live-verification-boundaries).
+
+Release automation does not run live privileged/Polkit actions, install
+packages, change host services, click desktop pointer/tray UI, submit
+externally, upload to stores, or run real malware samples; those remain
+documented manual verification steps.

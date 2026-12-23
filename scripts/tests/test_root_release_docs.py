@@ -24,6 +24,7 @@ COPY = (
     "docs/README.md",
     "docs/release/READINESS.md",
     "Cargo.toml",
+    "RELEASE_NOTES.md",
     "docs/release/NOTES-0.8.1.md",
     "docs/release/NOTES-0.8.0.md",
     "ai/skills/linux-defender-release/SKILL.md",
@@ -149,6 +150,30 @@ class RootReleaseDocsTests(unittest.TestCase):
         failures = checker.check(root)
         self.assertTrue(
             any("does not record the 20-asset release set" in f for f in failures),
+            failures,
+        )
+
+    def test_current_release_notes_draft_must_keep_helper_guidance(self) -> None:
+        root = self.fixture()
+        path = root / "docs/release/NOTES-0.8.1.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text.replace("privileged helper", "helper", 1), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("misses privileged-helper or live-verification boundary guidance" in f for f in failures),
+            failures,
+        )
+
+    def test_release_notes_must_keep_live_verification_boundary(self) -> None:
+        root = self.fixture()
+        path = root / "RELEASE_NOTES.md"
+        text = path.read_text(encoding="utf-8")
+        marker = "Release automation does not run live privileged/Polkit actions"
+        self.assertIn(marker, text)
+        path.write_text(text.replace(marker, "Automation runs checks"), encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("RELEASE_NOTES.md misses privileged-helper or live-verification boundary guidance" in f for f in failures),
             failures,
         )
 

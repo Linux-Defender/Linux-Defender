@@ -16,7 +16,15 @@ for local file operations.
 
 No Flatpak is listed on Flathub, but the `v0.8.1` GitHub release publishes
 x86_64/aarch64 bundles. They are built by CI and covered by `SHA256SUMS`; the
-Flatpak commits are not GPG-signed by the release key. See
-[installation](/Linux-Defender/docs/installation/) for current status and the
-[development guide](/Linux-Defender/docs/contributing/development/) for local
-build prerequisites.
+Flatpak commits are not GPG-signed by the release key.
+
+The Flatpak bundle has no bundled privileged helper, and the sandbox cannot
+write host files directly. Protected host ClamAV settings need the
+version-matched privileged helper installed on the host; on supported
+Debian/Fedora hosts the app can fetch and install that signed helper package
+only through an explicit graphical Polkit-authorized host action, and manual
+host installation works too. Scanning, quarantine, history and the rest of the
+app work without it. Nothing installs or starts when the app opens or exits.
+See [installation](/Linux-Defender/docs/installation/) for current status and
+the [development guide](/Linux-Defender/docs/contributing/development/) for
+local build prerequisites.

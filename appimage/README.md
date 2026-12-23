@@ -18,11 +18,18 @@ engine or signature database. Native dialogs and the SNI tray are provided by
 the runtime and desktop, not by a Python helper.
 
 The CI matrix builds and smoke-tests both architectures on native runners. The
-`v0.7.6` GitHub release attached the x86_64 AppImage, its detached GPG
-signature, and `.zsync` metadata; the aarch64 AppImage ships from the next
-release. Use the release asset URL with AppImageUpdate for delta updates, and
-verify the detached `.sig` against the checked-in release key and confirm the
-file in the published `SHA256SUMS` before running the AppImage. Each architecture has its
-own update metadata, so a delta update never crosses architectures. See
+`v0.8.1` GitHub release attaches both the x86_64 and aarch64 AppImages, each
+with its detached GPG `.sig` and `.zsync` metadata. Use the release asset URL
+with AppImageUpdate for delta updates, and verify the detached `.sig` against
+the checked-in release key and confirm the file in the published `SHA256SUMS`
+before running the AppImage. Each architecture has its own update metadata, so
+a delta update never crosses architectures.
+
+The AppImage bundles the matching `linux-defender-apply-preferences` helper
+executable, but it does not install a host helper package automatically.
+Protected host ClamAV settings need that version-matched privileged helper
+installed on the host with an explicit graphical Polkit authorization; scanning,
+quarantine, history and every other feature work without it. Nothing installs
+or starts when the AppImage opens or exits. See
 [installation](/Linux-Defender/docs/installation/) and the
 [development guide](/Linux-Defender/docs/contributing/development/).

@@ -75,6 +75,10 @@ class StalePhraseTests(TestCase):
             "between **Copy or Export** and **Close**",
             "delete or quarantine the resulting EICAR item",
             "or a Quick Scan shortcut",
+            "the aarch64 build ships from the next release",
+            "Until a signed Linux Defender release includes those assets",
+            "Linux Defender is a fork at 0.7.6",
+            "`v0.7.6` release is the latest published release",
         ):
             self.assertIn(phrase, checker.STALE)
 

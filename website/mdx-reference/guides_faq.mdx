@@ -13,6 +13,10 @@ Real-time protection is available only through ClamAV on-access scanning (`clamo
 
 See [configuration](/Linux-Defender/docs/reference/configuration/) for the on-access directives.
 
+## Why do Flatpak and AppImage need a helper for protected settings?
+
+Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization: Flatpak stays sandboxed and can install the signed host helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Scanning, quarantine, history and the rest of the app work without it, and nothing installs or starts when the app opens or exits.
+
 ## The database update asks for a password and then fails
 
 A manual update needs an administrator prompt. On Flatpak and some minimal desktops no graphical polkit authentication agent is running, so `pkexec` cannot show the prompt and reports a missing controlling terminal. Install and start one (for example `polkit-gnome`, `polkit-kde-agent-1`, `mate-polkit`, `xfce-polkit`, or `lxpolkit`), then retry. The DEB suggests the desktop-appropriate agent, and the app names this case instead of showing the raw terminal error. Scheduled updates and the distribution's `freshclam` service do not need this prompt.

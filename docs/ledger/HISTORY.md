@@ -1,3 +1,62 @@
+## 2026-12-23 Release-story helper guidance, live-doc corrections and log review
+
+Re-read the release notes, blog template, all four release posts, the install,
+download, FAQ and troubleshooting guides, the format READMEs and the local app
+logs. Flatpak and AppImage release assets were still described inconsistently:
+`website/src/components/InstallTabs.astro` said the aarch64 AppImage would
+ship later and labeled Snap `Preview`; `appimage/README.md` repeated the old
+`v0.7.6` next-release wording; `development.md` said the AppImage update feed
+could not update users; the comparison blog called Linux Defender a fork at
+0.7.6; and `SOURCE-CONSOLIDATION.md` still named `v0.7.6` as latest. Corrected
+all of them additively and documented the exact privileged-helper behavior:
+Flatpak and AppImage release assets do not include a separately packaged
+helper, Flatpak stays sandboxed and installs only the matching signed host
+helper package through an explicit Polkit-authorized host action on supported
+Debian/Fedora hosts, AppImage and classic Snap bundle the matching helper
+executable for explicit host installation, every other feature works without
+it, and nothing installs or starts when the app opens or exits.
+
+Added the same helper and live-verification boundary guidance to
+`RELEASE_NOTES.md`, `docs/release/NOTES-0.8.1.md`, `flathub/RELEASE_NOTES.md`,
+`docs/release/BLOG-POST-TEMPLATE.md`, `RELEASING.md`, the current 0.8.1 post
+and the three older release posts, plus the website install/download/FAQ/
+troubleshooting pages and their MDX mirrors. `scripts/check-release-blog.py`
+now requires the helper paragraph under `Upgrading` and the live-verification
+boundary under `Verify before you install`; `scripts/check-install-guidance.py`
+requires both in the user guides, the format READMEs and the install cards;
+`scripts/check-root-release-docs.py` requires them in the current notes draft
+and `RELEASE_NOTES.md`; `scripts/check-stale-phrases.py` denies the corrected
+next-release AppImage and 0.7.6-fork/latest claims. Negative tests were added
+to `scripts/tests/test_release_blog.py` (25), `test_root_release_docs.py` (14),
+`test_stale_phrases.py`, `test_surface_format_parity.py` (10) and
+`test_mdx_reference.py`.
+
+Local log review: the native/AppImage history has 254 JSON entries (0 parse
+errors); the only error-key entries are historical cancelled scans, a
+non-regular-file VirusTotal input, an invalid API key, and freshclam already
+running. The Flatpak history has 37 JSON entries (0 parse errors) with one
+historical invalid-API-key VirusTotal entry. The only native debug-log warnings
+are three `startup watchdog: page never mounted` lines from 2026-11-29/30 and
+old 2026-11 errors; the Flatpak journal has benign `appmenu-gtk-module` and
+`atk-bridge` environment warnings, no crash. The installed local Flatpak and
+AppImage both report `linux-defender 0.8.0`; no 0.8.1 package is installed and
+no live privileged action, package install, service change, desktop click,
+external submission, store upload or malware sample was run. `v0.8.0` remains
+immutable at `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; 0.8.1 is still not
+tagged or published.
+
+Verification on this pass: workspace `cargo test --workspace --locked`,
+`cargo clippy --workspace --all-targets --locked -- -D warnings` and
+`cargo fmt --all -- --check`; desktop `check`, 188 Bun tests and build;
+desktop axe 58 runs and 47 Playwright flows; website `check`, 51-page build
+with built-link validation, 34 axe runs and 4-URL Lighthouse; screenshot
+freshness/branding, POT/catalog/translation-review, doc-map and doc-index
+freshness; release-blog, install-guidance, root-release-docs, stale-phrase,
+release-copy, format-coverage and changelog-coverage guards and their
+regression tests; `update-all.sh --check` passes every static check up to the
+expected dirty-tree freshness gate, which is re-run on the clean pushed
+commit.
+
 ## 2026-12-23 Upstream ClamUI #545/#546 i18n extraction and UI polish fixes
 
 Rechecked the ClamUI repository, open issues, open pull requests and Actions at

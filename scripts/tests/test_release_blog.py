@@ -38,6 +38,8 @@ https://github.com/Linux-Defender/Linux-Defender/releases/tag/vX.Y.Z
 SHA256SUMS
 F0325E26C3FD0BD872B623D7507AED3D98148CD6
 https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md
+For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 '''
 
 POST = '''\
@@ -73,9 +75,13 @@ The release changed one thing.
 
 Existing settings upgrade in place.
 
+For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+
 ## Verify before you install
 
 Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`.
+
+Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 
 If you find a problem, open an issue. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 '''
@@ -237,6 +243,36 @@ class ReleaseBlogTests(TestCase):
         )
         failures = checker.check(self.root)
         self.assertTrue(any("must link SECURITY.md" in f for f in failures), failures)
+
+    def test_upgrading_keeps_privileged_helper_guidance(self) -> None:
+        text = self.post_text()
+        marker = "For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper."
+        self.assertIn(marker, text)
+        self.write_post_text(text.replace(marker, ""))
+        failures = checker.check(self.root)
+        self.assertTrue(
+            any("Upgrading must include the format and privileged-helper guidance" in f for f in failures),
+            failures,
+        )
+
+    def test_verify_block_keeps_live_verification_boundary(self) -> None:
+        text = self.post_text()
+        marker = "Release automation does not run live privileged/Polkit actions"
+        self.assertIn(marker, text)
+        self.write_post_text(text.replace(marker, "Verification runs automatically"))
+        failures = checker.check(self.root)
+        self.assertTrue(
+            any("must state the live verification boundary" in f for f in failures),
+            failures,
+        )
+
+    def test_template_markers_cover_helper_and_boundary_guidance(self) -> None:
+        self.template.write_text(
+            TEMPLATE.replace("do not include a separately packaged privileged helper", "helper"),
+            encoding="utf-8",
+        )
+        failures = checker.check(self.root)
+        self.assertTrue(any("template" in f and "privileged helper" in f for f in failures), failures)
 
     def test_release_post_requires_a_change_subsection(self) -> None:
         text = self.post_text()

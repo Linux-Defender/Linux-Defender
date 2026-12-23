@@ -31,6 +31,22 @@ FINGERPRINT = "F0325E26C3FD0BD872B623D7507AED3D98148CD6"
 SECURITY_LINK = (
     "https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md"
 )
+HELPER_GUIDANCE = (
+    "For current releases, Flatpak and AppImage release assets do not include a "
+    "separately packaged privileged helper. Protected host ClamAV settings need the "
+    "version- and architecture-matched helper with explicit graphical Polkit "
+    "authorization; Flatpak stays sandboxed and can install that signed helper "
+    "package only through an explicit authorized host action on supported "
+    "Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching "
+    "helper executable for explicit host installation. Every other feature works "
+    "without the helper, and nothing installs or starts when the app opens or exits."
+)
+BOUNDARY_SENTENCE = (
+    "Release automation does not run live privileged/Polkit actions, install "
+    "packages, change host services, click desktop pointer/tray UI, submit "
+    "externally, upload to stores, or run real malware samples; those remain "
+    "documented manual verification steps."
+)
 TEMPLATE_MARKERS = (
     'title: "Linux Defender X.Y.Z released"',
     "featured: true",
@@ -45,7 +61,14 @@ TEMPLATE_MARKERS = (
     "SHA256SUMS",
     FINGERPRINT,
     SECURITY_LINK,
+    HELPER_GUIDANCE,
+    BOUNDARY_SENTENCE,
 )
+
+
+def collapse(text: str) -> str:
+    """Collapse Markdown/newline whitespace for phrase checks."""
+    return " ".join(text.split())
 
 
 def scalar(raw: str) -> object:
@@ -168,7 +191,7 @@ def template_problems(root: Path) -> list[str]:
     path = root / TEMPLATE
     if not path.is_file():
         return [f"missing release blog template: {TEMPLATE}"]
-    text = path.read_text(encoding="utf-8", errors="replace")
+    text = collapse(path.read_text(encoding="utf-8", errors="replace"))
     return [
         f"release blog template ({TEMPLATE}) is missing required marker: {marker}"
         for marker in TEMPLATE_MARKERS
@@ -284,6 +307,18 @@ def post_problems(root: Path, post: dict) -> list[str]:
         if not re.search(r"^###\s+\S", body[start:next_heading], re.M):
             problems.append(f"{slug} must describe at least one change under ## What changed")
 
+    if "Upgrading" in headings:
+        upgrade_start = heading_matches[headings.index("Upgrading")].end()
+        next_heading = next(
+            (match.start() for match in heading_matches if match.start() > upgrade_start),
+            len(body),
+        )
+        upgrade = collapse(body[upgrade_start:next_heading])
+        if HELPER_GUIDANCE not in upgrade:
+            problems.append(
+                f"{slug} Upgrading must include the format and privileged-helper guidance"
+            )
+
     if "Verify before you install" in headings:
         verify_start = heading_matches[headings.index("Verify before you install")].end()
         verify = body[verify_start:]
@@ -293,6 +328,10 @@ def post_problems(root: Path, post: dict) -> list[str]:
             problems.append(f"{slug} Verify before you install must state the release fingerprint")
         if SECURITY_LINK not in verify:
             problems.append(f"{slug} Verify before you install must link SECURITY.md")
+        if BOUNDARY_SENTENCE not in collapse(verify):
+            problems.append(
+                f"{slug} Verify before you install must state the live verification boundary"
+            )
 
     return problems
 

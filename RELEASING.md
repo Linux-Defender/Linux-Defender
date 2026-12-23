@@ -81,9 +81,10 @@ rather than assuming the draft is current.
    [release blog post template](docs/release/BLOG-POST-TEMPLATE.md). Match the
    0.7.5, 0.7.6, 0.8.0 and 0.8.1 posts: the exact `Linux Defender X.Y.Z released`
    title, `featured: true` pinning, release/notes/download intro links,
-   `## What changed` with at least one `###` subsection, `## Upgrading`, and
-   `## Verify before you install` with `SHA256SUMS`, the release fingerprint
-   and the security link. List the new post first on
+   `## What changed` with at least one `###` subsection, `## Upgrading` with the
+   format and privileged-helper guidance, and `## Verify before you install`
+   with `SHA256SUMS`, the release fingerprint, the security link and the live
+   verification boundary. List the new post first on
    `website/src/content/docs/docs/reference/release-notes.mdx`.
    `scripts/check-release-blog.py` enforces the template and current version;
    it runs in `check-all.sh`, `release-readiness.py`, and the Release

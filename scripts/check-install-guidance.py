@@ -37,6 +37,9 @@ def main() -> int:
     install = read("website/src/content/docs/docs/installation.md")
     dev = read("website/src/content/docs/docs/contributing/development.md")
     daemons = read("website/src/content/docs/docs/reference/scan-backends.md")
+    download = read("website/src/content/docs/docs/download.md")
+    faq = read("website/src/content/docs/docs/guides/faq.md")
+    troubleshooting = read("website/src/content/docs/docs/troubleshooting.md")
 
     # Host ClamAV install commands for every documented family.
     for label, command in (
@@ -80,6 +83,22 @@ def main() -> int:
         if row_prefix not in install:
             failures.append(f"installation.md misses privileged-helper row {row_prefix}")
 
+    # Flatpak/AppImage helper behavior and the release automation boundary must
+    # stay explicit in user-facing guidance, not just the package READMEs.
+    for label, text in (
+        ("installation.md", install),
+        ("download.md", download),
+        ("guides/faq.md", faq),
+        ("troubleshooting.md", troubleshooting),
+    ):
+        if "Flatpak and AppImage release assets do not include" not in text:
+            failures.append(f"{label} misses Flatpak/AppImage privileged-helper guidance")
+        if "nothing installs or starts" not in text.lower():
+            failures.append(f"{label} misses the no-automatic-install/start helper boundary")
+    for label, text in (("installation.md", install), ("download.md", download)):
+        if "Release automation does not run live privileged/Polkit actions" not in text:
+            failures.append(f"{label} misses the live verification boundary")
+
     # Daemon commands: all five families.
     for command in (
         "sudo systemctl enable --now clamav-daemon",
@@ -106,6 +125,11 @@ def main() -> int:
             word in text.lower() for word in ("bundle", "host clamav", "host tools")
         ):
             failures.append(f"{rel} misses the host-ClamAV/no-bundling boundary")
+    for rel in ("appimage/README.md", "flathub/README.md", "snap/README.md"):
+        text = " ".join(read(rel).split()).lower()
+        for token in ("privileged helper", "polkit", "nothing installs or starts"):
+            if token not in text:
+                failures.append(f"{rel} misses helper boundary guidance: {token}")
 
     # snap README must not claim system libraries or a strict host boundary.
     snap = read("snap/README.md")
@@ -155,6 +179,11 @@ def main() -> int:
     for token in shipped:
         if token not in tabs:
             failures.append(f"InstallTabs.astro does not name the shipped format {token}")
+    if 'badge: "Preview"' in tabs or "ships from the next release" in tabs:
+        failures.append("InstallTabs.astro regressed to preview or next-release AppImage/Snap wording")
+    for token in ("privileged helper", "Polkit", "Nothing installs or starts", "x86_64", "aarch64"):
+        if token.lower() not in tabs.lower():
+            failures.append(f"InstallTabs.astro misses release/helper guidance: {token}")
     # A format can be mentioned in prose while its install card is gone. The card
     # id is the structural anchor, so require one per shipped format.
     for card in ("install-deb", "install-rpm", "install-appimage", "install-flatpak",

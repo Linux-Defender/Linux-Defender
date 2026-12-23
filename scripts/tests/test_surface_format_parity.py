@@ -74,6 +74,22 @@ class SurfaceFormatParityTest(unittest.TestCase):
         self.assertIn("Flathub listing not published yet", self.recommend)
         self.assertIn("no Snap Store listing yet", self.recommend)
 
+    def test_install_cards_cover_both_appimage_arches_and_helper_boundary(self) -> None:
+        self.assertIn("Both x86_64 and aarch64", self.tabs)
+        self.assertIn("x86_64", self.tabs)
+        self.assertIn("aarch64", self.tabs)
+        self.assertIn("privileged helper", self.tabs)
+        self.assertIn("Polkit", self.tabs)
+        self.assertIn("Nothing installs or starts", self.tabs)
+        self.assertNotIn("ships from the next release", self.tabs)
+        self.assertNotIn('badge: "Preview"', self.tabs)
+
+    def test_format_readmes_keep_helper_boundary_guidance(self) -> None:
+        for rel in ("appimage/README.md", "flathub/README.md", "snap/README.md"):
+            text = " ".join((ROOT / rel).read_text(encoding="utf-8").split()).lower()
+            for token in ("privileged helper", "polkit", "nothing installs or starts"):
+                self.assertIn(token, text, f"{rel} lost {token}")
+
     def test_guard_fails_when_a_hero_chip_is_deleted(self) -> None:
         """Prove the rule by removing Nix from a copy of the real hero."""
         with tempfile.TemporaryDirectory(prefix="ld-surface-") as tmp:
@@ -103,6 +119,35 @@ class SurfaceFormatParityTest(unittest.TestCase):
             output = result.stdout + result.stderr
             self.assertEqual(result.returncode, 1, "the guard did not notice a missing Nix chip")
             self.assertIn("has no format chip for Nix", output)
+
+    def test_guard_fails_when_stale_appimage_next_release_note_returns(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ld-surface-") as tmp:
+            copy = Path(tmp)
+            shutil.copytree(ROOT / "scripts", copy / "scripts")
+            shutil.copytree(ROOT / "website", copy / "website")
+            shutil.copytree(ROOT / "po", copy / "po")
+            (copy / "desktop/src").mkdir(parents=True)
+            shutil.copy(ROOT / "desktop/src/App.tsx", copy / "desktop/src/App.tsx")
+            for rel in ("README.md", "uninstall.sh", "debian", "rpm", "appimage", "flathub", "snap", "aur", "nix"):
+                src = ROOT / rel
+                if src.is_dir():
+                    shutil.copytree(src, copy / rel, dirs_exist_ok=True)
+                elif src.exists():
+                    shutil.copy(src, copy / rel)
+            tabs = copy / "website/src/components/InstallTabs.astro"
+            tabs.write_text(
+                tabs.read_text(encoding="utf-8") + "\n// ships from the next release\n",
+                encoding="utf-8",
+            )
+            result = subprocess.run(
+                [sys.executable, str(GUARD)],
+                capture_output=True,
+                text=True,
+                env={**os.environ, "LD_AUDIT_ROOT": str(copy)},
+            )
+            output = result.stdout + result.stderr
+            self.assertEqual(result.returncode, 1, "the guard did not notice the stale AppImage note")
+            self.assertIn("regressed to preview or next-release", output)
 
 
 if __name__ == "__main__":

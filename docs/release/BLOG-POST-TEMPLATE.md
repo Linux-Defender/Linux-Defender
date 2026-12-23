@@ -24,8 +24,9 @@ change the version, date, prose and cover, not the structure.
 5. Link the GitHub release, the release notes page and the download page in the
    intro, before `## What changed`.
 6. Keep the three required sections in order: `## What changed` (with at least
-   one `###` change), `## Upgrading`, and `## Verify before you install`
-   (checksums, the release fingerprint and the security link).
+   one `###` change), `## Upgrading` (including the format and privileged-helper
+   guidance), and `## Verify before you install` (checksums, the release
+   fingerprint, the security link and the live verification boundary).
 7. Add the post to the top of the release-post list on
    [release-notes.mdx](../../website/src/content/docs/docs/reference/release-notes.mdx).
 
@@ -70,9 +71,13 @@ Explain what changed, why it matters, and where to find it in the app or docs.
 
 Signed packages, the AppImage, the Flatpak bundles, and the other attached formats are available from the release. Existing settings, scan history, quarantine, and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.
 
+For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+
 ## Verify before you install
 
 Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. Flatpak and Snap bundles are checksummed but not GPG-signed; the detached signatures cover the AppImage and RPM helper packages, and DEB packages carry their package signatures.
+
+Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
 
 If you find a problem, open an issue with the version, distribution, and the relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
 ```

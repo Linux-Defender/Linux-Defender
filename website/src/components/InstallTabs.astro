@@ -30,7 +30,7 @@ const formats: Format[] = [
 sha256sum --ignore-missing -c SHA256SUMS
 flatpak install --user ./linux-defender-x86_64.flatpak
 flatpak run ${flatpakId}`,
-    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. A Flathub listing, once published, will update the same app id.",
+    note: "The release bundles are not GPG-signed, so verify SHA256SUMS before installing. Protected host ClamAV settings need the version-matched privileged helper and graphical Polkit authorization; Flatpak can fetch and install that host helper only through an explicit authorized host action on supported Debian/Fedora hosts, while scanning, quarantine and the rest work without it. A Flathub listing, once published, will update the same app id.",
     links: [{ label: "Flatpak installation guide", href: `${base}/docs/installation/` }],
   },
   {
@@ -62,20 +62,22 @@ makepkg -si                # matching helper`,
     id: "install-appimage",
     name: "AppImage",
     badge: "Any distribution",
-    summary: "One file that runs without installing; CI builds the x86_64 and aarch64 images natively.",
-    command: `chmod +x Linux-Defender-${version}-x86_64.AppImage
+    summary: "One file that runs without installing; CI builds both x86_64 and aarch64 images natively.",
+    command: `# use Linux-Defender-${version}-aarch64.AppImage on ARM64
+chmod +x Linux-Defender-${version}-x86_64.AppImage
 ./Linux-Defender-${version}-x86_64.AppImage`,
-    note: `The ${version} release is x86_64; the aarch64 build ships from the next release. Download the signed AppImage from GitHub Releases, verify its detached .sig and SHA256SUMS, then run it.`,
+    note: `Both x86_64 and aarch64 ${version} AppImages are attached to the release with detached .sig and .zsync metadata. The AppImage bundles the matching helper executable for explicit host installation; protected host ClamAV settings need that version-matched privileged helper plus Polkit approval, while every other feature works without it. Verify .sig and SHA256SUMS before running.`,
     links: [{ label: "AppImage guide", href: `${base}/docs/installation/` }],
   },
   {
     id: "install-snap",
     name: "Snap",
-    badge: "Preview",
-    summary: "A classic-confinement build target produced by CI. It is not published to the Snap Store yet, so treat it as a preview path rather than an update channel, and install it as a local file.",
+    badge: "Classic package",
+    summary: "Classic-confinement release bundles for amd64 and arm64. There is no Snap Store publication yet, so download the checksummed .snap from GitHub Releases or build one locally with snapcraft pack.",
     command: `snapcraft pack
-sudo snap install --dangerous --classic ./linux-defender_<version>_amd64.snap
+sudo snap install --dangerous --classic ./linux-defender_${version}_amd64.snap
 linux-defender.scheduled-scan   # the timer entry point lives in /snap/bin`,
+    note: "The classic Snap bundles the matching helper executable for explicit host installation (sudo linux-defender install-privileged-helper); protected host ClamAV settings need that version-matched privileged helper plus Polkit approval, while the rest of the app works without it. Check SHA256SUMS before installing.",
     links: [{ label: "Snap guide", href: `${base}/docs/installation/` }],
   },
   {
@@ -136,7 +138,7 @@ nix run github:Linux-Defender/Linux-Defender
       <span class="eyebrow">Step 2 · Choose a format</span>
       <h3 class="mt-2 font-semibold text-white">Install the desktop app</h3>
       <p class="mt-2 text-sm leading-relaxed text-white/65">
-        Six app packages plus one helper package share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, the AUR recipes and the Nix flake provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host.
+        Six app packages plus one helper package share this codebase. Native DEB ships the app and its helper; the Fedora/RHEL RPM is helper-only; Flatpak, Snap, AppImage, the AUR recipes and the Nix flake provide the desktop app. Run <code>./scripts/recommend-format.sh</code> in a source checkout for a read-only recommendation for this host. Nothing installs or starts when the app opens or exits.
       </p>
       <a class="mt-3 inline-block text-sm text-guard-sage hover:text-white" href={`${base}/docs/installation/`}>Which format fits?</a>
     </div>

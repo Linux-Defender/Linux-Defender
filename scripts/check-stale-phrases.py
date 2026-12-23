@@ -191,6 +191,18 @@ STALE = {
     "between **Copy or Export** and **Close**": "the Scan details dialog button is Copy",
     "delete or quarantine the resulting EICAR item": "the EICAR self-test file is temporary and its result offers no quarantine action",
     "or a Quick Scan shortcut": "Scan uses the header Scan System (Quick Scan) button or the Quick Scan profile",
+    "the aarch64 build ships from the next release": (
+        "the current release attaches both x86_64 and aarch64 AppImages with .sig and .zsync metadata"
+    ),
+    "Until a signed Linux Defender release includes those assets": (
+        "signed releases include both AppImage architectures and their .sig/.zsync files"
+    ),
+    "Linux Defender is a fork at 0.7.6": (
+        "the current release line is 0.8.1; compare current release status"
+    ),
+    "`v0.7.6` release is the latest published release": (
+        "the 0.8.1 release line is current; v0.7.6 is historical"
+    ),
 }
 
 

@@ -49,6 +49,10 @@ Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the cl
 
 Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR source recipes remain unsubmitted. The Flatpak bundles and classic Snap packages are checksummed but not GPG-signed by the release key; the detached signatures cover both AppImages and the RPM helper packages, and DEB packages carry their package signatures.
 
+For current releases, Flatpak and AppImage release assets do not include a separately packaged privileged helper. Protected host ClamAV settings need the version- and architecture-matched helper with explicit graphical Polkit authorization; Flatpak stays sandboxed and can install that signed helper package only through an explicit authorized host action on supported Debian/Fedora hosts, while AppImage and the classic Snap bundle the matching helper executable for explicit host installation. Every other feature works without the helper, and nothing installs or starts when the app opens or exits.
+
 ## Verify before you install
 
 Check every download with `sha256sum --ignore-missing -c SHA256SUMS` and verify the detached signatures against fingerprint `F0325E26C3FD0BD872B623D7507AED3D98148CD6`. If you find a problem, open an issue with the version, distribution and relevant log lines. Security reports belong in the private advisory flow described in [SECURITY.md](https://github.com/Linux-Defender/Linux-Defender/blob/main/SECURITY.md).
+
+Release automation does not run live privileged/Polkit actions, install packages, change host services, click desktop pointer/tray UI, submit externally, upload to stores, or run real malware samples; those remain documented manual verification steps.
