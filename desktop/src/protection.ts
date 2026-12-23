@@ -251,6 +251,7 @@ export function protectionMessage(message: string): string {
   if (message === "Last scan was over a week ago") return _("Last scan was over a week ago");
   if (message === "Virus definitions are over 7 days old") return _("Virus definitions are over 7 days old");
   if (message === "Virus definitions are over 1 day old") return _("Virus definitions are over 1 day old");
+  if (message === "Threats detected in the last scan") return _("Threats detected in the last scan");
   if (message === "System is protected") return _("System is protected");
   return message;
 }

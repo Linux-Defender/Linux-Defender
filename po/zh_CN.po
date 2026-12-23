@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 23:45-0500\n"
+"POT-Creation-Date: 2026-12-23 00:38-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -17,6 +17,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 23.08.5\n"
+
+#: crates/linux-defender-core/src/audit.rs:421
+#: crates/linux-defender-core/src/audit.rs:429
+msgid "openSUSE os-update"
+msgstr "openSUSE os-update"
 
 #: crates/linux-defender-core/src/audit.rs:423
 #: crates/linux-defender-core/src/audit.rs:1137
@@ -33,6 +38,15 @@ msgstr "配置自动安全更新"
 msgid "Enable automatic updates"
 msgstr "启用自动更新"
 
+#: crates/linux-defender-core/src/audit.rs:450
+msgid "ClamAV Health"
+msgstr "ClamAV 运行状况"
+
+#: crates/linux-defender-core/src/audit.rs:458
+#: crates/linux-defender-core/src/audit.rs:483
+msgid "ClamAV Installation"
+msgstr "ClamAV 安装"
+
 #: crates/linux-defender-core/src/audit.rs:460
 msgid "ClamAV is not installed"
 msgstr "未安装 ClamAV"
@@ -44,6 +58,13 @@ msgstr "安装 ClamAV 以启用病毒扫描"
 #: crates/linux-defender-core/src/audit.rs:485
 msgid "Installed: {version}"
 msgstr "已安装：{version}"
+
+#: crates/linux-defender-core/src/audit.rs:500
+#: crates/linux-defender-core/src/audit.rs:518
+#: crates/linux-defender-core/src/audit.rs:539
+#: crates/linux-defender-core/src/audit.rs:563
+msgid "Virus Database"
+msgstr "病毒数据库"
 
 #: crates/linux-defender-core/src/audit.rs:502
 msgid "Up to date ({days} day old, built {date})"
@@ -76,6 +97,13 @@ msgstr "未找到病毒库"
 msgid "Download virus database"
 msgstr "下载病毒库"
 
+#: crates/linux-defender-core/src/audit.rs:596
+#: crates/linux-defender-core/src/audit.rs:608
+#: crates/linux-defender-core/src/audit.rs:617
+#: crates/linux-defender-core/src/audit.rs:625
+msgid "ClamAV Daemon"
+msgstr "ClamAV 守护进程"
+
 #: crates/linux-defender-core/src/audit.rs:598
 msgid "Service {name} is running"
 msgstr "服务 {name} 正在运行"
@@ -97,6 +125,13 @@ msgstr "启动守护进程以加快扫描速度"
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "安装 ClamAV 守护进程以加快扫描速度。"
 
+#: crates/linux-defender-core/src/audit.rs:660
+#: crates/linux-defender-core/src/audit.rs:668
+#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1197
+msgid "Automatic Updates"
+msgstr "自动更新"
+
 #: crates/linux-defender-core/src/audit.rs:662
 msgid "Freshclam service is active"
 msgstr "Freshclam 服务正在运行"
@@ -108,6 +143,12 @@ msgstr "Freshclam 自动更新服务未运行"
 #: crates/linux-defender-core/src/audit.rs:675
 msgid "Enable automatic database updates"
 msgstr "启用病毒库自动更新"
+
+#: crates/linux-defender-core/src/audit.rs:697
+#: crates/linux-defender-core/src/audit.rs:705
+#: crates/linux-defender-core/src/audit.rs:718
+msgid "Scheduled Scans"
+msgstr "计划扫描"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
@@ -160,6 +201,15 @@ msgstr "部分网络套接字记录无法读取。"
 msgid "No open ports detected"
 msgstr "未检测到开放端口"
 
+#: crates/linux-defender-core/src/audit.rs:992
+msgid "Access Control"
+msgstr "访问控制"
+
+#: crates/linux-defender-core/src/audit.rs:1029
+#: crates/linux-defender-core/src/audit.rs:1039
+msgid "AppArmor"
+msgstr "AppArmor"
+
 #: crates/linux-defender-core/src/audit.rs:1031
 msgid "AppArmor is enabled"
 msgstr "AppArmor 已启用"
@@ -171,6 +221,14 @@ msgstr "AppArmor 模块已加载但未启用"
 #: crates/linux-defender-core/src/audit.rs:1043
 msgid "Enable AppArmor for application sandboxing"
 msgstr "启用 AppArmor 以实现应用程序沙箱隔离"
+
+#: crates/linux-defender-core/src/audit.rs:1064
+#: crates/linux-defender-core/src/audit.rs:1072
+#: crates/linux-defender-core/src/audit.rs:1086
+#: crates/linux-defender-core/src/audit.rs:1097
+#: crates/linux-defender-core/src/audit.rs:1108
+msgid "SELinux"
+msgstr "SELinux"
 
 #: crates/linux-defender-core/src/audit.rs:1066
 msgid "SELinux is enforcing"
@@ -197,6 +255,11 @@ msgstr "启用 SELinux 以实施强制访问控制"
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
+#: crates/linux-defender-core/src/audit.rs:1135
+#: crates/linux-defender-core/src/audit.rs:1146
+msgid "Unattended Upgrades"
+msgstr "无人值守升级"
+
 #: crates/linux-defender-core/src/audit.rs:1148
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades 已安装但已禁用"
@@ -204,6 +267,11 @@ msgstr "Unattended upgrades 已安装但已禁用"
 #: crates/linux-defender-core/src/audit.rs:1150
 msgid "Enable automatic security updates"
 msgstr "启用自动安全更新"
+
+#: crates/linux-defender-core/src/audit.rs:1162
+#: crates/linux-defender-core/src/audit.rs:1173
+msgid "DNF Automatic"
+msgstr "DNF 自动更新"
 
 #: crates/linux-defender-core/src/audit.rs:1164
 msgid "DNF automatic updates are enabled"
@@ -217,6 +285,10 @@ msgstr "DNF automatic 已安装，但定时器未激活"
 msgid "Could not determine automatic update status"
 msgstr "无法确定自动更新状态"
 
+#: crates/linux-defender-core/src/audit.rs:1221
+msgid "Pending Reboot"
+msgstr "待重启"
+
 #: crates/linux-defender-core/src/audit.rs:1223
 msgid "System reboot required to apply updates"
 msgstr "需要重启系统以应用更新"
@@ -224,6 +296,10 @@ msgstr "需要重启系统以应用更新"
 #: crates/linux-defender-core/src/audit.rs:1225
 msgid "Reboot the system to apply pending security updates"
 msgstr "重启系统以应用待处理的安全更新"
+
+#: crates/linux-defender-core/src/audit.rs:1238
+msgid "Intrusion Detection"
+msgstr "入侵检测"
 
 #: crates/linux-defender-core/src/audit.rs:1247
 msgid "fail2ban is active and protecting services"
@@ -245,6 +321,10 @@ msgstr "Start CrowdSec for collaborative intrusion prevention"
 msgid "{name} is installed but not running"
 msgstr "{name} 已安装但未运行"
 
+#: crates/linux-defender-core/src/audit.rs:1290
+msgid "Intrusion Prevention"
+msgstr "入侵防御"
+
 #: crates/linux-defender-core/src/audit.rs:1292
 msgid "No intrusion detection system found"
 msgstr "未找到入侵检测系统"
@@ -252,6 +332,15 @@ msgstr "未找到入侵检测系统"
 #: crates/linux-defender-core/src/audit.rs:1294
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "安装 fail2ban 或 CrowdSec 以抵御攻击"
+
+#: crates/linux-defender-core/src/audit.rs:1310
+msgid "SSH Security"
+msgstr "SSH 安全"
+
+#: crates/linux-defender-core/src/audit.rs:1320
+#: crates/linux-defender-core/src/audit.rs:1334
+msgid "SSH Server"
+msgstr "SSH 服务器"
 
 #: crates/linux-defender-core/src/audit.rs:1322
 msgid "SSH server is not running (no remote attack surface)"
@@ -261,9 +350,18 @@ msgstr "SSH 服务器未运行（无远程攻击面）"
 msgid "SSH server is running"
 msgstr "SSH 服务器正在运行"
 
+#: crates/linux-defender-core/src/audit.rs:1344
+msgid "SSH Configuration"
+msgstr "SSH 配置"
+
 #: crates/linux-defender-core/src/audit.rs:1346
 msgid "Could not read SSH configuration"
 msgstr "无法读取 SSH 配置"
+
+#: crates/linux-defender-core/src/audit.rs:1363
+#: crates/linux-defender-core/src/audit.rs:1375
+msgid "Root Login"
+msgstr "Root 登录"
 
 #: crates/linux-defender-core/src/audit.rs:1365
 msgid "Root login: {value}"
@@ -277,6 +375,11 @@ msgstr "允许 root 登录（{value}）"
 msgid "Disable root SSH login for security"
 msgstr "禁用 root 用户的 SSH 登录以提高安全性"
 
+#: crates/linux-defender-core/src/audit.rs:1396
+#: crates/linux-defender-core/src/audit.rs:1404
+msgid "Password Auth"
+msgstr "密码认证"
+
 #: crates/linux-defender-core/src/audit.rs:1398
 msgid "Password authentication is disabled (key-only)"
 msgstr "已禁用密码认证（仅允许密钥认证）"
@@ -288,6 +391,11 @@ msgstr "已启用密码认证"
 #: crates/linux-defender-core/src/audit.rs:1408
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "建议禁用密码认证，改用 SSH 密钥"
+
+#: crates/linux-defender-core/src/audit.rs:1424
+#: crates/linux-defender-core/src/audit.rs:1432
+msgid "X11 Forwarding"
+msgstr "X11 转发"
 
 #: crates/linux-defender-core/src/audit.rs:1426
 msgid "X11 forwarding is disabled"
@@ -305,9 +413,20 @@ msgstr "禁用 X11 转发以缩小攻击面"
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
+#: crates/linux-defender-core/src/audit.rs:1520
+#: crates/linux-defender-core/src/audit.rs:1563
+#: crates/linux-defender-core/src/audit.rs:1579
+#: crates/linux-defender-core/src/audit.rs:1595
+msgid "Portmaster"
+msgstr "Portmaster"
+
 #: crates/linux-defender-core/src/audit.rs:1522
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster 正在运行并保护网络连接"
+
+#: crates/linux-defender-core/src/audit.rs:1546
+msgid "Module Status"
+msgstr "模块状态"
 
 #
 #: crates/linux-defender-core/src/audit.rs:1548
@@ -335,6 +454,16 @@ msgstr "未检测到 — 可选的网络监控工具和应用程序防火墙"
 msgid "Could not probe Portmaster: {error}"
 msgstr "无法探测 Portmaster：{error}"
 
+#: crates/linux-defender-core/src/audit.rs:1622
+#: crates/linux-defender-core/src/audit.rs:1787
+msgid "Lynis Security Audit"
+msgstr "Lynis 安全审计"
+
+#: crates/linux-defender-core/src/audit.rs:1631
+#: crates/linux-defender-core/src/audit.rs:1640
+msgid "Rootkit Detection"
+msgstr "Rootkit 检测"
+
 #: crates/linux-defender-core/src/audit.rs:1660
 msgid "{name} is not installed"
 msgstr "未安装 {name}"
@@ -350,6 +479,25 @@ msgstr "安装 chkrootkit 以检测 rootkit"
 #: crates/linux-defender-core/src/audit.rs:1676
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
+
+#: crates/linux-defender-core/src/audit.rs:1689
+#: crates/linux-defender-core/src/audit.rs:1713
+#: crates/linux-defender-core/src/audit.rs:1734
+#: crates/linux-defender-core/src/audit.rs:1765
+#: crates/linux-defender-core/src/audit.rs:1793
+#: crates/linux-defender-core/src/audit.rs:1843
+msgid "Lynis Audit"
+msgstr "Lynis 审计"
+
+#: crates/linux-defender-core/src/audit.rs:1691
+#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1736
+#: crates/linux-defender-core/src/audit.rs:1767
+#: crates/linux-defender-core/src/audit.rs:1934
+#: crates/linux-defender-core/src/audit.rs:1962
+#: crates/linux-defender-core/src/audit.rs:1974
+msgid "Rootkit Scan"
+msgstr "Rootkit Scan"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
 #: crates/linux-defender-core/src/audit.rs:1694
@@ -378,6 +526,10 @@ msgstr "运行 Lynis 失败：{error}"
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
+#: crates/linux-defender-core/src/audit.rs:1822
+msgid "Hardening Index"
+msgstr "加固指数"
+
 #: crates/linux-defender-core/src/audit.rs:1824
 msgid "Score: {score}/100"
 msgstr "得分：{score}/100"
@@ -396,10 +548,6 @@ msgstr "审计已完成（退出码 {code}）"
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "无法完成 rootkit 扫描（退出码 {code}）"
 
-#: crates/linux-defender-core/src/audit.rs:1934
-msgid "Rootkit Scan"
-msgstr "Rootkit Scan"
-
 #: crates/linux-defender-core/src/audit.rs:1937
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
@@ -417,7 +565,12 @@ msgstr[0] "检测到 {count} 个疑似 rootkit"
 msgid "Investigate the detected threats immediately"
 msgstr "请立即调查检测到的威胁"
 
+#: crates/linux-defender-core/src/audit.rs:1991
+msgid "Finding"
+msgstr "Finding"
+
 #: crates/linux-defender-core/src/audit.rs:2147
+#: crates/linux-defender-core/src/audit/firewall.rs:166
 #: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
 msgstr "防火墙"
@@ -1163,7 +1316,7 @@ msgstr ""
 "隔离失败："
 
 #: crates/linux-defender-core/src/cli.rs:1006
-#: crates/linux-defender-core/src/logs.rs:1681
+#: crates/linux-defender-core/src/logs.rs:1713
 msgid "Threats Detected"
 msgstr "检测到威胁"
 
@@ -1212,7 +1365,7 @@ msgid "No quarantined files."
 msgstr "没有已隔离的文件。"
 
 #: crates/linux-defender-core/src/cli.rs:1099
-#: crates/linux-defender-core/src/logs.rs:1329
+#: crates/linux-defender-core/src/logs.rs:1370
 msgid "ID"
 msgstr "ID"
 
@@ -1529,17 +1682,17 @@ msgid "No scan history found."
 msgstr "未找到扫描历史记录。"
 
 #: crates/linux-defender-core/src/cli.rs:2013
-#: crates/linux-defender-core/src/logs.rs:1339
+#: crates/linux-defender-core/src/logs.rs:1380
 msgid "Type"
 msgstr "类型"
 
 #: crates/linux-defender-core/src/cli.rs:2014
-#: crates/linux-defender-core/src/logs.rs:1344
+#: crates/linux-defender-core/src/logs.rs:1385
 msgid "Status"
 msgstr "状态"
 
 #: crates/linux-defender-core/src/cli.rs:2015
-#: crates/linux-defender-core/src/logs.rs:1363
+#: crates/linux-defender-core/src/logs.rs:1404
 msgid "Summary"
 msgstr "摘要"
 
@@ -1707,116 +1860,127 @@ msgstr "Markson Hosben <marksonhosben@proton.me>"
 
 #: crates/linux-defender-core/src/host.rs:680
 msgid "clamd daemon is running"
-msgstr "clamd daemon is running"
+msgstr "clamd 守护进程正在运行"
 
 #: crates/linux-defender-core/src/host.rs:686
 msgid "clamd service is installed but not active"
-msgstr "clamd service is installed but not active"
+msgstr "clamd 服务已安装但未启用"
 
 #: crates/linux-defender-core/src/host.rs:692
 msgid "clamd is not installed"
-msgstr "clamd is not installed"
+msgstr "未安装 clamd"
 
 #: crates/linux-defender-core/src/host.rs:697
 msgid "clamd daemon is not running"
-msgstr "clamd daemon is not running"
+msgstr "clamd 守护进程未运行"
 
-#: crates/linux-defender-core/src/host.rs:1679
+#: crates/linux-defender-core/src/host.rs:1680
+msgid "Could not find clamd socket. Is clamav-daemon installed?"
+msgstr "找不到 clamd 套接字。是否已安装 clamav-daemon？"
+
+#: crates/linux-defender-core/src/host.rs:1686
+msgid ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
+msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+
+#: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
 msgstr "守护进程未响应：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1682
+#: crates/linux-defender-core/src/host.rs:1695
 msgid "{binary} found but returned error: {error}"
 msgstr "已找到 {binary}，但返回错误：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1700
 msgid "{service} is active"
 msgstr "{service} 正在运行"
 
-#: crates/linux-defender-core/src/host.rs:1690
+#: crates/linux-defender-core/src/host.rs:1703
 msgid "No virus database files found in {path}"
 msgstr "未在 {path} 中找到病毒数据库文件"
 
-#: crates/linux-defender-core/src/host.rs:1696
+#: crates/linux-defender-core/src/host.rs:1709
 msgid "Error accessing database {path}: {error}"
 msgstr "访问数据库 {path} 时出错：{error}"
 
-#: crates/linux-defender-core/src/host.rs:1702
+#: crates/linux-defender-core/src/host.rs:1715
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "未安装 {binary}。请使用以下命令安装：{command}"
 
-#: crates/linux-defender-core/src/host.rs:1712
+#: crates/linux-defender-core/src/host.rs:1725
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
 msgstr "未安装 {binary}。请为您使用的发行版安装所需的 ClamAV 软件包。"
 
-#: crates/linux-defender-core/src/logs.rs:1322
+#: crates/linux-defender-core/src/logs.rs:1363
 msgid "SCAN LOG"
 msgstr "扫描日志"
 
-#: crates/linux-defender-core/src/logs.rs:1324
+#: crates/linux-defender-core/src/logs.rs:1365
 msgid "UPDATE LOG"
 msgstr "更新日志"
 
-#: crates/linux-defender-core/src/logs.rs:1334
+#: crates/linux-defender-core/src/logs.rs:1375
 msgid "Timestamp"
 msgstr "时间戳"
 
-#: crates/linux-defender-core/src/logs.rs:1349
+#: crates/linux-defender-core/src/logs.rs:1390
 msgid "Duration"
 msgstr "耗时"
 
-#: crates/linux-defender-core/src/logs.rs:1357
+#: crates/linux-defender-core/src/logs.rs:1398
 msgid "Full Output"
 msgstr "完整输出"
 
-#: crates/linux-defender-core/src/logs.rs:1388
+#: crates/linux-defender-core/src/logs.rs:1429
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} 秒"
 
-#: crates/linux-defender-core/src/logs.rs:1397
+#: crates/linux-defender-core/src/logs.rs:1438
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1409
+#: crates/linux-defender-core/src/logs.rs:1450
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1668
+#: crates/linux-defender-core/src/logs.rs:1700
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "扫描完成"
 
-#: crates/linux-defender-core/src/logs.rs:1671
+#: crates/linux-defender-core/src/logs.rs:1703
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "发现 {count} 个威胁{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1686
+#: crates/linux-defender-core/src/logs.rs:1718
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "扫描已取消"
 
-#: crates/linux-defender-core/src/logs.rs:1689
+#: crates/linux-defender-core/src/logs.rs:1721
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "扫描出错"
 
-#: crates/linux-defender-core/src/logs.rs:1700
+#: crates/linux-defender-core/src/logs.rs:1737
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "已扫描：{count} 个文件"
 
-#: crates/linux-defender-core/src/logs.rs:1707
+#: crates/linux-defender-core/src/logs.rs:1744
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} 个目录"
 
-#: crates/linux-defender-core/src/logs.rs:1718
+#: crates/linux-defender-core/src/logs.rs:1755
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "发现威胁：{count} 个"
@@ -1857,6 +2021,14 @@ msgid ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
 msgstr "无法获取网络套接字列表。请检查系统套接字工具是否已安装，然后重试。"
+
+#: crates/linux-defender-core/src/platform.rs:732
+msgid "Unknown"
+msgstr "未知"
+
+#: crates/linux-defender-core/src/platform.rs:754
+msgid "Rust compiler unavailable at runtime"
+msgstr "运行时无法使用 Rust 编译器"
 
 #: crates/linux-defender-core/src/platform.rs:824
 msgid "Invalid integration destination: {path}"
@@ -2425,7 +2597,7 @@ msgstr "已请求重启 freshclam 服务（{unit}）"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1228
-#: crates/linux-defender-core/src/updater.rs:1525
+#: crates/linux-defender-core/src/updater.rs:1527
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
@@ -2452,18 +2624,18 @@ msgstr "已请求数据库更新，但无法确认"
 msgid "Database update completed — Already up to date"
 msgstr "数据库更新已完成 — 已是最新版本"
 
-#: crates/linux-defender-core/src/updater.rs:1487
+#: crates/linux-defender-core/src/updater.rs:1489
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "所选的 freshclam 配置文件不存在：{path}"
 
-#: crates/linux-defender-core/src/updater.rs:1579
+#: crates/linux-defender-core/src/updater.rs:1581
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
 msgstr "freshclam 服务已接受更新请求，但未出现更新的数据库。请查看服务日志。"
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1593
+#: crates/linux-defender-core/src/updater.rs:1595
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2847,7 +3019,7 @@ msgid "Profiles"
 msgstr "配置方案"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:98
-#: desktop/src/pages/Results.tsx:360 desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:365 desktop/src/pages/Results.tsx:366
 msgid "Results"
 msgstr "结果"
 
@@ -3094,7 +3266,7 @@ msgstr "记住我的选择"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:271 desktop/src/pages/Scan.tsx:302
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
 #: desktop/src/pages/Scan.tsx:1032
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
@@ -3208,8 +3380,8 @@ msgstr "配置路径已复制到剪贴板"
 msgid "Could not copy configuration path."
 msgstr "无法复制配置路径。"
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:260
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:265
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Path"
 msgstr "复制路径"
 
@@ -3401,7 +3573,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "目标 {index}/{count}：{path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:152 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
 msgid "Scan target"
 msgstr "扫描目标"
 
@@ -3441,7 +3613,7 @@ msgstr "正在检查 YARA 规则：{done}/{total} 个文件"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "文件估计是近似值；进度为不定的。"
 
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:260
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:265
 msgid "Rule match (YARA)"
 msgstr "规则匹配（YARA）"
 
@@ -3584,11 +3756,6 @@ msgstr "历史日志"
 msgid "Log Details"
 msgstr "日志详情"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:418
-#: desktop/src/pages/Logs.tsx:444 desktop/src/pages/Logs.tsx:483
-msgid "ClamAV Daemon"
-msgstr "ClamAV 守护进程"
-
 #: desktop/src/appIndex.ts:39 desktop/src/pages/Components.tsx:362
 msgid "Host environment"
 msgstr "Host environment"
@@ -3641,19 +3808,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:232
+#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:237
 msgid "Scan Results"
 msgstr "扫描结果"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:255
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:260
 msgid "Detected Threats"
 msgstr "检测到的威胁"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:290
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:295
 msgid "VirusTotal Results"
 msgstr "VirusTotal 检测结果"
 
-#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:293
+#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:298
 msgid "Detection Details"
 msgstr "检测详情"
 
@@ -4052,21 +4219,6 @@ msgstr "已感染"
 msgid "Cancelled"
 msgstr "已取消"
 
-#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:112
-#: desktop/src/pages/Audit.tsx:634 desktop/src/pages/Audit.tsx:815
-#: desktop/src/pages/Components.tsx:202 desktop/src/pages/Components.tsx:331
-#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:96
-#: desktop/src/pages/Logs.tsx:118 desktop/src/pages/Logs.tsx:133
-#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Overview.tsx:53
-#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:76
-#: desktop/src/pages/Results.tsx:90 desktop/src/pages/Results.tsx:97
-#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/SettingsPreferences.tsx:788
-#: desktop/src/pages/SettingsPreferences.tsx:812
-#: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
-#: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
-msgid "Unknown"
-msgstr "未知"
-
 #: desktop/src/main.tsx:49
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
@@ -4079,22 +4231,6 @@ msgstr "ClamAV Updates & Schedules"
 #: desktop/src/pages/Audit.tsx:60
 msgid "Firewall Details"
 msgstr "Firewall Details"
-
-#: desktop/src/pages/Audit.tsx:61
-msgid "Access Control"
-msgstr "访问控制"
-
-#: desktop/src/pages/Audit.tsx:62
-msgid "Automatic Updates"
-msgstr "自动更新"
-
-#: desktop/src/pages/Audit.tsx:63
-msgid "Intrusion Detection"
-msgstr "入侵检测"
-
-#: desktop/src/pages/Audit.tsx:64
-msgid "SSH Security"
-msgstr "SSH 安全"
 
 #: desktop/src/pages/Audit.tsx:65
 msgid "Application Firewalls"
@@ -4399,10 +4535,6 @@ msgstr "Revoking…"
 #: desktop/src/pages/Audit.tsx:730
 msgid "Revoke"
 msgstr "Revoke"
-
-#: desktop/src/pages/Audit.tsx:768 desktop/src/pages/Audit.tsx:921
-msgid "Finding"
-msgstr "Finding"
 
 #: desktop/src/pages/Audit.tsx:792
 msgid "{count} check"
@@ -5327,10 +5459,6 @@ msgstr "排除的用户编号"
 msgid "Exclude Root User"
 msgstr "排除超级用户"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1166
-msgid "Scheduled Scans"
-msgstr "计划扫描"
-
 #: desktop/src/pages/ConfigPreferences.tsx:1167
 msgid "Schedule"
 msgstr "计划"
@@ -6110,7 +6238,7 @@ msgid "Export CSV"
 msgstr "导出 CSV"
 
 #: desktop/src/pages/Logs.tsx:452 desktop/src/pages/Logs.tsx:475
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Export JSON"
 msgstr "导出 JSON"
 
@@ -6155,7 +6283,7 @@ msgid "Export Text"
 msgstr "导出文本"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:235 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -6480,15 +6608,15 @@ msgstr "上次扫描"
 msgid "Start Scan"
 msgstr "开始扫描"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:295
 msgid "Last scanned"
 msgstr "上次扫描时间"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:240
+#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:245
 msgid "Files scanned"
 msgstr "已扫描文件数"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:242
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:247
 msgid "Threats found"
 msgstr "发现的威胁"
 
@@ -6714,7 +6842,7 @@ msgstr "配置方案已导入"
 msgid "Profile export did not return data"
 msgstr "导出配置方案时未返回数据"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:282
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:287
 msgid "JSON Files"
 msgstr "JSON 文件"
 
@@ -7018,7 +7146,7 @@ msgstr "此页没有条目。"
 msgid "Unknown Threat"
 msgstr "未知威胁"
 
-#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:265
 msgid "Quarantined"
 msgstr "已隔离"
 
@@ -7174,7 +7302,7 @@ msgstr "恶意"
 msgid "Suspicious"
 msgstr "可疑"
 
-#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:232
+#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
 #: desktop/src/pages/Scan.tsx:990
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
@@ -7211,11 +7339,15 @@ msgstr ""
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr "ClamAV checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:125
+#: desktop/src/pages/Results.tsx:126
+msgid "All detected threats have been quarantined or excluded."
+msgstr "所有检测到的威胁均已隔离或排除。"
+
+#: desktop/src/pages/Results.tsx:127
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:126
+#: desktop/src/pages/Results.tsx:129
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7223,53 +7355,53 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:127
+#: desktop/src/pages/Results.tsx:130
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:128
+#: desktop/src/pages/Results.tsx:131
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:158
+#: desktop/src/pages/Results.tsx:161
 msgid "No scan output is available"
 msgstr "无可用的扫描输出"
 
-#: desktop/src/pages/Results.tsx:160
+#: desktop/src/pages/Results.tsx:163
 msgid "Text Files"
 msgstr "文本文件"
 
-#: desktop/src/pages/Results.tsx:222
+#: desktop/src/pages/Results.tsx:227
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:234 desktop/src/pages/Results.tsx:303
+#: desktop/src/pages/Results.tsx:239 desktop/src/pages/Results.tsx:308
 msgid "Copy or Export"
 msgstr "复制或导出"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:241
 msgid "Quarantine All"
 msgstr "全部隔离"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:246
 msgid "Directories"
 msgstr "目录"
 
-#: desktop/src/pages/Results.tsx:243
+#: desktop/src/pages/Results.tsx:248
 msgid "Not accessible"
 msgstr "无法访问"
 
-#: desktop/src/pages/Results.tsx:244
+#: desktop/src/pages/Results.tsx:249
 msgid "Excluded by rules"
 msgstr "已被规则排除"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:250
 msgid "Skipped symlinks"
 msgstr "已跳过的符号链接"
 
-#: desktop/src/pages/Results.tsx:247
+#: desktop/src/pages/Results.tsx:252
 msgid ""
 "{count} path was excluded by scan rules and was not scanned. Review Scan "
 "exclusions in Preferences to include it next time."
@@ -7280,7 +7412,7 @@ msgstr[0] ""
 "{count} 个路径已被扫描规则排除，未进行扫描。请在首选项的扫描排除项中查看，以"
 "便下次将其包含在内。"
 
-#: desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:253
 msgid ""
 "{count} symbolic link was skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
@@ -7293,7 +7425,7 @@ msgstr[0] ""
 "{count} 个符号链接已被跳过，未进行扫描。仅当您信任链接目标时，才在扫描配置文"
 "件中启用跟随文件符号链接或跟随目录符号链接。"
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7306,110 +7438,110 @@ msgstr[0] ""
 "{count} 个文件匹配了 YARA 规则。规则匹配只是迹象，并非已确认的恶意软件，可能"
 "是误报。请在隔离前逐一检查这些文件；“全部隔离”不会包含它们。"
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid "Large result set: displaying threats in batches."
 msgstr "结果较多，正在分批显示威胁。"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Excluded"
 msgstr "已排除"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Exclude"
 msgstr "排除"
 
-#: desktop/src/pages/Results.tsx:261 desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:266 desktop/src/pages/Results.tsx:298
 msgid "Show {count} more"
 msgstr "再显示 {count} 项"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Files Not Accessible"
 msgstr "无法访问的文件"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "其他无法访问的文件未在此视图中显示。"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "Excluded paths by rule"
 msgstr "按规则排除的路径"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "directory"
 msgstr "目录"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "pattern"
 msgstr "模式"
 
-#: desktop/src/pages/Results.tsx:265 desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
 #: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
 msgid "Scan details"
 msgstr "扫描详情"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine File"
 msgstr "隔离文件"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine All Threats"
 msgstr "隔离所有威胁"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Move '{path}' to quarantine?"
 msgstr "将“{path}”移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "将检测到的 {count} 个文件移至隔离区吗？"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "This removes each original file from its current location."
 msgstr "此操作会将每个原始文件从当前位置移除。"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Quarantining…"
 msgstr "正在隔离…"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Detections"
 msgstr "检出数"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy JSON"
 msgstr "复制 JSON"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Hash"
 msgstr "复制哈希值"
 
-#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
 msgid "View on VirusTotal"
 msgstr "在 VirusTotal 上查看"
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "Large result set: displaying detections in batches."
 msgstr "结果较多，正在分批显示检测结果。"
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "No result"
 msgstr "无结果"
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Review scan findings and take action on detected threats."
 msgstr "查看扫描结果，并处理检测到的威胁。"
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Back to Scan"
 msgstr "返回扫描"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "No results yet"
 msgstr "暂无结果"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "Start a scan to see its results here."
 msgstr "开始扫描后即可在此查看结果。"
 
@@ -9479,6 +9611,10 @@ msgid "Virus definitions are over 1 day old"
 msgstr "病毒特征库已超过 1 天未更新"
 
 #: desktop/src/protection.ts:254
+msgid "Threats detected in the last scan"
+msgstr "上次扫描检测到威胁"
+
+#: desktop/src/protection.ts:255
 msgid "System is protected"
 msgstr "系统已受到保护"
 
@@ -9518,12 +9654,6 @@ msgstr "扫描器可用"
 
 #~ msgid "App sections"
 #~ msgstr "App sections"
-
-#~ msgid "ClamAV Health"
-#~ msgstr "ClamAV 运行状况"
-
-#~ msgid "Portmaster"
-#~ msgstr "Portmaster"
 
 #~ msgid ""
 #~ "Checks the ClamAV scanner, virus database, daemon, and update service."

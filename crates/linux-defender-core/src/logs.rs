@@ -225,8 +225,19 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     let scanned_files = (log_type == "scan")
         .then(|| raw.get("scanned_files").and_then(Value::as_u64))
         .flatten();
+    let scanned_dirs = (log_type == "scan")
+        .then(|| raw.get("scanned_dirs").and_then(Value::as_u64))
+        .flatten();
     let infected_count = (log_type == "scan")
         .then(|| raw.get("infected_count").and_then(Value::as_u64))
+        .flatten();
+    let backend_suffix = (log_type == "scan")
+        .then(|| {
+            raw.get("backend_suffix")
+                .and_then(Value::as_str)
+                .map(private_line)
+                .filter(|suffix| !suffix.trim().is_empty())
+        })
         .flatten();
     // The number of requested targets is useful for the latest-scan summary
     // without retaining the target paths themselves.
@@ -248,8 +259,14 @@ pub fn save(ctx: &Context, entry: Value) -> AppResult<Value> {
     if let Some(scanned_files) = scanned_files {
         stored["scanned_files"] = json!(scanned_files);
     }
+    if let Some(scanned_dirs) = scanned_dirs {
+        stored["scanned_dirs"] = json!(scanned_dirs);
+    }
     if let Some(infected_count) = infected_count {
         stored["infected_count"] = json!(infected_count);
+    }
+    if let Some(backend_suffix) = backend_suffix {
+        stored["backend_suffix"] = json!(backend_suffix);
     }
     if let Some(target_count) = target_count {
         stored["target_count"] = json!(target_count);
@@ -277,6 +294,8 @@ fn public_entry(mut entry: Value) -> Value {
     if let Some(object) = entry.as_object_mut() {
         object.remove("scanned_files");
         object.remove("infected_count");
+        object.remove("scanned_dirs");
+        object.remove("backend_suffix");
     }
     entry
 }
@@ -328,7 +347,7 @@ fn list(ctx: &Context, args: &Value) -> AppResult<Value> {
     let log_type = args.get("log_type").and_then(Value::as_str);
     let entries = load_list_entries(ctx, &logs_dir(ctx), log_type, limit)?
         .into_iter()
-        .map(public_entry)
+        .map(|entry| public_entry(localize_log_entry(ctx, entry)))
         .collect::<Vec<_>>();
     Ok(Value::Array(entries))
 }
@@ -343,7 +362,7 @@ fn get(ctx: &Context, args: &Value) -> AppResult<Value> {
     if !path.exists() {
         return Err("log entry not found".to_owned());
     }
-    read_entry(&path).map(public_entry)
+    read_entry(&path).map(|entry| public_entry(localize_log_entry(ctx, entry)))
 }
 
 fn delete(ctx: &Context, args: &Value) -> AppResult<Value> {
@@ -393,7 +412,7 @@ fn export(ctx: &Context, args: &Value) -> AppResult<Value> {
     let ui_schema = args.get("schema").and_then(Value::as_str) == Some("ui");
     let mut entries = load_entries(ctx, &logs_dir(ctx))?
         .into_iter()
-        .map(public_entry)
+        .map(|entry| public_entry(localize_log_entry(ctx, entry)))
         .collect::<Vec<_>>();
     if let Some(ids) = args.get("ids").and_then(Value::as_array) {
         let wanted = ids.iter().filter_map(Value::as_str).collect::<Vec<_>>();
@@ -493,7 +512,11 @@ fn statistics(ctx: &Context, args: &Value) -> AppResult<Value> {
     }
 
     let definition = args.get("last_definition_update").and_then(Value::as_str);
-    let last_scan = all_scans.first().cloned().unwrap_or(Value::Null);
+    let last_scan = all_scans
+        .first()
+        .cloned()
+        .map(|entry| localize_log_entry(ctx, entry))
+        .unwrap_or(Value::Null);
     let protection = protection_status(all_scans.first(), first_scan_time, definition, &now);
     Ok(json!({
         "timeframe": timeframe,
@@ -876,8 +899,20 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     let scanned_files = (log_type == "scan")
         .then(|| object.get("scanned_files").and_then(Value::as_u64))
         .flatten();
+    let scanned_dirs = (log_type == "scan")
+        .then(|| object.get("scanned_dirs").and_then(Value::as_u64))
+        .flatten();
     let infected_count = (log_type == "scan")
         .then(|| object.get("infected_count").and_then(Value::as_u64))
+        .flatten();
+    let backend_suffix = (log_type == "scan")
+        .then(|| {
+            object
+                .get("backend_suffix")
+                .and_then(Value::as_str)
+                .map(private_line)
+                .filter(|suffix| !suffix.trim().is_empty())
+        })
         .flatten();
     let target_count = (log_type == "scan")
         .then(|| object.get("target_count").and_then(Value::as_u64))
@@ -897,8 +932,14 @@ fn read_entry_with_timestamp_source(path: &Path) -> AppResult<(Value, bool)> {
     if let Some(scanned_files) = scanned_files {
         entry["scanned_files"] = json!(scanned_files);
     }
+    if let Some(scanned_dirs) = scanned_dirs {
+        entry["scanned_dirs"] = json!(scanned_dirs);
+    }
     if let Some(infected_count) = infected_count {
         entry["infected_count"] = json!(infected_count);
+    }
+    if let Some(backend_suffix) = backend_suffix {
+        entry["backend_suffix"] = json!(backend_suffix);
     }
     if let Some(target_count) = target_count {
         entry["target_count"] = json!(target_count);
@@ -1527,11 +1568,13 @@ fn protection_status(
     let definition_age_hours = definition
         .and_then(parse_local_time)
         .map(|time| now.duration_since(&time).as_secs_f64() / 3600.0);
+    let last_scan_threats = last.map(threats).unwrap_or(0);
     let (level, message, is_protected) = match last_scan_age_hours {
         None => ("unprotected", "No scans performed yet", false),
         Some(hours) if hours > 24.0 * 30.0 => {
             ("unprotected", "Last scan was over 30 days ago", false)
         }
+        Some(_) if last_scan_threats > 0 => ("at_risk", "Threats detected in the last scan", false),
         Some(hours) if hours > 24.0 * 7.0 => ("at_risk", "Last scan was over a week ago", false),
         _ if definition_age_hours.is_some_and(|hours| hours > 24.0 * 7.0) => {
             ("at_risk", "Virus definitions are over 7 days old", false)
@@ -1652,19 +1695,8 @@ fn extracted_count(pattern: &Regex, text: &str) -> Option<u64> {
     })
 }
 
-fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (String, String) {
-    let infected = raw
-        .get("infected_count")
-        .and_then(Value::as_u64)
-        .unwrap_or(0);
-    let suffix = raw
-        .get("backend_suffix")
-        .and_then(Value::as_str)
-        .map(private_line)
-        .filter(|suffix| !suffix.is_empty())
-        .map(|suffix| format!(" {suffix}"))
-        .unwrap_or_default();
-    let summary = match status {
+fn scan_summary(ctx: &Context, status: &str, infected: u64, suffix: &str) -> String {
+    match status {
         "clean" => format!("{}{}", crate::i18n::translate(ctx, "Scan Complete"), suffix),
         "infected" if infected > 0 => {
             let count = infected.to_string();
@@ -1673,7 +1705,7 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
                 "Found {count} threat{suffix}",
                 "Found {count} threats{suffix}",
                 infected,
-                &[("{count}", &count), ("{suffix}", &suffix)],
+                &[("{count}", &count), ("{suffix}", suffix)],
             )
         }
         "infected" => format!(
@@ -1687,12 +1719,17 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
             suffix
         ),
         _ => format!("{}{}", crate::i18n::translate(ctx, "Scan Error"), suffix),
-    };
-    let files = raw
-        .get("scanned_files")
-        .and_then(Value::as_u64)
-        .unwrap_or(0);
-    let dirs = raw.get("scanned_dirs").and_then(Value::as_u64).unwrap_or(0);
+    }
+}
+
+fn scan_details(
+    ctx: &Context,
+    files: u64,
+    dirs: u64,
+    infected: u64,
+    threat_names: &[String],
+    extra_lines: &[String],
+) -> String {
     let mut details = Vec::new();
     if files > 0 || dirs > 0 {
         let file_count = files.to_string();
@@ -1722,6 +1759,36 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
             infected,
             &[("{count}", &count)],
         ));
+        for name in threat_names {
+            if !name.is_empty() {
+                details.push(format!("  - {name}"));
+            }
+        }
+    }
+    details.extend(extra_lines.iter().cloned());
+    details.join("\n")
+}
+
+fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (String, String) {
+    let infected = raw
+        .get("infected_count")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let suffix = raw
+        .get("backend_suffix")
+        .and_then(Value::as_str)
+        .map(private_line)
+        .filter(|suffix| !suffix.is_empty())
+        .map(|suffix| format!(" {suffix}"))
+        .unwrap_or_default();
+    let summary = scan_summary(ctx, status, infected, &suffix);
+    let files = raw
+        .get("scanned_files")
+        .and_then(Value::as_u64)
+        .unwrap_or(0);
+    let dirs = raw.get("scanned_dirs").and_then(Value::as_u64).unwrap_or(0);
+    let mut threat_names = Vec::new();
+    if infected > 0 {
         if let Some(threats) = raw.get("threat_details").and_then(Value::as_array) {
             for threat in threats {
                 let Some(name) = threat
@@ -1733,15 +1800,121 @@ fn build_scan_fields(ctx: &Context, raw: &Map<String, Value>, status: &str) -> (
                 };
                 let name = private_line(name);
                 if !name.is_empty() {
-                    details.push(format!("  - {name}"));
+                    threat_names.push(name);
                 }
             }
         }
     }
-    if let Some(error) = raw.get("error_message").and_then(Value::as_str) {
-        details.push(format!("Error: {}", private_line(error)));
+    let extra_lines = raw
+        .get("error_message")
+        .and_then(Value::as_str)
+        .map(|error| vec![format!("Error: {}", private_line(error))])
+        .unwrap_or_default();
+    let details = scan_details(ctx, files, dirs, infected, &threat_names, &extra_lines);
+    (summary, details)
+}
+
+fn trailing_backend_suffix(summary: &str) -> Option<String> {
+    let start = summary.rfind(" (")?;
+    let candidate = summary.get(start..)?;
+    candidate
+        .ends_with(')')
+        .then(|| private_line(candidate))
+        .filter(|suffix| suffix.len() > 2)
+}
+
+fn localized_scanned_directories(text: &str) -> Option<u64> {
+    let mut count = None;
+    crate::i18n::visit_historical_plural_translations(
+        "{count} directory",
+        "{count} directories",
+        |template| {
+            if count.is_some() {
+                return;
+            }
+            let Some((prefix, suffix)) = template.split_once("{count}") else {
+                return;
+            };
+            if !prefix.trim().is_empty() {
+                return;
+            }
+            let suffix = suffix.trim();
+            if suffix.is_empty() {
+                return;
+            }
+            for (start, _) in text.match_indices(suffix) {
+                let before = text[..start].trim_end();
+                let digits = before
+                    .rfind(|character: char| !character.is_ascii_digit())
+                    .map_or(0, |index| index + 1);
+                if digits < before.len()
+                    && before[digits..].bytes().all(|byte| byte.is_ascii_digit())
+                {
+                    count = before[digits..].parse().ok();
+                    if count.is_some() {
+                        return;
+                    }
+                }
+            }
+        },
+    );
+    count
+}
+
+fn is_scanned_count_line(line: &str) -> bool {
+    extracted_count(&FILES_SCANNED, line).is_some() || localized_scanned_files(line).is_some()
+}
+
+fn is_threat_count_line(line: &str) -> bool {
+    extracted_count(&THREATS_FOUND, line).is_some() || localized_threats(line).is_some()
+}
+
+fn localize_log_entry(ctx: &Context, mut entry: Value) -> Value {
+    if entry["type"] != "scan"
+        || (entry.get("scanned_files").is_none()
+            && entry.get("scanned_dirs").is_none()
+            && entry.get("infected_count").is_none())
+    {
+        return entry;
     }
-    (summary, details.join("\n"))
+    let status = entry["status"].as_str().unwrap_or("unknown").to_owned();
+    let old_summary = entry["summary"].as_str().unwrap_or_default().to_owned();
+    let old_details = entry["details"].as_str().unwrap_or_default().to_owned();
+    let files = scanned_files(&entry);
+    let dirs = entry["scanned_dirs"]
+        .as_u64()
+        .or_else(|| localized_scanned_directories(&old_details))
+        .unwrap_or(0);
+    let infected = if status == "infected" {
+        threats(&entry)
+    } else {
+        0
+    };
+    let suffix = entry["backend_suffix"]
+        .as_str()
+        .filter(|suffix| !suffix.trim().is_empty())
+        .map(|suffix| format!(" {suffix}"))
+        .or_else(|| trailing_backend_suffix(&old_summary))
+        .unwrap_or_default();
+    let summary = scan_summary(ctx, &status, infected, &suffix);
+    let mut threat_names = Vec::new();
+    let mut extra_lines = Vec::new();
+    for line in old_details.lines() {
+        if is_scanned_count_line(line) || is_threat_count_line(line) {
+            continue;
+        }
+        if let Some(name) = line.strip_prefix("  - ") {
+            if infected > 0 {
+                threat_names.push(name.to_owned());
+            }
+        } else {
+            extra_lines.push(line.to_owned());
+        }
+    }
+    let details = scan_details(ctx, files, dirs, infected, &threat_names, &extra_lines);
+    entry["summary"] = json!(summary);
+    entry["details"] = json!(details);
+    entry
 }
 
 fn safe_debug_name(name: &str) -> bool {

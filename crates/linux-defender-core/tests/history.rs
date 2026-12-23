@@ -687,6 +687,35 @@ fn statistics_respects_timeframe_boundaries_and_reports_real_trends() {
     assert_eq!(stats["protection_status"]["level"], "protected");
     assert_eq!(stats["last_scan"]["type"], "scan");
 }
+
+#[test]
+fn statistics_marks_protection_at_risk_when_latest_scan_found_threats() {
+    let (_temp, context) = context();
+    let timestamp = jiff::ZonedDateTime::now().timestamp().to_string();
+    logs::save(
+        &context,
+        json!({
+            "type": "scan",
+            "timestamp": timestamp,
+            "status": "infected",
+            "scheduled": false,
+            "infected_count": 1,
+            "summary": "Found 1 threat",
+            "details": "Scanned: 10 files, 1 directories\nThreat found: 1",
+            "duration": 1.0,
+        }),
+    )
+    .expect("save infected scan");
+
+    let stats =
+        logs::dispatch(&context, "statistics", json!({"timeframe": "all"})).expect("statistics");
+    assert_eq!(stats["protection_status"]["level"], "at_risk");
+    assert_eq!(stats["protection_status"]["is_protected"], false);
+    assert_eq!(
+        stats["protection_status"]["message"],
+        "Threats detected in the last scan"
+    );
+}
 #[test]
 fn debug_rotation_honors_persisted_size_and_retention() {
     let (_temp, context) = context();
@@ -1082,5 +1111,76 @@ fn clear_removes_entries_and_reports_a_machine_readable_result() {
     assert_eq!(
         logs::dispatch(&context, "count", json!({})).expect("count")["total_entries"],
         0
+    );
+}
+
+#[test]
+fn scan_history_relocalizes_summary_and_details_after_language_change() {
+    let (_temp, context) = context();
+    context
+        .update_settings(json!({"language": "de"}))
+        .expect("German settings");
+    let saved = logs::save(
+        &context,
+        json!({
+            "type": "scan",
+            "status": "infected",
+            "scanned_files": 2,
+            "scanned_dirs": 1,
+            "infected_count": 1,
+            "threat_details": [{"threat_name": "Test.Signature"}],
+            "backend_suffix": "(clamscan)",
+        }),
+    )
+    .expect("save German scan");
+    let id = saved["id"].as_str().expect("id").to_owned();
+    assert!(saved["summary"]
+        .as_str()
+        .is_some_and(|summary| summary.contains("Bedrohung")));
+    assert!(saved.get("scanned_dirs").is_none());
+    assert!(saved.get("backend_suffix").is_none());
+
+    context
+        .update_settings(json!({"language": "en"}))
+        .expect("English settings");
+    let entry = logs::dispatch(&context, "get", json!({"id": id})).expect("read English scan");
+    assert_eq!(entry["summary"], "Found 1 threat (clamscan)");
+    assert_eq!(
+        entry["details"],
+        "Scanned: 2 files, 1 directory\nThreat found: 1\n  - Test.Signature"
+    );
+    assert!(entry.get("scanned_files").is_none());
+    assert!(entry.get("scanned_dirs").is_none());
+    assert!(entry.get("infected_count").is_none());
+    assert!(entry.get("backend_suffix").is_none());
+
+    // A legacy localized entry keeps its structured counts but has no
+    // scanned_dirs/backend_suffix fields; reading it in English still rebuilds
+    // the labels and preserves the threat name.
+    let legacy_id = "legacy-relocalize";
+    fs::write(
+        context.paths.data_dir.join("logs").join(format!("{legacy_id}.json")),
+        serde_json::to_vec(&json!({
+            "id": legacy_id,
+            "timestamp": jiff::ZonedDateTime::now().timestamp().to_string(),
+            "type": "scan",
+            "status": "infected",
+            "summary": "Scan abgeschlossen",
+            "details": "Gescannt: 2 Dateien, 1 Verzeichnisse\nBedrohungen gefunden: 1\n  - Test.Signature",
+            "path": null,
+            "duration": 0.0,
+            "scheduled": false,
+            "scanned_files": 2,
+            "infected_count": 1,
+        }))
+        .expect("legacy scan JSON"),
+    )
+    .expect("write legacy scan");
+    let legacy = logs::dispatch(&context, "get", json!({"id": legacy_id}))
+        .expect("read legacy English scan");
+    assert_eq!(legacy["summary"], "Found 1 threat");
+    assert_eq!(
+        legacy["details"],
+        "Scanned: 2 files, 1 directory\nThreat found: 1\n  - Test.Signature"
     );
 }

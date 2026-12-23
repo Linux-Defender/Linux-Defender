@@ -779,6 +779,41 @@ Reviewed the default branch at `1b7bffcde9d18c7db27df60b7960bf5192112509` togeth
 | [#560](https://github.com/linx-systems/clamui/pull/560) themes and custom CSS | **Shipped:** System, Light, Dark, High Contrast, and Sepia are real palettes; System resolves before the first paint from the saved `appearance_theme`. A custom `.css` is listed, read, and template-created by the core (`appearance.list/read/template`) with a 256 KiB cap, regular-file and inside-folder checks, and no FIFO or escaping symlink. CSS is applied through the CSSOM, so the desktop CSP stays at `style-src 'self'`; High Contrast, Sepia, and custom themes keep their own accent. `LINUX_DEFENDER_NO_CUSTOM_CSS=1` is the escape hatch. Covered by Rust and Bun tests plus the configuration reference. |
 
 
+
+## ClamUI #545/#546 refinement (2026-12-23, `30dadbfd`)
+
+Rechecked the upstream repository, issues, pull requests and Actions surface on
+2026-12-23: default head `30dadbfd`, 32 open issues and 1 open PR (#672) were
+unchanged from the 2026-12-22 sweep. Re-reading the exact issue bodies showed
+real local gaps behind the earlier #545/#546 "covered" notes, so this pass fixed
+them instead of leaving them dispositioned as already reviewed.
+
+- **#545 extraction and localization:** the Audit constructors translate their
+  title arguments at runtime, but 20 production literals (`AppArmor`,
+  `ClamAV Health`, `ClamAV Installation`, `DNF Automatic`, `Hardening Index`,
+  `Intrusion Prevention`, `Lynis Audit`, `Lynis Security Audit`,
+  `Module Status`, `Password Auth`, `Pending Reboot`, `Portmaster`,
+  `Root Login`, `Rootkit Detection`, `SELinux`, `SSH Configuration`,
+  `SSH Server`, `Unattended Upgrades`, `Virus Database`, `X11 Forwarding`) plus
+  conditional/deep-scan titles never reached the POT. They are wrapped in the
+  literal-passthrough `tr!` macro, and `scripts/check-gettext-sources.py`
+  (7 negative tests) now fails closed on raw audit title literals or missing
+  production `tr!` messages. Host fallbacks, clamd socket/unreadable database
+  details, updater freshclam status and Debug runtime messages are localized;
+  scan history relocalizes stored summaries/details/threat names/directory
+  counts after a language change while leaving legacy free-text entries intact.
+  All 12 shipped catalogs carry 2,044 translated messages; `ja` remains the
+  documented partial draft at 1,386/2,044.
+- **#546 visual QA:** `logs::protection_status` marks a latest infected scan as
+  `at_risk` with `Threats detected in the last scan`, `protection.ts` maps the
+  message, and a Rust regression test pins the statistics result. Results now
+  switches its hero banner to the completion message once every detected threat
+  is quarantined or excluded, covered by a new Playwright flow. Components
+  probes `clamd --version` so the daemon row shows its version when installed.
+  The remaining visual QA bullets are the existing responsive/wrapping/spacing,
+  dashboard date, pkexec guidance and deliberate raw-profile-JSON boundaries;
+  no silent removal or new feature was made.
+
 ## ClamUI tracker sweep (2026-12-22, `30dadbfd`)
 
 Reviewed every open issue and pull request in the live trackers at the pinned
@@ -814,8 +849,8 @@ or blog page changes.
 | [#541](https://github.com/linx-systems/clamui/issues/541) Results omit files skipped by default exclusions | **Implemented:** scan core reports excluded counts and rule labels; Results shows metrics and the excluded-path rule list with regression tests. |
 | [#542](https://github.com/linx-systems/clamui/issues/542) Clear Old Items deletes without confirmation | **Implemented:** backend cleanup preview reports every old entry, size and cutoff; confirmation is disabled for zero entries or preview failure and deletes only after confirmation, with Playwright and Rust tests. |
 | [#543](https://github.com/linx-systems/clamui/issues/543) EICAR self-test treated as a real detection | **Implemented:** isolated EICAR self-test is marked as a test, is never persisted to history/statistics, and offers no quarantine/exclude actions; unit and Playwright tests cover it. |
-| [#545](https://github.com/linx-systems/clamui/issues/545) Untranslated strings in Audit/Components/Debug | **Covered:** all shipped catalogs contain all 2,018 extracted messages including Audit/Components/Debug; `check-translations.sh` passes and Japanese remains the documented draft locale at 1,385 of 2,018. |
-| [#546](https://github.com/linx-systems/clamui/issues/546) UI polish from visual QA | Reviewed against the 900×700 responsive layout and 58-run axe suite: the layout/wrapping/contrast issues are covered by existing responsive guards and passed flows; advanced profile options stay JSON by design. |
+| [#545](https://github.com/linx-systems/clamui/issues/545) Untranslated strings in Audit/Components/Debug | **Fixed 2026-12-23:** wrapped the 20 missing audit title literals (including conditional and deep-scan titles) in `tr!`, localized the clamd socket/unreadable database/Rust fallback strings, localized updater freshclam status, and relocalize historical scan summaries/details/counts/threat names on read while preserving legacy entries. Added fail-closed `scripts/check-gettext-sources.py` plus 7 tests; all 12 shipped catalogs now contain and translate 2,044 messages (Japanese draft 1,386/2,044). |
+| [#546](https://github.com/linx-systems/clamui/issues/546) UI polish from visual QA | **Fixed 2026-12-23:** Statistics now reports `at_risk` with a localized threat warning after an infected latest scan; Results switches its banner after every threat is quarantined/excluded (Playwright flow added); Components shows the real `clamd --version` instead of always unavailable. The Network/Preferences/VirusTotal/Quarantine wrapping, spacing, dashboard date and pkexec guidance items are covered by the responsive/layout guards and flows; raw profile JSON remains the documented advanced-profile boundary. |
 | [#552](https://github.com/linx-systems/clamui/issues/552) Scheduled scan does not run | Our user systemd timer/cron scheduler and dry-run path are covered by core scheduler tests and CLI/UI docs; the upstream report is a host timer/runtime bug with no missing local fix in this range. |
 | [#561](https://github.com/linx-systems/clamui/issues/561) Complete native NixOS/Nixpkgs support | Native flake/package/NixOS module/Home Manager module and NixOS VM test exist; this pass resolves NixOS `/usr/bin` tool gaps. Nixpkgs submission (tracked by #652) is an external upstream review step. |
 | [#564](https://github.com/linx-systems/clamui/issues/564) NixOS follow-ups: `/usr/bin` tools and symlinked config | **Fixed in this pass:** fixed system-tool fallbacks now include `/run/current-system/sw/bin` and `/run/wrappers/bin` for host stat/readlink/pkexec, database update tools, firewall checks and helper client tools; helper-installed source builds still target FHS hosts and NixOS keeps store-managed config read-only. |

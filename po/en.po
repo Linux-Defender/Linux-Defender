@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 23:45-0500\n"
+"POT-Creation-Date: 2026-12-23 00:38-0500\n"
 "PO-Revision-Date: 2026-10-20 10:21+0200\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: English\n"
@@ -16,6 +16,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/linux-defender-core/src/audit.rs:421
+#: crates/linux-defender-core/src/audit.rs:429
+msgid "openSUSE os-update"
+msgstr "openSUSE os-update"
 
 #: crates/linux-defender-core/src/audit.rs:423
 #: crates/linux-defender-core/src/audit.rs:1137
@@ -32,6 +37,15 @@ msgstr "Configure automatic security updates"
 msgid "Enable automatic updates"
 msgstr "Enable automatic updates"
 
+#: crates/linux-defender-core/src/audit.rs:450
+msgid "ClamAV Health"
+msgstr "ClamAV Health"
+
+#: crates/linux-defender-core/src/audit.rs:458
+#: crates/linux-defender-core/src/audit.rs:483
+msgid "ClamAV Installation"
+msgstr "ClamAV Installation"
+
 #: crates/linux-defender-core/src/audit.rs:460
 msgid "ClamAV is not installed"
 msgstr "ClamAV is not installed"
@@ -43,6 +57,13 @@ msgstr "Install ClamAV to enable virus scanning"
 #: crates/linux-defender-core/src/audit.rs:485
 msgid "Installed: {version}"
 msgstr "Installed: {version}"
+
+#: crates/linux-defender-core/src/audit.rs:500
+#: crates/linux-defender-core/src/audit.rs:518
+#: crates/linux-defender-core/src/audit.rs:539
+#: crates/linux-defender-core/src/audit.rs:563
+msgid "Virus Database"
+msgstr "Virus Database"
 
 #: crates/linux-defender-core/src/audit.rs:502
 msgid "Up to date ({days} day old, built {date})"
@@ -77,6 +98,13 @@ msgstr "No virus database found"
 msgid "Download virus database"
 msgstr "Download virus database"
 
+#: crates/linux-defender-core/src/audit.rs:596
+#: crates/linux-defender-core/src/audit.rs:608
+#: crates/linux-defender-core/src/audit.rs:617
+#: crates/linux-defender-core/src/audit.rs:625
+msgid "ClamAV Daemon"
+msgstr "ClamAV Daemon"
+
 #: crates/linux-defender-core/src/audit.rs:598
 msgid "Service {name} is running"
 msgstr "Service {name} is running"
@@ -98,6 +126,13 @@ msgstr "Start the daemon for faster scanning"
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "Install the ClamAV daemon for faster scanning"
 
+#: crates/linux-defender-core/src/audit.rs:660
+#: crates/linux-defender-core/src/audit.rs:668
+#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1197
+msgid "Automatic Updates"
+msgstr "Automatic Updates"
+
 #: crates/linux-defender-core/src/audit.rs:662
 msgid "Freshclam service is active"
 msgstr "Freshclam service is active"
@@ -109,6 +144,12 @@ msgstr "Freshclam automatic update service is not running"
 #: crates/linux-defender-core/src/audit.rs:675
 msgid "Enable automatic database updates"
 msgstr "Enable automatic database updates"
+
+#: crates/linux-defender-core/src/audit.rs:697
+#: crates/linux-defender-core/src/audit.rs:705
+#: crates/linux-defender-core/src/audit.rs:718
+msgid "Scheduled Scans"
+msgstr "Scheduled Scans"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
@@ -163,6 +204,15 @@ msgstr "Some network socket rows could not be read."
 msgid "No open ports detected"
 msgstr "No open ports detected"
 
+#: crates/linux-defender-core/src/audit.rs:992
+msgid "Access Control"
+msgstr "Access Control"
+
+#: crates/linux-defender-core/src/audit.rs:1029
+#: crates/linux-defender-core/src/audit.rs:1039
+msgid "AppArmor"
+msgstr "AppArmor"
+
 #: crates/linux-defender-core/src/audit.rs:1031
 msgid "AppArmor is enabled"
 msgstr "AppArmor is enabled"
@@ -174,6 +224,14 @@ msgstr "AppArmor module is loaded but not enabled"
 #: crates/linux-defender-core/src/audit.rs:1043
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Enable AppArmor for application sandboxing"
+
+#: crates/linux-defender-core/src/audit.rs:1064
+#: crates/linux-defender-core/src/audit.rs:1072
+#: crates/linux-defender-core/src/audit.rs:1086
+#: crates/linux-defender-core/src/audit.rs:1097
+#: crates/linux-defender-core/src/audit.rs:1108
+msgid "SELinux"
+msgstr "SELinux"
 
 #: crates/linux-defender-core/src/audit.rs:1066
 msgid "SELinux is enforcing"
@@ -200,6 +258,11 @@ msgstr "Enable SELinux for mandatory access control"
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
+#: crates/linux-defender-core/src/audit.rs:1135
+#: crates/linux-defender-core/src/audit.rs:1146
+msgid "Unattended Upgrades"
+msgstr "Unattended Upgrades"
+
 #: crates/linux-defender-core/src/audit.rs:1148
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades is installed but disabled"
@@ -207,6 +270,11 @@ msgstr "Unattended upgrades is installed but disabled"
 #: crates/linux-defender-core/src/audit.rs:1150
 msgid "Enable automatic security updates"
 msgstr "Enable automatic security updates"
+
+#: crates/linux-defender-core/src/audit.rs:1162
+#: crates/linux-defender-core/src/audit.rs:1173
+msgid "DNF Automatic"
+msgstr "DNF Automatic"
 
 #: crates/linux-defender-core/src/audit.rs:1164
 msgid "DNF automatic updates are enabled"
@@ -220,6 +288,10 @@ msgstr "DNF automatic is installed but timer is not active"
 msgid "Could not determine automatic update status"
 msgstr "Could not determine automatic update status"
 
+#: crates/linux-defender-core/src/audit.rs:1221
+msgid "Pending Reboot"
+msgstr "Pending Reboot"
+
 #: crates/linux-defender-core/src/audit.rs:1223
 msgid "System reboot required to apply updates"
 msgstr "System reboot required to apply updates"
@@ -227,6 +299,10 @@ msgstr "System reboot required to apply updates"
 #: crates/linux-defender-core/src/audit.rs:1225
 msgid "Reboot the system to apply pending security updates"
 msgstr "Reboot the system to apply pending security updates"
+
+#: crates/linux-defender-core/src/audit.rs:1238
+msgid "Intrusion Detection"
+msgstr "Intrusion Detection"
 
 #: crates/linux-defender-core/src/audit.rs:1247
 msgid "fail2ban is active and protecting services"
@@ -248,6 +324,10 @@ msgstr "Start CrowdSec for collaborative intrusion prevention"
 msgid "{name} is installed but not running"
 msgstr "{name} is installed but not running"
 
+#: crates/linux-defender-core/src/audit.rs:1290
+msgid "Intrusion Prevention"
+msgstr "Intrusion Prevention"
+
 #: crates/linux-defender-core/src/audit.rs:1292
 msgid "No intrusion detection system found"
 msgstr "No intrusion detection system found"
@@ -255,6 +335,15 @@ msgstr "No intrusion detection system found"
 #: crates/linux-defender-core/src/audit.rs:1294
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Install fail2ban or CrowdSec to protect against attacks"
+
+#: crates/linux-defender-core/src/audit.rs:1310
+msgid "SSH Security"
+msgstr "SSH Security"
+
+#: crates/linux-defender-core/src/audit.rs:1320
+#: crates/linux-defender-core/src/audit.rs:1334
+msgid "SSH Server"
+msgstr "SSH Server"
 
 #: crates/linux-defender-core/src/audit.rs:1322
 msgid "SSH server is not running (no remote attack surface)"
@@ -264,9 +353,18 @@ msgstr "SSH server is not running (no remote attack surface)"
 msgid "SSH server is running"
 msgstr "SSH server is running"
 
+#: crates/linux-defender-core/src/audit.rs:1344
+msgid "SSH Configuration"
+msgstr "SSH Configuration"
+
 #: crates/linux-defender-core/src/audit.rs:1346
 msgid "Could not read SSH configuration"
 msgstr "Could not read SSH configuration"
+
+#: crates/linux-defender-core/src/audit.rs:1363
+#: crates/linux-defender-core/src/audit.rs:1375
+msgid "Root Login"
+msgstr "Root Login"
 
 #: crates/linux-defender-core/src/audit.rs:1365
 msgid "Root login: {value}"
@@ -280,6 +378,11 @@ msgstr "Root login is allowed ({value})"
 msgid "Disable root SSH login for security"
 msgstr "Disable root SSH login for security"
 
+#: crates/linux-defender-core/src/audit.rs:1396
+#: crates/linux-defender-core/src/audit.rs:1404
+msgid "Password Auth"
+msgstr "Password Auth"
+
 #: crates/linux-defender-core/src/audit.rs:1398
 msgid "Password authentication is disabled (key-only)"
 msgstr "Password authentication is disabled (key-only)"
@@ -291,6 +394,11 @@ msgstr "Password authentication is enabled"
 #: crates/linux-defender-core/src/audit.rs:1408
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Consider disabling password auth in favor of SSH keys"
+
+#: crates/linux-defender-core/src/audit.rs:1424
+#: crates/linux-defender-core/src/audit.rs:1432
+msgid "X11 Forwarding"
+msgstr "X11 Forwarding"
 
 #: crates/linux-defender-core/src/audit.rs:1426
 msgid "X11 forwarding is disabled"
@@ -308,9 +416,20 @@ msgstr "Disable X11 forwarding to reduce attack surface"
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
+#: crates/linux-defender-core/src/audit.rs:1520
+#: crates/linux-defender-core/src/audit.rs:1563
+#: crates/linux-defender-core/src/audit.rs:1579
+#: crates/linux-defender-core/src/audit.rs:1595
+msgid "Portmaster"
+msgstr "Portmaster"
+
 #: crates/linux-defender-core/src/audit.rs:1522
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster is running and protecting connections"
+
+#: crates/linux-defender-core/src/audit.rs:1546
+msgid "Module Status"
+msgstr "Module Status"
 
 #
 #: crates/linux-defender-core/src/audit.rs:1548
@@ -338,6 +457,16 @@ msgstr "Not detected — optional network monitor and application firewall"
 msgid "Could not probe Portmaster: {error}"
 msgstr "Could not probe Portmaster: {error}"
 
+#: crates/linux-defender-core/src/audit.rs:1622
+#: crates/linux-defender-core/src/audit.rs:1787
+msgid "Lynis Security Audit"
+msgstr "Lynis Security Audit"
+
+#: crates/linux-defender-core/src/audit.rs:1631
+#: crates/linux-defender-core/src/audit.rs:1640
+msgid "Rootkit Detection"
+msgstr "Rootkit Detection"
+
 #: crates/linux-defender-core/src/audit.rs:1660
 msgid "{name} is not installed"
 msgstr "{name} is not installed"
@@ -353,6 +482,25 @@ msgstr "Install chkrootkit for rootkit detection"
 #: crates/linux-defender-core/src/audit.rs:1676
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
+
+#: crates/linux-defender-core/src/audit.rs:1689
+#: crates/linux-defender-core/src/audit.rs:1713
+#: crates/linux-defender-core/src/audit.rs:1734
+#: crates/linux-defender-core/src/audit.rs:1765
+#: crates/linux-defender-core/src/audit.rs:1793
+#: crates/linux-defender-core/src/audit.rs:1843
+msgid "Lynis Audit"
+msgstr "Lynis Audit"
+
+#: crates/linux-defender-core/src/audit.rs:1691
+#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1736
+#: crates/linux-defender-core/src/audit.rs:1767
+#: crates/linux-defender-core/src/audit.rs:1934
+#: crates/linux-defender-core/src/audit.rs:1962
+#: crates/linux-defender-core/src/audit.rs:1974
+msgid "Rootkit Scan"
+msgstr "Rootkit Scan"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
 #: crates/linux-defender-core/src/audit.rs:1694
@@ -381,6 +529,10 @@ msgstr "Failed to run Lynis: {error}"
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
+#: crates/linux-defender-core/src/audit.rs:1822
+msgid "Hardening Index"
+msgstr "Hardening Index"
+
 #: crates/linux-defender-core/src/audit.rs:1824
 msgid "Score: {score}/100"
 msgstr "Score: {score}/100"
@@ -398,10 +550,6 @@ msgstr "Audit completed (exit code {code})"
 #: crates/linux-defender-core/src/audit.rs:1920
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Rootkit scan could not be completed (exit {code})"
-
-#: crates/linux-defender-core/src/audit.rs:1934
-msgid "Rootkit Scan"
-msgstr "Rootkit Scan"
 
 #: crates/linux-defender-core/src/audit.rs:1937
 msgid "Install net-tools so chkrootkit can inspect network state"
@@ -421,7 +569,12 @@ msgstr[1] "{count} potential rootkits detected"
 msgid "Investigate the detected threats immediately"
 msgstr "Investigate the detected threats immediately"
 
+#: crates/linux-defender-core/src/audit.rs:1991
+msgid "Finding"
+msgstr "Finding"
+
 #: crates/linux-defender-core/src/audit.rs:2147
+#: crates/linux-defender-core/src/audit/firewall.rs:166
 #: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
 msgstr "Firewall"
@@ -1209,7 +1362,7 @@ msgstr ""
 "Failed to quarantine:"
 
 #: crates/linux-defender-core/src/cli.rs:1006
-#: crates/linux-defender-core/src/logs.rs:1681
+#: crates/linux-defender-core/src/logs.rs:1713
 msgid "Threats Detected"
 msgstr "Threats Detected"
 
@@ -1258,7 +1411,7 @@ msgid "No quarantined files."
 msgstr "No quarantined files."
 
 #: crates/linux-defender-core/src/cli.rs:1099
-#: crates/linux-defender-core/src/logs.rs:1329
+#: crates/linux-defender-core/src/logs.rs:1370
 msgid "ID"
 msgstr "ID"
 
@@ -1577,17 +1730,17 @@ msgid "No scan history found."
 msgstr "No scan history found."
 
 #: crates/linux-defender-core/src/cli.rs:2013
-#: crates/linux-defender-core/src/logs.rs:1339
+#: crates/linux-defender-core/src/logs.rs:1380
 msgid "Type"
 msgstr "Type"
 
 #: crates/linux-defender-core/src/cli.rs:2014
-#: crates/linux-defender-core/src/logs.rs:1344
+#: crates/linux-defender-core/src/logs.rs:1385
 msgid "Status"
 msgstr "Status"
 
 #: crates/linux-defender-core/src/cli.rs:2015
-#: crates/linux-defender-core/src/logs.rs:1363
+#: crates/linux-defender-core/src/logs.rs:1404
 msgid "Summary"
 msgstr "Summary"
 
@@ -1770,31 +1923,42 @@ msgstr "clamd is not installed"
 msgid "clamd daemon is not running"
 msgstr "clamd daemon is not running"
 
-#: crates/linux-defender-core/src/host.rs:1679
+#: crates/linux-defender-core/src/host.rs:1680
+msgid "Could not find clamd socket. Is clamav-daemon installed?"
+msgstr "Could not find clamd socket. Is clamav-daemon installed?"
+
+#: crates/linux-defender-core/src/host.rs:1686
+msgid ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
+msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+
+#: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
 msgstr "Daemon not responding: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1682
+#: crates/linux-defender-core/src/host.rs:1695
 msgid "{binary} found but returned error: {error}"
 msgstr "{binary} found but returned error: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1700
 msgid "{service} is active"
 msgstr "{service} is active"
 
-#: crates/linux-defender-core/src/host.rs:1690
+#: crates/linux-defender-core/src/host.rs:1703
 msgid "No virus database files found in {path}"
 msgstr "No virus database files found in {path}"
 
-#: crates/linux-defender-core/src/host.rs:1696
+#: crates/linux-defender-core/src/host.rs:1709
 msgid "Error accessing database {path}: {error}"
 msgstr "Error accessing database {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1702
+#: crates/linux-defender-core/src/host.rs:1715
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} is not installed. Please install it with: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1712
+#: crates/linux-defender-core/src/host.rs:1725
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1802,78 +1966,78 @@ msgstr ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
 
-#: crates/linux-defender-core/src/logs.rs:1322
+#: crates/linux-defender-core/src/logs.rs:1363
 msgid "SCAN LOG"
 msgstr "SCAN LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1324
+#: crates/linux-defender-core/src/logs.rs:1365
 msgid "UPDATE LOG"
 msgstr "UPDATE LOG"
 
-#: crates/linux-defender-core/src/logs.rs:1334
+#: crates/linux-defender-core/src/logs.rs:1375
 msgid "Timestamp"
 msgstr "Timestamp"
 
-#: crates/linux-defender-core/src/logs.rs:1349
+#: crates/linux-defender-core/src/logs.rs:1390
 msgid "Duration"
 msgstr "Duration"
 
-#: crates/linux-defender-core/src/logs.rs:1357
+#: crates/linux-defender-core/src/logs.rs:1398
 msgid "Full Output"
 msgstr "Full Output"
 
-#: crates/linux-defender-core/src/logs.rs:1388
+#: crates/linux-defender-core/src/logs.rs:1429
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} second"
 msgstr[1] "{count} seconds"
 
-#: crates/linux-defender-core/src/logs.rs:1397
+#: crates/linux-defender-core/src/logs.rs:1438
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 msgstr[1] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1409
+#: crates/linux-defender-core/src/logs.rs:1450
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 msgstr[1] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1668
+#: crates/linux-defender-core/src/logs.rs:1700
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Scan Complete"
 
-#: crates/linux-defender-core/src/logs.rs:1671
+#: crates/linux-defender-core/src/logs.rs:1703
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Found {count} threat{suffix}"
 msgstr[1] "Found {count} threats{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1686
+#: crates/linux-defender-core/src/logs.rs:1718
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Scan Cancelled"
 
-#: crates/linux-defender-core/src/logs.rs:1689
+#: crates/linux-defender-core/src/logs.rs:1721
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Scan Error"
 
-#: crates/linux-defender-core/src/logs.rs:1700
+#: crates/linux-defender-core/src/logs.rs:1737
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Scanned: {count} file"
 msgstr[1] "Scanned: {count} files"
 
-#: crates/linux-defender-core/src/logs.rs:1707
+#: crates/linux-defender-core/src/logs.rs:1744
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} directory"
 msgstr[1] "{count} directories"
 
-#: crates/linux-defender-core/src/logs.rs:1718
+#: crates/linux-defender-core/src/logs.rs:1755
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Threat found: {count}"
@@ -1920,6 +2084,14 @@ msgid ""
 msgstr ""
 "Network socket listing is unavailable. Check that the system socket tool is "
 "installed and try again."
+
+#: crates/linux-defender-core/src/platform.rs:732
+msgid "Unknown"
+msgstr "Unknown"
+
+#: crates/linux-defender-core/src/platform.rs:754
+msgid "Rust compiler unavailable at runtime"
+msgstr "Rust compiler unavailable at runtime"
 
 #: crates/linux-defender-core/src/platform.rs:824
 msgid "Invalid integration destination: {path}"
@@ -2509,7 +2681,7 @@ msgstr "Restart requested for the freshclam service ({unit})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1228
-#: crates/linux-defender-core/src/updater.rs:1525
+#: crates/linux-defender-core/src/updater.rs:1527
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
@@ -2538,11 +2710,11 @@ msgstr "Database update was requested but could not be confirmed"
 msgid "Database update completed — Already up to date"
 msgstr "Database update completed — Already up to date"
 
-#: crates/linux-defender-core/src/updater.rs:1487
+#: crates/linux-defender-core/src/updater.rs:1489
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Selected freshclam config does not exist: {path}"
 
-#: crates/linux-defender-core/src/updater.rs:1579
+#: crates/linux-defender-core/src/updater.rs:1581
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
@@ -2551,7 +2723,7 @@ msgstr ""
 "appeared. Check the service log."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1593
+#: crates/linux-defender-core/src/updater.rs:1595
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2938,7 +3110,7 @@ msgid "Profiles"
 msgstr "Profiles"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:98
-#: desktop/src/pages/Results.tsx:360 desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:365 desktop/src/pages/Results.tsx:366
 msgid "Results"
 msgstr "Results"
 
@@ -3188,7 +3360,7 @@ msgstr "Remember my choice"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:271 desktop/src/pages/Scan.tsx:302
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
 #: desktop/src/pages/Scan.tsx:1032
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
@@ -3305,8 +3477,8 @@ msgstr "Configuration path copied to clipboard"
 msgid "Could not copy configuration path."
 msgstr "Could not copy configuration path."
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:260
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:265
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Path"
 msgstr "Copy Path"
 
@@ -3503,7 +3675,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Target {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:152 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
 msgid "Scan target"
 msgstr "Scan target"
 
@@ -3546,7 +3718,7 @@ msgstr "Checking YARA rules: {done} of {total} files"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "File estimate is approximate; progress is indeterminate."
 
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:260
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:265
 msgid "Rule match (YARA)"
 msgstr "Rule match (YARA)"
 
@@ -3690,11 +3862,6 @@ msgstr "Historical Logs"
 msgid "Log Details"
 msgstr "Log Details"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:418
-#: desktop/src/pages/Logs.tsx:444 desktop/src/pages/Logs.tsx:483
-msgid "ClamAV Daemon"
-msgstr "ClamAV Daemon"
-
 #: desktop/src/appIndex.ts:39 desktop/src/pages/Components.tsx:362
 msgid "Host environment"
 msgstr "Host environment"
@@ -3747,19 +3914,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:232
+#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:237
 msgid "Scan Results"
 msgstr "Scan Results"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:255
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:260
 msgid "Detected Threats"
 msgstr "Detected Threats"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:290
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:295
 msgid "VirusTotal Results"
 msgstr "VirusTotal Results"
 
-#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:293
+#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:298
 msgid "Detection Details"
 msgstr "Detection Details"
 
@@ -4158,21 +4325,6 @@ msgstr "Infected"
 msgid "Cancelled"
 msgstr "Cancelled"
 
-#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:112
-#: desktop/src/pages/Audit.tsx:634 desktop/src/pages/Audit.tsx:815
-#: desktop/src/pages/Components.tsx:202 desktop/src/pages/Components.tsx:331
-#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:96
-#: desktop/src/pages/Logs.tsx:118 desktop/src/pages/Logs.tsx:133
-#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Overview.tsx:53
-#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:76
-#: desktop/src/pages/Results.tsx:90 desktop/src/pages/Results.tsx:97
-#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/SettingsPreferences.tsx:788
-#: desktop/src/pages/SettingsPreferences.tsx:812
-#: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
-#: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
-msgid "Unknown"
-msgstr "Unknown"
-
 #: desktop/src/main.tsx:49
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
@@ -4185,22 +4337,6 @@ msgstr "ClamAV Updates & Schedules"
 #: desktop/src/pages/Audit.tsx:60
 msgid "Firewall Details"
 msgstr "Firewall Details"
-
-#: desktop/src/pages/Audit.tsx:61
-msgid "Access Control"
-msgstr "Access Control"
-
-#: desktop/src/pages/Audit.tsx:62
-msgid "Automatic Updates"
-msgstr "Automatic Updates"
-
-#: desktop/src/pages/Audit.tsx:63
-msgid "Intrusion Detection"
-msgstr "Intrusion Detection"
-
-#: desktop/src/pages/Audit.tsx:64
-msgid "SSH Security"
-msgstr "SSH Security"
 
 #: desktop/src/pages/Audit.tsx:65
 msgid "Application Firewalls"
@@ -4513,10 +4649,6 @@ msgstr "Revoking…"
 #: desktop/src/pages/Audit.tsx:730
 msgid "Revoke"
 msgstr "Revoke"
-
-#: desktop/src/pages/Audit.tsx:768 desktop/src/pages/Audit.tsx:921
-msgid "Finding"
-msgstr "Finding"
 
 #: desktop/src/pages/Audit.tsx:792
 msgid "{count} check"
@@ -5450,10 +5582,6 @@ msgstr "Exclude User ID"
 msgid "Exclude Root User"
 msgstr "Exclude Root User"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1166
-msgid "Scheduled Scans"
-msgstr "Scheduled Scans"
-
 #: desktop/src/pages/ConfigPreferences.tsx:1167
 msgid "Schedule"
 msgstr "Schedule"
@@ -6255,7 +6383,7 @@ msgid "Export CSV"
 msgstr "Export CSV"
 
 #: desktop/src/pages/Logs.tsx:452 desktop/src/pages/Logs.tsx:475
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Export JSON"
 msgstr "Export JSON"
 
@@ -6301,7 +6429,7 @@ msgid "Export Text"
 msgstr "Export Text"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:235 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
 msgid "Fullscreen"
 msgstr "Fullscreen"
 
@@ -6635,15 +6763,15 @@ msgstr "Last Scan"
 msgid "Start Scan"
 msgstr "Start Scan"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:295
 msgid "Last scanned"
 msgstr "Last scanned"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:240
+#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:245
 msgid "Files scanned"
 msgstr "Files scanned"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:242
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:247
 msgid "Threats found"
 msgstr "Threats found"
 
@@ -6870,7 +6998,7 @@ msgstr "Profile imported"
 msgid "Profile export did not return data"
 msgstr "Profile export did not return data"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:282
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:287
 msgid "JSON Files"
 msgstr "JSON Files"
 
@@ -7182,7 +7310,7 @@ msgstr "No entries on this page."
 msgid "Unknown Threat"
 msgstr "Unknown Threat"
 
-#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:265
 msgid "Quarantined"
 msgstr "Quarantined"
 
@@ -7346,7 +7474,7 @@ msgstr "Malicious"
 msgid "Suspicious"
 msgstr "Suspicious"
 
-#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:232
+#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
 #: desktop/src/pages/Scan.tsx:990
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
@@ -7383,11 +7511,15 @@ msgstr ""
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr "ClamAV checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:125
+#: desktop/src/pages/Results.tsx:126
+msgid "All detected threats have been quarantined or excluded."
+msgstr "All detected threats have been quarantined or excluded."
+
+#: desktop/src/pages/Results.tsx:127
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:126
+#: desktop/src/pages/Results.tsx:129
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7395,53 +7527,53 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:127
+#: desktop/src/pages/Results.tsx:130
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:128
+#: desktop/src/pages/Results.tsx:131
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:158
+#: desktop/src/pages/Results.tsx:161
 msgid "No scan output is available"
 msgstr "No scan output is available"
 
-#: desktop/src/pages/Results.tsx:160
+#: desktop/src/pages/Results.tsx:163
 msgid "Text Files"
 msgstr "Text Files"
 
-#: desktop/src/pages/Results.tsx:222
+#: desktop/src/pages/Results.tsx:227
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:234 desktop/src/pages/Results.tsx:303
+#: desktop/src/pages/Results.tsx:239 desktop/src/pages/Results.tsx:308
 msgid "Copy or Export"
 msgstr "Copy or Export"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:241
 msgid "Quarantine All"
 msgstr "Quarantine All"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:246
 msgid "Directories"
 msgstr "Directories"
 
-#: desktop/src/pages/Results.tsx:243
+#: desktop/src/pages/Results.tsx:248
 msgid "Not accessible"
 msgstr "Not accessible"
 
-#: desktop/src/pages/Results.tsx:244
+#: desktop/src/pages/Results.tsx:249
 msgid "Excluded by rules"
 msgstr "Excluded by rules"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:250
 msgid "Skipped symlinks"
 msgstr "Skipped symlinks"
 
-#: desktop/src/pages/Results.tsx:247
+#: desktop/src/pages/Results.tsx:252
 msgid ""
 "{count} path was excluded by scan rules and was not scanned. Review Scan "
 "exclusions in Preferences to include it next time."
@@ -7455,7 +7587,7 @@ msgstr[1] ""
 "{count} paths were excluded by scan rules and were not scanned. Review Scan "
 "exclusions in Preferences to include them next time."
 
-#: desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:253
 msgid ""
 "{count} symbolic link was skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
@@ -7473,7 +7605,7 @@ msgstr[1] ""
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
 "the link target."
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7491,111 +7623,111 @@ msgstr[1] ""
 "confirmed malware, and can be false positives. Check each file before you "
 "move it to quarantine; Quarantine All leaves them out."
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid "Large result set: displaying threats in batches."
 msgstr "Large result set: displaying threats in batches."
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Excluded"
 msgstr "Excluded"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Exclude"
 msgstr "Exclude"
 
-#: desktop/src/pages/Results.tsx:261 desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:266 desktop/src/pages/Results.tsx:298
 msgid "Show {count} more"
 msgstr "Show {count} more"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Files Not Accessible"
 msgstr "Files Not Accessible"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "Additional inaccessible files are omitted from this view."
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "Excluded paths by rule"
 msgstr "Excluded paths by rule"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "directory"
 msgstr "directory"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "pattern"
 msgstr "pattern"
 
-#: desktop/src/pages/Results.tsx:265 desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
 #: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
 msgid "Scan details"
 msgstr "Scan details"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine File"
 msgstr "Quarantine File"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine All Threats"
 msgstr "Quarantine All Threats"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Move '{path}' to quarantine?"
 msgstr "Move '{path}' to quarantine?"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "Move {count} detected file to quarantine?"
 msgstr[1] "Move {count} detected files to quarantine?"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "This removes each original file from its current location."
 msgstr "This removes each original file from its current location."
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Quarantining…"
 msgstr "Quarantining…"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Detections"
 msgstr "Detections"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy JSON"
 msgstr "Copy JSON"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Hash"
 msgstr "Copy Hash"
 
-#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
 msgid "View on VirusTotal"
 msgstr "View on VirusTotal"
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "Large result set: displaying detections in batches."
 msgstr "Large result set: displaying detections in batches."
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "No result"
 msgstr "No result"
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Review scan findings and take action on detected threats."
 msgstr "Review scan findings and take action on detected threats."
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Back to Scan"
 msgstr "Back to Scan"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "No results yet"
 msgstr "No results yet"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "Start a scan to see its results here."
 msgstr "Start a scan to see its results here."
 
@@ -9710,6 +9842,10 @@ msgid "Virus definitions are over 1 day old"
 msgstr "Virus definitions are over 1 day old"
 
 #: desktop/src/protection.ts:254
+msgid "Threats detected in the last scan"
+msgstr "Threats detected in the last scan"
+
+#: desktop/src/protection.ts:255
 msgid "System is protected"
 msgstr "System is protected"
 
@@ -9749,12 +9885,6 @@ msgstr "Scanner available"
 
 #~ msgid "App sections"
 #~ msgstr "App sections"
-
-#~ msgid "ClamAV Health"
-#~ msgstr "ClamAV Health"
-
-#~ msgid "Portmaster"
-#~ msgstr "Portmaster"
 
 #~ msgid ""
 #~ "Checks the ClamAV scanner, virus database, daemon, and update service."

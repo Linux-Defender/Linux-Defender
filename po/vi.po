@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-21 23:45-0500\n"
+"POT-Creation-Date: 2026-12-23 00:38-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -45,6 +45,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: crates/linux-defender-core/src/audit.rs:421
+#: crates/linux-defender-core/src/audit.rs:429
+msgid "openSUSE os-update"
+msgstr "openSUSE os-update"
 
 #: crates/linux-defender-core/src/audit.rs:423
 #: crates/linux-defender-core/src/audit.rs:1137
@@ -61,6 +66,15 @@ msgstr "Cấu hình cập nhật bảo mật tự động"
 msgid "Enable automatic updates"
 msgstr "Bật cập nhật tự động"
 
+#: crates/linux-defender-core/src/audit.rs:450
+msgid "ClamAV Health"
+msgstr "Tình trạng ClamAV"
+
+#: crates/linux-defender-core/src/audit.rs:458
+#: crates/linux-defender-core/src/audit.rs:483
+msgid "ClamAV Installation"
+msgstr "Cài đặt ClamAV"
+
 #: crates/linux-defender-core/src/audit.rs:460
 msgid "ClamAV is not installed"
 msgstr "ClamAV chưa được cài đặt"
@@ -72,6 +86,13 @@ msgstr "Cài đặt ClamAV để có thể quét virus"
 #: crates/linux-defender-core/src/audit.rs:485
 msgid "Installed: {version}"
 msgstr "Đã cài đặt: {version}"
+
+#: crates/linux-defender-core/src/audit.rs:500
+#: crates/linux-defender-core/src/audit.rs:518
+#: crates/linux-defender-core/src/audit.rs:539
+#: crates/linux-defender-core/src/audit.rs:563
+msgid "Virus Database"
+msgstr "Cơ sở dữ liệu virus"
 
 #: crates/linux-defender-core/src/audit.rs:502
 msgid "Up to date ({days} day old, built {date})"
@@ -104,6 +125,13 @@ msgstr "Không tìm thấy cơ sở dữ liệu virus"
 msgid "Download virus database"
 msgstr "Tải xuống cơ sở dữ liệu virus"
 
+#: crates/linux-defender-core/src/audit.rs:596
+#: crates/linux-defender-core/src/audit.rs:608
+#: crates/linux-defender-core/src/audit.rs:617
+#: crates/linux-defender-core/src/audit.rs:625
+msgid "ClamAV Daemon"
+msgstr "Dịch vụ ClamAV"
+
 #: crates/linux-defender-core/src/audit.rs:598
 msgid "Service {name} is running"
 msgstr "Dịch vụ {name} đang chạy"
@@ -125,6 +153,13 @@ msgstr "Khởi động dịch vụ để quét nhanh hơn"
 msgid "Install the ClamAV daemon for faster scanning"
 msgstr "Cài đặt daemon ClamAV để quét nhanh hơn."
 
+#: crates/linux-defender-core/src/audit.rs:660
+#: crates/linux-defender-core/src/audit.rs:668
+#: crates/linux-defender-core/src/audit.rs:1121
+#: crates/linux-defender-core/src/audit.rs:1197
+msgid "Automatic Updates"
+msgstr "Cập nhật tự động"
+
 #: crates/linux-defender-core/src/audit.rs:662
 msgid "Freshclam service is active"
 msgstr "Dịch vụ Freshclam đang hoạt động"
@@ -136,6 +171,12 @@ msgstr "Dịch vụ cập nhật tự động Freshclam không chạy"
 #: crates/linux-defender-core/src/audit.rs:675
 msgid "Enable automatic database updates"
 msgstr "Bật cập nhật cơ sở dữ liệu tự động"
+
+#: crates/linux-defender-core/src/audit.rs:697
+#: crates/linux-defender-core/src/audit.rs:705
+#: crates/linux-defender-core/src/audit.rs:718
+msgid "Scheduled Scans"
+msgstr "Quét theo lịch"
 
 #: crates/linux-defender-core/src/audit.rs:699
 msgid "Scheduled scans are enabled"
@@ -188,6 +229,15 @@ msgstr "Không thể đọc một số dòng socket mạng."
 msgid "No open ports detected"
 msgstr "Không phát hiện cổng nào đang mở"
 
+#: crates/linux-defender-core/src/audit.rs:992
+msgid "Access Control"
+msgstr "Kiểm soát truy cập"
+
+#: crates/linux-defender-core/src/audit.rs:1029
+#: crates/linux-defender-core/src/audit.rs:1039
+msgid "AppArmor"
+msgstr "AppArmor"
+
 #: crates/linux-defender-core/src/audit.rs:1031
 msgid "AppArmor is enabled"
 msgstr "AppArmor đã bật"
@@ -199,6 +249,14 @@ msgstr "Mô-đun AppArmor đã được nạp nhưng chưa bật"
 #: crates/linux-defender-core/src/audit.rs:1043
 msgid "Enable AppArmor for application sandboxing"
 msgstr "Bật AppArmor để chạy ứng dụng trong môi trường cô lập"
+
+#: crates/linux-defender-core/src/audit.rs:1064
+#: crates/linux-defender-core/src/audit.rs:1072
+#: crates/linux-defender-core/src/audit.rs:1086
+#: crates/linux-defender-core/src/audit.rs:1097
+#: crates/linux-defender-core/src/audit.rs:1108
+msgid "SELinux"
+msgstr "SELinux"
 
 #: crates/linux-defender-core/src/audit.rs:1066
 msgid "SELinux is enforcing"
@@ -225,6 +283,11 @@ msgstr "Bật SELinux để kiểm soát truy cập bắt buộc"
 msgid "SELinux status could not be determined"
 msgstr "SELinux status could not be determined"
 
+#: crates/linux-defender-core/src/audit.rs:1135
+#: crates/linux-defender-core/src/audit.rs:1146
+msgid "Unattended Upgrades"
+msgstr "Cập nhật tự động"
+
 #: crates/linux-defender-core/src/audit.rs:1148
 msgid "Unattended upgrades is installed but disabled"
 msgstr "Unattended upgrades đã được cài đặt nhưng đang tắt"
@@ -232,6 +295,11 @@ msgstr "Unattended upgrades đã được cài đặt nhưng đang tắt"
 #: crates/linux-defender-core/src/audit.rs:1150
 msgid "Enable automatic security updates"
 msgstr "Bật cập nhật bảo mật tự động"
+
+#: crates/linux-defender-core/src/audit.rs:1162
+#: crates/linux-defender-core/src/audit.rs:1173
+msgid "DNF Automatic"
+msgstr "DNF tự động"
 
 #: crates/linux-defender-core/src/audit.rs:1164
 msgid "DNF automatic updates are enabled"
@@ -245,6 +313,10 @@ msgstr "DNF automatic đã được cài đặt nhưng bộ hẹn giờ chưa ho
 msgid "Could not determine automatic update status"
 msgstr "Không thể xác định trạng thái cập nhật tự động"
 
+#: crates/linux-defender-core/src/audit.rs:1221
+msgid "Pending Reboot"
+msgstr "Đang chờ khởi động lại"
+
 #: crates/linux-defender-core/src/audit.rs:1223
 msgid "System reboot required to apply updates"
 msgstr "Cần khởi động lại hệ thống để áp dụng bản cập nhật"
@@ -252,6 +324,10 @@ msgstr "Cần khởi động lại hệ thống để áp dụng bản cập nh�
 #: crates/linux-defender-core/src/audit.rs:1225
 msgid "Reboot the system to apply pending security updates"
 msgstr "Khởi động lại hệ thống để áp dụng các bản cập nhật bảo mật đang chờ"
+
+#: crates/linux-defender-core/src/audit.rs:1238
+msgid "Intrusion Detection"
+msgstr "Phát hiện xâm nhập"
 
 #: crates/linux-defender-core/src/audit.rs:1247
 msgid "fail2ban is active and protecting services"
@@ -273,6 +349,10 @@ msgstr "Start CrowdSec for collaborative intrusion prevention"
 msgid "{name} is installed but not running"
 msgstr "{name} đã được cài đặt nhưng không chạy"
 
+#: crates/linux-defender-core/src/audit.rs:1290
+msgid "Intrusion Prevention"
+msgstr "Phòng chống xâm nhập"
+
 #: crates/linux-defender-core/src/audit.rs:1292
 msgid "No intrusion detection system found"
 msgstr "Không tìm thấy hệ thống phát hiện xâm nhập"
@@ -280,6 +360,15 @@ msgstr "Không tìm thấy hệ thống phát hiện xâm nhập"
 #: crates/linux-defender-core/src/audit.rs:1294
 msgid "Install fail2ban or CrowdSec to protect against attacks"
 msgstr "Cài đặt fail2ban hoặc CrowdSec để bảo vệ trước các cuộc tấn công"
+
+#: crates/linux-defender-core/src/audit.rs:1310
+msgid "SSH Security"
+msgstr "Bảo mật SSH"
+
+#: crates/linux-defender-core/src/audit.rs:1320
+#: crates/linux-defender-core/src/audit.rs:1334
+msgid "SSH Server"
+msgstr "Máy chủ SSH"
 
 #: crates/linux-defender-core/src/audit.rs:1322
 msgid "SSH server is not running (no remote attack surface)"
@@ -289,9 +378,18 @@ msgstr "Máy chủ SSH không chạy (không có bề mặt tấn công từ xa)
 msgid "SSH server is running"
 msgstr "Máy chủ SSH đang chạy"
 
+#: crates/linux-defender-core/src/audit.rs:1344
+msgid "SSH Configuration"
+msgstr "Cấu hình SSH"
+
 #: crates/linux-defender-core/src/audit.rs:1346
 msgid "Could not read SSH configuration"
 msgstr "Không thể đọc cấu hình SSH"
+
+#: crates/linux-defender-core/src/audit.rs:1363
+#: crates/linux-defender-core/src/audit.rs:1375
+msgid "Root Login"
+msgstr "Đăng nhập root"
 
 #: crates/linux-defender-core/src/audit.rs:1365
 msgid "Root login: {value}"
@@ -305,6 +403,11 @@ msgstr "Đăng nhập root đang được cho phép ({value})"
 msgid "Disable root SSH login for security"
 msgstr "Tắt đăng nhập SSH bằng root để bảo mật"
 
+#: crates/linux-defender-core/src/audit.rs:1396
+#: crates/linux-defender-core/src/audit.rs:1404
+msgid "Password Auth"
+msgstr "Xác thực bằng mật khẩu"
+
 #: crates/linux-defender-core/src/audit.rs:1398
 msgid "Password authentication is disabled (key-only)"
 msgstr "Xác thực bằng mật khẩu đã tắt (chỉ dùng khóa)"
@@ -316,6 +419,11 @@ msgstr "Xác thực bằng mật khẩu đã bật"
 #: crates/linux-defender-core/src/audit.rs:1408
 msgid "Consider disabling password auth in favor of SSH keys"
 msgstr "Nên cân nhắc tắt xác thực bằng mật khẩu và chuyển sang dùng khóa SSH"
+
+#: crates/linux-defender-core/src/audit.rs:1424
+#: crates/linux-defender-core/src/audit.rs:1432
+msgid "X11 Forwarding"
+msgstr "Chuyển tiếp X11"
 
 #: crates/linux-defender-core/src/audit.rs:1426
 msgid "X11 forwarding is disabled"
@@ -333,9 +441,20 @@ msgstr "Tắt chuyển tiếp X11 để thu hẹp bề mặt tấn công"
 msgid "Application firewalls"
 msgstr "Application firewalls"
 
+#: crates/linux-defender-core/src/audit.rs:1520
+#: crates/linux-defender-core/src/audit.rs:1563
+#: crates/linux-defender-core/src/audit.rs:1579
+#: crates/linux-defender-core/src/audit.rs:1595
+msgid "Portmaster"
+msgstr "Portmaster"
+
 #: crates/linux-defender-core/src/audit.rs:1522
 msgid "Portmaster is running and protecting connections"
 msgstr "Portmaster đang chạy và bảo vệ các kết nối"
+
+#: crates/linux-defender-core/src/audit.rs:1546
+msgid "Module Status"
+msgstr "Trạng thái mô-đun"
 
 #
 #: crates/linux-defender-core/src/audit.rs:1548
@@ -364,6 +483,16 @@ msgstr "Không phát hiện — trình giám sát mạng và tường lửa ứn
 msgid "Could not probe Portmaster: {error}"
 msgstr "Không thể kiểm tra Portmaster: {error}"
 
+#: crates/linux-defender-core/src/audit.rs:1622
+#: crates/linux-defender-core/src/audit.rs:1787
+msgid "Lynis Security Audit"
+msgstr "Kiểm toán bảo mật Lynis"
+
+#: crates/linux-defender-core/src/audit.rs:1631
+#: crates/linux-defender-core/src/audit.rs:1640
+msgid "Rootkit Detection"
+msgstr "Phát hiện rootkit"
+
 #: crates/linux-defender-core/src/audit.rs:1660
 msgid "{name} is not installed"
 msgstr "{name} chưa được cài đặt"
@@ -379,6 +508,25 @@ msgstr "Cài đặt chkrootkit để phát hiện rootkit"
 #: crates/linux-defender-core/src/audit.rs:1676
 msgid "Install rkhunter for rootkit detection"
 msgstr "Install rkhunter for rootkit detection"
+
+#: crates/linux-defender-core/src/audit.rs:1689
+#: crates/linux-defender-core/src/audit.rs:1713
+#: crates/linux-defender-core/src/audit.rs:1734
+#: crates/linux-defender-core/src/audit.rs:1765
+#: crates/linux-defender-core/src/audit.rs:1793
+#: crates/linux-defender-core/src/audit.rs:1843
+msgid "Lynis Audit"
+msgstr "Kiểm toán Lynis"
+
+#: crates/linux-defender-core/src/audit.rs:1691
+#: crates/linux-defender-core/src/audit.rs:1715
+#: crates/linux-defender-core/src/audit.rs:1736
+#: crates/linux-defender-core/src/audit.rs:1767
+#: crates/linux-defender-core/src/audit.rs:1934
+#: crates/linux-defender-core/src/audit.rs:1962
+#: crates/linux-defender-core/src/audit.rs:1974
+msgid "Rootkit Scan"
+msgstr "Rootkit Scan"
 
 #. Translators: Keep the {name} placeholder; it is the tool name.
 #: crates/linux-defender-core/src/audit.rs:1694
@@ -407,6 +555,10 @@ msgstr "Không thể chạy Lynis: {error}"
 msgid "Failed to run {name}: {error}"
 msgstr "Failed to run {name}: {error}"
 
+#: crates/linux-defender-core/src/audit.rs:1822
+msgid "Hardening Index"
+msgstr "Chỉ số gia cố"
+
 #: crates/linux-defender-core/src/audit.rs:1824
 msgid "Score: {score}/100"
 msgstr "Điểm: {score}/100"
@@ -425,10 +577,6 @@ msgstr "Đã hoàn tất kiểm tra bảo mật (mã thoát {code})"
 msgid "Rootkit scan could not be completed (exit {code})"
 msgstr "Không thể hoàn tất quét rootkit (mã thoát {code})"
 
-#: crates/linux-defender-core/src/audit.rs:1934
-msgid "Rootkit Scan"
-msgstr "Rootkit Scan"
-
 #: crates/linux-defender-core/src/audit.rs:1937
 msgid "Install net-tools so chkrootkit can inspect network state"
 msgstr "Install net-tools so chkrootkit can inspect network state"
@@ -446,7 +594,12 @@ msgstr[0] "Phát hiện {count} rootkit tiềm ẩn"
 msgid "Investigate the detected threats immediately"
 msgstr "Hãy điều tra ngay các mối đe dọa đã phát hiện"
 
+#: crates/linux-defender-core/src/audit.rs:1991
+msgid "Finding"
+msgstr "Finding"
+
 #: crates/linux-defender-core/src/audit.rs:2147
+#: crates/linux-defender-core/src/audit/firewall.rs:166
 #: crates/linux-defender-core/src/audit/firewall.rs:926
 msgid "Firewall"
 msgstr "Tường lửa"
@@ -1241,7 +1394,7 @@ msgstr ""
 "Không thể cách ly:"
 
 #: crates/linux-defender-core/src/cli.rs:1006
-#: crates/linux-defender-core/src/logs.rs:1681
+#: crates/linux-defender-core/src/logs.rs:1713
 msgid "Threats Detected"
 msgstr "Phát hiện mối đe dọa"
 
@@ -1290,7 +1443,7 @@ msgid "No quarantined files."
 msgstr "Không có tệp nào đã cách ly."
 
 #: crates/linux-defender-core/src/cli.rs:1099
-#: crates/linux-defender-core/src/logs.rs:1329
+#: crates/linux-defender-core/src/logs.rs:1370
 msgid "ID"
 msgstr "ID"
 
@@ -1607,17 +1760,17 @@ msgid "No scan history found."
 msgstr "Không tìm thấy lịch sử quét."
 
 #: crates/linux-defender-core/src/cli.rs:2013
-#: crates/linux-defender-core/src/logs.rs:1339
+#: crates/linux-defender-core/src/logs.rs:1380
 msgid "Type"
 msgstr "Loại"
 
 #: crates/linux-defender-core/src/cli.rs:2014
-#: crates/linux-defender-core/src/logs.rs:1344
+#: crates/linux-defender-core/src/logs.rs:1385
 msgid "Status"
 msgstr "Trạng thái"
 
 #: crates/linux-defender-core/src/cli.rs:2015
-#: crates/linux-defender-core/src/logs.rs:1363
+#: crates/linux-defender-core/src/logs.rs:1404
 msgid "Summary"
 msgstr "Tóm tắt"
 
@@ -1786,45 +1939,56 @@ msgstr "dinhkarate"
 
 #: crates/linux-defender-core/src/host.rs:680
 msgid "clamd daemon is running"
-msgstr "clamd daemon is running"
+msgstr "Daemon clamd đang chạy"
 
 #: crates/linux-defender-core/src/host.rs:686
 msgid "clamd service is installed but not active"
-msgstr "clamd service is installed but not active"
+msgstr "Dịch vụ clamd đã được cài đặt nhưng không hoạt động"
 
 #: crates/linux-defender-core/src/host.rs:692
 msgid "clamd is not installed"
-msgstr "clamd is not installed"
+msgstr "clamd chưa được cài đặt"
 
 #: crates/linux-defender-core/src/host.rs:697
 msgid "clamd daemon is not running"
-msgstr "clamd daemon is not running"
+msgstr "Daemon clamd không chạy"
 
-#: crates/linux-defender-core/src/host.rs:1679
+#: crates/linux-defender-core/src/host.rs:1680
+msgid "Could not find clamd socket. Is clamav-daemon installed?"
+msgstr "Không thể tìm thấy socket clamd. clamav-daemon đã được cài đặt chưa?"
+
+#: crates/linux-defender-core/src/host.rs:1686
+msgid ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
+msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+
+#: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
 msgstr "Dịch vụ không phản hồi: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1682
+#: crates/linux-defender-core/src/host.rs:1695
 msgid "{binary} found but returned error: {error}"
 msgstr "Đã tìm thấy {binary} nhưng chương trình trả về lỗi: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1687
+#: crates/linux-defender-core/src/host.rs:1700
 msgid "{service} is active"
 msgstr "{service} đang hoạt động"
 
-#: crates/linux-defender-core/src/host.rs:1690
+#: crates/linux-defender-core/src/host.rs:1703
 msgid "No virus database files found in {path}"
 msgstr "Không tìm thấy tệp cơ sở dữ liệu virus nào trong {path}"
 
-#: crates/linux-defender-core/src/host.rs:1696
+#: crates/linux-defender-core/src/host.rs:1709
 msgid "Error accessing database {path}: {error}"
 msgstr "Lỗi khi truy cập cơ sở dữ liệu {path}: {error}"
 
-#: crates/linux-defender-core/src/host.rs:1702
+#: crates/linux-defender-core/src/host.rs:1715
 msgid "{binary} is not installed. Please install it with: {command}"
 msgstr "{binary} chưa được cài đặt. Hãy cài đặt bằng lệnh: {command}"
 
-#: crates/linux-defender-core/src/host.rs:1712
+#: crates/linux-defender-core/src/host.rs:1725
 msgid ""
 "{binary} is not installed. Install the required ClamAV package for your "
 "distribution."
@@ -1832,72 +1996,72 @@ msgstr ""
 "{binary} chưa được cài đặt. Hãy cài đặt gói ClamAV cần thiết cho bản phân "
 "phối đang dùng."
 
-#: crates/linux-defender-core/src/logs.rs:1322
+#: crates/linux-defender-core/src/logs.rs:1363
 msgid "SCAN LOG"
 msgstr "NHẬT KÝ QUÉT"
 
-#: crates/linux-defender-core/src/logs.rs:1324
+#: crates/linux-defender-core/src/logs.rs:1365
 msgid "UPDATE LOG"
 msgstr "NHẬT KÝ CẬP NHẬT"
 
-#: crates/linux-defender-core/src/logs.rs:1334
+#: crates/linux-defender-core/src/logs.rs:1375
 msgid "Timestamp"
 msgstr "Thời điểm"
 
-#: crates/linux-defender-core/src/logs.rs:1349
+#: crates/linux-defender-core/src/logs.rs:1390
 msgid "Duration"
 msgstr "Thời lượng"
 
-#: crates/linux-defender-core/src/logs.rs:1357
+#: crates/linux-defender-core/src/logs.rs:1398
 msgid "Full Output"
 msgstr "Toàn bộ đầu ra"
 
-#: crates/linux-defender-core/src/logs.rs:1388
+#: crates/linux-defender-core/src/logs.rs:1429
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} giây"
 
-#: crates/linux-defender-core/src/logs.rs:1397
+#: crates/linux-defender-core/src/logs.rs:1438
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1409
+#: crates/linux-defender-core/src/logs.rs:1450
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1668
+#: crates/linux-defender-core/src/logs.rs:1700
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Quét hoàn tất"
 
-#: crates/linux-defender-core/src/logs.rs:1671
+#: crates/linux-defender-core/src/logs.rs:1703
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Tìm thấy {count} mối đe dọa{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1686
+#: crates/linux-defender-core/src/logs.rs:1718
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Đã hủy quét"
 
-#: crates/linux-defender-core/src/logs.rs:1689
+#: crates/linux-defender-core/src/logs.rs:1721
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Lỗi quét"
 
-#: crates/linux-defender-core/src/logs.rs:1700
+#: crates/linux-defender-core/src/logs.rs:1737
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Đã quét: {count} tệp"
 
-#: crates/linux-defender-core/src/logs.rs:1707
+#: crates/linux-defender-core/src/logs.rs:1744
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} thư mục"
 
-#: crates/linux-defender-core/src/logs.rs:1718
+#: crates/linux-defender-core/src/logs.rs:1755
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Số mối đe dọa tìm thấy: {count}"
@@ -1945,6 +2109,14 @@ msgid ""
 msgstr ""
 "Không thể liệt kê socket mạng. Hãy kiểm tra xem công cụ socket của hệ thống "
 "đã được cài đặt chưa rồi thử lại."
+
+#: crates/linux-defender-core/src/platform.rs:732
+msgid "Unknown"
+msgstr "Không xác định"
+
+#: crates/linux-defender-core/src/platform.rs:754
+msgid "Rust compiler unavailable at runtime"
+msgstr "Trình biên dịch Rust không khả dụng khi chạy"
 
 #: crates/linux-defender-core/src/platform.rs:824
 msgid "Invalid integration destination: {path}"
@@ -2530,7 +2702,7 @@ msgstr "Đã yêu cầu khởi động lại dịch vụ freshclam ({unit})"
 
 #. Translators: Keep `freshclam`, `PID`, and `{pid}` unchanged; `{hint}` is a complete stop command chosen for this system.
 #: crates/linux-defender-core/src/updater.rs:1228
-#: crates/linux-defender-core/src/updater.rs:1525
+#: crates/linux-defender-core/src/updater.rs:1527
 msgid ""
 "Another freshclam instance is running (PID {pid}). Stop it first: {hint}"
 msgstr ""
@@ -2559,11 +2731,11 @@ msgstr "Đã yêu cầu cập nhật cơ sở dữ liệu nhưng không thể x�
 msgid "Database update completed — Already up to date"
 msgstr "Cập nhật cơ sở dữ liệu đã hoàn tất — đã là phiên bản mới nhất"
 
-#: crates/linux-defender-core/src/updater.rs:1487
+#: crates/linux-defender-core/src/updater.rs:1489
 msgid "Selected freshclam config does not exist: {path}"
 msgstr "Tệp cấu hình freshclam đã chọn không tồn tại: {path}"
 
-#: crates/linux-defender-core/src/updater.rs:1579
+#: crates/linux-defender-core/src/updater.rs:1581
 msgid ""
 "The freshclam service accepted the update request, but no newer database "
 "appeared. Check the service log."
@@ -2572,7 +2744,7 @@ msgstr ""
 "liệu mới hơn nào xuất hiện. Hãy kiểm tra nhật ký dịch vụ."
 
 #. Translators: Keep `sudo systemctl restart clamav-freshclam` unchanged and preserve `{error}` as the raw diagnostic.
-#: crates/linux-defender-core/src/updater.rs:1593
+#: crates/linux-defender-core/src/updater.rs:1595
 msgid ""
 "Could not trigger freshclam service update. Try restarting the service: sudo "
 "systemctl restart clamav-freshclam ({error})"
@@ -2958,7 +3130,7 @@ msgid "Profiles"
 msgstr "Hồ sơ quét"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:98
-#: desktop/src/pages/Results.tsx:360 desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:365 desktop/src/pages/Results.tsx:366
 msgid "Results"
 msgstr "Kết quả"
 
@@ -3213,7 +3385,7 @@ msgstr "Ghi nhớ lựa chọn của tôi"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:271 desktop/src/pages/Scan.tsx:302
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
 #: desktop/src/pages/Scan.tsx:1032
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
@@ -3330,8 +3502,8 @@ msgstr "Đã sao chép đường dẫn cấu hình vào bộ nhớ tạm"
 msgid "Could not copy configuration path."
 msgstr "Không thể sao chép đường dẫn cấu hình."
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:260
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:265
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Path"
 msgstr "Sao chép đường dẫn"
 
@@ -3531,7 +3703,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Mục tiêu {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:152 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
 msgid "Scan target"
 msgstr "Mục tiêu quét"
 
@@ -3571,7 +3743,7 @@ msgstr "Đang kiểm tra quy tắc YARA: {done}/{total} tệp"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "Ước tính tệp là xấp xỉ; tiến độ là không xác định."
 
-#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:260
+#: desktop/src/ScanProgressPanel.tsx:32 desktop/src/pages/Results.tsx:265
 msgid "Rule match (YARA)"
 msgstr "Khớp quy tắc (YARA)"
 
@@ -3716,11 +3888,6 @@ msgstr "Nhật ký lịch sử"
 msgid "Log Details"
 msgstr "Chi tiết nhật ký"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:418
-#: desktop/src/pages/Logs.tsx:444 desktop/src/pages/Logs.tsx:483
-msgid "ClamAV Daemon"
-msgstr "Dịch vụ ClamAV"
-
 #: desktop/src/appIndex.ts:39 desktop/src/pages/Components.tsx:362
 msgid "Host environment"
 msgstr "Host environment"
@@ -3773,19 +3940,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:232
+#: desktop/src/appIndex.ts:65 desktop/src/pages/Results.tsx:237
 msgid "Scan Results"
 msgstr "Kết quả quét"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:255
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:260
 msgid "Detected Threats"
 msgstr "Mối đe dọa đã phát hiện"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:290
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:295
 msgid "VirusTotal Results"
 msgstr "Kết quả VirusTotal"
 
-#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:293
+#: desktop/src/appIndex.ts:68 desktop/src/pages/Results.tsx:298
 msgid "Detection Details"
 msgstr "Chi tiết phát hiện"
 
@@ -4184,21 +4351,6 @@ msgstr "Bị nhiễm"
 msgid "Cancelled"
 msgstr "Đã hủy"
 
-#: desktop/src/i18n.ts:108 desktop/src/pages/Audit.tsx:112
-#: desktop/src/pages/Audit.tsx:634 desktop/src/pages/Audit.tsx:815
-#: desktop/src/pages/Components.tsx:202 desktop/src/pages/Components.tsx:331
-#: desktop/src/pages/Components.tsx:333 desktop/src/pages/Database.tsx:96
-#: desktop/src/pages/Logs.tsx:118 desktop/src/pages/Logs.tsx:133
-#: desktop/src/pages/Logs.tsx:418 desktop/src/pages/Overview.tsx:53
-#: desktop/src/pages/Overview.tsx:233 desktop/src/pages/Results.tsx:76
-#: desktop/src/pages/Results.tsx:90 desktop/src/pages/Results.tsx:97
-#: desktop/src/pages/Scan.tsx:930 desktop/src/pages/SettingsPreferences.tsx:788
-#: desktop/src/pages/SettingsPreferences.tsx:812
-#: desktop/src/pages/Statistics.tsx:39 desktop/src/pages/Urlscan.tsx:338
-#: desktop/src/pages/Urlscan.tsx:400 desktop/src/protection.ts:245
-msgid "Unknown"
-msgstr "Không xác định"
-
 #: desktop/src/main.tsx:49
 msgid "Linux Defender could not start"
 msgstr "Linux Defender could not start"
@@ -4211,22 +4363,6 @@ msgstr "ClamAV Updates & Schedules"
 #: desktop/src/pages/Audit.tsx:60
 msgid "Firewall Details"
 msgstr "Firewall Details"
-
-#: desktop/src/pages/Audit.tsx:61
-msgid "Access Control"
-msgstr "Kiểm soát truy cập"
-
-#: desktop/src/pages/Audit.tsx:62
-msgid "Automatic Updates"
-msgstr "Cập nhật tự động"
-
-#: desktop/src/pages/Audit.tsx:63
-msgid "Intrusion Detection"
-msgstr "Phát hiện xâm nhập"
-
-#: desktop/src/pages/Audit.tsx:64
-msgid "SSH Security"
-msgstr "Bảo mật SSH"
 
 #: desktop/src/pages/Audit.tsx:65
 msgid "Application Firewalls"
@@ -4542,10 +4678,6 @@ msgstr "Revoking…"
 #: desktop/src/pages/Audit.tsx:730
 msgid "Revoke"
 msgstr "Revoke"
-
-#: desktop/src/pages/Audit.tsx:768 desktop/src/pages/Audit.tsx:921
-msgid "Finding"
-msgstr "Finding"
 
 #: desktop/src/pages/Audit.tsx:792
 msgid "{count} check"
@@ -5479,10 +5611,6 @@ msgstr "Loại trừ ID người dùng"
 msgid "Exclude Root User"
 msgstr "Loại trừ người dùng root"
 
-#: desktop/src/pages/ConfigPreferences.tsx:1166
-msgid "Scheduled Scans"
-msgstr "Quét theo lịch"
-
 #: desktop/src/pages/ConfigPreferences.tsx:1167
 msgid "Schedule"
 msgstr "Lịch quét"
@@ -6281,7 +6409,7 @@ msgid "Export CSV"
 msgstr "Xuất CSV"
 
 #: desktop/src/pages/Logs.tsx:452 desktop/src/pages/Logs.tsx:475
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Export JSON"
 msgstr "Xuất JSON"
 
@@ -6326,7 +6454,7 @@ msgid "Export Text"
 msgstr "Xuất văn bản"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:235 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
 msgid "Fullscreen"
 msgstr "Toàn màn hình"
 
@@ -6658,15 +6786,15 @@ msgstr "Lượt quét gần nhất"
 msgid "Start Scan"
 msgstr "Bắt đầu quét"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:295
 msgid "Last scanned"
 msgstr "Lần quét gần nhất"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:240
+#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:245
 msgid "Files scanned"
 msgstr "Tệp đã quét"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:242
+#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:247
 msgid "Threats found"
 msgstr "Mối đe dọa tìm thấy"
 
@@ -6892,7 +7020,7 @@ msgstr "Đã nhập hồ sơ quét"
 msgid "Profile export did not return data"
 msgstr "Xuất hồ sơ quét không trả về dữ liệu"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:282
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:287
 msgid "JSON Files"
 msgstr "Tệp JSON"
 
@@ -7199,7 +7327,7 @@ msgstr "Không có mục nào trên trang này."
 msgid "Unknown Threat"
 msgstr "Mối đe dọa không xác định"
 
-#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:265
 msgid "Quarantined"
 msgstr "Đã cách ly"
 
@@ -7357,7 +7485,7 @@ msgstr "Độc hại"
 msgid "Suspicious"
 msgstr "Đáng ngờ"
 
-#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:232
+#: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
 #: desktop/src/pages/Scan.tsx:990
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
@@ -7394,11 +7522,15 @@ msgstr ""
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr "ClamAV checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:125
+#: desktop/src/pages/Results.tsx:126
+msgid "All detected threats have been quarantined or excluded."
+msgstr "Tất cả các mối đe dọa được phát hiện đã được cách ly hoặc loại trừ."
+
+#: desktop/src/pages/Results.tsx:127
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:126
+#: desktop/src/pages/Results.tsx:129
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7406,53 +7538,53 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:127
+#: desktop/src/pages/Results.tsx:130
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:128
+#: desktop/src/pages/Results.tsx:131
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:158
+#: desktop/src/pages/Results.tsx:161
 msgid "No scan output is available"
 msgstr "Không có kết quả đầu ra của lượt quét"
 
-#: desktop/src/pages/Results.tsx:160
+#: desktop/src/pages/Results.tsx:163
 msgid "Text Files"
 msgstr "Tệp văn bản"
 
-#: desktop/src/pages/Results.tsx:222
+#: desktop/src/pages/Results.tsx:227
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:234 desktop/src/pages/Results.tsx:303
+#: desktop/src/pages/Results.tsx:239 desktop/src/pages/Results.tsx:308
 msgid "Copy or Export"
 msgstr "Sao chép hoặc xuất"
 
-#: desktop/src/pages/Results.tsx:236
+#: desktop/src/pages/Results.tsx:241
 msgid "Quarantine All"
 msgstr "Cách ly tất cả"
 
-#: desktop/src/pages/Results.tsx:241
+#: desktop/src/pages/Results.tsx:246
 msgid "Directories"
 msgstr "Thư mục"
 
-#: desktop/src/pages/Results.tsx:243
+#: desktop/src/pages/Results.tsx:248
 msgid "Not accessible"
 msgstr "Không truy cập được"
 
-#: desktop/src/pages/Results.tsx:244
+#: desktop/src/pages/Results.tsx:249
 msgid "Excluded by rules"
 msgstr "Bị loại trừ theo quy tắc"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:250
 msgid "Skipped symlinks"
 msgstr "Liên kết tượng trưng bị bỏ qua"
 
-#: desktop/src/pages/Results.tsx:247
+#: desktop/src/pages/Results.tsx:252
 msgid ""
 "{count} path was excluded by scan rules and was not scanned. Review Scan "
 "exclusions in Preferences to include it next time."
@@ -7463,7 +7595,7 @@ msgstr[0] ""
 "{count} đường dẫn đã bị loại trừ bởi quy tắc quét và không được quét. Hãy "
 "xem lại phần loại trừ khi quét trong Tùy chọn để đưa nó vào lần sau."
 
-#: desktop/src/pages/Results.tsx:248
+#: desktop/src/pages/Results.tsx:253
 msgid ""
 "{count} symbolic link was skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
@@ -7477,7 +7609,7 @@ msgstr[0] ""
 "năng theo dõi liên kết tượng trưng của tệp hoặc thư mục trong hồ sơ quét khi "
 "bạn tin tưởng đích của liên kết."
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7491,110 +7623,110 @@ msgstr[0] ""
 "không phải phần mềm độc hại đã được xác nhận, và có thể là cảnh báo sai. Hãy "
 "kiểm tra từng tệp trước khi cách ly; \"Cách ly tất cả\" sẽ bỏ qua chúng."
 
-#: desktop/src/pages/Results.tsx:255
+#: desktop/src/pages/Results.tsx:260
 msgid "Large result set: displaying threats in batches."
 msgstr "Tập kết quả lớn: đang hiển thị các mối đe dọa theo từng đợt."
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Excluded"
 msgstr "Đã loại trừ"
 
-#: desktop/src/pages/Results.tsx:260
+#: desktop/src/pages/Results.tsx:265
 msgid "Exclude"
 msgstr "Loại trừ"
 
-#: desktop/src/pages/Results.tsx:261 desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:266 desktop/src/pages/Results.tsx:298
 msgid "Show {count} more"
 msgstr "Hiện thêm {count}"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Files Not Accessible"
 msgstr "Tệp không truy cập được"
 
-#: desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Results.tsx:268
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "Các tệp không truy cập được khác đã bị lược bỏ khỏi chế độ xem này."
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "Excluded paths by rule"
 msgstr "Đường dẫn bị loại trừ theo quy tắc"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "directory"
 msgstr "thư mục"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:269
 msgid "pattern"
 msgstr "mẫu"
 
-#: desktop/src/pages/Results.tsx:265 desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
 #: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
 msgid "Scan details"
 msgstr "Chi tiết lượt quét"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine File"
 msgstr "Cách ly tệp"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Quarantine All Threats"
 msgstr "Cách ly tất cả mối đe dọa"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:272
 msgid "Move '{path}' to quarantine?"
 msgstr "Chuyển “{path}” vào khu cách ly?"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "Chuyển {count} tệp bị phát hiện vào khu cách ly?"
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "This removes each original file from its current location."
 msgstr "Thao tác này sẽ gỡ từng tệp gốc khỏi vị trí hiện tại."
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:276
 msgid "Quarantining…"
 msgstr "Đang cách ly…"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Detections"
 msgstr "Lượt phát hiện"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy JSON"
 msgstr "Sao chép JSON"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:295
 msgid "Copy Hash"
 msgstr "Sao chép mã băm"
 
-#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
 msgid "View on VirusTotal"
 msgstr "Xem trên VirusTotal"
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "Large result set: displaying detections in batches."
 msgstr "Tập kết quả lớn: đang hiển thị các lượt phát hiện theo từng đợt."
 
-#: desktop/src/pages/Results.tsx:293
+#: desktop/src/pages/Results.tsx:298
 msgid "No result"
 msgstr "Không có kết quả"
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Review scan findings and take action on detected threats."
 msgstr "Xem lại kết quả quét và xử lý các mối đe dọa đã phát hiện."
 
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Results.tsx:366
 msgid "Back to Scan"
 msgstr "Quay lại Quét"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "No results yet"
 msgstr "Chưa có kết quả"
 
-#: desktop/src/pages/Results.tsx:363
+#: desktop/src/pages/Results.tsx:368
 msgid "Start a scan to see its results here."
 msgstr "Hãy bắt đầu quét để xem kết quả tại đây."
 
@@ -9697,6 +9829,10 @@ msgid "Virus definitions are over 1 day old"
 msgstr "Cơ sở dữ liệu virus đã cũ hơn 1 ngày"
 
 #: desktop/src/protection.ts:254
+msgid "Threats detected in the last scan"
+msgstr "Phát hiện mối đe dọa trong lần quét gần nhất"
+
+#: desktop/src/protection.ts:255
 msgid "System is protected"
 msgstr "Hệ thống đang được bảo vệ"
 
@@ -9736,12 +9872,6 @@ msgstr "Trình quét khả dụng"
 
 #~ msgid "App sections"
 #~ msgstr "App sections"
-
-#~ msgid "ClamAV Health"
-#~ msgstr "Tình trạng ClamAV"
-
-#~ msgid "Portmaster"
-#~ msgstr "Portmaster"
 
 #~ msgid ""
 #~ "Checks the ClamAV scanner, virus database, daemon, and update service."

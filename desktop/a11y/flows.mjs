@@ -118,6 +118,28 @@ describe("scan", () => {
     await app.close();
   });
 
+  test("Results confirms when every detected threat has been handled", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = { "quarantine.quarantine": () => ({ status: "success" }) };
+    });
+    await startScan(app.page);
+    await app.page.locator("#latest-scan-title").waitFor();
+    await app.page.getByRole("button", { name: "View Results" }).click();
+    await app.page.locator(".results-page").getByText("Win.Test.EICAR_HDB-1").first().waitFor();
+    const confirm = async () => {
+      const dialog = app.page.getByRole("dialog");
+      await dialog.getByRole("button", { name: "Quarantine", exact: true }).click();
+      await dialog.waitFor({ state: "detached" });
+    };
+    await app.page.getByRole("button", { name: "Quarantine All", exact: true }).click();
+    await confirm();
+    const yara = app.page.locator(".result-threat-row").filter({ hasText: "YARA.Example_Rule" });
+    await yara.getByRole("button", { name: "Quarantine", exact: true }).click();
+    await confirm();
+    await app.page.locator(".result-hero p").getByText("All detected threats have been quarantined or excluded.").waitFor();
+    await app.close();
+  });
+
   test("without ClamAV the page explains how to install it and starts no scan", async () => {
     const app = await openApp(() => {
       window.__clamavInstalled = false;

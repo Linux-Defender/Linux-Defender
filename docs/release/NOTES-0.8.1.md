@@ -32,6 +32,17 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
   AppImage/`.sig`/`.zsync` files, two Flatpak bundles, two classic Snap packages,
   the CycloneDX SBOM and `SHA256SUMS`.
 
+- **Upstream ClamUI #545/#546 refinement:** audit and deep-scan titles,
+  host clamd/database details, Debug runtime fallbacks and updater freshclam
+  status now reach the catalogs and render localized; stored scan history
+  relocalizes summaries, details, counts and threat names after a language
+  change (legacy free-text entries stay intact); Statistics warns instead of
+  reporting Protected after an infected latest scan; Results updates its banner
+  after all threats are quarantined or excluded; Components shows the host
+  `clamd --version`; and `scripts/check-gettext-sources.py` guards extraction.
+  All 12 shipped catalogs now carry 2,044 messages (Japanese draft
+  1,386/2,044).
+
 ## Store channels
 
 Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR

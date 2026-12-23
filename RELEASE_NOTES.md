@@ -14,6 +14,16 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.8.1-x86_64.AppIma
 - **The release signer can be re-run safely.** When a signed release tag already exists on `origin`, `Sign Release Tag` verifies the tag object, peeled commit and signature in a clean clone with the checked-in key, then skips secret import, signing and pushing instead of failing. New tags still require both local and remote absence and an exact `main` commit. The signer now compares the annotated tag object and peeled commit separately.
 - **Website dependencies and CI gates are hardened.** The website pins `css-select@7.0.0` and `domutils@4.1.2` with regenerated lockfile inputs to clear the `domutils@3.2.2` advisories; `bun audit` and pinned OSV-Scanner report no findings. The cloud Actions gate now reports truncated or malformed GitHub API responses as a loud deferral instead of crashing, and release/root documentation guards cover the new release-blog procedure.
 
+- **Audit, log and Results polish from upstream ClamUI #545/#546.** Audit
+  and deep-scan titles, host clamd/database details, Debug runtime fallbacks
+  and updater freshclam status now render localized; historical scan logs
+  relocalize stored summaries, details, counts and threat names after a
+  language change while legacy entries stay intact. Statistics now warns
+  instead of reporting Protected after an infected latest scan, Results updates
+  its banner after all threats are quarantined or excluded, and Components
+  shows the installed `clamd --version`. All 12 shipped catalogs now carry
+  2,044 messages (Japanese remains the documented draft at 1,386/2,044).
+
 ## Upgrading
 
 Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the classic Snap packages are attached to the release. Existing 0.7.x and 0.8.0 settings, scan history, quarantine and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately. The 0.8.0 Flatpak bundle is immutable and retains the old autostart writer, so install the 0.8.1 Flatpak before toggling launch-at-login again; a manually repaired entry remains valid.

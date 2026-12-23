@@ -119,10 +119,13 @@ function resultHeroTitle(status: string, selfTest = false): string {
   return _("Scan result");
 }
 
-function resultHeroDetail(status: string, selfTest = false): string {
+function resultHeroDetail(status: string, selfTest = false, handled = false): string {
   if (selfTest) return _("The temporary EICAR test file was detected as expected. It is not a real threat, is not saved to history, and cannot be quarantined.");
   if (status === "clean") return _("ClamAV checked the selected targets and found nothing to report.");
-  if (status === "infected") return _("Review the detections below and choose what to quarantine or exclude.");
+  if (status === "infected") {
+    if (handled) return _("All detected threats have been quarantined or excluded.");
+    return _("Review the detections below and choose what to quarantine or exclude.");
+  }
   if (status === "error") return _("Open Scan Details for the exact host error. No verdict should be inferred from a failed scan.");
   if (status === "cancelled") return _("The scan stopped before it finished; results may be incomplete.");
   return _("Review the details below.");
@@ -212,6 +215,8 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
     if (completed.length > 0) announceQuarantineChange(completed.length);
   };
 
+  const allThreatsHandled = threats.length > 0
+    && threats.every((threat) => quarantined.has(threat.file_path) || quarantined.has(`excluded:${threat.file_path}`));
   const stored = result as unknown as Record<string, unknown>;
   const truncated = stored.threat_details_truncated === true
     || stored.per_target_results_truncated === true
@@ -224,7 +229,7 @@ function ScanResultPanel({ result }: { result: ScanResult }) {
         <Icon name={statusIconFor(result.status)} />
         <div>
           <strong>{resultHeroTitle(result.status, selfTest)}</strong>
-          <p>{resultHeroDetail(result.status, selfTest)}</p>
+          <p>{resultHeroDetail(result.status, selfTest, allThreatsHandled)}</p>
           {result.path ? <code className="path-value">{result.path}</code> : null}
         </div>
       </div>

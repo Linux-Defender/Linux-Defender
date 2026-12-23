@@ -1,3 +1,38 @@
+## 2026-12-23 Upstream ClamUI #545/#546 i18n extraction and UI polish fixes
+
+Rechecked the ClamUI repository, open issues, open pull requests and Actions at
+the pinned `30dadbfd` head on 2026-12-23: the 32 open issues and one open PR
+(#672) were unchanged from the 2026-12-22 tracker sweep. Re-reading the exact
+issue bodies showed the earlier #545/#546 disposition had left real local gaps.
+
+Closed #545: wrapped 20 production audit title literals and the conditional /
+deep-scan titles in the literal-passthrough `tr!` macro so `update-pot.sh`
+extracts them; localized clamd socket and unreadable-database details, the
+Rust runtime fallback and updater freshclam status; added stored
+`scanned_dirs`/`backend_suffix` and read-time scan log relocalization for
+summaries, details, counts and threat names while leaving legacy free-text
+entries unchanged; added `scripts/check-gettext-sources.py` with 7 negative
+tests and wired it into `scripts/check-all.sh`; merged/translated the POT
+(2,044 messages; all 12 shipped catalogs complete; Japanese draft 1,386/2,044)
+and regenerated `po/TRANSLATION-REVIEW.md`, `docs/translations/README.md` and
+`docs/documentation/SCRIPTS.md`.
+
+Closed #546: `crates/linux-defender-core/src/logs.rs` `protection_status`
+returns `at_risk` with `Threats detected in the last scan` when the latest scan
+found threats (regression test in `crates/linux-defender-core/tests/history.rs`);
+`desktop/src/protection.ts` maps the new message with a Bun test;
+`desktop/src/pages/Results.tsx` switches its banner to the completion message
+once every detected threat is quarantined or excluded (new Playwright flow);
+`crates/linux-defender-core/src/host.rs` probes `clamd --version` for the
+Components daemon row. The remaining visual QA bullets are covered by existing
+responsive/layout/flow guards; raw profile JSON remains the documented
+advanced-profile boundary. Updated `parity-lock.json` review dates (head
+unchanged), `PARITY-MATRIX.md`, `STATUS.md`, `REQUESTS.md`, release readiness
+and release notes; the full static/deep audit and all test suites passed before the single verified
+push commit (24 history tests, 188 desktop Bun tests, 47 Playwright flows, 58
+desktop axe runs, website 51-page check/build, 34 website axe runs, 4-URL
+Lighthouse, and 14/14 pixel-identical screenshot verification).
+
 ## 2026-12-22 0.8.1 release preparation (no tag or publication)
 
 After the post-release fixes, prepared 0.8.1 as a small patch release without

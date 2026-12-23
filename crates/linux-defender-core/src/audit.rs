@@ -418,7 +418,7 @@ fn os_update_row(ctx: &Context, active: bool) -> AuditCheck {
         return check(
             ctx,
             "os_update",
-            "openSUSE os-update",
+            tr!("openSUSE os-update"),
             AuditStatus::Pass,
             tr(ctx, tr!("Automatic security updates are enabled")),
         );
@@ -426,7 +426,7 @@ fn os_update_row(ctx: &Context, active: bool) -> AuditCheck {
     let mut row = check(
         ctx,
         "os_update",
-        "openSUSE os-update",
+        tr!("openSUSE os-update"),
         AuditStatus::Warning,
         tr(ctx, tr!("Configure automatic security updates")),
     );
@@ -447,7 +447,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::ClamavHealth,
-        "ClamAV Health",
+        tr!("ClamAV Health"),
         "security-high-symbolic",
     );
     let version = run_command("clamscan", &["--version"], COMMAND_TIMEOUT);
@@ -455,7 +455,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         let mut missing = check(
             ctx,
             "clamav_installation",
-            "ClamAV Installation",
+            tr!("ClamAV Installation"),
             AuditStatus::Fail,
             tr(ctx, tr!("ClamAV is not installed")),
         );
@@ -480,7 +480,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
     let mut installed = check(
         ctx,
         "clamav_installation",
-        "ClamAV Installation",
+        tr!("ClamAV Installation"),
         AuditStatus::Pass,
         text(
             ctx,
@@ -497,7 +497,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             let mut database = check(
                 ctx,
                 "virus_database",
-                "Virus Database",
+                tr!("Virus Database"),
                 AuditStatus::Pass,
                 trnf(
                     ctx,
@@ -515,7 +515,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             let mut database = check(
                 ctx,
                 "virus_database",
-                "Virus Database",
+                tr!("Virus Database"),
                 AuditStatus::Warning,
                 trnf(
                     ctx,
@@ -536,7 +536,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             let mut database = check(
                 ctx,
                 "virus_database",
-                "Virus Database",
+                tr!("Virus Database"),
                 AuditStatus::Fail,
                 trnf(
                     ctx,
@@ -560,7 +560,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             let mut database = check(
                 ctx,
                 "virus_database",
-                "Virus Database",
+                tr!("Virus Database"),
                 if found {
                     AuditStatus::Unknown
                 } else {
@@ -593,7 +593,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             check(
                 ctx,
                 "clamav_daemon",
-                "ClamAV Daemon",
+                tr!("ClamAV Daemon"),
                 AuditStatus::Pass,
                 text(
                     ctx,
@@ -605,7 +605,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
             check(
                 ctx,
                 "clamav_daemon",
-                "ClamAV Daemon",
+                tr!("ClamAV Daemon"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("Daemon is responding")),
             )
@@ -614,7 +614,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "clamav_daemon",
-            "ClamAV Daemon",
+            tr!("ClamAV Daemon"),
             AuditStatus::Pass,
             tr(ctx, tr!("Daemon is responding")),
         )
@@ -622,7 +622,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         let mut check = check(
             ctx,
             "clamav_daemon",
-            "ClamAV Daemon",
+            tr!("ClamAV Daemon"),
             AuditStatus::Warning,
             tr(ctx, tr!("ClamAV daemon is not running")),
         );
@@ -657,7 +657,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "freshclam_updates",
-            "Automatic Updates",
+            tr!("Automatic Updates"),
             AuditStatus::Pass,
             tr(ctx, tr!("Freshclam service is active")),
         )
@@ -665,7 +665,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         let mut check = check(
             ctx,
             "freshclam_updates",
-            "Automatic Updates",
+            tr!("Automatic Updates"),
             AuditStatus::Warning,
             tr(
                 ctx,
@@ -694,7 +694,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "scheduled_scans",
-            "Scheduled Scans",
+            tr!("Scheduled Scans"),
             AuditStatus::Pass,
             tr(ctx, tr!("Scheduled scans are enabled")),
         )
@@ -702,7 +702,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "scheduled_scans",
-            "Scheduled Scans",
+            tr!("Scheduled Scans"),
             AuditStatus::Unknown,
             tr(ctx, tr!("Scheduled scans are not enabled")),
         );
@@ -715,7 +715,7 @@ fn check_clamav_health(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "scheduled_scans",
-            "Scheduled Scans",
+            tr!("Scheduled Scans"),
             AuditStatus::Unknown,
             tr(
                 ctx,
@@ -989,7 +989,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::MacFramework,
-        "Access Control",
+        tr!("Access Control"),
         "system-lock-screen-symbolic",
     );
     // Upstream ClamUI #368: `getenforce` can be absent on minimal images, and
@@ -1026,7 +1026,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
             Some(check(
                 ctx,
                 "apparmor",
-                "AppArmor",
+                tr!("AppArmor"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("AppArmor is enabled")),
             ))
@@ -1036,7 +1036,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
             let mut row = check(
                 ctx,
                 "apparmor",
-                "AppArmor",
+                tr!("AppArmor"),
                 AuditStatus::Warning,
                 tr(ctx, tr!("AppArmor module is loaded but not enabled")),
             );
@@ -1061,7 +1061,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
             "enforcing" => check(
                 ctx,
                 "selinux",
-                "SELinux",
+                tr!("SELinux"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("SELinux is enforcing")),
             ),
@@ -1069,7 +1069,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
                 let mut row = check(
                     ctx,
                     "selinux",
-                    "SELinux",
+                    tr!("SELinux"),
                     AuditStatus::Warning,
                     tr(ctx, tr!("SELinux is in permissive mode")),
                 );
@@ -1083,7 +1083,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
                 let mut row = check(
                     ctx,
                     "selinux",
-                    "SELinux",
+                    tr!("SELinux"),
                     AuditStatus::Fail,
                     tr(ctx, tr!("SELinux is disabled")),
                 );
@@ -1094,7 +1094,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
             _ => check(
                 ctx,
                 "selinux",
-                "SELinux",
+                tr!("SELinux"),
                 AuditStatus::Unknown,
                 tr(ctx, tr!("SELinux status could not be determined")),
             ),
@@ -1105,7 +1105,7 @@ fn check_mac_framework(ctx: &Context) -> AuditSection {
         let row = check(
             ctx,
             "selinux",
-            "SELinux",
+            tr!("SELinux"),
             AuditStatus::Unknown,
             tr(ctx, tr!("SELinux status could not be determined")),
         );
@@ -1118,7 +1118,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::AutoUpdates,
-        "Automatic Updates",
+        tr!("Automatic Updates"),
         "software-update-available-symbolic",
     );
     let mut found = false;
@@ -1132,7 +1132,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
             let mut row = check(
                 ctx,
                 "unattended_upgrades",
-                "Unattended Upgrades",
+                tr!("Unattended Upgrades"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("Automatic security updates are enabled")),
             );
@@ -1143,7 +1143,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
             let mut row = check(
                 ctx,
                 "unattended_upgrades",
-                "Unattended Upgrades",
+                tr!("Unattended Upgrades"),
                 AuditStatus::Warning,
                 tr(ctx, tr!("Unattended upgrades is installed but disabled")),
             );
@@ -1159,7 +1159,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
             let mut row = check(
                 ctx,
                 "dnf_automatic",
-                "DNF Automatic",
+                tr!("DNF Automatic"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("DNF automatic updates are enabled")),
             );
@@ -1170,7 +1170,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
             let mut row = check(
                 ctx,
                 "dnf_automatic",
-                "DNF Automatic",
+                tr!("DNF Automatic"),
                 AuditStatus::Warning,
                 tr(
                     ctx,
@@ -1194,7 +1194,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "automatic_updates",
-            "Automatic Updates",
+            tr!("Automatic Updates"),
             AuditStatus::Unknown,
             tr(ctx, tr!("Could not determine automatic update status")),
         );
@@ -1218,7 +1218,7 @@ fn check_auto_updates(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "pending_reboot",
-            "Pending Reboot",
+            tr!("Pending Reboot"),
             AuditStatus::Warning,
             tr(ctx, tr!("System reboot required to apply updates")),
         );
@@ -1235,7 +1235,7 @@ fn check_intrusion_detection(ctx: &Context) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::IntrusionDetection,
-        "Intrusion Detection",
+        tr!("Intrusion Detection"),
         "dialog-warning-symbolic",
     );
     let mut found = false;
@@ -1287,7 +1287,7 @@ fn check_intrusion_detection(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "intrusion_prevention",
-            "Intrusion Prevention",
+            tr!("Intrusion Prevention"),
             AuditStatus::Unknown,
             tr(ctx, tr!("No intrusion detection system found")),
         );
@@ -1307,7 +1307,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::SshHardening,
-        "SSH Security",
+        tr!("SSH Security"),
         "network-server-symbolic",
     );
     if !["sshd", "ssh"]
@@ -1317,7 +1317,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "ssh_server",
-            "SSH Server",
+            tr!("SSH Server"),
             AuditStatus::Pass,
             tr(
                 ctx,
@@ -1331,7 +1331,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
     let mut server = check(
         ctx,
         "ssh_server",
-        "SSH Server",
+        tr!("SSH Server"),
         AuditStatus::Pass,
         tr(ctx, tr!("SSH server is running")),
     );
@@ -1341,7 +1341,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "ssh_configuration",
-            "SSH Configuration",
+            tr!("SSH Configuration"),
             AuditStatus::Unknown,
             tr(ctx, tr!("Could not read SSH configuration")),
         );
@@ -1360,7 +1360,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "root_login",
-            "Root Login",
+            tr!("Root Login"),
             AuditStatus::Pass,
             text(
                 ctx,
@@ -1372,7 +1372,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "root_login",
-            "Root Login",
+            tr!("Root Login"),
             AuditStatus::Fail,
             text(
                 ctx,
@@ -1393,7 +1393,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "password_auth",
-            "Password Auth",
+            tr!("Password Auth"),
             AuditStatus::Pass,
             tr(ctx, tr!("Password authentication is disabled (key-only)")),
         )
@@ -1401,7 +1401,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "password_auth",
-            "Password Auth",
+            tr!("Password Auth"),
             AuditStatus::Warning,
             tr(ctx, tr!("Password authentication is enabled")),
         );
@@ -1421,7 +1421,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         check(
             ctx,
             "x11_forwarding",
-            "X11 Forwarding",
+            tr!("X11 Forwarding"),
             AuditStatus::Pass,
             tr(ctx, tr!("X11 forwarding is disabled")),
         )
@@ -1429,7 +1429,7 @@ fn check_ssh_hardening(ctx: &Context) -> AuditSection {
         let mut row = check(
             ctx,
             "x11_forwarding",
-            "X11 Forwarding",
+            tr!("X11 Forwarding"),
             AuditStatus::Warning,
             tr(ctx, tr!("X11 forwarding is enabled")),
         );
@@ -1517,7 +1517,7 @@ fn append_portmaster_checks(ctx: &Context, section: &mut AuditSection) {
             let mut running = check(
                 ctx,
                 "portmaster",
-                "Portmaster",
+                tr!("Portmaster"),
                 AuditStatus::Pass,
                 tr(ctx, tr!("Portmaster is running and protecting connections")),
             );
@@ -1543,7 +1543,7 @@ fn append_portmaster_checks(ctx: &Context, section: &mut AuditSection) {
                 let mut row = check(
                     ctx,
                     "module_status",
-                    "Module Status",
+                    tr!("Module Status"),
                     AuditStatus::Skipped,
                     tr(
                         ctx,
@@ -1560,7 +1560,7 @@ fn append_portmaster_checks(ctx: &Context, section: &mut AuditSection) {
             let mut row = check(
                 ctx,
                 "portmaster",
-                "Portmaster",
+                tr!("Portmaster"),
                 AuditStatus::Warning,
                 tr(ctx, tr!("Portmaster is installed but not running")),
             );
@@ -1576,7 +1576,7 @@ fn append_portmaster_checks(ctx: &Context, section: &mut AuditSection) {
             let mut row = check(
                 ctx,
                 "portmaster",
-                "Portmaster",
+                tr!("Portmaster"),
                 AuditStatus::Skipped,
                 tr(
                     ctx,
@@ -1592,7 +1592,7 @@ fn append_portmaster_checks(ctx: &Context, section: &mut AuditSection) {
             let mut row = check(
                 ctx,
                 "portmaster",
-                "Portmaster",
+                tr!("Portmaster"),
                 AuditStatus::Unknown,
                 text(
                     ctx,
@@ -1619,7 +1619,7 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
     let (category, title, name, executable, arguments, target, url) = match tool {
         "lynis" => (
             AuditCategory::DeepScanLynis,
-            "Lynis Security Audit",
+            tr!("Lynis Security Audit"),
             "Lynis",
             "lynis",
             vec!["audit", "system", "--cronjob", "--quiet"],
@@ -1628,7 +1628,7 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
         ),
         "chkrootkit" => (
             AuditCategory::DeepScanRootkit,
-            "Rootkit Detection",
+            tr!("Rootkit Detection"),
             "chkrootkit",
             "chkrootkit",
             vec!["-q"],
@@ -1637,7 +1637,7 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
         ),
         "rkhunter" => (
             AuditCategory::DeepScanRootkit,
-            "Rootkit Detection",
+            tr!("Rootkit Detection"),
             "rkhunter",
             "rkhunter",
             vec!["--check", "--sk", "--nocolors", "--rwo"],
@@ -1686,9 +1686,9 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             ctx,
             tool,
             if tool == "lynis" {
-                "Lynis Audit"
+                tr!("Lynis Audit")
             } else {
-                "Rootkit Scan"
+                tr!("Rootkit Scan")
             },
             AuditStatus::Unknown,
             text(
@@ -1710,9 +1710,9 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             ctx,
             tool,
             if tool == "lynis" {
-                "Lynis Audit"
+                tr!("Lynis Audit")
             } else {
-                "Rootkit Scan"
+                tr!("Rootkit Scan")
             },
             AuditStatus::Skipped,
             tr(ctx, tr!("Authentication was cancelled")),
@@ -1731,9 +1731,9 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             ctx,
             tool,
             if tool == "lynis" {
-                "Lynis Audit"
+                tr!("Lynis Audit")
             } else {
-                "Rootkit Scan"
+                tr!("Rootkit Scan")
             },
             AuditStatus::Fail,
             detail,
@@ -1762,9 +1762,9 @@ fn run_deep(ctx: &Context, tool: &str) -> AuditSection {
             ctx,
             tool,
             if tool == "lynis" {
-                "Lynis Audit"
+                tr!("Lynis Audit")
             } else {
-                "Rootkit Scan"
+                tr!("Rootkit Scan")
             },
             AuditStatus::Unknown,
             detail,
@@ -1784,13 +1784,13 @@ fn unknown_deep(ctx: &Context, tool: &str) -> AuditSection {
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::DeepScanLynis,
-        "Lynis Security Audit",
+        tr!("Lynis Security Audit"),
         "system-run-symbolic",
     );
     section.push(check(
         ctx,
         "lynis",
-        "Lynis Audit",
+        tr!("Lynis Audit"),
         AuditStatus::Unknown,
         text(
             ctx,
@@ -1819,7 +1819,7 @@ fn deep_lynis(
         let mut row = check(
             ctx,
             "lynis",
-            "Hardening Index",
+            tr!("Hardening Index"),
             status,
             text(
                 ctx,
@@ -1840,7 +1840,7 @@ fn deep_lynis(
         check(
             ctx,
             "lynis",
-            "Lynis Audit",
+            tr!("Lynis Audit"),
             if output.code == Some(0) {
                 AuditStatus::Pass
             } else {
@@ -1959,7 +1959,7 @@ fn deep_rootkit(
         let mut row = check(
             ctx,
             tool,
-            "Rootkit Scan",
+            tr!("Rootkit Scan"),
             AuditStatus::Pass,
             tr(ctx, tr!("No rootkits detected")),
         );
@@ -1971,7 +1971,7 @@ fn deep_rootkit(
     let mut row = check(
         ctx,
         tool,
-        "Rootkit Scan",
+        tr!("Rootkit Scan"),
         AuditStatus::Fail,
         trnf(
             ctx,
@@ -1988,7 +1988,7 @@ fn deep_rootkit(
         let mut row = check(
             ctx,
             &format!("{tool}_finding_{}", hex::encode(finding.as_bytes())),
-            "Finding",
+            tr!("Finding"),
             AuditStatus::Fail,
             finding,
         );

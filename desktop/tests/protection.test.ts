@@ -152,6 +152,10 @@ describe("protection formatting", () => {
     expect(protectionLabel("other")).toBe("Unknown");
   });
 
+  test("localizes a threat finding in the latest scan", () => {
+    expect(protectionMessage("Threats detected in the last scan")).toBe("Threats detected in the last scan");
+  });
+
   test("leaves unknown core messages untranslated instead of dropping them", () => {
     expect(protectionMessage("Something new from the core")).toBe("Something new from the core");
   });

@@ -571,7 +571,7 @@ impl IntegrationPaths {
 
 pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
     match action {
-        "system_info" => Ok(system_info()),
+        "system_info" => Ok(system_info(ctx)),
         "integrations_status" => Ok(integrations_status(ctx)),
         "integrations_install" => install_dispatch(ctx, args),
         "integrations_remove" => remove_dispatch(ctx, args),
@@ -612,7 +612,7 @@ fn installation_type_from(
     }
 }
 
-fn system_info() -> Value {
+fn system_info(ctx: &Context) -> Value {
     let flatpak = is_flatpak();
     let snap = crate::common::is_snap();
     let executable = std::env::current_exe().ok();
@@ -660,12 +660,12 @@ fn system_info() -> Value {
     json!({
         "installation_type": installation_type,
         "distribution": distro_info(),
-        "desktop_environment": desktop_environment(),
+        "desktop_environment": desktop_environment(ctx),
         "platform": platform_info(),
         "architecture": std::env::consts::ARCH,
         "is_flatpak": flatpak,
         "app_version": env!("CARGO_PKG_VERSION"),
-        "rust_runtime": rust_runtime(),
+        "rust_runtime": rust_runtime(ctx),
         "tauri_runtime": std::env::var("LINUX_DEFENDER_TAURI_VERSION").ok(),
     })
 }
@@ -713,7 +713,7 @@ fn distro_info() -> String {
         .unwrap_or_else(platform_info)
 }
 
-fn desktop_environment() -> String {
+fn desktop_environment(ctx: &Context) -> String {
     for name in [
         "XDG_CURRENT_DESKTOP",
         "XDG_SESSION_DESKTOP",
@@ -729,7 +729,7 @@ fn desktop_environment() -> String {
     if std::env::var_os("KDE_FULL_SESSION").is_some() {
         return "KDE".to_owned();
     }
-    "Unknown".to_owned()
+    crate::i18n::translate(ctx, "Unknown")
 }
 
 fn platform_info() -> String {
@@ -743,7 +743,7 @@ fn platform_info() -> String {
         .unwrap_or_else(|| format!("{} {}", std::env::consts::OS, std::env::consts::ARCH))
 }
 
-fn rust_runtime() -> String {
+fn rust_runtime(ctx: &Context) -> String {
     let args = vec!["--version".to_owned()];
     host_command("rustc", &args)
         .output()
@@ -751,7 +751,7 @@ fn rust_runtime() -> String {
         .filter(|output| output.status.success())
         .map(|output| String::from_utf8_lossy(&output.stdout).trim().to_owned())
         .filter(|output| !output.is_empty())
-        .unwrap_or_else(|| "Rust compiler unavailable at runtime".to_owned())
+        .unwrap_or_else(|| crate::i18n::translate(ctx, "Rust compiler unavailable at runtime"))
 }
 
 fn integrations_status(ctx: &Context) -> Value {

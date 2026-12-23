@@ -1559,6 +1559,7 @@ pub fn components_status(config_path: Option<&str>) -> Value {
     let clamscan = check_tool("clamscan");
     let freshclam = check_tool("freshclam");
     let clamdscan = check_tool("clamdscan");
+    let clamd = check_tool("clamd");
     let (daemon_status, daemon_detail) = clamd_daemon_status();
     let clamd_service = clamd_service();
     let mut rows = [
@@ -1585,7 +1586,7 @@ pub fn components_status(config_path: Option<&str>) -> Value {
         name: "ClamAV Daemon",
         status: daemon_status.clone(),
         detail: daemon_detail,
-        version: None,
+        version: clamd.available.then(|| clamd.detail.clone()).flatten(),
         install_command: matches!(daemon_status.as_str(), "not_installed" | "unknown")
             .then(|| install_command("clamd"))
             .flatten(),
@@ -1675,6 +1676,18 @@ fn tr(ctx: &crate::common::Context, message: &str) -> String {
 }
 
 fn localize_detail(ctx: &crate::common::Context, text: &str) -> String {
+    if text == "Could not find clamd socket. Is clamav-daemon installed?" {
+        return tr(
+            ctx,
+            tr!("Could not find clamd socket. Is clamav-daemon installed?"),
+        );
+    }
+    if text == "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration." {
+        return tr(
+            ctx,
+            tr!("Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."),
+        );
+    }
     if let Some(error) = text.strip_prefix("Daemon not responding: ") {
         return tr(ctx, "Daemon not responding: {error}").replace("{error}", error);
     }
@@ -1718,7 +1731,7 @@ fn localize_detail(ctx: &crate::common::Context, text: &str) -> String {
     tr(ctx, text)
 }
 
-fn localize_status(ctx: &crate::common::Context, value: &mut Value) {
+pub(crate) fn localize_status(ctx: &crate::common::Context, value: &mut Value) {
     if let Some(rows) = value.get_mut("components").and_then(Value::as_array_mut) {
         for row in rows {
             for key in ["detail", "version"] {
@@ -1727,6 +1740,13 @@ fn localize_status(ctx: &crate::common::Context, value: &mut Value) {
                 }
             }
         }
+    }
+    if let Some(text) = value
+        .get("freshclam")
+        .and_then(|freshclam| freshclam.get("version_or_error"))
+        .and_then(Value::as_str)
+    {
+        value["freshclam"]["version_or_error"] = Value::String(localize_detail(ctx, text));
     }
     if let Some(text) = value
         .get("database")

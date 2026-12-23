@@ -1460,11 +1460,13 @@ pub fn dispatch(ctx: &Context, action: &str, args: Value) -> AppResult<Value> {
             let config = selected_config(ctx, args.get("config_path").and_then(Value::as_str));
             let probe = check_tool("freshclam");
             let (status, pid) = freshclam_service();
-            Ok(json!({
+            let mut response = json!({
                 "freshclam":{"installed":probe.available,"version_or_error":probe.detail,"path":probe.path},
                 "service":{"status":status,"pid":pid},
                 "database":database_status(config.as_deref())
-            }))
+            });
+            crate::host::localize_status(ctx, &mut response);
+            Ok(response)
         }
         "cancel" => {
             let id = args.get("id").and_then(Value::as_str).unwrap_or("update");

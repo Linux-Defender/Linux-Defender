@@ -2,9 +2,38 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-22. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-22, for the next model)
+## Current handoff state (2026-12-23, for the next model)
+
+### Update 2026-12-23 (upstream ClamUI #545/#546 refinement)
+
+- Rechecked upstream ClamUI at the unchanged pinned head `30dadbfd` (32 open
+  issues, PR #672 open) and fixed the exact issue bodies instead of treating
+  them as already covered.
+- #545: wrapped 20 missing audit/deep-scan titles in `tr!`; localized host
+  clamd socket/unreadable database details, the Rust runtime fallback and
+  updater freshclam status; stored `scanned_dirs`/`backend_suffix` and relocalize
+  historical scan summaries/details/counts/threat names on read while preserving
+  legacy free-text entries; added fail-closed `scripts/check-gettext-sources.py`
+  (7 negative tests) to `check-all.sh`. POT/catalogs grew to 2,044 messages,
+  all 12 shipped catalogs are complete and the Japanese draft is 1,386/2,044;
+  `TRANSLATION-REVIEW.md`, scripts docs and translation README were regenerated.
+- #546: `logs::protection_status` returns `at_risk` and the threat warning
+  after an infected latest scan; Results updates its banner once every threat
+  is quarantined/excluded with a Playwright flow; Components shows the host
+  `clamd --version`; remaining visual QA bullets remain covered by the
+  responsive/layout/axe guards and raw profile JSON stays the documented
+  advanced-profile boundary. Updated parity matrix/status/ledgers/changelog,
+  release notes and readiness. Proof this pass: 24 history tests, 188 desktop
+  Bun tests, desktop typecheck/build, 47 Playwright flows, 58 desktop axe runs,
+  website check/build (51 pages), 34 website axe runs, 4-URL Lighthouse, 14/14
+  screenshot pixel verification, gettext/POT/doc-map checks, and the full
+  static/deep audit before the single verified push commit.
+- `v0.8.0` remains immutable at `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`
+  (tag object `820c3a8be04a988ad70bf47c0ffac36700308af6`); no 0.8.1 tag or
+  publication was created. Live Polkit/install/service/desktop/external/malware
+  boundaries remain human-only.
 
 ### Update 2026-12-22 (0.8.1 release preparation — no tag created)
 

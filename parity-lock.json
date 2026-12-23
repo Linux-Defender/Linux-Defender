@@ -4,7 +4,7 @@
     "clamui": {
       "source": "linx-systems/clamui",
       "commit": "30dadbfd93e50f714d6cf3cc3383ed44c3fb33f7",
-      "reviewedAt": "2026-12-21",
+      "reviewedAt": "2026-12-23",
       "release": {
         "tag": "v0.6.2",
         "digest": "9550d97f0cee2a6f992d6f54936a4738eb404f58bc3cba803344689d90dadee4",
@@ -195,7 +195,7 @@
       "kind": "issues",
       "count": 32,
       "sha256": "d28188406be99a0da97e048cdb7e0050016bfc96ef0ce0623bba0957f7363038",
-      "reviewedAt": "2026-12-22",
+      "reviewedAt": "2026-12-23",
       "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md."
     },
     {
@@ -204,7 +204,7 @@
       "kind": "pulls",
       "count": 1,
       "sha256": "f700895b71ab7f58b18b4aa90d3ba972057ce4ed421fd03a7be9ae8a3e7bc428",
-      "reviewedAt": "2026-12-22",
+      "reviewedAt": "2026-12-23",
       "note": "Open pull requests including body and head commit. PR #672 is ported as the daemon refresh countdown."
     }
   ]

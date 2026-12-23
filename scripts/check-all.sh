@@ -187,6 +187,8 @@ python3 scripts/generate-translation-review.py --check >/dev/null || fail "trans
 python3 scripts/tests/test_translation_review.py >/dev/null || fail "translation review report tests"
 ./scripts/update-pot.sh --check >/dev/null || fail "POT stale"
 ./scripts/check-potfiles.sh >/dev/null || fail "potfiles coverage"
+python3 scripts/check-gettext-sources.py >/dev/null || fail "gettext source extraction"
+python3 scripts/tests/test_gettext_sources.py >/dev/null || fail "gettext source extraction guard tests"
 ./scripts/check-translations.sh >/dev/null || fail "translation catalogs"
 python3 scripts/tests/test_merge_catalogs.py >/dev/null || fail "catalog merge helper could overwrite translations"
 for po in po/*.po; do

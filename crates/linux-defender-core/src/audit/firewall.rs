@@ -163,7 +163,7 @@ fn build_firewall(ctx: &Context, ufw: UfwState, ufw_service_active: bool) -> Aud
     let mut section = AuditSection::new(
         ctx,
         AuditCategory::Firewall,
-        "Firewall",
+        tr!("Firewall"),
         "security-medium-symbolic",
     );
 

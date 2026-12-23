@@ -39,6 +39,10 @@ The missing 0.8.0 release post is restored with its local SVG cover and linked f
 
 `Sign Release Tag` can now be re-run after a release exists: an existing signed tag on `origin` is checked against its peeled commit and verified in a clean clone with the checked-in release key, then secret import, signing and pushing are skipped instead of failing. The signer compares the annotated tag object and peeled commit separately. The website lockfile pins `css-select@7.0.0` and `domutils@4.1.2` to clear the `domutils@3.2.2` advisories, and the cloud Actions gate reports truncated or malformed GitHub API responses as a loud deferral instead of crashing.
 
+### Audit, log and Results polish from upstream ClamUI #545/#546
+
+Audit and deep-scan titles, host clamd/database details, Debug runtime fallbacks and updater freshclam status now reach the catalogs and render localized. Stored scan history relocalizes summaries, details, counts and threat names after a language change while legacy entries stay intact. Statistics warns instead of reporting Protected after an infected latest scan, Results updates its banner once every threat is quarantined or excluded, and Components shows the installed `clamd --version`. A fail-closed `scripts/check-gettext-sources.py` guard keeps extraction honest, and all 12 shipped catalogs now carry 2,044 messages (Japanese draft 1,386/2,044).
+
 ## Upgrading
 
 Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the classic Snap packages are attached to the release. Existing 0.7.x and 0.8.0 settings, scan history, quarantine and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.

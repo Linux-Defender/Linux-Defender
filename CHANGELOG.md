@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Upstream ClamUI #545 and #546 gaps are closed: audit/deep-scan titles, host database/clamd details, Debug runtime fallbacks and updater freshclam status now reach the catalogs and render localized; historical scan logs relocalize stored summaries, details, counts and threat names after a language change while legacy entries stay readable; Statistics no longer reports Protected after a latest scan found threats; Results updates its banner after every threat is quarantined or excluded; and Components shows the installed `clamd --version`. A new fail-closed `scripts/check-gettext-sources.py` guard (7 tests) prevents raw audit titles or missing `tr!` messages from slipping past extraction, and all 12 shipped catalogs now carry 2,044 translated messages with the Japanese draft at 1,386. Covered by core history/statistics tests, 188 desktop Bun tests, 47 Playwright flows and 58 desktop axe runs.
+
 ## [0.8.1] - 2026-12-22
 
 ### Fixed
