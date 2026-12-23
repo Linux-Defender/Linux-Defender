@@ -126,6 +126,18 @@ def main() -> int:
             ".scan-actions no longer steps to four columns at 1280px; below that the sidebar "
             "leaves ~640px of content, so four columns clip the button labels"
         )
+    scan_labels = rules(styles, ".scan-action > span")
+    if not any(
+        "white-space: normal" in block and "overflow-wrap: break-word" in block
+        for block in scan_labels
+    ):
+        failures.append(
+            "scan action labels must wrap instead of clipping when the fallback font makes the label wider than its column"
+        )
+    if not any("align-items: stretch" in block for block in actions):
+        failures.append(
+            "scan action buttons must stretch to one equal row height when a label wraps"
+        )
 
     # 3. The reference cards are a pair and share a height.
     grid = rules(styles, ".scan-after-grid")
@@ -287,13 +299,29 @@ def main() -> int:
     ]
     if not any("display: none" in block for block in compact_header):
         failures.append("compact header must collapse the folder label to its icon at 600px or narrower")
+    compact_actions = [
+        rule
+        for body in media_bodies(styles, "max-width: 600px")
+        for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions")
+    ]
+    if not any("flex-wrap: nowrap" in block and "min-width: 0" in block for block in compact_actions):
+        failures.append("compact header actions must stay on one non-wrapping row at 600px or narrower")
     short_header = [
         rule
         for body in media_bodies(styles, "max-width: 600px")
         for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions .header-action-label-short")
     ]
-    if not any("display: inline" in block for block in short_header):
-        failures.append("compact header must show the short Quick Scan label at 600px or narrower")
+    if not any(
+        "display: inline" in block
+        and "min-width: 0" in block
+        and "overflow: hidden" in block
+        and "text-overflow: ellipsis" in block
+        and "white-space: nowrap" in block
+        for block in short_header
+    ):
+        failures.append(
+            "compact header must show the short Quick Scan label at 600px or narrower, ellipsized if a translation is longer"
+        )
     native_title = rules(styles, ".app-shell:not(.preferences-shell) .headerbar > .header-title")
     if not any(
         "display: block" in block
@@ -303,13 +331,16 @@ def main() -> int:
         for block in native_title
     ):
         failures.append("the native-titlebar header page title must ellipsize instead of painting under the action buttons")
-    mid_header = [
-        rule
-        for body in media_bodies(styles, "min-width: 721px")
-        for rule in rules(body, ".app-shell:not(.preferences-shell) .header-actions .header-action-label-scan")
-    ]
-    if not any("display: none" in block for block in mid_header):
-        failures.append("the folder action label must collapse to its icon around 721-820px beside the native titlebar sidebar")
+    mid_header = re.search(
+        r"@media \(min-width: 721px\) and \(max-width: 880px\) \{\s*"
+        r"\.app-shell:not\(\.preferences-shell\) \.header-actions \.header-action-label-scan \{ display: none; \}\s*\}",
+        styles,
+    )
+    if mid_header is None:
+        failures.append(
+            "the folder action label must collapse to its icon at 721-880px beside the native titlebar sidebar; "
+            "stopping at 820px clips the widest page titles under the DejaVu fallback font"
+        )
 
     # 6. Narrow windows: one scrollable sidebar rail, the same one-row On this
     #    page bar, and no duplicate shell title.

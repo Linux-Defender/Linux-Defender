@@ -43,6 +43,10 @@ The missing 0.8.0 release post is restored with its local SVG cover and linked f
 
 Audit and deep-scan titles, host clamd/database details, Debug runtime fallbacks and updater freshclam status now reach the catalogs and render localized. Stored scan history relocalizes summaries, details, counts and threat names after a language change while legacy entries stay intact. Statistics warns instead of reporting Protected after an infected latest scan, Results updates its banner once every threat is quarantined or excluded, and Components shows the installed `clamd --version`. A fail-closed `scripts/check-gettext-sources.py` guard keeps extraction honest, and all 12 shipped catalogs now carry 2,044 messages (Japanese draft 1,386/2,044). The Logs daemon live-refresh countdown is also now hidden whenever no daemon refresh is scheduled, matching merged ClamUI PR #672 (`99984e98`), with a Bun source-contract regression test.
 
+### Layout stays readable under fallback fonts
+
+Minimal Linux images and CI runners can fall back from Cantarell to DejaVu Sans, whose wider text metrics exposed three responsive bugs. The wide Scan action row now wraps the long folder label inside equal-height buttons instead of clipping it, the 360px header keeps the folder icon, short **Quick Scan** label, About/Menu and window controls on one row, and the native-titlebar folder label collapses through 880px so the widest page titles stay whole. A Playwright fallback-font flow and expanded layout-fit guard mutations pin all three.
+
 ## Upgrading
 
 Signed DEB and RPM helper packages, the AppImage, the Flatpak bundles and the classic Snap packages are attached to the release. Existing 0.7.x and 0.8.0 settings, scan history, quarantine and schedules upgrade in place. Linux Defender still does not bundle ClamAV or its virus database; install and update the host engine separately.

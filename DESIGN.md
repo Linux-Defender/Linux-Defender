@@ -155,16 +155,20 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   config/integration paths move wide selects, inputs, and action groups onto
   their own row before they crush the copy; the Scan Profile select stays
   full-width and ellipsized; Scan actions use one column except 600–720px and
-  740px and wider, and four columns at 1280px and wider; Preferences keeps its
+  740px and wider, and four columns at 1280px and wider, where a label that is
+  wider under the DejaVu Sans fallback wraps inside its equal-height button
+  instead of being ellipsized; Preferences keeps its
   wrapped category tabs open at every width instead of replacing them with a
   compact category select; Overview's Latest scan threats are one vertical wrapped list
   rather than side-by-side columns; and the header at 600px or narrower keeps
-  every action reachable with an icon-only folder button, a short **Quick Scan**
-  label, and 30px window controls. With the native system titlebar (the default
-  desktop titlebar) the header shares its row with the full sidebar, so its
-  page title ellipsizes rather than paint under the actions and the folder
-  action collapses to its icon at 721–820px; the Preferences Back/title/Save
-  header stays on one row from 360px up. At 900×700 the statistics cards still form two
+  every action reachable on one non-wrapping row with an icon-only folder
+  button, a short **Quick Scan** label that ellipsizes only if a translation
+  overflows, and 30px window controls. With the native system titlebar (the
+  default desktop titlebar) the header shares its row with the full sidebar, so
+  its page title ellipsizes rather than paint under the actions and the folder
+  action collapses to its icon at 721–880px so the widest page title stays
+  whole with the fallback font; the Preferences Back/title/Save header stays
+  on one row from 360px up. At 900×700 the statistics cards still form two
   balanced rows, and the Start here cards stay two by two until four fit at 1100px.
 - **Metric cards:** `--surface` cards in a two-up grid. Only the threat card takes
   the danger tint, and only while its count is above zero.

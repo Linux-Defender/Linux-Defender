@@ -6,6 +6,48 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (Desktop Accessibility fallback-font CI fix and layout guards)
+
+- The scheduled Desktop Accessibility run on `02fdb0db`
+  ([run 51326558733](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51326558733))
+  failed three Playwright layout tests while the local Cantarell run passed
+  47/47: at 1440px `Scan a folder with VirusTotal` was clipped (227/212), the
+  360px compact header grew to 77px when its actions wrapped, and the 821px
+  native-titlebar `Overview` title was clipped (71/42). Root cause: the CI
+  runner lacks Cantarell and falls back to DejaVu Sans, whose wider text
+  metrics do not match the widths tuned on this host. Reproduced locally by
+  injecting DejaVu Sans metrics.
+- Fixed `desktop/src/styles.css`: wide Scan action labels now wrap inside
+  equal-height buttons (`overflow-wrap: break-word`, `white-space: normal`, grid
+  stretch) instead of clipping; the ≤600px compact header uses tighter gap and
+  padding, a non-wrapping actions row, a shrinkable primary button and an
+  ellipsized short label; the native-titlebar folder label collapses through
+  880px because the widest page title (`Components`) measures 94.9px under
+  DejaVu and the visible folder label leaves only ~102px at 881px, then fits
+  at 900px. The existing 721px start, 1280px four-column Scan breakpoint and
+  default 900×700 window remain unchanged.
+- Added a DejaVu Sans fallback-font regression flow to
+  `desktop/a11y/flows.mjs` (48 Playwright flows pass locally), covering the
+  360px compact header, 1440/1280 wide Scan rows and native-titlebar headers at
+  821/880/881/900px. Expanded `scripts/check-layout-fit.py` and
+  `scripts/tests/test_layout_fit.py` (41 mutation tests) to fail closed on
+  label wrapping, equal row height, non-wrapping compact header, ellipsized
+  short label and the 880px folder collapse. Synced `DESIGN.md`,
+  `docs/UI-INVENTORY.md`, `docs/documentation/SCRIPTS.md`,
+  `website/src/content/docs/docs/guides/guide-index.md`, `CHANGELOG.md`,
+  `RELEASE_NOTES.md`, `docs/release/NOTES-0.8.1.md`, Flatpak notes, the 0.8.1
+  blog post, this report and the ledgers.
+- Local proof before the push: layout-fit guard and 41 mutation tests pass;
+  desktop typecheck/build and 48 Playwright flows pass; the full static,
+  pre-push and deep audit plus all push workflows must pass on the new commit
+  before the signed-tag workflow runs for `v0.8.1`. Screenshot pixel
+  verification and provenance are refreshed with the UI change.
+- Boundary unchanged: no live privileged/Polkit action, real package install,
+  service change, desktop pointer/tray click, external submission, store upload
+  or real malware sample was run. `v0.8.0` remains immutable at
+  `997b26255d43452fc50d9f84e54cc3a8fefcb9a5`; `v0.8.1` remains untagged and
+  unpublished.
+
 ### Update 2026-12-23 (ClamUI PR #672 merged, final countdown guard and pin refresh)
 
 - The manual Upstream Freshness run on `b5695e18`

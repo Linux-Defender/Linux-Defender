@@ -238,11 +238,14 @@ accessibility work while adopting safe upstream ideas additively.
   category select); preference rows, Scan Profile fields, result threat rows and
   config/integration paths wrap controls below copy; the header at 600px or
   narrower keeps the folder action icon-only, shows the short **Quick Scan**
-  label, and uses 30px window controls; in the default native system-titlebar
-  mode the page title ellipsizes and the folder action collapses to its icon at
-  721–820px beside the full sidebar, while the Preferences Back/title/Save
-  header stays on one row down to 360px; Overview's Latest scan threats render
-  as one vertical wrapped list.
+  label (ellipsized only if a longer translation overflows), and keeps all
+  actions and 30px window controls on one non-wrapping row; in the default
+  native system-titlebar mode the page title ellipsizes and the folder action
+  collapses to its icon at 721–880px beside the full sidebar so the widest
+  title fits under the fallback font, while the Preferences Back/title/Save
+  header stays on one row down to 360px; wide four-column Scan actions wrap a
+  long label inside equal-height buttons instead of clipping it, and Overview's
+  Latest scan threats render as one vertical wrapped list.
   `App.tsx` resolves `args.section` links after the page mounts, scrolls to the
   target and focuses it for keyboard users. Page contents and existing card order/layout must not
   move when this bar is present. Every Preferences category keeps its own

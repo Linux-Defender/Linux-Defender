@@ -104,6 +104,38 @@ class LayoutFit(unittest.TestCase):
         self.rewrite("@media (min-width: 1280px) {", "@media (min-width: 900px) {")
         self.assert_rejected("clip")
 
+    def test_scan_action_labels_that_stop_wrapping_are_rejected(self) -> None:
+        self.rewrite(
+            """.scan-action > span {
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: break-word;
+  text-overflow: clip;
+  white-space: normal;
+}
+""",
+            ".scan-action > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n",
+        )
+        self.assert_rejected("scan action labels must wrap")
+
+    def test_scan_action_buttons_that_do_not_stretch_are_rejected(self) -> None:
+        self.rewrite(
+            """.scan-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-items: stretch;
+}
+""",
+            """.scan-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+}
+""",
+        )
+        self.assert_rejected("equal row height")
+
     def test_cards_that_stop_matching_are_rejected(self) -> None:
         self.rewrite(
             "  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));\n  align-items: stretch;\n",
@@ -288,7 +320,7 @@ class LayoutFit(unittest.TestCase):
 
     def test_a_mid_width_folder_label_left_visible_is_rejected(self) -> None:
         self.rewrite(
-            """@media (min-width: 721px) and (max-width: 820px) {
+            """@media (min-width: 721px) and (max-width: 880px) {
   .app-shell:not(.preferences-shell) .header-actions .header-action-label-scan { display: none; }
 }
 """,
@@ -296,10 +328,60 @@ class LayoutFit(unittest.TestCase):
         )
         self.assert_rejected("folder action label must collapse")
 
+    def test_a_shrinking_native_folder_label_range_is_rejected(self) -> None:
+        self.rewrite(
+            "@media (min-width: 721px) and (max-width: 880px) {",
+            "@media (min-width: 721px) and (max-width: 820px) {",
+        )
+        self.assert_rejected("folder action label must collapse")
+
     def test_a_compact_header_without_short_quick_scan_label_is_rejected(self) -> None:
         self.rewrite(
-            "  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short { display: inline; }\n",
+            """  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short {
+    display: inline;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+""",
             "",
+        )
+        self.assert_rejected("compact header must show")
+
+    def test_a_compact_header_without_a_non_wrapping_actions_row_is_rejected(self) -> None:
+        self.rewrite(
+            """  .app-shell:not(.preferences-shell) .header-actions {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    gap: 3px;
+    min-width: 0;
+""",
+            """  .app-shell:not(.preferences-shell) .header-actions {
+    grid-column: 1;
+    grid-row: 1;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-width: 0;
+""",
+        )
+        self.assert_rejected("compact header actions")
+
+    def test_a_wrapping_compact_quick_scan_label_is_rejected(self) -> None:
+        self.rewrite(
+            """  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short {
+    display: inline;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+""",
+            """  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short {
+    display: inline;
+  }
+""",
         )
         self.assert_rejected("compact header must show")
 

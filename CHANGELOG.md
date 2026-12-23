@@ -54,6 +54,7 @@
   mixed comparison and `scripts/tests/test_workflow_triggers.py` covers the
   annotated-tag mutation.
 - The cloud Actions gate now treats a truncated or malformed GitHub API response (`IncompleteRead`/`JSONDecodeError`) as a loud deferral instead of crashing a local `deep-audit.sh` run; `scripts/tests/test_cloud_actions.py` pins both cases.
+- Responsive layout now stays intact under the wider DejaVu Sans fallback used on minimal Linux and CI systems: four-column Scan action labels wrap inside equal-height buttons instead of clipping, the 360px compact header keeps its icon-only folder button, short **Quick Scan** label, About/Menu and window controls on one non-wrapping row, and the native-titlebar folder label collapses through 880px so the widest page titles stay whole. `desktop/a11y/flows.mjs` adds a fallback-font regression flow (48 flows), `scripts/check-layout-fit.py` and `scripts/tests/test_layout_fit.py` guard the wrapping, equal row height, non-wrapping compact header and 880px collapse, and the CI recovery keeps the 0.8.1 release boundary unchanged.
 - `tauri dev` now shuts down cleanly through `scripts/tauri-graceful.sh` (wired
   in `desktop/package.json`), and `cargo check`/`tauri dev` emit zero vendored
   `glib` warnings: the wrapper isolates the dev session so Ctrl+C/SIGTERM/SIGHUP

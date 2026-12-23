@@ -1,3 +1,42 @@
+## 2026-12-23 Desktop Accessibility fallback-font CI failure, layout fix and guards
+
+The scheduled Desktop Accessibility run on `02fdb0db`
+([run 51326558733](https://github.com/Linux-Defender/Linux-Defender/actions/runs/51326558733),
+2026-12-23T11:58:27Z) failed three Playwright tests in
+`desktop/a11y/flows.mjs` even though the local Cantarell run passed 47/47:
+`Scan a folder with VirusTotal` clipped 227/212 at 1440x900, the 360px compact
+header grew to 77px when its actions wrapped, and the 821px native-titlebar
+`Overview` title clipped 71/42. The runner lacks Cantarell and falls back to
+DejaVu Sans; injecting DejaVu locally reproduced all three.
+
+`desktop/src/styles.css` now wraps `.scan-action > span` with
+`overflow-wrap: break-word` and `white-space: normal` and stretches the grid
+buttons to one row height, so the 1280/1440px four-column row keeps every label
+readable. The <=600px compact header uses tighter padding/gap, non-wrapping
+actions, a shrinkable primary button and an ellipsized short label, keeping
+the folder icon, short **Quick Scan**, About/Menu and window controls on one
+row at 360px. The native-titlebar folder label collapses through 880px, where
+the widest page title (`Components`, 94.9px in DejaVu) has enough room and the
+label returns at 881px with clear space before the 900px default.
+
+Added a fallback-font Playwright regression flow in `desktop/a11y/flows.mjs`
+(48 flows pass locally, covering 360px, 1440/1280px Scan and 821/880/881/900px
+native titles) and expanded `scripts/check-layout-fit.py` plus
+`scripts/tests/test_layout_fit.py` (41 mutation tests) to fail closed on label
+wrapping, equal row height, non-wrapping compact actions, ellipsized short
+label and the 880px collapse range. Synced `DESIGN.md`,
+`docs/UI-INVENTORY.md`, `docs/documentation/SCRIPTS.md`,
+`website/src/content/docs/docs/guides/guide-index.md`, `CHANGELOG.md`,
+`RELEASE_NOTES.md`, `docs/release/NOTES-0.8.1.md`, `flathub/RELEASE_NOTES.md`,
+`website/src/content/docs/blog/2026-12-22-linux-defender-0-8-1.md`,
+`docs/release/READINESS.md` and the ledgers, and refreshed
+`screenshots/verified.json` after pixel verification. The pushed commit must
+pass all static/deep checks and workflows before `v0.8.1` is signed; the live
+boundary is unchanged (no live privileged/Polkit action, package install,
+service change, desktop pointer/tray click, external submission, store upload
+or malware sample), `v0.8.0` remains immutable at `997b2625`, and 0.8.1 remains
+untagged and unpublished.
+
 ## 2026-12-23 ClamUI PR #672 merged, final countdown guard and pin refresh
 
 The manual Upstream Freshness run on `b5695e18`

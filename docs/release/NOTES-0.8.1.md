@@ -49,6 +49,16 @@ re-reading `CHANGELOG.md`; readiness proof stays in [READINESS.md](READINESS.md)
   a Bun source-contract regression test guards the timer and availability
   condition.
 
+- **Responsive fallback-font layout:** minimal Linux and CI systems without
+  Cantarell fall back to DejaVu Sans, whose wider metrics clipped the long Scan
+  action label at 1280/1440px, wrapped the 360px compact header onto two rows,
+  and squeezed the native-titlebar title at 821px. Four-column Scan actions now
+  wrap the label inside equal-height buttons, the compact header keeps its
+  folder icon, short **Quick Scan** label, About/Menu and window controls on
+  one non-wrapping row, and the native-titlebar folder action collapses to its
+  icon through 880px. A fallback-font Playwright flow plus layout-fit guards
+  and mutation tests pin all three.
+
 ## Store channels
 
 Flatpak has no Flathub listing, Snap has no Snap Store publication, and the AUR

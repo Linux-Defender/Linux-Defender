@@ -27,6 +27,13 @@ Download guide: on a normal x86_64 PC choose `Linux-Defender-0.8.1-x86_64.AppIma
   N s** countdown now appears only while a daemon refresh is scheduled,
   matching the merged upstream commit `99984e98`; a Bun source-contract test
   covers the timer and the availability guard.
+- **Responsive layout under fallback fonts.** On minimal Linux and CI systems
+  that fall back from Cantarell to DejaVu Sans, the wide Scan action row now
+  wraps the long folder label inside equal-height buttons instead of clipping
+  it, the 360px header keeps every action and window control on one row, and
+  the native-titlebar folder action collapses through 880px so the widest page
+  titles stay whole. A Playwright fallback-font regression flow and expanded
+  layout-fit mutation tests guard all three.
 
 ## Upgrading
 

@@ -3503,19 +3503,23 @@ pre.notice {
 .scan-after-card > .actions { flex-wrap: wrap; gap: 8px; }
 
 /* The four actions share the row evenly: one column when there is no room at
-   all, two on a phone, four only when the longest label genuinely fits, never
-   one long straggler on its own line.
+   all, two on a phone, four on a wide window, never one long straggler on its
+   own line.
 
    The steps are keyed to the *content* column, not the window. The sidebar takes
-   ~172px, so at a 900px window four columns give each label ~154px and "Scan a
-   folder with VirusTotal" is clipped to "Scan a folder ...". That label needs
-   ~184px of text, which is a ~1280px window; below it the buttons step to two
-   columns instead of clipping. Measured with the 900x700 AppStream capture,
-   which is where the clipping showed, and re-measured at 2800/1200px. */
+   ~172px, so at a 900px window four columns give each label ~154px and would
+   clip "Scan a folder with VirusTotal". The row steps to two columns below
+   1280px, and above it the label may wrap inside its button: Cantarell measures
+   that label at ~184px, while the DejaVu Sans fallback used on minimal Linux
+   and CI images measures ~227px, which is wider than a 1280px four-column cell.
+   Wrapping keeps every word readable instead of ellipsizing it and keeps the
+   equal-height buttons aligned. Measured with the 900x700 AppStream capture and
+   re-measured with both fonts at 1440/1280/900px. */
 .scan-actions {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-content: stretch;
+  align-items: stretch;
 }
 
 .scan-action { justify-content: center; min-width: 0; }
@@ -3532,7 +3536,13 @@ pre.notice {
   .scan-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
-.scan-action > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scan-action > span {
+  min-width: 0;
+  overflow: visible;
+  overflow-wrap: break-word;
+  text-overflow: clip;
+  white-space: normal;
+}
 
 /* Stacked on a phone, the pair still reads as one block. */
 @media (max-width: 559px) {
@@ -3834,14 +3844,17 @@ pre.notice {
 
 /* Compact window chrome: at phone width the folder action becomes an icon and
    the primary scan keeps its short "Quick Scan" label, so the header actions,
-   About/Menu and window controls share two rows instead of stacking three. */
+   About/Menu and window controls share one row instead of stacking three. The
+   compact padding and gap fit the wider DejaVu Sans fallback at 360px, and the
+   short label ellipsizes only if a longer translation still needs room. */
 .header-action-label-short { display: none; }
 
 /* With the native system titlebar the header sits beside the full-width
    sidebar, so its usable width is narrower than the window around tablet
-   sizes. Collapsing the folder button to its icon there keeps the page title
-   whole and clear of the actions; the button keeps its accessible name/title. */
-@media (min-width: 721px) and (max-width: 820px) {
+   sizes. Collapsing the folder button to its icon through 880px keeps the page
+   title whole and clear of the actions with the DejaVu Sans fallback; the
+   button keeps its accessible name/title. */
+@media (min-width: 721px) and (max-width: 880px) {
   .app-shell:not(.preferences-shell) .header-actions .header-action-label-scan { display: none; }
 }
 
@@ -3851,16 +3864,17 @@ pre.notice {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 4px 6px;
-    padding: 4px 8px;
+    gap: 4px;
+    padding: 4px 6px;
   }
   .app-shell:not(.preferences-shell) .client-decorations .headerbar,
   .app-shell:not(.preferences-shell).client-decorations .headerbar { padding-inline-end: 6px; }
   .app-shell:not(.preferences-shell) .header-actions {
     grid-column: 1;
     grid-row: 1;
-    flex-wrap: wrap;
-    gap: 4px;
+    flex-wrap: nowrap;
+    gap: 3px;
+    min-width: 0;
     width: auto;
     justify-content: flex-start;
   }
@@ -3872,11 +3886,18 @@ pre.notice {
   }
   .app-shell:not(.preferences-shell) .header-actions > .button {
     min-height: 32px;
-    padding: 5px 8px;
+    padding: 5px 6px;
   }
+  .app-shell:not(.preferences-shell) .header-actions > .button.primary { min-width: 0; }
   .app-shell:not(.preferences-shell) .header-actions .header-action-label-scan { display: none; }
   .app-shell:not(.preferences-shell) .header-actions .header-action-label-long { display: none; }
-  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short { display: inline; }
+  .app-shell:not(.preferences-shell) .header-actions .header-action-label-short {
+    display: inline;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 440px) {

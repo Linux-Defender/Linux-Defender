@@ -321,6 +321,157 @@ describe("scan", () => {
     assert.match(await app.page.locator("#scan-files-panel > .notice").innerText(), /^Scan complete/);
     await app.close();
   });
+
+  test("fallback fonts keep the compact header, scan actions and native titlebar readable", async () => {
+    // CI runners and minimal Linux desktops lack Cantarell and fall back to
+    // DejaVu Sans, whose wider metrics exposed three layout bugs that a local
+    // Cantarell install hid: a clipped long Scan action label at 1280/1440, a
+    // 360px header wrapping onto two rows, and a clipped native-titlebar page
+    // title just after the folder label returned. Pin those metrics here.
+    const fallbackFont = '*, *::before, *::after { font-family: "DejaVu Sans", "Liberation Sans", sans-serif !important; }';
+    const app = await openApp(undefined, undefined, { viewport: { width: 360, height: 480 } });
+    await app.page.addStyleTag({ content: fallbackFont });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("button", { name: "Scan System (Quick Scan)", exact: true }).click();
+    await app.page.locator("#latest-scan-title").waitFor();
+
+    const compact = await app.page.evaluate(() => {
+      const rect = (el) => el.getBoundingClientRect();
+      const bar = rect(document.querySelector(".headerbar"));
+      const actions = rect(document.querySelector(".header-actions"));
+      const controls = rect(document.querySelector(".window-controls"));
+      const label = document.querySelector(".header-action-label-short");
+      return {
+        barHeight: bar.height,
+        actionsHeight: actions.height,
+        controlsLeft: controls.left,
+        controlsRight: controls.right,
+        labelText: label?.innerText.trim() ?? "",
+        labelClip: label ? label.scrollWidth > label.clientWidth + 1 : true,
+        buttons: [...document.querySelectorAll(".header-actions button")].map((button) => {
+          const box = rect(button);
+          return {
+            label: button.getAttribute("aria-label") || button.innerText.trim(),
+            text: button.innerText.trim(),
+            left: box.left,
+            right: box.right,
+            top: box.top,
+            bottom: box.bottom,
+          };
+        }),
+      };
+    });
+    assert.ok(compact.barHeight <= 64, `fallback compact header stays one row (${compact.barHeight}px)`);
+    assert.ok(compact.actionsHeight <= 40, `fallback compact header actions share one row (${compact.actionsHeight}px)`);
+    assert.equal(compact.labelText, "Quick Scan", "fallback compact header keeps its short Quick Scan label");
+    assert.equal(compact.labelClip, false, "fallback compact header does not clip Quick Scan");
+    assert.ok(compact.controlsLeft >= 0 && compact.controlsRight <= 360, "fallback window controls stay inside 360px");
+    assert.ok(compact.buttons.some((button) => button.label === "Scan File or Folder"
+      && button.text === "" && button.right <= compact.controlsLeft + 1), "fallback folder action stays icon-only and reachable");
+    assert.ok(compact.buttons.some((button) => button.label === "Scan System (Quick Scan)"
+      && button.text === "Quick Scan" && button.right <= compact.controlsLeft + 1), "fallback Quick Scan stays reachable");
+    for (const button of compact.buttons) {
+      assert.ok(button.left >= 0 && button.right <= 360, `fallback ${button.label} leaves the narrow window`);
+      assert.ok(button.top >= -1 && button.bottom <= compact.barHeight + 1, `fallback ${button.label} leaves the compact header row`);
+      assert.ok(button.right <= compact.controlsLeft + 1, `fallback ${button.label} overlaps the window controls`);
+    }
+
+    for (const width of [1440, 1280]) {
+      await app.page.setViewportSize({ width, height: 800 });
+      await nav(app.page, "Scan (Ctrl+1)");
+      await app.page.locator('section.content-page[data-page="scan"]:not([hidden]) .scan-actions').waitFor();
+      const wide = await app.page.evaluate(() => {
+        const root = document.querySelector('section.content-page[data-page="scan"]:not([hidden])');
+        const grid = root.querySelector(".scan-actions");
+        const buttons = [...root.querySelectorAll(".scan-action")].map((button) => {
+          const span = button.querySelector("span");
+          const box = button.getBoundingClientRect();
+          return {
+            text: span?.innerText.trim() ?? "",
+            clip: span ? span.scrollWidth > span.clientWidth + 1 : true,
+            left: box.left,
+            right: box.right,
+            width: box.width,
+            height: box.height,
+          };
+        });
+        const page = document.querySelector(".page-scroll");
+        return {
+          columns: getComputedStyle(grid).gridTemplateColumns.split(" ").length,
+          buttons,
+          overflow: page.scrollWidth - page.clientWidth,
+          windowWidth: window.innerWidth,
+        };
+      });
+      assert.equal(wide.columns, 4, `${width}px fallback scan actions keep four columns`);
+      assert.equal(wide.overflow, 0, `${width}px fallback scan page overflows sideways`);
+      assert.equal(wide.buttons.length, 4, `${width}px fallback scan action count`);
+      for (const button of wide.buttons) {
+        assert.equal(button.clip, false, `${width}px fallback "${button.text}" scan label is clipped`);
+        assert.ok(button.width > 0 && button.left >= -1 && button.right <= wide.windowWidth + 1,
+          `${width}px fallback "${button.text}" leaves the window`);
+      }
+      const heights = wide.buttons.map((button) => button.height);
+      assert.ok(Math.max(...heights) - Math.min(...heights) <= 0.5,
+        `${width}px fallback wrapped scan action buttons share one row height (${heights.join(", ")})`);
+    }
+    await app.close();
+
+    const native = await openApp(() => {
+      window.__mockOverrides = {
+        startup_state: () => ({
+          paths: [],
+          virustotal: false,
+          tray_available: true,
+          version: "0.6.1",
+          active_jobs: [],
+          system_titlebar: true,
+          system_titlebar_default: true,
+          accent: "#e93a9a",
+          appearance_system_accent: false,
+        }),
+      };
+    }, undefined, { viewport: { width: 821, height: 700 } });
+    await native.page.addStyleTag({ content: fallbackFont });
+    const titles = [
+      ["Overview (Ctrl+0)", "Overview"],
+      ["Components (Ctrl+4)", "Components"],
+      ["Guide index", "Guide index"],
+    ];
+    for (const width of [821, 880, 881, 900]) {
+      await native.page.setViewportSize({ width, height: 700 });
+      for (const [button, titleText] of titles) {
+        await nav(native.page, button);
+        await native.page.locator("section.content-page:not([hidden])").waitFor();
+        const state = await native.page.evaluate(() => {
+          const rect = (el) => el.getBoundingClientRect();
+          const bar = document.querySelector(".headerbar");
+          const title = bar.querySelector(":scope > .header-title");
+          const actions = bar.querySelector(".header-actions");
+          const folderLabel = actions.querySelector("button[aria-label='Scan File or Folder'] .header-action-label-scan");
+          return {
+            barHeight: rect(bar).height,
+            titleText: title.textContent.trim(),
+            titleOverflow: title.scrollWidth - title.clientWidth,
+            titleRight: rect(title).right,
+            actionsLeft: rect(actions).left,
+            folderLabelDisplay: getComputedStyle(folderLabel).display,
+          };
+        });
+        const label = `${width}px fallback ${titleText}`;
+        assert.ok(state.barHeight <= 64, `${label}: header grows taller than one row`);
+        assert.equal(state.titleText, titleText, `${label}: wrong title`);
+        assert.ok(state.titleOverflow <= 0.5, `${label}: page title is clipped (${state.titleOverflow}px)`);
+        assert.ok(state.titleRight <= state.actionsLeft - 1, `${label}: title runs under the actions`);
+        if (width <= 880) {
+          assert.equal(state.folderLabelDisplay, "none", `${label}: folder label stays collapsed through 880px`);
+        } else {
+          assert.notEqual(state.folderLabelDisplay, "none", `${label}: folder label returns where the title fits`);
+        }
+      }
+    }
+    await native.close();
+  });
 });
 
 describe("quarantine", () => {
@@ -2034,7 +2185,7 @@ describe("responsive layout", () => {
       ["Profiles", "Profiles"],
       ["Guide index", "Guide index"],
     ];
-    for (const width of [601, 720, 721, 740, 768, 800, 820, 821, 900, 1084]) {
+    for (const width of [601, 720, 721, 740, 768, 800, 820, 821, 880, 881, 900, 1084]) {
       await app.page.setViewportSize({ width, height: 700 });
       for (const [button, titleText] of destinations) {
         await nav(app.page, button);
@@ -2083,9 +2234,9 @@ describe("responsive layout", () => {
           assert.ok(state.titleOverflow <= 0.5, `${label}: page title is clipped or ellipsized`);
           assert.ok(state.titleRight <= state.actionsLeft - 1, `${label}: page title runs under the header actions`);
         }
-        if (width >= 721 && width <= 820) {
+        if (width >= 721 && width <= 880) {
           assert.equal(state.folderLabelDisplay, "none", `${label}: folder label collapses to its icon at tablet width`);
-        } else if (width > 600 && (width > 820 || width <= 720)) {
+        } else if (width > 600 && (width > 880 || width <= 720)) {
           assert.notEqual(state.folderLabelDisplay, "none", `${label}: folder label returns at wide widths`);
         }
       }
