@@ -800,9 +800,9 @@ commit, issue, PR, release or branch appeared since the 2026-12-23 review, and
 needed.
 
 The Security tab was checked from the public API: two published advisories
-exist, [GHSA-xhhj-qvvr-vhwq](https://github.com/advisories/GHSA-xhhj-qvvr-vhwq)
+exist, [GHSA-xhhj-qvvr-vhwq](https://github.com/linx-systems/clamui/security/advisories/GHSA-xhhj-qvvr-vhwq)
 (high, quarantine scan-to-move TOCTOU, affected `0.1.7`/`0.1.8`) and
-[GHSA-c589-mg3q-9cp4](https://github.com/advisories/GHSA-c589-mg3q-9cp4)
+[GHSA-c589-mg3q-9cp4](https://github.com/linx-systems/clamui/security/advisories/GHSA-c589-mg3q-9cp4)
 (medium, clamd scanner misconfiguration, `<0.1.5`, fixed in `0.1.6`), and
 upstream ships a private-reporting `SECURITY.md`. Both advisories predate this
 fork tree and are covered locally: quarantine uses root-fd
