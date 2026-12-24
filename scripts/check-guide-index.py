@@ -254,9 +254,16 @@ def check(root: Path = ROOT) -> list[str]:
 
     preference_block = preferences.split("export const PREFERENCE_GROUPS", 1)[-1].split("const NAVIGATION", 1)[0]
     preference_items = PREFERENCE_RE.findall(preference_block)
-    if len(preference_items) < 13:
+    if len(preference_items) < 12:
         failures.append(
-            "PREFERENCE_GROUPS must keep all 13 categories (with a guide URL on every item)"
+            "PREFERENCE_GROUPS must keep all 12 categories (with a guide URL on every item)"
+        )
+    preference_ids = {item_id for item_id, _label, _url in preference_items}
+    if "yara" not in preference_ids:
+        failures.append("PREFERENCE_GROUPS must keep the combined YARA Rules category")
+    if "yara_x" in preference_ids:
+        failures.append(
+            "PREFERENCE_GROUPS must keep YARA-X merged into YARA Rules, not a separate category"
         )
     seen_preferences: set[str] = set()
     for item_id, _label, url in preference_items:

@@ -10,7 +10,9 @@ import SettingsPreferences from "./SettingsPreferences";
 
 type Settings = Record<string, unknown>;
 type ConfigSection = "database" | "scanner" | "scheduled" | "onaccess" | "save";
-type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "yara_x" | "virustotal" | "urlscan" | "debug" | "save";
+type PreferencePage = "behavior" | "exclusions" | "database" | "scanner" | "scheduled" | "device_scan" | "onaccess" | "yara" | "virustotal" | "urlscan" | "debug" | "save";
+/** Older deep links used a separate YARA-X category; keep them landing on the merged YARA Rules page. */
+const PREFERENCE_ALIASES: Record<string, PreferencePage> = { yara_x: "yara" };
 
 export type PreferencesHandle = { flush: (mode: "direct" | "full" | "explicit") => Promise<void> };
 
@@ -46,8 +48,7 @@ export const PREFERENCE_GROUPS: Array<{ id: string; label: () => string; items: 
     id: "checks",
     label: () => _("Online Checks"),
     items: [
-      { id: "yara", label: () => _("YARA Rules"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" },
-      { id: "yara_x", label: () => _("YARA-X"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" },
+      { id: "yara", label: () => _("YARA Rules"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" },
       { id: "virustotal", label: () => _("VirusTotal"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/" },
       { id: "urlscan", label: () => _("urlscan.io"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#website-url-inspection" },
     ],
@@ -64,7 +65,7 @@ export const PREFERENCE_GROUPS: Array<{ id: string; label: () => string; items: 
 const NAVIGATION: NavigationItem[] = PREFERENCE_GROUPS.flatMap((group) => group.items);
 
 
-/** The thirteen-page preferences host. Config pages stay mounted to retain unsaved drafts. */
+/** The twelve-page preferences host. Config pages stay mounted to retain unsaved drafts. */
 const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Preferences({ active, onSaveStatusChange }, ref) {
   const [settings, setSettings] = useState<Settings | null>(null);
   const settingsRef = useRef<Settings>({});
@@ -117,7 +118,9 @@ const Preferences = forwardRef<PreferencesHandle, PreferencesProps>(function Pre
       if (!(event instanceof CustomEvent)) return;
       const detail = event.detail as { page?: unknown; args?: { section?: unknown } };
       if (detail?.page === "preferences" && typeof detail.args?.section === "string") {
-        const item = NAVIGATION.find((entry) => entry.id === detail.args?.section);
+        const requested = detail.args.section;
+        const resolved = PREFERENCE_ALIASES[requested] ?? requested;
+        const item = NAVIGATION.find((entry) => entry.id === resolved);
         if (!item) return;
         setSelected(item.id);
         if (item.config) setConfigSection(item.config);

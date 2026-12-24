@@ -20,7 +20,7 @@ expected state, not a gap in a shipped language.
 | fr | 2044 translated messages. | 155 |
 | hu | 2044 translated messages. | 155 |
 | it | 2044 translated messages. | 155 |
-| ja (draft, not shipped) | 1386 translated messages, 658 untranslated messages. | n/a |
+| ja (draft, not shipped) | 1387 translated messages, 657 untranslated messages. | n/a |
 | nb | 2044 translated messages. | 155 |
 | pt_BR | 2044 translated messages. | 155 |
 | vi | 2044 translated messages. | 162 |
@@ -513,7 +513,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1386 translated messages, 658 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1387 translated messages, 657 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

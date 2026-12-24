@@ -6,6 +6,36 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (YARA Rules and YARA-X merged into one Preferences page)
+
+- `desktop/src/pages/Preferences.tsx` and `desktop/src/pages/SettingsPreferences.tsx`
+  now show one **YARA Rules** Preferences category instead of separate
+  **YARA Rules** and **YARA-X** tabs. The merged page keeps the local
+  ClamAV rules folder section (path, Choose/Open Folder, suggested docs,
+  copyable inert example) and the optional **YARA-X** section (enable,
+  Core/Extended/Full, Rules status/update, Information/license links) with
+  every existing setting and guide link intact. The old `yara_x` deep link
+  resolves to the merged page; no YARA-X button or setting was removed and
+  local-rules/YARA-X backend behavior is unchanged.
+- The Guide index and Preferences navigation now expose 12 categories.
+  `scripts/check-guide-index.py` (19 tests) rejects a missing combined YARA
+  category or a reintroduced separate YARA-X category;
+  `scripts/check-yara-boundary.py` (9 tests) guards both feature sets, both
+  guide links, the route alias and live doc wording; `desktop/a11y/axe.mjs`
+  and `flows.mjs` check all 12 tabs and assert the merged page still renders
+  the local folder input and YARA-X package select at every width. The changed
+  description string is translated in all 12 shipped catalogs and the Japanese
+  draft (2,044 messages; Japanese draft 1,387/2,044); live docs, MDX mirrors,
+  UI inventory, DESIGN, scripts index, README, changelog and ledgers are synced.
+- Proof: desktop typecheck/build, 189 Bun tests, 56 desktop axe runs, 48
+  Playwright flows, 14/14 screenshot freshness capture (pixels identical;
+  `screenshots/verified.json` digest refreshed, manifest/AppStream pins
+  unchanged), website check/build (51 pages), website a11y/static checks and
+  the full static/deep audit. Boundary unchanged: no live privileged/Polkit
+  action, package install, service change, desktop/tray click, external
+  submission, store upload or real malware sample was run. `v0.8.1` remains
+  the latest published release; no tag or release was created.
+
 ### Update 2026-12-23 (0.8.1 published, 20 assets verified, AUR re-pinned and website deployed)
 
 - `sign-release-tag.yml` run

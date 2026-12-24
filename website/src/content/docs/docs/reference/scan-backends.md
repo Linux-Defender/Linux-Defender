@@ -30,7 +30,7 @@ rule LinuxDefender_Example_EICAR_Test {
 }
 ```
 
-Selected `.yar` and `.yara` files can be added in **Preferences → YARA Rules** (at most 1,000 files, 8 MiB per file, 64 MiB total; symlinks and non-UTF-8 names are skipped). ClamAV implements a subset of YARA syntax, and Linux Defender combines these rules with the host database for standalone `clamscan`; it refuses a YARA-only scan without a readable ClamAV database. See the [ClamAV signature-format guide](https://docs.clamav.net/manual/Signatures.html) and [YARA support notes](https://docs.clamav.net/manual/Signatures/YaraRules.html).
+Selected `.yar` and `.yara` files can be added in the **YARA Rules** section of **Preferences → YARA Rules** (at most 1,000 files, 8 MiB per file, 64 MiB total; symlinks and non-UTF-8 names are skipped). ClamAV implements a subset of YARA syntax, and Linux Defender combines these rules with the host database for standalone `clamscan`; it refuses a YARA-only scan without a readable ClamAV database. Optional YARA-X rules from YARA Forge are configured in the **YARA-X** section of the same page; they remain a second engine and are not passed to `clamscan`. See the [ClamAV signature-format guide](https://docs.clamav.net/manual/Signatures.html) and [YARA support notes](https://docs.clamav.net/manual/Signatures/YaraRules.html).
 
 ## Install a daemon
 

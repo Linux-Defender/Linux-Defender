@@ -13,8 +13,7 @@ Open **Preferences** with `Ctrl+,`. Most app preferences and exclusions save imm
 | Select ClamAV mode and socket | Scanner |
 | Schedule recurring scans | Scheduled |
 | Definition update settings | Database |
-| Local YARA rules folder | YARA Rules |
-| Optional YARA-X engine and YARA Forge rule package | YARA-X |
+| Local YARA rules folder and optional YARA-X engine with YARA Forge rule package | YARA Rules |
 | Global exclusion records | Exclusions |
 | Mounted-device scanning | Device Scan |
 | On-access ClamAV monitoring | On-Access |
@@ -69,11 +68,11 @@ In **Preferences → Scanner**, **Daemon Status** reports **Daemon connected** w
 
 ## Local YARA rules
 
-In **Preferences → YARA Rules**, choose a folder containing rules you trust. One MIT-authored, EICAR-test-only rule ships by default for standalone `clamscan` scans; clear or replace `<data-dir>/yara/linux-defender-default.yar` to disable it. Only regular `.yar` and `.yara` files with UTF-8 names are loaded, bounded to 1,000 files / 8 MiB each / 64 MiB total. ClamAV supports a subset of YARA syntax; the standalone `clamscan` backend passes the configured system database together with those rule files. Local YARA rules do not install or update third-party ClamAV feeds.
+In the **YARA Rules** section of **Preferences → YARA Rules**, choose a folder containing rules you trust. One MIT-authored, EICAR-test-only rule ships by default for standalone `clamscan` scans; clear or replace `<data-dir>/yara/linux-defender-default.yar` to disable it. Only regular `.yar` and `.yara` files with UTF-8 names are loaded, bounded to 1,000 files / 8 MiB each / 64 MiB total. ClamAV supports a subset of YARA syntax; the standalone `clamscan` backend passes the configured system database together with those rule files. Local YARA rules do not install or update third-party ClamAV feeds.
 
 ## YARA-X rules
 
-**Preferences → YARA-X** configures the optional second engine. **Enable YARA-X Rules** is off by default; turning it on downloads the selected **Core**, **Extended**, or **Full** rule package from [YARA Forge](https://yarahq.github.io/) after GitHub's published SHA-256 checksum verifies it. Rules that YARA-X cannot compile are skipped and counted, and the rule source and compiled file are stored owner-only under `<data-dir>/yara/`. While Linux Defender runs it checks for a new package once a week; **Update Rules Now** checks immediately, and only one update runs at a time across windows and the CLI.
+**Preferences → YARA Rules → YARA-X** configures the optional second engine on that same page. **Enable YARA-X Rules** is off by default; turning it on downloads the selected **Core**, **Extended**, or **Full** rule package from [YARA Forge](https://yarahq.github.io/) after GitHub's published SHA-256 checksum verifies it. Rules that YARA-X cannot compile are skipped and counted, and the rule source and compiled file are stored owner-only under `<data-dir>/yara/`. While Linux Defender runs it checks for a new package once a week; **Update Rules Now** checks immediately, and only one update runs at a time across windows and the CLI.
 
 YARA-X runs after ClamAV on scans started in Linux Defender and on device scans, with the same exclusions. Scheduled scans use ClamAV only. Matches appear as **Rule match (YARA)** threats named `YARA.<rule>` and are indicators rather than confirmed malware: **Quarantine All**, device auto-quarantine, and `linux-defender scan --quarantine` leave them in place for individual review. See [Scan with YARA rules](/Linux-Defender/docs/guides/yara/) for tiers, file limits, licenses, and the `linux-defender yara` commands.
 

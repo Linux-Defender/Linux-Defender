@@ -45,6 +45,8 @@ The built-in **EICAR self-test** is isolated from real results: it is labeled **
 
 **Preferences → YARA-X** enables a second engine using a YARA Forge rule package (`core`, `extended`, or `full`) after a published SHA-256 checksum verifies the download. Rules update weekly, stay owner-only, and run after ClamAV on scans you start and device scans; scheduled scans remain ClamAV-only. Matches appear as **Rule match (YARA)** indicators named `YARA.<rule>`, are never quarantined automatically, and are available from the CLI through `linux-defender yara status|update|scan`. YARA-X is optional; ClamAV remains the primary engine.
 
+*Update:* subsequent releases merge local YARA rules and YARA-X into one **Preferences → YARA Rules** page, with local ClamAV rules first and the **YARA-X** section below; the backends and scanned behavior above are unchanged. See the [YARA guide](/Linux-Defender/docs/guides/yara/).
+
 ### Release engineering, security and documentation
 
 The release validates and produces the full 20-asset set: signed DEB app/helper packages for amd64 and arm64, RPM helper packages with detached `.asc` signatures, x86_64 and aarch64 AppImages with `.sig` and `.zsync`, Flatpak bundles for both architectures, classic Snap packages for both architectures, a CycloneDX SBOM, and `SHA256SUMS`. The test workflow now builds and tests the core on Debian 12 and Fedora 41 as well as Ubuntu, CodeQL resolves to zero open alerts, and release assets carry GitHub build-provenance attestations. The website shares Report issue links across desktop and mobile, keeps its Guides and blog in sync with the app, and now includes this release post with a local SVG cover.

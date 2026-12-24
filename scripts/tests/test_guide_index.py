@@ -223,7 +223,26 @@ class GuideIndexTests(TestCase):
         )
         prefs.write_text(source, encoding="utf-8")
         failures = checker.check(root)
-        self.assertTrue(any("13 categories" in item for item in failures), failures)
+        self.assertTrue(any("12 categories" in item for item in failures), failures)
+
+    def test_separate_yara_x_category_fails(self) -> None:
+        root = self.fixture()
+        prefs = root / "desktop/src/pages/Preferences.tsx"
+        source = prefs.read_text(encoding="utf-8")
+        needle = '      { id: "yara", label: () => _("YARA Rules"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" },'
+        self.assertIn(needle, source)
+        source = source.replace(
+            needle,
+            needle
+            + '\n      { id: "yara_x", label: () => _("YARA-X"), guide: "https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" },',
+            1,
+        )
+        prefs.write_text(source, encoding="utf-8")
+        failures = checker.check(root)
+        self.assertTrue(
+            any("YARA-X merged into YARA Rules, not a separate category" in item for item in failures),
+            failures,
+        )
 
 
 if __name__ == "__main__":

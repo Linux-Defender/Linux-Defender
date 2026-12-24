@@ -224,8 +224,7 @@ export default function SettingsPreferences({
 
   if (selectedPage === "exclusions") return <ExclusionsPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "device_scan") return <DeviceScanPage settings={settings} saveSetting={saveSetting} />;
-  if (selectedPage === "yara") return <YaraPage settings={settings} saveSetting={saveSetting} />;
-  if (selectedPage === "yara_x") return <YaraXPage settings={settings} saveSetting={saveSetting} />;
+  if (selectedPage === "yara" || selectedPage === "yara_x") return <YaraPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "virustotal") return <VirusTotalPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "urlscan") return <UrlscanPage settings={settings} saveSetting={saveSetting} />;
   if (selectedPage === "debug") return <DebugPage settings={settings} saveSetting={saveSetting} />;
@@ -256,7 +255,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
   };
 
   return <div className="settings-preferences">
-    <Section title={_("YARA Rules")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; for optional YARA Forge rules use the YARA-X tab.")}>
+    <Section title={_("YARA Rules")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; optional YARA Forge rules are configured in the YARA-X section below.")}>
       <Field label={_("Rules Folder")} detail={_("Only regular .yar and .yara files in this folder are loaded.")}>
         <input type="text" value={directory} onChange={(event) => setDirectory(event.target.value)} onBlur={() => void saveSetting("yara_rules_directory", directory.trim())} />
       </Field>
@@ -274,6 +273,7 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
         <button type="button" disabled={!directory.trim()} onClick={() => void openDirectory()}>{_("Open Folder")}</button>
       </div>
     </Section>
+    <YaraXSettings settings={settings} saveSetting={saveSetting} />
   </div>;
 }
 
@@ -297,7 +297,7 @@ const YARA_TIERS = [
   { id: "full", label: () => _("Full"), detail: () => _("All rules, including noisy ones. Expect false positives on ordinary files and check every match before you act on it.") },
 ];
 
-function YaraXPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
+function YaraXSettings({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
   const [status, setStatus] = useState<YaraStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const enabled = valueBoolean(settings, "yara_enabled", false);
@@ -337,7 +337,7 @@ function YaraXPage({ settings, saveSetting }: { settings: Settings; saveSetting:
 
   const unavailable = status?.available === false;
 
-  return <div className="settings-preferences">
+  return <>
     <Section title={_("YARA-X")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" description={_("Also scan files with community YARA rules from YARA Forge. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
       {unavailable && <p className="notice warning">{_("This build of Linux Defender does not include the YARA-X engine.")}</p>}
       <Field label={_("Enable YARA-X Rules")} detail={_("The selected rule package is downloaded when you turn this on.")}><input type="checkbox" checked={enabled} disabled={busy || unavailable} onChange={(event) => void toggle(event.target.checked)} /></Field>
@@ -356,7 +356,7 @@ function YaraXPage({ settings, saveSetting }: { settings: Settings; saveSetting:
       {status?.engine_version && <p className="muted">{_("Engine: YARA-X {version}", { version: status.engine_version })}</p>}
       <div className="button-row"><button type="button" onClick={() => void openExternal("https://yarahq.github.io/")}>{_("About YARA Forge")}</button><button type="button" onClick={() => void openExternal("https://github.com/SigmaHQ/Detection-Rule-License")}>{_("Detection Rule License 1.1")}</button></div>
     </Section>
-  </div>;
+  </>;
 }
 
 function themeLabel(theme: string): string {

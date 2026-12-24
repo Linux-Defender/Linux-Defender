@@ -1,3 +1,45 @@
+## 2026-12-23 YARA Rules and YARA-X merged into one Preferences page
+
+The owner asked for an additive QoL merge of the separate **YARA Rules** and
+**YARA-X** Preferences categories: both features and the same look, with
+nothing removed, and all online-check/docs/site/translation surfaces kept in
+sync. `desktop/src/pages/Preferences.tsx` now exposes one visible **YARA Rules**
+category (12 categories total) and maps the legacy `yara_x` deep link onto it;
+`desktop/src/pages/SettingsPreferences.tsx` renders the local ClamAV rules
+folder section first and the optional **YARA-X**, **Rules**, and
+**Information** sections below it. Every setting and control stayed:
+`yara_rules_directory`, Choose/Open Folder, suggested documentation, the
+copyable inert example, `yara_enabled`, `yara_tier`, `yara.status`,
+`yara.update`, license links, and both section-level guides. Scheduled scans
+still skip YARA-X, local rules still use standalone `clamscan`, and matches
+still require manual review.
+
+The Guide index and a11y suites now expect 12 categories while checking that
+the combined page still contains the local folder input, the YARA-X rule
+package select, and the merged route alias. `scripts/check-guide-index.py`
+rejects a reintroduced `yara_x` category or a missing `yara` category and has
+19 passing mutation tests; `scripts/check-yara-boundary.py` now guards the
+merged UI, both guide links, the legacy route alias, and live settings/
+troubleshooting/guide-index wording, with 9 passing tests. The changed source
+string was regenerated with `scripts/update-pot.sh`, merged with
+`scripts/merge-catalogs.py`, and translated in all 12 shipped catalogs plus the
+Japanese draft: 2,044 messages, Japanese 1,387/2,044. Live docs, all MDX
+mirrors, `docs/UI-INVENTORY.md`, `DESIGN.md`, `docs/documentation/SCRIPTS.md`,
+`README.md`, `docs/clamui-fork/{STATUS,PARITY-MATRIX}.md`, the 0.8.0 release
+post, and `docs/translations/README.md` were synced without deleting historical
+records.
+
+Proof: desktop typecheck/build, 189 Bun tests, 56 desktop axe runs, 48
+Playwright flows (including both controls on the merged page at every width),
+19 guide-index tests, 9 YARA-boundary tests, 44 layout-fit tests, 3 MDX-mirror
+tests, 7 gettext-source tests, 14/14 screenshot freshness capture (pixels
+identical; `screenshots/verified.json` digest refreshed, manifest and
+AppStream pins unchanged), website check/build (51 pages), website a11y and
+static gates, and the full static/deep audit. Boundary unchanged: no live
+privileged/Polkit action, real package install, service change, desktop
+pointer/tray click, external submission, store upload, or real malware sample
+was run; `v0.8.1` remains the latest published release.
+
 ## 2026-12-23 Fix README Release badge to show the latest successful dispatch
 
 The README `Release` badge pointed at the bare `release.yml/badge.svg` URL,

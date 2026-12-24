@@ -248,7 +248,7 @@
     },
     {
       "id": "yara",
-      "why": "Local YARA rules and the optional YARA-X engine must exist in core, runtime, UI, site, and docs.",
+      "why": "Local YARA rules and the optional YARA-X engine must exist in core, runtime, UI, site, and docs, with both presented on the combined Preferences → YARA Rules page.",
       "layers": {
         "core": [
           "yara",

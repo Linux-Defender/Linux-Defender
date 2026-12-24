@@ -224,7 +224,7 @@ accessibility work while adopting safe upstream ideas additively.
   a search/status toolbar directly below it, four Start here cards in a two-by-two
   grid (four across at 1100px and wider, one column under 720px), search across
   views/sections/preferences/docs, App views in sidebar order with direct section
-  buttons, all 13 Preferences categories grouped as in Preferences, and every
+  buttons, all 12 Preferences categories grouped as in Preferences (including the combined YARA Rules page), and every
   website guide/reference/contributing page in docs sidebar order. `SectionIndex.tsx` renders one compact **On this page** bar
   below every data page's header (Overview, Scan, Database, Logs, Components,
   Quarantine, Statistics, Audit, Network, Profiles, Results) with jump buttons
@@ -234,7 +234,7 @@ accessibility work while adopting safe upstream ideas additively.
   ellipsized select labeled **On this page**, so the Guide index chip never
   floats alone, no chip is clipped, and the bar never grows a thicker second row
   or scrolls sideways; the same one-row layout holds under 720px. Preferences
-  keeps all thirteen wrapped category tabs visible at every width (no compact
+  keeps all twelve wrapped category tabs visible at every width (no compact
   category select); preference rows, Scan Profile fields, result threat rows and
   config/integration paths wrap controls below copy; the header at 600px or
   narrower keeps the folder action icon-only, shows the short **Quick Scan**
@@ -261,7 +261,7 @@ accessibility work while adopting safe upstream ideas additively.
   the same order and keep `website/src/components/ProductPreview.astro` in
   sync with the sidebar footer.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
-  `ConfigPreferences.tsx`): 13 categories including the optional YARA-X page;
+  `ConfigPreferences.tsx`): 12 categories including the combined YARA Rules page (local ClamAV rules plus the optional YARA-X section);
   deep-link `args.section`; selecting a category from the Guide index or a section
   jump updates the selected category and focuses its panel (the panel carries the
   category id as its focus target); optimistic per-key
@@ -279,10 +279,13 @@ accessibility work while adopting safe upstream ideas additively.
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.
-  **YARA-X** manages the optional second engine: enable/disable, Core/Extended/Full
-  package choice, status/skipped-rule count, **Update Rules Now**, engine version,
-  license/YARA Forge links, and the clear rule-match/manual-review warning; local
-  YARA Rules stay a separate category. In **Scanner**, **Daemon Status** uses
+  **YARA Rules** combines the local ClamAV rules section (rules folder path,
+  Choose/Open Folder, suggested documentation, and the copyable inert example)
+  and the optional YARA-X section (enable/disable, Core/Extended/Full package
+  choice, status/skipped-rule count, **Update Rules Now**, engine version,
+  license/YARA Forge links, and the clear rule-match/manual-review warning). The
+  local folder and YARA-X remain separate backends, and legacy `yara_x` deep
+  links resolve to the merged category. In **Scanner**, **Daemon Status** uses
   `scannerSummaryText` to say **Daemon connected**, **Using clamscan because the
   daemon is unavailable** for Auto's fallback, or **Using clamscan** when that
   backend was chosen explicitly; the clamd connection error appears only for an

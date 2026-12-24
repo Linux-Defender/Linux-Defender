@@ -1970,7 +1970,7 @@ describe("responsive layout", () => {
         }
         if (metrics.prefNav) {
           assert.equal(metrics.prefNav.selectCount, 0, `${label}: Preferences must not render a compact category dropdown`);
-          assert.equal(metrics.prefNav.buttonCount, 13, `${label}: Preferences must keep all 13 category tabs open at every width`);
+          assert.equal(metrics.prefNav.buttonCount, 12, `${label}: Preferences must keep all 12 category tabs open at every width`);
           assert.ok(metrics.prefNav.navHeight > 0, `${label}: Preferences category navigation collapsed`);
         }
       }
@@ -2100,7 +2100,22 @@ describe("responsive layout", () => {
       const chooseCategory = async (name) => {
         await app.page.locator(".preferences-navigation button", { hasText: name }).first().click();
       };
-      await chooseCategory("YARA-X");
+      await chooseCategory("YARA Rules");
+      const mergedYara = await app.page.evaluate(() => {
+        const root = document.querySelector("section.content-page:not([hidden])");
+        return {
+          folder: [...root.querySelectorAll('.settings-preferences input[type="text"]')].some((el) => {
+            const r = el.getBoundingClientRect();
+            return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
+          }),
+          yaraXSelect: [...root.querySelectorAll(".settings-preferences select")].some((el) => {
+            const r = el.getBoundingClientRect();
+            return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
+          }),
+        };
+      });
+      assert.equal(mergedYara.folder, true, `${label}: merged YARA Rules page lost the local rules folder input`);
+      assert.equal(mergedYara.yaraXSelect, true, `${label}: merged YARA Rules page lost the YARA-X rule package select`);
       const yara = await app.page.evaluate(() => {
         const root = document.querySelector("section.content-page:not([hidden])");
         const select = [...root.querySelectorAll(".settings-preferences select")].find((el) => {

@@ -25,7 +25,7 @@ A manual update needs an administrator prompt. On Flatpak and some minimal deskt
 
 ClamAV loads compatible signature files from its configured database directory. Linux Defender shows a recognized-file inventory and can pass selected local YARA files alongside that database for standalone scans. It does not yet install or automatically update every third-party feed. FreshClam and the system package/service own the shared ClamAV database.
 
-Optional [YARA-X](/Linux-Defender/docs/guides/yara/) is separate: off by default, it downloads a checksum-verified YARA Forge package (`core`, `extended`, or `full`) only when you enable it or run `linux-defender yara update`. It runs after ClamAV on scans you start and device scans, never on scheduled scans, and no rules are bundled in any package.
+Optional [YARA-X](/Linux-Defender/docs/guides/yara/) is a separate engine configured on the same **Preferences → YARA Rules** page as local ClamAV rules: off by default, it downloads a checksum-verified YARA Forge package (`core`, `extended`, or `full`) only when you enable it or run `linux-defender yara update`. It runs after ClamAV on scans you start and device scans, never on scheduled scans, and no rules are bundled in any package.
 
 ## Can I check a website URL or a folder with VirusTotal?
 

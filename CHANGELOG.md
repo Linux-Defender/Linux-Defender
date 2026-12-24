@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **YARA Rules and YARA-X share one Preferences page.** `desktop/src/pages/Preferences.tsx` and `desktop/src/pages/SettingsPreferences.tsx` now render one visible **YARA Rules** category with the local ClamAV rules folder (path, Choose/Open Folder, suggested documentation, and the copyable inert example) and the optional **YARA-X** section (enable switch, Core/Extended/Full package, Rules status/update, and Information/license links) on the same page; legacy `yara_x` deep links resolve to the merged page. The Guide index lists 12 Preferences categories, `scripts/check-guide-index.py`, `scripts/check-yara-boundary.py`, `desktop/a11y/{axe,flows}.mjs` and their mutation tests guard the merge, both feature sets, and the 12-tab layout, and the live docs/MDX mirrors/translations are synced (2,044 messages; Japanese draft 1,387/2,044). Local rules and YARA-X remain separate backends with unchanged settings and scan behavior.
+
 ## [0.8.1] - 2026-12-22
 
 ### Fixed

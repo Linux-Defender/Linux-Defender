@@ -163,9 +163,77 @@ def check(root: Path = ROOT) -> list[str]:
             "sha-256",
             "scheduled scans use clamav only",
             "no yara-x rules are bundled",
+            "preferences → yara rules",
+            "local clamav yara rules",
         ):
             if marker not in guide_text:
                 failures.append(f"YARA-X guide must mention {marker!r}")
+
+    preferences = root / "desktop/src/pages/Preferences.tsx"
+    if not preferences.exists():
+        failures.append("desktop/src/pages/Preferences.tsx is missing")
+    else:
+        preferences_text = preferences.read_text(encoding="utf-8")
+        if 'id: "yara"' not in preferences_text:
+            failures.append("Preferences must keep the combined YARA Rules category")
+        if 'id: "yara_x"' in preferences_text:
+            failures.append(
+                "Preferences must keep YARA-X merged into YARA Rules, not a separate category"
+            )
+        if "guides/yara/" not in preferences_text:
+            failures.append("Preferences YARA Rules category must link the YARA guide")
+
+    settings_preferences = root / "desktop/src/pages/SettingsPreferences.tsx"
+    if not settings_preferences.exists():
+        failures.append("desktop/src/pages/SettingsPreferences.tsx is missing")
+    else:
+        settings_preferences_text = settings_preferences.read_text(encoding="utf-8")
+        if 'selectedPage === "yara" || selectedPage === "yara_x"' not in settings_preferences_text:
+            failures.append(
+                "Preferences must route legacy yara_x deep links to the merged YARA Rules page"
+            )
+        for marker in (
+            "yara_rules_directory",
+            "yara_enabled",
+            "yara_tier",
+            "yara.status",
+            "yara.update",
+            "SUGGESTED_YARA_SOURCES",
+            "YARA_EXAMPLE_RULES",
+            "Rules Folder",
+            "Enable YARA-X Rules",
+            "function YaraXSettings",
+            "<YaraXSettings",
+            "docs/guides/settings/#local-yara-rules",
+            "docs/guides/yara/",
+        ):
+            if marker not in settings_preferences_text:
+                failures.append(f"merged YARA Preferences page lost {marker}")
+
+    for rel in (
+        "website/src/content/docs/docs/guides/settings.md",
+        "website/src/content/docs/docs/troubleshooting.md",
+    ):
+        path = root / rel
+        if not path.exists():
+            failures.append(f"YARA documentation {rel} is missing")
+            continue
+        text = path.read_text(encoding="utf-8").lower()
+        if "preferences → yara-x" in text:
+            failures.append(
+                f"{rel} must point YARA-X to the combined Preferences → YARA Rules page"
+            )
+    settings_doc = root / "website/src/content/docs/docs/guides/settings.md"
+    if settings_doc.exists() and "preferences → yara rules → yara-x" not in settings_doc.read_text(encoding="utf-8").lower():
+        failures.append("settings guide must route YARA-X through Preferences → YARA Rules → YARA-X")
+    guide_index = root / "website/src/content/docs/docs/guides/guide-index.md"
+    if not guide_index.exists():
+        failures.append("Guide index documentation is missing")
+    else:
+        guide_index_text = guide_index.read_text(encoding="utf-8").lower()
+        for marker in ("12 categories", "combined yara rules page"):
+            if marker not in guide_index_text:
+                failures.append(f"Guide index documentation must mention {marker!r}")
 
     contracts = root / "scripts/cross-layer-contracts.json"
     if not contracts.exists() or '"id": "yara"' not in contracts.read_text(encoding="utf-8"):

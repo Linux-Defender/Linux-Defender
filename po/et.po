@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 00:38-0500\n"
+"POT-Creation-Date: 2026-12-23 19:27-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -1946,7 +1946,10 @@ msgid ""
 "Virus database files exist but are not readable by this user. Use the ClamAV "
 "daemon backend or grant this user read access through your system's ClamAV "
 "configuration."
-msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+msgstr ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
 
 #: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
@@ -3105,7 +3108,7 @@ msgid "Scan"
 msgstr "Skaneeri"
 
 #: desktop/src/App.tsx:127 desktop/src/appIndex.ts:91
-#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:39
+#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:41
 msgid "Database"
 msgstr "Andmebaas"
 
@@ -3134,7 +3137,7 @@ msgstr "Võrk"
 
 #: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1225
 #: desktop/src/App.tsx:1345 desktop/src/appIndex.ts:100
-#: desktop/src/pages/Preferences.tsx:211
+#: desktop/src/pages/Preferences.tsx:214
 msgid "Preferences"
 msgstr "Eelistused"
 
@@ -3149,7 +3152,7 @@ msgid "Results"
 msgstr "Tulemused"
 
 #: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:234
 msgid "Guide index"
 msgstr "Guide index"
 
@@ -3209,7 +3212,7 @@ msgstr "Salvesta kõik ootel muudatused"
 msgid "Everything is saved"
 msgstr "Kõik on salvestatud"
 
-#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:60
+#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:61
 msgid "Save"
 msgstr "Salvesta"
 
@@ -3784,7 +3787,7 @@ msgstr "Katkesta kõik"
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:234
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
@@ -6891,83 +6894,78 @@ msgstr "Vaata skaneerimisloge"
 msgid "See detailed scan history"
 msgstr "Vaata üksikasjalikku skaneerimisajalugu"
 
-#: desktop/src/pages/Preferences.tsx:28
+#: desktop/src/pages/Preferences.tsx:30
 msgid "App"
 msgstr "Rakendus"
 
-#: desktop/src/pages/Preferences.tsx:30
+#: desktop/src/pages/Preferences.tsx:32
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Behavior"
 msgstr "Käitumine"
 
-#: desktop/src/pages/Preferences.tsx:31 desktop/src/pages/Profiles.tsx:107
+#: desktop/src/pages/Preferences.tsx:33 desktop/src/pages/Profiles.tsx:107
 msgid "Exclusions"
 msgstr "Välistused"
 
-#: desktop/src/pages/Preferences.tsx:32
+#: desktop/src/pages/Preferences.tsx:34
 msgid "Device Scan"
 msgstr "Seadme skaneerimine"
 
-#: desktop/src/pages/Preferences.tsx:40
+#: desktop/src/pages/Preferences.tsx:42
 msgid "Scanner"
 msgstr "Skanner"
 
-#: desktop/src/pages/Preferences.tsx:41
+#: desktop/src/pages/Preferences.tsx:43
 msgid "Scheduled"
 msgstr "Ajastatud"
 
-#: desktop/src/pages/Preferences.tsx:42
+#: desktop/src/pages/Preferences.tsx:44
 msgid "On-Access"
 msgstr "Pääsupõhine"
 
-#: desktop/src/pages/Preferences.tsx:47
+#: desktop/src/pages/Preferences.tsx:49
 msgid "Online Checks"
 msgstr "Võrguühendusega kontrollid"
 
-#: desktop/src/pages/Preferences.tsx:49
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/Preferences.tsx:51
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "YARA Rules"
 msgstr "YARA reeglid"
 
-#: desktop/src/pages/Preferences.tsx:50
-#: desktop/src/pages/SettingsPreferences.tsx:341
-msgid "YARA-X"
-msgstr "YARA-X"
-
-#: desktop/src/pages/Preferences.tsx:51 desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:310
 #: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:302
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:302
 #: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:57
+#: desktop/src/pages/Preferences.tsx:58
 msgid "Support"
 msgstr "Tugi"
 
-#: desktop/src/pages/Preferences.tsx:59
+#: desktop/src/pages/Preferences.tsx:60
 msgid "Debug"
 msgstr "Silumine ja veaotsing"
 
-#: desktop/src/pages/Preferences.tsx:139
+#: desktop/src/pages/Preferences.tsx:142
 #: desktop/src/pages/SettingsPreferences.tsx:206
 msgid "Unable to load preferences: {error}"
 msgstr "Eelistusi ei saa laadida: {error}"
 
-#: desktop/src/pages/Preferences.tsx:188
+#: desktop/src/pages/Preferences.tsx:191
 #: desktop/src/pages/SettingsPreferences.tsx:220
 msgid "Could not save preference: {error}"
 msgstr "Eelistust ei saanud salvestada: {error}"
 
-#: desktop/src/pages/Preferences.tsx:205
+#: desktop/src/pages/Preferences.tsx:208
 msgid "Loading preferences…"
 msgstr "Eelistuste laadimine…"
 
-#: desktop/src/pages/Preferences.tsx:213
+#: desktop/src/pages/Preferences.tsx:216
 msgid "Preference categories"
 msgstr "Eelistuste kategooriad"
 
@@ -8310,33 +8308,30 @@ msgstr "Sulge täielikult"
 msgid "Always ask"
 msgstr "Küsi alati"
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "YARA reeglite kataloogi ei saa valida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:253
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "YARA reeglite kataloogi ei saa avada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; for optional YARA "
-"Forge rules use the YARA-X tab."
-msgstr ""
-"Lisa kohalikud YARA reeglid, mille ClamAV saab eraldiseisvate skaneerimiste "
-"ajal laadida. Seda reeglite kataloogi ei laadita ega uuendata automaatselt; "
-"valikuliste YARA Forge reeglite jaoks kasuta vahekaarti YARA-X."
+"rules folder is not downloaded or updated automatically; optional YARA Forge "
+"rules are configured in the YARA-X section below."
+msgstr "Lisa kohalikud YARA-reeglid, mida ClamAV saab iseseisvate skaneerimiste ajal laadida. Seda reeglite kausta ei laadita ega värskendata automaatselt; valikulised YARA Forge'i reeglid konfigureeritakse allpool jaotises YARA-X."
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Rules Folder"
 msgstr "Reeglite kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Laaditakse ainult selle kataloogi tavalised .yar ja .yara failid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:262
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8346,7 +8341,7 @@ msgstr ""
 "Automaatne skaneerimine valib selle, kui reeglid on olemas; selgesõnaliselt "
 "valitud deemoni taustaprogramm ei saa neid reegleid laadida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:263
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -8354,11 +8349,11 @@ msgstr ""
 "Kasuta reegleid ainult usaldusväärsetest allikatest. ClamAV toetab YARA "
 "reeglite alamhulka."
 
-#: desktop/src/pages/SettingsPreferences.tsx:266
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Suggested documentation"
 msgstr "Soovitatud dokumentatsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:267
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8366,19 +8361,19 @@ msgstr ""
 "Need lingid selgitavad reeglite vormingut. Midagi ei laadita ega lubata "
 "automaatselt; lisa ainult üle vaadatud reeglid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Example rules copied"
 msgstr "Näidisreeglid kopeeritud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Could not copy example rules: {error}"
 msgstr "Näidisreegleid ei saanud kopeerida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Copy example rules"
 msgstr "Kopeeri näidisreeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8386,11 +8381,11 @@ msgstr ""
 "Näidis on ClamAV-iga ühilduv ja inertne, kuni kopeerid selle .yar failina "
 "oma reeglite kataloogi ja vaatad selle üle."
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:272
 msgid "Choose Folder"
 msgstr "Vali kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Open Folder"
 msgstr "Ava kataloog"
 
@@ -8448,6 +8443,10 @@ msgstr[1] "Väljalase {release}, {count} reeglit"
 #: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Not downloaded"
 msgstr "Alla laadimata"
+
+#: desktop/src/pages/SettingsPreferences.tsx:341
+msgid "YARA-X"
+msgstr "YARA-X"
 
 #: desktop/src/pages/SettingsPreferences.tsx:341
 msgid ""
@@ -9961,6 +9960,16 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "Skanner saadaval"
+
+#~ msgid ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. This "
+#~ "rules folder is not downloaded or updated automatically; for optional "
+#~ "YARA Forge rules use the YARA-X tab."
+#~ msgstr ""
+#~ "Lisa kohalikud YARA reeglid, mille ClamAV saab eraldiseisvate "
+#~ "skaneerimiste ajal laadida. Seda reeglite kataloogi ei laadita ega "
+#~ "uuendata automaatselt; valikuliste YARA Forge reeglite jaoks kasuta "
+#~ "vahekaarti YARA-X."
 
 #~ msgid "Live refresh is active every 3 seconds."
 #~ msgstr "Reaalajavärskendus toimub iga 3 sekundi järel."

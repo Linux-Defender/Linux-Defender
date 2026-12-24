@@ -61,11 +61,37 @@ class YaraBoundaryTests(unittest.TestCase):
         ):
             path = root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("ClamAV subset and host database are required.\n")
+            path.write_text(
+                "ClamAV subset and host database are required.\n"
+                + (
+                    "Use Preferences → YARA Rules → YARA-X for the optional engine.\n"
+                    if rel.endswith("settings.md")
+                    else ""
+                )
+            )
         guide = root / "website/src/content/docs/docs/guides/yara.md"
         guide.write_text(
-            "Use YARA Forge rules after a SHA-256 check. No YARA-X rules are bundled.\n"
-            "Scheduled scans use ClamAV only.\n"
+            "Use Preferences → YARA Rules with YARA Forge rules after a SHA-256 check. "
+            "No YARA-X rules are bundled.\n"
+            "Local ClamAV YARA rules stay separate. Scheduled scans use ClamAV only.\n"
+        )
+        (root / "website/src/content/docs/docs/troubleshooting.md").write_text(
+            "Check Preferences → YARA Rules → YARA-X for YARA-X status.\n"
+        )
+        (root / "website/src/content/docs/docs/guides/guide-index.md").write_text(
+            "Preferences has 12 categories including the combined YARA Rules page.\n"
+        )
+        pages = desktop / "pages"
+        pages.mkdir(parents=True, exist_ok=True)
+        (pages / "Preferences.tsx").write_text(
+            'const item = { id: "yara", label: () => _("YARA Rules"), guide: "https://example.test/docs/guides/yara/" };\n'
+        )
+        (pages / "SettingsPreferences.tsx").write_text(
+            'if (selectedPage === "yara" || selectedPage === "yara_x") return <YaraPage />;\n'
+            "yara_rules_directory yara_enabled yara_tier yara.status yara.update\n"
+            "SUGGESTED_YARA_SOURCES YARA_EXAMPLE_RULES Rules Folder Enable YARA-X Rules\n"
+            "function YaraXSettings() { return <YaraXSettings />; }\n"
+            "docs/guides/settings/#local-yara-rules docs/guides/yara/\n"
         )
         (desktop / "suggestedYara.ts").write_text(
             "SUGGESTED_YARA_SOURCES; nothing is downloaded or enabled automatically\n"
@@ -147,6 +173,68 @@ class YaraBoundaryTests(unittest.TestCase):
             guide.unlink()
             failures = guard.check(root)
             self.assertTrue(any("YARA-X guide" in f for f in failures))
+
+    def test_merged_yara_preferences_retain_both_features(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            self.assertEqual(guard.check(root), [])
+            settings_preferences = root / "desktop/src/pages/SettingsPreferences.tsx"
+            settings_preferences.write_text(
+                settings_preferences.read_text().replace("yara_enabled", "yara_removed")
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("merged YARA Preferences page lost yara_enabled" in f for f in failures),
+                failures,
+            )
+
+    def test_separate_yara_x_category_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            preferences = root / "desktop/src/pages/Preferences.tsx"
+            preferences.write_text(
+                preferences.read_text().replace(
+                    'const item = { id: "yara",',
+                    'const item = { id: "yara_x", label: () => _("YARA-X"), guide: "x" };\n'
+                    'const merged = { id: "yara",',
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("YARA-X merged into YARA Rules, not a separate category" in f for f in failures),
+                failures,
+            )
+
+    def test_legacy_yara_x_route_alias_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            settings_preferences = root / "desktop/src/pages/SettingsPreferences.tsx"
+            settings_preferences.write_text(
+                settings_preferences.read_text().replace(
+                    'selectedPage === "yara" || selectedPage === "yara_x"',
+                    'selectedPage === "yara"',
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("legacy yara_x deep links" in f for f in failures),
+                failures,
+            )
+
+    def test_live_docs_stale_yara_x_tab_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            troubleshooting = root / "website/src/content/docs/docs/troubleshooting.md"
+            troubleshooting.write_text("Check Preferences → YARA-X for status.\n")
+            failures = guard.check(root)
+            self.assertTrue(
+                any("combined Preferences → YARA Rules page" in f for f in failures),
+                failures,
+            )
 
 
 if __name__ == "__main__":

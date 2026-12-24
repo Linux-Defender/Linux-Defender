@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 00:38-0500\n"
+"POT-Creation-Date: 2026-12-23 19:27-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -1962,7 +1962,10 @@ msgid ""
 "Virus database files exist but are not readable by this user. Use the ClamAV "
 "daemon backend or grant this user read access through your system's ClamAV "
 "configuration."
-msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+msgstr ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
 
 #: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
@@ -3091,7 +3094,7 @@ msgid "Scan"
 msgstr "Quét"
 
 #: desktop/src/App.tsx:127 desktop/src/appIndex.ts:91
-#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:39
+#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:41
 msgid "Database"
 msgstr "Cơ sở dữ liệu"
 
@@ -3120,7 +3123,7 @@ msgstr "Mạng"
 
 #: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1225
 #: desktop/src/App.tsx:1345 desktop/src/appIndex.ts:100
-#: desktop/src/pages/Preferences.tsx:211
+#: desktop/src/pages/Preferences.tsx:214
 msgid "Preferences"
 msgstr "Tùy chọn"
 
@@ -3135,7 +3138,7 @@ msgid "Results"
 msgstr "Kết quả"
 
 #: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:234
 msgid "Guide index"
 msgstr "Guide index"
 
@@ -3198,7 +3201,7 @@ msgstr "Save every pending change"
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:60
+#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:61
 msgid "Save"
 msgstr "Lưu"
 
@@ -3763,7 +3766,7 @@ msgstr "Hủy tất cả"
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:234
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
@@ -6845,83 +6848,78 @@ msgstr "Xem nhật ký quét"
 msgid "See detailed scan history"
 msgstr "Xem lịch sử quét chi tiết"
 
-#: desktop/src/pages/Preferences.tsx:28
+#: desktop/src/pages/Preferences.tsx:30
 msgid "App"
 msgstr "Ứng dụng"
 
-#: desktop/src/pages/Preferences.tsx:30
+#: desktop/src/pages/Preferences.tsx:32
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Behavior"
 msgstr "Hành vi"
 
-#: desktop/src/pages/Preferences.tsx:31 desktop/src/pages/Profiles.tsx:107
+#: desktop/src/pages/Preferences.tsx:33 desktop/src/pages/Profiles.tsx:107
 msgid "Exclusions"
 msgstr "Ngoại lệ"
 
-#: desktop/src/pages/Preferences.tsx:32
+#: desktop/src/pages/Preferences.tsx:34
 msgid "Device Scan"
 msgstr "Quét thiết bị"
 
-#: desktop/src/pages/Preferences.tsx:40
+#: desktop/src/pages/Preferences.tsx:42
 msgid "Scanner"
 msgstr "Trình quét"
 
-#: desktop/src/pages/Preferences.tsx:41
+#: desktop/src/pages/Preferences.tsx:43
 msgid "Scheduled"
 msgstr "Quét theo lịch"
 
-#: desktop/src/pages/Preferences.tsx:42
+#: desktop/src/pages/Preferences.tsx:44
 msgid "On-Access"
 msgstr "Quét thời gian thực"
 
-#: desktop/src/pages/Preferences.tsx:47
+#: desktop/src/pages/Preferences.tsx:49
 msgid "Online Checks"
 msgstr "Kiểm tra trực tuyến"
 
-#: desktop/src/pages/Preferences.tsx:49
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/Preferences.tsx:51
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "YARA Rules"
 msgstr "Quy tắc YARA"
 
-#: desktop/src/pages/Preferences.tsx:50
-#: desktop/src/pages/SettingsPreferences.tsx:341
-msgid "YARA-X"
-msgstr "YARA-X"
-
-#: desktop/src/pages/Preferences.tsx:51 desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:310
 #: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:302
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:302
 #: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:57
+#: desktop/src/pages/Preferences.tsx:58
 msgid "Support"
 msgstr "Hỗ trợ"
 
-#: desktop/src/pages/Preferences.tsx:59
+#: desktop/src/pages/Preferences.tsx:60
 msgid "Debug"
 msgstr "Gỡ lỗi"
 
-#: desktop/src/pages/Preferences.tsx:139
+#: desktop/src/pages/Preferences.tsx:142
 #: desktop/src/pages/SettingsPreferences.tsx:206
 msgid "Unable to load preferences: {error}"
 msgstr "Không tải được tùy chọn: {error}"
 
-#: desktop/src/pages/Preferences.tsx:188
+#: desktop/src/pages/Preferences.tsx:191
 #: desktop/src/pages/SettingsPreferences.tsx:220
 msgid "Could not save preference: {error}"
 msgstr "Không lưu được tùy chọn: {error}"
 
-#: desktop/src/pages/Preferences.tsx:205
+#: desktop/src/pages/Preferences.tsx:208
 msgid "Loading preferences…"
 msgstr "Đang tải tùy chọn…"
 
-#: desktop/src/pages/Preferences.tsx:213
+#: desktop/src/pages/Preferences.tsx:216
 msgid "Preference categories"
 msgstr "Danh mục tùy chọn"
 
@@ -8225,33 +8223,30 @@ msgstr "Quit completely"
 msgid "Always ask"
 msgstr "Luôn hỏi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "Không thể chọn thư mục quy tắc YARA: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:253
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "Không thể mở thư mục quy tắc YARA: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; for optional YARA "
-"Forge rules use the YARA-X tab."
-msgstr ""
-"Thêm quy tắc YARA cục bộ để ClamAV có thể nạp khi quét độc lập. Thư mục quy "
-"tắc này không được tải xuống hoặc cập nhật tự động; đối với quy tắc YARA "
-"Forge tùy chọn, hãy dùng thẻ YARA-X."
+"rules folder is not downloaded or updated automatically; optional YARA Forge "
+"rules are configured in the YARA-X section below."
+msgstr "Thêm quy tắc YARA cục bộ mà ClamAV có thể tải trong các lần quét độc lập. Thư mục quy tắc này không được tải xuống hoặc cập nhật tự động; các quy tắc YARA Forge tùy chọn được cấu hình trong phần YARA-X bên dưới."
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Rules Folder"
 msgstr "Thư mục quy tắc"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Chỉ tải các tệp thông thường .yar và .yara trong thư mục này."
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:262
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8261,7 +8256,7 @@ msgstr ""
 "bộ quét này khi có quy tắc; daemon được chọn rõ ràng không thể tải các quy "
 "tắc đó."
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:263
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -8269,11 +8264,11 @@ msgstr ""
 "Chỉ dùng quy tắc từ nguồn đáng tin cậy. ClamAV chỉ hỗ trợ một phần các quy "
 "tắc YARA."
 
-#: desktop/src/pages/SettingsPreferences.tsx:266
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:267
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8281,19 +8276,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8301,11 +8296,11 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:272
 msgid "Choose Folder"
 msgstr "Chọn thư mục"
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Open Folder"
 msgstr "Mở thư mục"
 
@@ -8361,6 +8356,10 @@ msgstr[0] "Bản phát hành {release}, {count} quy tắc"
 #: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Not downloaded"
 msgstr "Chưa tải xuống"
+
+#: desktop/src/pages/SettingsPreferences.tsx:341
+msgid "YARA-X"
+msgstr "YARA-X"
 
 #: desktop/src/pages/SettingsPreferences.tsx:341
 msgid ""
@@ -9859,6 +9858,15 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "Trình quét khả dụng"
+
+#~ msgid ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. This "
+#~ "rules folder is not downloaded or updated automatically; for optional "
+#~ "YARA Forge rules use the YARA-X tab."
+#~ msgstr ""
+#~ "Thêm quy tắc YARA cục bộ để ClamAV có thể nạp khi quét độc lập. Thư mục "
+#~ "quy tắc này không được tải xuống hoặc cập nhật tự động; đối với quy tắc "
+#~ "YARA Forge tùy chọn, hãy dùng thẻ YARA-X."
 
 #~ msgid "Live refresh is active every 3 seconds."
 #~ msgstr "Đang tự động làm mới sau mỗi 3 giây."

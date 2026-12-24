@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 00:38-0500\n"
+"POT-Creation-Date: 2026-12-23 19:27-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -1883,7 +1883,10 @@ msgid ""
 "Virus database files exist but are not readable by this user. Use the ClamAV "
 "daemon backend or grant this user read access through your system's ClamAV "
 "configuration."
-msgstr "Virus database files exist but are not readable by this user. Use the ClamAV daemon backend or grant this user read access through your system's ClamAV configuration."
+msgstr ""
+"Virus database files exist but are not readable by this user. Use the ClamAV "
+"daemon backend or grant this user read access through your system's ClamAV "
+"configuration."
 
 #: crates/linux-defender-core/src/host.rs:1692
 msgid "Daemon not responding: {error}"
@@ -2980,7 +2983,7 @@ msgid "Scan"
 msgstr "扫描"
 
 #: desktop/src/App.tsx:127 desktop/src/appIndex.ts:91
-#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:39
+#: desktop/src/pages/Database.tsx:303 desktop/src/pages/Preferences.tsx:41
 msgid "Database"
 msgstr "数据库"
 
@@ -3009,7 +3012,7 @@ msgstr "网络"
 
 #: desktop/src/App.tsx:141 desktop/src/App.tsx:1123 desktop/src/App.tsx:1225
 #: desktop/src/App.tsx:1345 desktop/src/appIndex.ts:100
-#: desktop/src/pages/Preferences.tsx:211
+#: desktop/src/pages/Preferences.tsx:214
 msgid "Preferences"
 msgstr "首选项"
 
@@ -3024,7 +3027,7 @@ msgid "Results"
 msgstr "结果"
 
 #: desktop/src/App.tsx:147 desktop/src/SectionIndex.tsx:96
-#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/pages/Index.tsx:73 desktop/src/pages/Preferences.tsx:234
 msgid "Guide index"
 msgstr "Guide index"
 
@@ -3081,7 +3084,7 @@ msgstr "Save every pending change"
 msgid "Everything is saved"
 msgstr "Everything is saved"
 
-#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:60
+#: desktop/src/App.tsx:1131 desktop/src/pages/Preferences.tsx:61
 msgid "Save"
 msgstr "保存"
 
@@ -3631,7 +3634,7 @@ msgstr "全部取消"
 msgid "On this page"
 msgstr "On this page"
 
-#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:231
+#: desktop/src/SectionIndex.tsx:95 desktop/src/pages/Preferences.tsx:234
 msgid "Open the guide index"
 msgstr "Open the guide index"
 
@@ -6667,83 +6670,78 @@ msgstr "查看扫描日志"
 msgid "See detailed scan history"
 msgstr "查看详细的扫描历史记录"
 
-#: desktop/src/pages/Preferences.tsx:28
+#: desktop/src/pages/Preferences.tsx:30
 msgid "App"
 msgstr "应用"
 
-#: desktop/src/pages/Preferences.tsx:30
+#: desktop/src/pages/Preferences.tsx:32
 #: desktop/src/pages/SettingsPreferences.tsx:698
 #: desktop/src/pages/SettingsPreferences.tsx:725
 msgid "Behavior"
 msgstr "行为"
 
-#: desktop/src/pages/Preferences.tsx:31 desktop/src/pages/Profiles.tsx:107
+#: desktop/src/pages/Preferences.tsx:33 desktop/src/pages/Profiles.tsx:107
 msgid "Exclusions"
 msgstr "排除项"
 
-#: desktop/src/pages/Preferences.tsx:32
+#: desktop/src/pages/Preferences.tsx:34
 msgid "Device Scan"
 msgstr "设备扫描"
 
-#: desktop/src/pages/Preferences.tsx:40
+#: desktop/src/pages/Preferences.tsx:42
 msgid "Scanner"
 msgstr "扫描器"
 
-#: desktop/src/pages/Preferences.tsx:41
+#: desktop/src/pages/Preferences.tsx:43
 msgid "Scheduled"
 msgstr "定时扫描"
 
-#: desktop/src/pages/Preferences.tsx:42
+#: desktop/src/pages/Preferences.tsx:44
 msgid "On-Access"
 msgstr "访问时扫描"
 
-#: desktop/src/pages/Preferences.tsx:47
+#: desktop/src/pages/Preferences.tsx:49
 msgid "Online Checks"
 msgstr "在线检查"
 
-#: desktop/src/pages/Preferences.tsx:49
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/Preferences.tsx:51
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "YARA Rules"
 msgstr "YARA 规则"
 
-#: desktop/src/pages/Preferences.tsx:50
-#: desktop/src/pages/SettingsPreferences.tsx:341
-msgid "YARA-X"
-msgstr "YARA-X"
-
-#: desktop/src/pages/Preferences.tsx:51 desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:310
 #: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:302
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:302
 #: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
-#: desktop/src/pages/Preferences.tsx:57
+#: desktop/src/pages/Preferences.tsx:58
 msgid "Support"
 msgstr "支持"
 
-#: desktop/src/pages/Preferences.tsx:59
+#: desktop/src/pages/Preferences.tsx:60
 msgid "Debug"
 msgstr "调试"
 
-#: desktop/src/pages/Preferences.tsx:139
+#: desktop/src/pages/Preferences.tsx:142
 #: desktop/src/pages/SettingsPreferences.tsx:206
 msgid "Unable to load preferences: {error}"
 msgstr "无法加载首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:188
+#: desktop/src/pages/Preferences.tsx:191
 #: desktop/src/pages/SettingsPreferences.tsx:220
 msgid "Could not save preference: {error}"
 msgstr "无法保存首选项：{error}"
 
-#: desktop/src/pages/Preferences.tsx:205
+#: desktop/src/pages/Preferences.tsx:208
 msgid "Loading preferences…"
 msgstr "正在加载首选项…"
 
-#: desktop/src/pages/Preferences.tsx:213
+#: desktop/src/pages/Preferences.tsx:216
 msgid "Preference categories"
 msgstr "首选项类别"
 
@@ -8040,33 +8038,30 @@ msgstr "Quit completely"
 msgid "Always ask"
 msgstr "始终询问"
 
-#: desktop/src/pages/SettingsPreferences.tsx:246
+#: desktop/src/pages/SettingsPreferences.tsx:245
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "无法选择 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:254
+#: desktop/src/pages/SettingsPreferences.tsx:253
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "无法打开 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid ""
 "Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; for optional YARA "
-"Forge rules use the YARA-X tab."
-msgstr ""
-"Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; for optional YARA "
-"Forge rules use the YARA-X tab."
+"rules folder is not downloaded or updated automatically; optional YARA Forge "
+"rules are configured in the YARA-X section below."
+msgstr "添加 ClamAV 在独立扫描期间可加载的本地 YARA 规则。此规则文件夹不会自动下载或更新；可选的 YARA Forge 规则在下方 YARA-X 部分中配置。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Rules Folder"
 msgstr "规则文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "仅加载此文件夹中的普通 .yar 和 .yara 文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:262
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8075,17 +8070,17 @@ msgstr ""
 "规则仅由独立 clamscan 后端使用。存在规则时，自动扫描会选择该后端；明确选择的"
 "守护进程后端无法加载这些规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:263
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
 msgstr "仅使用可信来源的规则。ClamAV 仅支持部分 YARA 规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:266
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:267
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8093,19 +8088,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:269
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8113,11 +8108,11 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:272
 msgid "Choose Folder"
 msgstr "选择文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Open Folder"
 msgstr "打开文件夹"
 
@@ -8171,6 +8166,10 @@ msgstr[0] "版本 {release}，{count} 条规则"
 #: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "Not downloaded"
 msgstr "未下载"
+
+#: desktop/src/pages/SettingsPreferences.tsx:341
+msgid "YARA-X"
+msgstr "YARA-X"
 
 #: desktop/src/pages/SettingsPreferences.tsx:341
 msgid ""
@@ -9641,6 +9640,15 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "扫描器可用"
+
+#~ msgid ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. This "
+#~ "rules folder is not downloaded or updated automatically; for optional "
+#~ "YARA Forge rules use the YARA-X tab."
+#~ msgstr ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. This "
+#~ "rules folder is not downloaded or updated automatically; for optional "
+#~ "YARA Forge rules use the YARA-X tab."
 
 #~ msgid "Live refresh is active every 3 seconds."
 #~ msgstr "已启用实时刷新，每 3 秒刷新一次。"

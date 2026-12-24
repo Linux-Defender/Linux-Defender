@@ -13,7 +13,7 @@ The search and result-count toolbar sits directly below the index summary, above
 
 1. **Start here** cards for a first scan, reviewing findings, checking system security, and tuning settings with direct guide links.
 2. **App views** in sidebar order. Each card opens the view and lists its sections as direct jump links.
-3. **Preferences** grouped exactly as in Preferences, with a direct link to every one of the 13 categories.
+3. **Preferences** grouped exactly as in Preferences, with a direct link to every one of the 12 categories, including the combined YARA Rules page.
 4. **Documentation and guides** grouped exactly as the documentation sidebar, with every guide, reference, and contributing page opening in your browser.
 
 Use the search field to filter views, sections, preference categories, and guides by any word. Clearing the field restores the full index.
@@ -30,7 +30,7 @@ Section links include the Protection Status, Latest scan, Protection checks, and
 
 ## Contextual guides in Preferences
 
-Each Preferences category now selects its matching **Learn more** destination in the help row: behavior and scanner guidance, exclusions, device scanning, database timeout, scheduling, on-access safety, local YARA rules, YARA-X, online checks, urlscan URL inspection, diagnostics, and host configuration save. Appearance, Language, YARA Rules, YARA-X, and System Information keep their own section-level **Learn more** links. Choosing a preference from the Guide index opens Preferences, selects that category, scrolls its panel into view, and moves keyboard focus there.
+Each Preferences category now selects its matching **Learn more** destination in the help row: behavior and scanner guidance, exclusions, device scanning, database timeout, scheduling, on-access safety, the combined YARA Rules page (local rules and YARA-X), online checks, urlscan URL inspection, diagnostics, and host configuration save. Appearance, Language, and System Information keep their own section-level **Learn more** links in Behavior, while the combined YARA Rules page keeps separate **Learn more** links for its YARA Rules and YARA-X sections. Choosing a preference from the Guide index opens Preferences, selects that category, scrolls its panel into view, and moves keyboard focus there.
 
 ## What stays the same
 
