@@ -50,6 +50,17 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 '<button>{_("Add urlscan API key")}</button>\n'
                 '<button>{_("Add VirusTotal API key")}</button>\n'
                 '<strong>{_("Combined assessment — Partial")}</strong>\n'
+                "combined-assessment-summary combined-result-grid\n"
+                '<article className="combined-result-card">\n'
+                '<strong>{_("Submission accepted")}</strong>\n'
+                'p>{_("Visibility: {visibility}")}</p>\n'
+                'p>{_("{detections} of {total} URL engines reported suspicious or malicious")}</p>\n'
+                "function virusTotalResultTitle() {}\n"
+                "function visibilityLabel() {}\n"
+                'errorMessage(outcome.reason)\n'
+                '<button>{_("Open urlscan result")}</button>\n'
+                '<button>{_("Open VirusTotal analysis")}</button>\n'
+                '<article className="combined-result-card">\n'
                 '<summary>{_("Advanced: choose one service")}</summary>\n'
                 '<details className="preference-section form-section url-advanced">\n'
                 '<div aria-label={_("URL scan service")} />\n'
@@ -110,13 +121,16 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             ),
             "website/src/content/docs/docs/guides/scanning.md": (
                 "best available services automatically marked **Partial** inline **Add … API key** action Advanced: choose one service\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
             ),
             "website/src/content/docs/docs/guides/settings.md": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "website/mdx-reference/guides_settings.mdx": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "website/src/content/docs/docs/reference/configuration.md": (
@@ -127,16 +141,19 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             ),
             "website/src/content/docs/docs/guides/faq.md": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
+                "one detailed card per service open-report button\n"
             ),
             "website/mdx-reference/guides_faq.mdx": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
+                "one detailed card per service open-report button\n"
             ),
             "docs/UI-INVENTORY.md": (
                 "Automatic best-available Website URL inspection inline add-key guidance optional Advanced\n"
+                "one detailed result card per service Open urlscan result Open VirusTotal analysis\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "docs/clamui-fork/PARITY-MATRIX.md": (
-                "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance\n"
+                "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance detailed result card per service\n"
             ),
         }
         for rel, content in files.items():
@@ -193,6 +210,24 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             configuration.write_text(configuration.read_text().replace(guard.KEY_FORMAT, "key formats unspecified"))
             failures = guard.check(root)
             self.assertTrue(any("shared provider key format guidance" in f for f in failures), failures)
+
+    def test_combined_result_details_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            page = root / "desktop/src/pages/Urlscan.tsx"
+            page.write_text(page.read_text().replace('{detections} of {total} URL engines reported suspicious or malicious', 'engine summary'))
+            failures = guard.check(root)
+            self.assertTrue(any("engine summary" in f or "URL engines" in f for f in failures), failures)
+
+    def test_raw_service_error_prefix_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            page = root / "desktop/src/pages/Urlscan.tsx"
+            page.write_text(page.read_text().replace("errorMessage(outcome.reason)", "String(outcome.reason)"))
+            failures = guard.check(root)
+            self.assertTrue(any("errorMessage()" in f for f in failures), failures)
 
     def test_non_conservative_verdict_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

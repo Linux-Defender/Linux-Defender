@@ -3,9 +3,11 @@
 
 One URL and one confirmation must run every configured service, degrade to the
 available service with a clear Partial verdict and inline key guidance when a
-key is missing, keep manual single-provider selection only in the advanced
-disclosure, and never weaken the conservative combined verdict or consent
-boundary. VirusTotal and urlscan.io key panels must share one source of
+key is missing, show one detailed result card per service with its status,
+details and direct open-result button inside the combined assessment, keep
+manual single-provider selection only in the advanced disclosure, keep raw
+Error: prefixes out of service errors, and never weaken the conservative
+combined verdict or consent boundary. VirusTotal and urlscan.io key panels must share one source of
 guidance/validation text so their descriptions cannot drift apart again.
 Docs and MDX mirrors must describe the automatic behavior, not the retired
 manual "Both services" default, and must state both key formats consistently.
@@ -98,12 +100,27 @@ def check(root: Path = ROOT) -> list[str]:
             '"Advanced: choose one service"',
             "url-advanced",
             "url-service-readiness",
+            "combined-assessment-summary",
+            "combined-result-grid",
+            '"combined-result-card"',
+            '"Submission accepted"',
+            '"Visibility: {visibility}"',
+            '"{detections} of {total} URL engines reported suspicious or malicious"',
+            '"Open urlscan result"',
+            '"Open VirusTotal analysis"',
+            "function virusTotalResultTitle(",
+            "function visibilityLabel(",
+            "errorMessage(outcome.reason)",
             "urlscan.io will be skipped because its API key is not configured; the result will be partial.",
             "VirusTotal will be skipped because its API key is not configured; the result will be partial.",
         ),
         "URL inspection page",
         failures,
     )
+    if page.count('className="combined-result-card"') != 2:
+        failures.append("both URL service results must render through combined-result-card elements")
+    if "String(outcome.reason)" in page:
+        failures.append("URL service errors must use errorMessage() instead of raw String() prefixes")
     advanced = page.find('className="preference-section form-section url-advanced"')
     provider_group = page.find('aria-label={_("URL scan service")}')
     if advanced < 0 or provider_group < 0 or advanced >= provider_group:
@@ -145,28 +162,41 @@ def check(root: Path = ROOT) -> list[str]:
             "marked **Partial**",
             "inline **Add … API key** action",
             "Advanced: choose one service",
+            "one detailed card per service",
+            "Open urlscan result",
+            "Open VirusTotal analysis",
         ),
         "website/src/content/docs/docs/guides/settings.md": (
             "automatically with both VirusTotal and urlscan",
             "marked **Partial**",
             "Add … API key",
             "Advanced: choose one service",
+            "one detailed card per service",
+            "Open urlscan result",
+            "Open VirusTotal analysis",
         ),
         "website/mdx-reference/guides_settings.mdx": (
             "automatically with both VirusTotal and urlscan",
             "marked **Partial**",
             "Add … API key",
             "Advanced: choose one service",
+            "one detailed card per service",
+            "Open urlscan result",
+            "Open VirusTotal analysis",
         ),
         "website/src/content/docs/docs/guides/faq.md": (
             "automatically checks the URL with both VirusTotal and urlscan",
             "marked **Partial**",
             "Advanced: choose one service",
+            "one detailed card per service",
+            "open-report button",
         ),
         "website/mdx-reference/guides_faq.mdx": (
             "automatically checks the URL with both VirusTotal and urlscan",
             "marked **Partial**",
             "Advanced: choose one service",
+            "one detailed card per service",
+            "open-report button",
         ),
     }
     for rel, markers in docs.items():
@@ -280,6 +310,9 @@ def check(root: Path = ROOT) -> list[str]:
             "Automatic best-available Website URL inspection",
             "inline add-key guidance",
             "optional Advanced",
+            "one detailed result card per service",
+            "Open urlscan result",
+            "Open VirusTotal analysis",
             KEY_FORMAT,
         ),
         "UI inventory",
@@ -307,6 +340,7 @@ def check(root: Path = ROOT) -> list[str]:
             "best available, one confirmation",
             "optional **Advanced: choose one service**",
             "partial missing-key guidance",
+            "detailed result card per service",
         ),
         "parity matrix",
         failures,

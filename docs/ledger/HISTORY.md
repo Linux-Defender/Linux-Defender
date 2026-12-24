@@ -1,3 +1,26 @@
+## 2026-12-24 Combined Website URL result cards and error cleanup
+
+The combined URL assessment previously showed only short status rows beside the
+summary. `desktop/src/pages/Urlscan.tsx` now renders one detailed result card per
+service inside the **Combined assessment**: urlscan.io shows submission status,
+visibility and **Open urlscan result**; VirusTotal shows status, verdict title,
+engine detection count or error and **Open VirusTotal analysis**; missing keys
+show inline **Add … API key** guidance and the skip explanation. The summary
+keeps its conservative verdict logic and gains a state icon, and
+`desktop/src/styles.css` lays the cards out in a responsive grid that stacks at
+360 px. Rejected service requests now pass through `errorMessage()` so the cards
+do not show raw `Error:` prefixes.
+
+`desktop/a11y/flows.mjs` covers both cards' details, both open-result IPC calls,
+detected-plus-error rendering, the partial/missing-key details and the 360 px
+layout. `scripts/check-url-inspection-boundary.py` now has 9 mutation tests for
+the combined cards, details and error helper; support-parity/cross-layer
+contracts, scanning/settings/FAQ/troubleshooting guides, MDX mirrors, UI
+inventory, parity matrix and ledger records are synced. No new UI strings were
+added (catalogs remain 2,047 messages; Japanese draft 1,397/2,047). Boundary
+unchanged: no live privileged/Polkit action, package install, service change,
+desktop/tray click, external submission, store upload or malware sample.
+
 ## 2026-12-24 Shared VirusTotal/urlscan.io API-key guidance and validation
 
 The owner's screenshots showed the VirusTotal and urlscan.io Preferences

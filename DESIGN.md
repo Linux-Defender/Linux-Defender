@@ -123,6 +123,13 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   Both feature sets, their settings keys, their contextual **Learn more**
   links, and the legacy `yara_x` deep link stay reachable; no second YARA-X
   category button is rendered.
+- **Combined URL result cards:** the automatic Website URL check leads with a
+  conservative **Combined assessment** summary and then one detailed card per
+  service inside the same notice. Each card carries its status, explanatory
+  details (urlscan visibility, VirusTotal verdict/engine counts or errors) and
+  its own **Open urlscan result** / **Open VirusTotal analysis** button or
+  inline missing-key action; the cards sit side by side when space allows and
+  stack at narrow widths without horizontal overflow.
 - **Scan overview and result focus:** **Scan overview** sits directly under
   **On this page** and above the **Files & Folders** / **Website URL** tabs, so
   the tab values sit beneath the overview like they do in other views, before any

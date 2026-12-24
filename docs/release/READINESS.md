@@ -6,6 +6,33 @@ Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-24, for the next model)
 
+### Update 2026-12-24 (Combined Website URL result cards)
+
+- `desktop/src/pages/Urlscan.tsx` keeps the automatic URL flow, one
+  confirmation, conservative `combinedVerdict`, cancellation, privacy/SSRF
+  guards and advanced single-service override, and now renders a detailed
+  result card for each service inside the **Combined assessment**: urlscan.io
+  submission status, visibility and **Open urlscan result**; VirusTotal status,
+  verdict title, engine detection count/error and **Open VirusTotal analysis**;
+  missing keys show inline **Add … API key** guidance and the skip explanation.
+- Rejected service requests now use `errorMessage()` so raw `Error:` prefixes
+  stay out of the cards. `desktop/src/styles.css` adds a responsive
+  `.combined-result-grid`/`.combined-result-card` layout that stacks at narrow
+  widths without overflow.
+- `desktop/a11y/flows.mjs` covers both cards' details, both open-result calls,
+  detected-plus-error rendering, partial/missing-key details and the 360 px
+  layout. `scripts/check-url-inspection-boundary.py` now has 9 mutation tests;
+  support-parity and cross-layer contracts, scanning/settings/FAQ/troubleshooting
+  guides plus MDX mirrors, UI inventory, parity matrix and ledger records are
+  synced. No new UI strings were introduced; catalogs remain 2,047 messages
+  (Japanese draft 1,397/2,047).
+- Proof: desktop typecheck/build, 196 Bun tests, 56 Playwright flows, axe,
+  website check/build, 14/14 screenshot recapture with refreshed
+  `screenshots/verified.json` (manifest/AppStream unchanged), full static/deep
+  audit. `v0.8.1` remains latest; no tag. Boundary unchanged: no live
+  privileged/Polkit action, package install, service change, desktop/tray
+  click, external submission, store upload or malware sample.
+
 ### Update 2026-12-24 (Shared VirusTotal/urlscan.io API-key guidance and validation)
 
 - `desktop/src/providerKeys.ts` is the single source for both providers' key

@@ -155,10 +155,13 @@
         "missingProviders(mode, availability)",
         "Promise.allSettled(targets.map",
         "Advanced: choose one service",
-        "Combined assessment \u2014 Partial",
-        "openKeyEntry"
+        "Combined assessment — Partial",
+        "openKeyEntry",
+        "combined-result-grid",
+        "combined-result-card",
+        "errorMessage(outcome.reason)"
       ],
-      "reason": "The Website URL page must default to automatic best-available execution, mark partial results, offer inline key entry, and keep manual selection opt-in."
+      "reason": "The Website URL page must default to automatic best-available execution, show one detailed result card per service with its status/details/open-result link, mark partial results, offer inline key entry, keep service errors free of raw Error: prefixes, and keep manual selection opt-in."
     },
     {
       "name": "scheduler-dual-backend-cleanup",

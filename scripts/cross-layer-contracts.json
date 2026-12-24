@@ -494,24 +494,30 @@
     },
     {
       "id": "combined-url-inspection",
-      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs, with both providers, partial guidance, optional advanced override and the conservative combined verdict.",
+      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs, with both providers, one detailed result card per service with its status/details/open-result buttons, partial guidance, optional advanced override and the conservative combined verdict.",
       "layers": {
         "frontend": [
           "modeProviders",
           "missingProviders",
           "Both services",
           "Combined assessment — Partial",
-          "combinedVerdict"
+          "combinedVerdict",
+          "combined-result-grid",
+          "combined-result-card",
+          "Open urlscan result",
+          "Open VirusTotal analysis"
         ],
         "site": [
           "best available services automatically",
           "Advanced: choose one service",
-          "Combined assessment"
+          "Combined assessment",
+          "one detailed card per service"
         ],
         "docs": [
           "Automatic best-available Website URL inspection",
           "optional Advanced",
-          "inline add-key guidance"
+          "inline add-key guidance",
+          "one detailed result card per service"
         ]
       }
     },

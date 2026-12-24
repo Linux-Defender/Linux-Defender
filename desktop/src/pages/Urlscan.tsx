@@ -55,6 +55,21 @@ function virusTotalStatusLabel(status: string): string {
   return _("unknown");
 }
 
+function virusTotalResultTitle(result: VirusTotalSubmission): string {
+  if (result.status === "detected") return _("VirusTotal reported detections");
+  if (result.status === "clean") return _(
+    // Translators: The em dash is a prose break; use target-language punctuation.
+    "Analysis complete — no detections reported"
+  );
+  if (result.status === "pending") return _("Analysis is still processing");
+  if (result.status === "rate_limited") return _("VirusTotal rate limit reached");
+  return _("VirusTotal analysis failed");
+}
+
+function visibilityLabel(visibility: string): string {
+  return VISIBILITIES.find((item) => item.id === visibility)?.label() ?? _("Unknown");
+}
+
 export default function Urlscan({ active }: { active: boolean }): JSX.Element {
   const [mode, setMode] = useState<InspectionMode>("auto");
   const [urlscanStatus, setUrlscanStatus] = useState<KeyStatus | null>(null);
@@ -215,7 +230,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       }));
       const errors: Partial<Record<UrlProvider, string>> = {};
       outcomes.forEach((outcome, index) => {
-        if (outcome.status === "rejected") errors[targets[index]] = String(outcome.reason);
+        if (outcome.status === "rejected") errors[targets[index]] = errorMessage(outcome.reason);
       });
       if (token !== submissionToken.current) return;
       setServiceErrors(errors);
@@ -309,19 +324,34 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
     const error = serviceErrors[service];
     const missing = missingTargets.includes(service);
     if (service === "urlscan") {
-      return <div className="combined-service" key="urlscan">
-        <strong>{_("urlscan.io")}</strong>
-        <span>{error ? _("Could not submit: {error}", { error }) : urlscanResult ? _("Result available for review") : missing ? _("Not configured") : _("Not submitted")}</span>
-        {missing ? <button className="button" type="button" onClick={() => openKeyEntry("urlscan")}>{_("Add urlscan API key")}</button> : urlscanResult ? <button className="button" type="button" onClick={() => safeOpen(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button> : null}
-      </div>;
+      const result = urlscanResult;
+      const state = error ? _("Could not submit: {error}", { error }) : result ? _("Result available for review") : missing ? _("Not configured") : _("Not submitted");
+      return <article className="combined-result-card" key="urlscan">
+        <div className="combined-result-head">
+          <strong>{_("urlscan.io")}</strong>
+          <span className="combined-result-status">{state}</span>
+        </div>
+        {result ? <div className="combined-result-detail">
+          <p><strong>{_("Submission accepted")}</strong></p>
+          <p>{_("Visibility: {visibility}", { visibility: visibilityLabel(result.visibility) })}</p>
+        </div> : missing ? <p className="combined-result-detail">{_("urlscan.io will be skipped because its API key is not configured; the result will be partial.")}</p> : null}
+        {missing ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => openKeyEntry("urlscan")}>{_("Add urlscan API key")}</button></div> : result ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => safeOpen(result.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
+      </article>;
     }
     const result = virusTotalResult;
     const status = result ? virusTotalStatusLabel(result.status) : missing ? _("Not configured") : _("Not submitted");
-    return <div className="combined-service" key="virustotal">
-      <strong>{_("VirusTotal")}</strong>
-      <span>{error ? _("Could not submit: {error}", { error }) : result ? _("Status: {status}", { status }) : status}</span>
-      {missing ? <button className="button" type="button" onClick={() => openKeyEntry("virustotal")}>{_("Add VirusTotal API key")}</button> : result?.analysis_url ? <button className="button" type="button" onClick={() => safeOpen(result.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}
-    </div>;
+    return <article className="combined-result-card" key="virustotal">
+      <div className="combined-result-head">
+        <strong>{_("VirusTotal")}</strong>
+        <span className="combined-result-status">{error ? _("Could not submit: {error}", { error }) : result ? _("Status: {status}", { status }) : status}</span>
+      </div>
+      {result ? <div className="combined-result-detail">
+        <p><strong>{virusTotalResultTitle(result)}</strong></p>
+        {result.status === "clean" || result.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: result.detections, total: result.total_engines })}</p> : null}
+        {result.error_message ? <p>{result.error_message}</p> : null}
+      </div> : missing ? <p className="combined-result-detail">{_("VirusTotal will be skipped because its API key is not configured; the result will be partial.")}</p> : null}
+      {missing ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => openKeyEntry("virustotal")}>{_("Add VirusTotal API key")}</button></div> : result?.analysis_url ? <div className="combined-result-actions"><button className="button" type="button" onClick={() => safeOpen(result.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button></div> : null}
+    </article>;
   });
 
   return <div className="settings-preferences urlscan-page">
@@ -348,15 +378,18 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         : <p key="virustotal">{_("VirusTotal adds submitted and queried URLs to its dataset, where they may be shared with its community and security partners. Never submit login links, session tokens, private/internal URLs, or confidential information.")}</p>)}</div></div>
       {error ? <p className="notice error" role="alert">{error}</p> : null}
       {mode !== "auto" && submittedTargets.some((service) => serviceErrors[service]) ? <p className="notice error" role="alert">{mode === "urlscan" ? _("urlscan could not submit this URL") : _("VirusTotal could not check this URL")}: {submittedTargets.map((service) => serviceErrors[service]).filter(Boolean).join(" ")}</p> : null}
-      {mode === "auto" && attempted && (urlscanResult || virusTotalResult || Object.keys(serviceErrors).length > 0 || missingTargets.length > 0) ? <div className={`notice ${verdict === "detected" || verdict === "partial" || verdict === "pending" || verdict === "unavailable" ? "warning" : "success"}`} role="status">
-        <div><strong>{verdict === "partial" ? _("Combined assessment — Partial") : _("Combined assessment")}</strong><p>{combinedMessage(verdict)}</p></div>
-        <div className="combined-results">{serviceRows}</div>
+      {mode === "auto" && attempted && (urlscanResult || virusTotalResult || Object.keys(serviceErrors).length > 0 || missingTargets.length > 0) ? <div className={`notice combined-assessment ${verdict === "detected" || verdict === "partial" || verdict === "pending" || verdict === "unavailable" ? "warning" : "success"}`} role="status">
+        <div className="combined-assessment-summary">
+          <Icon name={verdict === "clean" ? "check-circle" : verdict === "unavailable" ? "minus-circle" : "warning"} />
+          <div>
+            <strong>{verdict === "partial" ? _("Combined assessment — Partial") : _("Combined assessment")}</strong>
+            <p>{combinedMessage(verdict)}</p>
+          </div>
+        </div>
+        <div className="combined-results combined-result-grid">{serviceRows}</div>
       </div> : null}
-      {mode !== "auto" && urlscanResult ? <div className="notice success" role="status"><div><strong>{_("Submission accepted")}</strong><p>{_("Visibility: {visibility}", { visibility: VISIBILITIES.find((item) => item.id === urlscanResult.visibility)?.label() ?? _("Unknown") })}</p></div><button className="button" type="button" onClick={() => safeOpen(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
-      {mode !== "auto" && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : virusTotalResult.status === "pending" ? "warning" : "success"}`} role="status"><div><strong>{virusTotalResult.status === "detected" ? _("VirusTotal reported detections") : virusTotalResult.status === "clean" ? _(
-          // Translators: The em dash is a prose break; use target-language punctuation.
-          "Analysis complete — no detections reported"
-        ) : virusTotalResult.status === "pending" ? _("Analysis is still processing") : virusTotalResult.status === "rate_limited" ? _("VirusTotal rate limit reached") : _("VirusTotal analysis failed")}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => safeOpen(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
+      {mode !== "auto" && urlscanResult ? <div className="notice success" role="status"><div><strong>{_("Submission accepted")}</strong><p>{_("Visibility: {visibility}", { visibility: visibilityLabel(urlscanResult.visibility) })}</p></div><button className="button" type="button" onClick={() => safeOpen(urlscanResult.result_url)}><Icon name="external-link" />{_("Open urlscan result")}</button></div> : null}
+      {mode !== "auto" && virusTotalResult ? <div className={`notice ${virusTotalResult.status === "detected" ? "warning" : virusTotalResult.status === "error" || virusTotalResult.status === "rate_limited" ? "error" : virusTotalResult.status === "pending" ? "warning" : "success"}`} role="status"><div><strong>{virusTotalResultTitle(virusTotalResult)}</strong>{virusTotalResult.status === "clean" || virusTotalResult.status === "detected" ? <p>{_("{detections} of {total} URL engines reported suspicious or malicious", { detections: virusTotalResult.detections, total: virusTotalResult.total_engines })}</p> : null}{virusTotalResult.error_message ? <p>{virusTotalResult.error_message}</p> : null}</div>{virusTotalResult.analysis_url ? <button className="button" type="button" onClick={() => safeOpen(virusTotalResult.analysis_url!)}><Icon name="external-link" />{_("Open VirusTotal analysis")}</button> : null}</div> : null}
       <div className="button-row"><button className="button primary" type="button" disabled={busy || !isPublicHttpUrl(url)} onClick={review}>{busy ? _("Submitting…") : _("Review submission")}</button>{busy ? <button className="button" type="button" onClick={() => void cancelSubmission()}>{_("Cancel scan")}</button> : null}</div>
     </section>
 
@@ -425,7 +458,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
         ? <p key="urlscan">{_("urlscan will visit this URL and store page activity. The service receives the full URL, including its query string.")}</p>
         : <p key="virustotal">{_("VirusTotal will submit this URL for analysis and add it to its dataset, where it may be shared with its community and security partners.")}</p>)}</div>
       {missingTargets.length > 0 && submittedTargets.length > 0 ? <p className="notice warning">{missingTargets.includes("urlscan") ? _("urlscan.io will be skipped because its API key is not configured; the result will be partial.") : _("VirusTotal will be skipped because its API key is not configured; the result will be partial.")}</p> : null}
-      <dl className="about-details"><dt>{_("URL")}</dt><dd><code className="path-value">{url.trim()}</code></dd>{submittedTargets.includes("urlscan") ? <><dt>{_("Visibility")}</dt><dd>{VISIBILITIES.find((item) => item.id === visibility)?.label() ?? _("Unknown")}</dd></> : null}</dl>
+      <dl className="about-details"><dt>{_("URL")}</dt><dd><code className="path-value">{url.trim()}</code></dd>{submittedTargets.includes("urlscan") ? <><dt>{_("Visibility")}</dt><dd>{visibilityLabel(visibility)}</dd></> : null}</dl>
       {submittedTargets.includes("urlscan") ? <p>{visibilityDescription}</p> : null}
       <div className="dialog-actions"><button className="button" type="button" disabled={busy} onClick={() => setConfirm(false)}>{_("Cancel")}</button><button className="button primary" type="button" disabled={busy} onClick={() => void submit()}>{busy ? _("Submitting…") : _("Submit URL")}</button></div>
     </Modal> : null}
