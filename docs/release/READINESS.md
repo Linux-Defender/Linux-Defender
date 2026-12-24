@@ -2,9 +2,29 @@
 
 Index: [release](README.md).
 
-Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
+Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri runtime, React frontend, website, docs, catalogs, images, packaging, workflows, MCP/skills, and upstream references.
 
-## Current handoff state (2026-12-23, for the next model)
+## Current handoff state (2026-12-24, for the next model)
+
+### Update 2026-12-24 (ClamUI all-tabs/security recheck and merged YARA parity)
+
+- Live upstream recheck on 2026-12-24 confirmed no drift from `99984e98`:
+  `master` head and pushed date unchanged, latest release `v0.6.2`, 33 open /
+  229 closed issues, 0 open / 410 closed PRs, Actions green on `99984e98`
+  including the scheduled Desktop Accessibility run, and repository tabs/
+  branches unchanged; `check-upstream-freshness.py` reports `drift: []` and
+  `errors: []`.
+- Security tab: two public GHSAs (`GHSA-xhhj-qvvr-vhwq` quarantine TOCTOU
+  affecting 0.1.7/0.1.8; `GHSA-c589-mg3q-9cp4` clamd misconfiguration affecting
+  `<0.1.5`) and upstream `SECURITY.md` were reviewed; local root-fd quarantine
+  checks and backend-selection/Auto-fallback guards cover both. GitHub
+  code-scanning/Dependabot/vulnerability/secret-scanning alert APIs return
+  403/404 for this token, documented as a coverage boundary.
+- The merged YARA Rules/YARA-X Preferences page, docs/MDX mirrors, catalogs
+  (2,045 messages), guides and parity guards remain consistent with no change
+  needed. No code, packaging, pin, lock or screenshot changed. Proof:
+  `check-all.sh`, full `deep-audit.sh --no-report` and workflows on the pushed
+  tip; boundary unchanged and `v0.8.1` remains latest with no new tag.
 
 ### Update 2026-12-23 (YARA-X-first merged card refinement)
 

@@ -781,6 +781,38 @@ Reviewed the default branch at `1b7bffcde9d18c7db27df60b7960bf5192112509` togeth
 
 
 
+## ClamUI all-tabs verification (2026-12-24, `99984e98`)
+
+Rechecked every live ClamUI repository surface on 2026-12-24. The default branch
+`master` was still at `99984e98eccf59c74d1cb88587b87651ca6118ab` (pushed
+2026-12-23T08:55:19Z), the latest release/tag was still `v0.6.2`
+(2026-12-05T15:20:08Z), and repository metadata still reported issues,
+projects, wiki and pages enabled, discussions disabled, ten branches under the
+existing `master`/release/PR-asset/QA lines, and successful Actions runs on
+`99984e98` including the scheduled Desktop Accessibility run. Live tracker
+counts were **33 open issues / 229 closed issues** and **0 open pull requests /
+410 closed pull requests**; all four issue/PR snapshots were retrieved, the 33
+open issue bodies and labels were re-read, and the closed histories remain
+covered by the dated sweeps above through the inherited `v0.6.2` tree. No new
+commit, issue, PR, release or branch appeared since the 2026-12-23 review, and
+`python3 scripts/check-upstream-freshness.py` reported `drift: []` and
+`errors: []`. No app, catalog, packaging, pin, lock or screenshot change was
+needed.
+
+The Security tab was checked from the public API: two published advisories
+exist, [GHSA-xhhj-qvvr-vhwq](https://github.com/advisories/GHSA-xhhj-qvvr-vhwq)
+(high, quarantine scan-to-move TOCTOU, affected `0.1.7`/`0.1.8`) and
+[GHSA-c589-mg3q-9cp4](https://github.com/advisories/GHSA-c589-mg3q-9cp4)
+(medium, clamd scanner misconfiguration, `<0.1.5`, fixed in `0.1.6`), and
+upstream ships a private-reporting `SECURITY.md`. Both advisories predate this
+fork tree and are covered locally: quarantine uses root-fd
+`openat`/`O_NOFOLLOW` with name-identity and unlink checks
+(`crates/linux-defender-core/src/quarantine.rs` and its tests), while explicit
+backend selection, Auto fallback and guard tests cover the clamd
+misconfiguration. GitHub's code-scanning, Dependabot, vulnerability and
+secret-scanning alert endpoints still return 403/404 for this token, so hidden
+alerts are an explicit coverage boundary and are not claimed as inspected.
+
 ## ClamUI issue #674 review and tracker refresh (2026-12-23, `99984e98`)
 
 The manual Upstream Freshness run on `bf1d354a` reported only a

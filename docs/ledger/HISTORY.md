@@ -1,3 +1,37 @@
+## 2026-12-24 Upstream ClamUI all-tabs/security verification
+
+The owner asked to confirm nothing from ClamUI was missed across its repository,
+issues, pull requests, Actions and Security tabs, and that the merged YARA
+Preferences/docs stay consistent. A live API pass on 2026-12-24 confirmed no
+drift from the `99984e98` pin: default branch `master`, pushed
+2026-12-23T08:55:19Z, latest release/tag `v0.6.2`, 33 open / 229 closed issues,
+0 open / 410 closed PRs, all Actions runs on `99984e98` successful including
+the scheduled Desktop Accessibility run, and repository metadata unchanged
+(issues/projects/wiki/pages enabled, discussions disabled, ten branches). The
+four issue/PR snapshots were retrieved in full (the closed issue endpoint
+returned 639 items including 410 PRs, plus 410 closed PRs), all 33 open issue
+bodies/labels were re-read, and closed histories remain dispositioned in the
+dated parity sweeps above and the inherited `v0.6.2` tree. No new upstream item
+or behavior gap was found.
+
+Security was rechecked from public data: two published GHSAs
+(`GHSA-xhhj-qvvr-vhwq` high quarantine TOCTOU affecting `0.1.7`/`0.1.8`;
+`GHSA-c589-mg3q-9cp4` medium clamd misconfiguration affecting `<0.1.5`, fixed
+in `0.1.6`) and an upstream private-reporting `SECURITY.md`. Local quarantine
+root-fd `openat`/`O_NOFOLLOW`/name-identity checks and backend-selection/Auto
+fallback guards/tests cover both patterns. GitHub's code-scanning, Dependabot,
+vulnerability and secret-scanning alert endpoints remain 403/404 for this
+token; hidden alerts are an explicit coverage limit, not claimed clean.
+
+The merged YARA Rules page and its docs/MDX mirrors/catalogs/guards were
+reconfirmed unchanged (12 Preferences categories, 2,045 messages), and no
+application, catalog, packaging, pin, lock or screenshot file changed in this
+pass. Proof: `check-upstream-freshness.py` reports `drift: []` and
+`errors: []`; `check-all.sh`, full `deep-audit.sh --no-report` and workflows on
+the recorded tip pass; boundary unchanged (no live Polkit/install/service/
+desktop click/external submission/store upload/malware; `v0.8.1` remains latest,
+no new tag).
+
 ## 2026-12-23 YARA-X-first merged YARA Preferences card refinement
 
 The owner asked to refine the additive merge so **YARA-X** sits at the top and
