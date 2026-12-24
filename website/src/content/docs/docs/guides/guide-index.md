@@ -30,7 +30,7 @@ Section links include the Protection Status, Latest scan, Protection checks, and
 
 ## Contextual guides in Preferences
 
-Each Preferences category now selects its matching **Learn more** destination in the help row: behavior and scanner guidance, exclusions, device scanning, database timeout, scheduling, on-access safety, the combined YARA Rules page (local rules and YARA-X), online checks, urlscan URL inspection, diagnostics, and host configuration save. Appearance, Language, and System Information keep their own section-level **Learn more** links in Behavior, while the combined YARA Rules page keeps **Learn more** links on its top YARA-X card and its Local ClamAV YARA rules group. Choosing a preference from the Guide index opens Preferences, selects that category, scrolls its panel into view, and moves keyboard focus there.
+Each Preferences category now selects its matching **Learn more** destination in the help row: behavior and scanner guidance, exclusions, device scanning, database timeout, scheduling, on-access safety, the combined YARA Rules page (YARA-X card with local rules inside), online checks, urlscan URL inspection, diagnostics, and host configuration save. Appearance, Language, and System Information keep their own section-level **Learn more** links in Behavior, while the combined YARA Rules page keeps **Learn more** links on its top YARA-X card and its Local ClamAV YARA rules group. Choosing a preference from the Guide index opens Preferences, selects that category, scrolls its panel into view, and moves keyboard focus there.
 
 ## What stays the same
 

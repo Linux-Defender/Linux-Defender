@@ -28,7 +28,7 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
   check/build (51 pages), 34 website axe runs, 14/14 pixel-identical screenshot
   recapture with refreshed `screenshots/verified.json` digest (manifest and
   AppStream pins unchanged), and visual inspection of the rendered 900x700
-  page. Full static/deep audit and workflows are checked on the pushed tip.
+  page. README documentation links mirror the upstream ClamUI README (optional YARA guide, Translate, Contributing) and stale YARA wording in the fork status/guide index is corrected. Full static/deep audit and workflows are checked on the pushed tip.
   Boundary unchanged: no live privileged/Polkit action, package install,
   service change, desktop pointer/tray click, external submission, store
   upload or real malware sample was run. `v0.8.1` remains the latest published

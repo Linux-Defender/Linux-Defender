@@ -6,7 +6,7 @@
 
 A modern Linux desktop interface for ClamAV, built with Rust, Tauri, and a React frontend.
 
-[Get Linux Defender](website/src/content/docs/docs/download.md) (published at `/Linux-Defender/docs/download/` on the site) · [Website](https://linux-defender.github.io/Linux-Defender/) · [Documentation](https://linux-defender.github.io/Linux-Defender/docs/) · [Releases](https://github.com/Linux-Defender/Linux-Defender/releases) · [Blog](https://linux-defender.github.io/Linux-Defender/blog/) · [Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions) · [Issues](https://github.com/Linux-Defender/Linux-Defender/issues) · [Security](SECURITY.md)
+[Get Linux Defender](website/src/content/docs/docs/download.md) (published at `/Linux-Defender/docs/download/` on the site) · [Website](https://linux-defender.github.io/Linux-Defender/) · [Documentation](https://linux-defender.github.io/Linux-Defender/docs/) · [Releases](https://github.com/Linux-Defender/Linux-Defender/releases) · [Blog](https://linux-defender.github.io/Linux-Defender/blog/) · [Discussions](https://github.com/Linux-Defender/Linux-Defender/discussions) · [Issues](https://github.com/Linux-Defender/Linux-Defender/issues) · [Translate](website/src/content/docs/docs/contributing/translating.md) · [Security](SECURITY.md)
 
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18118/badge)](https://www.bestpractices.dev/projects/18118)
 [![Build AppImage](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml/badge.svg)](https://github.com/Linux-Defender/Linux-Defender/actions/workflows/build-appimage.yml)
@@ -188,11 +188,12 @@ notice with no personal data, and `.gitkeep` is intentionally empty.
 
 - [Installation](website/src/content/docs/docs/installation.md) — runtime and package requirements.
 - [First scan](website/src/content/docs/docs/getting-started.md) — get a local scan running.
+- [Optional YARA-X rules](website/src/content/docs/docs/guides/yara.md) — community YARA Forge packages and local ClamAV YARA rules on one Preferences page.
 - [User guides and troubleshooting](website/src/content/docs/docs/) — scanning, quarantine, schedules, privacy, recovery.
 - [Development, architecture, and packaging](website/src/content/docs/docs/contributing/development.md) — source, validation, packaging.
 - [Release procedure](RELEASING.md) — prepare and verify a version, sign the tag in CI, review the draft assets, publish, re-pin AUR, and what remains a live human boundary.
 - [Visual identity and screenshot regeneration](DESIGN.md) — color tokens, components, brand assets.
-- [Contributor rules](AGENTS.md) and [canonical enforcement](ai/AI-ENFORCEMENT.md) — AI/tool-neutral rules and the single source of truth; the [AI hub](ai/README.md) maps every skill, command, plugin, and adapter.
+- [Contributing](CONTRIBUTING.md), [contributor rules](AGENTS.md), and [canonical enforcement](ai/AI-ENFORCEMENT.md) — AI/tool-neutral rules and the single source of truth; the [AI hub](ai/README.md) maps every skill, command, plugin, and adapter.
 - [Script inventory](docs/documentation/SCRIPTS.md) — every maintenance script and checker, including `update-all.sh`, `local-run.sh`, and `capture-all.sh [out-dir] [--verify] [--agent]`.
 - [Documentation index](docs/README.md) — which folder owns which record — and the [generated documentation map](docs/DOC-MAP.md) — every tracked project document.
 - [Translation workflow](docs/translations/README.md) and [translation guide](website/src/content/docs/docs/contributing/translating.md) — catalogs, plural forms, human review.

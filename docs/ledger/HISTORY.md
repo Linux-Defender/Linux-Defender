@@ -31,7 +31,7 @@ layout-fit tests, 3 MDX-mirror tests, cross-layer contracts, full
 translation/POT checks, website check/build (51 pages) and 34 website axe
 runs, 14/14 pixel-identical screenshot recapture with refreshed
 `screenshots/verified.json` digest (manifest and AppStream pins unchanged),
-and visual inspection of the rendered 900x700 YARA Rules page. The pushed tip
+and visual inspection of the rendered 900x700 YARA Rules page. A docs parity follow-up re-read upstream ClamUI README documentation links and synced the README with the optional YARA guide, Translate, and Contributing links, corrected the final stale YARA wording in the fork status and guide index, and re-ran the documentation guards. The pushed tip
 is rechecked with the full static/deep audit and workflows. Boundary
 unchanged: no live privileged/Polkit action, real package install, service
 change, desktop pointer/tray click, external submission, store upload, or real
