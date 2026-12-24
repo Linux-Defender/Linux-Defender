@@ -1,6 +1,7 @@
 import { cloneElement, isValidElement, useCallback, useEffect, useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { errorMessage } from "../errorMessage";
-import { isOpaqueApiToken, copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
+import { copyText, notify, openExternal, openPath, openPaths, request, saveBinary } from "../api";
+import { isValidProviderKey, providerKeyError, providerKeyHint, providerKeyPlaceholder, providerKeyStatusDetail, providerKeyStorageDescription, type ApiKeyProvider, type KeyStatus } from "../providerKeys";
 import { _, activeCatalog, ngettext } from "../i18n";
 import { HelpLink } from "../HelpLink";
 import { Icon } from "../Icon";
@@ -8,13 +9,6 @@ import { SUGGESTED_YARA_SOURCES, YARA_EXAMPLE_RULES } from "../suggestedYara";
 import { Modal } from "../Modal";
 import { NumberStepper } from "../NumberStepper";
 import { applyTheme, BUILTIN_THEMES, setSystemAccentEnabled, themeKeepsOwnAccent, type ThemesResponse } from "../theme";
-function backendLabel(backend: string): string {
-  if (backend === "keyring") return _("keyring");
-  if (backend === "plaintext_fallback") return _("plaintext fallback");
-  if (backend === "none") return _("none");
-  return backend;
-}
-
 type Settings = Record<string, unknown>;
 type SaveSetting = (key: string, value: unknown) => Promise<boolean>;
 type Integration = {
@@ -24,13 +18,6 @@ type Integration = {
   status: "installed" | "partial" | "not_installed";
   is_available: boolean;
   missing_files: string[];
-};
-type KeyStatus = {
-  present: boolean;
-  backend: "keyring" | "plaintext_fallback" | "none";
-  status: "configured" | "not_configured" | "locked" | "unavailable";
-  masked?: string;
-  message?: string;
 };
 type DebugInfo = { log_dir: string; total_bytes: number; file_count: number; files: string[]; level: string };
 type Exclusion = { pattern: string; type: "directory" | "file" | "pattern"; enabled: boolean };
@@ -683,57 +670,142 @@ function DeviceScanPage({ settings, saveSetting }: { settings: Settings; saveSet
   )}><NumberStepper min={0} max={60} step="1" value={valueNumber(settings, "device_auto_scan_delay_seconds", 3)} onChange={(event) => saveNumber("device_auto_scan_delay_seconds", event.target.value, 0, 60)} /></Field><Field label={_("Auto-Quarantine Threats")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_auto_quarantine", false)} onChange={(event) => void saveSetting("device_auto_scan_auto_quarantine", event.target.checked)} /></Field><Field label={_("Notifications")} detail={_("Show desktop notifications for device scan events.")}><input type="checkbox" disabled={!valueBoolean(settings, "notifications_enabled", true)} checked={valueBoolean(settings, "device_auto_scan_notify", true)} onChange={(event) => void saveSetting("device_auto_scan_notify", event.target.checked)} /></Field>{!valueBoolean(settings, "notifications_enabled", true) && <p className="muted">{_("Desktop notifications are globally disabled in Behavior.")}</p>}<Field label={_("Skip on Battery")}><input type="checkbox" checked={valueBoolean(settings, "device_auto_scan_skip_on_battery", true)} onChange={(event) => void saveSetting("device_auto_scan_skip_on_battery", event.target.checked)} /></Field></Section></div>;
 }
 
-function VirusTotalPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
+function useProviderKey(provider: ApiKeyProvider) {
   const [status, setStatus] = useState<KeyStatus | null>(null);
   const [key, setKey] = useState("");
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const refresh = useCallback(async () => {
-    try { setStatus(await request<KeyStatus>("virustotal.key_status")); } catch { setStatus({ present: false, backend: "none", status: "unavailable" }); }
-  }, []);
+    try {
+      const next = provider === "virustotal"
+        ? await request<KeyStatus>("virustotal.key_status")
+        : await request<KeyStatus>("urlscan.key_status");
+      setStatus(next);
+    } catch {
+      setStatus({ present: false, backend: "none", status: "unavailable" });
+    }
+  }, [provider]);
   useEffect(() => { void refresh(); }, [refresh]);
   const saveKey = async () => {
-    if (!/^[a-fA-F0-9]{64}$/.test(key)) { notify(_("VirusTotal API keys must be exactly 64 hexadecimal characters"), "error"); return; }
+    if (!isValidProviderKey(provider, key)) { notify(providerKeyError(provider), "error"); return; }
     setSaving(true);
-    try { const saved = await request<KeyStatus>("virustotal.key_save", { key }); setStatus(saved); setKey(""); const savedTone = saved.status === "locked" || saved.status === "unavailable" || saved.backend === "plaintext_fallback" ? "warning" : "success";
-      notify(saved.message ?? _("API key saved"), savedTone); } catch { notify(_("Unable to save the API key"), "error"); } finally { setSaving(false); }
+    try {
+      const saved = provider === "virustotal"
+        ? await request<KeyStatus>("virustotal.key_save", { key: key.trim() })
+        : await request<KeyStatus>("urlscan.key_save", { key: key.trim() });
+      setStatus(saved);
+      setKey("");
+      const savedTone = saved.status === "locked" || saved.status === "unavailable" || saved.backend === "plaintext_fallback" ? "warning" : "success";
+      notify(saved.message ?? _("API key saved"), savedTone);
+    } catch {
+      notify(_("Unable to save the API key"), "error");
+    } finally {
+      setSaving(false);
+    }
   };
   const deleteKey = async () => {
     setSaving(true);
-    try { const deleted = await request<KeyStatus>("virustotal.key_delete"); setStatus(deleted); const deletedTone = deleted.status === "locked" || deleted.status === "unavailable" ? "warning" : "success";
+    try {
+      const deleted = provider === "virustotal"
+        ? await request<KeyStatus>("virustotal.key_delete")
+        : await request<KeyStatus>("urlscan.key_delete");
+      setStatus(deleted);
+      const deletedTone = deleted.status === "locked" || deleted.status === "unavailable" ? "warning" : "success";
       if (deletedTone === "success") setDeleteOpen(false);
-      notify(deleted.message ?? _("API key deleted"), deletedTone); } catch { notify(_("Unable to delete the API key"), "error"); } finally { setSaving(false); }
+      notify(deleted.message ?? _("API key deleted"), deletedTone);
+    } catch {
+      notify(_("Unable to delete the API key"), "error");
+    } finally {
+      setSaving(false);
+    }
   };
+  return { status, key, setKey, deleteOpen, setDeleteOpen, saving, refresh, saveKey, deleteKey };
+}
+
+function ProviderApiKeySection({ provider, apiKeyUrl, deleteTitle, deleteBody }: { provider: ApiKeyProvider; apiKeyUrl: string; deleteTitle: string; deleteBody: string }) {
+  const { status, key, setKey, deleteOpen, setDeleteOpen, saving, refresh, saveKey, deleteKey } = useProviderKey(provider);
+  return <>
+    <Section title={_("API Key")} description={providerKeyStorageDescription()}>
+      <Field label={_("Status")} detail={providerKeyStatusDetail(status)}>
+        <button type="button" onClick={() => void refresh()}>{_("Refresh")}</button>
+      </Field>
+      <Field label={_("API Key")} detail={providerKeyHint(provider)}>
+        <input type="password" autoComplete="off" spellCheck={false} placeholder={providerKeyPlaceholder(provider)} value={key} onChange={(event) => setKey(event.target.value)} />
+      </Field>
+      <div className="button-row">
+        <button type="button" disabled={saving || !isValidProviderKey(provider, key)} onClick={() => void saveKey()}>{_("Save Key")}</button>
+        <button type="button" onClick={() => void openExternal(apiKeyUrl)}>{_("Get an API key")}</button>
+        <button type="button" className="destructive" disabled={saving || !status?.present} onClick={() => setDeleteOpen(true)}>{_("Delete Key")}</button>
+      </div>
+    </Section>
+    {deleteOpen && <Modal title={deleteTitle} onClose={() => setDeleteOpen(false)}>
+      <p>{deleteBody}</p>
+      <footer>
+        <button type="button" onClick={() => setDeleteOpen(false)}>{_("Cancel")}</button>
+        <button type="button" className="destructive" disabled={saving} onClick={() => void deleteKey()}>{_("Delete")}</button>
+      </footer>
+    </Modal>}
+  </>;
+}
+
+function VirusTotalPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
   const noKeyAction = valueString(settings, "virustotal_remember_no_key_action", "none");
   const saveNumber = numberSaver(saveSetting);
-  return <div className="settings-preferences"><Section title={_("API Key")} description={_("Keys are stored in the operating system keyring or the explicitly enabled compatibility fallback; they are never returned to the interface.")}><Field label={_("Status")} detail={status?.present ? _("Configured ({masked}) using {backend}", { masked: status.masked ?? _("masked"), backend: backendLabel(status.backend) }) : status?.status === "locked" ? _("Keyring is locked") : status?.status === "unavailable" ? _("Keyring unavailable") : _("Not configured")}><button type="button" onClick={() => void refresh()}>{_("Refresh")}</button></Field><Field label={_("API Key")} detail={_("Exactly 64 hexadecimal characters.")}><input type="password" autoComplete="off" value={key} onChange={(event) => setKey(event.target.value)} /></Field><div className="button-row"><button type="button" disabled={saving || !/^[a-fA-F0-9]{64}$/.test(key)} onClick={() => void saveKey()}>{_("Save Key")}</button><button type="button" onClick={() => void openExternal("https://www.virustotal.com/gui/my-apikey")}>{_("Get a free API key")}</button><button type="button" className="destructive" disabled={saving || !status?.present} onClick={() => setDeleteOpen(true)}>{_("Delete Key")}</button></div></Section><Section title={_("Behavior")}><Field label={_("When API key is missing")}><select value={noKeyAction} onChange={(event) => void saveSetting("virustotal_remember_no_key_action", event.target.value)}><option value="none">{_("Always ask")}</option><option value="open_website">{_("Open VirusTotal website")}</option><option value="prompt">{_("Show notification only")}</option></select></Field><Field label={_("Automatic hash check")} detail={_("After a scan, check file hashes with VirusTotal. Files are not uploaded. Requires a configured key; limited to 20 files per scan.")}><input type="checkbox" checked={valueBoolean(settings, "virustotal_auto_hash_check", false)} onChange={(event) => void saveSetting("virustotal_auto_hash_check", event.target.checked)} /></Field></Section><Section title={_("Request Limits")} description={_("The defaults match the free tier. Raise them if your API key allows more requests; 0 turns a limit off and leaves throttling to VirusTotal.")}><Field label={_("Requests per Minute")}><NumberStepper min={0} max={10000} step="1" value={valueNumber(settings, "virustotal_requests_per_minute", 4)} onChange={(event) => saveNumber("virustotal_requests_per_minute", event.target.value, 0, 10000, 4)} /></Field><Field label={_("Requests per Day")} detail={_("Counted across restarts.")}><NumberStepper min={0} max={10000000} step="1" value={valueNumber(settings, "virustotal_requests_per_day", 500)} onChange={(event) => saveNumber("virustotal_requests_per_day", event.target.value, 0, 10000000, 500)} /></Field></Section><Section title={_("Information")}><p>{_("Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be scanned.")}</p> <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "scan", args: { website: true } } }))}>{_("Open URL inspection")}</button></Section>{deleteOpen && <Modal title={_("Delete VirusTotal API key")} onClose={() => setDeleteOpen(false)}><p>{_("This removes the key from secure storage. You will need to enter it again to use VirusTotal scanning.")}</p><footer><button type="button" onClick={() => setDeleteOpen(false)}>{_("Cancel")}</button><button type="button" className="destructive" disabled={saving} onClick={() => void deleteKey()}>{_("Delete")}</button></footer></Modal>}</div>;
+  return <div className="settings-preferences">
+    <ProviderApiKeySection
+      provider="virustotal"
+      apiKeyUrl="https://www.virustotal.com/gui/my-apikey"
+      deleteTitle={_("Delete VirusTotal API key")}
+      deleteBody={_("This removes the key from secure storage. You will need to enter it again to use VirusTotal scanning.")}
+    />
+    <Section title={_("Behavior")}>
+      <Field label={_("When API key is missing")}>
+        <select value={noKeyAction} onChange={(event) => void saveSetting("virustotal_remember_no_key_action", event.target.value)}>
+          <option value="none">{_("Always ask")}</option>
+          <option value="open_website">{_("Open VirusTotal website")}</option>
+          <option value="prompt">{_("Show notification only")}</option>
+        </select>
+      </Field>
+      <Field label={_("Automatic hash check")} detail={_("After a scan, check file hashes with VirusTotal. Files are not uploaded. Requires a configured key; limited to 20 files per scan.")}>
+        <input type="checkbox" checked={valueBoolean(settings, "virustotal_auto_hash_check", false)} onChange={(event) => void saveSetting("virustotal_auto_hash_check", event.target.checked)} />
+      </Field>
+    </Section>
+    <Section title={_("Request Limits")} description={_("The defaults match the free tier. Raise them if your API key allows more requests; 0 turns a limit off and leaves throttling to VirusTotal.")}>
+      <Field label={_("Requests per Minute")}>
+        <NumberStepper min={0} max={10000} step="1" value={valueNumber(settings, "virustotal_requests_per_minute", 4)} onChange={(event) => saveNumber("virustotal_requests_per_minute", event.target.value, 0, 10000, 4)} />
+      </Field>
+      <Field label={_("Requests per Day")} detail={_("Counted across restarts.")}>
+        <NumberStepper min={0} max={10000000} step="1" value={valueNumber(settings, "virustotal_requests_per_day", 500)} onChange={(event) => saveNumber("virustotal_requests_per_day", event.target.value, 0, 10000000, 500)} />
+      </Field>
+    </Section>
+    <Section title={_("Information")}>
+      <p>{_("Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be scanned.")}</p> <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "scan", args: { website: true } } }))}>{_("Open URL inspection")}</button>
+    </Section>
+  </div>;
 }
 
 function UrlscanPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
-  const [status, setStatus] = useState<KeyStatus | null>(null);
-  const [key, setKey] = useState("");
-  const [deleteOpen, setDeleteOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const refresh = useCallback(async () => {
-    try { setStatus(await request<KeyStatus>("urlscan.key_status")); } catch { setStatus({ present: false, backend: "none", status: "unavailable" }); }
-  }, []);
-  useEffect(() => { void refresh(); }, [refresh]);
-  const canSave = isOpaqueApiToken(key);
-  const saveKey = async () => {
-    if (key.trim().length === 0) { notify(_("Enter your urlscan API key."), "error"); return; }
-    if (/\s/.test(key.trim())) { notify(_("The urlscan API key cannot contain spaces."), "error"); return; }
-    setSaving(true);
-    try { const saved = await request<KeyStatus>("urlscan.key_save", { key: key.trim() }); setStatus(saved); setKey(""); const savedTone = saved.status === "locked" || saved.status === "unavailable" || saved.backend === "plaintext_fallback" ? "warning" : "success";
-      notify(saved.message ?? _("API key saved"), savedTone); } catch { notify(_("Unable to save the API key"), "error"); } finally { setSaving(false); }
-  };
-  const deleteKey = async () => {
-    setSaving(true);
-    try { const deleted = await request<KeyStatus>("urlscan.key_delete"); setStatus(deleted); const deletedTone = deleted.status === "locked" || deleted.status === "unavailable" ? "warning" : "success";
-      if (deletedTone === "success") setDeleteOpen(false);
-      notify(deleted.message ?? _("API key deleted"), deletedTone); } catch { notify(_("Unable to delete the API key"), "error"); } finally { setSaving(false); }
-  };
   const noKeyAction = valueString(settings, "urlscan_remember_no_key_action", "none");
-  return <div className="settings-preferences"><Section title={_("API Key")} description={_("Keys are stored in the operating system keyring or the explicitly enabled compatibility fallback; they are never returned to the interface.")}><Field label={_("Status")} detail={status?.present ? _("Configured ({masked}) using {backend}", { masked: status.masked ?? _("masked"), backend: backendLabel(status.backend) }) : status?.status === "locked" ? _("Keyring is locked") : status?.status === "unavailable" ? _("Keyring unavailable") : _("Not configured")}><button type="button" onClick={() => void refresh()}>{_("Refresh")}</button></Field><Field label={_("API Key")} detail={_("Paste the API key from your urlscan.io account settings.")}><input type="password" autoComplete="off" value={key} onChange={(event) => setKey(event.target.value)} /></Field><div className="button-row"><button type="button" disabled={saving || !canSave} onClick={() => void saveKey()}>{_("Save Key")}</button><button type="button" onClick={() => void openExternal("https://urlscan.io/user/signup")}>{_("Get an API key")}</button><button type="button" className="destructive" disabled={saving || !status?.present} onClick={() => setDeleteOpen(true)}>{_("Delete Key")}</button></div></Section><Section title={_("Behavior")}><Field label={_("When API key is missing")}><select value={noKeyAction} onChange={(event) => void saveSetting("urlscan_remember_no_key_action", event.target.value)}><option value="none">{_("Always ask")}</option><option value="open_website">{_("Open urlscan.io website")}</option><option value="prompt">{_("Show notification only")}</option></select></Field></Section><Section title={_("Information")}><p>{_("urlscan.io visits websites in a remote browser and records page activity. It is not a local file scan or an antivirus verdict.")}</p> <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "scan", args: { website: true } } }))}>{_("Open URL inspection")}</button><p>{_("Submitting a URL shares it with urlscan.io, including its query string, and can expose private or internal addresses. Never submit login links, session tokens, or confidential information.")}</p></Section>{deleteOpen && <Modal title={_("Delete urlscan.io API key")} onClose={() => setDeleteOpen(false)}><p>{_("This removes the key from secure storage. You will need to enter it again to submit URLs to urlscan.io.")}</p><footer><button type="button" onClick={() => setDeleteOpen(false)}>{_("Cancel")}</button><button type="button" className="destructive" disabled={saving} onClick={() => void deleteKey()}>{_("Delete")}</button></footer></Modal>}</div>;
+  return <div className="settings-preferences">
+    <ProviderApiKeySection
+      provider="urlscan"
+      apiKeyUrl="https://urlscan.io/user/signup"
+      deleteTitle={_("Delete urlscan.io API key")}
+      deleteBody={_("This removes the key from secure storage. You will need to enter it again to submit URLs to urlscan.io.")}
+    />
+    <Section title={_("Behavior")}>
+      <Field label={_("When API key is missing")}>
+        <select value={noKeyAction} onChange={(event) => void saveSetting("urlscan_remember_no_key_action", event.target.value)}>
+          <option value="none">{_("Always ask")}</option>
+          <option value="open_website">{_("Open urlscan.io website")}</option>
+          <option value="prompt">{_("Show notification only")}</option>
+        </select>
+      </Field>
+    </Section>
+    <Section title={_("Information")}>
+      <p>{_("urlscan.io visits websites in a remote browser and records page activity. It is not a local file scan or an antivirus verdict.")}</p> <button className="button" type="button" onClick={() => window.dispatchEvent(new CustomEvent("linux-defender-navigate", { detail: { page: "scan", args: { website: true } } }))}>{_("Open URL inspection")}</button><p>{_("Submitting a URL shares it with urlscan.io, including its query string, and can expose private or internal addresses. Never submit login links, session tokens, or confidential information.")}</p>
+    </Section>
+  </div>;
 }
 
 function DebugPage({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {

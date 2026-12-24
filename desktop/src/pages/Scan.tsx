@@ -15,6 +15,7 @@ import { SHUTDOWN_AFTER_SCAN_SETTING } from "../settingsKeys";
 import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
+import { isValidProviderKey, providerKeyError, providerKeyHint, providerKeyPlaceholder } from "../providerKeys";
 import { profileDescription, profileLabel } from "../profilePresentation";
 import Urlscan from "./Urlscan";
 import { ScanProgressPanel, type ScanProgress, type Threat } from "../ScanProgressPanel";
@@ -246,14 +247,14 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
   };
 
   const saveAndStart = async () => {
-    if (!/^[a-fA-F0-9]{64}$/.test(key)) {
-      setError(_("API key must contain exactly 64 hexadecimal characters"));
+    if (!isValidProviderKey("virustotal", key)) {
+      setError(providerKeyError("virustotal"));
       return;
     }
     setBusy(true);
     setError(null);
     try {
-      await request("virustotal.key_save", { key });
+      await request("virustotal.key_save", { key: key.trim() });
       await start();
     } catch (reason) {
       setError(errorMessage(reason));
@@ -305,7 +306,7 @@ function VirusTotalDialog({ path, onClose }: { path: string; onClose: () => void
       <p className="muted">{_("API key available")}{keyStatus.masked ? ` (${keyStatus.masked})` : ""}</p>
       <button className="button primary" onClick={() => void start()} disabled={busy}>{busy ? _("Scanning…") : _("Scan with VirusTotal")}</button>
     </> : <>
-      <label className="field">{_("API Key")}<input type="password" autoComplete="off" spellCheck={false} value={key} onChange={(event) => setKey(event.target.value.trim())} /></label>
+      <label className="field"><span>{_("API Key")}</span><small>{providerKeyHint("virustotal")}</small><input type="password" autoComplete="off" spellCheck={false} placeholder={providerKeyPlaceholder("virustotal")} value={key} onChange={(event) => setKey(event.target.value.trim())} /></label>
       <button className="button primary" onClick={() => void saveAndStart()} disabled={busy || !key}>{busy ? _("Saving…") : _("Save & Scan")}</button>
       <label className="check-row"><input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} /> {_("Remember my choice")}</label>
       <button className="button" onClick={() => void openManualUpload()} disabled={busy}>{_("Upload file manually")}</button>

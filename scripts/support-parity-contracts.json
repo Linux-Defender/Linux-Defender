@@ -75,9 +75,10 @@
       ],
       "patterns": [
         "export function isPublicHttpUrl",
-        "export function isOpaqueApiToken"
+        "export function isOpaqueApiToken",
+        "export function isVirusTotalApiKey"
       ],
-      "reason": "Frontend validators must mirror both Rust core validators."
+      "reason": "Frontend key and URL validators must mirror the Rust core validators."
     },
     {
       "name": "frontend-uses-shared-validators",
@@ -86,9 +87,48 @@
       ],
       "patterns": [
         "isPublicHttpUrl(url)",
-        "isOpaqueApiToken(key)"
+        "isValidProviderKey(service, key)"
       ],
-      "reason": "The urlscan UI must enforce the same URL and token rules as the core."
+      "reason": "The Website URL UI must enforce the same URL and provider-key rules as the core through shared helpers."
+    },
+    {
+      "name": "frontend-provider-key-guidance",
+      "files": [
+        "desktop/src/providerKeys.ts",
+        "desktop/src/pages/SettingsPreferences.tsx",
+        "desktop/src/pages/Urlscan.tsx",
+        "desktop/src/pages/Scan.tsx"
+      ],
+      "patterns": [
+        "providerKeyHint",
+        "providerKeyError",
+        "providerKeyPlaceholder",
+        "isValidProviderKey"
+      ],
+      "forbidden": [
+        "_(\"Exactly 64 hexadecimal characters.\")",
+        "_(\"Paste the API key from your urlscan.io account settings.\")",
+        "_(\"Get a free API key\")",
+        "_(\"VirusTotal API keys must be exactly 64 hexadecimal characters\")",
+        "_(\"The urlscan API key cannot contain spaces.\")",
+        "_(\"API key must contain exactly 64 hexadecimal characters\")",
+        "_(\"API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.\")",
+        "isVirusTotalKey"
+      ],
+      "reason": "Both provider key panels and the Scan dialog must share one guidance/validation source instead of drifting into different descriptions."
+    },
+    {
+      "name": "provider-key-guidance-single-source",
+      "files": [
+        "desktop/src/providerKeys.ts"
+      ],
+      "patterns": [
+        "Paste the API key from your VirusTotal account settings. It must be exactly 64 hexadecimal characters.",
+        "Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.",
+        "The VirusTotal API key must be exactly 64 hexadecimal characters.",
+        "The urlscan API key must be at least 16 characters and contain no spaces."
+      ],
+      "reason": "The layout for both provider hints must name the account source and the exact accepted format."
     },
     {
       "name": "frontend-url-inspection-helper",

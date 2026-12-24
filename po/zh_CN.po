@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 00:51-0500\n"
+"POT-Creation-Date: 2026-12-24 02:17-0500\n"
 "PO-Revision-Date: 2026-07-22 21:29+0800\n"
 "Last-Translator: Markson Hosben <marksonhosben@proton.me>\n"
 "Language-Team: Chinese <>\n"
@@ -2978,7 +2978,7 @@ msgid "Overview"
 msgstr "概览"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1343 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:918 desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:919 desktop/src/pages/Scan.tsx:921
 msgid "Scan"
 msgstr "扫描"
 
@@ -2993,7 +2993,7 @@ msgid "Logs"
 msgstr "日志"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:962
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:963
 msgid "Components"
 msgstr "组件"
 
@@ -3041,7 +3041,7 @@ msgstr "This section is not available on the current page."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:653
+#: desktop/src/pages/Scan.tsx:654
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "正在扫描——请等待扫描完成后再更改扫描目标"
 
@@ -3072,7 +3072,7 @@ msgstr "返回"
 
 #: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
 #: desktop/src/pages/ConfigPreferences.tsx:1198
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:310
 msgid "Saving…"
 msgstr "正在保存…"
 
@@ -3166,8 +3166,8 @@ msgstr "An on-demand Linux security scanner using your system's ClamAV tools."
 msgid "Version"
 msgstr "版本"
 
-#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:500
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Language"
 msgstr "语言"
 
@@ -3260,7 +3260,7 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:310
+#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:311
 msgid "Remember my choice"
 msgstr "记住我的选择"
 
@@ -3269,16 +3269,15 @@ msgstr "记住我的选择"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
-#: desktop/src/pages/Scan.tsx:1032
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:825
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:303
+#: desktop/src/pages/Scan.tsx:1033
+#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:897
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Cancel"
 msgstr "取消"
 
-#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:170
 msgid "Minimize to tray"
 msgstr "最小化到系统托盘"
 
@@ -3300,9 +3299,9 @@ msgstr "取消扫描并关闭"
 
 #: desktop/src/App.tsx:1382 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
-#: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/Scan.tsx:410 desktop/src/pages/Scan.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:573
 msgid "Close"
 msgstr "关闭"
 
@@ -3576,7 +3575,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "目标 {index}/{count}：{path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:885
 msgid "Scan target"
 msgstr "扫描目标"
 
@@ -3597,12 +3596,12 @@ msgstr "正在等待扫描数据…"
 msgid "Scan progress"
 msgstr "扫描进度"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "已扫描 {count} 个文件"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3692,7 +3691,7 @@ msgstr "防护状态"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "最近一次扫描"
 
@@ -3709,20 +3708,20 @@ msgstr "防护检查"
 msgid "Quick Actions"
 msgstr "快捷操作"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:933
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:934
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:977
 msgid "Scan Targets"
 msgstr "扫描目标"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:997
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:998
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1020
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1021
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -4546,8 +4545,8 @@ msgstr[0] "{count} check"
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
 #: desktop/src/pages/Audit.tsx:795
-#: desktop/src/pages/SettingsPreferences.tsx:173
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:160
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Learn more about {section}"
 msgstr "进一步了解 {section}"
 
@@ -4569,7 +4568,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Unavailable"
 msgstr "不可用"
 
@@ -4650,8 +4649,8 @@ msgstr "Acknowledge"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy"
 msgstr "复制"
 
@@ -4728,7 +4727,7 @@ msgid "Running"
 msgstr "正在运行"
 
 #: desktop/src/pages/Components.tsx:199
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Installed"
 msgstr "已安装"
 
@@ -4737,7 +4736,7 @@ msgid "Stopped"
 msgstr "已停止"
 
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Not installed"
 msgstr "未安装"
 
@@ -4779,7 +4778,7 @@ msgstr ""
 "操作会请求管理员授权，且仅在您选择时运行。"
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Refresh status"
 msgstr "刷新状态"
 
@@ -4936,7 +4935,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:343
 #: desktop/src/pages/ConfigPreferences.tsx:406
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add"
 msgstr "添加"
 
@@ -4968,8 +4967,8 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:978
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Remove"
 msgstr "移除"
 
@@ -5120,7 +5119,7 @@ msgid ""
 msgstr "本次会话中暂存的更改不会写入配置文件。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1045
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Database Updates"
 msgstr "病毒库更新"
 
@@ -5503,7 +5502,7 @@ msgstr ""
 "尚未配置扫描目标。计划扫描将使用您的主目录，但不会将其保存为显式指定的目标。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1175
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Skip on Battery"
 msgstr "使用电池时跳过"
 
@@ -5658,7 +5657,7 @@ msgstr "无法确定时效性"
 msgid "Virus database available"
 msgstr "病毒数据库可用"
 
-#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:322
 msgid "Status: {status}"
 msgstr "状态：{status}"
 
@@ -5794,7 +5793,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Available"
 msgstr "可用"
 
@@ -6206,8 +6205,8 @@ msgstr "Saved logs"
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:815
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:887
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Loading…"
 msgstr "正在加载…"
 
@@ -6230,9 +6229,8 @@ msgstr "以往的扫描和更新操作"
 #: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:730
+#: desktop/src/pages/SettingsPreferences.tsx:890
 #: desktop/src/pages/Statistics.tsx:142
 msgid "Refresh"
 msgstr "刷新"
@@ -6247,7 +6245,7 @@ msgid "Export JSON"
 msgstr "导出 JSON"
 
 #: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:496
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Clear All"
 msgstr "全部清除"
 
@@ -6287,7 +6285,7 @@ msgid "Export Text"
 msgstr "导出文本"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:991
 msgid "Fullscreen"
 msgstr "全屏"
 
@@ -6608,7 +6606,7 @@ msgstr "一览您的防护状态。"
 msgid "Last Scan"
 msgstr "上次扫描"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:983
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:984
 msgid "Start Scan"
 msgstr "开始扫描"
 
@@ -6624,7 +6622,7 @@ msgstr "已扫描文件数"
 msgid "Threats found"
 msgstr "发现的威胁"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "查看结果"
@@ -6642,7 +6640,7 @@ msgid "Set up"
 msgstr "设置"
 
 #: desktop/src/pages/Overview.tsx:261
-#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:816
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} 个文件"
@@ -6676,8 +6674,8 @@ msgid "App"
 msgstr "应用"
 
 #: desktop/src/pages/Preferences.tsx:32
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:761
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Behavior"
 msgstr "行为"
 
@@ -6709,15 +6707,15 @@ msgstr "在线检查"
 msgid "YARA Rules"
 msgstr "YARA 规则"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:358
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:406
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:350
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:405
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:313
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:368
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
@@ -6730,12 +6728,12 @@ msgid "Debug"
 msgstr "调试"
 
 #: desktop/src/pages/Preferences.tsx:142
-#: desktop/src/pages/SettingsPreferences.tsx:206
+#: desktop/src/pages/SettingsPreferences.tsx:193
 msgid "Unable to load preferences: {error}"
 msgstr "无法加载首选项：{error}"
 
 #: desktop/src/pages/Preferences.tsx:191
-#: desktop/src/pages/SettingsPreferences.tsx:220
+#: desktop/src/pages/SettingsPreferences.tsx:207
 msgid "Could not save preference: {error}"
 msgstr "无法保存首选项：{error}"
 
@@ -6779,7 +6777,7 @@ msgstr "默认配置文件的名称受保护"
 msgid "Description"
 msgstr "描述"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:977
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:978
 msgid "No targets added"
 msgstr "未添加目标"
 
@@ -6788,7 +6786,7 @@ msgid "Add Path"
 msgstr "添加路径"
 
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Profiles.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Pattern"
 msgstr "匹配模式"
 
@@ -6906,8 +6904,7 @@ msgstr "复制"
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:745
 msgid "Delete"
 msgstr "删除"
 
@@ -7303,7 +7300,7 @@ msgid "Suspicious"
 msgstr "可疑"
 
 #: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
-#: desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:991
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
 
@@ -7475,7 +7472,7 @@ msgid "pattern"
 msgstr "模式"
 
 #: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
 msgid "Scan details"
 msgstr "扫描详情"
 
@@ -7517,7 +7514,7 @@ msgstr "复制 JSON"
 msgid "Copy Hash"
 msgstr "复制哈希值"
 
-#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:421
 msgid "View on VirusTotal"
 msgstr "在 VirusTotal 上查看"
 
@@ -7546,345 +7543,341 @@ msgid "Start a scan to see its results here."
 msgstr "开始扫描后即可在此查看结果。"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:106
+#: desktop/src/pages/Scan.tsx:107
 msgid "EICAR self-test complete — test file detected as expected"
 msgstr "EICAR self-test complete — test file detected as expected"
 
-#: desktop/src/pages/Scan.tsx:113
+#: desktop/src/pages/Scan.tsx:114
 msgid "EICAR self-test finished without detecting the test file"
 msgstr "EICAR self-test finished without detecting the test file"
 
-#: desktop/src/pages/Scan.tsx:121
+#: desktop/src/pages/Scan.tsx:122
 msgid "Scan complete with warnings"
 msgstr "扫描完成，但有警告"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:122
+#: desktop/src/pages/Scan.tsx:123
 msgid "Scan complete — no threats found"
 msgstr "扫描完成——未发现威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:130
+#: desktop/src/pages/Scan.tsx:131
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "扫描完成——检测到 {count} 个威胁"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:141
+#: desktop/src/pages/Scan.tsx:142
 msgid "Scan cancelled — partial results are available"
 msgstr "扫描已取消——可查看部分结果"
 
-#: desktop/src/pages/Scan.tsx:146 desktop/src/pages/Scan.tsx:886
+#: desktop/src/pages/Scan.tsx:147 desktop/src/pages/Scan.tsx:887
 msgid "Scan error"
 msgstr "扫描出错"
 
-#: desktop/src/pages/Scan.tsx:146
+#: desktop/src/pages/Scan.tsx:147
 msgid "Unknown error"
 msgstr "未知错误"
 
-#: desktop/src/pages/Scan.tsx:210 desktop/src/pages/Scan.tsx:408
-#: desktop/src/pages/Urlscan.tsx:339
+#: desktop/src/pages/Scan.tsx:211 desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Urlscan.tsx:302
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:250
-msgid "API key must contain exactly 64 hexadecimal characters"
-msgstr "API 密钥必须由 64 个十六进制字符组成"
-
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/Scan.tsx:394
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:286
+#: desktop/src/pages/Scan.tsx:287
 msgid "VirusTotal Scan"
 msgstr "VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:288
+#: desktop/src/pages/Scan.tsx:289
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender 会先在 VirusTotal 上检查文件哈希。"
 
-#: desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Scan.tsx:290
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal 不认识此文件。要上传吗？"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:293
+#: desktop/src/pages/Scan.tsx:294
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:359
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Scan.tsx:296 desktop/src/pages/Scan.tsx:417
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:299
+#: desktop/src/pages/Scan.tsx:300
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal 可能会与其付费客户共享上传的文件。"
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Uploading…"
 msgstr "正在上传…"
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Upload"
 msgstr "上传"
 
-#: desktop/src/pages/Scan.tsx:305
+#: desktop/src/pages/Scan.tsx:306
 msgid "API key available"
 msgstr "API 密钥可用"
 
-#: desktop/src/pages/Scan.tsx:306 desktop/src/pages/Scan.tsx:985
+#: desktop/src/pages/Scan.tsx:307 desktop/src/pages/Scan.tsx:986
 msgid "Scan with VirusTotal"
 msgstr "使用 VirusTotal 扫描"
 
-#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/Scan.tsx:309 desktop/src/pages/SettingsPreferences.tsx:728
+#: desktop/src/pages/SettingsPreferences.tsx:732
 msgid "API Key"
 msgstr "API 密钥"
 
-#: desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Scan.tsx:310
 msgid "Save & Scan"
 msgstr "保存并扫描"
 
-#: desktop/src/pages/Scan.tsx:311
+#: desktop/src/pages/Scan.tsx:312
 msgid "Upload file manually"
 msgstr "手动上传文件"
 
-#: desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/Scan.tsx:398
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:398
-msgid ""
-"Review the folder contents before any files are sent. VirusTotal receives "
-"each file hash and filename; files without an existing report may be "
-"uploaded and shared with its security partners."
-msgstr ""
-"Review the folder contents before any files are sent. VirusTotal receives "
-"each file hash and filename; files without an existing report may be "
-"uploaded and shared with its security partners."
-
 #: desktop/src/pages/Scan.tsx:399
 msgid ""
+"Review the folder contents before any files are sent. VirusTotal receives "
+"each file hash and filename; files without an existing report may be "
+"uploaded and shared with its security partners."
+msgstr ""
+"Review the folder contents before any files are sent. VirusTotal receives "
+"each file hash and filename; files without an existing report may be "
+"uploaded and shared with its security partners."
+
+#: desktop/src/pages/Scan.tsx:400
+msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 msgstr ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:402
+#: desktop/src/pages/Scan.tsx:403
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:406
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:406
+#: desktop/src/pages/Scan.tsx:407
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:407
+#: desktop/src/pages/Scan.tsx:408
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Scan.tsx:410
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:413
+#: desktop/src/pages/Scan.tsx:414
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:483
+#: desktop/src/pages/Scan.tsx:484
 msgid "Unable to load scan profiles"
 msgstr "无法加载扫描配置文件"
 
-#: desktop/src/pages/Scan.tsx:497
+#: desktop/src/pages/Scan.tsx:498
 msgid "Unable to check scanner status"
 msgstr "无法检查扫描器状态"
 
-#: desktop/src/pages/Scan.tsx:555
+#: desktop/src/pages/Scan.tsx:556
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:569 desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:570 desktop/src/pages/Scan.tsx:673
 msgid "Please select a file or folder to scan"
 msgstr "请选择要扫描的文件或文件夹"
 
-#: desktop/src/pages/Scan.tsx:592
+#: desktop/src/pages/Scan.tsx:593
 msgid "Starting scan…"
 msgstr "正在启动扫描…"
 
-#: desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:673
 msgid "Quick Scan profile has no valid targets"
 msgstr "“快速扫描”配置文件中没有有效的扫描目标"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:686 desktop/src/pages/Scan.tsx:792
-#: desktop/src/pages/Scan.tsx:870
+#: desktop/src/pages/Scan.tsx:687 desktop/src/pages/Scan.tsx:793
+#: desktop/src/pages/Scan.tsx:871
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "正在扫描——请等待扫描完成后再添加目标"
 
-#: desktop/src/pages/Scan.tsx:707
+#: desktop/src/pages/Scan.tsx:708
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal 每次只能扫描一个文件；已忽略 {count} 个选中项。"
 
-#: desktop/src/pages/Scan.tsx:722 desktop/src/pages/Scan.tsx:879
+#: desktop/src/pages/Scan.tsx:723 desktop/src/pages/Scan.tsx:880
 msgid "Only local files and folders can be scanned"
 msgstr "只能扫描本地文件和文件夹"
 
-#: desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:802
 msgid "Unable to choose scan targets"
 msgstr "无法选择扫描目标"
 
-#: desktop/src/pages/Scan.tsx:810
+#: desktop/src/pages/Scan.tsx:811
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:825
+#: desktop/src/pages/Scan.tsx:826
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:826
+#: desktop/src/pages/Scan.tsx:827
 msgid "Cancelling scan…"
 msgstr "正在取消扫描…"
 
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:278
-#: desktop/src/pages/Urlscan.tsx:280
+#: desktop/src/pages/Scan.tsx:830 desktop/src/pages/Urlscan.tsx:241
+#: desktop/src/pages/Urlscan.tsx:243
 msgid "Unable to cancel scan"
 msgstr "无法取消扫描"
 
-#: desktop/src/pages/Scan.tsx:853
+#: desktop/src/pages/Scan.tsx:854
 msgid "Running EICAR test…"
 msgstr "正在运行 EICAR 测试…"
 
-#: desktop/src/pages/Scan.tsx:911
+#: desktop/src/pages/Scan.tsx:912
 msgid "Add one file to scan it with VirusTotal."
 msgstr "添加一个文件以使用 VirusTotal 扫描。"
 
-#: desktop/src/pages/Scan.tsx:913
+#: desktop/src/pages/Scan.tsx:914
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr "VirusTotal 只扫描文件，不扫描文件夹。请选择一个文件后再使用。"
 
-#: desktop/src/pages/Scan.tsx:915
+#: desktop/src/pages/Scan.tsx:916
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr "VirusTotal 一次只扫描一个文件。请移除其他目标后再使用。"
 
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:921
 msgid "Backend"
 msgstr "后端"
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Manage Profiles"
 msgstr "管理配置文件"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:966
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:967
 msgid "Profile"
 msgstr "配置文件"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:972
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:973
 msgid "No Profile (Manual)"
 msgstr "无配置文件（手动）"
 
-#: desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Scan.tsx:930
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:939
+#: desktop/src/pages/Scan.tsx:940
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:957
+#: desktop/src/pages/Scan.tsx:958
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Scan.tsx:959 desktop/src/pages/Urlscan.tsx:344
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:962 desktop/src/pages/Scan.tsx:991
 msgid "Details"
 msgstr "详情"
 
-#: desktop/src/pages/Scan.tsx:962 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:963 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "扫描器不可用"
 
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Drop local files or folders here, or add them below."
 msgstr "将本地文件或文件夹拖放到此处，或在下方添加。"
 
-#: desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:985
 msgid "Run EICAR Test"
 msgstr "运行 EICAR 测试"
 
-#: desktop/src/pages/Scan.tsx:986
+#: desktop/src/pages/Scan.tsx:987
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:999
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -7892,15 +7885,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1004
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:1004
+#: desktop/src/pages/Scan.tsx:1005
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:1009
+#: desktop/src/pages/Scan.tsx:1010
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -7908,167 +7901,152 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:1010
+#: desktop/src/pages/Scan.tsx:1011
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:1011
+#: desktop/src/pages/Scan.tsx:1012
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:1021
+#: desktop/src/pages/Scan.tsx:1022
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:1025
+#: desktop/src/pages/Scan.tsx:1026
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:1026
+#: desktop/src/pages/Scan.tsx:1027
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:1028
+#: desktop/src/pages/Scan.tsx:1029
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Virus database is not available"
 msgstr "病毒库不可用"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Update the database before starting a scan."
 msgstr "开始扫描前请先更新病毒库。"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Open Database Updates"
 msgstr "打开病毒库更新页面"
 
-#: desktop/src/pages/SettingsPreferences.tsx:12
-#: desktop/src/pages/Urlscan.tsx:23
-msgid "keyring"
-msgstr "keyring"
-
-#: desktop/src/pages/SettingsPreferences.tsx:13
-#: desktop/src/pages/Urlscan.tsx:24
-msgid "plaintext fallback"
-msgstr "plaintext fallback"
-
-#: desktop/src/pages/SettingsPreferences.tsx:14
-#: desktop/src/pages/Urlscan.tsx:25
-msgid "none"
-msgstr "none"
-
-#: desktop/src/pages/SettingsPreferences.tsx:58
+#: desktop/src/pages/SettingsPreferences.tsx:45
 msgid "Node.js dependencies"
 msgstr "Node.js 依赖项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:59
+#: desktop/src/pages/SettingsPreferences.tsx:46
 msgid "Git repository data"
 msgstr "Git 仓库数据"
 
-#: desktop/src/pages/SettingsPreferences.tsx:60
+#: desktop/src/pages/SettingsPreferences.tsx:47
 msgid "Python virtual environment"
 msgstr "Python 虚拟环境"
 
-#: desktop/src/pages/SettingsPreferences.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:48
 msgid "Build output directory"
 msgstr "构建输出目录"
 
-#: desktop/src/pages/SettingsPreferences.tsx:62
+#: desktop/src/pages/SettingsPreferences.tsx:49
 msgid "Distribution output directory"
 msgstr "分发输出目录"
 
-#: desktop/src/pages/SettingsPreferences.tsx:63
+#: desktop/src/pages/SettingsPreferences.tsx:50
 msgid "Python bytecode cache"
 msgstr "Python 字节码缓存"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "Removable Devices"
 msgstr "可移动设备"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "USB flash drives, SD cards, and removable media"
 msgstr "USB 闪存盘、SD 卡及可移动存储介质"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "External Drives"
 msgstr "外接驱动器"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "Ejectable external HDDs and SSDs"
 msgstr "可弹出的外接机械硬盘和固态硬盘"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "Network Mounts"
 msgstr "网络挂载"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "NFS, SMB/CIFS, and SSHFS mounts"
 msgstr "NFS、SMB/CIFS 和 SSHFS 挂载"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Internal Volumes"
 msgstr "内置存储卷"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Non-removable local storage"
 msgstr "不可移动的本地存储"
 
-#: desktop/src/pages/SettingsPreferences.tsx:101
+#: desktop/src/pages/SettingsPreferences.tsx:88
 msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} 字节"
 
-#: desktop/src/pages/SettingsPreferences.tsx:184
+#: desktop/src/pages/SettingsPreferences.tsx:171
 msgid "Quit completely"
 msgstr "Quit completely"
 
-#: desktop/src/pages/SettingsPreferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:172
+#: desktop/src/pages/SettingsPreferences.tsx:764
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Always ask"
 msgstr "始终询问"
 
-#: desktop/src/pages/SettingsPreferences.tsx:245
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "无法选择 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:253
+#: desktop/src/pages/SettingsPreferences.tsx:240
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "无法打开 YARA 规则文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Local ClamAV YARA rules"
 msgstr "本地 ClamAV YARA 规则"
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:250
 msgid ""
 "Add local YARA rules that ClamAV loads during standalone scans. This folder "
 "is not downloaded or updated automatically."
 msgstr ""
 "添加 ClamAV 在独立扫描期间加载的本地 YARA 规则。此文件夹不会自动下载或更新。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Rules Folder"
 msgstr "规则文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "仅加载此文件夹中的普通 .yar 和 .yara 文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:267
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8077,17 +8055,17 @@ msgstr ""
 "规则仅由独立 clamscan 后端使用。存在规则时，自动扫描会选择该后端；明确选择的"
 "守护进程后端无法加载这些规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:255
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
 msgstr "仅使用可信来源的规则。ClamAV 仅支持部分 YARA 规则。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:257
 msgid "Suggested documentation"
 msgstr "Suggested documentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:272
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8095,19 +8073,19 @@ msgstr ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Example rules copied"
 msgstr "Example rules copied"
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Could not copy example rules: {error}"
 msgstr "Could not copy example rules: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Copy example rules"
 msgstr "Copy example rules"
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:261
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8115,37 +8093,37 @@ msgstr ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 
-#: desktop/src/pages/SettingsPreferences.tsx:277
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Choose Folder"
 msgstr "选择文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:278
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Open Folder"
 msgstr "打开文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "Core"
 msgstr "核心"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "High-confidence rules with the fewest false positives."
 msgstr "高可信度规则，误报最少。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid "Extended"
 msgstr "扩展"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
 msgstr "更多规则，其中部分误报率较高。请在采取措施前检查每个匹配。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid "Full"
 msgstr "完整"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
@@ -8153,32 +8131,32 @@ msgstr ""
 "全部规则，包括不太可靠的规则。普通文件也可能出现误报，请在采取措施前检查每个"
 "匹配。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:310
 msgid "YARA rules are up to date"
 msgstr "YARA 规则已是最新"
 
-#: desktop/src/pages/SettingsPreferences.tsx:325
+#: desktop/src/pages/SettingsPreferences.tsx:312
 msgid "Could not update YARA rules: {error}"
 msgstr "无法更新 YARA 规则：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:328
 msgid "Downloading and compiling rules…"
 msgstr "正在下载并编译规则…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:330
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] "版本 {release}，{count} 条规则"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:331
 msgid "Not downloaded"
 msgstr "未下载"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid ""
 "Scan files with community YARA rules from YARA Forge, with optional local "
 "ClamAV YARA rules below. Matches appear in the threat list as rule matches "
@@ -8187,23 +8165,23 @@ msgstr ""
 "使用 YARA Forge 的社区 YARA 规则扫描文件，下方还可选用本地 ClamAV YARA 规则。"
 "匹配项会作为规则匹配显示在威胁列表中，且绝不会被自动隔离。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:337
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr "此 Linux Defender 版本不包含 YARA-X 引擎。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Enable YARA-X Rules"
 msgstr "启用 YARA-X 规则"
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr "开启后将下载所选的规则包。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:352
+#: desktop/src/pages/SettingsPreferences.tsx:339
 msgid "Rule Package"
 msgstr "规则包"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:340
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
@@ -8211,40 +8189,40 @@ msgstr ""
 "在 Linux Defender 中启动的扫描和设备扫描会使用 YARA-X。计划扫描只使用 "
 "ClamAV。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:342
 msgid "Rules"
 msgstr "规则"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr "Linux Defender 运行期间每周检查一次规则更新。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Last checked {date}"
 msgstr "上次检查：{date}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:358
+#: desktop/src/pages/SettingsPreferences.tsx:345
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] "{count} 条规则无法编译，已跳过。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:359
+#: desktop/src/pages/SettingsPreferences.tsx:346
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
 msgstr "该版本未发布校验和，因此无法验证下载内容。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "Update Rules Now"
 msgstr "立即更新规则"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:781
+#: desktop/src/pages/SettingsPreferences.tsx:805
 msgid "Information"
 msgstr "信息"
 
-#: desktop/src/pages/SettingsPreferences.tsx:365
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -8255,7 +8233,7 @@ msgstr ""
 "从 GitHub 上的 YARA Forge 发布版本下载规则包，并用每个版本公布的 SHA-256 校验"
 "和进行验证；它们不属于 Linux Defender。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:366
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -8266,92 +8244,92 @@ msgstr ""
 "4.0、BSD 或 Apache 2.0。下载的规则包会列出每个来源及其许可证，每条规则也会注"
 "明作者。如果你分享规则或匹配结果，请按照其许可证要求注明作者。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:354
 msgid "Engine: YARA-X {version}"
 msgstr "引擎：YARA-X {version}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "About YARA Forge"
 msgstr "关于 YARA Forge"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Detection Rule License 1.1"
 msgstr "Detection Rule License 1.1"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:361
 msgid "Light"
 msgstr "浅色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:362
 msgid "Dark"
 msgstr "深色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:363
 msgid "High Contrast"
 msgstr "高对比度"
 
-#: desktop/src/pages/SettingsPreferences.tsx:377
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Sepia"
 msgstr "棕褐色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "Automatic (system theme)"
 msgstr "自动（系统主题）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:382
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid "System"
 msgstr "跟随系统"
 
-#: desktop/src/pages/SettingsPreferences.tsx:418
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "无法读取主题样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:434
+#: desktop/src/pages/SettingsPreferences.tsx:421
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "无法创建自定义样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:429
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "无法加载主题样式表：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:452
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Unable to open the themes folder: {error}"
 msgstr "无法打开主题文件夹：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:464
+#: desktop/src/pages/SettingsPreferences.tsx:451
 msgid "Unable to read file manager integrations: {error}"
 msgstr "无法读取文件管理器集成信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "{name} integration removed"
 msgstr "已移除 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:470
 msgid "{name} integration repaired"
 msgstr "已修复 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:484
+#: desktop/src/pages/SettingsPreferences.tsx:471
 msgid "{name} integration installed"
 msgstr "已安装 {name} 集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "install"
 msgstr "install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "repair"
 msgstr "repair"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "remove"
 msgstr "remove"
 
-#: desktop/src/pages/SettingsPreferences.tsx:488
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Integration {action} failed: {error}"
 msgstr "集成操作（{action}）失败：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -8359,68 +8337,68 @@ msgstr ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Restart Linux Defender to apply the new language"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Automatic (system language)"
 msgstr "自动（系统语言）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Now"
 msgstr "Restart Now"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid "Window Behavior"
 msgstr "窗口行为"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Configure what happens when closing the main window."
 msgstr "配置关闭主窗口时的行为。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "When closing window"
 msgstr "关闭窗口时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Start in System Tray"
 msgstr "启动时驻留系统托盘"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Launch in the background and show only the tray icon."
 msgstr "在后台启动，仅显示托盘图标。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
 msgstr "系统托盘不可用。窗口行为设置需要系统托盘处于启用状态。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:511
+#: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Appearance"
 msgstr "外观"
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "选择配色主题，或从主题文件夹加载您自己的样式表。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Theme"
 msgstr "主题"
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -8428,44 +8406,44 @@ msgstr ""
 "高对比度和棕褐色保留各自的强调色。自定义样式表是纯 CSS，限制为 256 KB，且不会"
 "加载远程资源。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:519
-#: desktop/src/pages/SettingsPreferences.tsx:520
+#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:507
 msgid "Custom: {name}"
 msgstr "自定义：{name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:521
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "Custom stylesheet…"
 msgstr "自定义样式表…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Open Themes Folder"
 msgstr "打开主题文件夹"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Reload"
 msgstr "重新加载"
 
-#: desktop/src/pages/SettingsPreferences.tsx:528
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Match desktop accent color"
 msgstr "匹配桌面强调色"
 
-#: desktop/src/pages/SettingsPreferences.tsx:529
+#: desktop/src/pages/SettingsPreferences.tsx:516
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr "跟随桌面强调色，而不是 Guardian 绿色。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Window Appearance"
 msgstr "窗口外观"
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Choose how the application window frame is drawn."
 msgstr "选择应用程序窗口边框的绘制方式。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "Use System Title Bar"
 msgstr "使用系统标题栏"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -8473,35 +8451,35 @@ msgstr ""
 "关闭此选项可在 Linux Defender 内绘制最小化、最大化和关闭控件。重新启动以应"
 "用。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:547
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "重新启动 Linux Defender 以应用标题栏更改"
 
-#: desktop/src/pages/SettingsPreferences.tsx:551
+#: desktop/src/pages/SettingsPreferences.tsx:538
 msgid "Scan Behavior"
 msgstr "扫描行为"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Show Live Scan Progress"
 msgstr "显示实时扫描进度"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Display files being scanned in real time."
 msgstr "实时显示正在扫描的文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Desktop Notifications"
 msgstr "桌面通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "允许发送扫描、更新、设备和 VirusTotal 通知。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Update inactivity timeout (minutes)"
 msgstr "更新无输出超时（分钟）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -8509,12 +8487,12 @@ msgstr ""
 "Minutes without output before stopping a manual database update.Active "
 "updates have no total time limit."
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
-#: desktop/src/pages/SettingsPreferences.tsx:570
+#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:557
 msgid "File Manager Integration"
 msgstr "文件管理器集成"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -8522,224 +8500,187 @@ msgstr ""
 "为支持的文件管理器添加上下文菜单操作。已安装的软件包会自动配置；其他格式可在"
 "此处添加。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Configure Integration"
 msgstr "配置集成"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Partially installed"
 msgstr "部分已安装"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Not available"
 msgstr "不可用"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "missing"
 msgstr "缺失"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Repair"
 msgstr "修复"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Install"
 msgstr "Install"
 
-#: desktop/src/pages/SettingsPreferences.tsx:614
+#: desktop/src/pages/SettingsPreferences.tsx:601
 msgid "This exclusion already exists"
 msgstr "此排除项已存在"
 
-#: desktop/src/pages/SettingsPreferences.tsx:630
+#: desktop/src/pages/SettingsPreferences.tsx:617
 msgid "Unable to choose exclusions: {error}"
 msgstr "无法选择排除项：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Preset Exclusions"
 msgstr "预设排除项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr "可从扫描中排除的常见目录。更改会立即保存。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid "Custom Exclusions"
 msgstr "自定义排除项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
 msgstr "选择文件或文件夹，或输入绝对文件路径或匹配模式。更改会立即保存。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Exclusion pattern"
 msgstr "Exclusion pattern"
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude 或 *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Directory"
 msgstr "Directory"
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Remove {pattern}"
 msgstr "移除 {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "General"
 msgstr "常规"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Automatically scan storage devices when they are connected."
 msgstr "连接存储设备时自动扫描。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Enable Device Auto-Scan"
 msgstr "启用设备自动扫描"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Device Types"
 msgstr "设备类型"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "选择允许扫描的已挂载设备类型。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Options"
 msgstr "选项"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Max Device Size (GB)"
 msgstr "最大设备容量（GB）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr "0 表示不限制容量；不接受容量超过 10,000 GB 的设备。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Scan Delay (seconds)"
 msgstr "扫描延迟（秒）"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "挂载后等待指定时间再扫描（0～60 秒）。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Auto-Quarantine Threats"
 msgstr "自动隔离威胁"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Notifications"
 msgstr "通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Show desktop notifications for device scan events."
 msgstr "在设备扫描事件发生时显示桌面通知。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "桌面通知已在“行为”设置中全局禁用。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:696
-msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
-msgstr "VirusTotal API 密钥必须由 64 个十六进制字符组成"
-
-#: desktop/src/pages/SettingsPreferences.tsx:699
-#: desktop/src/pages/SettingsPreferences.tsx:727
+#: desktop/src/pages/SettingsPreferences.tsx:701
 msgid "Unable to save the API key"
 msgstr "无法保存 API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:705
-#: desktop/src/pages/SettingsPreferences.tsx:733
+#: desktop/src/pages/SettingsPreferences.tsx:717
 msgid "Unable to delete the API key"
 msgstr "无法删除 API 密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"Keys are stored in the operating system keyring or the explicitly enabled "
-"compatibility fallback; they are never returned to the interface."
-msgstr ""
-"密钥存储在操作系统密钥环或显式启用的兼容性备用存储中，绝不会返回给界面。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:77
-msgid "Configured ({masked}) using {backend}"
-msgstr "已配置（{masked}），使用 {backend}"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:78
-msgid "masked"
-msgstr "已隐藏"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring is locked"
-msgstr "密钥环已锁定"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring unavailable"
-msgstr "密钥环不可用"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:84 desktop/src/pages/Urlscan.tsx:351
-#: desktop/src/pages/Urlscan.tsx:356
-msgid "Not configured"
-msgstr "未配置"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Exactly 64 hexadecimal characters."
-msgstr "必须恰好为 64 个十六进制字符。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
 #: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Save Key"
 msgstr "保存密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Get a free API key"
-msgstr "获取免费的 API 密钥"
+#: desktop/src/pages/SettingsPreferences.tsx:737
+#: desktop/src/pages/Urlscan.tsx:416
+msgid "Get an API key"
+msgstr "Get an API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:738
 msgid "Delete Key"
 msgstr "删除密钥"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:758
+msgid "Delete VirusTotal API key"
+msgstr "删除 VirusTotal API 密钥"
+
+#: desktop/src/pages/SettingsPreferences.tsx:759
+msgid ""
+"This removes the key from secure storage. You will need to enter it again to "
+"use VirusTotal scanning."
+msgstr ""
+"此操作将从安全存储中移除密钥。如需使用 VirusTotal 扫描，您需要重新输入密钥。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:762
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "When API key is missing"
 msgstr "缺少 API 密钥时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:765
 msgid "Open VirusTotal website"
 msgstr "打开 VirusTotal 网站"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "Show notification only"
 msgstr "仅显示通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid "Automatic hash check"
 msgstr "自动哈希检查"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -8747,11 +8688,11 @@ msgstr ""
 "扫描后使用 VirusTotal 检查文件哈希。不会上传文件。需要已配置的密钥；每次扫描"
 "最多 20 个文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:773
 msgid "Request Limits"
 msgstr "请求限制"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:773
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -8759,85 +8700,34 @@ msgstr ""
 "默认值对应免费套餐。如果您的 API 密钥允许更多请求，可以调高这些值；0 表示关闭"
 "限制，交由 VirusTotal 进行限流。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:774
 msgid "Requests per Minute"
 msgstr "每分钟请求数"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:777
 msgid "Requests per Day"
 msgstr "每天请求数"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:777
 msgid "Counted across restarts."
 msgstr "跨重启累计计数。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:782
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
 msgstr "免费版：每分钟 4 次请求，每天 500 次请求。可扫描最大 650 MB 的文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:782
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid "Open URL inspection"
 msgstr "Open URL inspection"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Delete VirusTotal API key"
-msgstr "删除 VirusTotal API 密钥"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid ""
-"This removes the key from secure storage. You will need to enter it again to "
-"use VirusTotal scanning."
-msgstr ""
-"此操作将从安全存储中移除密钥。如需使用 VirusTotal 扫描，您需要重新输入密钥。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:723
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your urlscan API key."
-msgstr "Enter your urlscan API key."
-
-#: desktop/src/pages/SettingsPreferences.tsx:724
-msgid "The urlscan API key cannot contain spaces."
-msgstr "The urlscan API key cannot contain spaces."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Paste the API key from your urlscan.io account settings."
-msgstr "Paste the API key from your urlscan.io account settings."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:453
-msgid "Get an API key"
-msgstr "Get an API key"
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Open urlscan.io website"
-msgstr "打开 urlscan.io 网站"
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"urlscan.io visits websites in a remote browser and records page activity. It "
-"is not a local file scan or an antivirus verdict."
-msgstr ""
-"urlscan.io visits websites in a remote browser and records page activity. It "
-"is not a local file scan or an antivirus verdict."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"Submitting a URL shares it with urlscan.io, including its query string, and "
-"can expose private or internal addresses. Never submit login links, session "
-"tokens, or confidential information."
-msgstr ""
-"Submitting a URL shares it with urlscan.io, including its query string, and "
-"can expose private or internal addresses. Never submit login links, session "
-"tokens, or confidential information."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:793
 msgid "Delete urlscan.io API key"
 msgstr "Delete urlscan.io API key"
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:794
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -8845,181 +8735,203 @@ msgstr ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:751
+#: desktop/src/pages/SettingsPreferences.tsx:800
+msgid "Open urlscan.io website"
+msgstr "打开 urlscan.io 网站"
+
+#: desktop/src/pages/SettingsPreferences.tsx:806
+msgid ""
+"urlscan.io visits websites in a remote browser and records page activity. It "
+"is not a local file scan or an antivirus verdict."
+msgstr ""
+"urlscan.io visits websites in a remote browser and records page activity. It "
+"is not a local file scan or an antivirus verdict."
+
+#: desktop/src/pages/SettingsPreferences.tsx:806
+msgid ""
+"Submitting a URL shares it with urlscan.io, including its query string, and "
+"can expose private or internal addresses. Never submit login links, session "
+"tokens, or confidential information."
+msgstr ""
+"Submitting a URL shares it with urlscan.io, including its query string, and "
+"can expose private or internal addresses. Never submit login links, session "
+"tokens, or confidential information."
+
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Unable to read debug logs: {error}"
 msgstr "无法读取调试日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:759
+#: desktop/src/pages/SettingsPreferences.tsx:831
 msgid "Unable to read system information: {error}"
 msgstr "无法读取系统信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:838
 msgid "ZIP archives"
 msgstr "ZIP 压缩包"
 
-#: desktop/src/pages/SettingsPreferences.tsx:767
+#: desktop/src/pages/SettingsPreferences.tsx:839
 msgid "All files"
 msgstr "所有文件"
 
-#: desktop/src/pages/SettingsPreferences.tsx:769
+#: desktop/src/pages/SettingsPreferences.tsx:841
 msgid "Logs exported successfully"
 msgstr "日志导出成功"
 
-#: desktop/src/pages/SettingsPreferences.tsx:771
+#: desktop/src/pages/SettingsPreferences.tsx:843
 msgid "Unable to export logs: {error}"
 msgstr "无法导出日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:783
+#: desktop/src/pages/SettingsPreferences.tsx:855
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "已清除 {count} 个日志文件"
 
-#: desktop/src/pages/SettingsPreferences.tsx:786
+#: desktop/src/pages/SettingsPreferences.tsx:858
 msgid "Unable to clear logs: {error}"
 msgstr "无法清除日志：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:793
+#: desktop/src/pages/SettingsPreferences.tsx:865
 msgid "Linux Defender System Information"
 msgstr "Linux Defender System Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:795
+#: desktop/src/pages/SettingsPreferences.tsx:867
 msgid "Installation Type: {value}"
 msgstr "安装类型：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:796
+#: desktop/src/pages/SettingsPreferences.tsx:868
 msgid "Distribution: {value}"
 msgstr "发行版：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:869
 msgid "Desktop Environment: {value}"
 msgstr "桌面环境：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:798
+#: desktop/src/pages/SettingsPreferences.tsx:870
 msgid "Rust Runtime: {value}"
 msgstr "Rust 运行时：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:871
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri 运行时：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:800
+#: desktop/src/pages/SettingsPreferences.tsx:872
 msgid "Platform: {value}"
 msgstr "平台：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:801
+#: desktop/src/pages/SettingsPreferences.tsx:873
 msgid "Architecture: {value}"
 msgstr "架构：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:874
 msgid "Version: {value}"
 msgstr "版本：{value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:878
 msgid "System information copied to clipboard"
 msgstr "系统信息已复制到剪贴板"
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:880
 msgid "Unable to copy system information: {error}"
 msgstr "无法复制系统信息：{error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Logging Settings"
 msgstr "日志设置"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "日志级别越高，记录的内容越详细。更改会立即生效。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:886
 msgid "Log Level"
 msgstr "日志级别"
 
-#: desktop/src/pages/SettingsPreferences.tsx:815
+#: desktop/src/pages/SettingsPreferences.tsx:887
 msgid "Log File Location"
 msgstr "日志文件位置"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid "Log Management"
 msgstr "日志管理"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr "将日志导出为 ZIP 压缩包以供技术支持使用，或永久清除应用程序日志。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Current Log Size"
 msgstr "当前日志大小"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Export Logs"
 msgstr "导出日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "将所有已脱敏的调试日志保存为 ZIP 压缩包。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear Logs"
 msgstr "清除日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "This permanently deletes all debug log files."
 msgstr "此操作将永久删除所有调试日志文件。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear"
 msgstr "清除"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "System Information"
 msgstr "系统信息"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "Useful for troubleshooting and bug reports."
 msgstr "便于排查问题和提交错误报告。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Installation Type"
 msgstr "安装类型"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Distribution"
 msgstr "发行版"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Desktop Environment"
 msgstr "桌面环境"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Rust Runtime"
 msgstr "Rust 运行时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Tauri Runtime"
 msgstr "Tauri 运行时"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Platform"
 msgstr "平台"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy System Info"
 msgstr "复制系统信息"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy all system information to the clipboard."
 msgstr "将所有系统信息复制到剪贴板。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Loading system information…"
 msgstr "正在加载系统信息…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Clear logs"
 msgstr "清除日志"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -9028,7 +8940,7 @@ msgid_plural ""
 "cannot be undone."
 msgstr[0] "这将永久删除 {count} 个日志文件，总大小为 {size}。此操作无法撤销。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Delete Logs"
 msgstr "删除日志"
 
@@ -9117,29 +9029,29 @@ msgstr ""
 "share the normal per-user store; Flatpak keeps a separate sandboxed store."
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:30
+#: desktop/src/pages/Urlscan.tsx:17
 msgid "Private — visible only to you"
 msgstr "Private — visible only to you"
 
 #. Translators: The em dash is a prose break; use target-language punctuation. "urlscan Pro" is a product name.
-#: desktop/src/pages/Urlscan.tsx:34
+#: desktop/src/pages/Urlscan.tsx:21
 msgid "Unlisted — visible to urlscan Pro researchers"
 msgstr "Unlisted — visible to urlscan Pro researchers"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:38
+#: desktop/src/pages/Urlscan.tsx:25
 msgid "Public — visible in urlscan search"
 msgstr "Public — visible in urlscan search"
 
-#: desktop/src/pages/Urlscan.tsx:55
+#: desktop/src/pages/Urlscan.tsx:42
 msgid "A service reported a suspicious URL; review both reports."
 msgstr "A service reported a suspicious URL; review both reports."
 
-#: desktop/src/pages/Urlscan.tsx:56
+#: desktop/src/pages/Urlscan.tsx:43
 msgid "The URL analysis is still processing; this is not a clean verdict."
 msgstr "The URL analysis is still processing; this is not a clean verdict."
 
-#: desktop/src/pages/Urlscan.tsx:57
+#: desktop/src/pages/Urlscan.tsx:44
 msgid ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
@@ -9147,11 +9059,11 @@ msgstr ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
 
-#: desktop/src/pages/Urlscan.tsx:58
+#: desktop/src/pages/Urlscan.tsx:45
 msgid "No URL inspection service returned a result."
 msgstr "No URL inspection service returned a result."
 
-#: desktop/src/pages/Urlscan.tsx:59
+#: desktop/src/pages/Urlscan.tsx:46
 msgid ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
@@ -9159,73 +9071,51 @@ msgstr ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
 
-#: desktop/src/pages/Urlscan.tsx:63
+#: desktop/src/pages/Urlscan.tsx:50
 msgid "clean"
 msgstr "clean"
 
-#: desktop/src/pages/Urlscan.tsx:64
+#: desktop/src/pages/Urlscan.tsx:51
 msgid "detected"
 msgstr "detected"
 
-#: desktop/src/pages/Urlscan.tsx:65
+#: desktop/src/pages/Urlscan.tsx:52
 msgid "pending"
 msgstr "pending"
 
-#: desktop/src/pages/Urlscan.tsx:66
+#: desktop/src/pages/Urlscan.tsx:53
 msgid "rate limited"
 msgstr "rate limited"
 
-#: desktop/src/pages/Urlscan.tsx:68
+#: desktop/src/pages/Urlscan.tsx:55
 msgid "unknown"
 msgstr "unknown"
 
-#: desktop/src/pages/Urlscan.tsx:82 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is locked"
-msgstr "System keyring is locked"
-
-#: desktop/src/pages/Urlscan.tsx:83 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is unavailable"
-msgstr "System keyring is unavailable"
-
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your VirusTotal API key."
-msgstr "Enter your VirusTotal API key."
-
-#: desktop/src/pages/Urlscan.tsx:171
-msgid ""
-"The urlscan API key must be at least 16 characters and contain no spaces."
-msgstr ""
-"The urlscan API key must be at least 16 characters and contain no spaces."
-
-#: desktop/src/pages/Urlscan.tsx:175
-msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
-msgstr "The VirusTotal API key must be exactly 64 hexadecimal characters."
-
-#: desktop/src/pages/Urlscan.tsx:188
+#: desktop/src/pages/Urlscan.tsx:151
 msgid "Unable to save the API key: {error}"
 msgstr "Unable to save the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:208
+#: desktop/src/pages/Urlscan.tsx:171
 msgid "Unable to delete the API key: {error}"
 msgstr "Unable to delete the API key: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:239
+#: desktop/src/pages/Urlscan.tsx:202
 msgid "Submitted to urlscan.io"
 msgstr "Submitted to urlscan.io"
 
-#: desktop/src/pages/Urlscan.tsx:251
+#: desktop/src/pages/Urlscan.tsx:214
 msgid "Submitted to VirusTotal"
 msgstr "Submitted to VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted to both services"
 msgstr "URL submitted to both services"
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted successfully"
 msgstr "URL submitted successfully"
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:248
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -9233,7 +9123,7 @@ msgstr ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 
-#: desktop/src/pages/Urlscan.tsx:287
+#: desktop/src/pages/Urlscan.tsx:250
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -9241,7 +9131,7 @@ msgstr ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:251
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -9249,19 +9139,19 @@ msgstr ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "Service accounts"
 msgstr "Service accounts"
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "urlscan.io account"
 msgstr "urlscan.io account"
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "VirusTotal account"
 msgstr "VirusTotal account"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:254
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -9269,7 +9159,7 @@ msgstr ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:255
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -9277,90 +9167,97 @@ msgstr ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 
-#: desktop/src/pages/Urlscan.tsx:295
+#: desktop/src/pages/Urlscan.tsx:258
 msgid "Confirm submission to both services"
 msgstr "Confirm submission to both services"
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:260
 msgid "Confirm urlscan submission"
 msgstr "Confirm urlscan submission"
 
-#: desktop/src/pages/Urlscan.tsx:298
+#: desktop/src/pages/Urlscan.tsx:261
 msgid "Confirm VirusTotal URL submission"
 msgstr "Confirm VirusTotal URL submission"
 
-#: desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Urlscan.tsx:273
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr "提交 URL 前请输入您的 urlscan API 密钥。"
 
-#: desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Urlscan.tsx:274
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr "提交 URL 前请输入您的 VirusTotal API 密钥。"
 
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:281
 msgid "Enter an API key for at least one service before submitting a URL."
 msgstr "提交 URL 前请至少为一个服务输入 API 密钥。"
 
-#: desktop/src/pages/Urlscan.tsx:331
+#: desktop/src/pages/Urlscan.tsx:294
 msgid "Opened the urlscan.io website in your browser"
 msgstr "已在浏览器中打开 urlscan.io 网站"
 
-#: desktop/src/pages/Urlscan.tsx:332
+#: desktop/src/pages/Urlscan.tsx:295
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr "已在浏览器中打开 VirusTotal 上传页面"
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:301
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr "提交 URL 前请在首选项中配置 urlscan API 密钥。"
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:322
 msgid "Could not submit: {error}"
 msgstr "Could not submit: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:351
+#: desktop/src/pages/Urlscan.tsx:314
 msgid "Result available for review"
 msgstr "Result available for review"
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:356
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/providerKeys.ts:55
+msgid "Not configured"
+msgstr "未配置"
+
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
 msgid "Not submitted"
 msgstr "Not submitted"
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:340
 msgid "Add urlscan API key"
 msgstr "添加 urlscan API 密钥"
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:355
 msgid "Open urlscan result"
 msgstr "Open urlscan result"
 
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:340
 msgid "Add VirusTotal API key"
 msgstr "添加 VirusTotal API 密钥"
 
-#: desktop/src/pages/Urlscan.tsx:365
+#: desktop/src/pages/Urlscan.tsx:328
 msgid "Website URL inspection"
 msgstr "Website URL inspection"
 
-#: desktop/src/pages/Urlscan.tsx:366
+#: desktop/src/pages/Urlscan.tsx:329
 msgid ""
 "Both services run automatically after one confirmation when their API keys "
 "are configured. Missing keys are shown below and the result is marked "
 "partial."
-msgstr "配置 API 密钥后，两个服务将在一次确认后自动运行。缺失的密钥显示在下方，结果会标记为部分。"
+msgstr ""
+"配置 API 密钥后，两个服务将在一次确认后自动运行。缺失的密钥显示在下方，结果会"
+"标记为部分。"
 
-#: desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:332
 msgid "Submit a website for inspection"
 msgstr "Submit a website for inspection"
 
-#: desktop/src/pages/Urlscan.tsx:371
+#: desktop/src/pages/Urlscan.tsx:334
 msgid "URL inspection services"
 msgstr "URL 检查服务"
 
-#: desktop/src/pages/Urlscan.tsx:382
+#: desktop/src/pages/Urlscan.tsx:345
 msgid "Result visibility"
 msgstr "Result visibility"
 
-#: desktop/src/pages/Urlscan.tsx:384
+#: desktop/src/pages/Urlscan.tsx:347
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -9370,7 +9267,7 @@ msgstr ""
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:385
+#: desktop/src/pages/Urlscan.tsx:348
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -9380,164 +9277,153 @@ msgstr ""
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "urlscan could not submit this URL"
 msgstr "urlscan could not submit this URL"
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal could not check this URL"
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment — Partial"
 msgstr "综合评估 — 部分"
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment"
 msgstr "Combined assessment"
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Submission accepted"
 msgstr "Submission accepted"
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Visibility: {visibility}"
 msgstr "Visibility: {visibility}"
 
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "VirusTotal reported detections"
 msgstr "VirusTotal reported detections"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "Analysis complete — no detections reported"
 msgstr "Analysis complete — no detections reported"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "Analysis is still processing"
 msgstr "Analysis is still processing"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal rate limit reached"
 msgstr "VirusTotal rate limit reached"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotal analysis failed"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr "{detections} of {total} URL engines reported suspicious or malicious"
 
-#: desktop/src/pages/Urlscan.tsx:397 desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:430
 msgid "Submitting…"
 msgstr "Submitting…"
 
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Review submission"
 msgstr "Review submission"
 
-#: desktop/src/pages/Urlscan.tsx:401
+#: desktop/src/pages/Urlscan.tsx:364
 msgid "Advanced: choose one service"
 msgstr "高级：选择一个服务"
 
-#: desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:365
 msgid ""
 "Automatic mode uses every configured service. Choose one service only for a "
 "deliberate single-provider check."
-msgstr "自动模式会使用所有已配置的服务。仅在有意进行单服务检查时才选择一个服务。"
+msgstr ""
+"自动模式会使用所有已配置的服务。仅在有意进行单服务检查时才选择一个服务。"
 
-#: desktop/src/pages/Urlscan.tsx:403
+#: desktop/src/pages/Urlscan.tsx:366
 msgid "URL scan service"
 msgstr "URL scan service"
 
-#: desktop/src/pages/Urlscan.tsx:404
+#: desktop/src/pages/Urlscan.tsx:367
 msgid "Both services"
 msgstr "Both services"
 
-#: desktop/src/pages/Urlscan.tsx:412
-msgid ""
-"API keys are stored in the operating system keyring when available and are "
-"never sent to the interface. Manage them here or in Preferences."
-msgstr ""
-"API keys are stored in the operating system keyring when available and are "
-"never sent to the interface. Manage them here or in Preferences."
+#: desktop/src/pages/Urlscan.tsx:375
+msgid "Manage them here or in Preferences."
+msgstr "在此处或“首选项”中管理它们。"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "urlscan.io API key"
 msgstr "urlscan.io API key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419 desktop/src/pages/Urlscan.tsx:422
+#: desktop/src/pages/Urlscan.tsx:382 desktop/src/pages/Urlscan.tsx:385
 msgid "VirusTotal API key"
 msgstr "VirusTotal API key"
 
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your urlscan API key"
-msgstr "Paste your urlscan API key"
-
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your VirusTotal API key"
-msgstr "Paste your VirusTotal API key"
-
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:427
+#: desktop/src/pages/Urlscan.tsx:390
 msgid "Save key (urlscan.io)"
 msgstr "Save key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:430
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "Save key (VirusTotal)"
 msgstr "Save key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Save key"
 msgstr "Save key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Delete key (urlscan.io)"
 msgstr "Delete key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:436
+#: desktop/src/pages/Urlscan.tsx:399
 msgid "Delete key (VirusTotal)"
 msgstr "Delete key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:439
+#: desktop/src/pages/Urlscan.tsx:402
 msgid "Delete key"
 msgstr "Delete key"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:403
 msgid "Manage in Preferences (urlscan.io)"
 msgstr "Manage in Preferences (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:443
+#: desktop/src/pages/Urlscan.tsx:406
 msgid "Manage in Preferences (VirusTotal)"
 msgstr "Manage in Preferences (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:446
+#: desktop/src/pages/Urlscan.tsx:409
 msgid "Manage in Preferences"
 msgstr "Manage in Preferences"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:447
+#: desktop/src/pages/Urlscan.tsx:410
 msgid "Get an API key (urlscan.io)"
 msgstr "Get an API key (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:450
+#: desktop/src/pages/Urlscan.tsx:413
 msgid "Get an API key (VirusTotal)"
 msgstr "Get an API key (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:457
+#: desktop/src/pages/Urlscan.tsx:420
 msgid "Refresh key status"
 msgstr "Refresh key status"
 
-#: desktop/src/pages/Urlscan.tsx:462
+#: desktop/src/pages/Urlscan.tsx:425
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -9545,7 +9431,7 @@ msgstr ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 
-#: desktop/src/pages/Urlscan.tsx:463
+#: desktop/src/pages/Urlscan.tsx:426
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -9553,27 +9439,27 @@ msgstr ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "urlscan.io will be skipped because its API key is not configured; the result "
 "will be partial."
 msgstr "由于 urlscan.io 的 API 密钥未配置，将跳过该服务；结果将是部分的。"
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "VirusTotal will be skipped because its API key is not configured; the result "
 "will be partial."
 msgstr "由于 VirusTotal 的 API 密钥未配置，将跳过该服务；结果将是部分的。"
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "Visibility"
 msgstr "Visibility"
 
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Submit URL"
 msgstr "Submit URL"
 
@@ -9674,6 +9560,74 @@ msgstr "上次扫描检测到威胁"
 msgid "System is protected"
 msgstr "系统已受到保护"
 
+#: desktop/src/providerKeys.ts:16
+msgid "keyring"
+msgstr "keyring"
+
+#: desktop/src/providerKeys.ts:17
+msgid "plaintext fallback"
+msgstr "plaintext fallback"
+
+#: desktop/src/providerKeys.ts:18
+msgid "none"
+msgstr "none"
+
+#: desktop/src/providerKeys.ts:28
+msgid ""
+"Paste the API key from your VirusTotal account settings. It must be exactly "
+"64 hexadecimal characters."
+msgstr ""
+"粘贴您 VirusTotal 账户设置中的 API 密钥。密钥必须恰好为 64 个十六进制字符。"
+
+#: desktop/src/providerKeys.ts:30
+msgid ""
+"Paste the API key from your urlscan.io account settings. It must be at least "
+"16 characters and contain no spaces."
+msgstr ""
+"粘贴您 urlscan.io 账户设置中的 API 密钥。密钥必须至少包含 16 个字符，且不能包"
+"含空格。"
+
+#: desktop/src/providerKeys.ts:34
+msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
+msgstr "The VirusTotal API key must be exactly 64 hexadecimal characters."
+
+#: desktop/src/providerKeys.ts:35
+msgid ""
+"The urlscan API key must be at least 16 characters and contain no spaces."
+msgstr ""
+"The urlscan API key must be at least 16 characters and contain no spaces."
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your VirusTotal API key"
+msgstr "Paste your VirusTotal API key"
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your urlscan API key"
+msgstr "Paste your urlscan API key"
+
+#: desktop/src/providerKeys.ts:43
+msgid ""
+"Keys are stored in the operating system keyring or the explicitly enabled "
+"compatibility fallback; they are never returned to the interface."
+msgstr ""
+"密钥存储在操作系统密钥环或显式启用的兼容性备用存储中，绝不会返回给界面。"
+
+#: desktop/src/providerKeys.ts:48
+msgid "Configured ({masked}) using {backend}"
+msgstr "已配置（{masked}），使用 {backend}"
+
+#: desktop/src/providerKeys.ts:49
+msgid "masked"
+msgstr "已隐藏"
+
+#: desktop/src/providerKeys.ts:53
+msgid "Keyring is locked"
+msgstr "密钥环已锁定"
+
+#: desktop/src/providerKeys.ts:54
+msgid "Keyring unavailable"
+msgstr "密钥环不可用"
+
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "A scan is in progress — finish it before restarting"
@@ -9697,6 +9651,43 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "扫描器可用"
+
+#~ msgid "System keyring is locked"
+#~ msgstr "System keyring is locked"
+
+#~ msgid "System keyring is unavailable"
+#~ msgstr "System keyring is unavailable"
+
+#~ msgid "API key must contain exactly 64 hexadecimal characters"
+#~ msgstr "API 密钥必须由 64 个十六进制字符组成"
+
+#~ msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
+#~ msgstr "VirusTotal API 密钥必须由 64 个十六进制字符组成"
+
+#~ msgid "Exactly 64 hexadecimal characters."
+#~ msgstr "必须恰好为 64 个十六进制字符。"
+
+#~ msgid "Get a free API key"
+#~ msgstr "获取免费的 API 密钥"
+
+#~ msgid "Enter your urlscan API key."
+#~ msgstr "Enter your urlscan API key."
+
+#~ msgid "The urlscan API key cannot contain spaces."
+#~ msgstr "The urlscan API key cannot contain spaces."
+
+#~ msgid "Paste the API key from your urlscan.io account settings."
+#~ msgstr "Paste the API key from your urlscan.io account settings."
+
+#~ msgid "Enter your VirusTotal API key."
+#~ msgstr "Enter your VirusTotal API key."
+
+#~ msgid ""
+#~ "API keys are stored in the operating system keyring when available and "
+#~ "are never sent to the interface. Manage them here or in Preferences."
+#~ msgstr ""
+#~ "API keys are stored in the operating system keyring when available and "
+#~ "are never sent to the interface. Manage them here or in Preferences."
 
 #~ msgid ""
 #~ "Add local YARA rules that ClamAV can load during standalone scans. This "

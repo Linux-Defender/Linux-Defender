@@ -14,18 +14,18 @@ expected state, not a gap in a shipped language.
 
 | Locale | msgfmt statistics | Long identical strings |
 | --- | --- | ---: |
-| de | 2055 translated messages. | 154 |
-| es | 2055 translated messages. | 155 |
-| et | 2055 translated messages. | 56 |
-| fr | 2055 translated messages. | 155 |
-| hu | 2055 translated messages. | 155 |
-| it | 2055 translated messages. | 155 |
-| ja (draft, not shipped) | 1398 translated messages, 657 untranslated messages. | n/a |
-| nb | 2055 translated messages. | 155 |
-| pt_BR | 2055 translated messages. | 155 |
-| vi | 2055 translated messages. | 162 |
-| zh_CN | 2055 translated messages. | 155 |
-| sv | 2055 translated messages. | 61 |
+| de | 2047 translated messages. | 153 |
+| es | 2047 translated messages. | 154 |
+| et | 2047 translated messages. | 56 |
+| fr | 2047 translated messages. | 154 |
+| hu | 2047 translated messages. | 154 |
+| it | 2047 translated messages. | 154 |
+| ja (draft, not shipped) | 1397 translated messages, 650 untranslated messages. | n/a |
+| nb | 2047 translated messages. | 154 |
+| pt_BR | 2047 translated messages. | 154 |
+| vi | 2047 translated messages. | 161 |
+| zh_CN | 2047 translated messages. | 154 |
+| sv | 2047 translated messages. | 61 |
 
 ## de
 
@@ -37,7 +37,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -69,7 +68,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 114 more
+- `Failed to create {path}: {error}`
+- … 113 more
 
 ## es
 
@@ -81,7 +81,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -113,7 +112,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## et
 
@@ -169,7 +169,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -201,7 +200,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## hu
 
@@ -213,7 +213,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -245,7 +244,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## it
 
@@ -257,7 +257,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -289,7 +288,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## nb
 
@@ -301,7 +301,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -333,7 +332,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## pt_BR
 
@@ -345,7 +345,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -377,7 +376,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## vi
 
@@ -389,7 +389,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -421,7 +420,8 @@ expected state, not a gap in a shipped language.
 - `DNS resolution failed. Please check your network settings.`
 - `Database is locked. Another freshclam instance may be running.`
 - `Detected {path}, but it cannot be read yet. Use Authorize read to edit it as this user.`
-- … 122 more
+- `Disable Dynamic Directory Determination for recursive subdirectory tracking. Useful if large directory trees hit inotify watch limits.`
+- … 121 more
 
 ## zh_CN
 
@@ -433,7 +433,6 @@ expected state, not a gap in a shipped language.
 - `A scan is in progress — finish it before restarting`
 - `A service reported a suspicious URL; review both reports.`
 - `API key lacks required permissions`
-- `API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.`
 - `Administrator access may be required to read UFW status. This check does not change firewall settings.`
 - `Administrator authorization for the UFW status check was denied or unavailable.`
 - `Also check the system itself: Lynis hardening, chkrootkit, and rkhunter.`
@@ -465,7 +464,8 @@ expected state, not a gap in a shipped language.
 - `Every existing view stays where it is; this index adds a front door and in-page contents without moving or hiding anything.`
 - `Every keyboard shortcut, focus rule, and modal behavior.`
 - `Every website guide, reference, and contributing page opens in your browser.`
-- … 115 more
+- `Failed to create {path}: {error}`
+- … 114 more
 
 ## sv
 
@@ -513,7 +513,7 @@ expected state, not a gap in a shipped language.
 
 ## Draft catalogs
 
-- `ja` — 1398 translated messages, 657 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
+- `ja` — 1397 translated messages, 650 untranslated messages. Tracked in `po/LINGUAS` and `po/DRAFT_LINGUAS`; it stays out of the language picker, the packages, and this candidate review until every entry, plural forms included, is translated and the code leaves `DRAFT_LINGUAS`.
 
 ## Review procedure
 

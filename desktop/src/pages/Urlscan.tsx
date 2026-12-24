@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type JSX } from "react";
 
-import { isOpaqueApiToken, isPublicHttpUrl, notify, openExternal, request } from "../api";
+import { isPublicHttpUrl, notify, openExternal, request } from "../api";
+import { providerKeyError, providerKeyHint, providerKeyPlaceholder, providerKeyStatusDetail, providerKeyStorageDescription, isValidProviderKey, type KeyStatus } from "../providerKeys";
 import { Icon } from "../Icon";
 import { _ } from "../i18n";
 import { Modal } from "../Modal";
@@ -9,22 +10,8 @@ import { errorMessage } from "../errorMessage";
 
 type Visibility = "private" | "unlisted" | "public";
 type Provider = UrlProvider;
-type KeyStatus = {
-  present: boolean;
-  backend: "keyring" | "plaintext_fallback" | "none";
-  status: "configured" | "not_configured" | "locked" | "unavailable";
-  masked?: string;
-  message?: string;
-};
 const URLSCAN_WEBSITE = "https://urlscan.io/";
 const VIRUSTOTAL_UPLOAD_URL = "https://www.virustotal.com/gui/home/upload";
-
-function backendLabel(backend: string): string {
-  if (backend === "keyring") return _("keyring");
-  if (backend === "plaintext_fallback") return _("plaintext fallback");
-  if (backend === "none") return _("none");
-  return backend;
-}
 
 const VISIBILITIES: Array<{ id: Visibility; label: () => string }> = [
   { id: "private", label: () => _(
@@ -66,22 +53,6 @@ function virusTotalStatusLabel(status: string): string {
   if (status === "rate_limited") return _("rate limited");
   if (status === "error") return _("error");
   return _("unknown");
-}
-
-function isVirusTotalKey(key: string): boolean {
-  return /^[a-fA-F0-9]{64}$/.test(key);
-}
-
-function keyStatusLabel(status: KeyStatus | null): string {
-  if (status?.present) {
-    return _("Configured ({masked}) using {backend}", {
-      masked: status.masked ?? _("masked"),
-      backend: backendLabel(status.backend),
-    });
-  }
-  if (status?.status === "locked") return _("System keyring is locked");
-  if (status?.status === "unavailable") return _("System keyring is unavailable");
-  return _("Not configured");
 }
 
 export default function Urlscan({ active }: { active: boolean }): JSX.Element {
@@ -163,16 +134,8 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
 
   const saveKey = async (service: Provider): Promise<void> => {
     const key = service === "urlscan" ? urlscanKey.trim() : virusTotalKey.trim();
-    if (!key) {
-      notify(service === "urlscan" ? _("Enter your urlscan API key.") : _("Enter your VirusTotal API key."), "error");
-      return;
-    }
-    if (service === "urlscan" && !isOpaqueApiToken(key)) {
-      notify(_("The urlscan API key must be at least 16 characters and contain no spaces."), "error");
-      return;
-    }
-    if (service === "virustotal" && !isVirusTotalKey(key)) {
-      notify(_("The VirusTotal API key must be exactly 64 hexadecimal characters."), "error");
+    if (!isValidProviderKey(service, key)) {
+      notify(providerKeyError(service), "error");
       return;
     }
     setBusy(true);
@@ -313,7 +276,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
       const blocked = missing.map((service) => (service === "urlscan" ? urlscanStatus : virusTotalStatus))
         .find((status) => status?.status === "locked" || status?.status === "unavailable");
       if (blocked) {
-        setError(blocked.status === "locked" ? _("System keyring is locked") : _("System keyring is unavailable"));
+        setError(providerKeyStatusDetail(blocked));
       } else {
         setError(_("Enter an API key for at least one service before submitting a URL."));
       }
@@ -373,7 +336,7 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
           const status = service === "urlscan" ? urlscanStatus : virusTotalStatus;
           return <div className="combined-service" key={service}>
             <strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong>
-            <span>{keyStatusLabel(status)}</span>
+            <span>{providerKeyStatusDetail(status)}</span>
             {status?.present !== true && <button className="button" type="button" onClick={() => openKeyEntry(service)}>{service === "urlscan" ? _("Add urlscan API key") : _("Add VirusTotal API key")}</button>}
           </div>;
         })}
@@ -409,20 +372,20 @@ export default function Urlscan({ active }: { active: boolean }): JSX.Element {
 
     <details className="preference-section form-section url-accounts" open={accountsOpen} onToggle={(event) => setAccountsOpen(event.currentTarget.open)}>
       <summary>{accountHeading}</summary>
-      <p>{_("API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.")}</p>
+      <p>{providerKeyStorageDescription()} {_("Manage them here or in Preferences.")}</p>
       {modeTargets.map((service) => {
         const status = service === "urlscan" ? urlscanStatus : virusTotalStatus;
         const key = service === "urlscan" ? urlscanKey : virusTotalKey;
         const present = status?.present === true;
         return <div className="url-service-account" key={service}>
-          <div className="preference-row setting-row"><span className="row-copy"><strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong><small>{keyStatusLabel(status)}</small></span></div>
-          {!present && <label className="field"><span>{service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")}</span><input ref={service === "urlscan" ? urlscanKeyRef : virusTotalKeyRef} type="password" autoComplete="off" spellCheck={false} aria-label={service === "urlscan" ? _(
+          <div className="preference-row setting-row"><span className="row-copy"><strong>{service === "urlscan" ? _("urlscan.io") : _("VirusTotal")}</strong><small>{providerKeyStatusDetail(status)}</small></span></div>
+          {!present && <label className="field"><span>{service === "urlscan" ? _("urlscan.io API key") : _("VirusTotal API key")}</span><small>{providerKeyHint(service)}</small><input ref={service === "urlscan" ? urlscanKeyRef : virusTotalKeyRef} type="password" autoComplete="off" spellCheck={false} aria-label={service === "urlscan" ? _(
       // Translators: The product name is kept unchanged and must match its visible label translation.
       "urlscan.io API key"
     ) : _(
       // Translators: The product name is kept unchanged and must match its visible label translation.
       "VirusTotal API key"
-    )} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={service === "urlscan" ? _("Paste your urlscan API key") : _("Paste your VirusTotal API key")} /></label>}
+    )} value={key} onChange={(event) => service === "urlscan" ? setUrlscanKey(event.currentTarget.value) : setVirusTotalKey(event.currentTarget.value)} placeholder={providerKeyPlaceholder(service)} /></label>}
           <div className="button-row">
             {!present ? <button className="button primary" type="button" disabled={busy || !key.trim()} aria-label={service === "urlscan" ? _(
       // Translators: The product name is kept unchanged and must match its visible label translation.

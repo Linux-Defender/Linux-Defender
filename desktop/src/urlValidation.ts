@@ -36,6 +36,11 @@ export function isPublicHttpUrl(value: string): boolean {
   }
 }
 
+/** VirusTotal API key rule, mirroring `validate_virustotal_api_key`. */
+export function isVirusTotalApiKey(value: string): boolean {
+  return /^[a-fA-F0-9]{64}$/.test(value.trim());
+}
+
 /** urlscan / Portmaster opaque token rule, mirroring `validate_generic_api_token`. */
 export function isOpaqueApiToken(value: string): boolean {
   const trimmed = value.trim();

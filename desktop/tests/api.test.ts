@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { isOpaqueApiToken, isPublicHttpUrl } from "../src/urlValidation";
+import { isOpaqueApiToken, isPublicHttpUrl, isVirusTotalApiKey } from "../src/urlValidation";
 
 describe("public URL validation mirrors the core", () => {
   test("accepts public HTTPS URLs", () => {
@@ -13,6 +13,21 @@ describe("public URL validation mirrors the core", () => {
       "http://[::1]/", "http://[feb0::1]/", "http://user:pw@example.org/",
       "ftp://example.org/",
     ]) expect(isPublicHttpUrl(value)).toBe(false);
+  });
+});
+
+describe("VirusTotal key validation mirrors the core", () => {
+  test("accepts exactly 64 hexadecimal characters and trims outer whitespace", () => {
+    expect(isVirusTotalApiKey("a".repeat(64))).toBe(true);
+    expect(isVirusTotalApiKey(`  ${"0123456789abcdef".repeat(4)}\n`)).toBe(true);
+    expect(isVirusTotalApiKey("A".repeat(64))).toBe(true);
+  });
+  test("rejects wrong lengths, non-hex characters and internal whitespace", () => {
+    expect(isVirusTotalApiKey("a".repeat(63))).toBe(false);
+    expect(isVirusTotalApiKey("a".repeat(65))).toBe(false);
+    expect(isVirusTotalApiKey("g".repeat(64))).toBe(false);
+    expect(isVirusTotalApiKey(`${"a".repeat(32)} ${"b".repeat(31)}`)).toBe(false);
+    expect(isVirusTotalApiKey("")).toBe(false);
   });
 });
 

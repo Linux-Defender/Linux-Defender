@@ -6,6 +6,39 @@ Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-24, for the next model)
 
+### Update 2026-12-24 (Shared VirusTotal/urlscan.io API-key guidance and validation)
+
+- `desktop/src/providerKeys.ts` is the single source for both providers' key
+  guidance: format hints, validation errors, input placeholders, the keyring /
+  compatibility-fallback storage description and masked status wording.
+  `desktop/src/urlValidation.ts` and `desktop/src/api.ts` expose
+  `isVirusTotalApiKey` (exactly 64 hexadecimal characters after trimming)
+  beside the existing urlscan opaque-token validator.
+- `desktop/src/pages/SettingsPreferences.tsx` renders the VirusTotal and
+  urlscan.io Preferences panels through one shared `ProviderApiKeySection`,
+  keeping provider-specific Behavior, Request Limits, Information, automatic
+  hash check, URLs and delete copy intact while unifying the API Key card,
+  storage/status/format description, **Get an API key**, **Save Key**,
+  **Delete Key** and confirmation flow. `desktop/src/pages/Urlscan.tsx` and the
+  `Scan.tsx` upload dialog reuse the same helpers, so Preferences, inline URL
+  account setup and Scan match.
+- Added `desktop/tests/providerKeys.test.ts` and expanded `api.test.ts`,
+  Playwright flows, `scripts/check-url-inspection-boundary.py` (7 mutation
+  tests), support-parity, cross-layer and stale-phrase contracts; synced
+  settings/configuration/security guides, the settings MDX mirror, UI
+  inventory, parity matrix and ledgers; regenerated catalogs to 2,047 messages
+  with every new string translated in all twelve shipped catalogs and the
+  Japanese draft at 1,397/2,047.
+- Proof: desktop typecheck/build, 196 Bun tests, 54 Playwright flows, 56
+  desktop axe runs, website check/build, visual review of both Preferences
+  panels at 900×700, 521×789 and 360×480 with no horizontal overflow, 14/14
+  recaptured screenshots pixel-identical with refreshed
+  `screenshots/verified.json` (manifest and AppStream pin unchanged), and the
+  full static/deep audit on the final tree. Boundary unchanged: no live
+  privileged/Polkit action, real package install, service change, desktop/tray
+  click, external submission, store upload or real malware sample was run;
+  `v0.8.1` remains latest with no new tag.
+
 ### Update 2026-12-24 (Automatic best-available Website URL inspection)
 
 - `desktop/src/pages/Urlscan.tsx` now defaults to automatic best-available

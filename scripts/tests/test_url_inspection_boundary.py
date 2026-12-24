@@ -45,6 +45,8 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "const targets = activeProviders(mode, availability);\n"
                 "Promise.allSettled(targets.map(task));\n"
                 "function openKeyEntry() {}\n"
+                "providerKeyHint(service) providerKeyError(service) providerKeyPlaceholder(service)\n"
+                "providerKeyStatusDetail(status) providerKeyStatusDetail(blocked) providerKeyStorageDescription() isValidProviderKey(service, key)\n"
                 '<button>{_("Add urlscan API key")}</button>\n'
                 '<button>{_("Add VirusTotal API key")}</button>\n'
                 '<strong>{_("Combined assessment — Partial")}</strong>\n'
@@ -56,6 +58,41 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "urlscan.io will be skipped because its API key is not configured; the result will be partial.\n"
                 "VirusTotal will be skipped because its API key is not configured; the result will be partial.\n"
             ),
+            "desktop/src/providerKeys.ts": (
+                'export type ApiKeyProvider = "virustotal" | "urlscan";\n'
+                "export function isValidProviderKey(provider, value) { return true; }\n"
+                "export function providerKeyHint(provider) {\n"
+                '  return provider === "virustotal" ? "Paste the API key from your VirusTotal account settings. It must be exactly 64 hexadecimal characters." : "Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.";\n'
+                "}\n"
+                "export function providerKeyError(provider) {\n"
+                '  return provider === "virustotal" ? "The VirusTotal API key must be exactly 64 hexadecimal characters." : "The urlscan API key must be at least 16 characters and contain no spaces.";\n'
+                "}\n"
+                "export function providerKeyPlaceholder(provider) { return provider; }\n"
+                'export function providerKeyStorageDescription() { return "Keys are stored safely"; }\n'
+                "export function providerKeyStatusDetail(status) { return status; }\n"
+            ),
+            "desktop/src/urlValidation.ts": (
+                "export function isVirusTotalApiKey(value: string): boolean {\n"
+                "  return /^[a-fA-F0-9]{64}$/.test(value.trim());\n"
+                "}\n"
+            ),
+            "desktop/src/pages/SettingsPreferences.tsx": (
+                "function ProviderApiKeySection() {}\n"
+                '<ProviderApiKeySection provider="virustotal" />\n'
+                '<ProviderApiKeySection provider="urlscan" />\n'
+                "providerKeyHint(provider) providerKeyError(provider) providerKeyPlaceholder(provider)\n"
+                "providerKeyStorageDescription() isValidProviderKey(provider, key)\n"
+                '{_("Get an API key")}\n'
+            ),
+            "desktop/src/pages/Scan.tsx": (
+                'providerKeyHint("virustotal") providerKeyError("virustotal")\n'
+                'providerKeyPlaceholder("virustotal") isValidProviderKey("virustotal", key)\n'
+            ),
+            "desktop/tests/providerKeys.test.ts": (
+                "provider key guidance parity\n"
+                "both provider hints name the account source and the exact format\n"
+                "validators enforce the same formats as the Rust core\n"
+            ),
             "desktop/a11y/flows.mjs": (
                 "automatic mode submits both services once\n"
                 "automatic mode runs the configured service, marks the result partial\n"
@@ -63,6 +100,8 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "advanced single-service choice stays available but opt-in\n"
                 "advanced explicit missing-key guidance still follows saved settings\n"
                 "Combined assessment — Partial\n"
+                "describe(\"urlscan.io key\"\n"
+                "inline account setup shows shared storage and format guidance for both providers\n"
             ),
             "desktop/tests/urlInspection.test.ts": (
                 "missingProviders\n"
@@ -74,9 +113,17 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             ),
             "website/src/content/docs/docs/guides/settings.md": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
+                "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "website/mdx-reference/guides_settings.mdx": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
+                "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
+            ),
+            "website/src/content/docs/docs/reference/configuration.md": (
+                "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
+            ),
+            "website/src/content/docs/docs/contributing/security.md": (
+                "stores VirusTotal and urlscan.io API keys in the system keyring where available\n"
             ),
             "website/src/content/docs/docs/guides/faq.md": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
@@ -86,6 +133,7 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             ),
             "docs/UI-INVENTORY.md": (
                 "Automatic best-available Website URL inspection inline add-key guidance optional Advanced\n"
+                "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "docs/clamui-fork/PARITY-MATRIX.md": (
                 "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance\n"
@@ -127,6 +175,24 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             page.write_text(page.read_text().replace("Combined assessment — Partial", "Combined assessment"))
             failures = guard.check(root)
             self.assertTrue(any("Combined assessment — Partial" in f for f in failures), failures)
+
+    def test_provider_key_descriptions_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            settings = root / "desktop/src/pages/SettingsPreferences.tsx"
+            settings.write_text(settings.read_text().replace('Get an API key', 'Get a free API key'))
+            failures = guard.check(root)
+            self.assertTrue(any("unmerged provider-key phrase" in f for f in failures), failures)
+
+    def test_provider_key_format_docs_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            configuration = root / "website/src/content/docs/docs/reference/configuration.md"
+            configuration.write_text(configuration.read_text().replace(guard.KEY_FORMAT, "key formats unspecified"))
+            failures = guard.check(root)
+            self.assertTrue(any("shared provider key format guidance" in f for f in failures), failures)
 
     def test_non_conservative_verdict_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

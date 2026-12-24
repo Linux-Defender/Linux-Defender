@@ -516,6 +516,31 @@
       }
     },
     {
+      "id": "provider-key-guidance",
+      "why": "VirusTotal and urlscan.io API keys must use one shared validation and guidance contract across the core, frontend, site and docs instead of provider-specific descriptions drifting apart.",
+      "layers": {
+        "core": [
+          "validate_virustotal_api_key",
+          "validate_generic_api_token"
+        ],
+        "frontend": [
+          "providerKeyHint",
+          "providerKeyError",
+          "isValidProviderKey",
+          "providerKeyStatusDetail",
+          "isVirusTotalApiKey"
+        ],
+        "site": [
+          "VirusTotal and urlscan.io keys use the system keyring when available",
+          "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces"
+        ],
+        "docs": [
+          "providerKeyHint",
+          "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces"
+        ]
+      }
+    },
+    {
       "id": "quarantine-rescan",
       "why": "Quarantine rescan must exist in the core, UI, site and docs so false positives are recoverable.",
       "layers": {

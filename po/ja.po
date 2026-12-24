@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 00:51-0500\n"
+"POT-Creation-Date: 2026-12-24 02:17-0500\n"
 "PO-Revision-Date: 2026-12-17 00:00+0000\n"
 "Last-Translator: WhiteRaven777 <WhiteRaven777@users.noreply.github.com>\n"
 "Language-Team: Japanese\n"
@@ -2998,7 +2998,7 @@ msgid "Overview"
 msgstr "概要"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1343 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:918 desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:919 desktop/src/pages/Scan.tsx:921
 msgid "Scan"
 msgstr "スキャン"
 
@@ -3013,7 +3013,7 @@ msgid "Logs"
 msgstr "ログ"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:962
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:963
 msgid "Components"
 msgstr "コンポーネント"
 
@@ -3061,7 +3061,7 @@ msgstr ""
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:653
+#: desktop/src/pages/Scan.tsx:654
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "スキャン完了後に対象を変更してください"
 
@@ -3094,7 +3094,7 @@ msgstr "戻る"
 
 #: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
 #: desktop/src/pages/ConfigPreferences.tsx:1198
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:310
 msgid "Saving…"
 msgstr "保存中…"
 
@@ -3186,8 +3186,8 @@ msgstr ""
 msgid "Version"
 msgstr "バージョン"
 
-#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:500
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Language"
 msgstr "言語"
 
@@ -3277,7 +3277,7 @@ msgid ""
 msgstr ""
 "Linux Defender をシステムトレイに残すか、完全に終了するか選択してください。"
 
-#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:310
+#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:311
 msgid "Remember my choice"
 msgstr "選択を記憶する"
 
@@ -3286,16 +3286,15 @@ msgstr "選択を記憶する"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
-#: desktop/src/pages/Scan.tsx:1032
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:825
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:303
+#: desktop/src/pages/Scan.tsx:1033
+#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:897
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:170
 msgid "Minimize to tray"
 msgstr "トレイに最小化"
 
@@ -3317,9 +3316,9 @@ msgstr "スキャンをキャンセルして閉じる"
 
 #: desktop/src/App.tsx:1382 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
-#: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/Scan.tsx:410 desktop/src/pages/Scan.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:573
 msgid "Close"
 msgstr "閉じる"
 
@@ -3591,7 +3590,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "対象 {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:885
 msgid "Scan target"
 msgstr "スキャン対象"
 
@@ -3612,12 +3611,12 @@ msgstr "スキャン情報を待機中…"
 msgid "Scan progress"
 msgstr "スキャンの進行状況"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} 件のファイルをスキャンしました"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3707,7 +3706,7 @@ msgstr "保護状態"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "最新のスキャン"
 
@@ -3724,20 +3723,20 @@ msgstr ""
 msgid "Quick Actions"
 msgstr "クイック操作"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:933
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:934
 msgid "Scan overview"
 msgstr ""
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:977
 msgid "Scan Targets"
 msgstr "スキャン対象"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:997
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:998
 msgid "Shut Down When Done"
 msgstr ""
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1020
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1021
 msgid "Full System Check"
 msgstr ""
 
@@ -4517,8 +4516,8 @@ msgstr[0] ""
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
 #: desktop/src/pages/Audit.tsx:795
-#: desktop/src/pages/SettingsPreferences.tsx:173
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:160
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Learn more about {section}"
 msgstr "{section} について詳しく知る"
 
@@ -4540,7 +4539,7 @@ msgstr ""
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Unavailable"
 msgstr "利用不可"
 
@@ -4620,8 +4619,8 @@ msgstr "確認する"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy"
 msgstr "コピー"
 
@@ -4697,7 +4696,7 @@ msgid "Running"
 msgstr "実行中"
 
 #: desktop/src/pages/Components.tsx:199
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -4706,7 +4705,7 @@ msgid "Stopped"
 msgstr "停止中"
 
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Not installed"
 msgstr "未インストール"
 
@@ -4749,7 +4748,7 @@ msgstr ""
 "し、選択した場合にのみ実行されます。"
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Refresh status"
 msgstr "状態を更新"
 
@@ -4898,7 +4897,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:343
 #: desktop/src/pages/ConfigPreferences.tsx:406
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add"
 msgstr "追加"
 
@@ -4930,8 +4929,8 @@ msgstr ""
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:978
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Remove"
 msgstr "削除"
 
@@ -5074,7 +5073,7 @@ msgid ""
 msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:1045
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Database Updates"
 msgstr "データベース更新"
 
@@ -5455,7 +5454,7 @@ msgstr ""
 "ん。"
 
 #: desktop/src/pages/ConfigPreferences.tsx:1175
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Skip on Battery"
 msgstr "バッテリー駆動時はスキップ"
 
@@ -5601,7 +5600,7 @@ msgstr "更新状況は不明です"
 msgid "Virus database available"
 msgstr "ウイルスデータベースを利用できます"
 
-#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:322
 msgid "Status: {status}"
 msgstr "状態: {status}"
 
@@ -5732,7 +5731,7 @@ msgid "FreshClam"
 msgstr ""
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Available"
 msgstr "利用可能"
 
@@ -6127,8 +6126,8 @@ msgstr ""
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:815
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:887
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Loading…"
 msgstr "読み込み中…"
 
@@ -6151,9 +6150,8 @@ msgstr "スキャンと更新の履歴"
 #: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:730
+#: desktop/src/pages/SettingsPreferences.tsx:890
 #: desktop/src/pages/Statistics.tsx:142
 msgid "Refresh"
 msgstr "更新"
@@ -6168,7 +6166,7 @@ msgid "Export JSON"
 msgstr "JSON をエクスポート"
 
 #: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:496
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Clear All"
 msgstr "すべて消去"
 
@@ -6205,7 +6203,7 @@ msgid "Export Text"
 msgstr "テキストをエクスポート"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:991
 msgid "Fullscreen"
 msgstr "全画面表示"
 
@@ -6525,7 +6523,7 @@ msgstr ""
 msgid "Last Scan"
 msgstr "最終スキャン"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:983
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:984
 msgid "Start Scan"
 msgstr "スキャンを開始"
 
@@ -6541,7 +6539,7 @@ msgstr "スキャン済みファイル"
 msgid "Threats found"
 msgstr "検出した脅威"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "結果を表示"
@@ -6559,7 +6557,7 @@ msgid "Set up"
 msgstr ""
 
 #: desktop/src/pages/Overview.tsx:261
-#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:816
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "ファイル {count} 件"
@@ -6593,8 +6591,8 @@ msgid "App"
 msgstr ""
 
 #: desktop/src/pages/Preferences.tsx:32
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:761
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Behavior"
 msgstr "動作"
 
@@ -6626,15 +6624,15 @@ msgstr ""
 msgid "YARA Rules"
 msgstr ""
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:358
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:406
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:350
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:405
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:313
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:368
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "urlscan.io"
 msgstr ""
 
@@ -6647,12 +6645,12 @@ msgid "Debug"
 msgstr "デバッグ"
 
 #: desktop/src/pages/Preferences.tsx:142
-#: desktop/src/pages/SettingsPreferences.tsx:206
+#: desktop/src/pages/SettingsPreferences.tsx:193
 msgid "Unable to load preferences: {error}"
 msgstr "設定を読み込めません: {error}"
 
 #: desktop/src/pages/Preferences.tsx:191
-#: desktop/src/pages/SettingsPreferences.tsx:220
+#: desktop/src/pages/SettingsPreferences.tsx:207
 msgid "Could not save preference: {error}"
 msgstr "設定を保存できませんでした: {error}"
 
@@ -6696,7 +6694,7 @@ msgstr "既定のプロファイル名は変更できません"
 msgid "Description"
 msgstr "説明"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:977
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:978
 msgid "No targets added"
 msgstr "対象がありません"
 
@@ -6705,7 +6703,7 @@ msgid "Add Path"
 msgstr "パスを追加"
 
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Profiles.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Pattern"
 msgstr "パターン"
 
@@ -6818,8 +6816,7 @@ msgstr "複製"
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:745
 msgid "Delete"
 msgstr "削除"
 
@@ -7215,7 +7212,7 @@ msgid "Suspicious"
 msgstr "疑わしい"
 
 #: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
-#: desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:991
 msgid "EICAR self-test"
 msgstr ""
 
@@ -7379,7 +7376,7 @@ msgid "pattern"
 msgstr ""
 
 #: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
 msgid "Scan details"
 msgstr "スキャンの詳細"
 
@@ -7421,7 +7418,7 @@ msgstr "JSON をコピー"
 msgid "Copy Hash"
 msgstr "ハッシュをコピー"
 
-#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:421
 msgid "View on VirusTotal"
 msgstr "VirusTotal で見る"
 
@@ -7450,240 +7447,236 @@ msgid "Start a scan to see its results here."
 msgstr "スキャンを開始すると、ここに結果が表示されます。"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:106
+#: desktop/src/pages/Scan.tsx:107
 msgid "EICAR self-test complete — test file detected as expected"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:113
+#: desktop/src/pages/Scan.tsx:114
 msgid "EICAR self-test finished without detecting the test file"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:121
+#: desktop/src/pages/Scan.tsx:122
 msgid "Scan complete with warnings"
 msgstr "スキャン完了（警告あり）"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:122
+#: desktop/src/pages/Scan.tsx:123
 msgid "Scan complete — no threats found"
 msgstr "スキャン完了 — 脅威なし"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:130
+#: desktop/src/pages/Scan.tsx:131
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "スキャン完了 — 脅威を {count} 件検出"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:141
+#: desktop/src/pages/Scan.tsx:142
 msgid "Scan cancelled — partial results are available"
 msgstr "スキャンをキャンセルしました（途中までの結果を確認できます）"
 
-#: desktop/src/pages/Scan.tsx:146 desktop/src/pages/Scan.tsx:886
+#: desktop/src/pages/Scan.tsx:147 desktop/src/pages/Scan.tsx:887
 msgid "Scan error"
 msgstr "スキャンエラー"
 
-#: desktop/src/pages/Scan.tsx:146
+#: desktop/src/pages/Scan.tsx:147
 msgid "Unknown error"
 msgstr "不明なエラー"
 
-#: desktop/src/pages/Scan.tsx:210 desktop/src/pages/Scan.tsx:408
-#: desktop/src/pages/Urlscan.tsx:339
+#: desktop/src/pages/Scan.tsx:211 desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Urlscan.tsx:302
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:250
-msgid "API key must contain exactly 64 hexadecimal characters"
-msgstr "API キーは 64 桁の 16 進数で指定してください"
-
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
 msgid "VirusTotal cancellation did not take effect"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/Scan.tsx:394
 msgid "Unable to cancel VirusTotal scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:286
+#: desktop/src/pages/Scan.tsx:287
 msgid "VirusTotal Scan"
 msgstr "VirusTotal スキャン"
 
-#: desktop/src/pages/Scan.tsx:288
+#: desktop/src/pages/Scan.tsx:289
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "まずファイルのハッシュを VirusTotal に照会します。"
 
-#: desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Scan.tsx:290
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal に未登録のファイルです。アップロードしますか？"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Calculating file hash…"
 msgstr "ファイルのハッシュを計算中…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Checking the VirusTotal file report…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Uploading file to VirusTotal…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "VirusTotal is analyzing the file…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:293
+#: desktop/src/pages/Scan.tsx:294
 msgid "Upload progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:359
 msgid "Open VirusTotal analysis"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Scan.tsx:296 desktop/src/pages/Scan.tsx:417
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Cancel scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:299
+#: desktop/src/pages/Scan.tsx:300
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr ""
 "VirusTotal はアップロードされたファイルを有料会員と共有する場合があります。"
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Uploading…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Upload"
 msgstr "アップロード"
 
-#: desktop/src/pages/Scan.tsx:305
+#: desktop/src/pages/Scan.tsx:306
 msgid "API key available"
 msgstr "API キーを利用できます"
 
-#: desktop/src/pages/Scan.tsx:306 desktop/src/pages/Scan.tsx:985
+#: desktop/src/pages/Scan.tsx:307 desktop/src/pages/Scan.tsx:986
 msgid "Scan with VirusTotal"
 msgstr "VirusTotal でスキャン"
 
-#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/Scan.tsx:309 desktop/src/pages/SettingsPreferences.tsx:728
+#: desktop/src/pages/SettingsPreferences.tsx:732
 msgid "API Key"
 msgstr "API キー"
 
-#: desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Scan.tsx:310
 msgid "Save & Scan"
 msgstr "保存してスキャン"
 
-#: desktop/src/pages/Scan.tsx:311
+#: desktop/src/pages/Scan.tsx:312
 msgid "Upload file manually"
 msgstr "手動でファイルをアップロード"
 
-#: desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/Scan.tsx:398
 msgid "VirusTotal Folder Scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:399
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:400
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:402
+#: desktop/src/pages/Scan.tsx:403
 msgid "Preparing folder preview…"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:406
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:406
+#: desktop/src/pages/Scan.tsx:407
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:407
+#: desktop/src/pages/Scan.tsx:408
 msgid "No readable files were found in this folder."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Scan.tsx:410
 msgid "Upload and scan folder"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "File {current} of {total}: {stage}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "hashing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "uploading"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "analyzing"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:413
+#: desktop/src/pages/Scan.tsx:414
 msgid "Folder scan progress"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] ""
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "cancelled"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:483
+#: desktop/src/pages/Scan.tsx:484
 msgid "Unable to load scan profiles"
 msgstr "スキャンプロファイルを読み込めません"
 
-#: desktop/src/pages/Scan.tsx:497
+#: desktop/src/pages/Scan.tsx:498
 msgid "Unable to check scanner status"
 msgstr "スキャナーの状態を確認できません"
 
-#: desktop/src/pages/Scan.tsx:555
+#: desktop/src/pages/Scan.tsx:556
 msgid "Could not save the shut-down preference: {error}"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:569 desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:570 desktop/src/pages/Scan.tsx:673
 msgid "Please select a file or folder to scan"
 msgstr "スキャンするファイルかフォルダーを選択してください"
 
-#: desktop/src/pages/Scan.tsx:592
+#: desktop/src/pages/Scan.tsx:593
 msgid "Starting scan…"
 msgstr "スキャンを開始中…"
 
-#: desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:673
 msgid "Quick Scan profile has no valid targets"
 msgstr "クイックスキャンに有効な対象がありません"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:686 desktop/src/pages/Scan.tsx:792
-#: desktop/src/pages/Scan.tsx:870
+#: desktop/src/pages/Scan.tsx:687 desktop/src/pages/Scan.tsx:793
+#: desktop/src/pages/Scan.tsx:871
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "スキャン完了後に対象を追加してください"
 
-#: desktop/src/pages/Scan.tsx:707
+#: desktop/src/pages/Scan.tsx:708
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
@@ -7691,271 +7684,256 @@ msgstr[0] ""
 "VirusTotal は 1 回に 1 ファイルのみスキャンできます。選択した {count} 件を無"
 "視しました。"
 
-#: desktop/src/pages/Scan.tsx:722 desktop/src/pages/Scan.tsx:879
+#: desktop/src/pages/Scan.tsx:723 desktop/src/pages/Scan.tsx:880
 msgid "Only local files and folders can be scanned"
 msgstr "スキャンできるのはローカルのファイルとフォルダーのみです"
 
-#: desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:802
 msgid "Unable to choose scan targets"
 msgstr "スキャン対象を選択できません"
 
-#: desktop/src/pages/Scan.tsx:810
+#: desktop/src/pages/Scan.tsx:811
 msgid "Unable to open the folder picker"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:825
+#: desktop/src/pages/Scan.tsx:826
 msgid "The scan had already finished; no cancellation was needed."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:826
+#: desktop/src/pages/Scan.tsx:827
 msgid "Cancelling scan…"
 msgstr "スキャンをキャンセル中…"
 
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:278
-#: desktop/src/pages/Urlscan.tsx:280
+#: desktop/src/pages/Scan.tsx:830 desktop/src/pages/Urlscan.tsx:241
+#: desktop/src/pages/Urlscan.tsx:243
 msgid "Unable to cancel scan"
 msgstr "スキャンをキャンセルできません"
 
-#: desktop/src/pages/Scan.tsx:853
+#: desktop/src/pages/Scan.tsx:854
 msgid "Running EICAR test…"
 msgstr "EICAR テストを実行中…"
 
-#: desktop/src/pages/Scan.tsx:911
+#: desktop/src/pages/Scan.tsx:912
 msgid "Add one file to scan it with VirusTotal."
 msgstr "VirusTotal でスキャンするファイルを 1 つ追加してください。"
 
-#: desktop/src/pages/Scan.tsx:913
+#: desktop/src/pages/Scan.tsx:914
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "VirusTotal はフォルダーではなくファイルをスキャンします。使用するにはファイル"
 "を 1 つ選択してください。"
 
-#: desktop/src/pages/Scan.tsx:915
+#: desktop/src/pages/Scan.tsx:916
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "VirusTotal は一度に 1 つのファイルだけをスキャンします。使用するには他の対象"
 "を削除してください。"
 
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:921
 msgid "Backend"
 msgstr "スキャン方式"
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Manage Profiles"
 msgstr "プロファイルを管理"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:966
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:967
 msgid "Profile"
 msgstr "プロファイル"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:972
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:973
 msgid "No Profile (Manual)"
 msgstr "プロファイルなし（手動）"
 
-#: desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Scan.tsx:930
 msgid "Virus database"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:939
+#: desktop/src/pages/Scan.tsx:940
 msgid "Scan type"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:957
+#: desktop/src/pages/Scan.tsx:958
 msgid "Files & Folders"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Scan.tsx:959 desktop/src/pages/Urlscan.tsx:344
 msgid "Website URL"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:962 desktop/src/pages/Scan.tsx:991
 msgid "Details"
 msgstr "詳細"
 
-#: desktop/src/pages/Scan.tsx:962 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:963 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "スキャナーを利用できません"
 
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Drop local files or folders here, or add them below."
 msgstr ""
 "ローカルのファイルやフォルダーをここにドロップするか、下から追加してくださ"
 "い。"
 
-#: desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:985
 msgid "Run EICAR Test"
 msgstr "EICAR テストを実行"
 
-#: desktop/src/pages/Scan.tsx:986
+#: desktop/src/pages/Scan.tsx:987
 msgid "Scan a folder with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:999
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1004
 msgid "Shut down after a clean scan"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1004
+#: desktop/src/pages/Scan.tsx:1005
 msgid "Applies to this scan and is saved for the next one."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1009
+#: desktop/src/pages/Scan.tsx:1010
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1010
+#: desktop/src/pages/Scan.tsx:1011
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1011
+#: desktop/src/pages/Scan.tsx:1012
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan did not start the shut-down countdown."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1021
+#: desktop/src/pages/Scan.tsx:1022
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1025
+#: desktop/src/pages/Scan.tsx:1026
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1026
+#: desktop/src/pages/Scan.tsx:1027
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1028
+#: desktop/src/pages/Scan.tsx:1029
 msgid "Open Security Audit"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Virus database is not available"
 msgstr "ウイルスデータベースを利用できません"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Update the database before starting a scan."
 msgstr "スキャン前にデータベースを更新してください。"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Open Database Updates"
 msgstr "データベース更新を開く"
 
-#: desktop/src/pages/SettingsPreferences.tsx:12
-#: desktop/src/pages/Urlscan.tsx:23
-msgid "keyring"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:13
-#: desktop/src/pages/Urlscan.tsx:24
-msgid "plaintext fallback"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:14
-#: desktop/src/pages/Urlscan.tsx:25
-msgid "none"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:58
+#: desktop/src/pages/SettingsPreferences.tsx:45
 msgid "Node.js dependencies"
 msgstr "Node.js の依存関係"
 
-#: desktop/src/pages/SettingsPreferences.tsx:59
+#: desktop/src/pages/SettingsPreferences.tsx:46
 msgid "Git repository data"
 msgstr "Git リポジトリのデータ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:60
+#: desktop/src/pages/SettingsPreferences.tsx:47
 msgid "Python virtual environment"
 msgstr "Python 仮想環境"
 
-#: desktop/src/pages/SettingsPreferences.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:48
 msgid "Build output directory"
 msgstr "ビルド出力ディレクトリ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:62
+#: desktop/src/pages/SettingsPreferences.tsx:49
 msgid "Distribution output directory"
 msgstr "配布用出力ディレクトリ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:63
+#: desktop/src/pages/SettingsPreferences.tsx:50
 msgid "Python bytecode cache"
 msgstr "Python バイトコードキャッシュ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "Removable Devices"
 msgstr "リムーバブルデバイス"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "USB flash drives, SD cards, and removable media"
 msgstr "USB メモリー、SD カードなどのリムーバブルメディア"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "External Drives"
 msgstr "外付けドライブ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "Ejectable external HDDs and SSDs"
 msgstr "取り外し可能な外付け HDD・SSD"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "Network Mounts"
 msgstr "ネットワークマウント"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "NFS, SMB/CIFS, and SSHFS mounts"
 msgstr "NFS、SMB/CIFS、SSHFS マウント"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Internal Volumes"
 msgstr "内蔵ボリューム"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Non-removable local storage"
 msgstr "取り外せないローカルストレージ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:101
+#: desktop/src/pages/SettingsPreferences.tsx:88
 msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} バイト"
 
-#: desktop/src/pages/SettingsPreferences.tsx:184
+#: desktop/src/pages/SettingsPreferences.tsx:171
 msgid "Quit completely"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:172
+#: desktop/src/pages/SettingsPreferences.tsx:764
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Always ask"
 msgstr "毎回確認"
 
-#: desktop/src/pages/SettingsPreferences.tsx:245
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:253
+#: desktop/src/pages/SettingsPreferences.tsx:240
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Local ClamAV YARA rules"
 msgstr "ローカル ClamAV YARA ルール"
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:250
 msgid ""
 "Add local YARA rules that ClamAV loads during standalone scans. This folder "
 "is not downloaded or updated automatically."
@@ -7963,76 +7941,76 @@ msgstr ""
 "ClamAV がスタンドアロン スキャン中に読み込むローカル YARA ルールを追加しま"
 "す。このフォルダーは自動的にダウンロードまたは更新されません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Rules Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:267
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
 "cannot load these rules."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:255
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:257
 msgid "Suggested documentation"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:272
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Example rules copied"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Could not copy example rules: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Copy example rules"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:261
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:277
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Choose Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:278
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Open Folder"
 msgstr "フォルダーを開く"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "Core"
 msgstr "コア"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "High-confidence rules with the fewest false positives."
 msgstr "誤検知が最も少ない、信頼度の高いルール。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid "Extended"
 msgstr "拡張"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
@@ -8040,11 +8018,11 @@ msgstr ""
 "誤検知率の高いものを含む、より多くのルール。対処する前にすべての一致を確認し"
 "てください。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid "Full"
 msgstr "フル"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
@@ -8052,32 +8030,32 @@ msgstr ""
 "誤検知の多いものを含むすべてのルール。通常のファイルでも誤検知が起こるため、"
 "対処する前にすべての一致を確認してください。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:310
 msgid "YARA rules are up to date"
 msgstr "YARA ルールは最新です"
 
-#: desktop/src/pages/SettingsPreferences.tsx:325
+#: desktop/src/pages/SettingsPreferences.tsx:312
 msgid "Could not update YARA rules: {error}"
 msgstr "YARA ルールを更新できませんでした: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:328
 msgid "Downloading and compiling rules…"
 msgstr "ルールをダウンロードしてコンパイル中…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:330
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] "リリース {release}、{count} 件のルール"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:331
 msgid "Not downloaded"
 msgstr "未ダウンロード"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid ""
 "Scan files with community YARA rules from YARA Forge, with optional local "
 "ClamAV YARA rules below. Matches appear in the threat list as rule matches "
@@ -8087,23 +8065,23 @@ msgstr ""
 "ローカル ClamAV YARA ルールは下にあります。一致したものは脅威一覧にルール一致"
 "として表示され、自動で隔離されることはありません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:337
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr "この Linux Defender ビルドには YARA-X エンジンが含まれていません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Enable YARA-X Rules"
 msgstr "YARA-X ルールを有効にする"
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr "オンにすると、選択したルールパッケージがダウンロードされます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:352
+#: desktop/src/pages/SettingsPreferences.tsx:339
 msgid "Rule Package"
 msgstr "ルールパッケージ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:340
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
@@ -8111,24 +8089,24 @@ msgstr ""
 "Linux Defender で開始したスキャンとデバイススキャンでは YARA-X を使用します。"
 "スケジュールスキャンは ClamAV のみを使用します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:342
 msgid "Rules"
 msgstr "ルール"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr "Linux Defender の実行中、ルールの更新は週に 1 回確認されます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Last checked {date}"
 msgstr "最終確認: {date}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:358
+#: desktop/src/pages/SettingsPreferences.tsx:345
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] "{count} 件のルールをコンパイルできなかったため、スキップします。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:359
+#: desktop/src/pages/SettingsPreferences.tsx:346
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
@@ -8136,17 +8114,17 @@ msgstr ""
 "このリリースにはチェックサムが公開されていないため、ダウンロードを検証できま"
 "せんでした。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "Update Rules Now"
 msgstr "今すぐルールを更新"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:781
+#: desktop/src/pages/SettingsPreferences.tsx:805
 msgid "Information"
 msgstr "情報"
 
-#: desktop/src/pages/SettingsPreferences.tsx:365
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -8158,7 +8136,7 @@ msgstr ""
 "ダウンロードし、各リリースで公開される SHA-256 チェックサムと照合します。これ"
 "らは Linux Defender の一部ではありません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:366
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -8171,237 +8149,237 @@ msgstr ""
 "す。ルールや一致結果を共有する場合は、ライセンスの定めに従って作成者を表示し"
 "てください。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:354
 msgid "Engine: YARA-X {version}"
 msgstr "エンジン: YARA-X {version}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "About YARA Forge"
 msgstr "YARA Forge について"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Detection Rule License 1.1"
 msgstr "Detection Rule License 1.1"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:361
 msgid "Light"
 msgstr "ライト"
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:362
 msgid "Dark"
 msgstr "ダーク"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:363
 msgid "High Contrast"
 msgstr "ハイコントラスト"
 
-#: desktop/src/pages/SettingsPreferences.tsx:377
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Sepia"
 msgstr "セピア"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "Automatic (system theme)"
 msgstr "自動（システムテーマ）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:382
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid "System"
 msgstr "システム"
 
-#: desktop/src/pages/SettingsPreferences.tsx:418
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Unable to read theme stylesheets: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:434
+#: desktop/src/pages/SettingsPreferences.tsx:421
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:429
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:452
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Unable to open the themes folder: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:464
+#: desktop/src/pages/SettingsPreferences.tsx:451
 msgid "Unable to read file manager integrations: {error}"
 msgstr "ファイルマネージャーの連携設定を読み取れません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "{name} integration removed"
 msgstr "{name} との連携を解除しました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:470
 msgid "{name} integration repaired"
 msgstr "{name} との連携を修復しました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:484
+#: desktop/src/pages/SettingsPreferences.tsx:471
 msgid "{name} integration installed"
 msgstr "{name} との連携を追加しました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "install"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "repair"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "remove"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:488
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Integration {action} failed: {error}"
 msgstr "連携操作（{action}）に失敗しました: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 msgstr ""
 "アプリの表示言語を指定します。Linux Defender の再起動後に反映されます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Linux Defender を再起動して言語の変更を反映してください"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Automatic (system language)"
 msgstr "自動（システム言語）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Now"
 msgstr "今すぐ再起動"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid "Window Behavior"
 msgstr "ウィンドウの動作"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Configure what happens when closing the main window."
 msgstr "メインウィンドウを閉じたときの動作を設定します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "When closing window"
 msgstr "ウィンドウを閉じたとき"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Start in System Tray"
 msgstr "システムトレイで起動"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Launch in the background and show only the tray icon."
 msgstr "バックグラウンドで起動し、トレイアイコンのみ表示します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:511
+#: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "Startup"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Launch at login"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Appearance"
 msgstr "外観"
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Theme"
 msgstr "テーマ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:519
-#: desktop/src/pages/SettingsPreferences.tsx:520
+#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:507
 msgid "Custom: {name}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:521
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "Custom stylesheet…"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Open Themes Folder"
 msgstr "テーマフォルダーを開く"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Reload"
 msgstr "再読み込み"
 
-#: desktop/src/pages/SettingsPreferences.tsx:528
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Match desktop accent color"
 msgstr "デスクトップのアクセントカラーに合わせる"
 
-#: desktop/src/pages/SettingsPreferences.tsx:529
+#: desktop/src/pages/SettingsPreferences.tsx:516
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr "Guardian の緑の代わりにデスクトップのアクセントカラーに従います。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Window Appearance"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Choose how the application window frame is drawn."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "Use System Title Bar"
 msgstr "システムのタイトルバーを使用"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:547
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Linux Defender を再起動してタイトルバーの変更を反映してください"
 
-#: desktop/src/pages/SettingsPreferences.tsx:551
+#: desktop/src/pages/SettingsPreferences.tsx:538
 msgid "Scan Behavior"
 msgstr "スキャン時の動作"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Show Live Scan Progress"
 msgstr "スキャンの進捗をリアルタイム表示"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Display files being scanned in real time."
 msgstr "スキャン中のファイルをリアルタイムで表示します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Desktop Notifications"
 msgstr "デスクトップ通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "スキャン、更新、デバイス、VirusTotal の通知を許可します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Update inactivity timeout (minutes)"
 msgstr "更新時の無応答タイムアウト（分）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -8409,69 +8387,69 @@ msgstr ""
 "手動更新で出力が途絶えてから停止するまでの分数です。出力が続く限り時間制限は"
 "ありません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
-#: desktop/src/pages/SettingsPreferences.tsx:570
+#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:557
 msgid "File Manager Integration"
 msgstr "ファイルマネージャーとの連携"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Configure Integration"
 msgstr "連携を設定"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "右クリックメニューの「Scan with Linux Defender」を追加、修復、削除します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Partially installed"
 msgstr "一部インストール済み"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Not available"
 msgstr "利用不可"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "missing"
 msgstr "なし"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Repair"
 msgstr "修復"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Install"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:614
+#: desktop/src/pages/SettingsPreferences.tsx:601
 msgid "This exclusion already exists"
 msgstr "この除外項目は登録済みです"
 
-#: desktop/src/pages/SettingsPreferences.tsx:630
+#: desktop/src/pages/SettingsPreferences.tsx:617
 msgid "Unable to choose exclusions: {error}"
 msgstr "除外項目を選択できません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Preset Exclusions"
 msgstr "定義済みの除外項目"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr "よく除外されるディレクトリです。変更はすぐに保存されます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid "Custom Exclusions"
 msgstr "独自の除外項目"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -8479,215 +8457,105 @@ msgstr ""
 "ファイルやフォルダーを選択するか、絶対パスまたはパターンを入力してください。"
 "変更はすぐに保存されます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Exclusion pattern"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "/path/to/exclude or *.tmp"
 msgstr "/path/to/exclude または *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Directory"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Remove {pattern}"
 msgstr "{pattern} を削除"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "General"
 msgstr "全般"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Automatically scan storage devices when they are connected."
 msgstr "接続されたストレージデバイスを自動でスキャンします。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Enable Device Auto-Scan"
 msgstr "デバイスの自動スキャンを有効にする"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Device Types"
 msgstr "デバイスの種類"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "スキャン対象にできるマウント済みデバイスの種類を選択します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Options"
 msgstr "オプション"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Max Device Size (GB)"
 msgstr "デバイスの最大容量（GB）"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr "0 で容量制限を解除しますが、10,000 GB を超えるデバイスは対象外です。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Scan Delay (seconds)"
 msgstr "スキャン開始までの待ち時間（秒）"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "マウント後、スキャン開始まで待機します（0–60 秒）。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Auto-Quarantine Threats"
 msgstr "脅威を自動隔離"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Notifications"
 msgstr "通知"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Show desktop notifications for device scan events."
 msgstr "デバイススキャンの状況をデスクトップに通知します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "「動作」でデスクトップ通知がすべて無効になっています。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:696
-msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
-msgstr "VirusTotal の API キーは 64 桁の 16 進数で指定してください"
-
-#: desktop/src/pages/SettingsPreferences.tsx:699
-#: desktop/src/pages/SettingsPreferences.tsx:727
+#: desktop/src/pages/SettingsPreferences.tsx:701
 msgid "Unable to save the API key"
 msgstr "API キーを保存できません"
 
-#: desktop/src/pages/SettingsPreferences.tsx:705
-#: desktop/src/pages/SettingsPreferences.tsx:733
+#: desktop/src/pages/SettingsPreferences.tsx:717
 msgid "Unable to delete the API key"
 msgstr "API キーを削除できません"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"Keys are stored in the operating system keyring or the explicitly enabled "
-"compatibility fallback; they are never returned to the interface."
-msgstr ""
-"キーは OS のキーリングか、明示的に有効にした互換用の代替保存先に保存されま"
-"す。キー自体が画面に表示されることはありません。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:77
-msgid "Configured ({masked}) using {backend}"
-msgstr "設定済み（{masked}、保存先: {backend}）"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:78
-msgid "masked"
-msgstr "マスク済み"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring is locked"
-msgstr "キーリングはロック中です"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring unavailable"
-msgstr "キーリングを利用できません"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:84 desktop/src/pages/Urlscan.tsx:351
-#: desktop/src/pages/Urlscan.tsx:356
-msgid "Not configured"
-msgstr "未設定"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Exactly 64 hexadecimal characters."
-msgstr "64 桁の 16 進数を入力してください。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
 #: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Save Key"
 msgstr "キーを保存"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Get a free API key"
-msgstr "無料の API キーを取得"
+#: desktop/src/pages/SettingsPreferences.tsx:737
+#: desktop/src/pages/Urlscan.tsx:416
+msgid "Get an API key"
+msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:738
 msgid "Delete Key"
 msgstr "キーを削除"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "When API key is missing"
-msgstr "API キーがない場合"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Open VirusTotal website"
-msgstr "VirusTotal のサイトを開く"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Show notification only"
-msgstr "通知のみ表示"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Automatic hash check"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid ""
-"After a scan, check file hashes with VirusTotal. Files are not uploaded. "
-"Requires a configured key; limited to 20 files per scan."
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Request Limits"
-msgstr "リクエスト制限"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid ""
-"The defaults match the free tier. Raise them if your API key allows more "
-"requests; 0 turns a limit off and leaves throttling to VirusTotal."
-msgstr ""
-"既定値は無料プラン向けです。API キーの利用枠に応じて上限を増やせます。0 でア"
-"プリの制限を解除し、VirusTotal 側の制限に従います。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Requests per Minute"
-msgstr "1 分あたりのリクエスト数"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Requests per Day"
-msgstr "1 日あたりのリクエスト数"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Counted across restarts."
-msgstr "再起動後も集計を継続します。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid ""
-"Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
-"scanned."
-msgstr ""
-"無料プランは毎分 4 件、1 日 500 件までです。最大 650 MB のファイルをスキャン"
-"できます。"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Open URL inspection"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:758
 msgid "Delete VirusTotal API key"
 msgstr "VirusTotal の API キーを削除"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:759
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -8695,227 +8563,270 @@ msgstr ""
 "安全な保存領域からキーを削除します。次回の VirusTotal スキャンには再入力が必"
 "要です。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:723
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your urlscan API key."
+#: desktop/src/pages/SettingsPreferences.tsx:762
+#: desktop/src/pages/SettingsPreferences.tsx:797
+msgid "When API key is missing"
+msgstr "API キーがない場合"
+
+#: desktop/src/pages/SettingsPreferences.tsx:765
+msgid "Open VirusTotal website"
+msgstr "VirusTotal のサイトを開く"
+
+#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:801
+msgid "Show notification only"
+msgstr "通知のみ表示"
+
+#: desktop/src/pages/SettingsPreferences.tsx:769
+msgid "Automatic hash check"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:724
-msgid "The urlscan API key cannot contain spaces."
+#: desktop/src/pages/SettingsPreferences.tsx:769
+msgid ""
+"After a scan, check file hashes with VirusTotal. Files are not uploaded. "
+"Requires a configured key; limited to 20 files per scan."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Paste the API key from your urlscan.io account settings."
+#: desktop/src/pages/SettingsPreferences.tsx:773
+msgid "Request Limits"
+msgstr "リクエスト制限"
+
+#: desktop/src/pages/SettingsPreferences.tsx:773
+msgid ""
+"The defaults match the free tier. Raise them if your API key allows more "
+"requests; 0 turns a limit off and leaves throttling to VirusTotal."
+msgstr ""
+"既定値は無料プラン向けです。API キーの利用枠に応じて上限を増やせます。0 でア"
+"プリの制限を解除し、VirusTotal 側の制限に従います。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:774
+msgid "Requests per Minute"
+msgstr "1 分あたりのリクエスト数"
+
+#: desktop/src/pages/SettingsPreferences.tsx:777
+msgid "Requests per Day"
+msgstr "1 日あたりのリクエスト数"
+
+#: desktop/src/pages/SettingsPreferences.tsx:777
+msgid "Counted across restarts."
+msgstr "再起動後も集計を継続します。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:782
+msgid ""
+"Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
+"scanned."
+msgstr ""
+"無料プランは毎分 4 件、1 日 500 件までです。最大 650 MB のファイルをスキャン"
+"できます。"
+
+#: desktop/src/pages/SettingsPreferences.tsx:782
+#: desktop/src/pages/SettingsPreferences.tsx:806
+msgid "Open URL inspection"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:453
-msgid "Get an API key"
+#: desktop/src/pages/SettingsPreferences.tsx:793
+msgid "Delete urlscan.io API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:794
+msgid ""
+"This removes the key from secure storage. You will need to enter it again to "
+"submit URLs to urlscan.io."
+msgstr ""
+
+#: desktop/src/pages/SettingsPreferences.tsx:800
 msgid "Open urlscan.io website"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Delete urlscan.io API key"
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"This removes the key from secure storage. You will need to enter it again to "
-"submit URLs to urlscan.io."
-msgstr ""
-
-#: desktop/src/pages/SettingsPreferences.tsx:751
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Unable to read debug logs: {error}"
 msgstr "デバッグログを読み取れません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:759
+#: desktop/src/pages/SettingsPreferences.tsx:831
 msgid "Unable to read system information: {error}"
 msgstr "システム情報を読み取れません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:838
 msgid "ZIP archives"
 msgstr "ZIP アーカイブ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:767
+#: desktop/src/pages/SettingsPreferences.tsx:839
 msgid "All files"
 msgstr "すべてのファイル"
 
-#: desktop/src/pages/SettingsPreferences.tsx:769
+#: desktop/src/pages/SettingsPreferences.tsx:841
 msgid "Logs exported successfully"
 msgstr "ログをエクスポートしました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:771
+#: desktop/src/pages/SettingsPreferences.tsx:843
 msgid "Unable to export logs: {error}"
 msgstr "ログをエクスポートできません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:783
+#: desktop/src/pages/SettingsPreferences.tsx:855
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "ログファイルを {count} 件消去しました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:786
+#: desktop/src/pages/SettingsPreferences.tsx:858
 msgid "Unable to clear logs: {error}"
 msgstr "ログを消去できません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:793
+#: desktop/src/pages/SettingsPreferences.tsx:865
 msgid "Linux Defender System Information"
 msgstr "Linux Defender システム情報"
 
-#: desktop/src/pages/SettingsPreferences.tsx:795
+#: desktop/src/pages/SettingsPreferences.tsx:867
 msgid "Installation Type: {value}"
 msgstr "インストール形式: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:796
+#: desktop/src/pages/SettingsPreferences.tsx:868
 msgid "Distribution: {value}"
 msgstr "ディストリビューション: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:869
 msgid "Desktop Environment: {value}"
 msgstr "デスクトップ環境: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:798
+#: desktop/src/pages/SettingsPreferences.tsx:870
 msgid "Rust Runtime: {value}"
 msgstr "Rust ランタイム: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:871
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri ランタイム: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:800
+#: desktop/src/pages/SettingsPreferences.tsx:872
 msgid "Platform: {value}"
 msgstr "プラットフォーム: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:801
+#: desktop/src/pages/SettingsPreferences.tsx:873
 msgid "Architecture: {value}"
 msgstr "アーキテクチャ: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:874
 msgid "Version: {value}"
 msgstr "バージョン: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:878
 msgid "System information copied to clipboard"
 msgstr "システム情報をクリップボードにコピーしました"
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:880
 msgid "Unable to copy system information: {error}"
 msgstr "システム情報をコピーできません: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Logging Settings"
 msgstr "ログ設定"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "レベルを上げるほど詳細に記録します。変更はすぐに反映されます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:886
 msgid "Log Level"
 msgstr "ログレベル"
 
-#: desktop/src/pages/SettingsPreferences.tsx:815
+#: desktop/src/pages/SettingsPreferences.tsx:887
 msgid "Log File Location"
 msgstr "ログファイルの場所"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid "Log Management"
 msgstr "ログ管理"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "サポート用の ZIP をエクスポートするか、アプリのログを完全に消去します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Current Log Size"
 msgstr "現在のログサイズ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Export Logs"
 msgstr "ログをエクスポート"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "機密情報などを除去したすべてのデバッグログを ZIP に保存します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear Logs"
 msgstr "ログを消去"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "This permanently deletes all debug log files."
 msgstr "すべてのデバッグログを完全に削除します。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear"
 msgstr "消去"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "System Information"
 msgstr "システム情報"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "Useful for troubleshooting and bug reports."
 msgstr "問題の調査や不具合の報告に役立ちます。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Installation Type"
 msgstr "インストール形式"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Distribution"
 msgstr "ディストリビューション"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Desktop Environment"
 msgstr "デスクトップ環境"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Rust Runtime"
 msgstr "Rust ランタイム"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Tauri Runtime"
 msgstr "Tauri ランタイム"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Platform"
 msgstr "プラットフォーム"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy System Info"
 msgstr "システム情報をコピー"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy all system information to the clipboard."
 msgstr "すべてのシステム情報をクリップボードにコピーします。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Loading system information…"
 msgstr "システム情報を読み込み中…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Clear logs"
 msgstr "ログを消去"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -8926,7 +8837,7 @@ msgstr[0] ""
 "ログファイル {count} 件（合計 {size}）を完全に削除します。この操作は取り消せ"
 "ません。"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Delete Logs"
 msgstr "ログを削除"
 
@@ -9013,436 +8924,419 @@ msgid ""
 msgstr ""
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:30
+#: desktop/src/pages/Urlscan.tsx:17
 msgid "Private — visible only to you"
 msgstr ""
 
 #. Translators: The em dash is a prose break; use target-language punctuation. "urlscan Pro" is a product name.
-#: desktop/src/pages/Urlscan.tsx:34
+#: desktop/src/pages/Urlscan.tsx:21
 msgid "Unlisted — visible to urlscan Pro researchers"
 msgstr ""
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:38
+#: desktop/src/pages/Urlscan.tsx:25
 msgid "Public — visible in urlscan search"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:55
+#: desktop/src/pages/Urlscan.tsx:42
 msgid "A service reported a suspicious URL; review both reports."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:56
+#: desktop/src/pages/Urlscan.tsx:43
 msgid "The URL analysis is still processing; this is not a clean verdict."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:57
+#: desktop/src/pages/Urlscan.tsx:44
 msgid ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:58
+#: desktop/src/pages/Urlscan.tsx:45
 msgid "No URL inspection service returned a result."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:59
+#: desktop/src/pages/Urlscan.tsx:46
 msgid ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:63
+#: desktop/src/pages/Urlscan.tsx:50
 msgid "clean"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:64
+#: desktop/src/pages/Urlscan.tsx:51
 msgid "detected"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:65
+#: desktop/src/pages/Urlscan.tsx:52
 msgid "pending"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:66
+#: desktop/src/pages/Urlscan.tsx:53
 msgid "rate limited"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:68
+#: desktop/src/pages/Urlscan.tsx:55
 msgid "unknown"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:82 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is locked"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:83 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is unavailable"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your VirusTotal API key."
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:171
-msgid ""
-"The urlscan API key must be at least 16 characters and contain no spaces."
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:175
-msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:188
+#: desktop/src/pages/Urlscan.tsx:151
 msgid "Unable to save the API key: {error}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:208
+#: desktop/src/pages/Urlscan.tsx:171
 msgid "Unable to delete the API key: {error}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:239
+#: desktop/src/pages/Urlscan.tsx:202
 msgid "Submitted to urlscan.io"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:251
+#: desktop/src/pages/Urlscan.tsx:214
 msgid "Submitted to VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted to both services"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted successfully"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:248
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:287
+#: desktop/src/pages/Urlscan.tsx:250
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:251
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "Service accounts"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "urlscan.io account"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "VirusTotal account"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:254
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:255
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:295
+#: desktop/src/pages/Urlscan.tsx:258
 msgid "Confirm submission to both services"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:260
 msgid "Confirm urlscan submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:298
+#: desktop/src/pages/Urlscan.tsx:261
 msgid "Confirm VirusTotal URL submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Urlscan.tsx:273
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Urlscan.tsx:274
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:281
 msgid "Enter an API key for at least one service before submitting a URL."
-msgstr "URL を送信する前に、少なくとも1つのサービスの API キーを入力してください。"
+msgstr ""
+"URL を送信する前に、少なくとも1つのサービスの API キーを入力してください。"
 
-#: desktop/src/pages/Urlscan.tsx:331
+#: desktop/src/pages/Urlscan.tsx:294
 msgid "Opened the urlscan.io website in your browser"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:332
+#: desktop/src/pages/Urlscan.tsx:295
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:301
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:322
 msgid "Could not submit: {error}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:351
+#: desktop/src/pages/Urlscan.tsx:314
 msgid "Result available for review"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:356
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/providerKeys.ts:55
+msgid "Not configured"
+msgstr "未設定"
+
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
 msgid "Not submitted"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:340
 msgid "Add urlscan API key"
 msgstr "urlscan API キーを追加"
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:355
 msgid "Open urlscan result"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:340
 msgid "Add VirusTotal API key"
 msgstr "VirusTotal API キーを追加"
 
-#: desktop/src/pages/Urlscan.tsx:365
+#: desktop/src/pages/Urlscan.tsx:328
 msgid "Website URL inspection"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:366
+#: desktop/src/pages/Urlscan.tsx:329
 msgid ""
 "Both services run automatically after one confirmation when their API keys "
 "are configured. Missing keys are shown below and the result is marked "
 "partial."
-msgstr "API キーが設定されている場合、確認後に両方のサービスが自動的に実行されます。不足しているキーは下に表示され、結果は部分的としてマークされます。"
+msgstr ""
+"API キーが設定されている場合、確認後に両方のサービスが自動的に実行されます。"
+"不足しているキーは下に表示され、結果は部分的としてマークされます。"
 
-#: desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:332
 msgid "Submit a website for inspection"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:371
+#: desktop/src/pages/Urlscan.tsx:334
 msgid "URL inspection services"
 msgstr "URL 検査サービス"
 
-#: desktop/src/pages/Urlscan.tsx:382
+#: desktop/src/pages/Urlscan.tsx:345
 msgid "Result visibility"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:384
+#: desktop/src/pages/Urlscan.tsx:347
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
 "confidential information."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:385
+#: desktop/src/pages/Urlscan.tsx:348
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
 "session tokens, private/internal URLs, or confidential information."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "urlscan could not submit this URL"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "VirusTotal could not check this URL"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment — Partial"
 msgstr "統合評価 — 部分的"
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Submission accepted"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Visibility: {visibility}"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "VirusTotal reported detections"
 msgstr ""
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "Analysis complete — no detections reported"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "Analysis is still processing"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal rate limit reached"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal analysis failed"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:397 desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:430
 msgid "Submitting…"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Review submission"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:401
+#: desktop/src/pages/Urlscan.tsx:364
 msgid "Advanced: choose one service"
 msgstr "詳細: サービスを1つ選択"
 
-#: desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:365
 msgid ""
 "Automatic mode uses every configured service. Choose one service only for a "
 "deliberate single-provider check."
-msgstr "自動モードでは設定済みのすべてのサービスを使用します。単一プロバイダーでの意図的な検査にのみ、サービスを1つ選択してください。"
+msgstr ""
+"自動モードでは設定済みのすべてのサービスを使用します。単一プロバイダーでの意"
+"図的な検査にのみ、サービスを1つ選択してください。"
 
-#: desktop/src/pages/Urlscan.tsx:403
+#: desktop/src/pages/Urlscan.tsx:366
 msgid "URL scan service"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:404
+#: desktop/src/pages/Urlscan.tsx:367
 msgid "Both services"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:412
-msgid ""
-"API keys are stored in the operating system keyring when available and are "
-"never sent to the interface. Manage them here or in Preferences."
-msgstr ""
+#: desktop/src/pages/Urlscan.tsx:375
+msgid "Manage them here or in Preferences."
+msgstr "ここまたは設定で管理できます。"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "urlscan.io API key"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419 desktop/src/pages/Urlscan.tsx:422
+#: desktop/src/pages/Urlscan.tsx:382 desktop/src/pages/Urlscan.tsx:385
 msgid "VirusTotal API key"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your urlscan API key"
-msgstr ""
-
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your VirusTotal API key"
-msgstr ""
-
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:427
+#: desktop/src/pages/Urlscan.tsx:390
 msgid "Save key (urlscan.io)"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:430
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "Save key (VirusTotal)"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Save key"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Delete key (urlscan.io)"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:436
+#: desktop/src/pages/Urlscan.tsx:399
 msgid "Delete key (VirusTotal)"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:439
+#: desktop/src/pages/Urlscan.tsx:402
 msgid "Delete key"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:403
 msgid "Manage in Preferences (urlscan.io)"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:443
+#: desktop/src/pages/Urlscan.tsx:406
 msgid "Manage in Preferences (VirusTotal)"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:446
+#: desktop/src/pages/Urlscan.tsx:409
 msgid "Manage in Preferences"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:447
+#: desktop/src/pages/Urlscan.tsx:410
 msgid "Get an API key (urlscan.io)"
 msgstr ""
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:450
+#: desktop/src/pages/Urlscan.tsx:413
 msgid "Get an API key (VirusTotal)"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:457
+#: desktop/src/pages/Urlscan.tsx:420
 msgid "Refresh key status"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:462
+#: desktop/src/pages/Urlscan.tsx:425
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:463
+#: desktop/src/pages/Urlscan.tsx:426
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "urlscan.io will be skipped because its API key is not configured; the result "
 "will be partial."
-msgstr "urlscan.io の API キーが設定されていないためスキップされます。結果は部分的になります。"
+msgstr ""
+"urlscan.io の API キーが設定されていないためスキップされます。結果は部分的に"
+"なります。"
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "VirusTotal will be skipped because its API key is not configured; the result "
 "will be partial."
-msgstr "VirusTotal の API キーが設定されていないためスキップされます。結果は部分的になります。"
+msgstr ""
+"VirusTotal の API キーが設定されていないためスキップされます。結果は部分的に"
+"なります。"
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "URL"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "Visibility"
 msgstr ""
 
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Submit URL"
 msgstr ""
 
@@ -9543,6 +9437,75 @@ msgstr ""
 msgid "System is protected"
 msgstr "システムは保護されています"
 
+#: desktop/src/providerKeys.ts:16
+msgid "keyring"
+msgstr ""
+
+#: desktop/src/providerKeys.ts:17
+msgid "plaintext fallback"
+msgstr ""
+
+#: desktop/src/providerKeys.ts:18
+msgid "none"
+msgstr ""
+
+#: desktop/src/providerKeys.ts:28
+msgid ""
+"Paste the API key from your VirusTotal account settings. It must be exactly "
+"64 hexadecimal characters."
+msgstr ""
+"VirusTotal のアカウント設定から API キーを貼り付けてください。64 桁の十六進文"
+"字である必要があります。"
+
+#: desktop/src/providerKeys.ts:30
+msgid ""
+"Paste the API key from your urlscan.io account settings. It must be at least "
+"16 characters and contain no spaces."
+msgstr ""
+"urlscan.io のアカウント設定から API キーを貼り付けてください。16 文字以上で空"
+"白を含まない必要があります。"
+
+#: desktop/src/providerKeys.ts:34
+msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
+msgstr ""
+
+#: desktop/src/providerKeys.ts:35
+msgid ""
+"The urlscan API key must be at least 16 characters and contain no spaces."
+msgstr ""
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your VirusTotal API key"
+msgstr ""
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your urlscan API key"
+msgstr ""
+
+#: desktop/src/providerKeys.ts:43
+msgid ""
+"Keys are stored in the operating system keyring or the explicitly enabled "
+"compatibility fallback; they are never returned to the interface."
+msgstr ""
+"キーは OS のキーリングか、明示的に有効にした互換用の代替保存先に保存されま"
+"す。キー自体が画面に表示されることはありません。"
+
+#: desktop/src/providerKeys.ts:48
+msgid "Configured ({masked}) using {backend}"
+msgstr "設定済み（{masked}、保存先: {backend}）"
+
+#: desktop/src/providerKeys.ts:49
+msgid "masked"
+msgstr "マスク済み"
+
+#: desktop/src/providerKeys.ts:53
+msgid "Keyring is locked"
+msgstr "キーリングはロック中です"
+
+#: desktop/src/providerKeys.ts:54
+msgid "Keyring unavailable"
+msgstr "キーリングを利用できません"
+
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr ""
@@ -9566,6 +9529,18 @@ msgstr ""
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "スキャナーを利用できます"
+
+#~ msgid "API key must contain exactly 64 hexadecimal characters"
+#~ msgstr "API キーは 64 桁の 16 進数で指定してください"
+
+#~ msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
+#~ msgstr "VirusTotal の API キーは 64 桁の 16 進数で指定してください"
+
+#~ msgid "Exactly 64 hexadecimal characters."
+#~ msgstr "64 桁の 16 進数を入力してください。"
+
+#~ msgid "Get a free API key"
+#~ msgstr "無料の API キーを取得"
 
 #~ msgid ""
 #~ "Add local YARA rules that ClamAV can load during standalone scans. This "

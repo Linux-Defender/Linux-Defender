@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Guard automatic best-available Website URL inspection.
+"""Guard automatic best-available Website URL inspection and shared provider-key guidance.
 
 One URL and one confirmation must run every configured service, degrade to the
 available service with a clear Partial verdict and inline key guidance when a
 key is missing, keep manual single-provider selection only in the advanced
 disclosure, and never weaken the conservative combined verdict or consent
-boundary. Docs and MDX mirrors must describe the automatic behavior, not the
-retired manual "Both services" default.
+boundary. VirusTotal and urlscan.io key panels must share one source of
+guidance/validation text so their descriptions cannot drift apart again.
+Docs and MDX mirrors must describe the automatic behavior, not the retired
+manual "Both services" default, and must state both key formats consistently.
 """
 from __future__ import annotations
 
@@ -19,6 +21,23 @@ FORBIDDEN_DOC_PHRASES = (
     "**Both services** mode by default",
     "or choose one service explicitly",
     "or select one provider explicitly",
+)
+
+KEY_FORBIDDEN_PHRASES = (
+    '_("Exactly 64 hexadecimal characters.")',
+    '_("Paste the API key from your urlscan.io account settings.")',
+    '_("Get a free API key")',
+    '_("VirusTotal API keys must be exactly 64 hexadecimal characters")',
+    '_("The urlscan API key cannot contain spaces.")',
+    '_("API key must contain exactly 64 hexadecimal characters")',
+    '_("API keys are stored in the operating system keyring when available and are never sent to the interface. Manage them here or in Preferences.")',
+    '_("System keyring is locked")',
+    '_("System keyring is unavailable")',
+    "isVirusTotalKey",
+)
+KEY_FORMAT = (
+    "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys "
+    "must be at least 16 characters with no spaces"
 )
 
 
@@ -102,6 +121,8 @@ def check(root: Path = ROOT) -> list[str]:
             "advanced single-service choice stays available but opt-in",
             "advanced explicit missing-key guidance still follows saved settings",
             "Combined assessment — Partial",
+            'describe("urlscan.io key"',
+            "inline account setup shows shared storage and format guidance for both providers",
         ),
         "URL inspection Playwright flows",
         failures,
@@ -155,15 +176,129 @@ def check(root: Path = ROOT) -> list[str]:
             if phrase in text:
                 failures.append(f"{rel} still carries stale manual-provider wording {phrase!r}")
 
+    provider_keys = read(root, "desktop/src/providerKeys.ts", failures)
+    require_markers(
+        provider_keys,
+        (
+            'export type ApiKeyProvider = "virustotal" | "urlscan";',
+            "export function isValidProviderKey(",
+            "export function providerKeyHint(",
+            "export function providerKeyError(",
+            "export function providerKeyPlaceholder(",
+            "export function providerKeyStorageDescription(",
+            "export function providerKeyStatusDetail(",
+            "Paste the API key from your VirusTotal account settings. It must be exactly 64 hexadecimal characters.",
+            "Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.",
+            "The VirusTotal API key must be exactly 64 hexadecimal characters.",
+            "The urlscan API key must be at least 16 characters and contain no spaces.",
+        ),
+        "provider key guidance helper",
+        failures,
+    )
+
+    validation = read(root, "desktop/src/urlValidation.ts", failures)
+    require_markers(
+        validation,
+        (
+            "export function isVirusTotalApiKey(",
+            "return /^[a-fA-F0-9]{64}$/.test(value.trim());",
+        ),
+        "provider key validation helper",
+        failures,
+    )
+
+    settings = read(root, "desktop/src/pages/SettingsPreferences.tsx", failures)
+    require_markers(
+        settings,
+        (
+            "function ProviderApiKeySection(",
+            "providerKeyHint(provider)",
+            "providerKeyError(provider)",
+            "providerKeyPlaceholder(provider)",
+            "providerKeyStorageDescription()",
+            "isValidProviderKey(provider, key)",
+            '{_("Get an API key")}',
+        ),
+        "Preferences provider key panel",
+        failures,
+    )
+    if settings.count("<ProviderApiKeySection") != 2:
+        failures.append("VirusTotal and urlscan.io Preferences panels must both use the shared ProviderApiKeySection")
+
+    require_markers(
+        page,
+        (
+            "providerKeyHint(service)",
+            "providerKeyError(service)",
+            "providerKeyPlaceholder(service)",
+            "providerKeyStatusDetail(status)",
+            "providerKeyStatusDetail(blocked)",
+            "providerKeyStorageDescription()",
+            "isValidProviderKey(service, key)",
+        ),
+        "Website URL provider key accounts",
+        failures,
+    )
+    scan = read(root, "desktop/src/pages/Scan.tsx", failures)
+    require_markers(
+        scan,
+        (
+            'providerKeyHint("virustotal")',
+            'providerKeyError("virustotal")',
+            'providerKeyPlaceholder("virustotal")',
+            'isValidProviderKey("virustotal", key)',
+        ),
+        "Scan VirusTotal key dialog",
+        failures,
+    )
+    for rel, source in (
+        ("desktop/src/providerKeys.ts", provider_keys),
+        ("desktop/src/pages/SettingsPreferences.tsx", settings),
+        ("desktop/src/pages/Urlscan.tsx", page),
+        ("desktop/src/pages/Scan.tsx", scan),
+    ):
+        for phrase in KEY_FORBIDDEN_PHRASES:
+            if phrase in source:
+                failures.append(f"{rel} still carries an unmerged provider-key phrase {phrase!r}")
+
+    provider_key_tests = read(root, "desktop/tests/providerKeys.test.ts", failures)
+    require_markers(
+        provider_key_tests,
+        (
+            "provider key guidance parity",
+            "both provider hints name the account source and the exact format",
+            "validators enforce the same formats as the Rust core",
+        ),
+        "provider key unit tests",
+        failures,
+    )
+
     inventory = read(root, "docs/UI-INVENTORY.md", failures)
     require_markers(
         inventory,
-        ("Automatic best-available Website URL inspection", "inline add-key guidance", "optional Advanced"),
+        (
+            "Automatic best-available Website URL inspection",
+            "inline add-key guidance",
+            "optional Advanced",
+            KEY_FORMAT,
+        ),
         "UI inventory",
         failures,
     )
     if "Combined both-services Website URL inspection" in inventory:
         failures.append("UI inventory still describes the retired manual both-services default")
+
+    for rel in (
+        "website/src/content/docs/docs/guides/settings.md",
+        "website/mdx-reference/guides_settings.mdx",
+        "website/src/content/docs/docs/reference/configuration.md",
+    ):
+        text = read(root, rel, failures)
+        if KEY_FORMAT not in text:
+            failures.append(f"{rel} is missing the shared provider key format guidance")
+    security = read(root, "website/src/content/docs/docs/contributing/security.md", failures)
+    if "stores VirusTotal and urlscan.io API keys in the system keyring" not in security:
+        failures.append("security docs must describe both providers' keyring storage")
 
     parity = read(root, "docs/clamui-fork/PARITY-MATRIX.md", failures)
     require_markers(

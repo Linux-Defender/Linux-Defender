@@ -279,6 +279,11 @@ accessibility work while adopting safe upstream ideas additively.
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.
+  VirusTotal and urlscan.io API key panels share one `ProviderApiKeySection` and
+  `providerKeyHint` guidance source: identical key source/format text, storage
+  description, masked status, Refresh
+  and Get/Save/Delete key actions, with provider-specific Behavior, Request Limits,
+  Information and delete-confirmation copy preserved. VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces.
   **YARA Rules** leads with the optional YARA-X card (enable/disable,
   Core/Extended/Full package choice, weekly-update note, and the **Rules**
   group with status/skipped-rule count and **Update Rules Now**). The

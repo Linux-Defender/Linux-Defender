@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 00:51-0500\n"
+"POT-Creation-Date: 2026-12-24 02:17-0500\n"
 "PO-Revision-Date: 2026-12-06 07:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
@@ -3135,7 +3135,7 @@ msgid "Overview"
 msgstr "Översikt"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1343 desktop/src/appIndex.ts:90
-#: desktop/src/pages/Scan.tsx:918 desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:919 desktop/src/pages/Scan.tsx:921
 msgid "Scan"
 msgstr "Genomsök"
 
@@ -3150,7 +3150,7 @@ msgid "Logs"
 msgstr "Loggar"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:93
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:962
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:963
 msgid "Components"
 msgstr "Komponenter"
 
@@ -3198,7 +3198,7 @@ msgstr "This section is not available on the current page."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:653
+#: desktop/src/pages/Scan.tsx:654
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr "En genomsökning pågår — vänta tills den är klar innan du ändrar mål"
 
@@ -3235,7 +3235,7 @@ msgstr "Tillbaka"
 
 #: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
 #: desktop/src/pages/ConfigPreferences.tsx:1198
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:310
 msgid "Saving…"
 msgstr "Sparar…"
 
@@ -3331,8 +3331,8 @@ msgstr ""
 msgid "Version"
 msgstr "Version"
 
-#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:500
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Language"
 msgstr "Språk"
 
@@ -3426,7 +3426,7 @@ msgid ""
 msgstr ""
 "Välj om du vill behålla Linux Defender i systemfältet eller avsluta det helt."
 
-#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:310
+#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:311
 msgid "Remember my choice"
 msgstr "Kom ihåg mitt val"
 
@@ -3435,16 +3435,15 @@ msgstr "Kom ihåg mitt val"
 #: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
-#: desktop/src/pages/Scan.tsx:1032
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:825
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:303
+#: desktop/src/pages/Scan.tsx:1033
+#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:897
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Cancel"
 msgstr "Avbryt"
 
-#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:183
+#: desktop/src/App.tsx:1378 desktop/src/pages/SettingsPreferences.tsx:170
 msgid "Minimize to tray"
 msgstr "Minimera till systemfältet"
 
@@ -3468,9 +3467,9 @@ msgstr "Avbryt genomsökningen och stäng"
 
 #: desktop/src/App.tsx:1382 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
-#: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:586
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:404
+#: desktop/src/pages/Scan.tsx:410 desktop/src/pages/Scan.tsx:422
+#: desktop/src/pages/SettingsPreferences.tsx:573
 msgid "Close"
 msgstr "Stäng"
 
@@ -3756,7 +3755,7 @@ msgid "Target {index}/{count}: {path}"
 msgstr "Mål {index}/{count}: {path}"
 
 #: desktop/src/ScanProgressPanel.tsx:19 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:884
+#: desktop/src/pages/Results.tsx:155 desktop/src/pages/Scan.tsx:885
 msgid "Scan target"
 msgstr "Genomsökningsmål"
 
@@ -3778,13 +3777,13 @@ msgstr "Väntar på genomsökningsdata…"
 msgid "Scan progress"
 msgstr "Förlopp för genomsökning"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "{count} fil genomsökt"
 msgstr[1] "{count} filer genomsökta"
 
-#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:990
+#: desktop/src/ScanProgressPanel.tsx:28 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:50
 msgid "{count} threat"
 msgid_plural "{count} threats"
@@ -3877,7 +3876,7 @@ msgstr "Skyddsstatus"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
 #: desktop/src/appIndex.ts:47 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Statistics.tsx:149
 msgid "Latest scan"
 msgstr "Senaste genomsökningen"
 
@@ -3894,20 +3893,20 @@ msgstr "Skyddskontroller"
 msgid "Quick Actions"
 msgstr "Snabbåtgärder"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:933
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:934
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:977
 msgid "Scan Targets"
 msgstr "Genomsökningsmål"
 
-#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:997
+#: desktop/src/appIndex.ts:23 desktop/src/pages/Scan.tsx:998
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1020
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1021
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -4748,8 +4747,8 @@ msgstr[1] "{count} checks"
 
 #. Translators: Keep {section} as the section heading it names in the accessible label.
 #: desktop/src/pages/Audit.tsx:795
-#: desktop/src/pages/SettingsPreferences.tsx:173
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:160
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Learn more about {section}"
 msgstr "Läs mer om {section}"
 
@@ -4771,7 +4770,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Unavailable"
 msgstr "Inte tillgänglig"
 
@@ -4853,8 +4852,8 @@ msgstr "Bekräfta"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy"
 msgstr "Kopiera"
 
@@ -4931,7 +4930,7 @@ msgid "Running"
 msgstr "Körs"
 
 #: desktop/src/pages/Components.tsx:199
-#: desktop/src/pages/SettingsPreferences.tsx:577
+#: desktop/src/pages/SettingsPreferences.tsx:564
 msgid "Installed"
 msgstr "Installerad"
 
@@ -4940,7 +4939,7 @@ msgid "Stopped"
 msgstr "Stoppad"
 
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
-#: desktop/src/pages/SettingsPreferences.tsx:579
+#: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Not installed"
 msgstr "Inte installerad"
 
@@ -4983,7 +4982,7 @@ msgstr ""
 "administratörsauktorisering och körs bara när du väljer dem."
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Refresh status"
 msgstr "Uppdatera status"
 
@@ -5141,7 +5140,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:343
 #: desktop/src/pages/ConfigPreferences.tsx:406
-#: desktop/src/pages/SettingsPreferences.tsx:657
+#: desktop/src/pages/SettingsPreferences.tsx:644
 msgid "Add"
 msgstr "Lägg till"
 
@@ -5173,8 +5172,8 @@ msgstr "Ta bort {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:978
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Remove"
 msgstr "Ta bort"
 
@@ -5330,7 +5329,7 @@ msgstr ""
 "konfigurationsfilerna."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1045
-#: desktop/src/pages/SettingsPreferences.tsx:555
+#: desktop/src/pages/SettingsPreferences.tsx:542
 msgid "Database Updates"
 msgstr "Databasuppdateringar"
 
@@ -5723,7 +5722,7 @@ msgstr ""
 "hemmapp utan att spara den som ett uttryckligt mål."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1175
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Skip on Battery"
 msgstr "Hoppa över vid batteridrift"
 
@@ -5887,7 +5886,7 @@ msgstr "det gick inte att avgöra om den är aktuell"
 msgid "Virus database available"
 msgstr "Virusdatabas tillgänglig"
 
-#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:322
 msgid "Status: {status}"
 msgstr "Status: {status}"
 
@@ -6030,7 +6029,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:930
+#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:931
 msgid "Available"
 msgstr "Tillgänglig"
 
@@ -6453,8 +6452,8 @@ msgstr "Saved logs"
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:815
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:887
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Loading…"
 msgstr "Läser in…"
 
@@ -6477,9 +6476,8 @@ msgstr "Tidigare genomsökningar och uppdateringar"
 #: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:730
+#: desktop/src/pages/SettingsPreferences.tsx:890
 #: desktop/src/pages/Statistics.tsx:142
 msgid "Refresh"
 msgstr "Uppdatera"
@@ -6494,7 +6492,7 @@ msgid "Export JSON"
 msgstr "Exportera JSON"
 
 #: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:496
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Clear All"
 msgstr "Rensa allt"
 
@@ -6535,7 +6533,7 @@ msgid "Export Text"
 msgstr "Exportera text"
 
 #: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Results.tsx:240 desktop/src/pages/Scan.tsx:991
 msgid "Fullscreen"
 msgstr "Helskärm"
 
@@ -6868,7 +6866,7 @@ msgstr "Ditt skydd på en översikt."
 msgid "Last Scan"
 msgstr "Senaste genomsökningen"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:983
+#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:984
 msgid "Start Scan"
 msgstr "Starta genomsökning"
 
@@ -6884,7 +6882,7 @@ msgstr "Genomsökta filer"
 msgid "Threats found"
 msgstr "Hittade hot"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:991
 #: desktop/src/pages/Statistics.tsx:152
 msgid "View Results"
 msgstr "Visa resultat"
@@ -6902,7 +6900,7 @@ msgid "Set up"
 msgstr "Ställ in"
 
 #: desktop/src/pages/Overview.tsx:261
-#: desktop/src/pages/SettingsPreferences.tsx:744
+#: desktop/src/pages/SettingsPreferences.tsx:816
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fil"
@@ -6937,8 +6935,8 @@ msgid "App"
 msgstr "Program"
 
 #: desktop/src/pages/Preferences.tsx:32
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:761
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Behavior"
 msgstr "Beteende"
 
@@ -6970,15 +6968,15 @@ msgstr "Nätkontroller"
 msgid "YARA Rules"
 msgstr "YARA-regler"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:358
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:406
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:321
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:350
-#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:405
-#: desktop/src/pages/Urlscan.tsx:418
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:313
+#: desktop/src/pages/Urlscan.tsx:338 desktop/src/pages/Urlscan.tsx:368
+#: desktop/src/pages/Urlscan.tsx:381
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
@@ -6991,12 +6989,12 @@ msgid "Debug"
 msgstr "Felsökning"
 
 #: desktop/src/pages/Preferences.tsx:142
-#: desktop/src/pages/SettingsPreferences.tsx:206
+#: desktop/src/pages/SettingsPreferences.tsx:193
 msgid "Unable to load preferences: {error}"
 msgstr "Det gick inte att läsa in inställningarna: {error}"
 
 #: desktop/src/pages/Preferences.tsx:191
-#: desktop/src/pages/SettingsPreferences.tsx:220
+#: desktop/src/pages/SettingsPreferences.tsx:207
 msgid "Could not save preference: {error}"
 msgstr "Det gick inte att spara inställningen: {error}"
 
@@ -7040,7 +7038,7 @@ msgstr "Standardprofilernas namn kan inte ändras"
 msgid "Description"
 msgstr "Beskrivning"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:977
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:978
 msgid "No targets added"
 msgstr "Inga mål har lagts till"
 
@@ -7049,7 +7047,7 @@ msgid "Add Path"
 msgstr "Lägg till sökväg"
 
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Profiles.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Pattern"
 msgstr "Mönster"
 
@@ -7168,8 +7166,7 @@ msgstr "Duplicera"
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:745
 msgid "Delete"
 msgstr "Ta bort"
 
@@ -7579,7 +7576,7 @@ msgid "Suspicious"
 msgstr "Misstänkt"
 
 #: desktop/src/pages/Results.tsx:114 desktop/src/pages/Results.tsx:237
-#: desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:991
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
 
@@ -7768,7 +7765,7 @@ msgid "pattern"
 msgstr "mönster"
 
 #: desktop/src/pages/Results.tsx:270 desktop/src/pages/Results.tsx:271
-#: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
+#: desktop/src/pages/Scan.tsx:991 desktop/src/pages/Scan.tsx:1036
 msgid "Scan details"
 msgstr "Genomsökningsdetaljer"
 
@@ -7811,7 +7808,7 @@ msgstr "Kopiera JSON"
 msgid "Copy Hash"
 msgstr "Kopiera hashvärde"
 
-#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:420
+#: desktop/src/pages/Results.tsx:295 desktop/src/pages/Scan.tsx:421
 msgid "View on VirusTotal"
 msgstr "Visa på VirusTotal"
 
@@ -7840,143 +7837,139 @@ msgid "Start a scan to see its results here."
 msgstr "Starta en genomsökning för att se resultaten här."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:106
+#: desktop/src/pages/Scan.tsx:107
 msgid "EICAR self-test complete — test file detected as expected"
 msgstr "EICAR self-test complete — test file detected as expected"
 
-#: desktop/src/pages/Scan.tsx:113
+#: desktop/src/pages/Scan.tsx:114
 msgid "EICAR self-test finished without detecting the test file"
 msgstr "EICAR self-test finished without detecting the test file"
 
-#: desktop/src/pages/Scan.tsx:121
+#: desktop/src/pages/Scan.tsx:122
 msgid "Scan complete with warnings"
 msgstr "Genomsökningen är klar med varningar"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:122
+#: desktop/src/pages/Scan.tsx:123
 msgid "Scan complete — no threats found"
 msgstr "Genomsökningen är klar — inga hot hittades"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:130
+#: desktop/src/pages/Scan.tsx:131
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "Genomsökningen är klar — ett hot upptäcktes ({count})"
 msgstr[1] "Genomsökningen är klar — {count} hot upptäcktes"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:141
+#: desktop/src/pages/Scan.tsx:142
 msgid "Scan cancelled — partial results are available"
 msgstr "Genomsökningen avbröts — ofullständiga resultat är tillgängliga"
 
-#: desktop/src/pages/Scan.tsx:146 desktop/src/pages/Scan.tsx:886
+#: desktop/src/pages/Scan.tsx:147 desktop/src/pages/Scan.tsx:887
 msgid "Scan error"
 msgstr "Fel vid genomsökning"
 
-#: desktop/src/pages/Scan.tsx:146
+#: desktop/src/pages/Scan.tsx:147
 msgid "Unknown error"
 msgstr "Okänt fel"
 
-#: desktop/src/pages/Scan.tsx:210 desktop/src/pages/Scan.tsx:408
-#: desktop/src/pages/Urlscan.tsx:339
+#: desktop/src/pages/Scan.tsx:211 desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Urlscan.tsx:302
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Konfigurera en VirusTotal API-nyckel i Inställningar innan du startar denna "
 "skanning."
 
-#: desktop/src/pages/Scan.tsx:250
-msgid "API key must contain exactly 64 hexadecimal characters"
-msgstr "API-nyckeln måste innehålla exakt 64 hexadecimala tecken"
-
-#: desktop/src/pages/Scan.tsx:282 desktop/src/pages/Scan.tsx:392
+#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
 msgid "VirusTotal cancellation did not take effect"
 msgstr "Avbrytningen av VirusTotal-träffade inte"
 
-#: desktop/src/pages/Scan.tsx:283 desktop/src/pages/Scan.tsx:393
+#: desktop/src/pages/Scan.tsx:284 desktop/src/pages/Scan.tsx:394
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Kan inte avbryta VirusTotal-skanning"
 
-#: desktop/src/pages/Scan.tsx:286
+#: desktop/src/pages/Scan.tsx:287
 msgid "VirusTotal Scan"
 msgstr "VirusTotal-genomsökning"
 
-#: desktop/src/pages/Scan.tsx:288
+#: desktop/src/pages/Scan.tsx:289
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender kontrollerar filhashen på VirusTotal först."
 
-#: desktop/src/pages/Scan.tsx:289
+#: desktop/src/pages/Scan.tsx:290
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal känner inte till denna fil. Vill du ladda upp den?"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Calculating file hash…"
 msgstr "Beräknar filhash…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Checking the VirusTotal file report…"
 msgstr "Kontrollerar VirusTotal-filrapporten…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "Uploading file to VirusTotal…"
 msgstr "Laddar upp fil till VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:292
+#: desktop/src/pages/Scan.tsx:293
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal analyserar filen…"
 
-#: desktop/src/pages/Scan.tsx:293
+#: desktop/src/pages/Scan.tsx:294
 msgid "Upload progress"
 msgstr "Uppdateringsförlopp"
 
-#: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:359
 msgid "Open VirusTotal analysis"
 msgstr "Öppna VirusTotal-analys"
 
-#: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Scan.tsx:296 desktop/src/pages/Scan.tsx:417
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Cancel scan"
 msgstr "Avbryt skanning"
 
-#: desktop/src/pages/Scan.tsx:299
+#: desktop/src/pages/Scan.tsx:300
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal kan dela uppladdade filer med sina premiumkunder."
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Uploading…"
 msgstr "Laddar upp…"
 
-#: desktop/src/pages/Scan.tsx:301
+#: desktop/src/pages/Scan.tsx:302
 msgid "Upload"
 msgstr "Ladda upp"
 
-#: desktop/src/pages/Scan.tsx:305
+#: desktop/src/pages/Scan.tsx:306
 msgid "API key available"
 msgstr "API-nyckel tillgänglig"
 
-#: desktop/src/pages/Scan.tsx:306 desktop/src/pages/Scan.tsx:985
+#: desktop/src/pages/Scan.tsx:307 desktop/src/pages/Scan.tsx:986
 msgid "Scan with VirusTotal"
 msgstr "Sök igenom med VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/Scan.tsx:309 desktop/src/pages/SettingsPreferences.tsx:728
+#: desktop/src/pages/SettingsPreferences.tsx:732
 msgid "API Key"
 msgstr "API-nyckel"
 
-#: desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Scan.tsx:310
 msgid "Save & Scan"
 msgstr "Spara & genomsök"
 
-#: desktop/src/pages/Scan.tsx:311
+#: desktop/src/pages/Scan.tsx:312
 msgid "Upload file manually"
 msgstr "Ladda upp fil manuellt"
 
-#: desktop/src/pages/Scan.tsx:397
+#: desktop/src/pages/Scan.tsx:398
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal mappskanning"
 
-#: desktop/src/pages/Scan.tsx:398
+#: desktop/src/pages/Scan.tsx:399
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -7986,7 +7979,7 @@ msgstr ""
 "filhash och filnamn; filer utan en befintlig rapport kan laddas upp och "
 "delas med dess säkerhetspartners."
 
-#: desktop/src/pages/Scan.tsx:399
+#: desktop/src/pages/Scan.tsx:400
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
@@ -7995,202 +7988,202 @@ msgstr ""
 "begränsad till 100 filer och 1 GiB totalt. Individuella filer får inte vara "
 "större än 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:402
+#: desktop/src/pages/Scan.tsx:403
 msgid "Preparing folder preview…"
 msgstr "Förbereder mappförhandsgranskning…"
 
-#: desktop/src/pages/Scan.tsx:405
+#: desktop/src/pages/Scan.tsx:406
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} fil, {size} MiB totalt"
 msgstr[1] "{count} filer, {size} MiB totalt"
 
-#: desktop/src/pages/Scan.tsx:406
+#: desktop/src/pages/Scan.tsx:407
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} oläsligt objekt kommer att hoppas över."
 msgstr[1] "{count} oläsliga objekt kommer att hoppas över."
 
-#: desktop/src/pages/Scan.tsx:407
+#: desktop/src/pages/Scan.tsx:408
 msgid "No readable files were found in this folder."
 msgstr "Inga läsbara filer hittades i denna mapp."
 
-#: desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Scan.tsx:410
 msgid "Upload and scan folder"
 msgstr "Ladda upp och skanna mapp"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "File {current} of {total}: {stage}"
 msgstr "Fil {current} av {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "hashing"
 msgstr "hashning"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "uploading"
 msgstr "uppladdning"
 
-#: desktop/src/pages/Scan.tsx:412
+#: desktop/src/pages/Scan.tsx:413
 msgid "analyzing"
 msgstr "analys"
 
-#: desktop/src/pages/Scan.tsx:413
+#: desktop/src/pages/Scan.tsx:414
 msgid "Folder scan progress"
 msgstr "Katalogskanningsförlopp"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} av {total} fil skannad"
 msgstr[1] "{count} av {total} filer skannade"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detektion rapporterad"
 msgstr[1] "{count} detektioner rapporterade"
 
-#: desktop/src/pages/Scan.tsx:419
+#: desktop/src/pages/Scan.tsx:420
 msgid "cancelled"
 msgstr "avbruten"
 
-#: desktop/src/pages/Scan.tsx:483
+#: desktop/src/pages/Scan.tsx:484
 msgid "Unable to load scan profiles"
 msgstr "Det gick inte att läsa in genomsökningsprofilerna"
 
-#: desktop/src/pages/Scan.tsx:497
+#: desktop/src/pages/Scan.tsx:498
 msgid "Unable to check scanner status"
 msgstr "Det gick inte att kontrollera skannerns status"
 
-#: desktop/src/pages/Scan.tsx:555
+#: desktop/src/pages/Scan.tsx:556
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:569 desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:570 desktop/src/pages/Scan.tsx:673
 msgid "Please select a file or folder to scan"
 msgstr "Välj en fil eller mapp att genomsöka"
 
-#: desktop/src/pages/Scan.tsx:592
+#: desktop/src/pages/Scan.tsx:593
 msgid "Starting scan…"
 msgstr "Startar genomsökning…"
 
-#: desktop/src/pages/Scan.tsx:672
+#: desktop/src/pages/Scan.tsx:673
 msgid "Quick Scan profile has no valid targets"
 msgstr "Snabbgenomsökningsprofilen saknar giltiga mål"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:686 desktop/src/pages/Scan.tsx:792
-#: desktop/src/pages/Scan.tsx:870
+#: desktop/src/pages/Scan.tsx:687 desktop/src/pages/Scan.tsx:793
+#: desktop/src/pages/Scan.tsx:871
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr ""
 "En genomsökning pågår — vänta tills den är klar innan du lägger till mål"
 
-#: desktop/src/pages/Scan.tsx:707
+#: desktop/src/pages/Scan.tsx:708
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal genomsöker en fil åt gången; {count} val ignorerades."
 msgstr[1] "VirusTotal genomsöker en fil åt gången; {count} val ignorerades."
 
-#: desktop/src/pages/Scan.tsx:722 desktop/src/pages/Scan.tsx:879
+#: desktop/src/pages/Scan.tsx:723 desktop/src/pages/Scan.tsx:880
 msgid "Only local files and folders can be scanned"
 msgstr "Endast lokala filer och mappar kan genomsökas"
 
-#: desktop/src/pages/Scan.tsx:801
+#: desktop/src/pages/Scan.tsx:802
 msgid "Unable to choose scan targets"
 msgstr "Det gick inte att välja genomsökningsmål"
 
-#: desktop/src/pages/Scan.tsx:810
+#: desktop/src/pages/Scan.tsx:811
 msgid "Unable to open the folder picker"
 msgstr "Det går inte att öppna katalogväljaren"
 
-#: desktop/src/pages/Scan.tsx:825
+#: desktop/src/pages/Scan.tsx:826
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "Skanningen var redan klar; ingen avbrott behövdes."
 
-#: desktop/src/pages/Scan.tsx:826
+#: desktop/src/pages/Scan.tsx:827
 msgid "Cancelling scan…"
 msgstr "Avbryter genomsökningen…"
 
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:278
-#: desktop/src/pages/Urlscan.tsx:280
+#: desktop/src/pages/Scan.tsx:830 desktop/src/pages/Urlscan.tsx:241
+#: desktop/src/pages/Urlscan.tsx:243
 msgid "Unable to cancel scan"
 msgstr "Det gick inte att avbryta genomsökningen"
 
-#: desktop/src/pages/Scan.tsx:853
+#: desktop/src/pages/Scan.tsx:854
 msgid "Running EICAR test…"
 msgstr "Kör EICAR-test…"
 
-#: desktop/src/pages/Scan.tsx:911
+#: desktop/src/pages/Scan.tsx:912
 msgid "Add one file to scan it with VirusTotal."
 msgstr "Lägg till en fil för att söka igenom den med VirusTotal."
 
-#: desktop/src/pages/Scan.tsx:913
+#: desktop/src/pages/Scan.tsx:914
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr ""
 "VirusTotal söker igenom filer, inte mappar. Välj en fil för att använda det."
 
-#: desktop/src/pages/Scan.tsx:915
+#: desktop/src/pages/Scan.tsx:916
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr ""
 "VirusTotal söker igenom en fil i taget. Ta bort de andra målen för att "
 "använda det."
 
-#: desktop/src/pages/Scan.tsx:920
+#: desktop/src/pages/Scan.tsx:921
 msgid "Backend"
 msgstr "Bakände"
 
-#: desktop/src/pages/Scan.tsx:921
+#: desktop/src/pages/Scan.tsx:922
 msgid "Manage Profiles"
 msgstr "Hantera profiler"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:966
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:967
 msgid "Profile"
 msgstr "Profil"
 
-#: desktop/src/pages/Scan.tsx:926 desktop/src/pages/Scan.tsx:972
+#: desktop/src/pages/Scan.tsx:927 desktop/src/pages/Scan.tsx:973
 msgid "No Profile (Manual)"
 msgstr "Ingen profil (manuellt)"
 
-#: desktop/src/pages/Scan.tsx:929
+#: desktop/src/pages/Scan.tsx:930
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:939
+#: desktop/src/pages/Scan.tsx:940
 msgid "Scan type"
 msgstr "Skanningstyp"
 
-#: desktop/src/pages/Scan.tsx:957
+#: desktop/src/pages/Scan.tsx:958
 msgid "Files & Folders"
 msgstr "Filer & kataloger"
 
-#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:381
+#: desktop/src/pages/Scan.tsx:959 desktop/src/pages/Urlscan.tsx:344
 msgid "Website URL"
 msgstr "Webbplats-URL"
 
-#: desktop/src/pages/Scan.tsx:961 desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:962 desktop/src/pages/Scan.tsx:991
 msgid "Details"
 msgstr "Detaljer"
 
-#: desktop/src/pages/Scan.tsx:962 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:963 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "Skannern är inte tillgänglig"
 
-#: desktop/src/pages/Scan.tsx:976
+#: desktop/src/pages/Scan.tsx:977
 msgid "Drop local files or folders here, or add them below."
 msgstr "Släpp lokala filer eller mappar här, eller lägg till dem nedan."
 
-#: desktop/src/pages/Scan.tsx:984
+#: desktop/src/pages/Scan.tsx:985
 msgid "Run EICAR Test"
 msgstr "Kör EICAR-test"
 
-#: desktop/src/pages/Scan.tsx:986
+#: desktop/src/pages/Scan.tsx:987
 msgid "Scan a folder with VirusTotal"
 msgstr "Skanna en mapp med VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:999
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -8198,15 +8191,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:1003
+#: desktop/src/pages/Scan.tsx:1004
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:1004
+#: desktop/src/pages/Scan.tsx:1005
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:1009
+#: desktop/src/pages/Scan.tsx:1010
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -8214,153 +8207,138 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:1010
+#: desktop/src/pages/Scan.tsx:1011
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:1011
+#: desktop/src/pages/Scan.tsx:1012
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:1013
+#: desktop/src/pages/Scan.tsx:1014
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:1021
+#: desktop/src/pages/Scan.tsx:1022
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:1025
+#: desktop/src/pages/Scan.tsx:1026
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:1026
+#: desktop/src/pages/Scan.tsx:1027
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:1028
+#: desktop/src/pages/Scan.tsx:1029
 msgid "Open Security Audit"
 msgstr "Öppna säkerhetsrevision"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Virus database is not available"
 msgstr "Virusdatabasen är inte tillgänglig"
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Update the database before starting a scan."
 msgstr "Uppdatera databasen innan du startar en genomsökning."
 
-#: desktop/src/pages/Scan.tsx:1032
+#: desktop/src/pages/Scan.tsx:1033
 msgid "Open Database Updates"
 msgstr "Öppna databasuppdateringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:12
-#: desktop/src/pages/Urlscan.tsx:23
-msgid "keyring"
-msgstr "nyckelring"
-
-#: desktop/src/pages/SettingsPreferences.tsx:13
-#: desktop/src/pages/Urlscan.tsx:24
-msgid "plaintext fallback"
-msgstr "fallback för klartext"
-
-#: desktop/src/pages/SettingsPreferences.tsx:14
-#: desktop/src/pages/Urlscan.tsx:25
-msgid "none"
-msgstr "ingen"
-
-#: desktop/src/pages/SettingsPreferences.tsx:58
+#: desktop/src/pages/SettingsPreferences.tsx:45
 msgid "Node.js dependencies"
 msgstr "Node.js-beroenden"
 
-#: desktop/src/pages/SettingsPreferences.tsx:59
+#: desktop/src/pages/SettingsPreferences.tsx:46
 msgid "Git repository data"
 msgstr "Git-förrådsdata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:60
+#: desktop/src/pages/SettingsPreferences.tsx:47
 msgid "Python virtual environment"
 msgstr "Python-virtuell miljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:61
+#: desktop/src/pages/SettingsPreferences.tsx:48
 msgid "Build output directory"
 msgstr "Katalog för byggutdata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:62
+#: desktop/src/pages/SettingsPreferences.tsx:49
 msgid "Distribution output directory"
 msgstr "Katalog för distributionsutdata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:63
+#: desktop/src/pages/SettingsPreferences.tsx:50
 msgid "Python bytecode cache"
 msgstr "Python-bytekodscache"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "Removable Devices"
 msgstr "Flyttbara enheter"
 
-#: desktop/src/pages/SettingsPreferences.tsx:82
+#: desktop/src/pages/SettingsPreferences.tsx:69
 msgid "USB flash drives, SD cards, and removable media"
 msgstr "USB-minnen, SD-kort och flyttbara medier"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "External Drives"
 msgstr "Externa enheter"
 
-#: desktop/src/pages/SettingsPreferences.tsx:83
+#: desktop/src/pages/SettingsPreferences.tsx:70
 msgid "Ejectable external HDDs and SSDs"
 msgstr "Mata ut externa hårddiskar och SSD-enheter"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "Network Mounts"
 msgstr "Nätverksmonteringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:84
+#: desktop/src/pages/SettingsPreferences.tsx:71
 msgid "NFS, SMB/CIFS, and SSHFS mounts"
 msgstr "NFS-, SMB/CIFS- och SSHFS-monteringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Internal Volumes"
 msgstr "Interna volymer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:85
+#: desktop/src/pages/SettingsPreferences.tsx:72
 msgid "Non-removable local storage"
 msgstr "Icke-flyttbar lokal lagring"
 
-#: desktop/src/pages/SettingsPreferences.tsx:101
+#: desktop/src/pages/SettingsPreferences.tsx:88
 msgid "{count} byte"
 msgid_plural "{count} bytes"
 msgstr[0] "{count} byte"
 msgstr[1] "{count} byte"
 
-#: desktop/src/pages/SettingsPreferences.tsx:184
+#: desktop/src/pages/SettingsPreferences.tsx:171
 msgid "Quit completely"
 msgstr "Avsluta helt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:172
+#: desktop/src/pages/SettingsPreferences.tsx:764
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Always ask"
 msgstr "Fråga alltid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:245
+#: desktop/src/pages/SettingsPreferences.tsx:232
 msgid "Unable to choose the YARA rules folder: {error}"
 msgstr "Kan inte välja mapp för YARA-regler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:253
+#: desktop/src/pages/SettingsPreferences.tsx:240
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "Kan inte öppna mapp för YARA-regler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:260
-#: desktop/src/pages/SettingsPreferences.tsx:261
+#: desktop/src/pages/SettingsPreferences.tsx:247
+#: desktop/src/pages/SettingsPreferences.tsx:248
 msgid "Local ClamAV YARA rules"
 msgstr "Lokala ClamAV YARA-regler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:250
 msgid ""
 "Add local YARA rules that ClamAV loads during standalone scans. This folder "
 "is not downloaded or updated automatically."
@@ -8368,15 +8346,15 @@ msgstr ""
 "Lägg till lokala YARA-regler som ClamAV läser in vid fristående skanningar. "
 "Den här katalogen laddas inte ner eller uppdateras automatiskt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Rules Folder"
 msgstr "Regelfläder"
 
-#: desktop/src/pages/SettingsPreferences.tsx:264
+#: desktop/src/pages/SettingsPreferences.tsx:251
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Endast vanliga .yar- och .yara-filer i denna mapp laddas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:267
+#: desktop/src/pages/SettingsPreferences.tsx:254
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8386,7 +8364,7 @@ msgstr ""
 "skanning väljer den när regler finns tillgängliga; en explicit vald daemon-"
 "backend kan inte ladda dessa regler."
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:255
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -8394,11 +8372,11 @@ msgstr ""
 "Använd endast regler från källor du litar på. ClamAV stöder en delmängd av "
 "YARA-regler."
 
-#: desktop/src/pages/SettingsPreferences.tsx:270
+#: desktop/src/pages/SettingsPreferences.tsx:257
 msgid "Suggested documentation"
 msgstr "Föreslagen dokumentation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:272
+#: desktop/src/pages/SettingsPreferences.tsx:259
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8406,19 +8384,19 @@ msgstr ""
 "Dessa länkar förklarar regelformatet. Inget laddas ner eller aktiveras "
 "automatiskt; lägg endast till regler du har granskat."
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Example rules copied"
 msgstr "Exempelregler kopierade"
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Could not copy example rules: {error}"
 msgstr "Kunde inte kopiera exempelregler: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:260
 msgid "Copy example rules"
 msgstr "Kopiera exempelregler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:274
+#: desktop/src/pages/SettingsPreferences.tsx:261
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8426,27 +8404,27 @@ msgstr ""
 "Exemplet är kompatibelt med ClamAV och inaktivt tills du kopierar det till "
 "din regelflader som en .yar-fil och granskar det."
 
-#: desktop/src/pages/SettingsPreferences.tsx:277
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Choose Folder"
 msgstr "Välj mapp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:278
+#: desktop/src/pages/SettingsPreferences.tsx:265
 msgid "Open Folder"
 msgstr "Öppna mapp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "Core"
 msgstr "Kärna"
 
-#: desktop/src/pages/SettingsPreferences.tsx:303
+#: desktop/src/pages/SettingsPreferences.tsx:290
 msgid "High-confidence rules with the fewest false positives."
 msgstr "Mycket tillförlitliga regler med minst antal falsklarm."
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid "Extended"
 msgstr "Utökad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:304
+#: desktop/src/pages/SettingsPreferences.tsx:291
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
@@ -8454,11 +8432,11 @@ msgstr ""
 "Fler regler, även några med högre andel falsklarm. Kontrollera varje träff "
 "innan du gör något."
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid "Full"
 msgstr "Fullständig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:305
+#: desktop/src/pages/SettingsPreferences.tsx:292
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
@@ -8466,33 +8444,33 @@ msgstr ""
 "Alla regler, även opålitliga. Räkna med falsklarm på vanliga filer och "
 "kontrollera varje träff innan du gör något."
 
-#: desktop/src/pages/SettingsPreferences.tsx:323
+#: desktop/src/pages/SettingsPreferences.tsx:310
 msgid "YARA rules are up to date"
 msgstr "YARA-reglerna är uppdaterade"
 
-#: desktop/src/pages/SettingsPreferences.tsx:325
+#: desktop/src/pages/SettingsPreferences.tsx:312
 msgid "Could not update YARA rules: {error}"
 msgstr "Det gick inte att uppdatera YARA-reglerna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:328
 msgid "Downloading and compiling rules…"
 msgstr "Laddar ned och kompilerar regler…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:330
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] "Utgåva {release}, {count} regel"
 msgstr[1] "Utgåva {release}, {count} regler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:331
 msgid "Not downloaded"
 msgstr "Inte nedladdad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:336
 msgid ""
 "Scan files with community YARA rules from YARA Forge, with optional local "
 "ClamAV YARA rules below. Matches appear in the threat list as rule matches "
@@ -8502,23 +8480,23 @@ msgstr ""
 "lokala ClamAV YARA-regler nedan. Träffar visas i hotlistan som regelträffar "
 "och sätts aldrig i karantän automatiskt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:337
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr "Den här versionen av Linux Defender innehåller inte YARA-X-motorn."
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "Enable YARA-X Rules"
 msgstr "Aktivera YARA-X-regler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:338
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr "Det valda regelpaketet laddas ned när du aktiverar detta."
 
-#: desktop/src/pages/SettingsPreferences.tsx:352
+#: desktop/src/pages/SettingsPreferences.tsx:339
 msgid "Rule Package"
 msgstr "Regelpaket"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
+#: desktop/src/pages/SettingsPreferences.tsx:340
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
@@ -8526,27 +8504,27 @@ msgstr ""
 "Skanningar du startar i Linux Defender och enhetsskanningar använder YARA-X. "
 "Schemalagda skanningar använder bara ClamAV."
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:342
 msgid "Rules"
 msgstr "Regler"
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr ""
 "Medan Linux Defender körs söker den efter regeluppdateringar en gång i "
 "veckan."
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Last checked {date}"
 msgstr "Senast kontrollerad: {date}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:358
+#: desktop/src/pages/SettingsPreferences.tsx:345
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] "{count} regel kunde inte kompileras och hoppas över."
 msgstr[1] "{count} regler kunde inte kompileras och hoppas över."
 
-#: desktop/src/pages/SettingsPreferences.tsx:359
+#: desktop/src/pages/SettingsPreferences.tsx:346
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
@@ -8554,17 +8532,17 @@ msgstr ""
 "Utgåvan publicerade ingen kontrollsumma, så nedladdningen kunde inte "
 "verifieras."
 
-#: desktop/src/pages/SettingsPreferences.tsx:360
+#: desktop/src/pages/SettingsPreferences.tsx:347
 msgid "Update Rules Now"
 msgstr "Uppdatera regler nu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:781
+#: desktop/src/pages/SettingsPreferences.tsx:805
 msgid "Information"
 msgstr "Information"
 
-#: desktop/src/pages/SettingsPreferences.tsx:365
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -8576,7 +8554,7 @@ msgstr ""
 "på GitHub och kontrollerar dem mot SHA-256-kontrollsumman som publiceras med "
 "varje utgåva; de är inte en del av Linux Defender."
 
-#: desktop/src/pages/SettingsPreferences.tsx:366
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -8589,92 +8567,92 @@ msgstr ""
 "upphovsperson. Om du delar regler eller träffar ska du ange "
 "upphovspersonerna så som licensen kräver."
 
-#: desktop/src/pages/SettingsPreferences.tsx:367
+#: desktop/src/pages/SettingsPreferences.tsx:354
 msgid "Engine: YARA-X {version}"
 msgstr "Motor: YARA-X {version}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "About YARA Forge"
 msgstr "Om YARA Forge"
 
-#: desktop/src/pages/SettingsPreferences.tsx:368
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Detection Rule License 1.1"
 msgstr "Detection Rule License 1.1"
 
-#: desktop/src/pages/SettingsPreferences.tsx:374
+#: desktop/src/pages/SettingsPreferences.tsx:361
 msgid "Light"
 msgstr "Ljust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:375
+#: desktop/src/pages/SettingsPreferences.tsx:362
 msgid "Dark"
 msgstr "Mörkt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:376
+#: desktop/src/pages/SettingsPreferences.tsx:363
 msgid "High Contrast"
 msgstr "Hög kontrast"
 
-#: desktop/src/pages/SettingsPreferences.tsx:377
+#: desktop/src/pages/SettingsPreferences.tsx:364
 msgid "Sepia"
 msgstr "Sepia"
 
-#: desktop/src/pages/SettingsPreferences.tsx:381
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "Automatic (system theme)"
 msgstr "Automatiskt (systemtema)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:382
+#: desktop/src/pages/SettingsPreferences.tsx:369
 msgid "System"
 msgstr "System"
 
-#: desktop/src/pages/SettingsPreferences.tsx:418
+#: desktop/src/pages/SettingsPreferences.tsx:405
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "Det gick inte att läsa temats stilmallar: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:434
+#: desktop/src/pages/SettingsPreferences.tsx:421
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "Det gick inte att skapa den egna stilmallen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:442
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:429
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "Det gick inte att läsa in temats stilmall: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:452
+#: desktop/src/pages/SettingsPreferences.tsx:439
 msgid "Unable to open the themes folder: {error}"
 msgstr "Det gick inte att öppna temamappen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:464
+#: desktop/src/pages/SettingsPreferences.tsx:451
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Det gick inte att läsa integrationerna med filhanteraren: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:481
+#: desktop/src/pages/SettingsPreferences.tsx:468
 msgid "{name} integration removed"
 msgstr "Integrationen {name} togs bort"
 
-#: desktop/src/pages/SettingsPreferences.tsx:483
+#: desktop/src/pages/SettingsPreferences.tsx:470
 msgid "{name} integration repaired"
 msgstr "Integrationen {name} reparerades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:484
+#: desktop/src/pages/SettingsPreferences.tsx:471
 msgid "{name} integration installed"
 msgstr "Integrationen {name} installerades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "install"
 msgstr "installera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "repair"
 msgstr "reparera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:487
+#: desktop/src/pages/SettingsPreferences.tsx:474
 msgid "remove"
 msgstr "ta bort"
 
-#: desktop/src/pages/SettingsPreferences.tsx:488
+#: desktop/src/pages/SettingsPreferences.tsx:475
 msgid "Integration {action} failed: {error}"
 msgstr "Åtgärden {action} för integrationen misslyckades: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -8682,41 +8660,41 @@ msgstr ""
 "Åsidosätt applikationsspråket. Starta om Linux Defender för att tillämpa "
 "språkändringen."
 
-#: desktop/src/pages/SettingsPreferences.tsx:502
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Starta om Linux Defender för att tillämpa det nya språket"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:490
 msgid "Automatic (system language)"
 msgstr "Automatiskt (systemspråk)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:491
 msgid "Restart Now"
 msgstr "Starta om nu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:494
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid "Window Behavior"
 msgstr "Fönsterbeteende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:494
 msgid "Configure what happens when closing the main window."
 msgstr "Ställ in vad som händer när huvudfönstret stängs."
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
+#: desktop/src/pages/SettingsPreferences.tsx:495
 msgid "When closing window"
 msgstr "När fönstret stängs"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Start in System Tray"
 msgstr "Starta i systemfältet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:496
 msgid "Launch in the background and show only the tray icon."
 msgstr "Starta i bakgrunden och visa bara ikonen i systemfältet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:497
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -8724,28 +8702,28 @@ msgstr ""
 "Systemfältet är inte tillgängligt. Inställningar för fönsterbeteende kräver "
 "ett aktivt systemfält."
 
-#: desktop/src/pages/SettingsPreferences.tsx:511
+#: desktop/src/pages/SettingsPreferences.tsx:498
 msgid "Startup"
 msgstr "Startup"
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:499
 msgid "Launch at login"
 msgstr "Launch at login"
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Appearance"
 msgstr "Utseende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:514
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "Välj ett färgtema eller läs in din egen stilmall från temamappen."
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid "Theme"
 msgstr "Tema"
 
-#: desktop/src/pages/SettingsPreferences.tsx:515
+#: desktop/src/pages/SettingsPreferences.tsx:502
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -8753,44 +8731,44 @@ msgstr ""
 "Hög kontrast och Sepia behåller sin egen accentfärg. Egna stilmallar är ren "
 "CSS, begränsade till 256 kB, och läser inte in fjärrresurser."
 
-#: desktop/src/pages/SettingsPreferences.tsx:519
-#: desktop/src/pages/SettingsPreferences.tsx:520
+#: desktop/src/pages/SettingsPreferences.tsx:506
+#: desktop/src/pages/SettingsPreferences.tsx:507
 msgid "Custom: {name}"
 msgstr "Egen: {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:521
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "Custom stylesheet…"
 msgstr "Egen stilmall…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:523
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Open Themes Folder"
 msgstr "Öppna temamappen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:524
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Reload"
 msgstr "Läs in igen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:528
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Match desktop accent color"
 msgstr "Använd skrivbordets accentfärg"
 
-#: desktop/src/pages/SettingsPreferences.tsx:529
+#: desktop/src/pages/SettingsPreferences.tsx:516
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr "Följ skrivbordets accentfärg i stället för Guardian-grönt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Window Appearance"
 msgstr "Fönsterutseende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:531
 msgid "Choose how the application window frame is drawn."
 msgstr "Välj hur programfönstrets ram ritas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid "Use System Title Bar"
 msgstr "Använd systemets namnlist"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:532
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -8798,36 +8776,36 @@ msgstr ""
 "Stäng av detta för att rita minimera-, maximera- och stängningskontroller i "
 "Linux Defender. Starta om för att tillämpa."
 
-#: desktop/src/pages/SettingsPreferences.tsx:547
+#: desktop/src/pages/SettingsPreferences.tsx:534
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Starta om Linux Defender för att tillämpa ändringen av titelraden"
 
-#: desktop/src/pages/SettingsPreferences.tsx:551
+#: desktop/src/pages/SettingsPreferences.tsx:538
 msgid "Scan Behavior"
 msgstr "Genomsökningsbeteende"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Show Live Scan Progress"
 msgstr "Visa genomsökningsförlopp i realtid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:552
+#: desktop/src/pages/SettingsPreferences.tsx:539
 msgid "Display files being scanned in real time."
 msgstr "Visa filer som genomsöks i realtid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Desktop Notifications"
 msgstr "Skrivbordsaviseringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:553
+#: desktop/src/pages/SettingsPreferences.tsx:540
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr ""
 "Tillåt aviseringar om genomsökningar, uppdateringar, enheter och VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid "Update inactivity timeout (minutes)"
 msgstr "Tidsgräns för inaktiv uppdatering (minuter)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:543
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -8835,12 +8813,12 @@ msgstr ""
 "Antal minuter utan utdata innan en manuell databasuppdatering stoppas. "
 "Aktiva uppdateringar har ingen total tidsgräns."
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
-#: desktop/src/pages/SettingsPreferences.tsx:570
+#: desktop/src/pages/SettingsPreferences.tsx:556
+#: desktop/src/pages/SettingsPreferences.tsx:557
 msgid "File Manager Integration"
 msgstr "Filhanterarintegration"
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -8848,60 +8826,60 @@ msgstr ""
 "Lägg till åtgärder i snabbmenyn för de filhanterare som stöds. Installerade "
 "paket ställer in dessa automatiskt; andra format kan lägga till dem här."
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Configure Integration"
 msgstr "Konfigurera integration"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:558
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Installera, reparera eller ta bort åtgärderna i snabbmenyn 'Skanna med Linux "
 "Defender'."
 
-#: desktop/src/pages/SettingsPreferences.tsx:580
+#: desktop/src/pages/SettingsPreferences.tsx:567
 msgid "Partially installed"
 msgstr "Delvis installerad"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Not available"
 msgstr "Inte tillgänglig"
 
-#: desktop/src/pages/SettingsPreferences.tsx:582
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "missing"
 msgstr "saknas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Repair"
 msgstr "Reparera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:583
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Install"
 msgstr "Installera"
 
-#: desktop/src/pages/SettingsPreferences.tsx:614
+#: desktop/src/pages/SettingsPreferences.tsx:601
 msgid "This exclusion already exists"
 msgstr "Det här undantaget finns redan"
 
-#: desktop/src/pages/SettingsPreferences.tsx:630
+#: desktop/src/pages/SettingsPreferences.tsx:617
 msgid "Unable to choose exclusions: {error}"
 msgstr "Det gick inte att välja undantag: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Preset Exclusions"
 msgstr "Förinställda undantag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:626
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Vanliga kataloger som undantas från genomsökning. Ändringar sparas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid "Custom Exclusions"
 msgstr "Egna undantag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:650
+#: desktop/src/pages/SettingsPreferences.tsx:637
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -8909,169 +8887,132 @@ msgstr ""
 "Välj filer eller mappar, eller ange en absolut sökväg eller ett mönster. "
 "Ändringar sparas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "Exclusion pattern"
 msgstr "Undantagsmönster"
 
-#: desktop/src/pages/SettingsPreferences.tsx:656
+#: desktop/src/pages/SettingsPreferences.tsx:643
 msgid "/path/to/exclude or *.tmp"
 msgstr "/sökväg/att/undanta eller *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:662
+#: desktop/src/pages/SettingsPreferences.tsx:649
 msgid "Directory"
 msgstr "Katalog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:664
+#: desktop/src/pages/SettingsPreferences.tsx:651
 msgid "Remove {pattern}"
 msgstr "Ta bort {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "General"
 msgstr "Allmänt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Genomsök lagringsenheter automatiskt när de ansluts."
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Enable Device Auto-Scan"
 msgstr "Aktivera automatisk enhetsgenomsökning"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Device Types"
 msgstr "Enhetstyper"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Välj vilka typer av monterade enheter som får genomsökas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Options"
 msgstr "Alternativ"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Max Device Size (GB)"
 msgstr "Maximal enhetsstorlek (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 innebär ingen storleksgräns; enheter större än 10 000 GB godtas inte."
 
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Scan Delay (seconds)"
 msgstr "Fördröjning före genomsökning (sekunder)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:680
+#: desktop/src/pages/SettingsPreferences.tsx:667
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Vänta efter montering innan genomsökningen startar (0–60 sekunder)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Auto-Quarantine Threats"
 msgstr "Sätt hot automatiskt i karantän"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Notifications"
 msgstr "Aviseringar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Show desktop notifications for device scan events."
 msgstr "Visa skrivbordsaviseringar om enhetsgenomsökningar."
 
-#: desktop/src/pages/SettingsPreferences.tsx:683
+#: desktop/src/pages/SettingsPreferences.tsx:670
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Skrivbordsaviseringar är inaktiverade globalt under Beteende."
 
-#: desktop/src/pages/SettingsPreferences.tsx:696
-msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
-msgstr "VirusTotal-API-nycklar måste bestå av exakt 64 hexadecimala tecken"
-
-#: desktop/src/pages/SettingsPreferences.tsx:699
-#: desktop/src/pages/SettingsPreferences.tsx:727
+#: desktop/src/pages/SettingsPreferences.tsx:701
 msgid "Unable to save the API key"
 msgstr "Det gick inte att spara API-nyckeln"
 
-#: desktop/src/pages/SettingsPreferences.tsx:705
-#: desktop/src/pages/SettingsPreferences.tsx:733
+#: desktop/src/pages/SettingsPreferences.tsx:717
 msgid "Unable to delete the API key"
 msgstr "Det gick inte att ta bort API-nyckeln"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"Keys are stored in the operating system keyring or the explicitly enabled "
-"compatibility fallback; they are never returned to the interface."
-msgstr ""
-"Nycklar lagras i operativsystemets nyckelring eller i det uttryckligen "
-"aktiverade kompatibilitetsalternativet. De visas aldrig i gränssnittet."
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:77
-msgid "Configured ({masked}) using {backend}"
-msgstr "Konfigurerad ({masked}) med {backend}"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:78
-msgid "masked"
-msgstr "maskerad"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring is locked"
-msgstr "Nyckelringen är låst"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Keyring unavailable"
-msgstr "Nyckelringen är inte tillgänglig"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:84 desktop/src/pages/Urlscan.tsx:351
-#: desktop/src/pages/Urlscan.tsx:356
-msgid "Not configured"
-msgstr "Inte konfigurerad"
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Exactly 64 hexadecimal characters."
-msgstr "Exakt 64 hexadecimala tecken."
-
-#: desktop/src/pages/SettingsPreferences.tsx:709
 #: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Save Key"
 msgstr "Spara nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Get a free API key"
-msgstr "Skaffa en kostnadsfri API-nyckel"
+#: desktop/src/pages/SettingsPreferences.tsx:737
+#: desktop/src/pages/Urlscan.tsx:416
+msgid "Get an API key"
+msgstr "Skaffa en API-nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:738
 msgid "Delete Key"
 msgstr "Ta bort nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:758
+msgid "Delete VirusTotal API key"
+msgstr "Ta bort VirusTotal-API-nyckeln"
+
+#: desktop/src/pages/SettingsPreferences.tsx:759
+msgid ""
+"This removes the key from secure storage. You will need to enter it again to "
+"use VirusTotal scanning."
+msgstr ""
+"Nyckeln tas bort från den säkra lagringen. Du måste ange den igen för att "
+"använda VirusTotal-genomsökning."
+
+#: desktop/src/pages/SettingsPreferences.tsx:762
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "When API key is missing"
 msgstr "När API-nyckeln saknas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:765
 msgid "Open VirusTotal website"
 msgstr "Öppna VirusTotals webbplats"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "Show notification only"
 msgstr "Visa endast en avisering"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid "Automatic hash check"
 msgstr "Automatisk hashkontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -9079,11 +9020,11 @@ msgstr ""
 "Efter en skanning, kontrollera filhashar med VirusTotal. Filer laddas inte "
 "upp. Kräver en konfigurerad nyckel; begränsat till 20 filer per skanning."
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:773
 msgid "Request Limits"
 msgstr "Begränsningar för förfrågningar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:773
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -9092,19 +9033,19 @@ msgstr ""
 "tillåter fler förfrågningar. 0 stänger av en gräns och överlåter "
 "begränsningen till VirusTotal."
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:774
 msgid "Requests per Minute"
 msgstr "Begäranden per minut"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:777
 msgid "Requests per Day"
 msgstr "Begäranden per dag"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:777
 msgid "Counted across restarts."
 msgstr "Räkningen behålls vid omstart."
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:782
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -9112,46 +9053,28 @@ msgstr ""
 "Kostnadsfri nivå: 4 förfrågningar per minut, 500 per dag. Filer på upp till "
 "650 MB kan genomsökas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:782
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid "Open URL inspection"
 msgstr "Öppna URL-inspektion"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
-msgid "Delete VirusTotal API key"
-msgstr "Ta bort VirusTotal-API-nyckeln"
+#: desktop/src/pages/SettingsPreferences.tsx:793
+msgid "Delete urlscan.io API key"
+msgstr "Ta bort urlscan.io API-nyckel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:794
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
-"use VirusTotal scanning."
+"submit URLs to urlscan.io."
 msgstr ""
-"Nyckeln tas bort från den säkra lagringen. Du måste ange den igen för att "
-"använda VirusTotal-genomsökning."
+"Detta tar bort nyckeln från säker lagring. Du måste ange den igen för att "
+"skicka in URL:er till urlscan.io."
 
-#: desktop/src/pages/SettingsPreferences.tsx:723
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your urlscan API key."
-msgstr "Ange din urlscan API-nyckel."
-
-#: desktop/src/pages/SettingsPreferences.tsx:724
-msgid "The urlscan API key cannot contain spaces."
-msgstr "urlscan API-nyckeln får inte innehålla mellanslag."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Paste the API key from your urlscan.io account settings."
-msgstr "Klistra in API-nyckeln från dina kontoinställningar på urlscan.io."
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:453
-msgid "Get an API key"
-msgstr "Skaffa en API-nyckel"
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:800
 msgid "Open urlscan.io website"
 msgstr "Öppna urlscan.io-webbplatsen"
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -9159,7 +9082,7 @@ msgstr ""
 "urlscan.io besöker webbplatser i en fjärrwebbläsare och registrerar "
 "sidaktivitet. Det är inte en lokal filskanning eller ett antivirusbeslut."
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -9169,195 +9092,183 @@ msgstr ""
 "kan exponera privata eller interna adresser. Skicka aldrig "
 "inloggningslänkar, sessionstokens eller konfidentiell information."
 
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid "Delete urlscan.io API key"
-msgstr "Ta bort urlscan.io API-nyckel"
-
-#: desktop/src/pages/SettingsPreferences.tsx:736
-msgid ""
-"This removes the key from secure storage. You will need to enter it again to "
-"submit URLs to urlscan.io."
-msgstr ""
-"Detta tar bort nyckeln från säker lagring. Du måste ange den igen för att "
-"skicka in URL:er till urlscan.io."
-
-#: desktop/src/pages/SettingsPreferences.tsx:751
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Unable to read debug logs: {error}"
 msgstr "Det gick inte att läsa felsökningsloggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:759
+#: desktop/src/pages/SettingsPreferences.tsx:831
 msgid "Unable to read system information: {error}"
 msgstr "Det gick inte att läsa systeminformationen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:766
+#: desktop/src/pages/SettingsPreferences.tsx:838
 msgid "ZIP archives"
 msgstr "ZIP-arkiv"
 
-#: desktop/src/pages/SettingsPreferences.tsx:767
+#: desktop/src/pages/SettingsPreferences.tsx:839
 msgid "All files"
 msgstr "Alla filer"
 
-#: desktop/src/pages/SettingsPreferences.tsx:769
+#: desktop/src/pages/SettingsPreferences.tsx:841
 msgid "Logs exported successfully"
 msgstr "Loggarna exporterades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:771
+#: desktop/src/pages/SettingsPreferences.tsx:843
 msgid "Unable to export logs: {error}"
 msgstr "Det gick inte att exportera loggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:783
+#: desktop/src/pages/SettingsPreferences.tsx:855
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} loggfil rensades"
 msgstr[1] "{count} loggfiler rensades"
 
-#: desktop/src/pages/SettingsPreferences.tsx:786
+#: desktop/src/pages/SettingsPreferences.tsx:858
 msgid "Unable to clear logs: {error}"
 msgstr "Det gick inte att rensa loggarna: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:793
+#: desktop/src/pages/SettingsPreferences.tsx:865
 msgid "Linux Defender System Information"
 msgstr "Linux Defender-systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:795
+#: desktop/src/pages/SettingsPreferences.tsx:867
 msgid "Installation Type: {value}"
 msgstr "Installationstyp: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:796
+#: desktop/src/pages/SettingsPreferences.tsx:868
 msgid "Distribution: {value}"
 msgstr "Distribution: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:869
 msgid "Desktop Environment: {value}"
 msgstr "Skrivbordsmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:798
+#: desktop/src/pages/SettingsPreferences.tsx:870
 msgid "Rust Runtime: {value}"
 msgstr "Rust-körmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:799
+#: desktop/src/pages/SettingsPreferences.tsx:871
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri-körmiljö: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:800
+#: desktop/src/pages/SettingsPreferences.tsx:872
 msgid "Platform: {value}"
 msgstr "Plattform: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:801
+#: desktop/src/pages/SettingsPreferences.tsx:873
 msgid "Architecture: {value}"
 msgstr "Arkitektur: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:874
 msgid "Version: {value}"
 msgstr "Version: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:878
 msgid "System information copied to clipboard"
 msgstr "Systeminformationen kopierades till urklipp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:880
 msgid "Unable to copy system information: {error}"
 msgstr "Det gick inte att kopiera systeminformationen: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Logging Settings"
 msgstr "Loggningsinställningar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:813
+#: desktop/src/pages/SettingsPreferences.tsx:885
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "Högre nivåer ger mer detaljerade loggar och tillämpas direkt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:886
 msgid "Log Level"
 msgstr "Loggnivå"
 
-#: desktop/src/pages/SettingsPreferences.tsx:815
+#: desktop/src/pages/SettingsPreferences.tsx:887
 msgid "Log File Location"
 msgstr "Loggfilens plats"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid "Log Management"
 msgstr "Logghantering"
 
-#: desktop/src/pages/SettingsPreferences.tsx:817
+#: desktop/src/pages/SettingsPreferences.tsx:889
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 "Exportera ett ZIP-arkiv för support eller rensa programloggarna permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:818
+#: desktop/src/pages/SettingsPreferences.tsx:890
 msgid "Current Log Size"
 msgstr "Loggarnas aktuella storlek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Export Logs"
 msgstr "Exportera loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:819
+#: desktop/src/pages/SettingsPreferences.tsx:891
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Spara alla sanerade felsökningsloggar i ett ZIP-arkiv."
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear Logs"
 msgstr "Rensa loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "This permanently deletes all debug log files."
 msgstr "Det här tar bort alla felsökningsloggar permanent."
 
-#: desktop/src/pages/SettingsPreferences.tsx:820
+#: desktop/src/pages/SettingsPreferences.tsx:892
 msgid "Clear"
 msgstr "Rensa"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "System Information"
 msgstr "Systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:822
+#: desktop/src/pages/SettingsPreferences.tsx:894
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Användbart vid felsökning och felrapporter."
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Installation Type"
 msgstr "Installationstyp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Distribution"
 msgstr "Distribution"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Desktop Environment"
 msgstr "Skrivbordsmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Rust Runtime"
 msgstr "Rust-körmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Tauri Runtime"
 msgstr "Tauri-körmiljö"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Platform"
 msgstr "Plattform"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy System Info"
 msgstr "Kopiera systeminformation"
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Copy all system information to the clipboard."
 msgstr "Kopiera all systeminformation till urklipp."
 
-#: desktop/src/pages/SettingsPreferences.tsx:823
+#: desktop/src/pages/SettingsPreferences.tsx:895
 msgid "Loading system information…"
 msgstr "Läser in systeminformation…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Clear logs"
 msgstr "Rensa loggar"
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -9371,7 +9282,7 @@ msgstr[1] ""
 "Det här tar permanent bort {count} loggfiler på sammanlagt {size}. Åtgärden "
 "kan inte ångras."
 
-#: desktop/src/pages/SettingsPreferences.tsx:825
+#: desktop/src/pages/SettingsPreferences.tsx:897
 msgid "Delete Logs"
 msgstr "Ta bort loggar"
 
@@ -9463,29 +9374,29 @@ msgstr ""
 "vanliga per-användarlagringen; Flatpak har en separat sandlådelagring."
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:30
+#: desktop/src/pages/Urlscan.tsx:17
 msgid "Private — visible only to you"
 msgstr "Privat — endast synlig för dig"
 
 #. Translators: The em dash is a prose break; use target-language punctuation. "urlscan Pro" is a product name.
-#: desktop/src/pages/Urlscan.tsx:34
+#: desktop/src/pages/Urlscan.tsx:21
 msgid "Unlisted — visible to urlscan Pro researchers"
 msgstr "Olistad — synlig för urlscan Pro-forskare"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:38
+#: desktop/src/pages/Urlscan.tsx:25
 msgid "Public — visible in urlscan search"
 msgstr "Publik — synlig i urlscan-sökning"
 
-#: desktop/src/pages/Urlscan.tsx:55
+#: desktop/src/pages/Urlscan.tsx:42
 msgid "A service reported a suspicious URL; review both reports."
 msgstr "En tjänst rapporterade en misstänkt URL; granska båda rapporterna."
 
-#: desktop/src/pages/Urlscan.tsx:56
+#: desktop/src/pages/Urlscan.tsx:43
 msgid "The URL analysis is still processing; this is not a clean verdict."
 msgstr "URL-analysen bearbetas fortfarande; detta är inte ett rent beslut."
 
-#: desktop/src/pages/Urlscan.tsx:57
+#: desktop/src/pages/Urlscan.tsx:44
 msgid ""
 "The URL was not checked successfully by every selected service; review the "
 "available report."
@@ -9493,11 +9404,11 @@ msgstr ""
 "URL:en kontrollerades inte framgångsrikt av alla valda tjänster; granska den "
 "tillgängliga rapporten."
 
-#: desktop/src/pages/Urlscan.tsx:58
+#: desktop/src/pages/Urlscan.tsx:45
 msgid "No URL inspection service returned a result."
 msgstr "Inget URL-inspektionstjänst returnerade ett resultat."
 
-#: desktop/src/pages/Urlscan.tsx:59
+#: desktop/src/pages/Urlscan.tsx:46
 msgid ""
 "VirusTotal reported no detections; the urlscan result is available for "
 "review."
@@ -9505,74 +9416,51 @@ msgstr ""
 "VirusTotal rapporterade inga identifieringar; urlscan-resultatet finns "
 "tillgängligt för granskning."
 
-#: desktop/src/pages/Urlscan.tsx:63
+#: desktop/src/pages/Urlscan.tsx:50
 msgid "clean"
 msgstr "ren"
 
-#: desktop/src/pages/Urlscan.tsx:64
+#: desktop/src/pages/Urlscan.tsx:51
 msgid "detected"
 msgstr "identifierad"
 
-#: desktop/src/pages/Urlscan.tsx:65
+#: desktop/src/pages/Urlscan.tsx:52
 msgid "pending"
 msgstr "väntande"
 
-#: desktop/src/pages/Urlscan.tsx:66
+#: desktop/src/pages/Urlscan.tsx:53
 msgid "rate limited"
 msgstr "hastighetsbegränsad"
 
-#: desktop/src/pages/Urlscan.tsx:68
+#: desktop/src/pages/Urlscan.tsx:55
 msgid "unknown"
 msgstr "okänd"
 
-#: desktop/src/pages/Urlscan.tsx:82 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is locked"
-msgstr "Systemnyckelring är låst"
-
-#: desktop/src/pages/Urlscan.tsx:83 desktop/src/pages/Urlscan.tsx:316
-msgid "System keyring is unavailable"
-msgstr "Systemnyckelring är otillgänglig"
-
-#: desktop/src/pages/Urlscan.tsx:167
-msgid "Enter your VirusTotal API key."
-msgstr "Ange din VirusTotal API-nyckel."
-
-#: desktop/src/pages/Urlscan.tsx:171
-msgid ""
-"The urlscan API key must be at least 16 characters and contain no spaces."
-msgstr ""
-"urlscan API-nyckeln måste vara minst 16 tecken lång och innehålla inga "
-"mellanslag."
-
-#: desktop/src/pages/Urlscan.tsx:175
-msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
-msgstr "VirusTotal API-nyckeln måste vara exakt 64 hexadecimala tecken."
-
-#: desktop/src/pages/Urlscan.tsx:188
+#: desktop/src/pages/Urlscan.tsx:151
 msgid "Unable to save the API key: {error}"
 msgstr "Det gick inte att spara API-nyckeln: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:208
+#: desktop/src/pages/Urlscan.tsx:171
 msgid "Unable to delete the API key: {error}"
 msgstr "Det gick inte att ta bort API-nyckeln: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:239
+#: desktop/src/pages/Urlscan.tsx:202
 msgid "Submitted to urlscan.io"
 msgstr "Skickat till urlscan.io"
 
-#: desktop/src/pages/Urlscan.tsx:251
+#: desktop/src/pages/Urlscan.tsx:214
 msgid "Submitted to VirusTotal"
 msgstr "Skickat till VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted to both services"
 msgstr "URL har skickats till båda tjänsterna"
 
-#: desktop/src/pages/Urlscan.tsx:260
+#: desktop/src/pages/Urlscan.tsx:223
 msgid "URL submitted successfully"
 msgstr "URL har skickats in"
 
-#: desktop/src/pages/Urlscan.tsx:285
+#: desktop/src/pages/Urlscan.tsx:248
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -9580,7 +9468,7 @@ msgstr ""
 "Privata skanningar är endast synliga för dig om du inte delar resultatet; "
 "urlscan sparar dem under en begränsad tid."
 
-#: desktop/src/pages/Urlscan.tsx:287
+#: desktop/src/pages/Urlscan.tsx:250
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -9588,7 +9476,7 @@ msgstr ""
 "Olistade skanningar finns inte i allmänna sökningar, men granskade urlscan "
 "Pro-forskare kan se dem."
 
-#: desktop/src/pages/Urlscan.tsx:288
+#: desktop/src/pages/Urlscan.tsx:251
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -9596,19 +9484,19 @@ msgstr ""
 "Publika skanningar är synliga i urlscan-sökning och kan exponera den "
 "inskickade URL:en för andra."
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "Service accounts"
 msgstr "Tjänstekonton"
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "urlscan.io account"
 msgstr "urlscan.io-konto"
 
-#: desktop/src/pages/Urlscan.tsx:289
+#: desktop/src/pages/Urlscan.tsx:252
 msgid "VirusTotal account"
 msgstr "VirusTotal-konto"
 
-#: desktop/src/pages/Urlscan.tsx:291
+#: desktop/src/pages/Urlscan.tsx:254
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -9616,7 +9504,7 @@ msgstr ""
 "urlscan besöker webbplatsen i en fjärrwebbläsare och registrerar dess "
 "sidaktivitet. Detta är inte en lokal filskanning eller ett antivirusbeslut."
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:255
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -9624,91 +9512,99 @@ msgstr ""
 "VirusTotal kontrollerar URL:en med flera säkerhetsmotorer och blocklistor. "
 "Detta är en fjärranalys av rykte, inte en lokal filskanning."
 
-#: desktop/src/pages/Urlscan.tsx:295
+#: desktop/src/pages/Urlscan.tsx:258
 msgid "Confirm submission to both services"
 msgstr "Bekräfta inlämning till båda tjänsterna"
 
-#: desktop/src/pages/Urlscan.tsx:297
+#: desktop/src/pages/Urlscan.tsx:260
 msgid "Confirm urlscan submission"
 msgstr "Bekräfta urlscan-inlämning"
 
-#: desktop/src/pages/Urlscan.tsx:298
+#: desktop/src/pages/Urlscan.tsx:261
 msgid "Confirm VirusTotal URL submission"
 msgstr "Bekräfta inlämning av URL till VirusTotal"
 
-#: desktop/src/pages/Urlscan.tsx:310
+#: desktop/src/pages/Urlscan.tsx:273
 msgid "Enter your urlscan API key before submitting a URL."
 msgstr "Ange din urlscan API-nyckel innan du skickar in en URL."
 
-#: desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Urlscan.tsx:274
 msgid "Enter your VirusTotal API key before submitting a URL."
 msgstr "Ange din VirusTotal API-nyckel innan du skickar in en URL."
 
-#: desktop/src/pages/Urlscan.tsx:318
+#: desktop/src/pages/Urlscan.tsx:281
 msgid "Enter an API key for at least one service before submitting a URL."
 msgstr "Ange en API-nyckel för minst en tjänst innan du skickar in en URL."
 
-#: desktop/src/pages/Urlscan.tsx:331
+#: desktop/src/pages/Urlscan.tsx:294
 msgid "Opened the urlscan.io website in your browser"
 msgstr "Öppnade urlscan.io-webbplatsen i din webbläsare"
 
-#: desktop/src/pages/Urlscan.tsx:332
+#: desktop/src/pages/Urlscan.tsx:295
 msgid "Opened the VirusTotal upload page in your browser"
 msgstr "Öppnade sidan för uppladdning till VirusTotal i din webbläsare"
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:301
 msgid "Configure a urlscan API key in Preferences before submitting a URL."
 msgstr ""
 "Konfigurera en urlscan-API-nyckel i Inställningar innan du skickar in en URL."
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:359
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:322
 msgid "Could not submit: {error}"
 msgstr "Kunde inte skicka in: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:351
+#: desktop/src/pages/Urlscan.tsx:314
 msgid "Result available for review"
 msgstr "Resultat tillgängligt för granskning"
 
-#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:356
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
+#: desktop/src/providerKeys.ts:55
+msgid "Not configured"
+msgstr "Inte konfigurerad"
+
+#: desktop/src/pages/Urlscan.tsx:314 desktop/src/pages/Urlscan.tsx:319
 msgid "Not submitted"
 msgstr "Inte skickat"
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:340
 msgid "Add urlscan API key"
 msgstr "Lägg till urlscan API-nyckel"
 
-#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:315 desktop/src/pages/Urlscan.tsx:355
 msgid "Open urlscan result"
 msgstr "Öppna urlscan-resultat"
 
-#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:377
+#: desktop/src/pages/Urlscan.tsx:323 desktop/src/pages/Urlscan.tsx:340
 msgid "Add VirusTotal API key"
 msgstr "Lägg till VirusTotal API-nyckel"
 
-#: desktop/src/pages/Urlscan.tsx:365
+#: desktop/src/pages/Urlscan.tsx:328
 msgid "Website URL inspection"
 msgstr "Inspektion av webbplatsens URL"
 
-#: desktop/src/pages/Urlscan.tsx:366
+#: desktop/src/pages/Urlscan.tsx:329
 msgid ""
 "Both services run automatically after one confirmation when their API keys "
 "are configured. Missing keys are shown below and the result is marked "
 "partial."
-msgstr "Båda tjänsterna körs automatiskt efter en bekräftelse när deras API-nycklar är konfigurerade. Saknade nycklar visas nedan och resultatet markeras som delvis."
+msgstr ""
+"Båda tjänsterna körs automatiskt efter en bekräftelse när deras API-nycklar "
+"är konfigurerade. Saknade nycklar visas nedan och resultatet markeras som "
+"delvis."
 
-#: desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:332
 msgid "Submit a website for inspection"
 msgstr "Skicka en webbplats för granskning"
 
-#: desktop/src/pages/Urlscan.tsx:371
+#: desktop/src/pages/Urlscan.tsx:334
 msgid "URL inspection services"
 msgstr "URL-inspektionstjänster"
 
-#: desktop/src/pages/Urlscan.tsx:382
+#: desktop/src/pages/Urlscan.tsx:345
 msgid "Result visibility"
 msgstr "Resultat synlighet"
 
-#: desktop/src/pages/Urlscan.tsx:384
+#: desktop/src/pages/Urlscan.tsx:347
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -9718,7 +9614,7 @@ msgstr ""
 "Skicka aldrig in länkar för inloggning, sessionstokens, privata/interna "
 "URL:er eller konfidentiell information."
 
-#: desktop/src/pages/Urlscan.tsx:385
+#: desktop/src/pages/Urlscan.tsx:348
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -9729,165 +9625,155 @@ msgstr ""
 "för inloggning, sessionstokens, privata/interna URL:er eller konfidentiell "
 "information."
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "urlscan could not submit this URL"
 msgstr "urlscan kunde inte skicka in denna URL"
 
-#: desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:350
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal kunde inte kontrollera denna URL"
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment — Partial"
 msgstr "Kombinerad bedömning — Delvis"
 
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:352
 msgid "Combined assessment"
 msgstr "Kombinerad bedömning"
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Submission accepted"
 msgstr "Inskickning accepterad"
 
-#: desktop/src/pages/Urlscan.tsx:392
+#: desktop/src/pages/Urlscan.tsx:355
 msgid "Visibility: {visibility}"
 msgstr "Synlighet: {visibility}"
 
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "VirusTotal reported detections"
 msgstr "VirusTotal rapporterade detektioner"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "Analysis complete — no detections reported"
 msgstr "Analysen är klar — inga hot har upptäckts"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "Analysis is still processing"
 msgstr "Analysen bearbetas fortfarande"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal rate limit reached"
 msgstr "Gräns för VirusTotal-anrop har nåtts"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotal-analysen misslyckades"
 
-#: desktop/src/pages/Urlscan.tsx:396
+#: desktop/src/pages/Urlscan.tsx:359
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr ""
 "{detections} av {total} URL-motorer rapporterade misstänkt eller skadligt"
 
-#: desktop/src/pages/Urlscan.tsx:397 desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:430
 msgid "Submitting…"
 msgstr "Skickar in…"
 
-#: desktop/src/pages/Urlscan.tsx:397
+#: desktop/src/pages/Urlscan.tsx:360
 msgid "Review submission"
 msgstr "Granska inlämning"
 
-#: desktop/src/pages/Urlscan.tsx:401
+#: desktop/src/pages/Urlscan.tsx:364
 msgid "Advanced: choose one service"
 msgstr "Avancerat: välj en tjänst"
 
-#: desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:365
 msgid ""
 "Automatic mode uses every configured service. Choose one service only for a "
 "deliberate single-provider check."
-msgstr "Automatiskt läge använder varje konfigurerad tjänst. Välj en tjänst endast för en avsiktlig kontroll med en leverantör."
+msgstr ""
+"Automatiskt läge använder varje konfigurerad tjänst. Välj en tjänst endast "
+"för en avsiktlig kontroll med en leverantör."
 
-#: desktop/src/pages/Urlscan.tsx:403
+#: desktop/src/pages/Urlscan.tsx:366
 msgid "URL scan service"
 msgstr "URL-skannings tjänst"
 
-#: desktop/src/pages/Urlscan.tsx:404
+#: desktop/src/pages/Urlscan.tsx:367
 msgid "Both services"
 msgstr "Båda tjänsterna"
 
-#: desktop/src/pages/Urlscan.tsx:412
-msgid ""
-"API keys are stored in the operating system keyring when available and are "
-"never sent to the interface. Manage them here or in Preferences."
-msgstr ""
-"API-nycklar lagras i operativsystemets nyckelring när det är tillgängligt "
-"och skickas aldrig till gränssnittet. Hantera dem här eller i Inställningar."
+#: desktop/src/pages/Urlscan.tsx:375
+msgid "Manage them here or in Preferences."
+msgstr "Hantera dem här eller i Inställningar."
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "urlscan.io API key"
 msgstr "urlscan.io API-nyckel"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:419 desktop/src/pages/Urlscan.tsx:422
+#: desktop/src/pages/Urlscan.tsx:382 desktop/src/pages/Urlscan.tsx:385
 msgid "VirusTotal API key"
 msgstr "VirusTotal API-nyckel"
 
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your urlscan API key"
-msgstr "Klistra in din urlscan API-nyckel"
-
-#: desktop/src/pages/Urlscan.tsx:425
-msgid "Paste your VirusTotal API key"
-msgstr "Klistra in din VirusTotal API-nyckel"
-
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:427
+#: desktop/src/pages/Urlscan.tsx:390
 msgid "Save key (urlscan.io)"
 msgstr "Spara nyckel (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:430
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "Save key (VirusTotal)"
 msgstr "Spara nyckel (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Save key"
 msgstr "Spara nyckel"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:433
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Delete key (urlscan.io)"
 msgstr "Ta bort nyckel (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:436
+#: desktop/src/pages/Urlscan.tsx:399
 msgid "Delete key (VirusTotal)"
 msgstr "Ta bort nyckel (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:439
+#: desktop/src/pages/Urlscan.tsx:402
 msgid "Delete key"
 msgstr "Ta bort nyckel"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:440
+#: desktop/src/pages/Urlscan.tsx:403
 msgid "Manage in Preferences (urlscan.io)"
 msgstr "Hantera i Inställningar (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:443
+#: desktop/src/pages/Urlscan.tsx:406
 msgid "Manage in Preferences (VirusTotal)"
 msgstr "Hantera i Inställningar (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:446
+#: desktop/src/pages/Urlscan.tsx:409
 msgid "Manage in Preferences"
 msgstr "Hantera i Inställningar"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:447
+#: desktop/src/pages/Urlscan.tsx:410
 msgid "Get an API key (urlscan.io)"
 msgstr "Skaffa en API-nyckel (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:450
+#: desktop/src/pages/Urlscan.tsx:413
 msgid "Get an API key (VirusTotal)"
 msgstr "Skaffa en API-nyckel (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:457
+#: desktop/src/pages/Urlscan.tsx:420
 msgid "Refresh key status"
 msgstr "Uppdatera nyckelstatus"
 
-#: desktop/src/pages/Urlscan.tsx:462
+#: desktop/src/pages/Urlscan.tsx:425
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -9895,7 +9781,7 @@ msgstr ""
 "urlscan kommer att besöka denna URL och lagra sidaktivitet. Tjänsten tar "
 "emot hela URL:en, inklusive dess frågesträng."
 
-#: desktop/src/pages/Urlscan.tsx:463
+#: desktop/src/pages/Urlscan.tsx:426
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -9903,27 +9789,31 @@ msgstr ""
 "VirusTotal kommer att skicka in denna URL för analys och lägga till den i "
 "sin databas, där den kan delas med dess community och säkerhetspartners."
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "urlscan.io will be skipped because its API key is not configured; the result "
 "will be partial."
-msgstr "urlscan.io hoppas över eftersom dess API-nyckel inte är konfigurerad; resultatet blir delvis."
+msgstr ""
+"urlscan.io hoppas över eftersom dess API-nyckel inte är konfigurerad; "
+"resultatet blir delvis."
 
-#: desktop/src/pages/Urlscan.tsx:464
+#: desktop/src/pages/Urlscan.tsx:427
 msgid ""
 "VirusTotal will be skipped because its API key is not configured; the result "
 "will be partial."
-msgstr "VirusTotal hoppas över eftersom dess API-nyckel inte är konfigurerad; resultatet blir delvis."
+msgstr ""
+"VirusTotal hoppas över eftersom dess API-nyckel inte är konfigurerad; "
+"resultatet blir delvis."
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:465
+#: desktop/src/pages/Urlscan.tsx:428
 msgid "Visibility"
 msgstr "Synlighet"
 
-#: desktop/src/pages/Urlscan.tsx:467
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Submit URL"
 msgstr "Skicka in URL"
 
@@ -10029,6 +9919,77 @@ msgstr "Hot upptäcktes i den senaste genomsökningen"
 msgid "System is protected"
 msgstr "Systemet är skyddat"
 
+#: desktop/src/providerKeys.ts:16
+msgid "keyring"
+msgstr "nyckelring"
+
+#: desktop/src/providerKeys.ts:17
+msgid "plaintext fallback"
+msgstr "fallback för klartext"
+
+#: desktop/src/providerKeys.ts:18
+msgid "none"
+msgstr "ingen"
+
+#: desktop/src/providerKeys.ts:28
+msgid ""
+"Paste the API key from your VirusTotal account settings. It must be exactly "
+"64 hexadecimal characters."
+msgstr ""
+"Klistra in API-nyckeln från dina kontoinställningar på VirusTotal. Den måste "
+"vara exakt 64 hexadecimala tecken."
+
+#: desktop/src/providerKeys.ts:30
+msgid ""
+"Paste the API key from your urlscan.io account settings. It must be at least "
+"16 characters and contain no spaces."
+msgstr ""
+"Klistra in API-nyckeln från dina kontoinställningar på urlscan.io. Den måste "
+"vara minst 16 tecken och inte innehålla några mellanslag."
+
+#: desktop/src/providerKeys.ts:34
+msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
+msgstr "VirusTotal API-nyckeln måste vara exakt 64 hexadecimala tecken."
+
+#: desktop/src/providerKeys.ts:35
+msgid ""
+"The urlscan API key must be at least 16 characters and contain no spaces."
+msgstr ""
+"urlscan API-nyckeln måste vara minst 16 tecken lång och innehålla inga "
+"mellanslag."
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your VirusTotal API key"
+msgstr "Klistra in din VirusTotal API-nyckel"
+
+#: desktop/src/providerKeys.ts:39
+msgid "Paste your urlscan API key"
+msgstr "Klistra in din urlscan API-nyckel"
+
+#: desktop/src/providerKeys.ts:43
+msgid ""
+"Keys are stored in the operating system keyring or the explicitly enabled "
+"compatibility fallback; they are never returned to the interface."
+msgstr ""
+"Nycklar lagras i operativsystemets nyckelring eller i det uttryckligen "
+"aktiverade kompatibilitetsalternativet. De visas aldrig i gränssnittet."
+
+#: desktop/src/providerKeys.ts:48
+msgid "Configured ({masked}) using {backend}"
+msgstr "Konfigurerad ({masked}) med {backend}"
+
+#: desktop/src/providerKeys.ts:49
+msgid "masked"
+msgstr "maskerad"
+
+#: desktop/src/providerKeys.ts:53
+msgid "Keyring is locked"
+msgstr "Nyckelringen är låst"
+
+#: desktop/src/providerKeys.ts:54
+msgid "Keyring unavailable"
+msgstr "Nyckelringen är inte tillgänglig"
+
 #: desktop/src/restartFailure.ts:9
 msgid "A scan is in progress — finish it before restarting"
 msgstr "En skanning pågår — avsluta den innan du startar om"
@@ -10052,6 +10013,44 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "Skannern är tillgänglig"
+
+#~ msgid "System keyring is locked"
+#~ msgstr "Systemnyckelring är låst"
+
+#~ msgid "System keyring is unavailable"
+#~ msgstr "Systemnyckelring är otillgänglig"
+
+#~ msgid "API key must contain exactly 64 hexadecimal characters"
+#~ msgstr "API-nyckeln måste innehålla exakt 64 hexadecimala tecken"
+
+#~ msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
+#~ msgstr "VirusTotal-API-nycklar måste bestå av exakt 64 hexadecimala tecken"
+
+#~ msgid "Exactly 64 hexadecimal characters."
+#~ msgstr "Exakt 64 hexadecimala tecken."
+
+#~ msgid "Get a free API key"
+#~ msgstr "Skaffa en kostnadsfri API-nyckel"
+
+#~ msgid "Enter your urlscan API key."
+#~ msgstr "Ange din urlscan API-nyckel."
+
+#~ msgid "The urlscan API key cannot contain spaces."
+#~ msgstr "urlscan API-nyckeln får inte innehålla mellanslag."
+
+#~ msgid "Paste the API key from your urlscan.io account settings."
+#~ msgstr "Klistra in API-nyckeln från dina kontoinställningar på urlscan.io."
+
+#~ msgid "Enter your VirusTotal API key."
+#~ msgstr "Ange din VirusTotal API-nyckel."
+
+#~ msgid ""
+#~ "API keys are stored in the operating system keyring when available and "
+#~ "are never sent to the interface. Manage them here or in Preferences."
+#~ msgstr ""
+#~ "API-nycklar lagras i operativsystemets nyckelring när det är tillgängligt "
+#~ "och skickas aldrig till gränssnittet. Hantera dem här eller i "
+#~ "Inställningar."
 
 #~ msgid ""
 #~ "Add local YARA rules that ClamAV can load during standalone scans. This "

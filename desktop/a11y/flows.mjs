@@ -696,7 +696,10 @@ describe("VirusTotal key", () => {
     });
     await nav(app.page, "Preferences");
     await choosePreferencesCategory(app.page, "VirusTotal");
-    const input = app.page.getByLabel(/^API Key/);
+    const preferences = app.page.getByRole("main", { name: "Preferences" });
+    await preferences.getByText("Paste the API key from your VirusTotal account settings. It must be exactly 64 hexadecimal characters.").waitFor();
+    assert.equal(await preferences.getByRole("button", { name: "Get an API key", exact: true }).count(), 1);
+    const input = preferences.getByLabel(/^API Key/);
     await input.fill(KEY);
     await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
     await app.page.getByText("Configured (0123…cdef)", { exact: false }).waitFor();
@@ -725,7 +728,63 @@ describe("VirusTotal key", () => {
     }, KEY);
     await nav(app.page, "Preferences");
     await choosePreferencesCategory(app.page, "VirusTotal");
-    await app.page.getByLabel(/^API Key/).fill(KEY);
+    await app.page.getByRole("main", { name: "Preferences" }).getByLabel(/^API Key/).fill(KEY);
+    await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
+    await app.page.locator(".toast.error").getByText("Unable to save the API key").waitFor();
+    const body = await app.page.evaluate(() => document.body.innerText);
+    assert.equal(body.includes(KEY), false);
+    await app.close();
+  });
+});
+
+describe("urlscan.io key", () => {
+  const KEY = "urlscan-key-0123456789";
+
+  test("a saved key uses the shared guidance, trims edges, and never stays in the page", async () => {
+    const app = await openApp(() => {
+      let saved = false;
+      window.__mockOverrides = {
+        "urlscan.key_save": () => { saved = true; return { present: true, masked: "••••••••", backend: "keyring", status: "configured" }; },
+        "urlscan.key_status": () => (saved
+          ? { present: true, masked: "••••••••", backend: "keyring", status: "configured" }
+          : { present: false, backend: "none", status: "not_configured" }),
+      };
+    });
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "urlscan.io");
+    const preferences = app.page.getByRole("main", { name: "Preferences" });
+    await preferences.getByText("Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.").waitFor();
+    assert.equal(await preferences.getByRole("button", { name: "Get an API key", exact: true }).count(), 1);
+    const input = preferences.getByLabel(/^API Key/);
+    await input.fill(`  ${KEY}  `);
+    await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
+    await app.page.getByText("Configured (••••••••)", { exact: false }).waitFor();
+    assert.equal(await input.inputValue(), "");
+    const leaks = await app.page.evaluate((key) => {
+      const found = [];
+      if (document.documentElement.outerHTML.includes(key)) found.push("DOM");
+      for (const store of [sessionStorage, localStorage]) {
+        for (let index = 0; index < store.length; index += 1) {
+          if (store.getItem(store.key(index))?.includes(key)) found.push(`storage ${store.key(index)}`);
+        }
+      }
+      for (const input of document.querySelectorAll("input")) if (input.value.includes(key)) found.push("input value");
+      for (const call of window.__ipcCalls) if (call.action !== "urlscan.key_save" && JSON.stringify(call.args).includes(key)) found.push(call.action);
+      return found;
+    }, KEY);
+    assert.deepEqual(leaks, []);
+    assert.deepEqual(app.consoleText.filter((line) => line.includes(KEY)), []);
+    assert.deepEqual(await app.calls("urlscan.key_save"), [{ key: KEY }]);
+    await app.close();
+  });
+
+  test("a failed save does not echo the runtime's error, which may quote the key", async () => {
+    const app = await openApp((key) => {
+      window.__mockOverrides = { "urlscan.key_save": () => { throw `keyring refused ${key}`; } };
+    }, KEY);
+    await nav(app.page, "Preferences");
+    await choosePreferencesCategory(app.page, "urlscan.io");
+    await app.page.getByRole("main", { name: "Preferences" }).getByLabel(/^API Key/).fill(KEY);
     await app.page.getByRole("button", { name: "Save Key", exact: true }).click();
     await app.page.locator(".toast.error").getByText("Unable to save the API key").waitFor();
     const body = await app.page.evaluate(() => document.body.innerText);
@@ -1187,6 +1246,7 @@ describe("URL inspection", () => {
     await addUrlscan.click();
     const urlscanKeyInput = app.page.locator('.url-accounts input[aria-label="urlscan.io API key"]');
     await urlscanKeyInput.waitFor();
+    await app.page.locator(".url-accounts").getByText("Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.").waitFor();
     assert.equal(await urlscanKeyInput.evaluate((element) => element === document.activeElement), true);
     await app.close();
   });
@@ -1209,6 +1269,36 @@ describe("URL inspection", () => {
     assert.deepEqual(await app.calls("virustotal.url_scan"), []);
     assert.equal(await app.page.locator(".urlscan-page").getByRole("button", { name: "Add urlscan API key" }).count() > 0, true);
     assert.equal(await app.page.locator(".urlscan-page").getByRole("button", { name: "Add VirusTotal API key" }).count() > 0, true);
+    await app.close();
+  });
+
+  test("inline account setup shows shared storage and format guidance for both providers", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "urlscan.key_save": () => ({ present: true, masked: "••••••••", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator(".url-accounts summary").click();
+    const accounts = app.page.locator(".url-accounts");
+    assert.match(await accounts.locator("p").first().innerText(), /Keys are stored in the operating system keyring or the explicitly enabled compatibility fallback; they are never returned to the interface\. Manage them here or in Preferences\./);
+    await accounts.getByText("Paste the API key from your urlscan.io account settings. It must be at least 16 characters and contain no spaces.").waitFor();
+    await accounts.getByText("Paste the API key from your VirusTotal account settings. It must be exactly 64 hexadecimal characters.").waitFor();
+    const urlscanInput = accounts.locator('input[aria-label="urlscan.io API key"]');
+    const virusTotalInput = accounts.locator('input[aria-label="VirusTotal API key"]');
+    assert.equal(await urlscanInput.getAttribute("placeholder"), "Paste your urlscan API key");
+    assert.equal(await virusTotalInput.getAttribute("placeholder"), "Paste your VirusTotal API key");
+    await urlscanInput.fill("short");
+    await accounts.getByRole("button", { name: "Save key (urlscan.io)" }).click();
+    await app.page.locator(".toast.error").getByText("The urlscan API key must be at least 16 characters and contain no spaces.").waitFor();
+    assert.deepEqual(await app.calls("urlscan.key_save"), []);
+    await urlscanInput.fill("  urlscan-key-0123456789  ");
+    await accounts.getByRole("button", { name: "Save key (urlscan.io)" }).click();
+    await accounts.getByText("Configured (••••••••)").waitFor();
+    assert.deepEqual(await app.calls("urlscan.key_save"), [{ key: "urlscan-key-0123456789" }]);
     await app.close();
   });
 

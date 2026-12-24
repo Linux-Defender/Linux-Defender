@@ -3,7 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { _ } from "./i18n";
 import { restartFailure } from "./restartFailure";
 
-export { isPublicHttpUrl, isOpaqueApiToken } from "./urlValidation";
+export { isPublicHttpUrl, isOpaqueApiToken, isVirusTotalApiKey } from "./urlValidation";
 
 export type NotificationType = "success" | "error" | "info" | "warning";
 export type FileFilter = { name: string; extensions: string[] };

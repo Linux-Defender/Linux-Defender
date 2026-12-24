@@ -1,3 +1,39 @@
+## 2026-12-24 Shared VirusTotal/urlscan.io API-key guidance and validation
+
+The owner's screenshots showed the VirusTotal and urlscan.io Preferences
+API-key panels using different descriptions and controls. New
+`desktop/src/providerKeys.ts` now owns one set of provider-key hints, errors,
+placeholders, storage copy and masked status wording, and
+`desktop/src/urlValidation.ts` (re-exported from `api.ts`) adds
+`isVirusTotalApiKey` for the exact 64-hex-character rule.
+`desktop/src/pages/SettingsPreferences.tsx` renders both Preferences panels
+through one `ProviderApiKeySection` with matching status, storage/format
+description, **Get an API key**, **Save Key**, **Delete Key** and delete
+confirmation; provider-specific Behavior, Request Limits, Information,
+automatic hash check and URLs remain. `desktop/src/pages/Urlscan.tsx` and the
+`Scan.tsx` upload dialog use the same helpers for inline account setup and
+validation, keeping trimmed saves and the non-echoing password field.
+
+`desktop/tests/providerKeys.test.ts` and expanded `api.test.ts` cover the
+shared wording and validator; `desktop/a11y/flows.mjs` scopes Preferences to
+its main landmark and checks both panels, exact IPC, trimmed saves, failed-save
+no-echo and inline guidance. `scripts/check-url-inspection-boundary.py` with 7
+mutation tests plus support-parity, cross-layer and stale-phrase contracts
+guard the single source and synced docs; settings/configuration/security
+guides, the settings MDX mirror, UI inventory, parity matrix and ledgers are
+updated; catalogs were regenerated to 2,047 messages with every new string
+translated in all twelve shipped catalogs and the Japanese draft at
+1,397/2,047.
+
+Proof: desktop typecheck/build, 196 Bun tests, 54 Playwright flows, 56 desktop
+axe page runs, website check/build, visual inspection of both Preferences
+panels at 900×700, 521×789 and 360×480 with no horizontal overflow, 14/14
+recaptured screenshots pixel-identical with refreshed `screenshots/verified.json`
+(manifest and AppStream pin unchanged), and the full static/deep audit on the
+final tree. Boundary unchanged: no live privileged/Polkit action, real package
+install, service change, desktop/tray click, external submission, store upload
+or malware sample was run; `v0.8.1` remains latest with no new tag.
+
 ## 2026-12-24 Automatic best-available Website URL inspection
 
 The owner asked to remove the need to choose a URL-inspection provider or scan
