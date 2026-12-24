@@ -1,3 +1,42 @@
+## 2026-12-23 YARA-X-first merged YARA Preferences card refinement
+
+The owner asked to refine the additive merge so **YARA-X** sits at the top and
+the two feature sets read as one card instead of separate sections.
+`desktop/src/pages/SettingsPreferences.tsx` now renders the **YARA-X** card
+first; its **Rules** update group and the local **Local ClamAV YARA rules**
+group share that same top card (`.yara-rule-group` in
+`desktop/src/styles.css`), followed by **Information**. Every existing control,
+setting key, guide link, default EICAR-only rule, suggested source, copyable
+example, legacy `yara_x` deep link and backend behavior is unchanged. The
+local folder remains separate from YARA-X and scheduled scans still use ClamAV
+only.
+
+`scripts/check-yara-boundary.py` now fails closed unless the YARA-X card leads
+the page, the local rules group is inside that same card before
+**Information** and before the main return, and no separate
+`title={_("YARA Rules")}` section is reintroduced; its 11 tests include
+negative cases for a local group outside the top card and a missing
+YARA-X-first order. `desktop/a11y/flows.mjs` asserts the top heading is
+YARA-X, both the local folder input and YARA-X select live in the same top
+`.preference-section`, and local content appears after YARA-X. Live docs,
+MDX mirrors, the 0.8.0 post update note, `docs/UI-INVENTORY.md`, `DESIGN.md`,
+`docs/documentation/SCRIPTS.md`, `README.md`, parity/status/readiness records
+and `docs/translations/README.md` were synced additively. `update-pot.sh` and
+`merge-catalogs.py` regenerated 2,045 messages; all 12 shipped catalogs carry
+the three new strings and the Japanese draft is 1,388/2,045.
+
+Proof before commit: desktop typecheck/build, 189 Bun tests, 56 desktop axe
+runs, 48 Playwright flows, 11 YARA-boundary tests, 19 guide-index tests, 44
+layout-fit tests, 3 MDX-mirror tests, cross-layer contracts, full
+translation/POT checks, website check/build (51 pages) and 34 website axe
+runs, 14/14 pixel-identical screenshot recapture with refreshed
+`screenshots/verified.json` digest (manifest and AppStream pins unchanged),
+and visual inspection of the rendered 900x700 YARA Rules page. The pushed tip
+is rechecked with the full static/deep audit and workflows. Boundary
+unchanged: no live privileged/Polkit action, real package install, service
+change, desktop pointer/tray click, external submission, store upload, or real
+malware sample was run; `v0.8.1` remains the latest published release.
+
 ## 2026-12-23 YARA Rules and YARA-X merged into one Preferences page
 
 The owner asked for an additive QoL merge of the separate **YARA Rules** and

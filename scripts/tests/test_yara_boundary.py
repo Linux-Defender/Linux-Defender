@@ -90,7 +90,12 @@ class YaraBoundaryTests(unittest.TestCase):
             'if (selectedPage === "yara" || selectedPage === "yara_x") return <YaraPage />;\n'
             "yara_rules_directory yara_enabled yara_tier yara.status yara.update\n"
             "SUGGESTED_YARA_SOURCES YARA_EXAMPLE_RULES Rules Folder Enable YARA-X Rules\n"
-            "function YaraXSettings() { return <YaraXSettings />; }\n"
+            "const localRules = (\n"
+            '<div className="yara-rule-group"><h3>Local ClamAV YARA rules</h3></div>\n'
+            ");\n"
+            'return <div className="settings-preferences"><YaraXSettings localRules={localRules} /></div>;\n'
+            'function YaraXSettings() { return <><Section title={_("YARA-X")}>{localRules}</Section>'
+            '<Section title={_("Information")} /></>; }\n'
             "docs/guides/settings/#local-yara-rules docs/guides/yara/\n"
         )
         (desktop / "suggestedYara.ts").write_text(
@@ -186,6 +191,42 @@ class YaraBoundaryTests(unittest.TestCase):
             failures = guard.check(root)
             self.assertTrue(
                 any("merged YARA Preferences page lost yara_enabled" in f for f in failures),
+                failures,
+            )
+
+    def test_local_rules_outside_top_yara_x_card_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            settings_preferences = root / "desktop/src/pages/SettingsPreferences.tsx"
+            settings_preferences.write_text(
+                settings_preferences.read_text().replace(
+                    '<Section title={_("YARA-X")}>{localRules}</Section>',
+                    '<Section title={_("YARA-X")}></Section>'
+                    '<Section title={_("YARA Rules")}>{localRules}</Section>',
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("merged into the YARA-X card" in f for f in failures),
+                failures,
+            )
+
+    def test_yara_x_must_lead_the_merged_card(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            settings_preferences = root / "desktop/src/pages/SettingsPreferences.tsx"
+            settings_preferences.write_text(
+                settings_preferences.read_text().replace(
+                    '<Section title={_("YARA-X")}>{localRules}</Section>',
+                    '<Section title={_("Information")} /></>; }\n'
+                    '<Section title={_("YARA-X")}>{localRules}</Section>',
+                )
+            )
+            failures = guard.check(root)
+            self.assertTrue(
+                any("YARA-X must lead the merged Preferences card" in f for f in failures),
                 failures,
             )
 

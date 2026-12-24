@@ -202,6 +202,8 @@ def check(root: Path = ROOT) -> list[str]:
             "YARA_EXAMPLE_RULES",
             "Rules Folder",
             "Enable YARA-X Rules",
+            "Local ClamAV YARA rules",
+            "localRules={localRules}",
             "function YaraXSettings",
             "<YaraXSettings",
             "docs/guides/settings/#local-yara-rules",
@@ -209,6 +211,24 @@ def check(root: Path = ROOT) -> list[str]:
         ):
             if marker not in settings_preferences_text:
                 failures.append(f"merged YARA Preferences page lost {marker}")
+        local_definition = settings_preferences_text.find("const localRules = (")
+        local_return = settings_preferences_text.find('return <div className="settings-preferences">')
+        if not (
+            0 <= local_definition < local_return
+            and "Local ClamAV YARA rules" in settings_preferences_text[local_definition:local_return]
+        ):
+            failures.append("local ClamAV YARA rules heading must stay in the merged localRules group")
+        yara_start = settings_preferences_text.find('title={_("YARA-X")}')
+        info_start = settings_preferences_text.find('title={_("Information")}')
+        local_slot = settings_preferences_text.find("{localRules}", max(yara_start, 0))
+        if not (0 <= yara_start < local_slot < info_start):
+            failures.append(
+                "YARA-X must lead the merged Preferences card with local ClamAV YARA rules inside it before Information"
+            )
+        if 'title={_("YARA Rules")}' in settings_preferences_text:
+            failures.append(
+                "local YARA rules must stay merged into the YARA-X card, not a separate section"
+            )
 
     for rel in (
         "website/src/content/docs/docs/guides/settings.md",

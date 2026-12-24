@@ -2444,6 +2444,10 @@ button.log-row:hover:not(:disabled),
 .guide-index-doc .button { flex: 0 0 auto; }
 .guide-index-empty { margin: 0; }
 .settings-preferences { display: grid; gap: 12px; }
+.yara-rule-group { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+.yara-rule-group > .section-heading-row > h3,
+.yara-rule-group > .section-heading { margin: 0; font-size: 14px; }
+.yara-rule-group > p { margin: 0; color: var(--muted); font-size: 12px; }
 .settings-preferences > h2 { margin: 0; font-size: 14px; }
 .form-section { display: grid; gap: 10px; }
 

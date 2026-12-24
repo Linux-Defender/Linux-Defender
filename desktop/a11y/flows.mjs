@@ -2103,19 +2103,31 @@ describe("responsive layout", () => {
       await chooseCategory("YARA Rules");
       const mergedYara = await app.page.evaluate(() => {
         const root = document.querySelector("section.content-page:not([hidden])");
+        const cards = [...root.querySelectorAll(".settings-preferences > .preference-section")];
+        const topCard = cards[0] ?? null;
+        const visible = (el) => {
+          const r = el.getBoundingClientRect();
+          return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
+        };
+        const folderInput = [...root.querySelectorAll('.settings-preferences input[type="text"]')].find(visible);
+        const yaraXSelect = [...root.querySelectorAll(".settings-preferences select")].find(visible);
+        const topText = topCard?.innerText ?? "";
         return {
-          folder: [...root.querySelectorAll('.settings-preferences input[type="text"]')].some((el) => {
-            const r = el.getBoundingClientRect();
-            return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
-          }),
-          yaraXSelect: [...root.querySelectorAll(".settings-preferences select")].some((el) => {
-            const r = el.getBoundingClientRect();
-            return getComputedStyle(el).display !== "none" && r.width > 0 && r.height > 0;
-          }),
+          folder: !!folderInput,
+          yaraXSelect: !!yaraXSelect,
+          topHeading: topCard?.querySelector("h2")?.textContent?.trim() ?? "",
+          sameTopCard: !!topCard && !!folderInput && !!yaraXSelect && topCard.contains(folderInput) && topCard.contains(yaraXSelect),
+          localInsideTop: topText.includes("Local ClamAV YARA rules"),
+          yaraXBeforeLocal: topText.includes("YARA-X") && topText.includes("Local ClamAV YARA rules")
+            && topText.indexOf("YARA-X") < topText.indexOf("Local ClamAV YARA rules"),
         };
       });
       assert.equal(mergedYara.folder, true, `${label}: merged YARA Rules page lost the local rules folder input`);
       assert.equal(mergedYara.yaraXSelect, true, `${label}: merged YARA Rules page lost the YARA-X rule package select`);
+      assert.equal(mergedYara.topHeading, "YARA-X", `${label}: YARA-X must lead the merged Preferences card`);
+      assert.equal(mergedYara.sameTopCard, true, `${label}: local YARA rules and YARA-X must share the top card`);
+      assert.equal(mergedYara.localInsideTop, true, `${label}: local ClamAV/YARA rules subgroup left the YARA-X card`);
+      assert.equal(mergedYara.yaraXBeforeLocal, true, `${label}: YARA-X must stay above the local ClamAV rules group`);
       const yara = await app.page.evaluate(() => {
         const root = document.querySelector("section.content-page:not([hidden])");
         const select = [...root.querySelectorAll(".settings-preferences select")].find((el) => {

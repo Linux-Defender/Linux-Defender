@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 19:27-0500\n"
+"POT-Creation-Date: 2026-12-23 20:59-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -3297,8 +3297,8 @@ msgstr ""
 msgid "Version"
 msgstr "Versioon"
 
-#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:489
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Language"
 msgstr "Keel"
 
@@ -3404,9 +3404,9 @@ msgstr "Jäta mu valik meelde"
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
 #: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
 #: desktop/src/pages/Scan.tsx:1032
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:825
 #: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr "Katkesta"
@@ -3436,7 +3436,7 @@ msgstr "Katkesta skaneerimine ja sulge"
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
 #: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:575
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Close"
 msgstr "Sulge"
 
@@ -4716,6 +4716,7 @@ msgstr[1] "{count} checks"
 #. Translators: Keep {section} as the section heading it names in the accessible label.
 #: desktop/src/pages/Audit.tsx:795
 #: desktop/src/pages/SettingsPreferences.tsx:173
+#: desktop/src/pages/SettingsPreferences.tsx:261
 msgid "Learn more about {section}"
 msgstr "Lisateave jaotise {section} kohta"
 
@@ -4819,7 +4820,7 @@ msgstr "Kinnita"
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
 #: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy"
 msgstr "Kopeeri"
 
@@ -4896,7 +4897,7 @@ msgid "Running"
 msgstr "Töötab"
 
 #: desktop/src/pages/Components.tsx:199
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Installed"
 msgstr "Paigaldatud"
 
@@ -4905,7 +4906,7 @@ msgid "Stopped"
 msgstr "Peatatud"
 
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Not installed"
 msgstr "Pole paigaldatud"
 
@@ -5106,7 +5107,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:343
 #: desktop/src/pages/ConfigPreferences.tsx:406
-#: desktop/src/pages/SettingsPreferences.tsx:646
+#: desktop/src/pages/SettingsPreferences.tsx:657
 msgid "Add"
 msgstr "Lisa"
 
@@ -5139,7 +5140,7 @@ msgstr "Eemalda {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
 #: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Remove"
 msgstr "Eemalda"
 
@@ -5298,7 +5299,7 @@ msgstr ""
 "kirjutata."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1045
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:555
 msgid "Database Updates"
 msgstr "Andmebaasi uuendused"
 
@@ -5689,7 +5690,7 @@ msgstr ""
 "kodukataloogi, ilma et salvestaks selle selgesõnalise sihtmärgina."
 
 #: desktop/src/pages/ConfigPreferences.tsx:1175
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Skip on Battery"
 msgstr "Jäta aku toitel vahele"
 
@@ -6416,8 +6417,8 @@ msgstr "Saved logs"
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:804
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:815
+#: desktop/src/pages/SettingsPreferences.tsx:818
 msgid "Loading…"
 msgstr "Laadin…"
 
@@ -6440,9 +6441,9 @@ msgstr "Varasemad skaneerimis- ja uuendustoimingud"
 #: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:818
 #: desktop/src/pages/Statistics.tsx:142
 msgid "Refresh"
 msgstr "Uuenda"
@@ -6863,7 +6864,7 @@ msgid "Set up"
 msgstr "Seadista"
 
 #: desktop/src/pages/Overview.tsx:261
-#: desktop/src/pages/SettingsPreferences.tsx:733
+#: desktop/src/pages/SettingsPreferences.tsx:744
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} fail"
@@ -6899,8 +6900,8 @@ msgid "App"
 msgstr "Rakendus"
 
 #: desktop/src/pages/Preferences.tsx:32
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Behavior"
 msgstr "Käitumine"
 
@@ -6929,7 +6930,6 @@ msgid "Online Checks"
 msgstr "Võrguühendusega kontrollid"
 
 #: desktop/src/pages/Preferences.tsx:51
-#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "YARA Rules"
 msgstr "YARA reeglid"
 
@@ -7010,7 +7010,7 @@ msgid "Add Path"
 msgstr "Lisa tee"
 
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Profiles.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:651
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Pattern"
 msgstr "Muster"
 
@@ -7129,8 +7129,8 @@ msgstr "Dubleeri"
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete"
 msgstr "Kustuta"
 
@@ -7918,8 +7918,8 @@ msgstr "API võti on saadaval"
 msgid "Scan with VirusTotal"
 msgstr "Skaneeri VirusTotaliga"
 
-#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "API Key"
 msgstr "API võti"
 
@@ -8303,8 +8303,8 @@ msgid "Quit completely"
 msgstr "Sulge täielikult"
 
 #: desktop/src/pages/SettingsPreferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Always ask"
 msgstr "Küsi alati"
 
@@ -8316,22 +8316,28 @@ msgstr "YARA reeglite kataloogi ei saa valida: {error}"
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr "YARA reeglite kataloogi ei saa avada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:258
-msgid ""
-"Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; optional YARA Forge "
-"rules are configured in the YARA-X section below."
-msgstr "Lisa kohalikud YARA-reeglid, mida ClamAV saab iseseisvate skaneerimiste ajal laadida. Seda reeglite kausta ei laadita ega värskendata automaatselt; valikulised YARA Forge'i reeglid konfigureeritakse allpool jaotises YARA-X."
+#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:261
+msgid "Local ClamAV YARA rules"
+msgstr "Kohalikud ClamAV YARA reeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:263
+msgid ""
+"Add local YARA rules that ClamAV loads during standalone scans. This folder "
+"is not downloaded or updated automatically."
+msgstr ""
+"Lisa kohalikud YARA-reeglid, mida ClamAV laadib iseseisvate skaneerimiste "
+"ajal. Seda kausta ei laadita ega värskendata automaatselt."
+
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Rules Folder"
 msgstr "Reeglite kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr "Laaditakse ainult selle kataloogi tavalised .yar ja .yara failid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:262
+#: desktop/src/pages/SettingsPreferences.tsx:267
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
@@ -8341,7 +8347,7 @@ msgstr ""
 "Automaatne skaneerimine valib selle, kui reeglid on olemas; selgesõnaliselt "
 "valitud deemoni taustaprogramm ei saa neid reegleid laadida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
@@ -8349,11 +8355,11 @@ msgstr ""
 "Kasuta reegleid ainult usaldusväärsetest allikatest. ClamAV toetab YARA "
 "reeglite alamhulka."
 
-#: desktop/src/pages/SettingsPreferences.tsx:265
+#: desktop/src/pages/SettingsPreferences.tsx:270
 msgid "Suggested documentation"
 msgstr "Soovitatud dokumentatsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:267
+#: desktop/src/pages/SettingsPreferences.tsx:272
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
@@ -8361,19 +8367,19 @@ msgstr ""
 "Need lingid selgitavad reeglite vormingut. Midagi ei laadita ega lubata "
 "automaatselt; lisa ainult üle vaadatud reeglid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Example rules copied"
 msgstr "Näidisreeglid kopeeritud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Could not copy example rules: {error}"
 msgstr "Näidisreegleid ei saanud kopeerida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Copy example rules"
 msgstr "Kopeeri näidisreeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:274
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
@@ -8381,28 +8387,28 @@ msgstr ""
 "Näidis on ClamAV-iga ühilduv ja inertne, kuni kopeerid selle .yar failina "
 "oma reeglite kataloogi ja vaatad selle üle."
 
-#: desktop/src/pages/SettingsPreferences.tsx:272
+#: desktop/src/pages/SettingsPreferences.tsx:277
 msgid "Choose Folder"
 msgstr "Vali kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:278
 msgid "Open Folder"
 msgstr "Ava kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:295
+#: desktop/src/pages/SettingsPreferences.tsx:303
 msgid "Core"
 msgstr "Põhi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:295
+#: desktop/src/pages/SettingsPreferences.tsx:303
 msgid "High-confidence rules with the fewest false positives."
 msgstr ""
 "Kõrge usaldusväärsusega reeglid, millel on kõige vähem valepositiivseid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:296
+#: desktop/src/pages/SettingsPreferences.tsx:304
 msgid "Extended"
 msgstr "Laiendatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:296
+#: desktop/src/pages/SettingsPreferences.tsx:304
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
@@ -8410,11 +8416,11 @@ msgstr ""
 "Rohkem reegleid, sealhulgas mõned suurema valepositiivsuse määraga. "
 "Kontrolli iga vastet enne selle alusel tegutsemist."
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:305
 msgid "Full"
 msgstr "Täielik"
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:305
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
@@ -8422,59 +8428,59 @@ msgstr ""
 "Kõik reeglid, ka müra tekitavad. Tavaliste failide puhul võib esineda "
 "valepositiivseid; kontrolli iga vastet enne selle alusel tegutsemist."
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:323
 msgid "YARA rules are up to date"
 msgstr "YARA reeglid on ajakohased"
 
-#: desktop/src/pages/SettingsPreferences.tsx:317
+#: desktop/src/pages/SettingsPreferences.tsx:325
 msgid "Could not update YARA rules: {error}"
 msgstr "YARA reeglite uuendamine ebaõnnestus: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:341
 msgid "Downloading and compiling rules…"
 msgstr "Reeglite allalaadimine ja koostamine…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] "Väljalase {release}, {count} reegel"
 msgstr[1] "Väljalase {release}, {count} reeglit"
 
-#: desktop/src/pages/SettingsPreferences.tsx:336
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Not downloaded"
 msgstr "Alla laadimata"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "YARA-X"
 msgstr "YARA-X"
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid ""
-"Also scan files with community YARA rules from YARA Forge. Matches appear in "
-"the threat list as rule matches and are never moved to quarantine "
-"automatically."
+"Scan files with community YARA rules from YARA Forge, with optional local "
+"ClamAV YARA rules below. Matches appear in the threat list as rule matches "
+"and are never moved to quarantine automatically."
 msgstr ""
-"Skaneeri lisaks faile kogukonna YARA reeglitega YARA Forgest. Vasted "
-"kuvatakse ohuloendis reegli vastetena ja neid ei panda kunagi automaatselt "
-"karantiini."
+"Skaneeri faile YARA Forge'i kogukonna YARA reeglitega, allpool on "
+"valikulised kohalikud ClamAV YARA reeglid. Vasted kuvatakse ohuloendis "
+"reegli vastetena ja neid ei panda kunagi automaatselt karantiini."
 
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:350
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr "Selles Linux Defenderi koostises ei sisaldu YARA-X mootor."
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "Enable YARA-X Rules"
 msgstr "Luba YARA-X reeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr "Valitud reeglipakett laaditakse alla, kui selle sisse lülitad."
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Rule Package"
 msgstr "Reeglipakett"
 
-#: desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
@@ -8482,26 +8488,26 @@ msgstr ""
 "Linux Defenderis alustatud skaneerimised ja seadmete skaneerimised kasutavad "
 "YARA-X-i. Ajastatud skaneerimised kasutavad ainult ClamAV-i."
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Rules"
 msgstr "Reeglid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr ""
 "Reeglite uuendusi kontrollitakse kord nädalas, kui Linux Defender töötab."
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "Last checked {date}"
 msgstr "Viimati kontrollitud {date}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:358
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] "{count} reegel ei õnnestunud koostada ja see jäetakse vahele."
 msgstr[1] "{count} reeglit ei õnnestunud koostada ja need jäetakse vahele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:359
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
@@ -8509,17 +8515,17 @@ msgstr ""
 "Väljalase ei avaldanud kontrollsummat, seega ei saanud allalaadimist "
 "kontrollida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:360
 msgid "Update Rules Now"
 msgstr "Uuenda reegleid kohe"
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Information"
 msgstr "Teave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:365
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -8531,7 +8537,7 @@ msgstr ""
 "olevatest YARA Forge'i väljalasetest ja kontrollib neid iga väljalasega "
 "avaldatud SHA-256 kontrollsumma vastu; need ei ole Linux Defenderi osa."
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:366
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -8543,92 +8549,92 @@ msgstr ""
 "allika koos selle litsentsiga ja iga reegel nimetab oma autorit. Kui jagad "
 "reegleid või vasteid, märgi autorid vastavalt nende litsentsi nõuetele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:367
 msgid "Engine: YARA-X {version}"
 msgstr "Mootor: YARA-X {version}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "About YARA Forge"
 msgstr "Teave YARA Forge'i kohta"
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "Detection Rule License 1.1"
 msgstr "Detection Rule License 1.1"
 
-#: desktop/src/pages/SettingsPreferences.tsx:363
+#: desktop/src/pages/SettingsPreferences.tsx:374
 msgid "Light"
 msgstr "Hele"
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Dark"
 msgstr "Tume"
 
-#: desktop/src/pages/SettingsPreferences.tsx:365
+#: desktop/src/pages/SettingsPreferences.tsx:376
 msgid "High Contrast"
 msgstr "Suur kontrast"
 
-#: desktop/src/pages/SettingsPreferences.tsx:366
+#: desktop/src/pages/SettingsPreferences.tsx:377
 msgid "Sepia"
 msgstr "Seepia"
 
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Automatic (system theme)"
 msgstr "Automaatne (süsteemi teema)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:382
 msgid "System"
 msgstr "Süsteem"
 
-#: desktop/src/pages/SettingsPreferences.tsx:407
+#: desktop/src/pages/SettingsPreferences.tsx:418
 msgid "Unable to read theme stylesheets: {error}"
 msgstr "Teemade stiililehti ei saanud lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:434
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr "Kohandatud stiililehte ei saanud luua: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:431
-#: desktop/src/pages/SettingsPreferences.tsx:513
+#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr "Teema stiililehte ei saanud laadida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:441
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Unable to open the themes folder: {error}"
 msgstr "Teemade kausta ei saanud avada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:453
+#: desktop/src/pages/SettingsPreferences.tsx:464
 msgid "Unable to read file manager integrations: {error}"
 msgstr "Failihalduri integratsioone ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:470
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "{name} integration removed"
 msgstr "{name} integratsioon eemaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:472
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "{name} integration repaired"
 msgstr "{name} integratsioon parandatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:473
+#: desktop/src/pages/SettingsPreferences.tsx:484
 msgid "{name} integration installed"
 msgstr "{name} integratsioon paigaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "install"
 msgstr "paigalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "repair"
 msgstr "paranda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "remove"
 msgstr "eemalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Integration {action} failed: {error}"
 msgstr "Integratsiooni toiming {action} ebaõnnestus: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
@@ -8636,41 +8642,41 @@ msgstr ""
 "Alista rakenduse keel. Keelemuudatuse rakendamiseks taaskäivita Linux "
 "Defender."
 
-#: desktop/src/pages/SettingsPreferences.tsx:491
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Restart Linux Defender to apply the new language"
 msgstr "Uue keele rakendamiseks taaskäivita Linux Defender"
 
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Automatic (system language)"
 msgstr "Automaatne (süsteemi keel)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Restart Now"
 msgstr "Taaskäivita kohe"
 
-#: desktop/src/pages/SettingsPreferences.tsx:496
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Window Behavior"
 msgstr "Akna käitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:496
+#: desktop/src/pages/SettingsPreferences.tsx:507
 msgid "Configure what happens when closing the main window."
 msgstr "Seadista, mis juhtub põhiakna sulgemisel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:497
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "When closing window"
 msgstr "Akna sulgemisel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Start in System Tray"
 msgstr "Käivitu süsteemisalves"
 
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Launch in the background and show only the tray icon."
 msgstr "Käivitu taustal ja näita ainult salveikooni."
 
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
@@ -8678,28 +8684,28 @@ msgstr ""
 "Süsteemisalv pole saadaval. Akna käitumise seaded nõuavad aktiivset "
 "süsteemisalve."
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Startup"
 msgstr "Käivitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/pages/SettingsPreferences.tsx:512
 msgid "Launch at login"
 msgstr "Käivitu sisselogimisel"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:514
 msgid "Appearance"
 msgstr "Välimus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:514
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr "Valige värviskeem või laadige oma stiilileht teemade kaustast."
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Theme"
 msgstr "Skeem"
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
@@ -8707,44 +8713,44 @@ msgstr ""
 "Suur kontrast ja Sepia säilitavad oma aktsendivärvi. Kohandatud stiililehed "
 "on tavaline CSS, piiratud 256 KB-ga ja ei laadi kaugressursse."
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:519
+#: desktop/src/pages/SettingsPreferences.tsx:520
 msgid "Custom: {name}"
 msgstr "Kohandatud: {name}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:521
 msgid "Custom stylesheet…"
 msgstr "Kohandatud stiilileht…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:523
 msgid "Open Themes Folder"
 msgstr "Ava teemade kaust"
 
-#: desktop/src/pages/SettingsPreferences.tsx:513
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Reload"
 msgstr "Laadi uuesti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:517
+#: desktop/src/pages/SettingsPreferences.tsx:528
 msgid "Match desktop accent color"
 msgstr "Kasuta töölaua aktsentvärvi"
 
-#: desktop/src/pages/SettingsPreferences.tsx:518
+#: desktop/src/pages/SettingsPreferences.tsx:529
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr "Järgi töölaua aktsenti Guardian-rohelise asemel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Window Appearance"
 msgstr "Akna välimus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Choose how the application window frame is drawn."
 msgstr "Vali, kuidas rakenduse aknaraam joonistatakse."
 
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid "Use System Title Bar"
 msgstr "Kasuta süsteemset tiitliriba"
 
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
@@ -8752,35 +8758,35 @@ msgstr ""
 "Lülita see välja, et joonistada minimeerimise, maksimeerimise ja sulgemise "
 "juhtelemendid Linux Defenderi sees. Muudatuse rakendamiseks taaskäivita."
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:547
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr "Tiitliriba muudatuse rakendamiseks taaskäivita Linux Defender"
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:551
 msgid "Scan Behavior"
 msgstr "Skaneerimise käitumine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:541
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Show Live Scan Progress"
 msgstr "Näita skaneerimise reaalajas edenemist"
 
-#: desktop/src/pages/SettingsPreferences.tsx:541
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Display files being scanned in real time."
 msgstr "Näita skaneeritavaid faile reaalajas."
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Desktop Notifications"
 msgstr "Töölauateated"
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr "Luba skaneerimise, uuendamise, seadme ja VirusTotali teateid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Update inactivity timeout (minutes)"
 msgstr "Uuendamise tegevusetuse ajalõpp (minutid)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
@@ -8788,12 +8794,12 @@ msgstr ""
 "Minutid ilma väljundita enne käsitsi andmebaasi uuendamise peatamist. "
 "Aktiivsetel uuendustel pole koguaja piirangut."
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "File Manager Integration"
 msgstr "Failihalduri integratsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
@@ -8801,61 +8807,61 @@ msgstr ""
 "Lisa toetatud failihalduritele kontekstimenüü toimingud. Paigaldatud paketid "
 "seadistavad need automaatselt; teised vormingud saab need siin lisada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Configure Integration"
 msgstr "Seadista integratsioon"
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 "Paigalda, paranda või eemalda kontekstimenüü toimingud 'Skaneeri Linux "
 "Defenderiga'."
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Partially installed"
 msgstr "Osaliselt paigaldatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Not available"
 msgstr "Pole saadaval"
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "missing"
 msgstr "puudu"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Repair"
 msgstr "Paranda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Install"
 msgstr "Paigalda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:603
+#: desktop/src/pages/SettingsPreferences.tsx:614
 msgid "This exclusion already exists"
 msgstr "See väljund on juba olemas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:619
+#: desktop/src/pages/SettingsPreferences.tsx:630
 msgid "Unable to choose exclusions: {error}"
 msgstr "Väljundeid ei saa valida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:628
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Preset Exclusions"
 msgstr "Eelseadistatud väljundid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:628
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 "Levinud kataloogid, mida skaneerimisest välja jätta. Muudatused "
 "salvestatakse kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid "Custom Exclusions"
 msgstr "Kohandatud väljundid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
@@ -8863,98 +8869,98 @@ msgstr ""
 "Vali failid või kataloogid või sisesta absoluutne failitee või muster. "
 "Muudatused salvestatakse kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:656
 msgid "Exclusion pattern"
 msgstr "Väljundi muster"
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:656
 msgid "/path/to/exclude or *.tmp"
 msgstr "/tee/mida/välja/jätta või *.tmp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:651
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Directory"
 msgstr "Kataloog"
 
-#: desktop/src/pages/SettingsPreferences.tsx:653
+#: desktop/src/pages/SettingsPreferences.tsx:664
 msgid "Remove {pattern}"
 msgstr "Eemalda {pattern}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "General"
 msgstr "Üldseadistused"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Automatically scan storage devices when they are connected."
 msgstr "Skaneeri salvestusseadmeid automaatselt nende ühendamisel."
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Enable Device Auto-Scan"
 msgstr "Luba seadmete automaatskaneerimine"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Device Types"
 msgstr "Seadmetüübid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr "Vali, millist tüüpi monteeritud seadmeid võib skaneerida."
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Options"
 msgstr "Valikud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Max Device Size (GB)"
 msgstr "Maksimaalne seadme suurus (GB)"
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 "0 tähendab, et suuruspiirangut pole; üle 10 000 GB suuruseid seadmeid ei "
 "võeta vastu."
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Scan Delay (seconds)"
 msgstr "Skaneerimise viivitus (sekundid)"
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr "Oota pärast monteerimist enne skaneerimist (0–60 sekundit)."
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Auto-Quarantine Threats"
 msgstr "Ohtude automaatne karantiini panek"
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Notifications"
 msgstr "Teated"
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Show desktop notifications for device scan events."
 msgstr "Näita seadme skaneerimise sündmuste kohta töölauateateid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr "Töölauateated on jaotises Käitumine üldiselt välja lülitatud."
 
-#: desktop/src/pages/SettingsPreferences.tsx:685
+#: desktop/src/pages/SettingsPreferences.tsx:696
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 "VirusTotali API võtmed peavad olema täpselt 64 kuueteistkümnendsüsteemi märki"
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:716
+#: desktop/src/pages/SettingsPreferences.tsx:699
+#: desktop/src/pages/SettingsPreferences.tsx:727
 msgid "Unable to save the API key"
 msgstr "API võtit ei saa salvestada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:694
-#: desktop/src/pages/SettingsPreferences.tsx:722
+#: desktop/src/pages/SettingsPreferences.tsx:705
+#: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Unable to delete the API key"
 msgstr "API võtit ei saa kustutada"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
@@ -8962,71 +8968,71 @@ msgstr ""
 "Võtmed salvestatakse operatsioonisüsteemi võtmerõngasse või selgesõnaliselt "
 "lubatud ühilduvusvarulahendusse; neid ei tagastata kunagi liidesele."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "Configured ({masked}) using {backend}"
 msgstr "Seadistatud ({masked}), kasutades {backend}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:78
 msgid "masked"
 msgstr "maskeeritud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Keyring is locked"
 msgstr "Võtmerõngas on lukus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Keyring unavailable"
 msgstr "Võtmerõngas pole saadaval"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:84
 msgid "Not configured"
 msgstr "Pole seadistatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Exactly 64 hexadecimal characters."
 msgstr "Täpselt 64 kuueteistkümnendsüsteemi märki."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Save Key"
 msgstr "Salvesta võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Get a free API key"
 msgstr "Hangi tasuta API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete Key"
 msgstr "Kustuta võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "When API key is missing"
 msgstr "Kui API võti puudub"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Open VirusTotal website"
 msgstr "Ava VirusTotali veebileht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Show notification only"
 msgstr "Näita ainult teadet"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Automatic hash check"
 msgstr "Automaatne räsikontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
@@ -9035,11 +9041,11 @@ msgstr ""
 "laadita üles. Nõuab seadistatud võtit; piiratud 20 failiga skaneerimise "
 "kohta."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Request Limits"
 msgstr "Päringupiirangud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
@@ -9048,19 +9054,19 @@ msgstr ""
 "lubab rohkem päringuid; 0 lülitab piirangu välja ja jätab piiramise "
 "VirusTotali hooleks."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Requests per Minute"
 msgstr "Päringuid minutis"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Requests per Day"
 msgstr "Päringuid päevas"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Counted across restarts."
 msgstr "Arvestatakse üle taaskäivituste."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
@@ -9068,16 +9074,16 @@ msgstr ""
 "Tasuta tase: 4 päringut minutis, 500 päevas. Skaneerida saab kuni 650 MB "
 "faile."
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Open URL inspection"
 msgstr "Ava URL-i kontroll"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Delete VirusTotal API key"
 msgstr "Kustuta VirusTotali API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
@@ -9085,29 +9091,29 @@ msgstr ""
 "See eemaldab võtme turvalisest hoidlast. VirusTotali skaneerimise "
 "kasutamiseks tuleb see uuesti sisestada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:712
+#: desktop/src/pages/SettingsPreferences.tsx:723
 #: desktop/src/pages/Urlscan.tsx:133
 msgid "Enter your urlscan API key."
 msgstr "Sisesta oma urlscani API võti."
 
-#: desktop/src/pages/SettingsPreferences.tsx:713
+#: desktop/src/pages/SettingsPreferences.tsx:724
 msgid "The urlscan API key cannot contain spaces."
 msgstr "urlscani API võti ei tohi sisaldada tühikuid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Kleebi API võti oma urlscan.io kontoseadetest."
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:389
 msgid "Get an API key"
 msgstr "Hangi API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Open urlscan.io website"
 msgstr "Ava urlscan.io veebileht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
@@ -9115,7 +9121,7 @@ msgstr ""
 "urlscan.io külastab veebisaite kaugbrauseris ja salvestab lehe tegevuse. See "
 "pole kohalik failiskaneerimine ega viirustõrje otsus."
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
@@ -9125,11 +9131,11 @@ msgstr ""
 "võib paljastada privaatseid või sisemisi aadresse. Ära esita kunagi "
 "sisselogimislinke, seansitokeneid ega konfidentsiaalset teavet."
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete urlscan.io API key"
 msgstr "Kustuta urlscan.io API võti"
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
@@ -9137,182 +9143,182 @@ msgstr ""
 "See eemaldab võtme turvalisest hoidlast. URL-ide urlscan.iole esitamiseks "
 "tuleb see uuesti sisestada."
 
-#: desktop/src/pages/SettingsPreferences.tsx:740
+#: desktop/src/pages/SettingsPreferences.tsx:751
 msgid "Unable to read debug logs: {error}"
 msgstr "Silumisloge ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:748
+#: desktop/src/pages/SettingsPreferences.tsx:759
 msgid "Unable to read system information: {error}"
 msgstr "Süsteemiteavet ei saa lugeda: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:755
+#: desktop/src/pages/SettingsPreferences.tsx:766
 msgid "ZIP archives"
 msgstr "ZIP-arhiivid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:756
+#: desktop/src/pages/SettingsPreferences.tsx:767
 msgid "All files"
 msgstr "Kõik failid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:758
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid "Logs exported successfully"
 msgstr "Logid eksporditi edukalt"
 
-#: desktop/src/pages/SettingsPreferences.tsx:760
+#: desktop/src/pages/SettingsPreferences.tsx:771
 msgid "Unable to export logs: {error}"
 msgstr "Loge ei saa eksportida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:772
+#: desktop/src/pages/SettingsPreferences.tsx:783
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] "{count} logifail tühjendatud"
 msgstr[1] "{count} logifail tühjendatud"
 
-#: desktop/src/pages/SettingsPreferences.tsx:775
+#: desktop/src/pages/SettingsPreferences.tsx:786
 msgid "Unable to clear logs: {error}"
 msgstr "Loge ei saa tühjendada: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:782
+#: desktop/src/pages/SettingsPreferences.tsx:793
 msgid "Linux Defender System Information"
 msgstr "Linux Defenderi süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:784
+#: desktop/src/pages/SettingsPreferences.tsx:795
 msgid "Installation Type: {value}"
 msgstr "Paigalduse tüüp: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:785
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Distribution: {value}"
 msgstr "Distributsioon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:786
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "Desktop Environment: {value}"
 msgstr "Töölauakeskkond: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:787
+#: desktop/src/pages/SettingsPreferences.tsx:798
 msgid "Rust Runtime: {value}"
 msgstr "Rusti runtime: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Tauri Runtime: {value}"
 msgstr "Tauri runtime: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:789
+#: desktop/src/pages/SettingsPreferences.tsx:800
 msgid "Platform: {value}"
 msgstr "Platvorm: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:790
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "Architecture: {value}"
 msgstr "Arhitektuur: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:791
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Version: {value}"
 msgstr "Versioon: {value}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:795
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid "System information copied to clipboard"
 msgstr "Süsteemiteave kopeeriti lõikelauale"
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:808
 msgid "Unable to copy system information: {error}"
 msgstr "Süsteemiteavet ei saa kopeerida: {error}"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:813
 msgid "Logging Settings"
 msgstr "Logimisseaded"
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:813
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr "Kõrgemad tasemed loovad üksikasjalikumaid loge ja rakenduvad kohe."
 
-#: desktop/src/pages/SettingsPreferences.tsx:803
+#: desktop/src/pages/SettingsPreferences.tsx:814
 msgid "Log Level"
 msgstr "Logitase"
 
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:815
 msgid "Log File Location"
 msgstr "Logifaili asukoht"
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:817
 msgid "Log Management"
 msgstr "Logihaldus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:817
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr "Ekspordi ZIP-arhiiv toe jaoks või tühjenda rakenduse logid jäädavalt."
 
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:818
 msgid "Current Log Size"
 msgstr "Praegune logi suurus"
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:819
 msgid "Export Logs"
 msgstr "Ekspordi logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:819
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr "Salvesta kõik puhastatud silumislogid ZIP-arhiivi."
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "Clear Logs"
 msgstr "Tühjenda logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "This permanently deletes all debug log files."
 msgstr "See kustutab jäädavalt kõik silumislogifailid."
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "Clear"
 msgstr "Tühjenda"
 
-#: desktop/src/pages/SettingsPreferences.tsx:811
+#: desktop/src/pages/SettingsPreferences.tsx:822
 msgid "System Information"
 msgstr "Süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:811
+#: desktop/src/pages/SettingsPreferences.tsx:822
 msgid "Useful for troubleshooting and bug reports."
 msgstr "Kasulik tõrkeotsinguks ja veateadete jaoks."
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Installation Type"
 msgstr "Paigalduse tüüp"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Distribution"
 msgstr "Distributsioon"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Desktop Environment"
 msgstr "Töölauakeskkond"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Rust Runtime"
 msgstr "Rusti runtime"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Tauri Runtime"
 msgstr "Tauri runtime"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Platform"
 msgstr "Platvorm"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy System Info"
 msgstr "Kopeeri süsteemiteave"
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy all system information to the clipboard."
 msgstr "Kopeeri kogu süsteemiteave lõikelauale."
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Loading system information…"
 msgstr "Süsteemiteabe laadimine…"
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid "Clear logs"
 msgstr "Tühjenda logid"
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -9326,7 +9332,7 @@ msgstr[1] ""
 "See kustutab jäädavalt {count} logifaili kogumahuga {size}. Seda toimingut "
 "ei saa tagasi võtta."
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid "Delete Logs"
 msgstr "Kustuta logid"
 
@@ -9960,6 +9966,25 @@ msgstr "Using clamscan"
 #: desktop/src/scannerSummary.ts:29
 msgid "Scanner available"
 msgstr "Skanner saadaval"
+
+#~ msgid ""
+#~ "Add local YARA rules that ClamAV can load during standalone scans. This "
+#~ "rules folder is not downloaded or updated automatically; optional YARA "
+#~ "Forge rules are configured in the YARA-X section below."
+#~ msgstr ""
+#~ "Lisa kohalikud YARA-reeglid, mida ClamAV saab iseseisvate skaneerimiste "
+#~ "ajal laadida. Seda reeglite kausta ei laadita ega värskendata "
+#~ "automaatselt; valikulised YARA Forge'i reeglid konfigureeritakse allpool "
+#~ "jaotises YARA-X."
+
+#~ msgid ""
+#~ "Also scan files with community YARA rules from YARA Forge. Matches appear "
+#~ "in the threat list as rule matches and are never moved to quarantine "
+#~ "automatically."
+#~ msgstr ""
+#~ "Skaneeri lisaks faile kogukonna YARA reeglitega YARA Forgest. Vasted "
+#~ "kuvatakse ohuloendis reegli vastetena ja neid ei panda kunagi "
+#~ "automaatselt karantiini."
 
 #~ msgid ""
 #~ "Add local YARA rules that ClamAV can load during standalone scans. This "

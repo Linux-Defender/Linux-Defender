@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.1\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 19:27-0500\n"
+"POT-Creation-Date: 2026-12-23 20:59-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -3099,8 +3099,8 @@ msgstr ""
 msgid "Version"
 msgstr ""
 
-#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:489
-#: desktop/src/pages/SettingsPreferences.tsx:490
+#: desktop/src/App.tsx:1315 desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:501
 msgid "Language"
 msgstr ""
 
@@ -3200,9 +3200,9 @@ msgstr ""
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
 #: desktop/src/pages/Results.tsx:276 desktop/src/pages/Scan.tsx:302
 #: desktop/src/pages/Scan.tsx:1032
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:825
 #: desktop/src/pages/Urlscan.tsx:402
 msgid "Cancel"
 msgstr ""
@@ -3231,7 +3231,7 @@ msgstr ""
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
 #: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:403
 #: desktop/src/pages/Scan.tsx:409 desktop/src/pages/Scan.tsx:421
-#: desktop/src/pages/SettingsPreferences.tsx:575
+#: desktop/src/pages/SettingsPreferences.tsx:586
 msgid "Close"
 msgstr ""
 
@@ -4415,6 +4415,7 @@ msgstr[1] ""
 #. Translators: Keep {section} as the section heading it names in the accessible label.
 #: desktop/src/pages/Audit.tsx:795
 #: desktop/src/pages/SettingsPreferences.tsx:173
+#: desktop/src/pages/SettingsPreferences.tsx:261
 msgid "Learn more about {section}"
 msgstr ""
 
@@ -4518,7 +4519,7 @@ msgstr ""
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
 #: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
 #: desktop/src/pages/Scan.tsx:990 desktop/src/pages/Scan.tsx:1035
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy"
 msgstr ""
 
@@ -4589,7 +4590,7 @@ msgid "Running"
 msgstr ""
 
 #: desktop/src/pages/Components.tsx:199
-#: desktop/src/pages/SettingsPreferences.tsx:566
+#: desktop/src/pages/SettingsPreferences.tsx:577
 msgid "Installed"
 msgstr ""
 
@@ -4598,7 +4599,7 @@ msgid "Stopped"
 msgstr ""
 
 #: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
-#: desktop/src/pages/SettingsPreferences.tsx:568
+#: desktop/src/pages/SettingsPreferences.tsx:579
 msgid "Not installed"
 msgstr ""
 
@@ -4787,7 +4788,7 @@ msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:343
 #: desktop/src/pages/ConfigPreferences.tsx:406
-#: desktop/src/pages/SettingsPreferences.tsx:646
+#: desktop/src/pages/SettingsPreferences.tsx:657
 msgid "Add"
 msgstr ""
 
@@ -4820,7 +4821,7 @@ msgstr ""
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
 #: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:977
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Remove"
 msgstr ""
 
@@ -4961,7 +4962,7 @@ msgid ""
 msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:1045
-#: desktop/src/pages/SettingsPreferences.tsx:544
+#: desktop/src/pages/SettingsPreferences.tsx:555
 msgid "Database Updates"
 msgstr ""
 
@@ -5328,7 +5329,7 @@ msgid ""
 msgstr ""
 
 #: desktop/src/pages/ConfigPreferences.tsx:1175
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Skip on Battery"
 msgstr ""
 
@@ -6003,8 +6004,8 @@ msgstr ""
 #: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
-#: desktop/src/pages/SettingsPreferences.tsx:804
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:815
+#: desktop/src/pages/SettingsPreferences.tsx:818
 msgid "Loading…"
 msgstr ""
 
@@ -6027,9 +6028,9 @@ msgstr ""
 #: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
 #: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
 #: desktop/src/pages/Quarantine.tsx:419
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
+#: desktop/src/pages/SettingsPreferences.tsx:818
 #: desktop/src/pages/Statistics.tsx:142
 msgid "Refresh"
 msgstr ""
@@ -6434,7 +6435,7 @@ msgid "Set up"
 msgstr ""
 
 #: desktop/src/pages/Overview.tsx:261
-#: desktop/src/pages/SettingsPreferences.tsx:733
+#: desktop/src/pages/SettingsPreferences.tsx:744
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] ""
@@ -6469,8 +6470,8 @@ msgid "App"
 msgstr ""
 
 #: desktop/src/pages/Preferences.tsx:32
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Behavior"
 msgstr ""
 
@@ -6499,7 +6500,6 @@ msgid "Online Checks"
 msgstr ""
 
 #: desktop/src/pages/Preferences.tsx:51
-#: desktop/src/pages/SettingsPreferences.tsx:258
 msgid "YARA Rules"
 msgstr ""
 
@@ -6580,7 +6580,7 @@ msgid "Add Path"
 msgstr ""
 
 #: desktop/src/pages/Profiles.tsx:108 desktop/src/pages/Profiles.tsx:111
-#: desktop/src/pages/SettingsPreferences.tsx:651
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Pattern"
 msgstr ""
 
@@ -6694,8 +6694,8 @@ msgstr ""
 
 #: desktop/src/pages/Profiles.tsx:255 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Quarantine.tsx:453 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete"
 msgstr ""
 
@@ -7448,8 +7448,8 @@ msgstr ""
 msgid "Scan with VirusTotal"
 msgstr ""
 
-#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/Scan.tsx:308 desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "API Key"
 msgstr ""
 
@@ -7816,8 +7816,8 @@ msgid "Quit completely"
 msgstr ""
 
 #: desktop/src/pages/SettingsPreferences.tsx:185
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Always ask"
 msgstr ""
 
@@ -7829,188 +7829,192 @@ msgstr ""
 msgid "Unable to open the YARA rules folder: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:258
-msgid ""
-"Add local YARA rules that ClamAV can load during standalone scans. This "
-"rules folder is not downloaded or updated automatically; optional YARA Forge "
-"rules are configured in the YARA-X section below."
+#: desktop/src/pages/SettingsPreferences.tsx:260
+#: desktop/src/pages/SettingsPreferences.tsx:261
+msgid "Local ClamAV YARA rules"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:263
+msgid ""
+"Add local YARA rules that ClamAV loads during standalone scans. This folder "
+"is not downloaded or updated automatically."
+msgstr ""
+
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Rules Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:259
+#: desktop/src/pages/SettingsPreferences.tsx:264
 msgid "Only regular .yar and .yara files in this folder are loaded."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:262
+#: desktop/src/pages/SettingsPreferences.tsx:267
 msgid ""
 "Rules are used only with the standalone clamscan backend. Automatic scanning "
 "selects it when rules are present; an explicitly selected daemon backend "
 "cannot load these rules."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:263
+#: desktop/src/pages/SettingsPreferences.tsx:268
 msgid ""
 "Use rules only from sources you trust. ClamAV supports a subset of YARA "
 "rules."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:265
+#: desktop/src/pages/SettingsPreferences.tsx:270
 msgid "Suggested documentation"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:267
+#: desktop/src/pages/SettingsPreferences.tsx:272
 msgid ""
 "These links explain the rule format. Nothing is downloaded or enabled "
 "automatically; add only rules you have reviewed."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Example rules copied"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Could not copy example rules: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:268
+#: desktop/src/pages/SettingsPreferences.tsx:273
 msgid "Copy example rules"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:269
+#: desktop/src/pages/SettingsPreferences.tsx:274
 msgid ""
 "The example is ClamAV-compatible and inert until you copy it into your rules "
 "folder as a .yar file and review it."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:272
+#: desktop/src/pages/SettingsPreferences.tsx:277
 msgid "Choose Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:273
+#: desktop/src/pages/SettingsPreferences.tsx:278
 msgid "Open Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:295
+#: desktop/src/pages/SettingsPreferences.tsx:303
 msgid "Core"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:295
+#: desktop/src/pages/SettingsPreferences.tsx:303
 msgid "High-confidence rules with the fewest false positives."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:296
+#: desktop/src/pages/SettingsPreferences.tsx:304
 msgid "Extended"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:296
+#: desktop/src/pages/SettingsPreferences.tsx:304
 msgid ""
 "More rules, including some with a higher false-positive rate. Check every "
 "match before you act on it."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:305
 msgid "Full"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:297
+#: desktop/src/pages/SettingsPreferences.tsx:305
 msgid ""
 "All rules, including noisy ones. Expect false positives on ordinary files "
 "and check every match before you act on it."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:315
+#: desktop/src/pages/SettingsPreferences.tsx:323
 msgid "YARA rules are up to date"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:317
+#: desktop/src/pages/SettingsPreferences.tsx:325
 msgid "Could not update YARA rules: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:333
+#: desktop/src/pages/SettingsPreferences.tsx:341
 msgid "Downloading and compiling rules…"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:335
+#: desktop/src/pages/SettingsPreferences.tsx:343
 msgid "Release {release}, {count} rule"
 msgid_plural "Release {release}, {count} rules"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:336
+#: desktop/src/pages/SettingsPreferences.tsx:344
 msgid "Not downloaded"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid "YARA-X"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:341
+#: desktop/src/pages/SettingsPreferences.tsx:349
 msgid ""
-"Also scan files with community YARA rules from YARA Forge. Matches appear in "
-"the threat list as rule matches and are never moved to quarantine "
-"automatically."
+"Scan files with community YARA rules from YARA Forge, with optional local "
+"ClamAV YARA rules below. Matches appear in the threat list as rule matches "
+"and are never moved to quarantine automatically."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:342
+#: desktop/src/pages/SettingsPreferences.tsx:350
 msgid "This build of Linux Defender does not include the YARA-X engine."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "Enable YARA-X Rules"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:343
+#: desktop/src/pages/SettingsPreferences.tsx:351
 msgid "The selected rule package is downloaded when you turn this on."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:344
+#: desktop/src/pages/SettingsPreferences.tsx:352
 msgid "Rule Package"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:345
+#: desktop/src/pages/SettingsPreferences.tsx:353
 msgid ""
 "Scans you start in Linux Defender and device scans use YARA-X. Scheduled "
 "scans use ClamAV only."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:355
 msgid "Rules"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:347
+#: desktop/src/pages/SettingsPreferences.tsx:356
 msgid "Rules are checked for updates once a week while Linux Defender runs."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:348
+#: desktop/src/pages/SettingsPreferences.tsx:357
 msgid "Last checked {date}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:349
+#: desktop/src/pages/SettingsPreferences.tsx:358
 msgid "{count} rule could not be compiled and is skipped."
 msgid_plural "{count} rules could not be compiled and are skipped."
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:350
+#: desktop/src/pages/SettingsPreferences.tsx:359
 msgid ""
 "The release did not publish a checksum, so the download could not be "
 "verified."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:351
+#: desktop/src/pages/SettingsPreferences.tsx:360
 msgid "Update Rules Now"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:353
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Information"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:354
+#: desktop/src/pages/SettingsPreferences.tsx:365
 msgid ""
 "Rule packages come from the YARA Forge project, which collects rules from "
 "many public repositories. Linux Defender downloads them from the YARA Forge "
@@ -8018,7 +8022,7 @@ msgid ""
 "with each release; they are not part of Linux Defender."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:355
+#: desktop/src/pages/SettingsPreferences.tsx:366
 msgid ""
 "Each rule keeps the license of its source, for example the Detection Rule "
 "License (DRL) 1.1, CC BY-SA 4.0, BSD or Apache 2.0. The downloaded package "
@@ -8026,736 +8030,736 @@ msgid ""
 "share rules or matches, credit the authors as their license requires."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:356
+#: desktop/src/pages/SettingsPreferences.tsx:367
 msgid "Engine: YARA-X {version}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "About YARA Forge"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:357
+#: desktop/src/pages/SettingsPreferences.tsx:368
 msgid "Detection Rule License 1.1"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:363
+#: desktop/src/pages/SettingsPreferences.tsx:374
 msgid "Light"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:364
+#: desktop/src/pages/SettingsPreferences.tsx:375
 msgid "Dark"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:365
+#: desktop/src/pages/SettingsPreferences.tsx:376
 msgid "High Contrast"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:366
+#: desktop/src/pages/SettingsPreferences.tsx:377
 msgid "Sepia"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:370
+#: desktop/src/pages/SettingsPreferences.tsx:381
 msgid "Automatic (system theme)"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:371
+#: desktop/src/pages/SettingsPreferences.tsx:382
 msgid "System"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:407
+#: desktop/src/pages/SettingsPreferences.tsx:418
 msgid "Unable to read theme stylesheets: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:423
+#: desktop/src/pages/SettingsPreferences.tsx:434
 msgid "Unable to create the custom stylesheet: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:431
-#: desktop/src/pages/SettingsPreferences.tsx:513
+#: desktop/src/pages/SettingsPreferences.tsx:442
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Unable to load the theme stylesheet: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:441
+#: desktop/src/pages/SettingsPreferences.tsx:452
 msgid "Unable to open the themes folder: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:453
+#: desktop/src/pages/SettingsPreferences.tsx:464
 msgid "Unable to read file manager integrations: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:470
+#: desktop/src/pages/SettingsPreferences.tsx:481
 msgid "{name} integration removed"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:472
+#: desktop/src/pages/SettingsPreferences.tsx:483
 msgid "{name} integration repaired"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:473
+#: desktop/src/pages/SettingsPreferences.tsx:484
 msgid "{name} integration installed"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "install"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "repair"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:476
+#: desktop/src/pages/SettingsPreferences.tsx:487
 msgid "remove"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:477
+#: desktop/src/pages/SettingsPreferences.tsx:488
 msgid "Integration {action} failed: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:489
+#: desktop/src/pages/SettingsPreferences.tsx:500
 msgid ""
 "Override the application language. Restart Linux Defender to apply a "
 "language change."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:491
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:502
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Restart Linux Defender to apply the new language"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:492
+#: desktop/src/pages/SettingsPreferences.tsx:503
 msgid "Automatic (system language)"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:493
+#: desktop/src/pages/SettingsPreferences.tsx:504
 msgid "Restart Now"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:496
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:507
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid "Window Behavior"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:496
+#: desktop/src/pages/SettingsPreferences.tsx:507
 msgid "Configure what happens when closing the main window."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:497
+#: desktop/src/pages/SettingsPreferences.tsx:508
 msgid "When closing window"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Start in System Tray"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:498
+#: desktop/src/pages/SettingsPreferences.tsx:509
 msgid "Launch in the background and show only the tray icon."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:499
+#: desktop/src/pages/SettingsPreferences.tsx:510
 msgid ""
 "System tray is not available. Window behavior settings require an active "
 "system tray."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:500
+#: desktop/src/pages/SettingsPreferences.tsx:511
 msgid "Startup"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:501
+#: desktop/src/pages/SettingsPreferences.tsx:512
 msgid "Launch at login"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:514
 msgid "Appearance"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:503
+#: desktop/src/pages/SettingsPreferences.tsx:514
 msgid ""
 "Choose a colour theme or load your own stylesheet from the themes folder."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid "Theme"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:504
+#: desktop/src/pages/SettingsPreferences.tsx:515
 msgid ""
 "High Contrast and Sepia keep their own accent. Custom stylesheets are plain "
 "CSS, limited to 256 KB, and cannot load remote resources."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:508
-#: desktop/src/pages/SettingsPreferences.tsx:509
+#: desktop/src/pages/SettingsPreferences.tsx:519
+#: desktop/src/pages/SettingsPreferences.tsx:520
 msgid "Custom: {name}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:510
+#: desktop/src/pages/SettingsPreferences.tsx:521
 msgid "Custom stylesheet…"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:512
+#: desktop/src/pages/SettingsPreferences.tsx:523
 msgid "Open Themes Folder"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:513
+#: desktop/src/pages/SettingsPreferences.tsx:524
 msgid "Reload"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:517
+#: desktop/src/pages/SettingsPreferences.tsx:528
 msgid "Match desktop accent color"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:518
+#: desktop/src/pages/SettingsPreferences.tsx:529
 msgid "Follow the desktop accent instead of Guardian green."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Window Appearance"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:533
+#: desktop/src/pages/SettingsPreferences.tsx:544
 msgid "Choose how the application window frame is drawn."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid "Use System Title Bar"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:534
+#: desktop/src/pages/SettingsPreferences.tsx:545
 msgid ""
 "Turn this off to draw minimize, maximize, and close controls inside Linux "
 "Defender. Restart to apply."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:536
+#: desktop/src/pages/SettingsPreferences.tsx:547
 msgid "Restart Linux Defender to apply the title bar change"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:540
+#: desktop/src/pages/SettingsPreferences.tsx:551
 msgid "Scan Behavior"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:541
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Show Live Scan Progress"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:541
+#: desktop/src/pages/SettingsPreferences.tsx:552
 msgid "Display files being scanned in real time."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Desktop Notifications"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:542
+#: desktop/src/pages/SettingsPreferences.tsx:553
 msgid "Allow scan, update, device, and VirusTotal notifications."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid "Update inactivity timeout (minutes)"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:545
+#: desktop/src/pages/SettingsPreferences.tsx:556
 msgid ""
 "Minutes without output before stopping a manual database update. Active "
 "updates have no total time limit."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
-#: desktop/src/pages/SettingsPreferences.tsx:559
+#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "File Manager Integration"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid ""
 "Add context menu actions for supported file managers. Installed packages "
 "stage these automatically; other formats can add them here."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:558
+#: desktop/src/pages/SettingsPreferences.tsx:569
 msgid "Configure Integration"
 msgstr ""
 
 #. Translators: 'Scan with Linux Defender' is the installed file-manager menu label; keep it in English.
-#: desktop/src/pages/SettingsPreferences.tsx:560
+#: desktop/src/pages/SettingsPreferences.tsx:571
 msgid ""
 "Install, repair, or remove 'Scan with Linux Defender' context menu actions."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:569
+#: desktop/src/pages/SettingsPreferences.tsx:580
 msgid "Partially installed"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "Not available"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:571
+#: desktop/src/pages/SettingsPreferences.tsx:582
 msgid "missing"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Repair"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:572
+#: desktop/src/pages/SettingsPreferences.tsx:583
 msgid "Install"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:603
+#: desktop/src/pages/SettingsPreferences.tsx:614
 msgid "This exclusion already exists"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:619
+#: desktop/src/pages/SettingsPreferences.tsx:630
 msgid "Unable to choose exclusions: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:628
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Preset Exclusions"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:628
+#: desktop/src/pages/SettingsPreferences.tsx:639
 msgid "Common directories to exclude from scanning. Changes save immediately."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid "Custom Exclusions"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:639
+#: desktop/src/pages/SettingsPreferences.tsx:650
 msgid ""
 "Select files or folders, or enter an absolute file path or pattern. Changes "
 "save immediately."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:656
 msgid "Exclusion pattern"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:645
+#: desktop/src/pages/SettingsPreferences.tsx:656
 msgid "/path/to/exclude or *.tmp"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:651
+#: desktop/src/pages/SettingsPreferences.tsx:662
 msgid "Directory"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:653
+#: desktop/src/pages/SettingsPreferences.tsx:664
 msgid "Remove {pattern}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "General"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Automatically scan storage devices when they are connected."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Enable Device Auto-Scan"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Device Types"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Select which kinds of mounted devices may be scanned."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Options"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Max Device Size (GB)"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "0 means no size limit; devices larger than 10,000 GB are not accepted."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Scan Delay (seconds)"
 msgstr ""
 
 #. Translators: The en dash marks the inclusive 0–60-second delay range; use your language's usual range typography.
-#: desktop/src/pages/SettingsPreferences.tsx:669
+#: desktop/src/pages/SettingsPreferences.tsx:680
 msgid "Wait after mounting before scanning (0–60 seconds)."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Auto-Quarantine Threats"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Notifications"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Show desktop notifications for device scan events."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:672
+#: desktop/src/pages/SettingsPreferences.tsx:683
 msgid "Desktop notifications are globally disabled in Behavior."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:685
+#: desktop/src/pages/SettingsPreferences.tsx:696
 msgid "VirusTotal API keys must be exactly 64 hexadecimal characters"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:688
-#: desktop/src/pages/SettingsPreferences.tsx:716
+#: desktop/src/pages/SettingsPreferences.tsx:699
+#: desktop/src/pages/SettingsPreferences.tsx:727
 msgid "Unable to save the API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:694
-#: desktop/src/pages/SettingsPreferences.tsx:722
+#: desktop/src/pages/SettingsPreferences.tsx:705
+#: desktop/src/pages/SettingsPreferences.tsx:733
 msgid "Unable to delete the API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "Keys are stored in the operating system keyring or the explicitly enabled "
 "compatibility fallback; they are never returned to the interface."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:77
 msgid "Configured ({masked}) using {backend}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:78
 msgid "masked"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Keyring is locked"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Keyring unavailable"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:84
 msgid "Not configured"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Exactly 64 hexadecimal characters."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Save Key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Get a free API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete Key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "When API key is missing"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Open VirusTotal website"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Show notification only"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Automatic hash check"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "After a scan, check file hashes with VirusTotal. Files are not uploaded. "
 "Requires a configured key; limited to 20 files per scan."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Request Limits"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "The defaults match the free tier. Raise them if your API key allows more "
 "requests; 0 turns a limit off and leaves throttling to VirusTotal."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Requests per Minute"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Requests per Day"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Counted across restarts."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "Free tier: 4 requests per minute, 500 per day. Files up to 650 MB can be "
 "scanned."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:709
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Open URL inspection"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid "Delete VirusTotal API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:698
+#: desktop/src/pages/SettingsPreferences.tsx:709
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "use VirusTotal scanning."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:712
+#: desktop/src/pages/SettingsPreferences.tsx:723
 #: desktop/src/pages/Urlscan.tsx:133
 msgid "Enter your urlscan API key."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:713
+#: desktop/src/pages/SettingsPreferences.tsx:724
 msgid "The urlscan API key cannot contain spaces."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Paste the API key from your urlscan.io account settings."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/Urlscan.tsx:389
 msgid "Get an API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Open urlscan.io website"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "urlscan.io visits websites in a remote browser and records page activity. It "
 "is not a local file scan or an antivirus verdict."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "Submitting a URL shares it with urlscan.io, including its query string, and "
 "can expose private or internal addresses. Never submit login links, session "
 "tokens, or confidential information."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid "Delete urlscan.io API key"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:725
+#: desktop/src/pages/SettingsPreferences.tsx:736
 msgid ""
 "This removes the key from secure storage. You will need to enter it again to "
 "submit URLs to urlscan.io."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:740
+#: desktop/src/pages/SettingsPreferences.tsx:751
 msgid "Unable to read debug logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:748
+#: desktop/src/pages/SettingsPreferences.tsx:759
 msgid "Unable to read system information: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:755
+#: desktop/src/pages/SettingsPreferences.tsx:766
 msgid "ZIP archives"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:756
+#: desktop/src/pages/SettingsPreferences.tsx:767
 msgid "All files"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:758
+#: desktop/src/pages/SettingsPreferences.tsx:769
 msgid "Logs exported successfully"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:760
+#: desktop/src/pages/SettingsPreferences.tsx:771
 msgid "Unable to export logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:772
+#: desktop/src/pages/SettingsPreferences.tsx:783
 msgid "{count} log file cleared"
 msgid_plural "{count} log files cleared"
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:775
+#: desktop/src/pages/SettingsPreferences.tsx:786
 msgid "Unable to clear logs: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:782
+#: desktop/src/pages/SettingsPreferences.tsx:793
 msgid "Linux Defender System Information"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:784
+#: desktop/src/pages/SettingsPreferences.tsx:795
 msgid "Installation Type: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:785
+#: desktop/src/pages/SettingsPreferences.tsx:796
 msgid "Distribution: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:786
+#: desktop/src/pages/SettingsPreferences.tsx:797
 msgid "Desktop Environment: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:787
+#: desktop/src/pages/SettingsPreferences.tsx:798
 msgid "Rust Runtime: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:788
+#: desktop/src/pages/SettingsPreferences.tsx:799
 msgid "Tauri Runtime: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:789
+#: desktop/src/pages/SettingsPreferences.tsx:800
 msgid "Platform: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:790
+#: desktop/src/pages/SettingsPreferences.tsx:801
 msgid "Architecture: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:791
+#: desktop/src/pages/SettingsPreferences.tsx:802
 msgid "Version: {value}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:795
+#: desktop/src/pages/SettingsPreferences.tsx:806
 msgid "System information copied to clipboard"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:797
+#: desktop/src/pages/SettingsPreferences.tsx:808
 msgid "Unable to copy system information: {error}"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:813
 msgid "Logging Settings"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:802
+#: desktop/src/pages/SettingsPreferences.tsx:813
 msgid "Higher levels produce more detailed logs and apply immediately."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:803
+#: desktop/src/pages/SettingsPreferences.tsx:814
 msgid "Log Level"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:804
+#: desktop/src/pages/SettingsPreferences.tsx:815
 msgid "Log File Location"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:817
 msgid "Log Management"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:806
+#: desktop/src/pages/SettingsPreferences.tsx:817
 msgid ""
 "Export a ZIP archive for support or permanently clear the application logs."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:807
+#: desktop/src/pages/SettingsPreferences.tsx:818
 msgid "Current Log Size"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:819
 msgid "Export Logs"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:808
+#: desktop/src/pages/SettingsPreferences.tsx:819
 msgid "Save all sanitized debug logs to a ZIP archive."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "Clear Logs"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "This permanently deletes all debug log files."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:809
+#: desktop/src/pages/SettingsPreferences.tsx:820
 msgid "Clear"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:811
+#: desktop/src/pages/SettingsPreferences.tsx:822
 msgid "System Information"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:811
+#: desktop/src/pages/SettingsPreferences.tsx:822
 msgid "Useful for troubleshooting and bug reports."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Installation Type"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Distribution"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Desktop Environment"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Rust Runtime"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Tauri Runtime"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Platform"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy System Info"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Copy all system information to the clipboard."
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:812
+#: desktop/src/pages/SettingsPreferences.tsx:823
 msgid "Loading system information…"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid "Clear logs"
 msgstr ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid ""
 "This permanently deletes {count} log file totaling {size}. This action "
 "cannot be undone."
@@ -8765,7 +8769,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: desktop/src/pages/SettingsPreferences.tsx:814
+#: desktop/src/pages/SettingsPreferences.tsx:825
 msgid "Delete Logs"
 msgstr ""
 

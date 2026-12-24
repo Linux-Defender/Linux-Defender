@@ -261,7 +261,7 @@ accessibility work while adopting safe upstream ideas additively.
   the same order and keep `website/src/components/ProductPreview.astro` in
   sync with the sidebar footer.
 - **Preferences** (`pages/Preferences.tsx` plus `SettingsPreferences.tsx` and
-  `ConfigPreferences.tsx`): 12 categories including the combined YARA Rules page (local ClamAV rules plus the optional YARA-X section);
+  `ConfigPreferences.tsx`): 12 categories including the combined YARA Rules page (top YARA-X card with Rules and Local ClamAV YARA rules groups inside it);
   deep-link `args.section`; selecting a category from the Guide index or a section
   jump updates the selected category and focuses its panel (the panel carries the
   category id as its focus target); optimistic per-key
@@ -275,17 +275,19 @@ accessibility work while adopting safe upstream ideas additively.
   Preferences is open, batches all pending privileged edits into one save; the
   explicit Save & Apply button and the Save category remain available. Path lists can
   be reordered by drag or up/down buttons, and provider rows show external-link icons.
-  The help row carries a **Learn more** link to the selected category's matching guide, and Appearance, Language, YARA Rules, YARA-X and System Information sections carry their own contextual **Learn more** links to the matching guide anchors; the help row also offers **Guide index**. Appearance carries the theme picker and a separate **Match desktop accent color**
+  The help row carries a **Learn more** link to the selected category's matching guide, and Appearance, Language, the YARA-X card, its Local ClamAV YARA rules group and System Information carry their own contextual **Learn more** links to the matching guide anchors; the help row also offers **Guide index**. Appearance carries the theme picker and a separate **Match desktop accent color**
   checkbox, off by default; checked, it follows the desktop accent live and after
   restart, while High Contrast, Sepia and custom stylesheets keep their own accent
   and disable the checkbox until a theme that follows the desktop is selected.
-  **YARA Rules** combines the local ClamAV rules section (rules folder path,
-  Choose/Open Folder, suggested documentation, and the copyable inert example)
-  and the optional YARA-X section (enable/disable, Core/Extended/Full package
-  choice, status/skipped-rule count, **Update Rules Now**, engine version,
-  license/YARA Forge links, and the clear rule-match/manual-review warning). The
-  local folder and YARA-X remain separate backends, and legacy `yara_x` deep
-  links resolve to the merged category. In **Scanner**, **Daemon Status** uses
+  **YARA Rules** leads with the optional YARA-X card (enable/disable,
+  Core/Extended/Full package choice, weekly-update note, and the **Rules**
+  group with status/skipped-rule count and **Update Rules Now**). The
+  **Local ClamAV YARA rules** group sits inside that same card (rules folder
+  path, Choose/Open Folder, suggested documentation, and the copyable inert
+  example), with **Information** (engine version, license/YARA Forge links,
+  and the clear rule-match/manual-review warning) below. The local folder and
+  YARA-X remain separate backends, and legacy `yara_x` deep links resolve to
+  the merged category. In **Scanner**, **Daemon Status** uses
   `scannerSummaryText` to say **Daemon connected**, **Using clamscan because the
   daemon is unavailable** for Auto's fallback, or **Using clamscan** when that
   backend was chosen explicitly; the clamd connection error appears only for an

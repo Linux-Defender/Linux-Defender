@@ -254,8 +254,13 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
     }
   };
 
-  return <div className="settings-preferences">
-    <Section title={_("YARA Rules")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" description={_("Add local YARA rules that ClamAV can load during standalone scans. This rules folder is not downloaded or updated automatically; optional YARA Forge rules are configured in the YARA-X section below.")}>
+  const localRules = (
+    <div className="yara-rule-group">
+      <div className="section-heading-row">
+        <h3 className="section-heading">{_("Local ClamAV YARA rules")}</h3>
+        <HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/settings/#local-yara-rules" ariaLabel={_("Learn more about {section}", { section: _("Local ClamAV YARA rules") })} />
+      </div>
+      <p>{_("Add local YARA rules that ClamAV loads during standalone scans. This folder is not downloaded or updated automatically.")}</p>
       <Field label={_("Rules Folder")} detail={_("Only regular .yar and .yara files in this folder are loaded.")}>
         <input type="text" value={directory} onChange={(event) => setDirectory(event.target.value)} onBlur={() => void saveSetting("yara_rules_directory", directory.trim())} />
       </Field>
@@ -272,8 +277,11 @@ function YaraPage({ settings, saveSetting }: { settings: Settings; saveSetting: 
         <button type="button" onClick={() => void chooseDirectory()}>{_("Choose Folder")}</button>
         <button type="button" disabled={!directory.trim()} onClick={() => void openDirectory()}>{_("Open Folder")}</button>
       </div>
-    </Section>
-    <YaraXSettings settings={settings} saveSetting={saveSetting} />
+    </div>
+  );
+
+  return <div className="settings-preferences">
+    <YaraXSettings settings={settings} saveSetting={saveSetting} localRules={localRules} />
   </div>;
 }
 
@@ -297,7 +305,7 @@ const YARA_TIERS = [
   { id: "full", label: () => _("Full"), detail: () => _("All rules, including noisy ones. Expect false positives on ordinary files and check every match before you act on it.") },
 ];
 
-function YaraXSettings({ settings, saveSetting }: { settings: Settings; saveSetting: SaveSetting }) {
+function YaraXSettings({ settings, saveSetting, localRules }: { settings: Settings; saveSetting: SaveSetting; localRules: ReactNode }) {
   const [status, setStatus] = useState<YaraStatus | null>(null);
   const [busy, setBusy] = useState(false);
   const enabled = valueBoolean(settings, "yara_enabled", false);
@@ -338,17 +346,20 @@ function YaraXSettings({ settings, saveSetting }: { settings: Settings; saveSett
   const unavailable = status?.available === false;
 
   return <>
-    <Section title={_("YARA-X")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" description={_("Also scan files with community YARA rules from YARA Forge. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
+    <Section title={_("YARA-X")} help="https://linux-defender.github.io/Linux-Defender/docs/guides/yara/" description={_("Scan files with community YARA rules from YARA Forge, with optional local ClamAV YARA rules below. Matches appear in the threat list as rule matches and are never moved to quarantine automatically.")}>
       {unavailable && <p className="notice warning">{_("This build of Linux Defender does not include the YARA-X engine.")}</p>}
       <Field label={_("Enable YARA-X Rules")} detail={_("The selected rule package is downloaded when you turn this on.")}><input type="checkbox" checked={enabled} disabled={busy || unavailable} onChange={(event) => void toggle(event.target.checked)} /></Field>
       <Field label={_("Rule Package")} detail={tierInfo.detail()}><select value={tier} disabled={busy || unavailable} onChange={(event) => void selectTier(event.target.value)}>{YARA_TIERS.map((entry) => <option key={entry.id} value={entry.id}>{entry.label()}</option>)}</select></Field>
       <p className="muted">{_("Scans you start in Linux Defender and device scans use YARA-X. Scheduled scans use ClamAV only.")}</p>
-    </Section>
-    <Section title={_("Rules")} description={_("Rules are checked for updates once a week while Linux Defender runs.")}>
-      <Field label={_("Status")} detail={checked ? _("Last checked {date}", { date: checked }) : undefined}><span>{statusText}</span></Field>
-      {state?.skipped_total ? <p>{ngettext("{count} rule could not be compiled and is skipped.", "{count} rules could not be compiled and are skipped.", state.skipped_total, { count: String(state.skipped_total) })}</p> : null}
-      {status?.installed && state?.digest_verified === false ? <p>{_("The release did not publish a checksum, so the download could not be verified.")}</p> : null}
-      <div className="button-row"><button type="button" disabled={busy || unavailable} onClick={() => void update(tier, true)}>{_("Update Rules Now")}</button></div>
+      <div className="yara-rule-group">
+        <h3 className="section-heading">{_("Rules")}</h3>
+        <p>{_("Rules are checked for updates once a week while Linux Defender runs.")}</p>
+        <Field label={_("Status")} detail={checked ? _("Last checked {date}", { date: checked }) : undefined}><span>{statusText}</span></Field>
+        {state?.skipped_total ? <p>{ngettext("{count} rule could not be compiled and is skipped.", "{count} rules could not be compiled and are skipped.", state.skipped_total, { count: String(state.skipped_total) })}</p> : null}
+        {status?.installed && state?.digest_verified === false ? <p>{_("The release did not publish a checksum, so the download could not be verified.")}</p> : null}
+        <div className="button-row"><button type="button" disabled={busy || unavailable} onClick={() => void update(tier, true)}>{_("Update Rules Now")}</button></div>
+      </div>
+      {localRules}
     </Section>
     <Section title={_("Information")}>
       <p>{_("Rule packages come from the YARA Forge project, which collects rules from many public repositories. Linux Defender downloads them from the YARA Forge releases on GitHub and checks them against the SHA-256 checksum published with each release; they are not part of Linux Defender.")}</p>

@@ -6,6 +6,34 @@ Date: 2026-12-23. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-23, for the next model)
 
+### Update 2026-12-23 (YARA-X-first merged card refinement)
+
+- `desktop/src/pages/SettingsPreferences.tsx` now puts the optional **YARA-X**
+  card first on the merged **YARA Rules** page. The **Rules** status/update
+  group and the **Local ClamAV YARA rules** group (`.yara-rule-group` in
+  `desktop/src/styles.css`) share that top card, with **Information** below.
+  Every local folder control, YARA-X control, guide link, setting key, default
+  EICAR rule, legacy `yara_x` alias and backend boundary is preserved.
+- `scripts/check-yara-boundary.py` (11 tests) now fails closed unless YARA-X
+  leads, the local group is inside the top card before Information and no
+  separate local section returns; `desktop/a11y/flows.mjs` asserts the top
+  heading, same top card, local content inside and order. `check-guide-index.py`
+  (19 tests), layout-fit (44 tests), MDX mirrors (3 tests), catalog/POT checks
+  (2,045 messages; Japanese draft 1,388/2,045), live docs, MDX mirrors, the
+  0.8.0 post update note, UI inventory, DESIGN, scripts index, README,
+  changelog and ledgers are synced additively.
+- Proof: desktop typecheck/build, 189 Bun tests, 56 desktop axe runs, 48
+  Playwright flows, 11 YARA-boundary tests, 19 guide-index tests, 44 layout-fit
+  tests, 3 MDX tests, cross-layer contracts, translation/POT checks, website
+  check/build (51 pages), 34 website axe runs, 14/14 pixel-identical screenshot
+  recapture with refreshed `screenshots/verified.json` digest (manifest and
+  AppStream pins unchanged), and visual inspection of the rendered 900x700
+  page. Full static/deep audit and workflows are checked on the pushed tip.
+  Boundary unchanged: no live privileged/Polkit action, package install,
+  service change, desktop pointer/tray click, external submission, store
+  upload or real malware sample was run. `v0.8.1` remains the latest published
+  release.
+
 ### Update 2026-12-23 (YARA Rules and YARA-X merged into one Preferences page)
 
 - `desktop/src/pages/Preferences.tsx` and `desktop/src/pages/SettingsPreferences.tsx`

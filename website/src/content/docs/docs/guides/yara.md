@@ -3,7 +3,7 @@ title: Scan with YARA rules
 description: Add YARA-X and community rules from YARA Forge as a second engine next to ClamAV, or use a local rules folder with ClamAV.
 ---
 
-Linux Defender can check files with [YARA-X](https://virustotal.github.io/yara-x/) and a rule package from [YARA Forge](https://yarahq.github.io/) after ClamAV has scanned them. It is off by default. Turn it on in **Preferences → YARA Rules → YARA-X → Enable YARA-X Rules**; Linux Defender then downloads the selected package. The same **Preferences → YARA Rules** page keeps the local **YARA Rules** folder for `.yar`/`.yara` files passed to standalone `clamscan` scans.
+Linux Defender can check files with [YARA-X](https://virustotal.github.io/yara-x/) and a rule package from [YARA Forge](https://yarahq.github.io/) after ClamAV has scanned them. It is off by default. Turn it on in **Preferences → YARA Rules → YARA-X → Enable YARA-X Rules**; Linux Defender then downloads the selected package. The same **Preferences → YARA Rules** page keeps a **Local ClamAV YARA rules** group in the top **YARA-X** card for `.yar`/`.yara` files passed to standalone `clamscan` scans.
 
 ## Rule packages
 
@@ -60,4 +60,4 @@ The engine is a build option of the desktop app. In a build without it the setti
 
 ## Local ClamAV YARA rules
 
-This is separate from YARA-X. The **YARA Rules** section of **Preferences → YARA Rules** configures a local folder of `.yar`/`.yara` files that the standalone `clamscan` backend loads next to the host ClamAV database. Both features share that one Preferences page, but the local folder is not passed to YARA-X and YARA-X Forge packages are not passed to `clamscan`. ClamAV implements a subset of YARA syntax and refuses a YARA-only scan without a readable ClamAV database. The one built-in EICAR-test rule and the user-managed rules folder are unchanged; see [scan backends](/Linux-Defender/docs/reference/scan-backends/) for their bounds.
+This is separate from YARA-X. The **Local ClamAV YARA rules** group in the top **YARA-X** card of **Preferences → YARA Rules** configures a local folder of `.yar`/`.yara` files that the standalone `clamscan` backend loads next to the host ClamAV database. Both features share one Preferences card and page, but the local folder is not passed to YARA-X and YARA-X Forge packages are not passed to `clamscan`. ClamAV implements a subset of YARA syntax and refuses a YARA-only scan without a readable ClamAV database. The one built-in EICAR-test rule and the user-managed rules folder are unchanged; see [scan backends](/Linux-Defender/docs/reference/scan-backends/) for their bounds.

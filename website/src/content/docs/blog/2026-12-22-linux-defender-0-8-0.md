@@ -45,7 +45,7 @@ The built-in **EICAR self-test** is isolated from real results: it is labeled **
 
 **Preferences → YARA-X** enables a second engine using a YARA Forge rule package (`core`, `extended`, or `full`) after a published SHA-256 checksum verifies the download. Rules update weekly, stay owner-only, and run after ClamAV on scans you start and device scans; scheduled scans remain ClamAV-only. Matches appear as **Rule match (YARA)** indicators named `YARA.<rule>`, are never quarantined automatically, and are available from the CLI through `linux-defender yara status|update|scan`. YARA-X is optional; ClamAV remains the primary engine.
 
-*Update:* subsequent releases merge local YARA rules and YARA-X into one **Preferences → YARA Rules** page, with local ClamAV rules first and the **YARA-X** section below; the backends and scanned behavior above are unchanged. See the [YARA guide](/Linux-Defender/docs/guides/yara/).
+*Update:* subsequent releases merge local YARA rules and YARA-X into one **Preferences → YARA Rules** page, led by the **YARA-X** card with a **Local ClamAV YARA rules** group inside the same card; the backends and scanned behavior above are unchanged. See the [YARA guide](/Linux-Defender/docs/guides/yara/).
 
 ### Release engineering, security and documentation
 
