@@ -85,7 +85,7 @@ YARA-X runs after ClamAV on scans started in Linux Defender and on device scans,
 
 ## Website URL inspection
 
-**Website URL** in the Scan page opens one inspection view with a **Both services** mode by default. With an API key configured for each service, one confirmation sends the URL to urlscan.io and VirusTotal; the page shows each report separately plus a conservative combined assessment. A VirusTotal detection wins, a still-pending or failed analysis is never called clean, and a single answered service is marked partial. urlscan returns a submission receipt for later review, not a verdict. Configure or remove keys in **Preferences → VirusTotal** and **Preferences → urlscan.io**. Nothing is sent before you confirm.
+**Website URL** in the Scan page checks the URL automatically with both VirusTotal and urlscan when both API keys are configured, or with the configured service when one is missing. One confirmation sends the URL to the services that will run, and the page shows each report separately plus a conservative combined assessment; a missing key is shown inline with an **Add … API key** action and the result is marked **Partial** instead of clean. A VirusTotal detection wins, a still-pending or failed analysis is never called clean, and urlscan returns a submission receipt for later review, not a verdict. An optional **Advanced: choose one service** control allows a deliberate single-provider check. Configure or remove keys in **Preferences → VirusTotal** and **Preferences → urlscan.io**. Nothing is sent before you confirm.
 
 
 

@@ -160,6 +160,8 @@ python3 scripts/tests/test_fleet3_fixes.py >/dev/null || fail "fleet wave 3 fixe
 python3 scripts/tests/test_repo_consistency.py >/dev/null || fail "workflow count guard tests"
 python3 scripts/check-yara-boundary.py || fail "YARA boundary"
 python3 scripts/tests/test_yara_boundary.py >/dev/null || fail "YARA guard tests"
+python3 scripts/check-url-inspection-boundary.py || fail "URL inspection boundary"
+python3 scripts/tests/test_url_inspection_boundary.py >/dev/null || fail "URL inspection boundary guard tests"
 python3 scripts/check-clamav-upgrade-guidance.py || fail "ClamAV upgrade guidance"
 python3 scripts/tests/test_clamav_upgrade_guidance.py >/dev/null || fail "ClamAV upgrade guidance tests"
 

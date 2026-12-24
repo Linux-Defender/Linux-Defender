@@ -1,6 +1,7 @@
 /** Pure helpers for combined website URL inspection. No network or side effects. */
 export type UrlProvider = "urlscan" | "virustotal";
-export type InspectionMode = UrlProvider | "both";
+export type InspectionMode = "auto" | UrlProvider;
+export type ProviderAvailability = Partial<Record<UrlProvider, boolean>>;
 
 export type UrlscanSubmission = {
   uuid: string;
@@ -20,19 +21,39 @@ export type VirusTotalSubmission = {
 
 export type CombinedVerdict = "clean" | "detected" | "pending" | "partial" | "unavailable";
 
-/** Services that can actually be used in the current mode. */
-export function activeProviders(mode: InspectionMode): UrlProvider[] {
-  return mode === "both" ? ["urlscan", "virustotal"] : [mode];
+/** Every service an inspection mode wants to cover. */
+export function modeProviders(mode: InspectionMode): UrlProvider[] {
+  return mode === "auto" ? ["urlscan", "virustotal"] : [mode];
+}
+
+/** Services in the mode that have a configured API key and can be used now. */
+export function activeProviders(
+  mode: InspectionMode,
+  availability?: ProviderAvailability,
+): UrlProvider[] {
+  const targets = modeProviders(mode);
+  return availability
+    ? targets.filter((service) => availability[service] === true)
+    : targets;
+}
+
+/** Services in the mode that are missing a usable API key. */
+export function missingProviders(
+  mode: InspectionMode,
+  availability: ProviderAvailability,
+): UrlProvider[] {
+  return modeProviders(mode).filter((service) => availability[service] !== true);
 }
 
 /**
- * Merge two independent reputation results conservatively.
+ * Merge the independent reputation results conservatively.
  *
- * A urlscan submission only proves the URL was accepted for later review —
- * it carries no verdict. Only VirusTotal provides a machine-readable verdict,
- * so a "clean" combined result requires a VirusTotal clean verdict and no
- * failure from any active service. Errors, rate limits and pending results
- * are never clean.
+ * In automatic mode a urlscan submission only proves the URL was accepted for
+ * later review — it carries no verdict, and a missing or failed service makes
+ * the combined result partial. Only VirusTotal provides a machine-readable
+ * verdict, so a "clean" combined result requires a VirusTotal clean verdict
+ * and every service in the mode answering. Errors, rate limits, pending
+ * results, and skipped services are never clean.
  */
 export function combinedVerdict(
   urlscan: UrlscanSubmission | null,
@@ -48,9 +69,8 @@ export function combinedVerdict(
   if (virustotal.status === "detected") return "detected";
   if (virustotal.status === "pending") return "pending";
   if (virustotal.status !== "clean") return "partial";
-  // A clean VirusTotal verdict is downgraded when the other active service
-  // failed to answer, so two-service mode never overclaims completeness.
+  // A clean VirusTotal verdict is downgraded when another service in the mode
+  // did not answer, so automatic mode never overclaims completeness.
   if (providers.includes("urlscan") && !urlscan) return "partial";
   return "clean";
 }
-

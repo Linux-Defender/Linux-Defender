@@ -3643,9 +3643,12 @@ pre.notice {
 .url-service-account { margin-bottom: 12px; }
 .url-service-account + .url-service-account { border-top: 1px solid var(--border); padding-top: 12px; }
 
-.url-accounts > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+.url-accounts > summary,
+.url-advanced > summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
 .combined-service { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 6px; }
 .combined-service > span { flex: 1 1 220px; overflow-wrap: break-word; }
+.url-service-readiness { margin: 8px 0 12px; }
+.url-advanced .segmented-control { margin-top: 8px; }
 
 /* Audit page: keep the deep-scan launcher and action rows visually separate
    from result lists, so primary controls never collapse into one squished

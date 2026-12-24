@@ -203,6 +203,18 @@ STALE = {
     "`v0.7.6` release is the latest published release": (
         "the 0.8.1 release line is current; v0.7.6 is historical"
     ),
+    "**Both services** is the default": (
+        "Website URL inspection now runs automatically with the best available configured services; provider choice is only in Advanced"
+    ),
+    "**Both services** mode by default": (
+        "Website URL inspection now runs automatically with the best available configured services; provider choice is only in Advanced"
+    ),
+    "or choose one service explicitly": (
+        "Website URL inspection runs available providers automatically; single-provider choice is an optional Advanced override"
+    ),
+    "or select one provider explicitly": (
+        "Website URL inspection runs available providers automatically; single-provider choice is an optional Advanced override"
+    ),
 }
 
 

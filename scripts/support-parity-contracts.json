@@ -91,6 +91,36 @@
       "reason": "The urlscan UI must enforce the same URL and token rules as the core."
     },
     {
+      "name": "frontend-url-inspection-helper",
+      "files": [
+        "desktop/src/urlInspection.ts"
+      ],
+      "patterns": [
+        "modeProviders",
+        "activeProviders",
+        "missingProviders",
+        "combinedVerdict",
+        "\"auto\""
+      ],
+      "reason": "Automatic best-available URL inspection needs availability-aware mode helpers and the conservative combined verdict in one pure module."
+    },
+    {
+      "name": "frontend-url-inspection-auto-ui",
+      "files": [
+        "desktop/src/pages/Urlscan.tsx"
+      ],
+      "patterns": [
+        "useState<InspectionMode>(\"auto\")",
+        "activeProviders(mode, availability)",
+        "missingProviders(mode, availability)",
+        "Promise.allSettled(targets.map",
+        "Advanced: choose one service",
+        "Combined assessment \u2014 Partial",
+        "openKeyEntry"
+      ],
+      "reason": "The Website URL page must default to automatic best-available execution, mark partial results, offer inline key entry, and keep manual selection opt-in."
+    },
+    {
       "name": "scheduler-dual-backend-cleanup",
       "files": [
         "crates/linux-defender-core/src/scheduler.rs"

@@ -6,6 +6,42 @@ Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-24, for the next model)
 
+### Update 2026-12-24 (Automatic best-available Website URL inspection)
+
+- `desktop/src/pages/Urlscan.tsx` now defaults to automatic best-available
+  inspection through availability-aware helpers in `desktop/src/urlInspection.ts`:
+  one URL and one confirmation run both VirusTotal and urlscan when both API
+  keys are configured, or the configured service when one key is missing. A
+  missing key runs the available service, marks the result **Combined
+  assessment — Partial** and shows inline **Add urlscan API key** / **Add
+  VirusTotal API key** actions without requiring a provider switch or second
+  scan; no usable key blocks submission with clear guidance (and a locked or
+  unavailable keyring reports its real status).
+- The visible provider selector moved into a collapsed **Advanced: choose one
+  service** disclosure for deliberate single-provider checks; explicit
+  missing-key actions still follow the saved preference. Both results, per-service
+  errors, exact-ID cancellation, one consent modal disclosing only the services
+  that will run, privacy disclosures, public-URL/SSRF guards, masked key status,
+  key management, and the conservative `combinedVerdict` (detection wins, pending
+  and missing/failed services are never clean, urlscan alone is a receipt) are
+  preserved.
+- Added `scripts/check-url-inspection-boundary.py` with 5 fail-closed mutation
+  tests, updated cross-layer/support-parity/stale-phrase contracts, synced
+  scanning/settings/FAQ guides and MDX mirrors, UI inventory, parity matrix and
+  changelog, and regenerated catalogs to 2,055 messages (Japanese draft
+  1,398/2,055).
+- Proof: desktop typecheck/build, 191 Bun tests, 51 Playwright flows (including
+  automatic both-service cancellation, partial, no-key, advanced explicit
+  missing-key and single-provider cases), 56 desktop axe page runs, targeted
+  URL-page axe clean in light/dark at 900×700, website check/build (51 pages),
+  visual review at 900×700, 521×789 and 360×480 with no horizontal overflow,
+  14/14 recaptured screenshots pixel-identical with refreshed
+  `screenshots/verified.json` (manifest and AppStream pin unchanged), and the
+  full static/deep audit on the final tree. Boundary unchanged: no live
+  privileged/Polkit action, real package install, service change, desktop/tray
+  click, external submission, store upload or real malware sample was run;
+  `v0.8.1` remains latest with no new tag.
+
 ### Update 2026-12-24 (ClamUI all-tabs/security recheck and merged YARA parity)
 
 - Live upstream recheck on 2026-12-24 confirmed no drift from `99984e98`:

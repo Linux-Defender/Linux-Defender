@@ -309,8 +309,10 @@ accessibility work while adopting safe upstream ideas additively.
 
 ## Unique features that must not be dropped in a merge
 
-- Combined both-services Website URL inspection (urlscan + VirusTotal) with one
-  confirmation, conservative verdict, per-service errors and two-way key-page deep links.
+- Automatic best-available Website URL inspection (urlscan + VirusTotal when configured,
+  partial result with inline add-key guidance when one key is missing, optional Advanced
+  single-service override) with one confirmation, conservative verdict, per-service errors
+  and two-way key-page deep links.
 - System security audit with read-only checks and optional privileged deep scans.
 - Network Connections view with explicit IP-report disclosure.
 - Bounded VirusTotal file/folder scans with progress, cancellation, and an explicit-consent upload path pinned to the reviewed SHA-256.

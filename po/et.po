@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-23 20:59-0500\n"
+"POT-Creation-Date: 2026-12-24 00:51-0500\n"
 "PO-Revision-Date: 2026-12-13 09:00+0000\n"
 "Last-Translator: Linux Defender Contributors\n"
 "Language-Team: Estonian\n"
@@ -3407,7 +3407,7 @@ msgstr "Jäta mu valik meelde"
 #: desktop/src/pages/SettingsPreferences.tsx:709
 #: desktop/src/pages/SettingsPreferences.tsx:736
 #: desktop/src/pages/SettingsPreferences.tsx:825
-#: desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:467
 msgid "Cancel"
 msgstr "Katkesta"
 
@@ -5852,7 +5852,7 @@ msgstr "värskust ei saanud määrata"
 msgid "Virus database available"
 msgstr "Viiruste andmebaas on saadaval"
 
-#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Database.tsx:112 desktop/src/pages/Urlscan.tsx:359
 msgid "Status: {status}"
 msgstr "Olek: {status}"
 
@@ -6933,13 +6933,15 @@ msgstr "Võrguühendusega kontrollid"
 msgid "YARA Rules"
 msgstr "YARA reeglid"
 
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:310
-#: desktop/src/pages/Urlscan.tsx:321 desktop/src/pages/Urlscan.tsx:354
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:358
+#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:406
+#: desktop/src/pages/Urlscan.tsx:418
 msgid "VirusTotal"
 msgstr "VirusTotal"
 
-#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:302
-#: desktop/src/pages/Urlscan.tsx:320 desktop/src/pages/Urlscan.tsx:354
+#: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:350
+#: desktop/src/pages/Urlscan.tsx:375 desktop/src/pages/Urlscan.tsx:405
+#: desktop/src/pages/Urlscan.tsx:418
 msgid "urlscan.io"
 msgstr "urlscan.io"
 
@@ -7838,7 +7840,7 @@ msgid "Unknown error"
 msgstr "Tundmatu viga"
 
 #: desktop/src/pages/Scan.tsx:210 desktop/src/pages/Scan.tsx:408
-#: desktop/src/pages/Urlscan.tsx:286
+#: desktop/src/pages/Urlscan.tsx:339
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
@@ -7889,12 +7891,12 @@ msgid "Upload progress"
 msgstr "Üleslaadimise edenemine"
 
 #: desktop/src/pages/Scan.tsx:294 desktop/src/pages/Scan.tsx:415
-#: desktop/src/pages/Urlscan.tsx:312 desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:396
 msgid "Open VirusTotal analysis"
 msgstr "Ava VirusTotali analüüs"
 
 #: desktop/src/pages/Scan.tsx:295 desktop/src/pages/Scan.tsx:416
-#: desktop/src/pages/Urlscan.tsx:343
+#: desktop/src/pages/Urlscan.tsx:397
 msgid "Cancel scan"
 msgstr "Katkesta skaneerimine"
 
@@ -8074,8 +8076,8 @@ msgstr "Skaneerimine oli juba lõppenud; katkestamist polnud vaja."
 msgid "Cancelling scan…"
 msgstr "Skaneerimise katkestamine…"
 
-#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:243
-#: desktop/src/pages/Urlscan.tsx:245
+#: desktop/src/pages/Scan.tsx:829 desktop/src/pages/Urlscan.tsx:278
+#: desktop/src/pages/Urlscan.tsx:280
 msgid "Unable to cancel scan"
 msgstr "Skaneerimist ei saa katkestada"
 
@@ -8127,7 +8129,7 @@ msgstr "Skaneerimise tüüp"
 msgid "Files & Folders"
 msgstr "Failid ja kataloogid"
 
-#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:327
+#: desktop/src/pages/Scan.tsx:958 desktop/src/pages/Urlscan.tsx:381
 msgid "Website URL"
 msgstr "Veebisaidi URL"
 
@@ -8992,7 +8994,8 @@ msgstr "Võtmerõngas pole saadaval"
 
 #: desktop/src/pages/SettingsPreferences.tsx:709
 #: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:84
+#: desktop/src/pages/Urlscan.tsx:84 desktop/src/pages/Urlscan.tsx:351
+#: desktop/src/pages/Urlscan.tsx:356
 msgid "Not configured"
 msgstr "Pole seadistatud"
 
@@ -9092,7 +9095,7 @@ msgstr ""
 "kasutamiseks tuleb see uuesti sisestada."
 
 #: desktop/src/pages/SettingsPreferences.tsx:723
-#: desktop/src/pages/Urlscan.tsx:133
+#: desktop/src/pages/Urlscan.tsx:167
 msgid "Enter your urlscan API key."
 msgstr "Sisesta oma urlscani API võti."
 
@@ -9105,7 +9108,7 @@ msgid "Paste the API key from your urlscan.io account settings."
 msgstr "Kleebi API võti oma urlscan.io kontoseadetest."
 
 #: desktop/src/pages/SettingsPreferences.tsx:736
-#: desktop/src/pages/Urlscan.tsx:389
+#: desktop/src/pages/Urlscan.tsx:453
 msgid "Get an API key"
 msgstr "Hangi API võti"
 
@@ -9486,55 +9489,55 @@ msgstr "sageduspiirang"
 msgid "unknown"
 msgstr "teadmata"
 
-#: desktop/src/pages/Urlscan.tsx:82
+#: desktop/src/pages/Urlscan.tsx:82 desktop/src/pages/Urlscan.tsx:316
 msgid "System keyring is locked"
 msgstr "Süsteemi võtmerõngas on lukus"
 
-#: desktop/src/pages/Urlscan.tsx:83
+#: desktop/src/pages/Urlscan.tsx:83 desktop/src/pages/Urlscan.tsx:316
 msgid "System keyring is unavailable"
 msgstr "Süsteemi võtmerõngas pole saadaval"
 
-#: desktop/src/pages/Urlscan.tsx:133
+#: desktop/src/pages/Urlscan.tsx:167
 msgid "Enter your VirusTotal API key."
 msgstr "Sisesta oma VirusTotali API võti."
 
-#: desktop/src/pages/Urlscan.tsx:137
+#: desktop/src/pages/Urlscan.tsx:171
 msgid ""
 "The urlscan API key must be at least 16 characters and contain no spaces."
 msgstr ""
 "urlscani API võti peab olema vähemalt 16 märki pikk ja ei tohi sisaldada "
 "tühikuid."
 
-#: desktop/src/pages/Urlscan.tsx:141
+#: desktop/src/pages/Urlscan.tsx:175
 msgid "The VirusTotal API key must be exactly 64 hexadecimal characters."
 msgstr ""
 "VirusTotali API võti peab olema täpselt 64 kuueteistkümnendsüsteemi märki."
 
-#: desktop/src/pages/Urlscan.tsx:154
+#: desktop/src/pages/Urlscan.tsx:188
 msgid "Unable to save the API key: {error}"
 msgstr "API võtit ei saa salvestada: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:174
+#: desktop/src/pages/Urlscan.tsx:208
 msgid "Unable to delete the API key: {error}"
 msgstr "API võtit ei saa kustutada: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:204
+#: desktop/src/pages/Urlscan.tsx:239
 msgid "Submitted to urlscan.io"
 msgstr "Esitatud urlscan.iole"
 
-#: desktop/src/pages/Urlscan.tsx:216
+#: desktop/src/pages/Urlscan.tsx:251
 msgid "Submitted to VirusTotal"
 msgstr "Esitatud VirusTotalile"
 
-#: desktop/src/pages/Urlscan.tsx:225
+#: desktop/src/pages/Urlscan.tsx:260
 msgid "URL submitted to both services"
 msgstr "URL esitatud mõlemale teenusele"
 
-#: desktop/src/pages/Urlscan.tsx:225
+#: desktop/src/pages/Urlscan.tsx:260
 msgid "URL submitted successfully"
 msgstr "URL esitatud edukalt"
 
-#: desktop/src/pages/Urlscan.tsx:250
+#: desktop/src/pages/Urlscan.tsx:285
 msgid ""
 "Private scans are visible only to you unless you share the result; urlscan "
 "retains them for a limited period."
@@ -9542,7 +9545,7 @@ msgstr ""
 "Privaatsed skaneerimised on nähtavad ainult sinule, kui sa tulemust ei jaga; "
 "urlscan hoiab neid piiratud aja."
 
-#: desktop/src/pages/Urlscan.tsx:252
+#: desktop/src/pages/Urlscan.tsx:287
 msgid ""
 "Unlisted scans are not in public search, but vetted urlscan Pro researchers "
 "can see them."
@@ -9550,7 +9553,7 @@ msgstr ""
 "Loendamata skaneerimised pole avalikus otsingus, kuid kontrollitud urlscan "
 "Pro uurijad näevad neid."
 
-#: desktop/src/pages/Urlscan.tsx:253
+#: desktop/src/pages/Urlscan.tsx:288
 msgid ""
 "Public scans are visible in urlscan search and may expose the submitted URL "
 "to others."
@@ -9558,39 +9561,19 @@ msgstr ""
 "Avalikud skaneerimised on nähtavad urlscani otsingus ja võivad esitatud URL-"
 "i teistele paljastada."
 
-#: desktop/src/pages/Urlscan.tsx:268
-msgid "Enter your urlscan API key before submitting a URL."
-msgstr "Enne URL-i esitamist sisesta oma urlscani API võti."
-
-#: desktop/src/pages/Urlscan.tsx:269
-msgid "Enter your VirusTotal API key before submitting a URL."
-msgstr "Enne URL-i esitamist sisesta oma VirusTotali API võti."
-
-#: desktop/src/pages/Urlscan.tsx:278
-msgid "Opened the urlscan.io website in your browser"
-msgstr "urlscan.io veebileht avati brauseris"
-
-#: desktop/src/pages/Urlscan.tsx:279
-msgid "Opened the VirusTotal upload page in your browser"
-msgstr "VirusTotali üleslaadimisleht avati brauseris"
-
-#: desktop/src/pages/Urlscan.tsx:285
-msgid "Configure a urlscan API key in Preferences before submitting a URL."
-msgstr "Enne URL-i esitamist seadista eelistustes urlscani API võti."
-
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:289
 msgid "Service accounts"
 msgstr "Teenusekontod"
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:289
 msgid "urlscan.io account"
 msgstr "urlscan.io konto"
 
-#: desktop/src/pages/Urlscan.tsx:292
+#: desktop/src/pages/Urlscan.tsx:289
 msgid "VirusTotal account"
 msgstr "VirusTotali konto"
 
-#: desktop/src/pages/Urlscan.tsx:294
+#: desktop/src/pages/Urlscan.tsx:291
 msgid ""
 "urlscan visits the website in a remote browser and records its page "
 "activity. This is not a local file scan or an antivirus verdict."
@@ -9598,7 +9581,7 @@ msgstr ""
 "urlscan külastab veebisaiti kaugbrauseris ja salvestab selle lehe tegevuse. "
 "See pole kohalik failiskaneerimine ega viirustõrje otsus."
 
-#: desktop/src/pages/Urlscan.tsx:295
+#: desktop/src/pages/Urlscan.tsx:292
 msgid ""
 "VirusTotal checks the URL with multiple security engines and blocklists. "
 "This is a remote reputation analysis, not a local file scan."
@@ -9606,43 +9589,90 @@ msgstr ""
 "VirusTotal kontrollib URL-i mitme turbemootori ja blokeerimisnimekirjaga. "
 "See on kaugmainekontroll, mitte kohalik failiskaneerimine."
 
-#: desktop/src/pages/Urlscan.tsx:303 desktop/src/pages/Urlscan.tsx:311
+#: desktop/src/pages/Urlscan.tsx:295
+msgid "Confirm submission to both services"
+msgstr "Kinnita esitamine mõlemale teenusele"
+
+#: desktop/src/pages/Urlscan.tsx:297
+msgid "Confirm urlscan submission"
+msgstr "Kinnita urlscani esitamine"
+
+#: desktop/src/pages/Urlscan.tsx:298
+msgid "Confirm VirusTotal URL submission"
+msgstr "Kinnita VirusTotali URL-i esitamine"
+
+#: desktop/src/pages/Urlscan.tsx:310
+msgid "Enter your urlscan API key before submitting a URL."
+msgstr "Enne URL-i esitamist sisesta oma urlscani API võti."
+
+#: desktop/src/pages/Urlscan.tsx:311
+msgid "Enter your VirusTotal API key before submitting a URL."
+msgstr "Enne URL-i esitamist sisesta oma VirusTotali API võti."
+
+#: desktop/src/pages/Urlscan.tsx:318
+msgid "Enter an API key for at least one service before submitting a URL."
+msgstr "Enne URL-i esitamist sisesta vähemalt ühe teenuse API võti."
+
+#: desktop/src/pages/Urlscan.tsx:331
+msgid "Opened the urlscan.io website in your browser"
+msgstr "urlscan.io veebileht avati brauseris"
+
+#: desktop/src/pages/Urlscan.tsx:332
+msgid "Opened the VirusTotal upload page in your browser"
+msgstr "VirusTotali üleslaadimisleht avati brauseris"
+
+#: desktop/src/pages/Urlscan.tsx:338
+msgid "Configure a urlscan API key in Preferences before submitting a URL."
+msgstr "Enne URL-i esitamist seadista eelistustes urlscani API võti."
+
+#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:359
 msgid "Could not submit: {error}"
 msgstr "Ei saanud esitada: {error}"
 
-#: desktop/src/pages/Urlscan.tsx:303
+#: desktop/src/pages/Urlscan.tsx:351
 msgid "Result available for review"
 msgstr "Tulemus on ülevaatamiseks saadaval"
 
-#: desktop/src/pages/Urlscan.tsx:303 desktop/src/pages/Urlscan.tsx:308
+#: desktop/src/pages/Urlscan.tsx:351 desktop/src/pages/Urlscan.tsx:356
 msgid "Not submitted"
 msgstr "Pole esitatud"
 
-#: desktop/src/pages/Urlscan.tsx:304 desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:377
+msgid "Add urlscan API key"
+msgstr "Lisa urlscan.io API võti"
+
+#: desktop/src/pages/Urlscan.tsx:352 desktop/src/pages/Urlscan.tsx:392
 msgid "Open urlscan result"
 msgstr "Ava urlscani tulemus"
 
-#: desktop/src/pages/Urlscan.tsx:317
+#: desktop/src/pages/Urlscan.tsx:360 desktop/src/pages/Urlscan.tsx:377
+msgid "Add VirusTotal API key"
+msgstr "Lisa VirusTotali API võti"
+
+#: desktop/src/pages/Urlscan.tsx:365
 msgid "Website URL inspection"
 msgstr "Veebisaidi URL-i kontroll"
 
-#: desktop/src/pages/Urlscan.tsx:318
-msgid "URL scan service"
-msgstr "URL-i skaneerimisteenus"
+#: desktop/src/pages/Urlscan.tsx:366
+msgid ""
+"Both services run automatically after one confirmation when their API keys "
+"are configured. Missing keys are shown below and the result is marked "
+"partial."
+msgstr "Mõlemad teenused jooksevad ühe kinnituse järel automaatselt, kui nende API võtmed on seadistatud. Puuduvad võtmed kuvatakse allpool ja tulemus märgitakse osaliseks."
 
-#: desktop/src/pages/Urlscan.tsx:319
-msgid "Both services"
-msgstr "Mõlemad teenused"
-
-#: desktop/src/pages/Urlscan.tsx:325
+#: desktop/src/pages/Urlscan.tsx:369
 msgid "Submit a website for inspection"
 msgstr "Esita veebisait kontrollimiseks"
 
-#: desktop/src/pages/Urlscan.tsx:328
+#: desktop/src/pages/Urlscan.tsx:371
+msgid "URL inspection services"
+msgstr "URL-i kontrolli teenused"
+
+#: desktop/src/pages/Urlscan.tsx:382
 msgid "Result visibility"
 msgstr "Tulemuse nähtavus"
 
-#: desktop/src/pages/Urlscan.tsx:330
+#: desktop/src/pages/Urlscan.tsx:384
 msgid ""
 "urlscan receives the complete URL, including its query string, and visits "
 "it. Never submit login links, session tokens, private/internal URLs, or "
@@ -9652,7 +9682,7 @@ msgstr ""
 "Ära esita kunagi sisselogimislinke, seansitokeneid, privaatseid/sisemisi "
 "URLe ega konfidentsiaalset teavet."
 
-#: desktop/src/pages/Urlscan.tsx:331
+#: desktop/src/pages/Urlscan.tsx:385
 msgid ""
 "VirusTotal adds submitted and queried URLs to its dataset, where they may be "
 "shared with its community and security partners. Never submit login links, "
@@ -9663,61 +9693,83 @@ msgstr ""
 "sisselogimislinke, seansitokeneid, privaatseid/sisemisi URLe ega "
 "konfidentsiaalset teavet."
 
-#: desktop/src/pages/Urlscan.tsx:333
+#: desktop/src/pages/Urlscan.tsx:387
 msgid "urlscan could not submit this URL"
 msgstr "urlscan ei saanud seda URL-i esitada"
 
-#: desktop/src/pages/Urlscan.tsx:333
+#: desktop/src/pages/Urlscan.tsx:387
 msgid "VirusTotal could not check this URL"
 msgstr "VirusTotal ei saanud seda URL-i kontrollida"
 
-#: desktop/src/pages/Urlscan.tsx:335
+#: desktop/src/pages/Urlscan.tsx:389
+msgid "Combined assessment — Partial"
+msgstr "Koondhinnang — Osaline"
+
+#: desktop/src/pages/Urlscan.tsx:389
 msgid "Combined assessment"
 msgstr "Koondhinnang"
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:392
 msgid "Submission accepted"
 msgstr "Esitamine vastu võetud"
 
-#: desktop/src/pages/Urlscan.tsx:338
+#: desktop/src/pages/Urlscan.tsx:392
 msgid "Visibility: {visibility}"
 msgstr "Nähtavus: {visibility}"
 
-#: desktop/src/pages/Urlscan.tsx:339
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "VirusTotal reported detections"
 msgstr "VirusTotal teatas tuvastustest"
 
 #. Translators: The em dash is a prose break; use target-language punctuation.
-#: desktop/src/pages/Urlscan.tsx:339
+#: desktop/src/pages/Urlscan.tsx:393
 msgid "Analysis complete — no detections reported"
 msgstr "Analüüs lõpetatud — tuvastustest ei teatatud"
 
-#: desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "Analysis is still processing"
 msgstr "Analüüs on veel töös"
 
-#: desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "VirusTotal rate limit reached"
 msgstr "VirusTotali sageduspiirang on täis"
 
-#: desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "VirusTotal analysis failed"
 msgstr "VirusTotali analüüs ebaõnnestus"
 
-#: desktop/src/pages/Urlscan.tsx:342
+#: desktop/src/pages/Urlscan.tsx:396
 msgid "{detections} of {total} URL engines reported suspicious or malicious"
 msgstr ""
 "{detections} / {total} URL-mootorit teatasid kahtlasest või pahatahtlikust"
 
-#: desktop/src/pages/Urlscan.tsx:343 desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:397 desktop/src/pages/Urlscan.tsx:467
 msgid "Submitting…"
 msgstr "Esitamine…"
 
-#: desktop/src/pages/Urlscan.tsx:343
+#: desktop/src/pages/Urlscan.tsx:397
 msgid "Review submission"
 msgstr "Vaata esitust üle"
 
-#: desktop/src/pages/Urlscan.tsx:348
+#: desktop/src/pages/Urlscan.tsx:401
+msgid "Advanced: choose one service"
+msgstr "Täpsem: vali üks teenus"
+
+#: desktop/src/pages/Urlscan.tsx:402
+msgid ""
+"Automatic mode uses every configured service. Choose one service only for a "
+"deliberate single-provider check."
+msgstr "Automaatrežiim kasutab kõiki seadistatud teenuseid. Vali üks teenus ainult teadlikuks ühe teenusepakkuja kontrolliks."
+
+#: desktop/src/pages/Urlscan.tsx:403
+msgid "URL scan service"
+msgstr "URL-i skaneerimisteenus"
+
+#: desktop/src/pages/Urlscan.tsx:404
+msgid "Both services"
+msgstr "Mõlemad teenused"
+
+#: desktop/src/pages/Urlscan.tsx:412
 msgid ""
 "API keys are stored in the operating system keyring when available and are "
 "never sent to the interface. Manage them here or in Preferences."
@@ -9726,92 +9778,80 @@ msgstr ""
 "ega saadeta kunagi liidesele. Halda neid siin või eelistustes."
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:355
+#: desktop/src/pages/Urlscan.tsx:419
 msgid "urlscan.io API key"
 msgstr "urlscan.io API võti"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:355 desktop/src/pages/Urlscan.tsx:358
+#: desktop/src/pages/Urlscan.tsx:419 desktop/src/pages/Urlscan.tsx:422
 msgid "VirusTotal API key"
 msgstr "VirusTotali API võti"
 
-#: desktop/src/pages/Urlscan.tsx:361
+#: desktop/src/pages/Urlscan.tsx:425
 msgid "Paste your urlscan API key"
 msgstr "Kleebi oma urlscani API võti"
 
-#: desktop/src/pages/Urlscan.tsx:361
+#: desktop/src/pages/Urlscan.tsx:425
 msgid "Paste your VirusTotal API key"
 msgstr "Kleebi oma VirusTotali API võti"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:363
+#: desktop/src/pages/Urlscan.tsx:427
 msgid "Save key (urlscan.io)"
 msgstr "Salvesta võti (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:366
+#: desktop/src/pages/Urlscan.tsx:430
 msgid "Save key (VirusTotal)"
 msgstr "Salvesta võti (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:433
 msgid "Save key"
 msgstr "Salvesta võti"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:369
+#: desktop/src/pages/Urlscan.tsx:433
 msgid "Delete key (urlscan.io)"
 msgstr "Kustuta võti (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:372
+#: desktop/src/pages/Urlscan.tsx:436
 msgid "Delete key (VirusTotal)"
 msgstr "Kustuta võti (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:375
+#: desktop/src/pages/Urlscan.tsx:439
 msgid "Delete key"
 msgstr "Kustuta võti"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:376
+#: desktop/src/pages/Urlscan.tsx:440
 msgid "Manage in Preferences (urlscan.io)"
 msgstr "Halda eelistustes (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:379
+#: desktop/src/pages/Urlscan.tsx:443
 msgid "Manage in Preferences (VirusTotal)"
 msgstr "Halda eelistustes (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:382
+#: desktop/src/pages/Urlscan.tsx:446
 msgid "Manage in Preferences"
 msgstr "Halda eelistustes"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:383
+#: desktop/src/pages/Urlscan.tsx:447
 msgid "Get an API key (urlscan.io)"
 msgstr "Hangi API võti (urlscan.io)"
 
 #. Translators: The product name is kept unchanged and must match its visible label translation.
-#: desktop/src/pages/Urlscan.tsx:386
+#: desktop/src/pages/Urlscan.tsx:450
 msgid "Get an API key (VirusTotal)"
 msgstr "Hangi API võti (VirusTotal)"
 
-#: desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Urlscan.tsx:457
 msgid "Refresh key status"
 msgstr "Värskenda võtme olekut"
 
-#: desktop/src/pages/Urlscan.tsx:396
-msgid "Confirm submission to both services"
-msgstr "Kinnita esitamine mõlemale teenusele"
-
-#: desktop/src/pages/Urlscan.tsx:396
-msgid "Confirm urlscan submission"
-msgstr "Kinnita urlscani esitamine"
-
-#: desktop/src/pages/Urlscan.tsx:396
-msgid "Confirm VirusTotal URL submission"
-msgstr "Kinnita VirusTotali URL-i esitamine"
-
-#: desktop/src/pages/Urlscan.tsx:398
+#: desktop/src/pages/Urlscan.tsx:462
 msgid ""
 "urlscan will visit this URL and store page activity. The service receives "
 "the full URL, including its query string."
@@ -9819,7 +9859,7 @@ msgstr ""
 "urlscan külastab seda URL-i ja salvestab lehe tegevuse. Teenus saab täieliku "
 "URL-i, sealhulgas selle päringustringi."
 
-#: desktop/src/pages/Urlscan.tsx:399
+#: desktop/src/pages/Urlscan.tsx:463
 msgid ""
 "VirusTotal will submit this URL for analysis and add it to its dataset, "
 "where it may be shared with its community and security partners."
@@ -9827,15 +9867,27 @@ msgstr ""
 "VirusTotal esitab selle URL-i analüüsiks ja lisab selle oma andmestikku, kus "
 "seda võidakse jagada selle kogukonna ja turvapartneritega."
 
-#: desktop/src/pages/Urlscan.tsx:400
+#: desktop/src/pages/Urlscan.tsx:464
+msgid ""
+"urlscan.io will be skipped because its API key is not configured; the result "
+"will be partial."
+msgstr "urlscan.io jäetakse vahele, kuna selle API võti pole seadistatud; tulemus on osaline."
+
+#: desktop/src/pages/Urlscan.tsx:464
+msgid ""
+"VirusTotal will be skipped because its API key is not configured; the result "
+"will be partial."
+msgstr "VirusTotal jäetakse vahele, kuna selle API võti pole seadistatud; tulemus on osaline."
+
+#: desktop/src/pages/Urlscan.tsx:465
 msgid "URL"
 msgstr "URL"
 
-#: desktop/src/pages/Urlscan.tsx:400
+#: desktop/src/pages/Urlscan.tsx:465
 msgid "Visibility"
 msgstr "Nähtavus"
 
-#: desktop/src/pages/Urlscan.tsx:402
+#: desktop/src/pages/Urlscan.tsx:467
 msgid "Submit URL"
 msgstr "Esita URL"
 

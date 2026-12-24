@@ -1,3 +1,49 @@
+## 2026-12-24 Automatic best-available Website URL inspection
+
+The owner asked to remove the need to choose a URL-inspection provider or scan
+twice while keeping both VirusTotal and urlscan. `desktop/src/urlInspection.ts`
+now exposes availability-aware `modeProviders`, `activeProviders` and
+`missingProviders` helpers with `InspectionMode = "auto" | UrlProvider`;
+`desktop/src/pages/Urlscan.tsx` defaults to `auto`, so one URL and one
+confirmation run both services when both keys are configured or the configured
+service when one key is missing, with **Combined assessment — Partial** and
+inline **Add urlscan API key** / **Add VirusTotal API key** actions (focusing the
+matching field in the accounts disclosure) instead of a provider switch or
+second scan. No usable key blocks submission with key guidance or the actual
+keyring-locked/unavailable reason. The provider selector moved into a collapsed
+**Advanced: choose one service** disclosure; explicit missing-key actions still
+follow `noKeyActions`, while both reports, per-service errors, exact-ID
+cancellation, consent text limited to the active services, urlscan visibility,
+privacy disclosures, masked key status and the conservative `combinedVerdict`
+remain unchanged.
+
+`desktop/tests/urlInspection.test.ts` covers automatic availability filtering,
+missing-provider reporting and partial/missing-key verdicts;
+`desktop/a11y/flows.mjs` covers automatic both-service submission/cancellation,
+private-URL refusal, partial automatic runs with inline key focus, no-key
+blocking, advanced explicit missing-key settings and opt-in single-provider
+choice. `scripts/check-url-inspection-boundary.py` with 5 mutation tests guards
+the automatic default, partial label, advanced-only provider choice, conservative
+verdict lines and synced docs; it is wired into `scripts/check-all.sh`,
+`docs/documentation/SCRIPTS.md`, cross-layer and support-parity contracts, and
+the new stale-phrase denials. Scanning/settings/FAQ guides and MDX mirrors, UI
+inventory, parity matrix, changelog, translation README and ledgers are synced;
+catalogs were regenerated to 2,055 messages with every new string translated in
+all shipped catalogs and the Japanese draft at 1,398/2,055.
+
+Proof: desktop typecheck/build, 191 Bun tests, 51 Playwright flows, 56 desktop
+axe page runs, targeted URL-page axe clean in both colour schemes at 900×700,
+website check/build (51 pages), visual inspection of the URL page at 900×700,
+521×789 and 360×480 with no horizontal overflow (duplicate header
+label-content-name-mismatch at narrow widths is the pre-existing compact Quick
+Scan header issue, not introduced here), 14/14 recaptured screenshots
+pixel-identical with refreshed `screenshots/verified.json` (manifest and
+AppStream pin unchanged), and the full static/deep audit on the final tree.
+Boundary unchanged: no live privileged/Polkit action, real package install,
+service change, desktop/tray click, external submission, store upload or real
+malware sample was run; `v0.8.1` remains the latest published release with no
+new tag.
+
 ## 2026-12-24 Upstream ClamUI all-tabs/security verification
 
 The owner asked to confirm nothing from ClamUI was missed across its repository,

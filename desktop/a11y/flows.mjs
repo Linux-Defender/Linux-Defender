@@ -1104,7 +1104,7 @@ describe("automatic setup actions", () => {
 });
 
 describe("URL inspection", () => {
-  test("submitting to both services sends the chosen jobs and cancels those exact jobs", async () => {
+  test("automatic mode submits both services once and cancels those exact jobs", async () => {
     const app = await openApp(() => {
       window.__mockOverrides = {
         "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
@@ -1115,6 +1115,9 @@ describe("URL inspection", () => {
     });
     await nav(app.page, "Scan (Ctrl+1)");
     await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    assert.equal(await app.page.getByRole("group", { name: "URL scan service" }).isVisible(), false,
+      "the provider choice stays hidden in the advanced disclosure");
     await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
     await app.page.getByRole("button", { name: "Review submission" }).click();
     const dialog = app.page.getByRole("dialog");
@@ -1158,7 +1161,7 @@ describe("URL inspection", () => {
     await app.close();
   });
 
-  test("the URL form names the missing urlscan key before submitting", async () => {
+  test("automatic mode runs the configured service, marks the result partial, and offers the missing key inline", async () => {
     const app = await openApp(() => {
       window.__mockOverrides = {
         "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
@@ -1167,10 +1170,92 @@ describe("URL inspection", () => {
     });
     await nav(app.page, "Scan (Ctrl+1)");
     await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    assert.match(await dialog.innerText(), /Confirm VirusTotal URL submission/);
+    assert.match(await dialog.innerText(), /urlscan\.io will be skipped because its API key is not configured; the result will be partial\./);
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.equal((await app.calls("virustotal.url_scan")).length, 1);
+    const combined = await app.page.locator(".urlscan-page .notice[role='status']").innerText();
+    assert.match(combined, /not checked successfully by every selected service/);
+    assert.match(combined, /Not configured/);
+    const addUrlscan = app.page.locator(".urlscan-page").getByRole("button", { name: "Add urlscan API key" }).first();
+    await addUrlscan.click();
+    const urlscanKeyInput = app.page.locator('.url-accounts input[aria-label="urlscan.io API key"]');
+    await urlscanKeyInput.waitFor();
+    assert.equal(await urlscanKeyInput.evaluate((element) => element === document.activeElement), true);
+    await app.close();
+  });
+
+  test("automatic mode with no configured keys asks for one without submitting", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByText("Enter an API key for at least one service before submitting a URL.").waitFor();
+    assert.equal(await app.page.getByRole("dialog").count(), 0);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    assert.equal(await app.page.locator(".urlscan-page").getByRole("button", { name: "Add urlscan API key" }).count() > 0, true);
+    assert.equal(await app.page.locator(".urlscan-page").getByRole("button", { name: "Add VirusTotal API key" }).count() > 0, true);
+    await app.close();
+  });
+
+  test("advanced explicit missing-key guidance still follows saved settings", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    await app.page.locator(".url-advanced summary").click();
+    await app.page.getByRole("group", { name: "URL scan service" })
+      .getByRole("button", { name: "urlscan.io", exact: true }).click();
     await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
     await app.page.getByRole("button", { name: "Review submission" }).click();
     await app.page.getByText("Configure a urlscan API key in Preferences before submitting a URL.").waitFor();
+    assert.equal(await app.page.getByRole("dialog").count(), 0);
     assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await app.close();
+  });
+
+  test("advanced single-service choice stays available but opt-in", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.getByText("Both services run automatically after one confirmation").waitFor();
+    await app.page.locator(".url-advanced summary").click();
+    const group = app.page.getByRole("group", { name: "URL scan service" });
+    await group.getByRole("button", { name: "VirusTotal", exact: true }).click();
+    assert.equal(await group.getByRole("button", { name: "VirusTotal", exact: true }).getAttribute("aria-pressed"), "true");
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    assert.match(await dialog.innerText(), /Confirm VirusTotal URL submission/);
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.getByText("Analysis complete — no detections reported").waitFor();
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.equal((await app.calls("virustotal.url_scan")).length, 1);
     await app.close();
   });
 });

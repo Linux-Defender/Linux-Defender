@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import {
-  activeProviders, combinedVerdict,
+  activeProviders, combinedVerdict, missingProviders, modeProviders,
   type UrlscanSubmission, type VirusTotalSubmission,
 } from "../src/urlInspection";
 
@@ -13,9 +13,22 @@ const vt = (status: VirusTotalSubmission["status"], detections = 0): VirusTotalS
 const both = ["urlscan", "virustotal"] as const;
 
 describe("combined URL inspection", () => {
-  test("both mode uses both services", () => {
-    expect(activeProviders("both")).toEqual(["urlscan", "virustotal"]);
-    expect(activeProviders("urlscan")).toEqual(["urlscan"]);
+  test("automatic mode targets both services and filters by configured keys", () => {
+    expect(modeProviders("auto")).toEqual(["urlscan", "virustotal"]);
+    expect(modeProviders("urlscan")).toEqual(["urlscan"]);
+    expect(activeProviders("auto")).toEqual(["urlscan", "virustotal"]);
+    expect(activeProviders("auto", { urlscan: true, virustotal: true })).toEqual(["urlscan", "virustotal"]);
+    expect(activeProviders("auto", { urlscan: false, virustotal: true })).toEqual(["virustotal"]);
+    expect(activeProviders("auto", { urlscan: true, virustotal: false })).toEqual(["urlscan"]);
+    expect(activeProviders("auto", { urlscan: false, virustotal: false })).toEqual([]);
+    expect(activeProviders("urlscan", { urlscan: false, virustotal: true })).toEqual([]);
+  });
+
+  test("missing providers are reported for automatic and explicit modes", () => {
+    expect(missingProviders("auto", { urlscan: false, virustotal: true })).toEqual(["urlscan"]);
+    expect(missingProviders("auto", { urlscan: true, virustotal: true })).toEqual([]);
+    expect(missingProviders("auto", {})).toEqual(["urlscan", "virustotal"]);
+    expect(missingProviders("virustotal", { virustotal: false })).toEqual(["virustotal"]);
   });
 
   test("any detection wins", () => {
@@ -43,5 +56,8 @@ describe("combined URL inspection", () => {
     expect(combinedVerdict(null, vt("clean"), ["virustotal"])).toBe("clean");
   });
 
-
+  test("an automatic check with one missing key is partial even when VirusTotal is clean", () => {
+    expect(combinedVerdict(null, vt("clean"), modeProviders("auto"))).toBe("partial");
+    expect(combinedVerdict(us, null, modeProviders("auto"))).toBe("partial");
+  });
 });
