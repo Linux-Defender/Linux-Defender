@@ -1209,7 +1209,7 @@ describe("URL inspection", () => {
     const combinedGrid = app.page.locator(".combined-result-grid");
     await combinedGrid.waitFor();
     const combinedDetails = await combinedGrid.innerText();
-    assert.match(combinedDetails, /urlscan\.io/);
+    assert.ok(combinedDetails.includes("urlscan.io"));
     assert.match(combinedDetails, /Result available for review/);
     assert.match(combinedDetails, /Submission accepted/);
     assert.match(combinedDetails, /Visibility: Private — visible only to you/);
