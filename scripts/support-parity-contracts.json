@@ -159,9 +159,15 @@
         "openKeyEntry",
         "combined-result-grid",
         "combined-result-card",
-        "errorMessage(outcome.reason)"
+        "errorMessage(outcome.reason)",
+        "function isBlockedKeyStatus(",
+        "function skippedProviderNotice(",
+        "providerKeyStatusDetail(serviceStatus)",
+        "attempted && !busy && hasSubmissionOutcome",
+        "skippedProviderNotice(service, status)",
+        "disabled={busy}"
       ],
-      "reason": "The Website URL page must default to automatic best-available execution, show one detailed result card per service with its status/details/open-result link, mark partial results, offer inline key entry, keep service errors free of raw Error: prefixes, and keep manual selection opt-in."
+      "reason": "The Website URL page must default to automatic best-available execution for every key combination, show one detailed result card per service with its status/details/open-result link, name locked or unavailable keyrings and per-service failures while the other service still runs, mark partial results, offer inline key entry, keep service errors free of raw Error: prefixes, hold stale assessments back while busy, and keep manual selection opt-in."
     },
     {
       "name": "scheduler-dual-backend-cleanup",

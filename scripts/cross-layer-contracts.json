@@ -494,7 +494,7 @@
     },
     {
       "id": "combined-url-inspection",
-      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs, with both providers, one detailed result card per service with its status/details/open-result buttons, partial guidance, optional advanced override and the conservative combined verdict.",
+      "why": "Automatic best-available URL inspection must stay wired in frontend, site and docs for every key combination, with both providers, one detailed result card per service with its status/details/open-result buttons, locked/unavailable keyring and per-service failure warnings, partial guidance, optional advanced override and the conservative combined verdict while a busy run withholds stale assessments.",
       "layers": {
         "frontend": [
           "modeProviders",
@@ -505,19 +505,24 @@
           "combined-result-grid",
           "combined-result-card",
           "Open urlscan result",
-          "Open VirusTotal analysis"
+          "Open VirusTotal analysis",
+          "isBlockedKeyStatus",
+          "skippedProviderNotice",
+          "hasSubmissionOutcome"
         ],
         "site": [
           "best available services automatically",
           "Advanced: choose one service",
           "Combined assessment",
-          "one detailed card per service"
+          "one detailed card per service",
+          "locked or unavailable keyring"
         ],
         "docs": [
           "Automatic best-available Website URL inspection",
           "optional Advanced",
           "inline add-key guidance",
-          "one detailed result card per service"
+          "one detailed result card per service",
+          "locked/unavailable keyring warnings"
         ]
       }
     },

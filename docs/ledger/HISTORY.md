@@ -1,3 +1,27 @@
+## 2026-12-24 ClamUI #674 follow-up comment reviewed and tracker refreshed
+
+The local `check-upstream-freshness.py` reported one drift while the repository
+head `99984e98`, release `v0.6.2`, site, blog and PR tracker stayed unchanged:
+`clamui-issues` count stayed 33 but its digest moved because maintainer Pdzly
+added a diagnostic comment on [#674](https://github.com/linx-systems/clamui/issues/674)
+on 2026-12-24. Reviewed it: `start-limit-hit` is only the result of a clamd
+crash loop, `sudo clamd -c /etc/clamd.d/scan.conf --foreground` or the journal
+shows the real startup error, SELinux denials are checked with `ausearch`, and
+`clamd` is optional while **Auto** falls back to `clamscan`. Added the
+foreground diagnostic to `website/src/content/docs/docs/troubleshooting.md`
+and its MDX mirror, refreshed `parity-lock.json` to digest
+`6b2972346692cdf7186f5326c0b12a83096a511edbfa2e9bcedd4128e11f6f80` reviewed
+2026-12-24, and synced `PARITY-MATRIX.md`, `STATUS.md`, `READINESS.md`,
+`CHANGELOG.md` and the ledgers. `check-upstream-freshness.py` reports zero
+drift/errors; no app, catalog, packaging, screenshot or source-commit change
+and the live host systemd/SELinux repair remains a human boundary.
+
+## 2026-12-24 Dynamic Website URL key combinations and keyring/service warnings
+
+`desktop/src/pages/Urlscan.tsx` now resolves the live key-status combination on every run so automatic mode works with both keys, only urlscan, only VirusTotal, or neither, and explicit advanced single-service mode names a locked/unavailable keyring instead of asking for a key. A missing, locked or unavailable keyring is surfaced through shared `isBlockedKeyStatus()`/`skippedProviderNotice()` wording in the readiness area, confirmation and per-service card while any usable service still submits; failed services keep their error on their card beside the other service's details/open button and leave **Combined assessment — Partial**. A busy run withholds any stale combined assessment until the configured service settles and disables URL, visibility, mode and key-refresh controls. Saving a missing key upgrades the next automatic check to both services without a rescan.
+
+`desktop/tests/urlInspection.test.ts` adds a 15-case conservative verdict matrix for every provider/failure combination (197 Bun tests, 584 expects). `desktop/a11y/flows.mjs` adds 10 flows (66 total, 18 URL flows) covering urlscan-only partial, either provider failing, pending with single-job cancel, locked/unavailable keyring with the other service, no usable keyring, explicit locked guidance, explicit urlscan-only success/open, explicit missing VirusTotal guidance and inline key-save upgrade. `scripts/check-url-inspection-boundary.py` now has 11 fail-closed mutation tests; support-parity and cross-layer contracts, scanning/settings/FAQ/troubleshooting guides plus MDX mirrors, UI inventory, parity matrix, DESIGN, scripts index, status/readiness and ledgers are synced. No new UI strings were added (catalogs remain 2,047 messages; Japanese draft 1,397/2,047). Proof: desktop typecheck/build, 197 Bun tests, 66 Playwright flows, 56 axe runs, website check/build (51 pages), translations/POT checks, 14/14 recaptured screenshots pixel-identical with refreshed `screenshots/verified.json`, full static/deep audit. Boundary unchanged: no live privileged/Polkit action, package install, service change, desktop/tray click, external submission, store upload or malware sample.
+
 ## 2026-12-24 Combined Website URL result cards and error cleanup
 
 The combined URL assessment previously showed only short status rows beside the

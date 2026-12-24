@@ -68,6 +68,19 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 '<div className="url-service-readiness" />\n'
                 "urlscan.io will be skipped because its API key is not configured; the result will be partial.\n"
                 "VirusTotal will be skipped because its API key is not configured; the result will be partial.\n"
+                "function isBlockedKeyStatus() {}\n"
+                "function skippedProviderNotice() {}\n"
+                "providerKeyStatusDetail(serviceStatus)\n"
+                "hasSubmissionOutcome attempted && !busy && hasSubmissionOutcome\n"
+                "missingTargets.map((service) => { skippedProviderNotice(service, status) })\n"
+                'placeholder="https://example.org/" disabled={busy}\n'
+                '<select value={visibility} disabled={busy} onChange={setVisibility}\n'
+                'disabled={busy} aria-pressed={mode === "auto"}\n'
+                'disabled={busy} aria-pressed={mode === "urlscan"}\n'
+                'disabled={busy} aria-pressed={mode === "virustotal"}\n'
+                "disabled={busy} onClick={() => void refreshKeys()}\n"
+                "disabled={busy} onClick={() => openKeyEntry(service)}\n"
+                "disabled={busy} disabled={busy}\n"
             ),
             "desktop/src/providerKeys.ts": (
                 'export type ApiKeyProvider = "virustotal" | "urlscan";\n'
@@ -113,24 +126,35 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "Combined assessment — Partial\n"
                 "describe(\"urlscan.io key\"\n"
                 "inline account setup shows shared storage and format guidance for both providers\n"
+                "automatic mode with only urlscan configured runs urlscan alone and warns about VirusTotal\n"
+                "automatic mode keeps a clean VirusTotal result partial when urlscan fails\n"
+                "automatic mode shows a VirusTotal failure beside the urlscan result\n"
+                "automatic mode waits for the configured service and cancels only that job\n"
+                "a locked or unavailable keyring is named while the other service still runs\n"
+                "automatic mode names an unavailable keyring when no service is usable\n"
+                "advanced locked-key guidance names the keyring instead of asking for a key\n"
+                "advanced explicit urlscan check submits only urlscan and opens its result\n"
+                "advanced missing VirusTotal guidance still follows saved settings\n"
+                "adding a missing API key upgrades the next automatic check to both services\n"
             ),
             "desktop/tests/urlInspection.test.ts": (
                 "missingProviders\n"
                 "automatic mode targets both services and filters by configured keys\n"
                 "an automatic check with one missing key is partial even when VirusTotal is clean\n"
+                "every provider and failure combination stays conservative\n"
             ),
             "website/src/content/docs/docs/guides/scanning.md": (
                 "best available services automatically marked **Partial** inline **Add … API key** action Advanced: choose one service\n"
-                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
             ),
             "website/src/content/docs/docs/guides/settings.md": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
-                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "website/mdx-reference/guides_settings.mdx": (
                 "automatically with both VirusTotal and urlscan marked **Partial** Add … API key Advanced: choose one service\n"
-                "one detailed card per service Open urlscan result Open VirusTotal analysis\n"
+                "one detailed card per service Open urlscan result Open VirusTotal analysis locked or unavailable keyring\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "website/src/content/docs/docs/reference/configuration.md": (
@@ -141,19 +165,26 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             ),
             "website/src/content/docs/docs/guides/faq.md": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
-                "one detailed card per service open-report button\n"
+                "one detailed card per service open-report button locked or unavailable keyring\n"
             ),
             "website/mdx-reference/guides_faq.mdx": (
                 "automatically checks the URL with both VirusTotal and urlscan marked **Partial** Advanced: choose one service\n"
-                "one detailed card per service open-report button\n"
+                "one detailed card per service open-report button locked or unavailable keyring\n"
+            ),
+            "website/src/content/docs/docs/troubleshooting.md": (
+                "locked or unavailable keyring failed service shows its error on its card combined assessment **Partial**\n"
+            ),
+            "website/mdx-reference/troubleshooting.mdx": (
+                "locked or unavailable keyring failed service shows its error on its card combined assessment **Partial**\n"
             ),
             "docs/UI-INVENTORY.md": (
                 "Automatic best-available Website URL inspection inline add-key guidance optional Advanced\n"
                 "one detailed result card per service Open urlscan result Open VirusTotal analysis\n"
+                "locked/unavailable keyring warnings and per-service failure cards\n"
                 "VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces\n"
             ),
             "docs/clamui-fork/PARITY-MATRIX.md": (
-                "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance detailed result card per service\n"
+                "best available, one confirmation optional **Advanced: choose one service** partial missing-key guidance detailed result card per service locked/unavailable keyrings and per-service failure cards\n"
             ),
         }
         for rel, content in files.items():
@@ -228,6 +259,24 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             page.write_text(page.read_text().replace("errorMessage(outcome.reason)", "String(outcome.reason)"))
             failures = guard.check(root)
             self.assertTrue(any("errorMessage()" in f for f in failures), failures)
+
+    def test_locked_keyring_warning_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            page = root / "desktop/src/pages/Urlscan.tsx"
+            page.write_text(page.read_text().replace("providerKeyStatusDetail(serviceStatus)", "missing ? _('Not configured') : _('')"))
+            failures = guard.check(root)
+            self.assertTrue(any("providerKeyStatusDetail(serviceStatus)" in f for f in failures), failures)
+
+    def test_busy_stale_assessment_regression_fails_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self._fixture(root)
+            page = root / "desktop/src/pages/Urlscan.tsx"
+            page.write_text(page.read_text().replace("attempted && !busy && hasSubmissionOutcome", "attempted && (urlscanResult || virusTotalResult || Object.keys(serviceErrors).length > 0 || missingTargets.length > 0)"))
+            failures = guard.check(root)
+            self.assertTrue(any("stale combined assessment" in f for f in failures), failures)
 
     def test_non_conservative_verdict_fails_closed(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

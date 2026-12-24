@@ -1439,6 +1439,288 @@ describe("URL inspection", () => {
     assert.equal((await app.calls("virustotal.url_scan")).length, 1);
     await app.close();
   });
+
+  test("automatic mode with only urlscan configured runs urlscan alone and warns about VirusTotal", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    assert.match(await dialog.innerText(), /Confirm urlscan submission/);
+    await dialog.getByText("VirusTotal will be skipped because its API key is not configured; the result will be partial.", { exact: true }).waitFor();
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    assert.equal((await app.calls("urlscan.submit")).length, 1);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    const grid = app.page.locator(".combined-result-grid");
+    assert.equal(await grid.locator(".combined-result-card").count(), 2);
+    assert.equal(await grid.getByRole("button", { name: "Open urlscan result" }).count(), 1);
+    assert.equal(await grid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 0);
+    assert.equal(await grid.getByRole("button", { name: "Add VirusTotal API key" }).count(), 1);
+    const text = await grid.innerText();
+    assert.match(text, /Result available for review/);
+    assert.match(text, /Visibility: Private — visible only to you/);
+    assert.match(text, /Not configured/);
+    assert.match(text, /VirusTotal will be skipped because its API key is not configured; the result will be partial\./);
+    assert.match(await app.page.locator(".combined-assessment-summary").innerText(), /not checked successfully by every selected service/);
+    await app.close();
+  });
+
+  test("automatic mode keeps a clean VirusTotal result partial when urlscan fails", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "urlscan.submit": () => { throw "urlscan unavailable"; },
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByRole("dialog").getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    const grid = app.page.locator(".combined-result-grid");
+    const text = await grid.innerText();
+    assert.match(text, /Could not submit: urlscan unavailable/);
+    assert.match(text, /Status: clean/);
+    assert.match(text, /Analysis complete — no detections reported/);
+    assert.match(text, /0 of 90 URL engines reported suspicious or malicious/);
+    assert.match(await app.page.locator(".combined-assessment-summary").innerText(), /not checked successfully by every selected service/);
+    assert.equal(await grid.getByRole("button", { name: "Open urlscan result" }).count(), 0);
+    assert.equal(await grid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 1);
+    await app.close();
+  });
+
+  test("automatic mode shows a VirusTotal failure beside the urlscan result", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.url_scan": () => ({
+          status: "error",
+          url: "https://example.org/",
+          detections: 0,
+          total_engines: 0,
+          error_message: "VirusTotal request failed",
+        }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByRole("dialog").getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    const grid = app.page.locator(".combined-result-grid");
+    const text = await grid.innerText();
+    assert.match(text, /Status: error/);
+    assert.match(text, /VirusTotal analysis failed/);
+    assert.match(text, /VirusTotal request failed/);
+    assert.match(text, /Submission accepted/);
+    assert.equal(await grid.getByRole("button", { name: "Open urlscan result" }).count(), 1);
+    assert.equal(await grid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 0);
+    assert.match(await app.page.locator(".combined-assessment-summary").innerText(), /not checked successfully by every selected service/);
+    await app.close();
+  });
+
+  test("automatic mode waits for the configured service and cancels only that job", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.url_scan": () => new Promise((resolve) => { window.__finishVirusTotal = resolve; }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByRole("dialog").getByRole("button", { name: "Submit URL" }).click();
+    await app.page.getByRole("button", { name: "Cancel scan", exact: true }).waitFor();
+    const busy = await app.page.evaluate(() => ({
+      assessment: Boolean(document.querySelector(".combined-assessment")),
+      text: document.querySelector(".urlscan-page")?.textContent ?? "",
+    }));
+    assert.equal(busy.assessment, false, "the combined assessment must wait for the configured service");
+    assert.equal(busy.text.includes("No URL inspection service returned a result."), false);
+    assert.equal(await app.page.locator('#scan-website-panel input[type="url"]').isDisabled(), true);
+    assert.equal(await app.page.locator("#scan-website-panel select").isDisabled(), true);
+    assert.equal(await app.page.evaluate(() => [...document.querySelectorAll(".url-advanced button")].every((button) => button.disabled)), true);
+    await app.page.getByRole("button", { name: "Cancel scan", exact: true }).click();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) => call.action === "virustotal.cancel"));
+    assert.deepEqual(await app.calls("urlscan.cancel"), []);
+    await app.page.evaluate(() => {
+      window.__finishVirusTotal({ status: "clean", url: "https://example.org/", detections: 0, total_engines: 90, analysis_url: "https://www.virustotal.com/gui/url/vt-url-1" });
+    });
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    assert.equal(await app.page.locator(".combined-result-grid").locator(".combined-result-card").count(), 2);
+    assert.equal(await app.page.locator(".combined-result-grid").getByRole("button", { name: "Add urlscan API key" }).count(), 1);
+    await app.close();
+  });
+
+  test("a locked or unavailable keyring is named while the other service still runs", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "locked" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    assert.match(await dialog.innerText(), /Confirm VirusTotal URL submission/);
+    await dialog.getByText("Keyring is locked", { exact: false }).waitFor();
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    const grid = app.page.locator(".combined-result-grid");
+    await grid.getByText("Keyring is locked", { exact: true }).waitFor();
+    const text = await grid.innerText();
+    assert.equal(text.includes("Not configured"), false);
+    assert.match(text, /Status: clean/);
+    assert.equal(await grid.getByRole("button", { name: "Add urlscan API key" }).count(), 1);
+    assert.equal(await grid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 1);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.equal((await app.calls("virustotal.url_scan")).length, 1);
+    await app.close();
+  });
+
+  test("advanced locked-key guidance names the keyring instead of asking for a key", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "locked" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator(".url-advanced summary").click();
+    await app.page.getByRole("group", { name: "URL scan service" })
+      .getByRole("button", { name: "urlscan.io", exact: true }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.locator(".urlscan-page .notice.error").getByText("Keyring is locked", { exact: true }).waitFor();
+    assert.equal(await app.page.getByRole("dialog").count(), 0);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await app.close();
+  });
+
+  test("automatic mode names an unavailable keyring when no service is usable", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "unavailable" }),
+        "virustotal.key_status": () => ({ present: false, backend: "none", status: "locked" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.locator(".urlscan-page .notice.error").getByText("Keyring unavailable", { exact: true }).waitFor();
+    assert.equal(await app.page.getByRole("dialog").count(), 0);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await app.close();
+  });
+
+  test("advanced explicit urlscan check submits only urlscan and opens its result", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator(".url-advanced summary").click();
+    const group = app.page.getByRole("group", { name: "URL scan service" });
+    await group.getByRole("button", { name: "urlscan.io", exact: true }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const dialog = app.page.getByRole("dialog");
+    assert.match(await dialog.innerText(), /Confirm urlscan submission/);
+    await dialog.getByRole("button", { name: "Submit URL" }).click();
+    const notice = app.page.locator(".urlscan-page .notice[role='status']");
+    await notice.getByText("Submission accepted").waitFor();
+    assert.match(await notice.innerText(), /Visibility: Private — visible only to you/);
+    assert.equal(await app.page.locator(".combined-assessment").count(), 0);
+    assert.equal((await app.calls("urlscan.submit")).length, 1);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await notice.getByRole("button", { name: "Open urlscan result" }).click();
+    await app.page.waitForFunction(() => (window.__ipcCalls ?? []).some((call) => call.action === "open_external"));
+    assert.deepEqual(await app.calls("open_external"), [{ url: "https://urlscan.io/result/urlscan-1/" }]);
+    await app.close();
+  });
+
+  test("advanced missing VirusTotal guidance still follows saved settings", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "virustotal.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator(".url-advanced summary").click();
+    await app.page.getByRole("group", { name: "URL scan service" })
+      .getByRole("button", { name: "VirusTotal", exact: true }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    await app.page.getByText("Configure a VirusTotal API key in Preferences before starting this scan.").waitFor();
+    assert.equal(await app.page.getByRole("dialog").count(), 0);
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.deepEqual(await app.calls("virustotal.url_scan"), []);
+    await app.close();
+  });
+
+  test("adding a missing API key upgrades the next automatic check to both services", async () => {
+    const app = await openApp(() => {
+      window.__mockOverrides = {
+        "urlscan.key_status": () => ({ present: false, backend: "none", status: "not_configured" }),
+        "virustotal.key_status": () => ({ present: true, masked: "0123…cdef", backend: "keyring", status: "configured" }),
+        "urlscan.key_save": () => ({ present: true, masked: "••••••••", backend: "keyring", status: "configured" }),
+      };
+    });
+    await nav(app.page, "Scan (Ctrl+1)");
+    await app.page.getByRole("tab", { name: "Website URL" }).click();
+    await app.page.locator('#scan-website-panel input[type="url"]').fill("https://example.org/");
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const firstDialog = app.page.getByRole("dialog");
+    assert.match(await firstDialog.innerText(), /Confirm VirusTotal URL submission/);
+    await firstDialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.locator(".urlscan-page .notice[role='status']").getByText("Combined assessment — Partial").waitFor();
+    assert.deepEqual(await app.calls("urlscan.submit"), []);
+    assert.equal((await app.calls("virustotal.url_scan")).length, 1);
+    const grid = app.page.locator(".combined-result-grid");
+    await grid.getByRole("button", { name: "Add urlscan API key" }).click();
+    const accounts = app.page.locator(".url-accounts");
+    const urlscanInput = accounts.locator('input[aria-label="urlscan.io API key"]');
+    await urlscanInput.waitFor();
+    await urlscanInput.fill("urlscan-key-0123456789");
+    await accounts.getByRole("button", { name: "Save key (urlscan.io)" }).click();
+    await accounts.getByText(/Configured \(••••••••\) using keyring/).waitFor();
+    await app.page.getByRole("button", { name: "Review submission" }).click();
+    const secondDialog = app.page.getByRole("dialog");
+    assert.match(await secondDialog.innerText(), /Confirm submission to both services/);
+    await secondDialog.getByRole("button", { name: "Submit URL" }).click();
+    await app.page.waitForFunction(() => document.querySelector(".combined-assessment-summary strong")?.textContent === "Combined assessment");
+    assert.equal((await app.calls("urlscan.submit")).length, 1);
+    assert.equal((await app.calls("virustotal.url_scan")).length, 2);
+    const finalGrid = app.page.locator(".combined-result-grid");
+    assert.equal(await finalGrid.getByRole("button", { name: "Open urlscan result" }).count(), 1);
+    assert.equal(await finalGrid.getByRole("button", { name: "Open VirusTotal analysis" }).count(), 1);
+    assert.match(await app.page.locator(".urlscan-page .notice[role='status']").innerText(), /VirusTotal reported no detections; the urlscan result is available for review\./);
+    await app.close();
+  });
 });
 
 describe("page organization and summaries", () => {

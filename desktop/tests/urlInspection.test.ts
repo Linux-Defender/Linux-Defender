@@ -60,4 +60,24 @@ describe("combined URL inspection", () => {
     expect(combinedVerdict(null, vt("clean"), modeProviders("auto"))).toBe("partial");
     expect(combinedVerdict(us, null, modeProviders("auto"))).toBe("partial");
   });
+
+  test("every provider and failure combination stays conservative", () => {
+    const clean = vt("clean");
+    expect(combinedVerdict(us, clean, both)).toBe("clean");
+    expect(combinedVerdict(null, clean, both)).toBe("partial");
+    expect(combinedVerdict(us, null, both)).toBe("partial");
+    expect(combinedVerdict(null, null, both)).toBe("unavailable");
+    expect(combinedVerdict(us, vt("detected", 1), both)).toBe("detected");
+    expect(combinedVerdict(null, vt("detected", 1), both)).toBe("detected");
+    expect(combinedVerdict(us, vt("pending"), both)).toBe("pending");
+    expect(combinedVerdict(null, vt("pending"), both)).toBe("pending");
+    expect(combinedVerdict(us, vt("rate_limited"), both)).toBe("partial");
+    expect(combinedVerdict(null, vt("error"), both)).toBe("partial");
+    expect(combinedVerdict(null, vt("rate_limited"), ["virustotal"])).toBe("partial");
+    expect(combinedVerdict(us, clean, ["urlscan"])).toBe("partial");
+    expect(combinedVerdict(us, vt("detected", 1), ["urlscan"])).toBe("partial");
+    expect(combinedVerdict(null, clean, ["virustotal"])).toBe("clean");
+    expect(combinedVerdict(us, null, ["virustotal"])).toBe("partial");
+    expect(combinedVerdict(null, null, ["virustotal"])).toBe("unavailable");
+  });
 });

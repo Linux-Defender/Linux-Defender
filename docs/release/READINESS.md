@@ -6,6 +6,55 @@ Date: 2026-12-24. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-24, for the next model)
 
+### Update 2026-12-24 (ClamUI #674 follow-up comment and tracker refresh)
+
+- `check-upstream-freshness.py` found only `clamui-issues` tracker drift at the
+  unchanged 33 open issues: maintainer Pdzly added a diagnostic comment on
+  [#674](https://github.com/linx-systems/clamui/issues/674) explaining
+  `start-limit-hit` comes from a crash loop, giving the
+  `sudo clamd -c /etc/clamd.d/scan.conf --foreground` / journal / SELinux
+  checks, and confirming `clamd` is optional while **Auto** falls back to
+  `clamscan`. No new issue, PR or code exists.
+- Added the foreground command to `website/src/content/docs/docs/troubleshooting.md`
+  and its MDX mirror; refreshed `parity-lock.json` to digest
+  `6b2972346692cdf7186f5326c0b12a83096a511edbfa2e9bcedd4128e11f6f80` reviewed
+  2026-12-24 (count stays 33) and synced parity/status/ledger/changelog.
+  `check-upstream-freshness.py` now reports zero drift/errors; no app,
+  catalog, packaging, screenshot or source-commit change. Live host
+  systemd/SELinux repair remains a human boundary; `v0.8.1` remains latest.
+
+### Update 2026-12-24 (Dynamic Website URL key combinations and keyring/service warnings)
+
+- `desktop/src/pages/Urlscan.tsx` now makes every key combination explicit and
+  truthful: auto mode runs both/urlscan-only/VirusTotal-only/neither, names a
+  missing, locked or unavailable keyring in the readiness area, confirmation
+  and per-service card (including explicit advanced single-service mode) while
+  any usable service still runs, shows a failed service on its own card beside
+  the other service's details/open button with **Combined assessment — Partial**,
+  and upgrades the next auto check to both services after an inline key save.
+  A busy run withholds stale combined assessments and disables URL, visibility,
+  mode and key-refresh controls; shared `isBlockedKeyStatus()` and
+  `skippedProviderNotice()` helpers centralize the status wording.
+- `desktop/tests/urlInspection.test.ts` adds a conservative verdict matrix for
+  every provider/failure combination (197 Bun tests, 584 expects).
+  `desktop/a11y/flows.mjs` adds 10 flows (66 total, 18 URL flows) covering
+  urlscan-only partial, either service failing, pending with exact single-job
+  cancel, locked/unavailable keyring with the other service, no usable
+  keyring, explicit locked guidance, explicit urlscan-only success/open,
+  missing VirusTotal guidance and inline save-key upgrade.
+- `scripts/check-url-inspection-boundary.py` grows to 11 fail-closed mutation
+  tests; support-parity/cross-layer contracts, scanning/settings/FAQ/
+  troubleshooting guides plus MDX mirrors, UI inventory, parity matrix, DESIGN,
+  scripts index, status/readiness and ledgers are synced. No new UI strings;
+  catalogs remain 2,047 messages (Japanese draft 1,397/2,047).
+- Proof: desktop typecheck/build, 197 Bun tests, 66 Playwright flows, 56 axe
+  runs, website check/build (51 pages), translations/POT checks, 14/14
+  recaptured screenshots pixel-identical with refreshed
+  `screenshots/verified.json`, full static/deep audit. `v0.8.1` remains latest;
+  no tag. Boundary unchanged: no live privileged/Polkit action, package
+  install, service change, desktop/tray click, external submission, store
+  upload or malware sample.
+
 ### Update 2026-12-24 (Combined Website URL result cards)
 
 - `desktop/src/pages/Urlscan.tsx` keeps the automatic URL flow, one

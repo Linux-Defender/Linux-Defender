@@ -3,12 +3,15 @@
 
 One URL and one confirmation must run every configured service, degrade to the
 available service with a clear Partial verdict and inline key guidance when a
-key is missing, show one detailed result card per service with its status,
-details and direct open-result button inside the combined assessment, keep
-manual single-provider selection only in the advanced disclosure, keep raw
-Error: prefixes out of service errors, and never weaken the conservative
-combined verdict or consent boundary. VirusTotal and urlscan.io key panels must share one source of
-guidance/validation text so their descriptions cannot drift apart again.
+key is missing, warn when a keyring is locked or unavailable or a service fails
+while the other service still runs, hold back stale combined assessments during
+a busy run, show one detailed result card per service with its status, details
+and direct open-result button inside the combined assessment, keep manual
+single-provider selection only in the advanced disclosure, keep raw Error:
+prefixes out of service errors, and never weaken the conservative combined
+verdict or consent boundary. VirusTotal and urlscan.io key panels must share one
+source of guidance/validation text so their descriptions cannot drift apart
+again.
 Docs and MDX mirrors must describe the automatic behavior, not the retired
 manual "Both services" default, and must state both key formats consistently.
 """
@@ -113,6 +116,20 @@ def check(root: Path = ROOT) -> list[str]:
             "errorMessage(outcome.reason)",
             "urlscan.io will be skipped because its API key is not configured; the result will be partial.",
             "VirusTotal will be skipped because its API key is not configured; the result will be partial.",
+            "function isBlockedKeyStatus(",
+            "function skippedProviderNotice(",
+            "providerKeyStatusDetail(serviceStatus)",
+            "hasSubmissionOutcome",
+            "attempted && !busy && hasSubmissionOutcome",
+            "missingTargets.map((service) => {",
+            "skippedProviderNotice(service, status)",
+            'placeholder="https://example.org/" disabled={busy}',
+            '<select value={visibility} disabled={busy} onChange=',
+            'disabled={busy} aria-pressed={mode === "auto"}',
+            'disabled={busy} aria-pressed={mode === "urlscan"}',
+            'disabled={busy} aria-pressed={mode === "virustotal"}',
+            'disabled={busy} onClick={() => void refreshKeys()}',
+            'disabled={busy} onClick={() => openKeyEntry(service)}',
         ),
         "URL inspection page",
         failures,
@@ -121,6 +138,10 @@ def check(root: Path = ROOT) -> list[str]:
         failures.append("both URL service results must render through combined-result-card elements")
     if "String(outcome.reason)" in page:
         failures.append("URL service errors must use errorMessage() instead of raw String() prefixes")
+    if "attempted && (urlscanResult || virusTotalResult || Object.keys(serviceErrors).length > 0 || missingTargets.length > 0)" in page:
+        failures.append("stale combined assessment can render before the configured URL service finishes")
+    if page.count("disabled={busy}") < 8:
+        failures.append("URL inspection inputs, mode controls and key refresh must stay disabled while submitting")
     advanced = page.find('className="preference-section form-section url-advanced"')
     provider_group = page.find('aria-label={_("URL scan service")}')
     if advanced < 0 or provider_group < 0 or advanced >= provider_group:
@@ -140,6 +161,16 @@ def check(root: Path = ROOT) -> list[str]:
             "Combined assessment — Partial",
             'describe("urlscan.io key"',
             "inline account setup shows shared storage and format guidance for both providers",
+            "automatic mode with only urlscan configured runs urlscan alone and warns about VirusTotal",
+            "automatic mode keeps a clean VirusTotal result partial when urlscan fails",
+            "automatic mode shows a VirusTotal failure beside the urlscan result",
+            "automatic mode waits for the configured service and cancels only that job",
+            "a locked or unavailable keyring is named while the other service still runs",
+            "automatic mode names an unavailable keyring when no service is usable",
+            "advanced locked-key guidance names the keyring instead of asking for a key",
+            "advanced explicit urlscan check submits only urlscan and opens its result",
+            "advanced missing VirusTotal guidance still follows saved settings",
+            "adding a missing API key upgrades the next automatic check to both services",
         ),
         "URL inspection Playwright flows",
         failures,
@@ -151,6 +182,7 @@ def check(root: Path = ROOT) -> list[str]:
             "missingProviders",
             "automatic mode targets both services and filters by configured keys",
             "an automatic check with one missing key is partial even when VirusTotal is clean",
+            "every provider and failure combination stays conservative",
         ),
         "URL inspection unit tests",
         failures,
@@ -165,6 +197,7 @@ def check(root: Path = ROOT) -> list[str]:
             "one detailed card per service",
             "Open urlscan result",
             "Open VirusTotal analysis",
+            "locked or unavailable keyring",
         ),
         "website/src/content/docs/docs/guides/settings.md": (
             "automatically with both VirusTotal and urlscan",
@@ -174,6 +207,7 @@ def check(root: Path = ROOT) -> list[str]:
             "one detailed card per service",
             "Open urlscan result",
             "Open VirusTotal analysis",
+            "locked or unavailable keyring",
         ),
         "website/mdx-reference/guides_settings.mdx": (
             "automatically with both VirusTotal and urlscan",
@@ -183,6 +217,7 @@ def check(root: Path = ROOT) -> list[str]:
             "one detailed card per service",
             "Open urlscan result",
             "Open VirusTotal analysis",
+            "locked or unavailable keyring",
         ),
         "website/src/content/docs/docs/guides/faq.md": (
             "automatically checks the URL with both VirusTotal and urlscan",
@@ -190,6 +225,7 @@ def check(root: Path = ROOT) -> list[str]:
             "Advanced: choose one service",
             "one detailed card per service",
             "open-report button",
+            "locked or unavailable keyring",
         ),
         "website/mdx-reference/guides_faq.mdx": (
             "automatically checks the URL with both VirusTotal and urlscan",
@@ -197,6 +233,17 @@ def check(root: Path = ROOT) -> list[str]:
             "Advanced: choose one service",
             "one detailed card per service",
             "open-report button",
+            "locked or unavailable keyring",
+        ),
+        "website/src/content/docs/docs/troubleshooting.md": (
+            "locked or unavailable keyring",
+            "failed service shows its error on its card",
+            "combined assessment **Partial**",
+        ),
+        "website/mdx-reference/troubleshooting.mdx": (
+            "locked or unavailable keyring",
+            "failed service shows its error on its card",
+            "combined assessment **Partial**",
         ),
     }
     for rel, markers in docs.items():
@@ -313,6 +360,7 @@ def check(root: Path = ROOT) -> list[str]:
             "one detailed result card per service",
             "Open urlscan result",
             "Open VirusTotal analysis",
+            "locked/unavailable keyring warnings and per-service failure cards",
             KEY_FORMAT,
         ),
         "UI inventory",
@@ -341,6 +389,7 @@ def check(root: Path = ROOT) -> list[str]:
             "optional **Advanced: choose one service**",
             "partial missing-key guidance",
             "detailed result card per service",
+            "locked/unavailable keyrings and per-service failure cards",
         ),
         "parity matrix",
         failures,

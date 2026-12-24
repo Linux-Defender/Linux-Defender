@@ -194,9 +194,9 @@
       "source": "linx-systems/clamui",
       "kind": "issues",
       "count": 33,
-      "sha256": "9cfacc778639b58b63e5b97f12b22eafde4f2d125ec99494cef9f78e9c3d8300",
-      "reviewedAt": "2026-12-23",
-      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md."
+      "sha256": "6b2972346692cdf7186f5326c0b12a83096a511edbfa2e9bcedd4128e11f6f80",
+      "reviewedAt": "2026-12-24",
+      "note": "Open issue titles, bodies, labels and activity. Every reviewed issue is dispositioned in docs/clamui-fork/PARITY-MATRIX.md. 2026-12-24 refresh reviewed the new maintainer diagnostic comment on #674 (foreground clamd command and optional-daemon explanation); no new code, issue or PR."
     },
     {
       "id": "clamui-pulls",

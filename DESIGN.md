@@ -129,7 +129,13 @@ on a mid-tone; use `--accent` in light as `--accent` (#157f3d) already is.
   details (urlscan visibility, VirusTotal verdict/engine counts or errors) and
   its own **Open urlscan result** / **Open VirusTotal analysis** button or
   inline missing-key action; the cards sit side by side when space allows and
-  stack at narrow widths without horizontal overflow.
+  stack at narrow widths without horizontal overflow. Automatic mode resolves
+  the live key-status combination on every submission (both services, one
+  service, or none), names a missing, locked, or unavailable keyring in the
+  readiness area, confirmation and per-service card while any usable service
+  still runs, shows a failed service on its own card with a **Partial**
+  assessment, and withholds a stale combined assessment (with controls
+  disabled) until the busy submission settles.
 - **Scan overview and result focus:** **Scan overview** sits directly under
   **On this page** and above the **Files & Folders** / **Website URL** tabs, so
   the tab values sit beneath the overview like they do in other views, before any

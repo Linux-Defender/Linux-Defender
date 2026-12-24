@@ -315,7 +315,7 @@ accessibility work while adopting safe upstream ideas additively.
 ## Unique features that must not be dropped in a merge
 
 - Automatic best-available Website URL inspection (urlscan + VirusTotal when configured,
-  partial result with inline add-key guidance when one key is missing, optional Advanced
+  partial result with inline add-key guidance when one key is missing, locked/unavailable keyring warnings and per-service failure cards while the other service still runs, optional Advanced
   single-service override) with one confirmation, conservative **Combined assessment**,
   one detailed result card per service (status, visibility/engine counts, errors, direct
   **Open urlscan result** / **Open VirusTotal analysis** buttons) and two-way key-page deep links.
