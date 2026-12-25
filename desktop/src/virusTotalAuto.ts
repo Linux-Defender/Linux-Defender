@@ -289,3 +289,20 @@ export function autoHashSummaryText(summary: VTAutoSummary): string {
     { checked: summary.checked, skipped: summary.skipped_files },
   )}${suffix}`;
 }
+
+/** Return the automatic hash result only when it belongs to the visible scan.
+ * Missing scan IDs stay compatible with older stored payloads; two present but
+ * different IDs must never display a verdict from another scan. */
+export function autoHashForScan(
+  summary: VTAutoSummary | null,
+  scanId: string | null | undefined,
+): VTAutoSummary | null {
+  if (!summary) return null;
+  if (!summary.scan_id || !scanId || summary.scan_id === scanId) return summary;
+  return null;
+}
+
+export function autoHashNeedsSetup(summary: VTAutoSummary | null): boolean {
+  return summary !== null
+    && (summary.reason === "no_key" || summary.reason === "key_unavailable" || summary.reason === "error");
+}

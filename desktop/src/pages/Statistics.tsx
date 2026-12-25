@@ -23,6 +23,8 @@ import {
 import { useActivityRefresh } from "./useActivityRefresh";
 import { resultStore } from "../resultStore";
 import { errorMessage } from "../errorMessage";
+import { autoHashStatusKind, autoHashStatusLabel, autoHashSummaryText } from "../virusTotalAuto";
+import { useLatestScanAuto } from "../useLatestScanAuto";
 
 type Timeframe = "day" | "week" | "month" | "all";
 
@@ -82,6 +84,7 @@ export default function Statistics({ active }: { active: boolean }) {
   useEffect(() => {
     setLatestScan((current) => mergeLatestScan(current, statistics?.lastScan ?? null));
   }, [statistics]);
+  const autoSummary = useLatestScanAuto(latestScan?.id);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const previousTimeframe = useRef(timeframe);
@@ -147,9 +150,16 @@ export default function Statistics({ active }: { active: boolean }) {
       <div className="group-row">
         <div className="row-copy">
           <h2 id="statistics-latest-heading" className="row-title">{_("Latest scan")}</h2>
-          <p className="row-description"><span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span><code className="path-value"> {latestScanTarget(latestScan)}</code>{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
+          <div className="row">
+            <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>
+            {autoSummary && <span className={`status-badge ${autoHashStatusKind(autoSummary)}`}>{autoHashStatusLabel(autoSummary)}</span>}
+          </div>
+          <p className="row-description"><code className="path-value">{latestScanTarget(latestScan)}</code>{latestScan.error_message ? <span> {latestScan.error_message}</span> : null}</p>
+          {autoSummary && <p className="row-description auto-vt-summary" role="status"><span>{autoHashSummaryText(autoSummary)}</span></p>}
         </div>
-        <div className="actions"><button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button></div>
+        <div className="actions">
+          <button className="button" type="button" onClick={() => navigate("results")}><Icon name="audit" />{_("View Results")}</button>
+        </div>
       </div>
     </section>}
 

@@ -51,7 +51,7 @@ The settings file is an object. Linux Defender merges missing defaults, preserve
 | `show_live_progress` | `true` | Detailed scan progress |
 | `update_inactivity_timeout_minutes` | `10` | Whole minutes from 1–1440 without stdout or stderr output before a manual or forced database update is stopped; malformed or out-of-range values, including zero, use 10 |
 | `quarantine_directory` | `""` | Optional payload directory override |
-| `debug_log_level` | `"WARNING"` | `DEBUG`, `INFO`, `WARNING`, or `ERROR` |
+| `debug_log_level` | `"WARNING"` | `DEBUG`, `INFO`, `WARNING`, or `ERROR`; `INFO` adds core operation/action lifecycle and automatic VirusTotal pass events |
 | `debug_log_max_size_mb` | `5` | Positive whole MiB per active debug log; zero, missing, invalid, or overflowing values use 5 MiB |
 | `debug_log_max_files` | `3` | Positive whole numbered-backup count; zero, missing, or invalid values use 3 |
 | `virustotal_api_key` / `urlscan_api_key` | `null` | Compatibility fields; the system keyring is preferred. VirusTotal keys must be exactly 64 hexadecimal characters, and urlscan.io keys must be at least 16 characters with no spaces |
@@ -64,7 +64,7 @@ API keys and tokens are never returned to the frontend in settings data. While t
 
 The update timeout applies to subsequently started manual and forced `freshclam` updates, not updates requested by signaling an existing service. Output on either stream resets the inactivity period; there is no total elapsed-time cap while output continues. Change it in **Preferences → Behavior → Database Updates**, independently of protected host configuration.
 
-When a valid size is reached, the active debug log rotates and retains the configured number of numbered backups. Existing persisted retention settings are applied on every debug-log write.
+When a valid size is reached, the active debug log rotates and retains the configured number of numbered backups. Existing persisted retention settings are applied on every debug-log write. Diagnostic lines redact paths, URLs, hashes, and secrets; API keys and file contents are never written.
 
 ## Themes and custom stylesheets
 

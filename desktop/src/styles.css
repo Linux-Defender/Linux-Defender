@@ -1727,6 +1727,9 @@ summary::marker { color: var(--muted); }
 
 .log-list { max-height: 360px; overflow: auto; }
 
+.logs-page .log-type-filter { margin-bottom: 10px; }
+.logs-page .log-type-label { color: var(--fg); font-weight: 600; }
+
 .logs-page .logs-history-actions,
 .logs-page .logs-detail-actions {
   justify-content: flex-end;

@@ -657,7 +657,10 @@
           "Automatic hash check",
           "Automatic VirusTotal hash check",
           "Skipped by reason",
-          "Include limited local malware scan"
+          "Include limited local malware scan",
+          "useLatestScanAuto",
+          "autoHashForScan",
+          "Log type"
         ],
         "site": [
           "Automatic VirusTotal hash check",

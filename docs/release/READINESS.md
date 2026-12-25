@@ -6,6 +6,37 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Latest-scan VirusTotal parity and cross-format logging)
+
+- Overview and Statistics now share `desktop/src/useLatestScanAuto.ts`: stored
+  `virustotal-auto` results, `linux-defender-vt-auto-result`, `virustotal-auto-start`
+  and `virustotal-auto-complete` are wired through one hook and matched to the visible
+  scan with `autoHashForScan`; stale scan IDs are hidden and legacy missing IDs stay
+  compatible. `desktop/src/virusTotalAuto.ts` also exposes `autoHashNeedsSetup`, reused
+  by Scan and Results. Both Latest scan cards render the same truthful local + VirusTotal
+  badge/summary while keeping **View Results** as their only action.
+- `crates/linux-defender-core/src/lib.rs` logs instrumented `domain.action` operation
+  start/completion duration/failure detail; `virustotal.rs` logs privacy-safe automatic
+  schedule/start/skip/complete/timeout/failure lifecycle counts. `logs.rs` preserves the
+  legacy UI CSV/text wrappers while adding `scheduled`, `file_name`, `sha256` and
+  type-specific detail headings; `Logs.tsx` adds the All/Scan/Update/VirusTotal type
+  filter, labels, details metadata and VirusTotal completion refresh.
+- Guarded by `desktop/tests/latestScanAutoParity.test.ts`, extended logs/VT tests,
+  `scripts/tests/test_adaptive_checks.py`, cross-layer contracts, Rust history/scanner
+  tests and desktop axe/Playwright flows. Docs/MDX/site, UI inventory, status/parity,
+  changelog and ledgers are synced; catalogs are 2,113 messages with the Japanese draft
+  at 1,401/2,113.
+- All 14 shipped screenshots were re-captured and reviewed; only `history_view` changed
+  for the new log type filter/labels. `scripts/screenshot-manifest.json`,
+  `screenshots/history_view-2026-12e.png` and `screenshots/verified.json` are refreshed in
+  this commit, and the AppStream screenshot pin follows in the required pin commit.
+- Proof: desktop typecheck/build, 211 Bun tests (683 expects/42 files), Rust fmt/clippy/
+  workspace tests with YARA (26 history, 29 scanner), 68 Playwright flows, 56 desktop axe
+  runs, 34 website axe runs, website check/build (51 pages), translation/POT checks,
+  14/14 screenshot recapture and full static/deep audit. `v0.8.1` remains latest; no tag.
+  Boundary unchanged: no live external submission, malware sample, privileged/Polkit
+  action, package install, service change, desktop/tray click or store upload.
+
 ### Update 2026-12-25 (Opted-in automatic hash checks finish before the scan does; clearer Scan card)
 
 - `crates/linux-defender-core/src/scanner.rs` now waits for the scheduled

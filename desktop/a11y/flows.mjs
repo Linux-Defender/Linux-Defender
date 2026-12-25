@@ -153,7 +153,7 @@ describe("scan", () => {
     await app.page.getByRole("button", { name: "Add Folders" }).click();
     await app.page.getByRole("button", { name: "Start Scan" }).click();
     await app.page.locator("#latest-scan-title").waitFor();
-    await app.page.getByText("Detections found", { exact: true }).waitFor();
+    await app.page.locator(".scan-result-summary").getByText("Detections found", { exact: true }).waitFor();
     const scanLayout = await app.page.evaluate(() => {
       const latest = document.querySelector(".scan-result-summary");
       const after = document.querySelector(".scan-after-grid");
@@ -182,6 +182,16 @@ describe("scan", () => {
     await panel.getByText("Larger than the automatic hash size limit", { exact: true }).waitFor();
     assert.match(text, /\/home\/user\/Downloads\/tool\.bin/);
     assert.equal(await panel.getByRole("button", { name: "View on VirusTotal" }).count(), 1);
+    await nav(app.page, "Overview (Ctrl+0)");
+    const overviewLatest = app.page.locator(".overview-latest");
+    await overviewLatest.getByText("Detections found", { exact: true }).waitFor();
+    assert.match(await overviewLatest.innerText(), /VirusTotal reported detections for 1 file hash/);
+    assert.equal(await overviewLatest.getByRole("button", { name: "View Results" }).count(), 1);
+    await nav(app.page, "Statistics (Ctrl+6)");
+    const statisticsLatest = app.page.locator(".statistics-page .overview-latest");
+    await statisticsLatest.getByText("Detections found", { exact: true }).waitFor();
+    assert.match(await statisticsLatest.innerText(), /VirusTotal reported detections for 1 file hash/);
+    assert.equal(await statisticsLatest.getByRole("button", { name: "View Results" }).count(), 1);
     await app.close();
   });
 
@@ -2059,9 +2069,21 @@ describe("page organization and summaries", () => {
     await nav(app.page, "Logs (Ctrl+3)");
     await app.page.getByText("Scan of /home/user/Downloads: 2 threats").waitFor();
     const logs = await app.page.locator(".logs-page .summary-card").innerText();
-    assert.match(logs, /Saved logs\s+2/);
+    assert.match(logs, /Saved logs\s+3/);
     assert.match(logs, /ClamAV Daemon\s+Running/);
     assert.match(logs, /Export formats\s+CSV · JSON · Text/);
+    const logTypeFilter = app.page.getByRole("group", { name: "Log type" });
+    await logTypeFilter.getByRole("button", { name: "VirusTotal", exact: true }).click();
+    await app.page.getByText("VirusTotal: no detections for invoice.pdf").waitFor();
+    assert.match(await app.page.locator(".logs-page .summary-card").innerText(), /Saved logs\s+3/);
+    assert.equal(await app.page.getByText("Scan of /home/user/Downloads: 2 threats").count(), 0);
+    await app.page.locator(".log-row").first().click();
+    const logDetail = await app.page.locator(".log-details .log-output").innerText();
+    assert.match(logDetail, /VIRUSTOTAL LOG/);
+    assert.match(logDetail, /File: invoice\.pdf/);
+    assert.match(logDetail, /SHA256: a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90/);
+    await logTypeFilter.getByRole("button", { name: "All", exact: true }).click();
+    await app.page.getByText("Scan of /home/user/Downloads: 2 threats").waitFor();
 
     await nav(app.page, "Quarantine (Ctrl+5)");
     await app.page.getByText("Win.Test.EICAR_HDB-1").waitFor();

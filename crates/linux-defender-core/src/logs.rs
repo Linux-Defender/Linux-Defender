@@ -1285,7 +1285,8 @@ fn write_index(dir: &Path, entries: &[IndexedLogEntry]) -> AppResult<()> {
 }
 
 fn csv_export(entries: &[Value]) -> String {
-    let mut output = String::from("id,timestamp,type,status,path,summary,duration,scheduled\n");
+    let mut output =
+        String::from("id,timestamp,type,status,path,summary,duration,scheduled,file_name,sha256\n");
     for entry in entries {
         let fields = [
             entry["id"].as_str().unwrap_or_default().to_owned(),
@@ -1304,6 +1305,8 @@ fn csv_export(entries: &[Value]) -> String {
             } else {
                 "false".into()
             },
+            entry["file_name"].as_str().unwrap_or_default().to_owned(),
+            entry["sha256"].as_str().unwrap_or_default().to_owned(),
         ];
         output.push_str(
             &fields
@@ -1318,7 +1321,29 @@ fn csv_export(entries: &[Value]) -> String {
 }
 
 fn text_export(entries: &[Value]) -> String {
-    entries.iter().map(|entry| format!("Timestamp: {}\nType: {}\nStatus: {}\nSummary: {}\nDuration: {}\nScheduled: {}\n\n{}\n", entry["timestamp"].as_str().unwrap_or_default(), entry["type"].as_str().unwrap_or_default(), entry["status"].as_str().unwrap_or_default(), entry["summary"].as_str().unwrap_or_default(), entry["duration"], entry["scheduled"], entry["details"].as_str().unwrap_or_default())).collect()
+    let mut output = String::new();
+    for entry in entries {
+        output.push_str(&format!(
+            "Timestamp: {}\nType: {}\nStatus: {}\nSummary: {}\nDuration: {}\nScheduled: {}\n",
+            entry["timestamp"].as_str().unwrap_or_default(),
+            entry["type"].as_str().unwrap_or_default(),
+            entry["status"].as_str().unwrap_or_default(),
+            entry["summary"].as_str().unwrap_or_default(),
+            entry["duration"],
+            entry["scheduled"]
+        ));
+        if let Some(file_name) = entry["file_name"].as_str() {
+            output.push_str(&format!("File: {file_name}\n"));
+        }
+        if let Some(sha256) = entry["sha256"].as_str() {
+            output.push_str(&format!("SHA256: {sha256}\n"));
+        }
+        output.push_str(&format!(
+            "\n{}\n",
+            entry["details"].as_str().unwrap_or_default()
+        ));
+    }
+    output
 }
 
 fn ui_csv_export(entries: &[Value]) -> String {
@@ -1345,7 +1370,7 @@ fn ui_csv_export(entries: &[Value]) -> String {
 }
 
 fn ui_entry(entry: &Value) -> Value {
-    json!({
+    let mut value = json!({
         "id": entry["id"],
         "timestamp": entry["timestamp"],
         "type": entry["type"],
@@ -1354,15 +1379,24 @@ fn ui_entry(entry: &Value) -> Value {
         "summary": entry["summary"],
         "duration": entry["duration"],
         "details": entry["details"],
-    })
+        "scheduled": entry["scheduled"].as_bool().unwrap_or(false),
+    });
+    if let Some(file_name) = entry.get("file_name") {
+        value["file_name"] = file_name.clone();
+    }
+    if let Some(sha256) = entry.get("sha256") {
+        value["sha256"] = sha256.clone();
+    }
+    value
 }
 
 fn ui_detail_text(ctx: &Context, entry: &Value) -> String {
     let translate = |message| crate::i18n::translate(ctx, message);
-    let heading = if entry["type"] == "scan" {
-        translate("SCAN LOG")
-    } else {
-        translate("UPDATE LOG")
+    let heading = match entry["type"].as_str().unwrap_or_default() {
+        "scan" => translate("SCAN LOG"),
+        "virustotal" => translate("VIRUSTOTAL LOG"),
+        "update" => translate("UPDATE LOG"),
+        _ => translate("LOG"),
     };
     let mut metadata = vec![
         format!(
@@ -1386,8 +1420,20 @@ fn ui_detail_text(ctx: &Context, entry: &Value) -> String {
             entry["status"].as_str().unwrap_or_default()
         ),
     ];
+    if let Some(path) = entry["path"].as_str().filter(|path| !path.is_empty()) {
+        metadata.push(format!("{}: {path}", translate("Path")));
+    }
+    if let Some(file_name) = entry["file_name"].as_str() {
+        metadata.push(format!("{}: {file_name}", translate("File")));
+    }
+    if let Some(sha256) = entry["sha256"].as_str() {
+        metadata.push(format!("SHA256: {sha256}"));
+    }
     if let Some(duration) = visible_duration(ctx, entry["duration"].as_f64().unwrap_or(0.0)) {
         metadata.push(format!("{}: {duration}", translate("Duration")));
+    }
+    if entry["scheduled"] == true {
+        metadata.push(translate("Scheduled"));
     }
     let details = entry["details"].as_str().unwrap_or_default();
     let output = if details.is_empty() {

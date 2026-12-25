@@ -12,6 +12,8 @@ import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { errorMessage } from "../errorMessage";
 import {
+  autoHashForScan,
+  autoHashNeedsSetup,
   autoHashSkipReasonLabel,
   autoHashStatusCounts,
   autoHashStatusKind,
@@ -364,7 +366,7 @@ function AutoVirusTotalPanel({ summary }: { summary: VTAutoSummary }) {
       setError(errorMessage(reason));
     }
   };
-  const needsSetup = summary.reason === "no_key" || summary.reason === "key_unavailable" || summary.reason === "error";
+  const needsSetup = autoHashNeedsSetup(summary);
   return <section className="results-summary grouped-list auto-vt-panel" aria-labelledby="virustotal-auto-title">
     <div className="group-row">
       <div className="row-copy">
@@ -501,7 +503,7 @@ export default function Results() {
     };
   }, []);
 
-  const visibleAutoHash = autoHash && (!autoHash.scan_id || !scan?.id || autoHash.scan_id === scan.id) ? autoHash : null;
+  const visibleAutoHash = autoHashForScan(autoHash, scan?.id);
   const hasResults = useMemo(() => scan !== null || virusTotal !== null || visibleAutoHash !== null, [scan, virusTotal, visibleAutoHash]);
   return <section className="page results-page" aria-label={_("Results")}>
     <header className="page-header"><div><h1>{_("Results")}</h1><p>{_("Review scan findings and take action on detected threats.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/scanning/" /><button className="button" onClick={() => navigate("scan")}>{_("Back to Scan")}</button></div></header>

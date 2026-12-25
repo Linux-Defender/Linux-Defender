@@ -58,29 +58,51 @@ pub fn dispatch(ctx: &Context, operation: &str, args: Value) -> AppResult<Value>
         // recurse through this boundary.
         "appearance" => appearance::dispatch(ctx, action, args),
         "settings" => settings::dispatch(ctx, action, args),
-        "app" => instrument(ctx, "app", || credits::dispatch(ctx, action, args)),
+        "app" => instrument(ctx, "app", action, || credits::dispatch(ctx, action, args)),
         "logs" => logs::dispatch(ctx, action, args),
-        "profiles" => instrument(ctx, "profiles", || profiles::dispatch(ctx, action, args)),
-        "scanner" => instrument(ctx, "scanner", || scanner::dispatch(ctx, action, args)),
-        "updater" => instrument(ctx, "updater", || updater::dispatch(ctx, action, args)),
-        "components" => instrument(ctx, "components", || host::dispatch(ctx, action, args)),
-        "quarantine" => instrument(ctx, "quarantine", || {
+        "profiles" => instrument(ctx, "profiles", action, || {
+            profiles::dispatch(ctx, action, args)
+        }),
+        "scanner" => instrument(ctx, "scanner", action, || {
+            scanner::dispatch(ctx, action, args)
+        }),
+        "updater" => instrument(ctx, "updater", action, || {
+            updater::dispatch(ctx, action, args)
+        }),
+        "components" => instrument(ctx, "components", action, || {
+            host::dispatch(ctx, action, args)
+        }),
+        "quarantine" => instrument(ctx, "quarantine", action, || {
             quarantine::dispatch(ctx, action, args)
         }),
-        "virustotal" => instrument(ctx, "virustotal", || {
+        "virustotal" => instrument(ctx, "virustotal", action, || {
             virustotal::dispatch(ctx, action, args)
         }),
-        "urlscan" => instrument(ctx, "urlscan", || urlscan::dispatch(ctx, action, args)),
-        "urlhaus" => instrument(ctx, "urlhaus", || urlhaus::dispatch(ctx, action, args)),
-        "audit" => instrument(ctx, "audit", || audit::dispatch(ctx, action, args)),
-        "network" => instrument(ctx, "network", || network::dispatch(ctx, action, args)),
-        "config" => instrument(ctx, "config", || config::dispatch(ctx, action, args)),
-        "scheduler" => instrument(ctx, "scheduler", || scheduler::dispatch(ctx, action, args)),
-        "platform" => instrument(ctx, "platform", || platform::dispatch(ctx, action, args)),
-        "i18n" => instrument(ctx, "i18n", || i18n::dispatch(ctx, action, args)),
-        "yara" => instrument(ctx, "yara", || yara::dispatch(ctx, action, args)),
-        "shutdown" => instrument(ctx, "shutdown", || shutdown::dispatch(ctx, action, args)),
-        "privileged" => instrument(ctx, "privileged", || {
+        "urlscan" => instrument(ctx, "urlscan", action, || {
+            urlscan::dispatch(ctx, action, args)
+        }),
+        "urlhaus" => instrument(ctx, "urlhaus", action, || {
+            urlhaus::dispatch(ctx, action, args)
+        }),
+        "audit" => instrument(ctx, "audit", action, || audit::dispatch(ctx, action, args)),
+        "network" => instrument(ctx, "network", action, || {
+            network::dispatch(ctx, action, args)
+        }),
+        "config" => instrument(ctx, "config", action, || {
+            config::dispatch(ctx, action, args)
+        }),
+        "scheduler" => instrument(ctx, "scheduler", action, || {
+            scheduler::dispatch(ctx, action, args)
+        }),
+        "platform" => instrument(ctx, "platform", action, || {
+            platform::dispatch(ctx, action, args)
+        }),
+        "i18n" => instrument(ctx, "i18n", action, || i18n::dispatch(ctx, action, args)),
+        "yara" => instrument(ctx, "yara", action, || yara::dispatch(ctx, action, args)),
+        "shutdown" => instrument(ctx, "shutdown", action, || {
+            shutdown::dispatch(ctx, action, args)
+        }),
+        "privileged" => instrument(ctx, "privileged", action, || {
             privileged::dispatch(ctx, action, args)
         }),
         _ => Err(format!("unsupported operation domain: {domain}")),
@@ -92,13 +114,16 @@ pub fn dispatch(ctx: &Context, operation: &str, args: Value) -> AppResult<Value>
 fn instrument(
     ctx: &Context,
     domain: &'static str,
+    action: &str,
     operation: impl FnOnce() -> AppResult<Value>,
 ) -> AppResult<Value> {
+    let operation_name = format!("{domain}.{action}");
+    let started = std::time::Instant::now();
     let _ = logs::write_debug(
         ctx,
         "INFO",
         "linux-defender-core.dispatch",
-        &format!("{domain} operation started"),
+        &format!("{operation_name} operation started"),
     );
     match operation() {
         Ok(result) => {
@@ -106,7 +131,10 @@ fn instrument(
                 ctx,
                 "INFO",
                 "linux-defender-core.dispatch",
-                &format!("{domain} operation completed"),
+                &format!(
+                    "{operation_name} operation completed in {} ms",
+                    started.elapsed().as_millis()
+                ),
             );
             Ok(result)
         }
@@ -115,7 +143,10 @@ fn instrument(
                 ctx,
                 "ERROR",
                 "linux-defender-core.dispatch",
-                &format!("{domain} operation failed"),
+                &format!(
+                    "{operation_name} operation failed after {} ms: {error}",
+                    started.elapsed().as_millis()
+                ),
             );
             Err(error)
         }

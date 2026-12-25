@@ -2420,6 +2420,12 @@ pub(crate) fn wait_for_auto_hash(ctx: &Context, scan_id: &str) -> Option<Value> 
     let deadline = Instant::now() + Duration::from_secs(30 * 60);
     while inner.active.contains_key(scan_id) {
         if Instant::now() >= deadline {
+            let _ = crate::logs::write_debug(
+                ctx,
+                "WARNING",
+                "virustotal",
+                &format!("automatic hash check timed out waiting for scan_id={scan_id}"),
+            );
             break;
         }
         let Ok((guard, _)) = registry
@@ -2575,8 +2581,28 @@ fn auto_hash_check_inner(
         None => {
             let key = match CredentialStore::new(ctx).get(Account::VirusTotalApiKey) {
                 Ok(Some(key)) => key,
-                Ok(None) => return Ok(auto_hash_skip_response(true, "no_key", scan_id)),
+                Ok(None) => {
+                    let _ = crate::logs::write_debug(
+                        ctx,
+                        "WARNING",
+                        "virustotal",
+                        &format!(
+                            "automatic hash check skipped: no VirusTotal API key (scan_id={})",
+                            scan_id.unwrap_or("none")
+                        ),
+                    );
+                    return Ok(auto_hash_skip_response(true, "no_key", scan_id));
+                }
                 Err(error) => {
+                    let _ = crate::logs::write_debug(
+                        ctx,
+                        "WARNING",
+                        "virustotal",
+                        &format!(
+                            "automatic hash check skipped: system keyring unavailable (scan_id={}): {error}",
+                            scan_id.unwrap_or("none")
+                        ),
+                    );
                     let mut response = auto_hash_skip_response(true, "key_unavailable", scan_id);
                     response["error"] = json!(error);
                     return Ok(response);
@@ -2590,6 +2616,15 @@ fn auto_hash_check_inner(
             .map_err(|_| "Automatic hash check paths are invalid")?;
     let paths: Vec<String> = paths.into_iter().filter(|path| !path.is_empty()).collect();
     if paths.is_empty() {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "INFO",
+            "virustotal",
+            &format!(
+                "automatic hash check skipped: no scan paths (scan_id={})",
+                scan_id.unwrap_or("none")
+            ),
+        );
         return Ok(auto_hash_skip_response(true, "no_paths", scan_id));
     }
     let recursive = args
@@ -2622,9 +2657,19 @@ fn auto_hash_check_inner(
         cancelled,
     )?;
     let eligible_files = selection.candidates.len();
+    let skipped_before_start: u64 = selection.skipped_reasons.values().copied().sum();
     let mut skipped_reasons = selection.skipped_reasons.clone();
     let mut is_cancelled = selection.cancelled || cancelled.load(Ordering::Acquire);
     if is_cancelled {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "INFO",
+            "virustotal",
+            &format!(
+                "automatic hash check cancelled before lookups: scan_id={} eligible={eligible_files} skipped={skipped_before_start}",
+                scan_id.unwrap_or("none")
+            ),
+        );
         let mut response = auto_hash_response(AutoHashResponse {
             enabled: true,
             skipped: true,
@@ -2641,6 +2686,17 @@ fn auto_hash_check_inner(
         return Ok(response);
     }
     if eligible_files > 0 {
+        let _ = crate::logs::write_debug(
+            ctx,
+            "INFO",
+            "virustotal",
+            &format!(
+                "automatic hash check started: scan_id={} eligible={eligible_files} skipped={skipped_before_start} truncated={} targets={}",
+                scan_id.unwrap_or("none"),
+                selection.truncated,
+                paths.len()
+            ),
+        );
         let start = auto_hash_response(AutoHashResponse {
             enabled: true,
             skipped: false,
@@ -2658,6 +2714,9 @@ fn auto_hash_check_inner(
 
     let mut results = Vec::new();
     let mut checked = 0usize;
+    let mut clean = 0usize;
+    let mut detected = 0usize;
+    let mut errors = 0usize;
     for candidate in &selection.candidates {
         if is_cancelled {
             break;
@@ -2704,6 +2763,14 @@ fn auto_hash_check_inner(
         let mut result = client.check_file_hash(&sha256, cancelled);
         result.file_path = wire_path;
         localize_result(ctx, &mut result);
+        match result.status {
+            VTScanStatus::Clean => clean += 1,
+            VTScanStatus::Detected => detected += 1,
+            VTScanStatus::Error | VTScanStatus::RateLimited | VTScanStatus::FileTooLarge => {
+                errors += 1;
+            }
+            VTScanStatus::Pending | VTScanStatus::NotFound => {}
+        }
         save_log(ctx, &result);
         if let Ok(value) = serde_json::to_value(&result) {
             results.push(value);
@@ -2730,6 +2797,17 @@ fn auto_hash_check_inner(
     if is_cancelled && checked > 0 {
         response["skipped"] = json!(false);
     }
+    let _ = crate::logs::write_debug(
+        ctx,
+        "INFO",
+        "virustotal",
+        &format!(
+            "automatic hash check finished: scan_id={} checked={checked} eligible={eligible_files} skipped={} clean={clean} detected={detected} errors={errors} truncated={} cancelled={is_cancelled}",
+            scan_id.unwrap_or("none"),
+            response["skipped_files"].as_u64().unwrap_or_default(),
+            selection.truncated
+        ),
+    );
     Ok(response)
 }
 
@@ -2815,6 +2893,7 @@ pub(crate) fn schedule_auto_hash_after_scan(
         }
         inner.active.insert(scan_id.to_owned(), Instant::now());
     }
+    let path_count = paths.len();
     let mut args = json!({
         "scan_id": scan_id,
         "paths": paths,
@@ -2837,7 +2916,15 @@ pub(crate) fn schedule_auto_hash_after_scan(
             let result = auto_hash_check_inner(&worker_ctx, &args, &cancel, Some(&worker_id), None);
             let response = match result {
                 Ok(response) => response,
-                Err(error) => auto_hash_error_response(Some(&worker_id), &error),
+                Err(error) => {
+                    let _ = crate::logs::write_debug(
+                        &worker_ctx,
+                        "ERROR",
+                        "virustotal",
+                        &format!("automatic hash check failed: scan_id={worker_id}: {error}"),
+                    );
+                    auto_hash_error_response(Some(&worker_id), &error)
+                }
             };
             // Announce completion before releasing the waiter so a completed
             // scan always publishes its hash summary before scan-complete.
@@ -2846,17 +2933,29 @@ pub(crate) fn schedule_auto_hash_after_scan(
                 record_auto_hash_result(&registry, &worker_id, response);
             }
         });
-    if let Err(error) = spawn {
-        if let Ok(mut inner) = registry.inner.lock() {
-            inner.active.remove(scan_id);
+    match spawn {
+        Ok(_) => {
+            let _ = crate::logs::write_debug(
+                ctx,
+                "INFO",
+                "virustotal",
+                &format!(
+                    "automatic hash check scheduled: scan_id={scan_id} targets={path_count} recursive={recursive}"
+                ),
+            );
         }
-        registry.finished.notify_all();
-        let _ = crate::logs::write_debug(
-            ctx,
-            "WARNING",
-            "virustotal",
-            &format!("automatic hash check could not start: {error}"),
-        );
+        Err(error) => {
+            if let Ok(mut inner) = registry.inner.lock() {
+                inner.active.remove(scan_id);
+            }
+            registry.finished.notify_all();
+            let _ = crate::logs::write_debug(
+                ctx,
+                "WARNING",
+                "virustotal",
+                &format!("automatic hash check could not start: {error}"),
+            );
+        }
     }
 }
 

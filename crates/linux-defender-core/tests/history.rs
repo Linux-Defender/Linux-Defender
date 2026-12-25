@@ -1,5 +1,5 @@
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
-use linux_defender_core::{logs, Context, Paths};
+use linux_defender_core::{dispatch, logs, Context, Paths};
 use serde_json::{json, Value};
 use std::{
     fs,
@@ -511,8 +511,10 @@ fn exports_preserve_legacy_wrappers_without_private_paths() {
     )
     .expect("CSV export");
     let csv = csv.as_str().expect("CSV text");
-    assert!(csv.starts_with("id,timestamp,type,status,path,summary,duration,scheduled\n"));
-    assert!(csv.contains(",,Clean scan,4.25,true"));
+    assert!(csv.starts_with(
+        "id,timestamp,type,status,path,summary,duration,scheduled,file_name,sha256\n"
+    ));
+    assert!(csv.contains(",,Clean scan,4.25,true,,"));
     assert!(!csv.contains("/home/alice/private"));
 
     let json_export =
@@ -716,6 +718,28 @@ fn statistics_marks_protection_at_risk_when_latest_scan_found_threats() {
         "Threats detected in the last scan"
     );
 }
+#[test]
+fn dispatch_debug_logs_include_operation_action_and_error_detail() {
+    let (_temp, context) = context();
+    context
+        .update_settings(json!({"debug_log_level": "INFO"}))
+        .expect("info debug logging");
+    dispatch(&context, "profiles.list", json!({})).expect("profiles list");
+    let failed = dispatch(&context, "profiles.missing_action", json!({}));
+    assert!(failed.is_err());
+    let log = fs::read_to_string(context.paths.data_dir.join("debug/linux-defender.log"))
+        .expect("debug log");
+    assert!(log.contains("profiles.list operation started"));
+    assert!(log.contains("profiles.list operation completed in"));
+    assert!(log.contains("profiles.missing_action operation failed after"));
+    assert!(
+        log.contains("profiles.missing_action operation failed after")
+            && log.lines().any(|line| line
+                .contains("profiles.missing_action operation failed after")
+                && line.contains("ERROR"))
+    );
+}
+
 #[test]
 fn debug_rotation_honors_persisted_size_and_retention() {
     let (_temp, context) = context();
@@ -1085,6 +1109,65 @@ fn ui_exports_use_legacy_ui_shapes_without_changing_cli_exports() {
     )
     .expect("UI text");
     assert!(!text.as_str().expect("text").is_empty());
+}
+
+#[test]
+fn virus_total_logs_keep_hash_identity_in_list_details_and_exports() {
+    let (_temp, context) = context();
+    let sha256 = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90";
+    let saved = logs::save(
+        &context,
+        json!({
+            "type": "virustotal", "status": "clean",
+            "summary": "VirusTotal: no detections for invoice.pdf",
+            "details": "No engines reported a detection.",
+            "file_name": "invoice.pdf", "sha256": sha256,
+            "duration": 1.25, "scheduled": false,
+        }),
+    )
+    .expect("save VirusTotal log");
+
+    let listed = logs::dispatch(
+        &context,
+        "list",
+        json!({"limit": 10, "log_type": "virustotal"}),
+    )
+    .expect("filtered list");
+    assert_eq!(listed.as_array().expect("list").len(), 1);
+    assert_eq!(listed[0]["type"], "virustotal");
+    assert_eq!(listed[0]["file_name"], "invoice.pdf");
+    assert_eq!(listed[0]["sha256"], sha256);
+    assert_eq!(listed[0]["scheduled"], false);
+
+    let detail = logs::dispatch(
+        &context,
+        "export",
+        json!({"schema": "ui", "format": "text", "ids": [saved["id"]]}),
+    )
+    .expect("UI detail text");
+    let detail = detail.as_str().expect("detail text");
+    assert!(detail.contains("VIRUSTOTAL LOG"));
+    assert!(detail.contains("File: invoice.pdf"));
+    assert!(detail.contains(&format!("SHA256: {sha256}")));
+
+    let csv = logs::dispatch(
+        &context,
+        "export",
+        json!({"format": "csv", "ids": [saved["id"]]}),
+    )
+    .expect("CLI CSV");
+    let csv = csv.as_str().expect("CSV text");
+    assert!(csv.contains(&format!("{sha256}\n")));
+    assert!(csv.contains("invoice.pdf"));
+    let text = logs::dispatch(
+        &context,
+        "export",
+        json!({"format": "text", "ids": [saved["id"]]}),
+    )
+    .expect("CLI text");
+    let text = text.as_str().expect("text");
+    assert!(text.contains("File: invoice.pdf"));
+    assert!(text.contains(&format!("SHA256: {sha256}")));
 }
 
 #[test]

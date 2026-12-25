@@ -90,9 +90,21 @@ function formatDuration(seconds: number | undefined): string | null {
   return `${Math.floor(seconds / 3600)}h ${Math.floor((seconds % 3600) / 60)}m`;
 }
 
+function logTypeLabel(type: string): string {
+  if (type === "scan") return _("Scan");
+  if (type === "update") return _("Update");
+  if (type === "virustotal") return _("VirusTotal");
+  return type || _("Unknown");
+}
+
+function logTypeHeading(type: string): string {
+  if (type === "scan") return _("SCAN LOG");
+  if (type === "virustotal") return _("VIRUSTOTAL LOG");
+  if (type === "update") return _("UPDATE LOG");
+  return _("LOG");
+}
+
 function formatDetail(entry: LogEntry, timestamp: string): string {
-  const heading = entry.type === "scan" ? _("SCAN LOG")
-    : entry.type === "virustotal" ? _("VIRUSTOTAL LOG") : _("UPDATE LOG");
   const metadata = [
     `${_("ID")}: ${entry.id}`,
     `${_("Timestamp")}: ${timestamp}`,
@@ -102,9 +114,10 @@ function formatDetail(entry: LogEntry, timestamp: string): string {
     entry.file_name ? `${_("File")}: ${entry.file_name}` : null,
     entry.sha256 ? `SHA256: ${entry.sha256}` : null,
     formatDuration(entry.duration) ? `${_("Duration")}: ${formatDuration(entry.duration)}` : null,
+    entry.scheduled ? _("Scheduled") : null,
   ].filter((line): line is string => line !== null);
   const output = entry.details ? `\n--------------------------------------------------\n${_("Full Output")}:\n--------------------------------------------------\n${entry.details}` : "";
-  return `${heading}\n==================================================\n\n${metadata.join("\n")}\n\n${_("Summary")}:\n  ${entry.summary}${output}`;
+  return `${logTypeHeading(entry.type)}\n==================================================\n\n${metadata.join("\n")}\n\n${_("Summary")}:\n  ${entry.summary}${output}`;
 }
 function daemonStatusLabel(status: DaemonState): string {
   switch (status) {
@@ -137,7 +150,7 @@ function historyStatusLabel(status: string): string {
 function HistoryLogStatusIndicator({ status }: { status: string }) {
   const kind = ["clean", "success", "up_to_date"].includes(status)
     ? "success"
-    : ["infected", "error"].includes(status)
+    : ["infected", "detected", "error"].includes(status)
       ? "error"
       : "info";
   const icon = kind === "success" ? "check-circle" : kind === "error" ? "audit" : "minus-circle";
@@ -146,8 +159,12 @@ function HistoryLogStatusIndicator({ status }: { status: string }) {
 }
 
 
+type LogTypeFilter = "all" | "scan" | "update" | "virustotal";
+
 export default function Logs({ active }: { active: boolean }) {
   const [tab, setTab] = useState<"history" | "daemon">("history");
+  const [typeFilter, setTypeFilter] = useState<LogTypeFilter>("all");
+  const typeFilterRef = useRef<LogTypeFilter>("all");
   useEffect(() => {
     const onNavigate = (event: Event): void => {
       if (!(event instanceof CustomEvent)) return;
@@ -161,6 +178,7 @@ export default function Logs({ active }: { active: boolean }) {
     return () => window.removeEventListener("linux-defender-navigate", onNavigate);
   }, []);
   const [entries, setEntries] = useState<LogEntry[]>([]);
+  const [totalLogs, setTotalLogs] = useState<number | null>(null);
   const [selected, setSelected] = useState<LogEntry | null>(null);
   // Bumped on every selection change so a late answer or error is only
   // applied while it belongs to the current selection.
@@ -189,8 +207,20 @@ export default function Logs({ active }: { active: boolean }) {
   const loadEntries = useCallback(async () => {
     setLoading(true);
     try {
-      const result = await request<unknown>("logs.list", { limit: 100 });
-      setEntries(asEntries(result));
+      const filter = typeFilterRef.current;
+      const [result, count] = await Promise.all([
+        request<unknown>("logs.list", {
+          limit: 100,
+          ...(filter === "all" ? {} : { log_type: filter }),
+        }),
+        request<unknown>("logs.count", {}).catch(() => null),
+      ]);
+      const parsed = asEntries(result);
+      const total = count && typeof count === "object" && "total_entries" in count && typeof count.total_entries === "number"
+        ? count.total_entries
+        : null;
+      setEntries(parsed);
+      setTotalLogs((current) => total ?? (filter === "all" ? parsed.length : current));
       setPage(1);
       setShowAll(false);
     } catch (error) {
@@ -200,12 +230,24 @@ export default function Logs({ active }: { active: boolean }) {
     }
   }, []);
   const refreshEntries = useActivityRefresh(active, loadEntries);
+  const chooseTypeFilter = (next: LogTypeFilter) => {
+    if (next === typeFilter) return;
+    typeFilterRef.current = next;
+    setTypeFilter(next);
+    if (selected && next !== "all" && selected.type !== next) setSelected(null);
+    void refreshEntries();
+  };
 
   useEffect(() => {
     let listening = true;
     let dispose: (() => void) | undefined;
     void onEvent((event) => {
-      if (event.event === "scan-complete" || event.event === "update-complete") void refreshEntries(false);
+      if (
+        event.event === "scan-complete"
+        || event.event === "update-complete"
+        || event.event === "virustotal-complete"
+        || event.event === "virustotal-auto-complete"
+      ) void refreshEntries(false);
     }).then((unlisten) => {
       if (listening) dispose = unlisten;
       else unlisten();
@@ -402,6 +444,7 @@ export default function Logs({ active }: { active: boolean }) {
   };
 
   const displayed = showAll ? entries : entries.slice(0, page * PAGE_SIZE);
+  const savedTotal = totalLogs ?? entries.length;
   const detail = selected ? formatDetail(selected, formatDate(selected.timestamp)) : _("Select a log entry to view details.");
   const daemonDisplay = daemonError ? `${_("Error loading daemon logs")}: \n\n${daemonError}` : daemonContent;
   const daemonLiveAvailable = daemonState === "running" || daemonState === "stopped";
@@ -409,12 +452,12 @@ export default function Logs({ active }: { active: boolean }) {
 
   return (
     <main className="page logs-page">
-      <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review previous scan and update operations.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/history/" /></div></header>
+      <header className="page-header"><div><h1>{_("Logs")}</h1><p>{_("Review scan, update, and VirusTotal operations.")}</p></div><div className="actions"><HelpLink href="https://linux-defender.github.io/Linux-Defender/docs/guides/history/" /></div></header>
       <SectionIndex page="logs" />
       <SummaryCard
         description={_("History entries and the host ClamAV daemon at a glance.")}
         facts={[
-          { label: _("Saved logs"), value: loading ? _("Loading…") : entries.length.toLocaleString() },
+          { label: _("Saved logs"), value: loading && totalLogs === null ? _("Loading…") : savedTotal.toLocaleString() },
           { label: _("ClamAV Daemon"), value: daemonState === "unknown" ? _("Unknown") : daemonStatusLabel(daemonState) },
           { label: _("Export formats"), value: _("CSV · JSON · Text") },
         ]}
@@ -446,18 +489,21 @@ export default function Logs({ active }: { active: boolean }) {
 
       <div id="history-panel" role="tabpanel" aria-labelledby="history-tab" hidden={tab !== "history"}>
         <section aria-labelledby="history-heading">
-          <header className="section-header"><div><h2 className="section-heading" id="history-heading">{_("Historical Logs")}</h2><p>{_("Previous scan and update operations")}</p></div><div className="actions logs-history-actions">
+          <header className="section-header"><div><h2 className="section-heading" id="history-heading">{_("Historical Logs")}</h2><p>{_("Scan, update, and VirusTotal history")}</p></div><div className="actions logs-history-actions">
             <button className="button icon-button" type="button" title={_("Refresh")} aria-label={_("Refresh")} onClick={() => void refreshEntries()} disabled={loading}><Icon name="refresh" /></button>
-            <button className="button icon-button" type="button" title={_("Export CSV")} aria-label={_("Export CSV")} onClick={() => void exportLogs("csv")} disabled={!entries.length}><Icon name="file-csv" /></button>
-            <button className="button icon-button" type="button" title={_("Export JSON")} aria-label={_("Export JSON")} onClick={() => void exportLogs("json")} disabled={!entries.length}><Icon name="file-json" /></button>
-            <button className="button destructive icon-button" type="button" title={_("Clear All")} aria-label={_("Clear All")} onClick={() => setClearConfirming(true)} disabled={!entries.length}><Icon name="trash" /></button>
+            <button className="button icon-button" type="button" title={_("Export CSV")} aria-label={_("Export CSV")} onClick={() => void exportLogs("csv")} disabled={savedTotal === 0}><Icon name="file-csv" /></button>
+            <button className="button icon-button" type="button" title={_("Export JSON")} aria-label={_("Export JSON")} onClick={() => void exportLogs("json")} disabled={savedTotal === 0}><Icon name="file-json" /></button>
+            <button className="button destructive icon-button" type="button" title={_("Clear All")} aria-label={_("Clear All")} onClick={() => setClearConfirming(true)} disabled={savedTotal === 0}><Icon name="trash" /></button>
           </div></header>
           <p className="muted">{_("Native packages, the AppImage, and the Snap share this per-user history; Flatpak keeps a separate sandboxed copy. Clear All clears the store used by this build.")}</p>
+          <div className="log-type-filter segmented-control" role="group" aria-label={_("Log type")}>
+            {([["all", _("All")], ["scan", _("Scan")], ["update", _("Update")], ["virustotal", _("VirusTotal")]] as const).map(([value, label]) => <button type="button" key={value} aria-pressed={typeFilter === value} onClick={() => chooseTypeFilter(value)}>{label}</button>)}
+          </div>
           <div className="grouped-list">
-            {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{_("No historical logs yet.")}</p> : <>
+            {loading ? <p className="muted">{_("Loading logs…")}</p> : entries.length === 0 ? <p className="empty-state">{typeFilter === "all" ? _("No historical logs yet.") : _("No logs match this type.")}</p> : <>
               <div className="log-list">
                 {displayed.map((entry) => <button type="button" className={`group-row log-row ${selected?.id === entry.id ? "selected" : ""}`} key={entry.id} aria-current={selected?.id === entry.id ? "true" : undefined} onClick={() => void selectEntry(entry)}>
-                  <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.path && <span className="metadata-item">{entry.path}</span>}{entry.file_name && <span className="metadata-item">{entry.file_name}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
+                  <span className="log-row-copy"><strong className="row-title">{entry.summary}</strong><span className="row-description inline-metadata"><span className="metadata-item log-type-label">{logTypeLabel(entry.type)}</span><span className="metadata-item">{formatDate(entry.timestamp)}</span><span className="metadata-item">{historyStatusLabel(entry.status)}</span>{entry.scheduled && <span className="metadata-item">{_("Scheduled")}</span>}{entry.path && <span className="metadata-item">{entry.path}</span>}{entry.file_name && <span className="metadata-item">{entry.file_name}</span>}</span></span><HistoryLogStatusIndicator status={entry.status} />
                 </button>)}
               </div>
               <div className="logs-pagination">

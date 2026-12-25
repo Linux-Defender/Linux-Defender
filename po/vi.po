@@ -36,7 +36,7 @@ msgstr ""
 "Project-Id-Version: Linux Defender 0.8.0\n"
 "Report-Msgid-Bugs-To: https://github.com/Linux-Defender/Linux-Defender/"
 "issues\n"
-"POT-Creation-Date: 2026-12-24 22:08-0500\n"
+"POT-Creation-Date: 2026-12-25 00:09-0500\n"
 "PO-Revision-Date: 2026-11-03 21:00+0700\n"
 "Last-Translator: dinhkarate <dinhkarat@gmail.com>\n"
 "Language-Team: Vietnamese\n"
@@ -1394,7 +1394,7 @@ msgstr ""
 "Không thể cách ly:"
 
 #: crates/linux-defender-core/src/cli.rs:1009
-#: crates/linux-defender-core/src/logs.rs:1713
+#: crates/linux-defender-core/src/logs.rs:1759
 msgid "Threats Detected"
 msgstr "Phát hiện mối đe dọa"
 
@@ -1443,11 +1443,12 @@ msgid "No quarantined files."
 msgstr "Không có tệp nào đã cách ly."
 
 #: crates/linux-defender-core/src/cli.rs:1102
-#: crates/linux-defender-core/src/logs.rs:1370
+#: crates/linux-defender-core/src/logs.rs:1404
 msgid "ID"
 msgstr "ID"
 
 #: crates/linux-defender-core/src/cli.rs:1103
+#: crates/linux-defender-core/src/logs.rs:1427
 msgid "File"
 msgstr "Tệp"
 
@@ -1760,17 +1761,17 @@ msgid "No scan history found."
 msgstr "Không tìm thấy lịch sử quét."
 
 #: crates/linux-defender-core/src/cli.rs:2016
-#: crates/linux-defender-core/src/logs.rs:1380
+#: crates/linux-defender-core/src/logs.rs:1414
 msgid "Type"
 msgstr "Loại"
 
 #: crates/linux-defender-core/src/cli.rs:2017
-#: crates/linux-defender-core/src/logs.rs:1385
+#: crates/linux-defender-core/src/logs.rs:1419
 msgid "Status"
 msgstr "Trạng thái"
 
 #: crates/linux-defender-core/src/cli.rs:2018
-#: crates/linux-defender-core/src/logs.rs:1404
+#: crates/linux-defender-core/src/logs.rs:1450
 msgid "Summary"
 msgstr "Tóm tắt"
 
@@ -1999,72 +2000,88 @@ msgstr ""
 "{binary} chưa được cài đặt. Hãy cài đặt gói ClamAV cần thiết cho bản phân "
 "phối đang dùng."
 
-#: crates/linux-defender-core/src/logs.rs:1363
+#: crates/linux-defender-core/src/logs.rs:1396
 msgid "SCAN LOG"
 msgstr "NHẬT KÝ QUÉT"
 
-#: crates/linux-defender-core/src/logs.rs:1365
+#: crates/linux-defender-core/src/logs.rs:1397
+msgid "VIRUSTOTAL LOG"
+msgstr "VIRUSTOTAL LOG"
+
+#: crates/linux-defender-core/src/logs.rs:1398
 msgid "UPDATE LOG"
 msgstr "NHẬT KÝ CẬP NHẬT"
 
-#: crates/linux-defender-core/src/logs.rs:1375
+#: crates/linux-defender-core/src/logs.rs:1399
+msgid "LOG"
+msgstr "NHẬT KÝ"
+
+#: crates/linux-defender-core/src/logs.rs:1409
 msgid "Timestamp"
 msgstr "Thời điểm"
 
-#: crates/linux-defender-core/src/logs.rs:1390
+#: crates/linux-defender-core/src/logs.rs:1424
+msgid "Path"
+msgstr "Đường dẫn"
+
+#: crates/linux-defender-core/src/logs.rs:1433
 msgid "Duration"
 msgstr "Thời lượng"
 
-#: crates/linux-defender-core/src/logs.rs:1398
+#: crates/linux-defender-core/src/logs.rs:1436
+msgid "Scheduled"
+msgstr "Quét theo lịch"
+
+#: crates/linux-defender-core/src/logs.rs:1444
 msgid "Full Output"
 msgstr "Toàn bộ đầu ra"
 
-#: crates/linux-defender-core/src/logs.rs:1429
+#: crates/linux-defender-core/src/logs.rs:1475
 msgid "{count} second"
 msgid_plural "{count} seconds"
 msgstr[0] "{count} giây"
 
-#: crates/linux-defender-core/src/logs.rs:1438
+#: crates/linux-defender-core/src/logs.rs:1484
 msgid "{count}m {secs}s"
 msgid_plural "{count}m {secs}s"
 msgstr[0] "{count}m {secs}s"
 
-#: crates/linux-defender-core/src/logs.rs:1450
+#: crates/linux-defender-core/src/logs.rs:1496
 msgid "{count}h {mins}m"
 msgid_plural "{count}h {mins}m"
 msgstr[0] "{count}h {mins}m"
 
-#: crates/linux-defender-core/src/logs.rs:1700
+#: crates/linux-defender-core/src/logs.rs:1746
 #: desktop/src-tauri/src/notifications.rs:92
 msgid "Scan Complete"
 msgstr "Quét hoàn tất"
 
-#: crates/linux-defender-core/src/logs.rs:1703
+#: crates/linux-defender-core/src/logs.rs:1749
 msgid "Found {count} threat{suffix}"
 msgid_plural "Found {count} threats{suffix}"
 msgstr[0] "Tìm thấy {count} mối đe dọa{suffix}"
 
-#: crates/linux-defender-core/src/logs.rs:1718
+#: crates/linux-defender-core/src/logs.rs:1764
 #: desktop/src-tauri/src/notifications.rs:94
 msgid "Scan Cancelled"
 msgstr "Đã hủy quét"
 
-#: crates/linux-defender-core/src/logs.rs:1721
+#: crates/linux-defender-core/src/logs.rs:1767
 #: desktop/src-tauri/src/notifications.rs:96
 msgid "Scan Error"
 msgstr "Lỗi quét"
 
-#: crates/linux-defender-core/src/logs.rs:1737
+#: crates/linux-defender-core/src/logs.rs:1783
 msgid "Scanned: {count} file"
 msgid_plural "Scanned: {count} files"
 msgstr[0] "Đã quét: {count} tệp"
 
-#: crates/linux-defender-core/src/logs.rs:1744
+#: crates/linux-defender-core/src/logs.rs:1790
 msgid "{count} directory"
 msgid_plural "{count} directories"
 msgstr[0] "{count} thư mục"
 
-#: crates/linux-defender-core/src/logs.rs:1755
+#: crates/linux-defender-core/src/logs.rs:1801
 msgid "Threat found: {count}"
 msgid_plural "Threats found: {count}"
 msgstr[0] "Số mối đe dọa tìm thấy: {count}"
@@ -2974,19 +2991,19 @@ msgid "Error: {error}"
 msgstr "Lỗi: {error}"
 
 #. Translators: Keep `API` unchanged as the abbreviation for application programming interface.
-#: crates/linux-defender-core/src/virustotal.rs:2889
+#: crates/linux-defender-core/src/virustotal.rs:2987
 msgid "API key saved"
 msgstr "Đã lưu khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:2902
+#: crates/linux-defender-core/src/virustotal.rs:3000
 msgid "API key deleted"
 msgstr "Đã xóa khóa API"
 
-#: crates/linux-defender-core/src/virustotal.rs:2904
+#: crates/linux-defender-core/src/virustotal.rs:3002
 msgid "System keyring is locked; no keyring item was deleted"
 msgstr "System keyring is locked; no keyring item was deleted"
 
-#: crates/linux-defender-core/src/virustotal.rs:2906
+#: crates/linux-defender-core/src/virustotal.rs:3004
 msgid "No API key was configured"
 msgstr "No API key was configured"
 
@@ -3035,61 +3052,62 @@ msgstr "Đang quét thiết bị"
 msgid "Device Scan Complete"
 msgstr "Đã quét xong thiết bị"
 
-#: desktop/src-tauri/src/runtime.rs:570
+#: desktop/src-tauri/src/runtime.rs:571
 msgid "Quick Scan"
 msgstr "Quét nhanh"
 
-#: desktop/src-tauri/src/runtime.rs:571
+#: desktop/src-tauri/src/runtime.rs:572
 msgid "Full Scan"
 msgstr "Quét toàn bộ"
 
-#: desktop/src-tauri/src/runtime.rs:572
+#: desktop/src-tauri/src/runtime.rs:573
 msgid "Home Folder"
 msgstr "Thư mục chính"
 
-#: desktop/src-tauri/src/runtime.rs:573
+#: desktop/src-tauri/src/runtime.rs:574
 msgid "Update Database"
 msgstr "Cập nhật cơ sở dữ liệu"
 
-#: desktop/src-tauri/src/runtime.rs:574
+#: desktop/src-tauri/src/runtime.rs:575
 msgid "Scan Profile"
 msgstr "Quét theo hồ sơ"
 
-#: desktop/src-tauri/src/runtime.rs:575
+#: desktop/src-tauri/src/runtime.rs:576
 msgid "Quit"
 msgstr "Thoát"
 
-#: desktop/src-tauri/src/runtime.rs:576
+#: desktop/src-tauri/src/runtime.rs:577
 msgid "Scanning…"
 msgstr "Đang quét…"
 
-#: desktop/src-tauri/src/runtime.rs:577
+#: desktop/src-tauri/src/runtime.rs:578
 msgid "Updating…"
 msgstr "Đang cập nhật…"
 
-#: desktop/src-tauri/src/runtime.rs:996
+#: desktop/src-tauri/src/runtime.rs:997
 msgid "Add Folders"
 msgstr "Thêm thư mục"
 
-#: desktop/src-tauri/src/runtime.rs:998
+#: desktop/src-tauri/src/runtime.rs:999
 msgid "Add Files"
 msgstr "Thêm tệp"
 
-#: desktop/src-tauri/src/runtime.rs:1083
+#: desktop/src-tauri/src/runtime.rs:1084
 msgid "Export"
 msgstr "Xuất"
 
-#: desktop/src-tauri/src/runtime.rs:1345
+#: desktop/src-tauri/src/runtime.rs:1346
 msgid "Open"
 msgstr "Mở"
 
 #: desktop/src/App.tsx:123 desktop/src/appIndex.ts:91
-#: desktop/src/pages/Overview.tsx:148
+#: desktop/src/pages/Overview.tsx:151
 msgid "Overview"
 msgstr "Tổng quan"
 
 #: desktop/src/App.tsx:125 desktop/src/App.tsx:1343 desktop/src/appIndex.ts:92
-#: desktop/src/pages/Scan.tsx:995 desktop/src/pages/Scan.tsx:997
+#: desktop/src/pages/Logs.tsx:94 desktop/src/pages/Logs.tsx:500
+#: desktop/src/pages/Scan.tsx:997 desktop/src/pages/Scan.tsx:999
 msgid "Scan"
 msgstr "Quét"
 
@@ -3099,17 +3117,17 @@ msgid "Database"
 msgstr "Cơ sở dữ liệu"
 
 #: desktop/src/App.tsx:129 desktop/src/appIndex.ts:94
-#: desktop/src/pages/Logs.tsx:412
+#: desktop/src/pages/Logs.tsx:455
 msgid "Logs"
 msgstr "Nhật ký"
 
 #: desktop/src/App.tsx:131 desktop/src/appIndex.ts:95
-#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:1039
+#: desktop/src/pages/Index.tsx:137 desktop/src/pages/Scan.tsx:1041
 msgid "Components"
 msgstr "Thành phần"
 
 #: desktop/src/App.tsx:135 desktop/src/appIndex.ts:97
-#: desktop/src/pages/Overview.tsx:179 desktop/src/pages/Statistics.tsx:141
+#: desktop/src/pages/Overview.tsx:182 desktop/src/pages/Statistics.tsx:144
 msgid "Statistics"
 msgstr "Thống kê"
 
@@ -3133,7 +3151,7 @@ msgid "Profiles"
 msgstr "Hồ sơ quét"
 
 #: desktop/src/App.tsx:145 desktop/src/appIndex.ts:100
-#: desktop/src/pages/Results.tsx:506 desktop/src/pages/Results.tsx:507
+#: desktop/src/pages/Results.tsx:508 desktop/src/pages/Results.tsx:509
 msgid "Results"
 msgstr "Kết quả"
 
@@ -3152,7 +3170,7 @@ msgstr "This section is not available on the current page."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
 #: desktop/src/App.tsx:551 desktop/src/App.tsx:566 desktop/src/App.tsx:584
-#: desktop/src/pages/Scan.tsx:722
+#: desktop/src/pages/Scan.tsx:724
 msgid "Scan in progress — wait for it to finish before changing targets"
 msgstr ""
 "Đang quét — hãy đợi quá trình quét hoàn tất trước khi thay đổi mục tiêu"
@@ -3189,7 +3207,7 @@ msgstr "Quay lại"
 
 #: desktop/src/App.tsx:1128 desktop/src/App.tsx:1129 desktop/src/App.tsx:1131
 #: desktop/src/pages/ConfigPreferences.tsx:1198
-#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:325
+#: desktop/src/pages/Profiles.tsx:116 desktop/src/pages/Scan.tsx:327
 msgid "Saving…"
 msgstr "Đang lưu…"
 
@@ -3379,17 +3397,17 @@ msgstr ""
 "Choose whether to keep Linux Defender available in the system tray or quit "
 "it completely."
 
-#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:326
+#: desktop/src/App.tsx:1377 desktop/src/pages/Scan.tsx:328
 msgid "Remember my choice"
 msgstr "Ghi nhớ lựa chọn của tôi"
 
 #: desktop/src/App.tsx:1378 desktop/src/App.tsx:1382
 #: desktop/src/ScanProgressPanel.tsx:36 desktop/src/pages/Database.tsx:398
-#: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:496
+#: desktop/src/pages/Database.tsx:424 desktop/src/pages/Logs.tsx:542
 #: desktop/src/pages/Network.tsx:578 desktop/src/pages/Profiles.tsx:263
 #: desktop/src/pages/Profiles.tsx:264 desktop/src/pages/Quarantine.tsx:477
-#: desktop/src/pages/Results.tsx:294 desktop/src/pages/Scan.tsx:318
-#: desktop/src/pages/Scan.tsx:1126
+#: desktop/src/pages/Results.tsx:296 desktop/src/pages/Scan.tsx:320
+#: desktop/src/pages/Scan.tsx:1128
 #: desktop/src/pages/SettingsPreferences.tsx:744
 #: desktop/src/pages/SettingsPreferences.tsx:898
 #: desktop/src/pages/Urlscan.tsx:485
@@ -3418,8 +3436,8 @@ msgstr "Hủy quét và đóng"
 
 #: desktop/src/App.tsx:1382 desktop/src/ConfigurationRecovery.tsx:95
 #: desktop/src/HelperTrustErrorDialog.tsx:108 desktop/src/Modal.tsx:132
-#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:419
-#: desktop/src/pages/Scan.tsx:425 desktop/src/pages/Scan.tsx:437
+#: desktop/src/WindowControls.tsx:38 desktop/src/pages/Scan.tsx:421
+#: desktop/src/pages/Scan.tsx:427 desktop/src/pages/Scan.tsx:439
 #: desktop/src/pages/SettingsPreferences.tsx:573
 msgid "Close"
 msgstr "Đóng"
@@ -3504,8 +3522,8 @@ msgstr "Đã sao chép đường dẫn cấu hình vào bộ nhớ tạm"
 msgid "Could not copy configuration path."
 msgstr "Không thể sao chép đường dẫn cấu hình."
 
-#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:283
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:343
+#: desktop/src/ConfigurationRecovery.tsx:82 desktop/src/pages/Results.tsx:285
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:345
 msgid "Copy Path"
 msgstr "Sao chép đường dẫn"
 
@@ -3704,8 +3722,8 @@ msgstr "Đang tắt máy…"
 msgid "Target {index}/{count}: {path}"
 msgstr "Mục tiêu {index}/{count}: {path}"
 
-#: desktop/src/ScanProgressPanel.tsx:20 desktop/src/pages/Overview.tsx:194
-#: desktop/src/pages/Results.tsx:173 desktop/src/pages/Scan.tsx:959
+#: desktop/src/ScanProgressPanel.tsx:20 desktop/src/pages/Overview.tsx:199
+#: desktop/src/pages/Results.tsx:175 desktop/src/pages/Scan.tsx:961
 msgid "Scan target"
 msgstr "Mục tiêu quét"
 
@@ -3726,13 +3744,13 @@ msgstr "Đang chờ dữ liệu quét…"
 msgid "Scan progress"
 msgstr "Tiến trình quét"
 
-#: desktop/src/ScanProgressPanel.tsx:30 desktop/src/pages/Scan.tsx:1067
+#: desktop/src/ScanProgressPanel.tsx:30 desktop/src/pages/Scan.tsx:1069
 msgid "{count} file scanned"
 msgid_plural "{count} files scanned"
 msgstr[0] "Đã quét {count} tệp"
 
-#: desktop/src/ScanProgressPanel.tsx:30 desktop/src/pages/Scan.tsx:1067
-#: desktop/src/pages/Statistics.tsx:50
+#: desktop/src/ScanProgressPanel.tsx:30 desktop/src/pages/Scan.tsx:1069
+#: desktop/src/pages/Statistics.tsx:52
 msgid "{count} threat"
 msgid_plural "{count} threats"
 msgstr[0] "{count} mối đe dọa"
@@ -3745,7 +3763,7 @@ msgstr "Đang kiểm tra quy tắc YARA: {done}/{total} tệp"
 msgid "File estimate is approximate; progress is indeterminate."
 msgstr "Ước tính tệp là xấp xỉ; tiến độ là không xác định."
 
-#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Results.tsx:283
+#: desktop/src/ScanProgressPanel.tsx:34 desktop/src/pages/Results.tsx:285
 msgid "Rule match (YARA)"
 msgstr "Khớp quy tắc (YARA)"
 
@@ -3774,8 +3792,8 @@ msgid "Jump to {section}"
 msgstr "Jump to {section}"
 
 #: desktop/src/UiErrorBoundary.tsx:33 desktop/src/i18n.ts:106
-#: desktop/src/pages/Overview.tsx:35 desktop/src/pages/Results.tsx:95
-#: desktop/src/pages/Statistics.tsx:36 desktop/src/protection.ts:244
+#: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Results.tsx:97
+#: desktop/src/pages/Statistics.tsx:38 desktop/src/protection.ts:244
 msgid "Error"
 msgstr "Lỗi"
 
@@ -3817,48 +3835,48 @@ msgid "Choose a file or folder first"
 msgstr "Hãy chọn tệp hoặc thư mục trước"
 
 #: desktop/src/appIndex.ts:12 desktop/src/appIndex.ts:49
-#: desktop/src/pages/Overview.tsx:163 desktop/src/pages/Statistics.tsx:160
+#: desktop/src/pages/Overview.tsx:166 desktop/src/pages/Statistics.tsx:170
 msgid "Protection Status"
 msgstr "Trạng thái bảo vệ"
 
 #: desktop/src/appIndex.ts:13 desktop/src/appIndex.ts:22
-#: desktop/src/appIndex.ts:48 desktop/src/pages/Overview.tsx:188
-#: desktop/src/pages/Scan.tsx:1067 desktop/src/pages/Statistics.tsx:149
+#: desktop/src/appIndex.ts:48 desktop/src/pages/Overview.tsx:191
+#: desktop/src/pages/Scan.tsx:1069 desktop/src/pages/Statistics.tsx:152
 msgid "Latest scan"
 msgstr "Lượt quét gần nhất"
 
 #: desktop/src/appIndex.ts:14 desktop/src/appIndex.ts:52
-#: desktop/src/pages/Overview.tsx:210 desktop/src/pages/Statistics.tsx:176
+#: desktop/src/pages/Overview.tsx:215 desktop/src/pages/Statistics.tsx:186
 msgid "Scan Statistics"
 msgstr "Thống kê quét"
 
-#: desktop/src/appIndex.ts:15 desktop/src/pages/Overview.tsx:226
+#: desktop/src/appIndex.ts:15 desktop/src/pages/Overview.tsx:231
 msgid "Protection checks"
 msgstr "Kiểm tra bảo vệ"
 
-#: desktop/src/appIndex.ts:16 desktop/src/pages/Overview.tsx:271
+#: desktop/src/appIndex.ts:16 desktop/src/pages/Overview.tsx:276
 msgid "Quick Actions"
 msgstr "Thao tác nhanh"
 
-#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:1010
+#: desktop/src/appIndex.ts:19 desktop/src/pages/Scan.tsx:1012
 msgid "Scan overview"
 msgstr "Scan overview"
 
 #: desktop/src/appIndex.ts:21 desktop/src/pages/ConfigPreferences.tsx:1173
-#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1053
+#: desktop/src/pages/Profiles.tsx:102 desktop/src/pages/Scan.tsx:1055
 msgid "Scan Targets"
 msgstr "Mục tiêu quét"
 
 #: desktop/src/appIndex.ts:23 desktop/src/appIndex.ts:68
-#: desktop/src/pages/Results.tsx:372 desktop/src/pages/Scan.tsx:1073
+#: desktop/src/pages/Results.tsx:374 desktop/src/pages/Scan.tsx:1075
 msgid "Automatic VirusTotal hash check"
 msgstr "Automatic VirusTotal hash check"
 
-#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1091
+#: desktop/src/appIndex.ts:24 desktop/src/pages/Scan.tsx:1093
 msgid "Shut Down When Done"
 msgstr "Shut Down When Done"
 
-#: desktop/src/appIndex.ts:25 desktop/src/pages/Scan.tsx:1114
+#: desktop/src/appIndex.ts:25 desktop/src/pages/Scan.tsx:1116
 msgid "Full System Check"
 msgstr "Full System Check"
 
@@ -3867,7 +3885,7 @@ msgid "Database overview"
 msgstr "Database overview"
 
 #: desktop/src/appIndex.ts:29 desktop/src/pages/Database.tsx:340
-#: desktop/src/pages/Overview.tsx:241
+#: desktop/src/pages/Overview.tsx:246
 msgid "Virus definitions"
 msgstr "Cơ sở dữ liệu virus"
 
@@ -3881,17 +3899,17 @@ msgstr "Cập nhật cơ sở dữ liệu"
 msgid "Update log"
 msgstr "Nhật ký cập nhật"
 
-#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:421
+#: desktop/src/appIndex.ts:34 desktop/src/pages/Logs.tsx:464
 msgid "Log overview"
 msgstr "Log overview"
 
-#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:443
-#: desktop/src/pages/Logs.tsx:449
+#: desktop/src/appIndex.ts:35 desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:492
 msgid "Historical Logs"
 msgstr "Nhật ký lịch sử"
 
-#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:471
-#: desktop/src/pages/Logs.tsx:476
+#: desktop/src/appIndex.ts:36 desktop/src/pages/Logs.tsx:517
+#: desktop/src/pages/Logs.tsx:522
 msgid "Log Details"
 msgstr "Chi tiết nhật ký"
 
@@ -3911,11 +3929,11 @@ msgstr "Lưu trữ khu cách ly"
 msgid "Quarantined Files"
 msgstr "Tệp đã cách ly"
 
-#: desktop/src/appIndex.ts:50 desktop/src/pages/Statistics.tsx:168
+#: desktop/src/appIndex.ts:50 desktop/src/pages/Statistics.tsx:178
 msgid "Timeframe"
 msgstr "Khoảng thời gian"
 
-#: desktop/src/appIndex.ts:51 desktop/src/pages/Statistics.tsx:172
+#: desktop/src/appIndex.ts:51 desktop/src/pages/Statistics.tsx:182
 msgid "Scan Activity"
 msgstr "Hoạt động quét"
 
@@ -3947,19 +3965,19 @@ msgstr "Network snapshot"
 msgid "Filters and sockets"
 msgstr "Filters and sockets"
 
-#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:255
+#: desktop/src/appIndex.ts:66 desktop/src/pages/Results.tsx:257
 msgid "Scan Results"
 msgstr "Kết quả quét"
 
-#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:278
+#: desktop/src/appIndex.ts:67 desktop/src/pages/Results.tsx:280
 msgid "Detected Threats"
 msgstr "Mối đe dọa đã phát hiện"
 
-#: desktop/src/appIndex.ts:69 desktop/src/pages/Results.tsx:313
+#: desktop/src/appIndex.ts:69 desktop/src/pages/Results.tsx:315
 msgid "VirusTotal Results"
 msgstr "Kết quả VirusTotal"
 
-#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:316
+#: desktop/src/appIndex.ts:70 desktop/src/pages/Results.tsx:318
 msgid "Detection Details"
 msgstr "Chi tiết phát hiện"
 
@@ -4342,19 +4360,19 @@ msgstr "Security policy"
 msgid "Report vulnerabilities privately and use Linux Defender securely."
 msgstr "Report vulnerabilities privately and use Linux Defender securely."
 
-#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:124
-#: desktop/src/pages/Overview.tsx:33 desktop/src/pages/Results.tsx:93
-#: desktop/src/pages/Statistics.tsx:34
+#: desktop/src/i18n.ts:104 desktop/src/pages/Logs.tsx:137
+#: desktop/src/pages/Overview.tsx:35 desktop/src/pages/Results.tsx:95
+#: desktop/src/pages/Statistics.tsx:36
 msgid "Clean"
 msgstr "Sạch"
 
-#: desktop/src/i18n.ts:105 desktop/src/pages/Overview.tsx:34
-#: desktop/src/pages/Statistics.tsx:35
+#: desktop/src/i18n.ts:105 desktop/src/pages/Overview.tsx:36
+#: desktop/src/pages/Statistics.tsx:37
 msgid "Infected"
 msgstr "Bị nhiễm"
 
-#: desktop/src/i18n.ts:107 desktop/src/pages/Overview.tsx:36
-#: desktop/src/pages/Statistics.tsx:37 desktop/src/virusTotalAuto.ts:173
+#: desktop/src/i18n.ts:107 desktop/src/pages/Overview.tsx:38
+#: desktop/src/pages/Statistics.tsx:39 desktop/src/virusTotalAuto.ts:173
 msgid "Cancelled"
 msgstr "Đã hủy"
 
@@ -4447,8 +4465,8 @@ msgstr "Cảnh báo"
 msgid "Fail"
 msgstr "Không đạt"
 
-#: desktop/src/pages/Audit.tsx:111 desktop/src/pages/Logs.tsx:132
-#: desktop/src/pages/Results.tsx:380 desktop/src/virusTotalAuto.ts:182
+#: desktop/src/pages/Audit.tsx:111 desktop/src/pages/Logs.tsx:145
+#: desktop/src/pages/Results.tsx:382 desktop/src/virusTotalAuto.ts:182
 msgid "Skipped"
 msgstr "Đã bỏ qua"
 
@@ -4717,7 +4735,7 @@ msgstr "IPv4"
 
 #: desktop/src/pages/Audit.tsx:827 desktop/src/pages/Database.tsx:91
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:1007
+#: desktop/src/pages/Overview.tsx:57 desktop/src/pages/Scan.tsx:1009
 msgid "Unavailable"
 msgstr "Không khả dụng"
 
@@ -4797,8 +4815,8 @@ msgid "Acknowledge"
 msgstr "Acknowledge"
 
 #: desktop/src/pages/Audit.tsx:913 desktop/src/pages/Components.tsx:468
-#: desktop/src/pages/Logs.tsx:472 desktop/src/pages/Logs.tsx:497
-#: desktop/src/pages/Scan.tsx:1067 desktop/src/pages/Scan.tsx:1129
+#: desktop/src/pages/Logs.tsx:518 desktop/src/pages/Logs.tsx:543
+#: desktop/src/pages/Scan.tsx:1069 desktop/src/pages/Scan.tsx:1131
 #: desktop/src/pages/SettingsPreferences.tsx:896
 msgid "Copy"
 msgstr "Sao chép"
@@ -4871,7 +4889,7 @@ msgstr ""
 "socket permissions and run: clamdscan --config-file=/etc/clamd.d/scan.conf --"
 "ping 3"
 
-#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:112
+#: desktop/src/pages/Components.tsx:199 desktop/src/pages/Logs.tsx:125
 msgid "Running"
 msgstr "Đang chạy"
 
@@ -4880,11 +4898,11 @@ msgstr "Đang chạy"
 msgid "Installed"
 msgstr "Đã cài đặt"
 
-#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:114
+#: desktop/src/pages/Components.tsx:200 desktop/src/pages/Logs.tsx:127
 msgid "Stopped"
 msgstr "Đã dừng"
 
-#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:116
+#: desktop/src/pages/Components.tsx:201 desktop/src/pages/Logs.tsx:129
 #: desktop/src/pages/SettingsPreferences.tsx:566
 msgid "Not installed"
 msgstr "Chưa cài đặt"
@@ -4929,7 +4947,7 @@ msgstr ""
 "quản trị viên và chỉ chạy khi bạn chọn."
 
 #: desktop/src/pages/Components.tsx:346 desktop/src/pages/Database.tsx:309
-#: desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:1000
 msgid "Refresh status"
 msgstr "Làm mới trạng thái"
 
@@ -5119,7 +5137,7 @@ msgstr "Remove {item}"
 #: desktop/src/pages/ConfigPreferences.tsx:362
 #: desktop/src/pages/ConfigPreferences.tsx:424
 #: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1054
+#: desktop/src/pages/Profiles.tsx:111 desktop/src/pages/Scan.tsx:1056
 #: desktop/src/pages/SettingsPreferences.tsx:570
 msgid "Remove"
 msgstr "Gỡ bỏ"
@@ -5966,7 +5984,7 @@ msgid "FreshClam"
 msgstr "FreshClam"
 
 #: desktop/src/pages/Database.tsx:323 desktop/src/pages/Database.tsx:349
-#: desktop/src/pages/Overview.tsx:55 desktop/src/pages/Scan.tsx:1007
+#: desktop/src/pages/Overview.tsx:57 desktop/src/pages/Scan.tsx:1009
 msgid "Available"
 msgstr "Khả dụng"
 
@@ -6233,156 +6251,158 @@ msgid "{seconds} second"
 msgid_plural "{seconds} seconds"
 msgstr[0] "{seconds} giây"
 
-#: desktop/src/pages/Logs.tsx:95
-msgid "VIRUSTOTAL LOG"
-msgstr "VIRUSTOTAL LOG"
+#: desktop/src/pages/Logs.tsx:95 desktop/src/pages/Logs.tsx:500
+msgid "Update"
+msgstr "Cập nhật"
 
-#: desktop/src/pages/Logs.tsx:101 desktop/src/pages/Profiles.tsx:110
-#: desktop/src/pages/Quarantine.tsx:450
-msgid "Path"
-msgstr "Đường dẫn"
+#: desktop/src/pages/Logs.tsx:96 desktop/src/pages/Logs.tsx:500
+#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:79
+#: desktop/src/pages/Urlscan.tsx:364 desktop/src/pages/Urlscan.tsx:387
+#: desktop/src/pages/Urlscan.tsx:421 desktop/src/pages/Urlscan.tsx:433
+msgid "VirusTotal"
+msgstr "VirusTotal"
 
-#: desktop/src/pages/Logs.tsx:125 desktop/src/pages/Results.tsx:94
+#: desktop/src/pages/Logs.tsx:138 desktop/src/pages/Results.tsx:96
 msgid "Detected"
 msgstr "Đã phát hiện"
 
-#: desktop/src/pages/Logs.tsx:126 desktop/src/pages/Results.tsx:96
-#: desktop/src/pages/Results.tsx:383 desktop/src/virusTotalAuto.ts:178
+#: desktop/src/pages/Logs.tsx:139 desktop/src/pages/Results.tsx:98
+#: desktop/src/pages/Results.tsx:385 desktop/src/virusTotalAuto.ts:178
 msgid "Pending"
 msgstr "Đang chờ"
 
-#: desktop/src/pages/Logs.tsx:127 desktop/src/pages/Results.tsx:97
+#: desktop/src/pages/Logs.tsx:140 desktop/src/pages/Results.tsx:99
 msgid "Rate limited"
 msgstr "Bị giới hạn tạm thời"
 
-#: desktop/src/pages/Logs.tsx:128 desktop/src/pages/Results.tsx:98
-#: desktop/src/pages/Results.tsx:382 desktop/src/virusTotalAuto.ts:209
+#: desktop/src/pages/Logs.tsx:141 desktop/src/pages/Results.tsx:100
+#: desktop/src/pages/Results.tsx:384 desktop/src/virusTotalAuto.ts:209
 msgid "Not found"
 msgstr "Không tìm thấy"
 
-#: desktop/src/pages/Logs.tsx:129 desktop/src/pages/Results.tsx:99
+#: desktop/src/pages/Logs.tsx:142 desktop/src/pages/Results.tsx:101
 msgid "File too large"
 msgstr "Tệp quá lớn"
 
-#: desktop/src/pages/Logs.tsx:130
+#: desktop/src/pages/Logs.tsx:143
 msgid "Success"
 msgstr "Thành công"
 
-#: desktop/src/pages/Logs.tsx:131
+#: desktop/src/pages/Logs.tsx:144
 msgid "Up to date"
 msgstr "Đã là bản mới nhất"
 
-#: desktop/src/pages/Logs.tsx:197
+#: desktop/src/pages/Logs.tsx:227
 msgid "Failed to load historical logs: {error}"
 msgstr "Không thể tải nhật ký cũ: {error}"
 
-#: desktop/src/pages/Logs.tsx:212
+#: desktop/src/pages/Logs.tsx:254
 msgid "Log updates are unavailable: {error}"
 msgstr "Không thể nhận cập nhật nhật ký: {error}"
 
-#: desktop/src/pages/Logs.tsx:225 desktop/src/pages/Logs.tsx:241
+#: desktop/src/pages/Logs.tsx:267 desktop/src/pages/Logs.tsx:283
 msgid "Unable to determine ClamAV daemon status."
 msgstr "Không thể xác định trạng thái dịch vụ ClamAV."
 
-#: desktop/src/pages/Logs.tsx:234
+#: desktop/src/pages/Logs.tsx:276
 msgid "ClamAV daemon is not running."
 msgstr "Dịch vụ ClamAV không chạy."
 
-#: desktop/src/pages/Logs.tsx:237
+#: desktop/src/pages/Logs.tsx:279
 msgid "ClamAV daemon is not installed."
 msgstr "Dịch vụ ClamAV chưa được cài đặt."
 
-#: desktop/src/pages/Logs.tsx:268
+#: desktop/src/pages/Logs.tsx:310
 msgid "Unable to load daemon logs."
 msgstr "Không thể tải nhật ký dịch vụ."
 
-#: desktop/src/pages/Logs.tsx:322
+#: desktop/src/pages/Logs.tsx:364
 msgid "Linux Defender received an incomplete log entry."
 msgstr "Linux Defender received an incomplete log entry."
 
-#: desktop/src/pages/Logs.tsx:329
+#: desktop/src/pages/Logs.tsx:371
 msgid "Failed to load log details: {error}"
 msgstr "Không thể tải chi tiết nhật ký: {error}"
 
-#: desktop/src/pages/Logs.tsx:337 desktop/src/pages/Logs.tsx:347
-#: desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:379 desktop/src/pages/Logs.tsx:389
+#: desktop/src/pages/Logs.tsx:532
 msgid "Text"
 msgstr "Văn bản"
 
-#: desktop/src/pages/Logs.tsx:338 desktop/src/pages/Logs.tsx:348
+#: desktop/src/pages/Logs.tsx:380 desktop/src/pages/Logs.tsx:390
 msgid "Exported selected log."
 msgstr "Đã xuất nhật ký được chọn."
 
-#: desktop/src/pages/Logs.tsx:338
+#: desktop/src/pages/Logs.tsx:380
 msgid "Exported all logs."
 msgstr "Đã xuất tất cả nhật ký."
 
-#: desktop/src/pages/Logs.tsx:340
+#: desktop/src/pages/Logs.tsx:382
 msgid "Failed to export logs"
 msgstr "Không thể xuất nhật ký"
 
-#: desktop/src/pages/Logs.tsx:350
+#: desktop/src/pages/Logs.tsx:392
 msgid "Failed to export log"
 msgstr "Không thể xuất nhật ký"
 
-#: desktop/src/pages/Logs.tsx:358
+#: desktop/src/pages/Logs.tsx:400
 msgid ""
 "Log details are too large for the clipboard. Choose an export destination "
 "instead."
 msgstr ""
 "Chi tiết nhật ký quá lớn để sao chép vào bộ nhớ tạm. Hãy chọn nơi xuất tệp."
 
-#: desktop/src/pages/Logs.tsx:364
+#: desktop/src/pages/Logs.tsx:406
 msgid "Log details copied to clipboard"
 msgstr "Đã sao chép chi tiết nhật ký vào bộ nhớ tạm"
 
-#: desktop/src/pages/Logs.tsx:366
+#: desktop/src/pages/Logs.tsx:408
 msgid "Failed to copy log details"
 msgstr "Không sao chép được chi tiết nhật ký"
 
-#: desktop/src/pages/Logs.tsx:378
+#: desktop/src/pages/Logs.tsx:420
 msgid "Daemon logs copied to clipboard"
 msgstr "Đã sao chép nhật ký dịch vụ vào bộ nhớ tạm"
 
-#: desktop/src/pages/Logs.tsx:380
+#: desktop/src/pages/Logs.tsx:422
 msgid "Failed to copy daemon logs"
 msgstr "Không sao chép được nhật ký dịch vụ"
 
-#: desktop/src/pages/Logs.tsx:391
+#: desktop/src/pages/Logs.tsx:433
 msgid "Historical logs were cleared with {count} cleanup failure."
 msgid_plural "Historical logs were cleared with {count} cleanup failures."
 msgstr[0] "Đã xóa nhật ký lịch sử, có {count} lỗi khi dọn dẹp."
 
-#: desktop/src/pages/Logs.tsx:397
+#: desktop/src/pages/Logs.tsx:439
 msgid "Historical logs cleared."
 msgstr "Đã xóa nhật ký lịch sử."
 
-#: desktop/src/pages/Logs.tsx:400
+#: desktop/src/pages/Logs.tsx:442
 msgid "Failed to clear logs: {error}"
 msgstr "Không xóa được nhật ký: {error}"
 
-#: desktop/src/pages/Logs.tsx:405
+#: desktop/src/pages/Logs.tsx:448
 msgid "Select a log entry to view details."
 msgstr "Chọn một mục nhật ký để xem chi tiết."
 
-#: desktop/src/pages/Logs.tsx:406
+#: desktop/src/pages/Logs.tsx:449
 msgid "Error loading daemon logs"
 msgstr "Lỗi khi tải nhật ký dịch vụ"
 
-#: desktop/src/pages/Logs.tsx:412
-msgid "Review previous scan and update operations."
-msgstr "Xem lại các lượt quét và cập nhật trước đây."
+#: desktop/src/pages/Logs.tsx:455
+msgid "Review scan, update, and VirusTotal operations."
+msgstr "Xem lại các thao tác quét, cập nhật và VirusTotal."
 
-#: desktop/src/pages/Logs.tsx:415
+#: desktop/src/pages/Logs.tsx:458
 msgid "History entries and the host ClamAV daemon at a glance."
 msgstr "History entries and the host ClamAV daemon at a glance."
 
-#: desktop/src/pages/Logs.tsx:417
+#: desktop/src/pages/Logs.tsx:460
 msgid "Saved logs"
 msgstr "Saved logs"
 
-#: desktop/src/pages/Logs.tsx:417 desktop/src/pages/Network.tsx:495
-#: desktop/src/pages/Overview.tsx:138 desktop/src/pages/Overview.tsx:220
+#: desktop/src/pages/Logs.tsx:460 desktop/src/pages/Network.tsx:495
+#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Overview.tsx:225
 #: desktop/src/pages/Profiles.tsx:239 desktop/src/pages/Profiles.tsx:240
 #: desktop/src/pages/Profiles.tsx:241
 #: desktop/src/pages/SettingsPreferences.tsx:888
@@ -6390,46 +6410,46 @@ msgstr "Saved logs"
 msgid "Loading…"
 msgstr "Đang tải…"
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:462
 msgid "Export formats"
 msgstr "Export formats"
 
-#: desktop/src/pages/Logs.tsx:419
+#: desktop/src/pages/Logs.tsx:462
 msgid "CSV · JSON · Text"
 msgstr "CSV · JSON · Text"
 
-#: desktop/src/pages/Logs.tsx:427
+#: desktop/src/pages/Logs.tsx:470
 msgid "Log source"
 msgstr "Nguồn nhật ký"
 
-#: desktop/src/pages/Logs.tsx:449
-msgid "Previous scan and update operations"
-msgstr "Các lượt quét và cập nhật trước đây"
+#: desktop/src/pages/Logs.tsx:492
+msgid "Scan, update, and VirusTotal history"
+msgstr "Lịch sử quét, cập nhật và VirusTotal"
 
-#: desktop/src/pages/Logs.tsx:450 desktop/src/pages/Logs.tsx:485
-#: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:152
+#: desktop/src/pages/Logs.tsx:493 desktop/src/pages/Logs.tsx:531
+#: desktop/src/pages/Network.tsx:495 desktop/src/pages/Overview.tsx:155
 #: desktop/src/pages/Quarantine.tsx:419
 #: desktop/src/pages/SettingsPreferences.tsx:730
 #: desktop/src/pages/SettingsPreferences.tsx:891
-#: desktop/src/pages/Statistics.tsx:142
+#: desktop/src/pages/Statistics.tsx:145
 msgid "Refresh"
 msgstr "Làm mới"
 
-#: desktop/src/pages/Logs.tsx:451 desktop/src/pages/Logs.tsx:474
+#: desktop/src/pages/Logs.tsx:494 desktop/src/pages/Logs.tsx:520
 msgid "Export CSV"
 msgstr "Xuất CSV"
 
-#: desktop/src/pages/Logs.tsx:452 desktop/src/pages/Logs.tsx:475
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:388
+#: desktop/src/pages/Logs.tsx:495 desktop/src/pages/Logs.tsx:521
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:390
 msgid "Export JSON"
 msgstr "Xuất JSON"
 
-#: desktop/src/pages/Logs.tsx:453 desktop/src/pages/Logs.tsx:496
-#: desktop/src/pages/Scan.tsx:1053
+#: desktop/src/pages/Logs.tsx:496 desktop/src/pages/Logs.tsx:542
+#: desktop/src/pages/Scan.tsx:1055
 msgid "Clear All"
 msgstr "Xóa tất cả"
 
-#: desktop/src/pages/Logs.tsx:455
+#: desktop/src/pages/Logs.tsx:498
 msgid ""
 "Native packages, the AppImage, and the Snap share this per-user history; "
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
@@ -6439,77 +6459,89 @@ msgstr ""
 "Flatpak keeps a separate sandboxed copy. Clear All clears the store used by "
 "this build."
 
-#: desktop/src/pages/Logs.tsx:457
+#: desktop/src/pages/Logs.tsx:499
+msgid "Log type"
+msgstr "Loại nhật ký"
+
+#: desktop/src/pages/Logs.tsx:500 desktop/src/pages/Network.tsx:524
+msgid "All"
+msgstr "Tất cả"
+
+#: desktop/src/pages/Logs.tsx:503
 msgid "Loading logs…"
 msgstr "Đang tải nhật ký…"
 
-#: desktop/src/pages/Logs.tsx:457
+#: desktop/src/pages/Logs.tsx:503
 msgid "No historical logs yet."
 msgstr "Chưa có nhật ký lịch sử."
 
-#: desktop/src/pages/Logs.tsx:464
+#: desktop/src/pages/Logs.tsx:503
+msgid "No logs match this type."
+msgstr "Không có nhật ký thuộc loại này."
+
+#: desktop/src/pages/Logs.tsx:510
 msgid "{shown} of {total} loaded log shown"
 msgid_plural "{shown} of {total} loaded logs shown"
 msgstr[0] "Đang hiển thị {shown}/{total} nhật ký đã tải"
 
-#: desktop/src/pages/Logs.tsx:465 desktop/src/pages/Network.tsx:567
+#: desktop/src/pages/Logs.tsx:511 desktop/src/pages/Network.tsx:567
 msgid "Load More"
 msgstr "Tải thêm"
 
-#: desktop/src/pages/Logs.tsx:465
+#: desktop/src/pages/Logs.tsx:511
 msgid "Show All ({count})"
 msgstr "Hiển thị tất cả ({count})"
 
-#: desktop/src/pages/Logs.tsx:473 desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:519 desktop/src/pages/Logs.tsx:532
 msgid "Export Text"
 msgstr "Xuất văn bản"
 
-#: desktop/src/pages/Logs.tsx:476 desktop/src/pages/Logs.tsx:487
-#: desktop/src/pages/Results.tsx:258 desktop/src/pages/Scan.tsx:1067
+#: desktop/src/pages/Logs.tsx:522 desktop/src/pages/Logs.tsx:533
+#: desktop/src/pages/Results.tsx:260 desktop/src/pages/Scan.tsx:1069
 msgid "Fullscreen"
 msgstr "Toàn màn hình"
 
-#: desktop/src/pages/Logs.tsx:483
+#: desktop/src/pages/Logs.tsx:529
 msgid "Live host daemon log output."
 msgstr "Nhật ký trực tiếp của dịch vụ trên hệ thống chủ."
 
-#: desktop/src/pages/Logs.tsx:484
+#: desktop/src/pages/Logs.tsx:530
 msgid "Stop Live Updates"
 msgstr "Dừng cập nhật trực tiếp"
 
-#: desktop/src/pages/Logs.tsx:484
+#: desktop/src/pages/Logs.tsx:530
 msgid "Start Live Updates"
 msgstr "Bắt đầu cập nhật trực tiếp"
 
-#: desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:532
 msgid "Exported daemon logs."
 msgstr "Đã xuất nhật ký dịch vụ."
 
-#: desktop/src/pages/Logs.tsx:486
+#: desktop/src/pages/Logs.tsx:532
 msgid "Failed to export daemon logs"
 msgstr "Không xuất được nhật ký dịch vụ"
 
-#: desktop/src/pages/Logs.tsx:487
+#: desktop/src/pages/Logs.tsx:533
 msgid "Daemon Logs"
 msgstr "Nhật ký dịch vụ"
 
-#: desktop/src/pages/Logs.tsx:490
+#: desktop/src/pages/Logs.tsx:536
 msgid "Checking daemon status…"
 msgstr "Đang kiểm tra trạng thái dịch vụ…"
 
-#: desktop/src/pages/Logs.tsx:490
+#: desktop/src/pages/Logs.tsx:536
 msgid "Refresh in {seconds} s"
 msgstr "Làm mới sau {seconds} giây"
 
-#: desktop/src/pages/Logs.tsx:491
+#: desktop/src/pages/Logs.tsx:537
 msgid "Daemon logs will appear here after a successful read."
 msgstr "Nhật ký dịch vụ sẽ hiển thị ở đây sau khi đọc thành công."
 
-#: desktop/src/pages/Logs.tsx:496
+#: desktop/src/pages/Logs.tsx:542
 msgid "Clear All Logs?"
 msgstr "Xóa toàn bộ nhật ký?"
 
-#: desktop/src/pages/Logs.tsx:496
+#: desktop/src/pages/Logs.tsx:542
 msgid ""
 "This will permanently delete all historical logs. This action cannot be "
 "undone."
@@ -6658,10 +6690,6 @@ msgstr "Chụp lúc {time}"
 msgid "Network socket filter"
 msgstr "Bộ lọc socket mạng"
 
-#: desktop/src/pages/Network.tsx:524
-msgid "All"
-msgstr "Tất cả"
-
 #: desktop/src/pages/Network.tsx:528
 msgid "Network view"
 msgstr "Chế độ xem mạng"
@@ -6735,125 +6763,125 @@ msgstr "No port, process information, or API key is sent by Linux Defender."
 msgid "Opening…"
 msgstr "Đang mở…"
 
-#: desktop/src/pages/Overview.tsx:37 desktop/src/pages/Statistics.tsx:38
+#: desktop/src/pages/Overview.tsx:39 desktop/src/pages/Statistics.tsx:40
 msgid "Partial"
 msgstr "Partial"
 
-#: desktop/src/pages/Overview.tsx:83 desktop/src/pages/Statistics.tsx:95
+#: desktop/src/pages/Overview.tsx:85 desktop/src/pages/Statistics.tsx:98
 msgid "Linux Defender received invalid statistics data."
 msgstr "Linux Defender received invalid statistics data."
 
-#: desktop/src/pages/Overview.tsx:104 desktop/src/pages/Statistics.tsx:123
+#: desktop/src/pages/Overview.tsx:106 desktop/src/pages/Statistics.tsx:126
 msgid "Statistics updates are unavailable: {error}"
 msgstr "Cập nhật thống kê không khả dụng: {error}"
 
-#: desktop/src/pages/Overview.tsx:136 desktop/src/pages/Overview.tsx:158
-#: desktop/src/pages/Statistics.tsx:145
+#: desktop/src/pages/Overview.tsx:139 desktop/src/pages/Overview.tsx:161
+#: desktop/src/pages/Statistics.tsx:148
 msgid "Unable to load statistics"
 msgstr "Không thể tải thống kê"
 
-#: desktop/src/pages/Overview.tsx:137 desktop/src/pages/Statistics.tsx:130
+#: desktop/src/pages/Overview.tsx:140 desktop/src/pages/Statistics.tsx:133
 msgid "Checking protection status"
 msgstr "Đang kiểm tra trạng thái bảo vệ"
 
-#: desktop/src/pages/Overview.tsx:140 desktop/src/pages/Statistics.tsx:132
+#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:135
 msgid "Total Scans"
 msgstr "Tổng số lượt quét"
 
-#: desktop/src/pages/Overview.tsx:140 desktop/src/pages/Statistics.tsx:132
+#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:135
 msgid "Number of scans performed"
 msgstr "Số lượt quét đã thực hiện"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:136
 msgid "Files Scanned"
 msgstr "Tệp đã quét"
 
-#: desktop/src/pages/Overview.tsx:141 desktop/src/pages/Statistics.tsx:133
+#: desktop/src/pages/Overview.tsx:144 desktop/src/pages/Statistics.tsx:136
 msgid "Total files checked"
 msgstr "Tổng số tệp đã kiểm tra"
 
-#: desktop/src/pages/Overview.tsx:142 desktop/src/pages/Statistics.tsx:134
+#: desktop/src/pages/Overview.tsx:145 desktop/src/pages/Statistics.tsx:137
 msgid "Malware and suspicious files found"
 msgstr "Phần mềm độc hại và tệp đáng ngờ được phát hiện"
 
-#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:135
+#: desktop/src/pages/Overview.tsx:146 desktop/src/pages/Statistics.tsx:138
 msgid "Clean Scans"
 msgstr "Lượt quét sạch"
 
-#: desktop/src/pages/Overview.tsx:143 desktop/src/pages/Statistics.tsx:135
+#: desktop/src/pages/Overview.tsx:146 desktop/src/pages/Statistics.tsx:138
 msgid "Scans with no threats found"
 msgstr "Lượt quét không phát hiện mối đe dọa nào"
 
-#: desktop/src/pages/Overview.tsx:148
+#: desktop/src/pages/Overview.tsx:151
 msgid "Your protection at a glance."
 msgstr "Bảo vệ của bạn trong nháy mắt."
 
-#: desktop/src/pages/Overview.tsx:166 desktop/src/pages/Overview.tsx:250
-#: desktop/src/pages/Statistics.tsx:162
+#: desktop/src/pages/Overview.tsx:169 desktop/src/pages/Overview.tsx:255
+#: desktop/src/pages/Statistics.tsx:172
 msgid "Last Scan"
 msgstr "Lượt quét gần nhất"
 
-#: desktop/src/pages/Overview.tsx:176 desktop/src/pages/Scan.tsx:1060
+#: desktop/src/pages/Overview.tsx:179 desktop/src/pages/Scan.tsx:1062
 msgid "Start Scan"
 msgstr "Bắt đầu quét"
 
-#: desktop/src/pages/Overview.tsx:193 desktop/src/pages/Results.tsx:313
-#: desktop/src/pages/Results.tsx:327
+#: desktop/src/pages/Overview.tsx:198 desktop/src/pages/Results.tsx:315
+#: desktop/src/pages/Results.tsx:329
 msgid "Last scanned"
 msgstr "Lần quét gần nhất"
 
-#: desktop/src/pages/Overview.tsx:195 desktop/src/pages/Results.tsx:263
+#: desktop/src/pages/Overview.tsx:200 desktop/src/pages/Results.tsx:265
 msgid "Files scanned"
 msgstr "Tệp đã quét"
 
-#: desktop/src/pages/Overview.tsx:196 desktop/src/pages/Results.tsx:265
+#: desktop/src/pages/Overview.tsx:201 desktop/src/pages/Results.tsx:267
 msgid "Threats found"
 msgstr "Mối đe dọa tìm thấy"
 
-#: desktop/src/pages/Overview.tsx:203 desktop/src/pages/Scan.tsx:1067
-#: desktop/src/pages/Statistics.tsx:152
+#: desktop/src/pages/Overview.tsx:208 desktop/src/pages/Scan.tsx:1069
+#: desktop/src/pages/Statistics.tsx:161
 msgid "View Results"
 msgstr "Xem kết quả"
 
-#: desktop/src/pages/Overview.tsx:210 desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Overview.tsx:215 desktop/src/pages/Statistics.tsx:179
 msgid "All Time"
 msgstr "Toàn bộ thời gian"
 
-#: desktop/src/pages/Overview.tsx:232
+#: desktop/src/pages/Overview.tsx:237
 msgid "Scanner engine"
 msgstr "Công cụ quét"
 
-#: desktop/src/pages/Overview.tsx:236 desktop/src/pages/Overview.tsx:245
+#: desktop/src/pages/Overview.tsx:241 desktop/src/pages/Overview.tsx:250
 msgid "Set up"
 msgstr "Thiết lập"
 
-#: desktop/src/pages/Overview.tsx:261
+#: desktop/src/pages/Overview.tsx:266
 #: desktop/src/pages/SettingsPreferences.tsx:817
 msgid "{count} file"
 msgid_plural "{count} files"
 msgstr[0] "{count} tệp"
 
-#: desktop/src/pages/Overview.tsx:275 desktop/src/profilePresentation.ts:30
+#: desktop/src/pages/Overview.tsx:280 desktop/src/profilePresentation.ts:30
 msgid "Fast scan of the Downloads folder for quick threat detection"
 msgstr "Quét nhanh thư mục Tải về để nhanh chóng phát hiện mối đe dọa"
 
-#: desktop/src/pages/Overview.tsx:278
+#: desktop/src/pages/Overview.tsx:283
 msgid "System Security Check"
 msgstr "System Security Check"
 
-#: desktop/src/pages/Overview.tsx:278
+#: desktop/src/pages/Overview.tsx:283
 msgid "Review host checks and optional deep scans"
 msgstr "Review host checks and optional deep scans"
 
-#: desktop/src/pages/Overview.tsx:281
+#: desktop/src/pages/Overview.tsx:286
 msgid "Keep virus definitions current"
 msgstr "Giữ cơ sở dữ liệu virus luôn cập nhật"
 
-#: desktop/src/pages/Overview.tsx:284
+#: desktop/src/pages/Overview.tsx:289
 msgid "View Scan Logs"
 msgstr "Xem nhật ký quét"
 
-#: desktop/src/pages/Overview.tsx:284
+#: desktop/src/pages/Overview.tsx:289
 msgid "See detailed scan history"
 msgstr "Xem lịch sử quét chi tiết"
 
@@ -6879,10 +6907,6 @@ msgstr "Quét thiết bị"
 msgid "Scanner"
 msgstr "Trình quét"
 
-#: desktop/src/pages/Preferences.tsx:43
-msgid "Scheduled"
-msgstr "Quét theo lịch"
-
 #: desktop/src/pages/Preferences.tsx:44
 msgid "On-Access"
 msgstr "Quét thời gian thực"
@@ -6894,12 +6918,6 @@ msgstr "Kiểm tra trực tuyến"
 #: desktop/src/pages/Preferences.tsx:51
 msgid "YARA Rules"
 msgstr "Quy tắc YARA"
-
-#: desktop/src/pages/Preferences.tsx:52 desktop/src/pages/Urlscan.tsx:79
-#: desktop/src/pages/Urlscan.tsx:364 desktop/src/pages/Urlscan.tsx:387
-#: desktop/src/pages/Urlscan.tsx:421 desktop/src/pages/Urlscan.tsx:433
-msgid "VirusTotal"
-msgstr "VirusTotal"
 
 #: desktop/src/pages/Preferences.tsx:53 desktop/src/pages/Urlscan.tsx:79
 #: desktop/src/pages/Urlscan.tsx:350 desktop/src/pages/Urlscan.tsx:387
@@ -6965,7 +6983,7 @@ msgstr "Tên hồ sơ quét mặc định được bảo vệ"
 msgid "Description"
 msgstr "Mô tả"
 
-#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:1054
+#: desktop/src/pages/Profiles.tsx:103 desktop/src/pages/Scan.tsx:1056
 msgid "No targets added"
 msgstr "Chưa thêm mục tiêu nào"
 
@@ -7028,8 +7046,8 @@ msgstr "Đã nhập hồ sơ quét"
 msgid "Profile export did not return data"
 msgstr "Xuất hồ sơ quét không trả về dữ liệu"
 
-#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:305
-#: desktop/src/pages/Results.tsx:361
+#: desktop/src/pages/Profiles.tsx:207 desktop/src/pages/Results.tsx:307
+#: desktop/src/pages/Results.tsx:363
 msgid "JSON Files"
 msgstr "Tệp JSON"
 
@@ -7335,7 +7353,7 @@ msgstr "Không có mục nào trên trang này."
 msgid "Unknown Threat"
 msgstr "Mối đe dọa không xác định"
 
-#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Quarantine.tsx:451 desktop/src/pages/Results.tsx:285
 msgid "Quarantined"
 msgstr "Đã cách ly"
 
@@ -7413,112 +7431,112 @@ msgstr ""
 msgid "Restore Anyway"
 msgstr "Vẫn khôi phục"
 
-#: desktop/src/pages/Results.tsx:68
+#: desktop/src/pages/Results.tsx:70
 msgid "Critical"
 msgstr "Nghiêm trọng"
 
-#: desktop/src/pages/Results.tsx:69
+#: desktop/src/pages/Results.tsx:71
 msgid "High"
 msgstr "Cao"
 
-#: desktop/src/pages/Results.tsx:70
+#: desktop/src/pages/Results.tsx:72
 msgid "Medium"
 msgstr "Trung bình"
 
-#: desktop/src/pages/Results.tsx:71
+#: desktop/src/pages/Results.tsx:73
 msgid "Low"
 msgstr "Thấp"
 
-#: desktop/src/pages/Results.tsx:72
+#: desktop/src/pages/Results.tsx:74
 msgid "Ransomware"
 msgstr "Mã độc tống tiền"
 
-#: desktop/src/pages/Results.tsx:73
+#: desktop/src/pages/Results.tsx:75
 msgid "Rootkit"
 msgstr "Rootkit"
 
-#: desktop/src/pages/Results.tsx:74
+#: desktop/src/pages/Results.tsx:76
 msgid "Trojan"
 msgstr "Trojan"
 
-#: desktop/src/pages/Results.tsx:75
+#: desktop/src/pages/Results.tsx:77
 msgid "Worm"
 msgstr "Sâu máy tính"
 
-#: desktop/src/pages/Results.tsx:76
+#: desktop/src/pages/Results.tsx:78
 msgid "Backdoor"
 msgstr "Cửa hậu"
 
-#: desktop/src/pages/Results.tsx:77
+#: desktop/src/pages/Results.tsx:79
 msgid "Exploit"
 msgstr "Mã khai thác"
 
-#: desktop/src/pages/Results.tsx:78
+#: desktop/src/pages/Results.tsx:80
 msgid "Adware"
 msgstr "Phần mềm quảng cáo"
 
-#: desktop/src/pages/Results.tsx:79
+#: desktop/src/pages/Results.tsx:81
 msgid "Spyware"
 msgstr "Phần mềm gián điệp"
 
-#: desktop/src/pages/Results.tsx:80
+#: desktop/src/pages/Results.tsx:82
 msgid "Test"
 msgstr "Kiểm thử"
 
-#: desktop/src/pages/Results.tsx:81
+#: desktop/src/pages/Results.tsx:83
 msgid "Macro"
 msgstr "Macro"
 
-#: desktop/src/pages/Results.tsx:82
+#: desktop/src/pages/Results.tsx:84
 msgid "Phishing"
 msgstr "Lừa đảo trực tuyến"
 
-#: desktop/src/pages/Results.tsx:83
+#: desktop/src/pages/Results.tsx:85
 msgid "Heuristic"
 msgstr "Heuristic"
 
-#: desktop/src/pages/Results.tsx:84
+#: desktop/src/pages/Results.tsx:86
 msgid "PUA"
 msgstr "PUA"
 
-#: desktop/src/pages/Results.tsx:85
+#: desktop/src/pages/Results.tsx:87
 msgid "Virus"
 msgstr "Virus"
 
-#: desktop/src/pages/Results.tsx:105
+#: desktop/src/pages/Results.tsx:107
 msgid "Malicious"
 msgstr "Độc hại"
 
-#: desktop/src/pages/Results.tsx:106
+#: desktop/src/pages/Results.tsx:108
 msgid "Suspicious"
 msgstr "Đáng ngờ"
 
-#: desktop/src/pages/Results.tsx:132 desktop/src/pages/Results.tsx:255
-#: desktop/src/pages/Scan.tsx:1067
+#: desktop/src/pages/Results.tsx:134 desktop/src/pages/Results.tsx:257
+#: desktop/src/pages/Scan.tsx:1069
 msgid "EICAR self-test"
 msgstr "EICAR self-test"
 
-#: desktop/src/pages/Results.tsx:133
+#: desktop/src/pages/Results.tsx:135
 msgid "No threats found"
 msgstr "No threats found"
 
-#: desktop/src/pages/Results.tsx:134
+#: desktop/src/pages/Results.tsx:136
 msgid "Threats detected"
 msgstr "Threats detected"
 
-#: desktop/src/pages/Results.tsx:135
+#: desktop/src/pages/Results.tsx:137
 msgid "Scan failed"
 msgstr "Scan failed"
 
-#: desktop/src/pages/Results.tsx:136
+#: desktop/src/pages/Results.tsx:138
 msgid "Scan stopped"
 msgstr "Scan stopped"
 
-#: desktop/src/pages/Results.tsx:137
+#: desktop/src/pages/Results.tsx:139
 msgid "Scan result"
 msgstr "Scan result"
 
-#: desktop/src/pages/Results.tsx:141
+#: desktop/src/pages/Results.tsx:143
 msgid ""
 "The temporary EICAR test file was detected as expected. It is not a real "
 "threat, is not saved to history, and cannot be quarantined."
@@ -7526,19 +7544,19 @@ msgstr ""
 "The temporary EICAR test file was detected as expected. It is not a real "
 "threat, is not saved to history, and cannot be quarantined."
 
-#: desktop/src/pages/Results.tsx:142
+#: desktop/src/pages/Results.tsx:144
 msgid "ClamAV checked the selected targets and found nothing to report."
 msgstr "ClamAV checked the selected targets and found nothing to report."
 
-#: desktop/src/pages/Results.tsx:144
+#: desktop/src/pages/Results.tsx:146
 msgid "All detected threats have been quarantined or excluded."
 msgstr "Tất cả các mối đe dọa được phát hiện đã được cách ly hoặc loại trừ."
 
-#: desktop/src/pages/Results.tsx:145
+#: desktop/src/pages/Results.tsx:147
 msgid "Review the detections below and choose what to quarantine or exclude."
 msgstr "Review the detections below and choose what to quarantine or exclude."
 
-#: desktop/src/pages/Results.tsx:147
+#: desktop/src/pages/Results.tsx:149
 msgid ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
@@ -7546,53 +7564,53 @@ msgstr ""
 "Open Scan Details for the exact host error. No verdict should be inferred "
 "from a failed scan."
 
-#: desktop/src/pages/Results.tsx:148
+#: desktop/src/pages/Results.tsx:150
 msgid "The scan stopped before it finished; results may be incomplete."
 msgstr "The scan stopped before it finished; results may be incomplete."
 
-#: desktop/src/pages/Results.tsx:149
+#: desktop/src/pages/Results.tsx:151
 msgid "Review the details below."
 msgstr "Review the details below."
 
-#: desktop/src/pages/Results.tsx:179
+#: desktop/src/pages/Results.tsx:181
 msgid "No scan output is available"
 msgstr "Không có kết quả đầu ra của lượt quét"
 
-#: desktop/src/pages/Results.tsx:181
+#: desktop/src/pages/Results.tsx:183
 msgid "Text Files"
 msgstr "Tệp văn bản"
 
-#: desktop/src/pages/Results.tsx:245
+#: desktop/src/pages/Results.tsx:247
 msgid ""
 "Some results were omitted to fit session storage; rescan for the full list."
 msgstr ""
 "Some results were omitted to fit session storage; rescan for the full list."
 
-#: desktop/src/pages/Results.tsx:257 desktop/src/pages/Results.tsx:421
+#: desktop/src/pages/Results.tsx:259 desktop/src/pages/Results.tsx:423
 msgid "Copy or Export"
 msgstr "Sao chép hoặc xuất"
 
-#: desktop/src/pages/Results.tsx:259
+#: desktop/src/pages/Results.tsx:261
 msgid "Quarantine All"
 msgstr "Cách ly tất cả"
 
-#: desktop/src/pages/Results.tsx:264
+#: desktop/src/pages/Results.tsx:266
 msgid "Directories"
 msgstr "Thư mục"
 
-#: desktop/src/pages/Results.tsx:266
+#: desktop/src/pages/Results.tsx:268
 msgid "Not accessible"
 msgstr "Không truy cập được"
 
-#: desktop/src/pages/Results.tsx:267
+#: desktop/src/pages/Results.tsx:269
 msgid "Excluded by rules"
 msgstr "Bị loại trừ theo quy tắc"
 
-#: desktop/src/pages/Results.tsx:268
+#: desktop/src/pages/Results.tsx:270
 msgid "Skipped symlinks"
 msgstr "Liên kết tượng trưng bị bỏ qua"
 
-#: desktop/src/pages/Results.tsx:270
+#: desktop/src/pages/Results.tsx:272
 msgid ""
 "{count} path was excluded by scan rules and was not scanned. Review Scan "
 "exclusions in Preferences to include it next time."
@@ -7603,7 +7621,7 @@ msgstr[0] ""
 "{count} đường dẫn đã bị loại trừ bởi quy tắc quét và không được quét. Hãy "
 "xem lại phần loại trừ khi quét trong Tùy chọn để đưa nó vào lần sau."
 
-#: desktop/src/pages/Results.tsx:271
+#: desktop/src/pages/Results.tsx:273
 msgid ""
 "{count} symbolic link was skipped and not scanned. Enable Follow file "
 "symlinks or Follow directory symlinks in a scan profile only when you trust "
@@ -7617,7 +7635,7 @@ msgstr[0] ""
 "năng theo dõi liên kết tượng trưng của tệp hoặc thư mục trong hồ sơ quét khi "
 "bạn tin tưởng đích của liên kết."
 
-#: desktop/src/pages/Results.tsx:278
+#: desktop/src/pages/Results.tsx:280
 msgid ""
 "{count} file matched a YARA rule. Rule matches are indicators, not confirmed "
 "malware, and can be false positives. Check each file before you move it to "
@@ -7631,306 +7649,306 @@ msgstr[0] ""
 "không phải phần mềm độc hại đã được xác nhận, và có thể là cảnh báo sai. Hãy "
 "kiểm tra từng tệp trước khi cách ly; \"Cách ly tất cả\" sẽ bỏ qua chúng."
 
-#: desktop/src/pages/Results.tsx:278
+#: desktop/src/pages/Results.tsx:280
 msgid "Large result set: displaying threats in batches."
 msgstr "Tập kết quả lớn: đang hiển thị các mối đe dọa theo từng đợt."
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:285
 msgid "Excluded"
 msgstr "Đã loại trừ"
 
-#: desktop/src/pages/Results.tsx:283
+#: desktop/src/pages/Results.tsx:285
 msgid "Exclude"
 msgstr "Loại trừ"
 
-#: desktop/src/pages/Results.tsx:284 desktop/src/pages/Results.tsx:316
-#: desktop/src/pages/Results.tsx:408
+#: desktop/src/pages/Results.tsx:286 desktop/src/pages/Results.tsx:318
+#: desktop/src/pages/Results.tsx:410
 msgid "Show {count} more"
 msgstr "Hiện thêm {count}"
 
-#: desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Results.tsx:288
 msgid "Files Not Accessible"
 msgstr "Tệp không truy cập được"
 
-#: desktop/src/pages/Results.tsx:286
+#: desktop/src/pages/Results.tsx:288
 msgid "Additional inaccessible files are omitted from this view."
 msgstr "Các tệp không truy cập được khác đã bị lược bỏ khỏi chế độ xem này."
 
-#: desktop/src/pages/Results.tsx:287
+#: desktop/src/pages/Results.tsx:289
 msgid "Excluded paths by rule"
 msgstr "Đường dẫn bị loại trừ theo quy tắc"
 
-#: desktop/src/pages/Results.tsx:287
+#: desktop/src/pages/Results.tsx:289
 msgid "directory"
 msgstr "thư mục"
 
-#: desktop/src/pages/Results.tsx:287
+#: desktop/src/pages/Results.tsx:289
 msgid "pattern"
 msgstr "mẫu"
 
-#: desktop/src/pages/Results.tsx:288 desktop/src/pages/Results.tsx:289
-#: desktop/src/pages/Scan.tsx:1067 desktop/src/pages/Scan.tsx:1129
+#: desktop/src/pages/Results.tsx:290 desktop/src/pages/Results.tsx:291
+#: desktop/src/pages/Scan.tsx:1069 desktop/src/pages/Scan.tsx:1131
 msgid "Scan details"
 msgstr "Chi tiết lượt quét"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:292
 msgid "Quarantine File"
 msgstr "Cách ly tệp"
 
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:292
 msgid "Quarantine All Threats"
 msgstr "Cách ly tất cả mối đe dọa"
 
 #. Translators: Preserve the {path} placeholder; it is a file path, not translatable. Use quotation marks appropriate for your language.
-#: desktop/src/pages/Results.tsx:290
+#: desktop/src/pages/Results.tsx:292
 msgid "Move '{path}' to quarantine?"
 msgstr "Chuyển “{path}” vào khu cách ly?"
 
-#: desktop/src/pages/Results.tsx:294
+#: desktop/src/pages/Results.tsx:296
 msgid "Move {count} detected file to quarantine?"
 msgid_plural "Move {count} detected files to quarantine?"
 msgstr[0] "Chuyển {count} tệp bị phát hiện vào khu cách ly?"
 
-#: desktop/src/pages/Results.tsx:294
+#: desktop/src/pages/Results.tsx:296
 msgid "This removes each original file from its current location."
 msgstr "Thao tác này sẽ gỡ từng tệp gốc khỏi vị trí hiện tại."
 
-#: desktop/src/pages/Results.tsx:294
+#: desktop/src/pages/Results.tsx:296
 msgid "Quarantining…"
 msgstr "Đang cách ly…"
 
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:326
-#: desktop/src/pages/Results.tsx:381
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:328
+#: desktop/src/pages/Results.tsx:383
 msgid "Detections"
 msgstr "Lượt phát hiện"
 
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:388
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:390
 msgid "Copy JSON"
 msgstr "Sao chép JSON"
 
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:344
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:346
 msgid "Copy Hash"
 msgstr "Sao chép mã băm"
 
-#: desktop/src/pages/Results.tsx:313 desktop/src/pages/Results.tsx:345
-#: desktop/src/pages/Scan.tsx:436
+#: desktop/src/pages/Results.tsx:315 desktop/src/pages/Results.tsx:347
+#: desktop/src/pages/Scan.tsx:438
 msgid "View on VirusTotal"
 msgstr "Xem trên VirusTotal"
 
-#: desktop/src/pages/Results.tsx:316
+#: desktop/src/pages/Results.tsx:318
 msgid "Large result set: displaying detections in batches."
 msgstr "Tập kết quả lớn: đang hiển thị các lượt phát hiện theo từng đợt."
 
-#: desktop/src/pages/Results.tsx:316 desktop/src/pages/Results.tsx:336
+#: desktop/src/pages/Results.tsx:318 desktop/src/pages/Results.tsx:338
 msgid "No result"
 msgstr "Không có kết quả"
 
-#: desktop/src/pages/Results.tsx:332
+#: desktop/src/pages/Results.tsx:334
 msgid "{count} engine detail"
 msgid_plural "{count} engine details"
 msgstr[0] "{count} engine detail"
 
-#: desktop/src/pages/Results.tsx:374
+#: desktop/src/pages/Results.tsx:376
 msgid "Limit reached"
 msgstr "Limit reached"
 
-#: desktop/src/pages/Results.tsx:378
+#: desktop/src/pages/Results.tsx:380
 msgid "Eligible files"
 msgstr "Eligible files"
 
-#: desktop/src/pages/Results.tsx:379
+#: desktop/src/pages/Results.tsx:381
 msgid "Checked"
 msgstr "Checked"
 
-#: desktop/src/pages/Results.tsx:384
+#: desktop/src/pages/Results.tsx:386
 msgid "Errors"
 msgstr "Errors"
 
-#: desktop/src/pages/Results.tsx:389 desktop/src/pages/Scan.tsx:1067
+#: desktop/src/pages/Results.tsx:391 desktop/src/pages/Scan.tsx:1069
 msgid "VirusTotal preferences"
 msgstr "VirusTotal preferences"
 
-#: desktop/src/pages/Results.tsx:393
+#: desktop/src/pages/Results.tsx:395
 msgid ""
 "The scan hit an automatic hash limit; remaining eligible files were skipped. "
 "Review the profile limits or exclusions if you need broader coverage."
 msgstr ""
 "The scan hit an automatic hash limit; remaining eligible files were skipped. "
 "Review the profile limits or exclusions if you need broader coverage."
-
-#: desktop/src/pages/Results.tsx:394
-msgid ""
-"The automatic hash check was cancelled before every eligible file was "
-"checked."
-msgstr ""
-"The automatic hash check was cancelled before every eligible file was "
-"checked."
 
 #: desktop/src/pages/Results.tsx:396
+msgid ""
+"The automatic hash check was cancelled before every eligible file was "
+"checked."
+msgstr ""
+"The automatic hash check was cancelled before every eligible file was "
+"checked."
+
+#: desktop/src/pages/Results.tsx:398
 msgid "Skipped by reason ({count})"
 msgid_plural "Skipped by reason ({count})"
 msgstr[0] "Skipped by reason ({count})"
 
-#: desktop/src/pages/Results.tsx:405
+#: desktop/src/pages/Results.tsx:407
 msgid "Checked files"
 msgstr "Checked files"
 
-#: desktop/src/pages/Results.tsx:406
+#: desktop/src/pages/Results.tsx:408
 msgid "Large result set: displaying files in batches."
 msgstr "Large result set: displaying files in batches."
 
-#: desktop/src/pages/Results.tsx:410 desktop/src/virusTotalAuto.ts:282
+#: desktop/src/pages/Results.tsx:412 desktop/src/virusTotalAuto.ts:282
 msgid "No eligible scanned files were found for automatic hash checks."
 msgstr "No eligible scanned files were found for automatic hash checks."
 
-#: desktop/src/pages/Results.tsx:507
+#: desktop/src/pages/Results.tsx:509
 msgid "Review scan findings and take action on detected threats."
 msgstr "Xem lại kết quả quét và xử lý các mối đe dọa đã phát hiện."
 
-#: desktop/src/pages/Results.tsx:507
+#: desktop/src/pages/Results.tsx:509
 msgid "Back to Scan"
 msgstr "Quay lại Quét"
 
-#: desktop/src/pages/Results.tsx:509
+#: desktop/src/pages/Results.tsx:511
 msgid "No results yet"
 msgstr "Chưa có kết quả"
 
-#: desktop/src/pages/Results.tsx:509
+#: desktop/src/pages/Results.tsx:511
 msgid "Start a scan to see its results here."
 msgstr "Hãy bắt đầu quét để xem kết quả tại đây."
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:122
+#: desktop/src/pages/Scan.tsx:124
 msgid "EICAR self-test complete — test file detected as expected"
 msgstr "EICAR self-test complete — test file detected as expected"
 
-#: desktop/src/pages/Scan.tsx:129
+#: desktop/src/pages/Scan.tsx:131
 msgid "EICAR self-test finished without detecting the test file"
 msgstr "EICAR self-test finished without detecting the test file"
 
-#: desktop/src/pages/Scan.tsx:137
+#: desktop/src/pages/Scan.tsx:139
 msgid "Scan complete with warnings"
 msgstr "Quét xong nhưng có cảnh báo"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:138
+#: desktop/src/pages/Scan.tsx:140
 msgid "Scan complete — no threats found"
 msgstr "Quét xong — không tìm thấy mối đe dọa nào"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:146
+#: desktop/src/pages/Scan.tsx:148
 msgid "Scan complete — {count} threat detected"
 msgid_plural "Scan complete — {count} threats detected"
 msgstr[0] "Quét xong — phát hiện {count} mối đe dọa"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:157
+#: desktop/src/pages/Scan.tsx:159
 msgid "Scan cancelled — partial results are available"
 msgstr "Đã hủy quét — có sẵn một phần kết quả"
 
-#: desktop/src/pages/Scan.tsx:162 desktop/src/pages/Scan.tsx:961
+#: desktop/src/pages/Scan.tsx:164 desktop/src/pages/Scan.tsx:963
 msgid "Scan error"
 msgstr "Lỗi quét"
 
-#: desktop/src/pages/Scan.tsx:162
+#: desktop/src/pages/Scan.tsx:164
 msgid "Unknown error"
 msgstr "Lỗi không xác định"
 
-#: desktop/src/pages/Scan.tsx:226 desktop/src/pages/Scan.tsx:424
+#: desktop/src/pages/Scan.tsx:228 desktop/src/pages/Scan.tsx:426
 #: desktop/src/pages/Urlscan.tsx:335
 msgid ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 msgstr ""
 "Configure a VirusTotal API key in Preferences before starting this scan."
 
-#: desktop/src/pages/Scan.tsx:298 desktop/src/pages/Scan.tsx:408
+#: desktop/src/pages/Scan.tsx:300 desktop/src/pages/Scan.tsx:410
 msgid "VirusTotal cancellation did not take effect"
 msgstr "VirusTotal cancellation did not take effect"
 
-#: desktop/src/pages/Scan.tsx:299 desktop/src/pages/Scan.tsx:409
+#: desktop/src/pages/Scan.tsx:301 desktop/src/pages/Scan.tsx:411
 msgid "Unable to cancel VirusTotal scan"
 msgstr "Unable to cancel VirusTotal scan"
 
-#: desktop/src/pages/Scan.tsx:302
+#: desktop/src/pages/Scan.tsx:304
 msgid "VirusTotal Scan"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:304
+#: desktop/src/pages/Scan.tsx:306
 msgid "Linux Defender checks the file hash on VirusTotal first."
 msgstr "Linux Defender kiểm tra mã băm của tệp trên VirusTotal trước."
 
-#: desktop/src/pages/Scan.tsx:305
+#: desktop/src/pages/Scan.tsx:307
 msgid "VirusTotal does not know this file. Upload it?"
 msgstr "VirusTotal không biết tệp này. Tải lên?"
 
-#: desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Scan.tsx:310
 msgid "Calculating file hash…"
 msgstr "Calculating file hash…"
 
-#: desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Scan.tsx:310
 msgid "Checking the VirusTotal file report…"
 msgstr "Checking the VirusTotal file report…"
 
-#: desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Scan.tsx:310
 msgid "Uploading file to VirusTotal…"
 msgstr "Uploading file to VirusTotal…"
 
-#: desktop/src/pages/Scan.tsx:308
+#: desktop/src/pages/Scan.tsx:310
 msgid "VirusTotal is analyzing the file…"
 msgstr "VirusTotal is analyzing the file…"
 
-#: desktop/src/pages/Scan.tsx:309
+#: desktop/src/pages/Scan.tsx:311
 msgid "Upload progress"
 msgstr "Upload progress"
 
-#: desktop/src/pages/Scan.tsx:310 desktop/src/pages/Scan.tsx:431
+#: desktop/src/pages/Scan.tsx:312 desktop/src/pages/Scan.tsx:433
 #: desktop/src/pages/Urlscan.tsx:372 desktop/src/pages/Urlscan.tsx:411
 msgid "Open VirusTotal analysis"
 msgstr "Open VirusTotal analysis"
 
-#: desktop/src/pages/Scan.tsx:311 desktop/src/pages/Scan.tsx:432
+#: desktop/src/pages/Scan.tsx:313 desktop/src/pages/Scan.tsx:434
 #: desktop/src/pages/Urlscan.tsx:412
 msgid "Cancel scan"
 msgstr "Cancel scan"
 
-#: desktop/src/pages/Scan.tsx:315
+#: desktop/src/pages/Scan.tsx:317
 msgid "VirusTotal may share uploaded files with its premium customers."
 msgstr "VirusTotal có thể chia sẻ tệp đã tải lên với khách hàng trả phí."
 
-#: desktop/src/pages/Scan.tsx:317
+#: desktop/src/pages/Scan.tsx:319
 msgid "Uploading…"
 msgstr "Đang tải lên…"
 
-#: desktop/src/pages/Scan.tsx:317
+#: desktop/src/pages/Scan.tsx:319
 msgid "Upload"
 msgstr "Tải lên"
 
-#: desktop/src/pages/Scan.tsx:321
+#: desktop/src/pages/Scan.tsx:323
 msgid "API key available"
 msgstr "Đã có khóa API"
 
-#: desktop/src/pages/Scan.tsx:322 desktop/src/pages/Scan.tsx:1062
+#: desktop/src/pages/Scan.tsx:324 desktop/src/pages/Scan.tsx:1064
 msgid "Scan with VirusTotal"
 msgstr "Quét bằng VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:324 desktop/src/pages/SettingsPreferences.tsx:728
+#: desktop/src/pages/Scan.tsx:326 desktop/src/pages/SettingsPreferences.tsx:728
 #: desktop/src/pages/SettingsPreferences.tsx:732
 msgid "API Key"
 msgstr "Khóa API"
 
-#: desktop/src/pages/Scan.tsx:325
+#: desktop/src/pages/Scan.tsx:327
 msgid "Save & Scan"
 msgstr "Lưu và quét"
 
-#: desktop/src/pages/Scan.tsx:327
+#: desktop/src/pages/Scan.tsx:329
 msgid "Upload file manually"
 msgstr "Tải tệp lên thủ công"
 
-#: desktop/src/pages/Scan.tsx:413
+#: desktop/src/pages/Scan.tsx:415
 msgid "VirusTotal Folder Scan"
 msgstr "VirusTotal Folder Scan"
 
-#: desktop/src/pages/Scan.tsx:414
+#: desktop/src/pages/Scan.tsx:416
 msgid ""
 "Review the folder contents before any files are sent. VirusTotal receives "
 "each file hash and filename; files without an existing report may be "
@@ -7940,7 +7958,7 @@ msgstr ""
 "each file hash and filename; files without an existing report may be "
 "uploaded and shared with its security partners."
 
-#: desktop/src/pages/Scan.tsx:415
+#: desktop/src/pages/Scan.tsx:417
 msgid ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
@@ -7948,197 +7966,197 @@ msgstr ""
 "This action includes hidden files, skips symbolic links, and is limited to "
 "100 files and 1 GiB total. Individual files must be no larger than 650 MiB."
 
-#: desktop/src/pages/Scan.tsx:418
+#: desktop/src/pages/Scan.tsx:420
 msgid "Preparing folder preview…"
 msgstr "Preparing folder preview…"
 
-#: desktop/src/pages/Scan.tsx:421
+#: desktop/src/pages/Scan.tsx:423
 msgid "{count} file, {size} MiB total"
 msgid_plural "{count} files, {size} MiB total"
 msgstr[0] "{count} file, {size} MiB total"
 
-#: desktop/src/pages/Scan.tsx:422
+#: desktop/src/pages/Scan.tsx:424
 msgid "{count} unreadable entry will be skipped."
 msgid_plural "{count} unreadable entries will be skipped."
 msgstr[0] "{count} unreadable entry will be skipped."
 
-#: desktop/src/pages/Scan.tsx:423
+#: desktop/src/pages/Scan.tsx:425
 msgid "No readable files were found in this folder."
 msgstr "No readable files were found in this folder."
 
-#: desktop/src/pages/Scan.tsx:425
+#: desktop/src/pages/Scan.tsx:427
 msgid "Upload and scan folder"
 msgstr "Upload and scan folder"
 
-#: desktop/src/pages/Scan.tsx:428
+#: desktop/src/pages/Scan.tsx:430
 msgid "File {current} of {total}: {stage}"
 msgstr "File {current} of {total}: {stage}"
 
-#: desktop/src/pages/Scan.tsx:428
+#: desktop/src/pages/Scan.tsx:430
 msgid "hashing"
 msgstr "hashing"
 
-#: desktop/src/pages/Scan.tsx:428
+#: desktop/src/pages/Scan.tsx:430
 msgid "uploading"
 msgstr "uploading"
 
-#: desktop/src/pages/Scan.tsx:428
+#: desktop/src/pages/Scan.tsx:430
 msgid "analyzing"
 msgstr "analyzing"
 
-#: desktop/src/pages/Scan.tsx:429
+#: desktop/src/pages/Scan.tsx:431
 msgid "Folder scan progress"
 msgstr "Folder scan progress"
 
-#: desktop/src/pages/Scan.tsx:435
+#: desktop/src/pages/Scan.tsx:437
 msgid "{count} of {total} file scanned"
 msgid_plural "{count} of {total} files scanned"
 msgstr[0] "{count} of {total} file scanned"
 
-#: desktop/src/pages/Scan.tsx:435
+#: desktop/src/pages/Scan.tsx:437
 msgid "{count} detection reported"
 msgid_plural "{count} detections reported"
 msgstr[0] "{count} detection reported"
 
-#: desktop/src/pages/Scan.tsx:435
+#: desktop/src/pages/Scan.tsx:437
 msgid "cancelled"
 msgstr "cancelled"
 
-#: desktop/src/pages/Scan.tsx:502
+#: desktop/src/pages/Scan.tsx:504
 msgid "Unable to load scan profiles"
 msgstr "Không thể tải hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:516
+#: desktop/src/pages/Scan.tsx:518
 msgid "Unable to check scanner status"
 msgstr "Không thể kiểm tra trạng thái trình quét"
 
-#: desktop/src/pages/Scan.tsx:610
+#: desktop/src/pages/Scan.tsx:612
 msgid "Could not save the shut-down preference: {error}"
 msgstr "Could not save the shut-down preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:621
+#: desktop/src/pages/Scan.tsx:623
 msgid "Could not save the automatic hash check preference: {error}"
 msgstr "Could not save the automatic hash check preference: {error}"
 
-#: desktop/src/pages/Scan.tsx:636 desktop/src/pages/Scan.tsx:741
+#: desktop/src/pages/Scan.tsx:638 desktop/src/pages/Scan.tsx:743
 msgid "Please select a file or folder to scan"
 msgstr "Vui lòng chọn tệp hoặc thư mục để quét"
 
-#: desktop/src/pages/Scan.tsx:661
+#: desktop/src/pages/Scan.tsx:663
 msgid "Starting scan…"
 msgstr "Đang bắt đầu quét…"
 
-#: desktop/src/pages/Scan.tsx:741
+#: desktop/src/pages/Scan.tsx:743
 msgid "Quick Scan profile has no valid targets"
 msgstr "Hồ sơ quét nhanh không có mục tiêu hợp lệ"
 
 #. Translators: The em dash separates the two clauses; use your language's usual dash and spacing.
-#: desktop/src/pages/Scan.tsx:755 desktop/src/pages/Scan.tsx:865
-#: desktop/src/pages/Scan.tsx:945
+#: desktop/src/pages/Scan.tsx:757 desktop/src/pages/Scan.tsx:867
+#: desktop/src/pages/Scan.tsx:947
 msgid "Scan in progress — wait for it to finish before adding targets"
 msgstr "Đang quét — hãy chờ quét xong rồi mới thêm mục tiêu"
 
-#: desktop/src/pages/Scan.tsx:776
+#: desktop/src/pages/Scan.tsx:778
 msgid "VirusTotal scans one file at a time; {count} selection was ignored."
 msgid_plural ""
 "VirusTotal scans one file at a time; {count} selections were ignored."
 msgstr[0] "VirusTotal quét từng tệp một; đã bỏ qua {count} mục được chọn."
 
-#: desktop/src/pages/Scan.tsx:791 desktop/src/pages/Scan.tsx:954
+#: desktop/src/pages/Scan.tsx:793 desktop/src/pages/Scan.tsx:956
 msgid "Only local files and folders can be scanned"
 msgstr "Chỉ có thể quét tệp và thư mục cục bộ"
 
-#: desktop/src/pages/Scan.tsx:874
+#: desktop/src/pages/Scan.tsx:876
 msgid "Unable to choose scan targets"
 msgstr "Không thể chọn mục tiêu quét"
 
-#: desktop/src/pages/Scan.tsx:883
+#: desktop/src/pages/Scan.tsx:885
 msgid "Unable to open the folder picker"
 msgstr "Unable to open the folder picker"
 
-#: desktop/src/pages/Scan.tsx:898
+#: desktop/src/pages/Scan.tsx:900
 msgid "The scan had already finished; no cancellation was needed."
 msgstr "The scan had already finished; no cancellation was needed."
 
-#: desktop/src/pages/Scan.tsx:899
+#: desktop/src/pages/Scan.tsx:901
 msgid "Cancelling scan…"
 msgstr "Đang hủy quét…"
 
-#: desktop/src/pages/Scan.tsx:902 desktop/src/pages/Urlscan.tsx:269
+#: desktop/src/pages/Scan.tsx:904 desktop/src/pages/Urlscan.tsx:269
 #: desktop/src/pages/Urlscan.tsx:271
 msgid "Unable to cancel scan"
 msgstr "Không thể hủy quét"
 
-#: desktop/src/pages/Scan.tsx:928
+#: desktop/src/pages/Scan.tsx:930
 msgid "Running EICAR test…"
 msgstr "Đang chạy thử nghiệm EICAR…"
 
-#: desktop/src/pages/Scan.tsx:988
+#: desktop/src/pages/Scan.tsx:990
 msgid "Add one file to scan it with VirusTotal."
 msgstr "Thêm một tệp để quét bằng VirusTotal."
 
-#: desktop/src/pages/Scan.tsx:990
+#: desktop/src/pages/Scan.tsx:992
 msgid "VirusTotal scans files, not folders. Choose one file to use it."
 msgstr "VirusTotal quét tệp, không quét thư mục. Hãy chọn một tệp để sử dụng."
 
-#: desktop/src/pages/Scan.tsx:992
+#: desktop/src/pages/Scan.tsx:994
 msgid ""
 "VirusTotal scans one file at a time. Remove the other targets to use it."
 msgstr "VirusTotal quét từng tệp một. Hãy xóa các mục tiêu khác để sử dụng."
 
-#: desktop/src/pages/Scan.tsx:997
+#: desktop/src/pages/Scan.tsx:999
 msgid "Backend"
 msgstr "Cơ chế quét"
 
-#: desktop/src/pages/Scan.tsx:998
+#: desktop/src/pages/Scan.tsx:1000
 msgid "Manage Profiles"
 msgstr "Quản lý hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:1003 desktop/src/pages/Scan.tsx:1043
+#: desktop/src/pages/Scan.tsx:1005 desktop/src/pages/Scan.tsx:1045
 msgid "Profile"
 msgstr "Hồ sơ quét"
 
-#: desktop/src/pages/Scan.tsx:1003 desktop/src/pages/Scan.tsx:1049
+#: desktop/src/pages/Scan.tsx:1005 desktop/src/pages/Scan.tsx:1051
 msgid "No Profile (Manual)"
 msgstr "Không dùng hồ sơ (thủ công)"
 
-#: desktop/src/pages/Scan.tsx:1006
+#: desktop/src/pages/Scan.tsx:1008
 msgid "Virus database"
 msgstr "Virus database"
 
-#: desktop/src/pages/Scan.tsx:1016
+#: desktop/src/pages/Scan.tsx:1018
 msgid "Scan type"
 msgstr "Scan type"
 
-#: desktop/src/pages/Scan.tsx:1034
+#: desktop/src/pages/Scan.tsx:1036
 msgid "Files & Folders"
 msgstr "Files & Folders"
 
-#: desktop/src/pages/Scan.tsx:1035 desktop/src/pages/Urlscan.tsx:393
+#: desktop/src/pages/Scan.tsx:1037 desktop/src/pages/Urlscan.tsx:393
 msgid "Website URL"
 msgstr "Website URL"
 
-#: desktop/src/pages/Scan.tsx:1038 desktop/src/pages/Scan.tsx:1067
+#: desktop/src/pages/Scan.tsx:1040 desktop/src/pages/Scan.tsx:1069
 msgid "Details"
 msgstr "Chi tiết"
 
-#: desktop/src/pages/Scan.tsx:1039 desktop/src/scannerSummary.ts:29
+#: desktop/src/pages/Scan.tsx:1041 desktop/src/scannerSummary.ts:29
 msgid "Scanner unavailable"
 msgstr "Trình quét không khả dụng"
 
-#: desktop/src/pages/Scan.tsx:1053
+#: desktop/src/pages/Scan.tsx:1055
 msgid "Drop local files or folders here, or add them below."
 msgstr "Thả tệp hoặc thư mục cục bộ vào đây, hoặc thêm ở bên dưới."
 
-#: desktop/src/pages/Scan.tsx:1061
+#: desktop/src/pages/Scan.tsx:1063
 msgid "Run EICAR Test"
 msgstr "Chạy thử nghiệm EICAR"
 
-#: desktop/src/pages/Scan.tsx:1063
+#: desktop/src/pages/Scan.tsx:1065
 msgid "Scan a folder with VirusTotal"
 msgstr "Scan a folder with VirusTotal"
 
-#: desktop/src/pages/Scan.tsx:1074
+#: desktop/src/pages/Scan.tsx:1076
 msgid ""
 "After a completed scan, check every eligible file hash with VirusTotal using "
 "the active profile's limits and exclusions. Hash-only: files are never "
@@ -8148,16 +8166,16 @@ msgstr ""
 "the active profile's limits and exclusions. Hash-only: files are never "
 "uploaded. Skipped files are counted in the result."
 
-#: desktop/src/pages/Scan.tsx:1079
+#: desktop/src/pages/Scan.tsx:1081
 msgid "Wait for the hash check before finishing"
 msgstr "Chờ kiểm tra hash trước khi kết thúc"
 
-#: desktop/src/pages/Scan.tsx:1080
+#: desktop/src/pages/Scan.tsx:1082
 msgid "When enabled, the scan completes only after its hash check finishes."
 msgstr ""
 "Khi được bật, quá trình quét chỉ kết thúc sau khi kiểm tra hash hoàn tất."
 
-#: desktop/src/pages/Scan.tsx:1092
+#: desktop/src/pages/Scan.tsx:1094
 msgid ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
@@ -8165,15 +8183,15 @@ msgstr ""
 "Power the computer off after a scan that finds nothing, so an unattended "
 "scan does not leave it running all night."
 
-#: desktop/src/pages/Scan.tsx:1097
+#: desktop/src/pages/Scan.tsx:1099
 msgid "Shut down after a clean scan"
 msgstr "Shut down after a clean scan"
 
-#: desktop/src/pages/Scan.tsx:1098
+#: desktop/src/pages/Scan.tsx:1100
 msgid "Applies to this scan and is saved for the next one."
 msgstr "Applies to this scan and is saved for the next one."
 
-#: desktop/src/pages/Scan.tsx:1103
+#: desktop/src/pages/Scan.tsx:1105
 msgid ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
@@ -8181,49 +8199,49 @@ msgstr ""
 "A one-minute countdown starts only after a scan that finishes normally and "
 "finds no threats."
 
-#: desktop/src/pages/Scan.tsx:1104
+#: desktop/src/pages/Scan.tsx:1106
 msgid "Threats, errors, or a cancelled scan leave the computer on."
 msgstr "Threats, errors, or a cancelled scan leave the computer on."
 
-#: desktop/src/pages/Scan.tsx:1105
+#: desktop/src/pages/Scan.tsx:1107
 msgid "You can cancel the one-minute countdown from the dialog."
 msgstr "You can cancel the one-minute countdown from the dialog."
 
-#: desktop/src/pages/Scan.tsx:1107
+#: desktop/src/pages/Scan.tsx:1109
 msgid "The last scan found no threats: the countdown starts after this scan."
 msgstr "The last scan found no threats: the countdown starts after this scan."
 
-#: desktop/src/pages/Scan.tsx:1107
+#: desktop/src/pages/Scan.tsx:1109
 msgid "The last scan did not start the shut-down countdown."
 msgstr "The last scan did not start the shut-down countdown."
 
-#: desktop/src/pages/Scan.tsx:1115
+#: desktop/src/pages/Scan.tsx:1117
 msgid ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 msgstr ""
 "Also check the system itself: Lynis hardening, chkrootkit, and rkhunter."
 
-#: desktop/src/pages/Scan.tsx:1119
+#: desktop/src/pages/Scan.tsx:1121
 msgid "Runs the three checks in sequence with administrator authorization."
 msgstr "Runs the three checks in sequence with administrator authorization."
 
-#: desktop/src/pages/Scan.tsx:1120
+#: desktop/src/pages/Scan.tsx:1122
 msgid "Takes several minutes; the results stay in Security Audit."
 msgstr "Takes several minutes; the results stay in Security Audit."
 
-#: desktop/src/pages/Scan.tsx:1122
+#: desktop/src/pages/Scan.tsx:1124
 msgid "Open Security Audit"
 msgstr "Open Security Audit"
 
-#: desktop/src/pages/Scan.tsx:1126
+#: desktop/src/pages/Scan.tsx:1128
 msgid "Virus database is not available"
 msgstr "Không có cơ sở dữ liệu virus"
 
-#: desktop/src/pages/Scan.tsx:1126
+#: desktop/src/pages/Scan.tsx:1128
 msgid "Update the database before starting a scan."
 msgstr "Hãy cập nhật cơ sở dữ liệu virus trước khi bắt đầu quét."
 
-#: desktop/src/pages/Scan.tsx:1126
+#: desktop/src/pages/Scan.tsx:1128
 msgid "Open Database Updates"
 msgstr "Mở trang cập nhật cơ sở dữ liệu"
 
@@ -9270,77 +9288,77 @@ msgstr[0] ""
 msgid "Delete Logs"
 msgstr "Xóa nhật ký"
 
-#: desktop/src/pages/Statistics.tsx:43
+#: desktop/src/pages/Statistics.tsx:45
 msgid "No scan activity in this timeframe."
 msgstr "Không có hoạt động quét nào trong khoảng thời gian này."
 
-#: desktop/src/pages/Statistics.tsx:46
+#: desktop/src/pages/Statistics.tsx:48
 msgid "Scans"
 msgstr "Lượt quét"
 
-#: desktop/src/pages/Statistics.tsx:46
+#: desktop/src/pages/Statistics.tsx:48
 msgid "Threats"
 msgstr "Mối đe dọa"
 
-#: desktop/src/pages/Statistics.tsx:47
+#: desktop/src/pages/Statistics.tsx:49
 msgid "Scan activity trend"
 msgstr "Xu hướng hoạt động quét"
 
-#: desktop/src/pages/Statistics.tsx:49
+#: desktop/src/pages/Statistics.tsx:51
 msgid "{count} scan"
 msgid_plural "{count} scans"
 msgstr[0] "{count} lượt quét"
 
-#: desktop/src/pages/Statistics.tsx:100
+#: desktop/src/pages/Statistics.tsx:103
 msgid "Failed to load statistics: {error}"
 msgstr "Không thể tải thống kê: {error}"
 
-#: desktop/src/pages/Statistics.tsx:136
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Average Scan Duration"
 msgstr "Thời gian quét trung bình"
 
-#: desktop/src/pages/Statistics.tsx:136
+#: desktop/src/pages/Statistics.tsx:139
 msgid "Mean time per scan"
 msgstr "Thời gian trung bình mỗi lượt quét"
 
-#: desktop/src/pages/Statistics.tsx:141
+#: desktop/src/pages/Statistics.tsx:144
 msgid "Scan history and current protection posture."
 msgstr "Lịch sử quét và tình trạng bảo vệ hiện tại."
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:179
 msgid "Statistics timeframe"
 msgstr "Khoảng thời gian thống kê"
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:179
 msgid "Day"
 msgstr "Ngày"
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:179
 msgid "Week"
 msgstr "Tuần"
 
-#: desktop/src/pages/Statistics.tsx:169
+#: desktop/src/pages/Statistics.tsx:179
 msgid "Month"
 msgstr "Tháng"
 
-#: desktop/src/pages/Statistics.tsx:172
+#: desktop/src/pages/Statistics.tsx:182
 msgid "Scan trends over the selected timeframe"
 msgstr "Xu hướng quét trong khoảng thời gian đã chọn"
 
 #. Translators: Preserve the {range} placeholder; it contains a localized start–end date range.
-#: desktop/src/pages/Statistics.tsx:176
+#: desktop/src/pages/Statistics.tsx:186
 msgid "Statistics for: {range}"
 msgstr "Thống kê cho: {range}"
 
-#: desktop/src/pages/Statistics.tsx:180
+#: desktop/src/pages/Statistics.tsx:190
 msgid "Aggregated metrics for the selected timeframe"
 msgstr "Số liệu tổng hợp cho khoảng thời gian đã chọn"
 
-#: desktop/src/pages/Statistics.tsx:181
+#: desktop/src/pages/Statistics.tsx:191
 msgid "Loading statistics…"
 msgstr "Đang tải thống kê…"
 
-#: desktop/src/pages/Statistics.tsx:181
+#: desktop/src/pages/Statistics.tsx:191
 msgid ""
 "No scan history yet. Run your first scan to see statistics and protection "
 "status."
@@ -9348,7 +9366,7 @@ msgstr ""
 "Chưa có lịch sử quét. Hãy chạy lượt quét đầu tiên để xem thống kê và trạng "
 "thái bảo vệ."
 
-#: desktop/src/pages/Statistics.tsx:181
+#: desktop/src/pages/Statistics.tsx:191
 msgid ""
 "Scan history is stored locally. Native packages, the AppImage, and the Snap "
 "share the normal per-user store; Flatpak keeps a separate sandboxed store."
@@ -10163,7 +10181,9 @@ msgid ""
 msgid_plural ""
 "VirusTotal checked {checked} file hashes: {not_found} not found, {clean} "
 "clean; {skipped} skipped."
-msgstr[0] "VirusTotal đã kiểm tra {checked} hash tệp: {not_found} không tìm thấy, {clean} sạch; đã bỏ qua {skipped}."
+msgstr[0] ""
+"VirusTotal đã kiểm tra {checked} hash tệp: {not_found} không tìm thấy, "
+"{clean} sạch; đã bỏ qua {skipped}."
 
 #: desktop/src/virusTotalAuto.ts:283
 msgid "No scanned files needed an automatic hash check."
@@ -10177,6 +10197,12 @@ msgid_plural ""
 msgstr[0] ""
 "VirusTotal đã kiểm tra {checked} hash tệp: không có phát hiện; đã bỏ qua "
 "{skipped}."
+
+#~ msgid "Review previous scan and update operations."
+#~ msgstr "Xem lại các lượt quét và cập nhật trước đây."
+
+#~ msgid "Previous scan and update operations"
+#~ msgstr "Các lượt quét và cập nhật trước đây"
 
 #~ msgid "Hash check complete"
 #~ msgstr "Hash check complete"

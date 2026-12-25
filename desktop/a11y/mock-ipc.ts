@@ -84,6 +84,7 @@ const scanResult = {
 const logEntries = [
   { id: "log-1", timestamp: iso(2), type: "scan", status: "infected", summary: "Scan of /home/user/Downloads: 2 threats", scanned_files: 1280, infected_count: 2, details: "Scanned 1280 files", path: "/home/user/Downloads", duration: 12.4, scheduled: false },
   { id: "log-2", timestamp: iso(30), type: "update", status: "success", summary: "Virus database updated", details: "main.cvd, daily.cld", duration: 8.1, scheduled: true },
+  { id: "log-3", timestamp: iso(1), type: "virustotal", status: "clean", summary: "VirusTotal: no detections for invoice.pdf", details: "SHA256: a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90", file_name: "invoice.pdf", sha256: "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90", duration: 1.2, scheduled: false },
 ];
 
 const component = (id: string, name: string, status: string, version: string | null) => ({
@@ -248,8 +249,11 @@ const operations: Record<string, (args: Record<string, unknown>) => unknown> = {
     self_test: true,
   }),
   "profiles.list": () => ({ profiles: [profile] }),
-  "logs.list": (args) => (args.log_type === "scan" ? logEntries.slice(0, 1) : logEntries),
-  "logs.get": () => logEntries[0],
+  "logs.list": (args) => (typeof args.log_type === "string"
+    ? logEntries.filter((entry) => entry.type === args.log_type)
+    : logEntries),
+  "logs.count": () => ({ total_entries: logEntries.length }),
+  "logs.get": (args) => logEntries.find((entry) => entry.id === args.id) ?? logEntries[0],
   "logs.daemon": () => ({ success: true, content: "Mon Jan  1 10:00:00 2026 -> clamd started" }),
   "logs.debug_info": () => ({ log_dir: "/home/user/.local/share/linux-defender/logs", total_bytes: 2048, file_count: 1, files: ["linux-defender.log"], level: "info" }),
   "logs.statistics": () => ({

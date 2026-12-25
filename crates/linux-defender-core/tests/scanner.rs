@@ -437,7 +437,11 @@ fn enabled_auto_hash_check_settles_before_scan_complete_event() {
         captured.lock().expect("event lock").push(event);
     });
     context
-        .update_settings(json!({"scan_backend": "clamscan", "virustotal_auto_hash_check": true}))
+        .update_settings(json!({
+            "scan_backend": "clamscan",
+            "virustotal_auto_hash_check": true,
+            "debug_log_level": "INFO"
+        }))
         .expect("settings");
     let mut environment = prepend_fixture_path(&bin);
     environment.set(
@@ -445,14 +449,21 @@ fn enabled_auto_hash_check_settles_before_scan_complete_event() {
         "unix:path=/nonexistent/linux-defender-test-bus",
     );
 
-    let result = scanner::dispatch(
+    let result = linux_defender_core::dispatch(
         &context,
-        "scan",
+        "scanner.scan",
         json!({"id": "auto-hash-wait", "paths": [target], "recursive": false}),
     )
     .expect("scan result");
     assert_eq!(result["status"], "clean");
     assert_eq!(result["shutdown_requested"], false);
+    let debug_log = fs::read_to_string(context.paths.data_dir.join("debug/linux-defender.log"))
+        .expect("debug log");
+    assert!(debug_log.contains("automatic hash check scheduled: scan_id=auto-hash-wait"));
+    assert!(debug_log
+        .contains("automatic hash check skipped: no VirusTotal API key (scan_id=auto-hash-wait)"));
+    assert!(debug_log.contains("scanner.scan operation started"));
+    assert!(debug_log.contains("scanner.scan operation completed in"));
     {
         let events = events.lock().expect("event lock");
         let auto_complete = events

@@ -19,6 +19,8 @@ import {
 import { useActivityRefresh } from "./useActivityRefresh";
 import { resultStore } from "../resultStore";
 import { errorMessage } from "../errorMessage";
+import { autoHashStatusKind, autoHashStatusLabel, autoHashSummaryText } from "../virusTotalAuto";
+import { useLatestScanAuto } from "../useLatestScanAuto";
 
 type ScannerStatus = {
   available?: boolean;
@@ -131,6 +133,7 @@ export default function Overview({ active }: { active: boolean }) {
   useEffect(() => {
     setLatestScan((current) => mergeLatestScan(current, statistics?.lastScan ?? null));
   }, [statistics]);
+  const autoSummary = useLatestScanAuto(latestScan?.id);
 
   const protection = statistics?.protection ?? (error
     ? { level: "error", message: _("Unable to load statistics") }
@@ -186,9 +189,11 @@ export default function Overview({ active }: { active: boolean }) {
       <div className="group-row">
         <div className="row-copy">
           <h2 id="overview-latest-heading" className="row-title">{_("Latest scan")}</h2>
-          <p className="row-description">
+          <div className="row">
             <span className={`status-badge ${latestScan.status === "clean" ? "success" : latestScan.status === "infected" ? "warning" : latestScan.status === "error" ? "error" : "info"}`}>{scanStatusLabel(latestScan.status)}</span>
-          </p>
+            {autoSummary && <span className={`status-badge ${autoHashStatusKind(autoSummary)}`}>{autoHashStatusLabel(autoSummary)}</span>}
+          </div>
+          {autoSummary && <p className="row-description auto-vt-summary" role="status"><span>{autoHashSummaryText(autoSummary)}</span></p>}
           <dl className="scan-summary-metrics latest-scan-metrics">
             <div><dt>{_("Last scanned")}</dt><dd>{latestScan.timestamp ? formatDateTime(latestScan.timestamp) : "—"}</dd></div>
             <div><dt>{_("Scan target")}</dt><dd className={latestScan.path || latestScan.target_count ? undefined : "path-fallback"}>{latestScanTarget(latestScan)}</dd></div>

@@ -66,6 +66,7 @@ const FRONTEND_OPERATIONS: &[&str] = &[
     "config.validate",
     "i18n.catalog",
     "logs.clear",
+    "logs.count",
     "logs.daemon",
     "logs.debug_clear",
     "logs.debug_export",

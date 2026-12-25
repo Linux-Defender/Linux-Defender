@@ -82,7 +82,10 @@ accessibility work while adopting safe upstream ideas additively.
   The latest-scan strip belongs inside the Latest scan card (`latest-scan-metrics`), not as
   a separate row floating above it; keep the four values (last scanned, target, files, threats) there.
   The card's only action is **View Results**; scan logs are already one click away in
-  Quick Actions, so do not repeat that destination inside the card. After a restart the
+  Quick Actions, so do not repeat that destination inside the card. When the opt-in
+  automatic VirusTotal hash check has a result for the same scan, the card also renders
+  the same truthful VirusTotal badge and summary as Scan and Results; keep **View Results**
+  as the only action and do not add a second setup action. After a restart the
   target row recovers the persisted non-identifying target count from history instead of
   claiming that no target was recorded; the in-session path remains visible until then.
 - **Scan** (`pages/Scan.tsx`): a **Scan overview** summary card (selected profile,
@@ -126,7 +129,12 @@ accessibility work while adopting safe upstream ideas additively.
   status whenever a refresh is scheduled (hidden otherwise), fullscreen log viewport. Both tab panels stay mounted with the inactive
   one `hidden` so On this page section jumps select the matching tab. Keep the visible note
   that history is local to each installation format and that **Clear All** affects only
-  that installation.
+  that installation. The **Log type** filter switches **All / Scan / Update / VirusTotal**,
+  rows label their type, status, scheduled marker and file name, details/text exports show
+  the type heading plus scheduled/file/SHA-256 metadata, and the list refreshes on
+  `virustotal-complete` and `virustotal-auto-complete` as well as scan/update completion.
+  The **Saved logs** count comes from `logs.count` so it stays the total under a filter,
+  and export/clear remain available when the filtered list is empty.
 - **Components** (`pages/Components.tsx`): host-tool status, a **Host environment**
   summary card (host family, installation/package format, automatic-install availability)
   above **Component status**, per-component **Install {name}** actions for missing ClamAV
@@ -159,7 +167,9 @@ accessibility work while adopting safe upstream ideas additively.
   available on the Scan page and in Preferences → VirusTotal → Behavior) reuses the active
   profile's recursion, hidden-file, symlink, size, exclusion and file-count rules, runs after UI,
   CLI, scheduled and device scans, skips ineligible files with counted reasons, and caps a pass at
-  100 files / 100 MiB per file / 512 MiB total without ever uploading contents. Every scan path
+  100 files / 100 MiB per file / 512 MiB total without ever uploading contents. Overview and Statistics use the shared `useLatestScanAuto` hook and `autoHashForScan`
+  matching so their **Latest scan** cards show the same matching VirusTotal badge and
+  summary as Scan and Results, and Logs filters/refreshes by log type. Every scan path
   waits for an enabled pass before emitting `scan-complete`; the worker shares the job's
   `Arc<AtomicBool>` cancellation flag, a cancelled hash check stops the pass and skips
   shutdown, online detections block Shut Down When Done like a local finding without

@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
 import {
+  autoHashForScan,
+  autoHashNeedsSetup,
   autoHashReasonLabel,
   autoHashSkipReasonLabel,
   autoHashStatusCounts,
@@ -171,5 +173,40 @@ describe("automatic VirusTotal summaries", () => {
     expect(autoHashStatusKind(malformed)).toBe("warning");
     expect(autoHashStatusLabel(malformed)).toBe("Detections found");
     expect(autoHashSummaryText(malformed)).toMatch(/detections for 1 file hash/);
+  });
+
+  test("matches automatic results to the visible scan without showing stale verdicts", () => {
+    const summary = parseVTAutoSummary({
+      enabled: true,
+      skipped: false,
+      scan_id: "scan-2",
+      checked: 1,
+      eligible_files: 1,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [{ status: "clean", file_path: "/home/user/a.txt", detections: 0 }],
+    })!;
+    expect(autoHashForScan(summary, "scan-2")).toBe(summary);
+    expect(autoHashForScan(summary, "scan-1")).toBeNull();
+    expect(autoHashForScan(summary, null)).toBe(summary);
+    expect(autoHashForScan({ ...summary, scan_id: undefined }, "scan-1")).toBeTruthy();
+    expect(autoHashForScan(null, "scan-1")).toBeNull();
+  });
+
+  test("flags setup guidance only for missing-key, keyring, or failed automatic checks", () => {
+    const base = {
+      enabled: true,
+      skipped: true,
+      checked: 0,
+      eligible_files: 0,
+      skipped_files: 0,
+      skipped_reasons: {},
+      results: [],
+    };
+    expect(autoHashNeedsSetup(parseVTAutoSummary({ ...base, reason: "no_key" }))).toBe(true);
+    expect(autoHashNeedsSetup(parseVTAutoSummary({ ...base, reason: "key_unavailable" }))).toBe(true);
+    expect(autoHashNeedsSetup(parseVTAutoSummary({ ...base, reason: "error" }))).toBe(true);
+    expect(autoHashNeedsSetup(parseVTAutoSummary({ ...base, reason: "cancelled" }))).toBe(false);
+    expect(autoHashNeedsSetup(null)).toBe(false);
   });
 });

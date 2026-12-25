@@ -16,6 +16,8 @@ import { scanLogChunks } from "../scanLog";
 import { ScanLogViewport } from "../ScanLogViewport";
 import { virusTotalActionState, type VirusTotalTargetCheck } from "../virusTotalTarget";
 import {
+  autoHashForScan,
+  autoHashNeedsSetup,
   autoHashStatusKind,
   autoHashStatusLabel,
   autoHashSummaryText,
@@ -964,8 +966,8 @@ export default function Scan({ active = true }: { active?: boolean }) {
 
   const detailChunks = useMemo<readonly string[]>(() => result ? scanLogChunks(result) : [], [result]);
   const resultStatus = result?.status === "infected" ? "warning" : result?.status === "error" ? "error" : result?.status === "clean" ? "success" : "";
-  const autoSummary = vtAuto && (!vtAuto.scan_id || !latestScanIdRef.current || vtAuto.scan_id === latestScanIdRef.current) ? vtAuto : null;
-  const autoNeedsSetup = autoSummary !== null && (autoSummary.reason === "no_key" || autoSummary.reason === "key_unavailable" || autoSummary.reason === "error");
+  const autoSummary = autoHashForScan(vtAuto, latestScanIdRef.current);
+  const autoNeedsSetup = autoHashNeedsSetup(autoSummary);
 
   // A finished scan (including Quick Scan from the header) brings the Latest
   // scan card into view and gives it keyboard focus, once per result. The
