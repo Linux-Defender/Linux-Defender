@@ -6,6 +6,10 @@ Date: 2026-12-25. Scope: the whole Linux Defender workspace — Rust core, Tauri
 
 ## Current handoff state (2026-12-25, for the next model)
 
+### Update 2026-12-25 (Clear CodeQL duplicate-key alert #883)
+
+- `scripts/tests/test_url_inspection_boundary.py` had a duplicate `desktop/src/pages/Scan.tsx` key in its fixture dictionary; the earlier provider-key block was dropped at runtime. Removed the duplicate while keeping the later complete entry and added an AST guard test rejecting duplicate string keys in this file. Proof: 16 boundary tests, `check-url-inspection-boundary.py`, full static/pre-push audit and the follow-up `check-code-scanning.py` run. `v0.8.1` remains latest; no tag. Boundary unchanged: no live external submission, malware sample, privileged/Polkit action, package install, service change, desktop/tray click or store upload was run.
+
 ### Update 2026-12-25 (Limited local audit scan parity across Audit, Overview and Preferences)
 
 - `desktop/src/settingsSync.ts` adds the origin/key-validated `linux-defender-settings-changed` event helpers, `desktop/src/settingsKeys.ts` names `AUDIT_LIMITED_SCAN_SETTING`, and Audit, Overview Quick actions and Preferences → Behavior → Scan Behavior now share one `audit_limited_scan` checkbox. Every surface persists through `settings.update`, reconciles the returned value, rolls back with a translated error toast on failure, and mirrors changes from the other mounted views without loops.

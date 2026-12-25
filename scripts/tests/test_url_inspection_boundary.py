@@ -1,6 +1,7 @@
 """Fail-closed tests for the Website URL inspection boundary guard."""
 from __future__ import annotations
 
+import ast
 import importlib.util
 import tempfile
 import unittest
@@ -116,10 +117,6 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
                 "providerKeyHint(provider) providerKeyError(provider) providerKeyPlaceholder(provider)\n"
                 "providerKeyStorageDescription() isValidProviderKey(provider, key)\n"
                 '{_("Get an API key")}\n'
-            ),
-            "desktop/src/pages/Scan.tsx": (
-                'providerKeyHint("virustotal") providerKeyError("virustotal")\n'
-                'providerKeyPlaceholder("virustotal") isValidProviderKey("virustotal", key)\n'
             ),
             "desktop/tests/providerKeys.test.ts": (
                 "provider key guidance parity\n"
@@ -274,6 +271,21 @@ class UrlInspectionBoundaryTests(unittest.TestCase):
             path = root / rel
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content)
+
+    def test_fixture_has_no_duplicate_dict_keys(self) -> None:
+        tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+        duplicates: list[tuple[int, str]] = []
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Dict):
+                continue
+            seen: set[str] = set()
+            for key in node.keys:
+                if not isinstance(key, ast.Constant) or not isinstance(key.value, str):
+                    continue
+                if key.value in seen:
+                    duplicates.append((node.lineno, key.value))
+                seen.add(key.value)
+        self.assertEqual(duplicates, [], f"duplicate dict keys in boundary fixture: {duplicates}")
 
     def test_real_repository_passes(self) -> None:
         self.assertEqual(guard.check(), [])
